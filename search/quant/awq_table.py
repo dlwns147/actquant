@@ -268,8 +268,11 @@ class AWQTableModel:
         dev = next(model.parameters()).device
         free = torch.cuda.mem_get_info(dev)[0] if dev.type == 'cuda' else 0
         on_gpu = free > nbytes + 24 * 2**30          # keep >= 24 GB headroom for activations
-        self.master = [{k: (v.detach().clone() if on_gpu else v.detach().to('cpu', copy=True).pin_memory())
-                        for k, v in l.state_dict().items()} for l in self.layers]
+        # pinned CPU: packed into 1 GB pinned bins (quant/pinned.py) -- pinning tensor by tensor cost 1.89x in the
+        # caching host allocator (12.2 GB -> 23 GB per worker; tests/test_pinned_pack.py: packed 1.03x, identical)
+        from .pinned import pinned_pack
+        self.master = ([{k: v.detach().clone() for k, v in l.state_dict().items()} for l in self.layers] if on_gpu
+                       else pinned_pack([l.state_dict() for l in self.layers]))
         print(f'[awq_table] FP16 master ({nbytes / 2**30:.1f} GB) on {"GPU" if on_gpu else "pinned CPU"}',
               flush=True)
         self._ent = {}

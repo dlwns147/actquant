@@ -270,6 +270,16 @@ def compute_bits(arch, config, group_size, target='w', include_pruning=True):
 THINK_RESIDUAL = 32
 
 
+def layer_tokens(config, layer_idx, n_token):
+    """KV tokens layer `layer_idx` actually holds at context n_token. Sliding-window (local) layers -- Gemma3: every
+    layer with (i + 1) % sliding_window_pattern != 0 -- keep only the last `sliding_window` tokens (HF HybridCache);
+    global layers keep all. Configs without sliding_window are unchanged. (2026-10-05)"""
+    w, pat = config.get('sliding_window'), config.get('sliding_window_pattern')
+    if w and pat and (layer_idx + 1) % int(pat) != 0:
+        return min(int(n_token), int(w))
+    return int(n_token)
+
+
 def compute_memory(arch, config, group_size, n_token=0, residual_length=0,
                    think_residual=THINK_RESIDUAL, sink=0):
     # arch schema: {'q': {'w': {linear: [bits,...],...}, 'k': [[bits,gs],...], 'v': [...]}, 'p': {'k': [dim,...], 'v': [...]}}
@@ -294,7 +304,7 @@ def compute_memory(arch, config, group_size, n_token=0, residual_length=0,
         else:
             raise NotImplementedError(type(linear_bits[0]))
 
-    weight_memory += int(config['vocab_size']) * int(config['hidden_size']) * 4 # lm_head + embed_token
+    weight_memory += int(config['vocab_size']) * int(config['hidden_size']) * (2 if config.get('tie_word_embeddings') else 4) # lm_head + embed_token (one copy when tied)
     weight_memory += int(config['n_norm']) * int(config['hidden_size']) * 2 # norms
     weight_memory += int(config['max_position_embeddings']) * int(config['head_dim']) * 2 # positional embedding
 
@@ -322,8 +332,8 @@ def compute_memory(arch, config, group_size, n_token=0, residual_length=0,
         kv_dim = int(config['linear_shape'][config[f'{target}_linear']][0])
         n_kv_heads = kv_dim // head_dim
         prune_list = p_arch.get(target, [0] * len(arch['q'][target]))
-        for (bits, gs), prune_dim in zip(arch['q'][target], prune_list):
-            n = int(n_token)
+        for li, ((bits, gs), prune_dim) in enumerate(zip(arch['q'][target], prune_list)):
+            n = layer_tokens(config, li, n_token)
             r = min(R, n)
             s = min(S, n)
             t = min(int(think_residual), n) if prune_dim > 0 else n  # newest full
@@ -376,7 +386,7 @@ def compute_weight_memory(arch, config, group_size):
                 weight_memory += out_dim * n_outlier_column * 2
         else:
             raise NotImplementedError(type(linear_bits[0]))
-    weight_memory += int(config['vocab_size']) * int(config['hidden_size']) * 4
+    weight_memory += int(config['vocab_size']) * int(config['hidden_size']) * (2 if config.get('tie_word_embeddings') else 4)
     weight_memory += int(config['n_norm']) * int(config['hidden_size']) * 2
     weight_memory += int(config['max_position_embeddings']) * int(config['head_dim']) * 2
     return weight_memory
@@ -389,14 +399,14 @@ def compute_cache_memory_single(arch, config, n_token, sink=0):
     quantized/pruned); the remaining (n_token - sink) follow the per-layer quant."""
     head_dim = int(config['head_dim'])
     p_arch = arch.get('p', {})
-    S = min(max(int(sink), 0), int(n_token))
-    n_q = int(n_token) - S
     cache_memory = 0
     for target in ['k', 'v']:
         kv_dim = int(config['linear_shape'][config[f'{target}_linear']][0])
         n_kv_heads = kv_dim // head_dim
         prune_list = p_arch.get(target, [0] * len(arch['q'][target]))
-        for (bits, gs), prune_dim in zip(arch['q'][target], prune_list):
+        for li, ((bits, gs), prune_dim) in enumerate(zip(arch['q'][target], prune_list)):
+            nl = layer_tokens(config, li, n_token)
+            S = min(max(int(sink), 0), nl); n_q = nl - S
             effective_kv_dim = n_kv_heads * (head_dim - prune_dim)
             layer_mem = effective_kv_dim * bits / 8
             if bits < 16:
@@ -432,12 +442,14 @@ def compute_cache_memory_batch(kv_subnets, kvdim_subnets, config, n_token, sink=
     bits_v = np.array([[e[0] for e in sv['q']['v']] for sv in kv_subnets], dtype=float)
     gs_v   = np.array([[e[1] for e in sv['q']['v']] for sv in kv_subnets], dtype=float)
 
-    S = min(max(int(sink), 0), int(n_token))
-    n_q = int(n_token) - S                       # quantized token count
     L = bits_k.shape[1]
+    # per-layer token counts (sliding-window layers hold at most the window; layer_tokens)
+    nl = np.array([layer_tokens(config, i, n_token) for i in range(L)], dtype=float)
+    S_l = np.minimum(max(int(sink), 0), nl)
+    n_q = nl - S_l                               # quantized token count per layer, broadcast over the last axis
     # sink: oldest S tokens fp16 at full head_dim, summed over all L layers (k+v).
     # Constant across archs (global sink) → added to every output entry.
-    sink_total = S * 2.0 * L * (n_kv_h['k'] * head_dim + n_kv_h['v'] * head_dim)
+    sink_total = float(np.sum(S_l)) * 2.0 * (n_kv_h['k'] * head_dim + n_kv_h['v'] * head_dim)
 
     if kvdim_subnets is not None:
         prune_k = np.array([sv['p']['k'] for sv in kvdim_subnets], dtype=float)  # (N_kvdim, L)
@@ -682,6 +694,18 @@ def get_outlier_bits(config):
     pass
 
 
+# 2026-10-06: YaRN context extension (correlation.py --rope_yarn <factor>; Qwen2.5 is native 32K, RULER 64K / 128K
+# need factor 2 / 4 as the model card prescribes). 0 = the checkpoint's own RoPE. Applied at BOTH load paths
+# (get_hfmodel and quant/base.py's AWQ loader) through rope_override().
+ROPE_YARN = 0.0
+
+
+def rope_override(max_pos):
+    # both spellings: a config built by __init__ maps 'type' -> 'rope_type', a kwarg override set after __init__ does not
+    return ({'type': 'yarn', 'rope_type': 'yarn', 'factor': float(ROPE_YARN), 'original_max_position_embeddings': int(max_pos)}
+            if ROPE_YARN else None)
+
+
 def get_hfmodel(model_name_or_path: str,
                 device_map='auto',
                 dtype='auto',
@@ -711,6 +735,9 @@ def get_hfmodel(model_name_or_path: str,
     #     ft = True
     
     # print('attention implementaion is :', kwargs.pop('attn_implementation'))
+    if ROPE_YARN:
+        from transformers import AutoConfig
+        kwargs['rope_scaling'] = rope_override(AutoConfig.from_pretrained(model_name_or_path).max_position_embeddings)
     model = AutoModelForCausalLM.from_pretrained(
         model_name_or_path, 
         torch_dtype=dtype,

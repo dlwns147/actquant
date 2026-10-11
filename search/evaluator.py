@@ -1,4 +1,5 @@
 import os
+import json
 import numpy as np
 import math
 from utils.func import *
@@ -370,10 +371,16 @@ class LlamaEvaluator:
             # FP16 model above (+ KV cache swap) is the master; every sample() restores it
             # and applies the looked-up AWQ scales/clips with the unchanged apply_awq.
             assert awq_table, "w_method 'awq_table' needs awq_table=<table dir>"
-            from quant.awq_table import AWQTableModel
-            self.awq_tm = AWQTableModel(self.model, awq_table,
-                                        {'zero_point': True, 'q_group_size': group_size['w']},
-                                        clip_asym=True)
+            _tmeta = os.path.join(awq_table, 'meta.json')
+            if os.path.exists(_tmeta) and json.load(open(_tmeta)).get('quantizer') in ('gptq_fp16in', 'gptqv2_perbit', 'gptqv2_mix'):
+                # 2026-10-05: GPTQ table calibrated on FP16 block inputs (quant/gptq_table.py), same lookup interface
+                from quant.gptq_table import GPTQTableModel
+                self.awq_tm = GPTQTableModel(self.model, awq_table, group_size['w'])
+            else:
+                from quant.awq_table import AWQTableModel
+                self.awq_tm = AWQTableModel(self.model, awq_table,
+                                            {'zero_point': True, 'q_group_size': group_size['w']},
+                                            clip_asym=True)
 
         # if 'layer_prune' in method and self.model is not None:
         #     self.model = block_replace(self.model)

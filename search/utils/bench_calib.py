@@ -256,15 +256,24 @@ def load_labelled_pool(pool_dir, measure_dir=None):
         vals = {k: float(v) for k, v in res.items()
                 if k not in _NON_METRIC_KEYS and not k.startswith('_')
                 and isinstance(v, (int, float))}
-        recs.append((i, float(ar['memory']), y, vals))
+        recs.append((i, float(ar['memory'] if 'memory' in ar else ar['memory_gib']), y, vals))   # rotated pools: memory_gib
     names = sorted({k for _, _, _, v in recs for k in v})
     M = np.array([[v.get(k, np.nan) for k in names] for _, _, _, v in recs], float)
     return (names, M, np.array([r[2] for r in recs]),
             np.array([r[1] for r in recs]), np.array([r[0] for r in recs]))
 
 
+# probes measured in correlation.py with a custom loader whose SEARCH-side twin (same construction, its own pinned
+# data seed) is a registry group usable by the search scripts (finding 166): judge legality by the twin
+SEARCH_TWIN = {'recall_gov_nll_pp512_s16_sl16384': 'recall_nll_pp512_s16_sl16384',
+               'recall_gov_jsd_pp512_s16_sl16384': 'recall_jsd_pp512_s16_sl16384',
+               'recall_gov_hard_nll_pp512_s16_sl16384': 'recall_hard_nll_pp512_s16_sl16384',
+               'recall_gov_hard_jsd_pp512_s16_sl16384': 'recall_hard_jsd_pp512_s16_sl16384'}
+
+
 def _search_legal(name):
     from utils.metric_specs import task_knobs
+    name = SEARCH_TWIN.get(name, name)
     try:
         task_knobs(name, require={'metric': 'loss', 'use_key_token': False},
                    context='the pre-search recommender')
@@ -609,6 +618,81 @@ def resolve_recommended(pool_dir, model_name=None):
     return rec['recommended']
 
 
+def calibrate_selection(near_tie_dir, primary, candidates, cal_seed=1, test_seeds=(0, 2), band_edges=(4.6, 5.1),
+                        k=5, tau_min=0.3, min_gain=0.5, box_tol=0.006):
+    """PER-MODEL SELECTION RULE from a calibration set of near-ties (findings 163/166/169), fitted on ONE RULER seed.
+    `near_tie_dir` = a correlation dir of the stage-2 contenders (archs.csv with a `memory` column = GiB at the budget
+    context; result_<i>.json in m_rot holding the proxy values; RULER per-example dumps under m_rot (seed 0) and
+    m_rot_s<seed>). Budget boxes = memory clusters (relative gap > box_tol starts a new box). Per band:
+      tau_primary  near-tie Kendall tau(-primary, RULER cal seed) among the primary's top-k per box;
+      tie-breaker  the candidate proxy whose pick among the primary's top-k gains most RULER (cal seed) over the
+                   primary's own pick -- adopted only if tau_primary < tau_min AND that gain > min_gain (default 0.5 pt
+                   ~ one seed's paired SE; with 3-4 boxes per band a smaller gain is selection noise);
+      verify       fallback: tau_primary < tau_min, no proxy tie-breaker gains, and RULER verification of the top-k
+                   gains > min_gain when estimated split-half INSIDE the cal seed (select on half its prompts).
+    The rule is then scored on the held-out test seeds (paired, vs the primary pick). Proxy values must not depend on
+    the RULER seed (they are read from m_rot only). Returns a JSON-able dict."""
+    import csv
+    from scipy.stats import kendalltau
+    rows = list(csv.DictReader(open(os.path.join(near_tie_dir, 'archs.csv'))))
+    mem = np.array([float(r['memory']) for r in rows]); mem = mem / 2 ** 30 if mem.max() > 1e3 else mem
+    def val(i, key):
+        try: v = json.load(open(os.path.join(near_tie_dir, 'm_rot', f'result_{i}.json'))).get(key)
+        except (OSError, ValueError): return np.nan
+        return float(v) if isinstance(v, (int, float)) else np.nan
+    def ruler(i, s):
+        sub = 'm_rot' if s == 0 else f'm_rot_s{s}'
+        f = os.path.join(near_tie_dir, sub, f'ruler_{i}_len16384_s50', f'per_example_s{s}.jsonl')
+        if not os.path.exists(f): return None
+        return {(x['task'], x['sample_index']): x['score'] for x in map(json.loads, open(f))}
+    n = len(rows); V = {c: np.array([val(i, c) for i in range(n)]) for c in [primary] + list(candidates)}
+    R = {(i, s): ruler(i, s) for i in range(n) for s in (cal_seed,) + tuple(test_seeds)}
+    acc = lambda i, s: 100 * np.mean(list(R[(i, s)].values()))
+    o = np.argsort(mem); boxes, cur = [], [o[0]]
+    for a_, b_ in zip(o[:-1], o[1:]):
+        if mem[b_] / mem[a_] - 1 > box_tol: boxes.append(cur); cur = [b_]
+        else: cur.append(b_)
+    boxes.append(cur)
+    boxes = [np.array([i for i in B if not np.isnan(V[primary][i]) and all(R[(i, s)] for s in (cal_seed,) + tuple(test_seeds))]) for B in boxes]
+    boxes = [B[np.argsort(V[primary][B])][:k] for B in boxes if len(B) >= 3]
+    band = lambda b: 'low' if b < band_edges[0] else ('mid' if b < band_edges[1] else 'high')
+    def pick(B, c): ok = B[~np.isnan(V[c][B])]; return ok[np.argmin(V[c][ok])] if len(ok) else B[0]
+    def paired(pairs, seeds, ci=False):
+        d = [np.array([R[(p1, s)][q] - R[(p0, s)][q] for q in sorted(R[(p0, s)])]) * 100 for p0, p1 in pairs for s in seeds]
+        mu = float(np.mean([x.mean() for x in d])) if d else 0.0
+        if not ci: return mu
+        rng = np.random.default_rng(0)
+        bs = [np.mean([x[rng.integers(len(x), size=len(x))].mean() for x in d]) for _ in range(1000)]
+        return [round(mu, 3), round(float(np.percentile(bs, 2.5)), 3), round(float(np.percentile(bs, 97.5)), 3)]
+    out = {'near_tie_dir': near_tie_dir, 'primary': primary, 'cal_seed': cal_seed, 'test_seeds': list(test_seeds),
+           'k': k, 'tau_min': tau_min, 'min_gain': min_gain, 'bands': {}}
+    for bn in ('low', 'mid', 'high'):
+        bb = [B for B in boxes if band(mem[B].mean()) == bn]
+        if not bb: continue
+        tau_p = float(np.mean([kendalltau(-V[primary][B], [acc(i, cal_seed) for i in B])[0] for B in bb]))
+        gains = {c: paired([(B[0], pick(B, c)) for B in bb], [cal_seed]) for c in candidates}
+        best = max(gains, key=gains.get) if gains else None
+        tb = best if (tau_p < tau_min and best is not None and gains[best] > min_gain) else None
+        # verification value estimated INSIDE the cal seed: choose the top-k on one half of its prompts, score on the
+        # other half (both ways) -- verification is only switched on where it beats the primary pick by min_gain
+        keys = sorted(R[(bb[0][0], cal_seed)]); hA = set(keys[0::2]); hB = set(keys[1::2]); vg = []
+        for sel, ev_ in ((hA, hB), (hB, hA)):
+            for B in bb:
+                p = B[np.argmax([np.mean([R[(i, cal_seed)][q] for q in sel]) for i in B])]
+                vg.append(100 * np.mean([R[(p, cal_seed)][q] - R[(B[0], cal_seed)][q] for q in ev_]))
+        v_gain = float(np.mean(vg))
+        rule = {'tau_primary_cal': round(tau_p, 3), 'cal_gain': {c: round(g, 3) for c, g in gains.items()},
+                'verify_cal_gain_split_half': round(v_gain, 3), 'tie_breaker': tb,
+                'verify': bool(tau_p < tau_min and tb is None and v_gain > min_gain), 'n_boxes': len(bb)}
+        if tb:
+            rule['test_gain_vs_primary_ci95'] = paired([(B[0], pick(B, tb)) for B in bb], list(test_seeds), ci=True)
+        rule['test_gain_if_forced'] = {c: paired([(B[0], pick(B, c)) for B in bb], list(test_seeds), ci=True) for c in candidates}
+        vpairs = [(B[0], B[np.argmax([acc(i, cal_seed) for i in B])]) for B in bb]     # verify on the full cal seed
+        rule['test_gain_if_verify'] = paired(vpairs, list(test_seeds), ci=True)
+        out['bands'][bn] = rule
+    return out
+
+
 def _main():
     import argparse
     ap = argparse.ArgumentParser(
@@ -618,6 +702,14 @@ def _main():
     g.add_argument('--resolve', metavar='POOL_DIR')
     g.add_argument('--build_costs', metavar='LOG_DIR',
                    help='measure per-metric seconds from correlation_eval logs')
+    g.add_argument('--calibrate_selection', metavar='NEAR_TIE_DIR',
+                   help='per-model selection rule (tie-breaker proxy / verification per band) from a near-tie set')
+    ap.add_argument('--primary', default=None, help='calibrate_selection: the search objective')
+    ap.add_argument('--tie_candidates', nargs='+', default=[], help='calibrate_selection: candidate tie-breaker proxies')
+    ap.add_argument('--cal_seed', type=int, default=1)
+    ap.add_argument('--test_seeds', type=int, nargs='+', default=[0, 2])
+    ap.add_argument('--band_edges', type=float, nargs=2, default=[4.6, 5.1])
+    ap.add_argument('--tau_min', type=float, default=0.3)
     ap.add_argument('--model_name', default=None)
     ap.add_argument('--chat_only', action='store_true')
     ap.add_argument('--candidates', nargs='+', default=None)
@@ -629,6 +721,14 @@ def _main():
     a = ap.parse_args()
     if a.resolve:
         print(resolve_recommended(a.resolve, a.model_name))
+        return
+    if a.calibrate_selection:
+        out = calibrate_selection(a.calibrate_selection, a.primary, a.tie_candidates, cal_seed=a.cal_seed,
+                                  test_seeds=tuple(a.test_seeds), band_edges=tuple(a.band_edges), tau_min=a.tau_min)
+        print(json.dumps(out, indent=1))
+        if not a.no_write:
+            p = os.path.join('save', 'metric_recommend', os.path.basename(a.calibrate_selection.rstrip('/')) + '_selection.json')
+            os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(out, open(p, 'w'), indent=1); print(f'  wrote {p}')
         return
     if a.build_costs:
         p, n = build_costs(a.build_costs)

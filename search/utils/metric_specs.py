@@ -564,6 +564,31 @@ GROUPS = {
         sides=('test',),
         trunc_len=256, sliding_window=64, alpha=1, beta=-1,
     ),
+    # 2026-09-30 (findings 162/166): the long-range RECALL probe as a SEARCH-LEGAL corpus ('recall_gov' in
+    # utils/data.get_loader): 8 contexts of gov_report TEST documents at 16384 tokens, 8 repeated spans each, labels
+    # only on the 20 copied tokens per span (-100 elsewhere). data_seed 0 pins the documents/spans; the correlation
+    # probes recall_gov_* (kind needle_*) use seed 7, so a stage 2 searched on this group can be SELECTED on seed 7
+    # without re-using what it optimised. last_tokens=512 covers the 264-token tail. Qwen-specific (166: hurts Llama).
+    'R_recall': dict(
+        datasets=['recall_gov'], n_sample=8, seqlen=16384, min_seqlen=0, data_seed=0,
+        loss_func='jsd', use_key_token=False, last_tokens=512,
+        trunc_len=256, sliding_window=64, alpha=1, beta=-1,
+    ),
+    # 2026-10-01 (finding 172): HARD recall -- 3 near-duplicate decoy keys per probed span (shared 8 of 12 cue tokens),
+    # so the probe rewards key DISCRIMINATION (multikey-style) instead of only exact value copying.
+    'R_recall_hard': dict(
+        datasets=['recall_gov_hard'], n_sample=8, seqlen=16384, min_seqlen=0, data_seed=0,
+        loss_func='jsd', use_key_token=False, last_tokens=512,
+        trunc_len=256, sliding_window=64, alpha=1, beta=-1,
+    ),
+    # 2026-10-03 (finding 185): CHEAP needle-mix probe as a search objective -- the 5-task NIAH mix at 8K, the FIRST
+    # prompt of each task (of the 8 generated per task, generator seed 7 = the correlation probe's), 5 prompts x 8K =
+    # 61% of the gov objective's prefill. Chosen by pricing alignment with RULER on the rotated pools (split-half).
+    'N_mix8k_k1': dict(
+        datasets=['needle_mix_k1'], n_sample=8, seqlen=8192, min_seqlen=0, data_seed=7,
+        loss_func='smargin', use_key_token=False, last_tokens=64,
+        trunc_len=256, sliding_window=64, alpha=1, beta=-1,
+    ),
 }
 
 
@@ -823,6 +848,38 @@ METRIC_TASKS = [
              needle_tasks=('niah_single_3', 'niah_multikey_2', 'niah_multikey_3', 'niah_multivalue',
                            'niah_multiquery'),
              needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=True)),
+    # 2026-09-30 (finding 162): LONG-RANGE RECALL on natural text (correlation.py::_build_recall_loader):
+    # gov_report test docs concatenated to 16384 tokens, 8 spans from 5-75% of the context repeated at
+    # the end (12-token prefix -> score the next 20 tokens). Retrieval by attention over ~4-12K tokens,
+    # with no RULER generator / haystack (contamination key 'gov_report', the TEST split; LongBench-E's
+    # gov_report is the validation split). Raw text, no chat template. Seed 7 = document shuffle.
+    ('needle_mix_smargin_pp64_s16_k1_sl8192', 'N_mix8k_k1', 'needle_mix_k1',
+        # search-legal cheap twin of needle_mix_*_chat_sl8192 (finding 185): first prompt per task, smargin on the answer
+        dict(metric='loss', loss_func='smargin', stride=16, prefill_prompt=True, last_tokens=64)),
+    ('recall_nll_pp512_s16_sl16384', 'R_recall', 'recall_gov',
+        # search-legal twin of recall_gov_nll_* (group R_recall, data seed 0): CE on the copied tokens only
+        dict(metric='loss', loss_func='cross_entropy', stride=16, prefill_prompt=True, last_tokens=512)),
+    ('recall_jsd_pp512_s16_sl16384', 'R_recall', 'recall_gov',
+        dict(metric='loss', loss_func='jsd', stride=16, prefill_prompt=True, last_tokens=512)),
+    ('recall_hard_nll_pp512_s16_sl16384', 'R_recall_hard', 'recall_gov_hard',
+        dict(metric='loss', loss_func='cross_entropy', stride=16, prefill_prompt=True, last_tokens=512)),
+    ('recall_hard_jsd_pp512_s16_sl16384', 'R_recall_hard', 'recall_gov_hard',
+        dict(metric='loss', loss_func='jsd', stride=16, prefill_prompt=True, last_tokens=512)),
+    ('recall_gov_hard_nll_pp512_s16_sl16384', 'A', None,
+        dict(kind='needle_nll', stride=16, prefill_prompt=True, last_tokens=512,
+             needle_tasks=('recall_gov_hard',), needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=False)),
+    ('recall_gov_hard_jsd_pp512_s16_sl16384', 'A', None,
+        dict(kind='needle_jsd', loss_func='jsd', stride=16, prefill_prompt=True, last_tokens=512,
+             needle_tasks=('recall_gov_hard',), needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=False)),
+    ('recall_gov_jsd_pp512_s16_sl16384', 'A', None,
+        dict(kind='needle_jsd', loss_func='jsd', stride=16, prefill_prompt=True, last_tokens=512,
+             needle_tasks=('recall_gov',), needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=False)),
+    ('recall_gov_smargin_pp512_s16_sl16384', 'A', None,
+        dict(kind='needle_jsd', loss_func='smargin', stride=16, prefill_prompt=True, last_tokens=512,
+             needle_tasks=('recall_gov',), needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=False)),
+    ('recall_gov_nll_pp512_s16_sl16384', 'A', None,
+        dict(kind='needle_nll', stride=16, prefill_prompt=True, last_tokens=512,
+             needle_tasks=('recall_gov',), needle_seqlen=16384, needle_n_sample=8, needle_seed=7, needle_chat=False)),
     ('needle_nll_pp32_s8', 'A', None,
         # Tightest needle answer window: prefill, then 32 tokens in 8-chunks.
         dict(kind='needle_nll',
@@ -1297,7 +1354,7 @@ def key_token_archive_status(base_dir, spec, target_model, dataset=None):
 
 
 METRIC_KEYS = [t[0] for t in METRIC_TASKS]
-BENCH_KEYS = ['longbench', 'longbench_e', 'ruler']
+BENCH_KEYS = ['longbench', 'longbench_e', 'ruler', 'helmet']   # helmet: utils/helmet.py (2026-10-04)
 ALL_KEYS = METRIC_KEYS + BENCH_KEYS
 
 

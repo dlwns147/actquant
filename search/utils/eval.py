@@ -65,6 +65,17 @@ def load_and_eval_ppl(model, model_name='', device=torch.device("cuda:0"), datas
 # split unchanged.
 SCORE_LAST = 'last'
 SCORE_FULL = 'full'
+# 2026-10-11: per-document item responses for document selection (IRT, cpu_jobs/actquant_twin/irt_docs.py): when a
+# caller sets utils.eval.PER_SEQ = [], eval_loss appends every scored sequence's own mean loss (loader order). None
+# (default) = nothing is recorded, eval_loss unchanged.
+PER_SEQ = None
+# 2026-10-11 (user: "did you check the generated tokens or logits?"): per-TOKEN record of the scored window, same opt-in
+# pattern. When a caller sets utils.eval.PER_TOK = [], eval_loss appends per scored sequence a dict of float/int lists
+# over the window positions: sm (the margin/smargin term of that token), mt / ms (teacher / student log-margin on the
+# TEACHER's top-2), flip (student top-1 != teacher top-1), nll_s / nll_t (label NLL of student / teacher), dist (tokens
+# back to the label's previous occurrence in the sequence, 0 = never seen: the copy structure KV error should hit),
+# pos (absolute position). Margin / smargin / jsd only (they hold the teacher logits). None = nothing recorded.
+PER_TOK = None
 SCORE_CHOICES = (SCORE_LAST, SCORE_FULL)
 
 
@@ -222,6 +233,26 @@ def eval_ppl(model, accelerator, loader, seqlen=2048, stride=0,
     # torch.cuda.empty_cache()
 
     return ppl.item()
+
+@torch.no_grad()
+def _per_token(q_logits, p_logits, shift_labels, mask, input_ids, sharpen):
+    """PER_TOK record of one sequence (see PER_TOK). q = candidate, p = FP teacher, both [T, vocab] on the window."""
+    lq, lp = q_logits.float().log_softmax(-1), p_logits.float().log_softmax(-1)
+    top2 = lp.topk(2, dim=-1).indices
+    mt = lp.gather(-1, top2[:, :1]).squeeze(-1) - lp.gather(-1, top2[:, 1:2]).squeeze(-1)
+    ms = lq.gather(-1, top2[:, :1]).squeeze(-1) - lq.gather(-1, top2[:, 1:2]).squeeze(-1)
+    sm = torch.clamp(mt - ms, min=0) + sharpen * torch.clamp(ms - mt, min=0)
+    pos = torch.nonzero(mask).flatten()                               # shift coords: position j predicts token j+1
+    lab = shift_labels[mask].to(lq.device)
+    nll_s = -lq.gather(-1, lab[:, None]).squeeze(-1); nll_t = -lp.gather(-1, lab[:, None]).squeeze(-1)
+    ids = input_ids.detach().cpu(); dist = []
+    for j, y in zip(pos.tolist(), lab.tolist()):
+        prev = torch.nonzero(ids[: j + 1] == y).flatten()
+        dist.append(int(j + 1 - prev[-1]) if len(prev) else 0)
+    r = lambda t: [round(float(v), 4) for v in t.float().cpu()]
+    return dict(sm=r(sm), mt=r(mt), ms=r(ms), flip=(lq.argmax(-1) != lp.argmax(-1)).int().cpu().tolist(),
+                nll_s=r(nll_s), nll_t=r(nll_t), dist=dist, pos=(pos + 1).cpu().tolist())
+
 
 def _dense_seq(dense_logits_list, batch_idx, seq_idx, ref):
     """One sequence of FP-teacher logits, on `ref`'s device.
@@ -530,6 +561,9 @@ def eval_loss(model, accelerator, loader, seqlen=2048, loss_func='cross_entropy'
                                               seq_idx, seq_shift_logits)
                 loss_fct = MarginLoss(sharpen=MarginLoss.SHARPEN if loss_func == 'smargin' else 0.0)
                 loss = loss_fct(seq_shift_logits[mask], dense_logits_seq)
+                if PER_TOK is not None:
+                    PER_TOK.append(_per_token(seq_shift_logits[mask], dense_logits_seq, seq_shift_labels, mask, inputs[seq_idx],
+                                              MarginLoss.SHARPEN if loss_func == 'smargin' else 0.0))
 
             elif loss_func == 'forward_kl':
                 # directional KL(FP16 teacher ‖ candidate); same dense-logits path as jsd
@@ -541,6 +575,8 @@ def eval_loss(model, accelerator, loader, seqlen=2048, loss_func='cross_entropy'
             else:
                 raise NotImplementedError(f'{loss_func} is not implemented')
             
+            if PER_SEQ is not None:
+                PER_SEQ.append(float(loss.float()))
             # Weight loss by sequence length
             loss = loss.float() * cur_seqlen
             batch_losses.append(loss)

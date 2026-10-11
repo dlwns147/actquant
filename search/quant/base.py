@@ -251,6 +251,9 @@ class BASE:
             torch.cuda.empty_cache()
 
         model_config = AutoConfig.from_pretrained(self.model_name, trust_remote_code=True)
+        import utils.func as _uf                                   # 2026-10-06: YaRN (correlation.py --rope_yarn)
+        if _uf.ROPE_YARN:
+            model_config.rope_scaling = _uf.rope_override(model_config.max_position_embeddings)
         # model_config.use_cache = use_cache
         is_gemma3 = (getattr(model_config, "model_type", "") == "gemma3"
                      and hasattr(model_config, "text_config"))

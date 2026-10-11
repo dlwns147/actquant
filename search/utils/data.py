@@ -752,6 +752,106 @@ def get_trainloaders(name, n_sample=128, seed=0, seqlen=2048, model='', batch_si
     if 'gsm8k' in name:
         return get_gsm8k_trainenc(seed, n_sample, seqlen, model, tokenizer, batch_size, cache_dir=cache_dir)
 
+RECALL_N_PROBE, RECALL_PREFIX, RECALL_CONT = 8, 12, 20
+RECALL_DECOYS = 3              # hard variant: near-duplicate keys per probed span (shared 8 of the 12 cue tokens)
+
+
+def recall_gov_examples(seed, n_sample, tokenizer, seqlen, cache_dir=None, decoys=0, shared=8):
+    """LONG-RANGE RECALL probe (findings 162/166): gov_report TEST documents concatenated to `seqlen` tokens;
+    RECALL_N_PROBE token spans drawn from 5-75% of the context are repeated at the end as a RECALL_PREFIX-token cue
+    followed by the next RECALL_CONT tokens, and ONLY those continuation tokens are labelled (-100 elsewhere) -- the
+    model must copy text it can only find by attending thousands of tokens back (retrieval / induction heads).
+    Fixes the Qwen objective's near-tie blindness (166; it does NOT help Llama). Deterministic in `seed`
+    (document shuffle + span positions). Returns a list of (input_ids, labels) int lists, all exactly `seqlen` long.
+    decoys > 0 (the HARD variant, finding 172): for every probed span, `decoys` copies of its first `shared` tokens are
+    written over other places in the context, each followed by different text -- only the last
+    RECALL_PREFIX - shared cue tokens identify the true span, so the model must DISCRIMINATE near-duplicate keys
+    (RULER multikey-style; K precision / attention routing) instead of only copying a value (the easy variant
+    over-rewards V precision when optimised, finding 168). decoys=0 is byte-identical to the original probe."""
+    import random as _random
+    rng = _random.Random(seed); rng_d = _random.Random(seed + 1000003)   # decoys draw from their own stream
+    docs = load_dataset('launch/gov_report', 'plain_text', split='test', cache_dir=cache_dir).shuffle(seed=seed)
+    bos = tokenizer('', add_special_tokens=True).input_ids
+    sep = tokenizer('\n\n', add_special_tokens=False).input_ids
+    tail_len = RECALL_N_PROBE * (len(sep) + RECALL_PREFIX + RECALL_CONT)
+    ctx_len = seqlen - tail_len - len(bos); span = RECALL_PREFIX + RECALL_CONT
+    out, it = [], iter(docs)
+    for _ in range(n_sample):
+        ctx = []
+        while len(ctx) < ctx_len:
+            ctx += tokenizer(next(it)['document'], add_special_tokens=False).input_ids + sep
+        ctx = ctx[:ctx_len]
+        starts = sorted(rng.sample(range(int(0.05 * ctx_len), int(0.75 * ctx_len) - span), RECALL_N_PROBE))
+        if decoys:
+            used = [(st - 8, st + span + 8) for st in starts]
+            for st in starts:
+                pref, placed, tries = ctx[st:st + shared], 0, 0
+                while placed < decoys and tries < 2000:
+                    tries += 1; p = rng_d.randrange(int(0.02 * ctx_len), int(0.98 * ctx_len) - span)
+                    if any(a <= p + span and p <= b for a, b in used): continue
+                    ctx[p:p + shared] = pref; used.append((p - 8, p + span + 8)); placed += 1
+        ids, lab = bos + ctx, [-100] * (len(bos) + len(ctx))
+        for s in starts:
+            ids += sep + ctx[s:s + span]
+            lab += [-100] * (len(sep) + RECALL_PREFIX) + ctx[s + RECALL_PREFIX:s + span]
+        out.append((ids, lab))
+    return out
+
+
+def get_recall_gov(seed, n_sample, tokenizer, batch_size=1, seqlen=16384, cache_dir=None, decoys=0):
+    """recall_gov_examples as a DataLoader of (input_ids, attention_mask, labels) -- the loss-side contract of every
+    other corpus, so the probe works as a SEARCH objective (evaluator / awq_pool / stage 2), not only in correlation.py."""
+    ex = recall_gov_examples(seed, n_sample, tokenizer, seqlen, cache_dir=cache_dir, decoys=decoys)
+    ids = torch.tensor([e[0] for e in ex]); lab = torch.tensor([e[1] for e in ex])
+    return DataLoader(TensorDataset(ids, torch.ones_like(ids), lab), batch_size=batch_size)
+
+
+NEEDLE_MIX_TASKS = ('niah_single_3', 'niah_multikey_2', 'niah_multikey_3', 'niah_multivalue', 'niah_multiquery')
+
+
+def needle_mix_examples(seed, n_per_task, tokenizer, model_id, seqlen, k=None, tasks=NEEDLE_MIX_TASKS, chat=True):
+    """The needle-mix probe (finding 122) as (input_ids, labels) int lists: RULER NIAH prompts generated EXACTLY as
+    correlation.py::_build_needle_loader does (global random + numpy re-seeded to `seed`, `n_per_task` prompts per task
+    in task order, chat template + gen_prefix, the teacher-forced answer = all references joined), labels only on the
+    answer. k keeps the first k prompts of each task AFTER generating n_per_task, so the k-prompt variant scored offline
+    from the pool's token stats (finding 185) is reproduced prompt for prompt."""
+    from utils.ruler_utils import niah_utils as _niah
+    import random as _random
+    import numpy as _np
+    _random.seed(seed); _np.random.seed(seed)
+    data = []
+    for t in tasks:
+        ex = list(getattr(_niah, t)(model=model_id, max_seq_lengths=[seqlen], num_samples=n_per_task)['test'])
+        data += ex[:k] if k else ex
+    out = []
+    for ex in data:
+        outs = ex['outputs'] if isinstance(ex['outputs'], list) else [ex['outputs']]
+        answer = ', '.join(outs)
+        if chat:
+            prompt = tokenizer.apply_chat_template([{"role": "user", "content": ex['input']}], tokenize=False,
+                                                   add_generation_prompt=True) + ex['gen_prefix']
+            p_ids = tokenizer(prompt, add_special_tokens=False).input_ids
+            f_ids = tokenizer(prompt + ' ' + answer, add_special_tokens=False).input_ids
+        else:
+            prompt = ex['input'] + ' ' + ex['gen_prefix']
+            p_ids = tokenizer(prompt, add_special_tokens=True).input_ids
+            f_ids = tokenizer(prompt + ' ' + answer, add_special_tokens=True).input_ids
+        if len(f_ids) <= len(p_ids):
+            continue
+        out.append((f_ids, [-100] * len(p_ids) + f_ids[len(p_ids):]))
+    return out
+
+
+def get_needle_mix(name, seed, n_sample, tokenizer, model, seqlen):
+    """needle_mix_examples as a batch-1 loader of (input_ids, attention_mask, labels) -- prompts differ in length, so
+    no stacking -- making the probe a SEARCH objective (evaluator / awq_pool), not only a correlation.py metric.
+    name = 'needle_mix' (all n_sample prompts per task) or 'needle_mix_k<k>' (first k per task)."""
+    k = int(name.rsplit('_k', 1)[1]) if '_k' in name else None
+    ex = needle_mix_examples(seed, n_sample, tokenizer, model, seqlen, k=k)
+    items = [(torch.tensor(i), torch.ones(len(i), dtype=torch.long), torch.tensor(l)) for i, l in ex]
+    return DataLoader(items, batch_size=1)
+
+
 def get_loader(name, n_sample=128, train=True, seed=0, seqlen=2048, min_seqlen=0, batch_size=1, tokenizer=None, model='', cache_dir=None, sub_dataset=None, require_answer=False, answer_tokens=None):
     if tokenizer is None:
         tokenizer = get_tokenizer(model, cache_dir=cache_dir)
@@ -764,6 +864,11 @@ def get_loader(name, n_sample=128, train=True, seed=0, seqlen=2048, min_seqlen=0
         return get_minilongbench(tokenizer=tokenizer, cache_dir=cache_dir, require_answer=require_answer)
     if "task3" in name:  # downstream-aware calibration (gsm8k+ifeval+mbpp answer tokens)
         return get_task3(tokenizer=tokenizer, n_sample=n_sample)
+    if name == 'needle_mix' or name.startswith('needle_mix_k'):   # RULER-style NIAH mix (122; search twin 185)
+        return get_needle_mix(name, seed=seed, n_sample=n_sample, tokenizer=tokenizer, model=model, seqlen=seqlen)
+    if name in ('recall_gov', 'recall_gov_hard'):   # long-range recall probe (162/166; hard = with decoys, 172)
+        return get_recall_gov(seed=seed, n_sample=n_sample, tokenizer=tokenizer, batch_size=batch_size, seqlen=seqlen,
+                              cache_dir=cache_dir, decoys=RECALL_DECOYS if name == 'recall_gov_hard' else 0)
     if train:
         if 'wikitext2' in name:
             return get_wikitext2_trainenc(seed=seed, n_sample=n_sample, batch_size=batch_size, seqlen=seqlen, tokenizer=tokenizer, cache_dir=cache_dir)

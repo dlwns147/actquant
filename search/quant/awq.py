@@ -13,7 +13,7 @@ from accelerate import dispatch_model
 
 from .awq_utils.pre_quant import run_awq, apply_awq
 
-import gc
+import gc, os, json, hashlib
 from tqdm import tqdm
 import math
 import functools
@@ -39,8 +39,31 @@ class AWQ(BASE):
             "q_group_size": self.group_size,  # whether to use group quantization
         }
         print("Quantization config:", q_config)
-        self.model.config.use_cache = False
-        awq_results = run_awq(self.model, self.tokenizer, q_config=q_config, arch=self.arch, clip_asym=self.clip_asym, n_samples=nsamples, seqlen=seqlen, do_owq=self.do_owq, outlier=self.owq, calib_data=calib_data)
+        # Optional cache of the AWQ search result (scales + clips) per (model, W arch, calibration) -- 2026-10-08.
+        # The calibration set is fixed (pileval, shuffle seed 42) and the search runs on the plain HF model before any
+        # KV-cache replacement, so the result depends on the W arch and these settings only: every task shard, RULER
+        # seed and KV config of one W arch can share it (a 128K config = 13 task shards x 2 seeds re-ran it 26 times,
+        # ~10 min each). AWQ_CACHE=<dir> (env) turns it on; unset = the previous behaviour, byte for byte.
+        # tests/awq_cache_check.py verifies that a cached result reproduces a fresh run's weights exactly.
+        path = None
+        if os.environ.get('AWQ_CACHE'):
+            from utils import func as _uf
+            ident = dict(v=1, model=str(self.model_name), arch=self.arch, q=q_config, n=nsamples, seqlen=seqlen, calib=str(calib_data),
+                         clip_asym=bool(self.clip_asym), owq=(str(self.owq) if self.do_owq else None), dtype=str(self.dtype),
+                         yarn=float(_uf.ROPE_YARN))
+            key = hashlib.sha256(json.dumps(ident, sort_keys=True, default=str).encode()).hexdigest()[:24]
+            path = os.path.join(os.environ['AWQ_CACHE'], f'{key}.pt')
+        if path and os.path.exists(path):
+            awq_results = torch.load(path, map_location='cpu')
+            print(f'[awq-cache] hit {path}')
+        else:
+            self.model.config.use_cache = False
+            awq_results = run_awq(self.model, self.tokenizer, q_config=q_config, arch=self.arch, clip_asym=self.clip_asym, n_samples=nsamples, seqlen=seqlen, do_owq=self.do_owq, outlier=self.owq, calib_data=calib_data)
+            if path:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                tmp = f'{path}.{os.getpid()}.tmp'
+                torch.save(awq_results, tmp); os.replace(tmp, path)          # atomic: concurrent shards never read a partial file
+                print(f'[awq-cache] stored {path}')
         self.load_model(device_map='cpu', dtype=self.dtype)
         # self.model = simple_dispatch_model(self.model, self.device_map)
         self.model = dispatch_model(self.model, self.device_map)

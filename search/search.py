@@ -152,6 +152,15 @@ class Search:
                         pass_module[target].append(total_module[target][idx - start])
                 start = end
 
+        # 2026-10-04: module-group stage 1 -- freeze a whole group of linears (e.g. all MLP linears) at max bits so the
+        # search spends its whole budget on the other group (attention-W / MLP-W fronts, combined in stage 2)
+        for prefix in kwargs.pop('pass_linear_prefix', []) or []:
+            for blk in range(self.config['n_block']):
+                for linear in self.config['linear']:
+                    name = f'{blk}.{linear}'
+                    if linear.startswith(prefix) and name not in pass_module['w']:
+                        pass_module['w'].append(name)
+
         self.pass_module = pass_module
         self.args['pass_module'] = pass_module
         self.accelerator.print(f'pass_module: {pass_module}')
@@ -1015,6 +1024,10 @@ if __name__ == '__main__':
     parser.add_argument('--only_outlier_bits', action='store_true', help='')
     parser.add_argument('--sensitivity_result_path', type=str, default='',
                         help='')
+    parser.add_argument('--pass_linear_prefix', type=str, nargs='*', default=[],
+                        help='freeze every weight linear whose name starts with one of these prefixes at its max option '
+                             '(e.g. "mlp" -> search only the attention linears, "self_attn" -> only the MLP linears); '
+                             'module-group stage 1 (2026-10-04)')
     parser.add_argument('--cov_frac', type=float, default=0.0,
                         help='fraction of each round reserved for the least-sampled comp bins (single comp_obj); 0 = off')
     parser.add_argument('--cov_bins', type=int, default=10)

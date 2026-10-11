@@ -229,7 +229,10 @@ _CONFIG_KEYS = ('model_name', 'dtype', 'w_method', 'kv_method', 'w_bits',
 
 def measurement_config(args):
     """The axes whose change invalidates EVERY number in a directory."""
-    return {k: getattr(args, k, None) for k in _CONFIG_KEYS}
+    cfg = {k: getattr(args, k, None) for k in _CONFIG_KEYS}
+    if getattr(args, 'rope_yarn', 0):    # only when set: existing directories keep their hash and meta.json
+        cfg['rope_yarn'] = args.rope_yarn
+    return cfg
 
 
 def measurement_dir(args, create=False):
@@ -277,6 +280,11 @@ def reroot(path, save, mdir):
 def _bench_spec(args, which):
     """Definition fingerprint of a BENCHMARK entry — what would make two
     stored scores incomparable (task list, context lengths, sample count)."""
+    if which == 'helmet':
+        from utils.helmet import DEFAULT_TASKS
+        cfg = dict(tasks=sorted(args.helmet_tasks or DEFAULT_TASKS), length=int(args.helmet_length),
+                   n=args.helmet_samples or 0)
+        return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode('utf-8')).hexdigest()[:8]
     if which == 'ruler':
         cfg = dict(task=sorted(args.ruler_task or []),
                    length=sorted(int(L) for L in (args.ruler_length or [])),
@@ -302,6 +310,8 @@ def _metric_corpus(metric, needle_task=''):
         # needle_* prompts come from RULER's own niah generators, so they
         # collide with a RULER task of the SAME name (and length/seed).
         if kw.get('needle_tasks'):
+            if str(kw['needle_tasks'][0]).startswith('recall_gov'):
+                return 'gov_report'           # recall probe: gov_report TEST documents, no RULER generator
             return f"ruler:{kw['needle_tasks'][0]}"
         return f'ruler:{needle_task}' if needle_task else None
     return None
@@ -690,6 +700,7 @@ def _archive_existing_results(args, result_path, results, rerunning_keys):
         'ruler': args.ruler_result_path,
         'longbench': args.longbench_result_path,
         'longbench_e': args.longbench_e_result_path,
+        'helmet': args.helmet_result_path,
     }
     for k, src in bench_artefacts.items():
         if k not in overwriting or not src or not os.path.exists(src):
@@ -808,7 +819,8 @@ def _benchmarks_from_args(args):
     keys, rerun_set = [], set()
     for k, flag in (('longbench',   args.longbench),
                     ('longbench_e', args.longbench_e),
-                    ('ruler',       args.ruler)):
+                    ('ruler',       args.ruler),
+                    ('helmet',      args.helmet)):
         if flag:
             keys.append(k)
             rerun_set.add(k)
@@ -906,6 +918,30 @@ def _needle_params(args, ov=None):
                 seed=int(ov.get('needle_seed', args.seed)), chat=bool(ov.get('needle_chat', False)))
 
 
+def _build_recall_loader(model_id, device, P):
+    """LONG-RANGE RECALL probe (findings 162/166) as a needle-style loader: the examples come from
+    utils.data.recall_gov_examples (single source of truth, also the search-side 'recall_gov' dataset), placed on
+    `device` as (input_ids, attention_mask, labels) batches; labels only on the copied continuation tokens."""
+    from utils.data import recall_gov_examples, RECALL_N_PROBE, RECALL_PREFIX, RECALL_CONT, RECALL_DECOYS
+    tokenizer = get_tokenizer(model_id)
+    batches = []
+    dec = RECALL_DECOYS if P['tasks'][0] == 'recall_gov_hard' else 0
+    for ids, lab in recall_gov_examples(P['seed'], P['n'], tokenizer, P['seqlen'], decoys=dec):
+        t = torch.tensor([ids]); lt = torch.tensor([lab])
+        batches.append((t.to(device), torch.ones_like(t).to(device), lt.to(device)))
+    print(f"[recall] {len(batches)} contexts x {RECALL_N_PROBE} probes ({RECALL_PREFIX}+{RECALL_CONT} tok) at "
+          f"{P['seqlen']} tokens, seed {P['seed']}")
+
+    class _RecallLoader:
+        def __iter__(self):
+            return iter(batches)
+
+        def __len__(self):
+            return len(batches)
+
+    return _RecallLoader()
+
+
 def _build_needle_loader(args, model_id, device, ov=None):
     """Materialise NIAH prompts as a list of (input_ids, attention_mask,
     labels) batches matching the utils.data loader contract:
@@ -923,6 +959,8 @@ def _build_needle_loader(args, model_id, device, ov=None):
     import random as _random
 
     P = _needle_params(args, ov)
+    if all(t.startswith('recall') for t in P['tasks']):
+        return _build_recall_loader(model_id, device, P)
     for _t in P['tasks']:
         if not hasattr(_niah, _t):
             raise SystemExit(
@@ -1253,6 +1291,25 @@ def _run_benchmark_block(args, model, model_id, which, arch=None, idx=None):
         scores['_time'] = time() - t0
         return scores
 
+    if which == 'helmet':
+        # HELMET (utils/helmet.py): real long-context tasks at --helmet_length, HELMET's own loaders / prompts /
+        # metrics, our quantized model as the generator. One length per job (measure dir per length).
+        from utils.helmet import pred_helmet
+        if not args.helmet_result_path:
+            raise SystemExit("--helmet: pass --helmet_result_path")
+        clean_up()
+        configure_model_cache(args, model, use_cache=True)
+        stamp_artifact_dir(args.helmet_result_path,
+                           dict(benchmark=which, length=int(args.helmet_length), **_quant_meta(args),
+                                **{k: v for k, v in stamp.items() if k != 'run_id'}))
+        t0 = time()
+        scores = pred_helmet(model, get_tokenizer(model_id), args.helmet_result_path, int(args.helmet_length),
+                             tasks=args.helmet_tasks, max_test_samples=args.helmet_samples or None,
+                             stamp=stamp, helmet_dir=args.helmet_dir)
+        print(f"[helmet] per-example generations -> {args.helmet_result_path}/<task>.jsonl")
+        scores['_time'] = time() - t0
+        return scores
+
     if which == 'ruler':
         if not args.ruler_yaml_path or not args.ruler_task:
             raise SystemExit("--ruler: --ruler_yaml_path and --ruler_task required")
@@ -1339,6 +1396,10 @@ def _run_benchmark_block(args, model, model_id, which, arch=None, idx=None):
 # Eval mode — evaluate one arch (by --idx) on the requested metrics
 # ════════════════════════════════════════════════════════════════════════════
 def cmd_eval(args):
+    if getattr(args, 'rope_yarn', 0):
+        import utils.func as _uf
+        _uf.ROPE_YARN = float(args.rope_yarn)
+        print(f'[rope] YaRN factor {args.rope_yarn} (original max positions from the checkpoint config)')
     if getattr(args, 'kv_rotate', False):
         from model.kv_rotation import enable_kv_rotation, self_test
         self_test()
@@ -1391,7 +1452,7 @@ def cmd_eval(args):
     # the shell builds artefact paths from SAVE, which cannot know the config
     # hash — re-root them so a config change cannot reuse another's artefacts
     for _a in ('longbench_result_path', 'longbench_e_result_path',
-               'ruler_result_path', 'ruler_per_example_path'):
+               'ruler_result_path', 'ruler_per_example_path', 'helmet_result_path'):
         setattr(args, _a, reroot(getattr(args, _a, ''), save_dir, out_dir))
     result_path = os.path.join(out_dir, f'result_{args.idx}.json')
 
@@ -2141,6 +2202,13 @@ def build_parser():
                    help='(eval) run LongBench benchmark.')
     p.add_argument('--longbench_e', action='store_true',
                    help='(eval) run LongBench-E benchmark.')
+    p.add_argument('--helmet', action='store_true',
+                   help='(eval) run HELMET (utils/helmet.py: Recall json_kv, RAG, Re-rank, ICL) at --helmet_length.')
+    p.add_argument('--helmet_length', type=int, default=16384, help='HELMET input length (4096..131072)')
+    p.add_argument('--helmet_tasks', type=str, nargs='+', default=None, help='subset of utils.helmet.TASKS')
+    p.add_argument('--helmet_samples', type=int, default=0, help='max test samples per task (0 = HELMET default)')
+    p.add_argument('--helmet_dir', type=str, default='/NAS/SJ/HELMET')
+    p.add_argument('--helmet_result_path', type=str, default='')
     p.add_argument('--kv_rotate', action='store_true',
                    help='(eval) quantise K/V in a Hadamard-rotated head_dim basis '
                         '(model/kv_rotation.py). A global eval-time primitive like '
@@ -2154,6 +2222,8 @@ def build_parser():
                         'channels (KVQuant / RotateKV). MUST be a flag, not an env var: '
                         'the eval runs inside docker and only -e vars cross that boundary '
                         '(2026-09-23, six runs silently fell back to kv).')
+    p.add_argument('--rope_yarn', type=float, default=0.0,
+                   help='YaRN RoPE extension factor (0 = off); e.g. 2 / 4 for Qwen2.5 at 64K / 128K (2026-10-06)')
     p.add_argument('--kv_rotate_basis', choices=['hadamard', 'random'], default='hadamard',
                    help='(eval, with --kv_rotate) rotation basis. random = seeded random\n'
                         'orthogonal, the control for whether the BASIS matters or any\n'
