@@ -52,5 +52,6 @@
 - E-0050 · kill · E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocation (C-0146, T-4) · paired difference in teacher-forced thinking-trace NLL (and greedy accuracy) between the allocation chosen
 - E-0051 · running · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
 - E-0052 · abandoned · E-0052 — Engineering: one persistent gs15 container (D-039) · ESTIMAND MISSING
-- E-0053 · running · E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration) · feasibility only — counts and attainable precision, no result on the question
+- E-0053 · done · E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration) · feasibility only — counts and attainable precision, no result on the question
 - E-0054 · running · E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineering) · per baseline, our reproduced value minus the published value on the published endpoint, plus measured resident bytes pe…
+- E-0055 · - · E-0055 — Does per-item contextual calibration remove the knapsack's ICL advantage? (C-0147, decisiv… · fraction f of the pooled knapsack-minus-s0le accuracy gap (4 HELMET ICL tasks, 5.762 GiB, Qwen3-8B 16K) removed by per-…

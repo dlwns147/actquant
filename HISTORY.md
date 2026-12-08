@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-08 23:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-08 23:26 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 6 · measured GPU-h 147.6 · claims 147 · graveyard 165 · open decisions 8
+Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 6 · measured GPU-h 147.6 · claims 147 · graveyard 165 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T08:30 | [E-0053](experiments/E-0053/) | **done** |  /  | Feasibility of C-0147 (no predictions). Holds for the pooled 4-task ICL knapsack-vs-s0le contrast at 5.762 (net +35 unique items, R17); vs FP16 only +21 pooled… |
 | 2026-12-09T08:25 | [E-0049](experiments/E-0049/) | **kill** | kill / kill | Qwen3.5-4B recurrent state, 200 MATH-500 thinking traces, teacher-forced: at exactly equal stored bytes (4.25 bits/value incl. scales + 32 FP16 pivots) GGA - u… |
 | 2026-12-09T07:20 | [E-0052](experiments/E-0052/) | **abandoned** |  /  | engineering (aqrl_main tooling) superseded by D-041: the PI runs inside a gs15 container with local GPUs and no docker; all runs ended abandoned |
 | 2026-12-09T07:10 | [E-0050](experiments/E-0050/) | **kill** | kill / kill | Qwen3.5-4B recurrent state at equal bytes, 300 fresh MATH-500 items: DIR4-GGA4 greedy acc -0.140 [-0.182,-0.099] (15 vs 57 correct; of 44 lost items 40 became … |
@@ -69,8 +70,8 @@ Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | – | – | – | – | 0 |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 2 (1 running) |
-| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual… | feasibility only — counts and attainable precision, no resu… | new | – | ✓ | running | – | – | 2 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | running | – | – | 12 (1 running) |
@@ -80,7 +81,6 @@ Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
-| C-0147 | hypothesis | hypothesized | moderate | Quantization as accidental contextual calibration on class-decision tasks |
 | C-0144 | hypothesis | hypothesized | moderate | High-frequency positional key pairs carry the copy pointer |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
@@ -197,8 +197,9 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 0.00 |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 0.07 |
-| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | – | – | – | 0.26 |
+| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | done | – | – | 0.26 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.48 |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocat… | kill | kill | pass (kill) | 24.27 |

@@ -11,8 +11,9 @@ Updated: 2026-12-09 07:25 KST
 - Runs (23:25 UTC): GPU 0,1,6 E-0051 full (3 shards) -> finalize.sh (acceptance.json) -> audit. GPU 2 E-0044-full (~2.5 h)
   -> finalize, verdict = results/registered_verdict.json (calls/pi_scoring_note.md) -> audit. GPU 5 E-0038-full-tf5
   (~2 h; distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> score -> audit. GPU 3,4 E-0054 exec_1 (Opus:
-  reproduce HybridQuant / GGA / PACE on 2B + 4B, engineering). E-0053 exec_1 (C-0147 feasibility, mostly CPU).
-- GPU 7 free: blocked until Q-008 (hybrid stack + baselines, proposal.md in scouts/261208-2245-hybrid-components) is
+  reproduce HybridQuant / GGA / PACE on 2B + 4B, engineering). E-0053 done (feasibility holds for pooled
+  knapsack-vs-s0le at 5.762) -> E-0055 decisive prereg (C-0147) under Codex review_1 -> lock -> executor on GPU 7.
+- GPU 7 reserved for E-0055 (review running); else blocked until Q-008 (hybrid stack + baselines, proposal.md in scouts/261208-2245-hybrid-components) is
   answered, or a new gated candidate. Batches today: prGv 1 adopted (C-0147), 3t3O 0, leV0 0.
 - Next new input for a batch: E-0049 closed (pivot bytes, no-pivot GGA wins) -> hybrid allocation batch once Q-008 fixes
   the stack. Kit issues to send when issue.py works: process/kit_issues_pending.md.
@@ -33,6 +34,7 @@ Updated: 2026-12-09 07:25 KST
 - E-0038 (C-0134 dependency-guided placement, T-2) — smoke, then 4 verdict tasks; outcome already kill (identical picks).
 
 ## Recent
+- 12-09 · E-0053 done (feasibility C-0147): pooled knapsack-vs-s0le +35 net at 5.762; no class pile-up beyond FP16's own.
 - 12-09 · E-0049 KILL (audit pass): at equal stored bytes pivoted GGA loses to uniform (+0.0070 NLL); no-pivot GGA wins (-0.0086).
 - 12-09 · CHARTER §1 main topic: hybrid W/KV (user); T-4 active. Kit -> 37609d5. E-0052 abandoned.
 - 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).
