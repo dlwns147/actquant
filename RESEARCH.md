@@ -9,7 +9,7 @@ Updated: 2026-12-09 07:25 KST
   W/KV quantization is the main interest** -> T-4 active and first (Q-005 closed). Reply owed: none beyond this turn.
 - 07:0x KST: the earlier executors had died (container restart). All three had reached `ready`; launch_1 checks
   (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
-  2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
+  2,3,4), E-0038 launch_2 false (HELMET absent, complete-window objective, JSD floor) -> exec_8 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
 - User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
   built on it. Answered 12-09: benchmark-free not required; score must reflect what drives each benchmark.
 - User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B at /SSD/huggingface/Qwen/Qwen3.5-2B (D-051: models go to /SSD/huggingface;
