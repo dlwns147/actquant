@@ -34,7 +34,7 @@ T-1..T-3 opened 12-07 by the PI from CHARTER §1 and the engine threads T13 / T1
 - Competing accounts: (a) quantization error in the recurrent state compounds over the recurrence, so state precision dominates at long context; (b) the few full-attention layers carry retrieval, so their KV precision dominates as in Transformers; (c) per-layer sensitivity transfers unchanged.
 - Strongest prior result: to be filled from the literature reader / first scout batch (state / SSM quantization papers: Quamba, MambaQuant and hybrid-model KV studies).
 - Contribution if resolved: an allocation rule for hybrid models (where bits buy accuracy) tested against the strongest published hybrid / SSM quantization and allocation methods at matched memory (user 12-09: knapsack / grid are Transformer baselines only; hybrid baselines come from the literature, proposed to the user).
-- Evidence so far: E-0047 hold (feasibility; C-0145 parked); E-0049 win (feasibility: faithful GGA > uniform at equal bytes); E-0050 kill (DIR allocation loses to GGA, C-0146 refuted, G-0165).
+- Evidence so far: E-0047 hold (feasibility; C-0145 parked); E-0049 win (feasibility: faithful GGA > uniform at equal bytes); E-0050 kill (DIR allocation loses to GGA, C-0146 refuted, G-0165); E-0049 kill at exact equal bytes (pivoted GGA loses to uniform, +0.0070 NLL; no-pivot GGA wins -0.0086, unregistered): published GGA gains partly buy bytes.
 - Retire when: the user drops D-024, or a test shows Transformer allocation rules transfer with no loss.
 
 ## Retired

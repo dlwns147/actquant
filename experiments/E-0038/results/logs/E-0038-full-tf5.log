@@ -50,3 +50,6 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5   859.0s] window dep1 0 2 0.03438322 last512 0.04259514
 [obj_tf5   881.1s] window dep1 0 3 0.03548106 last512 0.02124534
 [obj_tf5   903.1s] window dep1 0 4 0.02953641 last512 0.02918362
+[obj_tf5   925.2s] window dep1 0 5 0.03635587 last512 0.03212662
+[obj_tf5   949.8s] window dep1 0 6 0.03274294 last512 0.0308618
+[obj_tf5   971.9s] window dep1 0 7 0.02580062 last512 0.02827772

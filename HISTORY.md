@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-08 23:21 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-08 23:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 5, win 2) · running jobs 5 · measured GPU-h 147.3 · claims 147 · graveyard 165 · open decisions 8
+Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 6 · measured GPU-h 147.6 · claims 147 · graveyard 165 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T08:25 | [E-0049](experiments/E-0049/) | **kill** | kill / kill | Qwen3.5-4B recurrent state, 200 MATH-500 thinking traces, teacher-forced: at exactly equal stored bytes (4.25 bits/value incl. scales + 32 FP16 pivots) GGA - u… |
 | 2026-12-09T07:20 | [E-0052](experiments/E-0052/) | **abandoned** |  /  | engineering (aqrl_main tooling) superseded by D-041: the PI runs inside a gs15 container with local GPUs and no docker; all runs ended abandoned |
 | 2026-12-09T07:10 | [E-0050](experiments/E-0050/) | **kill** | kill / kill | Qwen3.5-4B recurrent state at equal bytes, 300 fresh MATH-500 items: DIR4-GGA4 greedy acc -0.140 [-0.182,-0.099] (15 vs 57 correct; of 44 lost items 40 became … |
 | 2026-12-09T00:16 | [E-0049](experiments/E-0049/) | **win** | promote / unscorable | Feasibility (redesign): GGA made faithful (STEPQuant dual-axis quantizer g32, 32 FP16 pivots, {4,6,8} menu at 6 bits, 32x2048 calibration); allocation within ~… |
@@ -68,9 +69,9 @@ Experiments 54 · closed 48 (abandoned 9, done 13, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 2 (2 running) |
-| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual… | feasibility only — counts and attainable precision, no resu… | new | – | ✓ | running | – | – | 2 (1 running) |
-| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | ready | – | – | 22 |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 2 (1 running) |
+| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual… | feasibility only — counts and attainable precision, no resu… | new | – | ✓ | running | – | – | 2 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | running | – | – | 12 (1 running) |
 | [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | – | kill | fail (hold) | 72 (1 running) |
@@ -176,7 +177,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0142 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | – | – | 0 |
+| 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | [codex](scouts/261208-2306-leV0/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
 | 261208-2245-hybrid-components (codex=literature reader (per-component hybrid quantizers, user 12-09) | areas: quantization of hybrid / linear-attention / SSM language models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear, MiniMax): weight quantizers, KV-cache quantizers for the attention layers, recurrent / conv state quantizers, and the calibration or optimization each uses | new input: user asked to survey W/KV/state quantizers first) | – | – | – | – | 0 |
 | 261208-2229-hybrid-baselines (codex=literature reader (hybrid baselines, user 12-09) | areas: hybrid and linear-attention / SSM models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear): post-training quantization of weights, KV cache of the attention layers, and recurrent state; mixed-precision bit allocation across these | new input: user asked for related-work baselines for hybrid models) | – | – | – | – | 0 |
 | 261208-2225-0xwv (claude=literature codex=observations | areas: weight quantization; mixed precision; NVFP4; MXFP4; outlier; rotation) | [0 gaps](scouts/261208-2225-0xwv/codex.md) | [2 gaps](scouts/261208-2225-0xwv/claude.md) (bridge 1, lit-lit 1) | [codex](scouts/261208-2225-0xwv/gate_codex.md): 0 / 0 / 0 / 2 | codex: incremental 2 | 0 |
@@ -188,7 +189,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0142 
 | 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
 | 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 49 gate verdicts, 1 PASS, 8 candidates the two gates split on, 25 adopted.
+Last 30 batches: 51 gate verdicts, 1 PASS, 8 candidates the two gates split on, 25 adopted.
 
 Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 
@@ -196,12 +197,12 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 0.00 |
-| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | – | – | – | 0.09 |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 0.07 |
+| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | – | – | – | 0.26 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.48 |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocat… | kill | kill | pass (kill) | 24.27 |
-| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | win | kill | ? | 6.74 |
+| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | kill | kill | pass (kill) | 6.74 |
 | [E-0048](experiments/E-0048/) | E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and eff… | done (eng… | none | pass (unscorable) | 0.04 |
 | [E-0047](experiments/E-0047/) | E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) | hold | hold | pass (hold) | 0.18 |
 | [E-0046](experiments/E-0046/) | E-0046 — Engineering: gs15 GPU lanes for this project (D-023) | done | – | – | 0.00 |

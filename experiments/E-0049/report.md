@@ -1,4 +1,4 @@
-status: running       # running | smoke_pending | done | failed | infeasible | blocked
+status: done        # byte-matched rescore 12-09: computed kill, audit_3 pass (kill)
 
 # Report E-0049
 
@@ -533,3 +533,12 @@ Paired differences (mean, SE, lower95, n; negative = first arm better):
 - Left on purpose:
   - gs15 /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B (shared model copy): the win action (C-0146 decisive prereg on this model) and E-0047's note need it. Delete it when no open experiment uses Qwen3.5-4B.
   - results/: calib (alloc.json, which has per-head cost and bits, and w.pt), trace/tf/gen/lookup shard rows, per_unit.jsonl, outputs.jsonl, metrics.json, summary.md, examples.md, finalize.log, finalize.done, logs, smoke, data. The report and the audit cite all of them.
+
+## Byte-matched rescore (12-09, PI; figures from verdict.json and audit_3.md)
+- Registered rows now read gga4_bm - uni4 at 4.2500 bits/value incl. scales and FP16 pivots: trace NLL +0.006959,
+  95% [+0.005817, +0.008101] (analytic, audit), n 200 -> KILL; audit_3 pass, verdict kill.
+- Breakdown (audit_3): both trace-length groups cross the kill threshold; the loss sits in the first 1,024 tokens; from
+  token 1024 on the difference is -0.00012 [-0.00188, +0.00165].
+- No-pivot GGA at the same byte cap beats uniform: -0.00862 [-0.00965, -0.00759] and beats pivoted GGA on 200/200 items
+  (not registered): the paper's 32 FP16 pivots, charged at their stored width, cost more than the allocation gains.
+- Not measured for the byte-matched arms: free-generation accuracy and lookups (answer-quality effects undetermined).

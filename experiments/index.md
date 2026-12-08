@@ -48,9 +48,9 @@
 - E-0046 · done · E-0046 — Engineering: gs15 GPU lanes for this project (D-023) · ESTIMAND MISSING
 - E-0047 · hold · E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) · ESTIMAND MISSING
 - E-0048 · done (engineering; acceptance as locked NOT met) · E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and efficiency (D-031) · ESTIMAND MISSING
-- E-0049 · win · E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 · GGA's allocation-only gain over uniform at equal state bytes (nominal 4 and 6 bits) on the paper's own
+- E-0049 · kill · E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 · GGA's allocation-only gain over uniform at equal state bytes (nominal 4 and 6 bits) on the paper's own
 - E-0050 · kill · E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocation (C-0146, T-4) · paired difference in teacher-forced thinking-trace NLL (and greedy accuracy) between the allocation chosen
-- E-0051 · ready · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
+- E-0051 · running · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
 - E-0052 · abandoned · E-0052 — Engineering: one persistent gs15 container (D-039) · ESTIMAND MISSING
 - E-0053 · running · E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration) · feasibility only — counts and attainable precision, no result on the question
 - E-0054 · running · E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineering) · per baseline, our reproduced value minus the published value on the published endpoint, plus measured resident bytes pe…

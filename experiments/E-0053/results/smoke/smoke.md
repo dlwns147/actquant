@@ -1,6 +1,6 @@
 # E-0053 smoke (feasibility check; no full run)
 
-Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0053): computed after the final edit; see report.md "Code hash".
+Code hash (in experiments/E-0053, all of code/ after the final edit): see report.md. The smoke jobs ran labelset_smoke.py unchanged since launch (jobs.jsonl code_rev bb57260a4856 = code/ at launch: labelset_smoke.py, count_discordant.py, smoke.sh).
 
 ## Sanity test (prereg): re-derived counts vs CHARTER §6 / archive (exact)
 | quantity | source | expected | actual | tol | ok |
