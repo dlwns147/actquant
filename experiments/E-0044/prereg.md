@@ -33,7 +33,7 @@
 - Revision 5: 2026-12-07 18:30, exec_1 found that the win row 'd_upper95 < 0.27' and the kill row 'd_upper95 < 0.15' overlap, which score.py flags as a problem; the win row is re-expressed as headroom = 0.27 - d_upper95 > 0 (same condition). Smoke only so far, no full-run data. No review: the rule is unchanged.
 - Revision 4: 2026-12-07, the review 4 fixes, exactly as the reviewer wrote them; no new design element, so the PI locks without review 5 (PROCESS.md step 3: re-review only when a fix changes the rival, estimand, verdict rule or action beyond what the review specified).
 - Budget: <= 10 L40S GPU-h (1,000 generations at 16K + <= 1,800 re-forwards + head identification; one-item smoke first). Executor <= $10.
-- Where: Slurm L40S, QOS normal, jobs aqrl_E-0044-*; Slurm allocates GPUs.
+- Where: gs15 inside aqrl_main (actquant:tf5-gs15, RTXPro6000), tf5 stack (search_tf5) — Revision 6 (12-09, before any full-run data, D-040: Slurm in maintenance): code ported from the old stack; every event's arms still run in one job, so GPU type and stack do not enter a contrast.
 - Actions: win (all win rows hold) -> write C-0144's decisive prereg (arms a, b, b', c, d, e as in the gate notes, units from this count); kill (any kill row) -> C-0144 parked with the measured reason (too few events, or weight error drives the splice: then the question moves to q/k weight bits, a new candidate).
 
 ```predictions

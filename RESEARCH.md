@@ -8,17 +8,16 @@ Updated: 2026-12-07 16:45
   old stack only on Slurm (actquant_260518.tar) for E-0038 / E-0044 and E-0045's reference (D-027: new stack first).
 - Owed: user answers (old home files; Q-007 model set).
 - Armed wait: watch.py --until 01:00 + session cron 1f2ef799 hourly at :17 (dies with the session: recreate on restart).
-- Cluster maintenance (12-07 18:53 -): 10:05 all pending jobs PURGED unstarted (end lines written); resubmitted:
-  E-0038 smoke-obj-v3 slurm 1750571, E-0044 smoke4 1750570, E-0045 *-r2 1750588-1750599 (pending).
-- E-0038 (C-0134, T-2): audit_1 D (forbidden score swap in the matched arm) -> exec_3 rerank fix; objective smoke
-  pending -> exec (Sonnet) remaining objective + lock -> verdict of matched pick if it differs -> finalize -> audit_2.
-- E-0044 (C-0144 feasibility, T-1): prereg rev 5 locked; smoke pending -> exec score smoke -> launch_full.sh
-  (old stack: stays on Slurm).
+- VENUE (D-039/040): Slurm in maintenance -> everything on gs15 inside ONE container aqrl_main (E-0052 Sonnet
+  rewrites tools/gs15 for it); 19 pending Slurm jobs cancelled 12-09 (never started; end lines written).
+- E-0038 (C-0134, T-2): audit_1 D -> rerank fix; remaining steps move to gs15 tf5 with BOTH arms re-measured there
+  (objective + 6-task verdict on one platform) -> exec after E-0050 frees GPUs (prereg deviation recorded).
+- E-0044 (C-0144 feasibility): prereg rev 6 (gs15 aqrl_main, tf5 port) -> exec_4 (Opus) port + smoke + full.
 - E-0045 (tf5 port): gs15 long-ctx grid finalized: 56/56 runs no OOM, 0 math calls, linear memory 14/14 (128K packed
   decode peak 16.7 GiB vs fp 33 GiB; packed decode 2.6x faster). D-034 fixes (Q-004 mask, Q-006 YaRN) in search_tf5,
   7/7 CPU tests; old-stack Llama ROPE_YARN=N ran factor 1.0 (fixed on tf5). Chunked-prefill gap = KIVI semantics (later
   chunks read 2-bit history; chunked fp = full fp, chunked fake with no prefill quantization = fp; old stack same gap),
-  not a port bug. Waiting only for the L40S FA2 reference (Slurm) -> close.
+  not a port bug. L40S FA2 reference -> gs14 (D-033 / D-040), then close.
 - E-0046 CLOSED (done): tools/gs15 ready; tf5 image = /home/leesangjun/images/actquant_tf5_261208.tar (symlink in
   /home1/leesangjun) and actquant:tf5-gs15 on gs15. Slurm E-0045 build 1750588 is now redundant: E-0045 exec_6
   cancels it + dependents and resubmits on the tar (tf5_job.sh still names actquant_tf5_261207.tar / tag tf5-261207: point it at the 261208 tar and its tag);
@@ -33,7 +32,7 @@ Updated: 2026-12-07 16:45
 - Hourly check (D-015): last 01:17 (kit 8805e9e current; Slurm drain continues). Next ~02:17.
 - /home1 quota 91%: image tars only in /home/leesangjun/images; symlinks in /home1.
 - D-034: fix Q-004 (GEMV mask) + Q-006 (Qwen3 YaRN 1.25) in search_tf5 next E-0045 call; search/ only when idle.
-- Open decisions: Q-001-3, Q-005, Q-007 model set, Q-008 git push of records (none blocks).
+- Open decisions: Q-001-3, Q-005, Q-007 model set (none blocks). Records -> GitHub rloop-records hourly (D-035).
 
 ## Standing
 - Goal: a frozen benchmark-free search metric / method for W + KV + ThinK-pruning allocation whose locked picks beat
@@ -44,9 +43,9 @@ Updated: 2026-12-07 16:45
   grid vs knapsack tie at 5.155 / 5.762 (E-0023). Uniform draws never reach the knapsack (E-0022, kill of C-0038).
 
 ## Queue
-- E-0044 feasibility for C-0144 (T-1) — review, lock, run.
+- E-0051 (D-036/037) packed vs fake on J / json_kv / NIAH + config ranking; K/V 2/3/4 bit, ThinK; exec_2 (Opus).
+- E-0044 feasibility for C-0144 (T-1): smoke pending on Slurm (old stack).
 - E-0038 (C-0134 dependency-guided placement, T-2) — smoke, then 4 verdict tasks; outcome already kill (identical picks).
-- E-0043 (C-0141) closed infeasible: a redesign is a new candidate for the gate, not a rerun.
 
 ## Recent
 - 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.

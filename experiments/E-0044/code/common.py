@@ -1,7 +1,10 @@
 """E-0044 shared pieces: fresh 16K json_kv prompts (HELMET template, new UUIDs), value parser, divergence events,
 allocation loading, the evaluator build (t19_gap.py settings), a key-restore KIVIFakeCache and the single-token
 forward used by BOTH generation and replay (so r0 replays reproduce the generated tokens).
-Adapted from search/tests/rloop/t19_gap.py (no shared file edited)."""
+Adapted from search/tests/rloop/t19_gap.py (no shared file edited).
+Revision 6 (12-09, D-040): ported to the transformers-5 stack (search_tf5, model/tf5 KIVI + ThinK fake-quant path of
+E-0045 / E-0048), run on gs15 (RTXPro6000) inside the actquant:tf5-gs15 image; attention = the 4.51.3 sdpa that
+model.tf5 registers under 'sdpa' (recorded per run via model.tf5.describe)."""
 import glob
 import hashlib
 import json
@@ -12,7 +15,7 @@ import sys
 import uuid
 from pathlib import Path
 
-SEARCH = "/NAS/SJ/actquant/search"
+SEARCH = "/NAS/SJ/actquant/search_tf5"
 EXP = "/NAS/SJ/actquant/rloop/experiments/E-0044"
 E22_CFGS = "/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs"
 MODEL = "/SSD/huggingface/Qwen/Qwen3-8B"
@@ -24,6 +27,30 @@ BUDGETS = ("5.155", "5.762")
 
 sys.path.insert(0, SEARCH)
 sys.path.insert(0, SEARCH + "/tests/rloop")
+
+
+def tf5_init():
+    """transformers-5 stack: model.tf5 installs the 4.51.3 sdpa under 'sdpa'; no TF32; no grad. Returns model.tf5."""
+    import torch
+    import transformers
+    assert int(transformers.__version__.split(".")[0]) >= 5, "E-0044 rev 6 runs on the transformers-5 stack"
+    os.environ.setdefault("USE_HUB_KERNELS", "0")
+    os.chdir(SEARCH)
+    import model.tf5 as MT5
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_grad_enabled(False)
+    return MT5
+
+
+def backend(model=None):
+    """Versions + the attention backend actually used (model.config._attn_implementation, model.tf5 ATTN)."""
+    import torch
+    MT5 = tf5_init()
+    d = MT5.describe(model)
+    d["gpu"] = torch.cuda.get_device_name(0)
+    d["gs15_gpus"] = os.environ.get("GS15_GPUS")
+    return d
 
 
 def digest(obj):
@@ -167,7 +194,7 @@ def build_evaluator():
     import torch
     from accelerate import Accelerator
     from transformers import AutoTokenizer
-    os.chdir(SEARCH)
+    tf5_init()
     import e0013_frame as frame
     from evaluator import LlamaEvaluator
     from model.kv_rotation import enable_kv_rotation, self_test
@@ -181,8 +208,16 @@ def build_evaluator():
         datasets=[], precomputed_train_loaders={}, precomputed_test_loaders={},
         dtype=torch.bfloat16, bits={"w": [2, 3, 4], "k": [2, 3, 4], "v": [2, 3, 4]},
         group_size={"w": 128, "k": [[32, 64, 128], [32, 64, 128], [128]], "v": [[32, 64, 128], [32, 64, 128], [128]]},
-        residual_length=128, attn_sink=8, awq_table=AWQ)
+        residual_length=128, attn_sink=8, k_quant_scheme="channel", v_quant_scheme="token", awq_table=AWQ)
     return config, frame, tokenizer, ev
+
+
+def sample(ev, arch):
+    """ev.sample + the fake-quant decode path (packing off: KIVI fake cache + SDPA decode, E-0045 / E-0048 'fake')."""
+    model = ev.sample(arch).eval()
+    model.config.kivi_config.packing = False
+    model.config.quant_kv_output = False
+    return model
 
 
 def qk_fp16(arch):
@@ -196,10 +231,10 @@ def qk_fp16(arch):
 # ---------------- restore cache ----------------
 def make_cache_class():
     import torch
-    from model.KIVICache import KIVIFakeCache
+    from model.tf5.caches import TF5KIVIFakeCache
 
-    class RestoreCache(KIVIFakeCache):
-        """KIVIFakeCache whose dequantized (and ThinK-masked) keys are overwritten with the unquantized, unpruned keys
+    class RestoreCache(TF5KIVIFakeCache):
+        """TF5KIVIFakeCache (= the unchanged 4.x KIVIFakeCache + the 5.x Cache API) whose dequantized (and ThinK-masked) keys are overwritten with the unquantized, unpruned keys
         of the same forward on the dims in masks[layer] (bool (n_kv, head_dim)); None = no restore. The patch is applied
         where keys enter the quantized store: prefill, and every lazy_update pack during decoding. Optionally records the
         per-layer relative key error ||Kq - K|| / ||K|| of the prefill store (before any restore)."""

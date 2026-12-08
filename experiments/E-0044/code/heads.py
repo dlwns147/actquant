@@ -24,22 +24,32 @@ args = ap.parse_args()
 OUT = Path(args.out)
 OUT.mkdir(parents=True, exist_ok=True)
 
+MT5 = C.tf5_init()
 import torch
-from datasets import Dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 L, NKV, NH, D, NP = 36, 8, 32, 128, 64
 DELTAS = (0, 1, 2, 3, 4)
 T0 = time.time()
 tok = AutoTokenizer.from_pretrained(C.MODEL, local_files_only=True)
-model = AutoModelForCausalLM.from_pretrained(C.MODEL, torch_dtype=torch.bfloat16, device_map={"": 0},
+model = AutoModelForCausalLM.from_pretrained(C.MODEL, dtype=torch.bfloat16, device_map={"": 0},
                                              attn_implementation="eager", local_files_only=True).eval()
 
 # ---------------- head identification + energies ----------------
-ds = Dataset.from_file(C.PILE)
+def pile_texts():
+    """pile-10k train arrow (HF datasets cache file = arrow IPC stream) read with pyarrow, in file order."""
+    import pyarrow as pa
+    with pa.memory_map(C.PILE, "r") as src:
+        try:
+            tab = pa.ipc.open_stream(src).read_all()
+        except Exception:  # noqa: BLE001
+            tab = pa.ipc.open_file(src).read_all()
+    return tab.column("text").to_pylist()
+
+
 docs = []
-for row in ds:
-    ids = tok.encode(row["text"])
+for text in pile_texts():
+    ids = tok.encode(text)
     if len(ids) >= 1024:
         docs.append(ids[:1024])
     if len(docs) == 8:
@@ -60,6 +70,7 @@ with torch.inference_mode():
             for j, d in enumerate(DELTAS):
                 offs[l, :, j] += A[:, q, q - d].mean(-1).double().cpu()
             k = cur[l][0].float()                                 # (T, NKV, D) after k_norm, before RoPE
+            assert tuple(k.shape) == (T, NKV, D), f"k_norm output {tuple(k.shape)} (tf5 layout changed?)"
             e = k.pow(2)
             energy[l] += (e[..., :NP] + e[..., NP:]).sum(0).double().cpu()
         ntok += T
@@ -89,14 +100,20 @@ heads = dict(
                            for l in range(L) for h in range(NH) if bool(qpos[l, h])],
     offset_attention=[[[round(float(x), 4) for x in offs[l, h]] for h in range(NH)] for l in range(L)],
     energy=[[[round(float(x), 6) for x in energy[l, g]] for g in range(NKV)] for l in range(L)],
-    tb_units=tb, ta_units=ta, n_units=N, units_overlap=len(set(map(tuple, ta)) & set(map(tuple, tb))),
+    head_id_backend=C.backend(model), tb_units=tb, ta_units=ta, n_units=N, units_overlap=len(set(map(tuple, ta)) & set(map(tuple, tb))),
     bytes_per_token=N * 2 * 2, seconds=time.time() - T0)
 (OUT / "heads.json").write_text(json.dumps(heads))
 print(f"[heads] positional kv heads {len(positional)}; units {N}; overlap {heads['units_overlap']}; "
       f"{time.time() - T0:.0f}s", flush=True)
 
 # ---------------- FP16 sanity: 0 divergence events on 20 prompts ----------------
-model.config._attn_implementation = "sdpa"
+if hasattr(model, "set_attn_implementation"):
+    model.set_attn_implementation("sdpa")
+else:
+    model.config._attn_implementation = "sdpa"
+BK = C.backend(model)
+print("[fp16] backend " + json.dumps(BK), flush=True)
+assert BK["attn_implementation"] == "sdpa", BK
 hexv = C.hex_vocab(tok)
 rows = []
 with torch.inference_mode():
@@ -113,6 +130,6 @@ with open(OUT / "fp16_sanity.jsonl", "w") as f:
 n_ev = sum(r["event"] is not None for r in rows)
 summ = dict(n=len(rows), divergence_events=n_ev, eligible_events=sum(bool(r["event"] and r["event"]["eligible"]) for r in rows),
             labels={k: sum(r["label"] == k for r in rows) for k in sorted({r["label"] for r in rows})},
-            expected_events=0, pass_=n_ev == 0, seconds=time.time() - T0)
+            expected_events=0, pass_=n_ev == 0, seconds=time.time() - T0, backend=BK)
 (OUT / "fp16_sanity_summary.json").write_text(json.dumps(summ, indent=1))
 print("[fp16] " + json.dumps(summ), flush=True)

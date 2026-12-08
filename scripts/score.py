@@ -145,6 +145,9 @@ def value(row: dict, data: dict, pick=None) -> float | None:
 def interval(row: dict, data: dict, boot: int, rng: random.Random) -> list | None:
     if not boot or value(row, data) is None:
         return None
+    gs = data.get(str(row.get("metric")), {})
+    if any(len(gs.get(str(g), {})) < 2 for g in filter(None, (row.get("group"), row.get("vs")))):
+        return None                     # fewer than 2 independent units: no interval (12-09: n=1 gave [v, v])
     vals = []
     for _ in range(boot):
         v = value(row, data, lambda keys, arm=None: [rng.choice(keys) for _ in keys])
@@ -175,7 +178,7 @@ def score(ed: Path, boot: int = 2000, seed: int = 0, results: str = "results") -
     rows = rows_of(pre)
     if not rows:
         problems.append("no ```predictions block with rows in prereg.md")
-    checks, short = [], {}
+    checks, short, notes = [], {}, []
     for r in rows:
         role = str(r.get("role", "")).lower()
         if role not in ("win", "kill"):
@@ -196,6 +199,13 @@ def score(ed: Path, boot: int = 2000, seed: int = 0, results: str = "results") -
         for g, k in n.items():
             if need and k < need:
                 short[f"{r.get('metric')}/{g}"] = k
+            if results == "results" and 0 < k < 2:
+                problems.append(f"{r.get('metric')}/{g} has {k} unit in the full run: one aggregate row gives no "
+                                f"interval; register and write per-unit rows")
+            vals = set(gs.get(str(g), {}).values())
+            if k >= 2 and len(vals) == 1:
+                notes.append(f"{r.get('metric')}/{g}: all {k} units have the same value ({next(iter(vals))}); "
+                             f"check that the metric is per unit")
         checks.append({"role": role, "metric": r.get("metric"), "group": r.get("group"), "vs": r.get("vs"),
                        "direction": d, "threshold": thr, "value": v, "status": status, "n": n,
                        "paired": bool(r.get("vs")) and set(gs.get(str(r.get("group")), {})) == set(gs.get(str(r.get("vs")), {})),
@@ -232,7 +242,7 @@ def score(ed: Path, boot: int = 2000, seed: int = 0, results: str = "results") -
         problems.append("prereg.lock missing or not the sha256 of prereg.md")
     if problems and verdict in ("promote", "kill"):
         verdict = "invalid"  # never a decisive verdict from inputs with problems
-    return {"verdict": verdict, "problems": problems, "units_short": short, "units_required": need,
+    return {"verdict": verdict, "problems": problems, "notes": notes, "units_short": short, "units_required": need,
             "checks": checks, "prereg_sha256": sha, "lock_ok": lock_ok, "source": f"{results}/per_unit.jsonl"}
 
 

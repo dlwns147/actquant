@@ -2,13 +2,19 @@
 
 - Id: {id}
 - Gap: the open question, one line (with the reference that leaves it open)
+- Parent: the claim / experiment this continues and what it leaves open (none for a new question); a variant of the
+  parent says why its answer could change the parent's conclusion
+- Premises: measured numbers this design rests on, each with its source experiment and audit status (none)
+- Strongest comparator: the strongest published method or account for this claim, and the run that tests it here, or
+  why it is not run (then superiority over it stays unresolved, whatever the verdict)
 - Estimand: the one quantity this run estimates (used to find duplicates)
 - Hypothesis: what we expect and why
 - Rival mechanism: the competing explanation and the opposite prediction it makes on the same units
 - Code change: new            # none | small | new  (none -> the PI submits; small -> Sonnet executor; new -> Opus executor)
 - Inputs: every existing file the run reads (checked to exist)
 - Units: what one independent unit is (item, seed); split if some units fit and others evaluate
-- Units per arm: 200          # the scored units each predicted arm must have
+- Units per arm: 200          # the scored units each predicted arm must have (independent units, never 1 aggregate row)
+- Pairing: paired             # paired (same units in both arms) | independent | single arm
 - Arms: ours, baseline (compute- and tuning-matched)
 - Scorer: the production scoring path (file and function)
 - Breakdown: the factors every result is also read by (task, model, setting, constraint, ...): per_unit `by` fields

@@ -23,7 +23,7 @@ cwd=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin
 cwd=${cwd:-$PWD}
 # the folder's own settings already run a session-start.sh that exists here (an old path from another machine does not count)
 for f in "$cwd/.claude/settings.json" "$cwd/.claude/settings.local.json"; do
-  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f"); do { [ -f "$h" ] || [ -f "$cwd/$h" ]; } && exit 0; done
+  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f" | sed "s#^\\\$CLAUDE_PROJECT_DIR#$cwd#; s#^\\\${CLAUDE_PROJECT_DIR}#$cwd#"); do { [ -f "$h" ] || [ -f "$cwd/$h" ]; } && exit 0; done
 done
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # the template clone's hook is always the newest one
 [ -n "${KIT_SSH_DIR:-$HOME/.ssh}" ] && python3 "$KIT/../scripts/install_hook.py" --ssh-only --quiet \

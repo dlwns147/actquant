@@ -5,6 +5,7 @@ process/calls_running.txt
 process/helpers.txt
 process/helpers/
 process/*.lock
+.claude/settings.local.json
 # --- large raw artifacts: keep summaries (per_unit.jsonl, metrics.json, verdict.json, report.md) in git ---
 experiments/*/results/checkpoints/
 experiments/*/results/**/*.pt

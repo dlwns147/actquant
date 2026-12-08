@@ -1,0 +1,8 @@
+# E-0051 on gs15: the search_tf5 tree (E-0048 kernels JIT-built in the container), wikitext-2 arrows (test + train),
+# the Qwen3 AWQ table, the finals archs.csv (rows 6 / 7) and E-0022's band configurations
+tree search_tf5
+/SSD/hf_home/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow
+/SSD/hf_home/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow
+/NAS/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16
+/NAS/SJ/actquant/search/save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv
+/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs

@@ -18,6 +18,15 @@ constraint (each factor the design varies), and read more than the score: the ge
 failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
 them. A claim holds only where the breakdown supports it; say where it fails.
 
+First, whether it should run at all: a re-measurement of a question already answered (experiments/index.md), a
+pattern the charter lists as weak, or a variant of its `Parent` that cannot change what the parent concluded is a V
+issue, blocking. When the prereg cites a measured premise (a number from an earlier experiment or feasibility check
+that the hypothesis or the thresholds rest on), check how it was produced as far as the files show (units, the
+registered procedure, an audit); a premise nothing establishes is a D issue whose fix is to test it, not to assume it.
+A later round (`review_N`, N > 1, with `prereg.prev.md` in the folder): review what changed since the previous round
+and what it changes downstream; re-derive every formula, sign and threshold the change introduced (including those a
+reviewer proposed) — a fix can be wrong.
+
 Find what would make this run unable to decide, or decide wrongly:
 - the rival mechanism predicts the same outcome on these units (the run cannot separate them);
 - win / kill thresholds without a basis in the noise at this size, or a PROMOTE that cannot be reached;
@@ -25,6 +34,10 @@ Find what would make this run unable to decide, or decide wrongly:
 - a scorer that is not the production path; inputs that may not exist;
 - the same estimand as an earlier experiment (experiments/index.md);
 - both outcomes leading to the same action, or neither outcome moving the thesis the prereg names;
+- relevance (class R): the arms, models, formats, data and settings are not the ones the cited gap's papers and
+  CHARTER.md (including "Directions the user added") name — a convenient substitute that changes what the result
+  means for that setting (a different format, model family, scale or data regime than the one the question is
+  about) is blocking unless the prereg argues why the result transfers;
 - the design shrank the question: the PoC tests a narrower or easier claim than the adopted one (a stratum, a proxy,
   a feasibility check) without saying so;
 - the result would be read from an average: no `Breakdown` factors where a win could come from one task, model or
@@ -37,16 +50,17 @@ an issue only when the registered precision cannot separate the win and kill thr
 the number, and the fix is a different design (a paired or more direct estimand, a better-matched rival, a sharper
 prediction) or narrowing the claim — not scaling the same test.
 
-Report **0-3 issues**, most serious first: the most likely ways this run's verdict or its value would be wrong
-(severity `minor` if one does not reach blocking). No issues is a valid answer when the design can decide. Each issue gives its class (D: could change the
+Report only issues that could change the verdict, its direction or the research value, most serious first; for a
+sound design return `issues: []` and `ok_to_lock: true` — that is the expected answer, not a failure to review, and
+there is no quota (a list padded to a count costs a review round each). Each issue gives its class (D: could change the
 verdict or its direction — confound, leakage, wrong scorer, rival not separated, bug; V: the value — the run tests a
-narrower claim than adopted, or no outcome moves the thesis), the flip (which registered outcome or action becomes
+narrower claim than adopted, or no outcome moves the thesis; R: relevance — the arms or setting are not the ones the
+gap and the charter name), the flip (which registered outcome or action becomes
 which), a concrete counterexample or numerical bound that makes the flip plausible here, and the smallest fix. A fix
 that turns a decisive outcome into HOLD must say why the decisive call would be wrong: prefer fixes that keep the
 test able to fail. An issue without a flip and a bound is not an issue; never a housekeeping note.
 End with exactly one block:
 ```review
 ok_to_lock: true        # false if any blocking issue must be fixed first
-issues:
-- {class: D, flip: "promote -> kill", bound: "...", issue: "...", fix: "...", severity: blocking}   # blocking | minor
+issues: []              # or one line per issue: - {class: D|V|R, flip: "...", bound: "...", issue: "...", fix: "...", severity: blocking|minor}
 ```

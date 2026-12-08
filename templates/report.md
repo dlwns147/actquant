@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | done | failed | infeasible | blocked
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report {id}
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->

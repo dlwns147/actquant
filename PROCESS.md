@@ -82,7 +82,8 @@ Work from the project root (the folder with CHARTER.md); every command below ass
 1. `pip install -r <template clone>/requirements.txt` for the Python the session uses; `mkdir -p process experiments
    knowledge/literature scouts`; copy PROCESS.md, prompts/, scripts/, hooks/, templates/; then copy
    templates/CHARTER.md (fill it), templates/RESEARCH.md, templates/directives.md -> process/directives.md,
-   templates/theses.md -> process/theses.md, templates/observations.md -> process/observations.md, and write
+   templates/claude_settings.json -> .claude/settings.json (merged into an existing one; committed: the Resume hook
+   travels with git to every machine and container), templates/theses.md -> process/theses.md, templates/observations.md -> process/observations.md, and write
    process/site_notes.md, templates/sites.md -> process/sites.md (this machine's block), templates/memory.md ->
    process/memory.md, templates/gitignore -> .gitignore (a git remote the next machine can clone); when runs go to
    servers the session cannot see, or the project owns fixed GPU lanes, write process/site_status.<site>.sh from
@@ -165,7 +166,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      temporary files, caches, copies of closed experiments on other servers, task-only downloads); record the freed
      space in the check line. Storage over 90% of a disk or quota is handled before anything else is started.
    - `python scripts/issue.py list`; `git -C <template clone> pull` -> newer than `Kit:`? follow the clone's UPGRADING.md.
-   - `python scripts/history.py`; then commit and push the records (`git add -A; git diff --cached --quiet || git
+   - `python scripts/history.py` (it also prints the model spend of the last 24 h by role: put it in the check
+     line; a role whose spend bought nothing for a day is the next thing to change); then commit and push the records (`git add -A; git diff --cached --quiet || git
      commit -qm "records <time>"; git push -q` — pushes an earlier commit whose push failed too). Also right after a
      decision or a user instruction you would not want to lose with the session.
 3. Act (below), update the records, re-arm the wait, end the turn.
@@ -175,14 +177,22 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **Theses first.** `process/theses.md` (templates/theses.md) holds 1-4 directions: the field-level question a
      paper would answer, the competing accounts, the strongest prior result, the contribution if resolved, the
      retire condition. Every adopted claim moves one of them; with none yet, the first batch's job is to propose
-     them (opening or retiring a thesis: a decisions.jsonl row for the user, not blocking).
-   - **A direction the user added** (CHARTER.md "Directions the user added") is acted on at once, not parked: a
-     field-level question -> a thesis opened without a decision row (the user asked for it; the row records it); a
-     topic or area -> the next batch's areas and a RESEARCH.md Queue item; a new goal or criterion -> the PI's
-     reading of what changes (theses, baselines, what counts) as a decisions row only where the words are unclear.
+     them (opening or retiring a thesis: a decisions.jsonl row for the user, not blocking). A thesis still
+     `proposed` may get feasibility work; a decisive prereg under it is locked only after the user's activation
+     (cite the decision row in the prereg).
+   - **A direction the user added** (CHARTER.md "Directions the user added") is recorded at once and taken up at
+     once, never parked: a field-level question -> a thesis (the user asked for it; the row records it); a topic
+     or area -> the next batch's areas and a RESEARCH.md Queue item; a new goal or criterion -> what it changes
+     (theses, baselines, what counts). The experiments it leads to pass the ordinary rules before launch — the
+     value gate for a new question, the prereg's `Parent` and `Strongest comparator` for a follow-up (12-09: one
+     project ran 18 experiments on one method from step-by-step user requests, none gated, the strongest published
+     method never run). When the user asks for a specific run the gate would reject, say so once in a decisions row
+     (the gate's reason) and run it if the user keeps it; the row is the record.
    - **Run a batch only on a new input**: an experiment closed, `process/observations.md` changed, areas not
      scouted in the last three batches, or idle lanes with nothing ready (the check's (d)). Never on a timer, and
-     idle GPUs never lower the bar.
+     idle GPUs never lower the bar. `roles.txt` names the new input; the same observations and areas as a batch that
+     adopted nothing are not a new input (12-09: ~25 of 60 batches in four days adopted nothing, half the model
+     spend). Project-made batch scripts go through the same `cx` / `cl` (the `slot` gate) and this rule.
    - **Inputs** (kept by the PI, no extra model call):
      - `process/observations.md` (templates/observations.md): at every close (step 8) the PI adds what was measured
        — number, interval, audit status, failed tests — **without the project's explanation**, and removes lines a
@@ -199,13 +209,15 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      Rotate which model starts from which source, and the areas, every batch; `roles.txt` records it.
    ```
    B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
-   A="areas of this batch, from the charter's scope"            # rotate every batch
+   A="areas of this batch, from the charter's scope"   # rotate every batch; include the active thesis with the fewest adoptions in the last two batches
    last=$(ls -d scouts/*/roles.txt 2>/dev/null | sort | tail -1); grep -q 'codex=literature' "${last:-/dev/null}" \
      && { L=claude; O=codex; } || { L=codex; O=claude; }
    echo "$L=literature $O=observations | areas: $A" > $B/roles.txt
    python scripts/literature.py slice --areas "$A" --out $B/literature.md
    python scripts/packet.py $B/pk_$L CHARTER.md; cp $B/literature.md $B/pk_$L/
-   python scripts/packet.py $B/pk_$O CHARTER.md process/observations.md
+   # $B/observations.md: process/observations.md newest first; lines of families the last two batches proposed or
+   # adopted move to the end (a fresh contradiction of them stays on top); never drop a line
+   python scripts/packet.py $B/pk_$O CHARTER.md $B/observations.md
    for m in $L $O; do cp prompts/scout.md $B/pk_$m/PROMPT.md; done
    echo "Your source: literature. Your areas: $A" >> $B/pk_$L/PROMPT.md
    echo "Your source: observations. Search the literature in: $A" >> $B/pk_$O/PROMPT.md
@@ -234,7 +246,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      idea-board claim or graveyard entry you want to take up. Write `$B/candidates.md`: each candidate as `## K<n>` with its gaps fields, in
      random order, without the scout's name or rank (keep the K -> source map in `$B/keys.md`, outside the packet).
    ```
-   python scripts/packet.py $B/gate_codex CHARTER.md process/theses.md knowledge experiments/index.md HISTORY.md
+   python scripts/packet.py $B/gate_codex CHARTER.md process/theses.md knowledge/claims_index.md experiments/index.md
    cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
    cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
    ```
@@ -245,7 +257,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
    flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
    ```
-   python scripts/packet.py $B/gate_claude CHARTER.md process/theses.md knowledge experiments/index.md HISTORY.md
+   python scripts/packet.py $B/gate_claude CHARTER.md process/theses.md knowledge/claims_index.md experiments/index.md
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
    ```
@@ -255,7 +267,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running); a
      MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check (an
      executor call that counts eligible units and measures attainable precision on development data, no result on
-     the question), then a prereg if it holds. incremental / superficial -> not adopted
+     the question), then a prereg if it holds. A feasibility check with win / kill predictions is reviewed and audited
+     like any experiment; a later prereg that rests on an unchecked feasibility number lists it under `Premises` and
+     its review checks how it was produced (records cannot establish it -> test it first). A feasibility check that
+     fails on our own tooling (a crash, a NaN, a too-coarse implementation) records the failed configuration and the
+     redesign or resource it needs; the question stays open, the claim is not parked for it. incremental / superficial -> not adopted
      (if you think the class used feasibility or a wrong record, override with a decision row, as below). Overriding a verdict needs a decisions.jsonl row
      (what the gate said, why you disagree) so the user sees it. Write `$B/dispositions.md`: K, source, both gates' verdict
      and class, your decision.
@@ -265,7 +281,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      new claim with `"revives": "G-.."` and the old claim ids as parents. A new thesis -> theses.md + the decision row.
    - the scouts' and readers' `searches` blocks are filed by `scripts/literature.py add` (searches.jsonl, refs.jsonl,
      map.jsonl), already in the batch command above.
-   - **Calibration**, every 4th batch: put 4 candidates of recent batches (2 adopted, 2 rejected, shuffled, verdicts
+   - **Calibration**, every 4th batch (written with that batch's dispositions, not later): put 4 candidates of recent batches (2 adopted, 2 rejected, shuffled, verdicts
      hidden) in one decisions.jsonl row asking the user to rate them strong / moderate / incremental / superficial.
      It never blocks. Where the user and the gate disagree, add the pattern to CHARTER.md's "Weak for this project"
      (ask the user) and note it in process/CHANGELOG.md.
@@ -280,9 +296,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
 3. **Review** (Codex): `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/code CHARTER.md process/theses.md experiments/index.md`
    (+ any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
    `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
-   write in the prereg why you override it; after a substantial fix, review again (N+1). Record each issue's
-   disposition in the prereg (`- Review N issue k: accepted | rejected — why`). A review with no issues is a valid
-   pass; review again only when a fix changed the rival, the estimand, the verdict rule or the action. An issue without a flip and a bound,
+   write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
+   accepted | rejected — why`). A review with no issues is a valid pass. **Any change to the arms, baselines,
+   estimand, verdict rule, thresholds or action after a review — including a fix the reviewer proposed — is
+   reviewed again** (N+1, with the reviewed version as `prereg.prev.md` in the packet): the next round checks the
+   change, and the version you lock is the one a review saw (`- Reviewed: review_N, sha256 <hash>` in the prereg).
+   12-09: a sign error a review itself proposed passed to the full run unreviewed; 116 of 116 reviews in four days
+   blocked, so judge each issue by its flip and bound, not by the count. An issue without a flip and a bound,
    or one asking for more seeds, samples or units, is rejected without a fix (size counts only when the registered
    precision cannot separate win and kill, and then the design changes, not the size).
    **Cross-review** (when you want the other model's read of a scout list, a design or an analysis): packet with the
@@ -318,6 +338,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    lines of the stream, then end it by pid and start the next call with what it was doing.
    - `running`: the jobs come in through the check.
    - `smoke_pending`: when the smoke job's end line is there, `exec_2` with "continue after the smoke".
+   - `ready` (smoke passed, `code/launch.sh` written): **pre-launch check** (Codex, read-only) —
+     `python scripts/packet.py $D/calls/launch_N $D/prereg.md $D/code $D/results/smoke scripts/score.py`,
+     `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, `cx` to `$D/launch_N.md`. It traces
+     each registered quantity, sign and operand order through the code to the smoke rows (12-09: a reversed sign
+     passed five design reviews and cost a second full run). `ok_to_launch: true` for the hash in smoke.md -> you
+     run `bash $D/code/launch.sh` (registered jobs whose code passed its smoke) and set `status: running`; false ->
+     a fix round, smoke again, check again.
    - `failed` / `blocked` / `infeasible` / smoke failed, or the call ended without a report: decide in the same wake — a fix round (`exec_N+1`, a short brief of what to
      fix, the cap you choose), a prereg revision (step 4, only before data), or abandon (below).
    Every brief and receipt stays in `calls/`, numbered.
@@ -339,7 +366,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    verdict values printed inside logs and nested results (check its `redacted` counts). A failed audit: fix
    (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible (`"audit": "fail: <why>"`)
    wherever it is cited.
-8. **Close** — checklist from the records:
+8. **Close** — checklist from the records. A scored experiment is closed only with a passing audit, a final
+   report.md status (done / failed / infeasible) and its "Breakdown and outputs" filled for every registered level;
+   until then RESEARCH.md and every summary call its verdict "not final (audit / breakdown pending)" (12-09: results
+   were called final with the audit pending and the breakdown empty). Abandoned work is closed with its reason.
    - **processes**: no helper, loop or driver of E is left (watch.py ends `bg` helpers of E; end any other by pid);
    - **cleanup**: every file E created that nothing will read again is deleted — temporary files, caches, smoke
      leftovers not cited, copies on other servers, task-only models / datasets / checkpoints (keep what the audit
@@ -356,6 +386,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - the result is read per level (verdict.json `checks[].by`, report.md "Breakdown and outputs"): the outcome note
      says where the claim holds and where it fails (task, model, setting, constraint) and what the outputs and
      signals show; a win carried by one level is recorded as that level's result;
+   - a thesis whose retire condition the audited evidence now meets (or that its last results put at noise level
+     on every route) -> a decisions row quoting the condition and the evidence, for the user (12-09: a direction
+     kept running on sideways questions after its own retire condition was met);
    - RESEARCH.md: Now no longer lists E, its GPUs or its answered decisions (decisions.jsonl rows closed by id);
      Recent gets one line; `process/observations.md` gets what E measured (number, interval and the levels where it
      differs, audit status, failed tests, without our explanation) unless a claim now explains it; then `python scripts/history.py`.

@@ -14,3 +14,18 @@ facts here; research state stays in the other files. -->
 - Template clone: /home1/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")
 - Site notes: process/site_notes.md "## gsai-login-2"
 - Probe: process/site_status.sh
+
+## gs15
+- Session opened at: /SSD/actquant_rloop/work/rloop (clone of branch rloop-records)
+- Project root: /SSD/actquant_rloop/work/rloop; code: /SSD/actquant_rloop/work/search_tf5 (branch search-tf5);
+  the old search/ = branch main of actquant at /SSD/actquant_rloop/work/actquant (only if an old-stack run is needed)
+- Claude binary: auto (install Claude Code + codex for the user eco_user, or inside aqrl_main)
+- Compute: local GPUs 0-7, shared with other users and the NLP project: only GPUs free at launch
+  (nvidia-smi); every run is a process in the one container aqrl_main (actquant:tf5-gs15), CUDA_VISIBLE_DEVICES per
+  run; no Slurm from here (Slurm work waits for the login node); gs14 for L40S kernel tests via ssh only if keys exist
+- Assets: /SSD/actquant_rloop/models (Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B), /SSD/huggingface (shared, read only)
+- Template clone: /SSD/actquant_rloop/work/ai-research-loop-template (git clone; pull hourly)
+- Site notes: process/site_notes.md "## gs15"
+- Probe: process/site_status.gs15.sh (local nvidia-smi + .rc files; to be written on arrival)
+- Moving note: the account eco_user is SHARED; keep Claude / Codex credentials and the GitHub push key readable by
+  this user only; one PI at a time (the login-node session stops when the gs15 session starts).

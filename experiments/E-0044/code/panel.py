@@ -110,7 +110,9 @@ def arm(model, r, masks, record_err=False, keep=True):
 
 res = {i: {} for i in todo}
 with torch.inference_mode():
-    model = ev.sample(alloc["arch"]).eval()
+    model = C.sample(ev, alloc["arch"])
+    BK = C.backend(model)
+    print("[panel] backend " + json.dumps(BK), flush=True)
     for i in todo:
         r = rows[i]
         t = time.time()
@@ -121,7 +123,9 @@ with torch.inference_mode():
         res[i] = dict(r0=a0, r1=a1, disagree=int(xa != xb), union=int(xa or xb), sA=time.time() - t)
         del xa, xb
         print(f"[panel] alloc {args.alloc} item {i} phase A {res[i]['sA']:.0f}s", flush=True)
-    model = ev.sample(C.qk_fp16(alloc["arch"])).eval()
+    model = C.sample(ev, C.qk_fp16(alloc["arch"]))
+    BK2 = C.backend(model)
+    assert BK2["attn_implementation"] == BK["attn_implementation"], (BK, BK2)
     with open(path, "a") as f:
         for i in todo:
             r = rows[i]
@@ -140,7 +144,8 @@ with torch.inference_mode():
                        disagree=res[i]["disagree"], union=res[i]["union"],
                        suffix32=r["generated_ids"][e["scored_step"]:e["scored_step"] + 32],
                        suffix32_text=tok.decode(r["generated_ids"][e["scored_step"]:e["scored_step"] + 32], skip_special_tokens=True),
-                       seconds=round(res[i]["sA"] + time.time() - t, 1))
+                       seconds=round(res[i]["sA"] + time.time() - t, 1),
+                       attn_implementation=BK["attn_implementation"], gpu=BK["gpu"])
             f.write(json.dumps(row) + "\n")
             f.flush()
             print(f"[panel] alloc {args.alloc} item {i} done {row['seconds']}s", flush=True)

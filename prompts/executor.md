@@ -44,18 +44,23 @@ them. A claim holds only where the breakdown supports it; say where it fails.
    `results/smoke/metrics.json`. Then check it with `python scripts/score.py experiments/{E} --results results/smoke`:
    every win / kill row must show a value and no `problems`. Record the output and the code hash (`find code -type f
    | sort | xargs sha256sum | sha256sum`, run inside `experiments/{E}`) in `results/smoke/smoke.md` (the auditor
-   reads it) and in report.md. No full run before this passes on the current code; change
+   reads it) and in report.md. Add a **known-answer contrast** to smoke.md: one case where the arms' values differ
+   by a known amount, and the registered difference computed from it (its sign and size as the prereg's formula
+   predicts). No full run before this passes on the current code; change
    the code afterwards and you smoke again. If the smoke job waits in a
    queue for more than a few minutes or will not finish within ~20 minutes, do not wait: set report.md
    `status: smoke_pending` with its run id and end. A smoke that is running and will end sooner: wait for it in the
    foreground (`while ! grep -q '^EXIT' <log>; do sleep 60; done` under `timeout 600`, repeated), then check it.
    Nothing re-invokes you; the PI starts a new executor call to continue after the smoke.
-8. **Full run, then stop.** Launch the registered arms / seeds / shards (never more) as separate detached jobs (rules
-   4-6), check each started, write `code/finalize.sh` (turns the raw outputs into the complete per_unit.jsonl and, when it
-   succeeds, writes `results/finalize.done` listing the run ids it used), set
-   report.md `status: running` with the run ids, and end. Do not wait, poll or sleep; the PI's check reconciles the
-   jobs. A full run under ~10 minutes may run in the foreground: then run finalize.sh and
-   `python scripts/score.py experiments/{E} --out experiments/{E}/verdict.json` and set `status: done`.
+8. **Hand over for the pre-launch check, then stop.** Write `code/launch.sh` (launches exactly the registered arms /
+   seeds / shards, never more, as separate detached jobs with their jobs.jsonl lines, rules 4-6) and `code/finalize.sh`
+   (turns the raw outputs into the complete per_unit.jsonl and, when it succeeds, writes `results/finalize.done`
+   listing the run ids it used); set report.md `status: ready` with the code hash, and end. The PI has the code
+   checked against the prereg and launches it (or starts a fix round). Exception: a full run under ~10 minutes may
+   run in the foreground right after the smoke: then run finalize.sh and `python scripts/score.py experiments/{E}
+   --out experiments/{E}/verdict.json` and set `status: done` (the audit checks it). A brief that says "launch after
+   the check passed" means: run `bash code/launch.sh` as it is, check each job started, set `status: running` with
+   the run ids, and end.
 9. Large artifacts (checkpoints > 1 GB) never under the project root: use the asset folder named in the site rules.
 10. Use the prereg's units, arms, seeds and budget exactly. Facts only; no interpretation.
 10b. Record per unit and arm what the prereg's `Recorded` line names (the generated output, its token count, the

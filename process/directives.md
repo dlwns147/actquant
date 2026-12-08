@@ -61,6 +61,18 @@
   - PI reading: gs15 is the default ssh GPU server; gs14 (8x L40S) only for kernel tests (E-0048-type unit / parity / speed tests), on GPUs free at launch. Supersedes the "gs14 not ours" line of site_notes for kernel tests only.
 - D-034 · 2026-12-08 · all · "고쳐야지 당연히"
   - PI reading (reply to the defect reports): fix the pre-existing defects instead of keeping 4.x parity: Q-004 (packed GEMV decode adds the 0/1 mask, padded keys get attention) and Q-006 (old-stack Qwen3 ROPE_YARN=4 runs factor 1.25), and the packed-vs-fake divergence (E-0048). Fixed first in search_tf5 (the new stack, D-027); search/ is patched only when no job uses it, and numbers made with the defects are marked in the records.
+- D-035 · 2026-12-09 · PI · "매시간 github 업데이트"
+  - PI reading (answers Q-008 with option a): every hourly check pushes the project records (rloop/, per .gitignore: no packet copies, raw arrays or panels) to branch rloop-records of github.com/dlwns147/actquant with tools/push_records.sh (private index; main, the user's working tree and index untouched). Supersedes D-011's "commit only when asked" for these records only.
+- D-036 · 2026-12-09 · all · "돌려도 됨" (reply to: check packed vs fake quant on the evaluation metrics: JSD, task accuracy, ranking of configurations)
+  - PI reading: run engineering check E-0051 on gs15.
+- D-037 · 2026-12-09 · all · "2 3 4 비트를 확인하셈 pruning 도 가능하면 넣어서 하고"
+  - PI reading: E-0051 covers K/V 2, 3 and 4 bits (3-bit packed as E-0048 / quant/kivi_utils supports it, else implemented or recorded as missing) and ThinK pruning where packed supports it (K-channel pruning; V pruning only where packed can run), in both modes.
+- D-038 · 2026-12-09 · all · "3비트 패킹 hqq 참고해서 구현하면 안되나?"
+  - PI reading: implement packed 3-bit KV with HQQ's 3-bit bitpacking as the reference (/home1/leesangjun/SJ/hqq/hqq/core/bitpack.py pack_3bit_32 / unpack_3bit_32: 10 3-bit values per int32), in E-0051's new files, with a decode kernel that reads that layout.
+- D-039 · 2026-12-09 · all · "그냥 컨테이너 하나만 쓰면 되잖아 왜"
+  - PI reading: on gs15 use ONE persistent container of ours (aqrl_main, image actquant:tf5-gs15, all GPUs visible); every run is a process inside it (docker exec, CUDA_VISIBLE_DEVICES = the free GPUs picked at launch, its own log with START / EXIT stamps, pid recorded). tools/gs15 run / status / clean change accordingly (E-0052); running containers are left to finish.
+- D-040 · 2026-12-09 · all · "slurm 이 점검이라 gs15 에서 진행할거임 정리 해봐" + "slurm 이 점검이라 gs15 aqrl_main docker 에서 진행할거임 정리 해봐"
+  - PI reading: while Slurm is in maintenance all work runs on gs15 inside the single container aqrl_main (D-039, E-0052) (gs14 only for L40S kernel / parity tests, D-033): the 19 pending Slurm jobs were cancelled (never started); E-0044 moves to the tf5 stack on gs15; E-0038's remaining steps re-measure both arms on gs15 (one platform for the whole contrast); E-0045's L40S FA2 reference runs on gs14.
 
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)

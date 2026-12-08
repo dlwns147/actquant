@@ -46,6 +46,6 @@
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 8805e9e
+- Kit: f04f0d9
 - Template clone: /home1/leesangjun/SJ/ai-research-loop-template (GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2")
 <!-- /project:kit -->

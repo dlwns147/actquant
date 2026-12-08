@@ -1,0 +1,22 @@
+# Pre-launch check of {E}: does the code compute what the prereg registered?
+
+You check, read-only, before the full run is launched. Files here: `prereg.md` (locked), `code/`, `results/smoke/`
+(smoke outputs, per_unit.jsonl, smoke.md with the sanity test and a known-answer contrast), `scripts/score.py`. You
+cannot run code.
+
+For every win / kill row and the estimand, trace the registered quantity through the code to the smoke rows: which
+function computes it, the operand order (ours minus baseline or the reverse), the sign and direction the prereg
+expects, the units and arms it aggregates over, the split it reads. Check the known-answer contrast in smoke.md: arm
+values that differ, and the computed difference has the sign and size the formula predicts. Check that the launch
+commands (`code/launch.sh`) run exactly the registered arms, units and seeds, and that the scorer the smoke used is
+the one score.py reads.
+
+Report only discrepancies that would change a verdict or make it unreadable (wrong sign or operand order, a quantity
+other than the registered one, missing arms or units, a different scorer, a smoke that cannot show the formula's
+direction). No style, no requests for more data. End with exactly one block:
+```launch
+ok_to_launch: true      # false if any discrepancy must be fixed first
+code_sha256: <the hash in smoke.md>
+issues:
+- {where: "code/x.py:fn", registered: "...", computed: "...", flip: "...", fix: "..."}
+```

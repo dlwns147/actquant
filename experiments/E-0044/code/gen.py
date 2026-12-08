@@ -28,14 +28,15 @@ alloc = C.allocations()[args.alloc]
 mem = frame.memory(config, alloc["arch"])
 cap = frame.budget_bytes(float(alloc["budget"]))
 assert mem <= cap, f"memory {mem} > budget {cap}"
-model = ev.sample(alloc["arch"]).eval()
+model = C.sample(ev, alloc["arch"])
 RC = C.make_cache_class()
 hexv = C.hex_vocab(tok)
 kc = model.config.kivi_config
 env = dict(alloc=args.alloc, name=alloc["name"], budget=alloc["budget"], file=alloc["file"], memory_bytes=mem, cap_bytes=cap,
            gpu=torch.cuda.get_device_name(0), k_bits=list(kc.k_bits), v_bits=list(kc.v_bits),
            k_pruning_dim=list(kc.k_pruning_dim), v_pruning_dim=list(kc.v_pruning_dim), packing=kc.packing,
-           setup_seconds=time.time() - T0, n_hex_tokens=len(hexv))
+           setup_seconds=time.time() - T0, n_hex_tokens=len(hexv),
+           backend=C.backend(model), cache_class=RC.__mro__[1].__name__)
 (OUT / f"gen_{args.alloc}.env.json").write_text(json.dumps(env, indent=1))
 path = OUT / f"gen_{args.alloc}.jsonl"
 done = {json.loads(l)["item"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()
