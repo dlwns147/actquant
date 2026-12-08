@@ -1,0 +1,7 @@
+The revised KILL rule fixes review 4’s second issue. If the semantic correction’s interval straddles 0.3, its upper bound prevents KILL even when the joint correction restores zero items. The revised margin check passes review 4’s exact wrong-arm fixture, but it still credits a correction that overshoots FP16 and creates the error that closes the gap.
+
+```review
+ok_to_lock: false
+issues:
+  - {class: D, flip: "WIN → HOLD when calibration closes the gap entirely by introducing knapsack errors.", bound: "On 35 knapsack-only wins, let the gold-minus-rival margins be +0.05 for FP16, +0.20 for knapsack and −0.20 for s0le. A stable held-out correction subtracts 0.21 from the knapsack margin and leaves s0le unchanged. Knapsack becomes wrong at −0.01, yet its distance from FP16 falls from 0.15 to 0.06. With all other predictions stable, f = d = 1 in every draw containing a discordance.", issue: "Removing the actual +0.15 knapsack shift would leave all 35 decisions correct. Only the excess subtraction flips them. The closer-margin rule credits those flips even though FP16 ranks gold above the rival on every item and every original s0le error persists.", fix: "For d, require both a smaller margin error and agreement with FP16’s gold-versus-rival ordering after the crossing. Use the rival predicted on the incorrect side of the transition and the scorer’s tie rule. This still credits removal of a beneficial knapsack shift when FP16 preferred the rival. In the example f stays 1 and d becomes 0.", severity: blocking}
+```

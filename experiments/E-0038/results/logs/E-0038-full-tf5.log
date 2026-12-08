@@ -83,3 +83,6 @@ QEFT CUDA kernel extension is not installed.
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.77it/s]pseudo weight quantization...: 22it [00:00, 101.68it/s]pseudo weight quantization...: 33it [00:00, 98.15it/s] pseudo weight quantization...: 36it [00:00, 98.62it/s]
 [obj_tf5  1526.6s] window dep3 0 0 0.028002 last512 0.00523324
 [obj_tf5  1548.7s] window dep3 0 1 0.10628232 last512 0.11385729
+[obj_tf5  1570.8s] window dep3 0 2 0.03390881 last512 0.04257834
+[obj_tf5  1592.9s] window dep3 0 3 0.03566468 last512 0.02213982
+[obj_tf5  1615.0s] window dep3 0 4 0.02922056 last512 0.02920439
