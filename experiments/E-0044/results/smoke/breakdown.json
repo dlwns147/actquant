@@ -1,62 +1,78 @@
 {
  "budget": {
   "5.155": {
-   "prompts": 3,
+   "prompts": 5,
    "eligible": 2,
    "n_panel": 2,
    "d": 0.5,
    "union": 0.5,
    "r0": 0.0,
-   "r1": 1.0,
-   "r2": 1.0,
-   "r3": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "r3": 0.5,
    "r0_repro": 1.0,
-   "r0_gold_lp": -0.9854,
-   "r1_gold_lp": 0.0,
-   "r2_gold_lp": 0.0,
-   "r0_margin": 0.5
+   "r0_gold_lp": -17.1303,
+   "r1_gold_lp": -13.5142,
+   "r2_gold_lp": -13.725,
+   "r0_margin": 3.75
   }
  },
  "allocation": {
   "0:band_5.155_01": {
-   "prompts": 3,
+   "prompts": 5,
    "eligible": 2,
    "labels": {
-    "divergence": 2,
-    "other_value": 1
+    "correct": 1,
+    "other_value": 2,
+    "divergence": 2
    },
    "eligible_types": {
-    "other": 2
+    "splice": 1,
+    "near_miss": 1
    },
-   "mean_gen_tokens": 37.0,
+   "mean_gen_tokens": 36.4,
    "n_panel": 2,
    "d": 0.5,
    "union": 0.5,
    "r0": 0.0,
-   "r1": 1.0,
-   "r2": 1.0,
-   "r3": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "r3": 0.5,
    "r0_repro": 1.0,
-   "r0_gold_lp": -0.9854,
-   "r1_gold_lp": 0.0,
-   "r2_gold_lp": 0.0,
-   "r0_margin": 0.5
+   "r0_gold_lp": -17.1303,
+   "r1_gold_lp": -13.5142,
+   "r2_gold_lp": -13.725,
+   "r0_margin": 3.75
   }
  },
  "divergence_type": {
-  "other": {
-   "n_panel": 2,
-   "d": 0.5,
-   "union": 0.5,
+  "near_miss": {
+   "n_panel": 1,
+   "d": 1.0,
+   "union": 1.0,
    "r0": 0.0,
    "r1": 1.0,
-   "r2": 1.0,
+   "r2": 0.0,
    "r3": 1.0,
    "r0_repro": 1.0,
-   "r0_gold_lp": -0.9854,
+   "r0_gold_lp": -1.0152,
    "r1_gold_lp": 0.0,
-   "r2_gold_lp": 0.0,
-   "r0_margin": 0.5
+   "r2_gold_lp": -0.9752,
+   "r0_margin": 0.5469
+  },
+  "splice": {
+   "n_panel": 1,
+   "d": 0.0,
+   "union": 0.0,
+   "r0": 0.0,
+   "r1": 0.0,
+   "r2": 0.0,
+   "r3": 0.0,
+   "r0_repro": 1.0,
+   "r0_gold_lp": -33.2453,
+   "r1_gold_lp": -27.0284,
+   "r2_gold_lp": -26.4748,
+   "r0_margin": 6.9531
   }
  },
  "kerr_layer": {
@@ -65,14 +81,14 @@
    "d": 0.5,
    "union": 0.5,
    "r0": 0.0,
-   "r1": 1.0,
-   "r2": 1.0,
-   "r3": 1.0,
+   "r1": 0.5,
+   "r2": 0.0,
+   "r3": 0.5,
    "r0_repro": 1.0,
-   "r0_gold_lp": -0.9854,
-   "r1_gold_lp": 0.0,
-   "r2_gold_lp": 0.0,
-   "r0_margin": 0.5
+   "r0_gold_lp": -17.1303,
+   "r1_gold_lp": -13.5142,
+   "r2_gold_lp": -13.725,
+   "r0_margin": 3.75
   }
  }
 }

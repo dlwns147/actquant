@@ -45,3 +45,35 @@ Timing on 10 arms per batch row set:
   - mean − 1.96·sd/√2 = −0.0112544, which equals the kill value
   - Expected = actual, tolerance 1e-12.
 - Code hash after the change: 93bb884c42b53988c53d1bfab4a5720b17ae068854b20029a17592679f6f9a8b
+
+## Fix round exec_5 (audit_2, 2026-12-08 22:08-22:12 UTC): byte-matched arms (runs E-0049-bm-smoke, E-0049-bm-smoke2; gs15 GPU 6, container 163f1ef530de, tf5 stack, sdpa)
+New code: code/bytealloc.py (CPU, byte-accounted two-stage DP -> results/calib/alloc_bytes.json), code/rowimpact.py
+(regenerates results/calib/w.pt, lost with the old asset folder), code/run_bm.py (teacher-forced phase on the saved
+traces for arms fp, uni4, gga4, gga4_bm, gga4_bm_eq, uni6, gga6_bm), code/job.sh, code/finalize.py (registered rows now
+read gga4_bm − uni4 from the tf_bm batch; nominal pair kept as `*_nominal` rows). common49.py: NAS paths -> SSD paths.
+The previous v2 smoke files are kept as smoke/per_unit.v2.jsonl and smoke/score.v2.json.
+
+| test | expected | actual | tolerance | pass |
+|---|---|---|---|---|
+| rowimpact.py segment starts = alloc.json `starts` | equal | equal (assert) | exact | yes |
+| regenerated w range vs the original run (report: [0.43, 4.06]) | [0.43, 4.06] | [0.43097, 4.06309] | 2 decimals | yes |
+| byte budget gga4_bm / gga4_bm_eq vs uni4 (stored bits/value) | ≤ 4.2500 | 4.2500 / 4.2498 | ≤ budget | yes |
+| byte budget gga6_bm vs uni6 | ≤ 6.2500 | 6.2500 | ≤ budget | yes |
+| reproduction item m0 (saved tf batch vs tf_bm batch): uni4 / gga4 / fp NLL | 0.206668 / 0.181965 / 0.151616 | 0.2067 / 0.1820 / 0.1516 (log, 4 d.p.) | 1e-3 | yes |
+| reproduction item m17: uni4 / gga4 (report: 0.2601 / 0.2515) | 0.2601 / 0.2515 | 0.2601 / 0.2515 | 1e-3 | yes |
+
+Production scorer (2 items m0, m17; `python3 code/finalize.py --res results/smoke`, rc 0, 244 rows;
+`python scripts/score.py experiments/E-0049 --results results/smoke` -> results/smoke/score.json):
+- verdict hold, problems [], lock_ok true, units_short {}
+- win gga_minus_uniform_nll_4bit = +0.0092847 (n 2), ci95 [−0.004541, +0.023110], not met
+- kill gga_minus_uniform_nll_4bit_lower95 = −0.0178131 (n 2), not met
+
+Known-answer contrast (from the tf_bm rows, independently):
+- d(m0) = gga4_bm − uni4 = 0.2021307 − 0.2066676 = −0.0045407; d(m17) = 0.2832 − 0.2601 = +0.0231102
+- registered win value = mean d = +0.0092847 (sign +, size 0.00928) = scorer value
+- registered kill value = mean − 1.96·sd/√2 = 0.0092847 − 1.96·0.0138255 = −0.0178131 = scorer value; tolerance 1e-9.
+
+Timing: 42 s per 2048-token trace with 7 arms (one process per GPU).
+Code hash of smoke2 (= current run_bm.py / common49.py / finalize.py): `9cd6c747b4083c16bd3c6a6ac101cc8874dccc1de0378fbfcf5f1b01fbf19791`.
+After the smoke only code/launch_bm.sh and code/finalize.sh (no job code) were added/changed: full-run hash
+`201e3ea29811004925070e07371581a43691865603dc97810f6c2305e70c42f1`.

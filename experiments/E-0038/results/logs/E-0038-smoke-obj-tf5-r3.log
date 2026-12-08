@@ -18,3 +18,7 @@ QEFT CUDA kernel extension is not installed.
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.99it/s]pseudo weight quantization...: 22it [00:00, 101.29it/s]pseudo weight quantization...: 33it [00:00, 97.95it/s] pseudo weight quantization...: 36it [00:00, 98.32it/s]
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
 [obj_tf5    56.3s] objective dep7 0 0.03392798 agree 0.863 22
+[obj_tf5    78.3s] objective dep7 1 0.03392798 agree 0.863 22
+[obj_tf5    78.8s] done
+KNOWN_ANSWER_LOCK {"A": {"expected": ["dep2", "matv2_5", false], "actual": ["dep2", "matv2_5", false]}, "B": {"expected": ["dep2", "dep2", true], "actual": ["dep2", "dep2", true]}, "C": {"expected": ["dep2", "HOLD", true], "actual": ["dep2", "HOLD", true]}, "pass": true}
+EXIT 0 1796767942

@@ -25,3 +25,4 @@
 {"run_id": "E-0044-smoke7-tf5", "event": "submitted", "pid": 4882, "host": "163f1ef530de", "note": "written after the fact: the launch chain was backgrounded as a whole, so its own submitted line was not written; pid 4882 = chain subshell running the job wrapper"}
 {"run_id": "E-0044-smoke8-tf5", "exp": "E-0044", "event": "launch", "launched": "2026-12-08T22:11:32+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0044/results/logs/E-0044-smoke8-tf5.log", "cmd": "bash /SSD/actquant_rloop/work/rloop/experiments/E-0044/code/smoke.sh", "code_rev": "ca46883f10f23f8a", "smoke": "experiments/E-0044/results/smoke/", "supersedes": "E-0044-smoke7-tf5", "status": "running"}
 {"run_id": "E-0044-smoke8-tf5", "event": "submitted", "pid": 8036, "host": "163f1ef530de"}
+{"run_id": "E-0044-smoke8-tf5", "status": "done", "rc": 0, "start": 1796767892, "end": 1796767969}

@@ -87,10 +87,10 @@
  },
  "hold": false,
  "identical_picks": false,
- "rank": "/NAS/SJ/actquant/rloop/experiments/E-0038/results/rank_v2 (canonical endpoint before permutation, full old/new option signature in stratum, seed 118)",
- "objective_records": "/NAS/SJ/actquant/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/plant_A.jsonl",
+ "rank": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/rank_v2 (canonical endpoint before permutation, full old/new option signature in stratum, seed 118)",
+ "objective_records": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/plant_A.jsonl",
  "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa (L40S records not used)",
  "supersedes": "results/lock/lock.json (12-04, L40S) and the planned results/lock_v2 (never written)",
- "t_locked": "2026-12-08T19:48:40",
+ "t_locked": "2026-12-08T22:12:22",
  "verdict_labels_read_before_lock": false
 }

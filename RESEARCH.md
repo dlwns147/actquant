@@ -5,17 +5,17 @@ Updated: 2026-12-09 07:25 KST
 ## Now
 - Method in use: kit 37609d5; site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
-- User 12-09 (D-047, D-048): continue here, hourly check + kit pull, keep GPUs busy with gated ideas; **hybrid-model
+- User 12-09 (D-047; §1 main topic): continue here, hourly check + kit pull, keep GPUs busy with gated ideas; **hybrid-model
   W/KV quantization is the main interest** -> T-4 active and first (Q-005 closed). Reply owed: none beyond this turn.
 - 07:0x KST: the earlier executors had died (container restart). All three had reached `ready`; launch_1 checks
   (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
   2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
 - T-4: E-0049 exec_5 (Opus, GPUs 6,7) = re-issue of exec_4 (byte-matched GGA arm after audit_2 fail) -> rescore,
-  audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, D-048): litread -> scouts -> gate.
+  audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.
 - D-049: GPU + result checks every <=30 min (probe site_status.gs15-nas.sh: free GPU = idle lane, 10 min). Armed wait: watch.py --until 22:45 UTC; full hourly check 23:05 (kit pull,
-  history, push via tools/push_records.sh). Open decisions: Q-001-3, Q-007.
+  history, git push of rloop-records from this clone). Open decisions: Q-001-3, Q-007.
 
 ## Standing
 - Goal: a frozen benchmark-free search metric / method for W + KV + ThinK-pruning allocation whose locked picks beat
@@ -32,7 +32,7 @@ Updated: 2026-12-09 07:25 KST
 - E-0038 (C-0134 dependency-guided placement, T-2) — smoke, then 4 verdict tasks; outcome already kill (identical picks).
 
 ## Recent
-- 12-09 · D-048: hybrid W/KV is the user priority; T-4 active. Kit -> 37609d5. E-0052 abandoned.
+- 12-09 · CHARTER §1 main topic: hybrid W/KV (user); T-4 active. Kit -> 37609d5. E-0052 abandoned.
 - 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).
 - 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.
 - 12-08/09 · E-0048 done, audit pass but locked parity criteria not met (48/48); packed allowed only where E-0051 shows metric-level equivalence.

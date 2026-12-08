@@ -1,8 +1,8 @@
 {
- "time": "2026-12-08T21:30:01",
+ "time": "2026-12-08T22:13:35",
  "passed": true,
  "fails": [],
- "code_hash": "f979ca3647659de69ec69589a70c0b82cc9c2e31fcb202c6e227358115c9c2df",
+ "code_hash": "ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010",
  "verdict": "kill",
  "rows": [
   {
@@ -64,5 +64,33 @@
   }
  },
  "r0_reproduces_rate": 1.0,
- "n_panel": 2
+ "n_panel": 2,
+ "score_py_full_results_path": {
+  "verdict": "invalid",
+  "problems": [
+   "eligible_events/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "disagreement_d_lower95/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "disagreement_d_upper95_headroom/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "union_recovery_upper95/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "eligible_events/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "disagreement_d_upper95/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows",
+   "union_recovery_upper95/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows"
+  ],
+  "units_short": {},
+  "statuses": {
+   "win eligible_events": "not met",
+   "win disagreement_d_lower95": "not met",
+   "win disagreement_d_upper95_headroom": "not met",
+   "win union_recovery_upper95": "met",
+   "kill eligible_events": "met",
+   "kill disagreement_d_upper95": "not met",
+   "kill union_recovery_upper95": "not met"
+  }
+ },
+ "registered_verdict": {
+  "verdict": "kill",
+  "kill_reasons": [
+   "eligible_events"
+  ]
+ }
 }

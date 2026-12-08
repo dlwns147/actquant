@@ -29,7 +29,7 @@ T-1..T-3 opened 12-07 by the PI from CHARTER §1 and the engine threads T13 / T1
 - Evidence so far: E-0036 (hold: joint K-bits x prune gain 0.54 with or without the mask), E-0037 (kill: transfer ratio 0.998), E-0035 open (skipped-position calibration), E-0028 (hold).
 - Retire when: a prospective test shows rank transfer (Spearman > 0.6) across 16K-128K with independent axes, or a coupling-aware procedure beats the baselines.
 
-## T-4 · What has to be kept precise when part of the memory is recurrent state · active (user priority, D-048, 12-09) · opened 2026-12-08
+## T-4 · What has to be kept precise when part of the memory is recurrent state · active (CHARTER §1 main topic, user 12-09) · opened 2026-12-08
 - Question: in hybrid models (few full-attention layers + many linear-attention / SSM layers) the memory a long context costs splits into a KV cache that grows with length and a fixed-size recurrent state that every later token reads through a recurrence; how should bits be split between weights, KV cache and recurrent state, and does an allocation rule built for Transformers (per-layer sensitivity, knapsack, FP16 fidelity) transfer?
 - Competing accounts: (a) quantization error in the recurrent state compounds over the recurrence, so state precision dominates at long context; (b) the few full-attention layers carry retrieval, so their KV precision dominates as in Transformers; (c) per-layer sensitivity transfers unchanged.
 - Strongest prior result: to be filled from the literature reader / first scout batch (state / SSM quantization papers: Quamba, MambaQuant and hybrid-model KV studies).

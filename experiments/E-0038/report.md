@@ -1,8 +1,46 @@
-status: ready           # running | smoke_pending | done | failed | infeasible | blocked
-code hash: bac2095a0e9c7c5123bad802e457bfcbbeba4570de0255960227a55d6f44ac0b (smoked on this code, 12-09)
-launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root), then `bash experiments/E-0038/code/finalize.sh`
+Status: ready           # running | smoke_pending | done | failed | infeasible | blocked
+code hash: 6f26b20f0944f9bf948f096656b76d4aeb46449203391b8b06b900ff410b5f95 (smoked on this code, 12-09, exec_7)
+launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root): one job E-0038-full-tf5 carries
+objective -> lock -> verdict stage -> finalize -> score.py. Move aside nothing: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
 
 # Report E-0038
+
+## Fix round 3 (12-09, exec_7; launch_1.md ok_to_launch false) — smokes passed, ready for the pre-launch check
+1. **Scored values = the registered bounds.** `code/analyze.py` now writes the decision rows `macro_delta_lower_pp` /
+   `macro_delta_upper_pp` as 6 units each (one per task): task t's mean in the bootstrap replicate at the 5th / 95th
+   percentile of the equal-weight six-task mean of (dependency - matched) (paired, task-stratified cluster resampling, B 10,000,
+   seed 118). Their mean is exactly the registered bound (asserted to 1e-9), so `scripts/score.py` (unchanged) reads the
+   bounds. One aggregate unit would not do: score.py flags a single-unit row in the full run as a problem. The per-task values
+   are components of one replicate, not per-task bounds (those are in analysis/bounds.json `per_task`). Per-item paired
+   deltas moved to the non-decision metric `item_delta_pp`; `accuracy_pct` per arm is unchanged. Known-answer contrast through
+   score.py: +50 pp, bounds [0, 100] -> win value 0, kill value 100, verdict hold (expected hold). Pass.
+2. **Full path in launch.sh.** One detached job `E-0038-full-tf5`: `objective_tf5.py` (12 endpoints) -> `lock_tf5.py` ->
+   `run_verdict.sh` (rewritten; reads `results/lock_tf5/{lock,cfgs}.json`) -> `finalize.sh` -> score.py -> verdict.json.
+   run_verdict.sh modes:
+   - `reuse_identical`: identical picks of the 12-04 arch hash (dep2): the verified 1,326 outputs in results/verdict are reused.
+     Smoked end-to-end on the full 1,326 real outputs: kill, bounds [0, 0].
+   - `scored_gs15` (any other lock: distinct picks, or an identical new pick): every config in cfgs.json is scored with the
+     unchanged `tests/rloop/e0013_score2.py` (tf5 tree) on the frozen panel, 221 x 6, into `results/verdict_tf5/<task>/`.
+     The run resumes per task with a done marker keyed to the cfgs.json sha256. Both arms are scored on gs15: the 12-04 A100 /
+     tf4.51 dep2 outputs are not paired with gs15 outputs, because the objective smoke showed a platform shift (+2.24e-4 JSD).
+     This is my reading of "reuse verified matching outputs" (same config and same platform); the PI may decide otherwise.
+   - `blocked` (rc 3, `results/verdict_tf5/blocked.json`, no finalize.done): the precondition for scored_gs15 failed.
+   - **Open blocker for scored_gs15:** HELMET (code, configs and test/demo data, `utils/helmet.py HELMET_DIR=/NAS/SJ/HELMET`)
+     is absent on gs15, so a lock other than identical-dep2 ends with rc 3 VERDICT_BLOCKED (smoked). `e0013_score2.py` has not
+     run on the tf5 stack (no HELMET to smoke it with). To unblock: restore HELMET at /NAS/SJ/HELMET (or point HELMET_DIR at a
+     copy), then smoke one item of e0013_score2.py on tf5 before the verdict stage runs.
+   - Panel: `results/panel/panel_items.jsonl` is a truncated restore (written 12-09 21:56 by another process, 599 complete
+     lines of 1,326, not touched). The new `code/rebuild_panel.py` rebuilds the panel with the registered merge from the
+     complete 12-04 `part_<task>.jsonl` files (221 each). The rebuild is byte-equal to the restored prefix, and all 1,326
+     prompt hashes equal the existing outputs' input_sha256. It goes to /SSD/actquant_rloop/E-0038/panel_rebuilt (outside the
+     project root, 107 MB). analyze.py also asserts that both arms saw the same prompt (input_sha256) for every item.
+   - finalize.sh checks that the provenance arch hashes equal the lock's (smoked: a mismatch fails, with no finalize.done).
+3. **pipefail.** finalize.sh has `set -euo pipefail` and no pipe around the analyzer. An analyzer failure exits rc 4 before
+   finalize.done and score.py (smoked: a missing matched task gives rc 4 and neither file).
+- Smokes (details `results/smoke/smoke.md`): GPU objective smoke E-0038-smoke-obj-tf5-r3 (gs15 GPU 5, pid 7540, rc 0, 82 s):
+  dep7 0.03392798430286348 twice, equal to exec_6; lock known answers pass. CPU path smoke: 7/7 checks pass.
+- Expected full-run cost: objective about 6 min (~0.1 GPU-h). Verdict stage: none if the lock is identical-dep2, otherwise
+  blocked on HELMET. Once HELMET is back, about 12 task-config runs at ~0.3 GPU-h each, about 3.6 GPU-h, on one GPU.
 
 ## gs15 / tf5 port (12-09, D-040/D-041) — smoke passed, ready for the pre-launch check
 - **Deviation (tf5 port):** Slurm is in maintenance, so the remaining step (the objective + lock of fix round 2) runs on gs15
@@ -165,6 +203,17 @@ GPU-h each (from the two successful verdict jobs), so about 1.4 GPU-h. The smoke
   Cleanup: a scratch analyze output (1,326-item check) in the session scratchpad deleted; nothing else temporary created;
   `/SSD/actquant_rloop/E-0038/search_tf5` (killed call's tf5 tree with the AWQ-table link, 488 MB) kept on purpose: launch.sh uses it.
 
+- 2026-12-09 · fix round 3 (exec_7, launch_1.md): analyze.py decision rows -> bound components (score.py reads the registered
+  bounds), --panel, prompt-pairing assert; rewrote code/run_verdict.sh (gs15, lock_tf5/cfgs.json, reuse / scored / blocked);
+  new code/rebuild_panel.py; rewrote code/finalize.sh (pipefail, provenance check, rc 4 on analyzer failure) and code/launch.sh
+  (objective -> lock -> verdict -> finalize); extended code/smoke_finalize_tf5.sh (7 checks); ran the GPU smoke
+  E-0038-smoke-obj-tf5-r3 (GPU 5) and the CPU path smoke -> status ready, hash 6f26b20f…. Files: `report.md`, `jobs.jsonl`
+  (appended 3 lines), `code/{analyze.py,run_verdict.sh,rebuild_panel.py,finalize.sh,launch.sh,smoke_finalize_tf5.sh}`,
+  `results/smoke/{smoke.md (appended), per_unit.jsonl, metrics.json, outputs.jsonl, analysis/, score_tf5.txt, ka/, tf5_verdict/,
+  fin_reuse/, fin_block/, fin_dist/, fin_hash/, fin_pipe/, obj_tf5/ (rewritten), smoke_finalize_tf5.log}`,
+  `results/logs/E-0038-smoke-obj-tf5-r3.log`. Nothing outside `experiments/E-0038/` except the temporary
+  /SSD/actquant_rloop/E-0038/panel_rebuilt (deleted).
+
 ## Breakdown and outputs
 Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kilt_nq,icl_banking77}/dependency_pick.jsonl` hold
 221 items each, with output, gen_ids and first-token top-20 logits.
@@ -172,11 +221,12 @@ Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kil
 ## Deviations from the prereg
 - Carried over from the engine: source roles are o/gate/up/down_proj only (q/k/v sources not traced, both arms same
   menu). Each arm takes its top 8 edges with distinct endpoints.
-- The scorer contract vs the registered statistic: the prereg's primary is a task-stratified one-sided 95% bootstrap
-  bound. `score.py` takes the mean of per-unit values. `per_unit.jsonl` therefore carries the per-item paired delta
-  (pp) under both row metrics, and its mean equals the macro delta, because every task has 221 items. The registered
-  bounds are written to `metrics.json` / `analysis/bounds.json`. With identical picks, every per-item delta is 0, so
-  both readings agree exactly (0). They would differ only for non-identical picks.
+- (Superseded 12-09, fix round 3.) Before exec_7 the decision rows carried per-item deltas, so score.py read the mean delta and
+  not the bounds. Now they carry the per-task components of the bound replicates, and score.py's value equals the registered
+  bound for identical and for distinct picks.
+- Verdict platform for new picks: gs15 RTX PRO 6000 / tf5, both arms (not A100 / tf4.51.3 as registered). It is blocked until
+  HELMET is restored.
+- Frozen panel: rebuilt from the 12-04 parts with the registered merge, because the restored panel_items.jsonl is truncated.
 
 ## Problems / what a fix round needs
 - None open. Next: once the four end lines are in jobs.jsonl, run `code/finalize.sh` (stdlib only; run it as a CPU Slurm job per site rules).
@@ -188,3 +238,12 @@ Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kil
 - Kept on purpose: `/SSD/actquant_rloop/E-0038/search_tf5` (488 MB; tf5 tree + AWQ-table link used by objective_tf5.py / launch.sh);
   `results/smoke/{tf5_verdict,ka}/` (2-item inputs of the cited finalize smoke); `results/smoke/v1_1207/` (12-07 smoke cited in smoke.md).
 - No background process started; no GPU used in this call.
+
+## Cleanup (12-09, exec_7)
+- Deleted: /SSD/actquant_rloop/E-0038/panel_rebuilt (107 MB, the smoke's rebuilt panel; launch rebuilds it); the planted
+  1,326-item copies in results/smoke/fin_{dist,hash,pipe}/verdict_tf5/ (~9 MB; regenerated by the smoke script);
+  results/smoke/fin_{dist,reuse}/outputs.jsonl (~6 MB copies of real outputs).
+- Kept on purpose: results/smoke/fin_*/ (verdict.json, bounds, finalize.done, stdout, provenance / blocked.json: the cited
+  smoke evidence); results/smoke/fin_reuse/verdict (a symlink to results/verdict); /SSD/actquant_rloop/E-0038/search_tf5
+  (used by launch.sh). results/panel/panel_items.jsonl (truncated, not ours) untouched.
+- The GPU smoke process (pid 7540) ended (EXIT 0). No other process was started.

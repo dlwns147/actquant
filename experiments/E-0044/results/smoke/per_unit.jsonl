@@ -6,9 +6,9 @@
 {"metric": "disagreement_d", "group": "all", "unit": "all", "value": 0.5, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
 {"metric": "union_recovery", "group": "all", "unit": "all", "value": 0.5, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
 {"metric": "union_recovery_lower95", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
-{"metric": "recovery_r1", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
-{"metric": "recovery_r2", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
-{"metric": "recovery_r3", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r1", "group": "all", "unit": "all", "value": 0.5, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r2", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r3", "group": "all", "unit": "all", "value": 0.5, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
 {"metric": "r0_reproduces_rate", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
 {"metric": "fp16_divergence_events", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
 {"metric": "n_panel", "group": "all", "unit": "all", "value": 2.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}

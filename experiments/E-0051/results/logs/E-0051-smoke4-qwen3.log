@@ -9,3 +9,6 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 91.64it/s]pseudo weight quantization...: 20it [00:00, 95.48it/s]pseudo weight quantization...: 30it [00:00, 94.55it/s]pseudo weight quantization...: 36it [00:00, 93.60it/s]
 [run51] s0le6 sanity {"cfg": "s0le6", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] s0le6 j gov 1/1 62s
+[run51] s0le6 j wiki 1/1 103s
+[run51] s0le6 json 1/2 108s exact fake/packed 1.0/1.0

@@ -61,3 +61,31 @@ Consequence (deviation): gs15 records are not interchangeable with the L40S reco
 - Old 12-07 smoke outputs moved to results/smoke/v1_1207/.
 - Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `bac2095a0e9c7c5123bad802e457bfcbbeba4570de0255960227a55d6f44ac0b`.
 - PASS.
+
+## Fix round 3 (12-09, exec_7; launch_1.md ok_to_launch false) — smokes re-run on the new code
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `6f26b20f0944f9bf948f096656b76d4aeb46449203391b8b06b900ff410b5f95`.
+Changes: analyze.py decision rows = per-task components of the registered bootstrap bounds (mean over the 6 units = the bound),
+per-item deltas moved to metric `item_delta_pp`, `--panel`, input_sha256 pairing assert; run_verdict.sh rewritten (gs15, reads
+lock_tf5/cfgs.json); new rebuild_panel.py; finalize.sh (pipefail, both modes, provenance hash check); launch.sh (full path);
+smoke_finalize_tf5.sh (7 checks).
+
+### E-0038-smoke-obj-tf5-r3 (pid 7540, gs15 GPU 5, START 1796767860, EXIT 0 1796767942, 82 s; log results/logs/E-0038-smoke-obj-tf5-r3.log)
+| check | expected | actual | tolerance | result |
+|---|---|---|---|---|
+| dep7 JSD, repeat 0 / 1 (gs15, tf5) | 0.03392798430286348 (exec_6 smoke) | 0.03392798430286348 / 0.03392798430286348 | exact | pass |
+| lock known answers A / B / C | dep2/matv2_5/False, dep2/dep2/True, dep2/HOLD/True | identical | exact | pass |
+
+### Verdict + finalize path (CPU, `code/smoke_finalize_tf5.sh`, log results/smoke/smoke_finalize_tf5.log): SMOKE_FINALIZE_ALL_PASS
+| # | case | expected | actual | result |
+|---|---|---|---|---|
+| 1 | identical lock B, 2 real json_kv items -> `score.py --results results/smoke` | kill, win 0, kill 0, problems [] | kill, 0.0, 0.0, [] (results/smoke/score_tf5.txt) | pass |
+| 2 | **known-answer contrast** lock A, planted matched (item 1 D=1 M=0, item 2 D=M=1) -> `score.py --results results/smoke/ka` | deltas [+100, 0] pp, macro +50, bounds [0, 100]; score.py win value 0 (not met), kill value 100 (not met), verdict **hold** | macro 50.0, bounds [0.0, 100.0]; win 0.0, kill 100.0, hold, problems [] (results/smoke/ka/score.txt) | pass |
+| 3 | lock B (dep2 = 12-04 arch hash), full 1,326 real outputs: run_verdict.sh -> finalize.sh | mode reuse_identical, n 1,326, finalize.done, kill 0/0 | as expected, problems [] (results/smoke/fin_reuse/) | pass |
+| 4 | lock A (distinct) run_verdict.sh on gs15 | rc 3 VERDICT_BLOCKED, blocked.json, no provenance | rc 3: "HELMET data dir /NAS/SJ/HELMET (utils/helmet.py HELMET_DIR) missing or empty" (panel rebuilt fine) | pass |
+| 5 | lock A, provenance scored_gs15, planted: dependency = real 1,326 outputs, matched = same items all score 0 | macro = mean task acc of dep2 = 74.5852 pp; score.py win/kill values = bounds.json lower/upper | macro 74.58521870286576; bounds [72.8507, 76.3198]; score.py win 72.8507, kill 76.3198, promote, problems [] | pass |
+| 6 | provenance matched arch hash != lock | finalize fails, no finalize.done / verdict.json | rc 1, neither file | pass |
+| 7 | matched kilt_nq file missing (analyzer fails) | finalize rc 4, no finalize.done / verdict.json | rc 4, `221 panel items without output: kilt_nq`, neither file | pass |
+- Panel rebuild (`code/rebuild_panel.py`, registered merge of results/panel/part_<task>.jsonl): 1,326 items, byte-equal to the 599
+  complete lines of the truncated restored results/panel/panel_items.jsonl (21:56, not ours, untouched); all 1,326 prompt
+  hashes equal the input_sha256 of the existing verdict outputs; cluster sets identical.
+- PASS (code hash above).

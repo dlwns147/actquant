@@ -8,6 +8,8 @@ Find, suggest and test novel solutions or methods, with a theoretical or mathema
 - efficient and effective **search methods**;
 - **search metrics**, excluding J variants.
 
+**Main research topic (user, 2026-12-09, verbatim: "일단 제일 관심있게 보는 건 hybrid model 의 W/KV quantization 임"): W / KV quantization of hybrid (linear-attention + full-attention) models** — thesis T-4 first; Transformer work continues behind it.
+
 The search space has at least three axes: per-linear weight bits, per-layer K/V cache bits and group sizes, and ThinK pruning. Success means better benchmark results than both baselines at equal memory.
 
 ## 2. Mode
@@ -44,8 +46,6 @@ solve
 - D-024 · 2026-12-08 · all · "추가로 linear attention, hybrid 모델의 W/KV quantization 도 진행해"
   - D-024 acted on: thesis T-4, scout batch 3 areas, E-0047 / E-0049.
   - D-007 acted on: T-3 (length transfer) and the 16K-128K checks.
-- D-048 · 2026-12-09 · all · "일단 제일 관심있게 보는 건 hybrid model 의 W/KV quantization 임"
-  - D-048 acted on: T-4 made the priority thesis (Q-005 answered for its first part); next batch areas + Queue lead with hybrid W/KV; idle GPUs go first to T-4 work.
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
@@ -139,4 +139,4 @@ Results are reported per task with tokens and logits. A mechanism supported by a
 - 2026-12-07 · moved from the rloop engine to the template kit (D-001): §3 gets the kit's proposal rule, Contributions and §2b (proposed, Q-002); §5 job submission via sbatch (site_notes.md) instead of `python -m rloop job`; engine-era charter kept at archive/engine/CHARTER_engine.md.
 - 2026-12-08 · §3 In scope: linear-attention and hybrid models (D-024, the user's words).
 - 2026-12-08 · §2a "Directions the user added" (kit fc5011e): D-007, D-014, D-024 moved here verbatim.
-- 2026-12-09 · §2a: D-048 (hybrid W/KV quantization is the user's main interest) added verbatim.
+- 2026-12-09 · §1: main research topic = hybrid-model W/KV quantization (user, verbatim; a research topic, not a directive).

@@ -96,6 +96,9 @@
 - D-049 · 2026-12-09 · PI · "1시간 체커 말고도 GPU 체크 나 결과 체크도 해야지"
   - PI reading: besides the hourly check, the armed wait also watches GPUs and results: probe process/site_status.gs15-nas.sh reports every free GPU as an idle lane (wake after 10 min, kit.json watch.idle_min 10); call / run ends and stalls wake at once (watch.py); waits are armed to the next half hour, so a check (GPUs, runs, results) happens at least every 30 min; the full hourly check (kit pull, history, push) stays hourly.
 
+- D-050 · 2026-12-09 · PI · "한글로 작성해 그리고 지금 프로젝트 목표가 뭐지?"
+  - PI reading: replies to the user are written in Korean from now on (records and briefs stay as they are).
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
