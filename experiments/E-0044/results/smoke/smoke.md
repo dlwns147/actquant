@@ -1,3 +1,42 @@
+# E-0044 smoke — fix round exec_9 (launch_3.md issues; gs15 container 163f1ef530de, RTXPro6000, tf5 stack)
+
+Run **E-0044-smoke10-tf5** (`code/smoke.sh`, GPU 2, pid 30738, rc 0, log `results/logs/E-0044-smoke10-tf5.log`) on code
+hash **60d2f12a584a14acfbd157fa485bfdb4b8ec31ac3172b7fe437894c646755359** (hash command, inside experiments/E-0044:
+`find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum`). smoke-start hash
+(`smoke_code_hash.txt`) = gate.json `code_hash` = launch-tree hash = 60d2f12a…. Supersedes smoke9 (f41ad280…).
+
+Changes since smoke9 (launch_3.md):
+1. `common.replay_status`: returns `ok` as soon as the current token reaches the wrong-character position w and every
+   emitted value char matches gold, **including a token that completes the gold value exactly** (no extra greedy step).
+   The overrun check (value char at the gold endpoint → `bad`) only sees characters of that same token (panel.py stops
+   at the first non-`short` status; before it the text ended at or before w < endpoint). Exact-match fixture now expects `ok`.
+2. `common.value_span(text, key, answer)`: a digit-free hex run shorter than 8 chars is a value when it is in the answer
+   position (only whitespace / quotes before it, a non-alphanumeric char or text end after it) and its first >= 4 chars
+   equal gold's. Prose checks kept. `detect_event` passes the gold answer.
+
+## exec_9 checks
+| check | expected | tolerance | actual |
+|---|---|---|---|
+| replay_status `…ab` gold: exact `ab` (no next char) | ok | exact | ok |
+| `abc`, `ab-` (from before w: `ab-`, `abf` in one token) | bad | exact | bad, bad, bad |
+| `ab"`, `ab\n`, EOS after `ab`, before w, wrong at w, nothing emitted | ok, ok, ok, short, bad, bad | exact | same |
+| gold `abcdf…`: ` abcde`, ` "abcde"`, ` abcde\n` | divergence, parsed abcde, prefix 4 | exact | same (eligible, ext tokens `d`,`df`… ) |
+| gold `abcdf…`: replay prefix ` ab`+`cd`, next `e` | divergence, eligible, `f` in gold_ext_tokens | exact | scored step 2, eligible, ext [`f`, `fb`] |
+| ` abcd` / full gold / ` abcdeg` / ` abc` | truncated / correct / malformed / malformed | exact | same |
+| prose ` The decade faced a bad cafe.`, ` I cannot find it.`, ` faced` (gold not `face…`) | malformed | exact | malformed |
+| earlier fixtures (correct, splice, near_miss, wrong_record, truncated, echoed key, fit_prompt) | unchanged | exact | PARSER_OK |
+| FP16 sanity (`results/heads`) | 0 events | exact | 0 / 20 |
+| r0 replay reproduces the generated token | ≥ 0.99 | — | 2/2 = 1.00 |
+| known-answer A / B / C | d 0.375 / 0 / kill [eligible_events] alone | exact | same (KNOWN_ANSWER_OK) |
+| score.py on results/smoke | value on every win/kill row, problems [] | — | yes; problems [], lock_ok true; gate passed |
+| smoke10 events vs smoke9 | same 2 events and outcomes | exact | item 2 (splice) r0-r3 bad; item 4 (near_miss) r1/r3 ok, r0/r2 bad; all n_cont 0 |
+
+Known-answer contrast (unchanged code path, re-run in smoke10): case A ta/tb differ by a known amount, pooled d = 0.375 =
+|rec(ta) − rec(tb)| (sign: all disagreements favour ta), headroom 0.27 − d_upper95 as reported; case B identical arms d = 0.
+
+---
+(previous smoke record follows)
+
 # E-0044 smoke — fix round exec_8 (launch_2.md issues; gs15 container 163f1ef530de, RTXPro6000, tf5 stack)
 
 Run **E-0044-smoke9-tf5** (`code/smoke.sh`, GPU 2, pid 25761, rc 0, 1796771169 → 1796771244, log
@@ -126,6 +165,22 @@ rows to `results/registered_verdict.json` (see report.md Problems).
 ## gs15 / tf5 smoke gate (code/gate.py, 2026-12-08T23:07:35)
 - passed: **True** []
 - code hash f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c (smoke start f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c; `find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum` inside experiments/E-0044)
+- FP16 sanity: 0 events / 20 prompts (expected 0, exact); backend {'transformers': '5.26.0', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'TF5': True, 'attn': 'sdpa451', 'attn_implementation': 'sdpa', 'hub_kernels': False, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'gs15_gpus': None}
+- r0 reproduces: 1.0 on 2 smoke events (threshold >= 0.99)
+- score.py verdict kill, problems []
+  - win eligible_events: 2.0 (not met)
+  - win disagreement_d_lower95: 0.0 (not met)
+  - win disagreement_d_upper95_headroom: -0.73 (not met)
+  - win union_recovery_upper95: 1.0 (met)
+  - kill eligible_events: 2.0 (met)
+  - kill disagreement_d_upper95: 1.0 (not met)
+  - kill union_recovery_upper95: 1.0 (not met)
+- same rows through score.py's FULL-results path (scratch copy as results/, deleted): verdict invalid, 7 problems (['eligible_events/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows'] ...), short {}
+- prereg rows applied as written (code/aggregate.py -> registered_verdict.json): kill ['eligible_events']
+
+## gs15 / tf5 smoke gate (code/gate.py, 2026-12-08T23:12:30)
+- passed: **True** []
+- code hash 60d2f12a584a14acfbd157fa485bfdb4b8ec31ac3172b7fe437894c646755359 (smoke start 60d2f12a584a14acfbd157fa485bfdb4b8ec31ac3172b7fe437894c646755359; `find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum` inside experiments/E-0044)
 - FP16 sanity: 0 events / 20 prompts (expected 0, exact); backend {'transformers': '5.26.0', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'TF5': True, 'attn': 'sdpa451', 'attn_implementation': 'sdpa', 'hub_kernels': False, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'gs15_gpus': None}
 - r0 reproduces: 1.0 on 2 smoke events (threshold >= 0.99)
 - score.py verdict kill, problems []

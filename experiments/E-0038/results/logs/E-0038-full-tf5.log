@@ -13,3 +13,18 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5   126.6s] window incumbent 0 1 0.09574965 last512 0.10449142
 [obj_tf5   148.8s] window incumbent 0 2 0.03402801 last512 0.04270742
 [obj_tf5   170.9s] window incumbent 0 3 0.03559163 last512 0.02121057
+[obj_tf5   192.6s] window incumbent 0 4 0.02963381 last512 0.02916384
+[obj_tf5   214.7s] window incumbent 0 5 0.03580297 last512 0.03000095
+[obj_tf5   236.9s] window incumbent 0 6 0.03234585 last512 0.03199772
+[obj_tf5   259.1s] window incumbent 0 7 0.02565275 last512 0.02851074
+[obj_tf5   281.2s] window incumbent 0 8 0.03009786 last512 0.03580357
+[obj_tf5   303.3s] window incumbent 0 9 0.03132688 last512 0.03927127
+[obj_tf5   325.5s] window incumbent 0 10 0.03145759 last512 0.02589092
+[obj_tf5   347.6s] window incumbent 0 11 0.03293181 last512 0.02981031
+[obj_tf5   369.7s] window incumbent 0 12 0.03125684 last512 0.03168679
+[obj_tf5   391.9s] window incumbent 0 13 0.03337511 last512 0.03400992
+[obj_tf5   414.0s] window incumbent 0 14 0.02616525 last512 0.016843
+[obj_tf5   436.2s] window incumbent 0 15 0.03176167 last512 0.03116506
+[obj_tf5   436.3s] objective incumbent 0 0.03529821 last512 0.03361412 agree 0.8613 353
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.43it/s]pseudo weight quantization...: 22it [00:00, 101.55it/s]pseudo weight quantization...: 33it [00:00, 97.94it/s] pseudo weight quantization...: 36it [00:00, 98.41it/s]
+[obj_tf5   459.2s] window dep0 0 0 0.02805117 last512 0.00517828

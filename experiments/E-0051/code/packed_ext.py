@@ -16,6 +16,10 @@ three things the prereg's configurations need and E-0048's PackedKIVICache refus
    so with rotation its flushed keys keep the non-zero pruned channels of fq(K_m H) H^T; exec_4 fix of unit check C), and (p @ deq(V H)) @ H^T * keep_v. K channels are then zero-masked, not gathered
    (with rotation the pruned channels of deq @ H^T are not zero before the mask). Layers flagged plain by
    set_layer_rotation are not rotated.
+4. Multi-token chunks after prefill (exec_9, launch_3 issue 1: the project's J pushes the last 512 tokens in stride-128
+   chunks): PackedCacheX.update / _update_stride follow TF5KIVIFakeCache._update_stride; the chunk attends with the
+   standard sdpa over [sink | dequantised packed part | FP part] (the packed decode kernel serves single-token steps
+   only). Stride-quantised keys are masked after quantisation (k_pre_len grows), as in the fake stride path.
 Everything else (sink lengths, residual flush, fp32 logits / softmax / PV, no km centring) is E-0048's.
 install() rebinds model.kivi_utils.forward_for_kivi_gemv and model.tf5.convert.make_kivi_cache (as E-0048's install())."""
 from typing import Any, Dict, Optional
@@ -208,6 +212,80 @@ class PackedCacheX(KP.PackedKIVICache):
         self.value_scale_cache.append(vscale)
         self.value_mn_cache.append(vmn)
         self.km.append(None)
+
+    # stride chunks (exec_9, launch_3 issue 1) -------------------------------------------------------------------------
+    def update(self, key_states, value_states, layer_idx, cache_kwargs: Optional[Dict[str, Any]] = None):
+        """E-0048's update (prefill / single-token decode) + multi-token chunks after prefill, which E-0048 refuses.
+        A chunk follows TF5KIVIFakeCache._update_stride (KV_STRIDE_KEEP=1, the default): the chunk's own keys stay FP,
+        the old FP residual keys are quantised in whole multiples of R, values keep the last R tokens FP. Its attention
+        is the standard sdpa over the returned K / V (kivi_utils.attention_forward, stride branch), here [sink |
+        dequantised (unpacked, un-rotated, masked) quant part | FP part] -- the same layout the fake cache returns."""
+        if not (len(self) > layer_idx and key_states.shape[-2] > 1):
+            return super().update(key_states, value_states, layer_idx, cache_kwargs)
+        if layer_idx == 0:
+            self.is_prefill = False
+            self._is_stride = True
+            self._seen_tokens += key_states.shape[-2]
+            self.n_stride_updates = getattr(self, 'n_stride_updates', 0) + 1
+        return self._update_stride(key_states, value_states, layer_idx)
+
+    def _quant_k_len(self, li):
+        mn = self.key_mn_trans_cache[li]
+        return 0 if mn is None else int(mn.shape[3]) * self.kivi_config.k_group_size[li]
+
+    def _update_stride(self, key_states, value_states, li):
+        import os
+        cfg = self.kivi_config
+        R = cfg.residual_length
+        S = int(getattr(cfg, 'sink', 0) or 0)
+        if os.environ.get('KV_STRIDE_KEEP', '1') != '1':
+            raise NotImplementedError('PackedCacheX stride: only the KV_STRIDE_KEEP=1 path (the fake default) is implemented')
+        # every quantised key so far must come from prefill / stride (masked after quantisation in the fake); keys
+        # flushed by a single-token decode (lazy_update, not masked after) before a chunk are not supported
+        if self._quant_k_len(li) != self.k_pre_len[li]:
+            raise NotImplementedError(f'layer {li}: stride chunk after decode-flushed keys '
+                                      f'({self._quant_k_len(li)} quantised, {self.k_pre_len[li]} from prefill / stride)')
+        # K
+        kf = self.key_states_full_cache[li]
+        ck = torch.cat([kf, key_states], 2) if kf is not None else key_states
+        n_old = ck.shape[2] - key_states.shape[2]
+        n_q = n_old - n_old % R
+        if n_q > 0:
+            if S > 0 and self.key_states_sink_cache[li] is None and self.key_states_quant_trans_cache[li] is None:
+                raise NotImplementedError(f'layer {li}: sink tokens first quantised in a stride chunk')
+            gk, bk = cfg.k_group_size[li], cfg.k_bits[li]
+            assert n_q % gk == 0, (n_q, gk)
+            kq, ks, kmn = quantize_and_pack(self._k_src(ck[:, :, :n_q, :], li).transpose(2, 3).contiguous(), gk, bk, 'k')
+            if self.key_states_quant_trans_cache[li] is not None:
+                self.key_states_quant_trans_cache[li] = torch.cat([self.key_states_quant_trans_cache[li], kq], kq_len_dim(bk))
+                self.key_scale_trans_cache[li] = torch.cat([self.key_scale_trans_cache[li], ks], 3)
+                self.key_mn_trans_cache[li] = torch.cat([self.key_mn_trans_cache[li], kmn], 3)
+            else:
+                self.key_states_quant_trans_cache[li], self.key_scale_trans_cache[li], self.key_mn_trans_cache[li] = kq, ks, kmn
+            self.k_pre_len[li] += n_q  # masked after quantisation, as the fake's _update_stride does
+        new_kf = ck[:, :, n_q:, :].contiguous()
+        self.key_states_full_cache[li] = new_kf
+        # V
+        cv = torch.cat([self.value_states_full_cache[li], value_states], 2)
+        if cv.shape[2] > R:
+            if S > 0 and self.value_states_sink_cache[li] is None and self.value_states_quant_cache[li] is None:
+                raise NotImplementedError(f'layer {li}: V sink tokens first quantised in a stride chunk')
+            gv, bv = cfg.v_group_size[li], cfg.v_bits[li]
+            vq, vs, vmn = quantize_and_pack(self._v_src(cv[:, :, :-R, :], li).contiguous(), gv, bv, 'v')
+            if self.value_states_quant_cache[li] is not None:
+                self.value_states_quant_cache[li] = torch.cat([self.value_states_quant_cache[li], vq], 2)
+                self.value_scale_cache[li] = torch.cat([self.value_scale_cache[li], vs], 2)
+                self.value_mn_cache[li] = torch.cat([self.value_mn_cache[li], vmn], 2)
+            else:
+                self.value_states_quant_cache[li], self.value_scale_cache[li], self.value_mn_cache[li] = vq, vs, vmn
+            cv = cv[:, :, -R:, :]
+        new_vf = cv.contiguous()
+        self.value_states_full_cache[li] = new_vf
+        Kd, Vd = self.dequant_kv(li)
+        dt = key_states.dtype
+        K = new_kf if Kd is None else torch.cat([Kd.to(dt), new_kf], 2)
+        V = new_vf if Vd is None else torch.cat([Vd.to(dt), new_vf], 2)
+        return K, V
 
     def lazy_update(self, layer_idx: int):
         cfg = self.kivi_config

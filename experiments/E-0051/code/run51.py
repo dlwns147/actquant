@@ -5,9 +5,9 @@ Phases (per configuration):
   sanity  gov window 0: prefill 7,680 tokens in each mode, compare per layer the K / V the decode reads (packed: unpacked
           + dequantised + un-rotated + masked; fake: its cache tensors) and the ThinK keep masks; then 1 decode step logits.
   j       JSD to FP16 (plain model loaded in torch.float16, one no-cache forward): gov 16 x 8,192 and wiki 32 x 2,048,
-          last 512 tokens: prefill L - 512, then 511 teacher-forced single-token decode steps (batches of --jb_gov /
-          --jb_wiki windows). Registered value (exec_7, PI decision): the document mean over ALL 512 positions (the
-          project's J: stride 128 is the chunk size of eval_loss, not a position selection).
+          last 512 tokens: prefill L - 512, then the 512 tokens in 4 stride-128 chunks through the cache (exec_9, launch_3
+          issue 1: the project's eval_loss path; both modes; batches of --jb_gov / --jb_wiki windows). Registered value
+          (exec_7, PI decision): the document mean over ALL 512 positions.
           Per token (all 512): JSD (nats), top-1 id, log p(top-1), top-1/top-2 margin of the mode; FP16 top-1.
   json    200 json_kv ~16K prompts, greedy 40 tokens (EOS stop), value parser = text up to the first '"'.
   niah    100 single-needle 32,752-token prompts, greedy 16 tokens, parser = first run of digits.
@@ -126,18 +126,28 @@ def jsd_lp(lp, lq):
     return 0.5 * ((lp.exp() * (lp - m)).sum(-1) + (lq.exp() * (lq - m)).sum(-1))
 
 
+STRIDE = 128  # the project's J: utils/eval.py eval_loss(prefill_prompt=True, last_tokens=512, stride=128)
+
+
 def mode_logits(M, X):
-    """X (b, L) -> (b, 512, V) logits: prefill L - 512 (last logit kept) + 511 teacher-forced single-token decode steps."""
-    P = X.shape[1] - ANS
+    """X (b, L) -> (b, 512, V) logits, the project's J path (eval_loss, prefill_prompt + last_tokens 512 + stride 128):
+    prefill L - 512 (its last logit kept: predicts token L - 512), then the last 512 tokens pushed through the cache in
+    4 chunks of 128 (multi-token stride updates in both modes); logits of the chunks' positions L-512..L-2 predict tokens
+    L-511..L-1; the last chunk's final logit (predicting beyond L) is dropped, as eval_loss's shift does. exec_9."""
+    L = X.shape[1]
+    P = L - ANS
     cache = new_cache(M)
     o = M(X[:, :P], cache=cache, use_cache=True, logits_to_keep=1)
-    outs = [o.logits[:, -1]]
-    for t in range(P, X.shape[1] - 1):
-        o = M(X[:, t:t + 1], cache=cache, use_cache=True)
-        outs.append(o.logits[:, -1])
+    outs = [o.logits[:, -1:]]
+    for s in range(P, L, STRIDE):
+        o = M(X[:, s:min(s + STRIDE, L)], cache=cache, use_cache=True)
+        outs.append(o.logits)
     ctype = type(cache).__name__
+    nst = getattr(cache, 'n_stride_updates', None)
     del cache, o
-    return torch.stack(outs, 1), ctype
+    lg = torch.cat(outs, 1)[:, :ANS]
+    assert lg.shape[1] == ANS, lg.shape
+    return lg, f'{ctype}(stride_updates={nst})' if nst is not None else ctype
 
 
 def phase_j(M, cdir, name):

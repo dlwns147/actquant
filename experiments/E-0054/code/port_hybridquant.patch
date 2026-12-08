@@ -1,0 +1,26 @@
+diff --git a/scripts/run_niah.py b/scripts/run_niah.py
+index 86cdb9e..552630f 100644
+--- a/scripts/run_niah.py
++++ b/scripts/run_niah.py
+@@ -65,7 +65,7 @@ def is_correct(answer: str, code: str) -> bool:
+ 
+ def filler_tokens(tok) -> list[int]:
+     from datasets import load_dataset
+-    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="train")
++    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
+     return tok(join_texts(ds["text"]), add_special_tokens=False)["input_ids"]
+ 
+ 
+diff --git a/src/hybridquant/data.py b/src/hybridquant/data.py
+index 114159f..1b9cfaf 100644
+--- a/src/hybridquant/data.py
++++ b/src/hybridquant/data.py
+@@ -57,7 +57,7 @@ def load_wikitext_docs(tok, n_docs: int, min_tokens: int, seed: int = 0):
+ 
+     key = ("wikitext2", getattr(tok, "name_or_path", id(tok)))
+     if key not in _TOKEN_CACHE:
+-        ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
++        ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+         _tokens(key, tok, join_texts(ds["text"]))
+     return windows_from_tokens(_TOKEN_CACHE[key], n_docs, min_tokens, seed, "wikitext2/test")
+ 

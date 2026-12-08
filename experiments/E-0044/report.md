@@ -1,6 +1,20 @@
-status: ready     # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running     # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0044
+
+**Status (exec_9, 2026-12-08 23:1x UTC, gs15 container 163f1ef530de): READY for the pre-launch check (fix round after
+launch_3.md, ok_to_launch false).** Code hash **60d2f12a584a14acfbd157fa485bfdb4b8ec31ac3172b7fe437894c646755359** (inside experiments/E-0044:
+`find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum`).
+Fixed: (1) `common.replay_status` returns `ok` once the current token reaches the wrong-character position with every
+emitted value char matching gold, including a token that completes the gold value exactly (no extra greedy step; the
+overrun check sees only that token's chars); exact-match fixture now expects `ok`. (2) `common.value_span(text, key,
+answer)` accepts a short digit-free hex run in the answer position when its first >= 4 chars match gold (fixture: gold
+`abcdf…`, output ` abcde` → divergence, prefix 4, eligible with `f` as the gold next token); prose checks kept and extended.
+Re-smoke **E-0044-smoke10-tf5** (GPU 2, rc 0, ~6 min incl. load) on exactly this tree: test_parser PARSER_OK,
+known-answer A/B/C exact, FP16 sanity 0/20, r0 reproduces 2/2, gate passed (smoke-start = gate = launch-tree hash
+60d2f12a…), score.py on results/smoke a value on every row, `problems: []`, lock_ok. Same 2 events and outcomes as
+smoke9 (all replays one token, so neither fix fired in the smoke). **Not launched.** Launch unchanged:
+`bash experiments/E-0044/code/launch.sh` from the project root.
 
 **Status (exec_8, 2026-12-08 23:1x UTC, gs15 container 163f1ef530de): READY for the pre-launch check (fix round after
 launch_2.md, ok_to_launch false).** Code hash **f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c** —
@@ -117,6 +131,10 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   smoke8; smoke.md: exec_8 section prepended, gate section appended; smoke_code_hash.txt new),
   results/logs/E-0044-smoke9-tf5.log}. Nothing outside E-0044 changed. Note: smoke9's launch chain was backgrounded as a
   whole (pid 25761 is the subshell that ran the stamped job; its `submitted` line landed before its `launch` line).
+- 2026-12-08 · exec_9: fixed launch_3.md issues 1-2 (replay_status exact-match → ok; value_span short hex run in the
+  answer position), new fixtures, re-ran smoke (E-0044-smoke10-tf5, GPU 2) + gate; status ready, hash 60d2f12a… ·
+  files changed: experiments/E-0044/{code/common.py, code/panel.py (docstring), code/test_parser.py, report.md,
+  jobs.jsonl, results/smoke/*, results/logs/E-0044-smoke10-tf5.log} (nothing outside E-0044).
 
 ## Implementation choices (where the prereg leaves room)
 - exec_7 FP16: the stack's `quant/awq_utils/auto_clip.apply_clip_asym` clamps the FP16 weight with the AWQ table's BF16
@@ -153,6 +171,7 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   a mod n_lanes, gen.py resumes partial shards; per-step logs `results/logs/E-0044-full-<step>[-a<a>].log`.
 
 ## Breakdown and outputs
+exec_9 smoke10: identical to smoke9 (item 2 splice: r0 `9`, r1 `8`, r2 `9`, r3 `8`, all bad; item 4 near_miss: r0 `f` bad, r1 `4` ok, r2 `6` bad, r3 `4` ok; disagree/union 0/0 and 1/1; n_cont 0 everywhere).
 Full run not started. exec_8 smoke9 = smoke8's 2 events with identical tokens, logits and outcomes (table below); every
 arm's replay is one token (n_cont 0): item 2 r0-r3 `bad` (wrong hex char), item 4 r1/r3 `ok`, r0/r2 `bad`. The new
 past-endpoint rule did not fire in the smoke (no replay reached the gold endpoint).
@@ -195,6 +214,9 @@ character stays below rank 5,000 in every arm.
 - Old items (prereg row overlap → rev 5; n85 ECC error; Slurm queue / maintenance) are closed.
 
 ## Cleanup
+- exec_9: nothing temporary created (test_parser ran with PYTHONDONTWRITEBYTECODE=1, no __pycache__). Overwritten by
+  smoke10: `results/smoke/{raw,per_unit.jsonl,metrics.json,breakdown.json,outputs.jsonl,registered_verdict.json,
+  score_out.txt,gate.json,known_answer/,test_parser.log,known_answer.log,smoke_code_hash.txt}`; smoke.md prepended. Kept: smoke10 log. No process of mine running (smoke10 ended rc 0).
 - exec_8: deleted `code/drive.sh`, `code/launch_full.sh` (obsolete launchers, 6.5 KB, in git history; they changed the
   code hash), scratchpad `gate_out.json`. Overwritten by smoke9: `results/smoke/{raw,per_unit.jsonl,metrics.json,
   breakdown.json,outputs.jsonl,registered_verdict.json,score_out.txt,gate.json,known_answer/,test_parser.log}`. Kept:

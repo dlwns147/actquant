@@ -1,2 +1,10 @@
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+searches +7, refs 15, papers 15 -> map 166 rows
+benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1): 0 papers, newest none, 0 searches -> scouts/261208-2306-leV0/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+2026-12-08T23:12:43.381885Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+waiting for a slot: 6/6 calls of this project
+slot free, starting
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)

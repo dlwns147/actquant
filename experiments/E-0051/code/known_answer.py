@@ -23,6 +23,13 @@ smoke's expected ids, and checks that each registered difference comes out with 
   K9 qwen3/s0le6 sanity.json: decode1_logit_maxabs := NaN and a 'nonfinite' entry; llama b2_g128_t1 sanity.json (old
      format, no 'nonfinite' key): layers[0].k.rel_mean := NaN  -> c4 fails for both models naming s0le6 / b2_g128_t1;
                                                                      every other criterion as in K0 (exec_8)
+     exec_9: the qwen3 'nonfinite' entries have phase_sanity's exact record shape (cfg included): one decode-logit entry
+     dict(cfg, what, value) and one cache entry dict(cfg, layer, what, nonfinite_packed, nonfinite_fake, rel_mean)
+  K10 llama/b3_g32_t1 json: fake keeps only json_000, packed only json_001 (zero common items) -> finalize exits 0;
+     diff / diff_pp None, c3_json fails for b3_g32_t1 with 'no common items'; llama incomplete (2 missing rows, no_common_items
+     ['b3_g32_t1/json']), every llama criterion fails, no finalize.done; qwen3 as in K0 (exec_9)
+  every case: acceptance.json, metrics.json, finalize.done and every per_unit.jsonl / outputs.jsonl line parse as STRICT JSON
+     (no NaN / Infinity tokens) (exec_9)
 score.py: a scratch copy of the experiment whose prereg.md carries
   ```predictions  {role: win, metric: acceptance, group: qwen3 | llama, direction: above, threshold: 0.999}
 (lock recomputed for the copy only) scores K6 -> promote (both rows met), K1+K2+K3 -> hold (both not met), K4 -> llama
@@ -34,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(EXP))
 L, Q = 'E-0051-smoke4-llama', 'E-0051-smoke4-qwen3'  # sanity / json / niah rows (smoke4)
-LJ = 'E-0051-smoke5-llama'  # J rows (exec_7 all-512 re-run)
+LJ = 'E-0051-smoke6-llama'  # J rows (exec_9 stride-128 re-run)
 EXPECT = 'qwen3=s0le6;llama=b3_g32_t1,b2_g128_t1'
 NI = 'gov=1,wiki=1,json=2,niah=2'
 shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
@@ -54,12 +61,38 @@ def case(name, mutate):
     p = subprocess.run([sys.executable, os.path.join(HERE, 'finalize.py'), '--raw', raw, '--out', out, '--cfgs_json', cfgs_json,
                         '--expect', EXPECT, '--n_items', NI], capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-2000:]
+    STRICT.append((name, strict_ok(out)))
     sc = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'score.py'), SE, '--results', name, '--boot', '200'],
                         capture_output=True, text=True, cwd=ROOT)
     assert sc.returncode == 0, sc.stderr[-2000:]
     S = json.loads(sc.stdout)
     return (json.load(open(os.path.join(out, 'metrics.json'))), json.load(open(os.path.join(out, 'acceptance.json'))),
             os.path.exists(os.path.join(out, 'finalize.done')), S)
+
+
+STRICT = []
+
+
+def _no_const(x):
+    raise ValueError(f'nonstandard JSON constant {x}')
+
+
+def strict_ok(out):
+    """Every JSON file finalize.py wrote parses with NaN / Infinity rejected."""
+    for fn in ('acceptance.json', 'metrics.json', 'finalize.done'):
+        f = os.path.join(out, fn)
+        if os.path.exists(f):
+            try:
+                json.loads(open(f).read(), parse_constant=_no_const)
+            except ValueError as e:
+                return f'{fn}: {e}'
+    for fn in ('per_unit.jsonl', 'outputs.jsonl'):
+        for i, ln in enumerate(open(os.path.join(out, fn))):
+            try:
+                json.loads(ln, parse_constant=_no_const)
+            except ValueError as e:
+                return f'{fn} line {i + 1}: {e}'
+    return True
 
 
 def rows(raw, run, cfg):
@@ -129,11 +162,21 @@ def m_k8(raw):
 
 def m_k9(raw):
     f = os.path.join(raw, Q, 's0le6', 'sanity.json'); s = json.load(open(f))
-    s['decode1_logit_maxabs'] = float('nan'); s['nonfinite'] = [dict(what='decode1_logit_maxabs', value=float('nan'))]
+    s['decode1_logit_maxabs'] = float('nan')  # exec_9: the exact record shapes phase_sanity (run51.py) emits
+    s['nonfinite'] = [dict(cfg='s0le6', what='decode1_logit_maxabs', value=float('nan')),
+                      dict(cfg='s0le6', layer=0, what='k_cache', nonfinite_packed=3, nonfinite_fake=0, rel_mean=float('nan'))]
+    s['n_nonfinite'] = len(s['nonfinite'])
     json.dump(s, open(f, 'w'))
     f = os.path.join(raw, L, 'b2_g128_t1', 'sanity.json'); s = json.load(open(f))
     s.pop('nonfinite', None); s['layers'][0]['k']['rel_mean'] = float('nan')
     json.dump(s, open(f, 'w'))
+
+
+def m_k10(raw):
+    p, R = rows(raw, L, 'b3_g32_t1')
+    R = [r for r in R if not (r['phase'] == 'json' and ((r['mode'] == 'fake' and r['item'] == 'json_001') or
+                                                        (r['mode'] == 'packed' and r['item'] == 'json_000')))]
+    write(p, R)
 
 
 def crit(A, m):
@@ -235,6 +278,21 @@ chk.append(('K9 sanity NaN: c4 fails, qwen3 names s0le6, llama names b2_g128_t1'
 ok9 = all({k: v for k, v in crit(A, m).items() if k != 'c4_no_error_nan'} == {k: v for k, v in K0c[m].items() if k != 'c4_no_error_nan'}
           for m in A)
 chk.append(('K9 every other criterion as in K0', True, ok9, ok9))
+
+M, A, done, S = case('K10', m_k10)
+e = M['llama']['b3_g32_t1']['json_exact']; c3 = A['llama']['c3_json']; cov = A['llama']['coverage']
+r3 = A['llama']['per_config'].get('b3_g32_t1', {}).get('c3_json', {})
+chk.append(('K10 zero common json items: diff / diff_pp None, n_paired 0, c3_json fails b3_g32_t1 (no common items)',
+            (None, None, 0, ['b3_g32_t1'], 'no common items'), (e.get('diff'), e.get('diff_pp'), e.get('n_paired'), c3['fails'], r3.get('undefined')),
+            e.get('diff') is None and e.get('diff_pp') is None and e.get('n_paired') == 0 and c3['fails'] == ['b3_g32_t1']
+            and r3.get('undefined') == 'no common items'))
+llama_any = any(v.get('pass_') for k, v in A['llama'].items() if isinstance(v, dict) and 'pass_' in v)
+chk.append(('K10 llama incomplete (2 missing rows, no_common_items b3_g32_t1/json), every llama criterion fails, no finalize.done; qwen3 as K0',
+            (2, ['b3_g32_t1/json'], False, False, True), (cov['n_missing'], cov['no_common_items'], llama_any, done, crit(A, 'qwen3') == K0c['qwen3']),
+            cov['n_missing'] == 2 and cov['no_common_items'] == ['b3_g32_t1/json'] and not llama_any and not done
+            and crit(A, 'qwen3') == K0c['qwen3']))
+bad = [(n, r) for n, r in STRICT if r is not True]
+chk.append(('every case: all finalize outputs are strict JSON (no NaN / Infinity tokens)', [], bad, not bad))
 
 for c in chk:
     print(json.dumps(dict(check=c[0], expected=c[1], actual=c[2], ok=bool(c[3]))))

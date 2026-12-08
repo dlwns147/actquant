@@ -73,6 +73,42 @@ R = list(last.values())
 os.makedirs(a.out, exist_ok=True)
 
 
+def jclean(x):
+    """exec_9 (launch_3 issue 3): nonfinite floats -> 'nan' / 'inf' / '-inf' strings (numpy scalars -> Python), so every
+    file is strict JSON (json.dump(..., allow_nan=False))."""
+    if isinstance(x, (float, np.floating)):
+        x = float(x)
+        return x if math.isfinite(x) else ('nan' if x != x else ('inf' if x > 0 else '-inf'))
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, (np.bool_,)):
+        return bool(x)
+    if isinstance(x, dict):
+        return {k: jclean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jclean(v) for v in x]
+    return x
+
+
+def jdumps(x):
+    return json.dumps(jclean(x), allow_nan=False)
+
+
+def jdump(x, path):
+    json.dump(jclean(x), open(path, 'w'), indent=1, allow_nan=False)
+
+
+def fnum(x, f='.5f'):
+    """breakdown.md cell: a number, or 'undef' for None / a nonfinite string (exec_9)."""
+    return format(x, f) if isinstance(x, (int, float)) and not isinstance(x, bool) else 'undef'
+
+
+def fv(r):
+    """A row's value as a float; a missing / non-numeric value is NaN (exec_9)."""
+    v = r.get('value')
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else float('nan')
+
+
 def kind_of(r):
     return r['corpus'] if r['phase'] == 'j' else r['phase']
 
@@ -85,23 +121,27 @@ for m in sorted(set(EXPECT) | {r['model'] for r in R}):
     miss = [(c, k, it, md) for c in exp for k in ITEMS for it in ITEMS[k] for md in MODES if (m, c, k, it, md) not in have]
     unexp = sorted({(r['cfg'], kind_of(r), r['item']) for r in R if r['model'] == m and
                     (r['cfg'] not in exp or r['item'] not in ITEMS[kind_of(r)])})
-    COV[m] = dict(expected_cfgs=exp, expected_items={k: len(v) for k, v in ITEMS.items()},
+    # exec_9 (launch_3 issue 4): a (configuration, task) whose fake and packed rows share no expected item id has no
+    # paired difference; it is listed and the model is incomplete (it is also counted in the missing rows above)
+    nocommon = sorted(f'{c}/{k}' for c in exp for k in ITEMS
+                      if not any((m, c, k, it, 'fake') in have and (m, c, k, it, 'packed') in have for it in ITEMS[k]))
+    COV[m] = dict(expected_cfgs=exp, no_common_items=nocommon, expected_items={k: len(v) for k, v in ITEMS.items()},
                   n_expected_rows=len(exp) * sum(len(v) for v in ITEMS.values()) * 2, n_missing=len(miss),
                   missing_by_cfg_task={f'{c}/{k}': sum(1 for x in miss if x[0] == c and x[1] == k) for c in exp for k in ITEMS
                                        if any(x[0] == c and x[1] == k for x in miss)},
                   missing_examples=miss[:10], n_unexpected=len(unexp), unexpected_examples=unexp[:10],
-                  complete=bool(exp) and not miss)
+                  complete=bool(exp) and not miss and not nocommon)
 R = [r for r in R if r['cfg'] in EXPECT.get(r['model'], []) and r['item'] in ITEMS[kind_of(r)]]
 
 # per_unit.jsonl ---------------------------------------------------------------------------------------------------------
 with open(os.path.join(a.out, 'per_unit.jsonl'), 'w') as f:
     for r in sorted(R, key=lambda r: (r['model'], r['cfg'], r['item'], r['mode'])):
         kind = r['corpus'] if r['phase'] == 'j' else r['phase']
-        f.write(json.dumps(dict(metric=METRIC[kind], group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}", value=r['value'],
+        f.write(jdumps(dict(metric=METRIC[kind], group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}", value=r['value'],
                                 by=dict(model=r['model'], configuration=f"{r['model']}/{r['cfg']}", metric=METRIC[kind],
                                         context_length=CTX[kind]))) + '\n')
         if 'value_all512' in r:
-            f.write(json.dumps(dict(metric=METRIC[kind] + '_all512', group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}",
+            f.write(jdumps(dict(metric=METRIC[kind] + '_all512', group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}",
                                     value=r['value_all512'], by=dict(model=r['model'], configuration=f"{r['model']}/{r['cfg']}",
                                                                       metric=METRIC[kind] + '_all512', context_length=CTX[kind]))) + '\n')
 
@@ -152,7 +192,7 @@ with open(os.path.join(a.out, 'outputs.jsonl'), 'w') as f:
                        top5_at_div=(dict(fake=fk['top5'][fd] if fd < len(fk['top5']) else None,
                                          packed=pk['top5'][fd] if fd < len(pk['top5']) else None) if fd is not None else None))
         div[(m, cfg, item)] = rec
-        f.write(json.dumps(rec) + '\n')
+        f.write(jdumps(rec) + '\n')
 
 # metrics.json ------------------------------------------------------------------------------------------------------------
 rng = np.random.default_rng(0)
@@ -210,8 +250,9 @@ for m, cfgs in M.items():
                 rr = sorted(modes.get(mode, []), key=lambda r: r['item'])
                 if not rr:
                     continue
-                vals = [r['value'] for r in rr]
-                e[mode] = dict(n=len(rr), mean=float(np.mean(vals)), nan=int(sum(r['nan'] for r in rr)),
+                # exec_9: a non-numeric / missing value enters the mean as NaN (c1 / c2 / c4 then name it), not a TypeError
+                vals = [fv(r) for r in rr]
+                e[mode] = dict(n=len(rr), mean=float(np.mean(vals)), nan=int(sum(r.get('nan', 0) for r in rr)),
                                mean_all512=(float(np.mean([r['value_all512'] for r in rr])) if all('value_all512' in r for r in rr) else None),
                                seconds=float(sum(r.get('seconds', 0) for r in rr)) if kind in ('json', 'niah') else
                                float(sum(r['seconds_batch'] / r['batch'] for r in rr)),
@@ -219,20 +260,24 @@ for m, cfgs in M.items():
                 if kind in ('json', 'niah'):
                     e[mode]['mean_n_gen'] = float(np.mean([r['n_gen'] for r in rr]))
             if 'fake' in e and 'packed' in e:
-                f_ = {r['item']: r['value'] for r in modes['fake']}; p_ = {r['item']: r['value'] for r in modes['packed']}
+                f_ = {r['item']: fv(r) for r in modes['fake']}; p_ = {r['item']: fv(r) for r in modes['packed']}
                 common = sorted(set(f_) & set(p_))
                 dd = [p_[i] - f_[i] for i in common]
                 e['n_paired'] = len(common)
-                e['diff'] = float(np.mean(dd)) if dd else None
+                e['diff'] = float(np.mean(dd)) if dd else None  # exec_9: zero common items -> undefined (None)
+                if not common:
+                    e['no_common_items'] = True
                 if kind in ('gov', 'wiki'):
-                    fm = float(np.mean([f_[i] for i in common]))
-                    e['rel_diff'] = float(np.mean(dd) / fm) if fm else None
+                    fm = float(np.mean([f_[i] for i in common])) if common else None
+                    e['rel_diff'] = (float(np.mean(dd) / fm) if fm and math.isfinite(fm) and math.isfinite(float(np.mean(dd)))
+                                     else None)
                     fa = {r['item']: r.get('value_all512') for r in modes['fake']}; pa = {r['item']: r.get('value_all512') for r in modes['packed']}
                     if all(fa[i] is not None and pa[i] is not None for i in common) and common:
                         fma = float(np.mean([fa[i] for i in common]))
                         e['rel_diff_all512'] = float(np.mean([pa[i] - fa[i] for i in common]) / fma) if fma else None
                 else:
-                    e['diff_pp'] = 100 * e['diff']; e['ci95_pp'] = [100 * x if x is not None else None for x in boot_ci(dd)]
+                    e['diff_pp'] = 100 * e['diff'] if e['diff'] is not None else None
+                    e['ci95_pp'] = [100 * x if x is not None else None for x in boot_ci(dd)]
                 divs = [div[(m, cfg, i)].get('first_divergence_step') for i in common if (m, cfg, i) in div]
                 e['n_diverged'] = int(sum(x is not None for x in divs))
                 e['first_divergence_median'] = float(np.median([x for x in divs if x is not None])) if any(x is not None for x in divs) else None
@@ -293,8 +338,13 @@ for m in sorted(EXPECT):
             if not e or 'diff_pp' not in e:
                 continue
             lo, hi = e['ci95_pp']
-            ok = abs(e['diff_pp']) <= 1.5 and lo <= 0 <= hi
-            rows[c] = dict(fake=e['fake']['mean'], packed=e['packed']['mean'], diff_pp=e['diff_pp'], ci95_pp=e['ci95_pp'], pass_=ok)
+            d_ = e['diff_pp']
+            # exec_9: undefined (no common items) or nonfinite difference / interval -> fails with the reason
+            defined = all(isinstance(x, (int, float)) and math.isfinite(x) for x in (d_, lo, hi))
+            ok = bool(defined and abs(d_) <= 1.5 and lo <= 0 <= hi)
+            rows[c] = dict(fake=e['fake']['mean'], packed=e['packed']['mean'], diff_pp=d_, ci95_pp=e['ci95_pp'], n_paired=e['n_paired'],
+                           undefined=None if defined else ('no common items' if not e['n_paired'] else 'nonfinite difference / interval'),
+                           pass_=ok)
             A['per_config'].setdefault(c, {})[f'c3_{kind}'] = rows[c]
             if not ok:
                 fails.append(c)
@@ -304,7 +354,7 @@ for m in sorted(EXPECT):
         for c in names:
             mm = M[m][c].get(kind, {})
             if 'fake' in mm and 'packed' in mm:
-                items[c] = ({r['item']: r['value'] for r in mm['fake']}, {r['item']: r['value'] for r in mm['packed']})
+                items[c] = ({r['item']: fv(r) for r in mm['fake']}, {r['item']: fv(r) for r in mm['packed']})
         cs = sorted(items)
         for i in range(len(cs)):
             for j in range(i + 1, len(cs)):
@@ -314,7 +364,7 @@ for m in sorted(EXPECT):
                     continue
                 dfk = [fi[k] - fj[k] for k in com]
                 lo, hi = boot_ci(dfk)
-                if lo is not None and (lo > 0 or hi < 0):
+                if lo is not None and math.isfinite(lo) and math.isfinite(hi) and (lo > 0 or hi < 0):
                     dpk = float(np.mean([pi[k] - pj[k] for k in com]))
                     s = (cs[i], cs[j], float(np.mean(dfk)), dpk)
                     sep.append(s)
@@ -327,12 +377,12 @@ for m in sorted(EXPECT):
     nans = [(c, k, md) for c in names for k, e in metrics[m][c].items() if not k.startswith('_') for md in MODES
             if isinstance(e, dict) and e.get(md, {}).get('nan')]
     rowbad = sorted({(r['cfg'], kind_of(r), r['mode']) for r in R if r['model'] == m and
-                     not (isinstance(r['value'], (int, float)) and math.isfinite(r['value']))})
+                     not math.isfinite(fv(r))})
     san = []
     for (mm, c), sv in sorted(SAN.items()):
         if mm != m:
             continue
-        san.extend(dict(cfg=c, **x) for x in sv.get('nonfinite', []))
+        san.extend({**x, 'cfg': c} for x in sv.get('nonfinite', []))  # exec_9 (launch_3 issue 2): x carries cfg already
         if not sv.get('nonfinite'):
             san.extend(dict(cfg=c, what=f'sanity.json {pth}', value=v) for pth, v in nonfinite_leaves(sv))
     for (mm, c), rec in sorted(INFO.items()):
@@ -345,13 +395,14 @@ for m in sorted(EXPECT):
                                 pass_=not errs and not nans and not rowbad and not san and not C4_EXTRA)
     A['n_cfg'] = len(names)
     A['complete'] = COV[m]['complete']
-    A['c0_complete'] = dict(n_missing=COV[m]['n_missing'], missing_by_cfg_task=COV[m]['missing_by_cfg_task'], pass_=COV[m]['complete'])
+    A['c0_complete'] = dict(n_missing=COV[m]['n_missing'], missing_by_cfg_task=COV[m]['missing_by_cfg_task'],
+                            no_common_items=COV[m]['no_common_items'], pass_=COV[m]['complete'])
     for k, v in A.items():  # a criterion passes only on a complete model
         if isinstance(v, dict) and 'pass_' in v and k != 'c0_complete':
             v['pass_computed'] = v['pass_']; v['pass_'] = bool(v['pass_'] and A['complete'])
     acc[m] = A
-json.dump(metrics, open(os.path.join(a.out, 'metrics.json'), 'w'), indent=1)
-json.dump(acc, open(os.path.join(a.out, 'acceptance.json'), 'w'), indent=1)
+jdump(metrics, os.path.join(a.out, 'metrics.json'))
+jdump(acc, os.path.join(a.out, 'acceptance.json'))
 
 # breakdown.md -----------------------------------------------------------------------------------------------------------
 L = ['# E-0051 breakdown (model x configuration x metric; context length in the metric name)', '',
@@ -363,14 +414,18 @@ for m in sorted(metrics):
             if k.startswith('_') or 'fake' not in e or 'packed' not in e:
                 continue
             kind = [x for x, y in METRIC.items() if y == k][0]
-            rel = f"{100 * e['rel_diff']:+.2f}%" if e.get('rel_diff') is not None else (f"[{e['ci95_pp'][0]:+.1f}, {e['ci95_pp'][1]:+.1f}]" if e.get('ci95_pp') else '')
-            L.append(f"| {m} | {c} | {k} ({CTX[kind]}) | {e['n_paired']} | {e['fake']['mean']:.5f} | {e['packed']['mean']:.5f} | {e['diff']:+.5f} | {rel} | "
-                     f"{e['n_diverged']} | {e['fake']['seconds']:.0f} / {e['packed']['seconds']:.0f} | {e['fake']['peak_GiB']:.1f} / {e['packed']['peak_GiB']:.1f} |")
+            if kind in ('gov', 'wiki'):
+                rel = f"{fnum(100 * e['rel_diff'], '+.2f')}%" if e.get('rel_diff') is not None else 'undef'
+            else:
+                ci = e.get('ci95_pp') or [None, None]
+                rel = f"[{fnum(ci[0], '+.1f')}, {fnum(ci[1], '+.1f')}]"
+            L.append(f"| {m} | {c} | {k} ({CTX[kind]}) | {e['n_paired']} | {fnum(e['fake']['mean'])} | {fnum(e['packed']['mean'])} | {fnum(e['diff'], '+.5f')} | {rel} | "
+                     f"{e['n_diverged']} | {fnum(e['fake']['seconds'], '.0f')} / {fnum(e['packed']['seconds'], '.0f')} | {fnum(e['fake']['peak_GiB'], '.1f')} / {fnum(e['packed']['peak_GiB'], '.1f')} |")
 open(os.path.join(a.out, 'breakdown.md'), 'w').write('\n'.join(L) + '\n')
 # acceptance rows for score.py (metric 'acceptance', group = model, value 1 pass / 0 fail) -----------------------------------
 with open(os.path.join(a.out, 'per_unit.jsonl'), 'a') as f:
     def arow(m, unit, ok, cfg='all', crit='', ctx='all'):
-        f.write(json.dumps(dict(metric='acceptance', group=m, unit=f'{m}/{unit}', value=1.0 if ok else 0.0,
+        f.write(jdumps(dict(metric='acceptance', group=m, unit=f'{m}/{unit}', value=1.0 if ok else 0.0,
                                 by=dict(model=m, configuration=f'{m}/{cfg}', metric=f'acceptance_{crit}', context_length=ctx))) + '\n')
     for m, A in acc.items():
         arow(m, 'c0_complete', A['c0_complete']['pass_'], crit='c0_complete')
@@ -393,7 +448,7 @@ done = dict(runs=[os.path.basename(d) for d in runs], n_rows=len(R), models={m: 
 if os.path.exists(os.path.join(a.out, 'finalize.done')):
     os.remove(os.path.join(a.out, 'finalize.done'))
 if all(COV[m]['complete'] for m in EXPECT):
-    json.dump(done, open(os.path.join(a.out, 'finalize.done'), 'w'), indent=1)
+    jdump(done, os.path.join(a.out, 'finalize.done'))
 else:
     print('INCOMPLETE: ' + json.dumps({m: dict(n_missing=COV[m]['n_missing'], by=COV[m]['missing_by_cfg_task'],
                                                 n_unexpected=COV[m]['n_unexpected']) for m in COV})[:2000])

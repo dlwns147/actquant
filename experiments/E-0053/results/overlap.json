@@ -1,0 +1,22 @@
+{
+ "icl_trec_coarse": {
+  "n_train": 5452,
+  "n_test_split": 500,
+  "test_split_in_train": 10
+ },
+ "icl_trec_fine": {
+  "n_train": 5452,
+  "n_test_split": 500,
+  "test_split_in_train": 10
+ },
+ "icl_banking77": {
+  "n_train": 10003,
+  "n_test_split": 3080,
+  "test_split_in_train": 6
+ },
+ "icl_clinic150": {
+  "n_train": 15250,
+  "n_test_split": 3100,
+  "test_split_in_train": 3
+ }
+}

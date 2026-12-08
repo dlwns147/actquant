@@ -1,0 +1,15 @@
+# E-0054: published r2_niah_4b settings restricted to 16K and the fp / KV2+fp cells (published KV2 16K = 0.92), local model path
+model: /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B
+dtype: auto
+dataset: niah
+context_lens: [16384]
+depths: [0.1, 0.3, 0.5, 0.7, 0.9]
+n_per_depth: 10
+needle_seed: 0
+max_new_tokens: 32
+cells:
+- {kv_bits: 16, state_bits: 16, error_feedback: false}
+- {kv_bits: 2, state_bits: 16, error_feedback: false}
+seeds: [0]
+batch_size: 1
+out: /SSD/actquant_rloop/work/rloop/experiments/E-0054/results/niah/4b.jsonl
