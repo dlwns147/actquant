@@ -80,7 +80,7 @@
 - D-043 · 2026-12-09 · all · "그니까 뭘 복사하고있었는데? 모델 같은 거는 SSD 에 받으라고"
   - PI reading: models and other large downloads live on gs15 /SSD (keep /SSD/actquant_rloop/models; download new ones there), never on /NAS; /NAS holds only code and records (git clones). Narrows D-042: after the runs end, delete /SSD/actquant_rloop's experiment folders and assets, keep models/.
 - D-044 · 2026-12-09 · all · "다음부턴 컨테이너 만들떄 is sandbox 설정하셈 bypasspermission 쓰게"
-  - PI reading: every container we create gets `-e IS_SANDBOX=1` (so Claude Code can run with bypassPermissions as root inside it); aqrl_main as created 12-09 lacks it: until it is recreated, start Claude in it with `docker exec -e IS_SANDBOX=1 -it aqrl_main bash` (or `export IS_SANDBOX=1`).
+  - PI reading: every container we create gets `-e IS_SANDBOX=1` (so Claude Code can run with bypassPermissions as root inside it); aqrl_main as created 12-09 lacks it: recreated 12-09 04:3x by the PI with IS_SANDBOX=1 from the committed image actquant:tf5-gs15-main (the old container's installs — git, /root/.claude, /root/.codex — preserved via docker commit).
 
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)

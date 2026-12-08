@@ -11,9 +11,9 @@ helpers (03:2x) and will not run again until the user says so.
 - /NAS small-file ops are slow (~0.25 s each): logs, temp files, eval data and models on /SSD (process/memory.md).
 
 ## On arrival (inside aqrl_main on gs15, as root)
-0. Enter with IS_SANDBOX set (D-044): `docker exec -e IS_SANDBOX=1 -it aqrl_main bash` (aqrl_main was created without
-   it; when it is next recreated add `-e IS_SANDBOX=1` to docker run, together with -v /NAS:/NAS -v /SSD:/SSD
-   --gpus all --ipc=host --shm-size=64g --restart unless-stopped and the offline env).
+0. aqrl_main was recreated 12-09 04:3x with IS_SANDBOX=1 (D-044) from image actquant:tf5-gs15-main (= the old
+   container committed, so git and the /root/.claude, /root/.codex folders are kept); mounts /NAS, /SSD; 8 GPUs.
+   claude / codex binaries are not on PATH yet: install them (step 1).
 1. Tools missing in the image: `apt-get update && apt-get install -y git` (git is not in actquant:tf5-gs15);
    install Claude Code and codex (npm / native installer) and log in (the user, interactively). Keep credentials and
    the GitHub push key readable by root only (eco_user is a shared account).
