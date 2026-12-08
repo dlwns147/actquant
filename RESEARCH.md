@@ -14,8 +14,9 @@ Updated: 2026-12-09 07:25 KST
   (KV handoff) Claude REJECT -> 3t3O adopted 0. E-0038 RUNNING E-0038-full-tf5 (GPU 5, ~2 h; launch_3 issue = pre-lock exposure: distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> finalize, score, audit; E-0051 launch_2 false (NaN
   handling) -> exec_8 Sonnet. E-0054 (Opus, GPUs 3,4): reproduce HybridQuant / GGA / PACE on 2B+4B (engineering).
 - T-4: E-0049 byte-matched shards done (rc 0), finalized + scored 23:20: computed verdict KILL (gga4_bm - uni4 NLL
-  +0.0070, lower95 +0.0058, n 200) - NOT FINAL (audit_3 running; breakdown pending). GPUs 6,7 free: blocked until
-  the leV0 gate (2 candidates, T-1) or Q-008 (hybrid stack) gives work; E-0054 may take them. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
+  +0.0070, lower95 +0.0058, n 200) - NOT FINAL (audit_3 running; breakdown pending). leV0 gate: 0 adopted (K1 incremental, K2
+  association). E-0051 RUNNING (launch_4 ok) E-0051-full-qwen3 / -llama-a / -llama-b on GPUs 0,1,6 -> finalize -> audit.
+  GPU 7 free: blocked until Q-008 (hybrid stack) or a new gated candidate. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.
 - D-049: GPU + result checks every <=30 min (probe site_status.gs15-nas.sh: free GPU = idle lane, 10 min). Armed wait: watch.py --until 22:45 UTC; full hourly check 23:05 (kit pull,

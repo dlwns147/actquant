@@ -1,0 +1,50 @@
+{
+ "constrained_ok|fp16": {
+  "n": 12,
+  "mean": 0.0
+ },
+ "calibrated_ok|fp16": {
+  "n": 12,
+  "mean": 0.08333333333333333
+ },
+ "agree_stored_r17|fp16": {
+  "n": 12,
+  "mean": 1.0
+ },
+ "sec_per_item|fp16": {
+  "n": 12,
+  "mean": 10.840833333333334
+ },
+ "constrained_ok|finals:13": {
+  "n": 12,
+  "mean": 0.9166666666666666
+ },
+ "calibrated_ok|finals:13": {
+  "n": 12,
+  "mean": 0.5833333333333334
+ },
+ "agree_stored_r17|finals:13": {
+  "n": 12,
+  "mean": 0.9166666666666666
+ },
+ "sec_per_item|finals:13": {
+  "n": 12,
+  "mean": 11.035833333333334
+ },
+ "constrained_ok|s0le:6": {
+  "n": 12,
+  "mean": 0.25
+ },
+ "calibrated_ok|s0le:6": {
+  "n": 12,
+  "mean": 0.4166666666666667
+ },
+ "agree_stored_r17|s0le:6": {
+  "n": 12,
+  "mean": 0.75
+ },
+ "sec_per_item|s0le:6": {
+  "n": 12,
+  "mean": 10.963333333333333
+ }
+}

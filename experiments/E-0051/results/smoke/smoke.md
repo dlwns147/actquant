@@ -1,6 +1,8 @@
-# E-0051 smoke (exec_7 J re-run, 2026-12-09; exec_6 fix round after launch_1; earlier rounds: exec_3..exec_5)
+# E-0051 smoke (exec_9 stride-128 J re-run, 2026-12-09; earlier rounds exec_3..exec_8 below)
 
-**exec_7 (current; see the section "exec_7" at the end).** Code hash for the pre-launch check:
+**exec_9 (current; see the section "exec_9" at the end).** Code hash for the pre-launch check:
+`aaffe4cf7167a033a71daa057a8b274e0aebcf16f351dc6dace1d372e3264a8e`. Older sections are kept for the record; their J values
+(exec_6 stride-selected, exec_7 single-token all-512) are superseded by E-0051-smoke7-*. Former header: **exec_7 (current; see the section "exec_7" at the end).** Code hash for the pre-launch check:
 `44679b3bea670979423dcbeac2424b70339fb1408828d20b4193c49c2e2c4054`. The exec_6 text below is kept for the record; its
 stride-128 J (item 2, "Production-scorer smoke" c2 values) is superseded by the all-512 J of E-0051-smoke5-*.
 

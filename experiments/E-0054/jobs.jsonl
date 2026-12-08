@@ -2,3 +2,4 @@
 {"run_id": "E-0054-smoke-4b", "event": "submitted", "pid": 36164, "host": "163f1ef530de"}
 {"run_id": "E-0054-smoke-2b", "exp": "E-0054", "event": "launch", "launched": "2026-12-08T23:17:41+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPRO6000", "log": "experiments/E-0054/results/logs/E-0054-smoke-2b.log", "cmd": "bash experiments/E-0054/code/smoke.sh 2b", "code_rev": "e68f06127d6353c6", "smoke": "experiments/E-0054/results/smoke/", "status": "running"}
 {"run_id": "E-0054-smoke-2b", "event": "submitted", "pid": 36166, "host": "163f1ef530de"}
+{"run_id": "E-0054-smoke-2b", "status": "done", "rc": 0, "start": 1796771861, "end": 1796772121}

@@ -1,0 +1,2 @@
+{"arm": "fp", "idx": 0, "n_tok": 256, "finished": false, "nll": 0.12656009197235107, "top1_tgt": 0.9921875, "sec": 18.450738191604614, "model": "Qwen3.5-4B", "resident_bits_per_value": null, "nll_0": 0.12656009197235107}
+{"arm": "fp", "idx": 1, "n_tok": 256, "finished": false, "nll": 0.08896005153656006, "top1_tgt": 1.0, "sec": 17.763347387313843, "model": "Qwen3.5-4B", "resident_bits_per_value": null, "nll_0": 0.08896005153656006}
