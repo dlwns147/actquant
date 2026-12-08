@@ -7,3 +7,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-08) lesson: never run docker prune / system-wide cleanup on shared servers (gs15, gs14): only our image tags, aqrl_* containers and /SSD/actquant_rloop.
 - (12-08) preference: the user wants short Korean progress notes every hour, and the template update applied when it changes.
 - (12-09) pointer: records are pushed hourly to branch rloop-records of github.com/dlwns147/actquant by tools/push_records.sh (D-035); main and the user's working tree are never committed.
+- (12-09) pointer: the PI moved to gs15 inside aqrl_main at /NAS/SJ/actquant/rloop (MOVE.md); the login-node checkout is a stale copy until the records branch is pulled back.
