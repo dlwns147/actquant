@@ -10,7 +10,7 @@ usage: python3 objective_tf5.py --endpoints <json list of {name, arch, arch_hash
 cwd: anywhere; the tf5 tree is E0038_SEARCH (default /SSD/actquant_rloop/E-0038/search_tf5)."""
 import argparse, json, os, sys, time
 SEARCH = os.environ.get('E0038_SEARCH', '/SSD/actquant_rloop/E-0038/search_tf5')
-E = '/NAS/SJ/actquant/rloop/experiments/E-0038'
+E = '/SSD/actquant_rloop/work/rloop/experiments/E-0038'
 MP = '/SSD/huggingface/Qwen/Qwen3-8B'
 AWQ = 'save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16'
 NTOK = 16384; ANS = 512

@@ -1,0 +1,25 @@
+{
+ "macro_delta_lower_pp": {
+  "dependency_vs_matched": [
+   0.0
+  ]
+ },
+ "macro_delta_upper_pp": {
+  "dependency_vs_matched": [
+   0.0
+  ]
+ },
+ "macro_delta_pp": {
+  "dependency_vs_matched": [
+   0.0
+  ]
+ },
+ "accuracy_pct": {
+  "dependency_pick": {
+   "json_kv": 100.0
+  },
+  "matched_pick": {
+   "json_kv": 100.0
+  }
+ }
+}

@@ -1,0 +1,25 @@
+START 1796634439 n11 GPUS=
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038
+[cpu_job] leesangjun_actquant_1749861_13066: python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase rank --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results
+911ad62f78aace84c0424945da5c47fae4b8cfb139bcf5ef87186fcc6594f401
+[stage] /local-data/leesangjun/leesangjun_actquant_1749861_13066 (synced to /home1 every 10 min and at exit)
+[rerank_v2     0.3s] endpoints 0 / 1914
+[rerank_v2    11.6s] endpoints 200 / 1914
+[rerank_v2    16.5s] endpoints 400 / 1914
+[rerank_v2    21.8s] endpoints 600 / 1914
+[rerank_v2    27.3s] endpoints 800 / 1914
+[rerank_v2    35.5s] endpoints 1000 / 1914
+[rerank_v2    41.0s] endpoints 1200 / 1914
+[rerank_v2    46.9s] endpoints 1400 / 1914
+[rerank_v2    54.7s] endpoints 1600 / 1914
+[rerank_v2    63.3s] endpoints 1800 / 1914
+[rerank_v2    71.6s] dep [('dep0', 0.28723), ('dep1', 0.26477), ('mat3', 0.26074), ('mat2', 0.25977), ('mat4', 0.25757), ('dep5', 0.25684), ('mat6', 0.2561), ('dep7', 0.2561)]
+[rerank_v2    71.6s] mat [('dep0', 1546, 1546, 0.28723), ('matv2_1', 1707, 1547, 0.26477), ('mat3', 954, 954, 0.26074), ('mat2', 956, 956, 0.25977), ('mat4', 955, 955, 0.25757), ('matv2_5', 1009, 899, 0.25684), ('mat6', 922, 922, 0.2561), ('matv2_7', 510, 310, 0.2561)]
+[rerank_v2    71.6s] strata_v2 814 missing objective records ['matv2_1', 'matv2_5', 'matv2_7'] smoke endpoint ['dep7'] hold False
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1749861_13066
+leesangjun_actquant_1749861_13066
+leesangjun_actquant_1749861_13066
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+EXIT 0 1796635512

@@ -1,1 +1,1 @@
-{}
+{"llama": {"c1_rank_gov": true, "c1_rank_wiki": true, "c2_rel_J": true, "c3_json": true, "c3_niah": true, "c4_no_error_nan": true}, "qwen3": {"c1_rank_gov": true, "c1_rank_wiki": true, "c2_rel_J": true, "c3_json": true, "c3_niah": true, "c4_no_error_nan": true}}

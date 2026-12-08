@@ -90,6 +90,9 @@
 - D-046 · 2026-12-09 · PI · "GPU 많으니까 기존 제안되거나 새로운 gap idea 등 제안해서 테스트 해 목표가 뭔지 알지?"
   - PI reading: idle gs15 GPUs -> a scout batch now (new input: E-0050 scored, new areas: search algorithms, sensitivity / rate-distortion, length dependence / T-3) and the idea board; candidates still pass the value gate; goal = CHARTER §1 (beat knapsack AND grid at equal memory).
 
+- D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
+  - PI reading: /SSD/actquant -> /SSD/actquant_rloop/work (symlink, same checkout); continue in this container (163f1ef530de, Cursor session); hourly check + kit pull; idle GPUs are filled by the idle order (locked runs, adopted PoCs, gate of the prGv batch + old ideas/gaps, new batches) — candidates still pass the value gate.
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)

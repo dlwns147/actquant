@@ -46,6 +46,6 @@ facts here; research state stays in the other files. -->
   (gsai-login-2: remote -> lab_desktop -> 141.223.25.23, /root/.ssh/config, key gs15nas_ed25519); gs14 / gs15 host via gs02
 - Stack: torch 2.11.0+cu128, transformers 5.26 (= tf5) installed in the container itself; git + ssh installed by apt 12-09
 - Assets: /SSD/actquant_rloop (gs15 SSD; models/, per-experiment copies); /SSD/huggingface read only
-- Template clone: /NAS/SJ/ai-research-loop-kit (fetch with /root/.ssh/config github.com -> sj_key_2)
+- Template clone: /NAS/SJ/ai-research-loop-template (git pull; github.com -> sj_key_2)
 - GitHub push: sj_key_2 (root-only, /root/.ssh); NOTE /NAS here is NOT the login node's /home1 (different filesystems)
 - Site notes: process/site_notes.md "## gs15-nas"

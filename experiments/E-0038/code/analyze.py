@@ -1,5 +1,5 @@
 """E-0038 analyze (fix-round copy of t13_dependency_poc.py phase_analyze, stdlib only).
-Reads results/lock/lock.json, results/panel/panel_items.jsonl and every <arm>_pick.jsonl under --verdict; writes into
+Reads --lock (default results/lock/lock.json), results/panel/panel_items.jsonl and every <arm>_pick.jsonl under --verdict; writes into
 --results: per_unit.jsonl (scorer format, "by": {task, cap}), outputs.jsonl (per item and arm: output, tokens, first-token
 logits / margin), metrics.json, analysis/bounds.json (registered task-stratified one-sided 95% bounds), analysis/summary.json.
 --partial: score only the panel items that have outputs (smoke)."""
@@ -8,14 +8,16 @@ import argparse, collections, json, math, os, random
 ap = argparse.ArgumentParser()
 ap.add_argument('--exp', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap.add_argument('--results', required=True); ap.add_argument('--verdict', required=True)
-ap.add_argument('--partial', action='store_true'); ap.add_argument('--seed', type=int, default=118); ap.add_argument('--B', type=int, default=10000)
+ap.add_argument('--lock', default=None); ap.add_argument('--panel_from_verdict', action='store_true'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--seed', type=int, default=118); ap.add_argument('--B', type=int, default=10000)
 a = ap.parse_args()
 TASKS = ['json_kv', 'kilt_nq', 'kilt_triviaqa', 'kilt_hotpotqa', 'icl_banking77', 'icl_clinic150']
 CAP = '5.762'
 RES = os.path.join(a.exp, 'results')
-lock = json.load(open(f'{RES}/lock/lock.json'))
-panel = [json.loads(x) for x in open(f'{RES}/panel/panel_items.jsonl')]
-keys = [(r['task'], r['cluster']) for r in panel]
+lock = json.load(open(a.lock or f'{RES}/lock/lock.json'))  # --lock: gs15 tf5 lock (results/lock_tf5/lock.json)
+assert not lock.get('hold'), 'lock is HOLD'
+if not a.panel_from_verdict:
+    panel = [json.loads(x) for x in open(f'{RES}/panel/panel_items.jsonl')]
+    keys = [(r['task'], r['cluster']) for r in panel]
 
 
 def load(n):
@@ -29,6 +31,10 @@ def load(n):
 
 
 D = load('dependency_pick'); M = D if lock['identical_picks'] else load('matched_pick')
+if a.panel_from_verdict:  # 12-09: results/panel/ was lost in the /NAS deletion; the item list is the dependency arm's verdict outputs
+    keys = sorted(D)
+    if not a.partial:
+        n_t = collections.Counter(k[0] for k in keys); assert all(n_t[t] == 221 for t in TASKS) and len(keys) == 1326, n_t
 miss = [k for k in keys if k not in D or k not in M]
 if a.partial: keys = [k for k in keys if k in D and k in M]
 else: assert not miss, f'{len(miss)} panel items without output: ' + str(collections.Counter(k[0] for k in miss))

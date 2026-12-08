@@ -3,7 +3,7 @@ ONLY (never mixed with the 12-04 L40S records in results/objective/). Per arm: c
 picks; pick = lowest JSD (ties: arch hash); HOLD if any candidate lacks a record or an arm has < 8 picks.
 usage: python3 lock_tf5.py --obj <objective jsonl> --out <dir> [--rank results/rank_v2]   (stdlib only, no verdict file is read)"""
 import argparse, json, os, time
-E = '/NAS/SJ/actquant/rloop/experiments/E-0038'
+E = '/SSD/actquant_rloop/work/rloop/experiments/E-0038'
 ap = argparse.ArgumentParser()
 ap.add_argument('--obj', required=True); ap.add_argument('--out', required=True); ap.add_argument('--rank', default=f'{E}/results/rank_v2')
 a = ap.parse_args()

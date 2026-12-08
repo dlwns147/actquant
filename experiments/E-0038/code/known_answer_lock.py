@@ -4,7 +4,7 @@ Plant B: every endpoint JSD 0.05, dep2 0.02 -> both arms pick dep2, identical_pi
 Plant C: plant A without matv2_7 -> matched arm HOLD (missing record).
 usage: python3 known_answer_lock.py <out dir>"""
 import json, os, subprocess, sys
-E = '/NAS/SJ/actquant/rloop/experiments/E-0038'; O = sys.argv[1]; os.makedirs(O, exist_ok=True)
+E = '/SSD/actquant_rloop/work/rloop/experiments/E-0038'; O = sys.argv[1]; os.makedirs(O, exist_ok=True)
 eps = json.load(open(f'{E}/results/rank_v2/endpoints.json'))
 def plant(name, jsd, drop=()):
     p = f'{O}/plant_{name}.jsonl'

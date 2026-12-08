@@ -1,0 +1,30 @@
+RLOOP_PROVENANCE host=n55 cuda_visible=0 gpus=0, NVIDIA A100-SXM4-80GB
+__RLOOP_T0 1796385662
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1721084_17770: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0013_score2.py --cfgs /NAS/SJ/actquant/rloop/experiments/E-0038/results/lock/cfg_0.json --panel /NAS/SJ/actquant/rloop/experiments/E-0038/results/panel/panel_items.jsonl --m 221 --tasks kilt_nq --out /NAS/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_nq
+5fe69f3c1d0523cc0ec271b9df84e7f308e7583e749d0a4ae8b76598d078c367
+[stage] /local-data/leesangjun/leesangjun_actquant_1721084_17770 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.251  rotated 0.2487 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:17,  4.48s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:08<00:13,  4.41s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:13<00:08,  4.31s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:16<00:03,  3.97s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:17<00:00,  3.04s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:17<00:00,  3.58s/it]
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.06it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.24it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.31it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.46it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.94it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.59it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 618 examples [00:00, 5279.44 examples/s]Generating train split: 1246 examples [00:00, 5554.45 examples/s]Generating train split: 1869 examples [00:00, 5773.31 examples/s]Generating train split: 2497 examples [00:00, 5796.74 examples/s]Generating train split: 3119 examples [00:00, 5899.86 examples/s]Generating train split: 3745 examples [00:00, 5892.41 examples/s]Generating train split: 4372 examples [00:00, 5869.25 examples/s]Generating train split: 4999 examples [00:00, 5880.21 examples/s]Generating train split: 5621 examples [00:00, 5933.23 examples/s]Generating train split: 5958 examples [00:01, 5858.96 examples/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 3000 examples [00:00, 71333.32 examples/s]
+Filter:   0%|          | 0/5958 [00:00<?, ? examples/s]Filter:  17%|█▋        | 1000/5958 [00:00<00:04, 1074.00 examples/s]Filter:  34%|███▎      | 2000/5958 [00:01<00:03, 1084.40 examples/s]Filter:  50%|█████     | 3000/5958 [00:02<00:02, 1087.01 examples/s]Filter:  67%|██████▋   | 4000/5958 [00:03<00:01, 1088.84 examples/s]Filter:  84%|████████▍ | 5000/5958 [00:04<00:00, 1089.49 examples/s]Filter: 100%|██████████| 5958/5958 [00:05<00:00, 1091.46 examples/s]Filter: 100%|██████████| 5958/5958 [00:05<00:00, 1088.19 examples/s]
+Map:   0%|          | 0/6 [00:00<?, ? examples/s]Map:  17%|█▋        | 1/6 [00:00<00:02,  2.48 examples/s]Map:  33%|███▎      | 2/6 [00:00<00:01,  2.49 examples/s]Map:  50%|█████     | 3/6 [00:01<00:01,  2.50 examples/s]Map:  67%|██████▋   | 4/6 [00:01<00:00,  2.51 examples/s]Map:  83%|████████▎ | 5/6 [00:01<00:00,  2.51 examples/s]Map: 100%|██████████| 6/6 [00:02<00:00,  2.50 examples/s]Map: 100%|██████████| 6/6 [00:02<00:00,  2.49 examples/s]
+[e0013] 221 items, 1 configurations; setup 127s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 79.43it/s]pseudo weight quantization...: 16it [00:00, 78.38it/s]pseudo weight quantization...: 24it [00:00, 76.75it/s]pseudo weight quantization...: 32it [00:00, 75.01it/s]pseudo weight quantization...: 36it [00:00, 75.41it/s]
+[e0013] dependency_pick: mean score 0.4299 over 221 items; sample 5s, items 401s
+[e0013] done
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1721084_17770
+leesangjun_actquant_1721084_17770
+leesangjun_actquant_1721084_17770
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796386930

@@ -1,7 +1,37 @@
-status: smoke_pending           # running | smoke_pending | done | failed | infeasible | blocked
-smoke run: E-0038-smoke-obj-v3 (slurm 1750571, L40S, --exclude=n85, PENDING/ReqNodeNotAvail at end of call; supersedes E-0038-smoke-obj-v2b, purged unstarted during the 12-07/08 maintenance)
+status: ready           # running | smoke_pending | done | failed | infeasible | blocked
+code hash: bac2095a0e9c7c5123bad802e457bfcbbeba4570de0255960227a55d6f44ac0b (smoked on this code, 12-09)
+launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root), then `bash experiments/E-0038/code/finalize.sh`
 
 # Report E-0038
+
+## gs15 / tf5 port (12-09, D-040/D-041) — smoke passed, ready for the pre-launch check
+- **Deviation (tf5 port):** Slurm is in maintenance, so the remaining step (the objective + lock of fix round 2) runs on gs15
+  (RTX PRO 6000 Blackwell, torch 2.11 cu128, transformers 5.26, sdpa) through `code/objective_tf5.py` (same objective as
+  `t13_dependency_poc.py phase_objective`: 16 eval windows, last 512 tokens, token-mean JSD vs unquantized teacher; KIVI+ThinK fake
+  quant, packing off). The prereg's L40S / transformers-4.51.3 stack is not used for this step.
+- **Smoke E-0038-smoke-obj-tf5** (pid 5005, GPU 7, rc 0, 82 s): dep7 evaluated twice on gs15 = 0.03392798430286348 both times
+  (repeat-forward exact), vs the 12-04 L40S record 0.03370386 (+2.24e-4; outside the 1e-5 cross-platform tolerance). Hence
+  **both arms are re-measured on gs15**: all 12 rank_v2 endpoints (incumbent, dep0-7, matv2_1, matv2_5, matv2_7), and
+  `code/lock_tf5.py` locks from gs15 records only (the 12-04 L40S records in results/objective/ are not mixed in).
+  Lock known answers (planted records A/B/C: non-identical, identical, HOLD) all pass.
+- **Finalize-path smoke** (`code/smoke_finalize_tf5.sh`, 2 real json_kv items): identical path -> macro 0, bounds [0, 0];
+  `score.py --results results/smoke`: verdict kill, problems [], win row 0.0 not met, kill row 0.0 met.
+  Known-answer contrast (planted matched miss on 1 of 2 items): expected +50 pp, bounds [0, 100]; actual 50.0, [0.0, 100.0]. Pass.
+  Details in `results/smoke/smoke.md`.
+- **Lost input, smallest fix:** `results/panel/` (panel_items.jsonl, panel.json, prompt_sha256.json) is missing after the 12-09
+  /NAS deletion and was never committed. `code/analyze.py --panel_from_verdict` takes the item list from the dependency arm's
+  verdict outputs and asserts 221 distinct clusters per task x 6 = 1,326 (no completeness check against the frozen panel file
+  any more). With the 12-04 lock it reproduces the 12-07 per_unit.jsonl exactly (sorted, byte-identical).
+- **Full run (`code/launch.sh <gpu>`):** one detached job `E-0038-obj-tf5` on 1 gs15 GPU: objective on the 12 endpoints ->
+  `results/obj_tf5/objective.jsonl`, then `lock_tf5.py` -> `results/lock_tf5/{lock,cfgs}.json`. Expected ~12 x 22 s + 21 s
+  teacher + ~15 s load = about 5-6 min, ~0.1 GPU-h.
+- **`code/finalize.sh`:** uses the existing 6 x 221 verdict outputs (scored 12-04/12-07 on A100 for the 12-04 dependency pick dep2,
+  arch 00658932...) ONLY if the gs15 lock has identical picks AND that pick is the same arch hash; then analyze -> per_unit.jsonl,
+  outputs.jsonl, metrics.json, bounds, finalize.done, score.py -> verdict.json. Otherwise it exits rc 2 `VERDICT_NEEDED`
+  without finalize.done. **Known blocker for that branch:** the verdict scorer (`e0013_score2.py`) needs HELMET data
+  (`utils/helmet.py HELMET_DIR=/NAS/SJ/HELMET`) and it is absent on gs15 (`/NAS/SJ/HELMET` and `/home1/leesangjun/SJ/HELMET`
+  missing), so a new pick could not be verdict-scored here until HELMET is restored.
+- Old Slurm smokes: E-0038-smoke-obj-v2b and -v3 already carry "abandoned" end lines; every run in jobs.jsonl has an end line.
 
 ## Fix round 2 (audit_1, class D: matched-arm score exchange across swap signatures) — in progress
 - Defect (audit_1): in the 12-04 rank step the stratum held only old weight bits / old cache bits, and each edge's endpoint
@@ -126,6 +156,15 @@ GPU-h each (from the two successful verdict jobs), so about 1.4 GPU-h. The smoke
   written by hand (to carry "supersedes"; `code/` unchanged, hash 79d5cdb9…). Files: `report.md`, `jobs.jsonl` (appended 2 lines),
   `results/logs/E-0038-smoke-obj-v3.wrap.txt` (new). Nothing outside `experiments/E-0038/`. Cleanup: nothing temporary created.
 
+- 2026-12-09 · tf5 port continue (exec_6): checked the killed call's gs15 objective smoke (rc 0) and lock known answers; fixed
+  the /NAS paths in code/{objective_tf5.py,lock_tf5.py,known_answer_lock.py,smoke_tf5.sh}; analyze.py gained `--lock` and
+  `--panel_from_verdict`; rewrote code/launch.sh (gs15 local, detached) and code/finalize.sh (gs15 lock, VERDICT_NEEDED guard);
+  new code/smoke_finalize_tf5.sh; ran the finalize-path smoke + score.py -> status ready. Files: `report.md`, `code/*` as listed,
+  `results/smoke/{smoke.md (appended), per_unit.jsonl, metrics.json, outputs.jsonl, analysis/, ka/, tf5_verdict/, smoke_finalize_tf5.log,
+  score_tf5.txt}`, `results/smoke/v1_1207/` (12-07 smoke outputs moved there). Nothing outside `experiments/E-0038/`.
+  Cleanup: a scratch analyze output (1,326-item check) in the session scratchpad deleted; nothing else temporary created;
+  `/SSD/actquant_rloop/E-0038/search_tf5` (killed call's tf5 tree with the AWQ-table link, 488 MB) kept on purpose: launch.sh uses it.
+
 ## Breakdown and outputs
 Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kilt_nq,icl_banking77}/dependency_pick.jsonl` hold
 221 items each, with output, gen_ids and first-token top-20 logits.
@@ -143,3 +182,9 @@ Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kil
 - None open. Next: once the four end lines are in jobs.jsonl, run `code/finalize.sh` (stdlib only; run it as a CPU Slurm job per site rules).
 - 2026-12-07 18:01 (PI): finalize.sh rc 0, score.py -> kill (macro_delta_upper_pp 0.0 < 2: met; identical picks), n = 1,326 paired items.
   Withdrawn by audit_1 (matched-arm stratum defect); see "Fix round 2" at the top.
+
+## Cleanup (12-09, exec_6)
+- Deleted: scratch analyze output of the 1,326-item check (session scratchpad, ~3 MB).
+- Kept on purpose: `/SSD/actquant_rloop/E-0038/search_tf5` (488 MB; tf5 tree + AWQ-table link used by objective_tf5.py / launch.sh);
+  `results/smoke/{tf5_verdict,ka}/` (2-item inputs of the cited finalize smoke); `results/smoke/v1_1207/` (12-07 smoke cited in smoke.md).
+- No background process started; no GPU used in this call.

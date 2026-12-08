@@ -1,0 +1,16 @@
+RLOOP_PROVENANCE host=n2 cuda_visible=all gpus=
+__RLOOP_T0 1796371632
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1720249_23186: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase panel --task icl_banking77
+9972566bd30c6ded02d3a349f9c874d1e9a9163c9bac7bf6e6f0aea22f1247fb
+[stage] /local-data/leesangjun/leesangjun_actquant_1720249_23186 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[t13    36.8s] panel {"task": "icl_banking77", "n_fresh": 2375, "n_prior_clusters": 200, "n_candidates": 2175, "n_hash_excluded": 0, "n_from_pool": 221, "n_final": 221, "hold": false, "distinct_clusters": 221, "distinct_hashes": 221, "overlap_prior_clusters": 0, "overlap_prior_hashes": 0}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1720249_23186
+leesangjun_actquant_1720249_23186
+leesangjun_actquant_1720249_23186
+Total reclaimed space: 0B
+Error response from daemon: rw layer snapshot not found for container bc37ddda395121b9b96399fae09c7a933dae79593a60c0888978c1a3a6027756
+__RLOOP_T1 1796371852

@@ -24,7 +24,9 @@ ap.add_argument('--n_gov', type=int, default=16); ap.add_argument('--n_wiki', ty
 ap.add_argument('--n_json', type=int, default=200); ap.add_argument('--n_niah', type=int, default=100)
 ap.add_argument('--jb_gov', type=int, default=4); ap.add_argument('--jb_wiki', type=int, default=8)
 ap.add_argument('--json_new', type=int, default=40); ap.add_argument('--niah_new', type=int, default=16)
-a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+a = ap.parse_args()
+a.out, a.inputs = os.path.abspath(a.out), os.path.abspath(a.inputs)  # run51 chdirs to SEARCH below
+os.makedirs(a.out, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEARCH = os.environ.get('E51_SEARCH', '/NAS/SJ/actquant/search_tf5')
 os.chdir(SEARCH); sys.path.insert(0, SEARCH); sys.path.insert(0, HERE)

@@ -1,2 +1,12 @@
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+searches +6, refs 12, papers 12 -> map 124 rows
+search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length): 3 papers, newest 2026-02, 9 searches -> scouts/261208-2127-prGv/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +5, refs 5, papers 5 -> map 127 rows
+searches +3, refs 3, papers 3 -> map 129 rows
+searches +10, refs 11, papers 9 -> map 132 rows
+searches +4, refs 7, papers 3 -> map 132 rows
+BATCH_DONE

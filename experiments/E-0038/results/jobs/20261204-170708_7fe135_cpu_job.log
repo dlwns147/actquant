@@ -1,0 +1,16 @@
+RLOOP_PROVENANCE host=n5 cuda_visible=all gpus=
+__RLOOP_T0 1796371632
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1720245_25687: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase panel --task icl_clinic150
+60c452c8d2e2e6c076ab16d856d74794cf4361b2e78f22b3c9defe5de28592ba
+[stage] /local-data/leesangjun/leesangjun_actquant_1720245_25687 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[t13    21.4s] panel {"task": "icl_clinic150", "n_fresh": 2392, "n_prior_clusters": 200, "n_candidates": 2192, "n_hash_excluded": 0, "n_from_pool": 221, "n_final": 221, "hold": false, "distinct_clusters": 221, "distinct_hashes": 221, "overlap_prior_clusters": 0, "overlap_prior_hashes": 0}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1720245_25687
+leesangjun_actquant_1720245_25687
+leesangjun_actquant_1720245_25687
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796371852

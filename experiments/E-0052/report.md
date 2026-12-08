@@ -1,4 +1,4 @@
-status: running        # exec_2 fix round (revision 1); running | smoke_pending | done | failed | infeasible | blocked
+status: failed        # abandoned 12-09: superseded by D-041 (gs15 container venue, no docker); see knowledge/outcomes.jsonl
 
 # Report E-0052
 

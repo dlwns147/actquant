@@ -31,3 +31,33 @@
 - Objective smoke: E-0038-smoke-obj-v2b (slurm 1749974, L40S, --exclude=n85), re-evaluates one endpoint that already has a
   record: dep7, expected JSD 0.03370386466849595 (results/objective/objective.jsonl, 12-04, L40S), tolerance 1e-5 abs.
   Actual: PENDING (queue, Priority) at the end of this call.
+
+## gs15 / tf5 port (12-09): objective smoke + lock and contrast known answers
+Platform: gs15 container, RTX PRO 6000 Blackwell (GPU 7), torch 2.11.0+cu128, transformers 5.26.0, sdpa, tf5 tree
+`/SSD/actquant_rloop/E-0038/search_tf5` (code identical to the fresh clone `/SSD/actquant_rloop/work/search_tf5`, `diff -rq`
+excluding .git/save/__pycache__ is empty; it differs only in `save/awq_table/...` -> `/SSD/actquant_rloop/assets/nas/...`, which the
+fresh clone lacks: its `save` link points at a missing `../search/save`).
+
+### E-0038-smoke-obj-tf5 (pid 5005, gs15 GPU 7, START 1796759239, EXIT 0 1796759321, 82 s; log results/logs/E-0038-smoke-obj-tf5.log)
+| check | expected | actual | tolerance | result |
+|---|---|---|---|---|
+| repeat-forward determinism on gs15 (dep7, 2 repeats, 16 windows) | equal | 0.03392798430286348 both, per-window equal | exact | pass |
+| dep7 JSD vs the 12-04 L40S / tf4.51 record | 0.03370386 | 0.03392798 (+2.24e-4, +0.66 %) | 1e-5 abs | **fail -> platform shift** |
+| top-1 agreement with teacher (dep7) | — | 0.8630 | — | recorded |
+| peak memory / time per endpoint | — | 31.97 GiB, 21.9 s (teacher 21.4 s) | — | recorded |
+| lock known answers (known_answer_lock.json) | A dep2/matv2_5/False, B dep2/dep2/True, C dep2/HOLD/True | identical | exact | pass |
+Consequence (deviation): gs15 records are not interchangeable with the L40S records, so every candidate of both arms
+(incumbent, dep0-7, matv2_1/5/7 = 12 endpoints) is re-measured on gs15 and `lock_tf5.py` uses gs15 records only.
+
+### Finalize path smoke (CPU, `code/smoke_finalize_tf5.sh`, log results/smoke/smoke_finalize_tf5.log), 2 real json_kv items
+- Identical-pick path (lock B): `ANALYZE n 2 missing 0 macro 0.0 bounds 0.0 0.0 win False kill True` -> results/smoke/{per_unit.jsonl,metrics.json,outputs.jsonl,analysis/}.
+- `python scripts/score.py experiments/E-0038 --results results/smoke` (results/smoke/score_tf5.txt): verdict kill, problems [],
+  win row macro_delta_lower_pp value 0.0 (not met), kill row macro_delta_upper_pp value 0.0 (met), by task present.
+- **Known-answer contrast** (lock A, dep2 vs matv2_5, planted matched file: item 1 matched score 0, item 2 equal; dependency 1, 1):
+  per-item D-M = [+100, 0] pp -> registered difference (dependency minus matched) expected macro +50 pp, bootstrap bounds
+  [0, 100]; actual macro 50.0, bounds [0.0, 100.0], identical_picks False -> pass (sign and size as the formula predicts).
+- Full-data check of the new `--panel_from_verdict` path with the 12-04 lock: n 1326, missing 0, per_unit.jsonl byte-identical
+  (sorted) to the 12-07 finalize output.
+- Old 12-07 smoke outputs moved to results/smoke/v1_1207/.
+- Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `bac2095a0e9c7c5123bad802e457bfcbbeba4570de0255960227a55d6f44ac0b`.
+- PASS.

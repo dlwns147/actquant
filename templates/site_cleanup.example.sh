@@ -57,7 +57,7 @@ PY
 freed() { du -sh "$1" 2>/dev/null | cut -f1; }
 
 # 1. Our temporary files older than a day (pick the folders your calls write to).
-for d in "$ROOT/tmp" "/tmp/$USER-project-name"; do
+for d in "$ROOT/tmp" "/tmp/${USER:-$(id -un)}-project-name"; do
   [ -d "$d" ] || continue
   n=$(find "$d" -mindepth 1 -mtime +1 | wc -l)
   find "$d" -mindepth 1 -mtime +1 -delete 2>/dev/null; echo "tmp $d: $n entries older than 1 day removed"

@@ -1,5 +1,16 @@
 {
- "runs": [],
- "n_rows": 0,
- "models": {}
+ "runs": [
+  "E-0051-smoke3-llama",
+  "E-0051-smoke3-qwen3"
+ ],
+ "n_rows": 36,
+ "models": {
+  "llama": [
+   "b2_g128_t1",
+   "b3_g32_t1"
+  ],
+  "qwen3": [
+   "s0le6"
+  ]
+ }
 }

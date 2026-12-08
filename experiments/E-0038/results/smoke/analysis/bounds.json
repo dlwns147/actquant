@@ -9,38 +9,38 @@
  "seed": 118,
  "win": false,
  "kill": true,
- "n_items": 1,
- "n_missing": 1325,
+ "n_items": 2,
+ "n_missing": 0,
  "partial": true,
  "tasks": [
   "json_kv"
  ],
  "per_task": {
   "json_kv": {
-   "n": 1,
+   "n": 2,
    "delta_pp": 0.0,
    "delta_lower_pp": 0.0,
    "delta_upper_pp": 0.0,
    "dependency_pick": {
     "acc_pct": 100.0,
     "gen_tokens_mean": 100.0,
-    "hit_max": 1,
+    "hit_max": 2,
     "failure_types": {
-     "correct": 1
+     "correct": 2
     },
-    "margin_mean": 13.375,
-    "margin_mean_correct": 13.375,
+    "margin_mean": 11.125,
+    "margin_mean_correct": 11.125,
     "margin_mean_wrong": null
    },
    "matched_pick": {
     "acc_pct": 100.0,
     "gen_tokens_mean": 100.0,
-    "hit_max": 1,
+    "hit_max": 2,
     "failure_types": {
-     "correct": 1
+     "correct": 2
     },
-    "margin_mean": 13.375,
-    "margin_mean_correct": 13.375,
+    "margin_mean": 11.125,
+    "margin_mean_correct": 11.125,
     "margin_mean_wrong": null
    },
    "n_output_differs": 0

@@ -1,0 +1,46 @@
+START 1796635412 n85 GPUS=0
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038
+[cpu_job] leesangjun_actquant_1749970_12288: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase rank --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective --res /NAS/SJ/actquant/rloop/experiments/E-0038/results/smoke/obj_v2
+a42661c729ea5385b244af0bccf621ee69747f9e0f4320f77b19b37f340c4986
+[stage] /local-data/leesangjun/leesangjun_actquant_1749970_12288 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[rerank_v2     0.0s] endpoints 0 / 1914
+[rerank_v2     6.7s] endpoints 200 / 1914
+[rerank_v2     9.6s] endpoints 400 / 1914
+[rerank_v2    12.7s] endpoints 600 / 1914
+[rerank_v2    16.0s] endpoints 800 / 1914
+[rerank_v2    20.8s] endpoints 1000 / 1914
+[rerank_v2    24.1s] endpoints 1200 / 1914
+[rerank_v2    27.5s] endpoints 1400 / 1914
+[rerank_v2    32.1s] endpoints 1600 / 1914
+[rerank_v2    37.1s] endpoints 1800 / 1914
+[rerank_v2    44.2s] dep [('dep0', 0.28723), ('dep1', 0.26477), ('dep2', 0.26074), ('dep3', 0.25977), ('dep4', 0.25757), ('dep5', 0.25684), ('dep6', 0.2561), ('dep7', 0.2561)]
+[rerank_v2    44.2s] mat [('dep0', 1546, 1546, 0.28723), ('matv2_1', 1707, 1547, 0.26477), ('dep2', 954, 954, 0.26074), ('dep3', 956, 956, 0.25977), ('dep4', 955, 955, 0.25757), ('matv2_5', 1009, 899, 0.25684), ('dep6', 922, 922, 0.2561), ('matv2_7', 510, 310, 0.2561)]
+[rerank_v2    44.2s] strata_v2 814 missing objective records ['matv2_1', 'matv2_5', 'matv2_7'] smoke endpoint ['dep7'] hold False
+QEFT CUDA kernel extension is not installed.
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/t13_dependency_poc.py", line 661, in <module>
+    else: dict(menu=phase_menu, trace=phase_trace, rank=phase_rank, objective=phase_objective, lock=phase_lock, panel=phase_panel,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/tests/rloop/t13_dependency_poc.py", line 467, in phase_objective
+    ev, tok = gpu_setup()
+              ^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/tests/rloop/t13_dependency_poc.py", line 176, in gpu_setup
+    config = json.load(open('config/qwen3.json'))['Qwen3-8B']; self_test(); enable_kv_rotation(parts='kv'); acc = Accelerator(); set_seed(0)
+                                                               ^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/model/kv_rotation.py", line 153, in self_test
+    x = torch.randn(1, 4, 256, 128, device=device, dtype=torch.float16)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: uncorrectable ECC error encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1749970_12288
+leesangjun_actquant_1749970_12288
+leesangjun_actquant_1749970_12288
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+EXIT 1 1796636428

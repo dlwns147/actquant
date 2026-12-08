@@ -1,0 +1,8 @@
+{"check": "K1 rel_diff jsd_gov", "expected": 0.05, "actual": 0.050000000000000024, "ok": true}
+{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.04999999999999997, "ok": true}
+{"check": "K1 c2 fails, b3_g32_t1 listed", "expected": true, "actual": true, "ok": true}
+{"check": "K2 diff_pp json s0le6", "expected": -50.0, "actual": -50.0, "ok": true}
+{"check": "K2 c3_json fails s0le6", "expected": ["s0le6"], "actual": ["s0le6"], "ok": true}
+{"check": "K3 c1_rank_gov identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
+{"check": "K3 c1_rank_wiki identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
+KNOWN_ANSWER PASS

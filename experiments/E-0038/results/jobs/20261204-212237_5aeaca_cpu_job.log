@@ -1,0 +1,21 @@
+RLOOP_PROVENANCE host=n4 cuda_visible=all gpus=
+__RLOOP_T0 1796386960
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1722262_30368: python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase analyze
+85bcf085ceb1972c84f047244e3eaebaaca25c4336ad4eff37138d54382dc5a8
+[stage] /local-data/leesangjun/leesangjun_actquant_1722262_30368 (synced to /home1 every 10 min and at exit)
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/t13_dependency_poc.py", line 661, in <module>
+    else: dict(menu=phase_menu, trace=phase_trace, rank=phase_rank, objective=phase_objective, lock=phase_lock, panel=phase_panel,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/tests/rloop/t13_dependency_poc.py", line 609, in phase_analyze
+    miss = [k for k in keys if k not in D or k not in M]; assert not miss, f'{len(miss)} panel items without output'
+                                                                 ^^^^^^^^
+AssertionError: 884 panel items without output
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1722262_30368
+leesangjun_actquant_1722262_30368
+leesangjun_actquant_1722262_30368
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796387022

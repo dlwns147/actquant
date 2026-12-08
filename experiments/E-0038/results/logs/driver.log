@@ -1,0 +1,36 @@
+[12-04 17:07:08] step 1: menu + panels
+[rloop 17:11:05] job 20261204-170708_7fe135_cpu_job: rc=0 220.0s gpus=0 gpu_h=0.0
+[rloop 17:11:05] job 20261204-170708_ff0989_cpu_job: rc=0 220.0s gpus=0 gpu_h=0.0
+[rloop 17:11:05] job 20261204-170708_b678e1_cpu_job: rc=0 220.0s gpus=0 gpu_h=0.0
+[rloop 17:11:05] job 20261204-170708_55468b_cpu_job: rc=0 220.0s gpus=0 gpu_h=0.0
+[rloop 17:48:31] job 20261204-170708_9b2ee9_cpu_job: rc=0 2468.0s gpus=0 gpu_h=0.0
+[rloop 18:05:02] job 20261204-170708_45b365_cpu_job: rc=0 3458.0s gpus=0 gpu_h=0.0
+[rloop 18:20:30] job 20261204-170708_041c2a_cpu_job: rc=0 4398.0s gpus=0 gpu_h=0.0
+[rloop 18:22:49] job 20261204-182030_056c45_cpu_job: rc=0 126.0s gpus=0 gpu_h=0.0
+[12-04 18:22:49] step 2: trace 8 shards
+[rloop 18:39:01] job 20261204-182249_d634f2_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_026e41_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_dacdbb_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_a711d2_cpu_job: rc=0 953.0s gpus=1 gpu_h=0.264722
+[rloop 18:39:01] job 20261204-182249_bd9f35_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_dd861f_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_1b6d50_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[rloop 18:39:01] job 20261204-182249_bea973_cpu_job: rc=0 954.0s gpus=1 gpu_h=0.265
+[12-04 18:39:01] traced 1914 / 1914
+[12-04 18:39:01] step 3: rank + objective + lock
+[rloop 18:51:28] job 20261204-183901_5fc8f0_cpu_job: rc=0 732.0s gpus=1 gpu_h=0.203333
+[12-04 18:51:28] step 4: verdict (A100, one job per task and configuration)
+[rloop 21:22:37] sbatch: 
+[rloop 21:22:37] job 20261204-185129_0c5106_cpu_job: rc=0 998.0s gpus=1 gpu_h=0.277222
+[rloop 21:22:37] sbatch: 
+[rloop 21:22:37] sbatch: 
+[rloop 21:22:37] job 20261204-185129_630ae8_cpu_job: rc=1 756.0s gpus=1 gpu_h=0.21
+[rloop 21:22:37] job 20261204-185129_de53b2_cpu_job: rc=1 189.0s gpus=1 gpu_h=0.0525
+[rloop 21:22:37] job 20261204-185129_421134_cpu_job: rc=1 245.0s gpus=1 gpu_h=0.068056
+[rloop 21:22:37] sbatch: 
+[rloop 21:22:37] job 20261204-185129_d2dca2_cpu_job: rc=1 154.0s gpus=1 gpu_h=0.042778
+[rloop 21:22:37] job 20261204-185129_64eb1a_cpu_job: rc=0 1268.0s gpus=1 gpu_h=0.352222
+[12-04 21:22:37] step 5: analyze
+[rloop 21:23:53] sbatch: 
+[rloop 21:23:53] job 20261204-212237_5aeaca_cpu_job: rc=1 62.0s gpus=0 gpu_h=0.0
+[12-04 21:23:53] FAIL analyze

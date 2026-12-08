@@ -1,0 +1,4 @@
+{"metric": "macro_delta_lower_pp", "group": "dependency_vs_matched", "unit": "json_kv|jsonkv|f6513af5 8c6b 449e 83ea b55a2a967977", "split": "eval", "by": {"task": "json_kv", "cap": "5.762"}, "value": 0.0}
+{"metric": "macro_delta_upper_pp", "group": "dependency_vs_matched", "unit": "json_kv|jsonkv|f6513af5 8c6b 449e 83ea b55a2a967977", "split": "eval", "by": {"task": "json_kv", "cap": "5.762"}, "value": 0.0}
+{"metric": "accuracy_pct", "group": "dependency_pick", "unit": "json_kv|jsonkv|f6513af5 8c6b 449e 83ea b55a2a967977", "split": "eval", "by": {"task": "json_kv", "cap": "5.762"}, "value": 100.0}
+{"metric": "accuracy_pct", "group": "matched_pick", "unit": "json_kv|jsonkv|f6513af5 8c6b 449e 83ea b55a2a967977", "split": "eval", "by": {"task": "json_kv", "cap": "5.762"}, "value": 100.0}

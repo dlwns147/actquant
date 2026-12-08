@@ -54,8 +54,8 @@ for e in $removable; do
   d="$ROOT/experiments/$e/results/tmp"; [ -d "$d" ] && echo "tmp $d $(du -sh "$d" | cut -f1)" && rm -rf "$d"
 done
 # 2. our job temp files on the login node older than a day
-n=$(find /tmp -maxdepth 1 -user "$USER" -name 'aqrl_*' -mtime +1 2>/dev/null | wc -l)
-find /tmp -maxdepth 1 -user "$USER" -name 'aqrl_*' -mtime +1 -exec rm -rf {} + 2>/dev/null; echo "tmp /tmp/aqrl_*: $n removed"
+n=$(find /tmp -maxdepth 1 -user "${USER:-$(id -un)}" -name 'aqrl_*' -mtime +1 2>/dev/null | wc -l)
+find /tmp -maxdepth 1 -user "${USER:-$(id -un)}" -name 'aqrl_*' -mtime +1 -exec rm -rf {} + 2>/dev/null; echo "tmp /tmp/aqrl_*: $n removed"
 # 3. one-off venvs made for an experiment, once it is closed (name -> experiment)
 for pair in "tf4cpu:E-0045" "tf5cpu:E-0045"; do v=/home1/leesangjun/venvs/${pair%%:*}; e=${pair##*:}
   is_removable "$e" || continue

@@ -1,0 +1,49 @@
+RLOOP_PROVENANCE host=n82 cuda_visible=0 gpus=0, NVIDIA L40S
+__RLOOP_T0 1796377143
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1721047_4025: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase rank && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase lock
+491c3d899e19b8fa66a5d6ccc4456a5076a3738c7af41098b5e2c4b897adee09
+[stage] /local-data/leesangjun/leesangjun_actquant_1721047_4025 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[t13     1.6s] rank: dep [('dep0', 0.2872), ('dep1', 0.2648), ('dep2', 0.2607), ('dep3', 0.2598), ('dep4', 0.2576), ('dep5', 0.2568), ('dep6', 0.2561), ('dep7', 0.2561)] matched [('mat0', 0.2872), ('mat1', 0.2648), ('mat2', 0.2607), ('mat3', 0.2598), ('mat4', 0.2576), ('mat5', 0.2568), ('mat6', 0.2561), ('mat7', 0.2561)]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2495  rotated 0.2517 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.79it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.77it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.58it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.58it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.84it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+[t13    45.1s] teacher done 34.78143906593323
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.28it/s]pseudo weight quantization...: 12it [00:00, 55.03it/s]pseudo weight quantization...: 18it [00:00, 54.62it/s]pseudo weight quantization...: 24it [00:00, 54.12it/s]pseudo weight quantization...: 30it [00:00, 53.59it/s]pseudo weight quantization...: 36it [00:00, 53.03it/s]pseudo weight quantization...: 36it [00:00, 53.69it/s]
+[t13    84.4s] objective incumbent 0.033303 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.47it/s]pseudo weight quantization...: 12it [00:00, 55.08it/s]pseudo weight quantization...: 18it [00:00, 54.61it/s]pseudo weight quantization...: 24it [00:00, 54.08it/s]pseudo weight quantization...: 30it [00:00, 53.55it/s]pseudo weight quantization...: 36it [00:00, 52.99it/s]pseudo weight quantization...: 36it [00:00, 53.66it/s]
+[t13   123.0s] objective dep0 0.03294 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.46it/s]pseudo weight quantization...: 12it [00:00, 55.08it/s]pseudo weight quantization...: 18it [00:00, 54.61it/s]pseudo weight quantization...: 24it [00:00, 54.10it/s]pseudo weight quantization...: 30it [00:00, 53.55it/s]pseudo weight quantization...: 36it [00:00, 53.01it/s]pseudo weight quantization...: 36it [00:00, 53.68it/s]
+[t13   161.5s] objective dep1 0.033809 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.53it/s]pseudo weight quantization...: 12it [00:00, 55.14it/s]pseudo weight quantization...: 18it [00:00, 54.67it/s]pseudo weight quantization...: 24it [00:00, 54.15it/s]pseudo weight quantization...: 30it [00:00, 53.60it/s]pseudo weight quantization...: 36it [00:00, 53.01it/s]pseudo weight quantization...: 36it [00:00, 53.71it/s]
+[t13   200.2s] objective dep2 0.031585 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.44it/s]pseudo weight quantization...: 12it [00:00, 55.06it/s]pseudo weight quantization...: 18it [00:00, 54.64it/s]pseudo weight quantization...: 24it [00:00, 54.11it/s]pseudo weight quantization...: 30it [00:00, 53.56it/s]pseudo weight quantization...: 36it [00:00, 53.00it/s]pseudo weight quantization...: 36it [00:00, 53.68it/s]
+[t13   238.8s] objective dep3 0.034491 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.42it/s]pseudo weight quantization...: 12it [00:00, 55.03it/s]pseudo weight quantization...: 18it [00:00, 54.51it/s]pseudo weight quantization...: 24it [00:00, 53.96it/s]pseudo weight quantization...: 30it [00:00, 53.39it/s]pseudo weight quantization...: 36it [00:00, 52.80it/s]pseudo weight quantization...: 36it [00:00, 53.51it/s]
+[t13   277.6s] objective dep4 0.034507 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.45it/s]pseudo weight quantization...: 12it [00:00, 55.05it/s]pseudo weight quantization...: 18it [00:00, 54.63it/s]pseudo weight quantization...: 24it [00:00, 54.11it/s]pseudo weight quantization...: 30it [00:00, 53.57it/s]pseudo weight quantization...: 36it [00:00, 53.00it/s]pseudo weight quantization...: 36it [00:00, 53.67it/s]
+[t13   316.4s] objective dep5 0.035073 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.49it/s]pseudo weight quantization...: 12it [00:00, 55.05it/s]pseudo weight quantization...: 18it [00:00, 54.58it/s]pseudo weight quantization...: 24it [00:00, 54.06it/s]pseudo weight quantization...: 30it [00:00, 53.51it/s]pseudo weight quantization...: 36it [00:00, 52.95it/s]pseudo weight quantization...: 36it [00:00, 53.63it/s]
+[t13   355.3s] objective dep6 0.032418 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.51it/s]pseudo weight quantization...: 12it [00:00, 55.10it/s]pseudo weight quantization...: 18it [00:00, 54.64it/s]pseudo weight quantization...: 24it [00:00, 54.11it/s]pseudo weight quantization...: 30it [00:00, 53.54it/s]pseudo weight quantization...: 36it [00:00, 52.97it/s]pseudo weight quantization...: 36it [00:00, 53.67it/s]
+[t13   394.2s] objective dep7 0.033704 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.53it/s]pseudo weight quantization...: 12it [00:00, 55.12it/s]pseudo weight quantization...: 18it [00:00, 54.65it/s]pseudo weight quantization...: 24it [00:00, 54.11it/s]pseudo weight quantization...: 30it [00:00, 53.53it/s]pseudo weight quantization...: 36it [00:00, 52.97it/s]pseudo weight quantization...: 36it [00:00, 53.67it/s]
+[t13   433.0s] objective mat0 0.033561 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.55it/s]pseudo weight quantization...: 12it [00:00, 55.10it/s]pseudo weight quantization...: 18it [00:00, 54.66it/s]pseudo weight quantization...: 24it [00:00, 54.13it/s]pseudo weight quantization...: 30it [00:00, 53.55it/s]pseudo weight quantization...: 36it [00:00, 52.98it/s]pseudo weight quantization...: 36it [00:00, 53.68it/s]
+[t13   471.8s] objective mat1 0.033748 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.53it/s]pseudo weight quantization...: 12it [00:00, 55.10it/s]pseudo weight quantization...: 18it [00:00, 54.65it/s]pseudo weight quantization...: 24it [00:00, 54.09it/s]pseudo weight quantization...: 30it [00:00, 53.53it/s]pseudo weight quantization...: 36it [00:00, 52.98it/s]pseudo weight quantization...: 36it [00:00, 53.67it/s]
+[t13   510.6s] objective mat5 0.032622 39
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.49it/s]pseudo weight quantization...: 12it [00:00, 55.08it/s]pseudo weight quantization...: 18it [00:00, 54.63it/s]pseudo weight quantization...: 24it [00:00, 54.13it/s]pseudo weight quantization...: 30it [00:00, 53.59it/s]pseudo weight quantization...: 36it [00:00, 53.02it/s]pseudo weight quantization...: 36it [00:00, 53.70it/s]
+[t13   549.4s] objective mat7 0.033166 39
+[t13     0.1s] LOCK {"dependency": ["dep2", 0.03158455828088336], "matched": ["dep2", 0.03158455828088336], "identical_picks": true, "t_locked": "2026-12-04T09:48:21", "verdict_labels_read_before_lock": false}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1721047_4025
+leesangjun_actquant_1721047_4025
+leesangjun_actquant_1721047_4025
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796377875

@@ -1,0 +1,34 @@
+RLOOP_PROVENANCE host=n57 cuda_visible=0 gpus=0, NVIDIA A100-SXM4-80GB
+__RLOOP_T0 1796385933
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1721085_2516: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0013_score2.py --cfgs /NAS/SJ/actquant/rloop/experiments/E-0038/results/lock/cfg_0.json --panel /NAS/SJ/actquant/rloop/experiments/E-0038/results/panel/panel_items.jsonl --m 221 --tasks icl_banking77 --out /NAS/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_banking77
+878a7d716d1f5d94486a67e575b19c0065fcd8387bb07252ba59a21c7ae0500b
+[stage] /local-data/leesangjun/leesangjun_actquant_1721085_2516 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2507  rotated 0.2534 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:04<00:17,  4.35s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:08<00:12,  4.13s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:12<00:08,  4.09s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:15<00:03,  3.70s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  2.81s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:16<00:00,  3.34s/it]
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.00it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.27it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.39it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.20it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.72it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.50 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.48 examples/s]
+[e0013] 221 items, 1 configurations; setup 114s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 78.33it/s]pseudo weight quantization...: 16it [00:00, 76.95it/s]pseudo weight quantization...: 24it [00:00, 75.13it/s]pseudo weight quantization...: 32it [00:00, 73.44it/s]pseudo weight quantization...: 36it [00:00, 73.79it/s]
+[e0013] dependency_pick: mean score 0.8281 over 221 items; sample 5s, items 366s
+[e0013] done
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1721085_2516
+leesangjun_actquant_1721085_2516
+leesangjun_actquant_1721085_2516
+Total reclaimed space: 0B
+Deleted Containers:
+5ad11d8aa1192519b49c94e47d2ef53b14d3d6116954648f0eb545a978d62287
+d79177f1f8ecfbc1463554e175144a10b322ca4263bb52b87c04296c494dd8cf
+b4c4189ff24bb4df1ce169937951b096093ea9a122596cc1de9c294088d718d5
+549bd78dad3d78107d7d2d3ae5fadb595350c658b7d6ac1059fc0d055cc59b42
+f5c0c1c64e0473e9245034cde1afb19235321859dc13569e0ca51be6bbcff270
+
+Total reclaimed space: 562.4MB
+__RLOOP_T1 1796386931

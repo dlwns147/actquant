@@ -1,0 +1,28 @@
+RLOOP_PROVENANCE host=n82 cuda_visible=0 gpus=0, NVIDIA L40S
+__RLOOP_T0 1796376180
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1721006_25017: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase trace --shard 6 --nshard 8
+1a91844cb3b876d624bfe14a7b961dfdf93ea3932afcb5c2573bced89728d92e
+[stage] /local-data/leesangjun/leesangjun_actquant_1721006_25017 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.249  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.52it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.33it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.24it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.67it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.49it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 5it [00:00, 48.54it/s]pseudo weight quantization...: 11it [00:00, 52.34it/s]pseudo weight quantization...: 17it [00:00, 53.18it/s]pseudo weight quantization...: 23it [00:00, 53.24it/s]pseudo weight quantization...: 29it [00:00, 53.00it/s]pseudo weight quantization...: 35it [00:00, 52.62it/s]pseudo weight quantization...: 36it [00:00, 52.56it/s]
+[t13    21.0s] shard 6/8: 239 edges, 0 done; repeat noise 0.000e+00
+[t13    23.3s] edge 0/239 score 0.1892 t 2.3s
+[t13   142.2s] edge 50/239 score 0.0685 t 2.4s
+[t13   263.0s] edge 100/239 score 0.0527 t 2.4s
+[t13   384.0s] edge 150/239 score 0.2303 t 2.4s
+[t13   505.1s] edge 200/239 score 0.2026 t 2.4s
+[t13   610.0s] trace shard done peak GiB 19.37275266647339
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1721006_25017
+leesangjun_actquant_1721006_25017
+leesangjun_actquant_1721006_25017
+Error response from daemon: a prune operation is already running
+Total reclaimed space: 0B
+__RLOOP_T1 1796377134
