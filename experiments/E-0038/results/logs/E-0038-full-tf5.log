@@ -9,3 +9,7 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5    81.4s] teacher 16 windows, 3.78 s/window; repeat max|dlogit| 0.0 ; identity JSD max 2.8674506324932736e-08
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.56it/s]pseudo weight quantization...: 19it [00:00, 93.22it/s]pseudo weight quantization...: 29it [00:00, 94.12it/s]pseudo weight quantization...: 36it [00:00, 93.02it/s]
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[obj_tf5   104.5s] window incumbent 0 0 0.02759373 last512 0.00526239
+[obj_tf5   126.6s] window incumbent 0 1 0.09574965 last512 0.10449142
+[obj_tf5   148.8s] window incumbent 0 2 0.03402801 last512 0.04270742
+[obj_tf5   170.9s] window incumbent 0 3 0.03559163 last512 0.02121057

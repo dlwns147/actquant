@@ -5,7 +5,8 @@ rebuilt with FP16 W_q, W_k: r2 (no cache restore), r3 (+ full key restore).
 Recovery (every arm): from the exact replay prefix, the argmax token's value characters agree with gold and the text
 reaches the original wrong-character position; a correct token ending before it is continued greedily (same arm).
 exec_8: common.replay_status; a value char past the gold endpoint is a failure, a delimiter after the complete value is
-not (a replay ending exactly at the gold endpoint is continued one more greedy step to see which).
+not. exec_9: a token that reaches the wrong-character position with correct value chars is a recovery, including one
+that completes the gold value exactly (no further greedy step).
 BLINDING: for ta / tb only two per-event indicators are written: disagree = exactly one of the two recovers,
 union = at least one recovers. Their individual outcomes and logits are never written or printed."""
 import argparse

@@ -55,7 +55,7 @@ fx = [(pre + g[:9], "short"),                                       # correct, b
       (pre + g[:10], "ok"),                                         # reached w, stops inside gold
       (pre + g + "c", "bad"),                                       # launch_2 case: 'abc' past the gold endpoint
       (pre + g + "-", "bad"),                                       # dash continues the value
-      (pre + g, "short"),                                           # complete value, next token decides
+      (pre + g, "ok"),                                              # exec_9: token completes gold exactly -> recovered
       (pre + g + '"', "ok"),                                        # delimiter after the complete value
       (pre + g + "\n", "ok"),
       (pre + g[:9] + "b", "bad"),                                   # wrong char at w
@@ -66,6 +66,30 @@ for t, want in fx:
     assert got == want, (t, got, want)
 assert RS(pre + g, ended=True) == "ok"                              # EOS right after the complete value
 assert RS(pre + g[:9], ended=True) == "bad"                         # EOS before w
+# exec_9 (launch_3.md issue 1): the overrun check covers the reaching token's own chars past the endpoint
+assert RS(pre + g[:9] + "ab-") == "bad" and RS(pre + g[:9] + "abf") == "bad" and RS(pre + g[:9] + 'ab"') == "ok"
+# exec_9 (launch_3.md issue 2): short digit-free hex run in the answer position with >= 4 gold prefix chars
+pa = dict(pr, answer="abcdf" + ans[5:], values=["abcdf" + ans[5:]] + [v for v in pr["values"] if v != ans])
+for s, want in ((" abcde", "divergence"), (' "abcde"', "divergence"), (" abcde\n", "divergence"),
+                (" abcd", "truncated"), (" abcdf" + ans[5:], "correct"),
+                (" abcdeg", "malformed"),                           # followed by a letter: a word, not a value
+                (" abc", "malformed"),                              # < 4 chars
+                (" The decade faced a bad cafe.", "malformed"),     # prose: a-f words not in the answer position
+                (" I cannot find it.", "malformed")):
+    label, ev, _ = C.detect_event(tok, tok.encode(s), pa, hexv)
+    print("short-run", repr(s), label, ev and {k: ev[k] for k in ("parsed", "prefix_chars", "scored_step", "eligible", "gold_ext_tokens")})
+    assert label == want, (s, label, want)
+    if want == "divergence":
+        assert ev["parsed"] == "abcde" and ev["prefix_chars"] == 4, ev
+# prose word in the answer position whose first 4 chars are NOT gold's stays malformed (gold of pr does not start 'face')
+if not ans.startswith("face"):
+    assert C.detect_event(tok, tok.encode(" faced"), pr, hexv)[0] == "malformed"
+# replay prefix abcd with f available as the next token: the abcde event is eligible
+ids = tok.encode(" abcd") + tok.encode("e")
+label, ev, _ = C.detect_event(tok, ids, pa, hexv)
+print("abcd|e", [tok.decode([t]) for t in ids], label, ev and (ev["scored_step"], ev["eligible"], [tok.decode([t]) for t in ev["gold_ext_tokens"]][:5]))
+assert label == "divergence" and ev["eligible"] and tok.decode(ids[:ev["scored_step"]]) == " abcd", (label, ev)
+assert any(tok.decode([t]) == "f" for t in ev["gold_ext_tokens"]), ev
 # exec_8 (launch_2.md issue 2): the final prompt is checked with its selected query and trimmed, keeping the gold record
 import random, uuid
 rng = random.Random(1)

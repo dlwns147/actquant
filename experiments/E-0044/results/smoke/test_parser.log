@@ -12,11 +12,21 @@ replay_status '12345678-' short
 replay_status '12345678-a' ok
 replay_status '12345678-abc' bad
 replay_status '12345678-ab-' bad
-replay_status '12345678-ab' short
+replay_status '12345678-ab' ok
 replay_status '12345678-ab"' ok
 replay_status '12345678-ab\n' ok
 replay_status '12345678-b' bad
 replay_status '1234' bad
+short-run ' abcde' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 1, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' "abcde"' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 2, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' abcde\n' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 1, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' abcd' truncated None
+short-run ' abcdfb67-717a-493f-bc48-15938f6c276d' correct None
+short-run ' abcdeg' malformed None
+short-run ' abc' malformed None
+short-run ' The decade faced a bad cafe.' malformed None
+short-run ' I cannot find it.' malformed None
+abcd|e [' ab', 'cd', 'e'] divergence (2, True, ['f', 'fb'])
 fit_prompt gold 59 trimmed 2 kept 58 tokens 4055 <= 4096
 fit_prompt gold 58 trimmed 2 kept 58 tokens 4063 <= 4096
 fit_prompt gold 0 trimmed 2 kept 58 tokens 4057 <= 4093

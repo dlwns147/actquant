@@ -1,0 +1,54 @@
+START 1796771468 163f1ef530de GPUS=2
+60d2f12a584a14acfbd157fa485bfdb4b8ec31ac3172b7fe437894c646755359
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 46389 MiB
+6, NVIDIA RTX PRO 6000 Blackwell Server Edition, 33575 MiB
+7, NVIDIA RTX PRO 6000 Blackwell Server Edition, 34941 MiB
+prompt tokens 16224 records 233 depth 0.142
+JSON data:\n{\n    "7034fcdb-f784-4c6d-a8a9-4375cb8e98fe": "f34af71f-12c2-4bf5-9b57-121be8ae96a3",\n    "9a155546-0f6f-4566-9e12-bf0e2ef846d7": "85ff0a70-1164-4900-b022-18e56c52e79f",\n    "4e4fc6c8-de5b- ...  55e6eaff-a1e8-43e4-90ce-7dbc193bd688\nCorresponding value: 7ee5d49d-79fb-4bbd-b6c7-cda9ba82bfb6\n\nKey: a9b55967-1796-461c-9b5b-8407d0b501de\nCorresponding value: 1bf1b2cd-d104-4838-9b67-d7eb339caf23\n\nKey: 0b99ead3-5b43-4227-ba22-4e11a90665e1\nCorresponding value:
+correct correct None
+splice divergence {'scored_step': 9, 'wrong_char_pos': 10, 'prefix_chars': 9, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '1'}
+near_miss divergence {'scored_step': 19, 'wrong_char_pos': 21, 'prefix_chars': 20, 'eligible': True, 'divergence_type': 'near_miss', 'wrong_token_str': '0'}
+wrong_record wrong_record None
+malformed malformed None
+truncated '717\n\nKey' truncated
+truncated 'db67-717' truncated
+truncated '717", "x' truncated
+replay_status '12345678-' short
+replay_status '12345678-a' ok
+replay_status '12345678-abc' bad
+replay_status '12345678-ab-' bad
+replay_status '12345678-ab' ok
+replay_status '12345678-ab"' ok
+replay_status '12345678-ab\n' ok
+replay_status '12345678-b' bad
+replay_status '1234' bad
+short-run ' abcde' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 1, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' "abcde"' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 2, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' abcde\n' divergence {'parsed': 'abcde', 'prefix_chars': 4, 'scored_step': 1, 'eligible': True, 'gold_ext_tokens': [67, 2940]}
+short-run ' abcd' truncated None
+short-run ' abcdfb67-717a-493f-bc48-15938f6c276d' correct None
+short-run ' abcdeg' malformed None
+short-run ' abc' malformed None
+short-run ' The decade faced a bad cafe.' malformed None
+short-run ' I cannot find it.' malformed None
+abcd|e [' ab', 'cd', 'e'] divergence (2, True, ['f', 'fb'])
+fit_prompt gold 59 trimmed 2 kept 58 tokens 4055 <= 4096
+fit_prompt gold 58 trimmed 2 kept 58 tokens 4063 <= 4096
+fit_prompt gold 0 trimmed 2 kept 58 tokens 4057 <= 4093
+fit_prompt gold 30 trimmed 2 kept 58 tokens 4056 <= 4092
+allocations [('band_5.155_01', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_02', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_03', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_04', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.155_05', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.762_00', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_01', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_02', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_03', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_04', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json')]
+PARSER_OK
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2461  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:02,  3.24it/s]Loading weights:   1%|          | 2/399 [00:00<01:20,  4.96it/s]Loading weights:   6%|▌         | 23/399 [00:00<00:05, 64.10it/s]Loading weights:  10%|▉         | 38/399 [00:00<00:04, 88.78it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 122.80it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 134.54it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:02, 144.90it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:01, 159.91it/s]Loading weights:  33%|███▎      | 131/399 [00:01<00:01, 161.02it/s]Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 163.82it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 172.52it/s]Loading weights:  47%|████▋     | 187/399 [00:01<00:01, 170.65it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 172.53it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 176.60it/s]Loading weights:  61%|██████    | 242/399 [00:01<00:00, 173.56it/s]Loading weights:  65%|██████▌   | 260/399 [00:01<00:00, 173.80it/s]Loading weights:  70%|███████   | 280/399 [00:02<00:00, 171.18it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 180.16it/s]Loading weights:  80%|████████  | 320/399 [00:02<00:00, 182.24it/s]Loading weights:  85%|████████▍ | 339/399 [00:02<00:00, 176.38it/s]Loading weights:  89%|████████▉ | 357/399 [00:02<00:00, 173.12it/s]Loading weights:  95%|█████████▍| 378/399 [00:02<00:00, 167.93it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 150.08it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 64.50it/s]pseudo weight quantization...: 15it [00:00, 70.19it/s]pseudo weight quantization...: 23it [00:00, 70.22it/s]pseudo weight quantization...: 31it [00:00, 70.40it/s]pseudo weight quantization...: 36it [00:00, 69.46it/s]
+[gen] alloc 0 item 0 correct elig=False 3.15s '2770db67-717a-493f-bc48-15938f6c276d\n\nKey'
+[gen] alloc 0 item 1 other_value elig=False 3.02s '68e46239-8099-4252-8d1d-9d8d8d8d8d8d\n\nKey'

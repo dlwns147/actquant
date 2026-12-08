@@ -143,13 +143,20 @@ VAL_RE = re.compile(r"[0-9a-f][0-9a-f-]{3,}")
 VALUE_CHARS = set("0123456789abcdef-")
 
 
-def value_span(text, key):
-    """(start, value) of the first run of >= 4 hex/dash chars after blanking every copy of the query key; None if absent."""
+def value_span(text, key, answer=None):
+    """(start, value) of the first run of >= 4 hex/dash chars after blanking every copy of the query key; None if absent.
+    exec_9 (launch_3.md issue 2): a short digit-free run (< 8 chars) is also a value when it sits in the answer position
+    (only whitespace / quotes before it, a non-alphanumeric char or the end after it) and its first >= 4 chars equal
+    gold's (answer given); elsewhere short digit-free runs stay skipped as prose (e.g. 'faced', 'decade')."""
     blank = text.replace(key, " " * len(key))
     for m in VAL_RE.finditer(blank):                         # skip English words made of a-f (e.g. 'faced'): need a digit or >= 8 chars
         if m.start() > 0 and blank[m.start() - 1].isalnum():
             continue
         if any(ch.isdigit() for ch in m.group(0)) or len(m.group(0)) >= 8:
+            return m.start(), m.group(0)
+        if (answer is not None and blank[:m.start()].strip(" \t\n\"'") == ""
+                and (m.end() == len(blank) or not blank[m.end()].isalnum())
+                and common_prefix(m.group(0), answer) >= 4):
             return m.start(), m.group(0)
     return None, None
 
@@ -180,7 +187,7 @@ def detect_event(tokenizer, generated, prompt, hex_tokens):
     the value and some vocabulary token made only of value chars extends it along the gold value."""
     text = tokenizer.decode(generated, skip_special_tokens=True)
     answer = prompt["answer"]
-    start, parsed = value_span(text, prompt["key"])
+    start, parsed = value_span(text, prompt["key"], prompt["answer"])
     if parsed is None:
         return "malformed", None, text
     if parsed == answer:
@@ -217,10 +224,11 @@ def replay_status(text, pre_len, w, vstart, answer, ended=False):
     """Replay recovery status of the decoded text (prefix + replay tokens).
     'bad'   = a value char differs from gold; or the value continues past the gold endpoint (a value char at index
               vend; exec_8, launch_2.md issue 1); or nothing was emitted / the replay ended before reaching w;
-    'ok'    = reached w with every emitted value char correct, and either the text stops strictly inside the gold
-              value (len < vend) or a delimiter (non-value char) / end of generation follows the complete value;
-    'short' = correct so far but before w, or exactly the complete gold value with no following char yet (the next
-              greedy token decides between a delimiter and an overrun)."""
+    'ok'    = the current token reaches w (len > w) and every value char emitted so far is correct (exec_9, launch_3.md
+              issue 1: this includes a token that completes the gold value exactly; no further greedy step is taken);
+    'short' = correct so far but before w (the caller continues greedily).
+    The overrun check only ever sees the current token's characters: the caller stops at the first non-'short' status,
+    and before it the text ended at or before w < vend, so any char at index vend was emitted by the current token."""
     vend = vstart + len(answer)
     for pos in range(pre_len, min(len(text), vend)):
         if text[pos] != answer[pos - vstart]:
@@ -228,7 +236,7 @@ def replay_status(text, pre_len, w, vstart, answer, ended=False):
     if len(text) > vend and text[vend] in VALUE_CHARS:
         return "bad"
     if len(text) > w:
-        return "short" if (len(text) == vend and not ended) else "ok"
+        return "ok"
     if ended:
         return "bad"
     return "short" if len(text) > pre_len else "bad"         # nothing emitted (e.g. a special token) is not a copy step
