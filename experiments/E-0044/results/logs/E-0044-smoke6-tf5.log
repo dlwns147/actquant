@@ -41,3 +41,10 @@ QEFT CUDA kernel extension is not installed.
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.36it/s]pseudo weight quantization...: 20it [00:00, 96.59it/s]pseudo weight quantization...: 30it [00:00, 95.86it/s]pseudo weight quantization...: 36it [00:00, 94.91it/s]
 [panel] backend {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "gs15_gpus": null}
 [panel] alloc 0 item 0 phase A 8s
+[panel] alloc 0 item 2 phase A 8s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 12it [00:00, 114.74it/s]pseudo weight quantization...: 24it [00:00, 110.87it/s]pseudo weight quantization...: 36it [00:00, 106.73it/s]pseudo weight quantization...: 36it [00:00, 108.10it/s]
+[panel] alloc 0 item 0 done 12.5s
+[panel] alloc 0 item 2 done 12.1s
+[panel] alloc 0 done 37s
+{"eligible_events": 2, "n_prompts": 3, "n_panel": 2, "disagreement_d": 0.5, "disagreement_d_lower95": 0.0, "disagreement_d_upper95": 1.0, "disagreement_d_upper95_headroom": -0.73, "union_recovery": 0.5, "union_recovery_lower95": 0.0, "union_recovery_upper95": 1.0, "recovery_r0": 0.0, "recovery_r1": 1.0, "recovery_r1_ci95": [1.0, 1.0], "recovery_r2": 1.0, "recovery_r2_ci95": [1.0, 1.0], "recovery_r3": 1.0, "recovery_r3_ci95": [1.0, 1.0], "weight_flag": 0, "se_bound_n300": 0.040824829046386304, "se_bound_n300_at_upper": 0.05773502691896258, "r0_reproduces_rate": 1.0, "sanity_r0_pass": true, "fp16_divergence_events": 0, "fp16_n": 20, "sanity_fp16_pass": true, "n_positional_kv_heads": 17, "restore_units": 272, "ta_tb_unit_overlap": 0, "hash_overlap": 0, "key_overlap": 0, "distinct_prompt_hashes": 3, "bootstrap": {"resamples": 400, "seed": 44046}}
+EXIT 0 1796765363

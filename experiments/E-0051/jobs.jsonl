@@ -29,3 +29,5 @@
 {"run_id": "E-0051-smoke2-qwen3", "event": "submitted", "pid": 5899, "host": "5db169831d83"}
 {"run_id": "E-0051-smoke2-llama", "exp": "E-0051", "event": "launch", "launched": "2026-12-08T21:26:49+00:00", "where": "local:gpu1", "host": "5db169831d83", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPRO6000", "log": "experiments/E-0051/results/logs/E-0051-smoke2-llama.log", "cmd": "python3 -u code/run51.py --model llama --cfgs b3_g32_t1,b2_g128_t1 --inputs /SSD/actquant_rloop/E-0051/nas/actquant/rloop/experiments/E-0051/results/inputs --out results/smoke/raw/E-0051-smoke2-llama --n_gov 1 --n_wiki 1 --n_json 2 --n_niah 2 --jb_gov 1 --jb_wiki 1", "code_rev": "74ff2aec4481f20d", "status": "running"}
 {"run_id": "E-0051-smoke2-llama", "event": "submitted", "pid": 5916, "host": "5db169831d83"}
+{"run_id": "E-0051-smoke2-qwen3", "status": "done", "rc": 0, "start": 1796765209, "end": 1796765441}
+{"run_id": "E-0051-smoke2-llama", "status": "done", "rc": 0, "start": 1796765209, "end": 1796765494}

@@ -1,0 +1,68 @@
+{
+ "time": "2026-12-08T21:30:01",
+ "passed": true,
+ "fails": [],
+ "code_hash": "f979ca3647659de69ec69589a70c0b82cc9c2e31fcb202c6e227358115c9c2df",
+ "verdict": "kill",
+ "rows": [
+  {
+   "role": "win",
+   "metric": "eligible_events",
+   "value": 2.0,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_lower95",
+   "value": 0.0,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_upper95_headroom",
+   "value": -0.73,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "union_recovery_upper95",
+   "value": 1.0,
+   "status": "met"
+  },
+  {
+   "role": "kill",
+   "metric": "eligible_events",
+   "value": 2.0,
+   "status": "met"
+  },
+  {
+   "role": "kill",
+   "metric": "disagreement_d_upper95",
+   "value": 1.0,
+   "status": "not met"
+  },
+  {
+   "role": "kill",
+   "metric": "union_recovery_upper95",
+   "value": 1.0,
+   "status": "not met"
+  }
+ ],
+ "fp16": {
+  "n": 20,
+  "events": 0,
+  "backend": {
+   "transformers": "5.26.0",
+   "torch": "2.11.0+cu128",
+   "cuda": "12.8",
+   "TF5": true,
+   "attn": "sdpa451",
+   "attn_implementation": "sdpa",
+   "hub_kernels": false,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gs15_gpus": null
+  }
+ },
+ "r0_reproduces_rate": 1.0,
+ "n_panel": 2
+}

@@ -9,8 +9,6 @@ Updated: 2026-12-07 16:45
   Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6.
 - 04:5x the login-node session rm -rf'd part of /NAS/SJ/actquant/{rloop,search_tf5} and killed 4 executors; restored
   from git (rloop-records 7cc6ae1 + this site's 9a2ed54 -> ff8aeb9) + the killed calls' files. User: ignore Slurm side.
-- E-0050: exec_2 done; score.py -> KILL, problems [], lock_ok (4-bit greedy acc DIR-GGA -0.14 [-0.18,-0.10]). Codex
-  audit_1 running -> close (C-0146 DIR refuted, graveyard), clean /SSD/actquant_rloop/E-0050 (D-042).
 - Executors (continue after kill, SSD paths): E-0051 exec_5, E-0044 exec_6, E-0038 exec_6 (Opus) -> smoke -> ready ->
   PI pre-launch check (Codex launch_check) -> launch.
 - Scout batch scouts/261208-2127-prGv running (D-046): literature reader -> codex=literature / claude=observations ->
@@ -33,6 +31,7 @@ Updated: 2026-12-07 16:45
 - E-0038 (C-0134 dependency-guided placement, T-2) — smoke, then 4 verdict tasks; outcome already kill (identical picks).
 
 ## Recent
+- 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).
 - 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.
 - 12-08/09 · E-0048 done, audit pass but locked parity criteria not met (48/48); packed allowed only where E-0051 shows metric-level equivalence.
 - 12-08 · E-0047 hold (feasibility): C-0145 parked, C-0146 needs a faithful GGA (E-0049).

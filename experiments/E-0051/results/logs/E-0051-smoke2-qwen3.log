@@ -9,3 +9,10 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 91.74it/s]pseudo weight quantization...: 20it [00:00, 96.02it/s]pseudo weight quantization...: 30it [00:00, 95.34it/s]pseudo weight quantization...: 36it [00:00, 94.39it/s]
 [run51] s0le6 sanity {"cfg": "s0le6", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] s0le6 j gov 1/1 163s
+[run51] s0le6 j wiki 1/1 204s
+[run51] s0le6 json 1/2 210s exact fake/packed 1.0/1.0
+[run51] s0le6 niah 1/2 222s exact fake/packed 1.0/1.0
+[run51] s0le6 done: {"build_s": 2.219761848449707, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "s0le6", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 104.55761361122131, "j_fake": {"n": 2, "mean": 0.049457671120762825, "nan": 0}, "j_packed": {"n": 2, "mean": 0.049425236880779266, "nan": 0}, "j_s": 82.27942419052124, "json_fake": {"n": 2, "mean": 1.0, "nan": 0}, "json_packed": {"n": 2, "mean": 1.0, "nan": 0}, "json_s": 11.416780948638916, "niah_fake": {"n": 2, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 2, "mean": 1.0, "nan": 0}, "niah_s": 14.384170293807983, "seconds": 214.85997223854065}
+[run51] DONE errors=0 230s
+EXIT 0 1796765441
