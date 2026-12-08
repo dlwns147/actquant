@@ -82,6 +82,9 @@
 - D-044 · 2026-12-09 · all · "다음부턴 컨테이너 만들떄 is sandbox 설정하셈 bypasspermission 쓰게"
   - PI reading: every container we create gets `-e IS_SANDBOX=1` (so Claude Code can run with bypassPermissions as root inside it); aqrl_main as created 12-09 lacks it: recreated 12-09 04:3x by the PI with IS_SANDBOX=1 from the committed image actquant:tf5-gs15-main (the old container's installs — git, /root/.claude, /root/.codex — preserved via docker commit).
 
+- D-041 · 2026-12-09 · all · "slrum 에서 진행되던 @/NAS/SJ/actquant/search 를 여기서 진행, 1시간마다 진행상황 확인 및 템플릿 업데이트"
+  - PI reading: the PI moves to the gs15 container 5db169831d83 (site gs15-nas: /NAS mounted, tf5 stack in the container, local GPUs, no docker / Slurm / ssh key); runs are local processes on free GPUs; hourly check + kit (template) update continue from here; E-0052 (aqrl_main tooling) is superseded by this venue.
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)

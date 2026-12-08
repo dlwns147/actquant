@@ -417,6 +417,9 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   process/site_status.<site>.sh when runs here need a probe; `pip install -r <template clone>/requirements.txt`;
   commit; then continue Now. `away` wakes name runs and calls of the old machine: bring each one's end line and
   results over as Now says, then `--ok` it.
+- Containers the project creates (for a session or for runs) get `-e IS_SANDBOX=1`, so the Claude CLI accepts
+  bypassPermissions as root there; a container made without it gets it per call (`docker exec -e IS_SANDBOX=1 ...`).
+  Write the create line in that site's block.
 - watch.py judges only this machine's pids and Slurm jobs (`pid@host` lines, jobs' `host`); another machine's, and
   Slurm when it is not reachable here, wake as `away` lines. Codex / Claude session ids (`cxr`, `clr`) do not resume
   on another machine: start a new call from the brief.

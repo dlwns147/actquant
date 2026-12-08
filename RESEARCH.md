@@ -3,17 +3,21 @@
 Updated: 2026-12-07 16:45
 
 ## Now
-- HAND-OVER 12-09 03:2x: the PI moves to gs15 (inside aqrl_main, /NAS/SJ/actquant/rloop). Read MOVE.md first: arrival
-  steps and the ordered task list. The login-node session stopped every call and helper; no Slurm job is queued.
-- Method in use: kit f04f0d9 session mode; tf5 image actquant:tf5-gs15; old stack only on Slurm (later).
-- Running on gs15 (left alone): E-0050 full shards s0..s7 in old per-run containers (results in
-  /SSD/actquant_rloop/E-0050); E-0051 CPU unit test in container aqrl_E-0051_E-0051-unit3-cpu.
-- Open, waiting for the gs15 PI: E-0052 (install single-container tools), E-0049 (byte-matched GGA, exec_4 to
-  re-issue), E-0051 (smoke), E-0044 (smoke5), E-0045 (gs14 FA2 ref), E-0038 (re-measure on gs15), D-042 cleanup.
-- 12-09 04:07 KST gs15 REBOOTED (kernel 6.8.0-147; uptime from 19:07 UTC): /NAS (CIFS) NOT mounted after the reboot,
-  aqrl_main Exited (255), all 8 E-0050 shards had already ended Exit 0 (results in /SSD/actquant_rloop/E-0050);
-  E-0051 unit3-cpu Exited 1. /NAS remounted by the user, aqrl_main restarted 04:2x (8 GPUs free).
-- Armed wait: none (hand-over). Hourly cron and watch to be recreated on gs15.
+- Method in use: kit 325f19f; PI on site gs15-nas (container 5db169831d83 on gs15, D-041): local GPUs 0-7, tf5 stack in
+  the container, local processes; push via sj_key_2; Slurm via ssh ai_cluster_23 (jump chain in /root/.ssh/config).
+- 12-09 04:5x the LOGIN-NODE session (Cursor claude pid 2840934, cwd /home1/.../actquant/search, still alive 06:xx)
+  followed MOVE.md: partly rm -rf'd /NAS/SJ/actquant/{rloop,search_tf5} and recreated aqrl_main, killing this PI's 4
+  executors (E-0050 exec_2, E-0051 exec_4, E-0044 exec_5, E-0038 exec_5). Owed: the user stops that session.
+- Restore (D-041, "NAS 불안정, 천천히"): rloop-records cloned to /SSD/actquant_rloop/rloop_restore, merged with this
+  site's 9a2ed54 (from the NAS recycle bin) -> copy to /NAS slowly; old partial folder kept as rloop.partial.
+  search_tf5: re-clone branch search-tf5 (MOVE.md step 2), slowly.
+- E-0050 FULL ENDED (8/8 rc 0, 22.1 GPU-h). PI re-score: "invalid" only for 2 aggregate-only rows; the registered
+  kill row's value is met (4-bit greedy acc DIR-GGA upper95 -0.099; dir4 .050 vs gga4 .190); trace NLL dir4-gga4 +0.085
+  (0/300 better); mech M1-M2 [-0.0008, +0.0002] unresolved. NOT FINAL: exec_2 re-issue -> re-score -> audit_1 -> close.
+- To re-issue after the restore (briefs exist): E-0050 exec_2 (Sonnet), E-0051 exec_4, E-0044 exec_5, E-0038 exec_5 (Opus).
+  MOVE.md task list also: E-0049 exec_4 re-issue; E-0052 superseded (no docker here, close abandoned); E-0045 gs14 FA2 ref
+  (reachable via gs02 now); D-042/043 /SSD cleanup after runs (keep models/).
+- Armed wait: none until the restore is in place; then session cron :17 + watch.py.
 - Open decisions: Q-001-3, Q-005, Q-007 model set (none blocks).
 
 ## Standing

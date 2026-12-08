@@ -4,8 +4,11 @@ per_unit rows:
   per item (unit = MATH-500 index): trace_nll_4bit / trace_nll_6bit (per-token NLL mean of the item), greedy_acc_4bit /
     greedy_acc_6bit (0/1), groups uniform / GGA / DIR / ACC; plus per-bin NLL metrics trace_nll_{b}bit_bin{lo}.
     by = {state_bits, position_bin, subject, level}.
-  aggregate (unit = metric name): greedy_acc_4bit_upper95 (group DIR_vs_GGA) = mean paired diff DIR - GGA + 1.96 SE;
-    mech_m1_minus_m2_upper95 (group all) = mean paired NLL(M1) - NLL(M2) + 1.96 SE; and informational aggregates."""
+  registered upper-bound rows, one row PER ITEM (fix round exec_2, so score.py can resample them):
+    greedy_acc_4bit_upper95 (group DIR_vs_GGA, 300 items) and mech_m1_minus_m2_upper95 (group all, 100 items):
+    value_i = d_i + 1.96 SE(d), d_i the item's paired difference (correct(DIR)-correct(GGA); NLL(M1)-NLL(M2)), SE the
+    paired SE over all items. The row mean is exactly mean(d) + 1.96 SE = the registered paired 95% upper bound; the
+    plain d_i go to info_*_paired_diff rows (same units). Other aggregates stay informational (unit = metric name)."""
 import argparse
 import collections
 import glob
@@ -63,6 +66,18 @@ def emit_agg(metric, value, by, group="all"):
         return
     metrics[metric] = value
     per_unit.append(dict(metric=metric, group=group, unit=metric, value=value, by=by))
+
+
+def emit_upper_items(metric, group, items, by_of):
+    """items: [(unit, d_i, idx)]. Per-item rows whose mean is mean(d) + 1.96 SE(d) (registered upper bound)."""
+    m, se, n = mse([d for _, d, _ in items])
+    if n < 2 or not math.isfinite(se):
+        return m, se, n
+    for unit, d, idx in items:
+        emit_unit(metric, group, unit, d + 1.96 * se, by_of(idx))
+        emit_unit(f"info_{metric.removeprefix('info_')}_paired_diff", group, unit, d, by_of(idx))
+    metrics[metric] = m + 1.96 * se
+    return m, se, n
 
 
 def fmt(x, p=5):
@@ -176,9 +191,11 @@ if gen:
                      f"{sum(d > 0 for d in ds)}/{sum(d < 0 for d in ds)} | {sum(cd):+d} |")
             metrics[f"gen_acc_diff__{X}__{Y}"] = m
             if (x, y) == ("dir", "gga"):
-                emit_agg(f"greedy_acc_{b}bit_upper95" if b == "4" else "info_greedy_acc_6bit_upper95", m + 1.96 * se0,
-                         dict(model=M, state_bits=b, position_bin="all", subject="all", level="all"),
-                         group="DIR_vs_GGA")
+                gby = lambda i, b=b, X=X: dict(model=M, state_bits=b, position_bin="all",  # noqa: E731
+                                               subject=gen[i][X].get("subject"), level=str(gen[i][X].get("level")))
+                emit_upper_items(f"greedy_acc_{b}bit_upper95" if b == "4" else "info_greedy_acc_6bit_upper95",
+                                 "DIR_vs_GGA", [(f"{b}bit:gen:{i}", int(v[X]["correct"]) - int(v[Y]["correct"]), i)
+                                                for i, v in sorted(gen.items()) if X in v and Y in v], gby)
                 emit_agg(f"info_greedy_acc_{b}bit_dir_minus_gga_lower95", m - 1.96 * se0,
                          dict(model=M, state_bits=b, position_bin="all", subject="all", level="all"), group="DIR_vs_GGA")
     for fac in ("level", "subject"):
@@ -198,10 +215,11 @@ if gen:
 # ------------------------------------------------------------------ mechanism
 mech = idx_by(MECH)
 if mech:
-    ds = [v["m1"]["nll"] - v["m2"]["nll"] for v in mech.values() if "m1" in v and "m2" in v]
-    m, se, n = mse(ds)
-    emit_agg("mech_m1_minus_m2_upper95", m + 1.96 * se, dict(model=M, state_bits="4", position_bin="all", subject="all",
-                                                              level="all"))
+    m, se, n = emit_upper_items(
+        "mech_m1_minus_m2_upper95", "all",
+        [(f"4bit:mech:{i}", v["m1"]["nll"] - v["m2"]["nll"], i) for i, v in sorted(mech.items()) if "m1" in v and "m2" in v],
+        lambda i: dict(model=M, state_bits="4", position_bin="all", subject=tf.get(i, {}).get("dir4", {}).get("subject"),
+                       level=str(tf.get(i, {}).get("dir4", {}).get("level"))))
     emit_agg("info_mech_m1_minus_m2_mean", m, dict(model=M, state_bits="4", position_bin="all", subject="all", level="all"))
     emit_agg("info_mech_m1_minus_m2_lower95", m - 1.96 * se, dict(model=M, state_bits="4", position_bin="all",
                                                                    subject="all", level="all"))

@@ -79,3 +79,16 @@
   configs with J); verdict outputs per arm under `search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`; logit
   passes under `search/save/logit/`; configs in `archs.csv` of each arm directory. Memory budgets 4.548 … 6.368 GiB
   (CHARTER §4), memory <= b is a hard bound for every arm (search/compute_mem.py).
+
+## gs15-nas
+
+- You run INSIDE a container on gs15 that mounts the cluster NAS at /NAS (cifs; slow for many small files: put caches,
+  tmp and checkpoints under /SSD/actquant_rloop/<E>/, never on /NAS). Project root /NAS/SJ/actquant/rloop; code
+  /NAS/SJ/actquant/search_tf5 (tf5) and /NAS/SJ/actquant/search (old). The container's own python already is the tf5
+  stack (torch 2.11 cu128, transformers 5.26): run directly, no docker (there is no docker CLI here), no Slurm.
+- GPUs: 8x RTX PRO 6000 Blackwell 96 GB, SHARED with other users: before a launch use only GPUs with no process and
+  < 1 GB used (`nvidia-smi --query-gpu=index,memory.used --format=csv`), set CUDA_VISIBLE_DEVICES. Launch with
+  `nohup bash -c 'echo START $(date +%s) $(hostname) GPUS=$CUDA_VISIBLE_DEVICES; <cmd>; rc=$?; echo EXIT $rc $(date +%s)' > <log> 2>&1 &`
+  and record `"host": "5db169831d83"`, `"where": "local:gpu<ids>"`, `"pid"` in jobs.jsonl. sdpa attention (no FA2 on sm_120).
+- Models: /SSD/actquant_rloop/models (Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B), /SSD/huggingface read only.
+- /SSD is 95% full (176 GB free) and /NAS 99%: delete what you create when it is not cited.

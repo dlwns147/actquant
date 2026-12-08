@@ -34,3 +34,18 @@ facts here; research state stays in the other files. -->
   from image actquant:tf5-gs15-main, the committed old container).
 - Moving note: eco_user is a SHARED account: keep Claude / Codex credentials and the GitHub push key readable by
   us only; one PI at a time (the login-node session stops when the gs15 session starts).
+
+## gs15-nas (5db169831d83)
+- Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
+- Session opened at: /NAS/SJ/actquant/search (a container on gs15 with the cluster NAS mounted at /NAS by cifs)
+- Project root: /NAS/SJ/actquant/rloop (git clone of branch rloop-records, restored 12-09 06:xx after the login-node session's partial rm -rf; staged on /SSD/actquant_rloop/rloop_restore); code: /NAS/SJ/actquant/search_tf5 (branch search-tf5, re-clone owed), /NAS/SJ/actquant/search
+- Claude binary: auto (the Cursor extension's native binary); Codex: /root/.cursor-server/extensions/openai.chatgpt-*/bin/linux-x86_64/codex (logged in, ~/.codex)
+- Container: created by the user (create line unknown); export IS_SANDBOX=1 for every Claude CLI call (root)
+- Compute: local GPUs 0-7 (8x RTX PRO 6000 Blackwell 96 GB, shared gs15: only GPUs free at launch); runs are local
+  processes (nohup, CUDA_VISIBLE_DEVICES, START / EXIT stamps); no docker CLI here; Slurm through ssh ai_cluster_23
+  (gsai-login-2: remote -> lab_desktop -> 141.223.25.23, /root/.ssh/config, key gs15nas_ed25519); gs14 / gs15 host via gs02
+- Stack: torch 2.11.0+cu128, transformers 5.26 (= tf5) installed in the container itself; git + ssh installed by apt 12-09
+- Assets: /SSD/actquant_rloop (gs15 SSD; models/, per-experiment copies); /SSD/huggingface read only
+- Template clone: /NAS/SJ/ai-research-loop-kit (fetch with /root/.ssh/config github.com -> sj_key_2)
+- GitHub push: sj_key_2 (root-only, /root/.ssh); NOTE /NAS here is NOT the login node's /home1 (different filesystems)
+- Site notes: process/site_notes.md "## gs15-nas"

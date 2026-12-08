@@ -1,0 +1,36 @@
+START 1796743716 gs15 GPUS=1 container=aqrl_E-0050_E-0050-sanity2-s1 stack=tf5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:16,  5.57it/s]Loading weights:   8%|▊         | 34/426 [00:00<00:02, 143.73it/s]Loading weights:  14%|█▍        | 60/426 [00:00<00:01, 184.06it/s]Loading weights:  19%|█▉        | 82/426 [00:00<00:01, 194.82it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 201.49it/s]Loading weights:  34%|███▍      | 145/426 [00:00<00:01, 261.38it/s]Loading weights:  41%|████      | 173/426 [00:00<00:01, 244.69it/s]Loading weights:  48%|████▊     | 204/426 [00:00<00:00, 262.66it/s]Loading weights:  55%|█████▍    | 233/426 [00:01<00:00, 268.78it/s]Loading weights:  61%|██████▏   | 261/426 [00:01<00:00, 254.09it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 261.92it/s]Loading weights:  74%|███████▍  | 317/426 [00:01<00:00, 244.99it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 246.33it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 232.02it/s]Loading weights:  93%|█████████▎| 395/426 [00:01<00:00, 242.12it/s]Loading weights:  99%|█████████▊| 420/426 [00:01<00:00, 220.20it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 226.23it/s]
+15:28:44 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+15:29:24 sanity 0 1 40.9s -0.012960478663444519
+15:30:05 sanity 1 22 40.1s -0.0034716427326202393
+15:30:44 sanity 2 34 39.8s -0.00495409220457077
+15:31:24 sanity 3 45 39.7s -0.018929600715637207
+15:32:04 sanity 4 73 39.7s -0.0037402361631393433
+15:32:44 sanity 5 88 39.8s -0.018052518367767334
+15:33:24 sanity 6 101 40.0s -0.007316902279853821
+15:34:03 sanity 7 110 39.9s -0.0034664571285247803
+15:34:43 sanity 8 127 39.7s -0.007819190621376038
+15:35:23 sanity 9 142 39.8s -0.024479329586029053
+15:36:03 sanity 10 154 39.9s -0.003299713134765625
+15:36:30 sanity 11 167 27.3s -0.01688922941684723
+15:37:10 sanity 12 189 39.8s -0.00834481418132782
+15:37:50 sanity 13 213 39.8s -0.006005048751831055
+15:38:30 sanity 14 228 39.9s -0.001405566930770874
+15:39:09 sanity 15 245 39.7s -0.004906103014945984
+15:39:49 sanity 16 272 39.7s -2.288818359375e-05
+15:40:29 sanity 17 298 39.6s -0.0030452534556388855
+15:41:08 sanity 18 319 39.6s -0.02243998646736145
+15:41:48 sanity 19 337 39.5s -0.015728160738945007
+15:42:28 sanity 20 354 39.8s -0.017054468393325806
+15:43:07 sanity 21 373 39.8s -0.015405654907226562
+15:43:47 sanity 22 388 39.6s -0.014822319149971008
+15:44:27 sanity 23 406 39.7s -0.007145717740058899
+15:45:06 sanity 24 420 39.8s -0.019133955240249634
+15:45:46 sanity 25 431 39.8s -0.011874958872795105
+15:46:26 sanity 26 444 39.9s -0.001500055193901062
+15:47:06 sanity 27 472 39.7s -0.017399728298187256
+15:47:46 sanity 28 492 39.6s -0.008774906396865845
+15:47:46 done
+EXIT 0 1796744867

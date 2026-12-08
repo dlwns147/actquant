@@ -112,3 +112,6 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - To do (ad4a8fa): E-0047 / E-0049 (feasibility with predictions) and E-0048 were closed without audit -> relabelled not final, Codex audits queued; open experiments not yet launched (E-0038, E-0051) follow the pre-launch check (status ready + launch_check).
 
 ## 2026-12-09 03:2x — hand-over to gs15 (D-040 / D-041): calls and helpers stopped, MOVE.md written, records and code pushed.
+## 2026-12-09 04:50 — moved to site gs15-nas (D-041); kit f04f0d9 -> 325f19f
+- 1914ea8: PROCESS.md, templates/sites.md copied from the clone's origin/main; Container line in the gs15-nas block (create line unknown; IS_SANDBOX=1 exported per call).
+- No ssh key in the container: template fetch and records push are blocked until the user adds one.
