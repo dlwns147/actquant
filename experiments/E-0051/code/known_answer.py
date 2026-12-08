@@ -14,6 +14,15 @@ smoke's expected ids, and checks that each registered difference comes out with 
   K5 llama gov: fake J of b2_g128_t1 := fake J of b3_g32_t1 (tie), packed J of b2_g128_t1 := 0.9 x that (tie broken)
                                                                   -> tie-aware ranks differ (identical False; argsort would say
                                                                      identical), tau_b undefined -> c1_rank_gov fails
+  K7 llama/b3_g32_t1 gov packed J := NaN (row 'nan' flag left 0) -> finalize exits 0 and writes acceptance.json; llama
+                                                                     c1_rank_gov unevaluable naming (b3_g32_t1, packed), pass
+                                                                     False; c2 lists b3_g32_t1/gov undefined; c4 fails naming
+                                                                     b3_g32_t1; c1_rank_wiki and qwen3 as in K0 (exec_8)
+  K8 llama/b2_g128_t1 wiki fake J := 0 (packed unchanged > 0)    -> rel_diff None, c2 fails listing (b2_g128_t1, wiki)
+                                                                     undefined, its c2 per-unit row 0; other criteria as K0
+  K9 qwen3/s0le6 sanity.json: decode1_logit_maxabs := NaN and a 'nonfinite' entry; llama b2_g128_t1 sanity.json (old
+     format, no 'nonfinite' key): layers[0].k.rel_mean := NaN  -> c4 fails for both models naming s0le6 / b2_g128_t1;
+                                                                     every other criterion as in K0 (exec_8)
 score.py: a scratch copy of the experiment whose prereg.md carries
   ```predictions  {role: win, metric: acceptance, group: qwen3 | llama, direction: above, threshold: 0.999}
 (lock recomputed for the copy only) scores K6 -> promote (both rows met), K1+K2+K3 -> hold (both not met), K4 -> llama
@@ -104,6 +113,33 @@ def m_k6(raw):
             write(p, R)
 
 
+def m_k7(raw):
+    p, R = rows(raw, LJ, 'b3_g32_t1')
+    for r in R:
+        if r['mode'] == 'packed' and r['phase'] == 'j' and r['corpus'] == 'gov': r['value'] = float('nan')
+    write(p, R)
+
+
+def m_k8(raw):
+    p, R = rows(raw, LJ, 'b2_g128_t1')
+    for r in R:
+        if r['mode'] == 'fake' and r['phase'] == 'j' and r['corpus'] == 'wiki': r['value'] = 0.0
+    write(p, R)
+
+
+def m_k9(raw):
+    f = os.path.join(raw, Q, 's0le6', 'sanity.json'); s = json.load(open(f))
+    s['decode1_logit_maxabs'] = float('nan'); s['nonfinite'] = [dict(what='decode1_logit_maxabs', value=float('nan'))]
+    json.dump(s, open(f, 'w'))
+    f = os.path.join(raw, L, 'b2_g128_t1', 'sanity.json'); s = json.load(open(f))
+    s.pop('nonfinite', None); s['layers'][0]['k']['rel_mean'] = float('nan')
+    json.dump(s, open(f, 'w'))
+
+
+def crit(A, m):
+    return {k: v['pass_'] for k, v in A[m].items() if isinstance(v, dict) and 'pass_' in v}
+
+
 def verdict_rows(S):
     return {c['group']: (c['status'], c['value']) for c in S['checks']}
 
@@ -161,6 +197,44 @@ M, A, done, S = case('K5', m_k5)
 e = A['llama']['c1_rank_gov']
 chk.append(('K5 tie in fake, broken in packed: identical / tau_b / pass', (False, None, False), (e['identical'], e['tau_b'], e['pass_']),
             e['identical'] is False and e['tau_b'] is None and e['pass_'] is False and e['rank_fake'] == [1, 1]))
+
+K0c = {m: crit(A0, m) for m in A0}
+M, A, done, S = case('K7', m_k7)
+e = A['llama']['c1_rank_gov']; c4 = A['llama']['c4_no_error_nan']
+chk.append(('K7 NaN packed J: c1_rank_gov unevaluable, names (b3_g32_t1, packed), fails',
+            (True, [['b3_g32_t1', 'packed']], False), (e.get('unevaluable'), [x[:2] for x in e.get('nonfinite_mean_J', [])], e['pass_']),
+            e.get('unevaluable') is True and [x[:2] for x in e['nonfinite_mean_J']] == [['b3_g32_t1', 'packed']] and e['pass_'] is False))
+und = [tuple(x[:2]) for x in A['llama']['c2_rel_J']['undefined']]
+chk.append(('K7 c2 fails, lists b3_g32_t1/gov undefined', (False, [('b3_g32_t1', 'gov')]), (A['llama']['c2_rel_J']['pass_'], und),
+            A['llama']['c2_rel_J']['pass_'] is False and und == [('b3_g32_t1', 'gov')]))
+chk.append(('K7 c4 fails naming b3_g32_t1', (False, ['b3_g32_t1']), (c4['pass_'], c4['failing_cfgs']),
+            c4['pass_'] is False and c4['failing_cfgs'] == ['b3_g32_t1']))
+oth = {k: v for k, v in crit(A, 'llama').items() if k not in ('c1_rank_gov', 'c2_rel_J', 'c4_no_error_nan')}
+exp = {k: v for k, v in K0c['llama'].items() if k not in ('c1_rank_gov', 'c2_rel_J', 'c4_no_error_nan')}
+chk.append(('K7 other llama criteria and qwen3 as in K0', True, oth == exp and crit(A, 'qwen3') == K0c['qwen3'],
+            oth == exp and crit(A, 'qwen3') == K0c['qwen3']))
+PU = [json.loads(l) for l in open(os.path.join(SE, 'K7', 'per_unit.jsonl'))]
+v = [r['value'] for r in PU if r['metric'] == 'acceptance' and r['unit'] in ('llama/c1_rank_gov', 'llama/c4_no_error_nan', 'llama/c2_rel_J/gov/b3_g32_t1')]
+chk.append(('K7 acceptance per-unit rows c1_rank_gov / c2 gov b3_g32_t1 / c4 = 0', [0.0, 0.0, 0.0], v, v == [0.0, 0.0, 0.0]))
+
+M, A, done, S = case('K8', m_k8)
+e = M['llama']['b2_g128_t1']['jsd_wt2']; und = [tuple(x[:2]) for x in A['llama']['c2_rel_J']['undefined']]
+chk.append(('K8 fake J 0: rel_diff None, c2 fails listing (b2_g128_t1, wiki) undefined', (None, False, [('b2_g128_t1', 'wiki')]),
+            (e['rel_diff'], A['llama']['c2_rel_J']['pass_'], und),
+            e['rel_diff'] is None and A['llama']['c2_rel_J']['pass_'] is False and und == [('b2_g128_t1', 'wiki')]))
+oth = {k: v for k, v in crit(A, 'llama').items() if k not in ('c2_rel_J', 'c1_rank_wiki')}
+exp = {k: v for k, v in K0c['llama'].items() if k not in ('c2_rel_J', 'c1_rank_wiki')}
+chk.append(('K8 other llama criteria (except c1_rank_wiki, whose fake order changed) and qwen3 as in K0', True,
+            oth == exp and crit(A, 'qwen3') == K0c['qwen3'], oth == exp and crit(A, 'qwen3') == K0c['qwen3']))
+
+M, A, done, S = case('K9', m_k9)
+cq, cl = A['qwen3']['c4_no_error_nan'], A['llama']['c4_no_error_nan']
+chk.append(('K9 sanity NaN: c4 fails, qwen3 names s0le6, llama names b2_g128_t1', (False, ['s0le6'], False, ['b2_g128_t1']),
+            (cq['pass_'], cq['failing_cfgs'], cl['pass_'], cl['failing_cfgs']),
+            cq['pass_'] is False and cq['failing_cfgs'] == ['s0le6'] and cl['pass_'] is False and cl['failing_cfgs'] == ['b2_g128_t1']))
+ok9 = all({k: v for k, v in crit(A, m).items() if k != 'c4_no_error_nan'} == {k: v for k, v in K0c[m].items() if k != 'c4_no_error_nan'}
+          for m in A)
+chk.append(('K9 every other criterion as in K0', True, ok9, ok9))
 
 for c in chk:
     print(json.dumps(dict(check=c[0], expected=c[1], actual=c[2], ok=bool(c[3]))))

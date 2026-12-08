@@ -250,6 +250,7 @@ def phase_sanity(M, name):
         caches[mode] = cache
     fk, pk = caches['fake'], caches['packed']
     per = []
+    nonfinite = []  # exec_8 (launch_2 issue 3): every nonfinite cache / logit value, by configuration, enters finalize's c4
     worst = dict(k_rel=0.0, v_rel=0.0)
     for li in range(M.config.num_hidden_layers):
         Kp, Vp = pk.dequant_kv(li)
@@ -265,9 +266,12 @@ def phase_sanity(M, name):
             n = min(A_.shape[2], B_.shape[2])
             d = (A_[:, :, :n].float() - B_[:, :, :n].float()).abs()
             rel = float(d.mean() / B_[:, :, :n].float().abs().mean().clamp_min(1e-12))
+            nf_p, nf_f = int((~torch.isfinite(A_[:, :, :n].float())).sum()), int((~torch.isfinite(B_[:, :, :n].float())).sum())
             rec[nm] = dict(len_packed=int(A_.shape[2]), len_fake=int(B_.shape[2]), frac_equal=float((d == 0).float().mean()),
-                           max_abs=float(d.max()), rel_mean=rel)
-            worst[f'{nm}_rel'] = max(worst[f'{nm}_rel'], rel)
+                           max_abs=float(d.max()), rel_mean=rel, nonfinite_packed=nf_p, nonfinite_fake=nf_f)
+            if nf_p or nf_f or not math.isfinite(rel):  # exec_8: a NaN cache value is recorded (max() would hide it)
+                nonfinite.append(dict(cfg=name, layer=li, what=f'{nm}_cache', nonfinite_packed=nf_p, nonfinite_fake=nf_f, rel_mean=rel))
+            worst[f'{nm}_rel'] = rel if not math.isfinite(rel) else max(worst[f'{nm}_rel'], rel)
         km_f = fk.key_keep_mask_cache[li] if li < len(fk.key_keep_mask_cache) else None
         km_p = pk.key_keep_mask_cache[li]
         vm_f = fk.value_keep_mask_cache[li] if li < len(fk.value_keep_mask_cache) else None
@@ -275,9 +279,17 @@ def phase_sanity(M, name):
         rec['kmask_equal'] = None if km_f is None and km_p is None else bool(km_f is not None and km_p is not None and torch.equal(km_f, km_p))
         rec['vmask_equal'] = None if vm_f is None and vm_p is None else bool(vm_f is not None and vm_p is not None and torch.equal(vm_f, vm_p))
         per.append(rec)
+    for mode in ('fake', 'packed'):
+        for step, l_ in zip(('prefill', 'decode1'), logit[mode]):
+            nf = int((~torch.isfinite(l_)).sum())
+            if nf:
+                nonfinite.append(dict(cfg=name, what=f'{step}_logits_{mode}', n=nf))
     d0 = (logit['fake'][0] - logit['packed'][0]).abs().max()
     d1 = (logit['fake'][1] - logit['packed'][1]).abs().max()
-    out = dict(cfg=name, layers=per, worst=worst,
+    for nm_, v_ in (('prefill_logit_maxabs', float(d0)), ('decode1_logit_maxabs', float(d1))):
+        if not math.isfinite(v_):
+            nonfinite.append(dict(cfg=name, what=nm_, value=v_))
+    out = dict(cfg=name, layers=per, worst=worst, nonfinite=nonfinite, n_nonfinite=len(nonfinite),
                kmask_all_equal=all(r['kmask_equal'] in (None, True) for r in per),
                vmask_all_equal=all(r['vmask_equal'] in (None, True) for r in per),
                prefill_logit_maxabs=float(d0), decode1_logit_maxabs=float(d1),

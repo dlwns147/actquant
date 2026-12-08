@@ -2,6 +2,24 @@ status: ready     # running | smoke_pending | ready | done | failed | infeasible
 
 # Report E-0044
 
+**Status (exec_8, 2026-12-08 23:1x UTC, gs15 container 163f1ef530de): READY for the pre-launch check (fix round after
+launch_2.md, ok_to_launch false).** Code hash **f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c** —
+one command everywhere (smoke.sh, gate.py, launch.sh, full.sh), run inside experiments/E-0044:
+`find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum`.
+Fixed: (1) recovery check (`common.replay_status`, used by panel.py): a value character past the gold endpoint is a
+failure (`…ab` → `abc` / `ab-` = bad), a delimiter or EOS after the complete value is ok, a replay ending exactly at the
+endpoint gets one more greedy step; (2) `common.make_prompt` re-checks the final prompt with its selected query and drops
+the last non-gold record until it fits (deterministic, gold kept, `n_trimmed` recorded; no assertion) — a scan of all
+1,000 registered prompts (`results/prompt_scan.json`) finds **15 that need a 1-record trim** (allocs 1-9; none in alloc 0),
+each of which would have aborted its shard before; (3) hash: launch_2's b058ac8f… came from two obsolete launchers
+(`code/drive.sh`, `code/launch_full.sh`) that were back in code/ (deleted by exec_6, restored from git); deleted again.
+smoke.sh records the hash at its start, gate.py fails if the tree changed since, and launch.sh refuses (exit 4) unless the
+launch tree's hash equals a passing gate.json's. Re-smoke **E-0044-smoke9-tf5** (GPU 2, rc 0, 75 s) on exactly this tree:
+gate passed (smoke-start = gate = launch-tree hash f41ad280…), score.py on results/smoke a value on every row,
+`problems: []`, lock_ok; FP16 sanity 0/20; r0 reproduces 2/2; known-answer A/B/C exact; same 2 events and outcomes as
+smoke8. Verdict path unchanged: `results/registered_verdict.json` (calls/pi_scoring_note.md). **Not launched** (brief).
+Launch unchanged: `bash experiments/E-0044/code/launch.sh` from the project root.
+
 **Status (exec_7, 2026-12-08 22:2x UTC, gs15 container 163f1ef530de): READY for the pre-launch check (fix round after
 launch_1.md, ok_to_launch false).** Code hash **ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010**.
 Fixed in code/: (1) `heads.py` ta = global top-272 (layer, kv head, pair) entries by energy; (2) FP16: `heads.py` loads
@@ -40,6 +58,7 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
 - [x] smoke through the production scorer (E-0044-smoke8-tf5, exec_7 code): alloc 0 items 0-4, 2 eligible events, gen →
   select → panel → aggregate; score.py on results/smoke: a value on every row, `problems: []`, lock_ok; known-answer
   A/B/C exact. Gate passed (`results/smoke/gate.json`).
+- [x] exec_8 fix round (launch_2.md): replay_status, fit_prompt, hash reconcile; smoke9 (hash f41ad280…) gate passed.
 - [ ] full run launched — waits for the PI's pre-launch check (`bash experiments/E-0044/code/launch.sh`).
 - [ ] done
 
@@ -87,6 +106,18 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   results/logs/E-0044-smoke8-tf5.log}. Nothing outside E-0044 changed. Note: smoke7's launch chain was backgrounded as a
   whole (its `submitted` line came after the fact, marked with a note).
 
+- 2026-12-08 23:0x-23:1x UTC · exec_8 (fix round, launch_2.md): recovery check rejects value continuations past the
+  gold endpoint (`common.replay_status`, panel.py writes per-arm `status`); `make_prompt` checks the final prompt and trims
+  deterministically (`fit_prompt`, gen rows carry `n_trimmed`); added fixtures to test_parser.py; scanned all 1,000
+  prompts (`code/scan_prompts.py` → `results/prompt_scan.json`, 15 trimmed); one hash command (smoke start / gate /
+  launch check); deleted the two obsolete launchers again; re-smoked E-0044-smoke9-tf5 (GPU 2, rc 0), gate passed →
+  status ready · files changed: experiments/E-0044/{report.md, jobs.jsonl, code/common.py, code/panel.py, code/gen.py,
+  code/test_parser.py, code/gate.py, code/smoke.sh, code/launch.sh, code/full.sh, code/scan_prompts.py (new),
+  code/drive.sh + code/launch_full.sh (deleted), results/prompt_scan.json (new), results/smoke/* (smoke9 overwrites
+  smoke8; smoke.md: exec_8 section prepended, gate section appended; smoke_code_hash.txt new),
+  results/logs/E-0044-smoke9-tf5.log}. Nothing outside E-0044 changed. Note: smoke9's launch chain was backgrounded as a
+  whole (pid 25761 is the subshell that ran the stamped job; its `submitted` line landed before its `launch` line).
+
 ## Implementation choices (where the prereg leaves room)
 - exec_7 FP16: the stack's `quant/awq_utils/auto_clip.apply_clip_asym` clamps the FP16 weight with the AWQ table's BF16
   clip bounds (table built in bf16); FP16 × BF16 type promotion returns float32, so 36 × 5 clipped linears (v, o, gate,
@@ -122,7 +153,10 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   a mod n_lanes, gen.py resumes partial shards; per-step logs `results/logs/E-0044-full-<step>[-a<a>].log`.
 
 ## Breakdown and outputs
-Full run not started. Smoke8 (alloc 0 = band_5.155_01, budget 5.155; 5 prompts, FP16 model base):
+Full run not started. exec_8 smoke9 = smoke8's 2 events with identical tokens, logits and outcomes (table below); every
+arm's replay is one token (n_cont 0): item 2 r0-r3 `bad` (wrong hex char), item 4 r1/r3 `ok`, r0/r2 `bad`. The new
+past-endpoint rule did not fire in the smoke (no replay reached the gold endpoint).
+ Smoke8 (alloc 0 = band_5.155_01, budget 5.155; 5 prompts, FP16 model base):
 | level | prompts | eligible | panel | d | union | r0 | r1 | r2 | r3 | r0 gold lp | r0 margin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | budget 5.155 / alloc 0 | 5 | 2 | 2 | 0.5 | 0.5 | 0.0 | 0.5 | 0.0 | 0.5 | -17.13 | 3.75 |
@@ -161,6 +195,11 @@ character stays below rank 5,000 in every arm.
 - Old items (prereg row overlap → rev 5; n85 ECC error; Slurm queue / maintenance) are closed.
 
 ## Cleanup
+- exec_8: deleted `code/drive.sh`, `code/launch_full.sh` (obsolete launchers, 6.5 KB, in git history; they changed the
+  code hash), scratchpad `gate_out.json`. Overwritten by smoke9: `results/smoke/{raw,per_unit.jsonl,metrics.json,
+  breakdown.json,outputs.jsonl,registered_verdict.json,score_out.txt,gate.json,known_answer/,test_parser.log}`. Kept:
+  `results/prompt_scan.json` (≈150 KB, cited), smoke9 log. No `code/__pycache__` (PYTHONDONTWRITEBYTECODE=1). No process
+  of mine is running (smoke9 ended rc 0; pid 25761 is a defunct zombie entry, no resources, GPU 2 at 0 MiB).
 - exec_7: deleted my scratch dirs (scratchpad `e44score/` score.py fixtures ~20 KB, `diag/` dtype probe, `ka/` known-answer
   dry run, `qt/` quota test, `launch_smoke.sh`); the full-path score copy `results/smoke/_fullpath_tmp` is created and
   deleted by gate.py. Moved (kept, cited): exec_6's BF16 heads `results/heads/` → `results/heads_bf16_exec6/` (256 KB).

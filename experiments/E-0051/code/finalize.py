@@ -15,8 +15,13 @@ Acceptance (prereg, each model): (1) Kendall tau-b of the configurations' mean J
 ranking) on gov and on wiki; (2) |J_packed - J_fake| / J_fake <= 2% per configuration and corpus; (3) per configuration
 and task (json_kv 16K, niah 32K): paired exact-match difference packed - fake within [-1.5, +1.5] pp with its paired
 bootstrap 95% interval including 0, and every configuration pair that fake separates (paired bootstrap 95% interval of
-the fake difference excludes 0) ordered the same way by packed; (4) no error / NaN."""
-import argparse, glob, json, os, random
+the fake difference excludes 0) ordered the same way by packed; (4) no error / NaN.
+exec_8 (launch_2 issues 1-3): (1) a nonfinite configuration mean J makes that model x corpus ranking unevaluable (c1
+fails, the configuration and mode are named) and enters c4; acceptance.json is always written. (2) c2 requires a finite
+ratio within 2% for EVERY expected configuration x corpus; an undefined ratio (fake mean 0, nonfinite, missing) is listed
+in the c2 fails. (4) c4 also reads every nonfinite number in sanity.json / info.json sanity (run51.py records them in
+'nonfinite' since exec_8; older files are scanned value by value) and every nonfinite row value."""
+import argparse, glob, json, math, os, random
 import numpy as np
 
 ap = argparse.ArgumentParser()
@@ -181,6 +186,17 @@ def tau_b(x, y):
     return float((c - d) / den) if den > 0 else None
 
 
+def nonfinite_leaves(x, path=''):
+    """(path, value) of every nonfinite float in a nested dict / list (sanity.json written before exec_8)."""
+    if isinstance(x, float):
+        return [] if math.isfinite(x) else [(path, x)]
+    if isinstance(x, dict):
+        return [y for k, v in x.items() for y in nonfinite_leaves(v, f'{path}.{k}' if path else str(k))]
+    if isinstance(x, list):
+        return [y for i, v in enumerate(x) for y in nonfinite_leaves(v, f'{path}[{i}]')]
+    return []
+
+
 M = {}
 for r in R:
     kind = r['corpus'] if r['phase'] == 'j' else r['phase']
@@ -231,12 +247,20 @@ acc = {}
 for m in sorted(EXPECT):
     cfgs = M.get(m, {})
     A = dict(per_config={}, coverage=COV[m])
+    C4_EXTRA = []
     names = sorted(cfgs)
     # (1) ranking by J
     for kind in ('gov', 'wiki'):
         fx = [metrics[m][c].get(METRIC[kind], {}).get('fake', {}).get('mean') for c in names]
         px = [metrics[m][c].get(METRIC[kind], {}).get('packed', {}).get('mean') for c in names]
         ok = [i for i in range(len(names)) if fx[i] is not None and px[i] is not None]
+        nonfin = [(names[i], md, v[i]) for i in ok for md, v in (('fake', fx), ('packed', px)) if not math.isfinite(v[i])]
+        if nonfin:  # exec_8: ranking undefined; no rank of a NaN
+            A[f'c1_rank_{kind}'] = dict(n_cfg=len(ok), unevaluable=True, nonfinite_mean_J=[list(x) for x in nonfin], identical=None,
+                                        tau_b=None, rank_fake=None, rank_packed=None, order_fake=None, order_packed=None, pass_=False)
+            C4_EXTRA.extend(dict(source=f'c1_rank_{kind}', cfg=c_, mode=md, what=f'mean {METRIC[kind]} nonfinite', value=v)
+                            for c_, md, v in nonfin)
+            continue
         fx2 = [fx[i] for i in ok]; px2 = [px[i] for i in ok]
         rf, rp = rankdata(fx2, method='min'), rankdata(px2, method='min')  # tie-aware ranks
         same = bool(len(ok) > 0 and np.array_equal(rf, rp))
@@ -245,15 +269,22 @@ for m in sorted(EXPECT):
                                     order_fake=[names[ok[i]] for i in np.argsort(fx2)], order_packed=[names[ok[i]] for i in np.argsort(px2)],
                                     pass_=bool(same or (t is not None and t >= 0.9)))
     # (2) relative J difference
-    worst = []
-    for c in names:
+    worst, undef = [], []
+    for c in EXPECT[m]:  # exec_8: every expected configuration x corpus needs a finite ratio
         for kind in ('gov', 'wiki'):
-            e = metrics[m][c].get(METRIC[kind], {})
-            if e.get('rel_diff') is not None:
-                A['per_config'].setdefault(c, {})[f'c2_rel_{kind}'] = e['rel_diff']
-                worst.append((abs(e['rel_diff']), c, kind, e['rel_diff']))
+            e = metrics.get(m, {}).get(c, {}).get(METRIC[kind], {})
+            r_ = e.get('rel_diff')
+            if r_ is not None and math.isfinite(r_):
+                A['per_config'].setdefault(c, {})[f'c2_rel_{kind}'] = r_
+                worst.append((abs(r_), c, kind, r_))
+            else:
+                A['per_config'].setdefault(c, {})[f'c2_rel_{kind}'] = None
+                why = ('no paired rows' if 'n_paired' not in e else
+                       f"fake mean J = {e.get('fake', {}).get('mean')}, packed mean J = {e.get('packed', {}).get('mean')}: ratio undefined")
+                undef.append((c, kind, None, why))
     A['c2_rel_J'] = dict(max_abs=max(worst)[0] if worst else None, worst=[w[1:] for w in sorted(worst, reverse=True)[:5]],
-                         fails=[w[1:] for w in worst if w[0] > 0.02], pass_=bool(worst) and all(w[0] <= 0.02 for w in worst))
+                         fails=[w[1:] for w in worst if w[0] > 0.02] + undef, undefined=undef,
+                         pass_=bool(worst) and not undef and all(w[0] <= 0.02 for w in worst))
     # (3) exact match
     for kind in ('json', 'niah'):
         fails, rows = [], {}
@@ -295,7 +326,23 @@ for m in sorted(EXPECT):
     errs = [(c, e) for (mm, c), rec in INFO.items() if mm == m for e in rec.get('errors', [])]
     nans = [(c, k, md) for c in names for k, e in metrics[m][c].items() if not k.startswith('_') for md in MODES
             if isinstance(e, dict) and e.get(md, {}).get('nan')]
-    A['c4_no_error_nan'] = dict(errors=[(c, e.get('phase'), e.get('error')) for c, e in errs], nan=nans, pass_=not errs and not nans)
+    rowbad = sorted({(r['cfg'], kind_of(r), r['mode']) for r in R if r['model'] == m and
+                     not (isinstance(r['value'], (int, float)) and math.isfinite(r['value']))})
+    san = []
+    for (mm, c), sv in sorted(SAN.items()):
+        if mm != m:
+            continue
+        san.extend(dict(cfg=c, **x) for x in sv.get('nonfinite', []))
+        if not sv.get('nonfinite'):
+            san.extend(dict(cfg=c, what=f'sanity.json {pth}', value=v) for pth, v in nonfinite_leaves(sv))
+    for (mm, c), rec in sorted(INFO.items()):
+        if mm == m and (m, c) not in SAN:
+            san.extend(dict(cfg=c, what=f'info.json sanity {pth}', value=v) for pth, v in nonfinite_leaves(rec.get('sanity') or {}))
+    A['c4_no_error_nan'] = dict(errors=[(c, e.get('phase'), e.get('error')) for c, e in errs], nan=nans,
+                                nonfinite_row_values=[list(x) for x in rowbad], sanity_nonfinite=san, nonfinite_mean_J=C4_EXTRA,
+                                failing_cfgs=sorted({c for c, _ in errs} | {x[0] for x in nans} | {x[0] for x in rowbad} |
+                                                    {x['cfg'] for x in san} | {x['cfg'] for x in C4_EXTRA}),
+                                pass_=not errs and not nans and not rowbad and not san and not C4_EXTRA)
     A['n_cfg'] = len(names)
     A['complete'] = COV[m]['complete']
     A['c0_complete'] = dict(n_missing=COV[m]['n_missing'], missing_by_cfg_task=COV[m]['missing_by_cfg_task'], pass_=COV[m]['complete'])

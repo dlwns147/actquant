@@ -1,4 +1,4 @@
-Status: ready           # running | smoke_pending | done | failed | infeasible | blocked
+Status: running           # running | smoke_pending | done | failed | infeasible | blocked
 code hash: 2673cd6d765bd0b07d13195456006effeab3ebd74a0105ae9a0ffba5650d4391 (smoked on this code, 12-09, exec_8)
 launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root). It runs one job, E-0038-full-tf5:
 objective (about 70 min, about 80 GB host RAM) -> lock -> verdict stage (HELMET copy) -> finalize -> score.py. Nothing needs moving
