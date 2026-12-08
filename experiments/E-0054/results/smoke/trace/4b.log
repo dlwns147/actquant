@@ -11,3 +11,10 @@
 Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2504610 > 262144). Running this sequence through the model will result in indexing errors
+calibrated gga4 in 385s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"arm": "gga4", "idx": 0, "n_tok": 256, "finished": false, "nll": 0.15801984071731567, "top1_tgt": 0.9609375, "sec": 11.779869079589844, "model": "Qwen3.5-4B", "resident_bits_per_value": 4.746744632720947, "nll_0": 0.15801984071731567}
+{"arm": "gga4", "idx": 1, "n_tok": 256, "finished": false, "nll": 0.09563751518726349, "top1_tgt": 0.98828125, "sec": 9.513394594192505, "model": "Qwen3.5-4B", "resident_bits_per_value": 4.746744632720947, "nll_0": 0.09563751518726349}
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).

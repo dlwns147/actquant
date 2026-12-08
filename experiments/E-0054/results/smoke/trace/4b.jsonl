@@ -1,2 +1,4 @@
 {"arm": "fp", "idx": 0, "n_tok": 256, "finished": false, "nll": 0.12656009197235107, "top1_tgt": 0.9921875, "sec": 18.450738191604614, "model": "Qwen3.5-4B", "resident_bits_per_value": null, "nll_0": 0.12656009197235107}
 {"arm": "fp", "idx": 1, "n_tok": 256, "finished": false, "nll": 0.08896005153656006, "top1_tgt": 1.0, "sec": 17.763347387313843, "model": "Qwen3.5-4B", "resident_bits_per_value": null, "nll_0": 0.08896005153656006}
+{"arm": "gga4", "idx": 0, "n_tok": 256, "finished": false, "nll": 0.15801984071731567, "top1_tgt": 0.9609375, "sec": 11.779869079589844, "model": "Qwen3.5-4B", "resident_bits_per_value": 4.746744632720947, "nll_0": 0.15801984071731567}
+{"arm": "gga4", "idx": 1, "n_tok": 256, "finished": false, "nll": 0.09563751518726349, "top1_tgt": 0.98828125, "sec": 9.513394594192505, "model": "Qwen3.5-4B", "resident_bits_per_value": 4.746744632720947, "nll_0": 0.09563751518726349}

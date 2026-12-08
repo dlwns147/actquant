@@ -5,7 +5,7 @@
 - Parent: C-0147 (PARK -> feasibility E-0053 holds for the pooled 4-task knapsack-vs-s0le gap at 5.762); E-0002 is not a valid prior test (label-string offsets under HELMET's per-item label permutation, fitted on verdict prompts)
 - Premises: E-0053 (feasibility, no audit): pooled net +35 unique items knapsack vs s0le at 5.762 on stored R17 generations; constrained argmax = stored generation on 9-12/12 smoke items per arm on tf5; 2.3 GPU-h per arm for 727 items. The tf5 gap is re-measured here (precondition below).
 - Strongest comparator: the volume / fidelity account (prompt-specific error; arXiv:2606.19558's reading) and Batch Calibration (Zhou et al., ICLR 2024) as the alternative label-bias estimator (secondary arm, same items, no verdict labels)
-- Estimand: fraction f of the pooled knapsack-minus-s0le accuracy gap (4 HELMET ICL tasks, 5.762 GiB, Qwen3-8B 16K) removed by per-item, per-arm contextual calibration: f = 1 - gap_cal / gap_raw
+- Estimand: fraction f_T of the pooled knapsack-minus-s0le accuracy gap (4 HELMET ICL tasks, 5.762 GiB, Qwen3-8B 16K, constrained label-set classifier) removed by TRANSFERRED (prompt-independent) calibration: each arm's real class-space scores minus that arm's task-level content-free class-space offset estimated leave-one-question-out on the other questions of the task; f_T = 1 - gap_cal / gap_raw. Secondary: f_I with per-item contextual calibration (the item's own content-free prompt).
 - Hypothesis: each allocation adds a near-constant shift to the label log-odds; the knapsack's shift partly cancels FP16's own bias, so per-arm calibration removes most of the gap (f >= 0.3 with its lower bound) and (i) the knapsack's content-free class distribution is closer to uniform than FP16's and s0le's
 - Rival mechanism: prompt-specific errors: calibration removes a common bias from every arm, so the gap survives (upper bound of f < 0.3) and the content-free distributions do not order the arms
 - Code change: new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor)
@@ -13,20 +13,24 @@
 - Units: unique question (item), 727 per arm
 - Units per arm: 727
 - Pairing: paired (same items, same prompts, all arms on one stack: tf5, gs15, sdpa, KIVI cache path)
-- Arms: FP16, knapsack, s0le at 5.762; each raw and calibrated (contextual: p_cal(c) ∝ p(c|x) / p(c|content-free x'), x' = same demos and label mapping, question replaced by "N/A"); secondary calibration: Batch Calibration (mean label log-prob over the arm's own 727 real prompts per task, subtracted)
-- Scorer: full label-set scoring, score(label) = log P(" " + label tokens) + log P(newline) (sum; E-0053 smoke path), argmax = prediction; accuracy against gold in class space
+- Arms: FP16, knapsack, s0le at 5.762; each (a) raw, (b) transferred calibration (primary; offsets in semantic-class coordinates through each item's label permutation, centered, leave-one-question-out within task), (c) per-item contextual calibration (p_cal(c) ∝ p(c|x) / p(c|x'), x' = same demos and label mapping, question "N/A"), (d) Batch Calibration (the arm's mean class-space real score over the other questions of the task, subtracted)
+- Scorer: full label-set scoring over the item's full label set, score(label) = log P(" " + label tokens) + log P(newline) (sum; E-0053 smoke path), argmax = prediction; accuracy against gold in class space. Also on the same prompts and stack: greedy generation parsed by HELMET's ICL parser (production prediction), with emitted tokens and lengths. The verdict is scoped to the constrained classifier; the production gap is attributed only through item-level transitions (below)
 - Breakdown: task (4), class, arm, raw vs calibrated, items whose own question is in their demos (2/1/1/2) in or out
-- Recorded: per item x arm: full label-set scores for the real and the content-free prompt, prediction raw / calibrated / batch-calibrated, gold, class; tokens of the prompt hash
+- Recorded: per item x arm: full label-set scores for the real and the content-free prompt; predictions raw / transferred / per-item / batch; production generation (tokens, length, parsed label); gold, class; prompt hash. Item-level transition tables (raw -> calibrated correctness, constrained vs production) by task and arm
+- Production attribution (reported, not a verdict row): of the production signed discordant items (knapsack-only minus s0le-only, parsed generations), the share whose constrained prediction equals the production one, and the share of those the transferred calibration corrects
 - Sanity test: (a) constrained raw argmax equals E-0053's smoke predictions on its 36 items (exact); (b) known answer: adding a constant to one label's real AND content-free score leaves the calibrated prediction unchanged (|diff| < 1e-9) and moves the raw one
 - Threshold basis: 0.3 is the gate's bound (scouts/261208-2127-prGv): with ~35 net items the SE of f is ~0.2, so a lower bound > 0.3 needs f around 0.7; a kill needs the upper bound < 0.3
 - Precondition: the raw tf5 pooled gap must be >= +20 net items (knapsack-only minus s0le-only); else the result is HOLD (gap not reproduced on one stack), and f is reported but not decided
 - Budget: 10 GPU-h; executor $10
 - Where: gs15 GPU 7 (+ GPU 4 when E-0054 releases it)
 - Actions: win -> C-0147 supported on pooled ICL at 5.762: a prospective trial of a content-free label-bias term as the class-decision component of a per-benchmark score (T-1); kill -> the label-prior account is retired for these tasks (graveyard with revive_if: a task whose labels are not permuted per item), and the class-decision gap is prompt-specific; hold -> no follow-up at a larger size
-- Bootstrap: paired, stratified by task, B 10,000, seed 55; f per replicate from the replicate's gap_raw and gap_cal (replicates with gap_raw <= 0 counted as f = 0)
+- Verdict rule (executable, code/verdict.py -> results/registered_verdict.json; score.py cannot test ratio bounds or the precondition, as in E-0044): from the four paired correctness indicators per question (knapsack / s0le x raw / transferred-calibrated), B 10,000 task-stratified resamples (seed 55), f_T recomputed per draw (draws with gap_raw <= 0 give f_T = 0). (1) raw pooled net gap < +20 items -> HOLD. (2) WIN iff lower95(f_T) > 0.3 AND both KL comparisons hold: KL(knapsack content-free class distribution || uniform) < KL(FP16 ...) and < KL(s0le ...), paired over items, upper95 of each difference < 0. (3) KILL iff upper95(f_T) < 0.3. (4) else HOLD. If f_I passes (2) and f_T does not, the result is HOLD with the reading 'demonstration-dependent calibration only' (no prompt-independent claim). Fixture tests before the run: a straddling interval (-> HOLD), raw net 19 (-> HOLD), only one favorable KL comparison (-> not WIN), planted constant class shift on one arm (-> f_T near 1).
 
 ```predictions
-- {role: win, metric: f_removed, group: knapsack, vs: s0le, direction: above, threshold: 0.3, stat: lower95}
-- {role: win, metric: cf_kl_to_uniform_gap, group: knapsack, vs: fp16_and_s0le, direction: below, threshold: 0.0, stat: upper95}
-- {role: kill, metric: f_removed, group: knapsack, vs: s0le, direction: below, threshold: 0.3, stat: upper95}
+- {role: win, metric: verdict_win_flag, group: all, vs: none, direction: above, threshold: 0.5}
+- {role: kill, metric: verdict_kill_flag, group: all, vs: none, direction: above, threshold: 0.5}
 ```
+(flags written by code/verdict.py from the rule above; results/registered_verdict.json is the verdict of record)
+
+- Revision 1: 2026-12-09, after review_1 (3 blocking issues, all accepted): primary estimand = transferred task-level (leave-one-out) calibration, per-item calibration secondary (issue 1); executable verdict rule with precondition, stratified ratio bootstrap and fixtures (issue 2); production generations recorded, verdict scoped to the constrained classifier, production gap attributed by item transitions (issue 3).
+- Review 1 issue 1: accepted. Review 1 issue 2: accepted. Review 1 issue 3: accepted.

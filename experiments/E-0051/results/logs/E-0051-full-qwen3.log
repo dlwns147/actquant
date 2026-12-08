@@ -18,3 +18,4 @@ QEFT CUDA kernel extension is not installed.
 [run51] s0le6 j wiki 24/32 62s
 [run51] s0le6 j wiki 32/32 66s
 [run51] s0le6 json 1/200 72s exact fake/packed 1.0/1.0
+[run51] s0le6 json 21/200 183s exact fake/packed 20.0/20.0
