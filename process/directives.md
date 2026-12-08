@@ -93,6 +93,9 @@
 - D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
   - PI reading: /SSD/actquant -> /SSD/actquant_rloop/work (symlink, same checkout); continue in this container (163f1ef530de, Cursor session); hourly check + kit pull; idle GPUs are filled by the idle order (locked runs, adopted PoCs, gate of the prGv batch + old ideas/gaps, new batches) — candidates still pass the value gate.
 
+- D-049 · 2026-12-09 · PI · "1시간 체커 말고도 GPU 체크 나 결과 체크도 해야지"
+  - PI reading: besides the hourly check, the armed wait also watches GPUs and results: probe process/site_status.gs15-nas.sh reports every free GPU as an idle lane (wake after 10 min, kit.json watch.idle_min 10); call / run ends and stalls wake at once (watch.py); waits are armed to the next half hour, so a check (GPUs, runs, results) happens at least every 30 min; the full hourly check (kit pull, history, push) stays hourly.
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)

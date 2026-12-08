@@ -1,6 +1,7 @@
 """E-0038 analyze (fix-round copy of t13_dependency_poc.py phase_analyze, stdlib only).
 Reads --lock (default results/lock/lock.json), results/panel/panel_items.jsonl and every <arm>_pick.jsonl under --verdict; writes into
---results: per_unit.jsonl (scorer format, "by": {task, cap}), outputs.jsonl (per item and arm: output, tokens, first-token
+--results: per_unit.jsonl (scorer format, "by": {task, cap}; decision rows = per-task components of the registered bootstrap
+bounds, mean = bound; item_delta_pp / accuracy_pct = per-item rows), outputs.jsonl (per item and arm: output, tokens, first-token
 logits / margin), metrics.json, analysis/bounds.json (registered task-stratified one-sided 95% bounds), analysis/summary.json.
 --partial: score only the panel items that have outputs (smoke)."""
 import argparse, collections, json, math, os, random
@@ -8,7 +9,7 @@ import argparse, collections, json, math, os, random
 ap = argparse.ArgumentParser()
 ap.add_argument('--exp', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap.add_argument('--results', required=True); ap.add_argument('--verdict', required=True)
-ap.add_argument('--lock', default=None); ap.add_argument('--panel_from_verdict', action='store_true'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--seed', type=int, default=118); ap.add_argument('--B', type=int, default=10000)
+ap.add_argument('--lock', default=None); ap.add_argument('--panel', default=None); ap.add_argument('--panel_from_verdict', action='store_true'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--seed', type=int, default=118); ap.add_argument('--B', type=int, default=10000)
 a = ap.parse_args()
 TASKS = ['json_kv', 'kilt_nq', 'kilt_triviaqa', 'kilt_hotpotqa', 'icl_banking77', 'icl_clinic150']
 CAP = '5.762'
@@ -16,7 +17,7 @@ RES = os.path.join(a.exp, 'results')
 lock = json.load(open(a.lock or f'{RES}/lock/lock.json'))  # --lock: gs15 tf5 lock (results/lock_tf5/lock.json)
 assert not lock.get('hold'), 'lock is HOLD'
 if not a.panel_from_verdict:
-    panel = [json.loads(x) for x in open(f'{RES}/panel/panel_items.jsonl')]
+    panel = [json.loads(x) for x in open(a.panel or f'{RES}/panel/panel_items.jsonl')]
     keys = [(r['task'], r['cluster']) for r in panel]
 
 
@@ -40,19 +41,28 @@ if a.partial: keys = [k for k in keys if k in D and k in M]
 else: assert not miss, f'{len(miss)} panel items without output: ' + str(collections.Counter(k[0] for k in miss))
 assert keys, 'no items with output'
 tasks = [t for t in TASKS if any(k[0] == t for k in keys)]
+badpair = [k for k in keys if D[k].get('input_sha256') != M[k].get('input_sha256')]
+assert not badpair, f'{len(badpair)} items whose two arms saw different prompts (input_sha256), e.g. {badpair[:2]}'
 diff = {t: [100 * (D[k]['score'] - M[k]['score']) for k in keys if k[0] == t] for t in tasks}
 mean = lambda x: sum(x) / len(x)
 pt = {t: mean(diff[t]) for t in tasks}; macro = mean(list(pt.values()))
 q = lambda xs, p: sorted(xs)[int(p * (len(xs) - 1))]
 rng = random.Random(a.seed)
+# registered bounds: paired, task-stratified cluster bootstrap of the equal-weight task mean of (dependency - matched);
+# one-sided 95% -> 5th / 95th percentile of the replicate macro means. comp[p][t] = task t's mean in the replicate that
+# sits at percentile p, so mean_t comp[p][t] == that bound exactly (these per-task components are what per_unit carries).
 if lock['identical_picks']:
-    lo = hi = 0.0; tb = {t: (0.0, 0.0) for t in tasks}
+    lo = hi = 0.0; tb = {t: (0.0, 0.0) for t in tasks}; comp = {'lo': {t: 0.0 for t in tasks}, 'hi': {t: 0.0 for t in tasks}}
 else:
-    boots = [0.0] * a.B; tb = {}
+    BT = {}; tb = {}
     for t in tasks:
-        x = diff[t]; bt = [mean([x[rng.randrange(len(x))] for _ in x]) for _ in range(a.B)]
-        boots = [b + v / len(tasks) for b, v in zip(boots, bt)]; tb[t] = (q(bt, .05), q(bt, .95))
-    lo, hi = q(boots, .05), q(boots, .95)
+        x = diff[t]; BT[t] = [mean([x[rng.randrange(len(x))] for _ in x]) for _ in range(a.B)]; tb[t] = (q(BT[t], .05), q(BT[t], .95))
+    boots = [mean([BT[t][b] for t in tasks]) for b in range(a.B)]
+    order = sorted(range(a.B), key=lambda b: boots[b])
+    b_lo, b_hi = order[int(.05 * (a.B - 1))], order[int(.95 * (a.B - 1))]
+    lo, hi = boots[b_lo], boots[b_hi]
+    comp = {'lo': {t: BT[t][b_lo] for t in tasks}, 'hi': {t: BT[t][b_hi] for t in tasks}}
+assert abs(mean(list(comp['lo'].values())) - lo) < 1e-9 and abs(mean(list(comp['hi'].values())) - hi) < 1e-9
 
 
 def margin(r):
@@ -77,11 +87,16 @@ def ftype(r):
 arms = {'dependency_pick': D, 'matched_pick': M}
 os.makedirs(f'{a.results}/analysis', exist_ok=True)
 with open(f'{a.results}/per_unit.jsonl', 'w') as f:
+    # decision rows (scripts/score.py takes the mean over units): one unit per task = that task's component of the bootstrap
+    # replicate at the registered percentile; their mean is the registered bound (lower: 5th, upper: 95th percentile).
+    for met, side in (('macro_delta_lower_pp', 'lo'), ('macro_delta_upper_pp', 'hi')):
+        for t in tasks:
+            f.write(json.dumps(dict(metric=met, group='dependency_vs_matched', unit=f'{side}_replicate|{t}', split='eval',
+                                    by={'task': t, 'cap': CAP}, value=comp[side][t])) + '\n')
     for k in keys:
         u = f'{k[0]}|{k[1]}'; by = {'task': k[0], 'cap': CAP}
-        for met in ('macro_delta_lower_pp', 'macro_delta_upper_pp'):
-            f.write(json.dumps(dict(metric=met, group='dependency_vs_matched', unit=u, split='eval', by=by,
-                                    value=100 * (D[k]['score'] - M[k]['score']))) + '\n')
+        f.write(json.dumps(dict(metric='item_delta_pp', group='dependency_vs_matched', unit=u, split='eval', by=by,
+                                value=100 * (D[k]['score'] - M[k]['score']))) + '\n')
         for arm, R in arms.items():
             f.write(json.dumps(dict(metric='accuracy_pct', group=arm, unit=u, split='eval', by=by, value=100 * R[k]['score'])) + '\n')
 with open(f'{a.results}/outputs.jsonl', 'w') as f:
@@ -106,7 +121,7 @@ for t in tasks:
     row['n_output_differs'] = sum(D[k]['gen_ids'] != M[k]['gen_ids'] for k in kk)
     per_task[t] = row
 out = dict(identical_picks=lock['identical_picks'], arch_hash_dependency=lock['dependency']['arch_hash'], arch_hash_matched=lock['matched']['arch_hash'],
-           macro_delta_pp=macro, macro_delta_lower_pp=lo, macro_delta_upper_pp=hi, B=a.B, seed=a.seed, win=lo > 2, kill=hi < 2,
+           macro_delta_pp=macro, macro_delta_lower_pp=lo, macro_delta_upper_pp=hi, bound_components_per_task=comp, B=a.B, seed=a.seed, win=lo > 2, kill=hi < 2,
            n_items=len(keys), n_missing=len(miss), partial=a.partial, tasks=tasks, per_task=per_task)
 json.dump(out, open(f'{a.results}/analysis/bounds.json', 'w'), indent=1)
 json.dump({'macro_delta_lower_pp': {'dependency_vs_matched': [lo]}, 'macro_delta_upper_pp': {'dependency_vs_matched': [hi]},

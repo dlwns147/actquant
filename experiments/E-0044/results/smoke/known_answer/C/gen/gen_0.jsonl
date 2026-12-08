@@ -1,0 +1,10 @@
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 0, "item_id": "ka/0/0", "prompt_hash": "0-0", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 1, "item_id": "ka/0/1", "prompt_hash": "0-1", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 2, "item_id": "ka/0/2", "prompt_hash": "0-2", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 3, "item_id": "ka/0/3", "prompt_hash": "0-3", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 4, "item_id": "ka/0/4", "prompt_hash": "0-4", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 5, "item_id": "ka/0/5", "prompt_hash": "0-5", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 6, "item_id": "ka/0/6", "prompt_hash": "0-6", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 7, "item_id": "ka/0/7", "prompt_hash": "0-7", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 8, "item_id": "ka/0/8", "prompt_hash": "0-8", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}
+{"alloc": 0, "name": "ka_0", "budget": "5.155", "item": 9, "item_id": "ka/0/9", "prompt_hash": "0-9", "n_prompt": 100, "label": "correct", "text": "x", "n_gen": 10, "answer": "y", "event": null, "steps": []}

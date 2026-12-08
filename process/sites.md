@@ -49,3 +49,4 @@ facts here; research state stays in the other files. -->
 - Template clone: /NAS/SJ/ai-research-loop-template (git pull; github.com -> sj_key_2)
 - GitHub push: sj_key_2 (root-only, /root/.ssh); NOTE /NAS here is NOT the login node's /home1 (different filesystems)
 - Site notes: process/site_notes.md "## gs15-nas"
+- Probe: process/site_status.gs15-nas.sh (free local GPUs -> idle lanes, /SSD > 97%; D-049)

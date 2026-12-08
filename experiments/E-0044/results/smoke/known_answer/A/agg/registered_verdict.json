@@ -1,0 +1,65 @@
+{
+ "verdict": "kill",
+ "checks": [
+  {
+   "role": "win",
+   "metric": "eligible_events",
+   "direction": "above",
+   "threshold": 299,
+   "value": 8,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_lower95",
+   "direction": "above",
+   "threshold": 0.15,
+   "value": 0.0625,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_upper95_headroom",
+   "direction": "above",
+   "threshold": 0,
+   "value": -0.48,
+   "status": "not met"
+  },
+  {
+   "role": "win",
+   "metric": "union_recovery_upper95",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.9583333333333334,
+   "status": "met"
+  },
+  {
+   "role": "kill",
+   "metric": "eligible_events",
+   "direction": "below",
+   "threshold": 100,
+   "value": 8,
+   "status": "met"
+  },
+  {
+   "role": "kill",
+   "metric": "disagreement_d_upper95",
+   "direction": "below",
+   "threshold": 0.15,
+   "value": 0.75,
+   "status": "not met"
+  },
+  {
+   "role": "kill",
+   "metric": "union_recovery_upper95",
+   "direction": "below",
+   "threshold": 0.5,
+   "value": 0.9583333333333334,
+   "status": "not met"
+  }
+ ],
+ "kill_reasons": [
+  "eligible_events"
+ ],
+ "note": "prereg rows applied as written by code/aggregate.py; NOT scripts/score.py (see report.md Problems)"
+}

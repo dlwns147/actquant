@@ -9,17 +9,32 @@
    8192
   ],
   "json_tokens": [
-   16730,
-   16947
+   16273,
+   16344
   ],
   "niah_tokens": [
    32752
   ],
   "sha_wiki": "c40bced83dfa76ab043b95a2c544f0238079bdef0e18365906b681bf22d6350f",
   "sha_gov": "79333b2edaa33472d031251b7e515f9dfd6ed432ff3e10f58842e20f4f98e917",
-  "sha_json": "a64b9eba24c4e0fb60d4cf2a9031cf67debc3940976cd62d0d7c534f1a57ecdb",
+  "sha_json": "9180a40e800562c39036e4a5c7eab23f05f4d9f5fa0d4ec3f766637cad13fe6f",
   "sha_niah": "c1476835e6d44bb039ac142c36154fe31269f046dcbefa0ca2cfaf2a4ccd2b39",
-  "niah_example": " \n\n\n\n\n Cullen made his NHL debut in 1988 \u2013 89 , appearing in 79 games with the Penguins and\n\nWhat is the special magic number for amber-harbor mentioned in the provided text?\nAnswer: The special magic number for amber-harbor is: "
+  "niah_example": " \n\n\n\n\n Cullen made his NHL debut in 1988 \u2013 89 , appearing in 79 games with the Penguins and\n\nWhat is the special magic number for amber-harbor mentioned in the provided text?\nAnswer: The special magic number for amber-harbor is: ",
+  "json_pairs": [
+   241,
+   244
+  ],
+  "json_max_prompt": 16344,
+  "json_rebuilt_exec6": {
+   "before": {
+    "json_tokens": [
+     16730,
+     16947
+    ],
+    "sha_json": "a64b9eba24c4e0fb60d4cf2a9031cf67debc3940976cd62d0d7c534f1a57ecdb"
+   },
+   "rule": "largest N with full prompt <= 16384 - 40 tokens"
+  }
  },
  "llama": {
   "wiki": [
@@ -31,17 +46,32 @@
    8192
   ],
   "json_tokens": [
-   17128,
-   17428
+   16294,
+   16344
   ],
   "niah_tokens": [
    32752
   ],
   "sha_wiki": "6f8c4ebffacd4847552999d5a10c59d62375567bff616f89ec406487f4dd3e71",
   "sha_gov": "d18ccae7299db50914be631b69bf4f866acb4fe64290630fbc88ca50a7c4e290",
-  "sha_json": "ca7fd350b1fbd8733aef47bd36dea7fd6dfc1659b83437f7d141bc09cff79b06",
+  "sha_json": "ff5457eda1490c76da834c57c4cbf46bbe8b03feae054a3cce4763b5604d2582",
   "sha_niah": "12e7bdebebfc7adf981224082202e5e4a76bde11b653ad4b28a2ddbef1daf49e",
-  "niah_example": " to their season opening game . \n\n\n Cullen appeared in four of the Lightning 's first eight games , but it was evident that he had\n\nWhat is the special magic number for amber-harbor mentioned in the provided text?\nAnswer: The special magic number for amber-harbor is: "
+  "niah_example": " to their season opening game . \n\n\n Cullen appeared in four of the Lightning 's first eight games , but it was evident that he had\n\nWhat is the special magic number for amber-harbor mentioned in the provided text?\nAnswer: The special magic number for amber-harbor is: ",
+  "json_pairs": [
+   327,
+   334
+  ],
+  "json_max_prompt": 16344,
+  "json_rebuilt_exec6": {
+   "before": {
+    "json_tokens": [
+     17128,
+     17428
+    ],
+    "sha_json": "ca7fd350b1fbd8733aef47bd36dea7fd6dfc1659b83437f7d141bc09cff79b06"
+   },
+   "rule": "largest N with full prompt <= 16384 - 40 tokens"
+  }
  },
  "cfgs": {
   "qwen3": [

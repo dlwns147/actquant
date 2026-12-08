@@ -2,13 +2,17 @@
 Per model (Qwen3-8B, Llama-3.1-8B-Instruct; own tokenizer):
   wiki: 32 windows x 2,048 tokens of wikitext-2-raw-v1 test (E-0045 prep_b.py: starts random.Random(0).sample of slots)
   gov:  16 windows x 8,192 tokens = utils/data.get_gov_report(seed=0, n_sample=16, seqlen=8192, split='test', min_seqlen=8192)
-  json: 200 fresh json_kv lookups of ~16K tokens (prep_b.py's format; random.Random(70000 + i), queried key at depth i/199;
-        E-0045 used seeds 1000..1031, E-0048 another generator)
+  json: 200 fresh json_kv lookups fitted to the registered 16K context (prep_b.py's format; random.Random(70000 + i),
+        queried key at depth i/199; E-0045 used seeds 1000..1031, E-0048 another generator). exec_6 (launch_1 issue 3):
+        the number of pairs N is the largest for which the FULLY tokenized prompt (with BOS, the query and the answer
+        prefix) has <= 16,384 - 40 tokens (40 = run51's json_new), so prompt + generation fit 16K; the queried pair is
+        pairs[round(depth * (N - 1))] of that N (always inside the prompt); the length is asserted.
   niah: 100 single-needle prompts of exactly 32,752 tokens (+16 generated = 32,768): haystack = wikitext-2-raw-v1 TRAIN
         token stream (window start 3,000 * i mod), needle 'The special magic number for <key> is: <7 digits>.' at depth i/99
 cfgs.json: Qwen3 = finals archs.csv rows 6 (s0le) and 7 (knapsack) + E-0022 band draws band_5.155_01..03, band_5.762_00..02
            (the first three per cap); Llama = KIVI K/V {2,3,4} bit x group {32,128} x ThinK {off, K 32 + V 32 of 128 dims}.
-  python3 prep_inputs.py <out_dir>"""
+  python3 prep_inputs.py <out_dir>                 (everything)
+  python3 prep_inputs.py <out_dir> --json_only     (exec_6: rebuild only 'json' in the existing <out_dir>/<model>.pt)"""
 import csv, hashlib, json, os, random, sys
 import torch
 from transformers import AutoTokenizer
@@ -16,7 +20,8 @@ from datasets import load_dataset
 import pyarrow as pa
 
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-os.chdir('/NAS/SJ/actquant/search_tf5')
+JSON_ONLY = '--json_only' in sys.argv[2:]
+os.chdir(os.environ.get('E51_SEARCH', '/SSD/actquant_rloop/E-0051/nas/actquant/search_tf5'))  # site notes: no /NAS/SJ/actquant/search_tf5
 WT = '/SSD/hf_home/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3'
 GOV_SRC = {}
 
@@ -55,10 +60,15 @@ def get_gov_report(seed, n_sample, tokenizer, seqlen, min_seqlen, data):
     return out
 
 MP = {'qwen3': '/SSD/huggingface/Qwen/Qwen3-8B', 'llama': '/SSD/huggingface/meta-llama/Llama-3.1-8B-Instruct'}
-N_WIKI, WIKI_LEN, N_GOV, GOV_LEN, N_JSON, JSON_TOK, N_NIAH, NIAH_LEN = 32, 2048, 16, 8192, 200, 16000, 100, 32752
-wtext = "\n\n".join(wiki_split('test'))
-wtrain = "\n\n".join(wiki_split('train'))
-GOVD = gov_test()
+N_WIKI, WIKI_LEN, N_GOV, GOV_LEN, N_JSON, N_NIAH, NIAH_LEN = 32, 2048, 16, 8192, 200, 100, 32752
+JSON_CTX, JSON_NEW = 16384, 40
+JSON_MAX = JSON_CTX - JSON_NEW  # prompt tokens so that prompt + 40 generated tokens fit the registered 16K
+if JSON_ONLY:
+    wtext = wtrain = GOVD = None
+else:
+  wtext = "\n\n".join(wiki_split('test'))
+  wtrain = "\n\n".join(wiki_split('train'))
+  GOVD = gov_test()
 ADJ = ['amber', 'brisk', 'calm', 'dusty', 'eager', 'faint', 'gentle', 'hollow', 'icy', 'jolly']
 NOUN = ['harbor', 'lantern', 'meadow', 'orchard', 'quarry', 'ribbon', 'saddle', 'tunnel', 'violin', 'walrus']
 
@@ -70,18 +80,28 @@ def uuid(r):
 
 def json_kv(tok, i):
     r = random.Random(70000 + i)
-    pairs = []
     head = 'Extract the value corresponding to the specified key in the JSON object below.\n\nJSON data:\n{'
-    while True:
-        pairs.append((uuid(r), uuid(r)))
-        if len(pairs) % 50 == 0 and len(tok(head + ', '.join(f'"{k}": "{v}"' for k, v in pairs) + '}', add_special_tokens=False).input_ids) > JSON_TOK - 200:
-            break
-    qi = round(i / (N_JSON - 1) * (len(pairs) - 1))
-    key, val = pairs[qi]
-    body = head + ', '.join(f'"{k}": "{v}"' for k, v in pairs) + '}'
-    prompt = body + f'\n\nKey: "{key}"\nThe value associated with the specified key is: "'
-    ids = tok(prompt, return_tensors='pt').input_ids[0]
-    return dict(ids=ids, key=key, answer=val, depth=qi / max(1, len(pairs) - 1), n_pairs=len(pairs), n_tokens=int(ids.numel()))
+    pairs = [(uuid(r), uuid(r)) for _ in range(600)]  # more than fit in 16K (~55 tokens per pair)
+    depth = i / (N_JSON - 1)
+
+    def build(n):
+        qi = round(depth * (n - 1))
+        key, val = pairs[qi]
+        prompt = head + ', '.join(f'"{k}": "{v}"' for k, v in pairs[:n]) + '}' + f'\n\nKey: "{key}"\nThe value associated with the specified key is: "'
+        return tok(prompt, return_tensors='pt').input_ids[0], qi, key, val
+
+    lo, hi = 1, len(pairs)  # largest n with len(full prompt) <= JSON_MAX
+    assert build(hi)[0].numel() > JSON_MAX
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if build(mid)[0].numel() <= JSON_MAX:
+            lo = mid
+        else:
+            hi = mid
+    ids, qi, key, val = build(lo)
+    assert ids.numel() <= JSON_MAX and build(lo + 1)[0].numel() > JSON_MAX, (i, lo, ids.numel())
+    assert 0 <= qi < lo and key in tok.decode(ids)
+    return dict(ids=ids, key=key, answer=val, depth=qi / max(1, lo - 1), n_pairs=lo, n_tokens=int(ids.numel()), ctx=JSON_CTX)
 
 
 def niah(tok, hay, i):
@@ -103,9 +123,21 @@ def niah(tok, hay, i):
     return dict(ids=torch.tensor(ids), key=key, answer=num, depth=depth, n_tokens=len(ids))
 
 
-man = {}
+man = json.load(open(os.path.join(OUT, 'manifest.json'))) if JSON_ONLY else {}
 for name, path in MP.items():
     tok = AutoTokenizer.from_pretrained(path, use_fast=True)
+    if JSON_ONLY:
+        d = torch.load(os.path.join(OUT, f'{name}.pt'))
+        old = dict(json_tokens=man[name]['json_tokens'], sha_json=man[name]['sha_json'])
+        js = [json_kv(tok, i) for i in range(N_JSON)]
+        d['json'] = js
+        torch.save(d, os.path.join(OUT, f'{name}.pt'))
+        man[name].update(json_tokens=[min(j['n_tokens'] for j in js), max(j['n_tokens'] for j in js)],
+                         json_pairs=[min(j['n_pairs'] for j in js), max(j['n_pairs'] for j in js)], json_max_prompt=JSON_MAX,
+                         sha_json=hashlib.sha256(b''.join(j['ids'].numpy().tobytes() for j in js)).hexdigest(),
+                         json_rebuilt_exec6=dict(before=old, rule='largest N with full prompt <= 16384 - 40 tokens'))
+        print(name, json.dumps({k: man[name][k] for k in ('json_tokens', 'json_pairs', 'sha_json')}), flush=True)
+        continue
     ids = tok(wtext, return_tensors='pt').input_ids[0]
     n_slots = ids.numel() // WIKI_LEN
     starts = sorted(random.Random(0).sample(range(n_slots), N_WIKI))
@@ -125,9 +157,13 @@ for name, path in MP.items():
                      niah_example=tok.decode(nh[0]['ids'][-60:]))
     print(name, json.dumps(man[name])[:600], flush=True)
 
+if JSON_ONLY:
+    json.dump(man, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
+    print('PREP JSON DONE', flush=True)
+    sys.exit(0)
 FIN = 'save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv'
 rows = {r['idx']: r for r in csv.DictReader(open(FIN))}
-E22 = '/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs'
+E22 = '/SSD/actquant_rloop/work/rloop/experiments/E-0022/results/cfgs'
 band = {}
 for f in sorted(os.listdir(E22)):
     for c in json.load(open(os.path.join(E22, f))):

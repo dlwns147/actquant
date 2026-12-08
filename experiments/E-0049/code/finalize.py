@@ -23,9 +23,9 @@ def rows(phase):
     return out
 
 
-TF, GEN, LK = rows("tf"), rows("gen"), rows("lookup")
+TF, GEN, LK, TFB = rows("tf"), rows("gen"), rows("lookup"), rows("tf_bm")
 ARMS = ["fp", "naive4", "uni4", "uni4p", "gga4_eq", "gga4", "uni6", "uni6p", "gga6_eq", "gga6"]
-BITS = {"fp": "32", "naive4": "4", "uni4": "4", "uni4p": "4", "gga4_eq": "4", "gga4": "4", "uni6": "6", "uni6p": "6",
+BITS = {"gga4_bm": "4", "gga4_bm_eq": "4", "gga6_bm": "6", "fp": "32", "naive4": "4", "uni4": "4", "uni4p": "4", "gga4_eq": "4", "gga4": "4", "uni6": "6", "uni6p": "6",
         "gga6_eq": "6", "gga6": "6"}
 PAIRS = [("gga4", "uni4"), ("gga4_eq", "uni4"), ("gga4", "uni4p"), ("uni4", "naive4"), ("gga6", "uni6"),
          ("gga6_eq", "uni6"), ("gga6", "uni6p")]
@@ -55,7 +55,7 @@ def index(rs, key):
     return d
 
 
-def per_item_rows(x, y, nb):
+def per_item_rows(x, y, nb, tf, suffix="", arms_all=None):
     """v2 scoring contract (fix round exec_3): one row per MATH-500 trace item, so score.py sees n = #items.
     - trace_nll_<nb>bit: groups = every non-naive arm at nb bits, unit = item ('m<idx>@<nb>'), value = per-token NLL.
     - gga_minus_uniform_nll_<nb>bit (group all): value_i = d_i = NLL_gga(i) - NLL_uni(i); its mean is the paired mean
@@ -68,21 +68,22 @@ def per_item_rows(x, y, nb):
     m, se, n = mse(ds)
     ctx = lambda k: "trace_2048cap" if tf[k][x].get("n_tok", 0) >= 2048 else "trace_lt2048"  # noqa: E731
     by = lambda k: dict(model=M, state_bits=nb, task="math500_trace", context_length=ctx(k))  # noqa: E731
-    arms = [a_ for a_ in ARMS if BITS[a_] == nb]
+    arms = [a_ for a_ in (arms_all or ARMS) if BITS[a_] == nb]
     for k in items:
         u = f"m{k}@{nb}"
         for a_ in arms:
             if a_ in tf[k] and math.isfinite(tf[k][a_]["nll"]):
-                per_unit.append(dict(metric=f"trace_nll_{nb}bit", group=a_, unit=u, value=tf[k][a_]["nll"], by=by(k)))
+                per_unit.append(dict(metric=f"trace_nll_{nb}bit{suffix}", group=a_, unit=u, value=tf[k][a_]["nll"], by=by(k)))
     for k, d in zip(items, ds):
         u = f"m{k}@{nb}"
-        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit", group="all", unit=u, value=d, by=by(k)))
-        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit_lower95", group="all", unit=u, value=d - 1.96 * se,
+        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit{suffix}", group="all", unit=u, value=d, by=by(k)))
+        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit{suffix}_lower95", group="all", unit=u, value=d - 1.96 * se,
                              by=by(k)))
-    metrics[f"gga_minus_uniform_nll_{nb}bit"] = m
-    metrics[f"gga_minus_uniform_nll_{nb}bit_lower95"] = m - 1.96 * se
-    metrics[f"gga_minus_uniform_nll_{nb}bit_se"] = se
-    metrics[f"gga_minus_uniform_nll_{nb}bit_n"] = n
+    metrics[f"gga_minus_uniform_nll_{nb}bit{suffix}"] = m
+    metrics[f"gga_minus_uniform_nll_{nb}bit{suffix}_lower95"] = m - 1.96 * se
+    metrics[f"gga_minus_uniform_nll_{nb}bit{suffix}_se"] = se
+    metrics[f"gga_minus_uniform_nll_{nb}bit{suffix}_n"] = n
+    metrics[f"gga_minus_uniform_nll_{nb}bit{suffix}_pair"] = f"{x} - {y}"
 
 
 # ---------------- bit accounting (payload + scale bits per state value; layout of common49.q_state)
@@ -148,7 +149,8 @@ for x, y in PAIRS:
             by = dict(model=M, state_bits=BITS[x], task="math500_trace", context_length=win)
             emit(f"tf_{met}_diff__{x}__{y}__{win}", m, by)
             if (x, y) in (("gga4", "uni4"), ("gga6", "uni6")) and met == "nll" and win == "all":
-                per_item_rows(x, y, BITS[x])
+                # fix round exec_5 (audit_2): the nominal-budget pair is kept as a separate, labelled reading
+                per_item_rows(x, y, BITS[x], tf, suffix="_nominal")
 
 # ---------------- free-running generation
 gen = index(GEN, "idx")
@@ -220,6 +222,58 @@ if lk:
         emit(f"lookup_nll_diff__{x}__{y}", m, dict(model=M, state_bits=BITS[x], task="lookup", context_length="all"))
         emit(f"lookup_acc_diff__{x}__{y}", ad, dict(model=M, state_bits=BITS[x], task="lookup", context_length="all"))
 
+# ---------------- fix round exec_5 (audit_2): byte-matched GGA arms (results/tf_bm, code/run_bm.py, alloc_bytes.json)
+# Registered rows gga_minus_uniform_nll_4bit(_lower95) = gga4_bm - uni4, both from the same tf_bm batch (equal stored
+# bits per state value: 4.2500); 6-bit counterpart gga6_bm - uni6 (6.2500).
+ARMS_BM = ["fp", "uni4", "gga4", "gga4_bm", "gga4_bm_eq", "uni6", "gga6_bm"]
+PAIRS_BM = [("gga4_bm", "uni4"), ("gga4_bm_eq", "uni4"), ("gga4_bm", "gga4_bm_eq"), ("gga4", "gga4_bm"),
+            ("gga4", "uni4"), ("gga6_bm", "uni6")]
+tfb = index(TFB, "idx")
+ab_path = os.path.join(a.res, "calib", "alloc_bytes.json")
+if os.path.exists(ab_path):
+    AB = json.load(open(ab_path))
+    lines.append("\n## Bit accounting incl. byte-matched arms (alloc_bytes.json; stored bits per state value)\n")
+    lines.append("| arm | histogram | payload | scale | total |")
+    lines.append("|---|---|---|---|---|")
+    for arm, x in AB["accounting"].items():
+        lines.append(f"| {arm} | {x['hist']} | {x['payload']:.4f} | {x['scale']:.4f} | {x['total']:.4f} |")
+        metrics[f"bits_total__{arm}"] = x["total"]
+if tfb:
+    lines.append(f"\n## Byte-matched arms, teacher-forced on the saved traces ({len(tfb)} items; tf_bm batch)\n")
+    lines.append("| arm | bits/value | nll/tok | nll [0,256) | nll [256,1024) | nll [1024,) | KL to fp | top1 = fp | margin top1-top2 | S0 relerr |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    for arm in ARMS_BM:
+        rs = [v[arm] for v in tfb.values() if arm in v]
+        if not rs:
+            continue
+        f = lambda k: mse([r[k] for r in rs if k in r])[0]  # noqa: E731
+        lines.append(f"| {arm} | {rs[0]['bits_per_value']:.4f} | {f('nll'):.4f} | {f('nll_0'):.4f} | {f('nll_256'):.4f} | "
+                     f"{f('nll_1024'):.4f} | {f('kl'):.4f} | {f('top1_fp'):.4f} | {f('margin_top12'):.3f} | {f('relerr_S0'):.4f} |")
+        emit(f"tfbm_nll__{arm}", f("nll"), dict(model=M, state_bits=BITS[arm], task="math500_trace", context_length="all"), arm)
+    lines.append("\nPaired differences, byte-matched batch (negative = first arm better):\n")
+    lines.append("| pair | metric | window | mean | SE | lower95 | upper95 | n | first better on |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
+    for x, y in PAIRS_BM:
+        for met in ("nll", "kl"):
+            for win, key in (("all", met), ("[0,256)", f"{met}_0"), ("[256,1024)", f"{met}_256"), ("[1024,)", f"{met}_1024")):
+                ds = [v[x][key] - v[y][key] for v in tfb.values() if x in v and y in v and key in v[x] and key in v[y]]
+                m, se, n = mse(ds)
+                if n == 0:
+                    continue
+                nb = sum(d < 0 for d in ds)
+                lines.append(f"| {x}-{y} | {met} | {win} | {m:+.5f} | {se:.5f} | {m - 1.96 * se:+.5f} | {m + 1.96 * se:+.5f} | {n} | {nb}/{n} |")
+                emit(f"tfbm_{met}_diff__{x}__{y}__{win}", m, dict(model=M, state_bits=BITS[x], task="math500_trace", context_length=win))
+    # reproduction check: same arm in the original tf batch vs the tf_bm batch (w.pt regenerated)
+    lines.append("\nReproduction (original tf batch vs tf_bm batch, same items): max |Δ nll| per arm\n")
+    for arm in ("fp", "uni4", "gga4", "uni6"):
+        ds = [abs(tfb[k][arm]["nll"] - tf[k][arm]["nll"]) for k in tfb if k in tf and arm in tf[k] and arm in tfb[k]
+              and tfb[k][arm]["n_tok"] == tf[k][arm]["n_tok"]]
+        if ds:
+            lines.append(f"- {arm}: max {max(ds):.2e}, mean {sum(ds) / len(ds):.2e}, n {len(ds)}")
+            metrics[f"repro_max_abs_dnll__{arm}"] = max(ds)
+    per_item_rows("gga4_bm", "uni4", "4", tfb, suffix="", arms_all=ARMS_BM)
+    per_item_rows("gga6_bm", "uni6", "6", tfb, suffix="", arms_all=ARMS_BM)
+
 res = a.res
 with open(os.path.join(res, "per_unit.jsonl"), "w") as f:
     for r in per_unit:
@@ -227,9 +281,9 @@ with open(os.path.join(res, "per_unit.jsonl"), "w") as f:
 json.dump(metrics, open(os.path.join(res, "metrics.json"), "w"), indent=1)
 open(os.path.join(res, "summary.md"), "w").write("\n".join(lines) + "\n")
 with open(os.path.join(res, "outputs.jsonl"), "w") as f:
-    for r in TF + GEN + LK:
+    for r in TF + TFB + GEN + LK:
         f.write(json.dumps(r) + "\n")
-ok = "gga_minus_uniform_nll_4bit" in metrics and (a.expect_items == 0 or len(tf) >= a.expect_items)
+ok = "gga_minus_uniform_nll_4bit" in metrics and (a.expect_items == 0 or len(tfb) >= a.expect_items)
 print("\n".join(lines))
-print("per_unit rows", len(per_unit), "tf items", len(tf), "gen items", len(gen), "lookups", len(lk), "ok", ok)
+print("per_unit rows", len(per_unit), "tf items", len(tf), "tf_bm items", len(tfb), "gen items", len(gen), "lookups", len(lk), "ok", ok)
 raise SystemExit(0 if ok else 1)

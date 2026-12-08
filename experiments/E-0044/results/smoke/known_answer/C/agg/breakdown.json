@@ -1,0 +1,38 @@
+{
+ "budget": {
+  "5.155": {
+   "prompts": 10,
+   "eligible": 0,
+   "n_panel": 0
+  },
+  "5.762": {
+   "prompts": 10,
+   "eligible": 0,
+   "n_panel": 0
+  }
+ },
+ "allocation": {
+  "0:ka_0": {
+   "prompts": 10,
+   "eligible": 0,
+   "labels": {
+    "correct": 10
+   },
+   "eligible_types": {},
+   "mean_gen_tokens": 10.0,
+   "n_panel": 0
+  },
+  "1:ka_1": {
+   "prompts": 10,
+   "eligible": 0,
+   "labels": {
+    "correct": 10
+   },
+   "eligible_types": {},
+   "mean_gen_tokens": 10.0,
+   "n_panel": 0
+  }
+ },
+ "divergence_type": {},
+ "kerr_layer": {}
+}

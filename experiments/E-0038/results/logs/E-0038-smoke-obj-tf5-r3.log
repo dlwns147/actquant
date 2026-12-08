@@ -1,0 +1,20 @@
+START 1796767860 163f1ef530de GPUS=5
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+6, NVIDIA RTX PRO 6000 Blackwell Server Edition, 10563 MiB
+7, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.251  rotated 0.249 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:53,  7.40it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.51it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.99it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:04, 74.70it/s]Loading weights:  11%|█         | 43/399 [00:00<00:03, 98.82it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 115.09it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 110.10it/s]Loading weights:  22%|██▏       | 88/399 [00:00<00:02, 124.09it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 130.68it/s]Loading weights:  29%|██▉       | 117/399 [00:01<00:02, 123.91it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:01, 136.42it/s]Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 128.12it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 129.50it/s]Loading weights:  44%|████▍     | 177/399 [00:01<00:01, 134.56it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 124.56it/s]Loading weights:  51%|█████     | 204/399 [00:01<00:01, 124.08it/s]Loading weights:  56%|█████▌    | 222/399 [00:01<00:01, 138.95it/s]Loading weights:  59%|█████▉    | 237/399 [00:02<00:01, 125.05it/s]Loading weights:  64%|██████▍   | 255/399 [00:02<00:01, 139.07it/s]Loading weights:  68%|██████▊   | 270/399 [00:02<00:01, 125.74it/s]Loading weights:  72%|███████▏  | 287/399 [00:02<00:00, 136.91it/s]Loading weights:  76%|███████▌  | 302/399 [00:02<00:00, 130.50it/s]Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 131.08it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 138.43it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 123.81it/s]Loading weights:  91%|█████████ | 364/399 [00:03<00:00, 135.67it/s]Loading weights:  95%|█████████▍| 379/399 [00:03<00:00, 130.16it/s]Loading weights:  98%|█████████▊| 393/399 [00:03<00:00, 131.06it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 121.59it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[obj_tf5    10.3s] backend {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "CUDA_VISIBLE_DEVICES": "5"}
+[obj_tf5    31.7s] teacher done 21.4
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.99it/s]pseudo weight quantization...: 22it [00:00, 101.29it/s]pseudo weight quantization...: 33it [00:00, 97.95it/s] pseudo weight quantization...: 36it [00:00, 98.32it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[obj_tf5    56.3s] objective dep7 0 0.03392798 agree 0.863 22

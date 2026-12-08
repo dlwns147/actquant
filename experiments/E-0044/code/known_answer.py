@@ -7,6 +7,9 @@ Case A (arms differ by a known amount): 2 allocations (budgets 5.155 / 5.762), 1
   pooled (weights 4/4): d = 0.375, union = 0.625, true |rec(ta)-rec(tb)| = 0.375 <= d (equal here: all disagreements
   favour ta). headroom = 0.27 - d_upper95 must equal 0.27 - the reported upper bound.
 Case B (arms identical): ta = tb on every event -> d = 0, d_upper95 = 0 (kill row 'd_upper95 < 0.15' met), headroom 0.27.
+Case C (exec_7, zero eligible events): d / union bounds undefined (no rows written for them); the count kill row
+'eligible_events < 100' must stand alone in results/registered_verdict.json (verdict kill, reason eligible_events).
+Every case: registered_verdict.json must list exactly the kill rows the hand values meet.
     python3 -u known_answer.py --out DIR      (exit 1 on any mismatch)"""
 import argparse
 import json
@@ -20,7 +23,7 @@ args = ap.parse_args()
 HERE = Path(__file__).resolve().parent
 
 
-def build(root, ta, tb):
+def build(root, ta, tb, n_elig=4):
     gen, pan, heads = root / "gen", root / "panel", root / "heads"
     for d in (gen, pan, heads):
         d.mkdir(parents=True, exist_ok=True)
@@ -30,13 +33,13 @@ def build(root, ta, tb):
     for a, budget in ((0, "5.155"), (1, "5.762")):
         with open(gen / f"gen_{a}.jsonl", "w") as f:
             for i in range(10):
-                el = i < 4
+                el = i < n_elig
                 evt = dict(eligible=True, divergence_type="other") if el else None
                 f.write(json.dumps(dict(alloc=a, name=f"ka_{a}", budget=budget, item=i, item_id=f"ka/{a}/{i}",
                                         prompt_hash=f"{a}-{i}", n_prompt=100, label="divergence" if el else "correct",
                                         text="x", n_gen=10, answer="y", event=evt, steps=[])) + "\n")
         with open(pan / f"panel_{a}.jsonl", "w") as f:
-            for i in range(4):
+            for i in range(n_elig):
                 x, y = ta[a][i], tb[a][i]
                 arm = lambda r: dict(recovered=bool(r), summary=dict(gold_lp=-1.0, margin=1.0))
                 f.write(json.dumps(dict(alloc=a, item=i, divergence_type="other", kerr_max_layer=0, r0_reproduces=True,
@@ -44,7 +47,8 @@ def build(root, ta, tb):
     out = root / "agg"
     subprocess.run([sys.executable, str(HERE / "aggregate.py"), "--gen", str(gen), "--panel", str(pan), "--heads", str(heads),
                     "--out", str(out), "--allocs", "0-1", "--boot", "4000"], check=True, capture_output=True)
-    return json.loads((out / "metrics.json").read_text())
+    return json.loads((out / "metrics.json").read_text()), json.loads((out / "registered_verdict.json").read_text()), \
+        [json.loads(l)["metric"] for l in (out / "per_unit.jsonl").read_text().splitlines() if l.strip()]
 
 
 ok = True
@@ -53,7 +57,8 @@ OUT = Path(args.out)
 for case, ta, tb, exp in (
         ("A", {0: [1, 1, 0, 0], 1: [1, 1, 1, 0]}, {0: [0, 1, 0, 0], 1: [0, 0, 1, 0]}, dict(d=0.375, u=0.625, diff=0.375)),
         ("B", {0: [1, 1, 0, 0], 1: [1, 0, 1, 0]}, {0: [1, 1, 0, 0], 1: [1, 0, 1, 0]}, dict(d=0.0, u=0.5, diff=0.0))):
-    m = build(OUT / case, ta, tb)
+    m, rv, written = build(OUT / case, ta, tb)
+    exp_kill = ["eligible_events"] + (["disagreement_d_upper95"] if exp["d"] == 0 else [])   # 8 events < 100; B: d_upper 0 < 0.15
     true_diff = sum(sum(ta[a]) / 4 - sum(tb[a]) / 4 for a in (0, 1)) / 2
     checks = dict(d=abs(m["disagreement_d"] - exp["d"]) < 1e-9, union=abs(m["union_recovery"] - exp["u"]) < 1e-9,
                   true_diff=abs(true_diff - exp["diff"]) < 1e-9, bound=abs(true_diff) <= m["disagreement_d"] + 1e-9,
@@ -61,12 +66,25 @@ for case, ta, tb, exp in (
                   ci_contains=m["disagreement_d_lower95"] <= m["disagreement_d"] <= m["disagreement_d_upper95"])
     if case == "B":
         checks["upper_zero"] = m["disagreement_d_upper95"] == 0.0
+    checks["registered_kill"] = rv["verdict"] == "kill" and sorted(rv["kill_reasons"]) == sorted(exp_kill)
     ok &= all(checks.values())
     rows.append(dict(case=case, expected=exp, true_rec_ta_minus_tb=true_diff, d=m["disagreement_d"],
                      d_ci95=[m["disagreement_d_lower95"], m["disagreement_d_upper95"]],
                      headroom=m["disagreement_d_upper95_headroom"], union=m["union_recovery"],
-                     union_ci95=[m["union_recovery_lower95"], m["union_recovery_upper95"]], checks=checks))
+                     union_ci95=[m["union_recovery_lower95"], m["union_recovery_upper95"]], registered_verdict=rv["verdict"],
+                     kill_reasons=rv["kill_reasons"], checks=checks))
     print(json.dumps(rows[-1]), flush=True)
+# case C: zero eligible events
+m, rv, written = build(OUT / "C", {0: [], 1: []}, {0: [], 1: []}, n_elig=0)
+checks = dict(count_zero=m["eligible_events"] == 0, d_undefined=m["disagreement_d"] != m["disagreement_d"],
+              no_bound_rows=not any(k.startswith(("disagreement", "union")) for k in written),
+              count_row_written="eligible_events" in written,
+              registered_kill_alone=rv["verdict"] == "kill" and rv["kill_reasons"] == ["eligible_events"])
+ok &= all(checks.values())
+rows.append(dict(case="C", expected=dict(eligible_events=0, verdict="kill", kill_reasons=["eligible_events"]),
+                 eligible_events=m["eligible_events"], rows_written=written, registered_verdict=rv["verdict"],
+                 kill_reasons=rv["kill_reasons"], checks=checks))
+print(json.dumps(rows[-1]), flush=True)
 (OUT / "known_answer.json").write_text(json.dumps(dict(passed=ok, cases=rows), indent=1))
 print("KNOWN_ANSWER_OK" if ok else "KNOWN_ANSWER_FAIL", flush=True)
 sys.exit(0 if ok else 1)

@@ -1,0 +1,29 @@
+finalized 2026-12-08T22:10:47+00:00
+lock: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/lock_B/lock.json
+provenance: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict_tf5/provenance.json
+{
+ "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/lock_B/lock.json",
+ "cfgs_sha256": "5fb8f41d00f12813e5329b257968eeef95202b61d18195453d18d9045e04e58b",
+ "identical_picks": true,
+ "arch_hash": {
+  "dependency_pick": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+  "matched_pick": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467"
+ },
+ "mode": "reuse_identical",
+ "verdict_dir": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict",
+ "platform": "A100-80GB, tf4.51.3 (12-04/12-07)"
+}verdict outputs: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict
+run ids (12-04 dep2 outputs):
+  icl_banking77  E-0038-20261204-185129_0c5106_cpu_job (engine, rc 0)
+  kilt_nq        E-0038-20261204-185129_64eb1a_cpu_job (engine, rc 0)
+  json_kv        E-0038-verdict-json_kv
+  kilt_triviaqa  E-0038-verdict-kilt_triviaqa
+  kilt_hotpotqa  E-0038-verdict-kilt_hotpotqa
+  icl_clinic150  E-0038-verdict-icl_clinic150
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/icl_banking77/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/icl_clinic150/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/json_kv/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/kilt_hotpotqa/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/kilt_nq/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/fin_reuse/verdict/kilt_triviaqa/dependency_pick.jsonl
+   1326 total

@@ -1,0 +1,11 @@
+START 1796767809 163f1ef530de GPUS=6
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:58,  7.27it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 175.25it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:01, 210.01it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 232.12it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:01, 238.10it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 243.83it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:01, 244.87it/s]Loading weights:  45%|████▌     | 192/426 [00:00<00:00, 246.05it/s]Loading weights:  51%|█████▏    | 219/426 [00:00<00:00, 252.71it/s]Loading weights:  58%|█████▊    | 245/426 [00:01<00:00, 242.72it/s]Loading weights:  64%|██████▎   | 271/426 [00:01<00:00, 241.35it/s]Loading weights:  70%|███████   | 300/426 [00:01<00:00, 249.89it/s]Loading weights:  77%|███████▋  | 327/426 [00:01<00:00, 255.05it/s]Loading weights:  83%|████████▎ | 353/426 [00:01<00:00, 251.50it/s]Loading weights:  89%|████████▉ | 380/426 [00:01<00:00, 255.16it/s]Loading weights:  95%|█████████▌| 406/426 [00:01<00:00, 251.16it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 237.35it/s]
+22:10:17 loaded Qwen3_5ForCausalLM attn sdpa
+22:10:17 arms ['fp', 'uni4', 'gga4', 'gga4_bm', 'gga4_bm_eq', 'uni6', 'gga6_bm'] attn sdpa {'uni4': 4.25, 'gga4': 4.747721354166667, 'gga4_bm': 4.25, 'gga4_bm_eq': 4.249837239583333, 'uni6': 6.25, 'gga6_bm': 6.25}
+22:10:17 traces 200 mine 2
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+22:10:59 tf_bm 0 0 2048 42.7s {'fp': 0.1516, 'uni4': 0.2067, 'gga4': 0.182, 'gga4_bm': 0.2021, 'gga4_bm_eq': 0.1833, 'uni6': 0.1597, 'gga6_bm': 0.1558}
+22:11:41 tf_bm 1 17 2048 41.3s {'fp': 0.2151, 'uni4': 0.2601, 'gga4': 0.2515, 'gga4_bm': 0.2832, 'gga4_bm_eq': 0.2579, 'uni6': 0.2234, 'gga6_bm': 0.2214}
+22:11:41 done
+EXIT 0 1796767902

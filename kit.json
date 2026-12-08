@@ -2,5 +2,10 @@
  "issues": {
   "ssh_command": "ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes",
   "project": "actquant"
+ },
+ "watch": {
+  "stall_min": 20,
+  "job_stall_min": 30,
+  "idle_min": 10
  }
 }

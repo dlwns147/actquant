@@ -1,0 +1,82 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "macro_delta_lower_pp",
+   "group": "dependency_vs_matched",
+   "vs": null,
+   "direction": "above",
+   "threshold": 2.0,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "dependency_vs_matched": 1
+   },
+   "paired": false,
+   "ci95": null,
+   "by": {
+    "task": {
+     "json_kv": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    },
+    "cap": {
+     "5.762": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "macro_delta_upper_pp",
+   "group": "dependency_vs_matched",
+   "vs": null,
+   "direction": "below",
+   "threshold": 2.0,
+   "value": 100.0,
+   "status": "not met",
+   "n": {
+    "dependency_vs_matched": 1
+   },
+   "paired": false,
+   "ci95": null,
+   "by": {
+    "task": {
+     "json_kv": {
+      "value": 100.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    },
+    "cap": {
+     "5.762": {
+      "value": 100.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "753cc7f86c24cfe1278d9610bc6200fbf3d2ef71329d7cb4ee0e57cc4731d9dc",
+ "lock_ok": true,
+ "source": "results/smoke/ka/per_unit.jsonl"
+}

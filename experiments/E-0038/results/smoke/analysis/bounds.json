@@ -5,6 +5,14 @@
  "macro_delta_pp": 0.0,
  "macro_delta_lower_pp": 0.0,
  "macro_delta_upper_pp": 0.0,
+ "bound_components_per_task": {
+  "lo": {
+   "json_kv": 0.0
+  },
+  "hi": {
+   "json_kv": 0.0
+  }
+ },
  "B": 10000,
  "seed": 118,
  "win": false,

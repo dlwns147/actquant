@@ -166,9 +166,15 @@ def detect_event(tokenizer, generated, prompt, hex_tokens):
         return ("wrong_record" if parsed in prompt["values"] else "other_value"), None, text
     if cp >= len(answer):
         return "overrun", None, text
+    if cp >= len(parsed):                                   # exec_7: parsed value is an exhausted correct proper prefix of
+        return "truncated", None, text                      # gold: no wrong VALUE character exists (a delimiter follows)
+    assert cp < len(parsed) and cp < len(answer)            # the mismatch lies inside both the parsed and the gold value
     w = start + cp                                          # absolute char index of the first wrong value character
+    assert text[w] == parsed[cp] and text[w] in VALUE_CHARS
     lens = [len(tokenizer.decode(generated[:i + 1], skip_special_tokens=True)) for i in range(len(generated))]
-    s = next(i for i in range(len(generated)) if lens[i] > w)
+    s = next((i for i in range(len(generated)) if lens[i] > w), None)
+    if s is None:                                           # decoded text never reaches w (cannot happen when w < len(text))
+        return "truncated", None, text
     pre_len = lens[s - 1] if s > 0 else 0
     pre_text = tokenizer.decode(generated[:s], skip_special_tokens=True)
     assert len(pre_text) == pre_len
@@ -209,7 +215,7 @@ def build_evaluator():
         config, accelerator=Accelerator(), device_map={"": 0}, model_id=MODEL,
         method={"w": ["awq_table"], "kv": ["kivi", "think"]},
         datasets=[], precomputed_train_loaders={}, precomputed_test_loaders={},
-        dtype=torch.bfloat16, bits={"w": [2, 3, 4], "k": [2, 3, 4], "v": [2, 3, 4]},
+        dtype=torch.float16, bits={"w": [2, 3, 4], "k": [2, 3, 4], "v": [2, 3, 4]},
         group_size={"w": 128, "k": [[32, 64, 128], [32, 64, 128], [128]], "v": [[32, 64, 128], [32, 64, 128], [128]]},
         residual_length=128, attn_sink=8, k_quant_scheme="channel", v_quant_scheme="token", awq_table=AWQ)
     return config, frame, tokenizer, ev
@@ -217,7 +223,20 @@ def build_evaluator():
 
 def sample(ev, arch):
     """ev.sample + the fake-quant decode path (packing off: KIVI fake cache + SDPA decode, E-0045 / E-0048 'fake')."""
+    import torch
     model = ev.sample(arch).eval()
+    # exec_7: in an FP16 model, quant/awq_utils/auto_clip.apply_clip_asym clamps FP16 weights with the AWQ table's BF16
+    # clip bounds; FP16 x BF16 type promotion makes every clipped (quantized) linear FP32 (36 layers x v,o,gate,up,down).
+    # Cast them back to torch.float16 (bf16 bounds inside the fp16 range are exact in fp16; the pseudo-quantized values
+    # are rounded to fp16 as an FP16 model holds them). The shared stack is not edited.
+    n_cast = 0
+    for p in model.parameters():
+        if p.dtype != torch.float16 and p.is_floating_point():
+            p.data = p.data.to(torch.float16)
+            n_cast += 1
+    model._e0044_n_cast_fp16 = n_cast
+    dts = {p.dtype for p in model.parameters()}
+    assert dts == {torch.float16}, f"model parameters {dts}: the registered FP16 restores need a torch.float16 model"
     model.config.kivi_config.packing = False
     model.config.quant_kv_output = False
     return model
@@ -260,6 +279,7 @@ def make_cache_class():
             if kq is None:
                 return
             kfp = key_states[:, :, :kq.shape[2], :]
+            assert key_states.dtype == torch.float16, f"restore source keys are {key_states.dtype}, registered FP16"
             if self.record_err:
                 self.kerr[layer_idx] = float((kq.float() - kfp.float()).norm() / kfp.float().norm())
             self.key_states_quant_trans_cache[layer_idx] = self._patch(kq, kfp, layer_idx)

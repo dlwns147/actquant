@@ -95,6 +95,29 @@ with open(OUT / "per_unit.jsonl", "w") as f:
         if m[k] is not None and m[k] == m[k]:
             f.write(json.dumps(dict(metric=k, group="all", unit="all", value=float(m[k]), by=ALL)) + "\n")
 
+# ---------------- registered rows applied as written (exec_7, launch_1.md) ----------------
+# scripts/score.py (kit, not edited) cannot give this prereg a decisive verdict on the full-results path: it flags every
+# one-unit aggregate row as a problem (promote / kill -> invalid), and rows with no value (zero events: d / union bounds
+# undefined) mark the arm short (-> hold). This file applies the prereg's rows literally: any kill row met with a defined
+# value kills (the count kill eligible_events < 100 stands alone), promote needs every win row met, else hold.
+import re
+import yaml
+pre = (Path(__file__).resolve().parent.parent / "prereg.md").read_text()
+prows = yaml.safe_load(re.findall(r"```predictions\s*\n(.*?)```", pre, re.S)[-1])
+vals = {k: (m[k] if m.get(k) is not None and m[k] == m[k] else None) for k in {r["metric"] for r in prows}}
+chk = []
+for r in prows:
+    v = vals[r["metric"]]
+    st = "no data" if v is None else ("met" if (v > r["threshold"] if r["direction"] == "above" else v < r["threshold"]) else "not met")
+    chk.append(dict(role=r["role"], metric=r["metric"], direction=r["direction"], threshold=r["threshold"], value=v, status=st))
+kill = [c for c in chk if c["role"] == "kill"]
+win = [c for c in chk if c["role"] == "win"]
+rv = "kill" if any(c["status"] == "met" for c in kill) else \
+    "promote" if all(c["status"] == "met" for c in win) and all(c["status"] == "not met" for c in kill) else "hold"
+(OUT / "registered_verdict.json").write_text(json.dumps(dict(
+    verdict=rv, checks=chk, kill_reasons=[c["metric"] for c in kill if c["status"] == "met"],
+    note="prereg rows applied as written by code/aggregate.py; NOT scripts/score.py (see report.md Problems)"), indent=1))
+
 # ---------------- breakdown (descriptive) ----------------
 def level_stats(es):
     n = len(es)

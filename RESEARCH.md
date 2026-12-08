@@ -14,7 +14,7 @@ Updated: 2026-12-09 07:25 KST
   audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, D-048): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.
-- E-0052 closed abandoned (outcome written). Armed wait: watch.py --until 23:05 UTC (hourly check: jobs, kit pull,
+- D-049: GPU + result checks every <=30 min (probe site_status.gs15-nas.sh: free GPU = idle lane, 10 min). Armed wait: watch.py --until 22:45 UTC; full hourly check 23:05 (kit pull,
   history, push via tools/push_records.sh). Open decisions: Q-001-3, Q-007.
 
 ## Standing

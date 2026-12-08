@@ -1,7 +1,7 @@
 """E-0044 (CPU): count eligible events per allocation, check prompt-hash freshness, select the restore panel.
     python3 -u select_panel.py --gen DIR --out DIR [--max 300] [--allocs 0-9]
 Panel: <= 300 events, sampled within allocations in proportion to their eligible counts (largest remainder, at least
-one per nonempty allocation), seed 44045. Writes panel.json and counts.json."""
+one per nonempty allocation, excess and deficit reconciled, total asserted <= 300), seed 44045. Writes panel.json and counts.json."""
 import argparse
 import json
 import os
@@ -46,21 +46,38 @@ overlap = sum(h in old_hashes or i in old_hashes for h, i in zip(hashes, [r["ids
 key_overlap = sum(r["key"].replace("-", " ") in old_txt or r["key"] in old_txt for r in all_rows)
 counts = {a: sum(bool(r["event"] and r["event"]["eligible"]) for r in rows[a]) for a in rows}
 C_ = sum(counts.values())
-quota = {a: 0 for a in rows}
-if C_ <= args.max:
-    quota = dict(counts)
-else:
-    nonempty = [a for a in rows if counts[a]]
-    exact = {a: args.max * counts[a] / C_ for a in nonempty}
-    quota = {a: max(1, int(exact[a])) for a in nonempty}
-    left = args.max - sum(quota.values())
-    for a in sorted(nonempty, key=lambda a: -(exact[a] - int(exact[a]))):
-        if left <= 0:
-            break
-        if quota[a] < counts[a]:
-            quota[a] += 1
-            left -= 1
-    quota = {a: quota.get(a, 0) for a in rows}
+
+
+def allocate(counts, cap):
+    """Largest-remainder proportional quotas, >= 1 per nonempty allocation, <= its count, total <= cap (exec_7: both
+    excess and deficit after rounding are reconciled; launch_1.md)."""
+    tot = sum(counts.values())
+    if tot <= cap:
+        return dict(counts)
+    nonempty = sorted(a for a in counts if counts[a])
+    assert len(nonempty) <= cap, f"{len(nonempty)} nonempty allocations > panel cap {cap}"
+    exact = {a: cap * counts[a] / tot for a in nonempty}
+    q = {a: min(counts[a], max(1, int(exact[a]))) for a in nonempty}
+    while sum(q.values()) > cap:                       # excess (from the minimum-one rule): take a seat from the
+        a = min((a for a in nonempty if q[a] > 1),     # allocation most over its exact share, never below one
+                key=lambda a: (exact[a] - q[a], a))
+        q[a] -= 1
+    while sum(q.values()) < cap:                       # deficit: add a seat to the allocation most under its share
+        a = max((a for a in nonempty if q[a] < counts[a]), key=lambda a: (exact[a] - q[a], -a))
+        q[a] += 1
+    assert sum(q.values()) <= cap and all(1 <= q[a] <= counts[a] for a in nonempty), q
+    return {a: q.get(a, 0) for a in counts}
+
+
+if os.environ.get("E0044_QUOTA_TEST"):
+    for cs in ([100, 100, 100, 94, 1, 1, 1, 1, 1, 1], [500, 1, 1, 1, 1, 1, 1, 1, 1, 1], [40, 30, 0, 0, 7, 3, 1, 0, 2, 9],
+               [31, 31, 31, 31, 31, 31, 31, 31, 31, 31], [299, 1, 0, 0, 0, 0, 0, 0, 0, 1]):
+        q = allocate(dict(enumerate(cs)), args.max)
+        print("quota test", cs, "->", [q[a] for a in range(len(cs))], "total", sum(q.values()), flush=True)
+        assert sum(q.values()) == min(args.max, sum(cs))
+    sys.exit(0)
+quota = allocate(counts, args.max)
+assert sum(quota.values()) <= args.max
 rng = random.Random(C.PANEL_SEED)
 panel = {}
 for a in rows:

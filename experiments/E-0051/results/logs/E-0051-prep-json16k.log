@@ -1,0 +1,6 @@
+START 1796767691 163f1ef530de CPU
+qwen3 {"json_tokens": [16273, 16344], "json_pairs": [241, 244], "sha_json": "9180a40e800562c39036e4a5c7eab23f05f4d9f5fa0d4ec3f766637cad13fe6f"}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+llama {"json_tokens": [16294, 16344], "json_pairs": [327, 334], "sha_json": "ff5457eda1490c76da834c57c4cbf46bbe8b03feae054a3cce4763b5604d2582"}
+PREP JSON DONE
+EXIT 0 1796767801

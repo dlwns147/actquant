@@ -1,0 +1,35 @@
+{
+ "macro_delta_lower_pp": {
+  "dependency_vs_matched": [
+   72.85067873303167
+  ]
+ },
+ "macro_delta_upper_pp": {
+  "dependency_vs_matched": [
+   76.31975867269985
+  ]
+ },
+ "macro_delta_pp": {
+  "dependency_vs_matched": [
+   74.58521870286576
+  ]
+ },
+ "accuracy_pct": {
+  "dependency_pick": {
+   "json_kv": 99.09502262443439,
+   "kilt_nq": 42.98642533936652,
+   "kilt_triviaqa": 87.33031674208145,
+   "kilt_hotpotqa": 49.321266968325794,
+   "icl_banking77": 82.80542986425338,
+   "icl_clinic150": 85.97285067873304
+  },
+  "matched_pick": {
+   "json_kv": 0.0,
+   "kilt_nq": 0.0,
+   "kilt_triviaqa": 0.0,
+   "kilt_hotpotqa": 0.0,
+   "icl_banking77": 0.0,
+   "icl_clinic150": 0.0
+  }
+ }
+}

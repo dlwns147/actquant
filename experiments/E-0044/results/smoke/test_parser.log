@@ -5,5 +5,8 @@ splice divergence {'scored_step': 9, 'wrong_char_pos': 10, 'prefix_chars': 9, 'e
 near_miss divergence {'scored_step': 19, 'wrong_char_pos': 21, 'prefix_chars': 20, 'eligible': True, 'divergence_type': 'near_miss', 'wrong_token_str': '0'}
 wrong_record wrong_record None
 malformed malformed None
+truncated '717\n\nKey' truncated
+truncated 'db67-717' truncated
+truncated '717", "x' truncated
 allocations [('band_5.155_01', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_02', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_03', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_04', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.155_05', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.762_00', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_01', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_02', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_03', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_04', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json')]
 PARSER_OK

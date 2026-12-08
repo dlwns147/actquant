@@ -1,6 +1,16 @@
 """E-0051 finalize: run51.py outputs (<raw>/<run_id>/<cfg>/rows.jsonl, sanity.json, j_*.npz; <raw>/<run_id>/info.json)
 -> <out>/per_unit.jsonl, outputs.jsonl, metrics.json, acceptance.json, breakdown.md (+ finalize.done with the run ids).
-  python3 finalize.py --raw results/full --out results [--expect_cfgs 20]
+  python3 finalize.py --raw results/full --out results --cfgs_json <inputs>/cfgs.json [--expect qwen3=all;llama=all]
+         [--n_items gov=16,wiki=32,json=200,niah=100]
+Completeness (exec_6, launch_1 issue 5): the expected configuration ids per model (--expect, names from cfgs.json) and the
+expected item ids per task (gov_00.., wiki_00.., json_000.., niah_000..) must each have a row in BOTH modes. Rows of
+unexpected configurations / items are listed and excluded. A model's acceptance rows pass only when the model is complete
+(pass_computed keeps the value on the rows present); finalize.done is written only when every expected model is complete.
+J value = the registered stride-128 positions (run51.py); the all-512-position mean is reported beside it (jsd_*_all512).
+Ranking identity (c1) compares tie-aware ranks (scipy rankdata 'min'), else Kendall tau-b >= 0.9.
+score.py path (exec_6, launch_1 issue 4): per_unit.jsonl also gets metric 'acceptance', group <model>, one unit per
+criterion (and per configuration x corpus / task for c2 / c3), value 1 = pass / 0 = fail, so a predictions row
+{metric: acceptance, group: <model>, direction: above, threshold: 0.999} is met iff every criterion of that model passes.
 Acceptance (prereg, each model): (1) Kendall tau-b of the configurations' mean J between modes >= 0.9 (or identical
 ranking) on gov and on wiki; (2) |J_packed - J_fake| / J_fake <= 2% per configuration and corpus; (3) per configuration
 and task (json_kv 16K, niah 32K): paired exact-match difference packed - fake within [-1.5, +1.5] pp with its paired
@@ -11,8 +21,19 @@ import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--raw', required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--expect_cfgs', type=int, default=0); ap.add_argument('--boot', type=int, default=2000)
+ap.add_argument('--cfgs_json', required=True); ap.add_argument('--expect', default='qwen3=all;llama=all')
+ap.add_argument('--n_items', default='gov=16,wiki=32,json=200,niah=100'); ap.add_argument('--boot', type=int, default=2000)
 a = ap.parse_args()
+from scipy.stats import rankdata  # noqa: E402
+CF = json.load(open(a.cfgs_json))
+EXPECT = {}
+for part in a.expect.split(';'):
+    m_, v_ = part.split('=')
+    EXPECT[m_] = [c['name'] for c in CF[m_]] if v_ == 'all' else v_.split(',')
+    assert set(EXPECT[m_]) <= {c['name'] for c in CF[m_]}, (m_, EXPECT[m_])
+NI = {k: int(v) for k, v in (x.split('=') for x in a.n_items.split(','))}
+ITEMS = {'gov': [f'gov_{i:02d}' for i in range(NI['gov'])], 'wiki': [f'wiki_{i:02d}' for i in range(NI['wiki'])],
+         'json': [f'json_{i:03d}' for i in range(NI['json'])], 'niah': [f'niah_{i:03d}' for i in range(NI['niah'])]}
 METRIC = {'gov': 'jsd_gov', 'wiki': 'jsd_wt2', 'json': 'json_exact', 'niah': 'niah_exact'}
 CTX = {'gov': 8192, 'wiki': 2048, 'json': 16384, 'niah': 32768}
 MODES = ('fake', 'packed')
@@ -43,6 +64,27 @@ for r in R:
 R = list(last.values())
 os.makedirs(a.out, exist_ok=True)
 
+
+def kind_of(r):
+    return r['corpus'] if r['phase'] == 'j' else r['phase']
+
+
+# completeness against the expected configuration ids and item ids, both modes ---------------------------------------------
+have = {(r['model'], r['cfg'], kind_of(r), r['item'], r['mode']) for r in R}
+COV = {}
+for m in sorted(set(EXPECT) | {r['model'] for r in R}):
+    exp = EXPECT.get(m, [])
+    miss = [(c, k, it, md) for c in exp for k in ITEMS for it in ITEMS[k] for md in MODES if (m, c, k, it, md) not in have]
+    unexp = sorted({(r['cfg'], kind_of(r), r['item']) for r in R if r['model'] == m and
+                    (r['cfg'] not in exp or r['item'] not in ITEMS[kind_of(r)])})
+    COV[m] = dict(expected_cfgs=exp, expected_items={k: len(v) for k, v in ITEMS.items()},
+                  n_expected_rows=len(exp) * sum(len(v) for v in ITEMS.values()) * 2, n_missing=len(miss),
+                  missing_by_cfg_task={f'{c}/{k}': sum(1 for x in miss if x[0] == c and x[1] == k) for c in exp for k in ITEMS
+                                       if any(x[0] == c and x[1] == k for x in miss)},
+                  missing_examples=miss[:10], n_unexpected=len(unexp), unexpected_examples=unexp[:10],
+                  complete=bool(exp) and not miss)
+R = [r for r in R if r['cfg'] in EXPECT.get(r['model'], []) and r['item'] in ITEMS[kind_of(r)]]
+
 # per_unit.jsonl ---------------------------------------------------------------------------------------------------------
 with open(os.path.join(a.out, 'per_unit.jsonl'), 'w') as f:
     for r in sorted(R, key=lambda r: (r['model'], r['cfg'], r['item'], r['mode'])):
@@ -50,6 +92,10 @@ with open(os.path.join(a.out, 'per_unit.jsonl'), 'w') as f:
         f.write(json.dumps(dict(metric=METRIC[kind], group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}", value=r['value'],
                                 by=dict(model=r['model'], configuration=f"{r['model']}/{r['cfg']}", metric=METRIC[kind],
                                         context_length=CTX[kind]))) + '\n')
+        if 'value_all512' in r:
+            f.write(json.dumps(dict(metric=METRIC[kind] + '_all512', group=r['mode'], unit=f"{r['model']}/{r['cfg']}/{r['item']}",
+                                    value=r['value_all512'], by=dict(model=r['model'], configuration=f"{r['model']}/{r['cfg']}",
+                                                                      metric=METRIC[kind] + '_all512', context_length=CTX[kind]))) + '\n')
 
 # outputs.jsonl: generated text / signals per item and mode, first divergence step ----------------------------------------
 pair = {}
@@ -147,6 +193,7 @@ for m, cfgs in M.items():
                     continue
                 vals = [r['value'] for r in rr]
                 e[mode] = dict(n=len(rr), mean=float(np.mean(vals)), nan=int(sum(r['nan'] for r in rr)),
+                               mean_all512=(float(np.mean([r['value_all512'] for r in rr])) if all('value_all512' in r for r in rr) else None),
                                seconds=float(sum(r.get('seconds', 0) for r in rr)) if kind in ('json', 'niah') else
                                float(sum(r['seconds_batch'] / r['batch'] for r in rr)),
                                peak_GiB=float(max(r['peak_GiB'] for r in rr)))
@@ -161,6 +208,10 @@ for m, cfgs in M.items():
                 if kind in ('gov', 'wiki'):
                     fm = float(np.mean([f_[i] for i in common]))
                     e['rel_diff'] = float(np.mean(dd) / fm) if fm else None
+                    fa = {r['item']: r.get('value_all512') for r in modes['fake']}; pa = {r['item']: r.get('value_all512') for r in modes['packed']}
+                    if all(fa[i] is not None and pa[i] is not None for i in common) and common:
+                        fma = float(np.mean([fa[i] for i in common]))
+                        e['rel_diff_all512'] = float(np.mean([pa[i] - fa[i] for i in common]) / fma) if fma else None
                 else:
                     e['diff_pp'] = 100 * e['diff']; e['ci95_pp'] = [100 * x if x is not None else None for x in boot_ci(dd)]
                 divs = [div[(m, cfg, i)].get('first_divergence_step') for i in common if (m, cfg, i) in div]
@@ -174,8 +225,9 @@ for (m, cfg), rec in INFO.items():
 
 # acceptance.json --------------------------------------------------------------------------------------------------------
 acc = {}
-for m, cfgs in M.items():
-    A = dict(per_config={})
+for m in sorted(EXPECT):
+    cfgs = M.get(m, {})
+    A = dict(per_config={}, coverage=COV[m])
     names = sorted(cfgs)
     # (1) ranking by J
     for kind in ('gov', 'wiki'):
@@ -183,9 +235,10 @@ for m, cfgs in M.items():
         px = [metrics[m][c].get(METRIC[kind], {}).get('packed', {}).get('mean') for c in names]
         ok = [i for i in range(len(names)) if fx[i] is not None and px[i] is not None]
         fx2 = [fx[i] for i in ok]; px2 = [px[i] for i in ok]
-        same = list(np.argsort(fx2)) == list(np.argsort(px2))
+        rf, rp = rankdata(fx2, method='min'), rankdata(px2, method='min')  # tie-aware ranks
+        same = bool(len(ok) > 0 and np.array_equal(rf, rp))
         t = tau_b(fx2, px2) if len(ok) > 1 else None
-        A[f'c1_rank_{kind}'] = dict(n_cfg=len(ok), identical=bool(same), tau_b=t,
+        A[f'c1_rank_{kind}'] = dict(n_cfg=len(ok), identical=bool(same), tau_b=t, rank_fake=[int(x) for x in rf], rank_packed=[int(x) for x in rp],
                                     order_fake=[names[ok[i]] for i in np.argsort(fx2)], order_packed=[names[ok[i]] for i in np.argsort(px2)],
                                     pass_=bool(same or (t is not None and t >= 0.9)))
     # (2) relative J difference
@@ -241,8 +294,11 @@ for m, cfgs in M.items():
             if isinstance(e, dict) and e.get(md, {}).get('nan')]
     A['c4_no_error_nan'] = dict(errors=[(c, e.get('phase'), e.get('error')) for c, e in errs], nan=nans, pass_=not errs and not nans)
     A['n_cfg'] = len(names)
-    if a.expect_cfgs:
-        A['complete'] = len(names) == a.expect_cfgs
+    A['complete'] = COV[m]['complete']
+    A['c0_complete'] = dict(n_missing=COV[m]['n_missing'], missing_by_cfg_task=COV[m]['missing_by_cfg_task'], pass_=COV[m]['complete'])
+    for k, v in A.items():  # a criterion passes only on a complete model
+        if isinstance(v, dict) and 'pass_' in v and k != 'c0_complete':
+            v['pass_computed'] = v['pass_']; v['pass_'] = bool(v['pass_'] and A['complete'])
     acc[m] = A
 json.dump(metrics, open(os.path.join(a.out, 'metrics.json'), 'w'), indent=1)
 json.dump(acc, open(os.path.join(a.out, 'acceptance.json'), 'w'), indent=1)
@@ -261,7 +317,34 @@ for m in sorted(metrics):
             L.append(f"| {m} | {c} | {k} ({CTX[kind]}) | {e['n_paired']} | {e['fake']['mean']:.5f} | {e['packed']['mean']:.5f} | {e['diff']:+.5f} | {rel} | "
                      f"{e['n_diverged']} | {e['fake']['seconds']:.0f} / {e['packed']['seconds']:.0f} | {e['fake']['peak_GiB']:.1f} / {e['packed']['peak_GiB']:.1f} |")
 open(os.path.join(a.out, 'breakdown.md'), 'w').write('\n'.join(L) + '\n')
-done = dict(runs=[os.path.basename(d) for d in runs], n_rows=len(R), models={m: sorted(c) for m, c in M.items()})
-if not a.expect_cfgs or all(len(M.get(m, {})) for m in M) and sum(len(c) for c in M.values()) == a.expect_cfgs:
+# acceptance rows for score.py (metric 'acceptance', group = model, value 1 pass / 0 fail) -----------------------------------
+with open(os.path.join(a.out, 'per_unit.jsonl'), 'a') as f:
+    def arow(m, unit, ok, cfg='all', crit='', ctx='all'):
+        f.write(json.dumps(dict(metric='acceptance', group=m, unit=f'{m}/{unit}', value=1.0 if ok else 0.0,
+                                by=dict(model=m, configuration=f'{m}/{cfg}', metric=f'acceptance_{crit}', context_length=ctx))) + '\n')
+    for m, A in acc.items():
+        arow(m, 'c0_complete', A['c0_complete']['pass_'], crit='c0_complete')
+        for kind in ('gov', 'wiki'):
+            arow(m, f'c1_rank_{kind}', A[f'c1_rank_{kind}']['pass_'] if f'c1_rank_{kind}' in A else False, crit='c1_rank', ctx=CTX[kind])
+        for c in EXPECT[m]:  # c2 per configuration and corpus; c3 per configuration and task (missing = fail)
+            for kind in ('gov', 'wiki'):
+                v = A['per_config'].get(c, {}).get(f'c2_rel_{kind}')
+                arow(m, f'c2_rel_J/{kind}/{c}', v is not None and abs(v) <= 0.02 and A['complete'], cfg=c, crit='c2_rel_J', ctx=CTX[kind])
+            for kind in ('json', 'niah'):
+                v = A['per_config'].get(c, {}).get(f'c3_{kind}')
+                arow(m, f'c3_exact/{kind}/{c}', bool(v and v['pass_'] and A['complete']), cfg=c, crit='c3_exact', ctx=CTX[kind])
+        for kind in ('json', 'niah'):
+            arow(m, f'c3_order/{kind}', bool(f'c3_{kind}' in A and not A[f'c3_{kind}']['flipped_pairs'] and A['complete']),
+                 crit='c3_order', ctx=CTX[kind])
+        arow(m, 'c4_no_error_nan', A['c4_no_error_nan']['pass_'], crit='c4_no_error_nan')
+
+done = dict(runs=[os.path.basename(d) for d in runs], n_rows=len(R), models={m: sorted(c) for m, c in M.items()},
+            expected=EXPECT, items={k: len(v) for k, v in ITEMS.items()}, complete={m: COV[m]['complete'] for m in EXPECT})
+if os.path.exists(os.path.join(a.out, 'finalize.done')):
+    os.remove(os.path.join(a.out, 'finalize.done'))
+if all(COV[m]['complete'] for m in EXPECT):
     json.dump(done, open(os.path.join(a.out, 'finalize.done'), 'w'), indent=1)
+else:
+    print('INCOMPLETE: ' + json.dumps({m: dict(n_missing=COV[m]['n_missing'], by=COV[m]['missing_by_cfg_task'],
+                                                n_unexpected=COV[m]['n_unexpected']) for m in COV})[:2000])
 print(json.dumps({m: {k: v.get('pass_') for k, v in A.items() if isinstance(v, dict) and 'pass_' in v} for m, A in acc.items()}))

@@ -7,7 +7,8 @@
  },
  "expected_events": 0,
  "pass_": true,
- "seconds": 107.7914526462555,
+ "model_dtype": "torch.float16",
+ "seconds": 57.97557806968689,
  "backend": {
   "transformers": "5.26.0",
   "torch": "2.11.0+cu128",

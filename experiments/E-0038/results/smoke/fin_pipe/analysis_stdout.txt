@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0038/code/analyze.py", line 41, in <module>
+    else: assert not miss, f'{len(miss)} panel items without output: ' + str(collections.Counter(k[0] for k in miss))
+                 ^^^^^^^^
+AssertionError: 221 panel items without output: Counter({'kilt_nq': 221})

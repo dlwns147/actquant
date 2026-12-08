@@ -4,9 +4,12 @@ weights, same inputs, same image, same GPU, sdpa prefill in both).
 Phases (per configuration):
   sanity  gov window 0: prefill 7,680 tokens in each mode, compare per layer the K / V the decode reads (packed: unpacked
           + dequantised + un-rotated + masked; fake: its cache tensors) and the ThinK keep masks; then 1 decode step logits.
-  j       JSD to FP16 (plain bf16 model, one no-cache forward): gov 16 x 8,192 and wiki 32 x 2,048, last 512 tokens scored:
-          prefill L - 512, then 511 teacher-forced single-token decode steps (batches of --jb_gov / --jb_wiki windows).
-          Per token: JSD (nats), top-1 id, log p(top-1), top-1/top-2 margin of the mode; FP16 top-1.
+  j       JSD to FP16 (plain model loaded in torch.float16, one no-cache forward): gov 16 x 8,192 and wiki 32 x 2,048,
+          last 512 tokens: prefill L - 512, then 511 teacher-forced single-token decode steps (batches of --jb_gov /
+          --jb_wiki windows). Registered value (exec_6, launch_1 issue 2): the document mean over the stride-128 positions
+          of the 512 (offsets 0, 128, 256, 384 = the predictions of tokens L-512, L-384, L-256, L-128), selected from the
+          aligned reference and mode predictions; the mean over all 512 positions is kept as value_all512.
+          Per token (all 512): JSD (nats), top-1 id, log p(top-1), top-1/top-2 margin of the mode; FP16 top-1.
   json    200 json_kv ~16K prompts, greedy 40 tokens (EOS stop), value parser = text up to the first '"'.
   niah    100 single-needle 32,752-token prompts, greedy 16 tokens, parser = first run of digits.
 Writes <out>/<cfg>/: rows.jsonl (one line per item and mode), j_<corpus>.npz (per-token arrays), sanity.json, info.json.
@@ -46,8 +49,10 @@ MP = {'qwen3': '/SSD/huggingface/Qwen/Qwen3-8B', 'llama': '/SSD/huggingface/meta
 CFGKEY = {'qwen3': ('config/qwen3.json', 'Qwen3-8B'), 'llama': ('config/llama.json', 'Llama-3.1-8B-Instruct')}
 dev = torch.device('cuda:0')
 ANS = 512
+STRIDE = 128
 GiB = 2 ** 30
 PH = a.phases.split(',')
+SEL = list(range(0, ANS, STRIDE))  # registered stride-128 positions in the 512-token window
 
 
 def smi():
@@ -72,9 +77,11 @@ set_seed(0)
 # FP16 reference (plain bf16 model; sdpa) -------------------------------------------------------------------------------
 A = None
 if 'j' in PH:
-    A = get_hfmodel(MP[a.model], dtype=torch.bfloat16, device_map={'': 0}, attn_implementation='sdpa', use_kernels=False)
+    A = get_hfmodel(MP[a.model], dtype=torch.float16, device_map={'': 0}, attn_implementation='sdpa', use_kernels=False)
     A.eval()
+    assert next(A.parameters()).dtype == torch.float16, next(A.parameters()).dtype
     info['fp_attn_implementation'] = A.config._attn_implementation
+    info['fp_dtype'] = str(next(A.parameters()).dtype)
 
 # evaluator model (KIVI + ThinK [+ AWQ table + sink 8 + Hadamard rotation for Qwen3]) --------------------------------------
 from accelerate import Accelerator  # noqa: E402
@@ -143,6 +150,8 @@ def phase_j(M, cdir, name):
         for s in range(0, X.shape[0], jb):
             xb = X[s:s + jb].to(dev)
             fl = A(xb, use_cache=False, logits_to_keep=ANS + 1).logits[:, :-1]
+            assert fl.shape[1] == ANS, fl.shape
+            fp_nonfinite = int((~torch.isfinite(fl)).sum())
             ft1, _, _, flp = tok_stats(fl)
             del fl
             for mode in ('fake', 'packed'):
@@ -152,17 +161,21 @@ def phase_j(M, cdir, name):
                 torch.cuda.synchronize(); sec = time.time() - t0; peak = torch.cuda.max_memory_allocated() / GiB
                 t1, l1, mg, qlp = tok_stats(ql)
                 del ql
+                assert qlp.shape[:2] == flp.shape[:2], (qlp.shape, flp.shape)  # aligned: both predict tokens L-512..L-1
                 js = torch.stack([jsd_lp(flp[i], qlp[i]) for i in range(xb.shape[0])])
                 del qlp
-                nan = int((~torch.isfinite(js)).sum())
+                nan = int((~torch.isfinite(js)).sum()) + fp_nonfinite
+                jsel = js[:, SEL]
                 for k, v in (('jsd', js), ('top1', t1), ('lp1', l1), ('margin', mg)):
                     arr.setdefault(f'{mode}_{k}', []).append(v.float().cpu() if k != 'top1' else v.int().cpu())
                 for i in range(xb.shape[0]):
                     rows.append(dict(cfg=name, phase='j', corpus=corpus, item=f'{corpus}_{s + i:02d}', mode=mode, cache=ctype,
-                                     value=float(js[i].mean()), n_tok=int(js.shape[1]), nan=nan,
+                                     value=float(jsel[i].mean()), n_tok=int(jsel.shape[1]), positions=SEL,
+                                     value_all512=float(js[i].mean()), n_tok_all=int(js.shape[1]), nan=nan, fp_nonfinite=fp_nonfinite,
+                                     top1_agree_fp_sel=float((t1[i, SEL] == ft1[i, SEL]).float().mean()),
                                      top1_agree_fp=float((t1[i] == ft1[i]).float().mean()),
                                      seconds_batch=sec, batch=int(xb.shape[0]), peak_GiB=peak))
-                del js, t1, l1, mg
+                del js, jsel, t1, l1, mg
                 torch.cuda.empty_cache()
             arr.setdefault('fp_top1', []).append(ft1.int().cpu())
             del flp
@@ -206,6 +219,7 @@ def phase_gen(M, name, kind):
     items, n_new, L = (JS, a.json_new, 16384) if kind == 'json' else (NH, a.niah_new, 32768)
     parse = parse_json if kind == 'json' else parse_niah
     for i, it in enumerate(items):
+        assert int(it['ids'].numel()) + n_new <= L, (kind, i, int(it['ids'].numel()), n_new, L)  # registered context budget
         for mode in ('fake', 'packed'):
             set_mode(M, mode)
             torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats(); t0 = time.time()

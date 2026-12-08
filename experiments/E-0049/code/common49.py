@@ -21,7 +21,7 @@ import torch.nn.functional as F  # noqa: E402
 MODEL_PATH = "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B"
 WIKI = ("/SSD/huggingface/hub/datasets--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/"
         "wikitext-2-raw-v1/{split}-00000-of-00001.parquet")
-EXP = "/NAS/SJ/actquant/rloop/experiments/E-0049"
+EXP = "/SSD/actquant_rloop/work/rloop/experiments/E-0049"
 MATH = EXP + "/results/data/math500_test.jsonl"
 FP_BITS, PIV_BITS = 32, 16
 GAMMA = 0.25  # STEPQuant row-impact tempering
@@ -48,7 +48,7 @@ def load():
 
 
 def gdn_layers(model):
-    sys.path.insert(0, "/NAS/SJ/actquant/search_tf5")
+    sys.path.insert(0, "/SSD/actquant_rloop/work/search_tf5")
     from model.hybrid.hybridq import decoder_layers, layer_kinds
     _, layers = decoder_layers(model)
     kinds = layer_kinds(model)

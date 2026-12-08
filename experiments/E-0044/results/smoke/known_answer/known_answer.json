@@ -20,13 +20,18 @@
     0.25,
     0.9583333333333334
    ],
+   "registered_verdict": "kill",
+   "kill_reasons": [
+    "eligible_events"
+   ],
    "checks": {
     "d": true,
     "union": true,
     "true_diff": true,
     "bound": true,
     "headroom": true,
-    "ci_contains": true
+    "ci_contains": true,
+    "registered_kill": true
    }
   },
   {
@@ -48,6 +53,11 @@
     0.1388888888888889,
     0.875
    ],
+   "registered_verdict": "kill",
+   "kill_reasons": [
+    "eligible_events",
+    "disagreement_d_upper95"
+   ],
    "checks": {
     "d": true,
     "union": true,
@@ -55,7 +65,35 @@
     "bound": true,
     "headroom": true,
     "ci_contains": true,
-    "upper_zero": true
+    "upper_zero": true,
+    "registered_kill": true
+   }
+  },
+  {
+   "case": "C",
+   "expected": {
+    "eligible_events": 0,
+    "verdict": "kill",
+    "kill_reasons": [
+     "eligible_events"
+    ]
+   },
+   "eligible_events": 0,
+   "rows_written": [
+    "eligible_events",
+    "fp16_divergence_events",
+    "n_panel"
+   ],
+   "registered_verdict": "kill",
+   "kill_reasons": [
+    "eligible_events"
+   ],
+   "checks": {
+    "count_zero": true,
+    "d_undefined": true,
+    "no_bound_rows": true,
+    "count_row_written": true,
+    "registered_kill_alone": true
    }
   }
  ]

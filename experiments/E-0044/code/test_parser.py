@@ -33,6 +33,15 @@ for name, s in cases.items():
             assert ev["divergence_type"] == "near_miss", ev
     else:
         assert label == name, (name, label)
+# exec_7: an exhausted correct proper prefix (followed by a delimiter, or ending the text) is not an event
+for s in (" " + ans[:12] + "\n\nKey", " " + ans[:12], " " + ans[:12] + '", "x'):
+    label, ev, _ = C.detect_event(tok, tok.encode(s), pr, hexv)
+    print("truncated", repr(s[-8:]), label)
+    assert label == "truncated" and ev is None, (s, label, ev)
+# the scored mismatch lies inside both values: a wrong char at the last gold position is still an event
+s = " " + ans[:-1] + ("0" if ans[-1] != "0" else "1")
+label, ev, _ = C.detect_event(tok, tok.encode(s), pr, hexv)
+assert label == "divergence" and ev["prefix_chars"] == len(ans) - 1, (label, ev)
 # echoed key before the value is blanked
 label, ev, _ = C.detect_event(tok, tok.encode(f" Key: {pr['key']}\nCorresponding value: {ans}"), pr, hexv)
 assert label == "correct", label

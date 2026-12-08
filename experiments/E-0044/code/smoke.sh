@@ -9,7 +9,9 @@ S=$R/smoke
 mkdir -p $S/raw/gen $S/raw/panel $R/heads
 nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
 python3 -u $E/code/test_parser.py 2>&1 | tee $S/test_parser.log
-[ -f $R/heads/heads.json ] && grep -q sdpa451 $R/heads/heads.json || python3 -u $E/code/heads.py --out $R/heads   # tf5 heads (run once: produced by E-0044-smoke5-tf5, reused)
+# exec_7: heads regenerated in FP16 with the global top-N ta rule (run once, by E-0044-smoke7-tf5; reused after)
+[ -f $R/heads/heads.json ] && grep -q '"ta_rule"' $R/heads/heads.json && grep -q '"model_dtype": "torch.float16"' $R/heads/heads.json \
+  || python3 -u $E/code/heads.py --out $R/heads
 rm -f $S/raw/gen/* $S/raw/panel/*
 python3 -u $E/code/gen.py --alloc 0 --out $S/raw/gen --items 0-14 --stop_after_eligible 2
 python3 -u $E/code/select_panel.py --gen $S/raw/gen --out $S/raw/panel --allocs 0-0 --expect 0

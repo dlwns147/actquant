@@ -22,6 +22,7 @@ python3 -u $E/code/aggregate.py --gen $R/raw/gen --panel $R/raw/panel --heads $R
 {
   echo "finalized $(date -Iseconds)"
   echo "E-0044-full (gen a0-a9, select, panel a0-a9; code/full.sh)"
-  echo "E-0044-smoke5-tf5 (results/heads: FP16 head identification + FP16 sanity, tf5 on gs15)"
+  echo "E-0044-smoke7-tf5 (results/heads: FP16 (torch.float16) head identification, global top-N ta, FP16 sanity; tf5 on gs15)"
 } > $R/finalize.done
+cat $R/registered_verdict.json | python3 -c "import json,sys; r=json.load(sys.stdin); print('registered rows as written:', r['verdict'], r['kill_reasons'])"
 echo "finalize ok"

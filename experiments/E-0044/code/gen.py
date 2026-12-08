@@ -36,7 +36,8 @@ env = dict(alloc=args.alloc, name=alloc["name"], budget=alloc["budget"], file=al
            gpu=torch.cuda.get_device_name(0), k_bits=list(kc.k_bits), v_bits=list(kc.v_bits),
            k_pruning_dim=list(kc.k_pruning_dim), v_pruning_dim=list(kc.v_pruning_dim), packing=kc.packing,
            setup_seconds=time.time() - T0, n_hex_tokens=len(hexv),
-           backend=C.backend(model), cache_class=RC.__mro__[1].__name__)
+           backend=C.backend(model), cache_class=RC.__mro__[1].__name__, n_params_cast_fp16=model._e0044_n_cast_fp16,
+           param_dtypes=sorted({str(p.dtype) for p in model.parameters()}))
 (OUT / f"gen_{args.alloc}.env.json").write_text(json.dumps(env, indent=1))
 path = OUT / f"gen_{args.alloc}.jsonl"
 done = {json.loads(l)["item"] for l in path.read_text().splitlines() if l.strip()} if path.exists() else set()

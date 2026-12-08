@@ -1,5 +1,50 @@
+== 1 ident
 ANALYZE n 2 missing 0 macro 0.0 bounds 0.0 0.0 win False kill True
 json_kv {"n": 2, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 100.0, "gen_tokens_mean": 100.0, "hit_max": 2, "failure_types": {"correct": 2}, "margin_mean": 11.125, "margin_mean_correct": 11.125, "margin_mean_wrong": null}, "matched_pick": {"acc_pct": 100.0, "gen_tokens_mean": 100.0, "hit_max": 2, "failure_types": {"correct": 2}, "margin_mean": 11.125, "margin_mean_correct": 11.125, "margin_mean_wrong": null}, "n_output_differs": 0}
+== 2 ka
 ANALYZE n 2 missing 0 macro 50.0 bounds 0.0 100.0 win False kill False
 json_kv {"n": 2, "delta_pp": 50.0, "delta_lower_pp": 0.0, "delta_upper_pp": 100.0, "dependency_pick": {"acc_pct": 100.0, "gen_tokens_mean": 100.0, "hit_max": 2, "failure_types": {"correct": 2}, "margin_mean": 11.125, "margin_mean_correct": 11.125, "margin_mean_wrong": null}, "matched_pick": {"acc_pct": 50.0, "gen_tokens_mean": 100.0, "hit_max": 2, "failure_types": {"correct": 1, "wrong_hit_max": 1}, "margin_mean": 11.125, "margin_mean_correct": 8.875, "margin_mean_wrong": 13.375}, "n_output_differs": 1}
-KNOWN_ANSWER_CONTRAST {"expected": {"macro_delta_pp": 50.0, "macro_delta_lower_pp": 0.0, "macro_delta_upper_pp": 100.0, "identical_picks": false}, "actual": {"macro_delta_pp": 50.0, "macro_delta_lower_pp": 0.0, "macro_delta_upper_pp": 100.0, "identical_picks": false}, "pass_": true}
+IDENT score.py {"verdict": "kill", "values": {"win": 0.0, "kill": 0.0}, "problems": [], "pass_": true}
+KNOWN_ANSWER_CONTRAST {"expected": {"macro_delta_pp": 50.0, "macro_delta_lower_pp": 0.0, "macro_delta_upper_pp": 100.0, "identical_picks": false, "score_win": 0.0, "score_kill": 100.0, "verdict": "hold"}, "actual": {"macro_delta_pp": 50.0, "macro_delta_lower_pp": 0.0, "macro_delta_upper_pp": 100.0, "identical_picks": false, "score_win": 0.0, "score_kill": 100.0, "verdict": "hold", "problems": []}, "pass_": true}
+== 3 reuse
+PANEL_REBUILT 1326 bytes 111227723 restored-prefix lines 599 verdict hashes checked True
+VERDICT_MODE reuse_identical
+REUSE_PATH {"n_items": 1326, "verdict": "kill", "values": {"win": 0.0, "kill": 0.0}, "problems": [], "pass_": true}
+== 4 blocked
+PANEL_REBUILT 1326 bytes 111227723 restored-prefix lines 599 verdict hashes checked True
+VERDICT_MODE blocked
+VERDICT_BLOCKED: {
+ "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/lock_A/lock.json",
+ "cfgs_sha256": "043c6956c15628dc2a20a305695fb9c1660ac10f2ea0500a478a48576ef9771b",
+ "identical_picks": false,
+ "arch_hash": {
+  "dependency_pick": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+  "matched_pick": "01ceb626a6a4470277b67f892494251ff1d4a80f84aa35dbb02419ba59b60eb2"
+ },
+ "mode": "blocked",
+ "why": [
+  "HELMET data dir /NAS/SJ/HELMET (utils/helmet.py HELMET_DIR) missing or empty"
+ ]
+}
+BLOCKED_PATH rc 3 pass
+{
+ "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/lock_A/lock.json",
+ "cfgs_sha256": "043c6956c15628dc2a20a305695fb9c1660ac10f2ea0500a478a48576ef9771b",
+ "identical_picks": false,
+ "arch_hash": {
+  "dependency_pick": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+  "matched_pick": "01ceb626a6a4470277b67f892494251ff1d4a80f84aa35dbb02419ba59b60eb2"
+ },
+ "mode": "blocked",
+ "why": [
+  "HELMET data dir /NAS/SJ/HELMET (utils/helmet.py HELMET_DIR) missing or empty"
+ ]
+}== 5 distinct
+DISTINCT_PATH {"expected_macro": 74.58521870286576, "macro": 74.58521870286576, "bounds": [72.85067873303167, 76.31975867269985], "score_values": {"win": 72.85067873303167, "kill": 76.31975867269985}, "verdict": "promote", "problems": [], "per_task_acc_dep": {"json_kv": 99.09502262443439, "kilt_nq": 42.98642533936651, "kilt_triviaqa": 87.33031674208145, "kilt_hotpotqa": 49.321266968325794, "icl_banking77": 82.8054298642534, "icl_clinic150": 85.97285067873302}, "pass_": true}
+== 6 guard hash
+GUARD_HASH rc 1 pass
+== 7 guard pipefail
+GUARD_PIPEFAIL rc 4 pass
+                 ^^^^^^^^
+AssertionError: 221 panel items without output: Counter({'kilt_nq': 221})
+SMOKE_FINALIZE_ALL_PASS

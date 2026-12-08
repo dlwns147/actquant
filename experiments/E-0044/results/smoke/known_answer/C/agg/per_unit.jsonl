@@ -1,0 +1,3 @@
+{"metric": "eligible_events", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "fp16_divergence_events", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "n_panel", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}

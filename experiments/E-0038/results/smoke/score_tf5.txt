@@ -1,10 +1,7 @@
 {
  "verdict": "kill",
  "problems": [],
- "notes": [
-  "macro_delta_lower_pp/dependency_vs_matched: all 2 units have the same value (0.0); check that the metric is per unit",
-  "macro_delta_upper_pp/dependency_vs_matched: all 2 units have the same value (0.0); check that the metric is per unit"
- ],
+ "notes": [],
  "units_short": {},
  "units_required": 0,
  "checks": [
@@ -18,35 +15,26 @@
    "value": 0.0,
    "status": "not met",
    "n": {
-    "dependency_vs_matched": 2
+    "dependency_vs_matched": 1
    },
    "paired": false,
-   "ci95": [
-    0.0,
-    0.0
-   ],
+   "ci95": null,
    "by": {
     "task": {
      "json_kv": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 2
+       "dependency_vs_matched": 1
       }
      }
     },
     "cap": {
      "5.762": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 2
+       "dependency_vs_matched": 1
       }
      }
     }
@@ -62,35 +50,26 @@
    "value": 0.0,
    "status": "met",
    "n": {
-    "dependency_vs_matched": 2
+    "dependency_vs_matched": 1
    },
    "paired": false,
-   "ci95": [
-    0.0,
-    0.0
-   ],
+   "ci95": null,
    "by": {
     "task": {
      "json_kv": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 2
+       "dependency_vs_matched": 1
       }
      }
     },
     "cap": {
      "5.762": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 2
+       "dependency_vs_matched": 1
       }
      }
     }

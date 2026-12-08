@@ -1,4 +1,4 @@
-status: ready        # running | smoke_pending | done | failed | infeasible | blocked
+status: running      # exec_6 fix round in progress (launch_1 issues)        # running | smoke_pending | done | failed | infeasible | blocked
 
 # Report E-0051
 

@@ -6,6 +6,7 @@ Exit 0 = pass (the full run may start), 1 = fail.
 import datetime
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,20 @@ code_hash = subprocess.run("find code -type f | sort | xargs sha256sum | sha256s
                            cwd=X, capture_output=True, text=True).stdout.split()[0]
 lock = (X / "prereg.lock").read_text().split()[0]
 pre = hashlib.sha256((X / "prereg.md").read_bytes()).hexdigest()
+# exec_7 (launch_1.md): what score.py does with the SAME rows on the full-results path (scratch copy, deleted below).
+# Informational: score.py flags one-unit aggregate rows there (promote / kill -> invalid); see report.md Problems.
+tmp = S / "_fullpath_tmp"
+shutil.rmtree(tmp, ignore_errors=True)
+(tmp / "results").mkdir(parents=True)
+for f in ("prereg.md", "prereg.lock"):
+    shutil.copy(X / f, tmp / f)
+shutil.copy(S / "per_unit.jsonl", tmp / "results" / "per_unit.jsonl")
+fo = subprocess.run([sys.executable, "scripts/score.py", str(tmp)], capture_output=True, text=True)
+shutil.rmtree(tmp)
+fsc = json.loads(fo.stdout)
+fullpath = dict(verdict=fsc["verdict"], problems=fsc["problems"], units_short=fsc["units_short"],
+                statuses={f"{c['role']} {c['metric']}": c["status"] for c in fsc["checks"]})
+rv = json.loads((S / "registered_verdict.json").read_text())
 rows = [dict(role=c["role"], metric=c["metric"], value=c.get("value"), status=c.get("status")) for c in sc["checks"]]
 fails = []
 if sc.get("problems"):
@@ -36,7 +51,8 @@ elif not m["r0_reproduces_rate"] >= 0.99:
     fails.append(f"r0 reproduces {m['r0_reproduces_rate']}")
 g = dict(time=datetime.datetime.now().isoformat(timespec="seconds"), passed=not fails, fails=fails, code_hash=code_hash,
          verdict=sc.get("verdict"), rows=rows, fp16=dict(n=fp["n"], events=fp["divergence_events"], backend=fp.get("backend")),
-         r0_reproduces_rate=m.get("r0_reproduces_rate"), n_panel=m.get("n_panel"))
+         r0_reproduces_rate=m.get("r0_reproduces_rate"), n_panel=m.get("n_panel"),
+         score_py_full_results_path=fullpath, registered_verdict=dict(verdict=rv["verdict"], kill_reasons=rv["kill_reasons"]))
 (S / "gate.json").write_text(json.dumps(g, indent=1))
 with open(S / "smoke.md", "a") as f:
     f.write(f"\n## gs15 / tf5 smoke gate (code/gate.py, {g['time']})\n- passed: **{g['passed']}** {fails}\n"
@@ -45,5 +61,9 @@ with open(S / "smoke.md", "a") as f:
             f"(threshold >= 0.99)\n- score.py verdict {sc.get('verdict')}, problems {sc.get('problems')}\n")
     for r in rows:
         f.write(f"  - {r['role']} {r['metric']}: {r['value']} ({r['status']})\n")
+    f.write(f"- same rows through score.py's FULL-results path (scratch copy as results/, deleted): verdict "
+            f"{fullpath['verdict']}, {len(fullpath['problems'])} problems ({fullpath['problems'][:1]} ...), "
+            f"short {fullpath['units_short']}\n- prereg rows applied as written (code/aggregate.py -> "
+            f"registered_verdict.json): {rv['verdict']} {rv['kill_reasons']}\n")
 print(json.dumps(g))
 sys.exit(0 if g["passed"] else 1)
