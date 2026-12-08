@@ -1,0 +1,162 @@
+START 1796737200 gs15 GPUS=0 container=aqrl_E-0049_E-0049-full-s0 stack=tf5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:14,  5.71it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 115.89it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 162.98it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 199.24it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 195.75it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 229.21it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 225.67it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:01, 231.50it/s]Loading weights:  49%|████▉     | 208/426 [00:01<00:00, 219.49it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 241.91it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 231.12it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 243.87it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 231.46it/s]Loading weights:  82%|████████▏ | 351/426 [00:01<00:00, 261.69it/s]Loading weights:  89%|████████▊ | 378/426 [00:01<00:00, 259.18it/s]Loading weights:  95%|█████████▌| 405/426 [00:01<00:00, 258.68it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 221.57it/s]
+13:40:07 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2505800 > 262144). Running this sequence through the model will result in indexing errors
+13:40:16 tokens 2505800 segments 32 candidates 8192 snapshots 64
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+13:40:22 pass1 done; w range 0.4309713840484619 4.0630903244018555
+13:40:23 adjoint check {'readout_relerr_max': 0.002322814194485545, 'adjoint_relerr': 4.0799328360208165e-08, 'adjoint_t': 1847}
+/NAS/SJ/actquant/rloop/experiments/E-0049/code/calib.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log("segment", si, "snaps", len(ts), "loss/tok", float(loss) / (T - 1))
+13:40:30 segment 0 snaps 2 loss/tok 2.208891823400098
+13:40:35 segment 2 snaps 1 loss/tok 2.0521986252747926
+13:40:39 segment 3 snaps 1 loss/tok 2.157690274639717
+13:40:47 segment 4 snaps 2 loss/tok 2.0235512812194676
+13:40:54 segment 5 snaps 4 loss/tok 1.9237286558836102
+13:41:02 segment 6 snaps 4 loss/tok 2.688851539600635
+13:41:07 segment 7 snaps 1 loss/tok 2.476246679592086
+13:41:11 segment 8 snaps 2 loss/tok 2.4599757266731803
+13:41:17 segment 9 snaps 2 loss/tok 2.3045565442568394
+13:41:23 segment 11 snaps 2 loss/tok 2.0273571079628727
+13:41:28 segment 12 snaps 2 loss/tok 1.8791717395120908
+13:41:36 segment 13 snaps 3 loss/tok 2.302346517006595
+13:41:41 segment 14 snaps 1 loss/tok 1.9001580533249878
+13:41:47 segment 15 snaps 3 loss/tok 2.336408129656204
+13:41:55 segment 16 snaps 3 loss/tok 2.710335914600635
+13:42:01 segment 18 snaps 4 loss/tok 2.390237380541646
+13:42:08 segment 19 snaps 3 loss/tok 1.795153492534807
+13:42:15 segment 20 snaps 4 loss/tok 1.949019215429592
+13:42:20 segment 21 snaps 3 loss/tok 2.018974270655227
+13:42:26 segment 22 snaps 2 loss/tok 2.5080042821812407
+13:42:31 segment 24 snaps 2 loss/tok 2.729447819980459
+13:42:37 segment 25 snaps 2 loss/tok 2.5192881827827307
+13:42:42 segment 26 snaps 1 loss/tok 2.3534769823216903
+13:42:47 segment 27 snaps 1 loss/tok 2.0014459994809477
+13:42:53 segment 28 snaps 3 loss/tok 2.271970509434538
+13:42:58 segment 30 snaps 3 loss/tok 2.4445038661761114
+13:43:05 segment 31 snaps 3 loss/tok 2.3774850581643867
+13:43:05 bbar 4 hist eq {'2': 357, '4': 155, '6': 155, '8': 101} hist piv {'2': 358, '4': 156, '6': 150, '8': 72, '16': 32} pivot layers [0, 1, 2, 4, 5, 6, 8, 10, 12, 13, 14, 16, 18, 20, 24, 28]
+13:43:05 bbar 6 hist eq {'4': 283, '6': 202, '8': 283} hist piv {'4': 283, '6': 202, '8': 251, '16': 32} pivot layers [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16]
+13:43:05 done {'readout_relerr_max': 0.002221775706857443, 'adjoint_relerr': 4.0799328360208165e-08, 'adjoint_t': 1847}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:12,  5.86it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 125.57it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 166.60it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:01, 198.34it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:01, 193.99it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 229.25it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 223.87it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 242.51it/s]Loading weights:  49%|████▉     | 210/426 [00:01<00:00, 227.92it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 238.46it/s]Loading weights:  62%|██████▏   | 264/426 [00:01<00:00, 237.27it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 245.06it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 232.74it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 243.33it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 233.57it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 242.48it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 234.75it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 219.74it/s]
+13:43:14 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+13:44:20 trace 0 [2048, 2048, 2048, 2048, 1908, 2048, 2048, 2048, 2048, 2048, 2048, 1955]
+13:45:26 trace 12 [2048, 1404, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2042, 2048]
+13:46:32 trace 24 [2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048]
+13:46:34 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+13:47:31 parity {'max_abs_dlp_target': 0.11724728345870972, 'mean_kl_stock_fp': 0.0002235405845567584, 'top1_agree': 0.9970703125, 'nll_stock': 0.15165092051029205, 'nll_fp_arm': 0.15161603689193726}
+13:47:31 tf 0 0 2048 57.3s {'fp': 0.1516, 'naive4': 1.5875, 'uni4': 0.2067, 'uni4p': 0.2001, 'gga4_eq': 0.1795, 'gga4': 0.182, 'uni6': 0.1597, 'uni6p': 0.1591, 'gga6_eq': 0.1543, 'gga6': 0.1538}
+13:48:28 tf 1 17 2048 56.7s {'fp': 0.2151, 'naive4': 1.4345, 'uni4': 0.2601, 'uni4p': 0.253, 'gga4_eq': 0.2524, 'gga4': 0.2515, 'uni6': 0.2234, 'uni6p': 0.2235, 'gga6_eq': 0.2173, 'gga6': 0.2172}
+13:49:25 tf 2 26 2048 56.5s {'fp': 0.1683, 'naive4': 1.5737, 'uni4': 0.2062, 'uni4p': 0.1997, 'gga4_eq': 0.1942, 'gga4': 0.1941, 'uni6': 0.1744, 'uni6p': 0.1729, 'gga6_eq': 0.1694, 'gga6': 0.1699}
+13:50:23 tf 3 40 2048 58.1s {'fp': 0.1462, 'naive4': nan, 'uni4': 0.1891, 'uni4p': 0.1819, 'gga4_eq': 0.1667, 'gga4': 0.1682, 'uni6': 0.1519, 'uni6p': 0.1501, 'gga6_eq': 0.1467, 'gga6': 0.1466}
+13:51:16 tf 4 56 1908 52.9s {'fp': 0.1154, 'naive4': 1.2407, 'uni4': 0.1502, 'uni4p': 0.1418, 'gga4_eq': 0.1356, 'gga4': 0.138, 'uni6': 0.1222, 'uni6p': 0.12, 'gga6_eq': 0.1173, 'gga6': 0.1169}
+13:52:12 tf 5 75 2048 56.6s {'fp': 0.1042, 'naive4': 1.5806, 'uni4': 0.1435, 'uni4p': 0.1349, 'gga4_eq': 0.1324, 'gga4': 0.1289, 'uni6': 0.1157, 'uni6p': 0.1125, 'gga6_eq': 0.1072, 'gga6': 0.1072}
+13:53:09 tf 6 88 2048 56.9s {'fp': 0.1134, 'naive4': 2.3392, 'uni4': 0.1554, 'uni4p': 0.1481, 'gga4_eq': 0.136, 'gga4': 0.1374, 'uni6': 0.1206, 'uni6p': 0.1191, 'gga6_eq': 0.1158, 'gga6': 0.1154}
+13:54:08 tf 7 100 2048 58.7s {'fp': 0.1794, 'naive4': 1.7177, 'uni4': 0.215, 'uni4p': 0.2115, 'gga4_eq': 0.2038, 'gga4': 0.2015, 'uni6': 0.186, 'uni6p': 0.1854, 'gga6_eq': 0.1806, 'gga6': 0.1802}
+13:55:05 tf 8 108 2048 56.8s {'fp': 0.1315, 'naive4': 1.2533, 'uni4': 0.183, 'uni4p': 0.1762, 'gga4_eq': 0.1694, 'gga4': 0.1691, 'uni6': 0.146, 'uni6p': 0.1437, 'gga6_eq': 0.1358, 'gga6': 0.1357}
+13:56:01 tf 9 121 2048 56.7s {'fp': 0.147, 'naive4': 1.3177, 'uni4': 0.195, 'uni4p': 0.1836, 'gga4_eq': 0.1696, 'gga4': 0.169, 'uni6': 0.1549, 'uni6p': 0.1522, 'gga6_eq': 0.1489, 'gga6': 0.1501}
+13:56:58 tf 10 134 2048 56.6s {'fp': 0.1423, 'naive4': 1.2362, 'uni4': 0.1765, 'uni4p': 0.1708, 'gga4_eq': 0.1653, 'gga4': 0.1653, 'uni6': 0.1485, 'uni6p': 0.1474, 'gga6_eq': 0.1447, 'gga6': 0.1442}
+13:57:52 tf 11 148 1955 54.4s {'fp': 0.0944, 'naive4': nan, 'uni4': 0.1282, 'uni4p': 0.1237, 'gga4_eq': 0.1137, 'gga4': 0.1132, 'uni6': 0.1013, 'uni6p': 0.1004, 'gga6_eq': 0.0968, 'gga6': 0.0966}
+13:58:49 tf 12 155 2048 56.5s {'fp': 0.1359, 'naive4': 1.4281, 'uni4': 0.1769, 'uni4p': 0.1684, 'gga4_eq': 0.1703, 'gga4': 0.1701, 'uni6': 0.1427, 'uni6p': 0.1424, 'gga6_eq': 0.138, 'gga6': 0.1393}
+13:59:28 tf 13 167 1404 38.9s {'fp': 0.0825, 'naive4': 1.2296, 'uni4': 0.1157, 'uni4p': 0.1069, 'gga4_eq': 0.0986, 'gga4': 0.0988, 'uni6': 0.0855, 'uni6p': 0.0841, 'gga6_eq': 0.0836, 'gga6': 0.0829}
+14:00:26 tf 14 187 2048 57.9s {'fp': 0.0964, 'naive4': 1.5505, 'uni4': 0.1288, 'uni4p': 0.1185, 'gga4_eq': 0.1137, 'gga4': 0.1121, 'uni6': 0.0985, 'uni6p': 0.0983, 'gga6_eq': 0.0975, 'gga6': 0.0972}
+14:01:22 tf 15 209 2048 56.6s {'fp': 0.1247, 'naive4': 1.5835, 'uni4': 0.1577, 'uni4p': 0.1514, 'gga4_eq': 0.1475, 'gga4': 0.1482, 'uni6': 0.1293, 'uni6p': 0.1304, 'gga6_eq': 0.1264, 'gga6': 0.1263}
+14:02:19 tf 16 219 2048 57.0s {'fp': 0.1457, 'naive4': 1.2757, 'uni4': 0.1901, 'uni4p': 0.1803, 'gga4_eq': 0.1752, 'gga4': 0.1749, 'uni6': 0.1549, 'uni6p': 0.154, 'gga6_eq': 0.1471, 'gga6': 0.1493}
+14:03:16 tf 17 233 2048 56.9s {'fp': 0.1071, 'naive4': 1.1459, 'uni4': 0.1279, 'uni4p': 0.1245, 'gga4_eq': 0.1273, 'gga4': 0.1287, 'uni6': 0.1118, 'uni6p': 0.1103, 'gga6_eq': 0.1087, 'gga6': 0.1079}
+14:04:14 tf 18 251 2048 58.2s {'fp': 0.1126, 'naive4': nan, 'uni4': 0.148, 'uni4p': 0.151, 'gga4_eq': 0.1412, 'gga4': 0.1466, 'uni6': 0.1185, 'uni6p': 0.1195, 'gga6_eq': 0.1157, 'gga6': 0.115}
+14:05:11 tf 19 281 2048 57.3s {'fp': 0.1705, 'naive4': 1.3341, 'uni4': 0.2069, 'uni4p': 0.2, 'gga4_eq': 0.196, 'gga4': 0.1989, 'uni6': 0.182, 'uni6p': 0.1808, 'gga6_eq': 0.1734, 'gga6': 0.1732}
+14:06:08 tf 20 298 2048 57.0s {'fp': 0.0588, 'naive4': 1.1151, 'uni4': 0.0782, 'uni4p': 0.0771, 'gga4_eq': 0.0736, 'gga4': 0.0751, 'uni6': 0.0611, 'uni6p': 0.0609, 'gga6_eq': 0.0608, 'gga6': 0.0603}
+14:07:05 tf 21 317 2048 56.9s {'fp': 0.1346, 'naive4': nan, 'uni4': 0.1613, 'uni4p': 0.1609, 'gga4_eq': 0.1576, 'gga4': 0.1559, 'uni6': 0.1418, 'uni6p': 0.1416, 'gga6_eq': 0.1365, 'gga6': 0.1359}
+14:08:03 tf 22 334 2042 57.7s {'fp': 0.0793, 'naive4': 1.3296, 'uni4': 0.1105, 'uni4p': 0.107, 'gga4_eq': 0.0951, 'gga4': 0.0944, 'uni6': 0.0852, 'uni6p': 0.0836, 'gga6_eq': 0.0803, 'gga6': 0.0804}
+14:09:00 tf 23 346 2048 56.5s {'fp': 0.098, 'naive4': 1.4587, 'uni4': 0.1259, 'uni4p': 0.1186, 'gga4_eq': 0.1179, 'gga4': 0.1185, 'uni6': 0.1026, 'uni6p': 0.1028, 'gga6_eq': 0.0992, 'gga6': 0.0991}
+14:09:56 tf 24 364 2048 56.7s {'fp': 0.1376, 'naive4': 1.551, 'uni4': 0.1646, 'uni4p': 0.1621, 'gga4_eq': 0.1619, 'gga4': 0.1605, 'uni6': 0.1425, 'uni6p': 0.1422, 'gga6_eq': 0.1395, 'gga6': 0.1392}
+14:10:53 tf 25 378 2048 56.2s {'fp': 0.0771, 'naive4': 1.4284, 'uni4': 0.0991, 'uni4p': 0.097, 'gga4_eq': 0.0877, 'gga4': 0.0887, 'uni6': 0.0806, 'uni6p': 0.0795, 'gga6_eq': 0.0777, 'gga6': 0.078}
+14:11:50 tf 26 391 2048 57.9s {'fp': 0.0876, 'naive4': 1.5605, 'uni4': 0.1238, 'uni4p': 0.1182, 'gga4_eq': 0.1092, 'gga4': 0.1079, 'uni6': 0.0961, 'uni6p': 0.0945, 'gga6_eq': 0.0911, 'gga6': 0.0898}
+14:12:47 tf 27 406 2048 56.1s {'fp': 0.1099, 'naive4': 1.6948, 'uni4': 0.1362, 'uni4p': 0.131, 'gga4_eq': 0.1308, 'gga4': 0.129, 'uni6': 0.114, 'uni6p': 0.1147, 'gga6_eq': 0.1111, 'gga6': 0.1102}
+14:13:43 tf 28 418 2048 56.6s {'fp': 0.0877, 'naive4': 1.4617, 'uni4': 0.1144, 'uni4p': 0.1081, 'gga4_eq': 0.1018, 'gga4': 0.1025, 'uni6': 0.0931, 'uni6p': 0.0908, 'gga6_eq': 0.0886, 'gga6': 0.0882}
+14:14:40 tf 29 428 2048 56.7s {'fp': 0.0954, 'naive4': 1.2359, 'uni4': 0.1275, 'uni4p': 0.1215, 'gga4_eq': 0.1171, 'gga4': 0.1164, 'uni6': 0.1, 'uni6p': 0.0987, 'gga6_eq': 0.0968, 'gga6': 0.0964}
+14:15:38 tf 30 438 2048 57.8s {'fp': 0.1718, 'naive4': 1.7249, 'uni4': 0.2146, 'uni4p': 0.2021, 'gga4_eq': 0.1945, 'gga4': 0.196, 'uni6': 0.1809, 'uni6p': 0.1776, 'gga6_eq': 0.1732, 'gga6': 0.1733}
+14:16:35 tf 31 458 2048 56.9s {'fp': 0.2185, 'naive4': 1.7955, 'uni4': 0.2609, 'uni4p': 0.2577, 'gga4_eq': 0.252, 'gga4': 0.2521, 'uni6': 0.2264, 'uni6p': 0.2261, 'gga6_eq': 0.2215, 'gga6': 0.2212}
+14:17:31 tf 32 477 2048 56.3s {'fp': 0.1157, 'naive4': 1.3652, 'uni4': 0.1466, 'uni4p': 0.1427, 'gga4_eq': 0.1336, 'gga4': 0.1355, 'uni6': 0.1205, 'uni6p': 0.121, 'gga6_eq': 0.1171, 'gga6': 0.117}
+14:18:28 tf 33 496 2048 56.7s {'fp': 0.1153, 'naive4': 1.2941, 'uni4': 0.1471, 'uni4p': 0.1437, 'gga4_eq': 0.1382, 'gga4': 0.1377, 'uni6': 0.1223, 'uni6p': 0.1226, 'gga6_eq': 0.1177, 'gga6': 0.1174}
+14:18:30 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+14:20:00 gen 0 0 90s {'fp': (1, 495), 'naive4': (0, 1536), 'uni4': (1, 448), 'uni4p': (1, 605), 'gga4_eq': (1, 457), 'gga4': (1, 778), 'uni6': (1, 477), 'uni6p': (1, 482), 'gga6_eq': (1, 397), 'gga6': (1, 497)}
+14:21:30 gen 1 17 90s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (1, 855), 'uni6': (0, 1062), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:23:00 gen 2 26 91s {'fp': (1, 958), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (1, 1032), 'uni6p': (1, 1022), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:24:30 gen 3 40 90s {'fp': (1, 341), 'naive4': (0, 1536), 'uni4': (1, 347), 'uni4p': (1, 352), 'gga4_eq': (1, 343), 'gga4': (1, 336), 'uni6': (1, 345), 'uni6p': (1, 345), 'gga6_eq': (1, 347), 'gga6': (1, 347)}
+14:26:00 gen 4 56 90s {'fp': (1, 523), 'naive4': (0, 1536), 'uni4': (1, 739), 'uni4p': (1, 505), 'gga4_eq': (1, 531), 'gga4': (1, 504), 'uni6': (1, 610), 'uni6p': (1, 602), 'gga6_eq': (1, 517), 'gga6': (1, 517)}
+14:27:30 gen 5 75 89s {'fp': (1, 779), 'naive4': (0, 1536), 'uni4': (1, 883), 'uni4p': (1, 911), 'gga4_eq': (1, 860), 'gga4': (1, 802), 'uni6': (1, 886), 'uni6p': (1, 1007), 'gga6_eq': (1, 763), 'gga6': (1, 779)}
+14:28:59 gen 6 88 90s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:30:30 gen 7 100 90s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:32:00 gen 8 108 90s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (1, 1296)}
+14:33:30 gen 9 121 90s {'fp': (1, 398), 'naive4': (0, 1536), 'uni4': (1, 389), 'uni4p': (1, 420), 'gga4_eq': (1, 385), 'gga4': (1, 406), 'uni6': (1, 431), 'uni6p': (1, 405), 'gga6_eq': (1, 431), 'gga6': (1, 431)}
+14:35:00 gen 10 134 89s {'fp': (1, 911), 'naive4': (0, 1536), 'uni4': (1, 1174), 'uni4p': (1, 980), 'gga4_eq': (1, 866), 'gga4': (1, 899), 'uni6': (1, 947), 'uni6p': (1, 981), 'gga6_eq': (1, 988), 'gga6': (1, 909)}
+14:36:29 gen 11 148 89s {'fp': (1, 404), 'naive4': (0, 1536), 'uni4': (1, 410), 'uni4p': (1, 404), 'gga4_eq': (1, 420), 'gga4': (1, 402), 'uni6': (1, 413), 'uni6p': (1, 413), 'gga6_eq': (1, 397), 'gga6': (1, 384)}
+14:37:59 gen 12 155 90s {'fp': (1, 877), 'naive4': (0, 1536), 'uni4': (1, 795), 'uni4p': (1, 909), 'gga4_eq': (0, 754), 'gga4': (1, 749), 'uni6': (1, 896), 'uni6p': (1, 867), 'gga6_eq': (1, 861), 'gga6': (1, 934)}
+14:39:28 gen 13 167 89s {'fp': (1, 214), 'naive4': (0, 1536), 'uni4': (1, 269), 'uni4p': (1, 278), 'gga4_eq': (1, 204), 'gga4': (1, 271), 'uni6': (1, 214), 'uni6p': (1, 214), 'gga6_eq': (1, 214), 'gga6': (1, 214)}
+14:40:58 gen 14 187 91s {'fp': (1, 415), 'naive4': (0, 1536), 'uni4': (1, 459), 'uni4p': (1, 457), 'gga4_eq': (1, 497), 'gga4': (1, 494), 'uni6': (1, 417), 'uni6p': (1, 416), 'gga6_eq': (1, 497), 'gga6': (1, 414)}
+14:42:28 gen 15 209 90s {'fp': (1, 624), 'naive4': (0, 1536), 'uni4': (1, 1179), 'uni4p': (1, 973), 'gga4_eq': (1, 1359), 'gga4': (1, 526), 'uni6': (1, 785), 'uni6p': (1, 821), 'gga6_eq': (1, 748), 'gga6': (1, 749)}
+14:43:59 gen 16 219 91s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:45:29 gen 17 233 91s {'fp': (1, 678), 'naive4': (0, 1536), 'uni4': (1, 692), 'uni4p': (1, 742), 'gga4_eq': (1, 645), 'gga4': (1, 690), 'uni6': (1, 696), 'uni6p': (1, 694), 'gga6_eq': (1, 673), 'gga6': (1, 678)}
+14:46:59 gen 18 251 89s {'fp': (1, 1432), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (1, 1500), 'uni6p': (0, 1536), 'gga6_eq': (1, 1363), 'gga6': (1, 1196)}
+14:48:28 gen 19 281 89s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:49:59 gen 20 298 91s {'fp': (1, 1314), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (1, 1415), 'gga4': (0, 1536), 'uni6': (1, 1220), 'uni6p': (1, 1279), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:51:28 gen 21 317 90s {'fp': (0, 1536), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (0, 1536), 'gga4_eq': (0, 1536), 'gga4': (0, 1536), 'uni6': (0, 1536), 'uni6p': (0, 1536), 'gga6_eq': (0, 1536), 'gga6': (0, 1536)}
+14:52:59 gen 22 334 91s {'fp': (1, 466), 'naive4': (0, 1536), 'uni4': (1, 559), 'uni4p': (1, 485), 'gga4_eq': (1, 552), 'gga4': (1, 605), 'uni6': (1, 650), 'uni6p': (1, 552), 'gga6_eq': (1, 462), 'gga6': (1, 585)}
+14:54:29 gen 23 346 89s {'fp': (1, 761), 'naive4': (0, 1536), 'uni4': (1, 807), 'uni4p': (1, 809), 'gga4_eq': (1, 769), 'gga4': (1, 711), 'uni6': (1, 833), 'uni6p': (1, 781), 'gga6_eq': (1, 753), 'gga6': (1, 755)}
+14:55:59 gen 24 364 91s {'fp': (1, 971), 'naive4': (0, 1536), 'uni4': (1, 1130), 'uni4p': (1, 1121), 'gga4_eq': (1, 1100), 'gga4': (1, 970), 'uni6': (1, 1047), 'uni6p': (1, 914), 'gga6_eq': (1, 706), 'gga6': (1, 706)}
+14:57:29 gen 25 378 90s {'fp': (1, 859), 'naive4': (0, 1536), 'uni4': (0, 1005), 'uni4p': (0, 914), 'gga4_eq': (1, 921), 'gga4': (1, 876), 'uni6': (1, 966), 'uni6p': (1, 828), 'gga6_eq': (1, 910), 'gga6': (1, 807)}
+14:59:00 gen 26 391 91s {'fp': (1, 957), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (1, 1442), 'gga4_eq': (1, 1078), 'gga4': (1, 1156), 'uni6': (1, 972), 'uni6p': (1, 968), 'gga6_eq': (1, 1118), 'gga6': (1, 989)}
+15:00:30 gen 27 406 90s {'fp': (1, 475), 'naive4': (0, 1536), 'uni4': (1, 609), 'uni4p': (1, 615), 'gga4_eq': (1, 772), 'gga4': (1, 686), 'uni6': (1, 525), 'uni6p': (1, 520), 'gga6_eq': (1, 477), 'gga6': (1, 477)}
+15:02:01 gen 28 418 91s {'fp': (1, 668), 'naive4': (0, 1536), 'uni4': (1, 1018), 'uni4p': (1, 917), 'gga4_eq': (1, 594), 'gga4': (1, 586), 'uni6': (1, 593), 'uni6p': (1, 931), 'gga6_eq': (1, 571), 'gga6': (1, 571)}
+15:03:30 gen 29 428 89s {'fp': (1, 953), 'naive4': (0, 1536), 'uni4': (0, 1536), 'uni4p': (1, 1356), 'gga4_eq': (0, 1536), 'gga4': (1, 1332), 'uni6': (1, 1123), 'uni6p': (1, 1114), 'gga6_eq': (1, 1036), 'gga6': (1, 1089)}
+15:05:00 gen 30 438 89s {'fp': (1, 657), 'naive4': (0, 1536), 'uni4': (1, 811), 'uni4p': (1, 416), 'gga4_eq': (1, 427), 'gga4': (1, 412), 'uni6': (1, 459), 'uni6p': (1, 459), 'gga6_eq': (1, 593), 'gga6': (1, 599)}
+15:06:29 gen 31 458 90s {'fp': (1, 724), 'naive4': (0, 1536), 'uni4': (1, 677), 'uni4p': (1, 723), 'gga4_eq': (1, 710), 'gga4': (1, 785), 'uni6': (1, 583), 'uni6p': (1, 789), 'gga6_eq': (1, 744), 'gga6': (1, 652)}
+15:07:59 gen 32 477 90s {'fp': (1, 971), 'naive4': (0, 1536), 'uni4': (1, 1069), 'uni4p': (1, 1412), 'gga4_eq': (1, 1042), 'gga4': (1, 934), 'uni6': (1, 909), 'uni6p': (1, 1106), 'gga6_eq': (1, 988), 'gga6': (1, 978)}
+15:09:28 gen 33 496 89s {'fp': (1, 668), 'naive4': (0, 1536), 'uni4': (1, 1155), 'uni4p': (0, 1536), 'gga4_eq': (1, 1279), 'gga4': (1, 960), 'uni6': (1, 679), 'uni6p': (1, 734), 'gga6_eq': (1, 1194), 'gga6': (1, 1120)}
+15:09:30 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+15:09:41 lookup 0 s490491-0 4096 4s {'fp': ('corr', 0.003), 'naive4': ('corr', 0.619), 'uni4': ('corr', 0.003), 'uni4p': ('corr', 0.003), 'gga4_eq': ('corr', 0.004), 'gga4': ('corr', 0.004), 'uni6': ('corr', 0.004), 'uni6p': ('corr', 0.004), 'gga6_eq': ('corr', 0.003), 'gga6': ('corr', 0.003)}
+15:09:45 lookup 1 s490491-6 4096 4s {'fp': ('corr', 0.005), 'naive4': ('corr', 1.341), 'uni4': ('corr', 0.004), 'uni4p': ('corr', 0.003), 'gga4_eq': ('corr', 0.008), 'gga4': ('corr', 0.006), 'uni6': ('corr', 0.005), 'uni6p': ('corr', 0.004), 'gga6_eq': ('corr', 0.004), 'gga6': ('corr', 0.004)}
+15:09:49 lookup 2 s490491-12 4096 4s {'fp': ('corr', 0.019), 'naive4': ('malf', 3.717), 'uni4': ('corr', 0.014), 'uni4p': ('corr', 0.015), 'gga4_eq': ('corr', 0.009), 'gga4': ('corr', 0.011), 'uni6': ('corr', 0.016), 'uni6p': ('corr', 0.019), 'gga6_eq': ('corr', 0.013), 'gga6': ('corr', 0.015)}
+15:09:54 lookup 3 s490491-18 4096 4s {'fp': ('corr', 0.01), 'naive4': ('malf', 2.048), 'uni4': ('corr', 0.03), 'uni4p': ('corr', 0.012), 'gga4_eq': ('corr', 0.006), 'gga4': ('corr', 0.009), 'uni6': ('corr', 0.01), 'uni6p': ('corr', 0.01), 'gga6_eq': ('corr', 0.01), 'gga6': ('corr', 0.009)}
+15:09:58 lookup 4 s490491-24 4096 4s {'fp': ('corr', 0.005), 'naive4': ('corr', 0.546), 'uni4': ('corr', 0.006), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.005), 'gga4': ('corr', 0.005), 'uni6': ('corr', 0.006), 'uni6p': ('corr', 0.005), 'gga6_eq': ('corr', 0.005), 'gga6': ('corr', 0.005)}
+15:10:02 lookup 5 s490491-30 4096 4s {'fp': ('corr', 0.031), 'naive4': ('malf', 2.086), 'uni4': ('corr', 0.03), 'uni4p': ('corr', 0.023), 'gga4_eq': ('corr', 0.016), 'gga4': ('corr', 0.017), 'uni6': ('corr', 0.036), 'uni6p': ('corr', 0.028), 'gga6_eq': ('corr', 0.026), 'gga6': ('corr', 0.025)}
+15:10:06 lookup 6 s490491-36 4096 4s {'fp': ('corr', 0.006), 'naive4': ('corr', 0.613), 'uni4': ('corr', 0.007), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.01), 'gga4': ('corr', 0.006), 'uni6': ('corr', 0.006), 'uni6p': ('corr', 0.006), 'gga6_eq': ('corr', 0.008), 'gga6': ('corr', 0.007)}
+15:10:11 lookup 7 s490491-42 4096 4s {'fp': ('corr', 0.018), 'naive4': ('corr', 0.823), 'uni4': ('corr', 0.015), 'uni4p': ('corr', 0.009), 'gga4_eq': ('corr', 0.006), 'gga4': ('corr', 0.008), 'uni6': ('corr', 0.021), 'uni6p': ('corr', 0.022), 'gga6_eq': ('corr', 0.023), 'gga6': ('corr', 0.021)}
+15:10:15 lookup 8 s490491-48 4096 4s {'fp': ('corr', 0.034), 'naive4': ('corr', 0.187), 'uni4': ('corr', 0.018), 'uni4p': ('corr', 0.017), 'gga4_eq': ('corr', 0.02), 'gga4': ('corr', 0.027), 'uni6': ('corr', 0.035), 'uni6p': ('corr', 0.033), 'gga6_eq': ('corr', 0.037), 'gga6': ('corr', 0.029)}
+15:10:19 lookup 9 s490491-54 4096 4s {'fp': ('corr', 0.03), 'naive4': ('wron', 11.797), 'uni4': ('corr', 0.017), 'uni4p': ('corr', 0.013), 'gga4_eq': ('corr', 0.019), 'gga4': ('corr', 0.028), 'uni6': ('corr', 0.035), 'uni6p': ('corr', 0.032), 'gga6_eq': ('corr', 0.027), 'gga6': ('corr', 0.033)}
+15:10:24 lookup 10 s490491-60 4096 4s {'fp': ('corr', 0.008), 'naive4': ('malf', 1.72), 'uni4': ('corr', 0.008), 'uni4p': ('corr', 0.008), 'gga4_eq': ('corr', 0.007), 'gga4': ('corr', 0.005), 'uni6': ('corr', 0.009), 'uni6p': ('corr', 0.009), 'gga6_eq': ('corr', 0.007), 'gga6': ('corr', 0.007)}
+15:10:28 lookup 11 s490491-66 4096 4s {'fp': ('corr', 0.014), 'naive4': ('corr', 0.725), 'uni4': ('corr', 0.011), 'uni4p': ('corr', 0.012), 'gga4_eq': ('corr', 0.009), 'gga4': ('corr', 0.014), 'uni6': ('corr', 0.017), 'uni6p': ('corr', 0.015), 'gga6_eq': ('corr', 0.016), 'gga6': ('corr', 0.015)}
+15:10:32 lookup 12 s490491-72 4096 4s {'fp': ('corr', 0.033), 'naive4': ('corr', 0.471), 'uni4': ('corr', 0.028), 'uni4p': ('corr', 0.016), 'gga4_eq': ('corr', 0.02), 'gga4': ('corr', 0.016), 'uni6': ('corr', 0.031), 'uni6p': ('corr', 0.028), 'gga6_eq': ('corr', 0.024), 'gga6': ('corr', 0.024)}
+15:10:36 lookup 13 s490491-78 4096 4s {'fp': ('corr', 0.051), 'naive4': ('spli', 4.079), 'uni4': ('corr', 0.026), 'uni4p': ('corr', 0.024), 'gga4_eq': ('corr', 0.045), 'gga4': ('corr', 0.031), 'uni6': ('corr', 0.049), 'uni6p': ('corr', 0.039), 'gga6_eq': ('corr', 0.039), 'gga6': ('corr', 0.047)}
+15:10:41 lookup 14 s490491-84 4096 4s {'fp': ('corr', 0.041), 'naive4': ('wron', 11.389), 'uni4': ('corr', 0.022), 'uni4p': ('corr', 0.022), 'gga4_eq': ('corr', 0.029), 'gga4': ('corr', 0.02), 'uni6': ('corr', 0.03), 'uni6p': ('corr', 0.032), 'gga6_eq': ('corr', 0.045), 'gga6': ('corr', 0.042)}
+15:10:45 lookup 15 s490491-90 4096 5s {'fp': ('corr', 0.011), 'naive4': ('malf', 5.079), 'uni4': ('corr', 0.009), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.012), 'gga4': ('corr', 0.012), 'uni6': ('corr', 0.011), 'uni6p': ('corr', 0.01), 'gga6_eq': ('corr', 0.009), 'gga6': ('corr', 0.009)}
+15:10:49 lookup 16 s490491-96 4096 4s {'fp': ('corr', 0.003), 'naive4': ('corr', 1.76), 'uni4': ('corr', 0.004), 'uni4p': ('corr', 0.004), 'gga4_eq': ('corr', 0.006), 'gga4': ('corr', 0.003), 'uni6': ('corr', 0.003), 'uni6p': ('corr', 0.003), 'gga6_eq': ('corr', 0.003), 'gga6': ('corr', 0.004)}
+15:10:53 lookup 17 s490491-102 4096 4s {'fp': ('corr', 0.027), 'naive4': ('corr', 0.521), 'uni4': ('corr', 0.008), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.007), 'gga4': ('corr', 0.006), 'uni6': ('corr', 0.03), 'uni6p': ('corr', 0.025), 'gga6_eq': ('corr', 0.02), 'gga6': ('corr', 0.021)}
+15:10:58 lookup 18 s490491-108 4096 5s {'fp': ('corr', 0.012), 'naive4': ('corr', 0.175), 'uni4': ('corr', 0.014), 'uni4p': ('corr', 0.008), 'gga4_eq': ('corr', 0.005), 'gga4': ('corr', 0.006), 'uni6': ('corr', 0.011), 'uni6p': ('corr', 0.012), 'gga6_eq': ('corr', 0.01), 'gga6': ('corr', 0.009)}
+15:11:02 lookup 19 s490491-114 4096 4s {'fp': ('corr', 0.002), 'naive4': ('malf', 2.01), 'uni4': ('corr', 0.001), 'uni4p': ('corr', 0.001), 'gga4_eq': ('corr', 0.004), 'gga4': ('corr', 0.002), 'uni6': ('corr', 0.002), 'uni6p': ('corr', 0.002), 'gga6_eq': ('corr', 0.002), 'gga6': ('corr', 0.002)}
+15:11:06 lookup 20 s490491-120 4096 4s {'fp': ('corr', 0.01), 'naive4': ('corr', 0.564), 'uni4': ('corr', 0.005), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.004), 'gga4': ('corr', 0.004), 'uni6': ('corr', 0.009), 'uni6p': ('corr', 0.01), 'gga6_eq': ('corr', 0.007), 'gga6': ('corr', 0.011)}
+15:11:11 lookup 21 s490491-126 4096 4s {'fp': ('corr', 0.02), 'naive4': ('corr', 0.149), 'uni4': ('corr', 0.012), 'uni4p': ('corr', 0.018), 'gga4_eq': ('corr', 0.034), 'gga4': ('corr', 0.019), 'uni6': ('corr', 0.015), 'uni6p': ('corr', 0.013), 'gga6_eq': ('corr', 0.025), 'gga6': ('corr', 0.023)}
+15:11:15 lookup 22 s490491-132 4096 5s {'fp': ('corr', 0.016), 'naive4': ('corr', 0.757), 'uni4': ('corr', 0.017), 'uni4p': ('corr', 0.014), 'gga4_eq': ('corr', 0.015), 'gga4': ('corr', 0.016), 'uni6': ('corr', 0.02), 'uni6p': ('corr', 0.02), 'gga6_eq': ('corr', 0.019), 'gga6': ('corr', 0.017)}
+15:11:20 lookup 23 s490491-138 4096 4s {'fp': ('corr', 0.004), 'naive4': ('corr', 2.748), 'uni4': ('corr', 0.002), 'uni4p': ('corr', 0.002), 'gga4_eq': ('corr', 0.002), 'gga4': ('corr', 0.001), 'uni6': ('corr', 0.003), 'uni6p': ('corr', 0.004), 'gga6_eq': ('corr', 0.004), 'gga6': ('corr', 0.004)}
+15:11:26 lookup 24 s490491-144 4096 6s {'fp': ('corr', 0.035), 'naive4': ('malf', 3.771), 'uni4': ('corr', 0.026), 'uni4p': ('corr', 0.032), 'gga4_eq': ('corr', 0.031), 'gga4': ('corr', 0.031), 'uni6': ('corr', 0.043), 'uni6p': ('corr', 0.037), 'gga6_eq': ('corr', 0.031), 'gga6': ('corr', 0.032)}
+15:11:30 lookup 25 s490491-150 4096 4s {'fp': ('corr', 0.015), 'naive4': ('corr', 1.27), 'uni4': ('corr', 0.006), 'uni4p': ('corr', 0.011), 'gga4_eq': ('corr', 0.006), 'gga4': ('corr', 0.011), 'uni6': ('corr', 0.016), 'uni6p': ('corr', 0.017), 'gga6_eq': ('corr', 0.019), 'gga6': ('corr', 0.015)}
+15:11:34 lookup 26 s490491-156 4096 4s {'fp': ('corr', 0.037), 'naive4': ('malf', 1.137), 'uni4': ('corr', 0.045), 'uni4p': ('corr', 0.034), 'gga4_eq': ('corr', 0.029), 'gga4': ('corr', 0.025), 'uni6': ('corr', 0.036), 'uni6p': ('corr', 0.033), 'gga6_eq': ('corr', 0.035), 'gga6': ('corr', 0.038)}
+15:11:39 lookup 27 s490491-162 4096 4s {'fp': ('corr', 0.025), 'naive4': ('malf', 7.112), 'uni4': ('corr', 0.015), 'uni4p': ('corr', 0.021), 'gga4_eq': ('corr', 0.018), 'gga4': ('corr', 0.009), 'uni6': ('corr', 0.021), 'uni6p': ('corr', 0.023), 'gga6_eq': ('corr', 0.018), 'gga6': ('corr', 0.021)}
+15:11:43 lookup 28 s490491-168 4096 5s {'fp': ('corr', 0.032), 'naive4': ('corr', 0.518), 'uni4': ('corr', 0.029), 'uni4p': ('corr', 0.03), 'gga4_eq': ('corr', 0.02), 'gga4': ('corr', 0.023), 'uni6': ('corr', 0.027), 'uni6p': ('corr', 0.027), 'gga6_eq': ('corr', 0.03), 'gga6': ('corr', 0.028)}
+15:11:47 lookup 29 s490491-174 4096 4s {'fp': ('corr', 0.002), 'naive4': ('corr', 0.039), 'uni4': ('corr', 0.001), 'uni4p': ('corr', 0.002), 'gga4_eq': ('corr', 0.002), 'gga4': ('corr', 0.001), 'uni6': ('corr', 0.002), 'uni6p': ('corr', 0.002), 'gga6_eq': ('corr', 0.002), 'gga6': ('corr', 0.002)}
+15:11:52 lookup 30 s490491-180 4096 4s {'fp': ('corr', 0.007), 'naive4': ('malf', 2.723), 'uni4': ('corr', 0.008), 'uni4p': ('corr', 0.007), 'gga4_eq': ('corr', 0.004), 'gga4': ('corr', 0.005), 'uni6': ('corr', 0.006), 'uni6p': ('corr', 0.006), 'gga6_eq': ('corr', 0.006), 'gga6': ('corr', 0.007)}
+15:11:56 lookup 31 s490491-186 4096 4s {'fp': ('corr', 0.016), 'naive4': ('corr', 0.57), 'uni4': ('corr', 0.012), 'uni4p': ('corr', 0.011), 'gga4_eq': ('corr', 0.015), 'gga4': ('corr', 0.011), 'uni6': ('corr', 0.018), 'uni6p': ('corr', 0.018), 'gga6_eq': ('corr', 0.015), 'gga6': ('corr', 0.016)}
+15:12:00 lookup 32 s490491-192 4096 4s {'fp': ('corr', 0.012), 'naive4': ('corr', 0.058), 'uni4': ('corr', 0.012), 'uni4p': ('corr', 0.008), 'gga4_eq': ('corr', 0.004), 'gga4': ('corr', 0.009), 'uni6': ('corr', 0.013), 'uni6p': ('corr', 0.012), 'gga6_eq': ('corr', 0.01), 'gga6': ('corr', 0.01)}
+15:12:05 lookup 33 s490491-198 4096 4s {'fp': ('corr', 0.013), 'naive4': ('corr', 1.658), 'uni4': ('corr', 0.017), 'uni4p': ('corr', 0.018), 'gga4_eq': ('corr', 0.011), 'gga4': ('corr', 0.016), 'uni6': ('corr', 0.016), 'uni6p': ('corr', 0.015), 'gga6_eq': ('corr', 0.013), 'gga6': ('corr', 0.01)}
+15:12:05 done
+EXIT 0 1796742726

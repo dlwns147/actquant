@@ -5,3 +5,11 @@ START 1796767933 163f1ef530de GPUS=6
 22:12:22 traces 200 mine 33
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+22:14:27 tf_bm 0 3 2048 125.3s {'fp': 0.1315, 'uni4': 0.1759, 'gga4': 0.1521, 'gga4_bm': 0.179, 'gga4_bm_eq': 0.159, 'uni6': 0.1371, 'gga6_bm': 0.1331}
+22:16:31 tf_bm 1 22 2048 123.5s {'fp': 0.1851, 'uni4': 0.2183, 'gga4': 0.2148, 'gga4_bm': 0.2406, 'gga4_bm_eq': 0.2181, 'uni6': 0.1916, 'gga6_bm': 0.1883}
+22:17:48 tf_bm 2 31 1282 77.0s {'fp': 0.1084, 'uni4': 0.1311, 'gga4': 0.1277, 'gga4_bm': 0.1396, 'gga4_bm_eq': 0.1308, 'uni6': 0.1094, 'gga6_bm': 0.1098}
+22:19:51 tf_bm 3 43 2048 123.2s {'fp': 0.1872, 'uni4': 0.2252, 'gga4': 0.2107, 'gga4_bm': 0.2316, 'gga4_bm_eq': 0.2122, 'uni6': 0.1965, 'gga6_bm': 0.1923}
+22:21:55 tf_bm 4 62 2048 123.6s {'fp': 0.0592, 'uni4': 0.0822, 'gga4': 0.077, 'gga4_bm': 0.102, 'gga4_bm_eq': 0.0786, 'uni6': 0.0641, 'gga6_bm': 0.0622}
+22:23:14 tf_bm 5 77 1322 79.6s {'fp': 0.1046, 'uni4': 0.1358, 'gga4': 0.1302, 'gga4_bm': 0.14, 'gga4_bm_eq': 0.1358, 'uni6': 0.1078, 'gga6_bm': 0.1068}
+22:25:18 tf_bm 6 90 2048 123.3s {'fp': 0.1639, 'uni4': 0.2088, 'gga4': 0.1831, 'gga4_bm': 0.2063, 'gga4_bm_eq': 0.1897, 'uni6': 0.1707, 'gga6_bm': 0.1651}
+22:27:21 tf_bm 7 102 2048 123.0s {'fp': 0.1771, 'uni4': 0.2226, 'gga4': 0.2003, 'gga4_bm': 0.2177, 'gga4_bm_eq': 0.2062, 'uni6': 0.1839, 'gga6_bm': 0.1797}

@@ -1,0 +1,24 @@
+START 1796631938 n11 GPUS=
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0044
+[cpu_job] leesangjun_actquant_1749631_6672: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0044/code/test_parser.py
+e3f0e5dd7b5b11a6819f0e3fec0c8f135e80c83532545c0c2e56bf2b364e8441
+[stage] /local-data/leesangjun/leesangjun_actquant_1749631_6672 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+prompt tokens 16224 records 233 depth 0.142
+JSON data:\n{\n    "7034fcdb-f784-4c6d-a8a9-4375cb8e98fe": "f34af71f-12c2-4bf5-9b57-121be8ae96a3",\n    "9a155546-0f6f-4566-9e12-bf0e2ef846d7": "85ff0a70-1164-4900-b022-18e56c52e79f",\n    "4e4fc6c8-de5b- ...  55e6eaff-a1e8-43e4-90ce-7dbc193bd688\nCorresponding value: 7ee5d49d-79fb-4bbd-b6c7-cda9ba82bfb6\n\nKey: a9b55967-1796-461c-9b5b-8407d0b501de\nCorresponding value: 1bf1b2cd-d104-4838-9b67-d7eb339caf23\n\nKey: 0b99ead3-5b43-4227-ba22-4e11a90665e1\nCorresponding value:
+correct correct None
+splice divergence {'scored_step': 9, 'wrong_char_pos': 10, 'prefix_chars': 9, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '1'}
+near_miss divergence {'scored_step': 19, 'wrong_char_pos': 21, 'prefix_chars': 20, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '0'}
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0044/code/test_parser.py", line 33, in <module>
+    assert ev["divergence_type"] == "near_miss", ev
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'scored_step': 19, 'wrong_char_pos': 21, 'value_start': 1, 'prefix_chars': 20, 'parsed': '2770db67-717a-493f-b048-15938f6c276d', 'prefix_len_chars': 21, 'gold_ext_tokens': [66], 'eligible': True, 'divergence_type': 'splice', 'wrong_token': 15, 'wrong_token_str': '0'}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1749631_6672
+leesangjun_actquant_1749631_6672
+leesangjun_actquant_1749631_6672
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+EXIT 1 1796632449

@@ -12,3 +12,7 @@ QEFT CUDA kernel extension is not installed.
 [run51] s0le6 j gov 1/1 62s
 [run51] s0le6 j wiki 1/1 103s
 [run51] s0le6 json 1/2 108s exact fake/packed 1.0/1.0
+[run51] s0le6 niah 1/2 121s exact fake/packed 1.0/1.0
+[run51] s0le6 done: {"build_s": 2.2180073261260986, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "s0le6", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.7301945686340332, "j_fake": {"n": 2, "mean": 0.047963425517082214, "nan": 0}, "j_packed": {"n": 2, "mean": 0.04872473515570164, "nan": 0}, "j_s": 82.66802072525024, "json_fake": {"n": 2, "mean": 1.0, "nan": 0}, "json_packed": {"n": 2, "mean": 1.0, "nan": 0}, "json_s": 11.083636045455933, "niah_fake": {"n": 2, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 2, "mean": 1.0, "nan": 0}, "niah_s": 14.331461906433105, "seconds": 112.03339648246765}
+[run51] DONE errors=0 129s
+EXIT 0 1796768032

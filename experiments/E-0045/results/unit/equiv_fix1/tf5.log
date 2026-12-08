@@ -1,0 +1,8 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+{"stack": "tf5", "transformers": "5.26.0", "torch": "2.11.0+cpu", "qwen3/cache_type": "TF5KIVIFakeCache", "qwen3/seconds": 0.4361293315887451, "llama/cache_type": "TF5KIVIFakeCache", "llama/seconds": 0.26954174041748047}

@@ -1,0 +1,68 @@
+START 1796631880 n85 GPUS=0
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0044
+[cpu_job] leesangjun_actquant_1749629_1183: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && bash /NAS/SJ/actquant/rloop/experiments/E-0044/code/smoke.sh
+783eed548c0e8b80c31387acdba5d1f3a7c054af9f9a3e87cbea5a7aad718c3b
+[stage] /local-data/leesangjun/leesangjun_actquant_1749629_1183 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+prompt tokens 16224 records 233 depth 0.142
+JSON data:\n{\n    "7034fcdb-f784-4c6d-a8a9-4375cb8e98fe": "f34af71f-12c2-4bf5-9b57-121be8ae96a3",\n    "9a155546-0f6f-4566-9e12-bf0e2ef846d7": "85ff0a70-1164-4900-b022-18e56c52e79f",\n    "4e4fc6c8-de5b- ...  55e6eaff-a1e8-43e4-90ce-7dbc193bd688\nCorresponding value: 7ee5d49d-79fb-4bbd-b6c7-cda9ba82bfb6\n\nKey: a9b55967-1796-461c-9b5b-8407d0b501de\nCorresponding value: 1bf1b2cd-d104-4838-9b67-d7eb339caf23\n\nKey: 0b99ead3-5b43-4227-ba22-4e11a90665e1\nCorresponding value:
+correct correct None
+splice divergence {'scored_step': 9, 'wrong_char_pos': 10, 'prefix_chars': 9, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '1'}
+near_miss divergence {'scored_step': 19, 'wrong_char_pos': 21, 'prefix_chars': 20, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '0'}
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0044/code/test_parser.py", line 33, in <module>
+    assert ev["divergence_type"] == "near_miss", ev
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'scored_step': 19, 'wrong_char_pos': 21, 'value_start': 1, 'prefix_chars': 20, 'parsed': '2770db67-717a-493f-b048-15938f6c276d', 'prefix_len_chars': 21, 'gold_ext_tokens': [66], 'eligible': True, 'divergence_type': 'splice', 'wrong_token': 15, 'wrong_token_str': '0'}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.15it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.19it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.22it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.33it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.48it/s]
+[heads] positional kv heads 17; units 272; overlap 0; 6s
+[fp16] 0 correct '2770db67-717a-493f-bc48-15938f6c276d\n\nKey'
+[fp16] 1 correct 'b0b72de4-cade-4600-a590-e7c05dfe1015\n\nKey'
+[fp16] 2 correct 'c9ba104f-7719-4f87-b365-d16355e74ced\n\nKey'
+[fp16] 3 correct '82202ac9-f378-4a14-afbd-90a5119a91a2\n\nKey'
+[fp16] 4 correct '73573199-44c8-44f0-b75e-7ed8fc12485c\n\nKey'
+[fp16] 5 correct '8873caa2-4cf9-4242-95f9-e529d655fdca\n\nKey'
+[fp16] 6 correct '2ad47141-814f-4d63-b8dd-0560de7bb6c7\n\nKey'
+[fp16] 7 correct '5d514ac9-1af8-424c-8063-5d4dc85caae5\n\nKey'
+[fp16] 8 correct 'fad51879-9f0f-4974-923a-40ed66308272\n\nKey'
+[fp16] 9 correct '780e7213-21d6-4b60-bb7e-c7712334bec6\n\nKey'
+[fp16] 10 correct 'c5a7add1-8d63-4010-b86d-971c32e32d33\n\nKey'
+[fp16] 11 correct '326e905d-9dcb-44ba-9380-745bacda8868\n\nKey'
+[fp16] 12 correct 'e2ad583e-b3ad-4ae5-81d5-b5d3314eb656\n\nKey'
+[fp16] 13 correct '515ecfec-f523-4e8e-9997-291af05f5ab7\n\nKey'
+[fp16] 14 correct 'f3c4082e-df43-4b43-ae31-11a279c39fe5\n\nKey'
+[fp16] 15 correct '7853a491-cb88-49c8-851f-9161e369ff63\n\nKey'
+[fp16] 16 correct 'cb4a5a7f-f5c5-47f2-9e16-d3e998fd9ae1\n\nKey'
+[fp16] 17 correct '2b1e5c13-9c59-40fe-979f-524efe352b76\n\nKey'
+[fp16] 18 correct '1235c138-83a3-47c8-8bbe-1616975ee63f\n\nKey'
+[fp16] 19 correct 'f0462585-0b37-4a1c-97d3-1ec449aea1ef\n\nKey'
+[fp16] {"n": 20, "divergence_events": 0, "eligible_events": 0, "labels": {"correct": 20}, "expected_events": 0, "pass_": true, "seconds": 94.83966970443726}
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.25  rotated 0.2529 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.42it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.43it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.45it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.58it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.75it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 51.61it/s]pseudo weight quantization...: 12it [00:00, 53.32it/s]pseudo weight quantization...: 18it [00:00, 53.55it/s]pseudo weight quantization...: 24it [00:00, 53.36it/s]pseudo weight quantization...: 30it [00:00, 53.02it/s]pseudo weight quantization...: 36it [00:00, 52.56it/s]pseudo weight quantization...: 36it [00:00, 52.84it/s]
+[gen] alloc 0 item 0 divergence elig=True 5.1s '2770db67-717a-492f-bc48-430c8f6c828c\n\nKey'
+[gen] alloc 0 done 64s
+{"counts": {"0": 1}, "eligible_events": 1, "n_rows": 1, "distinct_prompt_hashes": 1, "old_hashes": 1202, "hash_overlap": 0, "key_overlap": 0, "quota": {"0": 1}, "panel_size": 1, "labels": {"0": {"divergence": 1}}, "divergence_events": {"0": 1}}
+[panel] alloc 0: 1 events, 1 to do
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.251  rotated 0.251 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.46it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.45it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.47it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.60it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.78it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 51.87it/s]pseudo weight quantization...: 12it [00:00, 53.50it/s]pseudo weight quantization...: 18it [00:00, 53.76it/s]pseudo weight quantization...: 24it [00:00, 53.56it/s]pseudo weight quantization...: 30it [00:00, 53.20it/s]pseudo weight quantization...: 36it [00:00, 52.75it/s]pseudo weight quantization...: 36it [00:00, 53.03it/s]
+[panel] alloc 0 item 0 phase A 14s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 59.87it/s]pseudo weight quantization...: 12it [00:00, 59.42it/s]pseudo weight quantization...: 18it [00:00, 58.89it/s]pseudo weight quantization...: 24it [00:00, 58.32it/s]pseudo weight quantization...: 30it [00:00, 57.70it/s]pseudo weight quantization...: 36it [00:00, 57.02it/s]pseudo weight quantization...: 36it [00:00, 57.80it/s]
+[panel] alloc 0 item 0 done 21.4s
+[panel] alloc 0 done 35s
+{"eligible_events": 1, "n_prompts": 1, "n_panel": 1, "disagreement_d": 1.0, "disagreement_d_lower95": 1.0, "disagreement_d_upper95": 1.0, "union_recovery": 1.0, "union_recovery_lower95": 1.0, "union_recovery_upper95": 1.0, "recovery_r0": 0.0, "recovery_r1": 1.0, "recovery_r1_ci95": [1.0, 1.0], "recovery_r2": 1.0, "recovery_r2_ci95": [1.0, 1.0], "recovery_r3": 1.0, "recovery_r3_ci95": [1.0, 1.0], "weight_flag": 0, "se_bound_n300": 0.05773502691896258, "se_bound_n300_at_upper": 0.05773502691896258, "r0_reproduces_rate": 1.0, "sanity_r0_pass": true, "fp16_divergence_events": 0, "fp16_n": 20, "sanity_fp16_pass": true, "n_positional_kv_heads": 17, "restore_units": 272, "ta_tb_unit_overlap": 0, "hash_overlap": 0, "key_overlap": 0, "distinct_prompt_hashes": 1, "bootstrap": {"resamples": 400, "seed": 44046}}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1749629_1183
+leesangjun_actquant_1749629_1183
+leesangjun_actquant_1749629_1183
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+EXIT 0 1796632449

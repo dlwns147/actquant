@@ -2,7 +2,10 @@
 Copies the smoke raw outputs to <tmp>, changes the packed (or fake) arm by known amounts, reruns finalize.py with the
 smoke's expected ids, and checks that each registered difference comes out with the predicted sign and size.
   python3 code/known_answer.py <smoke raw dir> <tmp dir> <cfgs.json>
-  K0 unchanged                                                    -> every acceptance criterion passes, finalize.done written
+  K0 unchanged smoke                                              -> complete, finalize.done written; score.py row value per
+                                                                     model = share of passing acceptance units, met iff all pass
+  K6 every packed row := its fake row (value, value_all512)       -> rel_diff 0, diff_pp 0, identical ranks: every criterion
+                                                                     passes; score.py promote (both rows met, value 1.0)
   K1 llama/b3_g32_t1: packed J := fake J x 1.05 (gov + wiki)      -> rel_diff = +0.05000 exactly on both corpora, c2 fails
   K2 qwen3/s0le6 json_000: packed exact := 0 (fake 1)             -> diff_pp = -50.0 (n = 2), c3_json fails for s0le6
   K3 llama/b2_g128_t1: packed J := fake J of b3_g32_t1 x 0.5      -> ranking flips: identical False, tau_b = -1, c1 fails
@@ -13,8 +16,8 @@ smoke's expected ids, and checks that each registered difference comes out with 
                                                                      identical), tau_b undefined -> c1_rank_gov fails
 score.py: a scratch copy of the experiment whose prereg.md carries
   ```predictions  {role: win, metric: acceptance, group: qwen3 | llama, direction: above, threshold: 0.999}
-(lock recomputed for the copy only) scores K0 -> promote (both rows met), K1+K2+K3 -> hold (both not met), K4 -> hold
-(llama not met, qwen3 met)."""
+(lock recomputed for the copy only) scores K6 -> promote (both rows met), K1+K2+K3 -> hold (both not met), K4 -> llama
+not met, qwen3 as in K0."""
 import hashlib, json, os, shutil, subprocess, sys
 
 src, tmp, cfgs_json = sys.argv[1:]
@@ -86,16 +89,43 @@ def m_k5(raw):
     write(p, R)
 
 
+def m_k6(raw):
+    for run in os.listdir(raw):
+        for cfg in os.listdir(os.path.join(raw, run)):
+            if not os.path.isdir(os.path.join(raw, run, cfg)):
+                continue
+            p, R = rows(raw, run, cfg)
+            fk = {r['item']: r for r in R if r['mode'] == 'fake'}
+            for r in R:
+                if r['mode'] == 'packed':
+                    for k in ('value', 'value_all512'):
+                        if k in fk[r['item']]: r[k] = fk[r['item']][k]
+            write(p, R)
+
+
 def verdict_rows(S):
     return {c['group']: (c['status'], c['value']) for c in S['checks']}
 
 
 chk = []
-M, A, done, S = case('K0', lambda raw: None)
+M, A0, done, S = case('K0', lambda raw: None)
+PU = [json.loads(l) for l in open(os.path.join(SE, 'K0', 'per_unit.jsonl'))]
+share = {m: sum(r['value'] for r in PU if r['metric'] == 'acceptance' and r['group'] == m) /
+         sum(1 for r in PU if r['metric'] == 'acceptance' and r['group'] == m) for m in A0}
+allp = {m: all(v.get('pass_') for k, v in A0[m].items() if isinstance(v, dict) and 'pass_' in v) for m in A0}
+vr = verdict_rows(S)
+chk.append(('K0 complete + finalize.done', (True, True, True), (A0['qwen3']['complete'], A0['llama']['complete'], done),
+            A0['qwen3']['complete'] and A0['llama']['complete'] and done))
+chk.append(('K0 score.py row value = share of passing units, met iff all criteria pass', {m: (share[m], allp[m]) for m in A0},
+            {m: vr[m] for m in A0}, all(abs(vr[m][1] - share[m]) < 1e-12 and (vr[m][0] == 'met') == allp[m] for m in A0)))
+
+M, A, done, S = case('K6', m_k6)
 allpass = all(v.get('pass_') for m in A for k, v in A[m].items() if isinstance(v, dict) and 'pass_' in v)
-chk.append(('K0 every criterion passes, finalize.done', True, (allpass, done), allpass and done))
-chk.append(('K0 score.py verdict / rows', ('promote', 'met', 'met'), (S['verdict'], verdict_rows(S)),
-            S['verdict'] == 'promote' and all(v[0] == 'met' for v in verdict_rows(S).values()) and len(S['checks']) == 2))
+rd = [M[m][c][k]['rel_diff'] for m in M for c in M[m] for k in ('jsd_gov', 'jsd_wt2')]
+chk.append(('K6 packed == fake: rel_diff all 0, every criterion passes, finalize.done', (0.0, True, True), (max(map(abs, rd)), allpass, done),
+            max(map(abs, rd)) == 0 and allpass and done))
+chk.append(('K6 score.py verdict / rows', ('promote', 'met 1.0', 'met 1.0'), (S['verdict'], verdict_rows(S)),
+            S['verdict'] == 'promote' and all(v == ('met', 1.0) for v in verdict_rows(S).values()) and len(S['checks']) == 2))
 
 M, A, done, S = case('K123', m_k123)
 for k in ('jsd_gov', 'jsd_wt2'):
@@ -120,9 +150,11 @@ llama_any = any(v.get('pass_') for k, v in A['llama'].items() if isinstance(v, d
 chk.append(('K4 llama incomplete: 1 missing row (b3_g32_t1/niah), all llama criteria fail, no finalize.done',
             (1, {'b3_g32_t1/niah': 1}, False, False), (cov['n_missing'], cov['missing_by_cfg_task'], llama_any, done),
             cov['n_missing'] == 1 and cov['missing_by_cfg_task'] == {'b3_g32_t1/niah': 1} and not llama_any and not done))
-chk.append(('K4 qwen3 still complete and passing', True, A['qwen3']['complete'], A['qwen3']['complete'] and A['qwen3']['c2_rel_J']['pass_']))
+q0 = {k: v['pass_'] for k, v in A0['qwen3'].items() if isinstance(v, dict) and 'pass_' in v}
+q4 = {k: v['pass_'] for k, v in A['qwen3'].items() if isinstance(v, dict) and 'pass_' in v}
+chk.append(('K4 qwen3 complete, its criteria as in K0', True, A['qwen3']['complete'] and q4 == q0, A['qwen3']['complete'] and q4 == q0))
 vr = verdict_rows(S)
-chk.append(('K4 score.py rows', ('met', 'not met'), (vr['qwen3'][0], vr['llama'][0]), vr['qwen3'][0] == 'met' and vr['llama'][0] == 'not met'))
+chk.append(('K4 score.py rows: llama not met, value 0 on every llama unit', ('not met', 0.0), vr['llama'], vr['llama'] == ('not met', 0.0)))
 
 M, A, done, S = case('K5', m_k5)
 e = A['llama']['c1_rank_gov']

@@ -1,0 +1,137 @@
+START 1796737049 gs15 GPUS=0 container=aqrl_E-0049_E-0049-smoke2 stack=tf5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:13,  5.75it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 123.17it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 158.79it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 199.78it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 194.23it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 227.09it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 218.23it/s]Loading weights:  42%|████▏     | 179/426 [00:00<00:01, 220.05it/s]Loading weights:  48%|████▊     | 205/426 [00:01<00:00, 226.67it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 256.41it/s]Loading weights:  62%|██████▏   | 265/426 [00:01<00:00, 247.93it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 249.61it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 234.33it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 238.42it/s]Loading weights:  87%|████████▋ | 370/426 [00:01<00:00, 239.80it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 245.18it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 229.24it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 219.56it/s]
+13:37:37 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2505800 > 262144). Running this sequence through the model will result in indexing errors
+13:37:44 tokens 2505800 segments 2 candidates 512 snapshots 64
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+13:37:45 pass1 done; w range 0.41576260328292847 4.097323417663574
+13:37:46 adjoint check {'readout_relerr_max': 0.0023961656261235476, 'adjoint_relerr': 3.43246675527098e-08, 'adjoint_t': 1999}
+/NAS/SJ/actquant/rloop/experiments/E-0049/code/calib.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log("segment", si, "snaps", len(ts), "loss/tok", float(loss) / (T - 1))
+13:37:54 segment 0 snaps 31 loss/tok 2.208891823400098
+13:38:03 segment 1 snaps 33 loss/tok 2.788181590055569
+13:38:03 bbar 4 hist eq {'2': 331, '4': 183, '6': 177, '8': 77} hist piv {'2': 344, '4': 168, '6': 168, '8': 56, '16': 32} pivot layers [1, 2, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 20, 22, 24, 26, 28]
+13:38:03 bbar 6 hist eq {'4': 281, '6': 206, '8': 281} hist piv {'4': 281, '6': 206, '8': 249, '16': 32} pivot layers [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16]
+13:38:03 done {'readout_relerr_max': 0.0023288573138415813, 'adjoint_relerr': 3.43246675527098e-08, 'adjoint_t': 1999}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:12,  5.83it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 123.00it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 163.38it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 199.23it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 194.83it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 228.06it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 223.56it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:01, 233.30it/s]Loading weights:  49%|████▉     | 208/426 [00:01<00:00, 221.36it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 238.77it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 230.09it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 233.76it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 228.03it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 239.24it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 227.31it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 241.44it/s]Loading weights:  99%|█████████▉| 422/426 [00:01<00:00, 220.18it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 215.55it/s]
+13:38:12 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+13:38:19 trace 0 [192, 192]
+13:38:21 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+13:38:27 parity {'max_abs_dlp_target': 0.06488853693008423, 'mean_kl_stock_fp': 0.0002586159680504352, 'top1_agree': 1.0, 'nll_stock': 0.13662567734718323, 'nll_fp_arm': 0.1362958550453186}
+13:38:27 tf 0 31 192 5.8s {'fp': 0.1363, 'naive4': 0.887, 'uni4': 0.1408, 'uni4p': 0.1357, 'gga4_eq': 0.1413, 'gga4': 0.1362, 'uni6': 0.1354, 'uni6p': 0.1374, 'gga6_eq': 0.1366, 'gga6': 0.1357}
+13:38:33 tf 1 131 192 5.5s {'fp': 0.0683, 'naive4': 0.5027, 'uni4': 0.0719, 'uni4p': 0.0723, 'gga4_eq': 0.0727, 'gga4': 0.0812, 'uni6': 0.0697, 'uni6p': 0.0695, 'gga6_eq': 0.0689, 'gga6': 0.0695}
+13:38:35 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+13:38:40 gen 0 31 6s {'fp': (0, 96), 'naive4': (0, 96), 'uni4': (0, 96), 'uni4p': (0, 96), 'gga4_eq': (0, 96), 'gga4': (0, 96), 'uni6': (0, 96), 'uni6p': (0, 96), 'gga6_eq': (0, 96), 'gga6': (0, 96)}
+13:38:47 gen 1 131 6s {'fp': (0, 96), 'naive4': (0, 96), 'uni4': (0, 96), 'uni4p': (0, 96), 'gga4_eq': (0, 96), 'gga4': (0, 96), 'uni6': (0, 96), 'uni6p': (0, 96), 'gga6_eq': (0, 96), 'gga6': (0, 96)}
+13:38:49 arms ['fp', 'naive4', 'uni4', 'uni4p', 'gga4_eq', 'gga4', 'uni6', 'uni6p', 'gga6_eq', 'gga6'] attn sdpa
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+13:38:53 lookup 0 s490491-0 4096 4s {'fp': ('corr', 0.003), 'naive4': ('corr', 0.619), 'uni4': ('corr', 0.004), 'uni4p': ('corr', 0.003), 'gga4_eq': ('corr', 0.005), 'gga4': ('corr', 0.003), 'uni6': ('corr', 0.003), 'uni6p': ('corr', 0.003), 'gga6_eq': ('corr', 0.003), 'gga6': ('corr', 0.003)}
+13:39:06 lookup 1 s490491-1 16384 12s {'fp': ('corr', 0.021), 'naive4': ('corr', 0.1), 'uni4': ('corr', 0.02), 'uni4p': ('corr', 0.019), 'gga4_eq': ('corr', 0.013), 'gga4': ('corr', 0.019), 'uni6': ('corr', 0.015), 'uni6p': ('corr', 0.022), 'gga6_eq': ('corr', 0.021), 'gga6': ('corr', 0.019)}
+13:39:06 done
+## Teacher-forced MATH-500 thinking traces (2 items)
+
+| arm | nll/tok | nll [0,256) | nll [256,1024) | nll [1024,) | KL to fp | top1 = fp | S0 relerr |
+|---|---|---|---|---|---|---|---|
+| fp | 0.1023 | 0.1023 | nan | nan | 0.0000 | 1.0000 | 0.0000 |
+| naive4 | 0.6948 | 0.6948 | nan | nan | 0.5187 | 0.8021 | 0.2373 |
+| uni4 | 0.1063 | 0.1063 | nan | nan | 0.0071 | 0.9896 | 0.0939 |
+| uni4p | 0.1040 | 0.1040 | nan | nan | 0.0062 | 0.9922 | 0.0900 |
+| gga4_eq | 0.1070 | 0.1070 | nan | nan | 0.0083 | 0.9896 | 0.1119 |
+| gga4 | 0.1087 | 0.1087 | nan | nan | 0.0089 | 0.9844 | 0.1183 |
+| uni6 | 0.1026 | 0.1026 | nan | nan | 0.0009 | 1.0000 | 0.0216 |
+| uni6p | 0.1035 | 0.1035 | nan | nan | 0.0009 | 1.0000 | 0.0203 |
+| gga6_eq | 0.1027 | 0.1027 | nan | nan | 0.0005 | 1.0000 | 0.0237 |
+| gga6 | 0.1026 | 0.1026 | nan | nan | 0.0005 | 1.0000 | 0.0236 |
+
+Paired differences (mean, SE, lower95, n; negative = first arm better):
+
+| pair | metric | window | mean | SE | lower95 | upper95 | n | first better on |
+|---|---|---|---|---|---|---|---|---|
+| gga4-uni4 | nll | all | +0.00237 | 0.00695 | -0.01125 | +0.01599 | 2 | 1/2 |
+| gga4-uni4 | nll | [0,256) | +0.00237 | 0.00695 | -0.01125 | +0.01599 | 2 | 1/2 |
+| gga4-uni4 | kl | all | +0.00178 | 0.00107 | -0.00031 | +0.00387 | 2 | 0/2 |
+| gga4-uni4 | kl | [0,256) | +0.00178 | 0.00107 | -0.00031 | +0.00387 | 2 | 0/2 |
+| gga4_eq-uni4 | nll | all | +0.00067 | 0.00016 | +0.00036 | +0.00099 | 2 | 0/2 |
+| gga4_eq-uni4 | nll | [0,256) | +0.00067 | 0.00016 | +0.00036 | +0.00099 | 2 | 0/2 |
+| gga4_eq-uni4 | kl | all | +0.00121 | 0.00159 | -0.00190 | +0.00432 | 2 | 1/2 |
+| gga4_eq-uni4 | kl | [0,256) | +0.00121 | 0.00159 | -0.00190 | +0.00432 | 2 | 1/2 |
+| gga4-uni4p | nll | all | +0.00470 | 0.00422 | -0.00357 | +0.01297 | 2 | 0/2 |
+| gga4-uni4p | nll | [0,256) | +0.00470 | 0.00422 | -0.00357 | +0.01297 | 2 | 0/2 |
+| gga4-uni4p | kl | all | +0.00261 | 0.00049 | +0.00164 | +0.00357 | 2 | 0/2 |
+| gga4-uni4p | kl | [0,256) | +0.00261 | 0.00049 | +0.00164 | +0.00357 | 2 | 0/2 |
+| uni4-naive4 | nll | all | -0.58849 | 0.15769 | -0.89756 | -0.27941 | 2 | 2/2 |
+| uni4-naive4 | nll | [0,256) | -0.58849 | 0.15769 | -0.89756 | -0.27941 | 2 | 2/2 |
+| uni4-naive4 | kl | all | -0.51165 | 0.15041 | -0.80645 | -0.21684 | 2 | 2/2 |
+| uni4-naive4 | kl | [0,256) | -0.51165 | 0.15041 | -0.80645 | -0.21684 | 2 | 2/2 |
+| gga6-uni6 | nll | all | +0.00005 | 0.00023 | -0.00041 | +0.00050 | 2 | 1/2 |
+| gga6-uni6 | nll | [0,256) | +0.00005 | 0.00023 | -0.00041 | +0.00050 | 2 | 1/2 |
+| gga6-uni6 | kl | all | -0.00041 | 0.00024 | -0.00088 | +0.00005 | 2 | 2/2 |
+| gga6-uni6 | kl | [0,256) | -0.00041 | 0.00024 | -0.00088 | +0.00005 | 2 | 2/2 |
+| gga6_eq-uni6 | nll | all | +0.00016 | 0.00096 | -0.00172 | +0.00204 | 2 | 1/2 |
+| gga6_eq-uni6 | nll | [0,256) | +0.00016 | 0.00096 | -0.00172 | +0.00204 | 2 | 1/2 |
+| gga6_eq-uni6 | kl | all | -0.00045 | 0.00031 | -0.00105 | +0.00016 | 2 | 2/2 |
+| gga6_eq-uni6 | kl | [0,256) | -0.00045 | 0.00031 | -0.00105 | +0.00016 | 2 | 2/2 |
+| gga6-uni6p | nll | all | -0.00086 | 0.00079 | -0.00241 | +0.00068 | 2 | 2/2 |
+| gga6-uni6p | nll | [0,256) | -0.00086 | 0.00079 | -0.00241 | +0.00068 | 2 | 2/2 |
+| gga6-uni6p | kl | all | -0.00035 | 0.00004 | -0.00043 | -0.00027 | 2 | 2/2 |
+| gga6-uni6p | kl | [0,256) | -0.00035 | 0.00004 | -0.00043 | -0.00027 | 2 | 2/2 |
+
+## Free-running MATH-500 (thinking off, greedy; 2 items)
+
+| arm | acc | mean len | finished | repetition | length_cap | no_answer | wrong_answer |
+|---|---|---|---|---|---|---|---|
+| fp | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| naive4 | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| uni4 | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| uni4p | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| gga4_eq | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| gga4 | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| uni6 | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| uni6p | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| gga6_eq | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+| gga6 | 0.000 | 96 | 0.000 | 0 | 2 | 0 | 0 |
+
+| pair | acc diff | SE | n | len diff | wins/losses (correct) |
+|---|---|---|---|---|---|
+| gga4-uni4 | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| gga4_eq-uni4 | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| gga4-uni4p | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| uni4-naive4 | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| gga6-uni6 | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| gga6_eq-uni6 | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+| gga6-uni6p | +0.000 | 0.000 | 2 | +0.0 | 0/0 |
+
+## Synthetic lookups (2 prompts; lengths [4096, 16384])
+
+| arm | acc all | acc 4096 | acc 16384 | wrong_rec | malformed | splice | answer NLL | margin |
+|---|---|---|---|---|---|---|---|---|
+| fp | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.012 | 8.19 |
+| naive4 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.360 | 5.56 |
+| uni4 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.012 | 7.94 |
+| uni4p | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.011 | 8.38 |
+| gga4_eq | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.009 | 8.59 |
+| gga4 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.011 | 8.75 |
+| uni6 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.009 | 8.25 |
+| uni6p | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.012 | 8.09 |
+| gga6_eq | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.012 | 8.16 |
+| gga6 | 1.000 | 1.000 | 1.000 | 0 | 0 | 0 | 0.011 | 8.34 |
+
+| pair | NLL diff | SE | n | acc diff | NLL diff 4096 | NLL diff 16384 |
+|---|---|---|---|---|---|---|
+| gga4-uni4 | -0.0012 | 0.0004 | 2 | +0.000 | -0.0008 | -0.0016 |
+| gga4_eq-uni4 | -0.0032 | 0.0041 | 2 | +0.000 | +0.0009 | -0.0072 |
+| gga4-uni4p | -0.0003 | 0.0001 | 2 | +0.000 | -0.0002 | -0.0005 |
+| uni4-naive4 | -0.3475 | 0.2678 | 2 | +0.000 | -0.6153 | -0.0796 |
+| gga6-uni6 | +0.0021 | 0.0018 | 2 | +0.000 | +0.0004 | +0.0039 |
+| gga6_eq-uni6 | +0.0033 | 0.0032 | 2 | +0.000 | +0.0000 | +0.0065 |
+| gga6-uni6p | -0.0011 | 0.0017 | 2 | +0.000 | +0.0006 | -0.0028 |
+per_unit rows 146 tf items 2 gen items 2 lookups 2 ok True
+EXIT 0 1796737147

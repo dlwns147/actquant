@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home1/leesangjun/SJ/actquant/search_tf5/model/tf5/attention.py:204: UserWarning: actquant sdpa policy: no non-MATH SDPA backend for offset_masked q(1, 4, 64, 32) k(1, 4, 96, 32) mask=((1, 1, 64, 96), torch.float32) torch.float32: ['EFFICIENT_ATTENTION: No viable backend for scaled_dot_product_attention was found. This is likely due to turning off both the math kernel and the fused kernels.'] -> MATH
+  warnings.warn(msg + ' -> MATH')
+{"qwen3/plain_fp/error": null, "qwen3/prefill_answer/error": null, "qwen3/stride/error": null, "qwen3/gen/error": null, "qwen3/gen_padded/error": null, "llama/plain_fp/error": null, "llama/prefill_answer/error": null, "llama/stride/error": null, "llama/gen/error": null, "llama/gen_padded/error": null}

@@ -10,6 +10,11 @@ Updated: 2026-12-09 07:25 KST
 - 07:0x KST: the earlier executors had died (container restart). All three had reached `ready`; launch_1 checks
   (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
   2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
+- User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
+  built on it. Owed: reply on hybrid joint W/KV/state baselines (Qwen3.5-4B) + small dev model (default 2B).
+- Lanes 22:23 UTC: GPUs 0-5 idle but held by the fix-round executors (their smokes); idle order (a)-(c) empty, (d) done:
+  batch 3t3O ended (3 candidates) -> Codex gate running; prGv Codex gate: K1 (calibration) PARK strong, K3 (horizon state
+  bits, T-4) PARK strong, K2 REJECT -> Claude gate running on K1, K3; PARK both -> feasibility checks fill GPUs.
 - T-4: E-0049 exec_5 (Opus, GPUs 6,7) = re-issue of exec_4 (byte-matched GGA arm after audit_2 fail) -> rescore,
   audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on

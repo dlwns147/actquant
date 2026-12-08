@@ -1,0 +1,32 @@
+START 1796697154 gs15 GPUS=1 container=aqrl_E-0045_E-0045-lc-gs15-tf5-qwen3 stack=tf5
+[lc] {"model": "qwen3", "tf5": true, "torch": "2.11.0+cu128", "transformers": "5.26.0", "cuda": "12.8", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": [12, 0], "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB", "host": "068f5f659db9", "slurm_job": null, "gs15_gpus": "1", "attn_requested": "sdpa", "tf5_attn": "sdpa451", "sdpa_policy": "on", "args": {"model": "qwen3", "out": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/longctx/gs15_tf5_qwen3", "lengths": "16384,32768,65536,131072", "modes": "fp,fake,packed", "styles": "full,chunked,forced", "attn": "sdpa", "inputs": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/longctx/inputs", "chunk": 2048, "yarn": 4.0, "new": 64, "topk": 256}, "flash_attn": null, "kivi_gemv": "/usr/local/lib/python3.12/dist-packages/kivi_gemv.cpython-312-x86_64-linux-gnu.so"}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0045/code/longctx_validate.py", line 136, in <module>
+    M = UF.get_hfmodel(MP[a.model], dtype=torch.bfloat16, device_map={'': 0}, attn_implementation=a.attn); M.eval()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search_tf5/utils/func.py", line 785, in get_hfmodel
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4438, in from_pretrained
+    model = cls(config, *model_args, **model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 433, in __init__
+    self.model = Qwen3Model(config)
+                 ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 350, in __init__
+    self.rotary_emb = Qwen3RotaryEmbedding(config=config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 98, in __init__
+    inv_freq, self.attention_scaling = rope_init_fn(self.config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_rope_utils.py", line 488, in _compute_yarn_parameters
+    pos_freqs = base ** (torch.arange(0, dim, 2).to(device=device, dtype=torch.float) / dim)
+                ~~~~~^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for ** or pow(): 'NoneType' and 'Tensor'
+EXIT 1 1796697161

@@ -1,7 +1,7 @@
 {
  "runs": [
-  "E-0051-smoke3-llama",
-  "E-0051-smoke3-qwen3"
+  "E-0051-smoke4-llama",
+  "E-0051-smoke4-qwen3"
  ],
  "n_rows": 36,
  "models": {
@@ -12,5 +12,24 @@
   "qwen3": [
    "s0le6"
   ]
+ },
+ "expected": {
+  "qwen3": [
+   "s0le6"
+  ],
+  "llama": [
+   "b3_g32_t1",
+   "b2_g128_t1"
+  ]
+ },
+ "items": {
+  "gov": 1,
+  "wiki": 1,
+  "json": 2,
+  "niah": 2
+ },
+ "complete": {
+  "qwen3": true,
+  "llama": true
  }
 }

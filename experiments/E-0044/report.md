@@ -2,6 +2,20 @@ status: ready     # running | smoke_pending | ready | done | failed | infeasible
 
 # Report E-0044
 
+**Status (exec_7, 2026-12-08 22:2x UTC, gs15 container 163f1ef530de): READY for the pre-launch check (fix round after
+launch_1.md, ok_to_launch false).** Code hash **ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010**.
+Fixed in code/: (1) `heads.py` ta = global top-272 (layer, kv head, pair) entries by energy; (2) FP16: `heads.py` loads
+torch.float16, `common.build_evaluator` dtype torch.float16, `common.sample` asserts every parameter float16 (after casting
+the 180 AWQ-clipped linears that the stack's clamp promotes to float32, see Implementation choices), RestoreCache asserts
+float16 restore keys; (3) `common.detect_event` rejects exhausted parsed prefixes (label `truncated`) and asserts the
+mismatch lies inside both values; (4) `select_panel.py` reconciles excess and deficit (minimum one, total asserted
+<= 300; [100,100,100,94,1×6] → 300); (5)/(6) score.py (kit, not edited) checked on a scratch full-results copy: invalid
+(one-unit rows) and hold (zero events) — the prereg cannot be decisively scored by score.py as written (Problems);
+`aggregate.py` now also writes `registered_verdict.json`, the rows applied as written (count kill stands alone; known-answer
+case C). Heads regenerated in FP16 and smoke rerun: **E-0044-smoke8-tf5** (GPU 2, rc 0, 77 s) — FP16 sanity 0/20 events,
+r0 reproduces 2/2, known-answer A/B/C exact, gate passed (score.py on results/smoke: a value on every row, `problems: []`,
+lock_ok). Not launched (brief: do not launch). Launch unchanged: `bash experiments/E-0044/code/launch.sh` from the root.
+
 **Status (exec_6, 2026-12-08 21:30 UTC, gs15 container 163f1ef530de): READY for the pre-launch check.** Prereg rev 6
 (lock 0afc63bd… matches). Smoke **E-0044-smoke6-tf5** (GPU 2, rc 0, 67 s) on the current code passed the gate:
 score.py on `results/smoke` shows a value on every win / kill row, `problems: []`, lock_ok; FP16 sanity 0/20 events;
@@ -20,17 +34,20 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
 - [x] code written: `code/common.py` (prompts, parser, events, allocations, evaluator, RestoreCache, replay), `code/heads.py`
   (FP16 heads + energies + ta/tb units + FP16 sanity), `code/gen.py`, `code/select_panel.py`, `code/panel.py`,
   `code/aggregate.py`, `code/test_parser.py`, `code/known_answer.py`, `code/smoke.sh`, `code/gate.py`, `code/launch.sh`,
-  `code/full.sh`, `code/finalize.sh`. Hash f979ca3647659de6… (full value above and in results/smoke/smoke.md).
-- [x] sanity test (tf5): FP16 model, 20 fresh prompts → 0 divergence events (20/20 correct; expected 0, exact); r0 replay
-  reproduces the generated token in 2/2 smoke events (≥ 0.99).
-- [x] smoke through the production scorer (E-0044-smoke6-tf5): alloc 0 items 0-2, 2 eligible events, gen → select → panel
-  → aggregate; score.py: a value on every row, `problems: []`, lock_ok; known-answer contrast exact. Gate passed
-  (`results/smoke/gate.json`).
+  `code/full.sh`, `code/finalize.sh`. Hash ca46883f10f23f8a… (exec_7; full value above and in results/smoke/smoke.md).
+- [x] sanity test (tf5, exec_7): torch.float16 model, 20 fresh prompts → 0 divergence events (20/20 correct; expected 0,
+  exact); r0 replay reproduces the generated token in 2/2 smoke events (≥ 0.99).
+- [x] smoke through the production scorer (E-0044-smoke8-tf5, exec_7 code): alloc 0 items 0-4, 2 eligible events, gen →
+  select → panel → aggregate; score.py on results/smoke: a value on every row, `problems: []`, lock_ok; known-answer
+  A/B/C exact. Gate passed (`results/smoke/gate.json`).
 - [ ] full run launched — waits for the PI's pre-launch check (`bash experiments/E-0044/code/launch.sh`).
 - [ ] done
 
 ## Results so far (facts)
-- Positional heads (tf5 / sdpa, FP16, 8 pile-10k docs × 1,024 tokens): identical to the old-stack (tf4, L40S) set — 17 KV
+- exec_7 heads (torch.float16): same 17 positional KV heads; new ta = global top-272 by energy → 175 distinct KV heads
+  (≤ 13 pairs per head), pair indices 18-63 (none in pairs 0-15), ta ∩ tb = 0; 175 of 272 units shared with exec_6's ta.
+  Energy of ta's last unit 73.771 vs the 273rd 73.757. FP16 sanity: 20/20 correct (0 events).
+- (exec_6, BF16 load) Positional heads (tf5 / sdpa, 8 pile-10k docs × 1,024 tokens): identical to the old-stack (tf4, L40S) set — 17 KV
   heads (layer:head 0:0,2,3,4,5,6,7; 1:1; 9:3; 10:2; 12:0,6; 14:7; 16:6; 19:5; 22:3,4), 18 positional query heads.
   tb = 17 × 16 = 272 (layer, head, pair) units; ta = 272 highest-energy units; ta ∩ tb = 0; 1,088 B per token per arm.
 - Allocation 0 (band_5.155_01): memory 5,529,208,384 B ≤ cap 5,535,139,102 B (all 10 checked ≤ cap in exec_4).
@@ -60,8 +77,23 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   code/launch.sh (new), code/full.sh (new), code/drive.sh (deleted), code/launch_full.sh (deleted),
   results/smoke/* (smoke6 outputs overwrite smoke5's; smoke.md rewritten; gate.json; known_answer/),
   results/logs/E-0044-smoke6-tf5.log}. Nothing outside E-0044 changed.
+- 2026-12-08 22:0x-22:2x UTC · exec_7 (fix round, launch_1.md): fixed ta (global top-N), FP16 loads + asserts (and the
+  float32 cast-back), detect_event prefix rules, quota reconcile; added registered_verdict.json, known-answer case C, the
+  full-path score.py check in gate.py, parser fixtures; regenerated heads (FP16) and the smoke: E-0044-smoke7-tf5 (rc 1:
+  float32 params caught by the new assert) then E-0044-smoke8-tf5 (rc 0); gate passed → status ready · files changed:
+  experiments/E-0044/{report.md, jobs.jsonl, code/heads.py, code/common.py, code/gen.py, code/select_panel.py,
+  code/aggregate.py, code/known_answer.py, code/gate.py, code/test_parser.py, code/smoke.sh, code/finalize.sh,
+  results/heads/* (new FP16), results/heads_bf16_exec6/ (moved), results/smoke/*, results/logs/E-0044-smoke7-tf5.log,
+  results/logs/E-0044-smoke8-tf5.log}. Nothing outside E-0044 changed. Note: smoke7's launch chain was backgrounded as a
+  whole (its `submitted` line came after the fact, marked with a note).
 
 ## Implementation choices (where the prereg leaves room)
+- exec_7 FP16: the stack's `quant/awq_utils/auto_clip.apply_clip_asym` clamps the FP16 weight with the AWQ table's BF16
+  clip bounds (table built in bf16); FP16 × BF16 type promotion returns float32, so 36 × 5 clipped linears (v, o, gate,
+  up, down; q/k too when quantized) became float32. `common.sample` casts them back to torch.float16 after every build
+  (count recorded per allocation in `gen_<a>.env.json`: 180 for alloc 0). BF16 bounds inside the FP16 range are exact in
+  FP16; the pseudo-quantized values are rounded to FP16. The shared stack is not edited.
+- exec_7 ta tie rule: global energy order, ties by (layer, head, pair) (no tie at the 272/273 boundary in this run).
 - Allocations: "first 5 E-0022 draws per budget by file order" = sorted file names of `E-0022/results/cfgs/*.json`, list order
   inside each file, names `band_<b>_<nn>`: 5.155 → band_5.155_01..05 (band_5.155_00 sits in the later-sorted
   `p1_knap7_knap13_band_5.155_00.json`); 5.762 → band_5.762_00..04. Index 0-4 = 5.155, 5-9 = 5.762. Memory
@@ -90,32 +122,51 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   a mod n_lanes, gen.py resumes partial shards; per-step logs `results/logs/E-0044-full-<step>[-a<a>].log`.
 
 ## Breakdown and outputs
-Full run not started. Smoke (alloc 0 = band_5.155_01, budget 5.155; 3 prompts):
+Full run not started. Smoke8 (alloc 0 = band_5.155_01, budget 5.155; 5 prompts, FP16 model base):
 | level | prompts | eligible | panel | d | union | r0 | r1 | r2 | r3 | r0 gold lp | r0 margin |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| budget 5.155 / alloc 0 / type other / K-err layer 18 | 3 | 2 | 2 | 0.5 | 0.5 | 0.0 | 1.0 | 1.0 | 1.0 | -0.985 | 0.5 |
-Output types: 2 divergence (both type `other`, both scored at step 16), 1 other_value (item 1: generated
-`68e46239-1d9a-4d4e-859a-999999999999`, gold `b0b72de4-…`: no shared prefix, not eligible; note the repeated-9 tail).
-Item 2 also ends in a repeated digit (`…-2d0255555555`). Generated length 35-39 tokens (value + `\n\nKey`).
-- Event item 0 (r0 loss, r1/r2/r3 win): gold `2770db67-717a-493f-bc48-15938f6c276d`, generated
-  `2770db67-717a-492f-bc48-4306cffe846d`; scored token "2" vs gold "3". r0: "2" −0.577, "3" −0.827 (margin 0.25);
-  r1: "3" 0.0, "2" −18.9; r2: "3" −0.0, "2" −11.5; r3: "3" 0.0, "2" −20.6. Largest relative K error layer 18 (0.40).
-  ta/tb disagree = 1, union = 1.
-- Event item 2 (r0 loss, r1/r2/r3 win): gold `c9ba104f-7719-4f87-…`, generated `c9ba104f-7719-4f86-…`; scored "6" vs gold
-  "7". r0: "6" −0.394, "7" −1.144 (margin 0.75); r1: "7" −0.0, "8" −16.9; r2: "7" 0.0, "8" −18.1; r3 "7" 0.0. ta/tb disagree
-  = 0, union = 0 (neither targeted restore recovers).
-Both smoke events sit at a low r0 margin (0.25 / 0.75 nats) and both full restores (cache, q/k weights) recover them with a
-margin > 11 nats.
+| budget 5.155 / alloc 0 | 5 | 2 | 2 | 0.5 | 0.5 | 0.0 | 0.5 | 0.0 | 0.5 | -17.13 | 3.75 |
+| type splice | – | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | -33.25 | 6.95 |
+| type near_miss | – | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | -1.02 | 0.55 |
+| K-err layer 18 | – | 2 | 2 | 0.5 | 0.5 | 0.0 | 0.5 | 0.0 | 0.5 | -17.13 | 3.75 |
+Output types (5 prompts): 1 correct, 2 other_value (item 1 `68e46239-8099-4252-8d1d-9d8d8d8d8d8d`, item 3
+`3de33edd-8d07-4786-9d8c-0c2cc0b5d000`: no shared prefix with gold, repeated-digit tails), 2 eligible divergences.
+Generated length 35-39 tokens (value + `\n\nKey`). Under smoke6's BF16 base, item 0 was an eligible divergence; under FP16 it is correct.
+- Event item 2 (splice, all arms lose): gold `c9ba104f-7719-4f87-b365-…`, generated `c9ba104f-7719-4f87-9e79-2bd82ee33333`;
+  scored token "9" vs gold "b" (step 18). r0: "9" −0.001, "8" −6.95, gold "b" −33.2 (rank 5825); r1: "8" −0.06, gold −27.0;
+  r2: "9" −0.67, "8" −0.73, gold −26.5; r3: "8" −0.39, gold −22.3. Largest relative K error layer 18 (0.399).
+  ta/tb disagree 0, union 0.
+- Event item 4 (near_miss, r1/r3 win, r0/r2 loss): gold `73573199-44c8-44f0-…`, generated `73573199-44c8-4f00-…`; scored
+  "f" vs gold "4" (step 16). r0: "f" −0.47, "4" −1.02 (margin 0.55); r1: "4" −0.0, "f" −12.1; r2: "6" −0.48, "4" −0.98
+  (wrong, a different wrong char); r3: "4" −0.008, "6" −4.88. ta/tb disagree 1, union 1.
+In these 2 events the full key restore (r1) recovers the low-margin near-miss and not the high-margin splice, whose gold
+character stays below rank 5,000 in every arm.
 
 ## Deviations from the prereg
 - Recorded line: top-5 logits / gold token per arm are written for r0, r1, r2, r3 only; for ta/tb they would reveal which
   arm recovers (forbidden by the blinding rule). Does not change what the win / kill rows compare.
 
 ## Problems / what a fix round needs
-None open. Old items (prereg row overlap → rev 5; n85 ECC error; Slurm queue / maintenance) are closed by rev 5/6 and the
-move to gs15.
+- **score.py cannot score this prereg decisively on the full-results path as written** (launch_1.md issues 1-2; checked on
+  a scratch copy of the smoke rows placed as `results/per_unit.jsonl`, deleted after; also re-run by `code/gate.py` into
+  `results/smoke/gate.json`): the prereg registers `Units per arm: 1` with one aggregate unit "all" per decision row, and
+  score.py adds a problem for every one-unit row on the full path → any promote / kill becomes **invalid** (smoke rows:
+  invalid, 7 problems). With zero eligible events the d / union bounds are undefined, those rows have 0 units →
+  units_short → **hold**, not the registered count kill. Neither can be fixed inside the experiment without changing the
+  registered unit structure (per-unit rows whose mean equals a bootstrap bound do not exist). What the experiment does:
+  the count row `eligible_events` is always written (also at zero events), and `results/registered_verdict.json` applies
+  the prereg's rows literally (known-answer case C: zero events → kill [eligible_events] alone). Smallest fix (PI's call):
+  either the PI reads `registered_verdict.json` for this feasibility check, or a prereg revision / kit change that accepts
+  registered one-unit aggregate rows and lets a met count kill stand when the other rows are undefined.
+- Old items (prereg row overlap → rev 5; n85 ECC error; Slurm queue / maintenance) are closed.
 
 ## Cleanup
+- exec_7: deleted my scratch dirs (scratchpad `e44score/` score.py fixtures ~20 KB, `diag/` dtype probe, `ka/` known-answer
+  dry run, `qt/` quota test, `launch_smoke.sh`); the full-path score copy `results/smoke/_fullpath_tmp` is created and
+  deleted by gate.py. Moved (kept, cited): exec_6's BF16 heads `results/heads/` → `results/heads_bf16_exec6/` (256 KB).
+  Overwritten by smoke8: `results/smoke/{raw,per_unit.jsonl,metrics.json,breakdown.json,outputs.jsonl,score_out.txt,
+  gate.json,known_answer/,smoke.md}`. Kept: `results/logs/E-0044-smoke7-tf5.log` (failed attempt, cited) and
+  smoke8's log. No process of mine is running (smoke8 ended rc 0; smoke7's chain shell pid 4881 was killed by pid).
 - Deleted: `code/__pycache__/` (python byte cache, 1 file, would change the code hash); my scratch known-answer dry run
   in the scratchpad (~150 KB); empty dirs `/SSD/actquant_rloop/E-0044/{runs,home}` (exec_4 staging leftovers);
   `code/drive.sh`, `code/launch_full.sh` (obsolete launchers, kept in git history).

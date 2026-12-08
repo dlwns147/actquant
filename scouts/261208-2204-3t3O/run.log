@@ -5,3 +5,8 @@ hybrid and linear-attention models (Gated DeltaNet, Mamba-2 / SSM, Qwen3.5, Qwen
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +3, refs 6, papers 6 -> map 139 rows
+searches +1, refs 3, papers 3 -> map 139 rows
+searches +5, refs 8, papers 8 -> map 141 rows
+searches +3, refs 3, papers 1 -> map 141 rows
+BATCH_DONE

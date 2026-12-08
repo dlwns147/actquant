@@ -1,0 +1,57 @@
+START 1796696751 gs15 GPUS=0 container=aqrl_E-0045_E-0045-lc-gs15-smoke-llama stack=tf5
+[lc] {"model": "llama", "tf5": true, "torch": "2.11.0+cu128", "transformers": "5.26.0", "cuda": "12.8", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": [12, 0], "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB", "host": "9824c762793c", "slurm_job": null, "gs15_gpus": "0", "attn_requested": "sdpa", "tf5_attn": "sdpa451", "sdpa_policy": "on", "args": {"model": "llama", "out": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/smoke/longctx_gs15_llama", "lengths": "16384", "modes": "fp,fake,packed", "styles": "full,chunked,forced", "attn": "sdpa", "inputs": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/longctx/inputs", "chunk": 2048, "yarn": 4.0, "new": 64, "topk": 256}, "flash_attn": null, "kivi_gemv": "/usr/local/lib/python3.12/dist-packages/kivi_gemv.cpython-312-x86_64-linux-gnu.so"}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:41,  6.98it/s]Loading weights:   1%|          | 2/291 [00:00<00:41,  6.97it/s]Loading weights:   5%|▍         | 14/291 [00:00<00:05, 47.41it/s]Loading weights:   9%|▉         | 27/291 [00:00<00:03, 74.15it/s]Loading weights:  13%|█▎        | 37/291 [00:00<00:03, 81.16it/s]Loading weights:  16%|█▌        | 46/291 [00:00<00:02, 83.70it/s]Loading weights:  20%|█▉        | 58/291 [00:00<00:02, 87.83it/s]Loading weights:  23%|██▎       | 68/291 [00:00<00:02, 87.07it/s]Loading weights:  27%|██▋       | 78/291 [00:01<00:02, 86.22it/s]Loading weights:  30%|██▉       | 87/291 [00:01<00:02, 86.14it/s]Loading weights:  33%|███▎      | 96/291 [00:01<00:02, 86.40it/s]Loading weights:  37%|███▋      | 107/291 [00:01<00:01, 92.79it/s]Loading weights:  40%|████      | 117/291 [00:01<00:01, 92.53it/s]Loading weights:  44%|████▎     | 127/291 [00:01<00:01, 88.74it/s]Loading weights:  47%|████▋     | 136/291 [00:01<00:01, 84.90it/s]Loading weights:  50%|████▉     | 145/291 [00:01<00:01, 82.57it/s]Loading weights:  53%|█████▎    | 154/291 [00:01<00:01, 80.66it/s]Loading weights:  56%|█████▌    | 163/291 [00:02<00:01, 81.21it/s]Loading weights:  59%|█████▉    | 172/291 [00:02<00:01, 82.72it/s]Loading weights:  62%|██████▏   | 181/291 [00:02<00:01, 83.91it/s]Loading weights:  65%|██████▌   | 190/291 [00:02<00:01, 85.38it/s]Loading weights:  69%|██████▊   | 200/291 [00:02<00:01, 89.41it/s]Loading weights:  73%|███████▎  | 211/291 [00:02<00:00, 88.92it/s]Loading weights:  76%|███████▌  | 221/291 [00:02<00:00, 86.04it/s]Loading weights:  79%|███████▉  | 231/291 [00:02<00:00, 84.06it/s]Loading weights:  82%|████████▏ | 240/291 [00:02<00:00, 85.44it/s]Loading weights:  87%|████████▋ | 252/291 [00:03<00:00, 93.41it/s]Loading weights:  90%|█████████ | 262/291 [00:03<00:00, 92.30it/s]Loading weights:  93%|█████████▎| 272/291 [00:03<00:00, 92.93it/s]Loading weights:  97%|█████████▋| 282/291 [00:03<00:00, 93.91it/s]Loading weights: 100%|██████████| 291/291 [00:03<00:00, 83.46it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0045/code/longctx_validate.py", line 135, in <module>
+    M = UF.get_hfmodel(MP[a.model], dtype=torch.bfloat16, device_map={'': 0}, attn_implementation=a.attn); M.eval()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search_tf5/utils/func.py", line 785, in get_hfmodel
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4495, in from_pretrained
+    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3921, in set_use_kernels
+    kernelize(self, device_map=device_map)
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 341, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 544, in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/kernelize.py", line 273, in kernelize
+    kernelize_layer(
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 690, in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 822, in _get_layer_memoize
+    layer = repo.load()
+            ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 148, in load
+    kernel = get_kernel(
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/load.py", line 194, in get_kernel
+    return get_kernel_with_resolver(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/load.py", line 114, in get_kernel_with_resolver
+    tree = resolve_kernel_tree(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/deps.py", line 115, in resolve_kernel_tree
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel) if resolver else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/resolver.py", line 293, in resolve
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/resolver.py", line 387, in resolve
+    revision = resolve_kernel_version(kernel.repo_id, kernel.version, local_files_only=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/_versions.py", line 214, in resolve_kernel_version
+    version_ref = resolve_version_spec_as_ref(repo_id, version.version, local_files_only=local_files_only)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/_versions.py", line 79, in resolve_version_spec_as_ref
+    raise ValueError(
+ValueError: Version 2 of 'kernels-community/rotary' is not available in the local cache and Hugging Face Hub is in offline mode. Download the kernel while online first, or pass an explicit `revision=<commit>`.
+EXIT 1 1796696762

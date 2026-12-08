@@ -1,8 +1,18 @@
-{"check": "K1 rel_diff jsd_gov", "expected": 0.05, "actual": 0.050000000000000024, "ok": true}
-{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.04999999999999997, "ok": true}
+{"check": "K0 complete + finalize.done", "expected": [true, true, true], "actual": [true, true, true], "ok": true}
+{"check": "K0 score.py row value = share of passing units, met iff all criteria pass", "expected": {"llama": [0.8571428571428571, false], "qwen3": [0.9, false]}, "actual": {"llama": ["not met", 0.8571428571428571], "qwen3": ["not met", 0.9]}, "ok": true}
+{"check": "K6 packed == fake: rel_diff all 0, every criterion passes, finalize.done", "expected": [0.0, true, true], "actual": [0.0, true, true], "ok": true}
+{"check": "K6 score.py verdict / rows", "expected": ["promote", "met 1.0", "met 1.0"], "actual": ["promote", {"qwen3": ["met", 1.0], "llama": ["met", 1.0]}], "ok": true}
+{"check": "K1 rel_diff jsd_gov", "expected": 0.05, "actual": 0.050000000000000065, "ok": true}
+{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.05, "ok": true}
 {"check": "K1 c2 fails, b3_g32_t1 listed", "expected": true, "actual": true, "ok": true}
 {"check": "K2 diff_pp json s0le6", "expected": -50.0, "actual": -50.0, "ok": true}
 {"check": "K2 c3_json fails s0le6", "expected": ["s0le6"], "actual": ["s0le6"], "ok": true}
 {"check": "K3 c1_rank_gov identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
 {"check": "K3 c1_rank_wiki identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
+{"check": "K123 score.py verdict / rows", "expected": ["hold", "not met", "not met"], "actual": ["hold", {"qwen3": ["not met", 0.8], "llama": ["not met", 0.5714285714285714]}], "ok": true}
+{"check": "K123 score.py llama breakdown names the failing criteria", "expected": ["acceptance_c1_rank", "acceptance_c2_rel_J"], "actual": ["acceptance_c1_rank", "acceptance_c2_rel_J"], "ok": true}
+{"check": "K4 llama incomplete: 1 missing row (b3_g32_t1/niah), all llama criteria fail, no finalize.done", "expected": [1, {"b3_g32_t1/niah": 1}, false, false], "actual": [1, {"b3_g32_t1/niah": 1}, false, false], "ok": true}
+{"check": "K4 qwen3 complete, its criteria as in K0", "expected": true, "actual": true, "ok": true}
+{"check": "K4 score.py rows: llama not met, value 0 on every llama unit", "expected": ["not met", 0.0], "actual": ["not met", 0.0], "ok": true}
+{"check": "K5 tie in fake, broken in packed: identical / tau_b / pass", "expected": [false, null, false], "actual": [false, null, false], "ok": true}
 KNOWN_ANSWER PASS

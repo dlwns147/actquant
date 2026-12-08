@@ -2,6 +2,69 @@ status: running       # running | smoke_pending | done | failed | infeasible | b
 
 # Report E-0049
 
+## Fix round exec_5 (audit_2, class D: equal stored bytes). Status: running
+- **Full run (running):** E-0049-bm-s0 … s5 were launched 2026-12-08 22:12 UTC on gs15 (container 163f1ef530de).
+  - Shards s0-s2 run on GPU 6 (pids 10041, 10121, 10201). Shards s3-s5 run on GPU 7 (pids 10218, 10298, 10441).
+  - Each shard covers 33-34 items at about 125 s per item (3 processes share each GPU). Expected end is about 23:25 UTC.
+  - Logs: results/logs/E-0049-bm-s*.log. Every job appends its own end line to jobs.jsonl.
+- **Next step (PI or a new executor call):** once all six logs show `EXIT 0`, run `bash experiments/E-0049/code/finalize.sh`, then `python scripts/score.py experiments/E-0049 --out experiments/E-0049/verdict.json`. Then fill in the result below.
+  - The current verdict.json is still the nominal-budget exec_3 result. Its v2 copy is not separately saved; it is reproduced as the `_nominal` rows by the new finalize.
+- **What changed:**
+  - **Allocator (code/bytealloc.py, CPU).** The GGA costs in results/calib/alloc.json and the two-stage plan are unchanged: the Eq. 10 DP, then 32 FP16 pivots by largest residual risk, then the Eq. 11 DP. The constraint now counts stored bits:
+    - INT4/6/8: payload plus FP16 scales (R per key row and c per value column).
+    - INT2: payload plus R per key row and 32-value group, plus c.
+    - FP16 pivots: charged at 16 bits per value.
+    - The budget is uniform's own stored size, total ≤ budget.
+  - **Registered rows (code/finalize.py).** `gga_minus_uniform_nll_4bit(_lower95)` now reads **gga4_bm − uni4**. Both values come from the same tf_bm batch at 4.2500 bits per value.
+  - **Nominal-budget pair kept separately.** gga4 − uni4 is labelled `gga_minus_uniform_nll_4bit_nominal(_lower95)`.
+  - **6-bit descriptive row.** `gga_minus_uniform_nll_6bit` is now gga6_bm − uni6.
+  - **Only new arms were run.** They are teacher-forced on the 200 saved FP traces (results/trace; these were present, so nothing was regenerated). The batch holds fp, uni4, gga4, gga4_bm, gga4_bm_eq, uni6 and gga6_bm:
+    - uni4, gga4 and uni6 are recomputed only as a same-batch reference and reproduction check.
+    - fp is the KL reference.
+- **Bits per state value, every arm** (results/calib/alloc_bytes.json; 768 GDN heads × 128×128):
+
+| arm | INT2/4/6/8/FP16 heads | payload | scales | **total** |
+|---|---|---|---|---|
+| uni4 | 0/768/0/0/0 | 4.0000 | 0.2500 | **4.2500** |
+| **gga4_bm** (registered; byte-matched, 32 pivots) | 448/146/108/34/32 | 3.7917 | 0.4583 | **4.2500** |
+| gga4_bm_eq (byte-matched, Eq. 10 only) | 373/175/137/83/0 | 3.8177 | 0.4321 | **4.2498** |
+| gga4_eq (nominal, Eq. 10 only) | 357/155/155/101/0 | 4.0000 | 0.4243 | 4.4243 |
+| gga4 (nominal; previously registered) | 358/156/150/72/32 | 4.3333 | 0.4144 | 4.7477 |
+| uni4p | 0/736/0/0/32 | 4.5000 | 0.2396 | 4.7396 |
+| uni6 | 0/0/768/0/0 | 6.0000 | 0.2500 | **6.2500** |
+| **gga6_bm** (byte-matched, menu {4,6,8}, 32 pivots) | 0/351/190/195/32 | 6.0104 | 0.2396 | **6.2500** |
+| gga6_bm_eq = gga6_eq (identical table) | 0/283/202/283/0 | 6.0000 | 0.2500 | 6.2500 |
+| gga6 (nominal) | 0/283/202/251/32 | 6.3333 | 0.2396 | 6.5729 |
+| uni6p | 0/0/736/0/32 | 6.4167 | 0.2396 | 6.6562 |
+
+  - GGA cost objective (median-normalised, non-pivot heads):
+    - @4: gga4_bm_eq 10069 and gga4_bm 20068, against nominal gga4_eq 7449 and gga4 6199. Under byte accounting, the 32 pivots cost 128 units each and leave less for the other heads. The pivot plan's objective is now twice the no-pivot plan's.
+    - @6: gga6_bm 812 against gga6 621 and gga6_eq 2366.
+  - The byte-matched 4-bit pivot set differs from the nominal one. At 6 bits it is the same.
+- **Smoke (E-0049-bm-smoke and E-0049-bm-smoke2, GPU 6, both EXIT 0).** Details are in results/smoke/smoke.md, fix-round section.
+  - The regenerated w.pt has segment starts equal to alloc.json and w range [0.431, 4.063], matching the original [0.43, 4.06].
+  - Reproduction against the saved tf rows:
+    - m0: uni4 0.2067, gga4 0.1820, fp 0.1516 (all equal).
+    - m17: uni4 0.2601 and gga4 0.2515 (equal).
+  - score.py on 2 items: problems [], lock_ok, both rows have values.
+    - win +0.00928 (n 2)
+    - kill −0.01781
+  - Known-answer contrast: d(m0) −0.00454 and d(m17) +0.02311, which reproduce both values to 1e-9.
+  - Code hash of the smoked job code: `9cd6c747b4083c16bd3c6a6ac101cc8874dccc1de0378fbfcf5f1b01fbf19791`. Full-run hash: `201e3ea29811004925070e07371581a43691865603dc97810f6c2305e70c42f1`. Only launch_bm.sh and finalize.sh were added after the smoke.
+- **First full-run items (facts, 3 items, not a result):**
+  - gga4_bm − uni4: m0 −0.0045, m1 +0.0053, m3 +0.0031.
+  - gga4_bm_eq − uni4: −0.0234, −0.0110, −0.0169.
+  - gga6_bm − uni6: −0.0039, −0.0020, −0.0040.
+  - In the 2-item smoke, m17 gave gga4_bm − uni4 = +0.0231 (GGA worse).
+- **Nonblocking reading (audit_2, recorded as instructed).** The nominal-budget gain is a full-trace fidelity gain on Qwen3.5-4B (teacher-forced trace NLL and KL to FP), not an answer-accuracy gain:
+  - The gain is strongest late in the trace: +0.0037 in [0,256) (GGA worse), −0.0045 in [256,1024), and −0.0211 from 1024 on.
+  - Item 242: gga4 had the better trace NLL (0.1772 vs 0.1965) but answered 32277, while uni4 answered 32348 (correct).
+  - 6-bit free-running accuracy gga6 − uni6 = −0.5 pp (7 wins, 8 losses).
+  - Free-answer accuracy and lookup confidence are separate, unregistered endpoints.
+- **GPU-h:** the original run took 8.8, the smoke ≈ 0.05, and this run is expected to take ≈ 2 × 1.2 = 2.4. Total ≈ 11.3 of the 12 budgeted.
+- **Files changed outside the experiment:** none.
+
+### Previous result (nominal budget; superseded as the registered reading by the byte-matched rows above)
 Result (verdict.json, re-scored in exec_3 with the v2 per-item contract: `promote`, problems [], notes [], lock_ok):
 - Win row `gga_minus_uniform_nll_4bit`: **−0.01166**. It is the mean of 200 paired per-item differences (gga4 − uni4).
   - score.py paired bootstrap ci95: [−0.01280, −0.01057]
@@ -159,6 +222,17 @@ The paper's own GGA@4 histogram (Qwen3.5-4B, Table 2) is INT2/4/6/8/FP16 = 369/1
   - Kept the v1 per_unit and verdict files. Re-ran finalize (NO_PULL=1) and score.py: promote, n 200.
   - Re-smoked the new finalize on the smoke rows (smoke.md v2 section, known-answer contrast). Code hash 93bb884c42b53988….
   - Files changed: experiments/E-0049/{code/finalize.py, code/finalize.sh, report.md, verdict.json, results/{per_unit.jsonl, per_unit.v1.jsonl (new), verdict.v1.json (new), metrics.json, summary.md, outputs.jsonl (rewritten, same rows), finalize.log, finalize.done}, results/smoke/{per_unit.jsonl, per_unit.v1.jsonl (new), score.json, score.v1.json (new), metrics.json, summary.md, outputs.jsonl, smoke.md}}. Nothing outside the experiment.
+
+- 2026-12-08 exec_5 (fix round after audit_2; exec_4 had been killed by the container recreation before it ran anything):
+  - Byte-accounted allocator: code/bytealloc.py → results/calib/alloc_bytes.json, plus bytealloc.log.
+  - Regenerated the lost results/calib/w.pt with code/rowimpact.py. Its segment starts equal alloc.json's.
+  - Wrote code/run_bm.py for the teacher-forced byte-matched arms on the saved traces, and code/job.sh as the local launcher (rules 4-6).
+  - Extended code/finalize.py: the registered rows now read gga4_bm − uni4, the nominal rows are labelled `_nominal`, and there are new bit-accounting, tf_bm and reproduction tables.
+  - Rewrote code/finalize.sh for local SSD paths and tf_bm checks. Added code/launch_bm.sh.
+  - common49.py: replaced the stale /NAS paths with /SSD/actquant_rloop/work/… (EXP, search_tf5).
+  - Smokes: E-0049-bm-smoke and bm-smoke2 (GPU 6, EXIT 0), then score.py on smoke (problems []).
+  - Launched E-0049-bm-s0..s5 on GPUs 6 and 7. Status: running.
+  - Files changed: experiments/E-0049/{report.md, jobs.jsonl, code/{bytealloc.py, rowimpact.py, run_bm.py, job.sh, launch_bm.sh (new), finalize.py, finalize.sh, common49.py}, results/calib/{alloc_bytes.json, bytealloc.log, w.pt} (new), results/logs/E-0049-bm-*.log (new), results/tf_bm/ (written by running jobs), results/smoke/{tf_bm/shard0.jsonl, finalize_bm.log, per_unit.v2.jsonl, score.v2.json (new), per_unit.jsonl, score.json, metrics.json, summary.md, outputs.jsonl, smoke.md}}. Nothing outside the experiment.
 
 ## Breakdown and outputs
 All arms are on Qwen3.5-4B, so the model factor has one level. Every arm of an item runs in the same batch and job.
@@ -444,6 +518,10 @@ Paired differences (mean, SE, lower95, n; negative = first arm better):
 - Earlier (exec_2): none. Every shard ended EXIT 0, finalize passed (200 items per phase), and score.py reported no problems.
 
 ## Cleanup
+- exec_5: created no temporary files. Nothing on /SSD/actquant_rloop/E-0049 (not recreated), Slurm or /home1.
+  - Left on purpose: results/calib/w.pt (393 KB), which the running jobs and any rerun need.
+  - Also left: results/smoke/tf_bm, finalize_bm.log and the v2 copies, which smoke.md cites. The six running jobs write to results/tf_bm and results/logs.
+  - The old code/launch.sh (gs15 tools path, exec_1) is kept as the record of the original full run.
 - exec_3: created only the temporary log results/tmp_smoke_fin.log (< 10 KB) and deleted it. Nothing on gs15, Slurm or under /home1/leesangjun. The v1 files are kept on purpose, because the audit cites the v1 contract.
 - exec_2 (2026-12-09) deleted:
   - with tools/gs15/clean.sh E-0049: gs15 /SSD/actquant_rloop/E-0049 (509 MB, which included HOME/.local with math_verify) and the containers aqrl_E-0049_E-0049-full-s0..s5

@@ -1,14 +1,38 @@
-# E-0051 smoke (exec_3 CPU part; exec_4 GPU unit test; exec_5 production-scorer smoke, 2026-12-09)
+# E-0051 smoke (exec_6 fix round after launch_1, 2026-12-09; earlier rounds: exec_3..exec_5)
 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum` in experiments/E-0051), final, for the pre-launch check:
-`b3d4bb7b125b34ff67855b1ebe3a932cc47bcaa66e5fbd29b9feab07e1122fe4`.
-The smoke jobs E-0051-smoke3-* ran code_rev 5cc7ccc29754b56f (first 16 hex of the same hash then); the only files
-added or changed after their launch are code/launch.sh, code/finalize.sh (wrappers, not run by the smoke) and
-code/known_answer.py (the contrast below). run51.py, packed_ext.py, packed3.py, csrc/, finalize.py, job.sh are the
-smoked versions.
+`aa401c4685ab19b7ed439486e80b9238dc65634bc839c045371f465c9923c675`.
+E-0051-unit6-gpu / E-0051-smoke4-* ran code_rev 95deb4e0… / 93098ec4… (first 16 hex of the same hash at their launch). The
+differences from the final hash: code/__pycache__/*.pyc (written by Python at import / py_compile; deleted after the
+smoke) and code/known_answer.py (the contrast below, edited after the smoke and then run). run51.py, prep_inputs.py,
+finalize.py, packed_ext.py, packed3.py, csrc/, job.sh, launch.sh are the smoked versions; finalize.sh is a wrapper of
+the smoked finalize.py (not run by the smoke).
 
-## Sanity test 1: unit51.py on the GPU (E-0051-unit5-gpu, gs15 gpu0, rc 0, results/smoke/unit51_cuda.json)
-Log: results/logs/E-0051-unit5-gpu.log. (E-0051-unit4-gpu: same checks all passed, then rc 1 on writing the JSON
+## exec_6 changes (launch_1.md issues)
+1. FP16 reference: run51.py loads the reference model with torch.float16 (asserted; info.json fp_dtype "torch.float16";
+   non-finite FP logits are counted into the row's nan: 0 in the smoke).
+2. stride 128: the registered J value is the mean over positions 0 / 128 / 256 / 384 of the 512-token window (the
+   aligned reference and mode predictions of tokens L-512, L-384, L-256, L-128), as the brief directs; the all-512
+   mean is kept as value_all512 (per_unit metric jsd_*_all512). See report.md Problems: in the project's own J
+   (search_tf5 utils/eval.py eval_loss, prefill_prompt + last_tokens 512 + stride 128) "stride" is the chunk size in
+   which the 512 answer tokens are fed through the cache and ALL 512 positions are scored.
+3. json_kv inputs rebuilt (prep_inputs.py --json_only, results/logs/E-0051-prep-json16k.log, rc 0): largest number of
+   pairs whose fully tokenized prompt has <= 16,384 - 40 tokens; queried pair = pairs[round(depth (N-1))] of that N;
+   asserted in prep and again in run51.py (prompt + 40 generated <= 16,384). Qwen3 16,273-16,344 tokens (241-244
+   pairs), Llama 16,294-16,344 (327-334 pairs); before: 16,835-17,363. Same seeds, same depths.
+4. finalize.py: expected configuration ids per model (--expect, names from cfgs.json) and item ids per task (--n_items)
+   in both modes; missing / unexpected listed; every criterion's pass_ requires the model complete (pass_computed keeps
+   the raw value); finalize.done only when every expected model is complete.
+5. c1: identity by tie-aware ranks (scipy rankdata 'min'), else Kendall tau-b >= 0.9.
+6. score.py path: per_unit.jsonl gets metric "acceptance", group = model, one unit per criterion (c0 completeness,
+   c1 per corpus, c2 per configuration x corpus, c3 exact per configuration x task, c3 order per task, c4), value 1 pass
+   / 0 fail. score.py reads no criteria from anywhere but a ```predictions block in prereg.md, which this prereg lacks,
+   so on the real experiment it still returns verdict "none" (below); the rows make a predictions block
+   `{role: win, metric: acceptance, group: <model>, direction: above, threshold: 0.999}` decide exactly the registered
+   criteria (shown on a scratch copy in the known-answer contrast).
+
+## Sanity test 1: unit51.py on the GPU (exec_6 re-run E-0051-unit6-gpu, gs15 gpu0, rc 0, 8 s, results/smoke/unit51_cuda.json)
+Log: results/logs/E-0051-unit6-gpu.log (PASS A-D, values as below within the stated tolerances; D: qk max rel 7.1e-7, pv 3.2e-7). Earlier: E-0051-unit5-gpu (same result). (E-0051-unit4-gpu: same checks all passed, then rc 1 on writing the JSON
 — results/smoke/ path missing in that run; E-0051-unit3-cpu: CPU run, check C failed — superseded by the GPU run.)
 
 | check | expected | actual | tolerance |
@@ -32,22 +56,59 @@ Log: results/logs/E-0051-unit5-gpu.log. (E-0051-unit4-gpu: same checks all passe
 Expected: K / V bit-identical (frac 1.0), identical prefill logits (sdpa prefill in both modes), decode logits differ at
 bf16 rounding of the attention output only (tolerance: top-1 same, max abs <= 0.25 logits). Actual: as above, pass.
 
-## Production-scorer smoke (E-0051-smoke3-qwen3 gpu0 rc 0 129 s; E-0051-smoke3-llama gpu1 rc 0 180 s)
-run51.py, 1 gov + 1 wiki window, 2 json_kv, 2 niah per configuration, both modes; finalize.py --raw results/smoke/raw
---out results/smoke -> per_unit.jsonl (36 lines, by: model / configuration / metric / context_length),
-outputs.jsonl (18), metrics.json, acceptance.json, breakdown.md, finalize.done.
-finalize.py's acceptance (results/smoke/finalize_out.txt): every row true for both models (c1 rank gov / wiki, c2 rel J,
-c3 json / niah, c4 no error / NaN); worst |rel J| 0.89% (llama/b2_g128_t1 gov).
+## Sanity test 2: per-configuration cache parity inside run51.py (phase `sanity`, gov window 0, prefill 7,680 tokens)
+| configuration | K / V frac equal min | masks equal | prefill logit max abs | decode-1 logit max abs | decode-1 top-1 same |
+|---|---|---|---|---|---|
+| qwen3/s0le6 (AWQ W, KIVI 2/3/4 mixed, ThinK, sink 8, Hadamard) | 1.0 / 1.0 | yes / yes | 0.0 | 0.1875 | yes |
+| llama/b3_g32_t1 (3-bit packed3 path, ThinK) | 1.0 / 1.0 | yes / yes | 0.0 | 0.125 | yes |
+| llama/b2_g128_t1 | 1.0 / 1.0 | yes / yes | 0.0 | 0.125 | yes |
+Expected: K / V bit-identical (frac 1.0), identical prefill logits, decode logits differ at bf16 rounding of the
+attention output only (tolerance: top-1 same, max abs <= 0.25 logits). Actual (E-0051-smoke4-*): as above, pass.
 
-`python scripts/score.py experiments/E-0051 --results results/smoke` (results/smoke/score_out.txt):
-verdict "none", lock_ok true, problems: ["no ```predictions block with rows in prereg.md"]. The prereg is an
-engineering prereg without a predictions block, so score.py has no win / kill rows to fill; the acceptance rows are
-evaluated by finalize.py (acceptance.json). Fixing this needs a prereg revision by the PI (executors may not edit it).
+## Production-scorer smoke (E-0051-smoke4-qwen3 gpu0 rc 0 129 s; E-0051-smoke4-llama gpu1 rc 0 179 s)
+run51.py, 1 gov + 1 wiki window, 2 json_kv, 2 niah per configuration, both modes; `finalize.py --raw results/smoke/raw
+--out results/smoke --cfgs_json results/inputs/cfgs.json --expect 'qwen3=s0le6;llama=b3_g32_t1,b2_g128_t1'
+--n_items gov=1,wiki=1,json=2,niah=2` -> per_unit.jsonl (72 lines: 36 metric rows, 12 jsd_*_all512 rows, 24
+acceptance rows; by: model / configuration / metric / context_length), outputs.jsonl (18), metrics.json,
+acceptance.json, breakdown.md, finalize.done (both models complete).
+finalize.py acceptance (results/smoke/finalize_out.txt): c0 complete, c1 rank gov / wiki, c3 json / niah, c4 pass for
+both models; **c2 fails for both** on the 4-position J (|rel J|: qwen3/s0le6 gov +2.83%; llama/b2_g128_t1 wiki +7.93%,
+llama/b3_g32_t1 wiki -3.29%; the all-512 rel J of the same windows: -0.07%, +0.57%, +0.03%, all |.| <= 0.94%).
+Position 0 is the prefill logit (identical in both modes), so the 4-position value differs through 3 tokens per window.
 
-## Known-answer contrast (code/known_answer.py on a copy of the smoke raw outputs; results/smoke/known_answer.txt)
-| case | change to the packed arm | registered difference: predicted | computed by finalize.py |
+`python scripts/score.py experiments/E-0051 --results results/smoke` (results/smoke/score_out.txt): verdict "none",
+lock_ok true, problems ["no ```predictions block with rows in prereg.md"], checks []: no win / kill row exists to show a
+value (the prereg has none; see report.md Problems).
+
+## Known-answer contrast (code/known_answer.py on copies of the smoke raw outputs; results/smoke/known_answer.txt)
+| case | change | registered difference: predicted | computed (finalize.py / score.py) |
 |---|---|---|---|
-| K1 llama/b3_g32_t1 | packed J := fake J x 1.05 | rel_diff (J_p - J_f) / J_f = +0.0500 on gov and wiki; c2 fails, b3_g32_t1 listed | +0.0500 / +0.0500; listed |
+| K0 | none | complete, finalize.done; score.py row = share of passing acceptance units, met iff all pass | as predicted (qwen3 0.9, llama 0.857, both not met: c2) |
+| K6 | packed := fake on every row | rel_diff 0, diff_pp 0, all criteria pass; score.py promote, rows 1.0 | as predicted |
+| K1 llama/b3_g32_t1 | packed J := fake J x 1.05 | rel_diff (J_p - J_f) / J_f = +0.0500 gov and wiki; c2 fails, listed | +0.0500 / +0.0500; listed |
 | K2 qwen3/s0le6 | json_000 packed exact 1 -> 0 (n = 2) | diff_pp = -50.0; c3_json fails for s0le6 | -50.0; fails = [s0le6] |
-| K3 llama/b2_g128_t1 | packed J := 0.5 x fake J of b3_g32_t1 | ranking flips: identical false, tau_b = -1, c1 fails | false, -1.0, fail (gov and wiki) |
-KNOWN_ANSWER PASS.
+| K3 llama/b2_g128_t1 | packed J := 0.5 x fake J of b3_g32_t1 | ranks flip: identical false, tau_b -1, c1 fails | false, -1.0, fail (gov, wiki) |
+| K1+K2+K3 via score.py | | hold, both rows not met; llama breakdown names c1_rank and c2_rel_J | as predicted |
+| K4 | llama/b3_g32_t1 niah_001 packed row deleted | 1 missing row, all llama criteria fail, no finalize.done; score.py llama 0.0 not met | as predicted |
+| K5 llama gov | fake tie (b2 := b3), packed breaks it (0.9 x) | tie-aware identical false, tau_b undefined, c1 fails (argsort would say identical) | false, None, fail |
+
+```
+{"check": "K0 complete + finalize.done", "expected": [true, true, true], "actual": [true, true, true], "ok": true}
+{"check": "K0 score.py row value = share of passing units, met iff all criteria pass", "expected": {"llama": [0.8571428571428571, false], "qwen3": [0.9, false]}, "actual": {"llama": ["not met", 0.8571428571428571], "qwen3": ["not met", 0.9]}, "ok": true}
+{"check": "K6 packed == fake: rel_diff all 0, every criterion passes, finalize.done", "expected": [0.0, true, true], "actual": [0.0, true, true], "ok": true}
+{"check": "K6 score.py verdict / rows", "expected": ["promote", "met 1.0", "met 1.0"], "actual": ["promote", {"qwen3": ["met", 1.0], "llama": ["met", 1.0]}], "ok": true}
+{"check": "K1 rel_diff jsd_gov", "expected": 0.05, "actual": 0.050000000000000065, "ok": true}
+{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.05, "ok": true}
+{"check": "K1 c2 fails, b3_g32_t1 listed", "expected": true, "actual": true, "ok": true}
+{"check": "K2 diff_pp json s0le6", "expected": -50.0, "actual": -50.0, "ok": true}
+{"check": "K2 c3_json fails s0le6", "expected": ["s0le6"], "actual": ["s0le6"], "ok": true}
+{"check": "K3 c1_rank_gov identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
+{"check": "K3 c1_rank_wiki identical / tau_b", "expected": [false, -1.0], "actual": [false, -1.0], "ok": true}
+{"check": "K123 score.py verdict / rows", "expected": ["hold", "not met", "not met"], "actual": ["hold", {"qwen3": ["not met", 0.8], "llama": ["not met", 0.5714285714285714]}], "ok": true}
+{"check": "K123 score.py llama breakdown names the failing criteria", "expected": ["acceptance_c1_rank", "acceptance_c2_rel_J"], "actual": ["acceptance_c1_rank", "acceptance_c2_rel_J"], "ok": true}
+{"check": "K4 llama incomplete: 1 missing row (b3_g32_t1/niah), all llama criteria fail, no finalize.done", "expected": [1, {"b3_g32_t1/niah": 1}, false, false], "actual": [1, {"b3_g32_t1/niah": 1}, false, false], "ok": true}
+{"check": "K4 qwen3 complete, its criteria as in K0", "expected": true, "actual": true, "ok": true}
+{"check": "K4 score.py rows: llama not met, value 0 on every llama unit", "expected": ["not met", 0.0], "actual": ["not met", 0.0], "ok": true}
+{"check": "K5 tie in fake, broken in packed: identical / tau_b / pass", "expected": [false, null, false], "actual": [false, null, false], "ok": true}
+KNOWN_ANSWER PASS
+```
