@@ -1,15 +1,45 @@
-status: running        # running | smoke_pending | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | done | failed | infeasible | blocked
 
 # Report E-0050
 
-Full run in progress on gs15 (RTXPro6000, tf5 image, sdpa in every arm).
-- Run ids: E-0050-full-s0 … E-0050-full-s7, on gs15 GPUs 0-7, one shard per GPU, items i % 8.
-  - s0 first computes the DIR calibration and the DP. s1 first computes the ACC calibration.
-  - The other shards run their FP traces, then wait for results/calib/alloc50.json.
-- Prereg sanity passed: gga4 − uni4 = −0.01161 vs E-0049's −0.01166 (|Δ| 0.00006, tolerance 0.002).
-- Smoke passed through score.py (problems [], lock_ok).
-- When all 8 shards end, the PI check runs: `NSH=8 bash experiments/E-0050/code/finalize.sh`, then
-  `python scripts/score.py experiments/E-0050 --out experiments/E-0050/verdict.json`, then `bash tools/gs15/clean.sh E-0050`.
+**Score (scripts/score.py, verdict.json): verdict `kill`, problems [], lock_ok true** (prereg sha256 b796d1a1ee6c73b8…).
+Code hash after the fix round: 2a525c172c7706085682b38047a2c2b048a195a7588aa0d0ed7679f3eaf559a5.
+
+| role | metric | group (vs) | threshold | value | bootstrap ci95 | n | status |
+|---|---|---|---|---|---|---|---|
+| win | trace_nll_4bit | DIR (GGA) | below −0.003 | +0.08529 | [+0.08217, +0.08849] | 300 paired | not met |
+| win | trace_nll_4bit | DIR (ACC) | below 0 | +0.08625 | [+0.08302, +0.08946] | 300 paired | not met |
+| win | greedy_acc_4bit | DIR (GGA) | above 0 | −0.14000 | [−0.18333, −0.10000] | 300 paired | not met |
+| win | trace_nll_6bit | DIR (GGA) | below 0.0005 | +0.01434 | [+0.01361, +0.01506] | 300 paired | not met |
+| win | mech_m1_minus_m2_upper95 | all | below 0 | +0.00016 | [−0.00031, +0.00064] * | 100 | not met |
+| kill | greedy_acc_4bit_upper95 | DIR_vs_GGA | below 0 | −0.09855 | [−0.14188, −0.06188] * | 300 | **met** |
+
+\* The two upper-bound rows are now written per item (fix round exec_2, see "Fix round" below). The row value is the
+registered paired 95% upper bound, exactly equal to the earlier aggregate. The score.py ci95 on these two rows is the
+bootstrap spread of that upper bound; it is not the interval of the difference itself.
+
+## Fix round (exec_2, 2026-12-09): the two upper-bound rows
+- Before: score.py returned `invalid`. It flagged mech_m1_minus_m2_upper95/all and greedy_acc_4bit_upper95/DIR_vs_GGA:
+  each was one aggregate row with 1 unit.
+- Change, in code/finalize50.py only: the new function `emit_upper_items` writes one row per item.
+  - value_i = d_i + 1.96·SE(d)
+  - greedy: d_i = correct(dir4) − correct(gga4), 300 items, unit `4bit:gen:<idx>`
+  - mech: d_i = NLL(M1) − NLL(M2), 100 items, unit `4bit:mech:<idx>`
+  - SE is the paired SE over all items.
+  - So the row mean score.py computes is exactly mean(d) + 1.96 SE, the registered estimand. Each row carries `by`: the item's subject and level, state_bits 4, position_bin all.
+  - The plain d_i are also written, as rows `info_greedy_acc_4bit_upper95_paired_diff`, `info_mech_m1_minus_m2_upper95_paired_diff` and `info_greedy_acc_6bit_upper95_paired_diff`. They are not registered and not scored.
+  - The informational 6-bit upper bound is written the same way.
+- Why not plain d_i under the registered names: score.py would then score their mean. For mech that is −0.00034, which would meet the win row "below 0", although the registered upper bound (+0.00016) does not. So plain d_i would change the decision.
+- Check against the earlier aggregates (same numbers):
+  - greedy_acc_4bit_upper95 = −0.09855 (before −0.09855)
+  - mech upper95 = +0.00016 (before +0.00016)
+  - score.py's own bootstrap (2000, seed 0) on the plain paired-difference rows:
+    - greedy DIR−GGA: mean −0.14000, ci95 [−0.18000, −0.10000]. Upper end −0.100 vs the normal-approximation −0.0986.
+    - mech M1−M2: mean −0.00034, ci95 [−0.00085, +0.00015]. Upper end +0.00015 vs +0.00016.
+- Re-run: `python3 code/finalize50.py --res results --expect_items 300 --expect_mech 100` gives ok, 15,780 per_unit rows (was 14,383).
+  - 3 aggregate rows were removed, +1,400 per-item rows were added, and 0 other rows changed value (checked by key against the previous per_unit.jsonl).
+  - Then `python scripts/score.py experiments/E-0050 --out experiments/E-0050/verdict.json`.
+- finalize.sh was not re-run: it pulls from gs15 via /home1 paths. The PI already pulled the results; only finalize50.py was re-run.
 
 ## Milestones
 - [x] code written. All files are new, in experiments/E-0050/code/:
@@ -39,7 +69,7 @@ Full run in progress on gs15 (RTXPro6000, tf5 image, sdpa in every arm).
   - full-s1..s7: b46704f1fca25cfc…
   - Only files no job imports changed between them: finalize50.py (unit ids, re-run on the smoke outputs), finalize.sh, launch_rest.sh.
   - common50.py, calib50.py and run50.py are byte-identical to the smoke3 code.
-- [ ] done
+- [x] full run: 8 shards EXIT 0; PI pulled + finalized; fix round exec_2 made the two upper-bound rows per item; score.py: kill, problems [], lock_ok true
 
 ## What the arms are (facts of the implementation; every arm is one batch row of the same input)
 - uniform = uni4 / uni6: every head at 4 / 6 bits, no pivots. This is E-0049's uniform arm, and the sanity contrast uses it.
@@ -105,11 +135,132 @@ Runs E-0050-sanity2-s0..s6 (rows [uni4, gga4], E-0049's alloc), results/sanity/s
 - 2026-12-09 exec_1: wrote the code, ran 3 smokes (the last passed through score.py) and the sanity (passed), then launched the 8 full shards on gs15. The last 7 were launched by a time-limited helper.
   - Files changed: experiments/E-0050/{report.md, jobs.jsonl, code/*, results/smoke/*, results/sanity/*, results/logs/*}. Pulled mid-run (partial, superseded by finalize): results/{calib,trace}/.
   - Nothing outside the experiment was changed, apart from the helper's log process/helpers/E-0050-launch_rest.log and its line in process/helpers.txt (both written by kit.sh bg).
+- 2026-12-09 exec_2 (fix round, CPU only, no new measurement):
+  - finalize50.py now writes the two registered upper-bound rows per item (value d_i + 1.96·SE). Then reran finalize50.py and score.py: kill, problems [], lock_ok true. Filled in the score, the breakdown, the examples and the cleanup.
+  - Files changed: experiments/E-0050/{code/finalize50.py, results/per_unit.jsonl, results/metrics.json, results/summary.md, results/outputs.jsonl (regenerated, same content), results/finalize.log, results/finalize.done (one line appended), verdict.json, report.md}.
+  - Nothing outside the experiment.
 
 ## Breakdown and outputs
-Pending finalize.
+Sources: results/summary.md (full tables), verdict.json `checks[].by` (score.py per level), results/outputs.jsonl and results/gen/shard*.jsonl.
+Model: Qwen3.5-4B only. The 300 verdict items are the MATH-500 items not in E-0049.
 
-Smoke readings: 2 items, 192-token traces, mini calibration (2 segments × 128 decode steps). They carry no meaning for the hypothesis, and are shown only so the mechanism's scale is visible.
+### Bits (4 / 6), teacher-forced trace NLL per token (FP thinking traces, 2048 tokens)
+| arm | 4-bit nll | 4-bit KL to fp | 4-bit top1 = fp | 4-bit margin | 6-bit nll | 6-bit KL | 6-bit top1 = fp | 6-bit margin |
+|---|---|---|---|---|---|---|---|---|
+| fp | 0.1239 | 0 | 1 | 8.431 | | | | |
+| uniform | 0.1582 | 0.0372 | 0.9558 | 7.847 | 0.1305 | 0.0059 | 0.9815 | 8.231 |
+| GGA | 0.1471 | 0.0192 | 0.9671 | 7.726 | 0.1257 | 0.0013 | 0.9911 | 8.331 |
+| DIR | 0.2324 | 0.1143 | 0.9235 | 7.165 | 0.1401 | 0.0194 | 0.9678 | 8.123 |
+| ACC | 0.1462 | 0.0216 | 0.9649 | 7.734 | 0.1257 | 0.0014 | 0.9909 | 8.327 |
+
+- DIR − GGA trace NLL is positive at both bit widths: +0.0853 at 4 bits, +0.0143 at 6 bits.
+  - DIR is lower on 0/300 items at both widths.
+  - DIR's state relative error is 0.287 at 4 bits (GGA 0.118) and 0.066 at 6 bits (GGA 0.024).
+- ACC − GGA: −0.00096 at 4 bits, lower on 191/300 items, CI [−0.00126, −0.00066]. At 6 bits −0.00004, CI spans 0.
+  - ACC's KL to fp is higher than GGA's at both widths (+0.0024 / +0.0001). NLL and KL disagree in sign.
+
+### Position bins (paired DIR − GGA trace NLL, mean [95% CI], DIR lower on)
+| bits | [0,256) | [256,1024) | [1024,2048) (n 296) |
+|---|---|---|---|
+| 4 | +0.0390 [+0.0368, +0.0412], 3/300 | +0.0784 [+0.0749, +0.0820], 0/300 | +0.1015 [+0.0968, +0.1061], 0/296 |
+| 6 | +0.0027 [+0.0022, +0.0032], 78/300 | +0.0112 [+0.0106, +0.0119], 1/300 | +0.0199 [+0.0188, +0.0210], 3/296 |
+
+- The gap grows with decode position in every bin at both widths.
+- GGA vs uniform repeats E-0049's profile at 4 bits: worse in [0,256) (+0.0038) and better later (−0.0197 in [1024,2048)).
+- The registered rows use position_bin "all". score.py's position-bin levels show n 0, because the per-bin rows are separate metrics (trace_nll_{b}bit_bin*). The bin numbers above come from summary.md.
+
+### Subject and level (score.py per level)
+- trace_nll_4bit DIR − GGA is positive with a CI above 0 at every level (1-5: +0.089 … +0.083) and in every subject.
+  - Smallest: Precalculus +0.065 [0.058, 0.072]. Largest: Counting & Probability +0.106 [0.094, 0.118].
+  - 6 bits: every level and subject is positive, from +0.0116 (Precalculus) to +0.0186 (Geometry).
+- greedy_acc_4bit DIR − GGA by level:
+  - 1: −0.231
+  - 2: −0.170
+  - 3: −0.141
+  - 4: −0.178
+  - 5: −0.051 (GGA itself 0.05 at level 5)
+  - Every level's CI is below 0.
+- greedy_acc_4bit DIR − GGA by subject:
+  - Algebra −0.213 and Prealgebra −0.229 (CI below 0)
+  - Intermediate Algebra −0.016 [−0.048, 0] (GGA only 0.02 there)
+  - Counting & Probability and Geometry: CI reaches 0
+- The kill row's value per level, with the global SE shift (level mean d + 1.96·SE_all, so it is not a per-level bound):
+  - below 0 at levels 1-5
+  - above 0 only in Intermediate Algebra (+0.025)
+- mech M1 − M2 (upper-bound rows) by subject:
+  - Counting & Probability −0.0023 (n 5)
+  - Precalculus +0.0024 (n 12)
+  - the other subjects have CIs that span 0
+  - by level, all CIs span 0
+
+### Greedy generation (thinking on, 4096-token cap)
+| arm | acc @4 | cap hits @4 | think closed @4 | acc @6 | cap hits @6 | think closed @6 |
+|---|---|---|---|---|---|---|
+| fp | 0.210 | 237 | 70 | | | |
+| uniform | 0.113 | 266 | 40 | 0.183 | 245 | 59 |
+| GGA | 0.190 | 243 | 64 | 0.230 | 231 | 80 |
+| DIR | 0.050 | 285 | 15 | 0.173 | 248 | 59 |
+| ACC | 0.203 | 239 | 73 | 0.173 | 248 | 56 |
+
+- Paired accuracy differences:
+  - dir4 − gga4: −0.140, wins/losses 2/44, +42 cap hits
+  - acc4 − gga4: +0.013 [−0.033, +0.060], 27/23
+  - dir6 − gga6: −0.057 [−0.100, −0.013], 14/31
+  - acc6 − gga6: −0.057 [−0.098, −0.015], 12/29
+- Failure types counted in all 2,700 outputs (9 rows × 300 items):
+  - correct: 458, every one with `</think>` closed
+  - length_cap: 2,147. Of these, 2,089 hit the cap inside thinking and 58 hit it after `</think>`, before a boxed answer.
+  - repetition: 95
+  - wrong_answer: 0
+  - no_answer: 0
+  - So every incorrect output is a cap hit. The 4096-token cap decides accuracy: fp itself hits it on 237/300 items.
+- gga4 → dir4 transitions:
+  - correct → length_cap: 40
+  - correct → repetition: 4
+  - length_cap → repetition: 14
+  - repetition → length_cap: 14
+  - length_cap → correct: 2
+- gga6 → dir6 transitions:
+  - correct → length_cap: 30
+  - length_cap → correct: 13
+- On the 63 items fp solves, the arms solve:
+  - 4 bits: uniform 22, GGA 36, DIR 12, ACC 35
+  - 6 bits: uniform 37, GGA 44, DIR 34, ACC 36
+- Mean length of correct outputs: 2,069 to 2,405 tokens in every arm (DIR4 2,126).
+
+### Mechanism (100 items, uni4 base, edits on the 64 heads)
+- M1 − M2:
+  - all positions: −0.00034 [−0.00084, +0.00016], M1 lower on 52/100
+  - [0,256): +0.00005
+  - [256,1024): −0.00047 [−0.00110, +0.00017]
+- M1 − base: −0.00015 [−0.00064, +0.00034]. M2 − base: +0.00019 [−0.00028, +0.00066].
+- Verification, pooled:
+  - The feasible set F is 10.5% of (head, step) pairs. Edits were applied on 65.9% of F.
+  - M1 norm deviation max 0; M2 counts exact on 100%; budget within 2% on 100%.
+  - Base elements: 75.3% lost or reversed (43.4% lost, 31.9% reversed). After M1: 5.2%.
+  - M2: mean α 1.27; 36.6% of elements edited.
+
+### Examples (quoted from results/gen/shard*.jsonl; signals: the same item's teacher-forced row in results/tf)
+- **DIR win, idx 449** (L1 Algebra, gold 47):
+  - dir4: correct, 2,688 tokens, tf nll 0.2526, KL 0.1301, top1=fp 0.916, margin 7.50. Tail: "…$$45 + 2 = 47$$ … Thus, the value of $5\star 1$ is 47.\n\n\boxed{47}".
+  - gga4: length_cap at 4,096 tokens inside thinking, tf nll 0.1411, KL 0.0173, top1=fp 0.964, margin 8.49. Tail: "…I will stick with multiplication.\n\n    *   Let's check if the prompt implies a specific context. No.\n    *   Standard algebraic notation rules apply.\n    *   $".
+- **DIR loss (cap), idx 47** (L5 Algebra, gold 5):
+  - gga4: correct, 3,408 tokens, nll 0.1702, KL 0.0194, margin 7.65. Tail: "$$a + b + c = 7 + (-2) + 0 = 5$$\n\n\boxed{5}".
+  - dir4: length_cap, nll 0.2751, KL 0.1389, top1=fp 0.908, margin 6.98. Tail: "…Roots: $x = 7, -2$.\n    *   So $a=7, b=-2$.\n    *   Horizontal asymptote: $y=0$.\n    *   $a+b". It had the answer, but was still in thinking at the cap.
+- **DIR loss (repetition), idx 266** (L3 Prealgebra, gold 33/100):
+  - gga4: correct, 2,638 tokens, nll 0.1824, KL 0.0216.
+  - dir4: repetition, nll 0.3321, KL 0.1824, top1=fp 0.891, margin 7.11. Tail: "Let's write the response.\n    Total outcomes: 100.\n    Favorable outcomes: 33.\n    Probability: 33/100.\n\n    Let's write the response.\n    Total outcomes: 100.\n …" (loop).
+- **ACC win, idx 468** (L4 Algebra, gold 8):
+  - acc4: correct, 2,459 tokens, nll 0.1824, KL 0.0304, margin 7.49.
+  - gga4: length_cap, nll 0.1867, KL 0.0264, margin 7.44. Tail: "…Final check on calculation.\n    *   $3.5 \times 3.5 = 12.25$.\n    *   $12.25 - 4 = 8.25".
+- **ACC loss, idx 116** (L2 Algebra, gold 2):
+  - acc4: length_cap after `</think>` (n_think 3,625), nll 0.1098, KL 0.0158, margin 8.06. Tail: "$$x = 2$$\n\n**Verification:**\nSubstitute $x = 2$ back … Right side: $256". Cut off during verification, before \boxed.
+- **Uniform win, idx 133** (L3 Prealgebra, gold 120):
+  - uni4: correct, 1,944 tokens, nll 0.1500, KL 0.0390. Tail: "The measure of the largest angle is $120^\circ$.\n\n\boxed{120}".
+- **Uniform loss, idx 2** (L3 Algebra, gold 14/3):
+  - uni4: length_cap, nll 0.1076, KL 0.0298, margin 10.24. Tail: "…$14/3$ is a common fraction.\n\n    The solution seems robust.\n\n    Let's consider if there is any other interpretation." The fp row also hits the cap on this item.
+
+Smoke readings (kept from exec_1): 2 items, 192-token traces, mini calibration (2 segments × 128 decode steps). They show only the scale of the mechanism.
 - In the mechanism on the 64 heads at 4 bits:
   - 72% of base-row elements per step are lost or reversed: 41% lost, 31% reversed.
   - The feasible set F covers 16% of (head, step) pairs.
@@ -136,23 +287,25 @@ Smoke readings: 2 items, 192-token traces, mini calibration (2 segments × 128 d
    - an fp row is added as a reference; it is not an arm
    - an answer counts only after `</think>`, so a cap hit inside thinking is a length_cap
    - 4 items × 9 arms per generate call, left-padded. All arms of an item are in the same call. Padding is masked at the GDN input (modeling_qwen3_5 apply_mask_to_padding_states).
-7. greedy_acc_4bit_upper95 and mech_m1_minus_m2_upper95 use mean + 1.96 × paired SE (normal approximation), as E-0049 did.
+7. greedy_acc_4bit_upper95 and mech_m1_minus_m2_upper95 use mean + 1.96 × paired SE (normal approximation), as E-0049 did. Since exec_2 they are written as per-item rows d_i + 1.96·SE, whose mean is that bound.
 8. Model: Qwen3.5-4B only. The sdpa backend is recorded in every log ("attn sdpa").
 
 ## Problems / what a fix round needs
-- None blocking at launch.
+- None open. exec_2 fixed the two 1-unit rows that made score.py return invalid. The 4096-token cap is hit by fp on 237/300 items, so greedy accuracy measures finishing within the cap (see Breakdown).
 - Risk: the 4096-token gen at 36 rows per batch was not timed in the smoke, which ran 18 rows × 160 steps. If shards run long, the 24 GPU-h budget can be exceeded (estimate ≈ 20-21).
 - The first launch (E-0050-smoke, E-0050-sanity-s0..s6) failed on an import order. jobs.jsonl has their end lines.
 - One launch was refused because another user had taken GPU 0 (E-0050-sanity2-s0); it was relaunched later on GPU 7.
 
 ## Cleanup
+- exec_2: deleted the scratch copy of the previous per_unit.jsonl and the score output (session scratchpad, ≈3 MB). Nothing on gs15 or /SSD was touched: the PI cleans /SSD/actquant_rloop/E-0050 after the audit.
+- exec_1:
 - Deleted:
   - gs15 containers aqrl_E-0050_E-0050-{smoke, smoke2, smoke3, sanity-s0..s6, sanity2-s0..s6} (all exited)
   - the gs15 copy of results/smoke (a few MB)
   - results/tmp: the helper's ssh control socket, removed by the helper itself
 - Left on purpose:
-  - gs15 /SSD/actquant_rloop/E-0050 (≈0.5 GB + outputs): the 8 running shards use it. Remove it with tools/gs15/clean.sh E-0050 after finalize.sh has pulled the results.
+  - /SSD/actquant_rloop/E-0050: the shards have ended and the PI copied the results (md5-identical). Per the brief, the PI removes it after the audit.
   - gs15 /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B: shared model copy (E-0049 note), used by this run.
   - results/smoke (3.8 MB): cited by smoke.md and the audit.
   - results/sanity and results/logs: cited by this report.
-  - results/calib and results/trace: partial mid-run pulls; finalize.sh re-pulls them.
+  - results/calib, trace, tf, gen, mech: the final copies from the full run, used by finalize50.py and the audit.

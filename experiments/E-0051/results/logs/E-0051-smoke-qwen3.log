@@ -1,0 +1,16 @@
+START 1796759340 5db169831d83 GPUS=1
+[run51] {"model": "qwen3", "args": {"model": "qwen3", "cfgs": "s0le6", "inputs": "results/inputs", "out": "results/smoke/raw/E-0051-smoke-qwen3", "phases": "sanity,j,json,niah", "n_gov": 1, "n_wiki": 1, "n_json": 2, "n_niah": 2, "jb_gov": 1, "jb_wiki": 1, "json_new": 40, "niah_new": 16}, "torch": "2.11.0+cu128", "transformers": "5.26.0", "cuda": "12.8", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": [12, 0], "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB\nNVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB", "host": "5db169831d83", "gs15_gpus": null, "tf5_attn": "sdpa451"}
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0051/code/run51.py", line 63, in <module>
+    D = torch.load(os.path.join(a.inputs, f'{a.model}.pt'))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/inputs/qwen3.pt'

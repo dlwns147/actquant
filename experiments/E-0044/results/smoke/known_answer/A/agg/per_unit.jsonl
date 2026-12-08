@@ -1,0 +1,14 @@
+{"metric": "eligible_events", "group": "all", "unit": "all", "value": 8.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "disagreement_d_lower95", "group": "all", "unit": "all", "value": 0.0625, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "disagreement_d_upper95", "group": "all", "unit": "all", "value": 0.75, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "disagreement_d_upper95_headroom", "group": "all", "unit": "all", "value": -0.48, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "union_recovery_upper95", "group": "all", "unit": "all", "value": 0.9583333333333334, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "disagreement_d", "group": "all", "unit": "all", "value": 0.375, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "union_recovery", "group": "all", "unit": "all", "value": 0.625, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "union_recovery_lower95", "group": "all", "unit": "all", "value": 0.25, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r1", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r2", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "recovery_r3", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "r0_reproduces_rate", "group": "all", "unit": "all", "value": 1.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "fp16_divergence_events", "group": "all", "unit": "all", "value": 0.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}
+{"metric": "n_panel", "group": "all", "unit": "all", "value": 8.0, "by": {"budget": "all", "allocation": "all", "divergence_type": "all", "kerr_layer": "all"}}

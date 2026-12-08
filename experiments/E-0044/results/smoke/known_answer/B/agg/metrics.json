@@ -1,0 +1,46 @@
+{
+ "eligible_events": 8,
+ "n_prompts": 20,
+ "n_panel": 8,
+ "disagreement_d": 0.0,
+ "disagreement_d_lower95": 0.0,
+ "disagreement_d_upper95": 0.0,
+ "disagreement_d_upper95_headroom": 0.27,
+ "union_recovery": 0.5,
+ "union_recovery_lower95": 0.1388888888888889,
+ "union_recovery_upper95": 0.875,
+ "recovery_r0": 0.0,
+ "recovery_r1": 1.0,
+ "recovery_r1_ci95": [
+  1.0,
+  1.0
+ ],
+ "recovery_r2": 0.0,
+ "recovery_r2_ci95": [
+  0.0,
+  0.0
+ ],
+ "recovery_r3": 1.0,
+ "recovery_r3_ci95": [
+  1.0,
+  1.0
+ ],
+ "weight_flag": 0,
+ "se_bound_n300": 0.0,
+ "se_bound_n300_at_upper": 0.0,
+ "r0_reproduces_rate": 1.0,
+ "sanity_r0_pass": true,
+ "fp16_divergence_events": 0,
+ "fp16_n": 20,
+ "sanity_fp16_pass": true,
+ "n_positional_kv_heads": 1,
+ "restore_units": 16,
+ "ta_tb_unit_overlap": 0,
+ "hash_overlap": 0,
+ "key_overlap": 0,
+ "distinct_prompt_hashes": 20,
+ "bootstrap": {
+  "resamples": 4000,
+  "seed": 44046
+ }
+}

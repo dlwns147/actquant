@@ -4,6 +4,7 @@ Panel: <= 300 events, sampled within allocations in proportion to their eligible
 one per nonempty allocation), seed 44045. Writes panel.json and counts.json."""
 import argparse
 import json
+import os
 import random
 import re
 import sys
@@ -34,9 +35,10 @@ for a in range(lo, hi + 1):
 old_txt = ""
 for f in ["E-0022/results/panel/prompt_sha256.json", "E-0022/results/panel2/prompt_sha256.json", "E-0029/results/prompt_check.jsonl",
           "E-0029/results/splice_rows.jsonl"]:
-    p = Path("/NAS/SJ/actquant/rloop/experiments") / f
-    if p.exists():
-        old_txt += p.read_text()
+    # exec_5: E-0022's panel hash files are not on this site's NAS checkout; the staged copy holds all four. Missing = error.
+    p = Path(os.environ.get("E0044_FRESH_ROOT", "/SSD/actquant_rloop/E-0044/nas/actquant/rloop/experiments")) / f
+    assert p.exists(), f"freshness file missing: {p}"
+    old_txt += p.read_text()
 old_hashes = set(re.findall(r"[0-9a-f]{64}", old_txt))
 all_rows = [r for a in rows for r in rows[a]]
 hashes = [r["prompt_hash"] for r in all_rows]

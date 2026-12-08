@@ -26,7 +26,7 @@ ap.add_argument('--jb_gov', type=int, default=4); ap.add_argument('--jb_wiki', t
 ap.add_argument('--json_new', type=int, default=40); ap.add_argument('--niah_new', type=int, default=16)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEARCH = '/NAS/SJ/actquant/search_tf5'
+SEARCH = os.environ.get('E51_SEARCH', '/NAS/SJ/actquant/search_tf5')
 os.chdir(SEARCH); sys.path.insert(0, SEARCH); sys.path.insert(0, HERE)
 os.environ.setdefault("USE_HUB_KERNELS", "0")
 import torch, transformers  # noqa: E402

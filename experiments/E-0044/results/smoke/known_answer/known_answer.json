@@ -1,0 +1,62 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "case": "A",
+   "expected": {
+    "d": 0.375,
+    "u": 0.625,
+    "diff": 0.375
+   },
+   "true_rec_ta_minus_tb": 0.375,
+   "d": 0.375,
+   "d_ci95": [
+    0.0625,
+    0.75
+   ],
+   "headroom": -0.48,
+   "union": 0.625,
+   "union_ci95": [
+    0.25,
+    0.9583333333333334
+   ],
+   "checks": {
+    "d": true,
+    "union": true,
+    "true_diff": true,
+    "bound": true,
+    "headroom": true,
+    "ci_contains": true
+   }
+  },
+  {
+   "case": "B",
+   "expected": {
+    "d": 0.0,
+    "u": 0.5,
+    "diff": 0.0
+   },
+   "true_rec_ta_minus_tb": 0.0,
+   "d": 0.0,
+   "d_ci95": [
+    0.0,
+    0.0
+   ],
+   "headroom": 0.27,
+   "union": 0.5,
+   "union_ci95": [
+    0.1388888888888889,
+    0.875
+   ],
+   "checks": {
+    "d": true,
+    "union": true,
+    "true_diff": true,
+    "bound": true,
+    "headroom": true,
+    "ci_contains": true,
+    "upper_zero": true
+   }
+  }
+ ]
+}

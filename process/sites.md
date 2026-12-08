@@ -35,10 +35,10 @@ facts here; research state stays in the other files. -->
 - Moving note: eco_user is a SHARED account: keep Claude / Codex credentials and the GitHub push key readable by
   us only; one PI at a time (the login-node session stops when the gs15 session starts).
 
-## gs15-nas (5db169831d83)
+## gs15-nas (5db169831d83, 163f1ef530de)
 - Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
-- Session opened at: /NAS/SJ/actquant/search (a container on gs15 with the cluster NAS mounted at /NAS by cifs)
-- Project root: /NAS/SJ/actquant/rloop (git clone of branch rloop-records, restored 12-09 06:xx after the login-node session's partial rm -rf; staged on /SSD/actquant_rloop/rloop_restore); code: /NAS/SJ/actquant/search_tf5 (branch search-tf5, re-clone owed), /NAS/SJ/actquant/search
+- Session opened at: /NAS/SJ/actquant/search (cwd only; a container on gs15 with the cluster NAS mounted at /NAS by cifs)
+- Project root: /SSD/actquant_rloop/work/rloop (git clone of rloop-records on the LOCAL gs15 SSD; /NAS is unstable / slow, D-041 "최대한 빨리" 12-09 06:4x); code: /SSD/actquant_rloop/work/search_tf5 (branch search-tf5); the /NAS/SJ/actquant/{rloop,search_tf5} copies are stale / partly deleted: do not use
 - Claude binary: auto (the Cursor extension's native binary); Codex: /root/.cursor-server/extensions/openai.chatgpt-*/bin/linux-x86_64/codex (logged in, ~/.codex)
 - Container: created by the user (create line unknown); export IS_SANDBOX=1 for every Claude CLI call (root)
 - Compute: local GPUs 0-7 (8x RTX PRO 6000 Blackwell 96 GB, shared gs15: only GPUs free at launch); runs are local

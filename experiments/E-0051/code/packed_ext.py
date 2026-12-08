@@ -11,7 +11,9 @@ three things the prereg's configurations need and E-0048's PackedKIVICache refus
    as the fake attention forward does (_think_value_pruner_attention_driven(V_old, q, K_old) on the first T - R tokens).
 3. Hadamard KV rotation (model/kv_rotation.py, rebinds fake_quant to x -> fq(x @ H) @ H^T): the packed codes are those of
    (masked K) @ H / (masked V) @ H, computed with the same basis() in the same dtype; decode uses q' = (q * keep_k) @ H
-   (fp32) against the rotated codes, and (p @ deq(V H)) @ H^T * keep_v. K channels are then zero-masked, not gathered
+   (fp32) against the rotated codes of the PREFILL-quantised keys and q' = q @ H against keys quantised later by a
+   residual flush (the fake's lazy_update masks K before fake_quant but, unlike its prefill / stride paths, not after,
+   so with rotation its flushed keys keep the non-zero pruned channels of fq(K_m H) H^T; exec_4 fix of unit check C), and (p @ deq(V H)) @ H^T * keep_v. K channels are then zero-masked, not gathered
    (with rotation the pruned channels of deq @ H^T are not zero before the mask). Layers flagged plain by
    set_layer_rotation are not rotated.
 Everything else (sink lengths, residual flush, fp32 logits / softmax / PV, no km centring) is E-0048's.
@@ -110,6 +112,7 @@ class PackedCacheX(KP.PackedKIVICache):
         super().__init__(cache_config)
         self.rot_k = []
         self.rot_v = []
+        self.k_pre_len = []  # K tokens quantised at prefill (their pruned channels are masked after quantisation)
 
     # K / V pre-quantisation transforms ------------------------------------------------------------------------------
     def _k_src(self, k, li):  # k (B, nkv, L, D) -> masked (and rotated) in k's dtype
@@ -173,6 +176,7 @@ class PackedCacheX(KP.PackedKIVICache):
         else:
             kq = kscale = kmn = None
         kf = key_states[:, :, k_end:, :].contiguous() if T - k_end > 0 else None
+        self.k_pre_len.append(int(kq_src.shape[-2]) if kq is not None else 0)
 
         # V: [sink (S, FP, masked) | quant | full (R)]
         if T <= R:
@@ -255,7 +259,8 @@ class PackedCacheX(KP.PackedKIVICache):
                 k = k @ H(k.shape[-1], k.device, k.dtype).T
             keep = self.key_keep_mask_cache[li]
             if keep is not None:
-                k = k * keep.unsqueeze(2).to(k.dtype)
+                n0 = self.k_pre_len[li] if self.rot_k[li] else k.shape[2]
+                k = torch.cat([k[:, :, :n0] * keep.unsqueeze(2).to(k.dtype), k[:, :, n0:]], 2)
             kparts.append(k)
         out.append(torch.cat(kparts, 2) if kparts else None)
         vparts = []
@@ -297,18 +302,34 @@ def decode_forward(module, query_states, key_states, value_states, attention_mas
         parts.append(KP._gqa_mm_logits(qsc, ksink))
     kq = cache.key_states_quant_trans_cache[li]
     if kq is not None:
+        kb, kg = cfg.k_bits[li], cfg.k_group_size[li]
+        ksc, kmn = cache.key_scale_trans_cache[li], cache.key_mn_trans_cache[li]
+
+        def qk(qv, kq_, ks_, km_):
+            if kb == 3:
+                return P3.qk_logits(qv, kq_, ks_, km_, kg, scaling)
+            return PA.qk_logits(qv, kq_, ks_, km_, STORE[kb], kg, scaling)
         qs = qf
         keep = cache.key_keep_mask_cache[li]
         if keep is not None:
             qs = qs * keep[:, :, None, :].expand(B, nkv, G, D).reshape(B, nh, D).float()
         if cache.rot_k[li]:
-            qs = qs @ H(D, qs.device, torch.float32)
-        if cfg.k_bits[li] == 3:
-            parts.append(P3.qk_logits(qs, kq, cache.key_scale_trans_cache[li], cache.key_mn_trans_cache[li],
-                                      cfg.k_group_size[li], scaling))
-        else:
-            parts.append(PA.qk_logits(qs, kq, cache.key_scale_trans_cache[li], cache.key_mn_trans_cache[li],
-                                      STORE[cfg.k_bits[li]], cfg.k_group_size[li], scaling))
+            Hm = H(D, qs.device, torch.float32)
+            qs = qs @ Hm
+        lg = qk(qs, kq, ksc, kmn)
+        n0 = cache.k_pre_len[li]
+        if keep is not None and cache.rot_k[li] and lg.shape[-1] > n0:
+            # keys flushed after prefill: the fake keeps their pruned channels (no mask after fake_quant) -> unmasked q
+            assert n0 % kg == 0
+            if kb == 3:
+                kq2 = kq[:, :, n0:]
+            else:
+                fpi = 32 // STORE[kb]
+                assert n0 % fpi == 0
+                kq2 = kq[..., n0 // fpi:]
+            lg2 = qk(qf @ Hm, kq2.contiguous(), ksc[..., n0 // kg:].contiguous(), kmn[..., n0 // kg:].contiguous())
+            lg = torch.cat([lg[..., :n0], lg2], -1)
+        parts.append(lg)
     if kf is not None:
         parts.append(KP._gqa_mm_logits(qsc, kf))
     logits = torch.cat(parts, dim=-1) if len(parts) > 1 else parts[0]

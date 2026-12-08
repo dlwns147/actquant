@@ -13,7 +13,7 @@ C  whole cache: 4 layers (L0 K3 V3 g32 ThinK K32 V32; L1 K3 V2 g128 K16; L2 K4 V
 D  (cuda) qk3 / pv3 kernels vs the torch references, T in {1, 37, 4096, 16384}, groups 32 / 128, bf16 + fp16."""
 import argparse, json, os, sys, time
 ap = argparse.ArgumentParser(); ap.add_argument('--device', default='cpu'); ap.add_argument('--out', required=True)
-a = ap.parse_args()
+a = ap.parse_args(); a.out = os.path.abspath(a.out)
 SEARCH = os.environ.get('E51_SEARCH', '/NAS/SJ/actquant/search_tf5')
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(SEARCH); sys.path.insert(0, SEARCH); sys.path.insert(0, HERE)
@@ -162,6 +162,13 @@ def whole_cache(rot):
             out, _ = PX.decode_forward(Mod(li), q1, k1, v1, None, scaling=D ** -0.5, past_key_value=pk)
             worst[li] = max(worst[li], float((out[:, 0].float() - ref).abs().max() / ref.abs().max()))
     res['decode_rel_maxabs_per_layer'] = worst
+    post = {}
+    for li in range(NL):  # after the decode steps (a K residual flush happened): K / V as the decode reads them vs fake
+        Kp, Vp = pk.dequant_kv(li)
+        Kf, Vf = fk.key_states_quant_trans_cache[li], fk.value_states_quant_cache[li]
+        post[f'L{li}'] = dict(k_frac_equal=float((Kp == Kf).float().mean()), v_frac_equal=float((Vp == Vf).float().mean()),
+                              k_len=[int(Kp.shape[2]), int(Kf.shape[2])], k_pre_len=pk.k_pre_len[li])
+    res['post_decode'] = post
     res['k_len_after'] = [int(pk.key_states_quant_trans_cache[li].shape[PX.kq_len_dim(cfg.k_bits[li])]) * (1 if cfg.k_bits[li] == 3 else 32 // PX.STORE[cfg.k_bits[li]]) for li in range(NL)]
     return res
 
@@ -197,6 +204,8 @@ okB = all(r['codes_equal'] and r['deq_equal'] for r in R['B'])
 okC = all(v['k_frac_equal'] == 1.0 and v['v_frac_equal'] == 1.0 and v['kmask_equal'] in (None, True) and v['vmask_equal'] in (None, True)
           for kk, v in R['C']['norot'].items() if kk.startswith('L')) and \
       all(v['k_frac_equal'] > 0.999 and v['v_frac_equal'] > 0.999 for kk, v in R['C']['rot'].items() if kk.startswith('L')) and \
+      all(v['k_frac_equal'] > 0.999 and v['v_frac_equal'] > 0.999 and v['k_len'][0] == v['k_len'][1]
+          for r in R['C'].values() for v in r['post_decode'].values()) and \
       all(max(r['decode_rel_maxabs_per_layer']) < 0.02 for r in R['C'].values())
 okD = all(r['qk_rel'] < 1e-5 and r['pv_rel'] < 1e-5 and not r['nan'] for r in R.get('D', []))
 R['pass'] = dict(A=okA, B=okB, C=okC, D=okD if a.device == 'cuda' else None)

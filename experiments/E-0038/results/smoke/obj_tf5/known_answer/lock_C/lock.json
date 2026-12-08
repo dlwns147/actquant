@@ -1,0 +1,59 @@
+{
+ "dependency": {
+  "arch_hash": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+  "name": "dep2",
+  "jsd": 0.02,
+  "candidates": [
+   [
+    "incumbent",
+    0.05
+   ],
+   [
+    "dep0",
+    0.05
+   ],
+   [
+    "dep1",
+    0.05
+   ],
+   [
+    "dep2",
+    0.02
+   ],
+   [
+    "dep3",
+    0.05
+   ],
+   [
+    "dep4",
+    0.05
+   ],
+   [
+    "dep5",
+    0.05
+   ],
+   [
+    "dep6",
+    0.05
+   ],
+   [
+    "dep7",
+    0.05
+   ]
+  ]
+ },
+ "matched": {
+  "hold": true,
+  "missing": [
+   "matv2_7"
+  ],
+  "n_cands": 9
+ },
+ "hold": true,
+ "rank": "/NAS/SJ/actquant/rloop/experiments/E-0038/results/rank_v2 (canonical endpoint before permutation, full old/new option signature in stratum, seed 118)",
+ "objective_records": "/NAS/SJ/actquant/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/plant_C.jsonl",
+ "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa (L40S records not used)",
+ "supersedes": "results/lock/lock.json (12-04, L40S) and the planned results/lock_v2 (never written)",
+ "t_locked": "2026-12-08T19:48:40",
+ "verdict_labels_read_before_lock": false
+}

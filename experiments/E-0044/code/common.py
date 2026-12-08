@@ -15,12 +15,15 @@ import sys
 import uuid
 from pathlib import Path
 
-SEARCH = "/NAS/SJ/actquant/search_tf5"
-EXP = "/NAS/SJ/actquant/rloop/experiments/E-0044"
-E22_CFGS = "/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs"
+# exec_6: the project root is /SSD/actquant_rloop/work/rloop (local SSD). The tf5 tree exec_4 staged for E-0044 is used:
+# its code is identical to /SSD/actquant_rloop/work/search_tf5 (diff -rq, .git/save excluded), and only it holds the
+# Qwen3 AWQ table under save/ (override with E0044_SEARCH / E0044_PILE).
+SEARCH = os.environ.get("E0044_SEARCH", "/SSD/actquant_rloop/E-0044/nas/actquant/search_tf5")
+EXP = "/SSD/actquant_rloop/work/rloop/experiments/E-0044"
+E22_CFGS = "/SSD/actquant_rloop/work/rloop/experiments/E-0022/results/cfgs"
 MODEL = "/SSD/huggingface/Qwen/Qwen3-8B"
 AWQ = "save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16"
-PILE = "/SSD/hf_home/datasets/NeelNanda___pile-10k/default/0.0.0/127bfedcd5047750df5ccf3a12979a47bfa0bafa/pile-10k-train.arrow"
+PILE = os.environ.get("E0044_PILE", "/SSD/actquant_rloop/E-0044/ssd/hf_home/datasets/NeelNanda___pile-10k/default/0.0.0/127bfedcd5047750df5ccf3a12979a47bfa0bafa/pile-10k-train.arrow")
 GEN_SEED, PANEL_SEED = 44044, 44045
 N_PROMPTS, PROMPT_TOKENS, MAXNEW = 100, 16384 - 100, 64     # HELMET json_kv: generation_max_length 100 at 16K
 BUDGETS = ("5.155", "5.762")

@@ -1,0 +1,39 @@
+{
+ "A": {
+  "expected": [
+   "dep2",
+   "matv2_5",
+   false
+  ],
+  "actual": [
+   "dep2",
+   "matv2_5",
+   false
+  ]
+ },
+ "B": {
+  "expected": [
+   "dep2",
+   "dep2",
+   true
+  ],
+  "actual": [
+   "dep2",
+   "dep2",
+   true
+  ]
+ },
+ "C": {
+  "expected": [
+   "dep2",
+   "HOLD",
+   true
+  ],
+  "actual": [
+   "dep2",
+   "HOLD",
+   true
+  ]
+ },
+ "pass": true
+}

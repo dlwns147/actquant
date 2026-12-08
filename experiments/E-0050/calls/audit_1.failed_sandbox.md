@@ -1,0 +1,1 @@
+I couldn’t read `PROMPT.md`. The sandbox failed to start, and the approval request to read the file outside it also failed. Please paste the contents here so I can follow the instructions.

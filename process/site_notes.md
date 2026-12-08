@@ -80,11 +80,14 @@
   passes under `search/save/logit/`; configs in `archs.csv` of each arm directory. Memory budgets 4.548 … 6.368 GiB
   (CHARTER §4), memory <= b is a hard bound for every arm (search/compute_mem.py).
 
-## gs15-nas
+## gs15-nas (163f1ef530de, 5db169831d83)
 
-- You run INSIDE a container on gs15 that mounts the cluster NAS at /NAS (cifs; slow for many small files: put caches,
-  tmp and checkpoints under /SSD/actquant_rloop/<E>/, never on /NAS). Project root /NAS/SJ/actquant/rloop; code
-  /NAS/SJ/actquant/search_tf5 (tf5) and /NAS/SJ/actquant/search (old). The container's own python already is the tf5
+- You run INSIDE a container on gs15. PROJECT ROOT IS /SSD/actquant_rloop/work/rloop and tf5 code is
+  /SSD/actquant_rloop/work/search_tf5 (local SSD, since 12-09 06:4x). The /NAS/SJ/actquant/{rloop,search_tf5} folders
+  are stale / partly deleted: never read or write them; any path /NAS/SJ/actquant/rloop or /NAS/SJ/actquant/search_tf5
+  in existing scripts means the /SSD/actquant_rloop/work/ one (fix such paths in your experiment's own files).
+  /NAS (cifs) is unstable: no caches, tmp or checkpoints there. /NAS/SJ/actquant/search (old stack) and
+  /NAS/SJ/actquant/wheels503 are still read-only inputs. The container's own python already is the tf5
   stack (torch 2.11 cu128, transformers 5.26): run directly, no docker (there is no docker CLI here), no Slurm.
 - GPUs: 8x RTX PRO 6000 Blackwell 96 GB, SHARED with other users: before a launch use only GPUs with no process and
   < 1 GB used (`nvidia-smi --query-gpu=index,memory.used --format=csv`), set CUDA_VISIBLE_DEVICES. Launch with

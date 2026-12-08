@@ -3,22 +3,20 @@
 Updated: 2026-12-07 16:45
 
 ## Now
-- Method in use: kit 325f19f; PI on site gs15-nas (container 5db169831d83 on gs15, D-041): local GPUs 0-7, tf5 stack in
-  the container, local processes; push via sj_key_2; Slurm via ssh ai_cluster_23 (jump chain in /root/.ssh/config).
-- 12-09 04:5x the LOGIN-NODE session (Cursor claude pid 2840934, cwd /home1/.../actquant/search, still alive 06:xx)
-  followed MOVE.md: partly rm -rf'd /NAS/SJ/actquant/{rloop,search_tf5} and recreated aqrl_main, killing this PI's 4
-  executors (E-0050 exec_2, E-0051 exec_4, E-0044 exec_5, E-0038 exec_5). Owed: the user stops that session.
-- Restore (D-041, "NAS 불안정, 천천히"): rloop-records cloned to /SSD/actquant_rloop/rloop_restore, merged with this
-  site's 9a2ed54 (from the NAS recycle bin) -> copy to /NAS slowly; old partial folder kept as rloop.partial.
-  search_tf5: re-clone branch search-tf5 (MOVE.md step 2), slowly.
-- E-0050 FULL ENDED (8/8 rc 0, 22.1 GPU-h). PI re-score: "invalid" only for 2 aggregate-only rows; the registered
-  kill row's value is met (4-bit greedy acc DIR-GGA upper95 -0.099; dir4 .050 vs gga4 .190); trace NLL dir4-gga4 +0.085
-  (0/300 better); mech M1-M2 [-0.0008, +0.0002] unresolved. NOT FINAL: exec_2 re-issue -> re-score -> audit_1 -> close.
-- To re-issue after the restore (briefs exist): E-0050 exec_2 (Sonnet), E-0051 exec_4, E-0044 exec_5, E-0038 exec_5 (Opus).
-  MOVE.md task list also: E-0049 exec_4 re-issue; E-0052 superseded (no docker here, close abandoned); E-0045 gs14 FA2 ref
-  (reachable via gs02 now); D-042/043 /SSD cleanup after runs (keep models/).
-- Armed wait: none until the restore is in place; then session cron :17 + watch.py.
-- Open decisions: Q-001-3, Q-005, Q-007 model set (none blocks).
+- Method in use: kit 325f19f; site gs15-nas (container 163f1ef530de, was 5db169831d83): records + tf5 code on the LOCAL
+  SSD /SSD/actquant_rloop/work/{rloop,search_tf5} (git clones, D-045); /NAS copies stale. Push via sj_key_2; Slurm via
+  ssh ai_cluster_23. Codex via /root/bin/codex wrapper (bwrap cannot run in the container; kit issue owed: issue.py hung).
+  Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6.
+- 04:5x the login-node session rm -rf'd part of /NAS/SJ/actquant/{rloop,search_tf5} and killed 4 executors; restored
+  from git (rloop-records 7cc6ae1 + this site's 9a2ed54 -> ff8aeb9) + the killed calls' files. User: ignore Slurm side.
+- E-0050: exec_2 done; score.py -> KILL, problems [], lock_ok (4-bit greedy acc DIR-GGA -0.14 [-0.18,-0.10]). Codex
+  audit_1 running -> close (C-0146 DIR refuted, graveyard), clean /SSD/actquant_rloop/E-0050 (D-042).
+- Executors (continue after kill, SSD paths): E-0051 exec_5, E-0044 exec_6, E-0038 exec_6 (Opus) -> smoke -> ready ->
+  PI pre-launch check (Codex launch_check) -> launch.
+- Scout batch scouts/261208-2127-prGv running (D-046): literature reader -> codex=literature / claude=observations ->
+  then value gate (Codex, Claude) -> adopted -> prereg + review -> run on idle GPUs.
+- Owed: E-0049 exec_4 re-issue (MOVE.md task 3); E-0052 close abandoned; E-0045 gs14 FA2 ref (via gs02).
+- Armed wait: session cron :17 + watch.py. Open decisions: Q-001-3, Q-005, Q-007 model set (none blocks).
 
 ## Standing
 - Goal: a frozen benchmark-free search metric / method for W + KV + ThinK-pruning allocation whose locked picks beat

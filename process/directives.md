@@ -85,6 +85,11 @@
 - D-041 · 2026-12-09 · all · "slrum 에서 진행되던 @/NAS/SJ/actquant/search 를 여기서 진행, 1시간마다 진행상황 확인 및 템플릿 업데이트"
   - PI reading: the PI moves to the gs15 container 5db169831d83 (site gs15-nas: /NAS mounted, tf5 stack in the container, local GPUs, no docker / Slurm / ssh key); runs are local processes on free GPUs; hourly check + kit (template) update continue from here; E-0052 (aqrl_main tooling) is superseded by this venue.
 
+- D-045 · 2026-12-09 · all · "NAS 가 불안정하니 천천히 진행" + "최대한 빨리 진행해"
+  - PI reading: records and tf5 code live on the gs15 local SSD (/SSD/actquant_rloop/work/{rloop,search_tf5}, git clones; pushed hourly); /NAS is not written in bulk.
+- D-046 · 2026-12-09 · PI · "GPU 많으니까 기존 제안되거나 새로운 gap idea 등 제안해서 테스트 해 목표가 뭔지 알지?"
+  - PI reading: idle gs15 GPUs -> a scout batch now (new input: E-0050 scored, new areas: search algorithms, sensitivity / rate-distortion, length dependence / T-3) and the idea board; candidates still pass the value gate; goal = CHARTER §1 (beat knapsack AND grid at equal memory).
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)

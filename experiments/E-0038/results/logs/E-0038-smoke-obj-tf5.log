@@ -1,0 +1,24 @@
+START 1796759239 5db169831d83 GPUS=7
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 707 MiB
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 593 MiB
+6, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+7, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.252  rotated 0.252 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.11it/s]Loading weights:   1%|          | 2/399 [00:00<01:02,  6.37it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.22it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 98.45it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 103.08it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 105.21it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 116.91it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 126.85it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 121.14it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 132.63it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 125.87it/s]Loading weights:  39%|███▉      | 157/399 [00:01<00:01, 140.29it/s]Loading weights:  43%|████▎     | 172/399 [00:01<00:01, 126.42it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 134.01it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 133.12it/s]Loading weights:  54%|█████▍    | 216/399 [00:01<00:01, 125.77it/s]Loading weights:  58%|█████▊    | 233/399 [00:02<00:01, 137.39it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 124.34it/s]Loading weights:  67%|██████▋   | 266/399 [00:02<00:00, 138.50it/s]Loading weights:  70%|███████   | 281/399 [00:02<00:00, 125.43it/s]Loading weights:  75%|███████▍  | 299/399 [00:02<00:00, 138.97it/s]Loading weights:  79%|███████▊  | 314/399 [00:02<00:00, 126.23it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 139.25it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 124.99it/s]Loading weights:  91%|█████████▏| 365/399 [00:03<00:00, 138.18it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 126.33it/s]Loading weights:  99%|█████████▉| 397/399 [00:03<00:00, 135.22it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 122.03it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[obj_tf5    11.5s] backend {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "CUDA_VISIBLE_DEVICES": "7"}
+[obj_tf5    32.8s] teacher done 21.4
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.79it/s]pseudo weight quantization...: 22it [00:00, 101.10it/s]pseudo weight quantization...: 33it [00:00, 97.42it/s] pseudo weight quantization...: 36it [00:00, 97.91it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[obj_tf5    56.9s] objective dep7 0 0.03392798 agree 0.863 22
+[obj_tf5    78.7s] objective dep7 1 0.03392798 agree 0.863 22
+[obj_tf5    79.1s] done
+KNOWN_ANSWER_LOCK {"A": {"expected": ["dep2", "matv2_5", false], "actual": ["dep2", "matv2_5", false]}, "B": {"expected": ["dep2", "dep2", true], "actual": ["dep2", "dep2", true]}, "C": {"expected": ["dep2", "HOLD", true], "actual": ["dep2", "HOLD", true]}, "pass": true}
+EXIT 0 1796759321
