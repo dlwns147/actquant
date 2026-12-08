@@ -1,0 +1,16 @@
+START 1796750767 gs15 GPUS=none container=aqrl_E-0051_E-0051-unit-cpu stack=tf5
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0051/code/unit_cpu.py", line 97, in <module>
+    out = {'norot': run(False), 'rot': run(True)}
+                    ^^^^^^^^^^
+  File "/NAS/SJ/actquant/rloop/experiments/E-0051/code/unit_cpu.py", line 71, in run
+    Kp, Vp = pk.dequant_kv(li)
+             ^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/rloop/experiments/E-0051/code/packed_ext.py", line 246, in dequant_kv
+    v = unpack_dequant(vq.transpose(2, 3), self.value_scale_cache[li].transpose(2, 3), mn.transpose(2, 3),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/rloop/experiments/E-0051/code/packed_ext.py", line 83, in unpack_dequant
+    return (qd * scale.unsqueeze(-1) + mn.unsqueeze(-1)).view(B, nh, D, T)
+            ~~~^~~~~~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (41) must match the size of tensor b (164) at non-singleton dimension 3
+EXIT 1 1796750795

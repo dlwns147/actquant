@@ -1,0 +1,123 @@
+START 1796744115 gs15 GPUS=0 container=aqrl_E-0050_E-0050-full-s0 stack=tf5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:13,  5.79it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 122.83it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:02, 168.16it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 198.80it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 193.87it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 225.20it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 219.89it/s]Loading weights:  43%|████▎     | 183/426 [00:00<00:01, 234.51it/s]Loading weights:  49%|████▉     | 208/426 [00:01<00:01, 216.79it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 235.65it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 227.06it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 238.54it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 222.91it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 234.61it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 228.26it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 240.16it/s]Loading weights:  99%|█████████▉| 422/426 [00:01<00:00, 224.13it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 214.15it/s]
+15:35:23 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2505800 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+15:36:05 dir: generated 16 continuation sample: ' control the flow of water to the mill . In 1910 , the company built a 1000 horsepower steam engine to power the mill . In 1 Interwar period ,'
+15:36:38 dir: generated 32 continuation sample: ' also refers to her clothing line in her songs " Wind It Up , " " Harajuku Girls , " and " Crash " ( which even incorporates the text " I want you all over me like'
+15:37:05 dir seg 0 108s lost share b4 L0 0.26904742792248726 rev share b4 L0 0.2059500440955162
+15:37:32 dir seg 1 135s lost share b4 L0 0.2905649207532406 rev share b4 L0 0.21089333668351173
+15:37:58 dir seg 2 162s lost share b4 L0 0.2858575998495022 rev share b4 L0 0.2112544166545073
+15:38:25 dir seg 3 188s lost share b4 L0 0.28318056045100093 rev share b4 L0 0.21142521686851978
+15:38:51 dir seg 4 215s lost share b4 L0 0.2809709537774325 rev share b4 L0 0.21068165563046934
+15:39:18 dir seg 5 241s lost share b4 L0 0.28013303596526384 rev share b4 L0 0.21135016468664009
+15:39:45 dir seg 6 268s lost share b4 L0 0.2798970126147781 rev share b4 L0 0.2111771676157202
+15:40:11 dir seg 7 295s lost share b4 L0 0.2788362542632967 rev share b4 L0 0.21097029373049736
+15:40:38 dir seg 8 321s lost share b4 L0 0.27757173197136986 rev share b4 L0 0.21040799986157152
+15:41:05 dir seg 9 348s lost share b4 L0 0.27753704134374857 rev share b4 L0 0.21071650926023722
+15:41:31 dir seg 10 375s lost share b4 L0 0.2772026068784974 rev share b4 L0 0.2107876818627119
+15:41:58 dir seg 11 402s lost share b4 L0 0.27690514006341493 rev share b4 L0 0.21052934679513174
+15:42:25 dir seg 12 428s lost share b4 L0 0.2775190004075949 rev share b4 L0 0.2106052667189103
+15:42:52 dir seg 13 455s lost share b4 L0 0.27881258726119995 rev share b4 L0 0.21074257857565368
+15:43:18 dir seg 14 482s lost share b4 L0 0.27839268036186693 rev share b4 L0 0.2108047400911649
+15:43:45 dir seg 15 508s lost share b4 L0 0.31418780563399196 rev share b4 L0 0.20217909896746278
+15:44:12 dir seg 16 535s lost share b4 L0 0.31171231223818135 rev share b4 L0 0.20264194938628113
+15:44:38 dir seg 17 561s lost share b4 L0 0.3095229910686612 rev share b4 L0 0.20300657415969503
+15:45:05 dir seg 18 588s lost share b4 L0 0.32905991424463293 rev share b4 L0 0.19854415962962726
+15:45:31 dir seg 19 615s lost share b4 L0 0.32643847065046433 rev share b4 L0 0.1991188650019467
+15:45:58 dir seg 20 641s lost share b4 L0 0.32381905819333734 rev share b4 L0 0.19970824134846527
+15:46:24 dir seg 21 668s lost share b4 L0 0.3458699978549372 rev share b4 L0 0.19470293151045387
+15:46:51 dir seg 22 694s lost share b4 L0 0.3428308250301558 rev share b4 L0 0.19531393699024033
+15:47:18 dir seg 23 721s lost share b4 L0 0.3400982841849327 rev share b4 L0 0.1960837588024636
+15:47:44 dir seg 24 748s lost share b4 L0 0.3374307147413492 rev share b4 L0 0.1965726862847805
+15:48:11 dir seg 25 774s lost share b4 L0 0.3348983652316607 rev share b4 L0 0.1972193164177812
+15:48:37 dir seg 26 801s lost share b4 L0 0.33253933399639746 rev share b4 L0 0.19759135665716948
+15:49:04 dir seg 27 827s lost share b4 L0 0.33070622816947953 rev share b4 L0 0.1981949440336653
+15:49:31 dir seg 28 854s lost share b4 L0 0.3290649251691226 rev share b4 L0 0.198722084855725
+15:49:57 dir seg 29 880s lost share b4 L0 0.3436544654890895 rev share b4 L0 0.1952283648153146
+15:50:23 dir seg 30 907s lost share b4 L0 0.3486911379882405 rev share b4 L0 0.19458855376128226
+15:50:50 dir seg 31 933s lost share b4 L0 0.34667107986751944 rev share b4 L0 0.1950918030925095
+15:50:50 dir done 933s
+16:02:25 bbar 4 dir4 hist {'2': 494, '4': 0, '6': 54, '8': 188, '16': 32} heads differing from gga 558
+16:02:25 bbar 4 acc4 hist {'2': 385, '4': 150, '6': 81, '8': 120, '16': 32} heads differing from gga 172
+16:02:25 bbar 6 dir6 hist {'4': 325, '6': 118, '8': 293, '16': 32} heads differing from gga 554
+16:02:25 bbar 6 acc6 hist {'4': 334, '6': 100, '8': 302, '16': 32} heads differing from gga 117
+16:02:25 dp done {'q_step_vs_q_state_maxabs': 0.0, 'dp_reproduces_gga4': True, 'dp_gga4_mismatch_heads': 0, 'dp_reproduces_gga6': True, 'dp_gga6_mismatch_heads': 0} mech heads min |diff| 6 {'dir_gga': 0.7682182832815947, 'acc_gga': 0.9698941197189666, 'dir_acc': 0.7917538926932317}
+16:02:25 calib50 done 1629s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:13,  5.75it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 123.04it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 163.16it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 190.83it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:01, 193.37it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 229.11it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 223.61it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:01, 234.95it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:00, 222.09it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 237.21it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 228.83it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 240.02it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 223.96it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 236.53it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 230.32it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 239.88it/s]Loading weights:  99%|█████████▉| 421/426 [00:01<00:00, 228.08it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 215.34it/s]
+16:02:35 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+16:03:42 trace 0 [2048, 2048, 2048, 2048, 2048, 2048, 2048, 1800, 2048, 2048, 2048, 2048]
+16:04:49 trace 12 [2048, 760, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048, 2048]
+16:05:56 trace 24 [2048, 2048, 2048, 2048, 2048, 771, 2048, 2048, 2048, 2048, 2048, 2048]
+16:07:03 trace 36 [2048, 2048]
+16:07:06 arms ['fp', 'uni4', 'gga4', 'dir4', 'acc4', 'uni6', 'gga6', 'dir6', 'acc6'] attn sdpa
+16:07:56 tf 0 2 2048 50.1s {'fp': 0.0784, 'uni4': 0.1076, 'gga4': 0.0923, 'dir4': 0.1566, 'acc4': 0.0898, 'uni6': 0.0843, 'gga6': 0.0787, 'dir6': 0.0904, 'acc6': 0.0793}
+16:08:46 tf 1 14 2048 50.2s {'fp': 0.1763, 'uni4': 0.2112, 'gga4': 0.2044, 'dir4': 0.2953, 'acc4': 0.2064, 'uni6': 0.1815, 'gga6': 0.1785, 'dir6': 0.1924, 'acc6': 0.1772}
+16:09:38 tf 2 29 2048 51.3s {'fp': 0.2747, 'uni4': 0.3317, 'gga4': 0.3121, 'dir4': 0.4238, 'acc4': 0.3137, 'uni6': 0.2925, 'gga6': 0.278, 'dir6': 0.3058, 'acc6': 0.2785}
+16:10:27 tf 3 47 2048 49.9s {'fp': 0.1464, 'uni4': 0.1918, 'gga4': 0.1702, 'dir4': 0.2751, 'acc4': 0.1677, 'uni6': 0.1565, 'gga6': 0.1478, 'dir6': 0.1679, 'acc6': 0.1482}
+16:11:17 tf 4 57 2048 49.7s {'fp': 0.1984, 'uni4': 0.2365, 'gga4': 0.2143, 'dir4': 0.3308, 'acc4': 0.213, 'uni6': 0.205, 'gga6': 0.1992, 'dir6': 0.2144, 'acc6': 0.1993}
+16:12:07 tf 5 69 2048 49.7s {'fp': 0.1255, 'uni4': 0.1476, 'gga4': 0.1474, 'dir4': 0.1955, 'acc4': 0.1472, 'uni6': 0.1293, 'gga6': 0.127, 'dir6': 0.1329, 'acc6': 0.1265}
+16:12:57 tf 6 83 2048 50.0s {'fp': 0.1374, 'uni4': 0.1698, 'gga4': 0.1727, 'dir4': 0.243, 'acc4': 0.1696, 'uni6': 0.1439, 'gga6': 0.1385, 'dir6': 0.1506, 'acc6': 0.1405}
+16:13:42 tf 7 98 1800 44.9s {'fp': 0.1469, 'uni4': 0.1967, 'gga4': 0.1643, 'dir4': 0.2686, 'acc4': 0.1667, 'uni6': 0.1526, 'gga6': 0.1486, 'dir6': 0.1701, 'acc6': 0.1486}
+16:14:32 tf 8 116 2048 49.7s {'fp': 0.0953, 'uni4': 0.1153, 'gga4': 0.1105, 'dir4': 0.1843, 'acc4': 0.1098, 'uni6': 0.0997, 'gga6': 0.0975, 'dir6': 0.1066, 'acc6': 0.0965}
+16:15:21 tf 9 132 2048 49.9s {'fp': 0.1075, 'uni4': 0.1369, 'gga4': 0.1285, 'dir4': 0.2196, 'acc4': 0.1242, 'uni6': 0.1139, 'gga6': 0.1086, 'dir6': 0.1236, 'acc6': 0.108}
+16:16:12 tf 10 145 2048 51.0s {'fp': 0.1222, 'uni4': 0.1492, 'gga4': 0.1431, 'dir4': 0.212, 'acc4': 0.1447, 'uni6': 0.1291, 'gga6': 0.1249, 'dir6': 0.135, 'acc6': 0.1257}
+16:17:02 tf 11 166 2048 49.9s {'fp': 0.2339, 'uni4': 0.2959, 'gga4': 0.2674, 'dir4': 0.3827, 'acc4': 0.2673, 'uni6': 0.2497, 'gga6': 0.2377, 'dir6': 0.2649, 'acc6': 0.2374}
+16:17:52 tf 12 177 2048 49.9s {'fp': 0.2062, 'uni4': 0.2525, 'gga4': 0.2339, 'dir4': 0.3166, 'acc4': 0.2369, 'uni6': 0.219, 'gga6': 0.21, 'dir6': 0.2341, 'acc6': 0.209}
+16:18:11 tf 13 191 760 18.5s {'fp': 0.0827, 'uni4': 0.0976, 'gga4': 0.1038, 'dir4': 0.1321, 'acc4': 0.0967, 'uni6': 0.0845, 'gga6': 0.0826, 'dir6': 0.089, 'acc6': 0.0821}
+16:19:01 tf 14 200 2048 49.9s {'fp': 0.1296, 'uni4': 0.1599, 'gga4': 0.1567, 'dir4': 0.2372, 'acc4': 0.1555, 'uni6': 0.1401, 'gga6': 0.1315, 'dir6': 0.1461, 'acc6': 0.1321}
+16:19:50 tf 15 212 2048 49.7s {'fp': 0.1227, 'uni4': 0.166, 'gga4': 0.143, 'dir4': 0.2566, 'acc4': 0.1416, 'uni6': 0.1287, 'gga6': 0.1248, 'dir6': 0.1399, 'acc6': 0.1244}
+16:20:41 tf 16 226 2048 50.9s {'fp': 0.1402, 'uni4': 0.1643, 'gga4': 0.1629, 'dir4': 0.2616, 'acc4': 0.1578, 'uni6': 0.1436, 'gga6': 0.1406, 'dir6': 0.1508, 'acc6': 0.1413}
+16:21:31 tf 17 240 2048 49.9s {'fp': 0.2191, 'uni4': 0.2544, 'gga4': 0.2506, 'dir4': 0.3113, 'acc4': 0.2532, 'uni6': 0.2294, 'gga6': 0.2223, 'dir6': 0.2424, 'acc6': 0.2215}
+16:22:21 tf 18 253 2048 50.0s {'fp': 0.0802, 'uni4': 0.0941, 'gga4': 0.0928, 'dir4': 0.1287, 'acc4': 0.0935, 'uni6': 0.0844, 'gga6': 0.0826, 'dir6': 0.091, 'acc6': 0.082}
+16:23:11 tf 19 264 2048 50.1s {'fp': 0.1984, 'uni4': 0.2431, 'gga4': 0.231, 'dir4': 0.3061, 'acc4': 0.2342, 'uni6': 0.212, 'gga6': 0.2028, 'dir6': 0.2241, 'acc6': 0.202}
+16:24:01 tf 20 274 2048 49.8s {'fp': 0.2249, 'uni4': 0.2803, 'gga4': 0.2616, 'dir4': 0.3938, 'acc4': 0.2578, 'uni6': 0.2366, 'gga6': 0.2277, 'dir6': 0.2581, 'acc6': 0.2287}
+16:24:51 tf 21 285 2048 50.0s {'fp': 0.1032, 'uni4': 0.1283, 'gga4': 0.1201, 'dir4': 0.1871, 'acc4': 0.1218, 'uni6': 0.1079, 'gga6': 0.1047, 'dir6': 0.1162, 'acc6': 0.1044}
+16:25:40 tf 22 296 2048 49.4s {'fp': 0.1269, 'uni4': 0.1634, 'gga4': 0.1463, 'dir4': 0.232, 'acc4': 0.1447, 'uni6': 0.1338, 'gga6': 0.1283, 'dir6': 0.1426, 'acc6': 0.1279}
+16:26:30 tf 23 307 2048 49.7s {'fp': 0.1496, 'uni4': 0.199, 'gga4': 0.1773, 'dir4': 0.2788, 'acc4': 0.1725, 'uni6': 0.1607, 'gga6': 0.1528, 'dir6': 0.1737, 'acc6': 0.1523}
+16:27:20 tf 24 320 2048 49.9s {'fp': 0.1566, 'uni4': 0.2084, 'gga4': 0.1902, 'dir4': 0.3087, 'acc4': 0.1888, 'uni6': 0.1672, 'gga6': 0.1586, 'dir6': 0.185, 'acc6': 0.1582}
+16:28:10 tf 25 331 2048 49.9s {'fp': 0.0525, 'uni4': 0.0696, 'gga4': 0.068, 'dir4': 0.0998, 'acc4': 0.0683, 'uni6': 0.055, 'gga6': 0.0533, 'dir6': 0.0584, 'acc6': 0.0536}
+16:29:01 tf 26 347 2048 51.0s {'fp': 0.1238, 'uni4': 0.1642, 'gga4': 0.1482, 'dir4': 0.2347, 'acc4': 0.1495, 'uni6': 0.1292, 'gga6': 0.1251, 'dir6': 0.1402, 'acc6': 0.1253}
+16:29:51 tf 27 360 2048 50.1s {'fp': 0.1358, 'uni4': 0.1711, 'gga4': 0.1603, 'dir4': 0.2278, 'acc4': 0.1586, 'uni6': 0.1434, 'gga6': 0.1382, 'dir6': 0.1536, 'acc6': 0.1374}
+16:30:41 tf 28 372 2048 50.0s {'fp': 0.1627, 'uni4': 0.2062, 'gga4': 0.1931, 'dir4': 0.2708, 'acc4': 0.1897, 'uni6': 0.1721, 'gga6': 0.1662, 'dir6': 0.1865, 'acc6': 0.1665}
+16:30:59 tf 29 387 771 18.7s {'fp': 0.059, 'uni4': 0.0743, 'gga4': 0.0713, 'dir4': 0.1095, 'acc4': 0.0719, 'uni6': 0.063, 'gga6': 0.0602, 'dir6': 0.0678, 'acc6': 0.0602}
+16:31:49 tf 30 400 2048 49.8s {'fp': 0.2439, 'uni4': 0.2896, 'gga4': 0.2751, 'dir4': 0.3423, 'acc4': 0.2733, 'uni6': 0.2616, 'gga6': 0.2481, 'dir6': 0.2724, 'acc6': 0.2485}
+16:32:39 tf 31 415 2048 50.0s {'fp': 0.092, 'uni4': 0.1188, 'gga4': 0.1104, 'dir4': 0.1885, 'acc4': 0.1137, 'uni6': 0.0962, 'gga6': 0.0931, 'dir6': 0.104, 'acc6': 0.0945}
+16:33:29 tf 32 434 2048 49.8s {'fp': 0.1231, 'uni4': 0.1683, 'gga4': 0.1609, 'dir4': 0.2503, 'acc4': 0.1583, 'uni6': 0.1321, 'gga6': 0.126, 'dir6': 0.1479, 'acc6': 0.126}
+16:34:19 tf 33 448 2048 50.1s {'fp': 0.0998, 'uni4': 0.1246, 'gga4': 0.1186, 'dir4': 0.1803, 'acc4': 0.1161, 'uni6': 0.1044, 'gga6': 0.1021, 'dir6': 0.1099, 'acc6': 0.1012}
+16:35:09 tf 34 459 2048 49.9s {'fp': 0.0704, 'uni4': 0.0922, 'gga4': 0.0848, 'dir4': 0.1554, 'acc4': 0.0849, 'uni6': 0.0757, 'gga6': 0.0718, 'dir6': 0.0827, 'acc6': 0.0713}
+16:36:00 tf 35 468 2048 51.0s {'fp': 0.1578, 'uni4': 0.2009, 'gga4': 0.1867, 'dir4': 0.31, 'acc4': 0.1824, 'uni6': 0.1649, 'gga6': 0.1597, 'dir6': 0.178, 'acc6': 0.1595}
+16:36:50 tf 36 482 2048 49.6s {'fp': 0.1077, 'uni4': 0.1369, 'gga4': 0.1294, 'dir4': 0.2095, 'acc4': 0.1265, 'uni6': 0.1113, 'gga6': 0.1087, 'dir6': 0.1166, 'acc6': 0.1094}
+16:37:40 tf 37 494 2048 50.0s {'fp': 0.0982, 'uni4': 0.1255, 'gga4': 0.1218, 'dir4': 0.1996, 'acc4': 0.1221, 'uni6': 0.1059, 'gga6': 0.1, 'dir6': 0.1128, 'acc6': 0.1005}
+16:38:57 mech 0 2 74.6s {'base': 0.0625, 'm1': 0.0666, 'm2': 0.066} {'n_pairs': 65536, 'n_F': 6350, 'm1_applied': 4142, 'm2_applied': 4142}
+16:40:14 mech 1 14 77.0s {'base': 0.1771, 'm1': 0.1806, 'm2': 0.1772} {'n_pairs': 65536, 'n_F': 6863, 'm1_applied': 4504, 'm2_applied': 4504}
+16:41:31 mech 2 29 76.2s {'base': 0.2925, 'm1': 0.2911, 'm2': 0.2933} {'n_pairs': 65536, 'n_F': 7048, 'm1_applied': 4594, 'm2_applied': 4594}
+16:42:46 mech 3 47 75.6s {'base': 0.129, 'm1': 0.1313, 'm2': 0.129} {'n_pairs': 65536, 'n_F': 6965, 'm1_applied': 4576, 'm2_applied': 4576}
+16:44:04 mech 4 57 77.6s {'base': 0.1551, 'm1': 0.1552, 'm2': 0.1522} {'n_pairs': 65536, 'n_F': 7293, 'm1_applied': 4951, 'm2_applied': 4951}
+16:45:19 mech 5 69 75.4s {'base': 0.1382, 'm1': 0.1369, 'm2': 0.135} {'n_pairs': 65536, 'n_F': 6250, 'm1_applied': 4035, 'm2_applied': 4035}
+16:46:35 mech 6 83 76.0s {'base': 0.1642, 'm1': 0.1676, 'm2': 0.1632} {'n_pairs': 65536, 'n_F': 7064, 'm1_applied': 4639, 'm2_applied': 4639}
+16:47:53 mech 7 98 77.5s {'base': 0.1778, 'm1': 0.1779, 'm2': 0.1751} {'n_pairs': 65536, 'n_F': 8573, 'm1_applied': 5774, 'm2_applied': 5774}
+16:49:08 mech 8 116 75.7s {'base': 0.0775, 'm1': 0.078, 'm2': 0.0768} {'n_pairs': 65536, 'n_F': 7100, 'm1_applied': 4680, 'm2_applied': 4680}
+16:50:25 mech 9 132 76.3s {'base': 0.1056, 'm1': 0.1044, 'm2': 0.1023} {'n_pairs': 65536, 'n_F': 6876, 'm1_applied': 4578, 'm2_applied': 4578}
+16:51:40 mech 10 145 74.9s {'base': 0.1234, 'm1': 0.1215, 'm2': 0.1245} {'n_pairs': 65536, 'n_F': 6405, 'm1_applied': 3997, 'm2_applied': 3997}
+16:52:54 mech 11 166 74.7s {'base': 0.2564, 'm1': 0.2573, 'm2': 0.2572} {'n_pairs': 65536, 'n_F': 6015, 'm1_applied': 3891, 'm2_applied': 3891}
+16:54:11 mech 12 177 76.7s {'base': 0.2434, 'm1': 0.2443, 'm2': 0.2409} {'n_pairs': 65536, 'n_F': 6089, 'm1_applied': 4087, 'm2_applied': 4087}
+17:05:20 gen 0 [2, 14, 29, 47] 666s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (1, 2704), 'dir4': (1, 2601), 'acc4': (1, 2745), 'uni6': (0, 4096), 'gga6': (1, 1672), 'dir6': (1, 3135), 'acc6': (0, 4096)}
+17:16:28 gen 4 [57, 69, 83, 98] 668s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+17:27:38 gen 8 [116, 132, 145, 166] 671s {'fp': (1, 1688), 'uni4': (0, 4096), 'gga4': (1, 3113), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (1, 2550), 'dir6': (0, 4096), 'acc6': (1, 2050)}
+17:38:46 gen 12 [177, 191, 200, 212] 667s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+17:49:55 gen 16 [226, 240, 253, 264] 669s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:01:04 gen 20 [274, 285, 296, 307] 670s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:12:13 gen 24 [320, 331, 347, 360] 669s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:23:19 gen 28 [372, 387, 400, 415] 666s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:34:23 gen 32 [434, 448, 459, 468] 664s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:39:30 gen 36 [482, 494] 307s {'fp': (0, 4096), 'uni4': (0, 4096), 'gga4': (0, 4096), 'dir4': (0, 4096), 'acc4': (0, 4096), 'uni6': (0, 4096), 'gga6': (0, 4096), 'dir6': (0, 4096), 'acc6': (0, 4096)}
+18:39:30 done
+EXIT 0 1796755172

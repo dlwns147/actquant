@@ -1,0 +1,39 @@
+START 1796743908 gs15 GPUS=0 container=aqrl_E-0050_E-0050-smoke3 stack=tf5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:14,  5.68it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 119.08it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:02, 165.00it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:01, 195.56it/s]Loading weights:  24%|██▍       | 102/426 [00:00<00:01, 200.91it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 219.26it/s]Loading weights:  36%|███▌      | 154/426 [00:00<00:01, 207.48it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:01, 232.30it/s]Loading weights:  49%|████▉     | 208/426 [00:01<00:01, 217.98it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 235.18it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 227.71it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 224.65it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 229.66it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 238.81it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 224.56it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 234.98it/s]Loading weights:  99%|█████████▊| 420/426 [00:02<00:00, 216.10it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 210.76it/s]
+15:31:56 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2505800 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+15:32:09 dir: generated 2 continuation sample: 'eye salmon spawning grounds in the Fraser River basin . The Adams River is 100 km ( 62 mi ) long . The river is named after the Adams family , who were early settlers'
+15:32:12 dir seg 0 23s lost share b4 L0 0.25799500942230225 rev share b4 L0 0.19566741585731506
+15:32:15 dir seg 1 26s lost share b4 L0 0.26157697290182114 rev share b4 L0 0.19925252348184586
+15:32:15 dir done 26s
+/NAS/SJ/actquant/rloop/experiments/E-0050/code/calib50.py:187: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log("acc seg", si, "loss/tok", float(loss) / (T - 1), f"{time.time() - t_start:.0f}s")
+15:32:18 acc seg 0 loss/tok 2.699130667892157 29s
+15:32:22 acc seg 1 loss/tok 3.476105813419118 32s
+15:32:22 acc done 32s
+15:32:27 bbar 4 dir4 hist {'2': 486, '4': 2, '6': 74, '8': 174, '16': 32} heads differing from gga 523
+15:32:27 bbar 4 acc4 hist {'2': 287, '4': 260, '6': 155, '8': 34, '16': 32} heads differing from gga 267
+15:32:27 bbar 6 dir6 hist {'4': 300, '6': 168, '8': 268, '16': 32} heads differing from gga 451
+15:32:27 bbar 6 acc6 hist {'4': 288, '6': 192, '8': 256, '16': 32} heads differing from gga 172
+15:32:27 dp done {'q_step_vs_q_state_maxabs': 0.0, 'dp_reproduces_gga4': True, 'dp_gga4_mismatch_heads': 0, 'dp_reproduces_gga6': True, 'dp_gga6_mismatch_heads': 0} mech heads min |diff| 6 {'dir_gga': 0.7428307676625022, 'acc_gga': 0.8937026446917127, 'dir_acc': 0.7902846754450064}
+15:32:27 calib50 done 37s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:15,  5.60it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:02, 135.81it/s]Loading weights:  13%|█▎        | 56/426 [00:00<00:02, 169.40it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 218.33it/s]Loading weights:  27%|██▋       | 116/426 [00:00<00:01, 229.63it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 254.58it/s]Loading weights:  41%|████      | 175/426 [00:00<00:00, 252.71it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 240.26it/s]Loading weights:  53%|█████▎    | 226/426 [00:01<00:00, 237.17it/s]Loading weights:  59%|█████▉    | 253/426 [00:01<00:00, 237.12it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 238.11it/s]Loading weights:  72%|███████▏  | 306/426 [00:01<00:00, 241.03it/s]Loading weights:  78%|███████▊  | 331/426 [00:01<00:00, 233.37it/s]Loading weights:  84%|████████▍ | 358/426 [00:01<00:00, 243.54it/s]Loading weights:  90%|████████▉ | 383/426 [00:01<00:00, 245.03it/s]Loading weights:  96%|█████████▌| 410/426 [00:01<00:00, 252.20it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 224.57it/s]
+15:32:36 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+15:32:43 trace 0 [192, 192]
+15:32:46 arms ['fp', 'uni4', 'gga4', 'dir4', 'acc4', 'uni6', 'gga6', 'dir6', 'acc6'] attn sdpa
+15:32:51 tf 0 2 192 5.1s {'fp': 0.0837, 'uni4': 0.106, 'gga4': 0.1065, 'dir4': 0.1275, 'acc4': 0.1019, 'uni6': 0.0884, 'gga6': 0.0858, 'dir6': 0.0911, 'acc6': 0.0872}
+15:32:56 tf 1 5 192 4.9s {'fp': 0.1236, 'uni4': 0.138, 'gga4': 0.1383, 'dir4': 0.1617, 'acc4': 0.1336, 'uni6': 0.1254, 'gga6': 0.1265, 'dir6': 0.1256, 'acc6': 0.126}
+15:33:15 mech 0 2 16.1s {'base': 0.1088, 'm1': 0.1074, 'm2': 0.1046} {'n_pairs': 12288, 'n_F': 1899, 'm1_applied': 1430, 'm2_applied': 1430}
+15:33:30 mech 1 5 15.2s {'base': 0.1356, 'm1': 0.1343, 'm2': 0.1357} {'n_pairs': 12288, 'n_F': 2137, 'm1_applied': 1607, 'm2_applied': 1607}
+15:33:45 gen 0 [2, 5] 12s {'fp': (0, 160), 'uni4': (0, 160), 'gga4': (0, 160), 'dir4': (0, 160), 'acc4': (0, 160), 'uni6': (0, 160), 'gga6': (0, 160), 'dir6': (0, 160), 'acc6': (0, 160)}
+15:33:45 done
+EXIT 0 1796744027

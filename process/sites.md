@@ -29,3 +29,17 @@ facts here; research state stays in the other files. -->
 - Probe: process/site_status.gs15.sh (local nvidia-smi + .rc files; to be written on arrival)
 - Moving note: the account eco_user is SHARED; keep Claude / Codex credentials and the GitHub push key readable by
   this user only; one PI at a time (the login-node session stops when the gs15 session starts).
+
+## gs15-nas (5db169831d83)
+- Arrived: 2026-12-09 04:30 KST (user: "slurm 에서 진행되던 search 를 여기서 진행"); the login-node PI session is not used from now on (one PI at a time).
+- Session opened at: /NAS/SJ/actquant/search (a container on gs15 with the cluster NAS mounted at /NAS by cifs)
+- Project root: /NAS/SJ/actquant/rloop (branch rloop-records, cloned 12-09 03:04 from the login-node checkout); code: /NAS/SJ/actquant/search_tf5, /NAS/SJ/actquant/search
+- Claude binary: auto (the Cursor extension's native binary); Codex: /root/.cursor-server/extensions/openai.chatgpt-*/bin/linux-x86_64/codex (logged in, ~/.codex)
+- Container: created by the user (create line unknown); export IS_SANDBOX=1 for every Claude CLI call (root)
+- Compute: local GPUs 0-7 (8x RTX PRO 6000 Blackwell 96 GB, shared gs15: only GPUs free at launch); runs are local
+  processes (nohup, CUDA_VISIBLE_DEVICES, START / EXIT stamps); no docker CLI, no Slurm, no ssh key in this container
+- Stack: torch 2.11.0+cu128, transformers 5.26 (= tf5) installed in the container itself; git + ssh installed by apt 12-09
+- Assets: /SSD/actquant_rloop (gs15 SSD; models/, per-experiment copies); /SSD/huggingface read only
+- Template clone: /NAS/SJ/ai-research-loop-kit (shared; fetch needs a key: no key here -> use origin/main as fetched)
+- GitHub push: blocked (no key in /root/.ssh): records are committed locally only until the user provides a key
+- Site notes: process/site_notes.md "## gs15-nas"

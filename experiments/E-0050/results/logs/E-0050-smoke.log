@@ -1,0 +1,31 @@
+START 1796743641 gs15 GPUS=7 container=aqrl_E-0050_E-0050-smoke stack=tf5
+  WARNING: The script pygrun is installed in '/SSD/actquant_rloop/E-0050/home/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:14,  5.71it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 118.27it/s]Loading weights:  14%|█▍        | 59/426 [00:00<00:01, 186.71it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 194.07it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:01, 204.74it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 227.68it/s]Loading weights:  37%|███▋      | 157/426 [00:00<00:01, 222.02it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:01, 234.47it/s]Loading weights:  49%|████▉     | 210/426 [00:01<00:00, 226.39it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 240.60it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 229.71it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 243.35it/s]Loading weights:  74%|███████▍  | 317/426 [00:01<00:00, 235.12it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 235.38it/s]Loading weights:  86%|████████▌ | 367/426 [00:01<00:00, 225.57it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 241.61it/s]Loading weights:  99%|█████████▉| 421/426 [00:01<00:00, 219.35it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 215.57it/s]
+15:27:30 loaded Qwen3_5ForCausalLM attn sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2505800 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+15:27:42 dir: generated 2 continuation sample: 'eye salmon spawning grounds in the Fraser River basin . The Adams River is 100 km ( 62 mi ) long . The river is named after the Adams family , who were early settlers'
+15:27:46 dir seg 0 22s lost share b4 L0 0.25799500942230225 rev share b4 L0 0.19566741585731506
+15:27:49 dir seg 1 26s lost share b4 L0 0.26157697290182114 rev share b4 L0 0.19925252348184586
+15:27:49 dir done 26s
+/NAS/SJ/actquant/rloop/experiments/E-0050/code/calib50.py:187: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log("acc seg", si, "loss/tok", float(loss) / (T - 1), f"{time.time() - t_start:.0f}s")
+15:27:52 acc seg 0 loss/tok 2.699130667892157 29s
+15:27:55 acc seg 1 loss/tok 3.476105813419118 32s
+15:27:55 acc done 32s
+15:28:00 bbar 4 dir4 hist {'2': 486, '4': 2, '6': 74, '8': 174, '16': 32} heads differing from gga 523
+15:28:00 bbar 4 acc4 hist {'2': 288, '4': 258, '6': 156, '8': 34, '16': 32} heads differing from gga 267
+15:28:00 bbar 6 dir6 hist {'4': 300, '6': 168, '8': 268, '16': 32} heads differing from gga 451
+15:28:00 bbar 6 acc6 hist {'4': 288, '6': 192, '8': 256, '16': 32} heads differing from gga 172
+15:28:00 dp done {'q_step_vs_q_state_maxabs': 0.0, 'dp_reproduces_gga4': True, 'dp_gga4_mismatch_heads': 0, 'dp_reproduces_gga6': True, 'dp_gga6_mismatch_heads': 0} mech heads min |diff| 6 {'dir_gga': 0.7428307676625022, 'acc_gga': 0.8936554112420166, 'dir_acc': 0.7901976260250958}
+15:28:00 calib50 done 37s
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/rloop/experiments/E-0050/code/run50.py", line 16, in <module>
+    import common49 as c49
+ModuleNotFoundError: No module named 'common49'
+EXIT 1 1796743684

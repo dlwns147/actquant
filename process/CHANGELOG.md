@@ -110,3 +110,7 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 ## 2026-12-09 02:50 — kit 8805e9e -> f04f0d9 (c129530 project .claude/settings.json hook; ad4a8fa research quality / cost: pre-launch check, audits for feasibility with predictions, closing rules; 61b6a44 reviewer class R)
 - Copied kit; .claude/settings.json added (Resume via $CLAUDE_PROJECT_DIR, checked); CLAUDE.md rebuilt.
 - To do (ad4a8fa): E-0047 / E-0049 (feasibility with predictions) and E-0048 were closed without audit -> relabelled not final, Codex audits queued; open experiments not yet launched (E-0038, E-0051) follow the pre-launch check (status ready + launch_check).
+
+## 2026-12-09 04:50 — moved to site gs15-nas (D-041); kit f04f0d9 -> 325f19f
+- 1914ea8: PROCESS.md, templates/sites.md copied from the clone's origin/main; Container line in the gs15-nas block (create line unknown; IS_SANDBOX=1 exported per call).
+- No ssh key in the container: template fetch and records push are blocked until the user adds one.
