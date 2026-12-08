@@ -11,7 +11,9 @@ Updated: 2026-12-09 07:25 KST
   (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
   2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
 - User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
-  built on it. Owed: reply on hybrid joint W/KV/state baselines (Qwen3.5-4B) + small dev model (default 2B).
+  built on it. Owed: user answer on per-task unlabelled inputs for scores (train-split prompts allowed?).
+- User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B (download helper pi/dl_qwen35_2b -> /SSD/actquant_rloop/models/Qwen);
+  hybrid baselines = related work: Codex reader scouts/261208-2229-hybrid-baselines -> propose the comparator set to the user.
 - Lanes 22:23 UTC: GPUs 0-5 idle but held by the fix-round executors (their smokes); idle order (a)-(c) empty, (d) done:
   batch 3t3O ended (3 candidates) -> Codex gate running; prGv Codex gate: K1 (calibration) PARK strong, K3 (horizon state
   bits, T-4) PARK strong, K2 REJECT -> Claude gate running on K1, K3; PARK both -> feasibility checks fill GPUs.

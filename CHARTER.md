@@ -50,6 +50,9 @@ solve
 - 2026-12-09 · Transformer · "tf쪽은 각 벤치마크 성능을 잘 반영하는 efficient effective score 를 찾는게 중요하지 않나? 탐색 방법은 그걸 기반으로 맞춰도 되고"
   - acted on: on Transformers the search METRIC comes first (thesis T-1 leads; a score judged per benchmark: rank agreement with each task's results, and its cost per configuration); search methods are built on the chosen score afterwards.
 
+- 2026-12-09 · hybrid · "2b 로하고 hybrid 는 기준선을 knapsack grid 말고 관련 연구 부터 찾아서 제안, knapsack grid는 tf쪽 기준선임"
+  - acted on: hybrid development model = Qwen3.5-2B (verdicts on Qwen3.5-4B); hybrid baselines are the strongest published hybrid / SSM quantization and allocation methods, found by a literature search and proposed to the user; knapsack and grid stay the Transformer baselines only.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
@@ -144,3 +147,4 @@ Results are reported per task with tokens and logits. A mechanism supported by a
 - 2026-12-08 · §2a "Directions the user added" (kit fc5011e): D-007, D-014, D-024 moved here verbatim.
 - 2026-12-09 · §1: main research topic = hybrid-model W/KV quantization (user, verbatim; a research topic, not a directive).
 - 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
+- 2026-12-09 · §2a: hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B (user, verbatim).
