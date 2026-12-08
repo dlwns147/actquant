@@ -12,7 +12,7 @@ Updated: 2026-12-07 16:45
   re-issue), E-0051 (smoke), E-0044 (smoke5), E-0045 (gs14 FA2 ref), E-0038 (re-measure on gs15), D-042 cleanup.
 - 12-09 04:07 KST gs15 REBOOTED (kernel 6.8.0-147; uptime from 19:07 UTC): /NAS (CIFS) NOT mounted after the reboot,
   aqrl_main Exited (255), all 8 E-0050 shards had already ended Exit 0 (results in /SSD/actquant_rloop/E-0050);
-  E-0051 unit3-cpu Exited 1. Needs: remount /NAS (root / admin), then `docker start aqrl_main`.
+  E-0051 unit3-cpu Exited 1. /NAS remounted by the user, aqrl_main restarted 04:2x (8 GPUs free).
 - Armed wait: none (hand-over). Hourly cron and watch to be recreated on gs15.
 - Open decisions: Q-001-3, Q-005, Q-007 model set (none blocks).
 

@@ -1,6 +1,6 @@
 # rloop — history
 
-Updated 2026-12-09 03:14 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 04:28 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 52 · closed 46 (abandoned 8, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 4, win 2) · running jobs 9 · measured GPU-h 117.6 · claims 146 · graveyard 164 · open decisions 8
 

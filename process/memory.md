@@ -9,3 +9,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09) pointer: records are pushed hourly to branch rloop-records of github.com/dlwns147/actquant by tools/push_records.sh (D-035); main and the user's working tree are never committed.
 - (12-09) pointer: the PI moved to gs15 inside aqrl_main at /NAS/SJ/actquant/rloop (MOVE.md); the login-node checkout is a stale copy until the records branch is pulled back.
 - (12-09) lesson: gs15 /NAS is CIFS (99% full) and is not remounted automatically after a reboot; check `mount | grep cifs` before starting aqrl_main, else /NAS inside the container is the empty local folder.
+- (12-09) lesson: gs15 /NAS (CIFS) writes big files fast (256 MB in 2.9 s) but each small-file create / delete costs ~0.25 s (200 files: 49 s): never untar / rsync trees of many small files there; clone once, keep logs, temp files and eval data on /SSD, move bundles as one tar file.
