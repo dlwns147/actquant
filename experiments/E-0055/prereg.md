@@ -42,3 +42,4 @@
 - Review 4 issue 1: accepted. Review 4 issue 2: accepted.
 - Revision 5: 2026-12-09, after review_5 (1 blocking, accepted): d also requires agreement with FP16's gold-vs-rival ordering after the crossing.
 - Review 5 issue 1: accepted.
+- Reviewed: review_6, sha256 785444def155e261a1c801bcaaea1fe7f2e222f5ae381541d69f288a99a850ae

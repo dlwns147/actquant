@@ -12,8 +12,8 @@ Updated: 2026-12-09 07:25 KST
   -> finalize, verdict = results/registered_verdict.json (calls/pi_scoring_note.md) -> audit. GPU 5 E-0038-full-tf5
   (~2 h; distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> score -> audit. GPU 3,4 E-0054 exec_1 (Opus:
   reproduce HybridQuant / GGA / PACE on 2B + 4B, engineering). E-0053 done (feasibility holds for pooled
-  knapsack-vs-s0le at 5.762) -> E-0055 prereg r2 (allocation-induced offset, 2 coordinates, refit bootstrap) under review_3 -> lock -> executor on GPU 7.
-- GPU 7 reserved for E-0055 (review running); else blocked until Q-008 (hybrid stack + baselines, proposal.md in scouts/261208-2245-hybrid-components) is
+  knapsack-vs-s0le at 5.762) -> E-0055 LOCKED (review_6 ok after 5 revisions) -> exec_1 Opus on GPU 7: code + fixtures + smoke + full scoring.
+- GPU 7 = E-0055; further hybrid work blocked until Q-008 (hybrid stack + baselines, proposal.md in scouts/261208-2245-hybrid-components) is
   answered, or a new gated candidate. Batches today: prGv 1 adopted (C-0147), 3t3O 0, leV0 0.
 - Next new input for a batch: E-0049 closed (pivot bytes, no-pivot GGA wins) -> hybrid allocation batch once Q-008 fixes
   the stack. Kit issues to send when issue.py works: process/kit_issues_pending.md.
