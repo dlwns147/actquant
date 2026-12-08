@@ -7,9 +7,12 @@ helpers (03:2x) and will not run again until the user says so.
 1. Tools missing in the image: `apt-get update && apt-get install -y git` (git is not in actquant:tf5-gs15);
    install Claude Code and codex (npm / native installer) and log in (the user, interactively). Keep credentials and
    the GitHub push key readable by root only (eco_user is a shared account).
-2. Code and records: /NAS/SJ/actquant/rloop and /NAS/SJ/actquant/search_tf5 already exist (cloned 12-09 ~03:00 by
-   E-0052's test); update them: `git -C /NAS/SJ/actquant/rloop pull` (branch rloop-records) and
-   `git -C /NAS/SJ/actquant/search_tf5 pull` (branch search-tf5). Never touch the other folders in /NAS/SJ/actquant.
+2. Code and records: /NAS/SJ/actquant/rloop and /NAS/SJ/actquant/search_tf5 were made by E-0052's test as tar copies,
+   NOT git clones, and the search_tf5 copy was cut off (its tar pipe was killed 12-09 03:3x; it had been blocking
+   aqrl_main for 40 min). Remove both copies and clone instead:
+   `git clone -b rloop-records git@github.com:dlwns147/actquant /NAS/SJ/actquant/rloop` and
+   `git clone -b search-tf5 git@github.com:dlwns147/actquant /NAS/SJ/actquant/search_tf5_git` then move the inner
+   search_tf5/ into place (the branch holds the folder at its root). Never touch the other folders in /NAS/SJ/actquant.
    Template clone: `git clone git@github.com:dlwns147/ai-research-loop-template /NAS/SJ/ai-research-loop-template`.
 3. Open Claude in /NAS/SJ/actquant/rloop: .claude/settings.json prints the Resume. process/sites.md "## gs15" is this
    machine's block (sites.py name may print the container id: add it to the block's names if NEW SITE shows).
