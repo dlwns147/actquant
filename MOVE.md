@@ -35,7 +35,7 @@ helpers (03:2x) and will not run again until the user says so.
 5. E-0044 (smoke_pending, tf5 port done): its queue helper was stopped; start smoke5 on a free GPU, gate, full run.
 6. E-0045: only the L40S FA2 reference is missing (gs14, kernel-test use); then close (audit).
 7. E-0038: remaining steps re-measured on gs15 (both arms) — needs a prereg revision note first.
-8. D-042: after E-0050 / E-0051 / E-0044 no longer use it, delete /SSD/actquant_rloop (models: Qwen3-8B and
-   Llama-3.1-8B-Instruct are in /SSD/huggingface; copy Qwen3.5-4B to /NAS/SJ/actquant/models first).
+8. D-042 / D-043: after E-0050 / E-0051 / E-0044 no longer use them, delete /SSD/actquant_rloop's experiment folders
+   (E-00xx) and assets/; KEEP /SSD/actquant_rloop/models (models always on /SSD, never on /NAS; new downloads there).
 
 Slurm work (old stack, E-0038 / E-0044 references) waits for the login node; nothing is queued there now.

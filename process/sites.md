@@ -24,7 +24,8 @@ facts here; research state stays in the other files. -->
 - Claude binary: auto (install Claude Code + codex inside aqrl_main)
 - Compute: local GPUs 0-7, shared with other users and the NLP project: only GPUs free at launch; every run is a
   process in aqrl_main (actquant:tf5-gs15; /NAS:/NAS, /SSD:/SSD), CUDA_VISIBLE_DEVICES per run; no Slurm from here
-- Assets: large raw outputs and models on /SSD/actquant_rloop (models: Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B);
+- Assets: models and large downloads ONLY on /SSD (/SSD/actquant_rloop/models: Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B; D-043);
+  large raw outputs on /SSD too; /NAS holds only code and records;
   /SSD/huggingface shared, never written by us
 - Template clone: /NAS/SJ/ai-research-loop-template (git clone; pull hourly)
 - Site notes: process/site_notes.md "## gs15"

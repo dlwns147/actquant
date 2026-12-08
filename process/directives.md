@@ -77,6 +77,8 @@
   - PI reading: aqrl_main is THE container on gs15 and mounts /NAS:/NAS and /SSD:/SSD (rw); recreated by the PI 12-09 03:0x with these mounts (same image, --gpus all, --ipc=host, restart unless-stopped); no per-run containers (E-0052 switches run.sh).
 - D-042 · 2026-12-09 · all · "/SSD/actquant_rloop 도 지우셈"
   - PI reading: remove gs15 /SSD/actquant_rloop entirely, but only after the runs that live in it end (E-0050 shards, E-0051, E-0044 / E-0052 executors) and their results are pulled; models come from /SSD/huggingface (Qwen3-8B, Llama-3.1-8B-Instruct there) or /NAS; new work dirs go under /NAS/SJ/actquant (D-041 mounts). No new files under /SSD/actquant_rloop from now on.
+- D-043 · 2026-12-09 · all · "그니까 뭘 복사하고있었는데? 모델 같은 거는 SSD 에 받으라고"
+  - PI reading: models and other large downloads live on gs15 /SSD (keep /SSD/actquant_rloop/models; download new ones there), never on /NAS; /NAS holds only code and records (git clones). Narrows D-042: after the runs end, delete /SSD/actquant_rloop's experiment folders and assets, keep models/.
 
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
