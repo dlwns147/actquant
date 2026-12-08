@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(EXP))
 L, Q = 'E-0051-smoke4-llama', 'E-0051-smoke4-qwen3'  # sanity / json / niah rows (smoke4)
-LJ = 'E-0051-smoke6-llama'  # J rows (exec_9 stride-128 re-run)
+LJ = 'E-0051-smoke7-llama'  # J rows (exec_9 stride-128 re-run)
 EXPECT = 'qwen3=s0le6;llama=b3_g32_t1,b2_g128_t1'
 NI = 'gov=1,wiki=1,json=2,niah=2'
 shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)

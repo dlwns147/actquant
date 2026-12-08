@@ -2,3 +2,16 @@
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"check": "hybridquant_identity_16bit", "max_abs_logit_diff": 0.0, "tokens_equal": true, "expected": 0.0, "tolerance": 0.0, "hook_calls": "kv_calls=198 kv_tokens=480 attn_layers=[3, 7, 11, 15, 19, 23] | state_calls=594 gdn_layers=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22]", "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "time": 1796771782.767228}
+{"check": "hybridquant_hook_coverage_kv4_s8", "passed": true, "report": "hook coverage: PASS\n  kv:    calls=198 seen=[3, 7, 11, 15, 19, 23] expected=[3, 7, 11, 15, 19, 23] -> ok\n  state: calls=594 seen=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22] expected=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22] -> ok", "max_abs_logit_diff_vs_bf16": 29.9765625, "tokens_equal": false, "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "time": 1796771782.7673256}
+{"check": "statequant_identity", "max_abs_logit_diff": 6.46875, "tokens_equal": true, "expected": 0.0, "tolerance": 0.0, "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "time": 1796771782.767353}
+{"check": "statequant_pace4_changes_logits", "max_abs_logit_diff_vs_bf16": 6.359375, "tokens_equal": true, "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "time": 1796771782.7673745}
+ref tokens: Here's my thought process for solving this word problem:
+
+1.  **Analyze the Request:**
+    *   **Given:**
+        *  

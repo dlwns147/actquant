@@ -4,7 +4,7 @@
   "model": "qwen3",
   "cfgs": "s0le6",
   "inputs": "/SSD/actquant_rloop/E-0051/nas/actquant/rloop/experiments/E-0051/results/inputs",
-  "out": "/SSD/actquant_rloop/work/rloop/experiments/E-0051/results/smoke/raw/E-0051-smoke5-qwen3",
+  "out": "/SSD/actquant_rloop/work/rloop/experiments/E-0051/results/smoke/raw/E-0051-smoke7-qwen3",
   "phases": "j",
   "n_gov": 1,
   "n_wiki": 1,
@@ -31,7 +31,7 @@
  "fp_dtype": "torch.float16",
  "C": {
   "s0le6": {
-   "build_s": 2.197911500930786,
+   "build_s": 2.2639482021331787,
    "attn_implementation": "sdpa",
    "kivi": {
     "residual": 128,
@@ -269,17 +269,17 @@
    "errors": [],
    "j_fake": {
     "n": 2,
-    "mean": 0.04943615943193436,
+    "mean": 0.051497381180524826,
     "nan": 0
    },
    "j_packed": {
     "n": 2,
-    "mean": 0.04939085803925991,
+    "mean": 0.051497381180524826,
     "nan": 0
    },
-   "j_s": 83.64297103881836,
-   "seconds": 85.84154152870178
+   "j_s": 3.249697685241699,
+   "seconds": 5.514164924621582
   }
  },
- "total_s": 102.58119034767151
+ "total_s": 20.149946928024292
 }

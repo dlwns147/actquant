@@ -177,3 +177,68 @@ Smoke re-finalized on this code (results/smoke/finalize_out.txt, rc 0): every cr
 exec_7 (c2 max |rel J| qwen3 0.10%, llama 0.94%; c2 undefined [], c4 sanity_nonfinite [], nonfinite_row_values []);
 per_unit.jsonl 60 lines; score.py (results/smoke/score_out.txt): verdict none, lock_ok true, problem "no predictions
 block" (PI decision, exec_7). Code hash (exec_8): 5050f5965a874e80bfd905d612774d413cb48e6c031b06a8d443a5b28ce20c19.
+
+## exec_9 (launch_3.md issues 1-4; 2026-12-09)
+
+**Code hash (current, for the pre-launch check):** `aaffe4cf7167a033a71daa057a8b274e0aebcf16f351dc6dace1d372e3264a8e`
+(`find code -type f | sort | xargs sha256sum | sha256sum` in experiments/E-0051; equals the code_rev `aaffe4cf7167a033` of
+the E-0051-smoke7-* launch lines; code/__pycache__ removed and job.sh now sets PYTHONDONTWRITEBYTECODE=1, so imports no
+longer change the hash: E-0051-smoke6-* ran the same code but its second launch saw rev 90f73cbd… from __pycache__).
+
+Changes:
+1. J path = the project's eval_loss path (search_tf5 utils/eval.py, prefill_prompt + last_tokens 512 + stride 128):
+   run51.py mode_logits prefills L - 512 (last logit kept), then pushes the 512 tokens in 4 chunks of 128 through the cache,
+   keeps 1 + 4 x 128 logits and drops the final one -> 512 predictions aligned with the FP16 reference (positions L-513..L-2,
+   predicting tokens L-512..L-1; unchanged alignment). Both modes. E-0048's PackedKIVICache raises NotImplementedError on
+   multi-token chunks, so packed_ext.PackedCacheX gains update / _update_stride mirroring TF5KIVIFakeCache._update_stride
+   (KV_STRIDE_KEEP=1 default: the chunk's own keys stay FP, old FP keys quantised in multiples of R = 128, V keeps the last
+   R tokens FP; keep masks applied before quantisation and — as the fake stride path does — after, so stride-quantised keys
+   extend k_pre_len). The chunk attends with the standard sdpa over [sink | dequantised packed part | FP part] (the fake
+   returns the same layout); the packed GEMV decode kernel is used only for single-token steps (json / niah generation).
+   Raises NotImplementedError (no silent fallback) for: KV_STRIDE_KEEP=0, a chunk after decode-flushed keys, sink tokens
+   first quantised inside a chunk. Rows record cache `PackedCacheX(stride_updates=4)` / `TF5KIVIFakeCache`.
+2. finalize.py c4: sanity 'nonfinite' entries merged as {**x, 'cfg': c} (x already carries cfg; was dict(cfg=c, **x) ->
+   TypeError). known_answer K9 now plants phase_sanity's exact record shapes (decode-logit entry dict(cfg, what, value) and
+   cache entry dict(cfg, layer, what, nonfinite_packed, nonfinite_fake, rel_mean)).
+3. Every JSON finalize.py writes (acceptance.json, metrics.json, finalize.done, per_unit.jsonl, outputs.jsonl) goes
+   through jclean (nonfinite -> 'nan' / 'inf' / '-inf' strings, numpy scalars -> Python) and allow_nan=False.
+4. Zero common items for a (configuration, task): diff / diff_pp / rel_diff None, ci95_pp [None, None], c3 row
+   `undefined: 'no common items'` and fail; coverage / c0 list it under no_common_items and the model is incomplete.
+Other unguarded paths found on re-reading the diff, fixed: (a) breakdown.md formatted None diff / CI with :+.5f
+(TypeError) -> 'undef'; (b) a non-numeric / missing row value reached np.mean and p - f subtraction (TypeError) -> NaN via
+fv(), then named by c1 / c2 / c4; (c) rel_diff from a NaN mean was NaN (finite ratio now required, else None -> c2
+undefined); (d) c3 pairwise separation with a nonfinite bootstrap interval -> not counted as separated; (e) r['nan']
+KeyError -> r.get('nan', 0).
+
+### Sanity test (J smoke, stride path)
+E-0051-smoke7-llama (gpu1, rc 0, 22 s; b3_g32_t1, b2_g128_t1) and E-0051-smoke7-qwen3 (gpu1, rc 0, 22 s; s0le6),
+`--phases j`, 1 gov 8K + 1 wiki 2K window each (GPU 0 was busy with E-0053's smoke; both ran on GPU 1, sequentially).
+Expected: packed J within 2% of fake (registered c2), same 512 aligned positions, stride path taken in packed mode.
+Tolerance: |rel| <= 0.02. Actual: packed per-token JSD, log p(top-1) and top-1 are BIT-IDENTICAL to fake on all 6
+windows (max |diff| 0.0; rel_diff 0.00%); packed rows show `PackedCacheX(stride_updates=4)`. PASS.
+
+| model / cfg | corpus | mean J (both modes) | J by 128-token chunk 1-4 | top-1 = FP16 |
+|---|---|---|---|---|
+| qwen3 / s0le6 | gov | 0.04237 | 0.0460 0.0491 0.0336 0.0408 | 0.832 |
+| qwen3 / s0le6 | wiki | 0.06063 | 0.0509 0.0669 0.0624 0.0623 | 0.795 |
+| llama / b3_g32_t1 | gov | 0.00874 | 0.0067 0.0100 0.0093 0.0090 | 0.904 |
+| llama / b3_g32_t1 | wiki | 0.00699 | 0.0058 0.0084 0.0070 0.0068 | 0.918 |
+| llama / b2_g128_t1 | gov | 0.03687 | 0.0313 0.0368 0.0353 0.0441 | 0.836 |
+| llama / b2_g128_t1 | wiki | 0.03678 | 0.0434 0.0354 0.0353 0.0330 | 0.813 |
+
+(exec_7's single-token path gave fake J 0.04062 / 0.05825 (qwen3), 0.00641 / 0.00519, 0.03300 / 0.03297 (llama) and
+packed -0.18% .. +0.94% from fake on the same windows.)
+
+### Production scorer on the smoke (raw = smoke4 sanity / json / niah + smoke7 J)
+finalize.py: rc 0, finalize.done (runs smoke4-*, smoke7-*; 36 rows), per_unit.jsonl 60 lines, every criterion passes for
+both models (c2 max |rel J| 0.0 on both; llama c1 tau_b 1.0; qwen3 1 configuration). score.py: verdict "none", lock_ok
+true, problems ["no ```predictions block with rows in prereg.md"] (expected, PI decision exec_7).
+
+### Known-answer contrast (results/smoke/known_answer.txt): KNOWN_ANSWER PASS, 29 / 29 checks
+K0-K9 as before (K1 rel_diff +0.0500 on both corpora; K2 diff_pp -50.0; K3 tau_b -1; K4 1 missing row -> llama
+incomplete; K5 tie -> c1 fails; K6 packed := fake -> promote; K7 NaN J -> unevaluable c1, c2 undefined, c4; K8 fake J 0 ->
+c2 undefined; K9 sanity NaN in the exact phase_sanity shape -> c4 fails naming s0le6 / b2_g128_t1). New: K10 fake keeps
+only json_000, packed only json_001 for llama/b3_g32_t1 -> finalize rc 0, diff / diff_pp None, n_paired 0, c3_json fails
+with 'no common items', 2 missing rows, no_common_items ['b3_g32_t1/json'], every llama criterion fails, no
+finalize.done, qwen3 as K0. New: every case's acceptance.json, metrics.json, finalize.done, per_unit.jsonl and
+outputs.jsonl parse with NaN / Infinity rejected (K7 and K9 contain NaN inputs).

@@ -2,8 +2,8 @@
  "llama": {
   "per_config": {
    "b3_g32_t1": {
-    "c2_rel_gov": -0.0017782309042414526,
-    "c2_rel_wiki": 0.00031192729995262793,
+    "c2_rel_gov": 0.0,
+    "c2_rel_wiki": 0.0,
     "c3_json": {
      "fake": 1.0,
      "packed": 1.0,
@@ -12,6 +12,8 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     },
     "c3_niah": {
@@ -22,12 +24,14 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     }
    },
    "b2_g128_t1": {
-    "c2_rel_gov": 0.009430581800537336,
-    "c2_rel_wiki": 0.005720226459100624,
+    "c2_rel_gov": 0.0,
+    "c2_rel_wiki": 0.0,
     "c3_json": {
      "fake": 0.0,
      "packed": 0.0,
@@ -36,6 +40,8 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     },
     "c3_niah": {
@@ -46,6 +52,8 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     }
    }
@@ -55,6 +63,7 @@
     "b3_g32_t1",
     "b2_g128_t1"
    ],
+   "no_common_items": [],
    "expected_items": {
     "gov": 1,
     "wiki": 1,
@@ -116,27 +125,27 @@
    "pass_computed": true
   },
   "c2_rel_J": {
-   "max_abs": 0.009430581800537336,
+   "max_abs": 0.0,
    "worst": [
     [
-     "b2_g128_t1",
-     "gov",
-     0.009430581800537336
-    ],
-    [
-     "b2_g128_t1",
+     "b3_g32_t1",
      "wiki",
-     0.005720226459100624
+     0.0
     ],
     [
      "b3_g32_t1",
      "gov",
-     -0.0017782309042414526
+     0.0
     ],
     [
-     "b3_g32_t1",
+     "b2_g128_t1",
      "wiki",
-     0.00031192729995262793
+     0.0
+    ],
+    [
+     "b2_g128_t1",
+     "gov",
+     0.0
     ]
    ],
    "fails": [],
@@ -175,14 +184,15 @@
   "c0_complete": {
    "n_missing": 0,
    "missing_by_cfg_task": {},
+   "no_common_items": [],
    "pass_": true
   }
  },
  "qwen3": {
   "per_config": {
    "s0le6": {
-    "c2_rel_gov": -0.0007315402328786847,
-    "c2_rel_wiki": -0.0010452503081582606,
+    "c2_rel_gov": 0.0,
+    "c2_rel_wiki": 0.0,
     "c3_json": {
      "fake": 1.0,
      "packed": 1.0,
@@ -191,6 +201,8 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     },
     "c3_niah": {
@@ -201,6 +213,8 @@
       0.0,
       0.0
      ],
+     "n_paired": 2,
+     "undefined": null,
      "pass_": true
     }
    }
@@ -209,6 +223,7 @@
    "expected_cfgs": [
     "s0le6"
    ],
+   "no_common_items": [],
    "expected_items": {
     "gov": 1,
     "wiki": 1,
@@ -262,17 +277,17 @@
    "pass_computed": true
   },
   "c2_rel_J": {
-   "max_abs": 0.0010452503081582606,
+   "max_abs": 0.0,
    "worst": [
     [
      "s0le6",
      "wiki",
-     -0.0010452503081582606
+     0.0
     ],
     [
      "s0le6",
      "gov",
-     -0.0007315402328786847
+     0.0
     ]
    ],
    "fails": [],
@@ -311,6 +326,7 @@
   "c0_complete": {
    "n_missing": 0,
    "missing_by_cfg_task": {},
+   "no_common_items": [],
    "pass_": true
   }
  }

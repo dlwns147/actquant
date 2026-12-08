@@ -2,8 +2,8 @@
  "runs": [
   "E-0051-smoke4-llama",
   "E-0051-smoke4-qwen3",
-  "E-0051-smoke5-llama",
-  "E-0051-smoke5-qwen3"
+  "E-0051-smoke7-llama",
+  "E-0051-smoke7-qwen3"
  ],
  "n_rows": 36,
  "models": {

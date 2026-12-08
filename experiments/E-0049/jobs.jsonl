@@ -40,3 +40,9 @@
 {"run_id": "E-0049-bm-s4", "event": "submitted", "pid": 10298, "host": "163f1ef530de"}
 {"run_id": "E-0049-bm-s5", "exp": "E-0049", "event": "launch", "launched": "2026-12-08T22:12:13+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "experiments/E-0049/results/logs/E-0049-bm-s5.log", "cmd": "python3 -u experiments/E-0049/code/run_bm.py --shard 5/6", "code_rev": "201e3ea298110049", "status": "running"}
 {"run_id": "E-0049-bm-s5", "event": "submitted", "pid": 10441, "host": "163f1ef530de"}
+{"run_id": "E-0049-bm-s2", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771844}
+{"run_id": "E-0049-bm-s3", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771941}
+{"run_id": "E-0049-bm-s4", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771961}
+{"run_id": "E-0049-bm-s1", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771967}
+{"run_id": "E-0049-bm-s5", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771988}
+{"run_id": "E-0049-bm-s0", "status": "done", "rc": 0, "start": 1796767933, "end": 1796771988}

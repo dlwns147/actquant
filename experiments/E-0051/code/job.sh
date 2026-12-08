@@ -18,7 +18,7 @@ print(json.dumps(dict(run_id=rid, exp='E-0051', event='launch', launched=datetim
 EOF
 export CUDA_VISIBLE_DEVICES=$GPUS E51_SEARCH=/SSD/actquant_rloop/E-0051/nas/actquant/search_tf5 \
   E51_PACKED3_BUILD=/SSD/actquant_rloop/E-0051/build KIVI_PACKED_BUILD=/SSD/actquant_rloop/E-0051/build \
-  HF_HOME=/SSD/actquant_rloop/E-0051/hf TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
+  HF_HOME=/SSD/actquant_rloop/E-0051/hf TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 nohup bash -c "s=\$(date +%s); echo \"START \$s \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES\"; cd $E; $CMD; rc=\$?; e=\$(date +%s); echo \"EXIT \$rc \$e\"; echo \"{\\\"run_id\\\": \\\"$RID\\\", \\\"status\\\": \\\"\$([ \$rc = 0 ] && echo done || echo failed)\\\", \\\"rc\\\": \$rc, \\\"start\\\": \$s, \\\"end\\\": \$e}\" >> $E/jobs.jsonl; exit \$rc" > $E/$LOG 2>&1 < /dev/null &
 PID=$!
 echo "{\"run_id\": \"$RID\", \"event\": \"submitted\", \"pid\": $PID, \"host\": \"$(hostname -s)\"}" >> $E/jobs.jsonl

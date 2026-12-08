@@ -4,7 +4,7 @@
   "model": "llama",
   "cfgs": "b3_g32_t1,b2_g128_t1",
   "inputs": "/SSD/actquant_rloop/E-0051/nas/actquant/rloop/experiments/E-0051/results/inputs",
-  "out": "/SSD/actquant_rloop/work/rloop/experiments/E-0051/results/smoke/raw/E-0051-smoke5-llama",
+  "out": "/SSD/actquant_rloop/work/rloop/experiments/E-0051/results/smoke/raw/E-0051-smoke7-llama",
   "phases": "j",
   "n_gov": 1,
   "n_wiki": 1,
@@ -31,7 +31,7 @@
  "fp_dtype": "torch.float16",
  "C": {
   "b3_g32_t1": {
-   "build_s": 0.00127410888671875,
+   "build_s": 0.0010991096496582031,
    "attn_implementation": "sdpa",
    "kivi": {
     "residual": 128,
@@ -245,19 +245,19 @@
    "errors": [],
    "j_fake": {
     "n": 2,
-    "mean": 0.005802378058433533,
+    "mean": 0.007864133920520544,
     "nan": 0
    },
    "j_packed": {
     "n": 2,
-    "mean": 0.005797486286610365,
+    "mean": 0.007864133920520544,
     "nan": 0
    },
-   "j_s": 60.16223645210266,
-   "seconds": 60.16411590576172
+   "j_s": 3.304335594177246,
+   "seconds": 3.3057820796966553
   },
   "b2_g128_t1": {
-   "build_s": 0.0011014938354492188,
+   "build_s": 0.0010509490966796875,
    "attn_implementation": "sdpa",
    "kivi": {
     "residual": 128,
@@ -471,17 +471,17 @@
    "errors": [],
    "j_fake": {
     "n": 2,
-    "mean": 0.03298558481037617,
+    "mean": 0.03682016022503376,
     "nan": 0
    },
    "j_packed": {
     "n": 2,
-    "mean": 0.03323548659682274,
+    "mean": 0.03682016022503376,
     "nan": 0
    },
-   "j_s": 57.43087697029114,
-   "seconds": 57.43268585205078
+   "j_s": 2.578545331954956,
+   "seconds": 2.580153465270996
   }
  },
- "total_s": 132.9045968055725
+ "total_s": 19.505702257156372
 }

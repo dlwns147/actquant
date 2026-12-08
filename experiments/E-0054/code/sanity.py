@@ -59,8 +59,15 @@ import statequant as sq
 
 with sq.apply(model, sq.Identity()):
     sid, sid_toks = run()
-rows.append(dict(check="statequant_identity", max_abs_logit_diff=float((sid - ref).abs().max()),
-                 tokens_equal=sid_toks == ref_toks, expected=0.0, tolerance=0.0))
+rows.append(dict(check="statequant_identity_default_schedule(int8 decode buffer)",
+                 max_abs_logit_diff=float((sid - ref).abs().max()), tokens_equal=sid_toks == ref_toks,
+                 note="default Schedule buffers k/v at int8 between roundings: not an identity"))
+for name, sch in [("statequant_identity_no_buffer_prefill_end_decode1", sq.Schedule(prefill=1 << 30, decode=1, buffer_bits=0)),
+                  ("statequant_identity_no_buffer_p256_d4(repo test)", sq.Schedule(prefill=256, decode=4, buffer_bits=0))]:
+    with sq.apply(model, sq.Identity(), sch):
+        sid, sid_toks = run()
+    rows.append(dict(check=name, max_abs_logit_diff=float((sid - ref).abs().max()),
+                     tokens_equal=sid_toks == ref_toks, expected=0.0, tolerance=0.0))
 with sq.apply(model, sq.pace4()):
     sp4, sp4_toks = run()
 rows.append(dict(check="statequant_pace4_changes_logits", max_abs_logit_diff_vs_bf16=float((sp4 - ref).abs().max()),

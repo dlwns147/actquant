@@ -3,7 +3,7 @@
 {"check": "K6 packed == fake: rel_diff all 0, every criterion passes, finalize.done", "expected": [0.0, true, true], "actual": [0.0, true, true], "ok": true}
 {"check": "K6 score.py verdict / rows", "expected": ["promote", "met 1.0", "met 1.0"], "actual": ["promote", {"qwen3": ["met", 1.0], "llama": ["met", 1.0]}], "ok": true}
 {"check": "K1 rel_diff jsd_gov", "expected": 0.05, "actual": 0.05, "ok": true}
-{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.0500000000000001, "ok": true}
+{"check": "K1 rel_diff jsd_wt2", "expected": 0.05, "actual": 0.050000000000000024, "ok": true}
 {"check": "K1 c2 fails, b3_g32_t1 listed", "expected": true, "actual": true, "ok": true}
 {"check": "K2 diff_pp json s0le6", "expected": -50.0, "actual": -50.0, "ok": true}
 {"check": "K2 c3_json fails s0le6", "expected": ["s0le6"], "actual": ["s0le6"], "ok": true}
@@ -24,4 +24,7 @@
 {"check": "K8 other llama criteria (except c1_rank_wiki, whose fake order changed) and qwen3 as in K0", "expected": true, "actual": true, "ok": true}
 {"check": "K9 sanity NaN: c4 fails, qwen3 names s0le6, llama names b2_g128_t1", "expected": [false, ["s0le6"], false, ["b2_g128_t1"]], "actual": [false, ["s0le6"], false, ["b2_g128_t1"]], "ok": true}
 {"check": "K9 every other criterion as in K0", "expected": true, "actual": true, "ok": true}
+{"check": "K10 zero common json items: diff / diff_pp None, n_paired 0, c3_json fails b3_g32_t1 (no common items)", "expected": [null, null, 0, ["b3_g32_t1"], "no common items"], "actual": [null, null, 0, ["b3_g32_t1"], "no common items"], "ok": true}
+{"check": "K10 llama incomplete (2 missing rows, no_common_items b3_g32_t1/json), every llama criterion fails, no finalize.done; qwen3 as K0", "expected": [2, ["b3_g32_t1/json"], false, false, true], "actual": [2, ["b3_g32_t1/json"], false, false, true], "ok": true}
+{"check": "every case: all finalize outputs are strict JSON (no NaN / Infinity tokens)", "expected": [], "actual": [], "ok": true}
 KNOWN_ANSWER PASS

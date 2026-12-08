@@ -2,3 +2,4 @@
 {"run_id": "E-0053-smoke-fp16-s0le6", "event": "submitted", "pid": 32152, "host": "163f1ef530de"}
 {"run_id": "E-0053-smoke-knap13", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0053/results/logs/E-0053-smoke-knap13.log", "cmd": "cd /SSD/actquant_rloop/work/search_tf5 && export PYTHONPATH=/SSD/actquant_rloop/E-0038/pydeps312 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1; for arm in finals:13; do python3 -u /SSD/actquant_rloop/work/rloop/experiments/E-0053/code/labelset_smoke.py --arm $arm --out /SSD/actquant_rloop/work/rloop/experiments/E-0053/results/smoke/lp_${arm/:/_}.jsonl || exit $?; done", "code_rev": "bb57260a4856", "status": "running"}
 {"run_id": "E-0053-smoke-knap13", "event": "submitted", "pid": 32167, "host": "163f1ef530de"}
+{"run_id": "E-0053-smoke-knap13", "status": "done", "rc": 0, "start": 1796771534, "end": 1796771842}

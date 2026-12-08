@@ -8,3 +8,8 @@ Reading additional input from stdin...
 waiting for a slot: 6/6 calls of this project
 slot free, starting
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +2, refs 2, papers 2 -> map 167 rows
+searches +3, refs 2, papers 2 -> map 169 rows
+searches +10, refs 12, papers 6 -> map 170 rows
+searches +7, refs 10, papers 6 -> map 175 rows
+BATCH_DONE
