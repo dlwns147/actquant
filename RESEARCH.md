@@ -11,7 +11,8 @@ Updated: 2026-12-09 07:25 KST
   small GPU smoke); 2-4 E-0044 exec_8 (Sonnet fix after launch_2 false: scorer overrun, prompt length, hash); 5 E-0038
   exec_8 (HELMET copy, objective); 6,7 E-0049 bm shards. (d) batch scouts/261208-2306-leV0 (T-1 per-benchmark
   mechanisms, user criterion) running. Gates: prGv -> C-0147 adopted (K1), K3 not (Claude reason wins); 3t3O K3
-  (KV handoff of recurrent error) Codex PARK/strong -> Claude gate running; hybrid preregs wait for the stack survey.
+  (KV handoff) Claude REJECT -> 3t3O adopted 0. E-0038 exec_8 ready -> launch_3 check; E-0051 launch_2 false (NaN
+  handling) -> exec_8 Sonnet.
 - T-4: E-0049 byte-matched shards E-0049-bm-s0..s5 running on GPUs 6,7 (end ~23:25 UTC) -> finalize, rescore, audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.

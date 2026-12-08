@@ -28,3 +28,4 @@
 {"run_id": "E-0044-smoke8-tf5", "status": "done", "rc": 0, "start": 1796767892, "end": 1796767969}
 {"run_id": "E-0044-smoke9-tf5", "event": "submitted", "pid": 25761, "host": "163f1ef530de"}
 {"run_id": "E-0044-smoke9-tf5", "exp": "E-0044", "event": "launch", "launched": "2026-12-08T23:06:09+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0044/results/logs/E-0044-smoke9-tf5.log", "cmd": "bash /SSD/actquant_rloop/work/rloop/experiments/E-0044/code/smoke.sh", "code_rev": "f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c", "smoke": "experiments/E-0044/results/smoke/", "supersedes": "E-0044-smoke8-tf5", "status": "running"}
+{"run_id": "E-0044-smoke9-tf5", "status": "done", "rc": 0, "start": 1796771169, "end": 1796771244}
