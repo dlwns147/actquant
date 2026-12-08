@@ -1,0 +1,22 @@
+START 1796769752 163f1ef530de GPUS=5
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2517  rotated 0.248 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.29it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.46it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 52.91it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 93.88it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 99.84it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 103.96it/s]Loading weights:  20%|█▉        | 78/399 [00:00<00:02, 123.19it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 125.72it/s]Loading weights:  26%|██▋       | 105/399 [00:01<00:02, 118.36it/s]Loading weights:  31%|███       | 123/399 [00:01<00:02, 135.35it/s]Loading weights:  34%|███▍      | 137/399 [00:01<00:02, 127.53it/s]Loading weights:  38%|███▊      | 151/399 [00:01<00:01, 129.60it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 135.77it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 126.06it/s]Loading weights:  50%|█████     | 200/399 [00:01<00:01, 137.12it/s]Loading weights:  54%|█████▎    | 214/399 [00:01<00:01, 129.61it/s]Loading weights:  57%|█████▋    | 228/399 [00:02<00:01, 130.76it/s]Loading weights:  61%|██████▏   | 245/399 [00:02<00:01, 141.50it/s]Loading weights:  65%|██████▌   | 260/399 [00:02<00:01, 127.69it/s]Loading weights:  69%|██████▉   | 277/399 [00:02<00:00, 138.47it/s]Loading weights:  73%|███████▎  | 292/399 [00:02<00:00, 125.49it/s]Loading weights:  78%|███████▊  | 310/399 [00:02<00:00, 139.27it/s]Loading weights:  81%|████████▏ | 325/399 [00:02<00:00, 126.57it/s]Loading weights:  86%|████████▌ | 342/399 [00:02<00:00, 136.91it/s]Loading weights:  89%|████████▉ | 357/399 [00:02<00:00, 130.59it/s]Loading weights:  93%|█████████▎| 371/399 [00:03<00:00, 131.79it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 134.91it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 122.28it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 102.94it/s]pseudo weight quantization...: 22it [00:00, 100.14it/s]pseudo weight quantization...: 33it [00:00, 96.98it/s] pseudo weight quantization...: 36it [00:00, 97.35it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+maxdiff T_full(ev.model) vs T_ref 0.0
+maxdiff T_copy_before vs T_ref 0.0
+maxdiff T_copy_after_sample vs T_copy_before 23.875
+maxdiff T_ref(copy after) vs T_ref 23.875
+maxdiff S_after_block0 vs S_fresh 0.0
+jsd_old(S_fresh,T_ref) 0.10416533797979355
+jsd_new(S_fresh,T_ref) 0.10464169085025787
+jsd_old(S_fresh,T_full) 0.10416533797979355
+jsd_new(S_fresh,T_full) 0.10464169085025787
+jsd_old(S_fresh,T_copy_after) 0.02239508181810379
+jsd_new(S_fresh,T_copy_after) 0.022945543751120567
+reference record window 1 0.10416533797979355
+EXIT 0 1796769775

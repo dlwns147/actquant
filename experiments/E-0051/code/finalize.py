@@ -6,7 +6,7 @@ Completeness (exec_6, launch_1 issue 5): the expected configuration ids per mode
 expected item ids per task (gov_00.., wiki_00.., json_000.., niah_000..) must each have a row in BOTH modes. Rows of
 unexpected configurations / items are listed and excluded. A model's acceptance rows pass only when the model is complete
 (pass_computed keeps the value on the rows present); finalize.done is written only when every expected model is complete.
-J value = the registered stride-128 positions (run51.py); the all-512-position mean is reported beside it (jsd_*_all512).
+J value = the mean over all 512 positions (run51.py, exec_7); value_all512 rows appear only for older raw outputs.
 Ranking identity (c1) compares tie-aware ranks (scipy rankdata 'min'), else Kendall tau-b >= 0.9.
 score.py path (exec_6, launch_1 issue 4): per_unit.jsonl also gets metric 'acceptance', group <model>, one unit per
 criterion (and per configuration x corpus / task for c2 / c3), value 1 = pass / 0 = fail, so a predictions row
@@ -44,8 +44,11 @@ for d in runs:
     info = json.load(open(os.path.join(d, 'info.json')))
     m = info['model']
     for cfg, rec in info.get('C', {}).items():
-        INFO[(m, cfg)] = dict(rec, run=os.path.basename(d), gpu=info.get('gpu'), host=info.get('host'), gs15_gpus=info.get('gs15_gpus'),
-                              torch=info.get('torch'), transformers=info.get('transformers'), tf5_attn=info.get('tf5_attn'))
+        prev = INFO.get((m, cfg), {})  # several runs of one cfg (e.g. a phase re-run): merge, keep every run's errors
+        INFO[(m, cfg)] = dict({**prev, **rec}, run=','.join(x for x in (prev.get('run'), os.path.basename(d)) if x), gpu=info.get('gpu'),
+                              host=info.get('host'), gs15_gpus=info.get('gs15_gpus'), torch=info.get('torch'),
+                              transformers=info.get('transformers'), tf5_attn=info.get('tf5_attn'),
+                              errors=prev.get('errors', []) + rec.get('errors', []))
         cd = os.path.join(d, cfg)
         if os.path.exists(os.path.join(cd, 'rows.jsonl')):
             for ln in open(os.path.join(cd, 'rows.jsonl')):

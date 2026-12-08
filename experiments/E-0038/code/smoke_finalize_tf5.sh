@@ -5,7 +5,8 @@
 #  2 ka     (lock A, planted matched: item 1 score 0, item 2 equal; dependency 1, 1) -> results/smoke/ka: deltas [+100, 0] pp,
 #           macro +50, bounds [0, 100]; score.py --results results/smoke/ka must give win value 0, kill value 100, verdict hold.
 #  3 reuse  (lock B, full 1,326 real outputs via a link) run_verdict.sh -> reuse_identical; finalize.sh -> finalize.done, kill 0/0.
-#  4 blocked (lock A) run_verdict.sh -> rc 3 VERDICT_BLOCKED (HELMET data / frozen panel absent on gs15), no provenance.json.
+#  4 blocked (lock A, E0038_HELMET_DIR=/nonexistent) run_verdict.sh -> rc 3 VERDICT_BLOCKED, no provenance.json (fix round 4: HELMET is now
+#           copied to /SSD/actquant_rloop/E-0038/HELMET; the real scored_gs15 path is smoked by code/smoke_verdict_tf5.sh).
 #  5 distinct (lock A, provenance scored_gs15, planted outputs: dependency = the real 1,326 outputs, matched = same items all
 #           score 0) finalize.sh -> macro = mean task accuracy of dep2; score.py win/kill values == bounds.json lower/upper.
 #  6 guard hash: provenance arch hash != lock -> finalize.sh fails, no finalize.done.
@@ -51,7 +52,7 @@ vals = {c['role']: c['value'] for c in v['checks']}
 ok = os.path.exists(f'{d}/finalize.done') and b['n_items'] == 1326 and v['verdict'] == 'kill' and vals == {'win': 0.0, 'kill': 0.0} and not v['problems']
 print('REUSE_PATH', json.dumps(dict(n_items=b['n_items'], verdict=v['verdict'], values=vals, problems=v['problems'], pass_=ok))); sys.exit(0 if ok else 1)
 PY
-echo "== 4 blocked"; rc=0; bash $E/code/run_verdict.sh $KA/lock_A $S/fin_block/verdict_tf5 || rc=$?
+echo "== 4 blocked"; rc=0; E0038_HELMET_DIR=/nonexistent/HELMET bash $E/code/run_verdict.sh $KA/lock_A $S/fin_block/verdict_tf5 || rc=$?
 [ $rc = 3 ] && [ -f $S/fin_block/verdict_tf5/blocked.json ] && [ ! -f $S/fin_block/verdict_tf5/provenance.json ] && echo "BLOCKED_PATH rc $rc pass" || { echo "BLOCKED_PATH rc $rc FAIL"; exit 1; }
 cat $S/fin_block/verdict_tf5/blocked.json
 plant () {  # <dir> <arch hash of matched in provenance> <drop matched task or ''>

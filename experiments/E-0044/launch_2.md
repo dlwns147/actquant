@@ -1,0 +1,8 @@
+```launch
+ok_to_launch: false
+code_sha256: ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010
+issues:
+- {where: "code/panel.py:check", registered: "A recovery must reach the original wrong character and agree with gold through every value character the arm emits.", computed: "Comparison stops at the end of the gold UUID. If gold ends in ab and a replay token emits abc there, the scorer accepts the extra hex character.", flip: "A failed restore can count as recovered, changing disagreement or union and their decision bounds.", fix: "Reject a continuation of the parsed value past the gold endpoint while allowing a delimiter after a complete correct value."}
+- {where: "code/common.py:make_prompt", registered: "Generate 100 prompts for each of 10 allocations.", computed: "The length search uses record 0 as the query, then substitutes the randomly selected record. UUID keys can have different token lengths. If the substitution exceeds the cap, the assertion aborts the shard.", flip: "One overlength prompt stops the full run before it writes registered_verdict.json.", fix: "Check the final prompt with its selected query and deterministically trim context to fit while retaining that record."}
+- {where: "code/launch.sh:REV", registered: "The launch should use the code verified by the smoke.", computed: "The hash command documented in smoke.md gives b058ac8ff80a649bd47961d15c68cde94c721647adb53eb88969a28dd2128505 for the launch tree. The smoke records ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010.", flip: "The recorded smoke cannot establish which launch revision its known-answer verdicts validate.", fix: "Reconcile the two hashes and verify that the launch tree matches the revision used for the passing smoke."}
+```

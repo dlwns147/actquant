@@ -1,0 +1,14 @@
+{
+ "maxdiff T_full(ev.model) vs T_ref": 0.0,
+ "maxdiff T_copy_before vs T_ref": 0.0,
+ "maxdiff T_copy_after_sample vs T_copy_before": 23.875,
+ "maxdiff T_ref(copy after) vs T_ref": 23.875,
+ "maxdiff S_after_block0 vs S_fresh": 0.0,
+ "jsd_old(S_fresh,T_ref)": 0.10416533797979355,
+ "jsd_new(S_fresh,T_ref)": 0.10464169085025787,
+ "jsd_old(S_fresh,T_full)": 0.10416533797979355,
+ "jsd_new(S_fresh,T_full)": 0.10464169085025787,
+ "jsd_old(S_fresh,T_copy_after)": 0.02239508181810379,
+ "jsd_new(S_fresh,T_copy_after)": 0.022945543751120567,
+ "reference record window 1": 0.10416533797979355
+}

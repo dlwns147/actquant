@@ -6,9 +6,8 @@ Phases (per configuration):
           + dequantised + un-rotated + masked; fake: its cache tensors) and the ThinK keep masks; then 1 decode step logits.
   j       JSD to FP16 (plain model loaded in torch.float16, one no-cache forward): gov 16 x 8,192 and wiki 32 x 2,048,
           last 512 tokens: prefill L - 512, then 511 teacher-forced single-token decode steps (batches of --jb_gov /
-          --jb_wiki windows). Registered value (exec_6, launch_1 issue 2): the document mean over the stride-128 positions
-          of the 512 (offsets 0, 128, 256, 384 = the predictions of tokens L-512, L-384, L-256, L-128), selected from the
-          aligned reference and mode predictions; the mean over all 512 positions is kept as value_all512.
+          --jb_wiki windows). Registered value (exec_7, PI decision): the document mean over ALL 512 positions (the
+          project's J: stride 128 is the chunk size of eval_loss, not a position selection).
           Per token (all 512): JSD (nats), top-1 id, log p(top-1), top-1/top-2 margin of the mode; FP16 top-1.
   json    200 json_kv ~16K prompts, greedy 40 tokens (EOS stop), value parser = text up to the first '"'.
   niah    100 single-needle 32,752-token prompts, greedy 16 tokens, parser = first run of digits.
@@ -49,10 +48,8 @@ MP = {'qwen3': '/SSD/huggingface/Qwen/Qwen3-8B', 'llama': '/SSD/huggingface/meta
 CFGKEY = {'qwen3': ('config/qwen3.json', 'Qwen3-8B'), 'llama': ('config/llama.json', 'Llama-3.1-8B-Instruct')}
 dev = torch.device('cuda:0')
 ANS = 512
-STRIDE = 128
 GiB = 2 ** 30
 PH = a.phases.split(',')
-SEL = list(range(0, ANS, STRIDE))  # registered stride-128 positions in the 512-token window
 
 
 def smi():
@@ -165,17 +162,14 @@ def phase_j(M, cdir, name):
                 js = torch.stack([jsd_lp(flp[i], qlp[i]) for i in range(xb.shape[0])])
                 del qlp
                 nan = int((~torch.isfinite(js)).sum()) + fp_nonfinite
-                jsel = js[:, SEL]
                 for k, v in (('jsd', js), ('top1', t1), ('lp1', l1), ('margin', mg)):
                     arr.setdefault(f'{mode}_{k}', []).append(v.float().cpu() if k != 'top1' else v.int().cpu())
                 for i in range(xb.shape[0]):
                     rows.append(dict(cfg=name, phase='j', corpus=corpus, item=f'{corpus}_{s + i:02d}', mode=mode, cache=ctype,
-                                     value=float(jsel[i].mean()), n_tok=int(jsel.shape[1]), positions=SEL,
-                                     value_all512=float(js[i].mean()), n_tok_all=int(js.shape[1]), nan=nan, fp_nonfinite=fp_nonfinite,
-                                     top1_agree_fp_sel=float((t1[i, SEL] == ft1[i, SEL]).float().mean()),
+                                     value=float(js[i].mean()), n_tok=int(js.shape[1]), nan=nan, fp_nonfinite=fp_nonfinite,
                                      top1_agree_fp=float((t1[i] == ft1[i]).float().mean()),
                                      seconds_batch=sec, batch=int(xb.shape[0]), peak_GiB=peak))
-                del js, jsel, t1, l1, mg
+                del js, t1, l1, mg
                 torch.cuda.empty_cache()
             arr.setdefault('fp_top1', []).append(ft1.int().cpu())
             del flp

@@ -2,12 +2,11 @@ status: ready        # running | smoke_pending | done | failed | infeasible | bl
 
 # Report E-0051
 
-Pre-launch hand-over after the exec_6 fix round (launch_1.md: ok_to_launch false, 6 issues). Code hash
-`aa401c4685ab19b7ed439486e80b9238dc65634bc839c045371f465c9923c675` (`find code -type f | sort | xargs sha256sum |
-sha256sum` in experiments/E-0051). Unit test and smoke re-run on this code (results/smoke/smoke.md); known-answer
-contrast PASS. Full run: `bash code/launch.sh` (not launched), then `bash code/finalize.sh`.
-**Read Problems first**: the brief's stride-128 position selection is not the project's J protocol, and with it c2 already
-fails on the smoke (the all-512 J passes).
+Pre-launch hand-over after the exec_7 fix round (PI decisions on exec_6 Problems 1-2: J = all 512 positions; no
+predictions block). Code hash `44679b3bea670979423dcbeac2424b70339fb1408828d20b4193c49c2e2c4054` (`find code -type f |
+sort | xargs sha256sum | sha256sum` in experiments/E-0051). J part of the smoke re-run on this code (E-0051-smoke5-*,
+rc 0), finalize.py on the smoke: every acceptance criterion passes for both models; known-answer contrast PASS
+(results/smoke/smoke.md, section exec_7). Full run: `bash code/launch.sh` (not launched), then `bash code/finalize.sh`.
 
 ## Milestones
 - [x] code written: run51.py, prep_inputs.py, finalize.py, packed_ext.py (exec_2); csrc/packed3.cu, packed3.py,
@@ -19,28 +18,29 @@ fails on the smoke (the all-512 J passes).
 - [x] sanity test: unit51.py on GPU (E-0051-unit6-gpu, gpu0, rc 0): A-D pass
 - [x] smoke through the production scorer (E-0051-smoke4-qwen3 gpu0 / -llama gpu1, rc 0); finalize.py; score.py;
       known-answer contrast PASS (K0-K6, incl. the score.py path on a scratch copy with a predictions block)
+- [x] exec_7: J = all 512 positions (run51.py); J smoke re-run E-0051-smoke5-qwen3 (gpu0) / -llama (gpu1), rc 0;
+      finalize.py, score.py, known-answer contrast re-run (PASS)
 - [ ] full run launched (by the PI after the check: `bash code/launch.sh`)
 - [ ] done
 
 ## Smoke result (results/smoke/)
 score.py output (`python scripts/score.py experiments/E-0051 --results results/smoke`): verdict "none", lock_ok true,
-problems ["no ```predictions block with rows in prereg.md"], checks [] (see Problems). finalize.py's acceptance
+problems ["no ```predictions block with rows in prereg.md"], checks [] (expected: PI decision 2). finalize.py's acceptance
 (results/smoke/acceptance.json; the same values are the 24 "acceptance" rows of per_unit.jsonl):
 
-| model | c0 complete | c1 rank gov | c1 rank wiki | c2 \|rel J\| <= 2% (stride-128 positions) | c2 on all 512 positions (reported only) | c3 json | c3 niah | c4 no error / NaN |
-|---|---|---|---|---|---|---|---|---|
-| qwen3 (1 cfg) | pass | pass | pass | **fail**: s0le6 gov +2.83% (wiki +0.98%) | gov -0.07%, wiki -0.10% | pass | pass | pass |
-| llama (2 cfgs) | pass | pass (tau 1.0) | pass (tau 1.0) | **fail**: b2_g128_t1 wiki +7.93%, b3_g32_t1 wiki -3.29% (gov +0.84%, +0.04%) | max \|.\| 0.94% (b2_g128_t1 gov) | pass | pass | pass |
+| model | c0 complete | c1 rank gov | c1 rank wiki | c2 \|rel J\| <= 2% (all 512 positions) | c3 json | c3 niah | c4 no error / NaN |
+|---|---|---|---|---|---|---|---|
+| qwen3 (1 cfg) | pass | pass (1 cfg) | pass (1 cfg) | pass: gov -0.07%, wiki -0.10% | pass | pass | pass |
+| llama (2 cfgs) | pass | pass (tau 1.0) | pass (tau 1.0) | pass: max \|.\| 0.94% (b2_g128_t1 gov) | pass | pass | pass |
 
-n = 1 window per corpus in the smoke. The 4-position J: position 0 is the prefill logit (identical in both modes), so
-the per-window value moves with 3 tokens; e.g. llama/b2_g128_t1 wiki_00 per-position JSD fake [1.8e-5, 0.0124, 0.0802,
-0.0130] vs packed [1.8e-5, 0.0127, 0.0872, 0.0141].
+n = 1 window per corpus and 2 json / 2 niah items per configuration in the smoke. J rows come from E-0051-smoke5-*
+(exec_7, --phases j); sanity, json and niah rows from E-0051-smoke4-* (exec_6; generation code unchanged since).
 
-Known-answer contrast (results/smoke/known_answer.txt, all PASS): K1 packed J x 1.05 -> rel_diff +0.0500, c2 fails;
-K2 one json item 1 -> 0 at n = 2 -> diff_pp -50.0, c3 fails; K3 reordered J -> tau_b -1, c1 fails; K4 one missing
+Known-answer contrast (results/smoke/known_answer.txt, all 17 checks PASS): K1 packed J x 1.05 -> rel_diff +0.0500, c2
+fails; K2 one json item 1 -> 0 at n = 2 -> diff_pp -50.0, c3 fails; K3 reordered J -> tau_b -1, c1 fails; K4 one missing
 packed row -> llama incomplete, every llama criterion fails, no finalize.done; K5 tie in fake broken by packed -> c1
-fails (argsort identity would have passed); K6 packed := fake -> all pass and score.py (scratch copy with a predictions
-block) gives promote; K1-K3 through score.py -> hold, the llama breakdown names c1_rank and c2_rel_J.
+fails; K6 packed := fake -> all pass and score.py (scratch copy with a predictions block) gives promote; K0 (unchanged
+smoke) -> both models' rows 1.0, met.
 
 ## Launch plan (code/launch.sh, unchanged)
 3 detached shards, one gs15 GPU each, chosen at launch among GPUs with no process and < 1 GB used (the script exits
@@ -55,26 +55,24 @@ in both modes (exit 4 otherwise).
 ## Breakdown and outputs (smoke only, 1 gov / 1 wiki / 2 json / 2 niah per configuration)
 | model | configuration | metric (ctx) | n | fake | packed | packed - fake | rel / 95% CI (pp) | diverged items | s fake / packed | peak GiB f / p |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama | b2_g128_t1 | jsd_gov (8192) | 1 | 0.02162 | 0.02180 | +0.00018 | +0.84% | 1 | 13 / 15 | 32.0 / 31.2 |
-| llama | b2_g128_t1 | jsd_wt2 (2048) | 1 | 0.02642 | 0.02851 | +0.00209 | +7.93% | 1 | 13 / 15 | 30.6 / 30.4 |
+| llama | b2_g128_t1 | jsd_gov (8192) | 1 | 0.03300 | 0.03331 | +0.00031 | +0.94% | 1 | 13 / 15 | 32.0 / 31.2 |
+| llama | b2_g128_t1 | jsd_wt2 (2048) | 1 | 0.03297 | 0.03316 | +0.00019 | +0.57% | 1 | 13 / 15 | 30.6 / 30.4 |
 | llama | b2_g128_t1 | json_exact (16384) | 2 | 0.00000 | 0.00000 | +0.00000 | [+0.0, +0.0] | 0 | 5 / 5 | 33.7 / 32.0 |
 | llama | b2_g128_t1 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 1 | 6 / 6 | 37.6 / 34.1 |
-| llama | b3_g32_t1 | jsd_gov (8192) | 1 | 0.00550 | 0.00550 | +0.00000 | +0.04% | 1 | 14 / 17 | 32.0 / 31.3 |
-| llama | b3_g32_t1 | jsd_wt2 (2048) | 1 | 0.00305 | 0.00295 | -0.00010 | -3.29% | 1 | 13 / 16 | 30.6 / 30.4 |
+| llama | b3_g32_t1 | jsd_gov (8192) | 1 | 0.00641 | 0.00640 | -0.00001 | -0.18% | 1 | 14 / 17 | 32.0 / 31.3 |
+| llama | b3_g32_t1 | jsd_wt2 (2048) | 1 | 0.00519 | 0.00519 | +0.00000 | +0.03% | 1 | 13 / 16 | 30.6 / 30.4 |
 | llama | b3_g32_t1 | json_exact (16384) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 1 | 5 / 5 | 33.7 / 32.3 |
 | llama | b3_g32_t1 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 6 / 6 | 37.6 / 34.6 |
-| qwen3 | s0le6 | jsd_gov (8192) | 1 | 0.03150 | 0.03239 | +0.00089 | +2.83% | 1 | 19 / 22 | 45.6 / 44.7 |
-| qwen3 | s0le6 | jsd_wt2 (2048) | 1 | 0.06443 | 0.06506 | +0.00063 | +0.98% | 1 | 18 / 22 | 44.2 / 44.0 |
+| qwen3 | s0le6 | jsd_gov (8192) | 1 | 0.04062 | 0.04059 | -0.00003 | -0.07% | 1 | 19 / 23 | 45.6 / 44.7 |
+| qwen3 | s0le6 | jsd_wt2 (2048) | 1 | 0.05825 | 0.05819 | -0.00006 | -0.10% | 1 | 19 / 22 | 44.2 / 44.0 |
 | qwen3 | s0le6 | json_exact (16384) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 5 / 6 | 47.3 / 45.5 |
 | qwen3 | s0le6 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 7 / 7 | 51.2 / 47.6 |
 
-J rows are the stride-128 positions (4 per window); all-512 means (fake / packed): llama b2_g128_t1 gov 0.03300 / 0.03331,
-wiki 0.03297 / 0.03316; b3_g32_t1 gov 0.00641 / 0.00640, wiki 0.00519 / 0.00519; qwen3 s0le6 gov 0.04062 / 0.04059, wiki
-0.05825 / 0.05819. FP16 reference logits: 0 non-finite.
+J rows: mean JSD over all 512 positions (exec_7; E-0051-smoke5-*). FP16 reference logits: 0 non-finite.
 
-Outputs counted (results/smoke/outputs.jsonl, 18 item pairs): J windows: fake and packed top-1 differ on 6-10 of 512
-tokens per window (first divergence at step 6-162; fake top-1/top-2 margin there 0.0-0.19 logits, i.e. near ties);
-per-token JSD max abs difference 0.007-0.084. Generation: 12 items, exact match identical in all 12 pairs; 2 pairs
+Outputs counted (results/smoke/outputs.jsonl, 18 item pairs): J windows (smoke5): fake and packed top-1 differ on 6-10 of
+512 tokens per window (first divergence at step 6-162; fake top-1/top-2 margin there 0.0-0.19 logits, i.e. near ties);
+per-token JSD max abs difference 0.007-0.084; top-1 agreement with FP16 fake / packed 0.79-0.93, |difference| <= 0.01. Generation: 12 items, exact match identical in all 12 pairs; 2 pairs
 diverge in text (llama/b2_g128_t1 niah_001 at step 3, llama/b3_g32_t1 json_001 at step 34, after the value), 10 are
 token-identical. Failure type seen: wrong value, in both modes alike (llama/b2_g128_t1 json_000 and json_001: one
 wrong UUID group each). With the 16K-fitted prompts llama/b2_g128_t1 json is 0 / 2 in both modes (was 1 / 2 on the
@@ -104,31 +102,13 @@ No item where one mode is right and the other wrong occurred in the smoke.
   /SSD/actquant_rloop/work/search_tf5, which lacks save/awq_table needed by Qwen3's AWQ table).
 
 ## Problems / what a fix round needs
-- **stride 128 (launch_1 issue 2) — PI decision needed.** The brief (and launch_1.md) read "last 512 tokens, stride
-  128" as a selection of stride-128 positions; run51.py now does that (positions 0 / 128 / 256 / 384 of the 512, 4
-  tokens per window; 64 gov + 128 wiki tokens per configuration). In the project's own J code (search_tf5
-  utils/eval.py eval_loss, lines 507-560: prefill_prompt + last_tokens = 512 + stride = 128) "stride" is the chunk
-  size: the prompt is prefilled, the 512 answer tokens are fed through the cache in 4 chunks of 128, and all 512
-  positions are scored. That protocol cannot run in packed mode as built: E-0048's / packed_ext.py's packed decode is
-  single-query (`assert t == 1`, code/packed_ext.py decode_forward), so run51.py feeds the answer one token at a time in
-  both modes and keeps all 512 positions (value_all512, per_unit metric jsd_*_all512). On the smoke the 4-position J
-  fails c2 for both models (|rel J| up to 7.93%) while the all-512 J stays within 0.94%. Smallest fixes, for the PI:
-  (a) keep the stride selection (as now); (b) make the registered value the all-512 mean (one line in run51.py, rows
-  already carry both); (c) implement a multi-query (128-token chunk) packed attention so the project's chunked
-  protocol runs in both modes. Decode-only J differs from the project's chunked J in either case.
-- score.py cannot evaluate this prereg as written (launch_1 issue 4): its only criteria source is a ```predictions block
-  in prereg.md (scripts/score.py rows_of), which this prereg lacks, so it returns verdict "none", checks []. finalize.py
-  now writes the registered criteria as per_unit rows (metric "acceptance", group = model, unit = criterion or
-  criterion x configuration x corpus / task, value 1 / 0); a prereg revision adding
-  ```predictions
-  - {role: win, metric: acceptance, group: qwen3, direction: above, threshold: 0.999}
-  - {role: win, metric: acceptance, group: llama, direction: above, threshold: 0.999}
-  ```
-  makes score.py decide exactly the registered criteria (shown on a scratch copy: K6 promote, K1-K4 hold / not met).
-  Executors may not edit the prereg; the PI handles it.
-- score.py cannot evaluate this prereg: it has no ```predictions block, so there are no win / kill rows
-  (problem "no ```predictions block with rows in prereg.md"). The acceptance is finalize.py's acceptance.json.
-  If the PI wants score.py to judge, the prereg needs a revision with a predictions block (the executor may not edit it).
+- **Resolved by the PI (exec_7 brief), J positions:** the project's J definition wins: stride 128 is the 128-token chunk
+  size, ALL 512 last positions are scored. run51.py's stride-128 position selection (exec_6) is reverted; the registered
+  J value is the all-512 mean. Remaining difference, unchanged: packed decode is single-query (`assert t == 1`,
+  packed_ext.py decode_forward), so the 512 answer tokens are fed one at a time in both modes, not in 4 chunks of 128
+  as search_tf5 utils/eval.py eval_loss does; the scored positions are the same.
+- **Resolved by the PI (exec_7 brief), score.py:** no predictions block — E-0051 is an engineering experiment; its
+  acceptance is results/acceptance.json from finalize.py (as E-0048). score.py's verdict "none" is expected; no change.
 - (exec_5) jobs.jsonl: the launch / submitted lines of E-0051-smoke2-* carry host 5db169831d83 (hard-coded in the old job.sh);
   the container is now 163f1ef530de — a correction "note" line was appended; job.sh now records `hostname -s`.
 
@@ -162,6 +142,14 @@ No item where one mode is right and the other wrong occurred in the smoke.
   the project: /SSD/actquant_rloop/E-0051/nas/actquant/rloop/experiments/E-0051/results/inputs/{llama.pt, qwen3.pt,
   manifest.json} (json part rebuilt). Nothing else outside experiments/E-0051 changed.
 
+- 2026-12-09 exec_7: J reverted to all 512 positions (run51.py); finalize.py INFO merge across runs of one
+  configuration; known_answer.py J mutations on the smoke5 rows. Ran E-0051-smoke5-qwen3 (gpu0) / E-0051-smoke5-llama
+  (gpu1) --phases j, rc 0; finalize.py, score.py, known_answer.py on the smoke. Files: code/run51.py, code/finalize.py,
+  code/known_answer.py (changed); results/smoke/{smoke.md, per_unit.jsonl, outputs.jsonl, metrics.json, acceptance.json,
+  breakdown.md, finalize.done, finalize_out.txt, score_out.txt, known_answer.txt} (rewritten),
+  results/smoke/raw/E-0051-smoke5-* (new), results/smoke/raw/E-0051-smoke4-*/*/rows.jsonl (J rows removed),
+  results/logs/E-0051-smoke5-{qwen3,llama}.log (new); report.md, jobs.jsonl. Nothing outside experiments/E-0051 changed.
+
 ## Cleanup
 - Deleted (exec_5): /SSD/actquant_rloop/E-0051/nas/actquant/search_tf5/results/ (stray E-0051-smoke2 outputs, < 1 MB);
   results/smoke/raw/E-0051-smoke2-* (empty folders); the known-answer copy in the session scratchpad (the script
@@ -174,3 +162,8 @@ No item where one mode is right and the other wrong occurred in the smoke.
   code/__pycache__ (144 KB, bytecode written at import); the known-answer scratch copies (the script removes them); two
   scratchpad notes. Left on purpose: results/smoke/raw/E-0051-smoke4-* (cited by smoke.md and finalize.done);
   /SSD/actquant_rloop/E-0051 (inputs, tf5 copy, kernel builds; the full run needs it). No process of this call is running.
+- Deleted (exec_7): results/smoke/raw/E-0051-smoke4-*/*/j_{gov,wiki}.npz (6 files, ~96 KB) and the 12 J rows in
+  their rows.jsonl (superseded by smoke5's all-512 J); code/__pycache__; the known-answer scratch copy and a breakdown
+  copy in the session scratchpad. Left on purpose: results/smoke/raw/E-0051-smoke4-* (sanity / json / niah rows, cited by
+  finalize.done) and -smoke5-* (J); /SSD/actquant_rloop/E-0051 (the full run needs it). No process of this call is
+  running.

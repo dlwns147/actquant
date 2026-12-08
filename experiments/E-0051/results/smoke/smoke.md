@@ -1,4 +1,8 @@
-# E-0051 smoke (exec_6 fix round after launch_1, 2026-12-09; earlier rounds: exec_3..exec_5)
+# E-0051 smoke (exec_7 J re-run, 2026-12-09; exec_6 fix round after launch_1; earlier rounds: exec_3..exec_5)
+
+**exec_7 (current; see the section "exec_7" at the end).** Code hash for the pre-launch check:
+`44679b3bea670979423dcbeac2424b70339fb1408828d20b4193c49c2e2c4054`. The exec_6 text below is kept for the record; its
+stride-128 J (item 2, "Production-scorer smoke" c2 values) is superseded by the all-512 J of E-0051-smoke5-*.
 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum` in experiments/E-0051), final, for the pre-launch check:
 `aa401c4685ab19b7ed439486e80b9238dc65634bc839c045371f465c9923c675`.
@@ -112,3 +116,38 @@ value (the prereg has none; see report.md Problems).
 {"check": "K5 tie in fake, broken in packed: identical / tau_b / pass", "expected": [false, null, false], "actual": [false, null, false], "ok": true}
 KNOWN_ANSWER PASS
 ```
+
+## exec_7 (PI decisions: J = all 512 positions; no predictions block, acceptance = finalize.py acceptance.json)
+Code changes: run51.py phase_j: registered value = mean JSD over ALL 512 positions (stride-128 selection, SEL / STRIDE,
+value_all512, positions, top1_agree_fp_sel removed); docstring. finalize.py: docstring; INFO of a configuration seen in
+several runs is merged (errors concatenated) instead of the last run replacing it. known_answer.py: J mutations use the
+smoke5 J rows (LJ = E-0051-smoke5-llama); json / niah / sanity mutations still the smoke4 rows.
+J re-run (`--phases j`, same items as smoke4): E-0051-smoke5-qwen3 (gpu0, rc 0, 105 s), E-0051-smoke5-llama (gpu1,
+rc 0, 135 s), launched with code_rev 2d975c942526d655 (run51.py as now; finalize.py / known_answer.py changed after and
+re-run on these outputs). The superseded smoke4 J rows (3 x 4 lines in rows.jsonl) and j_*.npz (6 x 16 KB) were
+removed from results/smoke/raw/E-0051-smoke4-*; their sanity.json and json / niah rows (generation code unchanged) stay.
+finalize.py on results/smoke/raw (smoke4 + smoke5), same arguments as exec_6: rc 0, finalize.done (runs smoke4-* +
+smoke5-*), per_unit.jsonl 60 lines (36 metric + 24 acceptance rows; no *_all512 rows now). Acceptance
+(results/smoke/finalize_out.txt): every criterion passes for both models (c0-c4).
+
+| model / configuration | corpus | J fake | J packed | rel (registered c2, <= 2%) | top-1 disagreements / 512 | first div. step | fake margin there |
+|---|---|---|---|---|---|---|---|
+| llama / b2_g128_t1 | gov | 0.03300 | 0.03331 | +0.94% | 9 | 37 | 0.125 |
+| llama / b2_g128_t1 | wiki | 0.03297 | 0.03316 | +0.57% | 10 | 51 | 0.0 |
+| llama / b3_g32_t1 | gov | 0.00641 | 0.00640 | -0.18% | 7 | 6 | 0.0 |
+| llama / b3_g32_t1 | wiki | 0.00519 | 0.00519 | +0.03% | 6 | 162 | 0.1875 |
+| qwen3 / s0le6 | gov | 0.04062 | 0.04059 | -0.07% | 6 | 76 | 0.0 |
+| qwen3 / s0le6 | wiki | 0.05825 | 0.05819 | -0.10% | 9 | 133 | 0.125 |
+Expected (sanity): the all-512 values equal exec_6's value_all512 for the same windows (same code path, deterministic);
+actual: identical to 5 digits (exec_6 report: 0.03300 / 0.03331, 0.03297 / 0.03316, 0.00641 / 0.00640, 0.00519 /
+0.00519, 0.04062 / 0.04059, 0.05825 / 0.05819). FP16 reference non-finite logits: 0. n = 1 window per corpus.
+
+score.py (`python scripts/score.py experiments/E-0051 --results results/smoke`, results/smoke/score_out.txt): verdict
+"none", lock_ok true, problems ["no ```predictions block with rows in prereg.md"], checks [] — expected per the PI
+decision (acceptance is results/acceptance.json from finalize.py).
+
+Known-answer contrast re-run (code/known_answer.py results/smoke/raw <scratchpad> results/inputs/cfgs.json;
+results/smoke/known_answer.txt): KNOWN_ANSWER PASS, all 17 checks. K0 now: both models complete, score.py rows
+(scratch copy with a predictions block) llama 1.0 met, qwen3 1.0 met. K1 packed J of llama/b3_g32_t1 := fake x 1.05 ->
+rel_diff +0.0500 gov and wiki, c2 fails with b3_g32_t1 listed; K2 diff_pp -50.0; K3 tau_b -1, c1 fails; K4 incomplete
+-> no finalize.done; K5 tie broken -> c1 fails; K6 packed := fake -> promote.

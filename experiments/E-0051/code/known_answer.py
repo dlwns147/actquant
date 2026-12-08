@@ -24,7 +24,8 @@ src, tmp, cfgs_json = sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(EXP))
-L, Q = 'E-0051-smoke4-llama', 'E-0051-smoke4-qwen3'
+L, Q = 'E-0051-smoke4-llama', 'E-0051-smoke4-qwen3'  # sanity / json / niah rows (smoke4)
+LJ = 'E-0051-smoke5-llama'  # J rows (exec_7 all-512 re-run)
 EXPECT = 'qwen3=s0le6;llama=b3_g32_t1,b2_g128_t1'
 NI = 'gov=1,wiki=1,json=2,niah=2'
 shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
@@ -61,7 +62,7 @@ def write(p, R):
 
 
 def m_k123(raw):
-    p, R = rows(raw, L, 'b3_g32_t1'); fk = {r['item']: r['value'] for r in R if r['mode'] == 'fake'}
+    p, R = rows(raw, LJ, 'b3_g32_t1'); fk = {r['item']: r['value'] for r in R if r['mode'] == 'fake'}
     for r in R:
         if r['mode'] == 'packed' and r['phase'] == 'j': r['value'] = fk[r['item']] * 1.05
     write(p, R)
@@ -69,7 +70,7 @@ def m_k123(raw):
     for r in R:
         if r['mode'] == 'packed' and r['item'] == 'json_000': r['value'] = 0.0
     write(p, R)
-    p, R = rows(raw, L, 'b2_g128_t1')
+    p, R = rows(raw, LJ, 'b2_g128_t1')
     for r in R:
         if r['mode'] == 'packed' and r['phase'] == 'j': r['value'] = fk[r['item']] * 0.5
     write(p, R)
@@ -81,8 +82,8 @@ def m_k4(raw):
 
 
 def m_k5(raw):
-    _, R3 = rows(raw, L, 'b3_g32_t1'); f3 = {r['item']: r['value'] for r in R3 if r['mode'] == 'fake' and r['phase'] == 'j'}
-    p, R = rows(raw, L, 'b2_g128_t1')
+    _, R3 = rows(raw, LJ, 'b3_g32_t1'); f3 = {r['item']: r['value'] for r in R3 if r['mode'] == 'fake' and r['phase'] == 'j'}
+    p, R = rows(raw, LJ, 'b2_g128_t1')
     for r in R:
         if r['phase'] == 'j' and r['corpus'] == 'gov':
             r['value'] = f3[r['item']] if r['mode'] == 'fake' else 0.9 * f3[r['item']]

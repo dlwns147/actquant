@@ -14,7 +14,8 @@ O=$E/results/obj_tf5/objective.jsonl
 REV=$(cd $E && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
 CMD="python3 -u $E/code/objective_tf5.py --endpoints $E/results/rank_v2/endpoints.json --out $O && python3 -u $E/code/lock_tf5.py --obj $O --out $E/results/lock_tf5 && bash $E/code/run_verdict.sh $E/results/lock_tf5 $E/results/verdict_tf5 && bash $E/code/finalize.sh"
 python3 -c 'import json,sys; print(json.dumps({"run_id":sys.argv[1],"exp":"E-0038","event":"launch","where":"local:gpu"+sys.argv[5],"host":sys.argv[6],"gpus":1,"gpu_ids":sys.argv[5],"gpu_type":"RTX PRO 6000 Blackwell","log":sys.argv[2],"cmd":sys.argv[3],"code_rev":sys.argv[4],"status":"running"}))' "$R" "$LOG" "$CMD" "$REV" "$G" "$(hostname -s)" >> $E/jobs.jsonl
-CUDA_VISIBLE_DEVICES=$G nohup setsid bash -c "s=\$(date +%s); echo \"START \$s \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES\"; $CMD; rc=\$?; e=\$(date +%s); echo \"EXIT \$rc \$e\"; echo \"{\\\"run_id\\\": \\\"$R\\\", \\\"status\\\": \\\"\$([ \$rc = 0 ] && echo done || echo failed)\\\", \\\"rc\\\": \$rc, \\\"start\\\": \$s, \\\"end\\\": \$e}\" >> $E/jobs.jsonl; exit \$rc" > $LOG 2>&1 < /dev/null &
-P=$!
+rm -f $LOG.pid
+CUDA_VISIBLE_DEVICES=$G nohup setsid bash -c "echo \$\$ > $LOG.pid; s=\$(date +%s); echo \"START \$s \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES\"; $CMD; rc=\$?; e=\$(date +%s); echo \"EXIT \$rc \$e\"; echo \"{\\\"run_id\\\": \\\"$R\\\", \\\"status\\\": \\\"\$([ \$rc = 0 ] && echo done || echo failed)\\\", \\\"rc\\\": \$rc, \\\"start\\\": \$s, \\\"end\\\": \$e}\" >> $E/jobs.jsonl; exit \$rc" > $LOG 2>&1 < /dev/null &
+for i in 1 2 3 4 5 6 7 8 9 10; do [ -s $LOG.pid ] && break; sleep 1; done; P=$(cat $LOG.pid)   # the job bash itself ($! is the setsid fork)
 echo "{\"run_id\": \"$R\", \"event\": \"submitted\", \"pid\": $P, \"host\": \"$(hostname -s)\", \"where\": \"local:gpu$G\"}" >> $E/jobs.jsonl
 echo "launched $R pid $P gpu $G log $LOG"

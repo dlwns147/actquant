@@ -1,0 +1,28 @@
+START 1796769622 163f1ef530de GPUS=5
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 46743 MiB
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 34043 MiB
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+6, NVIDIA RTX PRO 6000 Blackwell Server Edition, 34735 MiB
+7, NVIDIA RTX PRO 6000 Blackwell Server Edition, 34963 MiB
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2483  rotated 0.2502 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.22it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.45it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 53.36it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 87.20it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 104.90it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 100.64it/s]Loading weights:  20%|█▉        | 78/399 [00:00<00:02, 122.74it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 117.78it/s]Loading weights:  26%|██▋       | 105/399 [00:01<00:02, 119.79it/s]Loading weights:  31%|███       | 123/399 [00:01<00:02, 136.07it/s]Loading weights:  35%|███▍      | 138/399 [00:01<00:02, 123.30it/s]Loading weights:  39%|███▉      | 156/399 [00:01<00:01, 137.96it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 124.53it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 135.20it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 128.83it/s]Loading weights:  54%|█████▍    | 217/399 [00:01<00:01, 129.96it/s]Loading weights:  58%|█████▊    | 233/399 [00:02<00:01, 137.78it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 124.31it/s]Loading weights:  67%|██████▋   | 267/399 [00:02<00:00, 133.77it/s]Loading weights:  70%|███████   | 281/399 [00:02<00:00, 126.30it/s]Loading weights:  75%|███████▍  | 299/399 [00:02<00:00, 139.78it/s]Loading weights:  79%|███████▊  | 314/399 [00:02<00:00, 127.19it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 139.99it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 124.98it/s]Loading weights:  91%|█████████▏| 365/399 [00:03<00:00, 138.17it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 126.11it/s]Loading weights: 100%|█████████▉| 398/399 [00:03<00:00, 139.36it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 121.74it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[obj_tf5    10.2s] backend {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "CUDA_VISIBLE_DEVICES": "5"}
+[obj_tf5    12.9s] teacher copy vs ev.model max|dlogit| 0.0 identity JSD max 2.8674506324932736e-08 teacher s 1.0
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.01it/s]pseudo weight quantization...: 22it [00:00, 98.66it/s] pseudo weight quantization...: 32it [00:00, 96.50it/s]pseudo weight quantization...: 36it [00:00, 96.68it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[obj_tf5    36.7s] window dep7 0 0 0.01253162 last512 0.00223797
+[obj_tf5    58.1s] window dep7 0 1 0.02043436 last512 0.02294554
+[obj_tf5    58.1s] objective dep7 0 0.01648299 last512 0.01259176 agree 0.9049 43
+[obj_tf5    79.6s] window dep7 1 0 0.01253162 last512 0.00223797
+[obj_tf5   101.1s] window dep7 1 1 0.02043436 last512 0.02294554
+[obj_tf5   101.1s] objective dep7 1 0.01648299 last512 0.01259176 agree 0.9049 43
+[obj_tf5   101.2s] done
+{"repeat_equal": true, "positions": [16383, 16383], "positions_ok": true, "teacher_copy_maxdiff": 0.0, "identity_jsd_max": 2.8674506324932736e-08, "jsd_complete_per_window": [0.012531615281005036, 0.02043435632684101], "jsd_last512_per_window": [0.0022379704113055453, 0.022945544433848535], "ref_last512_per_window": [0.0060979872941970825, 0.10416533797979355], "last512_absdiff": [0.003860016882891537, 0.08121979354594501], "last512_tol": 1e-06, "t_s_per_window": 21.537983536720276, "projected_full_run_min": 70.35502157211303, "peak_mem_gib": 80.55465507507324, "pass": false}
+EXIT 1 1796769725

@@ -56,6 +56,9 @@ solve
 - 2026-12-09 · Transformer · "benchmark free 여부는 크게 상관 없고 어쨋든 benchmark 마다의 특성 (데이터 같은 걸 말하는게 아니라 실제로 무었때문에 성능이 오르는지)를 반영할수 있기만 하면 됨"
   - acted on: benchmark-free is no longer required. A score counts when it captures, per benchmark, the mechanism that actually moves that benchmark's score (what makes accuracy rise or fall: e.g. copy fidelity of records, class-decision shifts, abstention, length / termination), not when it fits benchmark data. Task-format inputs may be used; the fresh items that judge a locked pick stay held out (validity, not a scope rule). Score quality is read per benchmark.
 
+- 2026-12-09 · hybrid · "hybrid 는 일단 w kv state 각 quant 나 optimization 을 뭘쓸지부터 조사해야 하지 않나 최신 연구에서는 뭘쓰는지를 보고"
+  - acted on: before any hybrid allocation work, a survey of what the latest work uses per component (weight quantizer / KV quantizer of the attention layers / recurrent-state quantizer, plus their calibration or optimization: rotation, smoothing, GPTQ-style, learned scales, mixed precision) decides the per-component quantizers of our hybrid stack; reader scouts/261208-2245-hybrid-components.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
@@ -152,3 +155,4 @@ Results are reported per task with tokens and logits. A mechanism supported by a
 - 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
 - 2026-12-09 · §2a: hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B (user, verbatim).
 - 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+- 2026-12-09 · §2a: hybrid: survey per-component quantizers / optimization in recent work first (user, verbatim).
