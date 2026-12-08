@@ -1,16 +1,16 @@
 # rloop — history
 
-Updated 2026-12-09 01:20 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 03:14 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 50 · closed 46 (abandoned 8, done 14, failed 5, hold 7, infeasible 6, kill 4, win 2) · running jobs 27 · measured GPU-h 117.6 · claims 146 · graveyard 164 · open decisions 8
+Experiments 52 · closed 46 (abandoned 8, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 4, win 2) · running jobs 9 · measured GPU-h 117.6 · claims 146 · graveyard 164 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
-| 2026-12-09T00:16 | [E-0049](experiments/E-0049/) | **win** | promote /  | Feasibility (redesign): GGA made faithful (STEPQuant dual-axis quantizer g32, 32 FP16 pivots, {4,6,8} menu at 6 bits, 32x2048 calibration); allocation within ~… |
-| 2026-12-08T22:50 | [E-0048](experiments/E-0048/) | **done** |  /  (override) | Engineering (D-031/032). Cause of the Qwen2.5 packed-vs-fake gap: raw q.K up to 73k-156k stored unscaled in 16 bit by the old kernel (fp16 max 65,504); the old… |
-| 2026-12-08T22:30 | [E-0047](experiments/E-0047/) | **hold** | hold /  | Feasibility (Qwen3.5-4B, Nemotron-3-Nano-4B; 200 lookup prompts 4K/8K/16K). C-0145: state-4bit writeback wrong-record rate 0.030 (6/200, 5 in excess of FP), on… |
+| 2026-12-09T00:16 | [E-0049](experiments/E-0049/) | **win** | promote / unscorable | Feasibility (redesign): GGA made faithful (STEPQuant dual-axis quantizer g32, 32 FP16 pivots, {4,6,8} menu at 6 bits, 32x2048 calibration); allocation within ~… |
+| 2026-12-08T22:50 | [E-0048](experiments/E-0048/) | **done (engin…** |  / unscorabl… (override) | Engineering (D-031/032). Cause of the Qwen2.5 packed-vs-fake gap: raw q.K up to 73k-156k stored unscaled in 16 bit by the old kernel (fp16 max 65,504); the old… |
+| 2026-12-08T22:30 | [E-0047](experiments/E-0047/) | **hold** | hold / hold | Feasibility (Qwen3.5-4B, Nemotron-3-Nano-4B; 200 lookup prompts 4K/8K/16K). C-0145: state-4bit writeback wrong-record rate 0.030 (6/200, 5 in excess of FP), on… |
 | 2026-12-08T11:17 | [E-0046](experiments/E-0046/) | **done** |  /  (override) | Engineering: gs15 lanes ready. tools/gs15 (free_gpus, push, run, status, pull, clean, build_images), site_status end lines; image actquant:tf5-gs15 built on gs… |
 | 2026-12-07T16:55 | [E-0035](experiments/E-0035/) | **hold** | kill / hold (override) | Not decisive. The locked whole-response exact match is 0 on all 2,048 calibration and dense responses (verbose answers), so the registered rows cannot separate… |
 | 2026-12-04T18:4… | [E-0028](experiments/E-0028/) | **hold** | hold /  | between win and kill, or a row without data: reversal_S_lower95 key_lean vs key_rich = -25.99 (> 10.0: not met); exposure_ratio key_lean = 1.139 (> 2.0: not me… |
@@ -66,10 +66,12 @@ Experiments 50 · closed 46 (abandoned 8, done 14, failed 5, hold 7, infeasible 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) |  | small (tools/gs15/*: run.sh, status.sh, clean.sh, common.sh, process/site_status.sh gs15 part). | – | ✓ | running | – | – | 9 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | smoke_pending | – | – | 5 (1 running) |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state b… | paired difference in teacher-forced thinking-trace NLL (and… | new (experiments/E-0050/code; the quantizer, pivots, DP allocator and calibration are E-0049's, | ✓ | ✓ | running | – | – | 25 (8 running) |
-| [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 (17 running) |
-| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | smoke_pending | – | – | 5 (1 running) |
-| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | smoke_pending | kill | fail (hold) | 61 (1 running) |
+| [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
+| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | smoke_pending | – | – | 5 |
+| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | smoke_pending | kill | fail (hold) | 61 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -149,7 +151,7 @@ Experiments 50 · closed 46 (abandoned 8, done 14, failed 5, hold 7, infeasible 
 | C-0012 | hypothesis | parked | incremental | R16-H1 answer-name preference: s0le's extra ICL errors follow the label STRING rather than the class. Predict… |
 | C-0011 | question | open | not gated | Does a knapsack-independent candidate pool contain a feasible config that beats both knapsack and grid at 5.1… |
 
-Graveyard entries with a revive condition (check whether it is now met): G-0141 (a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…); G-0142 (never (PI rule: knapsack is a baseline only)); G-0143 (never (PI rule: knapsack is a baseline only)); G-0144 (never (PI rule: knapsack is a baseline only)); G-0145 (never (PI rule: knapsack is a baseline only)); G-0146 (A verdict-scored uniform sample of feasible configurations exists that can vali…); G-0147 (A self-consistency measure that is scored on the parsed answer span, is provabl…); G-0148 (Stored HELMET source identifiers reveal substantial question merges missed by t…); G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regime)
+Graveyard entries with a revive condition (check whether it is now met): G-0141 (a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…); G-0142 (never (PI rule: knapsack is a baseline only)); G-0143 (never (PI rule: knapsack is a baseline only)); G-0144 (never (PI rule: knapsack is a baseline only)); G-0145 (never (PI rule: knapsack is a baseline only)); G-0146 (A verdict-scored uniform sample of feasible configurations exists that can vali…); G-0147 (A self-consistency measure that is scored on the parsed answer span, is provabl…); G-0148 (Stored HELMET source identifiers reveal substantial question merges missed by t…); G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…)
 
 ## Claims
 
@@ -186,10 +188,12 @@ Adopted claims by gate class: moderate 3, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | – | – | – | 0.00 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.00 |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocat… | – | – | – | 2.17 |
-| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | win | promote | – | 0.00 |
-| [E-0048](experiments/E-0048/) | E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and eff… | done | none | – | 0.04 |
-| [E-0047](experiments/E-0047/) | E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) | hold | hold | – | 0.18 |
+| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | win | promote | fail (unscorable) | 0.00 |
+| [E-0048](experiments/E-0048/) | E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and eff… | done (eng… | none | pass (unscorable) | 0.04 |
+| [E-0047](experiments/E-0047/) | E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) | hold | hold | pass (hold) | 0.18 |
 | [E-0046](experiments/E-0046/) | E-0046 — Engineering: gs15 GPU lanes for this project (D-023) | done | – | – | 0.00 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / transformers 5… | – | – | – | 0.30 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 | – | – | – | 0.19 |

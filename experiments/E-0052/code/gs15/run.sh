@@ -1,64 +1,59 @@
 #!/bin/bash
-# run.sh <E> <run_id> <gpu_ids> <stack> "<cmd>" — start <cmd> detached on gs15: stack tf5 runs as a process in the one
-# persistent container aqrl_main (E-0052, D-039; created here when absent), stack tf4 in its own container aqrl_<E>_<run_id>.
-#   gpu_ids  host GPU ids, comma-separated (take them from free_gpus.sh); the launch refuses a GPU that has a process or
-#            >= 1 GB used (GS15_ALLOW_BUSY=1 skips that check: acceptance tests of tiny workloads only). The run sees only
-#            them, as cuda:0..n-1 (aqrl_main: CUDA_VISIBLE_DEVICES=<gpu_ids>; tf4: the container's --gpus).
-#   stack    tf4 = image actquant:tf4-gs15 (torch 2.7.1 cu128 + transformers 4.51.3, cwd /NAS/SJ/actquant/search) or
-#            tf5 = image actquant:tf5-gs15 (torch 2.11 cu128 + transformers 5.26.0, cwd /NAS/SJ/actquant/search_tf5);
-#            env TREE=<tree> overrides the cwd. Both images are built on gs15 by build_images.sh.
-#   cmd      bash, run from that cwd. Cluster paths work: /NAS/SJ and /home1/leesangjun/SJ are the experiment's pushed
-#            mirror (push.sh), /SSD/huggingface is gs15's model store (read-only), /SSD/actquant_rloop/models our copies.
-# User eco_user (1001) for the workload (every file stays removable without root), HF offline. tf4 containers: 4 CPUs per
-# GPU; aqrl_main has no per-run CPU cap. aqrl_main runs: in-container pid in runs/<run_id>.pid, env AQRL_EXP / AQRL_RUN.
-# The run log is experiments/<E>/results/logs/<run_id>.log (pull.sh brings it back); it starts with
-# "START <epoch> gs15 GPUS=<ids>" and ends with "EXIT <rc> <epoch>"; the exit code also goes to runs/<run_id>.rc on gs15,
-# which process/site_status.sh reads. Nothing is written on the cluster: append the printed launch line to jobs.jsonl.
+# run.sh <E> <run_id> <gpu_ids> tf5 "<cmd>" — start <cmd> detached on gs15 as a process in the one container aqrl_main
+# (E-0052 rev 1, D-039 / D-041). Works from the cluster login node (ssh + docker exec -d) and from inside aqrl_main
+# (setsid nohup); same interface as before.
+#   gpu_ids  host GPU ids, comma-separated (take them from free_gpus.sh); refused when a GPU has a compute process or
+#            >= 1 GB used (GS15_ALLOW_BUSY=1 skips that check: acceptance tests of tiny workloads only). The run sees
+#            only them (CUDA_VISIBLE_DEVICES=<gpu_ids>, as cuda:0..n-1).
+#   tf5      the only stack (aqrl_main = actquant:tf5-gs15: torch 2.11 cu128, transformers 5.26.0). tf4 is refused:
+#            old-stack code is ported to search_tf5 (D-040); no per-run containers (D-039).
+#   cmd      bash, run as root from /NAS/SJ/actquant/search_tf5 (env TREE=<folder under /NAS/SJ/actquant> overrides,
+#            e.g. TREE=rloop) in a subshell (an `exit N` in it still leaves the EXIT stamp and the .rc). gs15's own /NAS
+#            and /SSD are mounted; /SSD/huggingface is shared (never write it). Records sync with the cluster only via git.
+# Files, all in gs15:/NAS/SJ/actquant/rloop/experiments/<E>/results/logs/: <run_id>.sh (the run script), <run_id>.log
+# ("START <epoch> gs15 GPUS=<ids> ..." ... "EXIT <rc> <epoch>"), <run_id>.pid (pid inside aqrl_main), <run_id>.rc
+# ("<rc> <start> <end>", read by site_status.sh / site_status.gs15.sh). Every process of the run carries
+# AQRL_EXP=<E> AQRL_RUN=<run_id> in its environment (status.sh / clean.sh find it by that).
+# Launched from inside aqrl_main, the run also appends its end line to experiments/<E>/jobs.jsonl there (rule 6);
+# launched from the cluster, it does not (the cluster's jobs.jsonl is not visible): site_status.sh reports the end.
+# Prints the launch line for jobs.jsonl (with "pid"); append it yourself before / after as the brief says.
 set -u -o pipefail
 source "$(dirname "$0")/common.sh"
-[ $# -eq 5 ] || { sed -n '2,16p' "$0"; exit 2; }
+[ $# -eq 5 ] || { sed -n '2,23p' "$0"; exit 2; }
 E=$1; RID=$2; GPUS=$3; STACK=$4; CMD=$5; check_exp "$E"
 [[ "$RID" =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "bad run_id" >&2; exit 2; }
 [[ "$GPUS" =~ ^[0-7](,[0-7])*$ ]] || { echo "bad gpu_ids '$GPUS'" >&2; exit 2; }
-case "$STACK" in tf4) T=${TREE:-search}; IMG=$GS15_IMAGE_tf4;; tf5) T=${TREE:-search_tf5}; IMG=$GS15_IMAGE_tf5;; *) echo "stack must be tf4 or tf5" >&2; exit 2;; esac
-D=$GS15_ROOT/$E; N=$(echo "$GPUS" | tr ',' '\n' | wc -l)
-if [ "$STACK" = tf5 ]; then NAME=$GS15_MAIN; else NAME=aqrl_${E}_${RID}; fi
-OLD=aqrl_${E}_${RID}   # per-run container name (tf4 runs; tf5 runs before E-0052): never reused for a new run
-LOGC=/NAS/SJ/actquant/rloop/experiments/$E/results/logs/$RID.log
-LOGH=$D/nas/actquant/rloop/experiments/$E/results/logs/$RID.log
+[ "$STACK" = tf5 ] || { echo "stack must be tf5 (one container aqrl_main, D-039/D-040: port tf4 code to search_tf5)" >&2; exit 2; }
+T=${TREE:-search_tf5}; [[ "$T" =~ ^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$ ]] || { echo "bad TREE '$T'" >&2; exit 2; }
+N=$(echo "$GPUS" | tr ',' '\n' | wc -l)
+L=$(logdir "$E"); CWD=$GS15_NAS/$T
+ENDJ=""; [ "$GS15_IN_MAIN" = 1 ] && ENDJ=$GS15_PROJ/experiments/$E/jobs.jsonl
 RUNSH=$(cat <<EOF
 #!/bin/bash
-cd /NAS/SJ/actquant/$T || exit 98
-s=\$(date +%s); echo "START \$s gs15 GPUS=$GPUS container=$NAME stack=$STACK"
+# run $RID of $E (written by tools/gs15/run.sh $(date -Is)); started with AQRL_EXP=$E AQRL_RUN=$RID CUDA_VISIBLE_DEVICES=$GPUS
+L=$L; R=$RID
+echo \$\$ > \$L/\$R.pid
+exec > \$L/\$R.log 2>&1 < /dev/null
+s=\$(date +%s); echo "START \$s gs15 GPUS=\$CUDA_VISIBLE_DEVICES container=$GS15_MAIN stack=tf5 cwd=$CWD"
+cd $CWD || { e=\$(date +%s); echo "EXIT 98 \$e (no $CWD)"; echo "98 \$s \$e" > \$L/\$R.rc; exit 98; }
+(
 $CMD
+)
 rc=\$?; e=\$(date +%s); echo "EXIT \$rc \$e"
-echo "\$rc \$s \$e" > $D/runs/$RID.rc
+echo "\$rc \$s \$e" > \$L/\$R.rc
+J=$ENDJ
+[ -n "\$J" ] && [ -f "\$J" ] && echo "{\"run_id\": \"\$R\", \"status\": \"\$([ \$rc = 0 ] && echo done || echo failed)\", \"rc\": \$rc, \"start\": \$s, \"end\": \$e, \"host\": \"gs15\"}" >> "\$J"
 exit \$rc
 EOF
 )
-# aqrl_main only: root part of the run (private mount namespace made by unshare -m in the docker exec), then eco_user.
-# A failure before the workload starts writes "97 <start> <end>" to the .rc (so site_status.sh sees the end).
-LAUNCH=$(cat <<EOF
-#!/bin/bash
-s=\$(date +%s)
-fail() { echo "launch failed: \$1"; echo "97 \$s \$(date +%s)" > $D/runs/$RID.rc; exit 97; }
-mkdir -p /NAS/SJ /home1/leesangjun/SJ || fail mkdir
-mount --bind $D/nas /NAS/SJ && mount --bind $D/nas /home1/leesangjun/SJ || fail "bind nas"
-if [ -d $GS15_ROOT/models ]; then mount --bind $GS15_ROOT/models $GS15_ROOT/models && mount -o remount,bind,ro $GS15_ROOT/models || fail "bind models"; fi
-for x in $D/ssd/*/; do [ -d "\$x" ] || continue; t=/SSD/\$(basename "\$x"); mkdir -p "\$t" && mount --bind "\${x%/}" "\$t" && mount -o remount,bind,ro "\$t" || fail "bind \$t"; done
-exec setpriv --reuid ${GS15_UIDGID%:*} --regid ${GS15_UIDGID#*:} --clear-groups bash -c 'echo \$\$ > $D/runs/$RID.pid; exec bash $D/runs/$RID.sh > $LOGC 2>&1'
-EOF
-)
-# remote launcher: checks, writes runs/<run_id>.sh, starts the run (one ssh call)
-out=$(gs15 bash -s <<EOF
+B64=$(printf '%s\n' "$RUNSH" | base64 -w0)
+# 1) checks and the run script (as root inside aqrl_main)
+out=$(onmain <<EOF
 set -u
-[ -d $D/nas/actquant/$T ] || { echo "not pushed: $D/nas/actquant/$T (run push.sh $E)"; exit 3; }
-docker image inspect $IMG > /dev/null 2>&1 || { echo "missing image $IMG (build_images.sh)"; exit 3; }
-docker ps -a --format '{{.Names}}' | grep -qx '$OLD' && { echo "container $OLD exists (status.sh / clean.sh)"; exit 3; }
-if [ $STACK = tf5 ] && [ -s $D/runs/$RID.pid ] && [ ! -f $D/runs/$RID.rc ]; then
-  p=\$(cat $D/runs/$RID.pid)
-  docker exec -u 0 $GS15_MAIN sh -c "tr '\\\\0' '\\\\n' < /proc/\$p/environ 2>/dev/null | grep -qx AQRL_RUN=$RID" 2>/dev/null \
-    && { echo "run $RID still runs in $GS15_MAIN (pid \$p)"; exit 3; }
+[ -d $CWD ] || { echo "no $CWD in $GS15_MAIN (clone the branch first, MOVE.md)"; exit 3; }
+if [ -s $L/$RID.pid ] && [ ! -f $L/$RID.rc ]; then
+  p=\$(cat $L/$RID.pid)
+  tr '\\0' '\\n' < /proc/\$p/environ 2>/dev/null | grep -qx AQRL_RUN=$RID && { echo "run $RID still runs (pid \$p)"; exit 3; }
 fi
 if [ "${GS15_ALLOW_BUSY:-0}" != 1 ]; then
 busy=\$(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | sort -u)
@@ -67,51 +62,32 @@ for g in \$(echo $GPUS | tr , ' '); do
   if echo "\$busy" | grep -qx "\$u" || [ "\$m" -ge 1024 ]; then echo "gpu \$g is in use (\$m MiB); pick from free_gpus.sh"; exit 4; fi
 done
 fi
-mkdir -p $D/runs $D/home $D/nas/actquant/rloop/experiments/$E/results/logs
-rm -f $D/runs/$RID.rc $D/runs/$RID.pid
-cat > $D/runs/$RID.sh <<'RUNEOF'
-$RUNSH
-RUNEOF
-if [ $STACK = tf5 ]; then
-  cat > $D/runs/$RID.launch <<'RUNEOF'
-$LAUNCH
-RUNEOF
-  : > $D/runs/$RID.launch.log; : > $LOGH   # made by eco_user: root only appends, the run (eco_user) writes the log
-  st=\$(docker inspect -f '{{.State.Status}}' $GS15_MAIN 2>/dev/null)
-  if [ -z "\$st" ]; then
-    docker run -d --name $GS15_MAIN --init --restart unless-stopped --gpus all --ipc=host \
-      --cap-add SYS_ADMIN --security-opt apparmor=unconfined \
-      -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 \
-      -v $GS15_ROOT:$GS15_ROOT -v /SSD/huggingface:/SSD/huggingface:ro \
-      $IMG sleep infinity > /dev/null || docker inspect $GS15_MAIN > /dev/null 2>&1 || { echo "cannot create $GS15_MAIN"; exit 5; }
-    echo "created $GS15_MAIN"
-  elif [ "\$st" != running ]; then
-    docker start $GS15_MAIN > /dev/null || { echo "cannot start $GS15_MAIN (\$st)"; exit 5; }
-  fi
-  docker exec -d -u 0 -w / -e CUDA_VISIBLE_DEVICES=$GPUS -e GS15_GPUS=$GPUS -e AQRL_EXP=$E -e AQRL_RUN=$RID \
-    -e HOME=$D/home -e USER=eco_user -e HF_HOME=$D/home/hf -e TRITON_CACHE_DIR=$D/home/triton \
-    -e TORCHINDUCTOR_CACHE_DIR=$D/home/inductor -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e PYTHONUNBUFFERED=1 \
-    $GS15_MAIN unshare -m --propagation private bash -c "bash $D/runs/$RID.launch >> $D/runs/$RID.launch.log 2>&1" || exit 5
-  for i in \$(seq 30); do [ -s $D/runs/$RID.pid ] || [ -f $D/runs/$RID.rc ] && break; sleep 0.5; done
-  [ -s $D/runs/$RID.pid ] || { echo "no pid after 15 s:"; cat $D/runs/$RID.launch.log; exit 6; }
-  echo "started pid \$(cat $D/runs/$RID.pid)"
+mkdir -p $L && rm -f $L/$RID.rc $L/$RID.pid && echo $B64 | base64 -d > $L/$RID.sh || { echo "cannot write $L/$RID.sh"; exit 5; }
+echo ok
+EOF
+); rc=$?
+[ $rc = 0 ] || { echo "$out"; echo "launch refused (rc $rc)" >&2; exit $rc; }
+# 2) start it detached
+ENVS="CUDA_VISIBLE_DEVICES=$GPUS AQRL_EXP=$E AQRL_RUN=$RID GS15_GPUS=$GPUS"
+if [ "$GS15_IN_MAIN" = 1 ]; then
+  ( cd / && env $ENVS setsid nohup bash $L/$RID.sh > /dev/null 2>&1 < /dev/null & ) || { echo "setsid failed" >&2; exit 5; }
 else
-models=""; [ -d $GS15_ROOT/models ] && models="-v $GS15_ROOT/models:$GS15_ROOT/models:ro"
-extra=""; for s in $D/ssd/*/; do [ -d "\$s" ] && extra="\$extra -v \${s%/}:/SSD/\$(basename \$s):ro"; done
-docker run -d --name $NAME --gpus '"device=$GPUS"' --cpus $((4 * N)) --ipc=host --user $GS15_UIDGID \
-  -e HOME=$D/home -e USER=eco_user -e HF_HOME=$D/home/hf -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
-  -e TRITON_CACHE_DIR=$D/home/triton -e TORCHINDUCTOR_CACHE_DIR=$D/home/inductor -e PYTHONUNBUFFERED=1 -e GS15_GPUS=$GPUS \
-  -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/home1/leesangjun/SJ \
-  -v /SSD/huggingface:/SSD/huggingface:ro \$models \$extra \
-  $IMG bash -c "bash $D/runs/$RID.sh > $LOGC 2>&1" > /dev/null || exit 5
-echo "started \$(docker inspect -f '{{.State.Status}}' $NAME)"
+  E1=""; for kv in $ENVS; do E1="$E1 -e $kv"; done
+  gs15 docker exec -d -w / $E1 $GS15_MAIN bash $L/$RID.sh || { echo "docker exec failed" >&2; exit 5; }
 fi
+# 3) wait for its pid (or an early .rc)
+out=$(onmain <<EOF
+for i in \$(seq 40); do [ -s $L/$RID.pid ] && break; sleep 0.25; done
+[ -s $L/$RID.pid ] && echo "started pid \$(cat $L/$RID.pid)" || { echo "no pid after 10 s"; exit 6; }
 EOF
 ); rc=$?
 echo "$out"
 [ $rc = 0 ] || { echo "launch failed (rc $rc)" >&2; exit $rc; }
-echo "where: ssh:gs15:gpu$GPUS"
-echo "container: $NAME"
-PID=$(echo "$out" | sed -n 's/^started pid \([0-9]*\)$/\1/p'); PIDF=""; [ -n "$PID" ] && PIDF="\"pid\": $PID, "
-printf '{"run_id": "%s", "exp": "%s", "event": "launch", "launched": "%s", "where": "ssh:gs15:gpu%s", "host": "gs15", %s"container": "%s", "gpus": %d, "gpu_ids": "%s", "gpu_type": "%s", "stack": "%s", "image": "%s", "log": "experiments/%s/results/logs/%s.log", "cmd": %s, "status": "running"}\n' \
-  "$RID" "$E" "$(date -Is)" "$GPUS" "$PIDF" "$NAME" "$N" "$GPUS" "$GS15_GPU_TYPE" "$STACK" "$IMG" "$E" "$RID" "$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$CMD")"
+PID=$(echo "$out" | sed -n 's/^started pid \([0-9]*\)$/\1/p')
+# where / host: from the cluster "ssh:gs15:gpu<ids>" on host gs15; inside aqrl_main a local pid ("gs15:aqrl_main:gpu<ids>"
+# on host = the container's hostname -s), so a watch.py running there checks it as its own process.
+if [ "$GS15_IN_MAIN" = 1 ]; then WHERE=gs15:$GS15_MAIN:gpu$GPUS; HOSTN=$(hostname -s); else WHERE=ssh:gs15:gpu$GPUS; HOSTN=gs15; fi
+echo "where: $WHERE"
+echo "container: $GS15_MAIN"
+printf '{"run_id": "%s", "exp": "%s", "event": "launch", "launched": "%s", "where": "%s", "host": "%s", "pid": %s, "container": "%s", "gpus": %d, "gpu_ids": "%s", "gpu_type": "%s", "stack": "tf5", "image": "%s", "log": "experiments/%s/results/logs/%s.log", "cmd": %s, "status": "running"}\n' \
+  "$RID" "$E" "$(date -Is)" "$WHERE" "$HOSTN" "${PID:-null}" "$GS15_MAIN" "$N" "$GPUS" "$GS15_GPU_TYPE" "$GS15_IMAGE" "$E" "$RID" "$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$CMD")"

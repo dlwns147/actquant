@@ -8,7 +8,8 @@
   place — a change to a shared file of search/ is a prereg change: report `blocked`.
 - GPUs (D-023, D-033): Slurm AND gs15 (default). gs14 only for kernel tests (D-033). Never gs11 or other servers.
 - DEFAULT VENUE NOW (D-040, 12-09): Slurm is in maintenance; run everything on gs15 inside the one container
-  aqrl_main (actquant:tf5-gs15) with tools/gs15/run.sh (E-0052 makes run.sh use aqrl_main). Old-stack (4.x) code is
+  aqrl_main (actquant:tf5-gs15; mounts /NAS:/NAS and /SSD:/SSD, D-041) with tools/gs15/run.sh (E-0052 makes run.sh use
+  aqrl_main: docker exec, never docker run). Old-stack (4.x) code is
   ported to the tf5 stack in search_tf5 rather than run on Slurm.
 - gs15 tools (E-0046): tools/gs15/free_gpus.sh; push.sh <E>; run.sh <E> <run_id> <gpu_ids> tf5 "<cmd>" (container
   aqrl_<E>_<run_id> from actquant:tf5-gs15, START / EXIT stamps, prints where); status.sh <E> <run_id>; pull.sh <E>;

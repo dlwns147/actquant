@@ -1,0 +1,38 @@
+# Moving the PI to gs15 (12-09 03:2x, D-040 / D-041)
+
+Written by the login-node PI at hand-over. One PI at a time: the login-node session has stopped all its calls and
+helpers (03:2x) and will not run again until the user says so.
+
+## On arrival (inside aqrl_main on gs15, as root)
+1. Tools missing in the image: `apt-get update && apt-get install -y git` (git is not in actquant:tf5-gs15);
+   install Claude Code and codex (npm / native installer) and log in (the user, interactively). Keep credentials and
+   the GitHub push key readable by root only (eco_user is a shared account).
+2. Code and records: /NAS/SJ/actquant/rloop and /NAS/SJ/actquant/search_tf5 already exist (cloned 12-09 ~03:00 by
+   E-0052's test); update them: `git -C /NAS/SJ/actquant/rloop pull` (branch rloop-records) and
+   `git -C /NAS/SJ/actquant/search_tf5 pull` (branch search-tf5). Never touch the other folders in /NAS/SJ/actquant.
+   Template clone: `git clone git@github.com:dlwns147/ai-research-loop-template /NAS/SJ/ai-research-loop-template`.
+3. Open Claude in /NAS/SJ/actquant/rloop: .claude/settings.json prints the Resume. process/sites.md "## gs15" is this
+   machine's block (sites.py name may print the container id: add it to the block's names if NEW SITE shows).
+4. Recreate the hourly cron (PI check + `bash tools/push_records.sh`; on gs15 the script's paths must point at
+   /NAS/SJ/actquant — first task below) and arm `python3 scripts/watch.py`.
+
+## First tasks for the gs15 PI (in order)
+1. E-0052 (open): the single-container tools are written but NOT installed: experiments/E-0052/code/gs15/* (+
+   site_status.gs15.sh). Finish the fix round: install them as tools/gs15/*, make run.sh work from inside aqrl_main
+   (setsid nohup, CUDA_VISIBLE_DEVICES, logs / .rc / .pid under /NAS/SJ/actquant/rloop/experiments/<E>/results/logs),
+   adapt tools/push_records.sh / push_code.sh to /NAS paths, write site_notes "## gs15", re-run acceptance. Until
+   then do NOT use tools/gs15/run.sh (it still creates one container per run, which the user rejected).
+2. E-0050 (running in 8 old per-run containers aqrl_E-0050_E-0050-full-s0..s7, results under
+   /SSD/actquant_rloop/E-0050): when they exit, pull / copy results into experiments/E-0050/results, finalize, score,
+   audit; then remove the 8 containers.
+3. E-0049 (not final, audit_2 fail): exec_4 was stopped before it ran anything: re-issue its brief
+   (experiments/E-0049/calls/exec_4.PROMPT.md: byte-matched GGA arm on the saved 200 traces).
+4. E-0051 (smoke_pending): 3-bit HQQ packing + kernels written; CPU rotated-cache test ran in container
+   aqrl_E-0051_E-0051-unit3-cpu (check its log, then remove the container); then GPU unit test, smoke, full run.
+5. E-0044 (smoke_pending, tf5 port done): its queue helper was stopped; start smoke5 on a free GPU, gate, full run.
+6. E-0045: only the L40S FA2 reference is missing (gs14, kernel-test use); then close (audit).
+7. E-0038: remaining steps re-measured on gs15 (both arms) — needs a prereg revision note first.
+8. D-042: after E-0050 / E-0051 / E-0044 no longer use it, delete /SSD/actquant_rloop (models: Qwen3-8B and
+   Llama-3.1-8B-Instruct are in /SSD/huggingface; copy Qwen3.5-4B to /NAS/SJ/actquant/models first).
+
+Slurm work (old stack, E-0038 / E-0044 references) waits for the login node; nothing is queued there now.

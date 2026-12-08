@@ -73,6 +73,10 @@
   - PI reading: on gs15 use ONE persistent container of ours (aqrl_main, image actquant:tf5-gs15, all GPUs visible); every run is a process inside it (docker exec, CUDA_VISIBLE_DEVICES = the free GPUs picked at launch, its own log with START / EXIT stamps, pid recorded). tools/gs15 run / status / clean change accordingly (E-0052); running containers are left to finish.
 - D-040 · 2026-12-09 · all · "slurm 이 점검이라 gs15 에서 진행할거임 정리 해봐" + "slurm 이 점검이라 gs15 aqrl_main docker 에서 진행할거임 정리 해봐"
   - PI reading: while Slurm is in maintenance all work runs on gs15 inside the single container aqrl_main (D-039, E-0052) (gs14 only for L40S kernel / parity tests, D-033): the 19 pending Slurm jobs were cancelled (never started); E-0044 moves to the tf5 stack on gs15; E-0038's remaining steps re-measure both arms on gs15 (one platform for the whole contrast); E-0045's L40S FA2 reference runs on gs14.
+- D-041 · 2026-12-09 · all · "docker container 만들라고 글고 왜 아직도 작업마다 도커 처만들고 있는데" + "docker 에 /NAS 랑 /SSD 연결 하라고"
+  - PI reading: aqrl_main is THE container on gs15 and mounts /NAS:/NAS and /SSD:/SSD (rw); recreated by the PI 12-09 03:0x with these mounts (same image, --gpus all, --ipc=host, restart unless-stopped); no per-run containers (E-0052 switches run.sh).
+- D-042 · 2026-12-09 · all · "/SSD/actquant_rloop 도 지우셈"
+  - PI reading: remove gs15 /SSD/actquant_rloop entirely, but only after the runs that live in it end (E-0050 shards, E-0051, E-0044 / E-0052 executors) and their results are pulled; models come from /SSD/huggingface (Qwen3-8B, Llama-3.1-8B-Instruct there) or /NAS; new work dirs go under /NAS/SJ/actquant (D-041 mounts). No new files under /SSD/actquant_rloop from now on.
 
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)

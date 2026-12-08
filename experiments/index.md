@@ -43,10 +43,12 @@
 - E-0041 · hold · Preregistration — One-edit repair from the next larger cap · ESTIMAND MISSING
 - E-0042 · done · Preregistration — E-A: Is any per-head value screen active in the non-knapsack search? · ESTIMAND MISSING
 - E-0043 · infeasible · Preregistration — E-B: Matched-memory disagreement between independent-head and joint value screens · ESTIMAND MISSING
-- E-0044 · running · E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 · (1) eligible first-divergence events per allocation and budget; (2) recovery rates at the first divergent step for a fu…
+- E-0044 · smoke_pending · E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 · (1) eligible first-divergence events per allocation and budget; (2) recovery rates at the first divergent step for a fu…
 - E-0045 · running · E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / transformers 5.26 and the KV-cache… · (1) image works per GPU type; (2) agreement of the ported KV path with the old stack on identical inputs.
 - E-0046 · done · E-0046 — Engineering: gs15 GPU lanes for this project (D-023) · ESTIMAND MISSING
 - E-0047 · hold · E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) · ESTIMAND MISSING
-- E-0048 · done · E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and efficiency (D-031) · ESTIMAND MISSING
+- E-0048 · done (engineering; acceptance as locked NOT met) · E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and efficiency (D-031) · ESTIMAND MISSING
 - E-0049 · win · E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 · GGA's allocation-only gain over uniform at equal state bytes (nominal 4 and 6 bits) on the paper's own
 - E-0050 · running · E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocation (C-0146, T-4) · paired difference in teacher-forced thinking-trace NLL (and greedy accuracy) between the allocation chosen
+- E-0051 · running · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
+- E-0052 · running · E-0052 — Engineering: one persistent gs15 container (D-039) · ESTIMAND MISSING

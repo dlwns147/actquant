@@ -110,3 +110,5 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 ## 2026-12-09 02:50 — kit 8805e9e -> f04f0d9 (c129530 project .claude/settings.json hook; ad4a8fa research quality / cost: pre-launch check, audits for feasibility with predictions, closing rules; 61b6a44 reviewer class R)
 - Copied kit; .claude/settings.json added (Resume via $CLAUDE_PROJECT_DIR, checked); CLAUDE.md rebuilt.
 - To do (ad4a8fa): E-0047 / E-0049 (feasibility with predictions) and E-0048 were closed without audit -> relabelled not final, Codex audits queued; open experiments not yet launched (E-0038, E-0051) follow the pre-launch check (status ready + launch_check).
+
+## 2026-12-09 03:2x — hand-over to gs15 (D-040 / D-041): calls and helpers stopped, MOVE.md written, records and code pushed.

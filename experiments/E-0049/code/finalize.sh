@@ -4,7 +4,8 @@
 set -u -o pipefail
 P=/home1/leesangjun/SJ/actquant/rloop; E=E-0049; R=$P/experiments/$E/results; NSH=${NSH:-6}
 cd $P || exit 1
-bash tools/gs15/pull.sh $E || exit 1
+# NO_PULL=1: re-score the results already pulled here (exec_3 fix round; gs15 copy was cleaned by exec_2)
+[ -n "${NO_PULL:-}" ] || bash tools/gs15/pull.sh $E || exit 1
 [ -s $R/calib/alloc.json ] || { echo "missing calib/alloc.json"; exit 2; }
 for k in $(seq 0 $((NSH - 1))); do
   for ph in trace tf gen lookup; do [ -s $R/$ph/shard$k.jsonl ] || { echo "missing $ph/shard$k.jsonl"; exit 2; }; done

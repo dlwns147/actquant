@@ -16,16 +16,18 @@ facts here; research state stays in the other files. -->
 - Probe: process/site_status.sh
 
 ## gs15
-- Session opened at: /SSD/actquant_rloop/work/rloop (clone of branch rloop-records)
-- Project root: /SSD/actquant_rloop/work/rloop; code: /SSD/actquant_rloop/work/search_tf5 (branch search-tf5);
-  the old search/ = branch main of actquant at /SSD/actquant_rloop/work/actquant (only if an old-stack run is needed)
-- Claude binary: auto (install Claude Code + codex for the user eco_user, or inside aqrl_main)
-- Compute: local GPUs 0-7, shared with other users and the NLP project: only GPUs free at launch
-  (nvidia-smi); every run is a process in the one container aqrl_main (actquant:tf5-gs15), CUDA_VISIBLE_DEVICES per
-  run; no Slurm from here (Slurm work waits for the login node); gs14 for L40S kernel tests via ssh only if keys exist
-- Assets: /SSD/actquant_rloop/models (Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B), /SSD/huggingface (shared, read only)
-- Template clone: /SSD/actquant_rloop/work/ai-research-loop-template (git clone; pull hourly)
+- Session opened at: /NAS/SJ/actquant/rloop (clone of branch rloop-records), inside aqrl_main (the CIFS /NAS is
+  writable only as root, i.e. from the container; the host user eco_user cannot write it)
+- Project root: /NAS/SJ/actquant/rloop; code: /NAS/SJ/actquant/search_tf5 (branch search-tf5). NOTE: gs15's /NAS
+  (//141.223.181.75/storage, 99% full, 1.6 TB free) is NOT the cluster's /home1/leesangjun/SJ: the two sync only
+  through git (rloop-records, search-tf5); /NAS/SJ/actquant already holds other, older folders — never overwrite them.
+- Claude binary: auto (install Claude Code + codex inside aqrl_main)
+- Compute: local GPUs 0-7, shared with other users and the NLP project: only GPUs free at launch; every run is a
+  process in aqrl_main (actquant:tf5-gs15; /NAS:/NAS, /SSD:/SSD), CUDA_VISIBLE_DEVICES per run; no Slurm from here
+- Assets: large raw outputs and models on /SSD/actquant_rloop (models: Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B);
+  /SSD/huggingface shared, never written by us
+- Template clone: /NAS/SJ/ai-research-loop-template (git clone; pull hourly)
 - Site notes: process/site_notes.md "## gs15"
 - Probe: process/site_status.gs15.sh (local nvidia-smi + .rc files; to be written on arrival)
-- Moving note: the account eco_user is SHARED; keep Claude / Codex credentials and the GitHub push key readable by
-  this user only; one PI at a time (the login-node session stops when the gs15 session starts).
+- Moving note: eco_user is a SHARED account: keep Claude / Codex credentials and the GitHub push key readable by
+  us only; one PI at a time (the login-node session stops when the gs15 session starts).

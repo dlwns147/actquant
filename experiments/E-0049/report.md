@@ -2,12 +2,55 @@ status: done        # running | smoke_pending | done | failed | infeasible | blo
 
 # Report E-0049
 
-Result (verdict.json: `promote`, problems [], lock_ok):
-- Win row `gga_minus_uniform_nll_4bit`: **-0.01166** (paired SE 0.00058, n 200 MATH-500 traces). Status: met.
-- Kill row `gga_minus_uniform_nll_4bit_lower95`: **-0.01279** (kill needs > 0). Status: not met. The upper95 is -0.01054.
+Result (verdict.json, re-scored in exec_3 with the v2 per-item contract: `promote`, problems [], notes [], lock_ok):
+- Win row `gga_minus_uniform_nll_4bit`: **−0.01166**. It is the mean of 200 paired per-item differences (gga4 − uni4).
+  - score.py paired bootstrap ci95: [−0.01280, −0.01057]
+  - SE 0.00058
+  - Status: met.
+- Kill row `gga_minus_uniform_nll_4bit_lower95`: **−0.01279**, n 200. The kill needs > 0. Status: not met.
 - Full run: E-0049-full-s0 … s5 on gs15 GPUs 0-5 (RTXPro6000, tf5 image, sdpa in every arm), all EXIT 0.
-  - Wall times per shard 5049-5526 s, about 8.8 GPU-h in total (budget 12).
-  - Finalized 2026-12-09 00:13 KST (results/finalize.done).
+  - Wall times per shard: 5049-5526 s, about 8.8 GPU-h in total (budget 12).
+- Re-finalized 2026-12-09 03:04 KST from the same raw shard files (results/finalize.done). No new GPU run.
+- The v1 aggregate files are kept as results/per_unit.v1.jsonl and results/verdict.v1.json. v1 had the same values, but n = 1 per row.
+
+### Scoring contract v2: how the locked predictions rows map (prereg unchanged; lock_ok)
+- Unit: one MATH-500 teacher-forced trace item, id `m<idx>@4` (200 items).
+- `trace_nll_4bit` (new, descriptive): one row per item and arm. Groups: uni4, uni4p, gga4_eq, gga4. Value: per-token NLL over the ≤ 2048-token FP thinking trace.
+- Win row `gga_minus_uniform_nll_4bit` (group all): one row per item, value d_i = NLL_gga4(i) − NLL_uni4(i).
+  - score.py's value is the mean of d_i, which is the paired mean difference.
+  - Its ci95 is a bootstrap over items, which gives the paired interval.
+- Kill row `gga_minus_uniform_nll_4bit_lower95` (group all): one row per item, value d_i − 1.96·SE(d).
+  - SE = sd(d)/√200, computed over all 200 items.
+  - The mean over items is therefore mean(d) − 1.96·SE(d), the normal lower 95% bound of the paired distribution: −0.01279.
+  - The nonparametric cross-check is the bootstrap lower end of the win row, −0.01280. Both give the same decision.
+  - The intervals score.py prints for this row (and for its per-level cells) reuse the global SE. Only its value is the registered quantity.
+- The 6-bit counterpart is descriptive (not registered), with rows `trace_nll_6bit` and `gga_minus_uniform_nll_6bit` (unit `m<idx>@6`).
+  - gga6 − uni6 = −0.00472, lower95 −0.00504, SE 0.00016, n 200.
+- "Units per arm: 1" in the prereg is a minimum: 200 ≥ 1, so units_short is empty.
+
+### Scope of the effect (nonblocking readings from audit_1)
+- (a) Payload bits. The 32 FP16 pivots add 0.333 payload bits per value over the nominal budget: 32·(16−8)/768 in the paper's accounting, where a pivot takes an INT8 slot.
+  - Bit accounting per state value (768 heads × 128×128; FP16 scales counted as q_state stores them: R per key row, or per key row and 32-value group for INT2; c per value column):
+
+| arm | payload bits | scale bits | total bits | trace NLL − uni4 (paired, 95%) |
+|---|---|---|---|---|
+| uni4 | 4.000 | 0.250 | 4.250 | 0 |
+| gga4_eq (no pivots: the control) | 4.000 | 0.424 | 4.424 | −0.0120 [−0.0131, −0.0109] |
+| gga4 (registered, nominal 4) | 4.333 | 0.414 | 4.748 | −0.0117 [−0.0128, −0.0105] |
+| uni4p (uni4 + the same 32 pivots) | 4.500 | 0.240 | 4.740 | −0.0059 (uni4p − uni4 = −0.0117 − (−0.0058)) |
+| uni6 / gga6_eq / gga6 / uni6p | 6.000 / 6.000 / 6.333 / 6.417 | 0.250 / 0.250 / 0.240 / 0.240 | 6.250 / 6.250 / 6.573 / 6.656 | gga6 − uni6 −0.0047; gga6_eq − uni6 −0.0046 |
+
+  - Gain at the nominal budget, gga4 − uni4: −0.0117. gga4 has 0.333 more payload bits and 0.498 more total bits per value than uni4.
+  - No-pivot control, gga4_eq − uni4: −0.0120 [−0.0131, −0.0109]. The payload bits are equal, but gga4_eq still carries 0.174 more scale bits per value, because its 357 INT2 heads use per-group scales. Exactly equal total bytes were not run.
+  - Same-pivot control, gga4 − uni4p: −0.0058 [−0.0066, −0.0049]. uni4p has 0.167 more payload bits than gga4, and nearly equal total bits (4.740 vs 4.748).
+  - At 6 bits, gga6_eq has exactly equal payload AND scale bits to uni6: −0.0046 [−0.0049, −0.0043].
+- (b) Endpoint scope. The registered effect is a teacher-forced trace NLL gain, and it is late in the trace:
+  - [0,256): +0.0037 (GGA worse; gga4 better on only 58/200 items)
+  - [256,1024): −0.0045
+  - [1024,): −0.0211
+  - Generated-answer accuracy is a separate endpoint and not the registered one: gga4 − uni4 = +0.045 [−0.000, +0.090] at 4 bits, and −0.005 [−0.042, +0.032] at 6 bits.
+  - Lookup accuracy is also separate: 1.00 vs 1.00 (ceiling). Only lookup NLL and margin differ.
+  - The promote verdict supports only the trace-NLL statement.
 
 ## Milestones
 - [x] fidelity audit of E-0047's GGA against arXiv:2610.39931 (below)
@@ -28,6 +71,7 @@ Result (verdict.json: `promote`, problems [], lock_ok):
   - smoke code hash 0201531fe38bf804…; current hash 38ffc05d036037bd… (only finalize.sh was added; it is not run by any job)
 - [x] full run launched (jobs.jsonl: E-0049-full-s0..s5)
 - [x] done: finalize.sh (results/per_unit.jsonl, 178 rows; outputs.jsonl, 7.1 MB), score.py → verdict.json (promote), report helper code/examples.py → results/examples.md. Final code hash f8ae7da6e8612440… (finalize.sh and examples.py added after the smoke; no job ran them)
+- [x] exec_3 fix round: v2 per-item scoring contract. The smoke was re-scored (smoke.md v2, known-answer contrast passes), then the full run was re-finalized: per_unit.jsonl has 2768 rows and verdict.json is promote, n 200, problems []. Code hash 93bb884c42b53988c53d1bfab4a5720b17ae068854b20029a17592679f6f9a8b
 
 ## Calibration result of the full run (facts; results/calib/alloc.json, pulled; per-head GGA cost and bits in `gga_cost` / `alloc`)
 - 32 × 2048 WikiText-2 train segments (seed 0), 64 snapshots sampled from 8192 stride-8 positions
@@ -109,6 +153,13 @@ The paper's own GGA@4 histogram (Qwen3.5-4B, Table 2) is INT2/4/6/8/FP16 = 369/1
   - Cleaned gs15 (clean.sh E-0049). No GPU job.
   - Files changed: experiments/E-0049/{report.md, verdict.json, code/examples.py, results/{calib,trace,tf,gen,lookup,logs/E-0049-full-s*.log} (pulled), results/{per_unit.jsonl, outputs.jsonl, metrics.json, summary.md, examples.md, finalize.log, finalize.done}}. Nothing outside the experiment.
 
+- 2026-12-09 exec_3 (fix round after audit_1, no GPU):
+  - code/finalize.py: the registered rows are now per item, plus trace_nll_4bit / trace_nll_6bit rows and the bit-accounting table.
+  - code/finalize.sh: added NO_PULL=1 (the gs15 copy was already cleaned).
+  - Kept the v1 per_unit and verdict files. Re-ran finalize (NO_PULL=1) and score.py: promote, n 200.
+  - Re-smoked the new finalize on the smoke rows (smoke.md v2 section, known-answer contrast). Code hash 93bb884c42b53988….
+  - Files changed: experiments/E-0049/{code/finalize.py, code/finalize.sh, report.md, verdict.json, results/{per_unit.jsonl, per_unit.v1.jsonl (new), verdict.v1.json (new), metrics.json, summary.md, outputs.jsonl (rewritten, same rows), finalize.log, finalize.done}, results/smoke/{per_unit.jsonl, per_unit.v1.jsonl (new), score.json, score.v1.json (new), metrics.json, summary.md, outputs.jsonl, smoke.md}}. Nothing outside the experiment.
+
 ## Breakdown and outputs
 All arms are on Qwen3.5-4B, so the model factor has one level. Every arm of an item runs in the same batch and job.
 Paired intervals: mean ± 1.96·SE, paired by item. NLL is per token, in nats; negative = the first arm is better.
@@ -152,7 +203,20 @@ Both registered rows have exactly one level per factor:
 - task math500_trace
 - context_length all
 
-Values: win −0.01166, kill-lower95 −0.01279, n 1 aggregate row each ("Units per arm: 1"). All other levels are empty for these rows. The other breakdowns are in the tables below (results/per_unit.jsonl carries them with `by`).
+Values (v2, verdict.json):
+| row | level | value | n | ci95 (bootstrap) |
+|---|---|---|---|---|
+| win | all / state_bits 4 / task math500_trace / model Qwen3.5-4B | −0.01166 | 200 | [−0.01280, −0.01057] |
+| win | context_length trace_2048cap | −0.01187 | 178 | [−0.01306, −0.01062] |
+| win | context_length trace_lt2048 | −0.01001 | 22 | [−0.01239, −0.00775] |
+| kill (lower95) | all | −0.01279 | 200 | — |
+| kill (lower95) | trace_2048cap / trace_lt2048 | −0.01300 / −0.01114 | 178 / 22 | (global SE shift; see contract) |
+
+Breakdown labels:
+- trace_2048cap: FP traces that hit the 2048-token cap.
+- trace_lt2048: shorter traces.
+
+The model factor has one level. Other breakdowns are in the tables below.
 
 ### Teacher-forced MATH-500 thinking traces (200 items)
 
@@ -376,9 +440,11 @@ Paired differences (mean, SE, lower95, n; negative = first arm better):
 6. STEPQuant's own allocation (the paper's allocation-only comparator) is not run. The prereg's comparator is uniform.
 
 ## Problems / what a fix round needs
-- None. Every shard ended EXIT 0, finalize passed (200 items per phase), and score.py reported no problems.
+- exec_3: none. The audit_1 blocking finding (n = 1 in the decision rows) is fixed by the v2 per-item contract above.
+- Earlier (exec_2): none. Every shard ended EXIT 0, finalize passed (200 items per phase), and score.py reported no problems.
 
 ## Cleanup
+- exec_3: created only the temporary log results/tmp_smoke_fin.log (< 10 KB) and deleted it. Nothing on gs15, Slurm or under /home1/leesangjun. The v1 files are kept on purpose, because the audit cites the v1 contract.
 - exec_2 (2026-12-09) deleted:
   - with tools/gs15/clean.sh E-0049: gs15 /SSD/actquant_rloop/E-0049 (509 MB, which included HOME/.local with math_verify) and the containers aqrl_E-0049_E-0049-full-s0..s5
 - exec_2 created no temporary files; nothing on the Slurm side or in /home1/leesangjun.

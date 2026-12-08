@@ -1,59 +1,7 @@
 #!/bin/bash
-# push.sh <E> — send experiments/<E>/code, the code tree(s) it needs and the inputs it lists to gs15:/SSD/actquant_rloop/<E>/.
-# experiments/<E>/code/gs15_inputs.txt (optional; '#' starts a comment):
-#   tree search | tree search_tf5     code tree(s) to send (default: search); save/, data_local/, out/, paper/, prev/,
-#                                     .git, __pycache__ and the kivi build/ / *.so / egg-info are left out (the image's kivi_gemv is used) (search_tf5/save stays a symlink to ../search/save)
-#   <path>                            a file or folder to send, written as the cluster or container sees it:
-#                                     /NAS/SJ/... or /home1/leesangjun/SJ/...      -> <E>/nas/...  (seen at /NAS/SJ/...)
-#                                     /SSD/... or /home/leesangjun/SSD/...         -> <E>/ssd/...  (seen at /SSD/..., read-only)
-#                                     /SSD/huggingface/... is skipped (gs15 has its own copy, mounted read-only)
-#                                     search/save/... and /SSD/... inputs are kept once in /SSD/actquant_rloop/assets/
-#                                     (persistent, shared) and hard-linked into <E>/ (no second copy, no re-transfer)
-# Incremental (rsync); code/ and trees are mirrored with --delete, inputs are only added.
-set -u -o pipefail
-source "$(dirname "$0")/common.sh"
-E=${1:?usage: push.sh <E>}; check_exp "$E"
-SRC=$PROJ/experiments/$E; [ -d "$SRC/code" ] || { echo "no $SRC/code" >&2; exit 2; }
-D=$GS15_ROOT/$E
-LIST=$SRC/code/gs15_inputs.txt
-trees=(); inputs=()
-if [ -f "$LIST" ]; then
-  while read -r a b; do
-    [ -z "$a" ] && continue; [[ "$a" == \#* ]] && continue
-    if [ "$a" = tree ]; then trees+=("$b"); else inputs+=("$a"); fi
-  done < <(sed 's/#.*//' "$LIST")
-fi
-[ ${#trees[@]} -eq 0 ] && trees=(search)
-R() { rsync -a -e "$GS15_RSYNC_SSH" "$@"; }
-gs15 "mkdir -p $D/nas/actquant/rloop/experiments/$E/results/logs $D/ssd $D/runs $D/home $GS15_ROOT/assets/nas $GS15_ROOT/assets/ssd" || exit 1
-R --delete --exclude=__pycache__ "$SRC/code/" "$GS15_HOST:$D/nas/actquant/rloop/experiments/$E/code/" || exit 1
-echo "pushed code/ ($(du -sh "$SRC/code" | cut -f1))"
-for t in "${trees[@]}"; do
-  case "$t" in search|search_tf5) ;; *) echo "unknown tree '$t'" >&2; exit 2;; esac
-  R --delete --exclude=/save/ --exclude=/data_local/ --exclude=/out/ --exclude=/paper/ --exclude=/prev/ \
-    --exclude=__pycache__ --exclude=/.git/ --exclude=/quant/kivi_utils/build/ --exclude='/quant/kivi_utils/*.so' \
-    --exclude='/quant/kivi_utils/*.egg-info' --exclude='/*.log' \
-    "$SJ/actquant/$t/" "$GS15_HOST:$D/nas/actquant/$t/" || exit 1
-  echo "pushed tree $t"
-done
-for p in "${inputs[@]}"; do
-  case "$p" in
-    /SSD/huggingface/*|/home/leesangjun/SSD/huggingface/*) echo "skip $p (gs15 /SSD/huggingface)"; continue;;
-    /NAS/SJ/*) rel=${p#/NAS/SJ/}; base=$SJ; dst=nas;;
-    /home1/leesangjun/SJ/*) rel=${p#/home1/leesangjun/SJ/}; base=$SJ; dst=nas;;
-    /SSD/*) rel=${p#/SSD/}; base=/home/leesangjun/SSD; dst=ssd;;
-    /home/leesangjun/SSD/*) rel=${p#/home/leesangjun/SSD/}; base=/home/leesangjun/SSD; dst=ssd;;
-    *) echo "input outside /NAS/SJ, /home1/leesangjun/SJ, /SSD: $p" >&2; exit 2;;
-  esac
-  [ -e "$base/$rel" ] || { echo "missing input $base/$rel" >&2; exit 2; }
-  if [ $dst = ssd ] || [[ "$rel" == actquant/search/save/* ]]; then
-    # large static assets (AWQ / HQQ tables, datasets): one shared copy in $GS15_ROOT/assets/, hard-linked into <E>/
-    R -R "$base/./$rel" "$GS15_HOST:$GS15_ROOT/assets/$dst/" || exit 1
-    gs15 "cd $GS15_ROOT/assets/$dst && cp -al --remove-destination --parents '$rel' $D/$dst/" || exit 1
-    echo "pushed $p via assets/ ($(du -sh "$base/$rel" | cut -f1))"
-  else
-    R -R "$base/./$rel" "$GS15_HOST:$D/$dst/" || exit 1
-    echo "pushed $p ($(du -sh "$base/$rel" | cut -f1))"
-  fi
-done
-gs15 "du -sh $D | cut -f1" | sed "s|^|gs15 $D: |"
+# push.sh <E> — retired by E-0052 rev 1 (D-041 / D-042): runs in aqrl_main read code and inputs from gs15's own /NAS
+# (/NAS/SJ/actquant/search_tf5 = branch search-tf5, /NAS/SJ/actquant/rloop = branch rloop-records); nothing is copied to
+# /SSD/actquant_rloop any more. Bring code / records to gs15 with git (commit + push on one side, pull on the other);
+# inputs that are not in git go to /NAS/SJ/actquant/<path> or /SSD (models: /NAS/SJ/actquant/models) by hand.
+echo "push.sh is retired (E-0052 rev 1): sync code and records through git branches search-tf5 / rloop-records; see tools/gs15/MOVE.md" >&2
+exit 2

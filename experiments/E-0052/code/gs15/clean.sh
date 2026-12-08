@@ -1,32 +1,44 @@
 #!/bin/bash
-# clean.sh <E> — stop the experiment's processes in aqrl_main (only those with AQRL_EXP=<E>; the container itself and
-# other experiments' runs stay), remove its exited aqrl_<E>_* containers and its gs15 copy (/SSD/actquant_rloop/<E>).
-# Refuses while an old per-run container aqrl_<E>_* still runs (pull the results first: pull.sh <E>). Pull before you
-# clean: a run still going in aqrl_main is killed. Touches nothing else: the images, assets/, models/ and aqrl_main stay.
+# clean.sh <E> — stop the experiment's processes in aqrl_main: only those whose environment has AQRL_EXP=<E> (never by
+# user or command name; the container and other experiments' runs stay). Never deletes records: the logs, .sh, .pid and
+# .rc in /NAS/SJ/actquant/rloop/experiments/<E>/ stay (they are the experiment's records, synced by git).
+# Legacy part (E-0050 / E-0051 style): refuses while a per-run container aqrl_<E>_* still runs (cluster side) or, from
+# inside aqrl_main where docker is not available, while a legacy run of <E> has no .rc; otherwise removes the exited
+# aqrl_<E>_* containers (cluster side only) and the legacy copy /SSD/actquant_rloop/<E> (pull.sh <E> first).
+# Works from the cluster and from inside aqrl_main.
 set -u -o pipefail
 source "$(dirname "$0")/common.sh"
 E=${1:?usage: clean.sh <E>}; check_exp "$E"
 D=$GS15_ROOT/$E
-gs15 bash -s <<EOF
-set -u
-run=\$(docker ps --filter name=^aqrl_${E}_ --format '{{.Names}}')
-[ -n "\$run" ] && { echo "still running: \$run — nothing removed"; exit 3; }
-if docker inspect $GS15_MAIN > /dev/null 2>&1 && [ "\$(docker inspect -f '{{.State.Status}}' $GS15_MAIN)" = running ]; then
-  docker exec -i -u 0 $GS15_MAIN python3 - kill $E <<'PY' || { echo "processes of $E left in $GS15_MAIN — nothing removed"; exit 3; }
+# 1) legacy guard (before anything is killed)
+if [ "$GS15_IN_MAIN" != 1 ]; then
+  run=$(onhost <<EOF
+docker ps --filter name=^aqrl_${E}_ --format '{{.Names}}'
+EOF
+) || { echo "cannot reach gs15"; exit 1; }
+  [ -n "$run" ] && { echo "still running: $(echo $run) — nothing done"; exit 3; }
+else
+  open=$(onmain <<EOF
+for f in $D/runs/*.sh; do [ -f "\$f" ] || continue; [ -f "\${f%.sh}.rc" ] || basename "\$f" .sh; done
+EOF
+)
+  [ -n "$open" ] && { echo "legacy runs of $E without .rc (maybe still running; check from the cluster): $(echo $open) — nothing done"; exit 3; }
+fi
+# 2) processes in aqrl_main
+onmain <<EOF || { echo "processes of $E left in $GS15_MAIN"; exit 3; }
+python3 - kill $E <<'PY'
 $MAINPS_PY
 PY
-fi
+EOF
+# 3) legacy leftovers
+if [ "$GS15_IN_MAIN" != 1 ]; then
+  onhost <<EOF
 for c in \$(docker ps -a --filter name=^aqrl_${E}_ --format '{{.Names}}'); do
-  case "\$c" in aqrl_${E}_*) docker rm "\$c" > /dev/null && echo "removed container \$c";; esac
+  case "\$c" in aqrl_${E}_*) docker rm "\$c" > /dev/null && echo "removed legacy container \$c";; esac
 done
-if [ -d "$D" ]; then
-  sz=\$(du -sh "$D" | cut -f1)
-  rm -rf "$D" 2>/dev/null
-  # a root-owned leftover (e.g. a mount point docker created) is removed through a throw-away container, same path only
-  [ -d "$D" ] && docker run --rm -v $GS15_ROOT:/r $GS15_IMAGE rm -rf "/r/$E" > /dev/null 2>&1
-  [ -d "$D" ] && { echo "could not remove $D"; exit 4; }
-  echo "removed $D (\$sz)"
-else
-  echo "no $D"
+EOF
 fi
+onmain <<EOF
+if [ -d "$D" ]; then sz=\$(du -sh "$D" | cut -f1); rm -rf "$D" && echo "removed legacy $D (\$sz)" || { echo "could not remove $D"; exit 4; }; fi
+echo "records kept: $(logdir $E)"
 EOF

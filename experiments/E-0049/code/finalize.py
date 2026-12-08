@@ -1,5 +1,6 @@
-"""E-0049 finalize: raw shard rows -> per_unit.jsonl (aggregate rows; prereg 'Units per arm: 1'), metrics.json, summary.md,
-outputs.jsonl. Registered rows: gga_minus_uniform_nll_4bit (+ _lower95) = paired mean over MATH-500 traces of the per-token
+"""E-0049 finalize: raw shard rows -> per_unit.jsonl, metrics.json, summary.md, outputs.jsonl.
+v2 (exec_3 fix round): the registered rows are written per item (see per_item_rows); the v1 aggregate file is kept as
+results/per_unit.v1.jsonl. Other descriptive rows stay aggregate (one row per metric). Registered rows: gga_minus_uniform_nll_4bit (+ _lower95) = paired mean over MATH-500 traces of the per-token
 NLL difference gga4 - uni4 (teacher-forced FP thinking trace, writeback from the end of the prompt)."""
 import argparse
 import collections
@@ -54,6 +55,70 @@ def index(rs, key):
     return d
 
 
+def per_item_rows(x, y, nb):
+    """v2 scoring contract (fix round exec_3): one row per MATH-500 trace item, so score.py sees n = #items.
+    - trace_nll_<nb>bit: groups = every non-naive arm at nb bits, unit = item ('m<idx>@<nb>'), value = per-token NLL.
+    - gga_minus_uniform_nll_<nb>bit (group all): value_i = d_i = NLL_gga(i) - NLL_uni(i); its mean is the paired mean
+      difference and score.py's bootstrap over items is the paired interval.
+    - gga_minus_uniform_nll_<nb>bit_lower95 (group all): value_i = d_i - 1.96 * SE(d), SE = sd(d)/sqrt(n) over all n
+      items, so the mean over items equals the paired lower 95% bound mean(d) - 1.96 SE(d) (analytic normal bound;
+      score.py's bootstrap ci95 of the win row is the nonparametric cross-check)."""
+    items = sorted(k for k, v in tf.items() if x in v and y in v)
+    ds = [tf[k][x]["nll"] - tf[k][y]["nll"] for k in items]
+    m, se, n = mse(ds)
+    ctx = lambda k: "trace_2048cap" if tf[k][x].get("n_tok", 0) >= 2048 else "trace_lt2048"  # noqa: E731
+    by = lambda k: dict(model=M, state_bits=nb, task="math500_trace", context_length=ctx(k))  # noqa: E731
+    arms = [a_ for a_ in ARMS if BITS[a_] == nb]
+    for k in items:
+        u = f"m{k}@{nb}"
+        for a_ in arms:
+            if a_ in tf[k] and math.isfinite(tf[k][a_]["nll"]):
+                per_unit.append(dict(metric=f"trace_nll_{nb}bit", group=a_, unit=u, value=tf[k][a_]["nll"], by=by(k)))
+    for k, d in zip(items, ds):
+        u = f"m{k}@{nb}"
+        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit", group="all", unit=u, value=d, by=by(k)))
+        per_unit.append(dict(metric=f"gga_minus_uniform_nll_{nb}bit_lower95", group="all", unit=u, value=d - 1.96 * se,
+                             by=by(k)))
+    metrics[f"gga_minus_uniform_nll_{nb}bit"] = m
+    metrics[f"gga_minus_uniform_nll_{nb}bit_lower95"] = m - 1.96 * se
+    metrics[f"gga_minus_uniform_nll_{nb}bit_se"] = se
+    metrics[f"gga_minus_uniform_nll_{nb}bit_n"] = n
+
+
+# ---------------- bit accounting (payload + scale bits per state value; layout of common49.q_state)
+DK = DV = 128  # Qwen3.5-4B GDN key / value head dim (config linear_key_head_dim / linear_value_head_dim)
+
+
+def head_bits(b):
+    """Bits of one [DK, DV] head state: codes + FP16 scales (R per key row; INT2: per key row and 32-value group;
+    c per value column); FP16 pivot = 16 bits/value, no scales."""
+    if b == 16:
+        return 16 * DK * DV, 0
+    r = DK * DV // 32 if b == 2 else DK
+    return b * DK * DV, 16 * (r + DV)
+
+
+alloc_path = os.path.join(a.res, "calib", "alloc.json")
+if os.path.exists(alloc_path):
+    AL = json.load(open(alloc_path))
+    nh = len(AL["rec_layers"]) * AL["heads"]
+    hists = dict(AL["hist"])
+    hists.update({"uni4": {"4": nh}, "uni6": {"6": nh}})
+    for nb in ("4", "6"):
+        piv = len(AL["pivots"][nb])
+        hists[f"uni{nb}p"] = {nb: nh - piv, "16": piv}
+    lines.append(f"## Bit accounting per state value ({nh} GDN heads x {DK}x{DV}; FP16 scales counted)\n")
+    lines.append("| arm | histogram | payload bits/value | scale bits/value | total bits/value | nominal (paper: pivot = INT8 slot) |")
+    lines.append("|---|---|---|---|---|---|")
+    for arm in ("uni4", "gga4_eq", "gga4", "uni4p", "uni6", "gga6_eq", "gga6", "uni6p"):
+        h = hists[arm]
+        pay = sum(int(c) * head_bits(int(b))[0] for b, c in h.items()) / (nh * DK * DV)
+        sc = sum(int(c) * head_bits(int(b))[1] for b, c in h.items()) / (nh * DK * DV)
+        nom = sum(int(c) * (8 if int(b) == 16 else int(b)) for b, c in h.items()) / nh
+        lines.append(f"| {arm} | {h} | {pay:.4f} | {sc:.4f} | {pay + sc:.4f} | {nom:.4f} |")
+        metrics[f"bits_payload__{arm}"], metrics[f"bits_scale__{arm}"], metrics[f"bits_nominal__{arm}"] = pay, sc, nom
+    lines.append("")
+
 # ---------------- teacher-forced traces
 tf = index(TF, "idx")
 lines.append(f"## Teacher-forced MATH-500 thinking traces ({len(tf)} items)\n")
@@ -82,12 +147,8 @@ for x, y in PAIRS:
             lines.append(f"| {x}-{y} | {met} | {win} | {m:+.5f} | {se:.5f} | {m - 1.96 * se:+.5f} | {m + 1.96 * se:+.5f} | {n} | {nb}/{n} |")
             by = dict(model=M, state_bits=BITS[x], task="math500_trace", context_length=win)
             emit(f"tf_{met}_diff__{x}__{y}__{win}", m, by)
-            if (x, y) == ("gga4", "uni4") and met == "nll" and win == "all":
-                emit("gga_minus_uniform_nll_4bit", m, dict(model=M, state_bits="4", task="math500_trace", context_length="all"))
-                emit("gga_minus_uniform_nll_4bit_lower95", m - 1.96 * se,
-                     dict(model=M, state_bits="4", task="math500_trace", context_length="all"))
-            if (x, y) == ("gga6", "uni6") and met == "nll" and win == "all":
-                emit("gga_minus_uniform_nll_6bit", m, dict(model=M, state_bits="6", task="math500_trace", context_length="all"))
+            if (x, y) in (("gga4", "uni4"), ("gga6", "uni6")) and met == "nll" and win == "all":
+                per_item_rows(x, y, BITS[x])
 
 # ---------------- free-running generation
 gen = index(GEN, "idx")

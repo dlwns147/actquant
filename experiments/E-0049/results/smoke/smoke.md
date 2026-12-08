@@ -30,3 +30,18 @@ Timing on 10 arms per batch row set:
 ## Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`)
 - smoke2 ran on `0201531fe38bf80452aa37634f6b46c97960ff21bc7568bae2ca0d4835b80018` (smoke v1 = 4b003264…, before the parity check was added).
 - After the smoke, only code/finalize.sh was added. It pulls the results, checks completeness and calls the smoke-tested finalize.py, and is never part of a job. Hash with it: `38ffc05d036037bd9e82df1a8fc4176bff4622c09de1127acb36d9941a6678bd`.
+
+## v2 scoring contract (exec_3 fix round, 2026-12-09; no GPU, re-scored the existing smoke rows)
+- Change: code/finalize.py writes the registered rows per item (unit `m<idx>@<bits>`). It also adds `trace_nll_4bit` /
+  `trace_nll_6bit` rows (one per item and arm) and a bit-accounting table. code/finalize.sh gained `NO_PULL=1`.
+  The v1 files are kept as smoke/per_unit.v1.jsonl and smoke/score.v1.json.
+- `python3 code/finalize.py --res results/smoke` → rc 0, 169 rows, 2 tf items (idx 31, 131).
+- `python scripts/score.py experiments/E-0049 --results results/smoke`: verdict hold (2 items), problems [], lock_ok.
+  - win row: value +0.002370, n 2, ci95 [−0.00458, +0.00932]
+  - kill row: value −0.011254, n 2
+- Known-answer contrast, recomputed independently from the `trace_nll_4bit` rows:
+  - d(m131) = gga4 − uni4 = +0.0093209 and d(m31) = −0.0045813
+  - mean = +0.0023698, which equals the win value (sign +, size 0.00237)
+  - mean − 1.96·sd/√2 = −0.0112544, which equals the kill value
+  - Expected = actual, tolerance 1e-12.
+- Code hash after the change: 93bb884c42b53988c53d1bfab4a5720b17ae068854b20029a17592679f6f9a8b
