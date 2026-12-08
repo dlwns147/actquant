@@ -15,3 +15,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09) pointer: site gs15-nas = a container on gs15 with the cluster NAS at /NAS (cifs) and the tf5 stack installed; git was apt-installed there; export IS_SANDBOX=1 before `ex`; ssh keys + config in /root/.ssh (github, gs02, ai_cluster_23 via lab_desktop). /NAS here != login node /home1.
 - (12-09) lesson: a fresh clone in a container has no git identity: set repo-local user.name dlwns147 / user.email as in earlier record commits before the hourly commit.
 - (12-09) preference: replies to the user in Korean (D-050).
+- (12-09) preference: models are downloaded to /SSD/huggingface/<org>/<name> (D-051), not to project folders.

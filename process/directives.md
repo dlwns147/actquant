@@ -99,6 +99,9 @@
 - D-050 · 2026-12-09 · PI · "한글로 작성해 그리고 지금 프로젝트 목표가 뭐지?"
   - PI reading: replies to the user are written in Korean from now on (records and briefs stay as they are).
 
+- D-051 · 2026-12-09 · all · "모델은 /SSD/huggingface 에 받으라고"
+  - PI reading: every model download goes to /SSD/huggingface/<org>/<name> (shared HF folder; supersedes the "/SSD/huggingface read only" note and D-043's /SSD/actquant_rloop/models); Qwen3.5-2B moved there 12-09. Our copies in /SSD/actquant_rloop/models (Qwen3-8B = duplicate of /SSD/huggingface/Qwen/Qwen3-8B; Qwen3.5-4B; Llama-3.1-8B-Instruct) move / go once the runs that read them end.
+
 ## Retired
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)

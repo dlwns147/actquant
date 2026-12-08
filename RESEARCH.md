@@ -12,7 +12,8 @@ Updated: 2026-12-09 07:25 KST
   2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
 - User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
   built on it. Answered 12-09: benchmark-free not required; score must reflect what drives each benchmark.
-- User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B (download helper pi/dl_qwen35_2b -> /SSD/actquant_rloop/models/Qwen);
+- User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B at /SSD/huggingface/Qwen/Qwen3.5-2B (D-051: models go to /SSD/huggingface;
+  move Qwen3.5-4B / Llama from /SSD/actquant_rloop/models after E-0049/E-0051 end);
   hybrid baselines = related work: Codex reader scouts/261208-2229-hybrid-baselines -> propose the comparator set to the user.
 - Lanes 22:23 UTC: GPUs 0-5 idle but held by the fix-round executors (their smokes); idle order (a)-(c) empty, (d) done:
   batch 3t3O ended (3 candidates) -> Codex gate running; prGv Codex gate: K1 (calibration) PARK strong, K3 (horizon state

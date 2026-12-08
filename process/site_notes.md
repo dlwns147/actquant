@@ -93,5 +93,5 @@
   < 1 GB used (`nvidia-smi --query-gpu=index,memory.used --format=csv`), set CUDA_VISIBLE_DEVICES. Launch with
   `nohup bash -c 'echo START $(date +%s) $(hostname) GPUS=$CUDA_VISIBLE_DEVICES; <cmd>; rc=$?; echo EXIT $rc $(date +%s)' > <log> 2>&1 &`
   and record `"host": "$(hostname -s)"` (now 163f1ef530de), `"where": "local:gpu<ids>"`, `"pid"` in jobs.jsonl. sdpa attention (no FA2 on sm_120).
-- Models: /SSD/actquant_rloop/models (Qwen3-8B, Qwen3.5-4B, Llama-3.1-8B), /SSD/huggingface read only.
+- Models: /SSD/huggingface/<org>/<name> (D-051: new downloads go there; Qwen/Qwen3.5-2B, Qwen/Qwen3-8B); legacy copies still at /SSD/actquant_rloop/models (Qwen3.5-4B, Llama-3.1-8B-Instruct) until they move.
 - /SSD is 95% full (176 GB free) and /NAS 99%: delete what you create when it is not cited.
