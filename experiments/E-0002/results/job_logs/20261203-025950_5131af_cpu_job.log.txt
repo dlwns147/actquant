@@ -1,0 +1,44 @@
+__RLOOP_T0 1796234393
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1701100_17432: python3 -u tests/rloop/e0002_score.py --rows finals:13 --limit 1 --out save/rloop_e0002/smoke_finals13.jsonl
+b3e9390939a896f7708226b70b1e54a395e06f6d1d961554f13b205812c91cff
+[stage] /local-data/leesangjun/leesangjun_actquant_1701100_17432 (synced to /home1 every 10 min and at exit)
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2517  rotated 0.2539 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/auto/configuration_auto.py", line 1113, in from_pretrained
+    config_class = CONFIG_MAPPING[config_dict["model_type"]]
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/auto/configuration_auto.py", line 815, in __getitem__
+    raise KeyError(key)
+KeyError: 'qwen3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0002_score.py", line 22, in <module>
+    ev = LlamaEvaluator(config, accelerator=acc, device_map={'': 0}, model_id=f'{pth}/{m}', method={'w': ['awq_table'], 'kv': ['kivi', 'think']}, seqlen=4096, min_seqlen=8192, n_sample=128,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/evaluator.py", line 222, in __init__
+    model = get_hfmodel(model_id, dtype=dtype, device_map=device_map)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/utils/func.py", line 785, in get_hfmodel
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 531, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/models/auto/configuration_auto.py", line 1115, in from_pretrained
+    raise ValueError(
+ValueError: The checkpoint you are trying to load has model type `qwen3` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1701100_17432
+leesangjun_actquant_1701100_17432
+leesangjun_actquant_1701100_17432
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796234510

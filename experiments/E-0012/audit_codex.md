@@ -1,0 +1,39 @@
+**E-0012 (the test of whether answer stability under reordering predicts the historical benchmark winner) passes audit.** The configuration with higher shuffle agreement matched the archived point-estimate winner at **1 of 4 memory budgets**. The preregistration required all four, and the sole match had a paired 95% interval spanning zero. [OBS:experiment/prereg.md] [OBS:experiment/results/summary.json] The restored execution transcripts support all eight measured configurations, and the corrected figure shows both configurations at every budget on full 0–1 axes. [OBS:experiment/results/job_logs_txt] [OBS:experiment/results/figures/agreement_accuracy.png]
+
+### Numerical checks
+
+Each comparison used one greedy decoding run per configuration on the same 201 synthetic base prompts from three generator seeds. Agreement is the fraction of the six pairs of prompt orders that produced identical tokens, averaged over prompts. Subtracting the `s0le` search configuration’s agreement from the knapsack configuration’s agreement gives the following results. [OBS:experiment/code/e0012_analyze_fix1.py] [OBS:experiment/results/metrics.json]
+
+| Memory budget | Agreement difference, percentage points | Archived winner | Match |
+|---|---:|---|---|
+| 4.548 GiB | +6.05 | `s0le` | No |
+| 5.155 GiB | −8.37 | Knapsack | No |
+| 5.357 GiB | +13.52 | `s0le` | No |
+| 5.762 GiB | +0.33 | Knapsack | Yes |
+
+At 5.762 GiB, the paired 95% interval was approximately −3.3 to +4.0 percentage points. At 4.548 GiB, the *historical benchmark* interval also included zero. The registered conclusion therefore concerns agreement with archived point estimates. The three opposing signs meet the preregistered falsification criterion on these prompts. [OBS:experiment/results/summary.json] [OBS:experiment/prereg.md]
+
+Two raw records check the metric arithmetic. For the first knapsack prompt at 5.155 GiB, the four answers were `N, N, M, N` and the gold answer was `N`. That gives 3/6 agreement and 3/4 accuracy. At 5.357 GiB the same prompt produced four `N` answers, giving 6/6 agreement and 4/4 accuracy. In both rows the fifth decode reproduced the first token and was excluded from both metrics. The aggregate differences above are recomputed from the saved arm means. The raw checks are spot checks; I did not rerun the bootstrap. [OBS:experiment/results/raw/knap_5.155.jsonl] [OBS:experiment/results/raw/knap_5.357.jsonl] [OBS:experiment/code/e0012_analyze_fix1.py]
+
+### Execution and controls
+
+All eight production files contain 201 rows. The transcripts identify the configuration rows and completed prompt counts, and the saved reconciliation checks the expected row indices, arm identifiers and five decodes per prompt. Both configurations used the same prompt hashes and decoding procedure, with the model in evaluation mode and gradients disabled. Classification queries were held out from their demonstrations, and record-lookup keys were unique within each prompt. I found no arm-specific tuning or unequal evaluation workload in the supplied implementation. [OBS:experiment/results/raw] [OBS:experiment/results/job_log_reconciliation.json] [OBS:experiment/code/e0012_shuffle.py]
+
+All three known-answer checks have execution evidence. The generator verified that every rendered order retained its gold answer. Repeating the original order reproduced its token on all 201 prompts in each of eight arms. The scripted constant-wrong predictor received agreement 1, accuracy 0 and the stable-wrong flag. The corrected plotting script reads the raw results, and the rendered image matches its caption, including the small separation at 5.762 GiB. [OBS:experiment/results/job_logs_txt] [OBS:experiment/results/summary.json] [OBS:experiment/code/e0012_analyze_fix1.py] [OBS:experiment/results/figures.yaml] [OBS:experiment/results/figures/agreement_accuracy.png]
+
+```verdict
+pass: true
+blocking: []
+nonblocking:
+  - "The eleventh ledger entry records CPU analysis job 1702855 with exit status zero, but the audit bundle contains only its batch script and completion receipt. The ten plain-text transcripts cover both smoke attempts and all eight production runs. Export the eleventh transcript after job completion to verify the analysis invocation as directly as the decoding runs. [OBS:experiment/results/jobs.jsonl] [OBS:experiment/results/fix1.submit.out] [OBS:experiment/results/job_logs_txt]"
+  - "The execution report at line 42 says the failed smoke stopped before model loading. Its transcript shows checkpoint loading before the two-token assertion for 'falcon'. Change the report to say the failure occurred before decoding. No measured prediction came from that attempt. [OBS:experiment/exec_report.md] [OBS:experiment/results/job_logs_txt/20261203-040333_927888_cpu_job.txt]"
+  - "The paired analysis at lines 20–31 of e0012_analyze_fix1.py collapses duplicate keys and intersects arm key sets. The reconciliation and 201-key intersection support complete pairing in this run. Assert unique keys and exact agreement of keys, gold tokens and order hashes with the frozen manifest before scoring to catch stale or incomplete future inputs. [OBS:experiment/code/e0012_analyze_fix1.py] [OBS:experiment/results/job_log_reconciliation.json] [OBS:experiment/results/summary.json]"
+  - "The report’s discordance table at lines 59–66 leaves ties implicit. In ascending budget order, 120, 144, 136 and 142 of 201 prompts tied on agreement. Among prompts with unequal agreement, 23, 8, 51 and 24 tied on accuracy. Add both counts so readers can distinguish the two kinds of tie. [OBS:experiment/exec_report.md] [OBS:experiment/results/summary.json]"
+  - "The fix-round disclosure at lines 115–118 of the execution report lists two new external scripts and a project-log edit. The external repository diff and pre-fix output files are absent from the bundle, so the scope of external changes and the claimed byte identity of regenerated statistics cannot be independently verified. A scoped diff and before-and-after hashes would resolve both provenance questions. [OBS:experiment/exec_report.md] [OBS:experiment/exec_stdout.md]"
+prereg_deviations:
+  - "The 32-prompt, two-order pilot was extracted from the 201-prompt, four-order production run. The larger design was allowed, but the recorded sequence does not establish a prospective timing-only decision to expand. [OBS:experiment/prereg.md] [OBS:experiment/exec_report.md]"
+  - "The successful smoke decoded two classification prompts instead of the registered single prompt. It supplied no smoke timing for the longer retrieval family, and the production run decoded both smoke prompts again despite the provision for cached-output reuse. [OBS:experiment/prereg.md] [OBS:experiment/code/e0012_shuffle.py] [OBS:experiment/results/smoke2/knap_5.155.jsonl]"
+  - "The executor froze a new manifest because E-0011 (the companion answer-geometry experiment) had supplied none. The shared comparison of prompts where stability and geometry disagree remains pending. The within-experiment pairing across compression configurations is intact. [OBS:experiment/exec_report.md] [OBS:experiment/results/manifest.json] [OBS:experiment/results/summary.json]"
+  - "After the first smoke exposed a multi-token answer, the executor filtered the generator vocabulary before production. The change preserved the registered single-token requirement and preceded measured predictions. [OBS:experiment/results/job_logs_txt/20261203-040333_927888_cpu_job.txt] [OBS:experiment/code/e0012_shuffle.py]"
+  - "The executor submitted eight separate one-GPU production jobs in parallel in place of the registered single-GPU schedule. Total measured consumption including smoke attempts was approximately 1.36 GPU-hours against an 8 GPU-hour cap. All three registered prompt-generation seeds were retained. [OBS:experiment/prereg.md] [OBS:experiment/results/jobs.jsonl] [OBS:experiment/results/manifest.json]"
+```

@@ -1,0 +1,5 @@
+# Review brief (fresh session): review a minimal PoC design BEFORE it runs. Order: (1) project rules, (2) ledger, (3) design validity.
+Read twin/codex/LEDGER.md, PROTOCOL.md (project-rules block), twin/codex/R16_codex.md (hypothesis H1 'answer-name preference') and R16_review_by_codex.md. Then review twin/codex/R17_claude_poc.md.
+Check the HELMET ICL prompt format in search/utils/helmet.py and a stored generation file, e.g. search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_banking77.jsonl.
+Output: (1) rule issues; (2) whether the NAME- vs MEANING-following classification identifies the mechanism, and what confounds remain (pretraining priors on numerals, token length, selection on errors, many-class normalization); (3) concrete corrections (counterbalancing, which items, which statistic, which interval); (4) a numeric forecast; (5) whether the 3-5 GPU-h estimate is realistic given 77 / 150 classes and the cache path. "Agree" without checking is not allowed.
+Do not read sbatch/, ~/.ssh, ~/.claude, ~/.codex/auth.json, or any PROJECT*.md backup.

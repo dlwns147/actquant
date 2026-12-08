@@ -1,0 +1,68 @@
+iteration: 116
+from_stage: A
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0098
+      reason: The only test of redundant evidence (E-0027) failed its audit and gave
+        no measurement, and the thread is a verdict diagnostic that changes no search
+        metric or method, so we park it instead of spending more GPU hours.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0098
+      - C-0099
+      - C-0100
+      - C-0101
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0098
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0098
+- C-0099
+- C-0100
+- C-0101
+claims_changed: 5
+thread: T14
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 56.590111
+  usd_cap: null
+  usd_used: 208.2191
+  tokens_cap: null
+  tokens_in: 263720300
+  tokens_out: 3438774
+  agent_secs: 180056.5
+synthesis:
+  iter: 116
+  by: claude
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.17.0
+prompts_sha: e53dca259d88
+t: '2026-12-04T15:37:26'

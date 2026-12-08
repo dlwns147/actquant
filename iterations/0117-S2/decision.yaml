@@ -1,0 +1,65 @@
+iteration: 117
+from_stage: S2
+next: S2
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    codex:
+      next: A
+      focus:
+      - C-0074
+      - C-0093
+      reason: Document the limit of the archived lookup comparison (C-0074) and reconcile
+        the shuffle audit with its locked question (C-0093), while the shared-value
+        allocation-ranking question (C-0136) moves to independent design.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0136
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0074
+- C-0093
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 3
+thread: main
+split:
+- C-0136
+spawned:
+- T20
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 56.590111
+  usd_cap: null
+  usd_used: 211.2505
+  tokens_cap: null
+  tokens_in: 279697926
+  tokens_out: 3600632
+  agent_secs: 183809.2
+synthesis:
+  iter: 117
+  by: codex
+  checked_by: claude
+  approved: false
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.17.0
+prompts_sha: e53dca259d88
+t: '2026-12-04T15:57:32'

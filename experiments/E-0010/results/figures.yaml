@@ -1,0 +1,15 @@
+- file: figures/contrasts.png
+  title: Knapsack minus s0le under the eight-family and six-task weightings, 10 budgets
+  caption: Same archived answers re-weighted; every dataset row kept and paired by row id (official HELMET rule); bars are 95% joint query-cluster bootstrap intervals (3 seeds x 10,000 replicates pooled). HELMET-200 at 4.548/5.155/5.357/5.762 GiB, HELMET-50 elsewhere. Target budgets shaded.
+  how_to_read: At the two shaded targets both weightings give a positive point estimate; the eight-family intervals exclude zero there, the six-task intervals are wider and include zero.
+  claim: C-0036
+- file: figures/panel_difference.png
+  title: Six-task minus eight-family difference of the knapsack contrast
+  caption: Paired difference computed inside each bootstrap replicate (all-rows rule); 95% intervals.
+  how_to_read: The interval covers zero at both targets (5.155 and 5.762 GiB); it excludes zero only at 6.165 GiB, a non-target budget.
+  claim: C-0036
+- file: figures/memory_slack.png
+  title: Bytes above or below each budget cap under four memory accountings, knapsack and s0le side by side
+  caption: Two aligned panels (left knapsack, right s0le; shared axes), each showing all four accountings. Cap = float(3-decimal budget) x 2^30 bytes, the cap the knapsack selection itself used (twin/qwen3_finals.py line 41). Accountings - the project formula (utils/func.py compute_memory, the selection accounting); an independent recount that keeps the project's rotary-cache table (rotary-cache convention); the same recount with only rotary inv_freq stored (inv_freq-only convention); and the inv_freq-only recount with KV codes packed 32//bits per int32 word as in the KIVI kernels. Target budgets 5.155 and 5.762 GiB are shaded. Values below -25 MiB are clipped (all accountings at 6.368 GiB for both arms, and the s0le inv_freq-only point at 5.559 GiB). Shared cap violation - at the 5.762 GiB target the KIVI word-packing accounting puts BOTH arms over the cap, the knapsack by 20,660,443 bytes and s0le by 5,296,603 bytes, so that accounting changes the baseline's eligibility as well as the knapsack's.
+  how_to_read: Knapsack (left) - under the project formula it sits 1-51 KB below the cap at nine of ten budgets (6.368 GiB is 97 MiB below); under the rotary-cache recount it is 1.1-4.0 MiB over the cap at those nine budgets; under the inv_freq-only recount it is at least 5.9 MiB below the cap at all ten budgets; with KIVI word packing it is over the cap at eight of ten budgets, by up to 20.4 MiB. s0le (right) - under the project formula and the inv_freq-only recount it is below the cap at all ten budgets; under the rotary-cache recount it is over only at 4.548 GiB (by 4.4 MiB); with KIVI word packing it is over at four budgets (4.953, 5.762, 5.964 and 6.165 GiB, by 1.8-6.9 MiB) and 0.5 MB below at the 5.155 GiB target. At 5.762 GiB both arms are over under KIVI word packing. Every discrepancy is below 0.5% of the budget; which accounting matches deployment is unresolved.
+  claim: C-0037

@@ -1,0 +1,8 @@
+flowchart LR
+  F[frame: 36 layers x 9 choices] --> B["band sampler: memory in [b-0.05, b] GiB (changed)"]
+  B --> D[20 draws per budget]
+  K[knapsack, unchanged] --> S
+  D --> S[score on 100 fresh items per task]
+  S --> W[count draws >= knapsack]
+  W --> G[cluster-bootstrap gate]
+  S --> T["json_kv failure types (new)"]

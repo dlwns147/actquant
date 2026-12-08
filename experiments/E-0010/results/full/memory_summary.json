@@ -1,0 +1,122 @@
+{
+ "configurations_exceeding_half_percent_with_eligibility_loss_or_order_reversal": 0,
+ "qualifying": [],
+ "max_abs_disc_pct_targets": 0.048749199437915045,
+ "any_target_order_reversed": false,
+ "ordering": {
+  "4.548": {
+   "knap_minus_s0le_code": 1275200,
+   "knap_minus_s0le_recount": -411776,
+   "knap_minus_s0le_deployed": -411776,
+   "knap_minus_s0le_kivi_word": -483456,
+   "order_reversed": true,
+   "order_reversed_any_convention": true
+  },
+  "4.750": {
+   "knap_minus_s0le_code": 12261632,
+   "knap_minus_s0le_recount": 9869312,
+   "knap_minus_s0le_deployed": 9869312,
+   "knap_minus_s0le_kivi_word": 15559936,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "4.953": {
+   "knap_minus_s0le_code": 3393056,
+   "knap_minus_s0le_recount": 3848448,
+   "knap_minus_s0le_deployed": 3848448,
+   "knap_minus_s0le_kivi_word": 2814208,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.155": {
+   "knap_minus_s0le_code": 4595616,
+   "knap_minus_s0le_recount": 3884928,
+   "knap_minus_s0le_deployed": 3884928,
+   "knap_minus_s0le_kivi_word": 7131520,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.357": {
+   "knap_minus_s0le_code": 15729248,
+   "knap_minus_s0le_recount": 15282816,
+   "knap_minus_s0le_deployed": 15282816,
+   "knap_minus_s0le_kivi_word": 22938496,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.559": {
+   "knap_minus_s0le_code": 17658432,
+   "knap_minus_s0le_recount": 18834688,
+   "knap_minus_s0le_deployed": 18834688,
+   "knap_minus_s0le_kivi_word": 26049536,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.762": {
+   "knap_minus_s0le_code": 4372032,
+   "knap_minus_s0le_recount": 4430080,
+   "knap_minus_s0le_deployed": 4430080,
+   "knap_minus_s0le_kivi_word": 15363840,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.964": {
+   "knap_minus_s0le_code": 1573280,
+   "knap_minus_s0le_recount": 2927616,
+   "knap_minus_s0le_deployed": 2927616,
+   "knap_minus_s0le_kivi_word": 13862912,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "6.165": {
+   "knap_minus_s0le_code": 5600096,
+   "knap_minus_s0le_recount": 6704128,
+   "knap_minus_s0le_deployed": 6704128,
+   "knap_minus_s0le_kivi_word": 15486720,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "6.368": {
+   "knap_minus_s0le_code": -52356960,
+   "knap_minus_s0le_recount": -51245056,
+   "knap_minus_s0le_deployed": -51245056,
+   "knap_minus_s0le_kivi_word": -39937536,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  }
+ },
+ "eligibility_under_each_convention": {
+  "s0le@5.155": {
+   "code": true,
+   "recount_rotary_cache": true,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": true
+  },
+  "s0le@5.762": {
+   "code": true,
+   "recount_rotary_cache": true,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  },
+  "knap@5.155": {
+   "code": true,
+   "recount_rotary_cache": false,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  },
+  "knap@5.762": {
+   "code": true,
+   "recount_rotary_cache": false,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  }
+ },
+ "eligibility_status": "UNRESOLVED: the target knapsack configurations are feasible under the project formula (the accounting the selection used) and under the inv_freq-only recount, infeasible under the rotary-cache recount; no recount matches the runtime layout",
+ "cap_source": "twin/qwen3_finals.py: budgets are the 3-decimal strings f\"{a + p*(b-a):.3f}\" (line 28) and the knapsack is selected with TOT <= float(bb) in GiB (line 41); the cap is therefore exactly float(budget) * 2^30 bytes, and budget_bytes = floor of that is exact for integer byte counts (no rounding uncertainty)",
+ "runtime_layout_facts": [
+  "weights are NOT packed at runtime (model/replace.py: packing=False, simulated quantization in fp16), so no deployed weight layout exists to verify",
+  "KIVI KV codes are packed 32//bits per int32 word (quant/kivi_utils/new_pack.py: feat_per_int = 32 // bits), i.e. 10 codes per word at 3 bits; variant recount_kivi_word uses this",
+  "the KIVI attention sink is rounded up to a multiple of residual_length (model/KIVICache.py _sink_len: 8 -> 128 tokens) and the K residual is T mod residual_length; none of the recounts models this",
+  "transformers 4.51.3 Qwen3RotaryEmbedding registers only inv_freq (non-persistent) and computes cos/sin per forward; the project formula counts a max_position_embeddings x head_dim fp16 table"
+ ]
+}

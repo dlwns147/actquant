@@ -1,0 +1,2996 @@
+{
+ "primary": {
+  "design": {
+   "units": 263,
+   "strata": 6,
+   "groups": {
+    "H:icl_trec_coarse": 1,
+    "H:icl_trec_coarse+L:trec": 1,
+    "H:json_kv": 50,
+    "H:kilt_popqa": 10,
+    "H:kilt_triviaqa": 2,
+    "L:trec": 199
+   }
+  },
+  "n_eligible_families": 3,
+  "bonferroni_m": 24,
+  "alpha_each": 0.0020833333333333333,
+  "families": {
+   "Recall|4.548": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [
+     "H:json_kv"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.005
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -4.0,
+     "hi": 33.585416666666674,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|4.548": {
+    "tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -5.0,
+     "lo": -18.963541666666668,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|4.548": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.07142857142857145,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.01
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -7.585416666666667,
+     "hi": 6.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.7927083333333336,
+     "hi": 3.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.5,
+     "hi": 3.4999999999999996,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.155": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.155": {
+    "tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.155": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": -0.16666666666666669,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.045
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 2.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.4999999999999996,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.896354166666667,
+     "hi": 2.0,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.357": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.357": {
+    "tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.357": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.16666666666666663,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.045
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.585416666666667,
+     "hi": 4.792708333333337,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.792708333333334,
+     "hi": 2.3963541666666686,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.396354166666667,
+     "hi": 1.3963541666666686,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.762": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.762": {
+    "tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.762": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.25
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -4.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -2.0,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.396354166666667,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   }
+  },
+  "tasks": {
+   "H:json_kv|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.005
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -4.0,
+     "hi": 33.585416666666674,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|4.548": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|4.548": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.4
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -10.0,
+     "lo": -37.927083333333336,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 50.0,
+     "lo": 50.0,
+     "hi": 50.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|4.548": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.01
+    },
+    "fS": {
+     "point": 0.42857142857142855,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -7.585416666666667,
+     "hi": 6.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.7927083333333336,
+     "hi": 3.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.5,
+     "hi": 3.5,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.155": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.305
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.155": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.155": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.155": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.155": {
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.045
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 2.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.5,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.896354166666667,
+     "hi": 2.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.357": {
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.045
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.585416666666667,
+     "hi": 4.792708333333337,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.792708333333334,
+     "hi": 2.3963541666666686,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.396354166666667,
+     "hi": 1.3963541666666686,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.762": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.135
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.12
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -4.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -2.0,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.396354166666667,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   }
+  },
+  "descriptive": {},
+  "indicators": {
+   "c41_supporting_families": [],
+   "c41_not_fraction_excluded": [
+    "Recall",
+    "RAG"
+   ],
+   "c41_refuted_rule": false,
+   "c41_joint_failed_rule": false,
+   "c47_supporting_families": [],
+   "c47_falsifier_met": true,
+   "c47_families_with_pres_ub_nonpos": [
+    "Recall",
+    "RAG",
+    "Few-shot"
+   ],
+   "cells_all_three_lb_pos": {},
+   "helmet_eligible": [
+    "Recall",
+    "RAG"
+   ],
+   "longbench_eligible": [
+    "Few-shot"
+   ]
+  }
+ },
+ "h50": {
+  "design": {
+   "units": 598,
+   "strata": 14,
+   "groups": {
+    "H:icl_banking77": 50,
+    "H:icl_clinic150": 50,
+    "H:icl_trec_coarse": 24,
+    "H:icl_trec_coarse+H:icl_trec_fine": 3,
+    "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 3,
+    "H:icl_trec_coarse+L:trec": 20,
+    "H:icl_trec_fine": 21,
+    "H:icl_trec_fine+L:trec": 21,
+    "H:json_kv": 50,
+    "H:kilt_hotpotqa": 50,
+    "H:kilt_nq": 50,
+    "H:kilt_popqa": 50,
+    "H:kilt_triviaqa": 50,
+    "L:trec": 156
+   }
+  },
+  "n_eligible_families": 4,
+  "bonferroni_m": 32,
+  "alpha_each": 0.0015625,
+  "families": {
+   "Recall|4.548": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [
+     "H:json_kv"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.005
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -7.6890625,
+     "hi": 32.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|4.548": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": -0.09375,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.77
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -5.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -2.5,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -6.5,
+     "lo": -12.34453125,
+     "hi": 0.4222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "ICL|4.548": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.26388888888888884,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.215
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -5.0,
+     "hi": 6.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -0.05555555555555566,
+     "lo": -3.5,
+     "hi": 4.083333333333333,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -5.4444444444444455,
+     "lo": -15.291536458333331,
+     "hi": 3.8642578125000115,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|4.548": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.07142857142857145,
+     "lo": -0.8145740327380953,
+     "hi": 0.8349330357142882,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 5.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 2.9222656250000085,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.0,
+     "hi": 3.3445312500000166,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.155": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.155": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": -0.2222222222222222,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.83
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": -5.6890625,
+     "hi": 9.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 1.0,
+     "lo": -2.84453125,
+     "hi": 4.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 1.5,
+     "lo": -2.422265625,
+     "hi": 4.9222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "ICL|5.155": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": -0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.36
+    },
+    "cnt": {
+     "point": -4.0,
+     "lo": -9.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.6944444444444446,
+     "lo": -6.051236979166667,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.6388888888888888,
+     "lo": -4.642035590277778,
+     "hi": 4.539561631944455,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.155": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": -0.16666666666666669,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.06
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 3.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.4999999999999996,
+     "hi": 1.9222656250000085,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.0,
+     "hi": 2.9222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.357": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.357": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.2222222222222222,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.89
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 4.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 2.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -1.0,
+     "lo": -3.422265625,
+     "hi": 1.4222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "ICL|5.357": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.57
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -10.6890625,
+     "hi": 5.689062500000034,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.3055555555555556,
+     "lo": -7.126041666666667,
+     "hi": 3.843945312500024,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -3.317339409722222,
+     "hi": 4.561848958333357,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.357": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "frac": {
+     "point": 0.16666666666666663,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.03
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.5,
+     "undefined_share": 0.0
+    }
+   },
+   "Recall|5.762": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "RAG|5.762": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.79
+    },
+    "cnt": {
+     "point": 3.0,
+     "lo": -2.0,
+     "hi": 8.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 1.5,
+     "lo": -1.0,
+     "hi": 4.4222656250000085,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.5,
+     "lo": -2.922265625,
+     "hi": 3.9222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "ICL|5.762": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": -0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.64
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -4.0,
+     "hi": 7.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.6944444444444445,
+     "lo": -2.7456814236111113,
+     "hi": 4.801236979166667,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 3.3888888888888893,
+     "lo": 0.0,
+     "hi": 7.32597656250001,
+     "undefined_share": 0.0
+    }
+   },
+   "Few-shot|5.762": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "frac": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.185
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.0,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   }
+  },
+  "tasks": {
+   "H:json_kv|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.005
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -7.6890625,
+     "hi": 32.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_nq|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.35
+    },
+    "fS": {
+     "point": 0.25,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.01
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.84453125,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -9.6890625,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -14.0,
+     "hi": 7.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.36
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.015
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -6.0,
+     "lo": -17.6890625,
+     "hi": 4.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_hotpotqa|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.14
+    },
+    "fS": {
+     "point": 0.125,
+     "lo": 0.0,
+     "hi": 0.5,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.84453125,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -7.6890625,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -10.0,
+     "lo": -30.75625,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.34
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.02
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -6.0,
+     "lo": -19.6890625,
+     "hi": 6.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|4.548": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.01
+    },
+    "fS": {
+     "point": 0.25,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 5.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 2.0,
+     "lo": -4.0,
+     "hi": 11.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -12.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_fine|4.548": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.14
+    },
+    "fS": {
+     "point": 0.375,
+     "lo": 0.0,
+     "hi": 0.9740885416666695,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 3.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -4.166666666666667,
+     "lo": -12.5,
+     "hi": 8.009440104166703,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -8.333333333333334,
+     "lo": -22.5927734375,
+     "hi": 3.5188802083334045,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_banking77|4.548": {
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.04
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 6.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 13.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -12.0,
+     "lo": -32.75625,
+     "hi": 1.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_clinic150|4.548": {
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.035
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": -9.6890625,
+     "hi": 19.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|4.548": {
+    "fK": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": 0.42857142857142855,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 5.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 2.9222656250000085,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.0,
+     "hi": 3.344531250000017,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.155": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.315
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_nq|5.155": {
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.055
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 6.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 13.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.155": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.145
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.34
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 14.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_hotpotqa|5.155": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.39
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.145
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -15.6890625,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.155": {
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.04
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.41
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -3.84453125,
+     "hi": 3.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -7.6890625,
+     "hi": 7.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.155": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.005
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 5.0,
+     "lo": 0.15546875000000002,
+     "hi": 14.222656250000085,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 10.0,
+     "lo": 0.31093750000000003,
+     "hi": 28.44531250000017,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_fine|5.155": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.115
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0833333333333335,
+     "lo": -6.25,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -2.0833333333333335,
+     "lo": -8.333333333333334,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_banking77|5.155": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.145
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.08
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -4.0,
+     "lo": -12.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_clinic150|5.155": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.125
+    },
+    "fS": {
+     "point": 0.3333333333333333,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.045
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -12.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.155": {
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.06
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 3.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.5,
+     "hi": 1.9222656250000085,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.0,
+     "hi": 2.9222656250000085,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_nq|5.357": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.395
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.155
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -6.0,
+     "hi": 3.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -12.0,
+     "hi": 7.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.34
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_hotpotqa|5.357": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.36
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.4
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -8.0,
+     "hi": 8.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.357": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.365
+    },
+    "fS": {
+     "point": 0.3333333333333333,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.04
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -4.84453125,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -9.6890625,
+     "hi": 10.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -11.6890625,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.357": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.12
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_fine|5.357": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.115
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.355
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 2.0833333333333335,
+     "lo": 0.0,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -8.009440104166668,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_banking77|5.357": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.145
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.125
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -5.84453125,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -11.6890625,
+     "hi": 10.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_clinic150|5.357": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.025
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -4.0,
+     "lo": -12.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.357": {
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.03
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.5,
+     "undefined_share": 0.0
+    }
+   },
+   "H:json_kv|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_nq|5.762": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.035
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.375
+    },
+    "cnt": {
+     "point": 3.0,
+     "lo": -2.0,
+     "hi": 8.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 6.0,
+     "lo": -4.0,
+     "hi": 17.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_triviaqa|5.762": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.16
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.35
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": -7.6890625,
+     "hi": 13.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_hotpotqa|5.762": {
+    "fK": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.3
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:kilt_popqa|5.762": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.125
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.39
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": -6.0,
+     "hi": 11.689062500000034,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_coarse|5.762": {
+    "fK": {
+     "point": 0.8333333333333334,
+     "lo": 0.05182291666666667,
+     "hi": 1.0,
+     "undefined_share": 0.0
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.355
+    },
+    "cnt": {
+     "point": 5.0,
+     "lo": 0.15546875000000002,
+     "hi": 10.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 10.0,
+     "lo": 0.31093750000000003,
+     "hi": 21.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 6.0,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_trec_fine|5.762": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.035
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.34
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.84453125,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 2.0833333333333335,
+     "lo": -5.926106770833333,
+     "hi": 10.416666666666666,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.166666666666667,
+     "lo": 0.0,
+     "hi": 12.17610677083337,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_banking77|5.762": {
+    "fK": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.15
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.34
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 4.844531250000017,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 9.689062500000034,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 9.378125000000068,
+     "undefined_share": 0.0
+    }
+   },
+   "H:icl_clinic150|5.762": {
+    "fK": {
+     "point": 0.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.1
+    },
+    "fS": {
+     "point": NaN,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 1.0
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0
+    }
+   },
+   "L:trec|5.762": {
+    "fK": {
+     "point": 1.0,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.115
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": NaN,
+     "hi": NaN,
+     "undefined_share": 0.09
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 5.0,
+     "undefined_share": 0.0
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.0,
+     "hi": 2.5,
+     "undefined_share": 0.0
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.0,
+     "hi": 0.0,
+     "undefined_share": 0.0
+    }
+   }
+  },
+  "descriptive": {},
+  "indicators": {
+   "c41_supporting_families": [],
+   "c41_not_fraction_excluded": [
+    "Recall"
+   ],
+   "c41_refuted_rule": false,
+   "c41_joint_failed_rule": false,
+   "c47_supporting_families": [],
+   "c47_falsifier_met": false,
+   "c47_families_with_pres_ub_nonpos": [
+    "Recall",
+    "Few-shot"
+   ],
+   "cells_all_three_lb_pos": {},
+   "helmet_eligible": [
+    "Recall",
+    "RAG",
+    "ICL"
+   ],
+   "longbench_eligible": [
+    "Few-shot"
+   ]
+  }
+ },
+ "secondary": {
+  "available": false,
+  "reason": "No stored FP16 full-label scores over every label: save/rloop_e0002/fp16.jsonl is empty (E-0002 still running); save/rename/*.jsonl store log-probs only for a subset of labels per map; save/logit/* store gold log-probs and first-token margins only. Per prereg (\"Missing comparable logits disable only the secondary analysis\"), the C-0048 analysis is disabled for every cell.",
+  "n_eligible_cells": 0
+ }
+}

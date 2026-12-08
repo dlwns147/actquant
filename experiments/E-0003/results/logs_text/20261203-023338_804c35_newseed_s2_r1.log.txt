@@ -1,0 +1,22 @@
+__RLOOP_T0 1796234060
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1700952_7945: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0003_replay.py --seed 2 --rounds 1 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0003/results/newseed_s2_r1.json
+ade515e590bdaeb9280e9cd521a70306e11bd1885ec3b530524720184171e2b5
+[stage] /local-data/leesangjun/leesangjun_actquant_1700952_7945 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[bo3] eps-sets: attention 5609 x MLP 1365 x KV 5196 = 3.98e+10 triples; memory axes at [1024, 1048576] tokens; 520 measured seed configs
+[bo3] pool check: 6/6 re-measured, |rel diff| 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+[hvi] genome RBF on cuda; HVI space 4-D (attention, MLP, eff_kv); eps-sets 5609 x 1365 x 5196
+[moo] round 1: GP fit 0.8s, exact front 3.0s (KV rank exact of 5196)
+[moo] round 1: 15287374 predicted-front candidates (8230195 covering-radius rows after exact pruning), 100 finalists after 61 generations
+[hvi] round 1: RBF on 520 products; 1.53e+07 candidates (255 front configs swapped); 15287374 exact predicted-front members eligible (coverage selection: no predicted gain, no hypervolume); 50 picked; MEASURED front 255 configs, hypervolume 1.41089; 525 measured (119s = fit/predict 5 + select 114 + map 1)
+[e0003] seed 2 round 1: 5/50 archive hits, same set as archived round: False, same order: False
+[e0003] done in 122s on NVIDIA L40S
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1700952_7945
+leesangjun_actquant_1700952_7945
+leesangjun_actquant_1700952_7945
+Error response from daemon: a prune operation is already running
+Total reclaimed space: 0B
+__RLOOP_T1 1796234257

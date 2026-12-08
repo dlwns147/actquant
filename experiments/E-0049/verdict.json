@@ -1,0 +1,287 @@
+{
+ "verdict": "promote",
+ "problems": [],
+ "units_short": {},
+ "units_required": 1,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "gga_minus_uniform_nll_4bit",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.0,
+   "value": -0.011664428766816854,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    -0.011664428766816854,
+    -0.011664428766816854
+   ],
+   "by": {
+    "model": {
+     "Qwen3.5-4B": {
+      "value": -0.011664428766816854,
+      "ci95": [
+       -0.011664428766816854,
+       -0.011664428766816854
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "32": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": -0.011664428766816854,
+      "ci95": [
+       -0.011664428766816854,
+       -0.011664428766816854
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    },
+    "task": {
+     "lookup": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "math500_gen": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "math500_trace": {
+      "value": -0.011664428766816854,
+      "ci95": [
+       -0.011664428766816854,
+       -0.011664428766816854
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "8192": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[0,256)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[1024,)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[256,1024)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": -0.011664428766816854,
+      "ci95": [
+       -0.011664428766816854,
+       -0.011664428766816854
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "gga_minus_uniform_nll_4bit_lower95",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.0,
+   "value": -0.012792215155739183,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    -0.012792215155739183,
+    -0.012792215155739183
+   ],
+   "by": {
+    "model": {
+     "Qwen3.5-4B": {
+      "value": -0.012792215155739183,
+      "ci95": [
+       -0.012792215155739183,
+       -0.012792215155739183
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "32": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": -0.012792215155739183,
+      "ci95": [
+       -0.012792215155739183,
+       -0.012792215155739183
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    },
+    "task": {
+     "lookup": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "math500_gen": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "math500_trace": {
+      "value": -0.012792215155739183,
+      "ci95": [
+       -0.012792215155739183,
+       -0.012792215155739183
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "8192": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[0,256)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[1024,)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "[256,1024)": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": -0.012792215155739183,
+      "ci95": [
+       -0.012792215155739183,
+       -0.012792215155739183
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "e51bdce3be2e54e607518f2d53a1be44046a78d81317156198712462b0cf36b6",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}

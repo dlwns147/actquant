@@ -1,0 +1,5122 @@
+{
+ "decoding": {
+  "helmet": {
+   "current": [
+    "model.generate(**enc, max_new_tokens=gen, do_sample=False, num_beams=1, temperature=1.0, eos_token_id=stop, pad_token_id=tokenizer.pad_token_id or eos[0])"
+   ],
+   "head": [
+    "model.generate(**enc, max_new_tokens=gen, do_sample=False, num_beams=1, temperature=1.0, eos_token_id=stop, pad_token_id=tokenizer.pad_token_id or eos[0])"
+   ],
+   "current_mtime": "2026-11-06T12:37:48",
+   "identical_to_HEAD": true
+  },
+  "longbench": {
+   "current": [
+    "model.generate( **input, max_new_tokens=max_gen, num_beams=1, do_sample=False, temperature=1.0, min_length=context_length + 1, eos_token_id=_eos, **_tk, )",
+    "model.generate( **input, max_new_tokens=max_gen, num_beams=1, do_sample=False, temperature=1.0, **_tk, )"
+   ],
+   "head": [
+    "model.generate( **input, max_new_tokens=max_gen, num_beams=1, do_sample=False, temperature=1.0, min_length=context_length + 1, eos_token_id=_eos, **_tk, )",
+    "model.generate( **input, max_new_tokens=max_gen, num_beams=1, do_sample=False, temperature=1.0, **_tk, )"
+   ],
+   "current_mtime": "2026-11-22T14:37:40",
+   "identical_to_HEAD": true
+  },
+  "head_commit": "b6866a65a1322b1305912fb0670738bc1a22a504 2026-10-12 03:04:42 +0900",
+  "helmet_caps": {
+   "json_kv": {
+    "generation_max_length": 100,
+    "stop_newline": false
+   },
+   "kilt_nq": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "kilt_triviaqa": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "kilt_hotpotqa": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "kilt_popqa": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "msmarco_rerank_psg": {
+    "generation_max_length": 200,
+    "stop_newline": true
+   },
+   "icl_trec_coarse": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "icl_trec_fine": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "icl_banking77": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   },
+   "icl_clinic150": {
+    "generation_max_length": 20,
+    "stop_newline": true
+   }
+  },
+  "longbench_caps": {
+   "qasper": 128,
+   "qmsum": 512,
+   "multi_news": 512,
+   "trec": 64,
+   "triviaqa": 32,
+   "samsum": 128,
+   "lcc": 64,
+   "repobench-p": 64
+  },
+  "note": "Decoding kwargs are not stored per run. Evidence used instead: (i) the generate() calls in utils/helmet.py and utils/longbench.py are textually identical in git HEAD (2026-10-12) and in the working copy, so every run after 2026-10-12 used greedy decoding (do_sample=False, num_beams=1, temperature=1.0) with the same caps and stop tokens; (ii) per row, generated tokens <= cap and, for newline-stop HELMET tasks, no newline inside the output; (iii) identical prompt sha256 implies identical truncation and chat template."
+ },
+ "runs": {
+  "F|m_helmet50_a100|0": {
+   "panel": "m_helmet50_a100",
+   "idx": 0,
+   "result_json": "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/result_0.json",
+   "result_mtime": "2026-11-13T12:57:08",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261113_122508_139",
+    "timestamp": "2026-11-13 12:25:18"
+   },
+   "complexity": {
+    "axis": "fp16",
+    "level": "ref"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "85b0deaebb22d0a9c72ffff7ee0813c16ac62b9ca0b77d7a302cba3b2a565b87",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 48.0,
+    "kilt_triviaqa": 88.0,
+    "kilt_hotpotqa": 50.0,
+    "kilt_popqa": 62.0,
+    "msmarco_rerank_psg": 46.21,
+    "icl_trec_coarse": 70.0,
+    "icl_trec_fine": 66.0,
+    "icl_banking77": 88.0,
+    "icl_clinic150": 96.0,
+    "Recall": 100.0,
+    "RAG": 62.0,
+    "Re-rank": 46.21,
+    "ICL": 80.0,
+    "avg": 72.05
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "dd8734d0",
+    "idx": 0,
+    "run_id": "261113_122508_139",
+    "timestamp": "2026-11-13 12:25:24"
+   },
+   "archs_csv_sha256": "6a6df40686cd7d1c133807f1eb330c58e4f7293cffaee6f2f566be15ab60b5e3",
+   "row_arch_sha8": [
+    "dd8734d0"
+   ],
+   "row_run_ids": [
+    "261113_122508_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1432734_0.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1432734_0.out",
+    "log_mtime": "2026-11-13T12:57:25",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=0  arch keys=['w', 'k', 'v']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit /tmp/leesangjun_awq_cache/f8954a1cfe794897a5e1ad22.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 48.0,
+     "kilt_triviaqa": 88.0,
+     "kilt_hotpotqa": 50.0,
+     "kilt_popqa": 62.0,
+     "msmarco_rerank_psg": 46.21,
+     "icl_trec_coarse": 70.0,
+     "icl_trec_fine": 66.0,
+     "icl_banking77": 88.0,
+     "icl_clinic150": 96.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "F|m_lb16k_a100|0": {
+   "panel": "m_lb16k_a100",
+   "idx": 0,
+   "result_json": "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/result_0.json",
+   "result_mtime": "2026-11-13T16:03:19",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261113_122637_140",
+    "timestamp": "2026-11-13 12:26:46"
+   },
+   "complexity": {
+    "axis": "fp16",
+    "level": "ref"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "85b0deaebb22d0a9c72ffff7ee0813c16ac62b9ca0b77d7a302cba3b2a565b87",
+   "stored_scores": {
+    "triviaqa": 90.96,
+    "qasper": 48.23,
+    "trec": 71.5,
+    "samsum": 43.98,
+    "lcc": 67.8,
+    "repobench-p": 63.21,
+    "qmsum": 23.77,
+    "multi_news": 24.73
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "dd8734d0",
+    "idx": 0,
+    "run_id": "261113_122637_140",
+    "timestamp": "2026-11-13 12:35:13"
+   },
+   "archs_csv_sha256": "6a6df40686cd7d1c133807f1eb330c58e4f7293cffaee6f2f566be15ab60b5e3",
+   "row_arch_sha8": [
+    "dd8734d0"
+   ],
+   "row_run_ids": [
+    "261113_122637_140"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1432735_0.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1432735_0.out",
+    "log_mtime": "2026-11-13T16:03:35",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n52"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=0  arch keys=['w', 'k', 'v']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/f8954a1cfe794897a5e1ad22.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "K|m_helmet200_a100|1": {
+   "panel": "m_helmet200_a100",
+   "idx": 1,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/result_1.json",
+   "result_mtime": "2026-12-01T04:09:16",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015815_139",
+    "timestamp": "2026-12-01 01:58:24"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "who": "4.548:knap"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "8042cae45e40422e70173cec772155f5a67e7c76854aa5d6519b0afd4b8ead6c",
+   "stored_scores": {
+    "json_kv": 78.0,
+    "kilt_nq": 22.5,
+    "kilt_triviaqa": 54.5,
+    "kilt_hotpotqa": 30.5,
+    "kilt_popqa": 30.5,
+    "msmarco_rerank_psg": 24.76,
+    "icl_trec_coarse": 72.5,
+    "icl_trec_fine": 58.5,
+    "icl_banking77": 79.0,
+    "icl_clinic150": 79.5,
+    "Recall": 78.0,
+    "RAG": 34.5,
+    "Re-rank": 24.76,
+    "ICL": 72.38,
+    "avg": 52.41
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "a10f822e",
+    "idx": 1,
+    "run_id": "261201_015816_139",
+    "timestamp": "2026-12-01 02:08:42"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "a10f822e"
+   ],
+   "row_run_ids": [
+    "261201_015816_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678429_1.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678429_1.out",
+    "log_mtime": "2026-12-01T04:09:34",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n77"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=1  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/009ff91d17833bc8d1a38411.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 78.0,
+     "kilt_nq": 22.5,
+     "kilt_triviaqa": 54.5,
+     "kilt_hotpotqa": 30.5,
+     "kilt_popqa": 30.5,
+     "msmarco_rerank_psg": 24.76,
+     "icl_trec_coarse": 72.5,
+     "icl_trec_fine": 58.5,
+     "icl_banking77": 79.0,
+     "icl_clinic150": 79.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_helmet50_a100|1": {
+   "panel": "m_helmet50_a100",
+   "idx": 1,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/result_1.json",
+   "result_mtime": "2026-11-10T22:27:43",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261110_233151_132",
+    "timestamp": "2026-11-10 23:32:01"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "who": "4.548:knap"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "8042cae45e40422e70173cec772155f5a67e7c76854aa5d6519b0afd4b8ead6c",
+   "stored_scores": {
+    "json_kv": 70.0,
+    "kilt_nq": 26.0,
+    "kilt_triviaqa": 58.0,
+    "kilt_hotpotqa": 26.0,
+    "kilt_popqa": 24.0,
+    "msmarco_rerank_psg": 23.81,
+    "icl_trec_coarse": 72.0,
+    "icl_trec_fine": 48.0,
+    "icl_banking77": 70.0,
+    "icl_clinic150": 88.0,
+    "Recall": 70.0,
+    "RAG": 33.5,
+    "Re-rank": 23.81,
+    "ICL": 69.5,
+    "avg": 49.2
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "a10f822e",
+    "idx": 1,
+    "run_id": "261110_215337_132",
+    "timestamp": "2026-11-10 21:53:54"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "a10f822e"
+   ],
+   "row_run_ids": [
+    "261110_215337_132"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376351.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376351.out",
+    "log_mtime": "2026-11-10T22:27:58",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=1  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/009ff91d17833bc8d1a38411.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 70.0,
+     "kilt_nq": 26.0,
+     "kilt_triviaqa": 58.0,
+     "kilt_hotpotqa": 26.0,
+     "kilt_popqa": 24.0,
+     "msmarco_rerank_psg": 23.81,
+     "icl_trec_coarse": 72.0,
+     "icl_trec_fine": 48.0,
+     "icl_banking77": 70.0,
+     "icl_clinic150": 88.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_lb16k_a100|1": {
+   "panel": "m_lb16k_a100",
+   "idx": 1,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/result_1.json",
+   "result_mtime": "2026-11-11T00:26:51",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261111_132656_139",
+    "timestamp": "2026-11-11 13:27:08"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "who": "4.548:knap"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "8042cae45e40422e70173cec772155f5a67e7c76854aa5d6519b0afd4b8ead6c",
+   "stored_scores": {
+    "triviaqa": 80.67,
+    "qasper": 13.44,
+    "trec": 71.5,
+    "samsum": 37.19,
+    "lcc": 38.8,
+    "repobench-p": 43.07,
+    "qmsum": 22.09,
+    "multi_news": 21.36
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "a10f822e",
+    "idx": 1,
+    "run_id": "261110_192410_131",
+    "timestamp": "2026-11-10 19:24:27"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "a10f822e"
+   ],
+   "row_run_ids": [
+    "261110_192410_131"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1375648.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1375648.out",
+    "log_mtime": "2026-11-11T00:27:06",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=1  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/009ff91d17833bc8d1a38411.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "K|m_helmet200_a100|7": {
+   "panel": "m_helmet200_a100",
+   "idx": 7,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/result_7.json",
+   "result_mtime": "2026-12-01T03:56:42",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015815_139",
+    "timestamp": "2026-12-01 01:58:24"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "who": "5.155:knap"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "c7fae39789ed89659a4f15c698a53b9f1e36858e06abd340ed5a4c09f6b648ff",
+   "stored_scores": {
+    "json_kv": 98.5,
+    "kilt_nq": 48.0,
+    "kilt_triviaqa": 82.5,
+    "kilt_hotpotqa": 48.0,
+    "kilt_popqa": 56.5,
+    "msmarco_rerank_psg": 36.99,
+    "icl_trec_coarse": 81.5,
+    "icl_trec_fine": 67.5,
+    "icl_banking77": 88.5,
+    "icl_clinic150": 88.5,
+    "Recall": 98.5,
+    "RAG": 58.75,
+    "Re-rank": 36.99,
+    "ICL": 81.5,
+    "avg": 68.94
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "77e4d3e6",
+    "idx": 7,
+    "run_id": "261201_015815_139",
+    "timestamp": "2026-12-01 02:06:44"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "77e4d3e6"
+   ],
+   "row_run_ids": [
+    "261201_015815_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678429_7.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678429_7.out",
+    "log_mtime": "2026-12-01T03:56:59",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n58"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=7  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/10a191f8dd2f01e923a578db.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 98.5,
+     "kilt_nq": 48.0,
+     "kilt_triviaqa": 82.5,
+     "kilt_hotpotqa": 48.0,
+     "kilt_popqa": 56.5,
+     "msmarco_rerank_psg": 36.99,
+     "icl_trec_coarse": 81.5,
+     "icl_trec_fine": 67.5,
+     "icl_banking77": 88.5,
+     "icl_clinic150": 88.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_helmet50_a100|7": {
+   "panel": "m_helmet50_a100",
+   "idx": 7,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/result_7.json",
+   "result_mtime": "2026-11-10T23:00:05",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261110_233151_132",
+    "timestamp": "2026-11-10 23:32:01"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "who": "5.155:knap"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "c7fae39789ed89659a4f15c698a53b9f1e36858e06abd340ed5a4c09f6b648ff",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 50.0,
+    "kilt_triviaqa": 84.0,
+    "kilt_hotpotqa": 44.0,
+    "kilt_popqa": 60.0,
+    "msmarco_rerank_psg": 37.83,
+    "icl_trec_coarse": 94.0,
+    "icl_trec_fine": 68.0,
+    "icl_banking77": 86.0,
+    "icl_clinic150": 88.0,
+    "Recall": 100.0,
+    "RAG": 59.5,
+    "Re-rank": 37.83,
+    "ICL": 84.0,
+    "avg": 70.33
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "77e4d3e6",
+    "idx": 7,
+    "run_id": "261110_222823_133",
+    "timestamp": "2026-11-10 22:29:04"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "77e4d3e6"
+   ],
+   "row_run_ids": [
+    "261110_222823_133"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376461.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376461.out",
+    "log_mtime": "2026-11-10T23:00:21",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=7  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/10a191f8dd2f01e923a578db.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 50.0,
+     "kilt_triviaqa": 84.0,
+     "kilt_hotpotqa": 44.0,
+     "kilt_popqa": 60.0,
+     "msmarco_rerank_psg": 37.83,
+     "icl_trec_coarse": 94.0,
+     "icl_trec_fine": 68.0,
+     "icl_banking77": 86.0,
+     "icl_clinic150": 88.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_lb16k_a100|7": {
+   "panel": "m_lb16k_a100",
+   "idx": 7,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/result_7.json",
+   "result_mtime": "2026-11-11T03:28:10",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261111_132656_139",
+    "timestamp": "2026-11-11 13:27:08"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "who": "5.155:knap"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "c7fae39789ed89659a4f15c698a53b9f1e36858e06abd340ed5a4c09f6b648ff",
+   "stored_scores": {
+    "triviaqa": 90.07,
+    "qasper": 38.28,
+    "trec": 74.0,
+    "samsum": 43.75,
+    "lcc": 60.69,
+    "repobench-p": 57.74,
+    "qmsum": 24.29,
+    "multi_news": 25.54
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "77e4d3e6",
+    "idx": 7,
+    "run_id": "261110_235029_133",
+    "timestamp": "2026-11-10 23:50:46"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "77e4d3e6"
+   ],
+   "row_run_ids": [
+    "261110_235029_133"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376822.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376822.out",
+    "log_mtime": "2026-11-11T03:28:25",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=7  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/10a191f8dd2f01e923a578db.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "K|m_helmet200_a100|9": {
+   "panel": "m_helmet200_a100",
+   "idx": 9,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/result_9.json",
+   "result_mtime": "2026-12-01T04:00:12",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015815_139",
+    "timestamp": "2026-12-01 01:58:24"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "who": "5.357:knap"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "7af5987800c371a3b357dc74f9b785256714c62a90f5a742418c4ee1b16a2030",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 50.0,
+    "kilt_triviaqa": 82.0,
+    "kilt_hotpotqa": 50.5,
+    "kilt_popqa": 57.5,
+    "msmarco_rerank_psg": 33.91,
+    "icl_trec_coarse": 81.5,
+    "icl_trec_fine": 62.0,
+    "icl_banking77": 90.0,
+    "icl_clinic150": 90.5,
+    "Recall": 100.0,
+    "RAG": 60.0,
+    "Re-rank": 33.91,
+    "ICL": 81.0,
+    "avg": 68.73
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "79105a63",
+    "idx": 9,
+    "run_id": "261201_015844_144",
+    "timestamp": "2026-12-01 02:08:27"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "79105a63"
+   ],
+   "row_run_ids": [
+    "261201_015844_144"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678429_9.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678429_9.out",
+    "log_mtime": "2026-12-01T04:00:31",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n59"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=9  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/bbb8a4df7e58f76e58be3d89.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 50.0,
+     "kilt_triviaqa": 82.0,
+     "kilt_hotpotqa": 50.5,
+     "kilt_popqa": 57.5,
+     "msmarco_rerank_psg": 33.91,
+     "icl_trec_coarse": 81.5,
+     "icl_trec_fine": 62.0,
+     "icl_banking77": 90.0,
+     "icl_clinic150": 90.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_helmet50_a100|9": {
+   "panel": "m_helmet50_a100",
+   "idx": 9,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/result_9.json",
+   "result_mtime": "2026-11-10T23:01:20",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261110_233151_132",
+    "timestamp": "2026-11-10 23:32:01"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "who": "5.357:knap"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "7af5987800c371a3b357dc74f9b785256714c62a90f5a742418c4ee1b16a2030",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 48.0,
+    "kilt_triviaqa": 86.0,
+    "kilt_hotpotqa": 48.0,
+    "kilt_popqa": 56.0,
+    "msmarco_rerank_psg": 30.75,
+    "icl_trec_coarse": 90.0,
+    "icl_trec_fine": 66.0,
+    "icl_banking77": 84.0,
+    "icl_clinic150": 90.0,
+    "Recall": 100.0,
+    "RAG": 59.5,
+    "Re-rank": 30.75,
+    "ICL": 82.5,
+    "avg": 68.19
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "79105a63",
+    "idx": 9,
+    "run_id": "261110_223025_130",
+    "timestamp": "2026-11-10 22:30:47"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "79105a63"
+   ],
+   "row_run_ids": [
+    "261110_223025_130"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376466.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376466.out",
+    "log_mtime": "2026-11-10T23:01:35",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=9  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/bbb8a4df7e58f76e58be3d89.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 48.0,
+     "kilt_triviaqa": 86.0,
+     "kilt_hotpotqa": 48.0,
+     "kilt_popqa": 56.0,
+     "msmarco_rerank_psg": 30.75,
+     "icl_trec_coarse": 90.0,
+     "icl_trec_fine": 66.0,
+     "icl_banking77": 84.0,
+     "icl_clinic150": 90.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_lb16k_a100|9": {
+   "panel": "m_lb16k_a100",
+   "idx": 9,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/result_9.json",
+   "result_mtime": "2026-11-11T03:51:00",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261111_132656_139",
+    "timestamp": "2026-11-11 13:27:08"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "who": "5.357:knap"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "7af5987800c371a3b357dc74f9b785256714c62a90f5a742418c4ee1b16a2030",
+   "stored_scores": {
+    "triviaqa": 88.87,
+    "qasper": 41.78,
+    "trec": 70.5,
+    "samsum": 44.07,
+    "lcc": 61.85,
+    "repobench-p": 60.54,
+    "qmsum": 24.11,
+    "multi_news": 25.21
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "79105a63",
+    "idx": 9,
+    "run_id": "261111_000736_134",
+    "timestamp": "2026-11-11 00:07:53"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "79105a63"
+   ],
+   "row_run_ids": [
+    "261111_000736_134"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376967.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376967.out",
+    "log_mtime": "2026-11-11T03:51:16",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n76"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=9  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/bbb8a4df7e58f76e58be3d89.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "K|m_helmet200_a100|13": {
+   "panel": "m_helmet200_a100",
+   "idx": 13,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/result_13.json",
+   "result_mtime": "2026-12-01T03:59:26",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015815_139",
+    "timestamp": "2026-12-01 01:58:24"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "who": "5.762:knap"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "95ccafed23d3df36f04b6ef8f86c345ece101c9b5562cff7f9ba3b07d864d46f",
+   "stored_scores": {
+    "json_kv": 99.0,
+    "kilt_nq": 51.5,
+    "kilt_triviaqa": 83.5,
+    "kilt_hotpotqa": 53.5,
+    "kilt_popqa": 57.0,
+    "msmarco_rerank_psg": 42.22,
+    "icl_trec_coarse": 80.0,
+    "icl_trec_fine": 65.5,
+    "icl_banking77": 91.0,
+    "icl_clinic150": 93.5,
+    "Recall": 99.0,
+    "RAG": 61.38,
+    "Re-rank": 42.22,
+    "ICL": 82.5,
+    "avg": 71.28
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "5b0ff2a2",
+    "idx": 13,
+    "run_id": "261201_015844_139",
+    "timestamp": "2026-12-01 02:07:31"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "5b0ff2a2"
+   ],
+   "row_run_ids": [
+    "261201_015844_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678429_13.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678429_13.out",
+    "log_mtime": "2026-12-01T03:59:42",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=13  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/ff5ccb068792bf7fdf9c7a36.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 99.0,
+     "kilt_nq": 51.5,
+     "kilt_triviaqa": 83.5,
+     "kilt_hotpotqa": 53.5,
+     "kilt_popqa": 57.0,
+     "msmarco_rerank_psg": 42.22,
+     "icl_trec_coarse": 80.0,
+     "icl_trec_fine": 65.5,
+     "icl_banking77": 91.0,
+     "icl_clinic150": 93.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_helmet50_a100|13": {
+   "panel": "m_helmet50_a100",
+   "idx": 13,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/result_13.json",
+   "result_mtime": "2026-11-10T23:32:21",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261110_233151_132",
+    "timestamp": "2026-11-10 23:32:01"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "who": "5.762:knap"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "95ccafed23d3df36f04b6ef8f86c345ece101c9b5562cff7f9ba3b07d864d46f",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 54.0,
+    "kilt_triviaqa": 84.0,
+    "kilt_hotpotqa": 50.0,
+    "kilt_popqa": 56.0,
+    "msmarco_rerank_psg": 41.32,
+    "icl_trec_coarse": 84.0,
+    "icl_trec_fine": 68.0,
+    "icl_banking77": 90.0,
+    "icl_clinic150": 96.0,
+    "Recall": 100.0,
+    "RAG": 61.0,
+    "Re-rank": 41.32,
+    "ICL": 84.5,
+    "avg": 71.7
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "5b0ff2a2",
+    "idx": 13,
+    "run_id": "261110_230037_132",
+    "timestamp": "2026-11-10 23:00:53"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "5b0ff2a2"
+   ],
+   "row_run_ids": [
+    "261110_230037_132"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1376572.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1376572.out",
+    "log_mtime": "2026-11-10T23:32:36",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=13  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/ff5ccb068792bf7fdf9c7a36.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 54.0,
+     "kilt_triviaqa": 84.0,
+     "kilt_hotpotqa": 50.0,
+     "kilt_popqa": 56.0,
+     "msmarco_rerank_psg": 41.32,
+     "icl_trec_coarse": 84.0,
+     "icl_trec_fine": 68.0,
+     "icl_banking77": 90.0,
+     "icl_clinic150": 96.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "K|m_lb16k_a100|13": {
+   "panel": "m_lb16k_a100",
+   "idx": 13,
+   "result_json": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/result_13.json",
+   "result_mtime": "2026-11-11T07:06:54",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261111_132656_139",
+    "timestamp": "2026-11-11 13:27:08"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "who": "5.762:knap"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "95ccafed23d3df36f04b6ef8f86c345ece101c9b5562cff7f9ba3b07d864d46f",
+   "stored_scores": {
+    "triviaqa": 91.36,
+    "qasper": 46.2,
+    "trec": 71.5,
+    "samsum": 45.98,
+    "lcc": 64.46,
+    "repobench-p": 62.18,
+    "qmsum": 24.12,
+    "multi_news": 25.34
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "5b0ff2a2",
+    "idx": 13,
+    "run_id": "261111_032940_132",
+    "timestamp": "2026-11-11 03:29:56"
+   },
+   "archs_csv_sha256": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+   "row_arch_sha8": [
+    "5b0ff2a2"
+   ],
+   "row_run_ids": [
+    "261111_032940_132"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1377641.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1377641.out",
+    "log_mtime": "2026-11-11T07:07:09",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n76"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=13  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit save/awq_cache/ff5ccb068792bf7fdf9c7a36.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "S|m_helmet200_a100|0": {
+   "panel": "m_helmet200_a100",
+   "idx": 0,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/result_0.json",
+   "result_mtime": "2026-12-01T03:57:27",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015744_144",
+    "timestamp": "2026-12-01 01:58:14"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "j": "0.124755859375",
+    "memory_gib": "4.5468",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "0234a5a3520dbcf5d353810c2a93b4f53229bf482749acc66458c8db0cb0542e",
+   "stored_scores": {
+    "json_kv": 59.0,
+    "kilt_nq": 31.5,
+    "kilt_triviaqa": 63.0,
+    "kilt_hotpotqa": 34.5,
+    "kilt_popqa": 35.0,
+    "msmarco_rerank_psg": 29.44,
+    "icl_trec_coarse": 73.0,
+    "icl_trec_fine": 59.5,
+    "icl_banking77": 76.5,
+    "icl_clinic150": 81.5,
+    "Recall": 59.0,
+    "RAG": 41.0,
+    "Re-rank": 29.44,
+    "ICL": 72.62,
+    "avg": 50.52
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "7f7c3f9d",
+    "idx": 0,
+    "run_id": "261201_015143_141",
+    "timestamp": "2026-12-01 02:00:18"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "7f7c3f9d"
+   ],
+   "row_run_ids": [
+    "261201_015143_141"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678428_0.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678428_0.out",
+    "log_mtime": "2026-12-01T03:57:43",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n76"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=0  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/0af38cf027fea22460bc9836.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 59.0,
+     "kilt_nq": 31.5,
+     "kilt_triviaqa": 63.0,
+     "kilt_hotpotqa": 34.5,
+     "kilt_popqa": 35.0,
+     "msmarco_rerank_psg": 29.44,
+     "icl_trec_coarse": 73.0,
+     "icl_trec_fine": 59.5,
+     "icl_banking77": 76.5,
+     "icl_clinic150": 81.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_helmet50_a100|0": {
+   "panel": "m_helmet50_a100",
+   "idx": 0,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/result_0.json",
+   "result_mtime": "2026-11-23T07:56:20",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_075439_143",
+    "timestamp": "2026-11-23 07:54:50"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "j": "0.124755859375",
+    "memory_gib": "4.5468",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "0234a5a3520dbcf5d353810c2a93b4f53229bf482749acc66458c8db0cb0542e",
+   "stored_scores": {
+    "json_kv": 56.0,
+    "kilt_nq": 32.0,
+    "kilt_triviaqa": 64.0,
+    "kilt_hotpotqa": 38.0,
+    "kilt_popqa": 30.0,
+    "msmarco_rerank_psg": 28.96,
+    "icl_trec_coarse": 72.0,
+    "icl_trec_fine": 62.0,
+    "icl_banking77": 78.0,
+    "icl_clinic150": 84.0,
+    "Recall": 56.0,
+    "RAG": 41.0,
+    "Re-rank": 28.96,
+    "ICL": 74.0,
+    "avg": 49.99
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "7f7c3f9d",
+    "idx": 0,
+    "run_id": "261123_071056_141",
+    "timestamp": "2026-11-23 07:22:11"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "7f7c3f9d"
+   ],
+   "row_run_ids": [
+    "261123_071056_141"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557313_0.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557313_0.out",
+    "log_mtime": "2026-11-23T07:56:03",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n77"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=0  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/0af38cf027fea22460bc9836.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 56.0,
+     "kilt_nq": 32.0,
+     "kilt_triviaqa": 64.0,
+     "kilt_hotpotqa": 38.0,
+     "kilt_popqa": 30.0,
+     "msmarco_rerank_psg": 28.96,
+     "icl_trec_coarse": 72.0,
+     "icl_trec_fine": 62.0,
+     "icl_banking77": 78.0,
+     "icl_clinic150": 84.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_lb16k_a100|0": {
+   "panel": "m_lb16k_a100",
+   "idx": 0,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/result_0.json",
+   "result_mtime": "2026-11-23T12:09:46",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_100431_139",
+    "timestamp": "2026-11-23 10:04:43"
+   },
+   "complexity": {
+    "budget": "4.548",
+    "j": "0.124755859375",
+    "memory_gib": "4.5468",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "0234a5a3520dbcf5d353810c2a93b4f53229bf482749acc66458c8db0cb0542e",
+   "stored_scores": {
+    "triviaqa": 81.43,
+    "qasper": 23.57,
+    "trec": 72.0,
+    "samsum": 38.36,
+    "lcc": 44.31,
+    "repobench-p": 47.52,
+    "qmsum": 22.81,
+    "multi_news": 24.69
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "7f7c3f9d",
+    "idx": 0,
+    "run_id": "261123_071054_142",
+    "timestamp": "2026-11-23 07:22:40"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "7f7c3f9d"
+   ],
+   "row_run_ids": [
+    "261123_071054_142"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557314_0.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557314_0.out",
+    "log_mtime": "2026-11-23T12:10:03",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n51"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=0  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/0af38cf027fea22460bc9836.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "S|m_helmet200_a100|3": {
+   "panel": "m_helmet200_a100",
+   "idx": 3,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/result_3.json",
+   "result_mtime": "2026-12-01T03:45:59",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015744_144",
+    "timestamp": "2026-12-01 01:58:14"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "j": "0.04158782958984375",
+    "memory_gib": "5.1507",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "653b2d556a6d5758f64ecb9ec01d04e464e913416b0fa21f96a62f58ab3996e1",
+   "stored_scores": {
+    "json_kv": 99.5,
+    "kilt_nq": 47.0,
+    "kilt_triviaqa": 80.0,
+    "kilt_hotpotqa": 47.5,
+    "kilt_popqa": 52.0,
+    "msmarco_rerank_psg": 38.97,
+    "icl_trec_coarse": 76.5,
+    "icl_trec_fine": 61.5,
+    "icl_banking77": 85.5,
+    "icl_clinic150": 89.5,
+    "Recall": 99.5,
+    "RAG": 56.62,
+    "Re-rank": 38.97,
+    "ICL": 78.25,
+    "avg": 68.34
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "d084a012",
+    "idx": 3,
+    "run_id": "261201_015744_144",
+    "timestamp": "2026-12-01 01:58:23"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "d084a012"
+   ],
+   "row_run_ids": [
+    "261201_015744_144"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678428_3.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678428_3.out",
+    "log_mtime": "2026-12-01T03:46:19",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=3  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit /tmp/leesangjun_awq_cache/2ac8ae2f24016d4598ddd3fa.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 99.5,
+     "kilt_nq": 47.0,
+     "kilt_triviaqa": 80.0,
+     "kilt_hotpotqa": 47.5,
+     "kilt_popqa": 52.0,
+     "msmarco_rerank_psg": 38.97,
+     "icl_trec_coarse": 76.5,
+     "icl_trec_fine": 61.5,
+     "icl_banking77": 85.5,
+     "icl_clinic150": 89.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_helmet50_a100|3": {
+   "panel": "m_helmet50_a100",
+   "idx": 3,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/result_3.json",
+   "result_mtime": "2026-11-23T07:54:50",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_075439_143",
+    "timestamp": "2026-11-23 07:54:50"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "j": "0.04158782958984375",
+    "memory_gib": "5.1507",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "653b2d556a6d5758f64ecb9ec01d04e464e913416b0fa21f96a62f58ab3996e1",
+   "stored_scores": {
+    "json_kv": 98.0,
+    "kilt_nq": 44.0,
+    "kilt_triviaqa": 82.0,
+    "kilt_hotpotqa": 46.0,
+    "kilt_popqa": 56.0,
+    "msmarco_rerank_psg": 37.36,
+    "icl_trec_coarse": 84.0,
+    "icl_trec_fine": 72.0,
+    "icl_banking77": 86.0,
+    "icl_clinic150": 90.0,
+    "Recall": 98.0,
+    "RAG": 57.0,
+    "Re-rank": 37.36,
+    "ICL": 83.0,
+    "avg": 68.84
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "d084a012",
+    "idx": 3,
+    "run_id": "261123_071056_142",
+    "timestamp": "2026-11-23 07:21:39"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "d084a012"
+   ],
+   "row_run_ids": [
+    "261123_071056_142"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557313_3.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557313_3.out",
+    "log_mtime": "2026-11-23T07:52:49",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n77"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=3  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/2ac8ae2f24016d4598ddd3fa.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 98.0,
+     "kilt_nq": 44.0,
+     "kilt_triviaqa": 82.0,
+     "kilt_hotpotqa": 46.0,
+     "kilt_popqa": 56.0,
+     "msmarco_rerank_psg": 37.36,
+     "icl_trec_coarse": 84.0,
+     "icl_trec_fine": 72.0,
+     "icl_banking77": 86.0,
+     "icl_clinic150": 90.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_lb16k_a100|3": {
+   "panel": "m_lb16k_a100",
+   "idx": 3,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/result_3.json",
+   "result_mtime": "2026-11-23T11:08:55",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_100431_139",
+    "timestamp": "2026-11-23 10:04:43"
+   },
+   "complexity": {
+    "budget": "5.155",
+    "j": "0.04158782958984375",
+    "memory_gib": "5.1507",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "653b2d556a6d5758f64ecb9ec01d04e464e913416b0fa21f96a62f58ab3996e1",
+   "stored_scores": {
+    "triviaqa": 89.07,
+    "qasper": 34.95,
+    "trec": 75.5,
+    "samsum": 41.86,
+    "lcc": 61.16,
+    "repobench-p": 56.36,
+    "qmsum": 24.45,
+    "multi_news": 25.25
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "d084a012",
+    "idx": 3,
+    "run_id": "261123_071055_140",
+    "timestamp": "2026-11-23 07:21:57"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "d084a012"
+   ],
+   "row_run_ids": [
+    "261123_071055_140"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557314_3.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557314_3.out",
+    "log_mtime": "2026-11-23T11:09:11",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=3  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s][awq-cache] stored /tmp/leesangjun_awq_cache/2ac8ae2f24016d4598ddd3fa.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "S|m_helmet200_a100|4": {
+   "panel": "m_helmet200_a100",
+   "idx": 4,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/result_4.json",
+   "result_mtime": "2026-12-01T03:57:20",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015744_144",
+    "timestamp": "2026-12-01 01:58:14"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "j": "0.02773284912109375",
+    "memory_gib": "5.3423",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "218daa743ee522ee0dab6e86b13c3fb3d4bffa2146f48bd3cc48cd865abc9d20",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 50.5,
+    "kilt_triviaqa": 84.5,
+    "kilt_hotpotqa": 48.0,
+    "kilt_popqa": 55.5,
+    "msmarco_rerank_psg": 36.48,
+    "icl_trec_coarse": 81.0,
+    "icl_trec_fine": 60.5,
+    "icl_banking77": 88.5,
+    "icl_clinic150": 89.5,
+    "Recall": 100.0,
+    "RAG": 59.62,
+    "Re-rank": 36.48,
+    "ICL": 79.88,
+    "avg": 69.0
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "893f8500",
+    "idx": 4,
+    "run_id": "261201_015816_139",
+    "timestamp": "2026-12-01 02:06:46"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "893f8500"
+   ],
+   "row_run_ids": [
+    "261201_015816_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678428_4.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678428_4.out",
+    "log_mtime": "2026-12-01T03:57:38",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n76"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=4  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/ab3991de6537eec48341fbcb.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 50.5,
+     "kilt_triviaqa": 84.5,
+     "kilt_hotpotqa": 48.0,
+     "kilt_popqa": 55.5,
+     "msmarco_rerank_psg": 36.48,
+     "icl_trec_coarse": 81.0,
+     "icl_trec_fine": 60.5,
+     "icl_banking77": 88.5,
+     "icl_clinic150": 89.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_helmet50_a100|4": {
+   "panel": "m_helmet50_a100",
+   "idx": 4,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/result_4.json",
+   "result_mtime": "2026-11-23T07:55:50",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_075439_143",
+    "timestamp": "2026-11-23 07:54:50"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "j": "0.02773284912109375",
+    "memory_gib": "5.3423",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "218daa743ee522ee0dab6e86b13c3fb3d4bffa2146f48bd3cc48cd865abc9d20",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 50.0,
+    "kilt_triviaqa": 88.0,
+    "kilt_hotpotqa": 48.0,
+    "kilt_popqa": 60.0,
+    "msmarco_rerank_psg": 36.97,
+    "icl_trec_coarse": 86.0,
+    "icl_trec_fine": 64.0,
+    "icl_banking77": 84.0,
+    "icl_clinic150": 96.0,
+    "Recall": 100.0,
+    "RAG": 61.5,
+    "Re-rank": 36.97,
+    "ICL": 82.5,
+    "avg": 70.24
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "893f8500",
+    "idx": 4,
+    "run_id": "261123_071055_141",
+    "timestamp": "2026-11-23 07:21:50"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "893f8500"
+   ],
+   "row_run_ids": [
+    "261123_071055_141"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557313_4.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557313_4.out",
+    "log_mtime": "2026-11-23T07:53:56",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=4  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/ab3991de6537eec48341fbcb.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 50.0,
+     "kilt_triviaqa": 88.0,
+     "kilt_hotpotqa": 48.0,
+     "kilt_popqa": 60.0,
+     "msmarco_rerank_psg": 36.97,
+     "icl_trec_coarse": 86.0,
+     "icl_trec_fine": 64.0,
+     "icl_banking77": 84.0,
+     "icl_clinic150": 96.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_lb16k_a100|4": {
+   "panel": "m_lb16k_a100",
+   "idx": 4,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/result_4.json",
+   "result_mtime": "2026-11-23T10:57:30",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_100431_139",
+    "timestamp": "2026-11-23 10:04:43"
+   },
+   "complexity": {
+    "budget": "5.357",
+    "j": "0.02773284912109375",
+    "memory_gib": "5.3423",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "218daa743ee522ee0dab6e86b13c3fb3d4bffa2146f48bd3cc48cd865abc9d20",
+   "stored_scores": {
+    "triviaqa": 90.18,
+    "qasper": 43.67,
+    "trec": 73.0,
+    "samsum": 44.88,
+    "lcc": 63.25,
+    "repobench-p": 62.62,
+    "qmsum": 23.6,
+    "multi_news": 25.09
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "893f8500",
+    "idx": 4,
+    "run_id": "261123_071054_140",
+    "timestamp": "2026-11-23 07:20:11"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "893f8500"
+   ],
+   "row_run_ids": [
+    "261123_071054_140"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557314_4.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557314_4.out",
+    "log_mtime": "2026-11-23T10:57:47",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n51"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=4  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/ab3991de6537eec48341fbcb.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  },
+  "S|m_helmet200_a100|6": {
+   "panel": "m_helmet200_a100",
+   "idx": 6,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/result_6.json",
+   "result_mtime": "2026-12-01T03:46:20",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261201_015744_144",
+    "timestamp": "2026-12-01 01:58:14"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "j": "0.016773223876953125",
+    "memory_gib": "5.7579",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "efea2fec"
+   },
+   "arch_sha256": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+   "stored_scores": {
+    "json_kv": 99.5,
+    "kilt_nq": 52.0,
+    "kilt_triviaqa": 82.5,
+    "kilt_hotpotqa": 52.5,
+    "kilt_popqa": 55.0,
+    "msmarco_rerank_psg": 42.33,
+    "icl_trec_coarse": 71.5,
+    "icl_trec_fine": 59.0,
+    "icl_banking77": 89.5,
+    "icl_clinic150": 91.5,
+    "Recall": 99.5,
+    "RAG": 60.5,
+    "Re-rank": 42.33,
+    "ICL": 77.88,
+    "avg": 70.05
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "fcd7654c",
+    "idx": 6,
+    "run_id": "261201_015820_139",
+    "timestamp": "2026-12-01 01:58:39"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "fcd7654c"
+   ],
+   "row_run_ids": [
+    "261201_015820_139"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1678428_6.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1678428_6.out",
+    "log_mtime": "2026-12-01T03:46:36",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n53"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=6  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] hit /tmp/leesangjun_awq_cache/76e24f4ce0d2ba7b6a0079f9.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 99.5,
+     "kilt_nq": 52.0,
+     "kilt_triviaqa": 82.5,
+     "kilt_hotpotqa": 52.5,
+     "kilt_popqa": 55.0,
+     "msmarco_rerank_psg": 42.33,
+     "icl_trec_coarse": 71.5,
+     "icl_trec_fine": 59.0,
+     "icl_banking77": 89.5,
+     "icl_clinic150": 91.5
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_helmet50_a100|6": {
+   "panel": "m_helmet50_a100",
+   "idx": 6,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/result_6.json",
+   "result_mtime": "2026-11-23T08:34:23",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_075439_143",
+    "timestamp": "2026-11-23 07:54:50"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "j": "0.016773223876953125",
+    "memory_gib": "5.7579",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "helmet": "72357eea"
+   },
+   "arch_sha256": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+   "stored_scores": {
+    "json_kv": 100.0,
+    "kilt_nq": 48.0,
+    "kilt_triviaqa": 82.0,
+    "kilt_hotpotqa": 52.0,
+    "kilt_popqa": 54.0,
+    "msmarco_rerank_psg": 43.72,
+    "icl_trec_coarse": 74.0,
+    "icl_trec_fine": 62.0,
+    "icl_banking77": 88.0,
+    "icl_clinic150": 92.0,
+    "Recall": 100.0,
+    "RAG": 59.0,
+    "Re-rank": 43.72,
+    "ICL": 79.0,
+    "avg": 70.43
+   },
+   "run_meta": {
+    "benchmark": "helmet",
+    "length": 16384,
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "fcd7654c",
+    "idx": 6,
+    "run_id": "261123_075439_143",
+    "timestamp": "2026-11-23 08:04:49"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "fcd7654c"
+   ],
+   "row_run_ids": [
+    "261123_075439_143"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557313_6.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557313_6.out",
+    "log_mtime": "2026-11-23T08:34:40",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n78"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=6  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/76e24f4ce0d2ba7b6a0079f9.pt"
+    ],
+    "logged_scores": {
+     "json_kv": 100.0,
+     "kilt_nq": 48.0,
+     "kilt_triviaqa": 82.0,
+     "kilt_hotpotqa": 52.0,
+     "kilt_popqa": 54.0,
+     "msmarco_rerank_psg": 43.72,
+     "icl_trec_coarse": 74.0,
+     "icl_trec_fine": 62.0,
+     "icl_banking77": 88.0,
+     "icl_clinic150": 92.0
+    },
+    "scores_match_stored": true,
+    "n_scores_compared": 10
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": true
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": true
+  },
+  "S|m_lb16k_a100|6": {
+   "panel": "m_lb16k_a100",
+   "idx": 6,
+   "result_json": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/result_6.json",
+   "result_mtime": "2026-11-23T13:42:06",
+   "measurement_meta": {
+    "kind": "measurement",
+    "model_name": "Qwen3-8B",
+    "dtype": "bfloat16",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "k_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "v_group_size": [
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      32,
+      64,
+      128
+     ],
+     [
+      128
+     ]
+    ],
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "kv_rotate": true,
+    "kv_rotate_parts": "kv",
+    "kv_rotate_basis": "hadamard",
+    "run_id": "261123_100431_139",
+    "timestamp": "2026-11-23 10:04:43"
+   },
+   "complexity": {
+    "budget": "5.762",
+    "j": "0.016773223876953125",
+    "memory_gib": "5.7579",
+    "same_as_s0": "False"
+   },
+   "_specs": {
+    "longbench": "7f73f636"
+   },
+   "arch_sha256": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+   "stored_scores": {
+    "triviaqa": 89.7,
+    "qasper": 44.67,
+    "trec": 71.5,
+    "samsum": 44.11,
+    "lcc": 64.55,
+    "repobench-p": 62.18,
+    "qmsum": 23.48,
+    "multi_news": 24.52
+   },
+   "run_meta": {
+    "benchmark": "longbench",
+    "model": "Qwen3-8B",
+    "w_method": [
+     "awq"
+    ],
+    "kv_method": [
+     "kivi",
+     "think"
+    ],
+    "w_bits": [
+     2,
+     3,
+     4
+    ],
+    "k_bits": [
+     2,
+     3,
+     4
+    ],
+    "v_bits": [
+     2,
+     3,
+     4
+    ],
+    "w_group_size": 128,
+    "residual_length": 128,
+    "attn_sink": 8,
+    "k_quant_scheme": "channel",
+    "v_quant_scheme": "token",
+    "seed": 0,
+    "arch_sha8": "fcd7654c",
+    "idx": 6,
+    "run_id": "261123_095159_141",
+    "timestamp": "2026-11-23 10:02:48"
+   },
+   "archs_csv_sha256": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+   "row_arch_sha8": [
+    "fcd7654c"
+   ],
+   "row_run_ids": [
+    "261123_095159_141"
+   ],
+   "logs_found": [
+    "/home1/leesangjun/out/actquant/correlation_eval/1557314_6.out"
+   ],
+   "log": {
+    "log": "/home1/leesangjun/out/actquant/correlation_eval/1557314_6.out",
+    "log_mtime": "2026-11-23T13:42:22",
+    "gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "node": [
+     "n54"
+    ],
+    "idx_line": [
+     "[correlation/eval] idx=6  arch keys=['k', 'v', 'w']"
+    ],
+    "model_line": [
+     "[model] MODEL_NAME=Qwen3-8B  MODEL_PATH=/SSD/huggingface/Qwen  CONFIG=config/qwen3.json"
+    ],
+    "awq_cache": [
+     "[awq-cache] stored /tmp/leesangjun_awq_cache/76e24f4ce0d2ba7b6a0079f9.pt"
+    ],
+    "logged_scores": {},
+    "scores_match_stored": false,
+    "n_scores_compared": 0
+   },
+   "hardware": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "checks": {
+    "model_is_qwen3_8b": true,
+    "dtype_bf16": true,
+    "seed0": true,
+    "run_meta_idx_matches": true,
+    "single_arch_sha8": true,
+    "budget_matches": true,
+    "fp16_arch": true,
+    "hardware_a100": true,
+    "log_scores_match": false
+   },
+   "hardware_evidence": "eval-job log (nvidia-smi)",
+   "ok": false
+  }
+ },
+ "fp16_arch_values": {
+  "values": [
+   "0",
+   "128",
+   "16"
+  ]
+ },
+ "checkpoint": {
+  "model_path": "/SSD/huggingface/Qwen/Qwen3-8B",
+  "config_json_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+  "safetensors_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+  "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+ }
+}

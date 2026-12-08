@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- The selector at experiment/code/e0028_swap3.py:225–234 ranks the range lost from a donor's source block, while the decision uses range gained in the answer block after filler replacement. The measured 1.068-times exposure cannot establish the absence of material outliers, and destination-aware selection could change both the below-1.5-times refutation branch and eligibility for the 2-times reversal test. Freeze donors using the marginal change to the rotated answer-block extrema after each proposed swap and verify exposure on ten matched items before full scoring. [OBS:experiment/code/e0028_swap3.py:158] [OBS:experiment/code/e0028_swap3.py:225] [OBS:experiment/prereg.md:66] [INFER]

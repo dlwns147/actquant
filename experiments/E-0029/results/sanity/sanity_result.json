@@ -1,0 +1,98 @@
+{
+ "passed": true,
+ "repeated_record_case_found": true,
+ "repeated_record_case_passed": true,
+ "cases": [
+  {
+   "kind": "splice",
+   "cluster": "jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd",
+   "foreign": "ctx:0",
+   "passed": true
+  },
+  {
+   "kind": "splice",
+   "cluster": "jsonkv|513fa81f 8ef6 4291 9846 434d09423b7c",
+   "foreign": "ctx:7",
+   "passed": true
+  },
+  {
+   "kind": "splice",
+   "cluster": "jsonkv|6a6d9e34 835b 4017 b36e c83d9c5609dc",
+   "foreign": "ctx:14",
+   "passed": true
+  },
+  {
+   "kind": "splice",
+   "cluster": "jsonkv|00c04c3c 3151 4012 b148 f57234a884d3",
+   "foreign": "ctx:22",
+   "passed": true
+  },
+  {
+   "kind": "splice",
+   "cluster": "jsonkv|292e904f b4e6 4cb5 8bce 5f3d1111ad3e",
+   "foreign": "ctx:28",
+   "passed": true
+  },
+  {
+   "kind": "splice_repeated_record",
+   "cluster": "jsonkv|b81a61de 1b00 4577 90c6 63b7ca3754e2",
+   "foreign": "ctx:17",
+   "copies": 2,
+   "passed": true
+  },
+  {
+   "kind": "early",
+   "cluster": "banking77|how many transactions can i make with a disposable card",
+   "passed": true
+  },
+  {
+   "kind": "early",
+   "cluster": "banking77|how much will i pay to exchange foreign currency",
+   "passed": true
+  },
+  {
+   "kind": "early",
+   "cluster": "banking77|my card payment is still pending",
+   "passed": true
+  },
+  {
+   "kind": "early",
+   "cluster": "banking77|when adding money what are the currencies you take",
+   "passed": true
+  },
+  {
+   "kind": "early",
+   "cluster": "banking77|my transaction was just declined when i was using my disposable virtual card what can i do",
+   "passed": true
+  },
+  {
+   "kind": "control",
+   "cluster": "jsonkv|0b4e8c1b 8c77 4dbf b8c6 d3c3759a401a",
+   "passed": true
+  },
+  {
+   "kind": "control",
+   "cluster": "jsonkv|caaec773 9fe7 419b 8822 aad2c0e8ed04",
+   "passed": true
+  },
+  {
+   "kind": "control",
+   "cluster": "jsonkv|e8111852 6ffa 4a1d 9c65 325c03bd79b5",
+   "passed": true
+  },
+  {
+   "kind": "control",
+   "cluster": "banking77|what stores will take my credit card as payment",
+   "passed": true
+  },
+  {
+   "kind": "control",
+   "cluster": "banking77|can you tell me the total cost of a transfer",
+   "passed": true
+  }
+ ],
+ "n_splice_detected": 5,
+ "n_early_detected": 5,
+ "n_controls_clean": 5,
+ "real_rows_in_copy_flagged_as_splice": 0
+}

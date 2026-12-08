@@ -1,0 +1,10 @@
+{
+ "mse_gain_over_mean": {
+  "heldout_5_155_GiB": [],
+  "heldout_5_762_GiB": []
+ },
+ "mse_gain_over_raw": {
+  "heldout_5_155_GiB": [],
+  "heldout_5_762_GiB": []
+ }
+}

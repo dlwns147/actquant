@@ -1,0 +1,942 @@
+{
+ "rows": [
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "chunked",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 18.081736087799072,
+   "decode_peak_GiB": 17.832542896270752,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 2.1973326206207275,
+   "decode_s": 2.437681198120117,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 252
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "7953555b-396e-459e-8a9e-395959595959\".\nOkay, let's see. The user is asking for the value of the key \"202ebd39-4ba"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "chunked",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 20.830271244049072,
+   "decode_peak_GiB": 20.39456033706665,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 6.068016290664673,
+   "decode_s": 3.7308738231658936,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 540
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "77135c8e-3985-459e-8955-659299999999\". Is this correct? Please explain.\nOkay, let's see. The user is asking if the value"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "chunked",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 26.328928470611572,
+   "decode_peak_GiB": 25.516870975494385,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 19.713396310806274,
+   "decode_s": 6.204570055007935,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 1116
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "59555955-5955-5955-5955-595559555955\" (just an example). But when I check the JSON, I can't find this key. So, what is t"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "chunked",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 37.32660913467407,
+   "decode_peak_GiB": 35.76623010635376,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 69.53145551681519,
+   "decode_s": 11.137237310409546,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 2268
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "57565290-799e-459e-929e-79967559599e\"\nOkay, I need to find the value associated with the key \"72fef70f-9e20-b70"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "forced",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 19.14117431640625,
+   "decode_peak_GiB": 17.83444833755493,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 1.162466049194336,
+   "decode_s": 2.434269428253174,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "43a55ec3-54cf-16b-969e-4123852c948\"\nOkay, let's see. I need to find the value associated with the key \"202ebd39-4ba7-3f"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "forced",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 23.022598266601562,
+   "decode_peak_GiB": 20.39700174331665,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 2.7599847316741943,
+   "decode_s": 3.7192013263702393,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "d91a4011-bfc8-061f-6922-10befceb8c02\"But the answer is not correct. What is the correct answer?\n\n The correct answer is "
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "forced",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 30.788711547851562,
+   "decode_peak_GiB": 25.52224588394165,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 7.368905782699585,
+   "decode_s": 6.190447807312012,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "e7b1136-799e-4025-355-7a596599959\"But, let I need to find the value of the key \"c80e7f48-ee87-fcb0-bdbe"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "forced",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 46.32093811035156,
+   "decode_peak_GiB": 35.77273416519165,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 22.102937936782837,
+   "decode_s": 11.123637914657593,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "ea9830-13e2-5351-6996-f66151165\"\nOkay, let's see. The user provided asking for the value of the key \"72fef70f-9e20-702-"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 19.14117431640625,
+   "decode_peak_GiB": 17.83444833755493,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 1.261610507965088,
+   "decode_s": 2.439453125,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "43a580d0-049e-1722-9c6e-4f3b8d52f69d\"\nBut the answer is not correct. What is the correct answer?\n\nThe correct answer is "
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "full",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 23.022598266601562,
+   "decode_peak_GiB": 20.39700174331665,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 2.843435049057007,
+   "decode_s": 3.7228903770446777,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "d91a4011-bfc8-061f-69b4-0b70e8d86c42\" (but this is not in the JSON). So, the answer is not in the JSON. Please check the"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "full",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 30.788711547851562,
+   "decode_peak_GiB": 25.52224588394165,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 7.396864891052246,
+   "decode_s": 6.194715261459351,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "e7dbc99c-929e-4595-999e-799999999999\" (but this is not in the JSON). So, what is the correct value? \n\nThe correct value "
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "full",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 46.32093811035156,
+   "decode_peak_GiB": 35.77273416519165,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 22.11520290374756,
+   "decode_s": 11.125868797302246,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "ea98e42d-4643-404a-9999-999999999999\" (hypothetical). But in the JSON above, the value is \"9c52b93c-4685"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fp",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 19.13674545288086,
+   "decode_peak_GiB": 17.764992237091064,
+   "base_GiB": 15.25657320022583,
+   "prefill_s": 2.0579402446746826,
+   "decode_s": 3.910966396331787,
+   "math_calls": 0,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\"\nOkay, let's see. I need to find the value associated with the key \"202ebd39-4ba7-3"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fp",
+   "style": "full",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 23.019756317138672,
+   "decode_peak_GiB": 20.265448093414307,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 3.812511444091797,
+   "decode_s": 6.437319755554199,
+   "math_calls": 0,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "d91a4011-bfc8-061f-6427-b10b0eb8cf63\"\nBut the answer is not correct. What is the correct answer? The correct answer is \""
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fp",
+   "style": "full",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 30.785869598388672,
+   "decode_peak_GiB": 25.265692234039307,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 12.231996059417725,
+   "decode_s": 10.052598714828491,
+   "math_calls": 0,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "e6e61ff1-9225-2361-7cb4-1b153a94b5aa\"\nOkay, so I need to find the value of the key \"c80e7f48-ee87-fcb0-bdbe"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fp",
+   "style": "full",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 46.31809616088867,
+   "decode_peak_GiB": 35.26618051528931,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 33.168501138687134,
+   "decode_s": 10.187187671661377,
+   "math_calls": 0,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "ea9fce30-11e2-5351-6096-df66cc61dc7c\"\nOkay, let's see. The user is asking for the value of the key \"72fef70f-9e20-b702-"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "chunked",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 16.100411891937256,
+   "decode_peak_GiB": 15.551949977874756,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 3.484894275665283,
+   "decode_s": 3.0061769485473633,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 252
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "9854f8c3-429e-98f0-98a3-999999999999\"\nOkay, let's see. I need to find the value of the key \"202ebd39-4ba7"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "chunked",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 16.83109426498413,
+   "decode_peak_GiB": 15.787243843078613,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 6.854953765869141,
+   "decode_s": 2.991488456726074,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 540
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "598d1815-927c-4997-854a-9515c74981e3\"\nOkay, let's see. I need to find the value of the key \"ee28f0c5-ff7b"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "chunked",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 18.307305812835693,
+   "decode_peak_GiB": 16.27703094482422,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 22.93550395965576,
+   "decode_s": 3.010549783706665,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 1116
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "54456565-6545-6545-6545-654565456545\" (the value is \"54456565-6545-6545-654"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "chunked",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 21.264207363128662,
+   "decode_peak_GiB": 17.257800579071045,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 82.78097248077393,
+   "decode_s": 3.825385332107544,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 2268
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "1f9\", \"1f4-9000-90e5-90f4e1d6444f,  \"1f4e-9000-90e5-90f84e444444\",  \""
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "forced",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 17.158554077148438,
+   "decode_peak_GiB": 15.543727397918701,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 1.1415965557098389,
+   "decode_s": 3.039332628250122,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "43a4553-03cf-118-5c62-4123852c348\"\nOkay, let's see. I need to find the value associated with the key \"202ebd39-4ba7-3f"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "forced",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 19.028472900390625,
+   "decode_peak_GiB": 15.78797721862793,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 2.742476224899292,
+   "decode_s": 3.0219314098358154,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "d91a4011-bfc8-061f-4727-b10be0eb4843\"But the answer is not correct. What is the correct answer?\n\n Let correct answer is "
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "forced",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 22.76904296875,
+   "decode_peak_GiB": 16.27465581893921,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 7.331375598907471,
+   "decode_s": 3.0266692638397217,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "e6b6136-745e-4295-995-79599999999\"\nBut, let I need to find the value of the key \"c80e7f48-ee87-fcb0-bdbe"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "forced",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 30.251721382141113,
+   "decode_peak_GiB": 17.25313711166382,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 22.006364345550537,
+   "decode_s": 3.8244144916534424,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "ea9830-1fe2-5351-7036-f35161764\"Okay, let's see. The user provided asking for the value of the key \"72fef70f-9e20-702-"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 17.158554077148438,
+   "decode_peak_GiB": 15.543727397918701,
+   "base_GiB": 15.26450777053833,
+   "prefill_s": 1.5359587669372559,
+   "decode_s": 3.014688730239868,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "43a455e3-0444-51b2-9f8e-466668965c3d\"\nOkay, let's see. I need to find the value associated with the key \"202ebd39-4ba"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "full",
+   "L": 32768,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 19.028472900390625,
+   "decode_peak_GiB": 15.78797721862793,
+   "base_GiB": 15.26462984085083,
+   "prefill_s": 2.7598278522491455,
+   "decode_s": 2.983693838119507,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "d91a4011-bfc8-061f-4727-b10be84b0f84\".\nBut the value is not in the JSON. So the answer is wrong. What is the correct ans"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "full",
+   "L": 65536,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 22.76904296875,
+   "decode_peak_GiB": 16.27465581893921,
+   "base_GiB": 15.26487398147583,
+   "prefill_s": 7.408310174942017,
+   "decode_s": 2.9833340644836426,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "e6b27594-3999-459e-8999-999999999999\" (but this is not in the JSON). So, the correct answer is the value in the JSON for"
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "full",
+   "L": 131072,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 30.251721382141113,
+   "decode_peak_GiB": 17.25313711166382,
+   "base_GiB": 15.26536226272583,
+   "prefill_s": 22.026517391204834,
+   "decode_s": 3.823302745819092,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "ea98e420-70f6-919c-75e5-603f5585e621\"\nBut the value is not in the JSON. So, the answer is not correct. Please fix it.\nOk"
+  }
+ ],
+ "ref": "gs15",
+ "cmp": null,
+ "pairs": [],
+ "jsd_to_fp": [],
+ "linear": [
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "chunked",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 18.081736087799072,
+    "32768": 20.830271244049072,
+    "65536": 26.328928470611572,
+    "131072": 37.32660913467407
+   },
+   "total_ratio": 1.1520061537732882,
+   "above_weights_ratio": 1.975616757580538,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "forced",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 19.14117431640625,
+    "32768": 23.022598266601562,
+    "65536": 30.788711547851562,
+    "131072": 46.32093811035156
+   },
+   "total_ratio": 1.202778778670255,
+   "above_weights_ratio": 2.001227189460611,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fake",
+   "style": "full",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 19.14117431640625,
+    "32768": 23.022598266601562,
+    "65536": 30.788711547851562,
+    "131072": 46.32093811035156
+   },
+   "total_ratio": 1.202778778670255,
+   "above_weights_ratio": 2.001227189460611,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "fp",
+   "style": "full",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 19.13674545288086,
+    "32768": 23.019756317138672,
+    "65536": 30.785869598388672,
+    "131072": 46.31809616088867
+   },
+   "total_ratio": 1.2029086332270391,
+   "above_weights_ratio": 2.0007315684505604,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "chunked",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 16.100411891937256,
+    "32768": 16.83109426498413,
+    "65536": 18.307305812835693,
+    "131072": 21.264207363128662
+   },
+   "total_ratio": 1.0453828372808764,
+   "above_weights_ratio": 1.8741222280661123,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "forced",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 17.158554077148438,
+    "32768": 19.028472900390625,
+    "65536": 22.76904296875,
+    "131072": 30.251721382141113
+   },
+   "total_ratio": 1.108978811083652,
+   "above_weights_ratio": 1.9872614078738644,
+   "linear_pass": true
+  },
+  {
+   "tag": "gs15",
+   "model": "qwen3",
+   "mode": "packed",
+   "style": "full",
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0,
+    "32768": 0,
+    "65536": 0,
+    "131072": 0
+   },
+   "peaks_GiB": {
+    "16384": 17.158554077148438,
+    "32768": 19.028472900390625,
+    "65536": 22.76904296875,
+    "131072": 30.251721382141113
+   },
+   "total_ratio": 1.108978811083652,
+   "above_weights_ratio": 1.9872614078738644,
+   "linear_pass": true
+  }
+ ]
+}

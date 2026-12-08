@@ -1,0 +1,149 @@
+{
+ "both_targets_both_traces_save_one_batch": {
+  "cap_gain": [
+   0
+  ]
+ },
+ "no_target_cell_has_evaluation_lead": {
+  "cap_gain": [
+   0
+  ]
+ },
+ "evals_to_target_llama-moo4_5.155": {
+  "cap_gain": [
+   null
+  ],
+  "cap_gain_rank": [
+   null
+  ],
+  "score_rank": [
+   3150
+  ],
+  "cap_proximity": [
+   3150
+  ],
+  "first_k": [
+   null
+  ],
+  "hv_mag": [
+   null
+  ],
+  "bytes_under_cap": [
+   3150
+  ],
+  "oracle": [
+   3150
+  ]
+ },
+ "lead_vs_fastest_rival": {
+  "llama-moo4@5.155": [
+   null
+  ],
+  "llama-moo4@5.762": [
+   null
+  ],
+  "qwen-genome@5.155": [
+   null
+  ],
+  "qwen-genome@5.762": [
+   0
+  ]
+ },
+ "cell_informative": {
+  "llama-moo4@5.155": [
+   1
+  ],
+  "llama-moo4@5.762": [
+   0
+  ],
+  "qwen-genome@5.155": [
+   1
+  ],
+  "qwen-genome@5.762": [
+   1
+  ]
+ },
+ "evals_to_target_llama-moo4_5.762": {
+  "cap_gain": [
+   null
+  ],
+  "cap_gain_rank": [
+   null
+  ],
+  "score_rank": [
+   null
+  ],
+  "cap_proximity": [
+   null
+  ],
+  "first_k": [
+   null
+  ],
+  "hv_mag": [
+   null
+  ],
+  "bytes_under_cap": [
+   null
+  ],
+  "oracle": [
+   null
+  ]
+ },
+ "evals_to_target_qwen-genome_5.155": {
+  "cap_gain": [
+   null
+  ],
+  "cap_gain_rank": [
+   null
+  ],
+  "score_rank": [
+   null
+  ],
+  "cap_proximity": [
+   4925
+  ],
+  "first_k": [
+   4925
+  ],
+  "hv_mag": [
+   null
+  ],
+  "bytes_under_cap": [
+   4925
+  ],
+  "oracle": [
+   4925
+  ]
+ },
+ "evals_to_target_qwen-genome_5.762": {
+  "cap_gain": [
+   4425
+  ],
+  "cap_gain_rank": [
+   4425
+  ],
+  "score_rank": [
+   4425
+  ],
+  "cap_proximity": [
+   4425
+  ],
+  "first_k": [
+   4425
+  ],
+  "hv_mag": [
+   4425
+  ],
+  "bytes_under_cap": [
+   4425
+  ],
+  "oracle": [
+   4425
+  ]
+ },
+ "decision_withheld": {
+  "cap_gain": [
+   1
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "G0": {
+  "S_early": 14,
+  "S_late": 16,
+  "R": 12
+ },
+ "G0_pass": false,
+ "A": {
+  "W_lean": 0.3,
+  "W_lean_n": 30,
+  "KVq_lean": 0.0,
+  "KVq_lean_n": 30
+ },
+ "A_pass": false,
+ "B": {
+  "W_lean": 0.06666666666666667,
+  "W_lean_n": 30,
+  "KVq_lean": 0.0,
+  "KVq_lean_n": 30
+ },
+ "B_pass": false,
+ "rung": null
+}

@@ -1,0 +1,276 @@
+"""E-0044 shared pieces: fresh 16K json_kv prompts (HELMET template, new UUIDs), value parser, divergence events,
+allocation loading, the evaluator build (t19_gap.py settings), a key-restore KIVIFakeCache and the single-token
+forward used by BOTH generation and replay (so r0 replays reproduce the generated tokens).
+Adapted from search/tests/rloop/t19_gap.py (no shared file edited)."""
+import glob
+import hashlib
+import json
+import os
+import random
+import re
+import sys
+import uuid
+from pathlib import Path
+
+SEARCH = "/NAS/SJ/actquant/search"
+EXP = "/NAS/SJ/actquant/rloop/experiments/E-0044"
+E22_CFGS = "/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs"
+MODEL = "/SSD/huggingface/Qwen/Qwen3-8B"
+AWQ = "save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16"
+PILE = "/SSD/hf_home/datasets/NeelNanda___pile-10k/default/0.0.0/127bfedcd5047750df5ccf3a12979a47bfa0bafa/pile-10k-train.arrow"
+GEN_SEED, PANEL_SEED = 44044, 44045
+N_PROMPTS, PROMPT_TOKENS, MAXNEW = 100, 16384 - 100, 64     # HELMET json_kv: generation_max_length 100 at 16K
+BUDGETS = ("5.155", "5.762")
+
+sys.path.insert(0, SEARCH)
+sys.path.insert(0, SEARCH + "/tests/rloop")
+
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+# ---------------- allocations: first 5 E-0022 band draws per budget, file order (sorted file names, then list order) ----
+def allocations():
+    seen = {b: [] for b in BUDGETS}
+    for f in sorted(glob.glob(os.path.join(E22_CFGS, "*.json"))):
+        for c in json.load(open(f)):
+            m = re.fullmatch(r"band_(\d\.\d+)_(\d+)", c["name"])
+            if not m or m.group(1) not in seen or c["name"] in [x["name"] for x in seen[m.group(1)]]:
+                continue
+            if len(seen[m.group(1)]) < 5:
+                seen[m.group(1)].append(dict(name=c["name"], budget=m.group(1), arch=c["arch"], file=os.path.basename(f)))
+    out = seen[BUDGETS[0]] + seen[BUDGETS[1]]
+    assert len(out) == 10
+    return out
+
+
+# ---------------- prompts: HELMET load_json_kv template, shots=2, fresh UUIDs from seed 44044 ----------------
+TEMPLATE = ("{context}\n\nExtract the value corresponding to the specified key in the JSON object below.\n\n{demos}Key: {question}"
+            "\nCorresponding value:")
+
+
+def make_prompt(tokenizer, alloc_idx, item):
+    rng = random.Random(f"{GEN_SEED}/{alloc_idx}/{item}")
+    uid = lambda: str(uuid.UUID(int=rng.getrandbits(128), version=4))
+    demos = [(uid(), uid()) for _ in range(2)]
+    demo_txt = "\n\n".join(f"Key: {k}\nCorresponding value: {v}" for k, v in demos) + "\n\n"
+    pairs = [(uid(), uid()) for _ in range(470)]
+    # choose the number of records so the prompt fits PROMPT_TOKENS (largest n that fits), then the gold position
+    def build(k, gpos):
+        body = ",\n".join(f'    "{a}": "{b}"' for a, b in pairs[:k])
+        ctx = "JSON data:\n{\n" + body + "\n}"
+        key, val = pairs[gpos]
+        return TEMPLATE.format(context=ctx, demos=demo_txt, question=key), key, val
+    lo, hi = 50, len(pairs)
+    while len(tokenizer.encode(build(hi, 0)[0])) <= PROMPT_TOKENS:
+        for _ in range(50):
+            pairs.append((uid(), uid()))
+        hi = len(pairs)
+    while hi - lo > 1:                                   # largest k with len <= PROMPT_TOKENS
+        mid = (lo + hi) // 2
+        if len(tokenizer.encode(build(mid, 0)[0])) <= PROMPT_TOKENS:
+            lo = mid
+        else:
+            hi = mid
+    k = lo
+    gpos = rng.randrange(k)
+    text, key, val = build(k, gpos)
+    ids = tokenizer.encode(text)
+    assert len(ids) <= PROMPT_TOKENS
+    values = [b for _, b in pairs[:k]]
+    return dict(text=text, ids=ids, key=key, answer=val, depth=gpos / k, n_records=k, gold_pos=gpos,
+                values=values, prompt_hash=hashlib.sha256(text.encode()).hexdigest(), ids_hash=digest(ids),
+                item_id=f"{GEN_SEED}/{alloc_idx}/{item}")
+
+
+# ---------------- parser and divergence ----------------
+VAL_RE = re.compile(r"[0-9a-f][0-9a-f-]{3,}")
+VALUE_CHARS = set("0123456789abcdef-")
+
+
+def value_span(text, key):
+    """(start, value) of the first run of >= 4 hex/dash chars after blanking every copy of the query key; None if absent."""
+    blank = text.replace(key, " " * len(key))
+    for m in VAL_RE.finditer(blank):                         # skip English words made of a-f (e.g. 'faced'): need a digit or >= 8 chars
+        if m.start() > 0 and blank[m.start() - 1].isalnum():
+            continue
+        if any(ch.isdigit() for ch in m.group(0)) or len(m.group(0)) >= 8:
+            return m.start(), m.group(0)
+    return None, None
+
+
+def common_prefix(a, b):
+    n = 0
+    while n < min(len(a), len(b)) and a[n] == b[n]:
+        n += 1
+    return n
+
+
+def divergence_type(parsed, answer, values, cp):
+    """splice: the wrong continuation (>= 4 hex chars from the divergence) equals another record's value at the
+    same character offset; near_miss: same length as gold and <= 2 differing characters; other: anything else."""
+    for v in values:                                         # aligned: same character offset in another record's value,
+        if v != answer:                                      # >= 4 matching HEX characters (dashes sit at fixed offsets)
+            n = common_prefix(parsed[cp:], v[cp:])
+            if sum(ch != "-" for ch in parsed[cp:cp + n]) >= 4:
+                return "splice"
+    if len(parsed) == len(answer) and sum(a != b for a, b in zip(parsed, answer)) <= 2:
+        return "near_miss"
+    return "other"
+
+
+def detect_event(tokenizer, generated, prompt, hex_tokens):
+    """Returns (label, event or None). Event = parsed value with correct prefix >= 4 chars then a wrong char; scored
+    step s = token containing the first wrong value char; eligible only when the prefix text before token s ends inside
+    the value and some vocabulary token made only of value chars extends it along the gold value."""
+    text = tokenizer.decode(generated, skip_special_tokens=True)
+    answer = prompt["answer"]
+    start, parsed = value_span(text, prompt["key"])
+    if parsed is None:
+        return "malformed", None, text
+    if parsed == answer:
+        return "correct", None, text
+    cp = common_prefix(parsed, answer)
+    if cp < 4:
+        return ("wrong_record" if parsed in prompt["values"] else "other_value"), None, text
+    if cp >= len(answer):
+        return "overrun", None, text
+    w = start + cp                                          # absolute char index of the first wrong value character
+    lens = [len(tokenizer.decode(generated[:i + 1], skip_special_tokens=True)) for i in range(len(generated))]
+    s = next(i for i in range(len(generated)) if lens[i] > w)
+    pre_len = lens[s - 1] if s > 0 else 0
+    pre_text = tokenizer.decode(generated[:s], skip_special_tokens=True)
+    assert len(pre_text) == pre_len
+    inside = start <= pre_len <= w
+    k = pre_len - start                                     # gold value chars already emitted before token s
+    gold_rest = answer[k:] if inside else ""
+    ext = [t for t, st in hex_tokens if gold_rest.startswith(st)] if inside else []
+    ev = dict(scored_step=s, wrong_char_pos=w, value_start=start, prefix_chars=cp, parsed=parsed,
+              prefix_len_chars=pre_len, gold_ext_tokens=ext, eligible=bool(ext),
+              divergence_type=divergence_type(parsed, answer, prompt["values"], cp),
+              wrong_token=int(generated[s]), wrong_token_str=tokenizer.decode([generated[s]]))
+    return "divergence", ev, text
+
+
+def hex_vocab(tokenizer):
+    out = []
+    for t in range(len(tokenizer)):
+        st = tokenizer.decode([t])
+        if st and set(st) <= VALUE_CHARS:
+            out.append((t, st))
+    return out
+
+
+# ---------------- model build (t19_gap.py settings) ----------------
+def build_evaluator():
+    import torch
+    from accelerate import Accelerator
+    from transformers import AutoTokenizer
+    os.chdir(SEARCH)
+    import e0013_frame as frame
+    from evaluator import LlamaEvaluator
+    from model.kv_rotation import enable_kv_rotation, self_test
+    config = frame.load_cfg()
+    self_test()
+    enable_kv_rotation(parts="kv")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
+    ev = LlamaEvaluator(
+        config, accelerator=Accelerator(), device_map={"": 0}, model_id=MODEL,
+        method={"w": ["awq_table"], "kv": ["kivi", "think"]},
+        datasets=[], precomputed_train_loaders={}, precomputed_test_loaders={},
+        dtype=torch.bfloat16, bits={"w": [2, 3, 4], "k": [2, 3, 4], "v": [2, 3, 4]},
+        group_size={"w": 128, "k": [[32, 64, 128], [32, 64, 128], [128]], "v": [[32, 64, 128], [32, 64, 128], [128]]},
+        residual_length=128, attn_sink=8, awq_table=AWQ)
+    return config, frame, tokenizer, ev
+
+
+def qk_fp16(arch):
+    """r2 / r3 arch: W_q and W_k at 16 bits in every layer (AWQTableModel keeps >= 16-bit linears FP16), rest unchanged."""
+    a = json.loads(json.dumps(arch))
+    for lin in ("self_attn.q_proj", "self_attn.k_proj"):
+        a["q"]["w"][lin] = [16] * len(a["q"]["w"][lin])
+    return a
+
+
+# ---------------- restore cache ----------------
+def make_cache_class():
+    import torch
+    from model.KIVICache import KIVIFakeCache
+
+    class RestoreCache(KIVIFakeCache):
+        """KIVIFakeCache whose dequantized (and ThinK-masked) keys are overwritten with the unquantized, unpruned keys
+        of the same forward on the dims in masks[layer] (bool (n_kv, head_dim)); None = no restore. The patch is applied
+        where keys enter the quantized store: prefill, and every lazy_update pack during decoding. Optionally records the
+        per-layer relative key error ||Kq - K|| / ||K|| of the prefill store (before any restore)."""
+
+        def __init__(self, cfg, masks=None, record_err=False):
+            super().__init__(cfg)
+            self.masks = masks
+            self.record_err = record_err
+            self.kerr = {}
+
+        def _patch(self, kq, kfp, layer_idx):
+            m = self.masks[layer_idx] if self.masks is not None else None
+            if m is None:
+                return kq
+            return torch.where(m[None, :, None, :].to(kq.device), kfp.to(kq.dtype), kq)
+
+        def _update_prefill(self, key_states, value_states, layer_idx, cache_kwargs=None):
+            super()._update_prefill(key_states, value_states, layer_idx, cache_kwargs=cache_kwargs)
+            kq = self.key_states_quant_trans_cache[layer_idx]
+            if kq is None:
+                return
+            kfp = key_states[:, :, :kq.shape[2], :]
+            if self.record_err:
+                self.kerr[layer_idx] = float((kq.float() - kfp.float()).norm() / kfp.float().norm())
+            self.key_states_quant_trans_cache[layer_idx] = self._patch(kq, kfp, layer_idx)
+
+        def lazy_update(self, layer_idx):
+            full = self.key_states_full_cache[layer_idx]
+            packs = (not self._is_stride and full is not None and full.shape[-2] == self.kivi_config.residual_length
+                     and self.masks is not None and self.masks[layer_idx] is not None)
+            fp = full.clone() if packs else None
+            super().lazy_update(layer_idx)
+            if packs:
+                kq = self.key_states_quant_trans_cache[layer_idx]
+                R = fp.shape[2]
+                self.key_states_quant_trans_cache[layer_idx] = torch.cat([kq[:, :, :-R], self._patch(kq[:, :, -R:], fp, layer_idx)], 2)
+
+    return RestoreCache
+
+
+def run_prefix(model, ids, feed, cache, n_logits_from):
+    """Prefill ids[:-1] into `cache`, then single-token forwards over [ids[-1]] + feed. Returns the list of logits
+    (float32, vocab) after each fed token whose index >= n_logits_from, and the cache. Same path as generation."""
+    import torch
+    out = []
+    model.model(input_ids=torch.tensor([ids[:-1]], device="cuda"), past_key_values=cache, use_cache=True)
+    toks = [ids[-1]] + list(feed)
+    for j, t in enumerate(toks):
+        r = model.model(input_ids=torch.tensor([[t]], device="cuda"), past_key_values=cache, use_cache=True)
+        if j >= n_logits_from:
+            out.append(model.lm_head(r.last_hidden_state[:, -1])[0].float())
+    return out, cache
+
+
+def greedy(model, tokenizer, ids, cache):
+    """Greedy decode (<= MAXNEW tokens; stops at EOS or a newline after non-space text). Logits after step j are
+    kept as top-5 / margin summaries."""
+    import torch
+    model.model(input_ids=torch.tensor([ids[:-1]], device="cuda"), past_key_values=cache, use_cache=True)
+    tok, gen, steps = ids[-1], [], []
+    eos = {tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|im_end|>")}
+    for _ in range(MAXNEW):
+        r = model.model(input_ids=torch.tensor([[tok]], device="cuda"), past_key_values=cache, use_cache=True)
+        logits = model.lm_head(r.last_hidden_state[:, -1])[0].float()
+        lp = torch.log_softmax(logits, -1)
+        top = torch.topk(logits, 5)
+        tok = int(top.indices[0])
+        steps.append(dict(top5=[int(x) for x in top.indices], top5_lp=[round(float(lp[i]), 4) for i in top.indices],
+                          margin=round(float(top.values[0] - top.values[1]), 4)))
+        gen.append(tok)
+        text = tokenizer.decode(gen, skip_special_tokens=True)
+        if tok in eos or "\n" in text.strip():
+            break
+    return gen, steps

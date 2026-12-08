@@ -1,0 +1,30 @@
+{
+ "times": [
+  {
+   "cfg": "band_5.762_17",
+   "t_sample_s": 460.3611161708832,
+   "t_items_s": 1576.9993946552277,
+   "n_items": 600,
+   "memory_bytes": 6135373920
+  },
+  {
+   "cfg": "band_5.762_18",
+   "t_sample_s": 568.858615398407,
+   "t_items_s": 1537.5028760433197,
+   "n_items": 600,
+   "memory_bytes": 6135791552
+  },
+  {
+   "cfg": "band_5.762_19",
+   "t_sample_s": 572.5989103317261,
+   "t_items_s": 1550.3599276542664,
+   "n_items": 600,
+   "memory_bytes": 6138401632
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 6303.804995059967,
+ "slurm_job_id": null,
+ "host": "3f3eefc8d736",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

@@ -1,0 +1,16 @@
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "json_kv", "value": 10.0}
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "kilt_nq", "value": 28.42676218074806}
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "kilt_triviaqa", "value": 24.53609997575413}
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "kilt_hotpotqa", "value": 30.134379171982424}
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "icl_banking77", "value": 28.35560621888384}
+{"metric": "paired_sd_pp", "group": "5.155", "unit": "icl_clinic150", "value": 28.42676218074806}
+{"metric": "required_clusters_per_task", "group": "measured_5.155", "unit": "cap-5.155", "value": 423}
+{"metric": "required_clusters_per_task", "group": "double_5.155", "unit": "cap-5.155", "value": 846}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "json_kv", "value": 0.0}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "kilt_nq", "value": 28.42676218074806}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "kilt_triviaqa", "value": 22.270150335361365}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "kilt_hotpotqa", "value": 17.378728435078386}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "icl_banking77", "value": 19.999999999999996}
+{"metric": "paired_sd_pp", "group": "5.762", "unit": "icl_clinic150", "value": 10.0}
+{"metric": "required_clusters_per_task", "group": "measured_5.762", "unit": "cap-5.762", "value": 221}
+{"metric": "required_clusters_per_task", "group": "double_5.762", "unit": "cap-5.762", "value": 442}

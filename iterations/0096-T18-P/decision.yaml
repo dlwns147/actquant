@@ -1,0 +1,66 @@
+iteration: 96
+from_stage: P
+next: P
+rule_applied: owner_invalid->fallback
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0123
+      - C-0124
+      - C-0125
+      reason: Analyze the layer-by-layer probe that decides whether key pruning substitutes
+        for key bits through the final mask (C-0123), whether a transferred-query
+        mask beats ThinK's prompt-tail mask (C-0124), or neither (C-0125).
+      est_cost_gpu_h: 2
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes:
+- 'claude: A (no results to analyze and none of this thread''s experiments are queued
+  or running)'
+focus:
+- C-0123
+- C-0124
+- C-0125
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 3
+thread: T18
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 35.59371
+  usd_cap: null
+  usd_used: 184.0434
+  tokens_cap: null
+  tokens_in: 239812725
+  tokens_out: 3034605
+  agent_secs: 166406.6
+synthesis:
+  iter: 96
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T13:14:21'

@@ -1,0 +1,39 @@
+{
+ "fixture1_AAB_BBA": {
+  "passed": true,
+  "AAB": {
+   "SC": 0.3333333333333333,
+   "SW": 0.0,
+   "D": 0.6666666666666666,
+   "INV": 0.0,
+   "INV_same": 0.0,
+   "INV_other": 0.0
+  },
+  "BBA": {
+   "SC": 0.0,
+   "SW": 0.3333333333333333,
+   "D": 0.6666666666666666,
+   "INV": 0.0,
+   "INV_same": 0.0,
+   "INV_other": 0.0
+  }
+ },
+ "fixture2_A_INV_INV": {
+  "passed": true,
+  "components": {
+   "SC": 0.0,
+   "SW": 0.0,
+   "D": 0.0,
+   "INV": 1.0,
+   "INV_same": 0.3333333333333333,
+   "INV_other": 0.6666666666666666
+  },
+  "exclude_invalid": "nan (no valid pair)",
+  "count_identical_invalid": 0.3333333333333333
+ },
+ "fixture3_planted_fp16": {
+  "passed": true,
+  "beta0": -1.6672328988548653e-18,
+  "beta1": 1.0000000000000002
+ }
+}

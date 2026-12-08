@@ -1,0 +1,38 @@
+[
+ {
+  "IC": 768,
+  "scale_cols": 12,
+  "sf_w_kernel": 16,
+  "padded": false,
+  "rel_err_vs_dequant_ref": 4.521533966064453,
+  "finite": true,
+  "ok": false
+ },
+ {
+  "IC": 768,
+  "scale_cols": 16,
+  "sf_w_kernel": 16,
+  "padded": true,
+  "rel_err_vs_dequant_ref": 0.0005407154676504433,
+  "finite": true,
+  "ok": true
+ },
+ {
+  "IC": 1024,
+  "scale_cols": 16,
+  "sf_w_kernel": 16,
+  "padded": false,
+  "rel_err_vs_dequant_ref": 0.0005624993937090039,
+  "finite": true,
+  "ok": true
+ },
+ {
+  "IC": 4096,
+  "scale_cols": 64,
+  "sf_w_kernel": 64,
+  "padded": false,
+  "rel_err_vs_dequant_ref": 0.0005615887348540127,
+  "finite": true,
+  "ok": true
+ }
+]

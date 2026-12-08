@@ -1,0 +1,11 @@
+flowchart LR
+  P[same archived prompts] --> F[FP16 reference]
+  P --> K[knapsack arm]
+  P --> S[s0le arm]
+  F --> X["FP16 correct / wrong split (changed: conditioning variable)"]
+  K --> W[exclusive wins]
+  S --> W
+  W --> X
+  X --> C["correction vs preservation contributions"]
+  F --> M["FP16 full-label margin (secondary)"]
+  M --> R[correction vs spoil rate per margin bin]

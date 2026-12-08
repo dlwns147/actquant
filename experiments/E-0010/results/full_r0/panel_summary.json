@@ -1,0 +1,29 @@
+{
+ "zero_diff_identical_weights_every_replicate": true,
+ "target_budgets_with_interval_covering_zero": 2,
+ "ten_budget_sign_matches": 4,
+ "targets": {
+  "5.155": {
+   "c8": 0.8672719878773867,
+   "c6": 0.8333333333333334,
+   "diff": -0.033938654544053315,
+   "diff_ci": [
+    -1.4572783642710314,
+    1.3844796616277633
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  },
+  "5.762": {
+   "c8": 1.0555238432516438,
+   "c6": 0.75,
+   "diff": -0.30552384325164383,
+   "diff_ci": [
+    -1.3449518137632714,
+    0.7422007387719802
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  }
+ }
+}

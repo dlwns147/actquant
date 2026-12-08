@@ -1,0 +1,93 @@
+iteration: 30
+from_stage: S3
+next: S1
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0056
+      - C-0043
+      - C-0054
+      - C-0055
+      reason: Preregister the free archive test of whether json_kv (key-value retrieval)
+        contributes materially to the knapsack's wins at 5.155 and 5.762 GiB (C-0056),
+        plus the zero-GPU archive structure check and error tally; then, gated on
+        that result and one timed L40S prompt, the single crossed payload-by-position
+        synthetic probe that separates key collision (C-0043), favored-position access
+        (C-0054) and value-copy corruption (C-0055).
+      est_cost_gpu_h: 5
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0044
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0056
+      - C-0043
+      - C-0054
+      - C-0055
+      reason: Set the material-share threshold before examining paired outputs, then
+        bound retrieval’s weighted contribution at both 5.155 and 5.762 gibibytes.
+        Use those bounds to decide whether the joint test of key confusion, position
+        preference, and copying errors addresses the target-budget wins or primarily
+        the retrieval gap at 4.548 gibibytes.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0044
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0043
+- C-0054
+- C-0055
+- C-0056
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0044
+claims_changed: 4
+thread: main
+split:
+- C-0044
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 72.4187
+  tokens_cap: null
+  tokens_in: 71319213
+  tokens_out: 1047835
+  agent_secs: 83513.4
+synthesis:
+  iter: 30
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.11.0
+prompts_sha: 8ef1cd40d5ac
+t: '2026-12-03T05:07:19'

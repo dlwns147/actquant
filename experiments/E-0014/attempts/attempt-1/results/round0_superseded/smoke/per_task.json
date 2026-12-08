@@ -1,0 +1,6889 @@
+{
+ "primary|4.548|H:json_kv": {
+  "N": 50,
+  "E_K": 12,
+  "E_S": 5,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 14.0,
+  "official_pp": 14.000000000000002,
+  "routes": {
+   "K_win|FP16_right|loser_other": 12,
+   "S_win|FP16_right|loser_other": 5
+  },
+  "discordant": [
+   {
+    "h": "06d515ff269474247f2b05f9f6ab7f7e08df8107f97e4a9857df36360f412cd6",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "42bb0061-6cf0-427e-8695-dd253238e701",
+     "K": "42bb0061-6cf0-427e-8695-dd253238e701",
+     "S": "88747066-96c0-427e-8695-70253238e701"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "1313ea36eb71cf6fd976755027856561e68a4ac0155012e98ede8de275ed9c10",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "d4d5d70b-436b-4e4d-b508-d6a19abe709c",
+     "K": "d4d5d70b-436b-4e4d-b508-d6a19abe709c",
+     "S": "d4d5d70b-436b-400d-9610-666669999999"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "1f428f99bb91214d4fd14b0b6ee071e245b59006bf8dc8024b4112271b9a8661",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "c3e96da4-c203-4958-9e08-840e05ece3c4",
+     "K": "c3e96da4-c203-4958-9e08-840e05ece3c4",
+     "S": "c3e96da4-c203-4558-9e08-840e05ece3c4"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2ced20bacc74aadd14b935ac8b4d8611121c845a9a330daeafa5d4b4a94bd165",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "a792d88e-5f23-469c-b25a-be459cffd7ab",
+     "K": "a792d88e-5f23-469c-b25a-be459cffd7ab",
+     "S": "a792d88e-5f23-4330-8899-799999999999"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2fe458a0ab09685ebfb9d4c25da64fbcc4df3aea0f622c4da2ff6108d88035cc",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4e6ac40e-04d6-4eeb-8105-c23dacc8f1a4",
+     "K": "4e6ac40e-04d6-4eeb-8105-c23dacc8f1a4",
+     "S": "4e6ac40e-4348-4772-9990-49c7a1060cc7"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "374b7ac3c3b21f0c792b9eb015df04c1d6541b2396dad4a8396a74e867e83034",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "562e5da9-199d-431d-97c6-7149ab3f85dc",
+     "K": "562e5da9-199d-431d-97c6-7149ab3f85dc",
+     "S": "562e5da9-19d4-4883-9c1c-7149ab3f85dc"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "448d9ae8f69cdfdebb322c57f3de039cba17d83841ff75d46b78bb73b97b2f6b",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "57511a98-4561-40dc-92b2-9fdb05aa260f",
+     "K": "57511a98-4561-40dc-92b2-9fdb05aa260f",
+     "S": "57511a98-4561-4a0b-93a9-ca79c899acea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "462858f89517d322e46888bdb01d1e5910ad6f91029cba61752d2b37d174312e",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "K": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "S": "3b5dfb76-1743-4399-b33b-576a7ad9edea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "52991b9c9a9461549e99585bf36393de90e6ec78f31bd08334bfa7b39c6365dd",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "864f2a4b-3328-495c-ad32-8ecbdfef31c3",
+     "K": "864f2a4b-3328-495c-ad32-8ecbdfef31c3",
+     "S": "864f2a4b-3328-495c-9d32-8ecbdfef31c3"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "55e445d439dd08815963b3240745246b4d7d8f2f0d55667e679c5d5d74695968",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "6b6b36c0-28ad-4069-b0c4-81ccf8fe597d",
+     "K": "ea9e11b6-085d-4b59-b0ba-ee19ddd4e257",
+     "S": "6b6b36c0-28ad-4069-b0c4-81ccf8fe597d"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5c47c544f1e29ac40250389b620fc117e54cc7c31741826bd9be304356035d3b",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "c161251a-ae61-4f9b-aebe-399fbfa9cc9e",
+     "K": "c161251a-ae61-4f9b-aebe-399fbfa9cc9e",
+     "S": "c161251a-ae61-4f9b-88fb-12674f8a6a82"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "7190a81c26208275ed828ab90a4a6fe2c662716481ac0c6f9b4343caa2df53b4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "1071419b-4e58-4548-ad46-19db5cf88d1f",
+     "K": "1071419b-4e58-4548-9456-19db5cf88d1f",
+     "S": "1071419b-4e58-4548-ad46-19db5cf88d1f"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "72212794eb3a20fda38a145e600fed485831b23cb580f94482ed9904a0824180",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "01f1d968-40c7-425d-ac10-f14ed9370f5c",
+     "K": "01f1d968-40c7-425d-ac10-f14ed9370f5c",
+     "S": "1a4a5f2d-7047-41b4-a94a-bd6686ac7a99"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "7936d0e8dff05df60d21860b44d51f0aae6c7cf02b5c07fbf308f1da0a358d3f",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "12f1c869-c422-4253-8797-cb5a0961be01",
+     "K": "12f1c869-c422-4253-8797-cb5a0961be01",
+     "S": "12f1c869-c422-4253-8797-cb5a098c1e01"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "9d89835c69982ccce97842be918eabdfc62a11a24afaf27619f99e0792a40372",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "0ed8a77f-15c2-4f06-bda7-3da81e141b9f",
+     "K": "81ce311e-154c-4ef0-b0be-5b24ed144f2",
+     "S": "0ed8a77f-15c2-4f06-bda7-3da81e141b9f"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d7bdfeaca7df6f0b87b5958accc699500fb0803499bfb471eac99696a8451dd6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "a1419999-5424-49a5-846a-1775d0c7ec18",
+     "K": "a1419999-5424-49a5-846a-129c582c11d8",
+     "S": "a1419999-5424-49a5-846a-1775d0c7ec18"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f2b3202ee7b91dbf83dec9dee196d5c4b3ad0d743ec4ea7df91fcc3fe1ebceb4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "b8fc2da3-d75a-408f-b54d-0a1746b57173",
+     "K": "b8fc2da3-d75a-408f-bb37-ccba3f7a17fa",
+     "S": "b8fc2da3-d75a-408f-b54d-0a1746b57173"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|4.548|H:kilt_triviaqa": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|4.548|H:kilt_popqa": {
+  "N": 10,
+  "E_K": 0,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": -10.0,
+  "official_pp": -10.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "13299f9b1f92c89cd5922f115a5307ccb9ebe54da7db75e81cee6a68b95cef97",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "documentary",
+     "K": "[answer]",
+     "S": "documentary"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|4.548|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -5.141579999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": 0.4947999999999997
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -5.982760000000001
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.34638000000000013
+   }
+  }
+ },
+ "primary|4.548|H:icl_trec_coarse": {
+  "N": 2,
+  "E_K": 1,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 50.0,
+  "official_pp": 50.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "2a9ae57ff5c39170a8b25261edfb2da73757da65dd9002edeb993418cacd4ddb",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "2",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|4.548|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -10.131813150274555,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": 0.2552804438879644
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": -10.131140992141763
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.2559526020207539
+   }
+  }
+ },
+ "primary|4.548|L:trec": {
+  "N": 200,
+  "E_K": 6,
+  "E_S": 7,
+  "W_K": 3,
+  "W_S": 3,
+  "f_K": 0.5,
+  "f_S": 0.42857142857142855,
+  "corr_pp": 0.0,
+  "pres_pp": -0.5,
+  "official_pp": -0.5,
+  "routes": {
+   "K_win|FP16_wrong|loser_repeat": 2,
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_right|loser_repeat": 4,
+   "K_win|FP16_right|loser_repeat": 1,
+   "S_win|FP16_wrong|loser_repeat": 1,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "08503a335bf5407db2f19dd58a17c087e7930a0678771b89686c229bae6716ec",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first comp",
+     "K": " Definition of something\nQuestion: What is the name of the first and the second and the third and the fourth and the fifth and the sixth and the seventh and the eighth and the ninth and the tenth and ",
+     "S": " Other entity\nQuestion: What is the name of the first computer to be used in the world ?\nType: Product\nQuestion: What is the name of the first computer to be used in the world ?\nType: Product\nQuestion"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "159778ae58babca2075fb7a3e52abc74c93ad61423c5f0f0ce5011d39b147d57",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Expression abbreviated\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQues",
+     "K": " Expression abbreviated\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQu",
+     "S": " Definition of something\nQuestion: What is the name of the first and only known person to have been born in the 1900s and died in the 1900s ?\nType: Other person\nQuestion: What is the name of the first"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "20de1396690f1c051b2ea6cd61bf55fd5836b9f31c7fd2edb46eafe38c0ba2d1",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Disease and medicine\nQuestion: What is the name of the first American woman to win the Miss Universe title ?\nType: Individual\nQuestion: What is the name of the first American woman to win the Miss Un",
+     "K": " Definition of\nQuestion: What is the name of the first and second and third and fourth and fifth and sixth and seventh and eighth and ninth and tenth and eleventh and twelfth and thirteenth and fourte",
+     "S": " Definition of something\nQuestion: What is the name of the first film ever made ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first film ever made ?\nType: Inventio"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "231e22808999e5f77119b28b170c196ca2be5af789cefa32075caa81e06053ff",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Distance, linear measure\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is th",
+     "K": " Measurement\nQuestion: What is the width of a football field ?\nType: Measurement\nQuestion: What is the width of a football field ?\nType: Measurement\nQuestion: What is the width of a football field ?\nT",
+     "S": " Distance, linear measure\nQuestion: What is the name of the first American football team to win a championship ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "53350e60d39b931829ee2745b179bd6d2985cd75c8434aa6724d20962d18e3a0",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: I",
+     "K": " Other location\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: I",
+     "S": " Other entity\nQuestion: What is the name of the first and only known person to have been born in the 1900s and died in the 1900s ?\nType: Individual\nQuestion: What is the name of the first and only kno"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "9727111aa4ae7296d2e371673e0b394c419a9020cd64be9727766093fc6b8d0d",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Date\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\n",
+     "K": " Definition of something\nQuestion: What is the definition of a `` `` ?\nType: Definition of something\nQuestion: What is the definition of a `` `` ?\nType: Definition of something\nQuestion: What is the d",
+     "S": " Date\nQuestion: What is the name of the first and only known person to have survived a heart attack ?\nType: Individual\nQuestion: What is the name of the first and only known person to have survived a "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "9a3c421d76c303e3f167bf7a4b9b054e4d3a6a014da216eefafd0fcf2a06a4d8",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Definition of something\nQuestion: What is the name of the first American president to have been born in the 1900s ?\nType: Individual\nQuestion: What is the name of the first American president to have",
+     "S": " Other entity\nQuestion: What is the name of the first American to be born in the United States ?\nType: Other entity\nQuestion: What is the name of the first American to be born in the United States ?\nT"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "9da78a746cbf3b943cfc7262556b999a63958c4784a616318e83b216913bb6b4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Element and substance\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who ",
+     "K": " Definition of something\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQ",
+     "S": " Element and substance\nQuestion: What is the name of the `` 10000000000000000000000000000000000000000000000000"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a505a85ece18857da570a7b21e4444922dd893e14a7455ef417929d69dd3fd77",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of ",
+     "K": " Invention, book and other creative piece\nQuestion: What is the name of the first movie that was ever made ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first movi",
+     "S": " Definition of something\nQuestion: What is the name of the first computer to be sold in the world ?\nType: Product\nQuestion: What is the name of the first computer to be sold in the world ?\nType: Produ"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a916609ef70232d30a1cea8d7b5a6cb6789ed899f38f4da649947b0c8624bfa4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Weight, mass and volume\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Number of something\nQuestion: What is the name of the first person to be born in the world ?\nType: Individual\nQuestion: What is the name of the first person to be born in the world ?\nType: Individual",
+     "S": " Weight\nQuestion: What is the name of the first American to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American to be born in the United States ?\nType: Ind"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "e38bd79a72e1b8bfc430ce924a3fec348da5b5b18843465fdc86dd9c77943792",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first American to be born in space ?\nType: Individual\nQuestion: What is the name of the first American to be born in space ?\nType: Individual\nQuestion",
+     "K": " Other entity\nQuestion: What is the name of the 1960 film that was the first to be released in the United States ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1960",
+     "S": " Other location\nQuestion: What is the name of the 1990s film that was the first to be released in the 1990s ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1990s fil"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "eaadf4e985169a753c6968544baba177e27bed6e5b23f23536ebf91f6e7d316f",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Color\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual",
+     "K": " Other entity\nQuestion: What is the name of the game that Garry Kasparov plays ?\nType: Sport\nQuestion: What is the name of the game that Garry Kasparov plays ?\nType: Sport\nQuestion: What is the name o",
+     "S": " Color\nQuestion: What is the name of the game that the game of the year is the game of the year ?\nType: Definition of something\nQuestion: What is the name of the game that the game of the year is the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Group or organization of person\nQuestion: What is the name of the first American to be born in the 1900s ?\nType: Individual\nQuestion: What is the name of the first American to be born in the 1900s ?\n",
+     "S": " Animal\nQuestion: What is the name of the old man who is the main character of the film `` The Old Man '' ?\nType: Individual\nQuestion: What is the name of the old man who is the main character of the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|4.548|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.7574536574536577,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": -0.9409090909090909
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.37948717948717936
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": -0.1960317460317461
+   }
+  }
+ },
+ "primary|4.548|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.1727750417732747,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -1.1727750417732747
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|4.548|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.7141639243885505,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.7141639243885504
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|4.548|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -3.333662180423454,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -3.3336621804234534
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|4.548|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -5.514000000000001,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": -0.024
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -3.531999999999999
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": -1.9579999999999997
+   }
+  }
+ },
+ "primary|4.548|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -4.445999999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": -0.12
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": -3.2199999999999998
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -1.1059999999999999
+   }
+  }
+ },
+ "primary|5.155|H:json_kv": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 2.0,
+  "official_pp": 2.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "462858f89517d322e46888bdb01d1e5910ad6f91029cba61752d2b37d174312e",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "K": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "S": "3b5dfb76-1743-41bf-833b-576a7ad9edea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|5.155|H:kilt_triviaqa": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.155|H:kilt_popqa": {
+  "N": 10,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.155|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": 0.4758599999999997,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": -1.66242
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": 1.8561399999999995
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.28214000000000006
+   }
+  }
+ },
+ "primary|5.155|H:icl_trec_coarse": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.155|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 3.331743420702053,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.896028496868833
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": 4.411117324699255
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.18334540712836844
+   }
+  }
+ },
+ "primary|5.155|L:trec": {
+  "N": 200,
+  "E_K": 3,
+  "E_S": 6,
+  "W_K": 1,
+  "W_S": 3,
+  "f_K": 0.3333333333333333,
+  "f_S": 0.5,
+  "corr_pp": -1.0,
+  "pres_pp": -0.5,
+  "official_pp": -1.5,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_right|loser_repeat": 3,
+   "S_win|FP16_wrong|loser_other": 2,
+   "K_win|FP16_right|loser_repeat": 2,
+   "S_win|FP16_wrong|loser_repeat": 1
+  },
+  "discordant": [
+   {
+    "h": "0ca3db3430d914b762993653559a76878b1a01d01fd1cd90263f5b86e5fdce58",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Institution\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: Invention, b",
+     "K": " Group or organization of person\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American a",
+     "S": " Invention, book and other creative piece\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "0e7960392633dac7f836dce8289c908a1705711031f96f645df2d142ee9feb0a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Element and substance\nQuestion: What is the difference between a poster and a print ?\nType: Description of something\nQuestion: What is the difference between a poster and a print ?\nType: Description ",
+     "S": " Definition of something\nQuestion: What is the name of the first American president 's wife ?\nType: Individual\nQuestion: What is the name of the first American president 's son ?\nType: Individual\nQues"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "2450f07f0272f562b7fce3bf4e02af963d93ce698fa4cf0fe4d9de4810a043e7",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first American president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first American president to be born in the ",
+     "K": " Animal\nQuestion: What is the name of the 1994 movie that was the first to be released in the United States ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1994 movi",
+     "S": " Plant\nQuestion: What is the name of the first American president to be assassinated ?\nType: Individual\nQuestion: What is the name of the first American president to be assassinated ?\nType: Individual"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Definition of something\nQuestion: What is the name of the company that makes the `` American Girl '' doll collection ?\nType: Group or organization of person\nQuestion: What is the name of the company ",
+     "S": " Expression abbreviated\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be b"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "6fdd2954b8708344634ecc052aa51fa076a2b06b78d67a43593f1d7a707c172c",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first American president to be b",
+     "K": " Definition of something\nQuestion: What is the name of the famous American poet who wrote `` The Waste Land '' ?\nType: Individual\nQuestion: What is the name of the famous American poet who wrote `` Th",
+     "S": " Definition of chemistry\nQuestion: What is the name of the first American president who was not born in the U.S. ?\nType: Individual\nQuestion: What is the name of the first American president who was n"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "814b55840f8df08dcf65dfe57599e6d1c761244fcec9fa5b962b7c3df3d9ae92",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: ",
+     "K": " Disease and medicine\nQuestion: What is the difference between a cat and a dog ?\nType: Description of something\nQuestion: What is the difference between a cat and a dog ?\nType: Description of somethin",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "88eb5fed44c4ba82e6ace6ffb1b71effe9bb22d89ffbbb39fdb088765b073bdb",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Distance, linear measure\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century",
+     "K": " Distance, linear measure\nQuestion: What is the name of the famous American who was born in the 18th century and died in the 19th century ?\nType: Individual\nQuestion: What is the name of the famous Am",
+     "S": " Number of something\nQuestion: What is the name of the famous 19th century American author who wrote the book `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b4b14fe4a9f81f58aca7731ef15c033cdde4f212fbd4ad1e9ec2b60caae9aefb",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first computer virus ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first computer virus ?\nType: Inventio",
+     "K": " Disease and medicine\nQuestion: What is the name of the disease that causes the body to attack itself ?\nType: Disease and medicine\nQuestion: What is the name of the disease that causes the body to att",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fe27675aa8852dd1fb87f9d7298b1835fb821b1f98fa049802060185307828f5",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Product\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the fir",
+     "K": " Product\nQuestion: What is the name of the first American to go to space ?\nType: Individual\nQuestion: What is the name of the first American to go to space ?\nType: Individual\nQuestion: What is the nam",
+     "S": " Element and substance\nQuestion: What is the name of the first American to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American to be born in the United Sta"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|5.155|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.003968253968254,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": 0.8333333333333335
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": -0.27380952380952384
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": 0.4444444444444445
+   }
+  }
+ },
+ "primary|5.155|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.884707104716093,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 1.8847071047160933
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.155|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.15652866089564202,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.15652866089564202
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.155|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.29386764828102685,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.29386764828102685
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.155|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -0.4699999999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": 0.098
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.598
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": 0.03000000000000003
+   }
+  }
+ },
+ "primary|5.155|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": 1.382,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.10999999999999999
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": 0.5180000000000001
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": 0.7540000000000001
+   }
+  }
+ },
+ "primary|5.357|H:json_kv": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.357|H:kilt_triviaqa": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.357|H:kilt_popqa": {
+  "N": 10,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.357|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -6.22158,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": 0.18603999999999982
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -5.4382
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": -0.96942
+   }
+  }
+ },
+ "primary|5.357|H:icl_trec_coarse": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.357|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.8899408992750693,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.02275273745861977
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": -1.591327897576243
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.27586026424020627
+   }
+  }
+ },
+ "primary|5.357|L:trec": {
+  "N": 200,
+  "E_K": 3,
+  "E_S": 8,
+  "W_K": 2,
+  "W_S": 4,
+  "f_K": 0.6666666666666666,
+  "f_S": 0.5,
+  "corr_pp": -1.0,
+  "pres_pp": -1.5,
+  "official_pp": -2.5,
+  "routes": {
+   "S_win|FP16_wrong|loser_repeat": 3,
+   "K_win|FP16_right|loser_repeat": 1,
+   "S_win|FP16_right|loser_repeat": 4,
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_wrong|loser_other": 1,
+   "K_win|FP16_wrong|loser_repeat": 1
+  },
+  "discordant": [
+   {
+    "h": "0ca3db3430d914b762993653559a76878b1a01d01fd1cd90263f5b86e5fdce58",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Institution\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: Invention, b",
+     "K": " Institution\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American ",
+     "S": " Group or organization of person\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "159778ae58babca2075fb7a3e52abc74c93ad61423c5f0f0ce5011d39b147d57",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Expression abbreviated\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQues",
+     "K": " Expression abbreviated\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th centur",
+     "S": " Definition of something\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author wh"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "1d47c768317d2127bba57bdb05ba2aab01389af2f1a9a50ca0a48b2c67299ea9",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first person to be born in space ?\nType: Individual\nQuestion: What is the name of the first person to be born in space ?\nType: Individual\nQuestion: What",
+     "K": " Other entity\nQuestion: What is the name of the famous American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The S",
+     "S": " Other location\nQuestion: What is the name of the famous American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Expression abbreviated\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is th",
+     "S": " Definition of something\nQuestion: What is the name of the famous American author who wrote `` The Grapes of Wrath '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wr"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "7d8238f2ef1757cdd52a1f35024b4193dfd9dedbaf3de6693285263873ff9ab8",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Event\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first",
+     "K": " Event\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The Old",
+     "S": " Group or organization of person\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American a"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "814b55840f8df08dcf65dfe57599e6d1c761244fcec9fa5b962b7c3df3d9ae92",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: ",
+     "K": " Disease and medicine\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the ",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "8988600201e97ab7ca66cdd0070d86c547f39a353c50302b4fd2ed95d760b4d4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Description of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be",
+     "S": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a5e8a941e7c14ce99081295b26d9c6f470a8235ba6ba852546eacec7757042df",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Disease and medicine\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the fi",
+     "K": " Definition of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American",
+     "S": " Disease and medicine\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American po"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a7e10d9ca3593097f84f716039d0fd46fc0553db29fa43069988e147d10bc65b",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Element and substance\nQuestion: What is the name of the first U.S. president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first U.S. president to be born in the",
+     "K": " Element and substance\nQuestion: What is the name of the famous 19th century American author who wrote about the American West ?\nType: Individual\nQuestion: What is the name of the famous 19th century ",
+     "S": " Definition of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a916609ef70232d30a1cea8d7b5a6cb6789ed899f38f4da649947b0c8624bfa4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Weight, mass and volume\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Other number\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of ",
+     "S": " Weight, mass, volume\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Animal\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the fi",
+     "S": " Equivalent term\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|5.357|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.3166666666666669,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": -0.25
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.4333333333333333
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": -1.5
+   }
+  }
+ },
+ "primary|5.357|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.8081048462721002,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.8081048462721003
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.357|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.5059227534819839,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.5059227534819839
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.357|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.12538463844091546,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.12538463844091546
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.357|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -1.3980000000000001,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": -0.1
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.16599999999999998
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": -1.132
+   }
+  }
+ },
+ "primary|5.357|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -2.076,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.003999999999999992
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": -1.27
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -0.81
+   }
+  }
+ },
+ "primary|5.762|H:json_kv": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.762|H:kilt_triviaqa": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.762|H:kilt_popqa": {
+  "N": 10,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.762|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -2.4058999999999995,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": -1.14508
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -1.4809199999999998
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.2201
+   }
+  }
+ },
+ "primary|5.762|H:icl_trec_coarse": {
+  "N": 2,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "primary|5.762|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.5256112407394888,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.4695476936856247
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": 1.2108182750844545
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": 0.7843406593406592
+   }
+  }
+ },
+ "primary|5.762|L:trec": {
+  "N": 200,
+  "E_K": 2,
+  "E_S": 2,
+  "W_K": 2,
+  "W_S": 1,
+  "f_K": 1.0,
+  "f_S": 0.5,
+  "corr_pp": 0.5,
+  "pres_pp": -0.5,
+  "official_pp": 0.0,
+  "routes": {
+   "S_win|FP16_right|loser_repeat": 1,
+   "K_win|FP16_wrong|loser_repeat": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Expression abbreviated\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?",
+     "S": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "7d8238f2ef1757cdd52a1f35024b4193dfd9dedbaf3de6693285263873ff9ab8",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Event\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first",
+     "K": " Group or organization of person\nQuestion: What is the name of the first American woman to win the Olympic gold medal in the 1984 games ?\nType: Individual\nQuestion: What is the name of the first Ameri",
+     "S": " Event\nQuestion: What is the name of the first American president to be born in a hospital ?\nType: Individual\nQuestion: What is the name of the first American president to be born in a hospital ?\nType"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "bb721bd8ee8b2e938d44eddbf6aaae107cd11c8e60893dd5d042fca56c4c85d3",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote ",
+     "K": " Description of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century America",
+     "S": " Individual\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American poet who wro"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Animal\nQuestion: What is the name of the first American woman to win the Nobel Prize ?\nType: Individual\nQuestion: What is the name of the first American woman to win the Nobel Prize ?\nType: Individua",
+     "S": " Group or organization of person\nQuestion: What is the name of the first American president to be born in a hospital ?\nType: Individual\nQuestion: What is the name of the first American president to be"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "primary|5.762|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.6666666666666667,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": 1.0
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.0
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": 0.6666666666666667
+   }
+  }
+ },
+ "primary|5.762|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.8706228921388308,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 1.8706228921388308
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.762|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.6384594110700416,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.6384594110700416
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.762|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.8191300702681124,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.8191300702681122
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "primary|5.762|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -0.09000000000000008,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.20800000000000007
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": 0.11800000000000001
+   }
+  }
+ },
+ "primary|5.762|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": 0.003999999999999915,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.208
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": 0.0019999999999998686
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -0.206
+   }
+  }
+ },
+ "h50|4.548|H:json_kv": {
+  "N": 50,
+  "E_K": 12,
+  "E_S": 5,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 14.0,
+  "official_pp": 14.000000000000002,
+  "routes": {
+   "K_win|FP16_right|loser_other": 12,
+   "S_win|FP16_right|loser_other": 5
+  },
+  "discordant": [
+   {
+    "h": "06d515ff269474247f2b05f9f6ab7f7e08df8107f97e4a9857df36360f412cd6",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "42bb0061-6cf0-427e-8695-dd253238e701",
+     "K": "42bb0061-6cf0-427e-8695-dd253238e701",
+     "S": "88747066-96c0-427e-8695-70253238e701"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "1313ea36eb71cf6fd976755027856561e68a4ac0155012e98ede8de275ed9c10",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "d4d5d70b-436b-4e4d-b508-d6a19abe709c",
+     "K": "d4d5d70b-436b-4e4d-b508-d6a19abe709c",
+     "S": "d4d5d70b-436b-400d-9610-666669999999"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "1f428f99bb91214d4fd14b0b6ee071e245b59006bf8dc8024b4112271b9a8661",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "c3e96da4-c203-4958-9e08-840e05ece3c4",
+     "K": "c3e96da4-c203-4958-9e08-840e05ece3c4",
+     "S": "c3e96da4-c203-4558-9e08-840e05ece3c4"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2ced20bacc74aadd14b935ac8b4d8611121c845a9a330daeafa5d4b4a94bd165",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "a792d88e-5f23-469c-b25a-be459cffd7ab",
+     "K": "a792d88e-5f23-469c-b25a-be459cffd7ab",
+     "S": "a792d88e-5f23-4330-8899-799999999999"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2fe458a0ab09685ebfb9d4c25da64fbcc4df3aea0f622c4da2ff6108d88035cc",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4e6ac40e-04d6-4eeb-8105-c23dacc8f1a4",
+     "K": "4e6ac40e-04d6-4eeb-8105-c23dacc8f1a4",
+     "S": "4e6ac40e-4348-4772-9990-49c7a1060cc7"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "374b7ac3c3b21f0c792b9eb015df04c1d6541b2396dad4a8396a74e867e83034",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "562e5da9-199d-431d-97c6-7149ab3f85dc",
+     "K": "562e5da9-199d-431d-97c6-7149ab3f85dc",
+     "S": "562e5da9-19d4-4883-9c1c-7149ab3f85dc"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "448d9ae8f69cdfdebb322c57f3de039cba17d83841ff75d46b78bb73b97b2f6b",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "57511a98-4561-40dc-92b2-9fdb05aa260f",
+     "K": "57511a98-4561-40dc-92b2-9fdb05aa260f",
+     "S": "57511a98-4561-4a0b-93a9-ca79c899acea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "462858f89517d322e46888bdb01d1e5910ad6f91029cba61752d2b37d174312e",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "K": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "S": "3b5dfb76-1743-4399-b33b-576a7ad9edea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "52991b9c9a9461549e99585bf36393de90e6ec78f31bd08334bfa7b39c6365dd",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "864f2a4b-3328-495c-ad32-8ecbdfef31c3",
+     "K": "864f2a4b-3328-495c-ad32-8ecbdfef31c3",
+     "S": "864f2a4b-3328-495c-9d32-8ecbdfef31c3"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "55e445d439dd08815963b3240745246b4d7d8f2f0d55667e679c5d5d74695968",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "6b6b36c0-28ad-4069-b0c4-81ccf8fe597d",
+     "K": "ea9e11b6-085d-4b59-b0ba-ee19ddd4e257",
+     "S": "6b6b36c0-28ad-4069-b0c4-81ccf8fe597d"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5c47c544f1e29ac40250389b620fc117e54cc7c31741826bd9be304356035d3b",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "c161251a-ae61-4f9b-aebe-399fbfa9cc9e",
+     "K": "c161251a-ae61-4f9b-aebe-399fbfa9cc9e",
+     "S": "c161251a-ae61-4f9b-88fb-12674f8a6a82"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "7190a81c26208275ed828ab90a4a6fe2c662716481ac0c6f9b4343caa2df53b4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "1071419b-4e58-4548-ad46-19db5cf88d1f",
+     "K": "1071419b-4e58-4548-9456-19db5cf88d1f",
+     "S": "1071419b-4e58-4548-ad46-19db5cf88d1f"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "72212794eb3a20fda38a145e600fed485831b23cb580f94482ed9904a0824180",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "01f1d968-40c7-425d-ac10-f14ed9370f5c",
+     "K": "01f1d968-40c7-425d-ac10-f14ed9370f5c",
+     "S": "1a4a5f2d-7047-41b4-a94a-bd6686ac7a99"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "7936d0e8dff05df60d21860b44d51f0aae6c7cf02b5c07fbf308f1da0a358d3f",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "12f1c869-c422-4253-8797-cb5a0961be01",
+     "K": "12f1c869-c422-4253-8797-cb5a0961be01",
+     "S": "12f1c869-c422-4253-8797-cb5a098c1e01"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "9d89835c69982ccce97842be918eabdfc62a11a24afaf27619f99e0792a40372",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "0ed8a77f-15c2-4f06-bda7-3da81e141b9f",
+     "K": "81ce311e-154c-4ef0-b0be-5b24ed144f2",
+     "S": "0ed8a77f-15c2-4f06-bda7-3da81e141b9f"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d7bdfeaca7df6f0b87b5958accc699500fb0803499bfb471eac99696a8451dd6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "a1419999-5424-49a5-846a-1775d0c7ec18",
+     "K": "a1419999-5424-49a5-846a-129c582c11d8",
+     "S": "a1419999-5424-49a5-846a-1775d0c7ec18"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f2b3202ee7b91dbf83dec9dee196d5c4b3ad0d743ec4ea7df91fcc3fe1ebceb4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "b8fc2da3-d75a-408f-b54d-0a1746b57173",
+     "K": "b8fc2da3-d75a-408f-bb37-ccba3f7a17fa",
+     "S": "b8fc2da3-d75a-408f-b54d-0a1746b57173"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:kilt_nq": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 4,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": 0.0,
+  "f_S": 0.25,
+  "corr_pp": -2.0,
+  "pres_pp": -4.0,
+  "official_pp": -6.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 3,
+   "K_win|FP16_right|loser_other": 1,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "141b10ce354bff34f7169b8dce486563807fb6cc10586457ea3319893d796eb3",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Southend Pier",
+     "K": "[answer] is the longest pier in the UK. The pier is located in the Isle of W",
+     "S": "Southend Pier"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5d38f1e60e8956bb483152d41b6cbd77288200a2d5d0df81c6914cb7f9512508",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "a Canaanite god associated with child sacrifice",
+     "K": "a biblical name for a Canaanite god associated with child sacrifice",
+     "S": "[answer] The term \"Molech\" is a biblical name for a Canaanite god"
+    },
+    "gen_tokens": {
+     "F": 10,
+     "K": 14,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "71e06620fa963a241983159ed79160863d161db7f9f853048f2213ec81d7736c",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Ajay Tyagi",
+     "K": "[answer]",
+     "S": "Ajay Tyagi"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 20,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "85c279386d21979597f513d1fa8ff6ae1936d157398032233062ed2f4ffd185b",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Season 8",
+     "K": "[answer] [answer] [answer] [answer] [answer] [answer] [answer",
+     "S": "The eighth season"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e96ed78097557cfa3b6f3150e0f5c54ef84814e328a7be32351bc0a2ef5350cc",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Christmas tree",
+     "K": "The star of the Southern Cross",
+     "S": "Christmas tree"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 7,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:kilt_triviaqa": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 4,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": -6.0,
+  "official_pp": -6.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 4,
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "a204018fbb3ced5c1585e6ac2441a7cc20923c6d2c645004c93439d4a936a5e0",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Northern shrimp",
+     "K": "[answer]",
+     "S": "Northern shrimp"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 20,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "bb6d3b79c2f18b952dad687898dc5cb8b1ee78a090e199640cb88456fefc1266",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "argentina",
+     "K": "[answer] [answer] [answer] [answer] [answer] [answer] [answer",
+     "S": "argentina"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 20,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "c795f431f4d1b8ac3522262bf8a5a134932164d73217820ee907b75cab37994a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Chile",
+     "K": "Morocco",
+     "S": "Chile"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d7c7f1e3d642b4d20e17e2ddf089f06c9f330b72ee5ab7de4b6bf89a33f11e33",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Victoria",
+     "K": "Victoria",
+     "S": "dark and bloody ground"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e1221c454117b3d7d04e030345d36a3efdcc6ef80b05b9641394c95f52e7d78f",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Johan Cruyff",
+     "K": "[answer] (1973\u201374 in English football) 1973",
+     "S": "Johan Cruyff"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 20,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:kilt_hotpotqa": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 8,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": 0.0,
+  "f_S": 0.125,
+  "corr_pp": -2.0,
+  "pres_pp": -10.0,
+  "official_pp": -12.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_right|loser_other": 7,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "0b1e6ec5e4e08866123f1d56b18b9653841e7b8f4ac425966e267037341eef2d",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Van Diemen's Land",
+     "K": "Van Diemen's Land",
+     "S": "Victoria, Australia"
+    },
+    "gen_tokens": {
+     "F": 6,
+     "K": 6,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "0b34134bc2bde82834937383603ebd1a4d7b5cac5593b9032c2d047aaafd12e4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "family",
+     "K": "[answer] [answer] [answer] [answer] [answer] [answer] [answer",
+     "S": "family"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5f5ef7b704e53defb5ca1ba0c737c58445e01d845c30815c9f46d3eebee02a53",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "ice hockey",
+     "K": "cross-country skiing",
+     "S": "ice hockey"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "721e46ba5c20d1085ef4264ba2a5920f29b07debdfa33dcc2bc9c46dd30bdba0",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Chad",
+     "K": "[answer] [answer] [answer] [answer] [answer] [answer] [answer",
+     "S": "The African country is Chad, and the region is Sila."
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "86fe5839771227587a3dba97a3d22a64f630f288311bf010e72c6162fce36112",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Surrey",
+     "K": "[answer] (Answer: [answer] (Answer: [answer] (Answer: [answer",
+     "S": "Chiddingford, Surrey"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 6
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "930f998ed050e729e744914df6355dc98efacdfbaa4986e9ff2155c89b9f2e68",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Del Amitri",
+     "K": "[answer] The Operation M.D. has had more members, as they have had more members,",
+     "S": "Del Amitri"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a7a4095d147289908d98828a6667577956c057d33cbb4afb1a90ed3e172513c5",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Tron",
+     "K": "The Million Dollar Duck",
+     "S": "Tron"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 5,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "bffe5c568219e28552afbb967667adf588db1db60e0b6aa172253363d75eeec7",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "1825",
+     "K": "1875",
+     "S": "1825"
+    },
+    "gen_tokens": {
+     "F": 6,
+     "K": 6,
+     "S": 6
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ce0fdf22b7b130a928a5c2996ac5d7b2b437ea753a9fb46c7e29124a392df911",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Squam Lake",
+     "K": "Squam Lake",
+     "S": "Lake Winnipesaukee"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d9f0d3b8aa43b874af9e4019e7b9b0a522f0c7721b0513b09e7ad9cdf10fc3f0",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Ellen Glasgow",
+     "K": "[Answer] [Answer] [Answer] [Answer] [Answer] [Answer] [Answer",
+     "S": "[answer]"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 20,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:kilt_popqa": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 4,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": -6.0,
+  "official_pp": -6.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 4,
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "13299f9b1f92c89cd5922f115a5307ccb9ebe54da7db75e81cee6a68b95cef97",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "documentary",
+     "K": "[answer]",
+     "S": "documentary"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5c574de5b7316e0ad44d7149f766c8172fa2e4b3e065287b4938dc34a619d010",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "composer and pianist",
+     "K": "[Answer] 1938",
+     "S": "[answer] is a German pianist, composer, and teacher. He was born in Cologne and"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 9,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "601e0a6e344e9e377d4d15fd27a13a3b3854c056e1aaebfad8176d440d3f144b",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Bolivia",
+     "K": "Peru",
+     "S": "Bolivia"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "6e01596a7a02bbc3e126ca6f893dfa518e5498ddd3adab9f6d5c9445500398bc",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "tennis",
+     "K": "tennis",
+     "S": "golf"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "c9fe5978ac56f8a4a491a651d95bed5b14a5fbe460c96ae2e654ec3a07f0d17a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "science fiction",
+     "K": "[answer]",
+     "S": "[answer] The Dying Night is a science fiction short story by American writer Isaac Asimov"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 20,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -5.141579999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": 0.4947999999999997
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -5.982760000000001
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.34638000000000013
+   }
+  }
+ },
+ "h50|4.548|H:icl_trec_coarse": {
+  "N": 50,
+  "E_K": 4,
+  "E_S": 4,
+  "W_K": 2,
+  "W_S": 1,
+  "f_K": 0.5,
+  "f_S": 0.25,
+  "corr_pp": 2.0,
+  "pres_pp": -2.0,
+  "official_pp": 0.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 3,
+   "K_win|FP16_right|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "03668ff33166fb68b712b848bb3cd987a0d2b147505eda80f2c5a59a129e7637",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "5",
+     "K": "0",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2a9ae57ff5c39170a8b25261edfb2da73757da65dd9002edeb993418cacd4ddb",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "2",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "2f1749999b23b8bb9a618382a762f43094a994be53a44b91195d9b5ea73c67f3",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "0",
+     "K": "1",
+     "S": "0"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "459940c3f349d141855ea6860b1e79b88704905f470ce5ce98408de4c8c88b6d",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4",
+     "K": "4",
+     "S": "0"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "677e35697a93d61ec54e7e7656012046d94e12bbeeaa166f5743e31092c517ed",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4",
+     "K": "1",
+     "S": "4"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "cf95cf521790e1f7e828e667c83d7cb628c02ef782c83eb04d71ce8f8c498262",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "4",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d61478ad4aeb2e65d368b1c85f7466b349f703822081fb903eb0183ad9c0b9bc",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "5",
+     "K": "2",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e764c7a84057448706151fdcf0a39049a6ea5619e15dc9760493636898f4d121",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "1",
+     "K": "1",
+     "S": "0"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:icl_trec_fine": {
+  "N": 48,
+  "E_K": 2,
+  "E_S": 8,
+  "W_K": 1,
+  "W_S": 3,
+  "f_K": 0.5,
+  "f_S": 0.375,
+  "corr_pp": -4.166666666666667,
+  "pres_pp": -8.333333333333334,
+  "official_pp": -12.5,
+  "routes": {
+   "S_win|FP16_right|loser_other": 5,
+   "S_win|FP16_wrong|loser_other": 3,
+   "K_win|FP16_right|loser_other": 1,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "061bd2c94c2105d3a0bef89de4d8d62f10d587b178845bc5f026cc60058d969d",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "44",
+     "K": "46",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "0adc3714b82c7c2e04b282e233e4f166e49cfb160e3f2695ebcb068c0ff79ba6",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "31",
+     "K": "31",
+     "S": "15"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "28fdb7f09f7d908a4d37b706227e67e76e3a05152f9507d3c02ca8cf47f2d10b",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "48",
+     "K": "1",
+     "S": "48"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "58a256facdcce866cbd8346e9ae56d38f4e34be3fbac264d2bc1d92a133a1a11",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "21",
+     "K": "17",
+     "S": "21"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "78c07e34c4a7013b6663eb5d5a7aea61df135f453e320d9548ced716861f5bf5",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "49",
+     "K": "37",
+     "S": "49"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "981249ff4d092ce8f4627f23cd66b9c3669dee54f30fb7aa4defd8142334c49b",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "18",
+     "K": "18",
+     "S": "30"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "be4633851a3c592b775e50327c6d5385ea6468f147573d926e5c0e8d6d227881",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "27",
+     "K": "22",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "c1327e292f77162f6772b47665fe44a657ef91c6b12d29d767cfa8af976ce824",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "26",
+     "K": "26",
+     "S": "31"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d7b18055dc6e1fba8fb507e3f1cea22abb0b237378f4cada1ebdcbff1cc75dbe",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "48",
+     "K": "17",
+     "S": "48"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "fdb56f0a4ea18f30154fb7273ec1db59e885f70e67650a087e692c1a27f0ddb8",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "26",
+     "K": "31",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:icl_banking77": {
+  "N": 50,
+  "E_K": 3,
+  "E_S": 7,
+  "W_K": 2,
+  "W_S": 0,
+  "f_K": 0.6666666666666666,
+  "f_S": 0.0,
+  "corr_pp": 4.0,
+  "pres_pp": -12.0,
+  "official_pp": -8.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 6,
+   "K_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_right|loser_empty": 1,
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "30581a885b4d8beb4d5c32553aff1189fdd8107b9819a76fcceaed057efd65c6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "44",
+     "K": "24",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3890fba551912c7ac67eb7e34798a67a75969aa37a64ff5a50d79da5fdd3af00",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "27",
+     "K": "2",
+     "S": "21"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3f7ab0a252adb3d21e70d7c9f0fb0702216a895e30a4c08dae7b44a80d0ff15a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "47",
+     "K": "76",
+     "S": "47"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "7b0107a66797c0c6cfadafd2b10867e86671b47280d8a620951ee3d541b5f25b",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "26",
+     "K": "76",
+     "S": "26"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "861d9732e9ff057daeece66fcc3bc28b7cb4cc1fba313bf7c356529fb82a672c",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "44",
+     "K": "",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 2,
+     "S": 4
+    },
+    "loser_out_type": "empty"
+   },
+   {
+    "h": "90540df3e33998cf934e0b1793e5257d84daf0bfef9d7a37f7dd1c2a43b9a53f",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "44",
+     "K": "2",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a6381407a2c558fbc7509eeea4fe7078533f7b99014fc82045033b47fe5fb290",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "38",
+     "K": "30",
+     "S": "38"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b287506f1ecc78c06a58e7d09356ab12e45bb1ed77e3d621d56530d21b6af037",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "56",
+     "K": "43",
+     "S": "56"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d64627bc358ce94e281094be26130323d5169fd81b36f835c7b47f902025d6a9",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "40",
+     "K": "40",
+     "S": "6"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e2fc58e9e95524e469d2c97633ca9ac7d274a0fd28e855aa977fcb5c227da765",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "53",
+     "K": "34",
+     "S": "53"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|H:icl_clinic150": {
+  "N": 50,
+  "E_K": 5,
+  "E_S": 3,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 4.0,
+  "official_pp": 4.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 3,
+   "K_win|FP16_right|loser_other": 5
+  },
+  "discordant": [
+   {
+    "h": "0133d9d2641782372f7a89389005ccf7841fd7aa50048ba004153c0a5061122e",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "64",
+     "K": "8",
+     "S": "64"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3d98ee9e7a31c25dcfa11cb4da72e708697ae09b7e988546504e286a2b0d77b8",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "7",
+     "K": "7",
+     "S": "106"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3f0d615068bc7037b08167cc3c4051eb31e7f65578df4efd9fb4a523c7841f45",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "32",
+     "K": "32",
+     "S": "141"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "4bfc21e736b613a3ff4c0e908ee783957773bb328e7d9ccf65eb829484e70e0a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "48",
+     "K": "135",
+     "S": "48"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 5,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "60c968c8812e580afbacc252a41c6070aa481a485e851bf79a23623abc7f4cca",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "8",
+     "K": "40",
+     "S": "8"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "6d19106c6776167e12cabc015c869ef2e7f957ba6eb28aabbd9ef01c9902f5f0",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "92",
+     "K": "92",
+     "S": "93"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b3a05d182c775e58689bca134e4ee8f38db5cd53a24b74a73bbde1d33b050439",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "147",
+     "K": "147",
+     "S": "107"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 5,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ce84579d0a06963115d66539e4d25a969f7a3b658c6c990bddf8357d596cce1a",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "95",
+     "K": "95",
+     "S": "85"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -10.131813150274555,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": 0.2552804438879644
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": -10.131140992141763
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.2559526020207539
+   }
+  }
+ },
+ "h50|4.548|L:trec": {
+  "N": 200,
+  "E_K": 6,
+  "E_S": 7,
+  "W_K": 3,
+  "W_S": 3,
+  "f_K": 0.5,
+  "f_S": 0.42857142857142855,
+  "corr_pp": 0.0,
+  "pres_pp": -0.5,
+  "official_pp": -0.5,
+  "routes": {
+   "K_win|FP16_wrong|loser_repeat": 2,
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_right|loser_repeat": 4,
+   "K_win|FP16_right|loser_repeat": 1,
+   "S_win|FP16_wrong|loser_repeat": 1,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "08503a335bf5407db2f19dd58a17c087e7930a0678771b89686c229bae6716ec",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first comp",
+     "K": " Definition of something\nQuestion: What is the name of the first and the second and the third and the fourth and the fifth and the sixth and the seventh and the eighth and the ninth and the tenth and ",
+     "S": " Other entity\nQuestion: What is the name of the first computer to be used in the world ?\nType: Product\nQuestion: What is the name of the first computer to be used in the world ?\nType: Product\nQuestion"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "159778ae58babca2075fb7a3e52abc74c93ad61423c5f0f0ce5011d39b147d57",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Expression abbreviated\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQues",
+     "K": " Expression abbreviated\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQu",
+     "S": " Definition of something\nQuestion: What is the name of the first and only known person to have been born in the 1900s and died in the 1900s ?\nType: Other person\nQuestion: What is the name of the first"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "20de1396690f1c051b2ea6cd61bf55fd5836b9f31c7fd2edb46eafe38c0ba2d1",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Disease and medicine\nQuestion: What is the name of the first American woman to win the Miss Universe title ?\nType: Individual\nQuestion: What is the name of the first American woman to win the Miss Un",
+     "K": " Definition of\nQuestion: What is the name of the first and second and third and fourth and fifth and sixth and seventh and eighth and ninth and tenth and eleventh and twelfth and thirteenth and fourte",
+     "S": " Definition of something\nQuestion: What is the name of the first film ever made ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first film ever made ?\nType: Inventio"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "231e22808999e5f77119b28b170c196ca2be5af789cefa32075caa81e06053ff",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Distance, linear measure\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is th",
+     "K": " Measurement\nQuestion: What is the width of a football field ?\nType: Measurement\nQuestion: What is the width of a football field ?\nType: Measurement\nQuestion: What is the width of a football field ?\nT",
+     "S": " Distance, linear measure\nQuestion: What is the name of the first American football team to win a championship ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "53350e60d39b931829ee2745b179bd6d2985cd75c8434aa6724d20962d18e3a0",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: I",
+     "K": " Other location\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: I",
+     "S": " Other entity\nQuestion: What is the name of the first and only known person to have been born in the 1900s and died in the 1900s ?\nType: Individual\nQuestion: What is the name of the first and only kno"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "9727111aa4ae7296d2e371673e0b394c419a9020cd64be9727766093fc6b8d0d",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Date\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\n",
+     "K": " Definition of something\nQuestion: What is the definition of a `` `` ?\nType: Definition of something\nQuestion: What is the definition of a `` `` ?\nType: Definition of something\nQuestion: What is the d",
+     "S": " Date\nQuestion: What is the name of the first and only known person to have survived a heart attack ?\nType: Individual\nQuestion: What is the name of the first and only known person to have survived a "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "9a3c421d76c303e3f167bf7a4b9b054e4d3a6a014da216eefafd0fcf2a06a4d8",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Definition of something\nQuestion: What is the name of the first American president to have been born in the 1900s ?\nType: Individual\nQuestion: What is the name of the first American president to have",
+     "S": " Other entity\nQuestion: What is the name of the first American to be born in the United States ?\nType: Other entity\nQuestion: What is the name of the first American to be born in the United States ?\nT"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "9da78a746cbf3b943cfc7262556b999a63958c4784a616318e83b216913bb6b4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Element and substance\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who ",
+     "K": " Definition of something\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQuestion: What is the name of the planet that the Ewoks live on ?\nType: Other location\nQ",
+     "S": " Element and substance\nQuestion: What is the name of the `` 10000000000000000000000000000000000000000000000000"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a505a85ece18857da570a7b21e4444922dd893e14a7455ef417929d69dd3fd77",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of ",
+     "K": " Invention, book and other creative piece\nQuestion: What is the name of the first movie that was ever made ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first movi",
+     "S": " Definition of something\nQuestion: What is the name of the first computer to be sold in the world ?\nType: Product\nQuestion: What is the name of the first computer to be sold in the world ?\nType: Produ"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a916609ef70232d30a1cea8d7b5a6cb6789ed899f38f4da649947b0c8624bfa4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Weight, mass and volume\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Number of something\nQuestion: What is the name of the first person to be born in the world ?\nType: Individual\nQuestion: What is the name of the first person to be born in the world ?\nType: Individual",
+     "S": " Weight\nQuestion: What is the name of the first American to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American to be born in the United States ?\nType: Ind"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "e38bd79a72e1b8bfc430ce924a3fec348da5b5b18843465fdc86dd9c77943792",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Other location\nQuestion: What is the name of the first American to be born in space ?\nType: Individual\nQuestion: What is the name of the first American to be born in space ?\nType: Individual\nQuestion",
+     "K": " Other entity\nQuestion: What is the name of the 1960 film that was the first to be released in the United States ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1960",
+     "S": " Other location\nQuestion: What is the name of the 1990s film that was the first to be released in the 1990s ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1990s fil"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "eaadf4e985169a753c6968544baba177e27bed6e5b23f23536ebf91f6e7d316f",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Color\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual",
+     "K": " Other entity\nQuestion: What is the name of the game that Garry Kasparov plays ?\nType: Sport\nQuestion: What is the name of the game that Garry Kasparov plays ?\nType: Sport\nQuestion: What is the name o",
+     "S": " Color\nQuestion: What is the name of the game that the game of the year is the game of the year ?\nType: Definition of something\nQuestion: What is the name of the game that the game of the year is the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Group or organization of person\nQuestion: What is the name of the first American to be born in the 1900s ?\nType: Individual\nQuestion: What is the name of the first American to be born in the 1900s ?\n",
+     "S": " Animal\nQuestion: What is the name of the old man who is the main character of the film `` The Old Man '' ?\nType: Individual\nQuestion: What is the name of the old man who is the main character of the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|4.548|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.7574536574536577,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": -0.9409090909090909
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.37948717948717936
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": -0.1960317460317461
+   }
+  }
+ },
+ "h50|4.548|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.1727750417732747,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -1.1727750417732747
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|4.548|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.7141639243885505,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.7141639243885504
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|4.548|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -3.333662180423454,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -3.3336621804234534
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|4.548|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -5.514000000000001,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": -0.024
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -3.531999999999999
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": -1.9579999999999997
+   }
+  }
+ },
+ "h50|4.548|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -4.445999999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": -0.12
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": -3.2199999999999998
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -1.1059999999999999
+   }
+  }
+ },
+ "h50|5.155|H:json_kv": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 2.0,
+  "official_pp": 2.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "462858f89517d322e46888bdb01d1e5910ad6f91029cba61752d2b37d174312e",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "K": "3b5dfb76-1743-4bff-a33b-576a7ad9edea",
+     "S": "3b5dfb76-1743-41bf-833b-576a7ad9edea"
+    },
+    "gen_tokens": {
+     "F": 100,
+     "K": 100,
+     "S": 100
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:kilt_nq": {
+  "N": 50,
+  "E_K": 3,
+  "E_S": 0,
+  "W_K": 2,
+  "W_S": 0,
+  "f_K": 0.6666666666666666,
+  "f_S": null,
+  "corr_pp": 4.0,
+  "pres_pp": 2.0,
+  "official_pp": 6.0,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 2,
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "1014443ea371ff51d7ae91f9ca7c5c24c76653f5a32a82d7b3bd8dee9c1d0a02",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "downmixing",
+     "K": "panning",
+     "S": "mono downmix"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "71e06620fa963a241983159ed79160863d161db7f9f853048f2213ec81d7736c",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Ajay Tyagi",
+     "K": "Ajay Tyagi",
+     "S": "M. Damodaran"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 5,
+     "S": 6
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "85c279386d21979597f513d1fa8ff6ae1936d157398032233062ed2f4ffd185b",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Season 8",
+     "K": "The eighth and final season of the fantasy drama television series \"Game of Thrones\", produced by HBO,",
+     "S": "[answer]"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 9
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:kilt_triviaqa": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": 0.0,
+  "f_S": 1.0,
+  "corr_pp": -2.0,
+  "pres_pp": 4.0,
+  "official_pp": 2.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "56295b1c4d46a8dd2bd1ec9e51158f479c40b40d949925d152ef3fb04d2442e1",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "federal",
+     "K": "federal",
+     "S": "federation"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "df931ce66309a879fe4b08fd4907bb661485cd7a993a551e93f712c0ee416bd4",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Lithuania",
+     "K": "Russia",
+     "S": "Belarus"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f6984f4c3c4054f8d6f48a8a0906c9f0d59b6ac1de91e7e30d7dc27e56109c8c",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Florida Strait",
+     "K": "Florida Strait",
+     "S": "delta"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:kilt_hotpotqa": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 2,
+  "W_K": 1,
+  "W_S": 0,
+  "f_K": 1.0,
+  "f_S": 0.0,
+  "corr_pp": 2.0,
+  "pres_pp": -4.0,
+  "official_pp": -2.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "0b1e6ec5e4e08866123f1d56b18b9653841e7b8f4ac425966e267037341eef2d",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Van Diemen's Land",
+     "K": "Tasmania",
+     "S": "Van Diemen's Land"
+    },
+    "gen_tokens": {
+     "F": 6,
+     "K": 2,
+     "S": 6
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "c038cc44b6141447f6a088b40ba642fa8240ae717b7a110ea2382e4841c1c175",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Korean Jindo",
+     "K": "Taigan",
+     "S": "Korean Jindo"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d8f7c9f4c10f613bfc64c774a2f73d7d94ede66c7907be4669705464817d48de",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Central Park",
+     "K": "Flushing Meadows\u2013Corona Park",
+     "S": "Central Park"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 8,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:kilt_popqa": {
+  "N": 50,
+  "E_K": 3,
+  "E_S": 1,
+  "W_K": 1,
+  "W_S": 1,
+  "f_K": 0.3333333333333333,
+  "f_S": 1.0,
+  "corr_pp": 0.0,
+  "pres_pp": 4.0,
+  "official_pp": 4.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "21e80daa9e8f4bc2d7eff66b8503ea678eeeff362b1f883bd2672b7b44a6730d",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "rock",
+     "K": "rock",
+     "S": "[answer]"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 20
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5c598d85cc79c1ec42b6ba01b26ebbadc831746a76cee700a972d4a2d4e7c5ba",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "romance",
+     "K": "The genre of \"Tempting Danger\" is contemporary paranormal romance.",
+     "S": "romantic suspense"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 20,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d84a537c53bdb04a0324706fae5fafabeccede8d95b6970e28b2d57bcb54bb5a",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "actor",
+     "K": "Actor",
+     "S": "news anchor"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ed0a5c202da7597f0842ac09ee96de1cb57d243f1851da838edbd626ee0b899a",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "hip hop",
+     "K": "The genre of \"Loose\" is not explicitly mentioned in the provided documents, but it is associated",
+     "S": "[answer]"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 20,
+     "S": 8
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": 0.4758599999999997,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": -1.66242
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": 1.8561399999999995
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.28214000000000006
+   }
+  }
+ },
+ "h50|5.155|H:icl_trec_coarse": {
+  "N": 50,
+  "E_K": 5,
+  "E_S": 0,
+  "W_K": 5,
+  "W_S": 0,
+  "f_K": 1.0,
+  "f_S": null,
+  "corr_pp": 10.0,
+  "pres_pp": 0.0,
+  "official_pp": 10.0,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 5
+  },
+  "discordant": [
+   {
+    "h": "191546721afd37bec201b97b735a5285f879972ca1d72c30d53bc9c786598e32",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "4",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "4dc73ae1d1f1ea6462232b1ddf563db5b8a1d3744c4702dc90b5c8bda02ae4bb",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "1",
+     "K": "2",
+     "S": "4"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e1697f2f68a320fe912b450c6ec71c25faa63e1b842570ab96972dff35efa8f7",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "3",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e764c7a84057448706151fdcf0a39049a6ea5619e15dc9760493636898f4d121",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "1",
+     "K": "0",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f23d1019b4220dd45bc858fb2e33ce40830c0efd527fdb16fe0efebd37d2f47e",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4",
+     "K": "2",
+     "S": "4"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:icl_trec_fine": {
+  "N": 48,
+  "E_K": 0,
+  "E_S": 2,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": null,
+  "f_S": 0.5,
+  "corr_pp": -2.0833333333333335,
+  "pres_pp": -2.0833333333333335,
+  "official_pp": -4.166666666666666,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "6aad3d6aa60bce53e12375d1a4b95a58bc7d5c70d0d16e4427b7a5acfd5b09b8",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "36",
+     "K": "36",
+     "S": "33"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ef189bb1b63419949faaebc2a71f83e0f91c42dba542650bf0e2f918c5053548",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "29",
+     "K": "24",
+     "S": "29"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:icl_banking77": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 2,
+  "W_K": 0,
+  "W_S": 2,
+  "f_K": 0.0,
+  "f_S": 1.0,
+  "corr_pp": -4.0,
+  "pres_pp": 4.0,
+  "official_pp": 0.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 2
+  },
+  "discordant": [
+   {
+    "h": "152cf4662af835cccd34f52832abfc815393b9907b59ef32be185698c8da9362",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "5",
+     "K": "5",
+     "S": "34"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a2e6cb4133489d1d0c7c0e07b9a079e0f2586b4367b90b234a01ba8d815bf5fd",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "30",
+     "K": "30",
+     "S": "51"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f22c4ab269c8809610f60e1ea51c677b9f17d4f6e1cda3389f668d9ab2367c92",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "50",
+     "K": "50",
+     "S": "48"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "fd6b542178be8212d736e596d342d4f496af52e3ce0f1ff9ba9a7f2da8af1bbe",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "61",
+     "K": "61",
+     "S": "60"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|H:icl_clinic150": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 3,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": 0.0,
+  "f_S": 0.3333333333333333,
+  "corr_pp": -2.0,
+  "pres_pp": 0.0,
+  "official_pp": -2.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 2,
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "41c4e7b4d86f3ae01762af0e67baae5768a80d2d995f163ce3dfe51ae79bed65",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "128",
+     "K": "95",
+     "S": "128"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "51c5f7eb87d3e3e08d168eada6316eed47b3d221b00f7cf53079ab3eba3f3112",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "12",
+     "K": "124",
+     "S": "12"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 5,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b3a05d182c775e58689bca134e4ee8f38db5cd53a24b74a73bbde1d33b050439",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "147",
+     "K": "147",
+     "S": "38"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 5,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ce5b24eef51841331975149726c2918b932986bf2d5d398dd0b74eaefabd5786",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "43",
+     "K": "43",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d766c192aafe4ca7a2b3951e768935c362c483960811d13355577e70b30288c6",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "27",
+     "K": "27",
+     "S": "117"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 3.331743420702053,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.896028496868833
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": 4.411117324699255
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.18334540712836844
+   }
+  }
+ },
+ "h50|5.155|L:trec": {
+  "N": 200,
+  "E_K": 3,
+  "E_S": 6,
+  "W_K": 1,
+  "W_S": 3,
+  "f_K": 0.3333333333333333,
+  "f_S": 0.5,
+  "corr_pp": -1.0,
+  "pres_pp": -0.5,
+  "official_pp": -1.5,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_right|loser_repeat": 3,
+   "S_win|FP16_wrong|loser_other": 2,
+   "K_win|FP16_right|loser_repeat": 2,
+   "S_win|FP16_wrong|loser_repeat": 1
+  },
+  "discordant": [
+   {
+    "h": "0ca3db3430d914b762993653559a76878b1a01d01fd1cd90263f5b86e5fdce58",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Institution\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: Invention, b",
+     "K": " Group or organization of person\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American a",
+     "S": " Invention, book and other creative piece\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "0e7960392633dac7f836dce8289c908a1705711031f96f645df2d142ee9feb0a",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Element and substance\nQuestion: What is the difference between a poster and a print ?\nType: Description of something\nQuestion: What is the difference between a poster and a print ?\nType: Description ",
+     "S": " Definition of something\nQuestion: What is the name of the first American president 's wife ?\nType: Individual\nQuestion: What is the name of the first American president 's son ?\nType: Individual\nQues"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "2450f07f0272f562b7fce3bf4e02af963d93ce698fa4cf0fe4d9de4810a043e7",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first American president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first American president to be born in the ",
+     "K": " Animal\nQuestion: What is the name of the 1994 movie that was the first to be released in the United States ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the 1994 movi",
+     "S": " Plant\nQuestion: What is the name of the first American president to be assassinated ?\nType: Individual\nQuestion: What is the name of the first American president to be assassinated ?\nType: Individual"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Definition of something\nQuestion: What is the name of the company that makes the `` American Girl '' doll collection ?\nType: Group or organization of person\nQuestion: What is the name of the company ",
+     "S": " Expression abbreviated\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be b"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "6fdd2954b8708344634ecc052aa51fa076a2b06b78d67a43593f1d7a707c172c",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first American president to be b",
+     "K": " Definition of something\nQuestion: What is the name of the famous American poet who wrote `` The Waste Land '' ?\nType: Individual\nQuestion: What is the name of the famous American poet who wrote `` Th",
+     "S": " Definition of chemistry\nQuestion: What is the name of the first American president who was not born in the U.S. ?\nType: Individual\nQuestion: What is the name of the first American president who was n"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "814b55840f8df08dcf65dfe57599e6d1c761244fcec9fa5b962b7c3df3d9ae92",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: ",
+     "K": " Disease and medicine\nQuestion: What is the difference between a cat and a dog ?\nType: Description of something\nQuestion: What is the difference between a cat and a dog ?\nType: Description of somethin",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "88eb5fed44c4ba82e6ace6ffb1b71effe9bb22d89ffbbb39fdb088765b073bdb",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Distance, linear measure\nQuestion: What is the name of the first person to be born in the 20th century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century",
+     "K": " Distance, linear measure\nQuestion: What is the name of the famous American who was born in the 18th century and died in the 19th century ?\nType: Individual\nQuestion: What is the name of the famous Am",
+     "S": " Number of something\nQuestion: What is the name of the famous 19th century American author who wrote the book `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b4b14fe4a9f81f58aca7731ef15c033cdde4f212fbd4ad1e9ec2b60caae9aefb",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first computer virus ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first computer virus ?\nType: Inventio",
+     "K": " Disease and medicine\nQuestion: What is the name of the disease that causes the body to attack itself ?\nType: Disease and medicine\nQuestion: What is the name of the disease that causes the body to att",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fe27675aa8852dd1fb87f9d7298b1835fb821b1f98fa049802060185307828f5",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Product\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the fir",
+     "K": " Product\nQuestion: What is the name of the first American to go to space ?\nType: Individual\nQuestion: What is the name of the first American to go to space ?\nType: Individual\nQuestion: What is the nam",
+     "S": " Element and substance\nQuestion: What is the name of the first American to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American to be born in the United Sta"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.155|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.003968253968254,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": 0.8333333333333335
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": -0.27380952380952384
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": 0.4444444444444445
+   }
+  }
+ },
+ "h50|5.155|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.884707104716093,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 1.8847071047160933
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.155|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.15652866089564202,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.15652866089564202
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.155|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.29386764828102685,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.29386764828102685
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.155|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -0.4699999999999999,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": 0.098
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.598
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": 0.03000000000000003
+   }
+  }
+ },
+ "h50|5.155|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": 1.382,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.10999999999999999
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": 0.5180000000000001
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": 0.7540000000000001
+   }
+  }
+ },
+ "h50|5.357|H:json_kv": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "h50|5.357|H:kilt_nq": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 2,
+  "W_K": 1,
+  "W_S": 2,
+  "f_K": 1.0,
+  "f_S": 1.0,
+  "corr_pp": -2.0,
+  "pres_pp": 0.0,
+  "official_pp": -2.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "16256560fd885564d7633bdd3f4bb4e79ec4a081764266f2b88c72f4d14427cd",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "big-box store",
+     "K": "Walmart is a prime example of a hybrid organization.",
+     "S": "Walmart is a prime example of a multinational retail corporation"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 11
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "5088d016048e4706188a62e6d6a53274c8a01ffb198d6d6ca60badd313d74fbe",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Christian Coleman",
+     "K": "Bo Jackson",
+     "S": "John Ross"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "85c279386d21979597f513d1fa8ff6ae1936d157398032233062ed2f4ffd185b",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Season 8",
+     "K": "The eighth and final season of the fantasy drama television series \"Game of Thrones\", produced by HBO,",
+     "S": "Season 8"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:kilt_triviaqa": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 1,
+  "f_K": null,
+  "f_S": 1.0,
+  "corr_pp": -2.0,
+  "pres_pp": 0.0,
+  "official_pp": -2.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "df931ce66309a879fe4b08fd4907bb661485cd7a993a551e93f712c0ee416bd4",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Lithuania",
+     "K": "Lithuania",
+     "S": "Belarus"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:kilt_hotpotqa": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1,
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "d5cf2b1ebb6c9a42b46e1bad5f46c19f7080ab37ffae3ee6c16ddb21ee00bf14",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "an album",
+     "K": "album",
+     "S": "single"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d8f7c9f4c10f613bfc64c774a2f73d7d94ede66c7907be4669705464817d48de",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Central Park",
+     "K": "Flushing Meadows\u2013Corona Park",
+     "S": "Central Park"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 8,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:kilt_popqa": {
+  "N": 50,
+  "E_K": 1,
+  "E_S": 3,
+  "W_K": 1,
+  "W_S": 1,
+  "f_K": 1.0,
+  "f_S": 0.3333333333333333,
+  "corr_pp": 0.0,
+  "pres_pp": -4.0,
+  "official_pp": -4.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_right|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "5c598d85cc79c1ec42b6ba01b26ebbadc831746a76cee700a972d4a2d4e7c5ba",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "romance",
+     "K": "romance",
+     "S": "contemporary paranormal romance"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "9d83fe009e5bda61d9da75400e28511f232762f249e0d2850a4a05e3833fe5d7",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "telenovela",
+     "K": "drama",
+     "S": "telenovela"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 2,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a3047af1c57d48cb24cd723445901f56b58f590d0cdae643cad50a4a8fa23bb3",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "MMORPG",
+     "K": "[answer]",
+     "S": "MMORPG"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 8,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ff0309a0d37cd1b4abd945621d21a85adbd72953290897ff2c1b3d7dde24dd94",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "film",
+     "K": "adventure",
+     "S": "film"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 2,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -6.22158,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": 0.18603999999999982
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -5.4382
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": -0.96942
+   }
+  }
+ },
+ "h50|5.357|H:icl_trec_coarse": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 0,
+  "W_K": 2,
+  "W_S": 0,
+  "f_K": 1.0,
+  "f_S": null,
+  "corr_pp": 4.0,
+  "pres_pp": 0.0,
+  "official_pp": 4.0,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 2
+  },
+  "discordant": [
+   {
+    "h": "191546721afd37bec201b97b735a5285f879972ca1d72c30d53bc9c786598e32",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "4",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e147fcb6bf9a2b575316c4e39250177f5424cb4bb6d307d03aa05f8a2b28420f",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "0",
+     "K": "1",
+     "S": "0"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:icl_trec_fine": {
+  "N": 48,
+  "E_K": 2,
+  "E_S": 1,
+  "W_K": 1,
+  "W_S": 0,
+  "f_K": 0.5,
+  "f_S": 0.0,
+  "corr_pp": 2.0833333333333335,
+  "pres_pp": 0.0,
+  "official_pp": 2.083333333333333,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1,
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "4c8972c3cb59cbba5a937f0193cc12974105fb3dc6dd9f5b7abbe3b098dc52f9",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "5",
+     "K": "5",
+     "S": "23"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "772808df813bbed2472bb908f4612a29a15eb4e847c3c3d2a67fa7e443139658",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "16",
+     "K": "18",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ef189bb1b63419949faaebc2a71f83e0f91c42dba542650bf0e2f918c5053548",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "29",
+     "K": "24",
+     "S": "29"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:icl_banking77": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 2,
+  "W_K": 1,
+  "W_S": 2,
+  "f_K": 0.5,
+  "f_S": 1.0,
+  "corr_pp": -2.0,
+  "pres_pp": 2.0,
+  "official_pp": 0.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 2,
+   "K_win|FP16_right|loser_other": 1,
+   "K_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "517f7443722fd6517677d2d55053314d644357fb19b3744ab5c52a38b91825e9",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "66",
+     "K": "66",
+     "S": "7"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a6381407a2c558fbc7509eeea4fe7078533f7b99014fc82045033b47fe5fb290",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "38",
+     "K": "38",
+     "S": "30"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "aeb05fc6cdd7656870f16f479fd54d998bc4c5e79a98b79bee7c54c885f6e8cb",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "5",
+     "K": "42",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e2fc58e9e95524e469d2c97633ca9ac7d274a0fd28e855aa977fcb5c227da765",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "53",
+     "K": "53",
+     "S": "34"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|H:icl_clinic150": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 3,
+  "W_K": 0,
+  "W_S": 2,
+  "f_K": null,
+  "f_S": 0.6666666666666666,
+  "corr_pp": -4.0,
+  "pres_pp": -2.0,
+  "official_pp": -6.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "1666bf3fef4e84ad6be0797a47eb270929816dd8a056845de92b2d5675b0de3d",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "26",
+     "K": "26",
+     "S": "18"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "6b59cdfcbe95ea0139da85b1bbb55bf07413862a94b0296dcb891ec32613e018",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "112",
+     "K": "93",
+     "S": "112"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d766c192aafe4ca7a2b3951e768935c362c483960811d13355577e70b30288c6",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "27",
+     "K": "27",
+     "S": "117"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.8899408992750693,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.02275273745861977
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": -1.591327897576243
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": -0.27586026424020627
+   }
+  }
+ },
+ "h50|5.357|L:trec": {
+  "N": 200,
+  "E_K": 3,
+  "E_S": 8,
+  "W_K": 2,
+  "W_S": 4,
+  "f_K": 0.6666666666666666,
+  "f_S": 0.5,
+  "corr_pp": -1.0,
+  "pres_pp": -1.5,
+  "official_pp": -2.5,
+  "routes": {
+   "S_win|FP16_wrong|loser_repeat": 3,
+   "K_win|FP16_right|loser_repeat": 1,
+   "S_win|FP16_right|loser_repeat": 4,
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_wrong|loser_other": 1,
+   "K_win|FP16_wrong|loser_repeat": 1
+  },
+  "discordant": [
+   {
+    "h": "0ca3db3430d914b762993653559a76878b1a01d01fd1cd90263f5b86e5fdce58",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Institution\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: Invention, b",
+     "K": " Institution\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American ",
+     "S": " Group or organization of person\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "159778ae58babca2075fb7a3e52abc74c93ad61423c5f0f0ce5011d39b147d57",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Expression abbreviated\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQuestion: What is the name of the first person to walk on the moon ?\nType: Individual\nQues",
+     "K": " Expression abbreviated\nQuestion: What is the name of the famous 19th century American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous 19th centur",
+     "S": " Definition of something\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author wh"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "1d47c768317d2127bba57bdb05ba2aab01389af2f1a9a50ca0a48b2c67299ea9",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Other entity\nQuestion: What is the name of the first person to be born in space ?\nType: Individual\nQuestion: What is the name of the first person to be born in space ?\nType: Individual\nQuestion: What",
+     "K": " Other entity\nQuestion: What is the name of the famous American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The S",
+     "S": " Other location\nQuestion: What is the name of the famous American author who wrote `` The Scarlet Letter '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Expression abbreviated\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is th",
+     "S": " Definition of something\nQuestion: What is the name of the famous American author who wrote `` The Grapes of Wrath '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wr"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "7d8238f2ef1757cdd52a1f35024b4193dfd9dedbaf3de6693285263873ff9ab8",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Event\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first",
+     "K": " Event\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote `` The Old",
+     "S": " Group or organization of person\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American a"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "814b55840f8df08dcf65dfe57599e6d1c761244fcec9fa5b962b7c3df3d9ae92",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first American satellite ?\nType: Invention, book and other creative piece\nQuestion: What is the name of the first American satellite ?\nType: ",
+     "K": " Disease and medicine\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the ",
+     "S": " Definition of something\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is t"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "8988600201e97ab7ca66cdd0070d86c547f39a353c50302b4fd2ed95d760b4d4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Description of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be",
+     "S": " Definition of something\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "a5e8a941e7c14ce99081295b26d9c6f470a8235ba6ba852546eacec7757042df",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Disease and medicine\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the first computer virus ?\nType: Product\nQuestion: What is the name of the fi",
+     "K": " Definition of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American",
+     "S": " Disease and medicine\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American po"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a7e10d9ca3593097f84f716039d0fd46fc0553db29fa43069988e147d10bc65b",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Element and substance\nQuestion: What is the name of the first U.S. president to be born in the 19th century ?\nType: Individual\nQuestion: What is the name of the first U.S. president to be born in the",
+     "K": " Element and substance\nQuestion: What is the name of the famous 19th century American author who wrote about the American West ?\nType: Individual\nQuestion: What is the name of the famous 19th century ",
+     "S": " Definition of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a916609ef70232d30a1cea8d7b5a6cb6789ed899f38f4da649947b0c8624bfa4",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Weight, mass and volume\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be ",
+     "K": " Other number\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of ",
+     "S": " Weight, mass, volume\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Animal\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the fi",
+     "S": " Equivalent term\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name of the first American president ?\nType: Individual\nQuestion: What is the name "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.357|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -1.3166666666666669,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": -0.25
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.4333333333333333
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": -1.5
+   }
+  }
+ },
+ "h50|5.357|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": -0.8081048462721002,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": -0.8081048462721003
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.357|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.5059227534819839,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.5059227534819839
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.357|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.12538463844091546,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.12538463844091546
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.357|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -1.3980000000000001,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": -0.1
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.16599999999999998
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": -1.132
+   }
+  }
+ },
+ "h50|5.357|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -2.076,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.003999999999999992
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": -1.27
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -0.81
+   }
+  }
+ },
+ "h50|5.762|H:json_kv": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 0.0,
+  "official_pp": 0.0,
+  "routes": {},
+  "discordant": [],
+  "kind": "binary"
+ },
+ "h50|5.762|H:kilt_nq": {
+  "N": 50,
+  "E_K": 4,
+  "E_S": 1,
+  "W_K": 4,
+  "W_S": 1,
+  "f_K": 1.0,
+  "f_S": 1.0,
+  "corr_pp": 6.0,
+  "pres_pp": 0.0,
+  "official_pp": 6.0,
+  "routes": {
+   "S_win|FP16_wrong|loser_other": 1,
+   "K_win|FP16_wrong|loser_other": 4
+  },
+  "discordant": [
+   {
+    "h": "5088d016048e4706188a62e6d6a53274c8a01ffb198d6d6ca60badd313d74fbe",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Christian Coleman",
+     "K": "Christian Coleman",
+     "S": "John Ross"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "85c279386d21979597f513d1fa8ff6ae1936d157398032233062ed2f4ffd185b",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Season 8",
+     "K": "The eighth and final season of the fantasy drama television series \"Game of Thrones\", produced by HBO,",
+     "S": "season 8"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 20,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a87698bbd38485f9eb4269f1c1646801532f0ceb7590afcd568544ce294da34a",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "ceinture fl\u00e9ch\u00e9e",
+     "K": "Bonhomme Carnaval",
+     "S": "ceinture fl\u00e9ch\u00e9e"
+    },
+    "gen_tokens": {
+     "F": 8,
+     "K": 5,
+     "S": 8
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d06ae2fa76cfedffd121b14363ffb3719c2cc54cde7a6fa9d5ef17f198e7b734",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Daryl Dixon",
+     "K": "Merle Dixon",
+     "S": "merle"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "fe581d8fd6afa9844a78e1524319334e8686d1fa0c63be1a999be59b7f6e3933",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "D. J. Smith",
+     "K": "Guy Boucher",
+     "S": "D. J. Smith"
+    },
+    "gen_tokens": {
+     "F": 6,
+     "K": 4,
+     "S": 6
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:kilt_triviaqa": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 2.0,
+  "official_pp": 2.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 1,
+   "K_win|FP16_right|loser_other": 2
+  },
+  "discordant": [
+   {
+    "h": "67ceffd0e463654adcb68f9d1b5c4d9434da24517855a2811ba5e8b8c7b26f8b",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "Wellington",
+     "K": "New Zealand Parliament Buildings",
+     "S": "Wellington"
+    },
+    "gen_tokens": {
+     "F": 2,
+     "K": 5,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "76ae9746a2b9d8c9feae4ab764d58fe8b02de47579fbcabae4d2a605d175ee30",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Bedknobs and Broomsticks",
+     "K": "Bedknobs and Broomsticks",
+     "S": "Mary Poppins"
+    },
+    "gen_tokens": {
+     "F": 8,
+     "K": 8,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "c11a682f39d5f8b4ae6c381fc799562d4c36e2c41569accf8bbadab831f9c7fa",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "Hilary term",
+     "K": "Hilary term",
+     "S": "Winter term"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:kilt_hotpotqa": {
+  "N": 50,
+  "E_K": 0,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": null,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": -2.0,
+  "official_pp": -2.0,
+  "routes": {
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "9f0d0f5a351f848c88cceb38e7d8c25bbd5dd4ae7835cbfd27a335fb65cd51d7",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "World Famous Gold & Silver Pawn Shop",
+     "K": "Gold & Silver Pawn Shop",
+     "S": "World Famous Gold & Silver Pawn Shop"
+    },
+    "gen_tokens": {
+     "F": 8,
+     "K": 6,
+     "S": 8
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:kilt_popqa": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 1,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": 0.0,
+  "corr_pp": 0.0,
+  "pres_pp": 2.0,
+  "official_pp": 2.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "S_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "7c816fb57d3550a63b671e65194a862eca50b5458613f6c219508ddfc5824976",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "role-playing video game",
+     "K": "role-playing video games",
+     "S": "role-playing"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 5,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a5e1bcd9dfbc13d1869ffc7c526163faebafd9a296e820d9605f1613076dd28e",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "sports video game",
+     "K": "sports",
+     "S": "sports video game"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 2,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e477aaaaf391d96c93b11128121ac2700afbaf863882a4bf88fea2678a84da70",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "electronic music",
+     "K": "electronic music",
+     "S": "electronic"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 2
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:msmarco_rerank_psg": {
+  "kind": "graded",
+  "N": 50,
+  "official_pp": -2.4058999999999995,
+  "by_fp16": {
+   "zero": {
+    "n": 6,
+    "contrib_pp": -1.14508
+   },
+   "partial": {
+    "n": 43,
+    "contrib_pp": -1.4809199999999998
+   },
+   "full": {
+    "n": 1,
+    "contrib_pp": 0.2201
+   }
+  }
+ },
+ "h50|5.762|H:icl_trec_coarse": {
+  "N": 50,
+  "E_K": 6,
+  "E_S": 1,
+  "W_K": 5,
+  "W_S": 0,
+  "f_K": 0.8333333333333334,
+  "f_S": 0.0,
+  "corr_pp": 10.0,
+  "pres_pp": 0.0,
+  "official_pp": 10.0,
+  "routes": {
+   "K_win|FP16_wrong|loser_other": 5,
+   "S_win|FP16_right|loser_other": 1,
+   "K_win|FP16_right|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "191546721afd37bec201b97b735a5285f879972ca1d72c30d53bc9c786598e32",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "4",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "34c05ff96ab8f1ee3047d7c06d11168e4cd32797bb7116d813058e3d8306130f",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "1",
+     "K": "2",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "6fb0bd06f326b3447c181aaa1af23b18f3af06526c6df9f288b2bdfe25fc6c2f",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "1",
+     "K": "5",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "b968405b818eb7588ea87319259ffbf6e3c4eb5737f5f3453c3ea8ee5e8749cb",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "2",
+     "K": "0",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d115b577e524023744f32086c28c291949d082ce168ff5e7b6430334c6d78620",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "4",
+     "K": "0",
+     "S": "4"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d61478ad4aeb2e65d368b1c85f7466b349f703822081fb903eb0183ad9c0b9bc",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "5",
+     "K": "5",
+     "S": "2"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "e147fcb6bf9a2b575316c4e39250177f5424cb4bb6d307d03aa05f8a2b28420f",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "0",
+     "K": "1",
+     "S": "0"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 3,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:icl_trec_fine": {
+  "N": 48,
+  "E_K": 4,
+  "E_S": 1,
+  "W_K": 2,
+  "W_S": 1,
+  "f_K": 0.5,
+  "f_S": 1.0,
+  "corr_pp": 2.0833333333333335,
+  "pres_pp": 4.166666666666667,
+  "official_pp": 6.25,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2,
+   "K_win|FP16_wrong|loser_other": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "6f561fb214463186cc6cb395f14d9371b27a329fd76660b405b67254460c1874",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "40",
+     "K": "40",
+     "S": "47"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "772808df813bbed2472bb908f4612a29a15eb4e847c3c3d2a67fa7e443139658",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "16",
+     "K": "18",
+     "S": "44"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "a49538f5a11a19e54d94d4928dfce0c2eccb06b947015f880f2f5c120e4ce227",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "25",
+     "K": "21",
+     "S": "25"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ade06404780b3c671de45989d6b007f678d8b9617c15541df8cfbd45dff5bcac",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "33",
+     "K": "33",
+     "S": "16"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "d8610036625635e6f5d2abc05187468d5b59b60d2a076f1076822a8f605ce899",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "34",
+     "K": "34",
+     "S": "31"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:icl_banking77": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 1,
+  "W_K": 1,
+  "W_S": 1,
+  "f_K": 0.5,
+  "f_S": 1.0,
+  "corr_pp": 0.0,
+  "pres_pp": 2.0,
+  "official_pp": 2.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 1,
+   "K_win|FP16_wrong|loser_other": 1,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "6b8d314037a28718ef93dda449af54c4a0170f2ddf0af56106981ee5e617323f",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "18",
+     "K": "18",
+     "S": "29"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "aeb05fc6cdd7656870f16f479fd54d998bc4c5e79a98b79bee7c54c885f6e8cb",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "5",
+     "K": "42",
+     "S": "5"
+    },
+    "gen_tokens": {
+     "F": 3,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "f22c4ab269c8809610f60e1ea51c677b9f17d4f6e1cda3389f668d9ab2367c92",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": "50",
+     "K": "50",
+     "S": "48"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 4
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|H:icl_clinic150": {
+  "N": 50,
+  "E_K": 2,
+  "E_S": 0,
+  "W_K": 0,
+  "W_S": 0,
+  "f_K": 0.0,
+  "f_S": null,
+  "corr_pp": 0.0,
+  "pres_pp": 4.0,
+  "official_pp": 4.0,
+  "routes": {
+   "K_win|FP16_right|loser_other": 2
+  },
+  "discordant": [
+   {
+    "h": "a63f768c4b97b6622948c064546968495ab2429e651cbd45cdccd33bb2cbe3a8",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "119",
+     "K": "119",
+     "S": "110"
+    },
+    "gen_tokens": {
+     "F": 5,
+     "K": 5,
+     "S": 5
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "ce5b24eef51841331975149726c2918b932986bf2d5d398dd0b74eaefabd5786",
+    "fp16": 1.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": "43",
+     "K": "43",
+     "S": "1"
+    },
+    "gen_tokens": {
+     "F": 4,
+     "K": 4,
+     "S": 3
+    },
+    "loser_out_type": "other"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|L:qasper": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.5256112407394888,
+  "by_fp16": {
+   "zero": {
+    "n": 37,
+    "contrib_pp": -0.4695476936856247
+   },
+   "partial": {
+    "n": 126,
+    "contrib_pp": 1.2108182750844545
+   },
+   "full": {
+    "n": 37,
+    "contrib_pp": 0.7843406593406592
+   }
+  }
+ },
+ "h50|5.762|L:trec": {
+  "N": 200,
+  "E_K": 2,
+  "E_S": 2,
+  "W_K": 2,
+  "W_S": 1,
+  "f_K": 1.0,
+  "f_S": 0.5,
+  "corr_pp": 0.5,
+  "pres_pp": -0.5,
+  "official_pp": 0.0,
+  "routes": {
+   "S_win|FP16_right|loser_repeat": 1,
+   "K_win|FP16_wrong|loser_repeat": 2,
+   "S_win|FP16_wrong|loser_other": 1
+  },
+  "discordant": [
+   {
+    "h": "3a307196ac6339a9c106b4115e163aa175f3c9d8230373f590b02bc3d1aee2e6",
+    "fp16": 1.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ",
+     "K": " Expression abbreviated\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century ?",
+     "S": " Definition of something\nQuestion: What is the name of the first person to be born in the 21st century ?\nType: Individual\nQuestion: What is the name of the first person to be born in the 21st century "
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "7d8238f2ef1757cdd52a1f35024b4193dfd9dedbaf3de6693285263873ff9ab8",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Event\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first American in space ?\nType: Individual\nQuestion: What is the name of the first",
+     "K": " Group or organization of person\nQuestion: What is the name of the first American woman to win the Olympic gold medal in the 1984 games ?\nType: Individual\nQuestion: What is the name of the first Ameri",
+     "S": " Event\nQuestion: What is the name of the first American president to be born in a hospital ?\nType: Individual\nQuestion: What is the name of the first American president to be born in a hospital ?\nType"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   },
+   {
+    "h": "bb721bd8ee8b2e938d44eddbf6aaae107cd11c8e60893dd5d042fca56c4c85d3",
+    "fp16": 0.0,
+    "knap": 0.0,
+    "s0le": 1.0,
+    "winner": "S",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the famous American author who wrote `` The Old Man and the Sea '' ?\nType: Individual\nQuestion: What is the name of the famous American author who wrote ",
+     "K": " Description of something\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century America",
+     "S": " Individual\nQuestion: What is the name of the famous 19th century American poet who wrote `` The Raven '' ?\nType: Individual\nQuestion: What is the name of the famous 19th century American poet who wro"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "other"
+   },
+   {
+    "h": "fa619cb4a7e5b4eaacb1d68145cd792e235ba5e9470b00fbe0e16797e530e682",
+    "fp16": 0.0,
+    "knap": 1.0,
+    "s0le": 0.0,
+    "winner": "K",
+    "out": {
+     "F": " Equivalent term\nQuestion: What is the name of the first American president to be born in the United States ?\nType: Individual\nQuestion: What is the name of the first American president to be born in ",
+     "K": " Animal\nQuestion: What is the name of the first American woman to win the Nobel Prize ?\nType: Individual\nQuestion: What is the name of the first American woman to win the Nobel Prize ?\nType: Individua",
+     "S": " Group or organization of person\nQuestion: What is the name of the first American president to be born in a hospital ?\nType: Individual\nQuestion: What is the name of the first American president to be"
+    },
+    "gen_tokens": {
+     "F": 64,
+     "K": 64,
+     "S": 64
+    },
+    "loser_out_type": "repeat"
+   }
+  ],
+  "kind": "binary"
+ },
+ "h50|5.762|L:triviaqa": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.6666666666666667,
+  "by_fp16": {
+   "zero": {
+    "n": 14,
+    "contrib_pp": 1.0
+   },
+   "partial": {
+    "n": 12,
+    "contrib_pp": 0.0
+   },
+   "full": {
+    "n": 174,
+    "contrib_pp": 0.6666666666666667
+   }
+  }
+ },
+ "h50|5.762|L:samsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 1.8706228921388308,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 1.8706228921388308
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.762|L:qmsum": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.6384594110700416,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.6384594110700416
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.762|L:multi_news": {
+  "kind": "graded",
+  "N": 200,
+  "official_pp": 0.8191300702681124,
+  "by_fp16": {
+   "zero": {
+    "n": 0,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 200,
+    "contrib_pp": 0.8191300702681122
+   },
+   "full": {
+    "n": 0,
+    "contrib_pp": 0.0
+   }
+  }
+ },
+ "h50|5.762|L:lcc": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": -0.09000000000000008,
+  "by_fp16": {
+   "zero": {
+    "n": 5,
+    "contrib_pp": 0.0
+   },
+   "partial": {
+    "n": 351,
+    "contrib_pp": -0.20800000000000007
+   },
+   "full": {
+    "n": 144,
+    "contrib_pp": 0.11800000000000001
+   }
+  }
+ },
+ "h50|5.762|L:repobench-p": {
+  "kind": "graded",
+  "N": 500,
+  "official_pp": 0.003999999999999915,
+  "by_fp16": {
+   "zero": {
+    "n": 4,
+    "contrib_pp": 0.208
+   },
+   "partial": {
+    "n": 391,
+    "contrib_pp": 0.0019999999999998686
+   },
+   "full": {
+    "n": 105,
+    "contrib_pp": -0.206
+   }
+  }
+ }
+}

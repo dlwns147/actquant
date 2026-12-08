@@ -1,0 +1,58 @@
+{
+ "llama-eps@5.155": {
+  "round_opportunities": 199,
+  "rounds_larger_parent_above_tight_cap": 199,
+  "children_one_edit_from_tight_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_over_tight_cap": 0,
+  "excluded_dual_eligible": 0,
+  "excluded_prior_evaluated": 0,
+  "excluded_inround_repeat": 0,
+  "exact_byte_matches": 0,
+  "matched_pairs": 0,
+  "distinct_tight_parents": 4,
+  "distinct_larger_parents": 4
+ },
+ "llama-eps@5.762": {
+  "round_opportunities": 199,
+  "rounds_larger_parent_above_tight_cap": 199,
+  "children_one_edit_from_tight_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_over_tight_cap": 0,
+  "excluded_dual_eligible": 0,
+  "excluded_prior_evaluated": 0,
+  "excluded_inround_repeat": 0,
+  "exact_byte_matches": 0,
+  "matched_pairs": 0,
+  "distinct_tight_parents": 1,
+  "distinct_larger_parents": 1
+ },
+ "qwen-genome@5.155": {
+  "round_opportunities": 200,
+  "rounds_larger_parent_above_tight_cap": 200,
+  "children_one_edit_from_tight_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_over_tight_cap": 3,
+  "excluded_dual_eligible": 0,
+  "excluded_prior_evaluated": 0,
+  "excluded_inround_repeat": 0,
+  "exact_byte_matches": 0,
+  "matched_pairs": 0,
+  "distinct_tight_parents": 3,
+  "distinct_larger_parents": 9
+ },
+ "qwen-genome@5.762": {
+  "round_opportunities": 200,
+  "rounds_larger_parent_above_tight_cap": 200,
+  "children_one_edit_from_tight_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_feasible": 0,
+  "children_one_edit_from_larger_parent_over_tight_cap": 0,
+  "excluded_dual_eligible": 0,
+  "excluded_prior_evaluated": 0,
+  "excluded_inround_repeat": 0,
+  "exact_byte_matches": 0,
+  "matched_pairs": 0,
+  "distinct_tight_parents": 2,
+  "distinct_larger_parents": 2
+ }
+}

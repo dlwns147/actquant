@@ -1,0 +1,306 @@
+{
+ "rows": [
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "chunked",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 17.538379669189453,
+   "decode_peak_GiB": 17.28738021850586,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 1.8242838382720947,
+   "decode_s": 2.1519715785980225,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 224
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "c2c731a6-2d6e-7b88-4f35-102a3cdcfb7d\".\nThe JSON object contains a large number of key-value pairs, each with a UUID as t"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "forced",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 18.780357360839844,
+   "decode_peak_GiB": 17.28830337524414,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 1.054311752319336,
+   "decode_s": 2.1304726600646973,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"a877df1d--c62e-889f-3791-316ac0eb7c\"? Ans"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 18.780357360839844,
+   "decode_peak_GiB": 17.28830337524414,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 1.1630032062530518,
+   "decode_s": 2.1439104080200195,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"a75d6f91-c6e5-dbd3-c42f-6edc13db72b4\"? An"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fp",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 18.77703094482422,
+   "decode_peak_GiB": 17.216022491455078,
+   "base_GiB": 14.95764970779419,
+   "prefill_s": 1.2728469371795654,
+   "decode_s": 2.0830752849578857,
+   "math_calls": 0,
+   "backend_prefill": {
+    "plain|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2016
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"e9bbf1d7-c62e-889f-3791-ed316ac0eb7c\"? An"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "chunked",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 15.770281791687012,
+   "decode_peak_GiB": 15.219868659973145,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 2.283173084259033,
+   "decode_s": 2.370124340057373,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 224
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "exact": false,
+   "n_gen_until_eos": 64,
+   "text": "d8dec2a8-4ba7-3f84-db9a-c584a4243d0a\".\nQuestion: what is the value of the key \"d8dec2a8-4ba7-3f84-db9a-c584a4243d0a\"? An"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "forced",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 17.01752471923828,
+   "decode_peak_GiB": 15.214250564575195,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 1.0357422828674316,
+   "decode_s": 2.369025945663452,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"37df1d2-c62e-889f-3791-316ac0eb7c\"? Answe"
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "full",
+   "L": 16384,
+   "error": null,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "stack": "tf5",
+   "attn": "sdpa",
+   "prefill_peak_GiB": 17.01752471923828,
+   "decode_peak_GiB": 15.214250564575195,
+   "base_GiB": 14.96558427810669,
+   "prefill_s": 1.4130980968475342,
+   "decode_s": 2.385725975036621,
+   "math_calls": 0,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "exact": true,
+   "n_gen_until_eos": 64,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"3f7a2e69-4688-9a5c-ebd3-680de430239e\"? An"
+  }
+ ],
+ "ref": "gs15",
+ "cmp": null,
+ "pairs": [],
+ "jsd_to_fp": [],
+ "linear": [
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "chunked",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 17.538379669189453
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "forced",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 18.780357360839844
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fake",
+   "style": "full",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 18.780357360839844
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "fp",
+   "style": "full",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 18.77703094482422
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "chunked",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 15.770281791687012
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "forced",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 17.01752471923828
+   }
+  },
+  {
+   "tag": "gs15",
+   "model": "llama",
+   "mode": "packed",
+   "style": "full",
+   "lengths": [
+    16384
+   ],
+   "errors": {},
+   "math_calls": {
+    "16384": 0
+   },
+   "peaks_GiB": {
+    "16384": 17.01752471923828
+   }
+  }
+ ]
+}

@@ -1,0 +1,1482 @@
+{
+ "4.548|s0le": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "4.548|knap": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "4.750|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "4.750|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "4.953|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "4.953|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.155|s0le": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.155|knap": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.357|s0le": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.357|knap": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.559|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.559|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.762|s0le": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.762|knap": {
+  "H:json_kv": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_nq": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:kilt_popqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 123,
+   "scored": 123
+  },
+  "H:icl_trec_coarse": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_trec_fine": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_banking77": {
+   "rows": 200,
+   "scored": 200
+  },
+  "H:icl_clinic150": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.964|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "5.964|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "6.165|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "6.165|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "6.368|s0le": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ },
+ "6.368|knap": {
+  "H:json_kv": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_nq": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_triviaqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_hotpotqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:kilt_popqa": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:msmarco_rerank_psg": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_coarse": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_trec_fine": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_banking77": {
+   "rows": 50,
+   "scored": 50
+  },
+  "H:icl_clinic150": {
+   "rows": 50,
+   "scored": 50
+  },
+  "L:qasper": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:trec": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:triviaqa": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:samsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:qmsum": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:multi_news": {
+   "rows": 200,
+   "scored": 200
+  },
+  "L:lcc": {
+   "rows": 500,
+   "scored": 500
+  },
+  "L:repobench-p": {
+   "rows": 500,
+   "scored": 500
+  }
+ }
+}

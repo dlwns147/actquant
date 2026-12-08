@@ -1,0 +1,1 @@
+{"id": "C-0031", "kind": "hypothesis", "title": "Prefix probe buys second attempts", "statement": "A cheap prefix probe decides when a second attempt pays off.", "status": "refuted", "evidence": [{"type": "experiment", "ref": "E-0012"}], "notes": "status supported / refuted only with an experiment whose audit passed, or a verified citation"}

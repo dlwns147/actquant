@@ -1,0 +1,5 @@
+- file: figures/power.png
+  title: Sensitivity of the preregistered threshold analysis (simulation, no GPU)
+  caption: Full discovery (exhaustive up to 3 modules, 16 configs) + frozen hold-out (16 configs) + simultaneous bootstrap, on simulated paired wrong answers with shared episode/query difficulty; 24 runs per point; delta 0 = mean-only null.
+  how_to_read: The blue line is the preregistered success condition at one budget; it never reaches the dashed 80% line (max 12% at a 20 pp planted knee), although the planted module is usually selected.
+  claim: C-0040

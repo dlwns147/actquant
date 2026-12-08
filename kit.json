@@ -1,0 +1,6 @@
+{
+ "issues": {
+  "ssh_command": "ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes",
+  "project": "actquant"
+ }
+}

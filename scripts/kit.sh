@@ -1,0 +1,84 @@
+# Shell helpers for the PI (no decisions). Use: `source scripts/kit.sh` from the project root in the Bash call that
+# needs them (shell functions do not survive between Bash calls, and a compacted session forgets them).
+# CLAUDE: the claude binary of THIS site: process/sites.md's block for this machine (scripts/sites.py; a missing or
+# "auto" path falls back to the one found here), else CLAUDE.md's "Claude binary:" field, unless already set.
+_KD="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+CLAUDE="${CLAUDE:-$(python3 "$_KD/sites.py" get Claude binary 2>/dev/null)}"
+CLAUDE="${CLAUDE:-$(grep -m1 'Claude binary:' CLAUDE.md 2>/dev/null | sed -E 's/.*Claude binary: *//; s/[ `]//g')}"
+HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lines carry pid@host (watch.py checks only ours)
+
+# cresult <receipt> <out.md>: exit 1 when a Claude call failed or answered nothing; else write its answer.
+# Reads a --output-format json receipt or a stream-json log (its last "result" event).
+cresult() { python3 - "$1" "$2" <<'PY'
+import json, sys
+t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+try:
+    j = json.loads(t)
+except ValueError:
+    j = {}
+    for ln in t.splitlines():
+        try:
+            x = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(x, dict) and x.get("type") == "result":
+            j = x
+r = (j.get("result") or "").strip()
+sys.exit(1) if j.get("is_error") or not r else open(sys.argv[2], "w").write(r + "\n")
+PY
+}
+
+# track <name> [out] [pid]: register a background process (default $!) for scripts/watch.py.
+track() { mkdir -p process; echo "${3:-$!}$HOST_TAG $1 ${2:-}" >> process/calls_running.txt; }
+
+# spawn <out> <err> <cmd...>: start cmd in its own session (survives the end of the PI's Bash call) and print the
+# pid of cmd itself (setsid as a command can fork and exit, so its $! is not the call's pid: issue 261207-2056).
+spawn() { local o=$1 e=$2; shift 2; python3 -c 'import subprocess, sys
+out = open(sys.argv[1], "a")
+p = subprocess.Popen(sys.argv[3:], stdin=subprocess.DEVNULL, stdout=out, stderr=out if sys.argv[2] == sys.argv[1] else open(sys.argv[2], "w"),
+                     start_new_session=True)
+print(p.pid)' "$o" "$e" "$@"; }
+
+# slot [file]: wait until the machine can take another model call (scripts/slots.py: calls, load, memory), then
+# start it at low CPU and disk priority (its tools inherit it). Every launcher below goes through it.
+SLOTS="${SLOTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/slots.py}"
+NOBG="${NOBG:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../hooks" 2>/dev/null && pwd)/no-background.py}"   # executor: no background waits
+slot() { python3 "$SLOTS" wait ${1:+--touch "$1"}; }
+LOW="nice -n 10 ionice -c2 -n7"
+
+# bg <owner> <name> <hours> <cmd...>: start a background helper (a watch loop, queue driver, poller, sync) that is
+# not a model call or a run: low priority, its own session, ended after <hours> by `timeout`, registered in
+# process/helpers.txt (`pid owner name deadline log`). owner = the experiment it serves (E-0001) or "pi". watch.py
+# ends the helpers of a closed experiment, drops dead ones, and reports old unregistered processes of the project.
+bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
+  pid=$(spawn "process/helpers/$o-$n.log" "process/helpers/$o-$n.log" timeout --kill-after=60 "${h}h" $LOW "$@") || return 1
+  echo "$pid$HOST_TAG $o $n $(( $(date +%s) + h * 3600 )) process/helpers/$o-$n.log" >> process/helpers.txt
+  echo "helper $o/$n started: pid $pid, ends by $(date -d "+${h} hours" +%m-%d\ %H:%M)"; }
+
+# Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
+cx() { slot; $LOW codex exec -m gpt-6.2-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
+RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
+cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder." \
+  --model opus --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
+# resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
+clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
+  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read stage2/PROMPT.md and follow it." --resume "$sid" --model opus --effort medium \
+  $RO < /dev/null > "$3") && cresult "$3" "$2"; }
+cxr() { tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume \
+  -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
+  "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3"); }
+
+# ex <E> <N> [model] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
+# It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
+# at once; when the machine is busy the call waits for a slot in the background (its .err says so).
+ex() { local D=experiments/$1 M=${3:-opus} C=${4:-10} pid
+  case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
+  [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
+  : > "$D/calls/exec_$2.jsonl"
+  pid=$(KIT_NO_HOOK=1 spawn "$D/calls/exec_$2.jsonl" "$D/calls/exec_$2.err" bash -c \
+    'python3 "$0" wait --touch "$1" && shift && exec nice -n 10 ionice -c2 -n7 "$@"' "$SLOTS" "$D/calls/exec_$2.jsonl" "$CLAUDE" -p \
+    "Read $D/calls/exec_$2.PROMPT.md and follow it." --model "$M" --effort medium --setting-sources user \
+    --max-budget-usd "$C" --permission-mode dontAsk --tools Read,Grep,Glob,Edit,Write,Bash \
+    --allowedTools Read,Grep,Glob,Edit,Write,Bash --output-format stream-json --verbose \
+    --settings "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"*\",\"hooks\":[{\"type\":\"command\",\"command\":\"python3 $NOBG\"}]}]}}") || return 1
+  track "$1/exec_$2" "$D/calls/exec_$2.jsonl" "$pid"; echo "exec_$2 of $1 started: pid $pid"; }

@@ -1,0 +1,12 @@
+{
+ "transfer_vs_full_ratio_cont": {
+  "p64_k2": [
+   0.99756053942385
+  ]
+ },
+ "switch_gain": {
+  "transfer_vs_full_cap": [
+   0.005944779261495503
+  ]
+ }
+}

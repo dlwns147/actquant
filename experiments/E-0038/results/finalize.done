@@ -1,0 +1,15 @@
+finalized 2026-12-07T18:00:38+09:00
+verdict outputs used:
+  icl_banking77  E-0038-20261204-185129_0c5106_cpu_job (engine, rc 0)
+  kilt_nq        E-0038-20261204-185129_64eb1a_cpu_job (engine, rc 0)
+  json_kv        E-0038-verdict-json_kv (supersedes E-0038-20261204-185129_de53b2_cpu_job)
+  kilt_triviaqa  E-0038-verdict-kilt_triviaqa (supersedes E-0038-20261204-185129_630ae8_cpu_job)
+  kilt_hotpotqa  E-0038-verdict-kilt_hotpotqa (supersedes E-0038-20261204-185129_421134_cpu_job)
+  icl_clinic150  E-0038-verdict-icl_clinic150 (supersedes E-0038-20261204-185129_d2dca2_cpu_job)
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_banking77/dependency_pick.jsonl
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_clinic150/dependency_pick.jsonl
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/json_kv/dependency_pick.jsonl
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_hotpotqa/dependency_pick.jsonl
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_nq/dependency_pick.jsonl
+    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_triviaqa/dependency_pick.jsonl
+   1326 total

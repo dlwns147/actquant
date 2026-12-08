@@ -1,0 +1,140 @@
+{
+ "P1_table": {
+  "q64_k64_mask0_causal1": {
+   "kind": "square_causal",
+   "backends": [
+    "FLASH_ATTENTION",
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q1_k300_mask0_causal0": {
+   "kind": "single_q",
+   "backends": [
+    "FLASH_ATTENTION",
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q64_k300_mask1_causal0": {
+   "kind": "offset_masked",
+   "backends": [
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q64_k64_mask1_causal0": {
+   "kind": "square_masked",
+   "backends": [
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q1_k300_mask1_causal0": {
+   "kind": "single_q_masked",
+   "backends": [
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q64_k300_mask0_causal0": {
+   "kind": "offset_full",
+   "backends": [
+    "FLASH_ATTENTION",
+    "EFFICIENT_ATTENTION"
+   ]
+  },
+  "q64_k300_mask0_causal1": {
+   "kind": "offset_causal_nomask",
+   "backends": "RAISES: actquant sdpa policy: is_causal with q_len != k_len is top-l"
+  }
+ },
+ "P1_pass": true,
+ "P3_phases": {
+  "qwen3/plain_fp/backend_log": {
+   "plain|square_causal|cpu": 3
+  },
+  "qwen3/prefill_answer/backend_log": {
+   "prefill|square_causal|cpu": 3,
+   "stride|offset_masked|cpu": 3
+  },
+  "qwen3/stride/backend_log": {
+   "prefill|square_causal|cpu": 3,
+   "stride|offset_masked|cpu": 12
+  },
+  "qwen3/gen/backend_log": {
+   "decode_fake|single_q|cpu": 57,
+   "prefill|square_causal|cpu": 3
+  },
+  "qwen3/gen_padded/backend_log": {
+   "decode_fake|single_q_masked|cpu": 33,
+   "prefill|square_masked|cpu": 3
+  },
+  "llama/plain_fp/backend_log": {
+   "plain|square_causal|cpu": 3
+  },
+  "llama/prefill_answer/backend_log": {
+   "prefill|square_causal|cpu": 3,
+   "stride|offset_masked|cpu": 3
+  },
+  "llama/stride/backend_log": {
+   "prefill|square_causal|cpu": 3,
+   "stride|offset_masked|cpu": 12
+  },
+  "llama/gen/backend_log": {
+   "decode_fake|single_q|cpu": 57,
+   "prefill|square_causal|cpu": 3
+  },
+  "llama/gen_padded/backend_log": {
+   "decode_fake|single_q_masked|cpu": 33,
+   "prefill|square_masked|cpu": 3
+  }
+ },
+ "P4_pinned_on_cpu": {
+  "strict1/square_causal": {
+   "ok": true,
+   "max_abs_vs_unpinned": 0.0,
+   "log": {
+    "plain|square_causal|flash": 1
+   }
+  },
+  "strict1/offset_masked": {
+   "ok": false,
+   "error": "actquant sdpa policy: no non-MATH SDPA backend for offset_masked q(1, 4, 64, 32) k(1, 4, 96, 32) mask=((1, 1, 64, 96), torch.float32) torch.float32: ['EFFICIENT_ATTENTION: No viable backend for scaled",
+   "log": {}
+  },
+  "strict1/single_q": {
+   "ok": true,
+   "max_abs_vs_unpinned": 0.0,
+   "log": {
+    "plain|single_q|flash": 1
+   }
+  },
+  "strict1/offset_causal_nomask": {
+   "ok": false,
+   "error": "actquant sdpa policy: is_causal with q_len != k_len is top-left aligned in torch (wrong for a chunk after a cache); a bottom-right mask is required",
+   "log": {}
+  },
+  "strict0/square_causal": {
+   "ok": true,
+   "max_abs_vs_unpinned": 0.0,
+   "log": {
+    "plain|square_causal|flash": 1
+   }
+  },
+  "strict0/offset_masked": {
+   "ok": true,
+   "max_abs_vs_unpinned": 0.0,
+   "log": {
+    "plain|offset_masked|math": 1
+   }
+  },
+  "strict0/single_q": {
+   "ok": true,
+   "max_abs_vs_unpinned": 0.0,
+   "log": {
+    "plain|single_q|flash": 1
+   }
+  },
+  "strict0/offset_causal_nomask": {
+   "ok": false,
+   "error": "actquant sdpa policy: is_causal with q_len != k_len is top-left aligned in torch (wrong for a chunk after a cache); a bottom-right mask is required",
+   "log": {}
+  }
+ }
+}

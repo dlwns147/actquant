@@ -1,0 +1,25 @@
+# {title}
+
+- Id: {id}
+- Gap: the open question, one line (with the reference that leaves it open)
+- Estimand: the one quantity this run estimates (used to find duplicates)
+- Hypothesis: what we expect and why
+- Rival mechanism: the competing explanation and the opposite prediction it makes on the same units
+- Code change: new            # none | small | new  (none -> the PI submits; small -> Sonnet executor; new -> Opus executor)
+- Inputs: every existing file the run reads (checked to exist)
+- Units: what one independent unit is (item, seed); split if some units fit and others evaluate
+- Units per arm: 200          # the scored units each predicted arm must have
+- Arms: ours, baseline (compute- and tuning-matched)
+- Scorer: the production scoring path (file and function)
+- Breakdown: the factors every result is also read by (task, model, setting, constraint, ...): per_unit `by` fields
+- Recorded: per unit, what is kept beyond the score (generated outputs, token counts, logits / margins / probabilities)
+- Sanity test: a known-answer check and its tolerance
+- Threshold basis: where the win / kill margins come from (noise at this size, the smallest difference that matters)
+- Budget: GPU-hours cap; executor $ cap
+- Where: SLURM partition / ssh host and the GPUs the PI assigned (CUDA_VISIBLE_DEVICES)
+- Actions: win -> what we do next; kill -> what we do next (different actions)
+
+```predictions
+- {role: win, metric: accuracy, group: ours, vs: baseline, direction: above, threshold: 0.02}
+- {role: kill, metric: accuracy, group: ours, vs: baseline, direction: below, threshold: 0.0}
+```

@@ -1,0 +1,57 @@
+{
+ "generators": {
+  "cls": "demonstration-order shuffle (64 labelled demos)",
+  "kv": "document-order shuffle (240 records)"
+ },
+ "n_items": {
+  "all": 201,
+  "cls": 102,
+  "kv": 99
+ },
+ "generator_seeds": [
+  0,
+  1,
+  2
+ ],
+ "shuffles_per_item": 4,
+ "extra_identical_repeat": "order index 4 = repeat of order 0 (not used in agreement)",
+ "budgets_present": [
+  "4.548",
+  "5.155",
+  "5.357",
+  "5.762"
+ ],
+ "arms_present": [
+  "knap",
+  "s0le"
+ ],
+ "fp16_arm_present": false,
+ "damaged_arm_present": false,
+ "fields": {
+  "original_item_id": "yes (seed, j)",
+  "permutation_id": "yes (orders[].k, 0..3)",
+  "raw_generated_tokens": "yes: the whole output is one greedy argmax token (pred_id, decoded pred)",
+  "parsed_answer": "pred_id (E-0012 compares token ids; no further parser)",
+  "order_invariant_gold": "yes (gold, gold_id); invariance verified by E-0012",
+  "fp16_answer_same_permutation": "NO -> C-0049 not estimable",
+  "gold_document_position": "not stored; reconstructed exactly from E-0012 locked generator (all 4 order SHA-256 prefixes match for every item)",
+  "logits": "partial: top1-minus-top2 log-prob margin and gold log-prob per shuffle; full logits not stored"
+ },
+ "agreement_convention": "E-0012 counts a pair as agreeing iff pred_id equal; it has no invalid category, so INV = 0 under its parser and both conventions reduce to SC + SW with denominator 1",
+ "coverage_gaps": [
+  {
+   "gap": "FP16 (16-bit floating-point reference) arm absent from E-0012 outputs",
+   "kind": "missing arm (prereg Step 0: a missing arm is a coverage gap, not a missing field)",
+   "consequence": "C-0049 (FP16-fidelity adjustment) cannot be estimated from E-0012 outputs",
+   "route": "design review: thread returns to S1 to consider a rerun that adds an FP16 arm (prereg cites ~37 GPU-h, safeguard B7)",
+   "preserved": "all knapsack-vs-s0le two-arm comparisons remain valid; E-0012 did not need FP16 for its own primary ranking"
+  }
+ ],
+ "optional_arms_absent": [
+  "damaged arm: optional in the prereg (\"any damaged arm\"); absent, not a coverage gap, not manufactured"
+ ],
+ "missing_fields_disable": [
+  "C-0049 (no FP16 answers)",
+  "logit reading A (gold-minus-repeated-wrong gap needs the wrong token log-prob, only available when gold is runner-up)"
+ ]
+}

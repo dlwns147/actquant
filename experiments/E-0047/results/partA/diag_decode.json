@@ -1,0 +1,42 @@
+{
+ "kv_check": {
+  "n_attn_cache_layers": 8,
+  "kv_done": {
+   "3": 992,
+   "7": 992,
+   "11": 992,
+   "15": 992,
+   "19": 992,
+   "23": 992,
+   "27": 992,
+   "31": 992
+  },
+  "key_relchange": 0.26953125,
+  "cache_layer_types": [
+   "DynamicLayer",
+   "LinearAttentionLayer"
+  ]
+ },
+ "bf16": {
+  "oneshot": 2.0646030083298683,
+  "chunk": 2.07030139118433,
+  "step": 2.0737587064504623,
+  "maxabs_chunk": 1.59375,
+  "maxabs_step": 3.34375,
+  "maxabs_step_repeat": 0.0,
+  "top1_chunk": 0.9921875,
+  "top1_step": 0.9921875,
+  "top1_step_repeat": 1.0
+ },
+ "fp32": {
+  "oneshot": 2.0407841950654984,
+  "chunk": 2.040786474943161,
+  "step": 2.040784664452076,
+  "maxabs_chunk": 0.00026988983154296875,
+  "maxabs_step": 0.00024175643920898438,
+  "maxabs_step_repeat": 0.0,
+  "top1_chunk": 1.0,
+  "top1_step": 1.0,
+  "top1_step_repeat": 1.0
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "pre": {
+  "F1_hqq_explicit_qwen3": {
+   "ran_tf4": true,
+   "ran_tf5": false,
+   "tensors": {
+    "F1/qwen3/explicit_logits": "missing on tf5",
+    "F1/qwen3/explicit_tokens": "missing on tf5",
+    "F1/qwen3/layer0_dequant_k": "missing on tf5",
+    "F1/qwen3/layer0_dequant_v": "missing on tf5"
+   },
+   "tf5_error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "PASS": false
+  },
+  "F1_hqq_generate_qwen3": {
+   "ran_tf4": true,
+   "ran_tf5": false,
+   "tensors": {
+    "F1/qwen3/gen_seq": "missing on tf5",
+    "F1/qwen3/gen_logits": "missing on tf5"
+   },
+   "tf5_error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "PASS": false
+  },
+  "F2_reset_pos_qwen3_sdpa": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F2/qwen3/sdpa/plain/reset": {
+     "bitwise_equal": false,
+     "max_abs": 1.8003290295600891,
+     "top1_agree": 0.5
+    },
+    "F2/qwen3/sdpa/plain/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/plain/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/qkv/reset": {
+     "bitwise_equal": false,
+     "max_abs": 1.8357628285884857,
+     "top1_agree": 0.5
+    },
+    "F2/qwen3/sdpa/qkv/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/qkv/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": false
+  },
+  "F1_hqq_explicit_llama": {
+   "ran_tf4": true,
+   "ran_tf5": false,
+   "tensors": {
+    "F1/llama/explicit_logits": "missing on tf5",
+    "F1/llama/explicit_tokens": "missing on tf5",
+    "F1/llama/layer0_dequant_k": "missing on tf5",
+    "F1/llama/layer0_dequant_v": "missing on tf5"
+   },
+   "tf5_error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "PASS": false
+  },
+  "F1_hqq_generate_llama": {
+   "ran_tf4": true,
+   "ran_tf5": false,
+   "tensors": {
+    "F1/llama/gen_seq": "missing on tf5",
+    "F1/llama/gen_logits": "missing on tf5"
+   },
+   "tf5_error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "PASS": false
+  },
+  "F2_reset_pos_llama_sdpa": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F2/llama/sdpa/plain/reset": {
+     "bitwise_equal": false,
+     "max_abs": 1.5940539240837097,
+     "top1_agree": 0.5
+    },
+    "F2/llama/sdpa/plain/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/plain/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/qkv/reset": {
+     "bitwise_equal": false,
+     "max_abs": 1.7507275938987732,
+     "top1_agree": 0.5
+    },
+    "F2/llama/sdpa/qkv/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/qkv/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": false
+  },
+  "F3_gemv_flash_2d_mask": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F3/out": {
+     "bitwise_equal": false,
+     "max_abs": 0.0787353515625
+    },
+    "F3/w": {
+     "bitwise_equal": false,
+     "max_abs": 0.069580078125
+    }
+   },
+   "PASS": false
+  }
+ },
+ "post": {
+  "F1_hqq_explicit_qwen3": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F1/qwen3/explicit_logits": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F1/qwen3/explicit_tokens": {
+     "bitwise_equal": true
+    },
+    "F1/qwen3/layer0_dequant_k": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    },
+    "F1/qwen3/layer0_dequant_v": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    }
+   },
+   "PASS": true
+  },
+  "F1_hqq_generate_qwen3": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F1/qwen3/gen_seq": {
+     "bitwise_equal": true
+    },
+    "F1/qwen3/gen_logits": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": true
+  },
+  "F2_reset_pos_qwen3_sdpa": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F2/qwen3/sdpa/plain/reset": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/plain/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/plain/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/qkv/reset": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/qkv/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/qwen3/sdpa/qkv/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": true
+  },
+  "F1_hqq_explicit_llama": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F1/llama/explicit_logits": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F1/llama/explicit_tokens": {
+     "bitwise_equal": true
+    },
+    "F1/llama/layer0_dequant_k": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    },
+    "F1/llama/layer0_dequant_v": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    }
+   },
+   "PASS": true
+  },
+  "F1_hqq_generate_llama": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F1/llama/gen_seq": {
+     "bitwise_equal": true
+    },
+    "F1/llama/gen_logits": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": true
+  },
+  "F2_reset_pos_llama_sdpa": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F2/llama/sdpa/plain/reset": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/plain/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/plain/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/qkv/reset": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/qkv/contig": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    },
+    "F2/llama/sdpa/qkv/none": {
+     "bitwise_equal": true,
+     "max_abs": 0.0,
+     "top1_agree": 1.0
+    }
+   },
+   "PASS": true
+  },
+  "F3_gemv_flash_2d_mask": {
+   "ran_tf4": true,
+   "ran_tf5": true,
+   "tensors": {
+    "F3/out": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    },
+    "F3/w": {
+     "bitwise_equal": true,
+     "max_abs": 0.0
+    }
+   },
+   "PASS": true
+  }
+ }
+}

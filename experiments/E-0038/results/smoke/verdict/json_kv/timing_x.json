@@ -1,0 +1,16 @@
+{
+ "times": [
+  {
+   "cfg": "dependency_pick",
+   "t_sample_s": 32.86109757423401,
+   "t_items_s": 7.136951923370361,
+   "n_items": 1,
+   "memory_bytes": 6182513760
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 316.6302242279053,
+ "slurm_job_id": null,
+ "host": "49dd9d2ed32d",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

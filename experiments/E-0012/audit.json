@@ -1,0 +1,10 @@
+{
+  "pass": false,
+  "rounds": 2,
+  "gpu_h": 1.360002,
+  "gpu_h_source": "measured",
+  "jobs": 11,
+  "t": "2026-12-03T05:53:20",
+  "audit_level": "top",
+  "decisive_pass": false
+}

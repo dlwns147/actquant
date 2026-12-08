@@ -1,0 +1,253 @@
+{
+ "logs": [
+  {
+   "job_id": "1700992",
+   "name": "20261203-024007_d06646_cpu_job",
+   "gpus": 1,
+   "rc": 1,
+   "secs_recorded": 100.0,
+   "gpu_h_recorded": 0.027778,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-024007_d06646_cpu_job.log.txt",
+   "sha256": "5d5a8ce299fd569b2ac0ea06b8d02a44e3b074520165e55cc83814affe453920",
+   "copy_identical": true,
+   "stamp_secs": 100,
+   "stamps_match_record": true,
+   "start_kst": "02:57:51",
+   "end_kst": "02:59:31"
+  },
+  {
+   "job_id": "1701100",
+   "name": "20261203-025950_5131af_cpu_job",
+   "gpus": 1,
+   "rc": 1,
+   "secs_recorded": 117.0,
+   "gpu_h_recorded": 0.0325,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-025950_5131af_cpu_job.log.txt",
+   "sha256": "fd7ac57403bcb7d12f31e809fd91c2a69c1f62385ea588e841ce2c250aeb6046",
+   "copy_identical": true,
+   "stamp_secs": 117,
+   "stamps_match_record": true,
+   "start_kst": "02:59:53",
+   "end_kst": "03:01:50"
+  },
+  {
+   "job_id": "1701136",
+   "name": "20261203-030434_e80a8b_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 411.0,
+   "gpu_h_recorded": 0.114167,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-030434_e80a8b_cpu_job.log.txt",
+   "sha256": "4f081677229324532e8a65bb8e74f25705d97181b20eb2565b0019f206586b06",
+   "copy_identical": true,
+   "stamp_secs": 411,
+   "stamps_match_record": true,
+   "start_kst": "03:07:30",
+   "end_kst": "03:14:21"
+  },
+  {
+   "job_id": "1701209",
+   "name": "20261203-031515_334d30_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 1848.0,
+   "gpu_h_recorded": 0.513333,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-031515_334d30_cpu_job.log.txt",
+   "sha256": "5e8df9539c77fb6e6660397a9cb31ee1103480037b55d1512dda8522b1a805a4",
+   "copy_identical": true,
+   "stamp_secs": 1848,
+   "stamps_match_record": true,
+   "start_kst": "03:34:23",
+   "end_kst": "04:05:11"
+  },
+  {
+   "job_id": "1701208",
+   "name": "20261203-031510_a35b60_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 1860.0,
+   "gpu_h_recorded": 0.516667,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-031510_a35b60_cpu_job.log.txt",
+   "sha256": "0f0fc5dabdd2bba08864c79de02b321ff263af61c12f963482d1bdb66d79ec3d",
+   "copy_identical": true,
+   "stamp_secs": 1860,
+   "stamps_match_record": true,
+   "start_kst": "04:06:15",
+   "end_kst": "04:37:15"
+  },
+  {
+   "job_id": "1701429",
+   "name": "20261203-034041_a2bda7_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 1812.0,
+   "gpu_h_recorded": 0.503333,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-034041_a2bda7_cpu_job.log.txt",
+   "sha256": "00b909ffff9b01bfc9915a4053975b50bbfa5ff22c84f60abc485e714d6c7c82",
+   "copy_identical": true,
+   "stamp_secs": 1812,
+   "stamps_match_record": true,
+   "start_kst": "04:26:58",
+   "end_kst": "04:57:10"
+  },
+  {
+   "job_id": "1701433",
+   "name": "20261203-034049_988519_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 3472.0,
+   "gpu_h_recorded": 0.964444,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-034049_988519_cpu_job.log.txt",
+   "sha256": "74fc1309cd8504dee327c79b35d16336e5432ec669999b7c9f43bb8d51b5a4f5",
+   "copy_identical": true,
+   "stamp_secs": 3472,
+   "stamps_match_record": true,
+   "start_kst": "04:37:04",
+   "end_kst": "05:34:56"
+  },
+  {
+   "job_id": "1702793",
+   "name": "20261203-053525_6d155a_cpu_job",
+   "gpus": 1,
+   "rc": 0,
+   "secs_recorded": 382.0,
+   "gpu_h_recorded": 0.106111,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-053525_6d155a_cpu_job.log.txt",
+   "sha256": "a04c068f5bb290003fc4732b725363f0fecf7522f57523c3751a99da175a3504",
+   "copy_identical": true,
+   "stamp_secs": 382,
+   "stamps_match_record": true,
+   "start_kst": "05:41:09",
+   "end_kst": "05:47:31"
+  },
+  {
+   "job_id": "1702952",
+   "name": "20261203-060600_ac800d_cpu_job",
+   "gpus": 0,
+   "rc": 1,
+   "secs_recorded": 74.02,
+   "gpu_h_recorded": 0.0,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-060600_ac800d_cpu_job.log.txt",
+   "sha256": "59e216d2f78a329756c75c0a478d84052e33d0d9e4a70f6e1f6229bb3d53c700",
+   "copy_identical": true,
+   "stamp_secs": null,
+   "stamps_match_record": null,
+   "note": "no __RLOOP_T1 stamp: the job was cancelled (scancel) before completion; rloop recorded the wall time it measured"
+  },
+  {
+   "job_id": "1702960",
+   "name": "20261203-060852_385563_cpu_job",
+   "gpus": 0,
+   "rc": 0,
+   "secs_recorded": 692.0,
+   "gpu_h_recorded": 0.0,
+   "log_present": true,
+   "log_copy": "job_logs/20261203-060852_385563_cpu_job.log.txt",
+   "sha256": "cadc2220fc4c69632dc72cfc9c21bea39346f6e74a2c1bd0bd2258ee6e05ad1a",
+   "copy_identical": true,
+   "stamp_secs": 692,
+   "stamps_match_record": true,
+   "start_kst": "06:08:53",
+   "end_kst": "06:20:25"
+  }
+ ],
+ "sbatch_scripts_without_job_record": [
+  "20261203-031520_0ee33b_cpu_job",
+  "20261203-034051_6bca8c_cpu_job",
+  "20261203-062736_db04ce_cpu_job"
+ ],
+ "requeue_1701208": {
+  "evidence": "Operator record only: verbatim squeue/scontrol lines captured in the executor session transcripts at the listed UTC times (results/operator_record/squeue_snapshots.txt). No scheduler accounting record exists for this user (sacct: Permission denied). The first allocation's own SLURM log was overwritten when SLURM requeued the job, so that allocation's runtime output is UNVERIFIABLE apart from the partial log tail (progress lines up to 101/175) and the 19,249-byte log listing captured at 2026-12-02T18:40Z (03:40 KST) in the same operator record.",
+  "observations_1701208": [
+   {
+    "utc": "2026-12-02T18:40:27.955Z",
+    "line": "1701208 fl_20261203- RUNNING leesangjun usercl L40S normal 1 n86 4 gres/gpu:1 3-00:00:00 2-23:35:40 0.00000013457611"
+   },
+   {
+    "utc": "2026-12-02T18:40:28.500Z",
+    "line": "1701208 fl_20261203- RUNNING leesangjun usercl L40S normal 1 n86 4 gres/gpu:1 3-00:00:00 2-23:35:39 0.00000013457611"
+   },
+   {
+    "utc": "20261203-031515_334d30_cpu_job.log",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job (null)"
+   },
+   {
+    "utc": "2026-12-02T18:50:57.289Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job RUNNING L40S None"
+   },
+   {
+    "utc": "2026-12-02T19:03:22.997Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job RUNNING L40S 47:15"
+   },
+   {
+    "utc": "2026-12-02T19:04:02.276Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job PENDING 0:00 L40S"
+   },
+   {
+    "utc": "2026-12-02T19:09:30.196Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job RUNNING 3:15"
+   },
+   {
+    "utc": "2026-12-02T19:16:51.667Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job RUNNING 10:36 n83"
+   },
+   {
+    "utc": "2026-12-02T19:20:32.616Z",
+    "line": "1701208 fl_20261203-031510_a35b60_cpu_job RUNNING 14:17"
+   },
+   {
+    "utc": "2026-12-02T19:21:39.598Z",
+    "line": "1701208 fl_20261203-031510_a RUNNING 15:24 L40S n83"
+   }
+  ],
+  "first_allocation": {
+   "node": "n86",
+   "start_utc_from_time_left": "2026-12-02T18:16:07",
+   "last_seen_running_utc": "2026-12-02T19:03:22.997Z",
+   "first_seen_pending_utc": "2026-12-02T19:04:02.276Z",
+   "elapsed_lower_s": 2835,
+   "elapsed_upper_s": 2875.0,
+   "gpu_h": [
+    0.7875,
+    0.7986
+   ]
+  },
+  "second_allocation": {
+   "node": "n83",
+   "start_kst": "04:06:15",
+   "end_kst": "04:37:15",
+   "secs": 1860,
+   "gpu_h_recorded": 0.516667,
+   "log": "job_logs/20261203-031510_a35b60_cpu_job.log.txt"
+  },
+  "output_writer": "fp16.jsonl was written by the second allocation only (scorer opens the file with mode \"w\"; 175 lines; its records differ from the first allocation's logged progress timings)."
+ },
+ "charge": {
+  "recorded_in_jobs_jsonl": 2.778333,
+  "unrecorded_first_allocation_1701208": [
+   0.7875,
+   0.7986
+  ],
+  "corrected_total": [
+   3.5658,
+   3.5769
+  ],
+  "unobserved_windows_max_gpu_h": {
+   "1701429": 0.089,
+   "1701433": 0.257
+  },
+  "corrected_total_if_both_windows_were_used": 3.9229,
+  "cap": 3.0,
+  "status": "The cap is exceeded under every reconstruction. The first-allocation term rests on the operator record, not on a scheduler accounting record, and is labelled unverifiable at the level of runtime output."
+ },
+ "bundle_note": "results/jobs/*.log are excluded by the audit bundler (shutil.ignore_patterns(\"*.log\")); results/job_logs/*.log.txt are byte-identical copies made so the logs reach the auditor."
+}

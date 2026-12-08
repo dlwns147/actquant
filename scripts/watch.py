@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""The PI's one background wait (no decisions: it only wakes the PI and says why). Run from the project root.
+
+  python3 scripts/watch.py [--until HH:MM | --max SECONDS] [--ok TEXT ...] [--now]
+  python3 scripts/watch.py --reconcile     append end lines for runs that ended (sacct / log stamps), then exit
+
+Reads everything from the records, so nothing has to be typed in by hand:
+  - calls in process/calls_running.txt (`pid@host name [output file]`, written by `track` / `ex` in scripts/kit.sh;
+    a pid of another machine is never judged here, it wakes once as a site line);
+  - runs still open in experiments/*/jobs.jsonl (last line per run_id; experiments with an outcome are skipped);
+    SLURM ids from `job_id` or `where: slurm:<id>`; local pids from `pid`;
+  - optional process/site_status.<site>.sh, else process/site_status.sh (the project's own probe of remote servers and GPU lanes): every output line is a
+    condition: "idle <lane>" = one of our GPU lanes has no work (or a job on it uses none), "end <run_id> ..." = a remote
+    run finished but has no end line yet, "stall <what>" = something stuck; any other line wakes when it appears.
+
+Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
+  - a call ends, or a run leaves the queue / its process is gone without an end line         -> handle it now;
+  - a call's streamed output (*.jsonl: `ex` stream-json, `cx --json` logs; a plain json receipt is written only at the
+    end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
+  - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
+  - a site line appears, or an "idle" lane stays idle for idle_min minutes;
+  - the time limit is reached (the hourly check), listing what is still pending;
+  - a process of the project older than 2 h that no record owns appears (a forgotten loop or driver).
+Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here when their experiment closes.
+An end or stall that already holds when the wait starts wakes at once: handle it (read the result and remove the
+call's line from calls_running.txt, write the run's end line, end a stalled process) or pass --ok with a substring of
+the condition once its reason is written in RESEARCH.md Now. Defaults: kit.json "watch": {"stall_min": 20,
+"job_stall_min": 30, "idle_min": 20}. --now prints the current conditions and exits.
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 20}
+
+
+def jsonl(p):
+    out = []
+    try:
+        for ln in open(p, encoding="utf-8", errors="replace"):
+            try:
+                out.append(json.loads(ln))
+            except ValueError:
+                pass
+    except OSError:
+        pass
+    return out
+
+
+HOST = socket.gethostname().split(".")[0]
+
+
+def sites():
+    """scripts/sites.py (this machine's block of process/sites.md), loaded by path: `import site` is Python's own."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("kit_sites", Path(__file__).with_name("sites.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def alive(pid: str) -> bool:
+    return pid.isdigit() and os.path.exists(f"/proc/{pid}")
+
+
+def pidhost(tok: str):
+    """'1234@gs14' -> ('1234', 'gs14'); a bare pid (older lines) belongs to this machine."""
+    pid, _, host = str(tok).partition("@")
+    return pid, host or HOST
+
+
+def ours(host) -> bool:
+    """A pid is checked only on the machine it lives on: after a move, another site's pids are neither alive nor dead
+    here (the move checklist ends or hands them over)."""
+    return not host or str(host).split(".")[0] == HOST
+
+
+def age_min(p: str):
+    try:
+        return (time.time() - os.path.getmtime(p)) / 60
+    except OSError:
+        return None
+
+
+def squeue(ids):
+    """{job_id: state} for the ids still queued; None when squeue cannot be asked."""
+    if not ids:
+        return {}
+    try:
+        r = subprocess.run(["squeue", "-h", "-j", ",".join(ids), "-o", "%i %T"], capture_output=True, text=True,
+                           timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0 and "Invalid job id" not in r.stderr:
+        return None
+    return dict(ln.split()[:2] for ln in r.stdout.splitlines() if len(ln.split()) >= 2)
+
+
+REAPED = []          # helpers ended by this watch (reported at the hourly check)
+SKIP = ("watch.py", "issue.py", "slots.py", "sleep", "sshd", "ssh-agent", "tmux", "screen", "code-server", "node")
+
+
+def procs():
+    """{pid: (ppid, argv, cwd, age_s)} for this user's processes."""
+    out, uid, now = {}, os.getuid(), time.time()
+    tick = os.sysconf("SC_CLK_TCK")
+    try:
+        boot = float(open("/proc/uptime").read().split()[0])
+    except OSError:
+        return out
+    for d in glob.glob("/proc/[0-9]*"):
+        try:
+            if os.stat(d).st_uid != uid:
+                continue
+            st = open(d + "/stat").read().rsplit(")", 1)[1].split()
+            argv = open(d + "/cmdline", "rb").read().decode(errors="replace").split("\0")[:-1]
+            out[int(d[6:])] = (int(st[1]), argv, os.readlink(d + "/cwd"), boot - int(st[19]) / tick)
+        except (OSError, ValueError, IndexError):
+            continue
+    return out
+
+
+def helpers(closed, c):
+    """End helpers (process/helpers.txt, started by `bg`) of closed experiments; drop lines of dead ones."""
+    f = Path("process/helpers.txt")
+    if not f.exists():
+        return set()
+    keep, live = [], set()
+    for ln in f.read_text().splitlines():
+        p = ln.split()
+        pid, host = pidhost(p[0]) if p else ("", "")
+        if len(p) < 3 or not pid.isdigit():
+            continue
+        if not ours(host):
+            keep.append(ln)                             # another site's helper: that site handles it
+            continue
+        if not alive(pid):
+            continue
+        if p[1] in closed:
+            try:
+                os.killpg(int(pid), 15)
+            except OSError:
+                pass
+            REAPED.append(f"helper {p[1]}/{p[2]} (pid {pid}): its experiment is closed")
+            continue
+        keep.append(ln)
+        live.add(int(pid))
+    f.write_text("".join(x + "\n" for x in keep))
+    return live
+
+
+def strays(known, min_h=2):
+    """Processes of this project older than min_h hours that no record owns (not a registered call, helper or run,
+    nor their children): a forgotten loop or driver. Interactive shells and the kit's own tools are left out."""
+    root, me = os.getcwd(), os.getpid()
+    ps = procs()
+    up, p = set(), me
+    while p in ps and p not in up:
+        up.add(p)
+        p = ps[p][0]
+    owned = set(known)
+    grow = True
+    while grow:
+        grow = False
+        for pid, (pp, _, _, _) in ps.items():
+            if pp in owned and pid not in owned:
+                owned.add(pid)
+                grow = True
+    out = {}
+    for pid, (pp, argv, cwd, age) in ps.items():
+        if pid in owned or pid in up or age < min_h * 3600 or len(argv) < 2:
+            continue
+        if pp in ps and ps[pp][1] == argv:          # a subshell of a reported script: report the script once
+            continue
+        name = os.path.basename(argv[0])
+        if argv[0].startswith("ssh") and ("[mux]" in " ".join(argv) or "-W" in argv):
+            continue                                # a shared ssh connection (ControlMaster) or its jump hop
+        if {name, os.path.basename(argv[1])} & set(SKIP) or name.startswith(("claude", "codex", "-")):
+            continue
+        if not (cwd == root or cwd.startswith(root + "/") or root + "/" in " ".join(argv)):
+            continue
+        out[pid] = f"{age / 3600:.0f} h: {' '.join(argv)[:120]}"
+    return out
+
+
+def snapshot(cfg) -> dict:
+    """{condition: message}; condition keys start with end:, stall:, away: (a record of another machine, or Slurm unreachable here),
+    site:, stray: or idle:."""
+    c, busy = {}, set()          # busy: experiments with a live executor call (it owns its runs' ends)
+    for ln in (open("process/calls_running.txt").read().splitlines() if os.path.exists("process/calls_running.txt") else []):
+        p = ln.split()
+        if len(p) < 2 or not pidhost(p[0])[0].isdigit():
+            continue
+        (pid, host), name, out = pidhost(p[0]), p[1], (p[2] if len(p) > 2 else "")
+        if not ours(host):
+            c[f"away:call {name}"] = (f"call {name} runs on {host}, not on this machine ({HOST}) -> check it there or, "
+                                      f"if that site is left, follow PROCESS.md 'Moving to another site'")
+            continue
+        if not alive(pid):
+            c[f"end:call {name}"] = f"call {name} (pid {pid}) ended -> read {out or 'its output'}, then remove its line"
+        elif "exec" in name:
+            busy |= set(re.findall(r"E-\d+", name))
+        if alive(pid) and out.endswith(".jsonl"):   # only streamed outputs grow while the call works
+            a = age_min(out)
+            if a is not None and a > cfg["stall_min"]:
+                c[f"stall:call {name}"] = f"call {name} (pid {pid}) stalled: {out} unchanged for {a:.0f} min"
+    closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
+    known = helpers(closed, c) | {int(pidhost(ln.split()[0])[0]) for ln in (open("process/calls_running.txt").read().splitlines()
+                                  if os.path.exists("process/calls_running.txt") else [])
+                                  if ln[:1].isdigit() and pidhost(ln.split()[0])[0].isdigit() and ours(pidhost(ln.split()[0])[1])}
+    runs = []
+    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
+        exp = f.split("/")[1]
+        if exp in closed or exp in busy:
+            continue
+        last = {}
+        for x in jsonl(f):
+            if x.get("run_id"):
+                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+        runs += [(exp, rid, x) for rid, x in last.items() if x.get("status") in (None, "running", "launched")]
+    sid = {}
+    for exp, rid, x in runs:
+        w = str(x.get("where", ""))
+        j = str(x.get("job_id") or (w.split(":", 1)[1] if w.startswith("slurm:") else "")).strip()
+        if j.isdigit() and not w.startswith(("ssh", "local")):     # a job_id of an ssh / local run is a pid, not Slurm
+            if ours(x.get("host")):
+                sid[rid] = j
+            else:
+                c[f"away:job {rid}"] = (f"run {exp} {rid} (slurm {j}) was submitted from {x.get('host')}, not here -> "
+                                        f"check it there (PROCESS.md 'Moving')")
+    q = squeue(sorted(set(sid.values())))
+    if sid and q is None:
+        for rid, j in sid.items():
+            c[f"away:slurm {rid}"] = (f"Slurm is not reachable from {HOST}: run {rid} (job {j}) -> check it where it "
+                                      f"was submitted, or record the move (PROCESS.md 'Moving')")
+    for exp, rid, x in runs:
+        state = None
+        if rid in sid and q is not None:
+            state = q.get(sid[rid])
+            if state is None:
+                c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue with no end line -> reconcile"
+        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not ours(x.get("host")):
+            c[f"away:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) runs on {x.get('host')}, not here -> check it there"
+        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not alive(str(x["pid"])):
+            c[f"end:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) is gone with no end line -> watch.py --reconcile"
+        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh"):
+            state = "RUNNING"
+        if state == "RUNNING" and x.get("log"):
+            a = age_min(x["log"])
+            if a is not None and a > cfg["job_stall_min"]:
+                c[f"stall:job {rid}"] = f"run {exp} {rid} stalled: its log is unchanged for {a:.0f} min"
+    for x in (x for _, _, x in runs):
+        if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not str(x.get("where", "")).startswith("ssh"):
+            known.add(int(x["pid"]))
+    for pid, m in strays(known).items():
+        c[f"stray:{pid}"] = f"unregistered process {pid} ({m}) -> start helpers with `bg` (kit.sh) or end it"
+    try:
+        probe = sites().probe()
+    except Exception:                                  # noqa: BLE001 — an old project without sites.py
+        probe = "process/site_status.sh" if os.path.exists("process/site_status.sh") else ""
+    if probe:
+        try:
+            r = subprocess.run(["bash", probe], capture_output=True, text=True, timeout=120)
+            for ln in r.stdout.splitlines():
+                ln = ln.strip()
+                if ln:
+                    kind = ln.split()[0] if ln.split()[0] in ("idle", "end", "stall") else "site"
+                    if kind == "end" and busy & set(re.findall(r"E-\d+", ln)):
+                        continue
+                    c[f"{kind}:{ln}"] = ln
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    return c
+
+
+def open_runs(closed=()):
+    """[(exp, run_id, merged record, jobs file)] for runs whose last state is running / launched."""
+    out = []
+    for f in sorted(glob.glob("experiments/*/jobs.jsonl")):
+        exp = f.split("/")[1]
+        if exp in closed:
+            continue
+        last = {}
+        for x in jsonl(f):
+            if x.get("run_id"):
+                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+        out += [(exp, rid, x, f) for rid, x in last.items() if x.get("status") in (None, "running", "launched")]
+    return out
+
+
+def sacct(j):
+    try:
+        r = subprocess.run(["sacct", "-j", j, "-X", "-n", "-P", "-o", "State,ExitCode,ElapsedRaw,End"],
+                           capture_output=True, text=True, timeout=60)
+        st, ec, el, end = r.stdout.splitlines()[0].split("|")[:4]
+        end_ts = dt.datetime.fromisoformat(end).timestamp() if end[:1].isdigit() else None
+        return st.split()[0], int(ec.split(":")[0]), int(el or 0), end_ts
+    except (OSError, subprocess.TimeoutExpired, ValueError, IndexError):
+        return None
+
+
+def log_end(log):
+    """(rc, end_epoch, start_epoch) from the documented log stamps, or None."""
+    try:
+        t = open(log, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    e = re.findall(r"^EXIT (-?\d+) (\d+)", t, re.M) or [(c, ep) for ep, c in re.findall(r"RLOOP_END_EPOCH (\d+) rc=(-?\d+)", t)]
+    if not e:
+        return None
+    st = re.findall(r"^(?:START|RLOOP_START_EPOCH) (\d+)", t, re.M)
+    return int(e[-1][0]), int(e[-1][1]), int(st[0]) if st else None
+
+
+def reconcile():
+    """Append end lines for runs that have ended (Slurm job left the queue, local pid gone, or the log carries its EXIT
+    stamp), from sacct or the log stamps; nothing found -> "unknown". Never edits a line. ssh runs whose log is on
+    the server are left to site_status.sh ("end ..." lines). Prints what it wrote and what still runs."""
+    wrote, still = [], []
+    runs = open_runs({o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")})
+    ids = {}
+    for exp, rid, x, f in runs:
+        w = str(x.get("where", ""))
+        j = str(x.get("job_id") or (w.split(":", 1)[1] if w.startswith("slurm:") else "")).strip()
+        if j.isdigit() and not w.startswith(("ssh", "local")) and ours(x.get("host")):
+            ids[rid] = j
+    q = squeue(sorted(set(ids.values())))
+    for exp, rid, x, f in runs:
+        w = str(x.get("where", ""))
+        le = log_end(x["log"]) if x.get("log") else None
+        if not ours(x.get("host")) and not le:       # another machine's run: only its own EXIT stamp closes it here
+            still.append(f"{exp} {rid} (on {x.get('host')}: check it there)")
+            continue
+        if rid in ids:
+            gone = q is not None and ids[rid] not in q
+        elif str(x.get("pid", "")).isdigit() and not w.startswith("ssh"):
+            gone = ours(x.get("host")) and not alive(str(x["pid"]))
+        else:
+            gone = False
+        if not gone and not le:
+            still.append(f"{exp} {rid}")
+            continue
+        line = {"run_id": rid, "exp": exp, "event": "end", "by": "PI check (watch.py --reconcile)"}
+        sa = sacct(ids[rid]) if rid in ids else None
+        if sa and sa[0] not in ("PENDING", "RUNNING"):
+            line.update(status="done" if sa[0] == "COMPLETED" and sa[1] == 0 else "failed", rc=sa[1], slurm_state=sa[0],
+                        **({"end": int(sa[3])} if sa[3] else {}), **({"start": int(sa[3]) - sa[2]} if sa[3] and sa[2] else {}),
+                        **{"from": "sacct"})
+        elif le:
+            line.update(status="done" if le[0] == 0 else "failed", rc=le[0], end=le[1], **{"from": "log"})
+            if le[2]:
+                line["start"] = le[2]
+        else:
+            line.update(status="unknown", **{"from": "nothing: no sacct record, no EXIT stamp in the log"})
+        g = str(x.get("gpus", ""))
+        if g.isdigit() and line.get("start") and line.get("end"):
+            line["gpu_h"] = round(int(g) * (line["end"] - line["start"]) / 3600, 4)
+        with open(f, "a") as fh:
+            fh.write(json.dumps(line) + "\n")
+        wrote.append(f"{exp} {rid} -> {line['status']} rc={line.get('rc')} ({line['from']})")
+    print("wrote:\n" + ("\n".join(f"- {w}" for w in wrote) or "- none"))
+    print(f"still open ({len(still)}):\n" + "\n".join(f"- {s}" for s in still))
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=int, default=3600)
+    ap.add_argument("--until", help="HH:MM (next hourly check); at most 3600 s away")
+    ap.add_argument("--ok", action="append", default=[], help="substring of a known, recorded condition to ignore")
+    ap.add_argument("--now", action="store_true")
+    ap.add_argument("--reconcile", action="store_true", help="append end lines for ended runs, then exit")
+    ap.add_argument("--poll", type=int, default=60)
+    a = ap.parse_args(argv)
+    if a.reconcile:
+        return reconcile()
+    cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
+    stamp = lambda: dt.datetime.now().strftime("%H:%M")
+    ok = lambda k, m="": any(s in k or s in m for s in a.ok)   # a substring of the key or of the printed message
+    deadline = time.time() + min(a.max, 3600)
+    if a.until:
+        h, m = map(int, a.until.split(":"))
+        t = dt.datetime.now().replace(hour=h, minute=m, second=0, microsecond=0)
+        if t.timestamp() <= time.time():
+            t += dt.timedelta(days=1)
+        deadline = min(t.timestamp(), time.time() + 3600)
+    base = snapshot(cfg)
+    if a.now:
+        print("\n".join(f"- {v}" for v in base.values()) or "- nothing pending")
+        return 0
+    first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
+    now = [base[k] for k, v in first.items() if v]
+    if now:
+        print("\n".join(f"WAKE {stamp()} {m}" for m in now))
+        return 0
+    seen_idle = {}
+    while time.time() < deadline:
+        time.sleep(max(1, min(a.poll, deadline - time.time())))
+        cur = snapshot(cfg)
+        wake = []
+        for k, m in cur.items():
+            if ok(k, m):
+                continue
+            if k.startswith("idle:"):
+                seen_idle.setdefault(k, time.time())
+                if time.time() - seen_idle[k] >= cfg["idle_min"] * 60:
+                    wake.append(f"{m} for {cfg['idle_min']}+ min -> fill it (PROCESS.md idle order)")
+            elif k not in base:
+                wake.append(m)
+        seen_idle = {k: t for k, t in seen_idle.items() if k in cur}
+        if wake:
+            print("\n".join(f"WAKE {stamp()} {m}" for m in wake))
+            return 0
+    pend = snapshot(cfg)
+    print(f"WAKE {stamp()} hourly check")
+    print("\n".join(f"- ended: {m}" for m in REAPED))
+    print("\n".join(f"- still: {v}" for v in pend.values()) or "- nothing pending")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

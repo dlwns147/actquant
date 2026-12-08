@@ -1,0 +1,506 @@
+{
+ "round": 1,
+ "started": "2026-12-02T21:22:38",
+ "script": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py",
+ "script_sha256": "69c59a5f71877fdfec90e2057901fcefd7b4b0f9ef0ee22a3dd237e2b33ba26d",
+ "round0_script_sha256": "3dc4d9aaad5d414e0cf28dd69aaed192724c1482d5dbb8d4d860bdc65c583a2e",
+ "slurm_job_id": null,
+ "host": "d1afba41daed",
+ "NR": 10000,
+ "runs": {
+  "S": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le",
+  "K": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+  "F": "save/awq_table/2611050500_Qwen3-8B_axis_impact"
+ },
+ "arm_index_rule": "s0le idx=b, knapsack idx=2b+1, FP16 idx=0 (axis_impact archs.csv row 0: all W 16 bit, K/V 16 bit, no pruning)",
+ "families": {
+  "Recall": [
+   "H:json_kv"
+  ],
+  "RAG": [
+   "H:kilt_nq",
+   "H:kilt_triviaqa",
+   "H:kilt_hotpotqa",
+   "H:kilt_popqa"
+  ],
+  "Re-rank": [
+   "H:msmarco_rerank_psg"
+  ],
+  "ICL": [
+   "H:icl_trec_coarse",
+   "H:icl_trec_fine",
+   "H:icl_banking77",
+   "H:icl_clinic150"
+  ],
+  "SDQA": [
+   "L:qasper"
+  ],
+  "Few-shot": [
+   "L:trec",
+   "L:triviaqa",
+   "L:samsum"
+  ],
+  "Summ": [
+   "L:qmsum",
+   "L:multi_news"
+  ],
+  "Code": [
+   "L:lcc",
+   "L:repobench-p"
+  ]
+ },
+ "weights": {
+  "H:json_kv": 0.125,
+  "H:kilt_nq": 0.03125,
+  "H:kilt_triviaqa": 0.03125,
+  "H:kilt_hotpotqa": 0.03125,
+  "H:kilt_popqa": 0.03125,
+  "H:msmarco_rerank_psg": 0.125,
+  "H:icl_trec_coarse": 0.03125,
+  "H:icl_trec_fine": 0.03125,
+  "H:icl_banking77": 0.03125,
+  "H:icl_clinic150": 0.03125,
+  "L:qasper": 0.125,
+  "L:trec": 0.041666666666666664,
+  "L:triviaqa": 0.041666666666666664,
+  "L:samsum": 0.041666666666666664,
+  "L:qmsum": 0.0625,
+  "L:multi_news": 0.0625,
+  "L:lcc": 0.0625,
+  "L:repobench-p": 0.0625
+ },
+ "descriptive_tasks": [
+  "H:icl_trec_coarse"
+ ],
+ "budgets": {
+  "4.548": 0,
+  "5.155": 3,
+  "5.357": 4,
+  "5.762": 6
+ },
+ "targets": [
+  "5.155",
+  "5.762"
+ ],
+ "margin_bins": [
+  [
+   0,
+   0.5
+  ],
+  [
+   0.5,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   "+inf"
+  ]
+ ],
+ "scorers": {
+  "HELMET": {
+   "json_kv": "substring_exact_match",
+   "kilt_nq": "substring_exact_match",
+   "kilt_triviaqa": "substring_exact_match",
+   "kilt_hotpotqa": "substring_exact_match",
+   "kilt_popqa": "substring_exact_match",
+   "msmarco_rerank_psg": "NDCG@10",
+   "icl_trec_coarse": "exact_match",
+   "icl_trec_fine": "exact_match",
+   "icl_banking77": "exact_match",
+   "icl_clinic150": "exact_match"
+  },
+  "LongBench": {
+   "qasper": "qa_f1_score",
+   "trec": "classification_score",
+   "triviaqa": "qa_f1_score",
+   "samsum": "rouge_score",
+   "qmsum": "rouge_score",
+   "multi_news": "rouge_score",
+   "lcc": "code_sim_score",
+   "repobench-p": "code_sim_score"
+  },
+  "ranges": {
+   "substring_exact_match": "binary {0,1}",
+   "exact_match": "binary {0,1}",
+   "NDCG@10": "graded [0,1]",
+   "classification_score": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+   "qa_f1_score": "graded [0,1]",
+   "rouge_score": "graded [0,1]",
+   "code_sim_score": "graded [0,1]"
+  },
+  "files": {
+   "/NAS/SJ/HELMET/data.py": {
+    "sha256": "f39e93be56316499793ad186c99790275deddafd87bdd9738ed093c4ec613452",
+    "mtime": "2026-10-04T05:24:26"
+   },
+   "/NAS/SJ/HELMET/utils.py": {
+    "sha256": "86ceef1f3acbd9865eec8d95a5464a6e2d315e1d82ea6b9ae690582bf0ad1a50",
+    "mtime": "2026-10-04T05:24:27"
+   },
+   "utils/metrics.py": {
+    "sha256": "6e9957d0c22e96291832624f73d76e78b92755ae5887af77d37876c4db54ff85",
+    "mtime": "2026-07-31T10:55:06"
+   },
+   "utils/longbench.py": {
+    "sha256": "06ddb17d405622bea110a7b5370dd89b4252afcd5059fcb43a9075ce1f806f36",
+    "mtime": "2026-11-22T14:37:40"
+   },
+   "utils/helmet.py": {
+    "sha256": "a38fd95baf72675d13fcb93c98edb87c0400e646eb2e9bf9117aacbfd20f5dc2",
+    "mtime": "2026-11-06T12:37:48"
+   },
+   "utils/longbench_config/dataset2maxlen.json": {
+    "sha256": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022",
+    "mtime": "2026-05-22T11:22:26"
+   },
+   "utils/longbench_config/dataset2prompt.json": {
+    "sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+    "mtime": "2026-05-22T11:22:26"
+   }
+  }
+ },
+ "task_type_rule": "frozen from the scorer definition: binary scorers -> binary task; fraction-capable scorer (LongBench classification_score) -> binary-valued at budget B only if every aligned score of all three arms at B is 0 or 1 (listed per budget); graded -> graded",
+ "alignment_rule": "HELMET: prompt sha256 reproduced by HELMET loader + Qwen3-8B tokenizer, same id, identical rebuilt reference answer across arms, official post_process rescore == stored score for all three rows; LongBench: same _id/answers/all_classes/length, answers == utils/longbench_data answers by _id, score_one rescore == stored score; run level: provenance checks in run_provenance.json",
+ "bound_procedure": "joint query-cluster bootstrap (E-0001 cluster_map + E-0004 LongBench keys), strata = cluster membership group, 10000 replicates, rng seed 20141; primary: two-sided non-interpolating percentile at alpha=0.05/(n_elig_fam*2*4); secondary: alpha=0.10/(arms*budgets*eligible bins); undefined fraction in a replicate -> -inf for lower, +inf for upper",
+ "files": {
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/json_kv.jsonl": "ca4e4ac7e01b7fca437741b5b678edb7c2a2d13d5f654457bd75d2434724d065",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_nq.jsonl": "6abaae3d0b16bc574be186f1ad9e0a1eb50022dce07fa32e934ed35ac7667a03",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_triviaqa.jsonl": "a9aa796496168925ef0ad8858a12b83525ce3af6179386e6224c93785f3806a2",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": "fde273d912200a6efe392fb53d1e3ebb591888a5ff6a56e5ce661a3a456803f2",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_popqa.jsonl": "b960f6af5bba3c10feb6c22893a0c81d4f6fd5a8c64d02c52ff1cc9fb1723d4c",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": "6039322fc6995e5bc1dbb8458448e24994b405fb878156dde0d0638a38907d68",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_trec_coarse.jsonl": "5e3eec5a2b72de15ba784954d7ca639802a4f45a5c643618c734ba50c9bee61e",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_trec_fine.jsonl": "196b066fc71dfc832b0b4afd4656cdcba8d3de1565ff65b0fbf115f460323633",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_banking77.jsonl": "843fb3b991eaf35c2e559464a8837fa121689917691f39c76686d0a8a552cf63",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_clinic150.jsonl": "7909ef8f175d7d6df8b4cf44d7f4ea636e13b79fb406b1daca9ccb133e78d922",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/qasper.jsonl": "e0440db686d48b23dedb46c7aa2048ac6e5d83c669ce6d9d648901f1b2281d2c",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/trec.jsonl": "b1bbd8f723248daac1b54b327cf61b52b905e8bc832cf4adb9cec9d62f88e3d8",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/triviaqa.jsonl": "12344d23fef41829c4b1b52ffe28329218580d7a79aab26a31f5486f9ce0a462",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/samsum.jsonl": "fe1735032f42a17578009cb27d3decb145040b1619596e820e19a13dc56b9bf0",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/qmsum.jsonl": "0797c85d94c5c0178697a109098f607c0281b492ca7a7ee598f03c6192ee57f8",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/multi_news.jsonl": "62684ee86c2e28bad283e53dcdd8072ef7762ec6c07c420a632cf9df32f3157d",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/lcc.jsonl": "2c677826268adef556ddd7a1f4d8971d6a5795329ca651f9c12975310e0aaf3d",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/repobench-p.jsonl": "4755942d859e0762ac924c2b750ae5868515d07fec10abfd1550380c3410ba07",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl": "b90eb02b89d1378317458f008b1970c419255230be33ff890d1eb59f490dff16",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_nq.jsonl": "4e9cdc42e5d2e9a6a4a781e0c4b6feeb2131457afc4e3c7be6a8f5291fe6181b",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_triviaqa.jsonl": "160f7e62ce9f0115eb2c936b0f02d2459ad1f5ef388ba635f837bc319f5059b5",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": "ae0d5392accd98f89c87b9bcea16a3cdaf2c867a62a2681c24c70a11c6803745",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_popqa.jsonl": "222f8cddfc9b43b7d24556b5a1f5edf1c2c5a9c2cff8985a696ea41f6c80872b",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": "e467aea2fd24f8512896181fe6cdcfa999b4ed5291943b466cc48858b32ea73f",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_trec_coarse.jsonl": "598cd56d865758a48fc2144a8bbec690678535bd4910f4a9030380bce3011047",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_trec_fine.jsonl": "fd8d19fa22a72bfcd70254d65bbb271164f4a1d19be7f0502c87eda21e64f8b8",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_banking77.jsonl": "1e09472ed717be535ce42620b99efc33f1eef718039dc6d98d6501099b7127b6",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_clinic150.jsonl": "0b7e3defe15b0433a569a24893945ab92eb86727b4d531693b89a4325bace2a3",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/json_kv.jsonl": "101ade4073eb291e63b99676b4081c862f439f5f7ae726b4b1be06afd38cd85a",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_nq.jsonl": "941f8584061430824adb3db9492e95a5fe16fd508de3f8a6a5e5593efce1ec18",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_triviaqa.jsonl": "88a5aaa60899f004983ad5b794400d27ae66797561f84dfb37d2b86ef927b8bf",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_hotpotqa.jsonl": "8c32c7f58f7f57b72b28ea93ca3c2ad8234525f1269e520781fd19a347b3a6e1",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_popqa.jsonl": "0d636d90087f61f513dc00b842fa4c21abb84ea25f28fb7c305f97997f4f63b0",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/msmarco_rerank_psg.jsonl": "16957c3351da21a9cb0ddfdfeb3707e06180dd577a744b790267e0afc57f6c99",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_trec_coarse.jsonl": "0129941a6b78509fca0551b39e0501c69cfc75d74837f1464028d9ef84ab6b82",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_trec_fine.jsonl": "c9e7067c7d39f558e351d3373a1e942688f6c72af2b704199a5bce4190a43946",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_banking77.jsonl": "5482c5de3f0caec80f52bb13d91b55d3b295308c3be1a76fa5d24b89608edb64",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_clinic150.jsonl": "7f6782759a8a75bd9b18d9f47a236e81101ff633bff260dc20498f9925c5d389",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/qasper.jsonl": "7adce911a9d99fba4bb49316276fb615f2a21967d2cdfbfbc408e076cd8b2a33",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/trec.jsonl": "a59321a2909da4da24631d3721b10b884c7146c26dec76063a9985b77ac4d3cd",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/triviaqa.jsonl": "4425626eee43a39fdd3dc764cee5232b89f21e7f9fc9aec8522d03b904047bd6",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/samsum.jsonl": "3b6d13b401bbabae031f3c2b5de0311821b7c3fe6e3a07d62e224ba2b8c3cb97",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/qmsum.jsonl": "babe3a9296a9a53842ce91231e381ac6e7e81ff8568b81df8d62db49db17bf06",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/multi_news.jsonl": "670430c66276affbc278781830be0a4ad38500e4b617aa4957bf6017b7bf0582",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/lcc.jsonl": "9990cff852ef0a8dad7bce6bf9237171233269262d0ec99dedc49ffc401b48c6",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/repobench-p.jsonl": "6d6a1acd79442e391ca9e70c8ba6f83fc3680ffaa3bcff107ddc0bc529427251",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/json_kv.jsonl": "9c69422c6bd9de1495f98413c0a1e8e29e2c86791c5e478e85d766a48442b80f",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_nq.jsonl": "6ebd0c8273a747b08bc5aef9f007ab670012e9e4f20dbb93cf3dfd34d7baddfa",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_triviaqa.jsonl": "56b1af55d916e87147e420a5c75a4ffc4b6a3317a663814cf55e5cf1bb2c94db",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_hotpotqa.jsonl": "0e2e1e6def490363e2b66bcb1b10cdfca983fdc0270110784548c83670819d0e",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_popqa.jsonl": "19072edf2b4d96427db993fc1a44d48094352cdac7ef089eace3d38fe8d0d496",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/msmarco_rerank_psg.jsonl": "bb248f1c16f58faa0bb440b93792bdf2354a33f16bfb242af9d5b54c4c41042b",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_trec_coarse.jsonl": "f54d7810e7e8455793eff6ec86efd023536ff6fb7fe30a2a85fd655a16a917cc",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_trec_fine.jsonl": "d1dac8b0c04a6471207c3fad6ab70b3cc13e8dc4b6ab958a4a71d18f4320a9fe",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_banking77.jsonl": "252af1b08951a6cfbc050bbb3b78705e9ecd394e42ce3e4db57a87bb120db594",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_clinic150.jsonl": "9a4c89c6d3223e17958ad732a35748a1674ffec4a6a79a35abd76a61665f1d51",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/json_kv.jsonl": "8650759c78d0ed2cc434049fc57361946fd6df7912d71b05817db040c34456dd",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_nq.jsonl": "50ab8ca79e2072285158ada6e7d4a0602d56347e2e8099e99a762ed065374f61",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_triviaqa.jsonl": "93a0f53e99556f7553a68ed74845dbab5b2993147df023c113fc06dcc93d5f60",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_hotpotqa.jsonl": "df8490e62aceb25c9942dbd5c6e53fbf9408a33d76abf70fe7d639509608e02c",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_popqa.jsonl": "a5d760d478c83987050c68ad701e4181e7547b6b2faa132c4c5eb3b90f09cc0b",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/msmarco_rerank_psg.jsonl": "be51cc5781e8ab40eabbc2c92318a2b282a9e3708b509776c903414e10d3055b",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_trec_coarse.jsonl": "1516e172483f49e56a5eac187e352b2d346e84672bc503966b5c501acaa6a384",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_trec_fine.jsonl": "21ef1e1dd72805f3273b3990802c3629eade28a43cedf6d7f55996a28851c8ce",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_banking77.jsonl": "15087c132ebd645a3b3179fc0c6538dbcc14d8290356d5e5bf05cbc4dc22e860",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_clinic150.jsonl": "c20e37fde664f35cffd0e8a890ae1e3bf7c2a97ddd0bc405061efaf1734dcef1",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/qasper.jsonl": "48054df084d8121d5d9b8a668f3276e544a3e6cb8f1657e44272b8e2959c1ff4",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/trec.jsonl": "4bc1765b4ad03538615b864017e3a616072868b1e2b317d2f0315fb76c4dd799",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/triviaqa.jsonl": "60be2e218feca3303b867674ac7fb991e430e2253976f573f449872e8c07f99a",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/samsum.jsonl": "599fdf254227757938311c5fa640853ce1df0bf94559922b5caba6ebc2cdc0ad",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/qmsum.jsonl": "949f03791b89690b94af4c6514690441c7f5ab24141a6cf46362612986fa1c63",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/multi_news.jsonl": "49055faf91924c0979effae7fae435927191e679a3b572bd5591c5c9334183ef",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/lcc.jsonl": "01cf10342bc89a20ae2a984aaed8960414d5a50d4bf1560ed23de7e467a5a08d",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/repobench-p.jsonl": "d9c3f9d42438d82aa2ebe73744777d634002c6645d62e4b9f75c4ff1f24ef153",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/json_kv.jsonl": "3e4c4c66b3d055ef9335f9f123176950ccf147b8e3c1dbfdf91800c795aa45db",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_nq.jsonl": "8efab701890d14f406e1b883c340745cfb6976fbf5d5167c8628683ad6e64a71",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_triviaqa.jsonl": "8b6426008adfa1b0c61fc4a4cb8afb510167eb9f43728042905bec0a61223fe3",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_hotpotqa.jsonl": "91b0f6842f00fff53d6185866d307219f4e1805c1e03e10ca57e43334f09e48c",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_popqa.jsonl": "ba922ca39c2250727d7361b3ed3a7259334561fd1649fd4e65c6bc8be073b0bc",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/msmarco_rerank_psg.jsonl": "9d24d49d0ed04ecf7b58171dd993eca492c402e7371f025bb4157c9344a6f576",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_trec_coarse.jsonl": "3d862104222e3c047a5cd7bf92a78535071b31aed91a2fc655131dbd8de60f85",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_trec_fine.jsonl": "08c4bb7d28854b6fce2b6f9d040824d296814a037130861ec54c344b8d07406f",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_banking77.jsonl": "4f390d1bc43bf799286f2878899e9fb61cf04102d1693200d7858c8690c1abf8",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_clinic150.jsonl": "e5fcc77486a57fc17bec68ff6849d1232262e3e4e17f2eb805d09d082e904a15",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/json_kv.jsonl": "1c9d84d4186e95f43a1c9ad308d04826d14b9e2702256b8c01147e8d8bb1acd0",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_nq.jsonl": "86aa57764be59167089942ec5035bcc3cae864b2e08b1b68b7e3053a11d8ec10",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_triviaqa.jsonl": "ae7c9d1805ad6a314407b5fb7d816385ba4397963f9eebce39c0d91498f0bff1",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_hotpotqa.jsonl": "e62612e7810d58ea0e5577fdc212550bc4bae1c81ed650577ebb64182a51d1c1",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_popqa.jsonl": "2259185c09a8066c6dcd1c8c18a85b94e4c735976dcbb69f1a716df419d45804",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/msmarco_rerank_psg.jsonl": "9119f88f4c2947c64dd6c417813a9b358303c45633097188eac93dff04681930",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_trec_coarse.jsonl": "e41b1452caeb347eb80495d8e096770ad74e69337d3619dcdefae4bc85c708a0",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_trec_fine.jsonl": "6d1f81536ca9a952a8f300e1a47cb3e83fa236c29106eb4badbe8504f6b36d7f",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_banking77.jsonl": "4ee5ff15519e044d4791b333c26a3c558242c4920bd68b67d24095d725c01a9f",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_clinic150.jsonl": "b7e331bc29844af0af1f10e736efd7414c559343b23323af0ab04b3097adb4f8",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/qasper.jsonl": "26daa1ccb96eeb6440041c68e29bd730ff852c8f6959262628fc33fd27ea7574",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/trec.jsonl": "d4b7e9097ca4624a8bf6594ab9770ad3a3566b5b3c1452bc122b5dddc16191e7",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/triviaqa.jsonl": "533e43b91d3f2a86c999813419d04db56b2000aff0cd60cb69631997acc1498e",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/samsum.jsonl": "9d1c6c042d4b2134545d4b14bdb2d3e2bd822e1adc776887ac9a38e69fda6165",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/qmsum.jsonl": "ccb2673d881fd91e820f9b6b788e5b1829f0832adf9145d9db2067fa9b3743dc",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/multi_news.jsonl": "76d04af8f7d6184418789b2e1808b0a98f5d313c1f5a5f9dae47cacc6cc9e514",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/lcc.jsonl": "ab64cf551e60dea88c891473422694ea52b307070141ebc26ea46ad0b3af16a0",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/repobench-p.jsonl": "6070372f557754dd358477734d6b69179e57deed6241f60c31e7775cfda75494",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/json_kv.jsonl": "b8ba313977ab240dc15ed3207126a75a85dd614dfcb8d9932315849b7631eb40",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_nq.jsonl": "edf4b3d9afaef29ff397b1e4ac3ce6c27ef6abb18baa9fd799db4bc2e0f60992",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_triviaqa.jsonl": "c469eff4ccf71d3df9123ba9712bbbba8ae07f39907a6cc419d9cb1faae81a06",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_hotpotqa.jsonl": "795bc5673902a185b339dcfa832e840c8ae0138041f02119837450ee29549e03",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_popqa.jsonl": "32f6e5aba4e5be4271f9ab87fd015b6fc894960d1be0e8801994c96e43183b4e",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/msmarco_rerank_psg.jsonl": "a47baed201cb017b52f1f438287d70266ac65cee09f3bcb26832f9e1269ddea6",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_trec_coarse.jsonl": "503c64beb228408f11ea2888082f1d04452bd5f466c763e6a1ad91aee0579f43",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_trec_fine.jsonl": "ad70747374dfd1386874b613558839974247492b2bbef03e7403ca1ca55bc338",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_banking77.jsonl": "6c658bd9b4bab787fa4402ec3bc7f6163c73dd6039189eb19439753d18449e4e",
+  "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_clinic150.jsonl": "5a63c86dd5705698d1130524f8beac2906d81f66bcf33c9039115fb033ef3ec5",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/json_kv.jsonl": "701f9676f6d62debf5699132be30e7d46278c21617928b43c801f5a5eb490bf7",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_nq.jsonl": "e7a69ce976b1a8bc73de3a69ea68952261e7195b27977713e6e8434d8e4291e4",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_triviaqa.jsonl": "3876b8d524c5b3e57d63598a143a828bce0bb809867e644f69f757b0fa04d896",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_hotpotqa.jsonl": "5e6ab84bd2c91f670cbcc46ae01dfeb3b8da6543907e32687b0d7370b9b5e582",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_popqa.jsonl": "18dd7bf3f50de18312ed8c37307595a276da44868572a39149bf98de816a1c07",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/msmarco_rerank_psg.jsonl": "229a99dd46357400b58bcc395df4265a010aa3b76d1d893813aa2dcc69ee22f8",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_trec_coarse.jsonl": "8c0b3338c2127c35d81d43d449899d16e588e740e7330f405c02bbeedfccc11c",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_trec_fine.jsonl": "5e567edb5c8d1404e770ba0f7359f62b8ba0e6ef84274fecae79bf5146a33642",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_banking77.jsonl": "82e5fb80b729938453bbb70da47842d38a8e2354e912a91f873cde6776c05419",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_clinic150.jsonl": "2175101d09a896e775666840bf6d103922493d2131f069361ce789cef3ad2360",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/qasper.jsonl": "154a980b5e0ea2a900bb1c9918cd8987a4c8102afc677f1b6d025af5415bbf83",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/trec.jsonl": "95bd7efc584f5ed34f74d880743c60733aff2603dd7330600f2a18853461379b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/triviaqa.jsonl": "7525d801d1f0c74f4108acfbf7b72fa02f699361bfe447e967bc307d4e42e840",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/samsum.jsonl": "3fe394ac4dc6e6e710d6d3d833dce6603ea3c6e6e24ecffefe3b46c00ad25d38",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/qmsum.jsonl": "51fe920ccc628893dc22ffd9b4b5d255891f07771c00ed0db881cda8927b2a7d",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/multi_news.jsonl": "c1e9b161bda90adf7a6df7b2b14f443e3957a42e31aa6a1f2b8a8fafdc236343",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/lcc.jsonl": "f7d27f63d96570db32a793834334d14ce3b7c99189f8f86983108f3fce56a6bf",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/repobench-p.jsonl": "871f5f5c8a4477995f0f61a834b86a1ec282a070c1c1c99e073193977147ad84",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/json_kv.jsonl": "a452bd01016bf41fa1b988c5aba33f2996c84252153d0a5b90dd6c513448644f",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_nq.jsonl": "d50bc8f06e23b5c6a3d3428e053fcc101f0aa13169df76ef122b8606b15dd1e3",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_triviaqa.jsonl": "5fbbece8d41208f236ba606f9913f31e08d8ed46d10cd53c26f3dfd71683f2bb",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_hotpotqa.jsonl": "50c5762a97eedc164ce8d6f0bc82601fa2ca2d500c046b3dbb31a5ee1e8d6767",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_popqa.jsonl": "0953326854770eba68a2d090ac755f13e320e7b5c69b627e5433b023872f2311",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/msmarco_rerank_psg.jsonl": "bdc22fbd85cc21e02400c47f4d1b487bd5b46bcc6c4bc1cbdc3dbabe5cf57498",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_trec_coarse.jsonl": "6d8214ef5eefb30534ae57f5d989b7c9da2815fcc73ac3326499867ccda03495",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_trec_fine.jsonl": "ede3f300b329b1f520a6f4bfb81df48efb8631888f1e1f5d3481f6ead032954b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_banking77.jsonl": "b8ee187e13a19de5db242f3225b440e9bd62f6853be32405c13dcab23a27724b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_clinic150.jsonl": "d589ff047b2a61abb471b5d9eef8d97acd2332934de9f15c9f95e036c325da39",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/json_kv.jsonl": "319275be67a653127851489c8102b80ba100cc6bb2222b7660882828a099ff92",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_nq.jsonl": "163c8b4fbffe656686ecbb05bc12b51bebc0e04180a9d4f2333410b390dc1186",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_triviaqa.jsonl": "f03dd1ae7e913a081dfc39a52eb7ead127fa1cbe00c35cbec26f6c9e37ae8dfa",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_hotpotqa.jsonl": "9828e8f872fadecabb3a3ab8eeaf1195033eba8cd63d151be883aff0d87ce8fa",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_popqa.jsonl": "1c6811f2628fb6efc340fcf5dc62c38edec2a864c8874e063d177c5478f17a13",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/msmarco_rerank_psg.jsonl": "606bd04278809ab01c0303a91c6b5c335c7888d6f0c485bdb124a69ef9db423f",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_trec_coarse.jsonl": "e9125d3272be844c3a2d3724c9d51bd7d8524193a99cd4d569ea377bcf1ef6b9",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_trec_fine.jsonl": "81b0aaf2afc72b121c0a63596c7b81824e66c78a49452046c14ff099a75f7440",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_banking77.jsonl": "68ccdfb2fd213c4e982b3207f053817f9e85e857c2f1b214b463c33bf997d220",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_clinic150.jsonl": "21db56348ab54c905c4c83945f4966dd5e759afabdb302809c5d141e37c7dc87",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/qasper.jsonl": "24fa5dfe26516469c8f95c9373f4c1d089e2b5a2679cf28f184ee4bf0d8d005c",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/trec.jsonl": "9725d805bb2d495969eb8fc1528399c4be63cce0ec06d7b900ae7b817bfc84dd",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/triviaqa.jsonl": "f7a1bff7d8761e851474a29a432263a691120befb40d83cd4cf94451eec54c2a",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/samsum.jsonl": "dc7cf180cd9c9ebab2e846a65dfcfb1c79ad8bd51d1f413c2d7be1ccf167a96f",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/qmsum.jsonl": "96c43b084d5c40487506fdf329889dae3fe9a7c040901827b5818495cd31715e",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/multi_news.jsonl": "eed4a1ed8cc54704c3b3c14ac7b6d6e9b27241c8b6c0b24a058d859a1829fd34",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/lcc.jsonl": "d77feec982a175e02c9be09a5c354401d1503ad6ecf9f25036a09d1254d029b7",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/repobench-p.jsonl": "ddc1378747ab3658e446047c072632732593986151e4dd11e79aed8dff72baf9",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/json_kv.jsonl": "a78b15ef702e354333e240c8a3dcfc0860b24b61b91703a283703a7d7ffacac8",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_nq.jsonl": "31a47b16927690596a9ed6b5eebd58044e1a590e984d41ab994aec44ae6ba0e5",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_triviaqa.jsonl": "fe9aff9ee449441727a40cc2a4cb394417b09b6d7c2a7c5e0a355789fa916918",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_hotpotqa.jsonl": "4419d1cf4c604ba48bc3e2b4689bec0cce445ea06278bc4fbca2e3870ca6f880",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_popqa.jsonl": "61c691581af0fe79e71a8d3ce10bc0f26d7586df6b160a8ea0918d7062062914",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/msmarco_rerank_psg.jsonl": "113b471c0d0178465bbbee4ac941a2f0f9ee36863718b270bc870043712a9f65",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_trec_coarse.jsonl": "0a560ccbd8c17eb06a5745ba8b0513afb2c9d0f3a4ebb47cf0b8ffe79addfcb7",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_trec_fine.jsonl": "9562ac22d1f4fa81dcf655ff02ff5fd8598f8671f130c7f3e6d41861a5824c6b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_banking77.jsonl": "362f8ede784acddeb6aa9b2299516edb004762fd1e0cc7bd5fe76257eb8d1cb5",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_clinic150.jsonl": "3661a5d606f6779a6cbe66ad8fdaf99038f8efe3aa3ec83fa60e7e4706049847",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/json_kv.jsonl": "29c756c45e2f60a1add782283f2c677c0a81ecac3651a3e56b305504c497b41e",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_nq.jsonl": "67e775921e2bd350721d36884d8d8682c6dc41e687e36ffad02218472d3ce19b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_triviaqa.jsonl": "71ccac8e6a48e56857017c4564d2159995c1e7f7a6b6b3cfb6367fa65dbebd35",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_hotpotqa.jsonl": "c586e1f6c00e85a0df7d257c36a17cc313b022a047fa5a13ded5e84c8e79b923",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_popqa.jsonl": "13216a50a5cd5d46c272efa491ee43e71c2f009a0f9a4c4ee2cb4985e0fabb50",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/msmarco_rerank_psg.jsonl": "bbfa029cd7c3e445e9efa44137426f57491a3391ec73fd9a7b4a536ecca77ef3",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_trec_coarse.jsonl": "4a60eb5e4f7de95a80dcf8d90ac40aca60a26fa380bfa40ea9b94a004b7f9628",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_trec_fine.jsonl": "5264d4f8b32ab18debc10cfd6e71b1eeeaffac9eceac24d2155094e6a8d64cde",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_banking77.jsonl": "4accf41ccc1e6df27bd11ba79524b5a88ca30fa7a3c01f24fdeb168b17f466dd",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_clinic150.jsonl": "fb919f3b7da31e59ee5e5fdcd918525bf8658174bc58f539187716f80204e154",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/qasper.jsonl": "7c34bcf4ea8e23d4484a124ff1660ad5dc69e558a41a7a9a85f4e5c33cd5ad5c",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/trec.jsonl": "9b49d20bd9e1046ecbf4ab84fa94e5623d3fe735ea3640775573e7f201f4c6f0",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/triviaqa.jsonl": "7a633d9e8c22304ad3251daf4cf5cd107ed1db27b349f81a1421d5e8ed5f5324",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/samsum.jsonl": "9e8dd2640a76387803427a2d4114113375ed8cfccb3c098447abb4274984f8cc",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/qmsum.jsonl": "b0dbd1a99b40f8ba3e7589eb8cce5983e6aec714bb0a30ba6deeedcbdbb90ac0",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/multi_news.jsonl": "27415089de33f652493a20e9c9ff0f5a4ce777ae835ba118dea17a61d8c62a87",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/lcc.jsonl": "90d197ce76f8f1a736e1a345bbc6f917993c5fa10f9f2d3432c8aee863ee173a",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/repobench-p.jsonl": "dbe43eff9c471edbfe80b37f1fd1f409739c13df9a84279848580cedfe28cf61",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/json_kv.jsonl": "02f516be95c2110261ddb185d131224755cc7e14fb712c80da8ae779b2d58c8a",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_nq.jsonl": "3de9d176fcd93d5c11c494ac2e1f6536be1e1d51cae258d3394ce73fd5dfe456",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_triviaqa.jsonl": "c10f96780659613a055fe7994382bab72b4880f10ce03d1ec2e671a9947eaa8e",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_hotpotqa.jsonl": "2f1538f6fda60ddd93480d833032fd667060bf3a14ad50dd0a83469e4cfdfb1e",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_popqa.jsonl": "489b77b301455f6c83f3eac8018163c91269015d183930658c3e5443f9a75edc",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/msmarco_rerank_psg.jsonl": "2284015879c876712b6a8400748f2e0f2ca10ef8a1c43f13bf70e39ec1c3679f",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_trec_coarse.jsonl": "443cfb36243aaf1911e16e45fc83fbf3f1d89097aa5968fd9cd154e8f5bfb3ae",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_trec_fine.jsonl": "3f4a2901a06b578571869d6877b155a85f777b6f67504e216a66a20df7e7f0da",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_banking77.jsonl": "93d499b7f80cc225ace89c8f8ae25092dab4ad411be09e4b2385a451bc2fa4b2",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_clinic150.jsonl": "2b49c06d785fd73e1f6f51c8fe37ff14dd3253800e1fad5a9589524cca165993",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/json_kv.jsonl": "44350274cc6d8a623b7f89fb92b635fbd02e2e392262296ec185db2926d6a9f3",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_nq.jsonl": "006d29533425b058ac22a050c35ca1d748f03fd6389f3ce4dfc07b7460ec7839",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_triviaqa.jsonl": "8072ec89421b2ba50e762015e38ec6e61cee1b3734e806717139e952b064d15d",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_hotpotqa.jsonl": "30874fbeca2be93fa8c33c76d36955f1f491cb93cef512cae0398ab5aa3eb45a",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_popqa.jsonl": "1b08bdc8861087082961ef0bd7eeee23cb15f3c3da560e29b46d4a2d42acd6bd",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/msmarco_rerank_psg.jsonl": "5cec20fb1b0de1fbb9d9b8c8763a85506d5982dc8d87f012e6e4e17956126e10",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_trec_coarse.jsonl": "3cb410abfa0026cec1def4ed12d9b9f72957583021262f5b26b261c344068c80",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_trec_fine.jsonl": "cca0d92d6939485400ef50faea83b1613e9a4aa9b9b677e241b7bddf282b8752",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_banking77.jsonl": "6d6b92c61a3b09c5009f6c840c4147720e8bf9550418ee4f867c8537707e5f50",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_clinic150.jsonl": "df6a59423c3c18fbff16873b3e1db488e8a5574be252af9ceb562ef8d584e3c0",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/qasper.jsonl": "8c8752cd64c459ebb0265ddb5181cc4c3815660900d76c8cd962fe3f1c805dcc",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/trec.jsonl": "d0b29d9da0b28bfd898aaf68a94e24c4c6aa8b7e49b86c59747c2a33b0d066cd",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/triviaqa.jsonl": "b7b8fd104c5b8873386482ffb706d9d8a46060de249982e59a04b1cf1f3ce61b",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/samsum.jsonl": "508040ea3bd94f3d4503e273b18efcea060df19b4a37281fcc49c8faa5fe6311",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/qmsum.jsonl": "f14869f06e9bb5926df39a03eb737fccfc8ded553ca38e868aaeeaefd34eb4b7",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/multi_news.jsonl": "39243b6968ecb6c8b1e7989c473d69bb8abbbab85ab3b7976adcfc8973c51a3d",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/lcc.jsonl": "f3e248b17004ad4f707331b0adc81b0ba7cab0852b1e06b91c2e78f4cb0db603",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/repobench-p.jsonl": "608eb0ccf7b98190b2c5bb4e9422ac0c161049e96550f8fbc202bca04292cf2e",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/json_kv.jsonl": "2affabbffa5e45e7004977617ab46c82aad1e119ebcde366f942ec362dcd76fc",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_nq.jsonl": "c445bea1feb5f5d6c66c6e10a734e776ff759042055ae07f89932aed7047341d",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_triviaqa.jsonl": "bab72c9f3d636ce0d15de864a17bc2b6b53ca478dde1ab6b163482f5633e8494",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_hotpotqa.jsonl": "7036b6697cb0c7efd77327edac0cba6ef1f039820f355ef5cd7d30bdfd40c4a3",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_popqa.jsonl": "9611451b50becf0deade5ec4554b1adbccf7b451e10adbc40b56e7b31fca748a",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/msmarco_rerank_psg.jsonl": "5564e56c956324e153fc586e214c6ead7b1a986fd40f7da8371231f9eb9df495",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_trec_coarse.jsonl": "db5a6db2c4603a9e551a8833208489847064331bb20cb8b6454f66fb792e0794",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_trec_fine.jsonl": "d562b2c4550bf5c886df38a218f170761b94af025f759c5c68fb542003c6b876",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_banking77.jsonl": "1864d17b0d7592d89abcba58b320909af5fc59d92559fdf4ac6a1e558cd3d6da",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_clinic150.jsonl": "9c62bd693d4ace236a41f7b2a86f7a78ba28074d2fc0f0f4e07555ca3a74feeb",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl": "4ac4622e7da42c8d33f6dbf24f5c0e76dd5ad0e140c8e6761f79b553cfade654",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_nq.jsonl": "1423eeadc9d97ebe1ea153ad04bd74ff6d75ff74ef5189042e17e84fe4ca8e5a",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_triviaqa.jsonl": "a5d5f6be23ec6a2ee5bd04d910e2b6847bc71ab4fdd0f4809a4c58c27167bf4a",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": "f476c1195a06599789bdca75a17eae3b52d2b50eeb2e32b65b3325f20d3bc76c",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_popqa.jsonl": "b9fcfba613ab9060e8f15f12b7dd28f963605d8853b18726d0d15a098bf6c454",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": "0c3bdafeecbdbc8f2c04d450fc6d2171c0c126df9b03eb19b96483a7cbb74d44",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_trec_coarse.jsonl": "4fe19926e787399a6af44811d8c87f8eff23b311238f66a6b53e90c1a65f4f00",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_trec_fine.jsonl": "71c64033d492a7380f7b7f3a33f3b55b35112c11da0c4b6fa0825e5ee0192560",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_banking77.jsonl": "336716eedb1fec99808d7ce8ed59419753a766b4fef26e7e9dc58279c9c5dc0b",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_clinic150.jsonl": "7abddbe647f3867a8b21bbcbf7a1fd0930586b93de225d2e87263dd8c4c33e8e",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/qasper.jsonl": "8ac69b1000ccabb518117734db26c8485ac836e1a97e454651ec2cbf799482d8",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/trec.jsonl": "5687ed6a92f587dd15202fa94d556bb844fd1cccff5a31deebc0b9cee20eeccf",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/triviaqa.jsonl": "89f07932c2c4cdc58c572e9de6f3c6b3cfb00b402576c055e3bf8782a0eecf2f",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/samsum.jsonl": "289d3b99226656cd3ea8df20c9c2ab17e67d20b661e6ffa83fdd3c6555bcf52b",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/qmsum.jsonl": "c29f3a3f3ce9df44f44a2261406e05ccdcf8ec1c454ec58ed1a8eb2fb8525e49",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/multi_news.jsonl": "c376bdc7ff872c48c63a7ec82e2846d92d286bdf67f2fa89d0b23b8e9b4fc3bc",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/lcc.jsonl": "9789fdece47f6aae2177cf69299a39a97b198c8dcf831698b48f2cd996a7f621",
+  "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/repobench-p.jsonl": "56107103c84625c635a8b11e0a75f86dc83862ed6f4403e99cfd2a21bd592dac"
+ },
+ "cluster_map_sha256": "e9b0f5260524c6c5822f136e95ab97ac21200de9401ca486748e3eef8ed2d9c0",
+ "secondary_candidate_files": {
+  "save/logit/Qwen3-8B_a.jsonl": {
+   "sha256": "3ba4304b60e2852d1aac07820916c3194bba9e2f49fbbb6f5190ddd951cbcbe0",
+   "mtime": "2026-12-01T16:04:35",
+   "bytes": 1222395
+  },
+  "save/logit/Qwen3-8B_b.jsonl": {
+   "sha256": "ca747a7b487b50c272335582d9f670f7c5ee5876970d35783575cc5ea995d787",
+   "mtime": "2026-12-01T20:25:16",
+   "bytes": 1229219
+  },
+  "save/logit/Qwen3-8B_c.jsonl": {
+   "sha256": "00bf98a4faffe2c301a595b8d797282c44a842d45d2031f65c52d200bdd00ca5",
+   "mtime": "2026-12-01T20:33:28",
+   "bytes": 1228450
+  },
+  "save/logit/Qwen3-8B_jkqk_ada.jsonl": {
+   "sha256": "9df90a46ed6c90571002591c017c45661e009054b2f076781bd59dea100ec2fc",
+   "mtime": "2026-12-01T18:16:23",
+   "bytes": 91227
+  },
+  "save/logit/Qwen3-8B_jkswap_ada.jsonl": {
+   "sha256": "14a07ec673508583753417198b1f48965ef0354e3f7cdc8e9509c791fc2de453",
+   "mtime": "2026-12-01T17:51:05",
+   "bytes": 272912
+  },
+  "save/rename/Qwen3-8B_finals_13.jsonl": {
+   "sha256": "ed562290c3f243e6681f1d12049fa1b26c62f4e99ceb897da4f62970c02eb37c",
+   "mtime": "2026-12-02T03:02:40",
+   "bytes": 392785
+  },
+  "save/rename/Qwen3-8B_finals_7.jsonl": {
+   "sha256": "5c5bbe1b96bb8dbd9b3e31f284fc91eeaab78e16ed5eafc866908cba3d1ad731",
+   "mtime": "2026-12-02T03:03:36",
+   "bytes": 394038
+  },
+  "save/rename/Qwen3-8B_fp16.jsonl": {
+   "sha256": "f6c58e7ce48833a9689781656988e22e1a5d5bbb51a3fb270ba9601242433758",
+   "mtime": "2026-12-02T02:52:59",
+   "bytes": 397833
+  },
+  "save/rename/Qwen3-8B_s0le_3.jsonl": {
+   "sha256": "cd912489a6d41bf267f49f4739757cc35916766af979716853655f87f36ada24",
+   "mtime": "2026-12-02T03:08:48",
+   "bytes": 393386
+  },
+  "save/rename/Qwen3-8B_s0le_6.jsonl": {
+   "sha256": "7bd8d5dab560d14b0065208ebebd1f8ca45ed475da844e791166adfb9dc12ec9",
+   "mtime": "2026-12-02T02:56:10",
+   "bytes": 394115
+  },
+  "save/rename/maps.json": {
+   "sha256": "53fdc36f12c5d331de9b7f9f85c131cb06610497389e23e5fca92c041ef5d0b7",
+   "mtime": "2026-12-02T01:54:12",
+   "bytes": 2700274
+  },
+  "save/rloop_e0002/finals_13.jsonl": {
+   "sha256": "468404b13610960626887737a6b064c9f8c2dc2083b6de56a5ec4d04381674f2",
+   "mtime": "2026-12-02T19:56:18",
+   "bytes": 275461
+  },
+  "save/rloop_e0002/finals_7.jsonl": {
+   "sha256": "1d8ef2a10c595fe318df33e2852c9617a8c0eacfbf8b095c2811c4ea8db9a4d1",
+   "mtime": "2026-12-02T19:03:21",
+   "bytes": 275078
+  },
+  "save/rloop_e0002/fp16.jsonl": {
+   "sha256": "09ea40c506d42d4eab8c8930a094d102923802f4abacf0a49f10a985003b2124",
+   "mtime": "2026-12-02T19:35:02",
+   "bytes": 274306
+  },
+  "save/rloop_e0002/s0le_3.jsonl": {
+   "sha256": "fcbb0a922ff3b88a7def94d85e49bef3508116a8446d688f8c62807585adcaad",
+   "mtime": "2026-12-02T20:35:10",
+   "bytes": 275012
+  },
+  "save/rloop_e0002/s0le_36.jsonl": {
+   "sha256": "df6e05e540dc5bad6c0233daedbddb7c5f04e29257383dbcfd946035b2a48101",
+   "mtime": "2026-12-02T20:33:21",
+   "bytes": 549839
+  },
+  "save/rloop_e0002/s0le_6.jsonl": {
+   "sha256": "c8f5f941b57045ec29274f10b25fcd2881d18c06507f653ca22254689116c5e0",
+   "mtime": "2026-12-02T20:35:10",
+   "bytes": 274827
+  },
+  "save/rloop_e0002/smoke_finals13.jsonl": {
+   "sha256": "d57fcb88c7a32ee25483bc9263bf1e1b36dcdb5c045922b95d0a258fed7d27fc",
+   "mtime": "2026-12-02T18:12:05",
+   "bytes": 1709
+  }
+ }
+}

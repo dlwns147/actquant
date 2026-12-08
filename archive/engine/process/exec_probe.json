@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "sig": "d27e5ef9f28e1cde23b22e4167c99a84903689cf20d71c81c2f27b3ad94409e6",
+  "t": "2026-12-04T01:59:54",
+  "detail": "the executor started a detached command with cd, a variable and a redirection"
+}

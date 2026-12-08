@@ -1,0 +1,71 @@
+iteration: 48
+from_stage: S2
+next: S2
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: P
+      focus:
+      - C-0074
+      - C-0073
+      reason: The knapsack's first-token lead on the synthetic lookup prompts is almost
+        all a direct answer versus a preamble (C-0074), so a full-decoding replay
+        of those prompts (about 2-4 GPU-hours) decides whether any synthetic-prompt
+        result is usable; separately, the grid baseline is over its memory cap at
+        all ten budgets (C-0073) and must be re-picked under an exact cap before the
+        final test.
+      est_cost_gpu_h: 4
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0074
+      priority: normal
+      escalate: true
+      escalate_reason: The grid comparator used 5.1797 and 5.7861 GiB at the 5.155
+        and 5.762 GiB targets, about 0.4-0.5 percent over the caps and probably because
+        of the old 0.5 percent picker tolerance; the grid needs to be re-picked under
+        an exact cap before the success test, so the equal-memory comparison against
+        grid is not yet valid.
+guard_notes: []
+focus:
+- C-0074
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 4
+thread: main
+split:
+- C-0074
+spawned:
+- T12
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.209194
+  usd_cap: null
+  usd_used: 134.9983
+  tokens_cap: null
+  tokens_in: 159346825
+  tokens_out: 1951095
+  agent_secs: 143723.6
+synthesis:
+  iter: 48
+  by: claude
+  checked_by: codex
+  approved: false
+  solo: true
+  gate: first scan (both scanned)
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 6a1d2e5ce9ed
+t: '2026-12-03T21:40:31'

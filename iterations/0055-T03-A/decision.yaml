@@ -1,0 +1,61 @@
+iteration: 55
+from_stage: A
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0031
+      reason: 'E-0004 (audited) refuted C-0031: resampling repeated questions together
+        keeps the knapsack''s lower 95% bound positive at 5.155 (+0.054) and 5.762
+        GiB (+0.392), so this thread is finished.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0031
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 3
+thread: T03
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.209194
+  usd_cap: null
+  usd_used: 142.1693
+  tokens_cap: null
+  tokens_in: 169718766
+  tokens_out: 2069364
+  agent_secs: 145359.1
+synthesis:
+  iter: 55
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed:
+  - C-0031
+engine_version: 0.16.0
+prompts_sha: a416a345fcf4
+t: '2026-12-04T03:07:51'

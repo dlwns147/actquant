@@ -1,0 +1,69 @@
+{
+ "configurations_exceeding_half_percent_with_eligibility_loss_or_order_reversal": 0,
+ "qualifying": [],
+ "max_abs_disc_pct_targets": 0.048749199437915045,
+ "any_target_order_reversed": false,
+ "ordering": {
+  "4.548": {
+   "knap_minus_s0le_code": 1275200,
+   "knap_minus_s0le_recount": -411776,
+   "knap_minus_s0le_deployed": -411776,
+   "order_reversed": true
+  },
+  "4.750": {
+   "knap_minus_s0le_code": 12261632,
+   "knap_minus_s0le_recount": 9869312,
+   "knap_minus_s0le_deployed": 9869312,
+   "order_reversed": false
+  },
+  "4.953": {
+   "knap_minus_s0le_code": 3393056,
+   "knap_minus_s0le_recount": 3848448,
+   "knap_minus_s0le_deployed": 3848448,
+   "order_reversed": false
+  },
+  "5.155": {
+   "knap_minus_s0le_code": 4595616,
+   "knap_minus_s0le_recount": 3884928,
+   "knap_minus_s0le_deployed": 3884928,
+   "order_reversed": false
+  },
+  "5.357": {
+   "knap_minus_s0le_code": 15729248,
+   "knap_minus_s0le_recount": 15282816,
+   "knap_minus_s0le_deployed": 15282816,
+   "order_reversed": false
+  },
+  "5.559": {
+   "knap_minus_s0le_code": 17658432,
+   "knap_minus_s0le_recount": 18834688,
+   "knap_minus_s0le_deployed": 18834688,
+   "order_reversed": false
+  },
+  "5.762": {
+   "knap_minus_s0le_code": 4372032,
+   "knap_minus_s0le_recount": 4430080,
+   "knap_minus_s0le_deployed": 4430080,
+   "order_reversed": false
+  },
+  "5.964": {
+   "knap_minus_s0le_code": 1573280,
+   "knap_minus_s0le_recount": 2927616,
+   "knap_minus_s0le_deployed": 2927616,
+   "order_reversed": false
+  },
+  "6.165": {
+   "knap_minus_s0le_code": 5600096,
+   "knap_minus_s0le_recount": 6704128,
+   "knap_minus_s0le_deployed": 6704128,
+   "order_reversed": false
+  },
+  "6.368": {
+   "knap_minus_s0le_code": -52356960,
+   "knap_minus_s0le_recount": -51245056,
+   "knap_minus_s0le_deployed": -51245056,
+   "order_reversed": false
+  }
+ },
+ "note": "budget_bytes = floor(published 3-decimal GiB x 2^30); the unrounded original budget is not stored in archs.csv"
+}

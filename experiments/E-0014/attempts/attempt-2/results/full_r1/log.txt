@@ -1,0 +1,86 @@
+[    0.8s] manifest frozen; script 69c59a5f71877fdfec90e2057901fcefd7b4b0f9ef0ee22a3dd237e2b33ba26d
+[    6.3s] tokenizer Qwen2TokenizerFast True
+[    6.3s] === (1) fixtures
+[   21.9s] rebuilt icl_trec_fine 50 0 50
+[   21.9s] {"KA1_helmet": true, "KA1_longbench": true, "KA5": true}
+[   21.9s] === (2) run provenance
+[   22.9s] eval logs 24682
+[   37.5s] eval logs read 575 naming a run of interest 70
+[   37.6s] prov F m_helmet50_a100 0 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   37.7s] prov F m_lb16k_a100 0 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   37.8s] prov K m_helmet200_a100 1 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   37.9s] prov K m_helmet50_a100 1 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.0s] prov K m_lb16k_a100 1 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.1s] prov K m_helmet200_a100 7 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.1s] prov K m_helmet50_a100 7 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.2s] prov K m_lb16k_a100 7 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.3s] prov K m_helmet200_a100 9 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.3s] prov K m_helmet50_a100 9 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.5s] prov K m_lb16k_a100 9 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.5s] prov K m_helmet200_a100 13 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.6s] prov K m_helmet50_a100 13 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.7s] prov K m_lb16k_a100 13 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.8s] prov S m_helmet200_a100 0 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   38.9s] prov S m_helmet50_a100 0 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.0s] prov S m_lb16k_a100 0 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.0s] prov S m_helmet200_a100 3 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.1s] prov S m_helmet50_a100 3 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.2s] prov S m_lb16k_a100 3 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.3s] prov S m_helmet200_a100 4 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.3s] prov S m_helmet50_a100 4 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.3s] prov S m_lb16k_a100 4 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.4s] prov S m_helmet200_a100 6 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.5s] prov S m_helmet50_a100 6 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.5s] prov S m_lb16k_a100 6 ok eval-job log (nvidia-smi) ['NVIDIA A100-SXM4-80GB']
+[   39.6s] decoding source identical to HEAD: True True
+[   39.6s] === (3) rebuild + rescore + join
+[   42.6s] rebuilt json_kv 50 0 50
+[   49.2s] rebuilt json_kv 200 200 200
+[  237.4s] rebuilt kilt_nq 50 50 50
+[  948.7s] rebuilt kilt_nq 200 200 200
+[ 1162.6s] rebuilt kilt_triviaqa 50 50 50
+[ 2009.5s] rebuilt kilt_triviaqa 200 200 200
+[ 2110.6s] rebuilt kilt_hotpotqa 50 50 50
+[ 2475.9s] rebuilt kilt_hotpotqa 200 200 200
+[ 2538.7s] rebuilt kilt_popqa 50 50 50
+[ 2696.7s] rebuilt kilt_popqa 200 200 200
+[ 2706.8s] rebuilt msmarco_rerank_psg 100 50 50
+[ 2714.3s] rebuilt msmarco_rerank_psg 200 200 123
+[ 2730.4s] rebuilt icl_trec_coarse 50 0 50
+[ 2794.0s] rebuilt icl_trec_coarse 200 200 200
+[ 2859.0s] rebuilt icl_trec_fine 200 200 200
+[ 2881.7s] rebuilt icl_banking77 50 0 50
+[ 2970.9s] rebuilt icl_banking77 200 200 200
+[ 3004.0s] rebuilt icl_clinic150 50 0 50
+[ 3136.5s] rebuilt icl_clinic150 200 200 200
+[ 3271.2s] primary {'H:json_kv': [50, 50, 50, 50], 'H:kilt_nq': [7, 7, 7, 7], 'H:kilt_triviaqa': [12, 12, 12, 12], 'H:kilt_hotpotqa': [14, 14, 14, 14], 'H:kilt_popqa': [10, 10, 10, 10], 'H:msmarco_rerank_psg': [50, 50, 50, 50], 'H:icl_trec_coarse': [33, 33, 33, 33], 'H:icl_trec_fine': [36, 36, 36, 36], 'H:icl_banking77': [5, 5, 5, 5], 'H:icl_clinic150': [2, 2, 2, 2], 'L:qasper': [200, 200, 200, 200], 'L:trec': [200, 200, 200, 200], 'L:triviaqa': [200, 200, 200, 200], 'L:samsum': [200, 200, 200, 200], 'L:qmsum': [200, 200, 200, 200], 'L:multi_news': [200, 200, 200, 200], 'L:lcc': [500, 500, 500, 500], 'L:repobench-p': [500, 500, 500, 500]}
+[ 3271.2s] h50 {'H:json_kv': [50, 50, 50, 50], 'H:kilt_nq': [50, 50, 50, 50], 'H:kilt_triviaqa': [50, 50, 50, 50], 'H:kilt_hotpotqa': [50, 50, 50, 50], 'H:kilt_popqa': [50, 50, 50, 50], 'H:msmarco_rerank_psg': [50, 50, 50, 50], 'H:icl_trec_coarse': [50, 50, 50, 50], 'H:icl_trec_fine': [48, 48, 48, 48], 'H:icl_banking77': [50, 50, 50, 50], 'H:icl_clinic150': [50, 50, 50, 50], 'L:qasper': [200, 200, 200, 200], 'L:trec': [200, 200, 200, 200], 'L:triviaqa': [200, 200, 200, 200], 'L:samsum': [200, 200, 200, 200], 'L:qmsum': [200, 200, 200, 200], 'L:multi_news': [200, 200, 200, 200], 'L:lcc': [500, 500, 500, 500], 'L:repobench-p': [500, 500, 500, 500]}
+[ 3271.2s] rescore failures {}
+[ 3271.2s] eligibility {"primary": ["Recall", "RAG", "ICL", "Few-shot"], "h50": ["Recall", "RAG", "ICL", "Few-shot"]}
+[ 3271.2s] === (4) checks
+[ 3272.3s] sanity {'KA1_helmet': True, 'KA1_longbench': True, 'KA5': True, 'KA2': True, 'KA3': True, 'KA4': None}
+[ 3272.3s] === (5) per-task
+[ 3272.4s] === (6) bootstrap
+[ 3273.3s] primary bootstrap design {'units': 335, 'strata': 13, 'groups': {'H:icl_banking77': 5, 'H:icl_clinic150': 2, 'H:icl_trec_coarse': 16, 'H:icl_trec_coarse+H:icl_trec_fine': 2, 'H:icl_trec_coarse+L:trec': 15, 'H:icl_trec_fine': 17, 'H:icl_trec_fine+L:trec': 17, 'H:json_kv': 50, 'H:kilt_hotpotqa': 14, 'H:kilt_nq': 7, 'H:kilt_popqa': 10, 'H:kilt_triviaqa': 12, 'L:trec': 168}} key notes {}
+[ 3273.4s] primary indicators {"c41_supporting_families": [], "c41_not_fraction_excluded_including_unresolved": ["Recall", "RAG", "ICL", "Few-shot"], "c41_not_fraction_excluded_strict": ["Few-shot"], "c41_metric_definition_used_for_metrics_json": "including_unresolved: a family is counted unless its fraction upper bound is <= 0 at a target budget; families whose fraction is unresolved (empty defined set) are counted, because the registered falsifier (\"each eligible family has a fraction upper bound at or below 0\") is not met by an unresolved family. The strict count (defined and upper bound > 0 at both budgets) is reported alongside.", "c41_refuted_rule": false, "c41_joint_failed_rule": false, "c47_supporting_families": [], "c47_falsifier_met": true, "c47_families_with_pres_ub_nonpos": ["Recall", "RAG", "ICL", "Few-shot"], "c47_falsifier_denominators": {"Recall": {"5.155": {"H:json_kv": 50}, "5.762": {"H:json_kv": 50}}, "RAG": {"5.155": {"H:kilt_nq": 7, "H:kilt_triviaqa": 12, "H:kilt_hotpotqa": 14, "H:kilt_popqa": 10}, "5.762": {"H:kilt_nq": 7, "H:kilt_triviaqa": 12, "H:kilt_hotpotqa": 14, "H:kilt_popqa": 10}}, "ICL": {"5.155": {"H:icl_trec_fine": 36, "H:icl_banking77": 5, "H:icl_clinic150": 2}, "5.762": {"H:icl_trec_fine": 36, "H:icl_banking77": 5, "H:icl_clinic150": 2}}, "Few-shot": {"5.155": {"L:trec": 200}, "5.762": {"L:trec": 200}}}, "cells_all_three_lb_pos": [], "helmet_eligible": ["Recall", "RAG", "ICL"], "longbench_eligible": ["Few-shot"]}
+[ 3273.4s]   primary Recall|5.155     n={'H:json_kv': 50} frac None [None, None] cnt +0.00 [+0.00,+0.00] corr +0.00 [+0.00,+0.00] pres +2.00 [+0.00,+10.00]
+[ 3273.4s]   primary RAG|5.155        n={'H:kilt_nq': 7, 'H:kilt_triviaqa': 12, 'H:kilt_hotpotqa': 14, 'H:kilt_popqa': 10} frac None [None, None] cnt +1.00 [+0.00,+5.00] corr +1.79 [+0.00,+8.93] pres +0.00 [+0.00,+0.00]
+[ 3273.4s]   primary ICL|5.155        n={'H:icl_trec_fine': 36, 'H:icl_banking77': 5, 'H:icl_clinic150': 2} frac None [None, None] cnt +0.00 [+0.00,+0.00] corr +0.00 [+0.00,+0.00] pres +0.00 [+0.00,+0.00]
+[ 3273.4s]   primary Few-shot|5.155   n={'L:trec': 200} frac -0.17 [-inf, +inf] cnt -2.00 [-9.00,+4.00] corr -1.00 [-4.50,+2.00] pres -0.50 [-4.50,+3.00]
+[ 3273.4s]   primary Recall|5.762     n={'H:json_kv': 50} frac None [None, None] cnt +0.00 [+0.00,+0.00] corr +0.00 [+0.00,+0.00] pres +0.00 [+0.00,+0.00]
+[ 3273.4s]   primary RAG|5.762        n={'H:kilt_nq': 7, 'H:kilt_triviaqa': 12, 'H:kilt_hotpotqa': 14, 'H:kilt_popqa': 10} frac None [None, None] cnt -1.00 [-5.00,+0.00] corr -3.57 [-17.86,+0.00] pres +2.38 [-7.14,+12.80]
+[ 3273.4s]   primary ICL|5.762        n={'H:icl_trec_fine': 36, 'H:icl_banking77': 5, 'H:icl_clinic150': 2} frac -0.50 [-inf, +inf] cnt +1.00 [-4.00,+6.00] corr +0.93 [-3.70,+5.56] pres +1.85 [+0.00,+6.48]
+[ 3273.4s]   primary Few-shot|5.762   n={'L:trec': 200} frac +0.50 [-inf, +inf] cnt +1.00 [-4.00,+7.00] corr +0.50 [-2.00,+3.50] pres -0.50 [-2.50,+0.00]
+[ 3274.0s] h50 bootstrap design {'units': 598, 'strata': 14, 'groups': {'H:icl_banking77': 50, 'H:icl_clinic150': 50, 'H:icl_trec_coarse': 24, 'H:icl_trec_coarse+H:icl_trec_fine': 3, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 3, 'H:icl_trec_coarse+L:trec': 20, 'H:icl_trec_fine': 21, 'H:icl_trec_fine+L:trec': 21, 'H:json_kv': 50, 'H:kilt_hotpotqa': 50, 'H:kilt_nq': 50, 'H:kilt_popqa': 50, 'H:kilt_triviaqa': 50, 'L:trec': 156}} key notes {}
+[ 3274.1s] h50 indicators {"c41_supporting_families": [], "c41_not_fraction_excluded_including_unresolved": ["Recall", "RAG", "ICL", "Few-shot"], "c41_not_fraction_excluded_strict": ["RAG", "ICL", "Few-shot"], "c41_metric_definition_used_for_metrics_json": "including_unresolved: a family is counted unless its fraction upper bound is <= 0 at a target budget; families whose fraction is unresolved (empty defined set) are counted, because the registered falsifier (\"each eligible family has a fraction upper bound at or below 0\") is not met by an unresolved family. The strict count (defined and upper bound > 0 at both budgets) is reported alongside.", "c41_refuted_rule": false, "c41_joint_failed_rule": false, "c47_supporting_families": [], "c47_falsifier_met": false, "c47_families_with_pres_ub_nonpos": ["Recall", "Few-shot"], "c47_falsifier_denominators": {"Recall": {"5.155": {"H:json_kv": 50}, "5.762": {"H:json_kv": 50}}, "RAG": {"5.155": {"H:kilt_nq": 50, "H:kilt_triviaqa": 50, "H:kilt_hotpotqa": 50, "H:kilt_popqa": 50}, "5.762": {"H:kilt_nq": 50, "H:kilt_triviaqa": 50, "H:kilt_hotpotqa": 50, "H:kilt_popqa": 50}}, "ICL": {"5.155": {"H:icl_trec_fine": 48, "H:icl_banking77": 50, "H:icl_clinic150": 50}, "5.762": {"H:icl_trec_fine": 48, "H:icl_banking77": 50, "H:icl_clinic150": 50}}, "Few-shot": {"5.155": {"L:trec": 200}, "5.762": {"L:trec": 200}}}, "cells_all_three_lb_pos": [], "helmet_eligible": ["Recall", "RAG", "ICL"], "longbench_eligible": ["Few-shot"]}
+[ 3274.1s]   h50 Recall|5.155     n={'H:json_kv': 50} frac None [None, None] cnt +0.00 [+0.00,+0.00] corr +0.00 [+0.00,+0.00] pres +2.00 [+0.00,+10.00]
+[ 3274.1s]   h50 RAG|5.155        n={'H:kilt_nq': 50, 'H:kilt_triviaqa': 50, 'H:kilt_hotpotqa': 50, 'H:kilt_popqa': 50} frac -0.22 [-inf, +inf] cnt +2.00 [-5.00,+10.00] corr +1.00 [-2.50,+5.00] pres +1.50 [-2.50,+6.00]
+[ 3274.1s]   h50 ICL|5.155        n={'H:icl_trec_fine': 48, 'H:icl_banking77': 50, 'H:icl_clinic150': 50} frac -0.67 [-inf, +inf] cnt -4.00 [-11.00,+0.00] corr -2.69 [-7.42,+0.00] pres +0.64 [-5.36,+6.64]
+[ 3274.1s]   h50 Few-shot|5.155   n={'L:trec': 200} frac -0.17 [-inf, +inf] cnt -2.00 [-9.00,+4.00] corr -1.00 [-4.50,+2.00] pres -0.50 [-4.00,+3.00]
+[ 3274.1s]   h50 Recall|5.762     n={'H:json_kv': 50} frac None [None, None] cnt +0.00 [+0.00,+0.00] corr +0.00 [+0.00,+0.00] pres +0.00 [+0.00,+0.00]
+[ 3274.1s]   h50 RAG|5.762        n={'H:kilt_nq': 50, 'H:kilt_triviaqa': 50, 'H:kilt_hotpotqa': 50, 'H:kilt_popqa': 50} frac +0.00 [-inf, +inf] cnt +3.00 [-3.00,+11.00] corr +1.50 [-1.50,+5.50] pres +0.50 [-4.00,+4.50]
+[ 3274.1s]   h50 ICL|5.762        n={'H:icl_trec_fine': 48, 'H:icl_banking77': 50, 'H:icl_clinic150': 50} frac -0.50 [-inf, +inf] cnt +1.00 [-6.00,+8.00] corr +0.69 [-4.11,+5.53] pres +3.39 [+0.00,+8.81]
+[ 3274.1s]   h50 Few-shot|5.762   n={'L:trec': 200} frac +0.50 [-inf, +inf] cnt +1.00 [-4.00,+7.00] corr +0.50 [-2.00,+3.50] pres -0.50 [-2.50,+0.00]
+[ 3274.1s] === (7) secondary inventory
+[ 3275.0s] secondary eligible cells 0 fp16 full-label items {'icl_trec_coarse': 175}
+[ 3275.1s] done

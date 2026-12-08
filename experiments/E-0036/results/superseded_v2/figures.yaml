@@ -1,0 +1,14 @@
+- file: figures/choices.png
+  title: 'Per-layer key bits and prune depth: joint vs simple'
+  claim: C-0123
+  caption: Choices frozen on documents 0-7 with the final mask on, each under the
+    per-layer cap (bytes of 3-bit, depth 0). 16-bit drawn at 5.
+  how_to_read: Where the two lines differ, the joint choice picks a different bits/depth
+    pair than the depth-from-4-bit policy.
+- file: figures/gain_per_doc.png
+  title: Joint gain per held-out document, final mask on vs off
+  claim: C-0123
+  caption: Gain = 1 - summed (36 layers) post-o_proj error of the joint choice / that
+    of the simple choice; documents 8-15, one run.
+  how_to_read: Green dotted = 10% win threshold, red = 3% kill threshold (mask on);
+    black = 5% mask-off threshold.

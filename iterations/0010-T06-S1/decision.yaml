@@ -1,0 +1,84 @@
+iteration: 10
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0034
+      - C-0035
+      reason: Run E-0005, the locked CPU-only (0 GPU-hour) audit of stored memory-matched
+        configurations at 5.155 and 5.762 GiB, to learn whether key-cache and weight
+        precision vary independently (C-0035) and whether key precision predicts json_kv
+        retrieval accuracy better than weight precision (C-0034, lower key precision
+        predicts retrieval loss).
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: true
+      escalate_reason: The other model rejected this iteration's synthesis for thread
+        T06 twice, and it was applied anyway. Before or during execution, please check
+        that the locked E-0005 preregistration (the CPU-only audit of key versus weight
+        precision as predictors of json_kv retrieval) uses an endpoint and memory-matching
+        rule you accept.
+    codex:
+      next: S7
+      focus:
+      - C-0034
+      - C-0035
+      reason: The locked diagnostic uses archived outputs to check where key and weight
+        precision rank configurations differently and whether key precision predicts
+        held-out retrieval accuracy better than weight precision at both memory budgets.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0034
+- C-0035
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 1
+thread: T06
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 31.4427
+  tokens_cap: null
+  tokens_in: 32119813
+  tokens_out: 481616
+  agent_secs: 22938.4
+synthesis:
+  iter: 10
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:26:44'

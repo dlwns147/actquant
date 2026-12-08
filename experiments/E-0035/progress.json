@@ -1,0 +1,12 @@
+{
+  "stage": "start",
+  "prereg_sha": "9395ce680cce19632c6349affe8a5636add20ebb36034ab8431b02ab6660c8f2",
+  "t": "2026-12-04T16:46:10",
+  "rnd": 0,
+  "fix_kind": "",
+  "prev_sig": null,
+  "infra_left": 1,
+  "self_gpu": 0.0,
+  "last_audit": null,
+  "feedback": null
+}

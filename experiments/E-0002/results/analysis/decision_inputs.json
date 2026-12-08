@@ -1,0 +1,98 @@
+{
+ "cells": {
+  "seed17|5.155|finals:7|map0": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.155|finals:7|map1": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.155|finals:7|map2": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.155|finals:7|map3": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.762|finals:13|map0": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.762|finals:13|map1": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.762|finals:13|map2": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  },
+  "seed17|5.762|finals:13|map3": {
+   "res_acc_within": false,
+   "dauc_within": false,
+   "kappa_upper_le_010": false,
+   "kappa_lower_gt_010": true,
+   "dauc_lower_pos": true,
+   "dauc_upper_le0": false,
+   "dauc_lower_gt_002": false
+  }
+ },
+ "decoder_agreement_ge_095": {
+  "fp16|0": true,
+  "fp16|1": true,
+  "fp16|2": true,
+  "fp16|3": true,
+  "finals:7|0": false,
+  "finals:7|1": false,
+  "finals:7|2": false,
+  "finals:7|3": true,
+  "finals:13|0": true,
+  "finals:13|1": true,
+  "finals:13|2": true,
+  "finals:13|3": true,
+  "s0le:3|0": false,
+  "s0le:3|1": false,
+  "s0le:3|2": false,
+  "s0le:3|3": true,
+  "s0le:6|0": true,
+  "s0le:6|1": false,
+  "s0le:6|2": false,
+  "s0le:6|3": true
+ }
+}

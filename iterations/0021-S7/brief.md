@@ -1,0 +1,11 @@
+**What changed.** No new measurements. This revision makes the five execution logs of E-0003 (replaying the Qwen3-8B stage-2 search with new seeds) inspectable and verifies them. It also corrects how one check is described.
+
+**What was run.** No new jobs. A small bookkeeping script, run on CPU only, now records each log's checksum, SLURM job id, start and end times and full text. It also checks each job id against the compute ledger. The earlier runs replayed only the first round of the archived search: two seed-0 runs (the baseline) and seeds 1, 2 and 3. Candidates were scored by looking them up in the archive, never by running the model.
+
+**Result.** These are unchanged and come from audited files. The seed-0 run with a ledger entry reproduced 4 of the 50 archived first-round candidates. The registered prediction was 50 of 50 in the same order. An earlier seed-0 run without a ledger entry hit 5 of 50 with a different batch; it is unverified. New seeds 1, 2 and 3 hit 8, 5 and 0 of 50. Compute recorded in the ledger is 0.2456 GPU-hours. A further 0.3083 GPU-hours from the unledgered run is unverified. The cap is 64 GPU-hours.
+
+**Checks.** The replay check failed. Four of the five logs carry the same job id as their ledger row, and their durations match exactly. The fifth has no ledger row. The check of six stored search-pool configurations before round 1 only confirms that the archive lookup returns the stored scores. The prose score was never independently re-measured. The three registered known-answer tests for the outcome metrics were not run.
+
+**Caveats.** The self-agreement comparison between the two seed-0 runs relies on the unverified run. The cost to evaluate a candidate that is not in the archive comes from recorded whole-search totals, not per-evaluation timings. The reserve for benchmarks and confirmation checks is not priced. We don't know yet whether a different GPU type or determinism settings would make the replay reproduce the archive. The cheapest check is a two-round seed-0 replay of about 0.1 GPU-hours, which still has to evaluate every candidate the archive does not contain.
+
+_E-0003 executed by claude. Codex audit: PASSED after 3 round(s); compute 0.8 GPU-h (self_reported). Interpretation happens in S8._

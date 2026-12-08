@@ -1,0 +1,7 @@
+flowchart LR
+  H[Prior archive scores] --> S["Choose 25 proposals (changed)"]
+  P[50 proposals and hard caps] --> S
+  S --> G[Recovered calibration gain]
+  P --> F[Full-batch available gain]
+  F --> G
+  G --> C[Compare equal-count policies]

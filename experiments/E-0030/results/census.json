@@ -1,0 +1,917 @@
+{
+ "known_answer": {
+  "n_legal": 4,
+  "masses": {
+   "0": 0.25,
+   "1": 0.75
+  },
+  "percentiles": {
+   "0": 0.25,
+   "1": 1.0
+  },
+  "edges": {
+   "lo_in": true,
+   "hi_in": true,
+   "below_out": true,
+   "above_out": true
+  },
+  "edges2": {
+   "lo": true,
+   "hi": true,
+   "lo_m1": true,
+   "hi_p1": true
+  },
+  "ok": true
+ },
+ "fixture_status": "ok",
+ "n_roles": 9,
+ "n_layers": 36,
+ "caps": {
+  "5.155": {
+   "cap": "5.155",
+   "cap_bytes": 5535139102,
+   "band_lo_bytes": 5481452011,
+   "seed": 8605155,
+   "refs": {
+    "corrected_grid": {
+     "bytes": 5533326336,
+     "bytes_via_components": 5533326336,
+     "band_valid": true,
+     "slack_bytes": 1812766,
+     "arch_key": "9b3c3943793277d7d440ddd6c381058c9ad5acc880aa3d869a5a6f00266ff107",
+     "log10_multiplicity": 106.40516084413838,
+     "mult_str": "25419139476660390821011400099547482499691547004400567989761656740790078382559217519165440000000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       2,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       2,
+       1,
+       2,
+       0,
+       2,
+       6,
+       1,
+       0,
+       4,
+       9,
+       1,
+       0,
+       1,
+       0,
+       0
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       5,
+       2,
+       1,
+       1,
+       22,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "('w', 'mlp.down_proj')": [
+       12,
+       24,
+       0
+      ],
+      "('w', 'mlp.gate_proj')": [
+       15,
+       20,
+       1
+      ],
+      "('w', 'mlp.up_proj')": [
+       15,
+       21,
+       0
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       3,
+       33
+      ],
+      "('w', 'self_attn.o_proj')": [
+       2,
+       13,
+       21
+      ],
+      "('w', 'self_attn.q_proj')": [
+       1,
+       14,
+       21
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       2,
+       34
+      ]
+     },
+     "n_le": 0,
+     "n": 4096,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.000936977422132855
+    },
+    "s0le": {
+     "bytes": 5530530720,
+     "bytes_via_components": 5530530720,
+     "band_valid": true,
+     "slack_bytes": 4608382,
+     "arch_key": "653b2d556a6d5758f64ecb9ec01d04e464e913416b0fa21f96a62f58ab3996e1",
+     "log10_multiplicity": 111.97586129310051,
+     "mult_str": "9459349961967744207539904227099327072049895775527550846994934931277916453064993827333527746641920000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       0,
+       3,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       1,
+       0,
+       1,
+       8,
+       3,
+       0,
+       3,
+       5,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       8,
+       1,
+       1,
+       1,
+       22,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "('w', 'mlp.down_proj')": [
+       5,
+       30,
+       1
+      ],
+      "('w', 'mlp.gate_proj')": [
+       10,
+       25,
+       1
+      ],
+      "('w', 'mlp.up_proj')": [
+       10,
+       26,
+       0
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       12,
+       24
+      ],
+      "('w', 'self_attn.o_proj')": [
+       7,
+       17,
+       12
+      ],
+      "('w', 'self_attn.q_proj')": [
+       8,
+       23,
+       5
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       4,
+       32
+      ]
+     },
+     "n_le": 0,
+     "n": 4096,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.000936977422132855
+    }
+   },
+   "input_sha256": {
+    "grid": "3bcab729ed758311d8fc33dc3551e85b39f5f5c4969587d317ece49eb0f21db6",
+    "draws": "f8999b110fc8dfc62c6e10e865f8602eed68f961db9bfc9b8e2a4c8a564cc7d4",
+    "s0le_archs": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+    "qwen3.json": "5103df9ef1f7b985e537bbf2279e6aa4c19e8366a006a685aa885aa18cc00c47",
+    "e0013_frame.py": "d1fe3a327fa14b0a79837855a7ec61cfddafc6196bb66c90b30466f931b054e1",
+    "e0013b_frame.py": "05ac12ec47b2f166ffc950ed57c9b7b83aecf719544115cacbb6b755599ea2bc"
+   },
+   "sampler": {
+    "accepted": 4096,
+    "proposed": 5348,
+    "rej_above": 1249,
+    "rej_below": 3,
+    "n_requested": 4096,
+    "byte_mismatch_or_out_of_band": 0,
+    "seconds": 19.371864318847656
+   },
+   "archived_draws": [
+    {
+     "name": "band_5.155_00",
+     "bytes": 5531203776,
+     "slack_bytes": 3935326,
+     "band_valid": true,
+     "log10_multiplicity": 177.11879326120234,
+     "rarity_percentile": 0.410400390625
+    },
+    {
+     "name": "band_5.155_01",
+     "bytes": 5529208384,
+     "slack_bytes": 5930718,
+     "band_valid": true,
+     "log10_multiplicity": 178.5060729470299,
+     "rarity_percentile": 0.738525390625
+    },
+    {
+     "name": "band_5.155_02",
+     "bytes": 5509137472,
+     "slack_bytes": 26001630,
+     "band_valid": true,
+     "log10_multiplicity": 177.9321708557108,
+     "rarity_percentile": 0.602783203125
+    },
+    {
+     "name": "band_5.155_03",
+     "bytes": 5500885376,
+     "slack_bytes": 34253726,
+     "band_valid": true,
+     "log10_multiplicity": 177.7273045341843,
+     "rarity_percentile": 0.553466796875
+    },
+    {
+     "name": "band_5.155_04",
+     "bytes": 5531050048,
+     "slack_bytes": 4089054,
+     "band_valid": true,
+     "log10_multiplicity": 176.79143432681602,
+     "rarity_percentile": 0.33984375
+    },
+    {
+     "name": "band_5.155_05",
+     "bytes": 5534705056,
+     "slack_bytes": 434046,
+     "band_valid": true,
+     "log10_multiplicity": 177.45175607310668,
+     "rarity_percentile": 0.490234375
+    },
+    {
+     "name": "band_5.155_06",
+     "bytes": 5529729408,
+     "slack_bytes": 5409694,
+     "band_valid": true,
+     "log10_multiplicity": 176.26837696977833,
+     "rarity_percentile": 0.239013671875
+    },
+    {
+     "name": "band_5.155_07",
+     "bytes": 5506119040,
+     "slack_bytes": 29020062,
+     "band_valid": true,
+     "log10_multiplicity": 177.8703335453463,
+     "rarity_percentile": 0.589111328125
+    },
+    {
+     "name": "band_5.155_08",
+     "bytes": 5528912640,
+     "slack_bytes": 6226462,
+     "band_valid": true,
+     "log10_multiplicity": 175.32578934311454,
+     "rarity_percentile": 0.10498046875
+    },
+    {
+     "name": "band_5.155_09",
+     "bytes": 5508144480,
+     "slack_bytes": 26994622,
+     "band_valid": true,
+     "log10_multiplicity": 178.19299701261085,
+     "rarity_percentile": 0.666015625
+    },
+    {
+     "name": "band_5.155_10",
+     "bytes": 5514704800,
+     "slack_bytes": 20434302,
+     "band_valid": true,
+     "log10_multiplicity": 177.66578434442286,
+     "rarity_percentile": 0.540771484375
+    },
+    {
+     "name": "band_5.155_11",
+     "bytes": 5527382336,
+     "slack_bytes": 7756766,
+     "band_valid": true,
+     "log10_multiplicity": 177.55237362614352,
+     "rarity_percentile": 0.51611328125
+    },
+    {
+     "name": "band_5.155_12",
+     "bytes": 5534707584,
+     "slack_bytes": 431518,
+     "band_valid": true,
+     "log10_multiplicity": 175.18464809597998,
+     "rarity_percentile": 0.09130859375
+    },
+    {
+     "name": "band_5.155_13",
+     "bytes": 5516337664,
+     "slack_bytes": 18801438,
+     "band_valid": true,
+     "log10_multiplicity": 175.03595620087472,
+     "rarity_percentile": 0.077880859375
+    },
+    {
+     "name": "band_5.155_14",
+     "bytes": 5512434112,
+     "slack_bytes": 22704990,
+     "band_valid": true,
+     "log10_multiplicity": 176.2617622090025,
+     "rarity_percentile": 0.237548828125
+    },
+    {
+     "name": "band_5.155_15",
+     "bytes": 5522393952,
+     "slack_bytes": 12745150,
+     "band_valid": true,
+     "log10_multiplicity": 176.53881778732867,
+     "rarity_percentile": 0.286865234375
+    },
+    {
+     "name": "band_5.155_16",
+     "bytes": 5493145120,
+     "slack_bytes": 41993982,
+     "band_valid": true,
+     "log10_multiplicity": 177.84723990688545,
+     "rarity_percentile": 0.58447265625
+    },
+    {
+     "name": "band_5.155_17",
+     "bytes": 5524856928,
+     "slack_bytes": 10282174,
+     "band_valid": true,
+     "log10_multiplicity": 178.6089145861721,
+     "rarity_percentile": 0.75732421875
+    },
+    {
+     "name": "band_5.155_18",
+     "bytes": 5500304160,
+     "slack_bytes": 34834942,
+     "band_valid": true,
+     "log10_multiplicity": 177.61945823913214,
+     "rarity_percentile": 0.53125
+    },
+    {
+     "name": "band_5.155_19",
+     "bytes": 5532465056,
+     "slack_bytes": 2674046,
+     "band_valid": true,
+     "log10_multiplicity": 177.40841307004803,
+     "rarity_percentile": 0.478271484375
+    }
+   ],
+   "n_mc_log10_multiplicity_quantiles": {
+    "0.01": 173.14513315883613,
+    "0.1": 175.27774776519928,
+    "0.5": 177.4897233192411,
+    "0.9": 179.49909825176533
+   }
+  },
+  "5.762": {
+   "cap": "5.762",
+   "cap_bytes": 6186900389,
+   "band_lo_bytes": 6133213298,
+   "seed": 8605762,
+   "refs": {
+    "corrected_grid": {
+     "bytes": 6175729248,
+     "bytes_via_components": 6175729248,
+     "band_valid": true,
+     "slack_bytes": 11171141,
+     "arch_key": "0af80ea60ddcc1723cc856683b05e00cc25001caca284a6d2c36c7356bb92bfa",
+     "log10_multiplicity": 95.42812845592027,
+     "mult_str": "267996088827377784318937436417111193825556276726609569484623287973735268488314880000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       2,
+       4,
+       0,
+       1,
+       2,
+       11,
+       1,
+       0,
+       0,
+       1,
+       13
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       0,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       19,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "('w', 'mlp.down_proj')": [
+       0,
+       18,
+       18
+      ],
+      "('w', 'mlp.gate_proj')": [
+       0,
+       26,
+       10
+      ],
+      "('w', 'mlp.up_proj')": [
+       1,
+       22,
+       13
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       3,
+       33
+      ],
+      "('w', 'self_attn.o_proj')": [
+       2,
+       13,
+       21
+      ],
+      "('w', 'self_attn.q_proj')": [
+       1,
+       14,
+       21
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       2,
+       34
+      ]
+     },
+     "n_le": 0,
+     "n": 4096,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.000936977422132855
+    },
+    "s0le": {
+     "bytes": 6182513760,
+     "bytes_via_components": 6182513760,
+     "band_valid": true,
+     "slack_bytes": 4386629,
+     "arch_key": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+     "log10_multiplicity": 98.337856837014,
+     "mult_str": "217699201961622834452603250244630422354955240310896352858119795701611951599858483200000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       3,
+       4,
+       1,
+       1,
+       4,
+       10,
+       2,
+       0,
+       2,
+       0,
+       2
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       17,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       10,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "('w', 'mlp.down_proj')": [
+       0,
+       14,
+       22
+      ],
+      "('w', 'mlp.gate_proj')": [
+       0,
+       23,
+       13
+      ],
+      "('w', 'mlp.up_proj')": [
+       1,
+       21,
+       14
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       4,
+       32
+      ],
+      "('w', 'self_attn.o_proj')": [
+       0,
+       5,
+       31
+      ],
+      "('w', 'self_attn.q_proj')": [
+       0,
+       7,
+       29
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       1,
+       35
+      ]
+     },
+     "n_le": 0,
+     "n": 4096,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.000936977422132855
+    }
+   },
+   "input_sha256": {
+    "grid": "00efb8e212bf4acc237713bed59eaefeb5c255d1188333f63ed3e102da098a83",
+    "draws": "e2aca422e55b6664d593ea8fd53f64623aac0bc4da07b1e72ef7bf42c4147260",
+    "s0le_archs": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+    "qwen3.json": "5103df9ef1f7b985e537bbf2279e6aa4c19e8366a006a685aa885aa18cc00c47",
+    "e0013_frame.py": "d1fe3a327fa14b0a79837855a7ec61cfddafc6196bb66c90b30466f931b054e1",
+    "e0013b_frame.py": "05ac12ec47b2f166ffc950ed57c9b7b83aecf719544115cacbb6b755599ea2bc"
+   },
+   "sampler": {
+    "accepted": 4096,
+    "proposed": 4480,
+    "rej_above": 0,
+    "rej_below": 384,
+    "n_requested": 4096,
+    "byte_mismatch_or_out_of_band": 0,
+    "seconds": 16.14550471305847
+   },
+   "archived_draws": [
+    {
+     "name": "band_5.762_00",
+     "bytes": 6134368160,
+     "slack_bytes": 52532229,
+     "band_valid": true,
+     "log10_multiplicity": 168.70948633365813,
+     "rarity_percentile": 0.794921875
+    },
+    {
+     "name": "band_5.762_01",
+     "bytes": 6133893120,
+     "slack_bytes": 53007269,
+     "band_valid": true,
+     "log10_multiplicity": 165.17968445335367,
+     "rarity_percentile": 0.114013671875
+    },
+    {
+     "name": "band_5.762_02",
+     "bytes": 6148801984,
+     "slack_bytes": 38098405,
+     "band_valid": true,
+     "log10_multiplicity": 167.84894439344615,
+     "rarity_percentile": 0.621826171875
+    },
+    {
+     "name": "band_5.762_03",
+     "bytes": 6134753952,
+     "slack_bytes": 52146437,
+     "band_valid": true,
+     "log10_multiplicity": 166.3020644138486,
+     "rarity_percentile": 0.27783203125
+    },
+    {
+     "name": "band_5.762_04",
+     "bytes": 6145199520,
+     "slack_bytes": 41700869,
+     "band_valid": true,
+     "log10_multiplicity": 168.63832574303055,
+     "rarity_percentile": 0.7822265625
+    },
+    {
+     "name": "band_5.762_05",
+     "bytes": 6133513440,
+     "slack_bytes": 53386949,
+     "band_valid": true,
+     "log10_multiplicity": 168.74357780083548,
+     "rarity_percentile": 0.8017578125
+    },
+    {
+     "name": "band_5.762_06",
+     "bytes": 6138139680,
+     "slack_bytes": 48760709,
+     "band_valid": true,
+     "log10_multiplicity": 164.35616661044924,
+     "rarity_percentile": 0.05419921875
+    },
+    {
+     "name": "band_5.762_07",
+     "bytes": 6139934368,
+     "slack_bytes": 46966021,
+     "band_valid": true,
+     "log10_multiplicity": 166.13462501656602,
+     "rarity_percentile": 0.249267578125
+    },
+    {
+     "name": "band_5.762_08",
+     "bytes": 6136148864,
+     "slack_bytes": 50751525,
+     "band_valid": true,
+     "log10_multiplicity": 169.2137713274676,
+     "rarity_percentile": 0.871337890625
+    },
+    {
+     "name": "band_5.762_09",
+     "bytes": 6140754304,
+     "slack_bytes": 46146085,
+     "band_valid": true,
+     "log10_multiplicity": 166.81903152597135,
+     "rarity_percentile": 0.375732421875
+    },
+    {
+     "name": "band_5.762_10",
+     "bytes": 6149161504,
+     "slack_bytes": 37738885,
+     "band_valid": true,
+     "log10_multiplicity": 165.761126961997,
+     "rarity_percentile": 0.1865234375
+    },
+    {
+     "name": "band_5.762_11",
+     "bytes": 6136117824,
+     "slack_bytes": 50782565,
+     "band_valid": true,
+     "log10_multiplicity": 169.41202971222117,
+     "rarity_percentile": 0.90380859375
+    },
+    {
+     "name": "band_5.762_12",
+     "bytes": 6137267456,
+     "slack_bytes": 49632933,
+     "band_valid": true,
+     "log10_multiplicity": 169.89536482313213,
+     "rarity_percentile": 0.950439453125
+    },
+    {
+     "name": "band_5.762_13",
+     "bytes": 6136980128,
+     "slack_bytes": 49920261,
+     "band_valid": true,
+     "log10_multiplicity": 169.97057457441926,
+     "rarity_percentile": 0.954345703125
+    },
+    {
+     "name": "band_5.762_14",
+     "bytes": 6147835296,
+     "slack_bytes": 39065093,
+     "band_valid": true,
+     "log10_multiplicity": 166.38410917914064,
+     "rarity_percentile": 0.291748046875
+    },
+    {
+     "name": "band_5.762_15",
+     "bytes": 6151352768,
+     "slack_bytes": 35547621,
+     "band_valid": true,
+     "log10_multiplicity": 164.8687310568267,
+     "rarity_percentile": 0.088623046875
+    },
+    {
+     "name": "band_5.762_16",
+     "bytes": 6137601280,
+     "slack_bytes": 49299109,
+     "band_valid": true,
+     "log10_multiplicity": 166.10549925479913,
+     "rarity_percentile": 0.2451171875
+    },
+    {
+     "name": "band_5.762_17",
+     "bytes": 6135373920,
+     "slack_bytes": 51526469,
+     "band_valid": true,
+     "log10_multiplicity": 166.4532209855563,
+     "rarity_percentile": 0.304931640625
+    },
+    {
+     "name": "band_5.762_18",
+     "bytes": 6135791552,
+     "slack_bytes": 51108837,
+     "band_valid": true,
+     "log10_multiplicity": 169.17675174757485,
+     "rarity_percentile": 0.86767578125
+    },
+    {
+     "name": "band_5.762_19",
+     "bytes": 6138401632,
+     "slack_bytes": 48498757,
+     "band_valid": true,
+     "log10_multiplicity": 167.2225393985218,
+     "rarity_percentile": 0.474609375
+    }
+   ],
+   "n_mc_log10_multiplicity_quantiles": {
+    "0.01": 162.62332950472907,
+    "0.1": 165.03993160434015,
+    "0.5": 167.32073832695335,
+    "0.9": 169.38538082424455
+   }
+  }
+ }
+}

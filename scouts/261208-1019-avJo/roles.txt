@@ -1,0 +1,1 @@
+codex=literature claude=observations | areas: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet

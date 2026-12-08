@@ -1,0 +1,18 @@
+{
+ "KA1_singleton_row_eq_query": true,
+ "KA2_duplicate_rows_same_id_invariant": true,
+ "KA3_width_ratio": 0.7060984678157672,
+ "KA3_pass": true,
+ "KA4_means_equal_K_over_3": true,
+ "KA4_exact_cov": 0.05555555555555555,
+ "KA4_cov_pass": true,
+ "KA4_engine_mc_cov": 0.055517499584720235,
+ "KA4_engine_mc_pass": true,
+ "KA4_independent_cov": 3.799465663994295e-05,
+ "KA5_rowcontrol_task_counts_fixed": true,
+ "KA5_pooled_coarse_count_range": [
+  16,
+  44
+ ],
+ "all_pass": true
+}

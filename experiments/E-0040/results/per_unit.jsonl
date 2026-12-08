@@ -1,0 +1,36 @@
+{"metric": "both_targets_both_traces_save_one_batch", "group": "cap_gain", "unit": "llama-moo4", "value": 0, "withheld": true, "trajectory_informative": false}
+{"metric": "both_targets_both_traces_save_one_batch", "group": "cap_gain", "unit": "qwen-genome", "value": 0, "withheld": true, "trajectory_informative": true}
+{"metric": "no_target_cell_has_evaluation_lead", "group": "cap_gain", "unit": "llama-moo4", "value": 0, "withheld": true, "trajectory_informative": false}
+{"metric": "no_target_cell_has_evaluation_lead", "group": "cap_gain", "unit": "qwen-genome", "value": 1, "withheld": true, "trajectory_informative": true}
+{"metric": "evals_to_target", "group": "cap_gain", "unit": "llama-moo4@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_gain_rank", "unit": "llama-moo4@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "score_rank", "unit": "llama-moo4@5.155", "value": 3150, "censored": false}
+{"metric": "evals_to_target", "group": "cap_proximity", "unit": "llama-moo4@5.155", "value": 3150, "censored": false}
+{"metric": "evals_to_target", "group": "first_k", "unit": "llama-moo4@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "hv_mag", "unit": "llama-moo4@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "bytes_under_cap", "unit": "llama-moo4@5.155", "value": 3150, "censored": false}
+{"metric": "evals_to_target", "group": "oracle", "unit": "llama-moo4@5.155", "value": 3150, "censored": false}
+{"metric": "evals_to_target", "group": "cap_gain", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_gain_rank", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "score_rank", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_proximity", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "first_k", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "hv_mag", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "bytes_under_cap", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "oracle", "unit": "llama-moo4@5.762", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_gain", "unit": "qwen-genome@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_gain_rank", "unit": "qwen-genome@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "score_rank", "unit": "qwen-genome@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "cap_proximity", "unit": "qwen-genome@5.155", "value": 4925, "censored": false}
+{"metric": "evals_to_target", "group": "first_k", "unit": "qwen-genome@5.155", "value": 4925, "censored": false}
+{"metric": "evals_to_target", "group": "hv_mag", "unit": "qwen-genome@5.155", "value": null, "censored": true}
+{"metric": "evals_to_target", "group": "bytes_under_cap", "unit": "qwen-genome@5.155", "value": 4925, "censored": false}
+{"metric": "evals_to_target", "group": "oracle", "unit": "qwen-genome@5.155", "value": 4925, "censored": false}
+{"metric": "evals_to_target", "group": "cap_gain", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "cap_gain_rank", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "score_rank", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "cap_proximity", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "first_k", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "hv_mag", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "bytes_under_cap", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}
+{"metric": "evals_to_target", "group": "oracle", "unit": "qwen-genome@5.762", "value": 4425, "censored": false}

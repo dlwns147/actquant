@@ -1,0 +1,13 @@
+**The decisive audit is blocked.** E-0017, the test of whether shuffle agreement ranks a uniformly sampled pool of compression configurations, is listed as queued. The supplied execution report, job records, and results belong to E-0012, an earlier comparison of two fixed configurations. [OBS:STATE.yaml] [OBS:experiment/exec_report.md] [OBS:experiment/results/jobs.jsonl] The earlier comparison cannot establish whether shuffle agreement ranks the independent pool, so C-0052 (the pool-ranking hypothesis) remains untested here. [INFER]
+
+The distinction affects the decision. E-0012 counted how often the more stable of two configurations matched the archived benchmark winner. Its report gives **one match across four memory budgets**, using one deterministic run per configuration and budget on prompts from three generator seeds. [OBS:experiment/prereg.md] [OBS:experiment/exec_report.md] C-0052 instead predicts a positive within-budget rank correlation with fresh six-task scores at **5.155 and 5.762 GiB**, and a stronger average correlation than the baseline that ranks configurations by their closeness to the full-precision model’s token predictions. The supplied metrics contain neither correlation. [OBS:knowledge/claims.jsonl] [OBS:experiment/results/metrics.json]
+
+The missing E-0017 bundle prevents verification of its preregistration, configuration sampling, evaluation split, baseline fairness, known-answer test, measured jobs, numerical results, figures, and changes outside the experiment directory. The queue names E-0013 (the independent configuration-pool experiment) as a dependency. The first check is to reconcile the queue entry with the mounted experiment before attributing any result to E-0017. [OBS:STATE.yaml] [OBS:experiment/prereg.md] [OBS:experiment/exec_stdout.md] [INFER]
+
+```verdict
+pass: false
+blocking:
+  - "The requested audit names E-0017 (the independent configuration-pool ranking test) at PROMPT.md line 117. STATE.yaml lines 1066–1075 list it as queued, while experiment/exec_report.md line 1 and experiment/results/jobs.jsonl line 1 identify E-0012 (the two-configuration shuffle test). Reconcile the experiment identifier and supply E-0017's locked preregistration and matching execution bundle when available. Until then, no E-0017 run or claim decision can be verified. [OBS:PROMPT.md] [OBS:STATE.yaml] [OBS:experiment/exec_report.md] [OBS:experiment/results/jobs.jsonl]"
+nonblocking: []
+prereg_deviations: []
+```

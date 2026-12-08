@@ -1,0 +1,29 @@
+{
+ "n_units": 3840,
+ "strata": {
+  "H:icl_banking77": 245,
+  "H:icl_clinic150": 248,
+  "H:icl_trec_coarse": 77,
+  "H:icl_trec_coarse+H:icl_trec_fine": 34,
+  "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 33,
+  "H:icl_trec_coarse+L:trec": 48,
+  "H:icl_trec_fine": 61,
+  "H:icl_trec_fine+L:trec": 36,
+  "H:json_kv": 200,
+  "H:kilt_hotpotqa": 201,
+  "H:kilt_nq": 201,
+  "H:kilt_popqa": 138,
+  "H:kilt_triviaqa": 195,
+  "H:kilt_triviaqa+L:triviaqa": 5,
+  "H:msmarco_rerank_psg": 41,
+  "L:lcc": 500,
+  "L:multi_news": 200,
+  "L:qasper": 200,
+  "L:qmsum": 200,
+  "L:repobench-p": 500,
+  "L:samsum": 200,
+  "L:trec": 83,
+  "L:triviaqa": 194
+ },
+ "key_notes": {}
+}

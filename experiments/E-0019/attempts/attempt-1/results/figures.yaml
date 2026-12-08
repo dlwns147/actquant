@@ -1,0 +1,10 @@
+- file: figures/diff_by_budget.png
+  title: Knapsack minus s0le in projected error, total error and J, by budget
+  caption: Mean over 16 documents of the paired per-document difference; bars = 95% document-bootstrap interval (10,000 resamples, seed 11). Blue = held-out documents (primary), orange = J's selection documents (secondary). Grey bands mark the target budgets 5.155 and 5.762 GiB.
+  how_to_read: A point below zero means the knapsack has less of that error than s0le. C-0039 needs the left panel's held-out intervals below zero and the middle panel's above zero at both grey budgets.
+  claim: C-0039
+- file: figures/per_doc_A_vs_T.png
+  title: Per-document projected vs total error difference at the target budgets
+  caption: Each point is one held-out document; axes are knapsack minus s0le mean energies over its 512 scored positions.
+  how_to_read: C-0039 predicts points in the lower-right quadrant; points along a rising diagonal mean the projected error just tracks total error (C-0071).
+  claim: C-0071

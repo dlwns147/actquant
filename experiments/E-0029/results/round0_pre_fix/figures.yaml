@@ -1,0 +1,5 @@
+- file: figures/census.png
+  title: E-0029 archive census of json_kv splices and early-correct cap hits (random draws)
+  caption: "Counts over the 40 E-0022 random-allocation draw files (20 per budget, 5.155 and 5.762 bits). Left: every failed json_kv answer split by provenance. Right: wrong answers that hit the response cap, and how many score correct when cut at the first newline, first sentence end or first 32 tokens."
+  how_to_read: "Left: the blue segment is the verified splices (126 total: target marker at the start, ending unique to another record). Right: the orange bars are all 0, so no cap hit was correct at an earlier boundary."
+  claim: C-0110

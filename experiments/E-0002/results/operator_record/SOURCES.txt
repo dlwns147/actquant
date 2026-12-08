@@ -1,0 +1,8 @@
+Source transcripts of squeue_snapshots.txt (Claude Code executor session logs on the login host, not copied here because they contain unrelated sessions). Extracted by code/extract_operator_record.py at 2026-12-03 06:25 KST. sha256 at extraction time:
+922b2e7aa0899a2ffe158cde4cea154b8b7d594e5be1741bfb289d47d148db52  26d5ccc3-e78d-48a0-b91d-87e6b0909c0e.jsonl
+1b318283004c4e59340b86ba0d5fd19de72131ffedda60e76fe4aefd0a82f1e7  55c2caf2-9b52-4c81-a3c1-0768a1adce54.jsonl
+49aeeccd8d8ddd909be88dc26ff0070981d1c3743fc92a865c5f2fc73b75f8c0  5cfea10b-2413-4854-b060-e0a835e2d005.jsonl
+5b953f22c5a89e1938ae0ab60513689e31bb8555bd3d4f093a51860421998019  7f6ac5d5-b3df-4c94-b190-c822c9045f8a.jsonl
+9ce50a9c019b1d56cd1386512044d51703826959751d06db0fb4d31b5cbec8a3  8d5d1507-21b9-4078-93b2-6ba8c714e1f8.jsonl
+deeef5ffb6d501078b53d9dfd6181093088ae63f3403fcc07d30b4af9d6e6918  a46417c2-93b8-4ab7-8c76-f979867ee900.jsonl
+6537b20e4a4d3c0536ef69297ff5bccb5864435d723239f7a5f9d856c17037e5  dafe850c-8d0c-440f-a0e5-31c6b9d9ae1b.jsonl

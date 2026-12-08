@@ -1,0 +1,473 @@
+{
+ "known_answer": {
+  "identical_arms_all_draws_zero": true,
+  "one_of_100_raises_macro_by_1_6_pp": true,
+  "changed_hash_rejects_pair": true,
+  "passed": true
+ },
+ "integrity": {
+  "grid344": {
+   "n_rows": 600,
+   "complete": true,
+   "memory_ok": true,
+   "nonfinite_logit_rows": 0,
+   "placeholder_logit_rows": 0,
+   "first_token_ne_argmax": [
+    "kilt_nq|nq|who were the three elves who got rings",
+    "kilt_nq|nq|when did the government change the retirement age"
+   ],
+   "empty_generation": 0
+  },
+  "knap7": {
+   "n_rows": 600,
+   "complete": true,
+   "memory_ok": true,
+   "nonfinite_logit_rows": 0,
+   "placeholder_logit_rows": 0,
+   "first_token_ne_argmax": [
+    "kilt_nq|nq|who has access to the presidential daily briefing",
+    "kilt_nq|nq|where did the last name edwards come from",
+    "kilt_nq|nq|creating appropriation bills falls under which power of congress"
+   ],
+   "empty_generation": 0
+  },
+  "grid89": {
+   "n_rows": 600,
+   "complete": true,
+   "memory_ok": true,
+   "nonfinite_logit_rows": 0,
+   "placeholder_logit_rows": 0,
+   "first_token_ne_argmax": [
+    "kilt_nq|nq|what does it mean when your baby comes out feet first",
+    "kilt_hotpotqa|hotpotqa|the ranters were a loose collection of radical so called heretics whose main objection was with what major division of christendom"
+   ],
+   "empty_generation": 0
+  },
+  "knap13": {
+   "n_rows": 600,
+   "complete": true,
+   "memory_ok": true,
+   "nonfinite_logit_rows": 0,
+   "placeholder_logit_rows": 0,
+   "first_token_ne_argmax": [
+    "kilt_nq|nq|created propaganda to support the war effort encourage the sale of war bonds",
+    "kilt_triviaqa|triviaqa|what was the capital of poland prior to warsaw"
+   ],
+   "empty_generation": 0
+  }
+ },
+ "prompt_hashes_equal_across_4_arms": true,
+ "rejected_pairs": {
+  "5.155": [],
+  "5.762": []
+ },
+ "pilot_reproduction": {
+  "knap7": {
+   "n": 60,
+   "hash_match": 60,
+   "text_match": 60,
+   "score_match": 60
+  },
+  "knap13": {
+   "n": 60,
+   "hash_match": 60,
+   "text_match": 60,
+   "score_match": 60
+  }
+ },
+ "primary": {
+  "5.155": {
+   "macro_diff_pp": -0.33333333333333337,
+   "lower_97_5_pp": -2.666666666666667,
+   "upper_97_5_pp": 2.0,
+   "boot_sd_pp": 1.0461574664191116,
+   "outcome": "interval includes zero"
+  },
+  "5.762": {
+   "macro_diff_pp": 0.49999999999999983,
+   "lower_97_5_pp": -1.1666666666666667,
+   "upper_97_5_pp": 2.333333333333333,
+   "boot_sd_pp": 0.7674455429754022,
+   "outcome": "interval includes zero"
+  }
+ },
+ "covariance": {
+  "macro_boot_cov_pp2": -0.007770599282150435,
+  "macro_boot_corr": -0.009678540828700294,
+  "task_paired_cov": {
+   "json_kv": 0.0,
+   "kilt_nq": 0.0,
+   "kilt_triviaqa": 0.010707070707070733,
+   "kilt_hotpotqa": 0.00010101010101010123,
+   "icl_banking77": 0.0004040404040404041,
+   "icl_clinic150": -0.010101010101010102
+  },
+  "task_paired_var": {
+   "5.155": {
+    "json_kv": 0.009999999999999998,
+    "kilt_nq": 0.08080808080808081,
+    "kilt_triviaqa": 0.06020202020202018,
+    "kilt_hotpotqa": 0.0908080808080808,
+    "icl_banking77": 0.08040404040404038,
+    "icl_clinic150": 0.08080808080808081
+   },
+   "5.762": {
+    "json_kv": 0.0,
+    "kilt_nq": 0.08080808080808081,
+    "kilt_triviaqa": 0.04959595959595958,
+    "kilt_hotpotqa": 0.03020202020202021,
+    "icl_banking77": 0.03999999999999999,
+    "icl_clinic150": 0.009999999999999998
+   }
+  },
+  "rms_within_task_paired_sd": {
+   "5.155": 0.25917507050585936,
+   "5.762": 0.18735263569272276
+  }
+ },
+ "tasks": [
+  {
+   "budget": "5.155",
+   "task": "json_kv",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 100.0,
+    "hit_max": 100,
+    "mean_gen_tokens": 100.0,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 99.0,
+    "hit_max": 100,
+    "mean_gen_tokens": 100.0,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 1.0,
+   "paired_sd": 0.09999999999999999,
+   "n_grid_only_win": 1,
+   "n_knap_only_win": 0,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.155",
+   "task": "kilt_nq",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 39.0,
+    "hit_max": 13,
+    "mean_gen_tokens": 7.4,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 39.0,
+    "hit_max": 6,
+    "mean_gen_tokens": 6.06,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 0.0,
+   "paired_sd": 0.2842676218074806,
+   "n_grid_only_win": 4,
+   "n_knap_only_win": 4,
+   "first_token_flagged": 5
+  },
+  {
+   "budget": "5.155",
+   "task": "kilt_triviaqa",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 80.0,
+    "hit_max": 3,
+    "mean_gen_tokens": 4.8,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 82.0,
+    "hit_max": 3,
+    "mean_gen_tokens": 4.22,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": -2.0,
+   "paired_sd": 0.2453609997575413,
+   "n_grid_only_win": 2,
+   "n_knap_only_win": 4,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.155",
+   "task": "kilt_hotpotqa",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 43.0,
+    "hit_max": 10,
+    "mean_gen_tokens": 6.28,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 42.0,
+    "hit_max": 4,
+    "mean_gen_tokens": 5.11,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 1.0,
+   "paired_sd": 0.3013437917198242,
+   "n_grid_only_win": 5,
+   "n_knap_only_win": 4,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.155",
+   "task": "icl_banking77",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 82.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 3.85,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 84.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 3.85,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": -2.0,
+   "paired_sd": 0.2835560621888384,
+   "n_grid_only_win": 3,
+   "n_knap_only_win": 5,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.155",
+   "task": "icl_clinic150",
+   "n_pairs": 100,
+   "grid": "grid344",
+   "knapsack": "knap7",
+   "grid_stats": {
+    "mean_score_pct": 89.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 4.2,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 89.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 4.22,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 0.0,
+   "paired_sd": 0.2842676218074806,
+   "n_grid_only_win": 4,
+   "n_knap_only_win": 4,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.762",
+   "task": "json_kv",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 100.0,
+    "hit_max": 100,
+    "mean_gen_tokens": 100.0,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 100.0,
+    "hit_max": 100,
+    "mean_gen_tokens": 100.0,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 0.0,
+   "paired_sd": 0.0,
+   "n_grid_only_win": 0,
+   "n_knap_only_win": 0,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.762",
+   "task": "kilt_nq",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 46.0,
+    "hit_max": 7,
+    "mean_gen_tokens": 6.23,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 46.0,
+    "hit_max": 6,
+    "mean_gen_tokens": 6.47,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 0.0,
+   "paired_sd": 0.2842676218074806,
+   "n_grid_only_win": 4,
+   "n_knap_only_win": 4,
+   "first_token_flagged": 2
+  },
+  {
+   "budget": "5.762",
+   "task": "kilt_triviaqa",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 87.0,
+    "hit_max": 3,
+    "mean_gen_tokens": 4.22,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 84.0,
+    "hit_max": 2,
+    "mean_gen_tokens": 4.18,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 3.0,
+   "paired_sd": 0.22270150335361363,
+   "n_grid_only_win": 4,
+   "n_knap_only_win": 1,
+   "first_token_flagged": 1
+  },
+  {
+   "budget": "5.762",
+   "task": "kilt_hotpotqa",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 46.0,
+    "hit_max": 3,
+    "mean_gen_tokens": 5.28,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 47.0,
+    "hit_max": 6,
+    "mean_gen_tokens": 5.43,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": -1.0,
+   "paired_sd": 0.17378728435078386,
+   "n_grid_only_win": 1,
+   "n_knap_only_win": 2,
+   "first_token_flagged": 1
+  },
+  {
+   "budget": "5.762",
+   "task": "icl_banking77",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 85.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 3.86,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 83.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 3.86,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": 2.0,
+   "paired_sd": 0.19999999999999996,
+   "n_grid_only_win": 3,
+   "n_knap_only_win": 1,
+   "first_token_flagged": 0
+  },
+  {
+   "budget": "5.762",
+   "task": "icl_clinic150",
+   "n_pairs": 100,
+   "grid": "grid89",
+   "knapsack": "knap13",
+   "grid_stats": {
+    "mean_score_pct": 95.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 4.22,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "knap_stats": {
+    "mean_score_pct": 96.0,
+    "hit_max": 0,
+    "mean_gen_tokens": 4.21,
+    "output_types": {
+     "parsed": 100
+    }
+   },
+   "diff_pp": -1.0,
+   "paired_sd": 0.09999999999999999,
+   "n_grid_only_win": 0,
+   "n_knap_only_win": 1,
+   "first_token_flagged": 0
+  }
+ ],
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 0,
+  "interval": "two-sided 97.5% percentile (1.25%, 98.75%)",
+  "scheme": "cluster resampling stratified by task; same draws for both arms and both budgets; 0 shared queries across tasks"
+ },
+ "unscored_here": "budgets 4.548, 4.750, 4.953, 5.357, 5.559/5.560, 5.964, 6.165/6.166, 6.368 and the historical eight-family verdict"
+}

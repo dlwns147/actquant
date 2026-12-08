@@ -1,0 +1,261 @@
+{
+ "helmet_key_origin": "E-0001 inventory_v2 re-ran the HELMET loader (pred_helmet path, seed 42) and re-tokenized each item; cluster_map maps the resulting prompt sha256 -> (task, family|normalized question).",
+ "partition": {
+  "H:json_kv": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "H:kilt_nq": {
+   "source_ids": 200,
+   "query_keys": 201,
+   "splits": 50,
+   "merges": 49,
+   "split_examples": {
+    "0": [
+     "nq|when does season 8 of vampire diaries come out",
+     "nq|who wrote the song what child is this"
+    ],
+    "1": [
+     "nq|who added a press room to the white house",
+     "nq|who proposed evolution in 1859 as the basis of biological development"
+    ],
+    "2": [
+     "nq|what is the name of the under butler in downton abbey",
+     "nq|who ran the fastest 40 yard dash in the nfl"
+    ],
+    "3": [
+     "nq|what type of government did the ming dynasty have",
+     "nq|who does the voice of cruz on cars 3"
+    ],
+    "4": [
+     "nq|what is the name of manchester united stadium",
+     "nq|who was the first baseball player to be featured on a postage stamp"
+    ]
+   },
+   "merge_examples": {
+    "nq|who proposed evolution in 1859 as the basis of biological development": [
+     "1",
+     "5"
+    ],
+    "nq|who ran the fastest 40 yard dash in the nfl": [
+     "2",
+     "8"
+    ],
+    "nq|who does the voice of cruz on cars 3": [
+     "3",
+     "9"
+    ],
+    "nq|what is the name of manchester united stadium": [
+     "19",
+     "4"
+    ],
+    "nq|chris cornell she s going to change the world": [
+     "24",
+     "5"
+    ]
+   }
+  },
+  "H:kilt_triviaqa": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 48,
+   "merges": 48,
+   "split_examples": {
+    "2": [
+     "triviaqa|the name of which russian spacecraft means travelling companion or satellite",
+     "triviaqa|which product is advertised on tv with the slogan it does exactly what it says on the tin"
+    ],
+    "3": [
+     "triviaqa|in the 1904 olympics how many of the 23 track and field titles were won by americans",
+     "triviaqa|who invented the lightning rod"
+    ],
+    "4": [
+     "triviaqa|on which river does cardiff stand",
+     "triviaqa|who was the first football nation to win the world cup outside their own continent"
+    ],
+    "5": [
+     "triviaqa|what is the current name of the islands originally called the sandwich islands",
+     "triviaqa|which jane austen character rents netherfleld park"
+    ],
+    "6": [
+     "triviaqa|name bp s catastrophic gulf of mexico oil rig lost off the us louisiana coast",
+     "triviaqa|which us president is depicted on the purple heart military decoration"
+    ]
+   },
+   "merge_examples": {
+    "triviaqa|which product is advertised on tv with the slogan it does exactly what it says on the tin": [
+     "2",
+     "8"
+    ],
+    "triviaqa|in the 1904 olympics how many of the 23 track and field titles were won by americans": [
+     "3",
+     "9"
+    ],
+    "triviaqa|on which river does cardiff stand": [
+     "17",
+     "4"
+    ],
+    "triviaqa|what is the current name of the islands originally called the sandwich islands": [
+     "28",
+     "5"
+    ],
+    "triviaqa|which us president is depicted on the purple heart military decoration": [
+     "29",
+     "6"
+    ]
+   }
+  },
+  "H:kilt_hotpotqa": {
+   "source_ids": 200,
+   "query_keys": 201,
+   "splits": 50,
+   "merges": 49,
+   "split_examples": {
+    "0": [
+     "hotpotqa|heath ledger australian actor was in the movie brokeback mountain directed by who",
+     "hotpotqa|where did the punter for the dallas cowboys in the 1980s play college football"
+    ],
+    "1": [
+     "hotpotqa|after patrick mercer s suspension in april 2014 who won the seat for newark",
+     "hotpotqa|when did the author of computing machinery and intelligence die"
+    ],
+    "2": [
+     "hotpotqa|when was the newspaper in which the 1891 birthday honours list appeared on 30 may 1891 adopt its current name",
+     "hotpotqa|which film was released first sacred planet or oz the great and powerful"
+    ],
+    "3": [
+     "hotpotqa|in which county does the united states navy air base located in which attack squadron 174 va 174 was based on",
+     "hotpotqa|what was the american computer animated fantasy film which aron warner produced based on"
+    ],
+    "4": [
+     "hotpotqa|mount austin barracks is located near the peak tram terminus at what mountain that is also known as mount austin",
+     "hotpotqa|where are schools in the athletic association cardinal hayes high school is part of located"
+    ]
+   },
+   "merge_examples": {
+    "hotpotqa|heath ledger australian actor was in the movie brokeback mountain directed by who": [
+     "0",
+     "8"
+    ],
+    "hotpotqa|after patrick mercer s suspension in april 2014 who won the seat for newark": [
+     "1",
+     "9"
+    ],
+    "hotpotqa|when was the newspaper in which the 1891 birthday honours list appeared on 30 may 1891 adopt its current name": [
+     "11",
+     "2"
+    ],
+    "hotpotqa|in which county does the united states navy air base located in which attack squadron 174 va 174 was based on": [
+     "12",
+     "3"
+    ],
+    "hotpotqa|mount austin barracks is located near the peak tram terminus at what mountain that is also known as mount austin": [
+     "13",
+     "4"
+    ]
+   }
+  },
+  "H:kilt_popqa": {
+   "source_ids": 138,
+   "query_keys": 138,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "H:msmarco_rerank_psg": {
+   "source_ids": 41,
+   "query_keys": 41,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "H:icl_trec_coarse": "no source id stored (ICL rows: id = row index); identity rests on the prompt-hash map",
+  "H:icl_trec_fine": "no source id stored (ICL rows: id = row index); identity rests on the prompt-hash map",
+  "H:icl_banking77": "no source id stored (ICL rows: id = row index); identity rests on the prompt-hash map",
+  "H:icl_clinic150": "no source id stored (ICL rows: id = row index); identity rests on the prompt-hash map",
+  "L:qasper": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:trec": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:triviaqa": {
+   "source_ids": 200,
+   "query_keys": 199,
+   "splits": 0,
+   "merges": 1,
+   "split_examples": {},
+   "merge_examples": {
+    "triviaqa|what is the flavouring of the liqueur amaretto": [
+     "149ce192c078944cc4223158ebee3fff5849184e5a50eaaf",
+     "fbb39c5e6c9eaaf09f7bfb71e6e99fd816e9bf3c48ef91d5"
+    ]
+   }
+  },
+  "L:samsum": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:qmsum": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:multi_news": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:lcc": {
+   "source_ids": 500,
+   "query_keys": 500,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:repobench-p": {
+   "source_ids": 500,
+   "query_keys": 500,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  }
+ },
+ "shared_keys": {
+  "H:kilt_triviaqa+L:triviaqa": 5,
+  "H:icl_trec_coarse+L:trec": 48,
+  "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 33,
+  "H:icl_trec_coarse+H:icl_trec_fine": 34,
+  "H:icl_trec_fine+L:trec": 36
+ },
+ "source_check_ok": false,
+ "source_check_error": "Traceback (most recent call last):\n  File \"/NAS/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py\", line 210, in <module>\n    import utils.helmet as UH\nModuleNotFoundError: No module named 'utils'\n"
+}

@@ -1,0 +1,452 @@
+{
+ "n_jobs": 10,
+ "n_logs_present": 10,
+ "all_consistent": true,
+ "jobs": [
+  {
+   "name": "20261203-040333_927888_cpu_job",
+   "job_id": "1701739",
+   "ledger_rc": 1,
+   "ledger_secs": 475.0,
+   "ledger_gpu_h": 0.131944,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": true,
+   "log_error_lines": [
+    "AssertionError: ('answer not single-token', 'falcon', [25484, 443])"
+   ],
+   "arms": [
+    {
+     "arm": "knap:5.155",
+     "smoke": true,
+     "out": "results/smoke/knap_5.155.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "7",
+     "log_row": {
+      "idx": "7",
+      "budget": "5.155",
+      "who": "5.155:knap"
+     },
+     "expected_idx": "7",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.155",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.155:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "c7fae39789ed8965",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": null,
+     "raw_rows": 0,
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "2 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-045142_51ad02_cpu_job",
+   "job_id": "1702350",
+   "ledger_rc": 0,
+   "ledger_secs": 153.0,
+   "ledger_gpu_h": 0.0425,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "knap:5.155",
+     "smoke": true,
+     "out": "results/smoke2/knap_5.155.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "7",
+     "log_row": {
+      "idx": "7",
+      "budget": "5.155",
+      "who": "5.155:knap"
+     },
+     "expected_idx": "7",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.155",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.155:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "c7fae39789ed8965",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 2,
+     "raw_rows": 2,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 2,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050001_5045f4_cpu_job",
+   "job_id": "1702479",
+   "ledger_rc": 0,
+   "ledger_secs": 550.0,
+   "ledger_gpu_h": 0.152778,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "knap:4.548",
+     "smoke": false,
+     "out": "results/raw/knap_4.548.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "1",
+     "log_row": {
+      "idx": "1",
+      "budget": "4.548",
+      "who": "4.548:knap"
+     },
+     "expected_idx": "1",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "4.548",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "4.548:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "8042cae45e40422e",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050003_789dbe_cpu_job",
+   "job_id": "1702481",
+   "ledger_rc": 0,
+   "ledger_secs": 491.0,
+   "ledger_gpu_h": 0.136389,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "knap:5.155",
+     "smoke": false,
+     "out": "results/raw/knap_5.155.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "7",
+     "log_row": {
+      "idx": "7",
+      "budget": "5.155",
+      "who": "5.155:knap"
+     },
+     "expected_idx": "7",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.155",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.155:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "c7fae39789ed8965",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050005_a96252_cpu_job",
+   "job_id": "1702482",
+   "ledger_rc": 0,
+   "ledger_secs": 491.0,
+   "ledger_gpu_h": 0.136389,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "knap:5.357",
+     "smoke": false,
+     "out": "results/raw/knap_5.357.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "9",
+     "log_row": {
+      "idx": "9",
+      "budget": "5.357",
+      "who": "5.357:knap"
+     },
+     "expected_idx": "9",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.357",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.357:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "7af5987800c371a3",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050007_316d5a_cpu_job",
+   "job_id": "1702483",
+   "ledger_rc": 0,
+   "ledger_secs": 460.0,
+   "ledger_gpu_h": 0.127778,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "knap:5.762",
+     "smoke": false,
+     "out": "results/raw/knap_5.762.jsonl",
+     "log_arch_dir": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals",
+     "log_idx": "13",
+     "log_row": {
+      "idx": "13",
+      "budget": "5.762",
+      "who": "5.762:knap"
+     },
+     "expected_idx": "13",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.762",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.762:knap",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "95ccafed23d3df36",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050011_8cf47f_cpu_job",
+   "job_id": "1702485",
+   "ledger_rc": 0,
+   "ledger_secs": 569.0,
+   "ledger_gpu_h": 0.158056,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "s0le:5.155",
+     "smoke": false,
+     "out": "results/raw/s0le_5.155.jsonl",
+     "log_arch_dir": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le",
+     "log_idx": "3",
+     "log_row": {
+      "idx": "3",
+      "budget": "5.155",
+      "j": "0.04158782958984375",
+      "memory_gib": "5.1507",
+      "same_as_s0": "False"
+     },
+     "expected_idx": "3",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.155",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.1507",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "653b2d556a6d5758",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050013_d5e37a_cpu_job",
+   "job_id": "1702486",
+   "ledger_rc": 0,
+   "ledger_secs": 569.0,
+   "ledger_gpu_h": 0.158056,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "s0le:5.357",
+     "smoke": false,
+     "out": "results/raw/s0le_5.357.jsonl",
+     "log_arch_dir": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le",
+     "log_idx": "4",
+     "log_row": {
+      "idx": "4",
+      "budget": "5.357",
+      "j": "0.02773284912109375",
+      "memory_gib": "5.3423",
+      "same_as_s0": "False"
+     },
+     "expected_idx": "4",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.357",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.3423",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "218daa743ee522ee",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050015_63dfe9_cpu_job",
+   "job_id": "1702487",
+   "ledger_rc": 0,
+   "ledger_secs": 569.0,
+   "ledger_gpu_h": 0.158056,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "s0le:5.762",
+     "smoke": false,
+     "out": "results/raw/s0le_5.762.jsonl",
+     "log_arch_dir": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le",
+     "log_idx": "6",
+     "log_row": {
+      "idx": "6",
+      "budget": "5.762",
+      "j": "0.016773223876953125",
+      "memory_gib": "5.7579",
+      "same_as_s0": "False"
+     },
+     "expected_idx": "6",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "5.762",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "5.7579",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "fb9909fe43df6b2e",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  },
+  {
+   "name": "20261203-050009_7d3bb8_cpu_job",
+   "job_id": "1702484",
+   "ledger_rc": 0,
+   "ledger_secs": 569.0,
+   "ledger_gpu_h": 0.158056,
+   "log_present": true,
+   "log_mentions_job_id": true,
+   "log_has_traceback": false,
+   "log_error_lines": [],
+   "arms": [
+    {
+     "arm": "s0le:4.548",
+     "smoke": false,
+     "out": "results/raw/s0le_4.548.jsonl",
+     "log_arch_dir": "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le",
+     "log_idx": "0",
+     "log_row": {
+      "idx": "0",
+      "budget": "4.548",
+      "j": "0.124755859375",
+      "memory_gib": "4.5468",
+      "same_as_s0": "False"
+     },
+     "expected_idx": "0",
+     "idx_matches_expected": true,
+     "archs_csv_budget": "4.548",
+     "budget_matches": true,
+     "archs_csv_who_or_memory": "4.5468",
+     "memory_within_budget": true,
+     "arch_json_sha256_16": "0234a5a3520dbcf5",
+     "log_row_equals_csv_row": true,
+     "log_done_prompts": 201,
+     "raw_rows": 201,
+     "raw_arm_field_all_match": true,
+     "raw_unique_prompts": 201,
+     "raw_orders_per_row": [
+      5
+     ],
+     "count_consistent": true
+    }
+   ],
+   "log_first_base_prompt_line": "201 base prompts x 4 orders",
+   "rc_consistent": true,
+   "all_consistent": true
+  }
+ ]
+}

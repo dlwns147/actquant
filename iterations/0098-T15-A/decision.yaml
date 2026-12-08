@@ -1,0 +1,63 @@
+iteration: 98
+from_stage: A
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0113
+      reason: The archive census is done (143 verified lookup splices, no early-correct
+        capped answers); the thread's only open test is the running E-0028 screen
+        of whether shared key-quantization blocks reverse allocation order (C-0113),
+        so we analyze it when it lands.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0111
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0113
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0111
+claims_changed: 3
+thread: T15
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 35.59371
+  usd_cap: null
+  usd_used: 180.0595
+  tokens_cap: null
+  tokens_in: 229078679
+  tokens_out: 2894988
+  agent_secs: 163859.9
+synthesis:
+  iter: 98
+  by: claude
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T13:04:23'

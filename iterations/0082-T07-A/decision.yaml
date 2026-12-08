@@ -1,0 +1,71 @@
+iteration: 82
+from_stage: A
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0046
+      reason: 'Experiment E-0022 refuted C-0038: none of 40 random full-budget allocations
+        matched the knapsack (closest -13.8 and -3.7 points), and testing the at-most-1%
+        version (C-0046) would cost about 165 GPU-hours with no method payoff, so
+        this thread should stop.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill:
+      - C-0038
+      park:
+      - C-0046
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: true
+      escalate_reason: 'Charter section 8''s pivot condition is now half met: no random
+        full-budget allocation (0 of 40, experiment E-0022) matched the knapsack,
+        and no mechanism for the knapsack''s win is supported. I read this as uniform
+        sampling being a weak generator, since the J-search pick s0le is within about
+        1 point. Please decide whether to keep the direction or pivot to the search
+        space.'
+guard_notes: []
+focus:
+- C-0046
+killed:
+- C-0038
+kill_one_sided_ignored: []
+parked:
+- C-0046
+claims_changed: 7
+thread: T07
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 35.563154
+  usd_cap: null
+  usd_used: 172.897
+  tokens_cap: null
+  tokens_in: 215175650
+  tokens_out: 2706249
+  agent_secs: 159963.1
+synthesis:
+  iter: 82
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed:
+  - C-0038
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T11:48:52'

@@ -1,0 +1,1980 @@
+{
+ "info": {
+  "upstream_audit": {
+   "pass": true,
+   "outcome": "done",
+   "t": "2026-12-04T11:41:30",
+   "decisive_pass": true
+  },
+  "clusters_disjoint_across_tasks": true,
+  "clusters_per_task": {
+   "json_kv": 100,
+   "kilt_nq": 100,
+   "kilt_triviaqa": 100,
+   "kilt_hotpotqa": 100,
+   "icl_banking77": 100,
+   "icl_clinic150": 100
+  },
+  "budget_bytes": {
+   "5.155": 5535139102,
+   "5.762": 6186900389
+  },
+  "manifest": {
+   "5.155": [
+    "band_5.155_00",
+    "band_5.155_01",
+    "band_5.155_02",
+    "band_5.155_03",
+    "band_5.155_04",
+    "band_5.155_05",
+    "band_5.155_06",
+    "band_5.155_07",
+    "band_5.155_08",
+    "band_5.155_09",
+    "band_5.155_10",
+    "band_5.155_11",
+    "band_5.155_12",
+    "band_5.155_13",
+    "band_5.155_14",
+    "band_5.155_15",
+    "band_5.155_16",
+    "band_5.155_17",
+    "band_5.155_18",
+    "band_5.155_19"
+   ],
+   "5.762": [
+    "band_5.762_00",
+    "band_5.762_01",
+    "band_5.762_02",
+    "band_5.762_03",
+    "band_5.762_04",
+    "band_5.762_05",
+    "band_5.762_06",
+    "band_5.762_07",
+    "band_5.762_08",
+    "band_5.762_09",
+    "band_5.762_10",
+    "band_5.762_11",
+    "band_5.762_12",
+    "band_5.762_13",
+    "band_5.762_14",
+    "band_5.762_15",
+    "band_5.762_16",
+    "band_5.762_17",
+    "band_5.762_18",
+    "band_5.762_19"
+   ]
+  },
+  "knapsack_memory_bytes": {
+   "knap7": 5535126336,
+   "knap13": 6186885792
+  },
+  "decode_flag_counts": {
+   "band_5.155_00": 0,
+   "band_5.155_01": 0,
+   "band_5.155_02": 0,
+   "band_5.155_03": 0,
+   "band_5.155_04": 0,
+   "band_5.155_05": 0,
+   "band_5.155_06": 0,
+   "band_5.155_07": 0,
+   "band_5.155_08": 0,
+   "band_5.155_09": 0,
+   "band_5.155_10": 0,
+   "band_5.155_11": 0,
+   "band_5.155_12": 0,
+   "band_5.155_13": 0,
+   "band_5.155_14": 0,
+   "band_5.155_15": 0,
+   "band_5.155_16": 0,
+   "band_5.155_17": 0,
+   "band_5.155_18": 0,
+   "band_5.155_19": 0,
+   "knap7": 0,
+   "band_5.762_00": 0,
+   "band_5.762_01": 0,
+   "band_5.762_02": 0,
+   "band_5.762_03": 0,
+   "band_5.762_04": 0,
+   "band_5.762_05": 0,
+   "band_5.762_06": 0,
+   "band_5.762_07": 0,
+   "band_5.762_08": 0,
+   "band_5.762_09": 0,
+   "band_5.762_10": 0,
+   "band_5.762_11": 0,
+   "band_5.762_12": 0,
+   "band_5.762_13": 0,
+   "band_5.762_14": 0,
+   "band_5.762_15": 0,
+   "band_5.762_16": 0,
+   "band_5.762_17": 0,
+   "band_5.762_18": 0,
+   "band_5.762_19": 0,
+   "knap13": 0
+  },
+  "first_token_bf16_tie_rows": {
+   "band_5.155_00": 4,
+   "band_5.155_01": 5,
+   "band_5.155_02": 6,
+   "band_5.155_03": 3,
+   "band_5.155_04": 5,
+   "band_5.155_05": 2,
+   "band_5.155_06": 5,
+   "band_5.155_07": 3,
+   "band_5.155_08": 0,
+   "band_5.155_09": 7,
+   "band_5.155_10": 4,
+   "band_5.155_11": 3,
+   "band_5.155_12": 1,
+   "band_5.155_13": 4,
+   "band_5.155_14": 3,
+   "band_5.155_15": 6,
+   "band_5.155_16": 2,
+   "band_5.155_17": 4,
+   "band_5.155_18": 8,
+   "band_5.155_19": 3,
+   "knap7": 3,
+   "band_5.762_00": 3,
+   "band_5.762_01": 3,
+   "band_5.762_02": 5,
+   "band_5.762_03": 2,
+   "band_5.762_04": 1,
+   "band_5.762_05": 6,
+   "band_5.762_06": 4,
+   "band_5.762_07": 6,
+   "band_5.762_08": 3,
+   "band_5.762_09": 1,
+   "band_5.762_10": 0,
+   "band_5.762_11": 3,
+   "band_5.762_12": 2,
+   "band_5.762_13": 1,
+   "band_5.762_14": 1,
+   "band_5.762_15": 0,
+   "band_5.762_16": 1,
+   "band_5.762_17": 2,
+   "band_5.762_18": 2,
+   "band_5.762_19": 3,
+   "knap13": 2
+  },
+  "split": {
+   "json_kv": {
+    "selection": [
+     "jsonkv|6f8b37cd 6be9 41f0 9c4b 96082645d5a6",
+     "jsonkv|73a6d55a dd29 4159 ab94 ebe14eca693c",
+     "jsonkv|03da1cbf 02b7 4299 b4ae b467af36e71d",
+     "jsonkv|eddf4db5 d815 49e7 9b7e 60d9c3480f6b",
+     "jsonkv|0c721712 0d2a 4538 a1bc c5f89f8289e5",
+     "jsonkv|70031514 00c1 4f52 b665 d64fe3ff01d7",
+     "jsonkv|650f4213 c108 435c 8828 70a89b3181d8",
+     "jsonkv|c5837838 afcf 446e ade7 e47b77e8a8f4",
+     "jsonkv|1382b552 b9b4 4871 ac70 e5091e1ee98d",
+     "jsonkv|e8111852 6ffa 4a1d 9c65 325c03bd79b5",
+     "jsonkv|973dd5e3 4b5f 4307 ad8f 5ba33ab6121f",
+     "jsonkv|44888693 f80f 4b21 9381 1091d7b1fcb1",
+     "jsonkv|2cd9814e dd60 49ee bf1e 434a74f63201",
+     "jsonkv|513fa81f 8ef6 4291 9846 434d09423b7c",
+     "jsonkv|e4873b23 709a 4ac1 942d 9971d98b5c8a",
+     "jsonkv|00c04c3c 3151 4012 b148 f57234a884d3",
+     "jsonkv|e08596db 1d87 4966 8710 d430f071d879",
+     "jsonkv|af27c430 bdb3 474a 959d ba0e769c0824",
+     "jsonkv|fe0d742c b051 4ee1 b182 bd2b6c95115e",
+     "jsonkv|7db492b1 92d0 4a62 af74 952168e91ee4",
+     "jsonkv|05f41813 66f8 4017 a4d3 54f570eda7ca",
+     "jsonkv|7761f6e1 7631 4b9c 843f 866eeee97a3d",
+     "jsonkv|6506abac 754a 487e 821f 117c5e75952a",
+     "jsonkv|7b2473ae b98a 4841 9099 a1f8a010441a",
+     "jsonkv|80597521 d6c2 4ba9 aa0e 5b3bf3b9d250",
+     "jsonkv|1923360f 3961 4630 866e 6b8fd1ff58fa",
+     "jsonkv|ee31e42e 8f10 4a22 959e 5826fe585f78",
+     "jsonkv|caaec773 9fe7 419b 8822 aad2c0e8ed04",
+     "jsonkv|8bac15c3 69af 44e8 8142 6ccaf1d920e5",
+     "jsonkv|125a59d6 8f62 4a53 8a0c 7e55abc372a4",
+     "jsonkv|7463c40f e200 4cad a23f 3e9475fe490f",
+     "jsonkv|ac01d49f dbd2 4d6f 857b 70187e558f3e",
+     "jsonkv|7449dc8b 5f3a 4c17 ba95 353db236fff2",
+     "jsonkv|ec749fff 61b3 49fe 9371 616d5fc2ccee",
+     "jsonkv|e00226ac 4a81 4420 b4c6 b31fdda3afa8",
+     "jsonkv|3e7ec322 9246 4c0c a23d 869dd946716f",
+     "jsonkv|807c2bd3 10c4 4957 9a97 b670d2fa843a",
+     "jsonkv|2ea23f6d 7ecd 40ec b2de 3ff77f797906",
+     "jsonkv|f1c7124c e4df 4680 813e 66b61e5a435e",
+     "jsonkv|2d98362d 9309 43fe b574 7c97a1832b4d",
+     "jsonkv|cc37ccc5 81a5 45b1 9e0f 107767c4280f",
+     "jsonkv|6015681d 1e31 4e52 8d88 6e6bc7f09919",
+     "jsonkv|0b4e8c1b 8c77 4dbf b8c6 d3c3759a401a",
+     "jsonkv|9b1a9df8 44ab 4de6 afa0 6d162b64b351",
+     "jsonkv|9acb0201 94b7 4c73 8f03 da0eb955bd10",
+     "jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd",
+     "jsonkv|9a345c2f ada4 42a3 a38d 8ea430a1645d",
+     "jsonkv|8e7b87d6 ffed 48e3 afff e1a6b634ccad",
+     "jsonkv|251d10cb 9c23 4712 9a0d 5d4a4059d24a",
+     "jsonkv|8a943b7b 3dd3 4f59 8a49 bb54f9347235"
+    ],
+    "heldout": [
+     "jsonkv|5cf792ca 85da 48f6 982d f4728a5b5bfd",
+     "jsonkv|67d73d72 0219 4562 9a8c bfc6552b4b99",
+     "jsonkv|3f15f0ba 7870 43f7 a316 ef8a2ae01fc2",
+     "jsonkv|417e037b 5fd3 4161 8da5 dc5a99b91703",
+     "jsonkv|3fd9ec0c b199 4ecf 8ca0 12f087569365",
+     "jsonkv|5f064716 569d 44e6 8438 c4e9d6e4c229",
+     "jsonkv|2b0d9a2b a26d 4a31 8395 e23785dcc25d",
+     "jsonkv|27a2e9f6 cb11 4545 bd49 55d6e9fb2726",
+     "jsonkv|08e6c9b6 a9a7 47da 955f 1bc6dfdc1766",
+     "jsonkv|a1d7a21c befb 48ff 9f2f 325a57d023f7",
+     "jsonkv|185ab93a 1c65 4ed3 a79f d1affb583703",
+     "jsonkv|7c0c9e73 3861 4e5d 93b2 2084b173b3bd",
+     "jsonkv|e6f6fb9f 4319 4e0d a1c8 f3f90dc2cd97",
+     "jsonkv|c9bfdc11 c8a6 4c27 9251 f533c6b64465",
+     "jsonkv|df48a455 3fc8 46d7 94b3 261182120fe6",
+     "jsonkv|6a6d9e34 835b 4017 b36e c83d9c5609dc",
+     "jsonkv|3c05cea8 e30e 4655 a290 64e0185986c6",
+     "jsonkv|17680cb4 d792 4d96 bdd2 b62b30fabd82",
+     "jsonkv|9b6485ed cfc6 4c13 b0f5 710d5c3a5b8f",
+     "jsonkv|be287f03 043b 4312 8d70 ab910c570d22",
+     "jsonkv|c0a5911b 8739 4f92 8fa7 d49fb6ec4377",
+     "jsonkv|704cb604 3f61 4768 add0 7597501aa65e",
+     "jsonkv|399720fd 71d3 4c6f 9d03 81d3a0b3b0cd",
+     "jsonkv|5575db5c dd9a 4679 97c6 523c1fd6198a",
+     "jsonkv|ca6c330a 2f83 4de7 abae 67a2cf4fc862",
+     "jsonkv|7965f544 d95e 4db8 bb1d e16491f149b6",
+     "jsonkv|f223150f 8950 4ed7 8457 74c42c91f79a",
+     "jsonkv|3ae6464d cdfb 48cf 91d9 bf8f8eedd8f2",
+     "jsonkv|09f3c4a7 f49d 428a bc1f c9b0b69bd9d4",
+     "jsonkv|f8ccbb48 6991 4b64 89e5 53ce808ac234",
+     "jsonkv|be42ec2a a55e 41cc bc15 b338f631262c",
+     "jsonkv|7f894391 9afa 4422 9b95 104e45afcb97",
+     "jsonkv|d45c74ce 8834 4cbb a143 d36c30cbb2ff",
+     "jsonkv|ee9640cd 4a9a 42d3 a77b 7064890a8dfa",
+     "jsonkv|5b5becb9 2986 45e0 82e0 00e4f1dee8f3",
+     "jsonkv|0f2c3f1b 951c 4a50 b03d 5e6dc54f98d4",
+     "jsonkv|5416d3c3 b5fa 4194 bd47 5e81c5da638d",
+     "jsonkv|e488356f da34 4cf5 b00a f2ca8680a4aa",
+     "jsonkv|52fa71e4 f263 4bb4 be79 1779ee7a12a5",
+     "jsonkv|5bdba143 6e58 4bb6 877c a4d31fb21f77",
+     "jsonkv|bca1c238 f9e3 4dc3 b8de 52b52e793e24",
+     "jsonkv|cd289415 83b8 4b40 b9e0 6d71724f4738",
+     "jsonkv|db3a6b56 6b3d 4668 85f3 264701ea20aa",
+     "jsonkv|b81a61de 1b00 4577 90c6 63b7ca3754e2",
+     "jsonkv|9cc5ee27 3a00 4088 ac3d 15ba33b9ae93",
+     "jsonkv|6ebd3bad 5c15 4cf9 903b 3e2b2072cf62",
+     "jsonkv|292e904f b4e6 4cb5 8bce 5f3d1111ad3e",
+     "jsonkv|f886e19b 78fe 4658 9b18 9da75ad9561e",
+     "jsonkv|7776f05e b122 46fb adca 30e5b67d364a",
+     "jsonkv|e52465ca bcae 45fa b695 6f3930b66479"
+    ]
+   },
+   "kilt_nq": {
+    "selection": [
+     "nq|who is known as the philippine queen of bossa nova",
+     "nq|who played daisy duke in the new dukes of hazzard",
+     "nq|who has played raoul in phantom of the opera",
+     "nq|who sang in the movie i walk the line",
+     "nq|when did the lion king start on broadway",
+     "nq|when was the last time the dodgers played yankees in the world series",
+     "nq|who has access to the presidential daily briefing",
+     "nq|how long has tom brady been the patriots quarterback",
+     "nq|who sings i want to dance with you",
+     "nq|fictional character whose favorite song was blueberry hill",
+     "nq|who has the most olympic medals in figure skating",
+     "nq|the first element on the periodic table is",
+     "nq|when did the military plane crash in mississippi",
+     "nq|the first significant restriction on free immigration in u s history was the",
+     "nq|who has the most super bowls in nfl history",
+     "nq|active absorption of water from the soil by the root is mainly affected by",
+     "nq|when do you get your white coat in pharmacy school",
+     "nq|who was the actor that played ben stone on law and order",
+     "nq|who were the three elves who got rings",
+     "nq|when was the titanic started to be built",
+     "nq|who played mike stivic on all in the family",
+     "nq|how many hoops are used in a game of croquet",
+     "nq|who was one of the first to chart the course of forgetting over time",
+     "nq|who won season 5 of hell s kitchen",
+     "nq|who starred in the movie summer of 42",
+     "nq|who won the mens figure skating in 2018 olympics",
+     "nq|where does the synthesis of new dna from existing dna occurs",
+     "nq|a concave mirror can form a real image which is a copy of an object that forms",
+     "nq|who wrote it s a long long way to pasadena",
+     "nq|who discovered that neural communication between cells occurs through chemicals",
+     "nq|what level is a city and guilds qualification",
+     "nq|the most stable mineral at the earth s surface",
+     "nq|who won every men s biathlon event in the 2002 winter olympics",
+     "nq|who missed the plane the day the music died",
+     "nq|when did the nfl start playing in london",
+     "nq|what year did the us hockey team won the olympics",
+     "nq|who had the most governmental power under the articles of confederation",
+     "nq|what part of brain is responsible for complex thinking",
+     "nq|what is loihi and where does it originate from",
+     "nq|who headed the 7th central pay commission of india",
+     "nq|who was the first chief minister of west bengal",
+     "nq|who is the first indian woman to be canonized as a saint",
+     "nq|who did the minnesota vikings lose to in the super bowl",
+     "nq|who played the first phantom of the opera",
+     "nq|who sang it my party and i ll cry if i want to in the 80",
+     "nq|when was the last time a hurricane hit massachusetts",
+     "nq|when did disney art of animation resort open",
+     "nq|who designed the first toy released by nintendo",
+     "nq|what drug does the mom use in requiem for a dream",
+     "nq|creating appropriation bills falls under which power of congress"
+    ],
+    "heldout": [
+     "nq|who is in charge of new issues not mentioned in the constitution",
+     "nq|referring to the organs of reproduction is called",
+     "nq|who won game 4 of the 2000 nba finals",
+     "nq|what is the name of the chief justice of ghana",
+     "nq|what was the name of darth vader star destroyer",
+     "nq|who does brant daugherty play in pretty little liars",
+     "nq|where was the rise of the planet of the apes filmed",
+     "nq|who gets first pick of fa cup games",
+     "nq|who won the first season of america s got talent",
+     "nq|who wrote hit me baby one more time",
+     "nq|when was the biltmore house opened to the public",
+     "nq|who sang never gonna let you go",
+     "nq|when did we decide to leave the eu",
+     "nq|real name of daya in taarak mehta ka ooltah chashmah",
+     "nq|who starred in the tv show even stevens",
+     "nq|who is the first wife on sister wives",
+     "nq|what does it mean when your baby comes out feet first",
+     "nq|what is the baby elephants name in jungle book",
+     "nq|where is dancing on ice filmed this year",
+     "nq|when did come fly with me come out",
+     "nq|what city was zeus the patron god of",
+     "nq|who did the chiefs play in the playoffs",
+     "nq|who plays the doc in back to the future",
+     "nq|where did the last name edwards come from",
+     "nq|who plays in the new mary poppins movie",
+     "nq|who came up with popcorn at the movies",
+     "nq|who has the most receiving yards in the nfl history",
+     "nq|when does the 2017 college football season end",
+     "nq|created propaganda to support the war effort encourage the sale of war bonds",
+     "nq|what age do you need to be to buy a bb gun",
+     "nq|how many steps does the cn tower have",
+     "nq|when did the united states became a nation",
+     "nq|when did michigan last win a national championship",
+     "nq|who sang on the back in black album",
+     "nq|two main types of research methods used in psychology",
+     "nq|what does the sun represent on the uruguay flag",
+     "nq|which country is the last member of saarc",
+     "nq|what is the collection of the districts to the east of the jordan river",
+     "nq|deep water fishing boat with many baited hooks",
+     "nq|which two regions grow most of china s rice",
+     "nq|who created the borders of africa s countries",
+     "nq|rizal finished all the chapters of the novel noli me tangere in",
+     "nq|who sang you ll be a woman soon in pulp fiction",
+     "nq|who sang what i like about you originally",
+     "nq|all the motor neurons that control the skeletal muscles are",
+     "nq|what breed of dog is the teddy bear dog",
+     "nq|when did the government change the retirement age",
+     "nq|who played the jewish man in coming to america",
+     "nq|when did the cubs won a world series",
+     "nq|when did ohio state join the big 10"
+    ]
+   },
+   "kilt_triviaqa": {
+    "selection": [
+     "triviaqa|in which middle eastern country is the ancient city of petra",
+     "triviaqa|who was henry viii s second wife",
+     "triviaqa|erasmus of rotterdam 1466 1536 is a revered",
+     "triviaqa|what is the name for a large circular stained glass window found in romanesque and gothic cathedrals that is divided by elaborate tracery into a central compartment with others radiating from it",
+     "triviaqa|who was manager of sheffield wednesday when they won the league cup in 1991 beating manchester united in the final",
+     "triviaqa|which is the first of the four stations on a standard monopoly board after passing go",
+     "triviaqa|what type of creature is a saiga",
+     "triviaqa|which channel 4 tv show s presenters included mark lamarr amanda de cadenet and terry christian",
+     "triviaqa|when it was liberated from the uk in 1957 which country became the first sub saharan nation to gain independence",
+     "triviaqa|what do the interior angles of a hexagon add up to in degrees",
+     "triviaqa|on whose life is somerset maugham s the moon and sixpence loosely based",
+     "triviaqa|from which country was fulgencio batista ousted in 1959",
+     "triviaqa|what metabolic disorder takes its name from greek siphon referring to excessive urine production",
+     "triviaqa|what entertainment venue in new york city s rockefeller center nicknamed the showplace of the nation opened to the public in december 1932",
+     "triviaqa|which tv series filmed in and around aylesbury in buckinghamshire is adapted from the novels of caroline graham",
+     "triviaqa|in which north african country was mohammed al fayed owner of harrods department store in london born",
+     "triviaqa|what food staple is the focus of a 1980 documentary is as good as ten mothers that was filmed primarily in gilroy california",
+     "triviaqa|what nation invented the kilt",
+     "triviaqa|what nz thoroughbred racehorse foaled in 1925 by the brood mare marsa and the sire of phar lap was the first horse to win both the melbourne cup and cox plate in the same year",
+     "triviaqa|which country s president resides in a mansion called the casa rosada pink house",
+     "triviaqa|author dick francis is famous for writing novels based around which sport",
+     "triviaqa|which city is the destination of the yacht race which leaves sydney every boxing day",
+     "triviaqa|which island is particularly associated with the artist paul gauguin",
+     "triviaqa|who was the first man sent into space in 1961",
+     "triviaqa|who was king of england when daniel defoe published robinson crusoe and jonathan swift published gulliver s travels",
+     "triviaqa|the invention of what in 1867 made alfred nobel famous",
+     "triviaqa|in egyptian mythology of what is nut the goddess",
+     "triviaqa|when did the us tv series buffy the vampire slayer begin its six years of seasons",
+     "triviaqa|who wrote the novel the thom birds",
+     "triviaqa|complete the title of this 1970 s group sutherland brothers and",
+     "triviaqa|who released the albums sentimental journey goodnight vienna bad boy old wave and vertical man between 1970 and 1999",
+     "triviaqa|in which us state is harvard university",
+     "triviaqa|el gouna known as the venice of the red sea is a holiday resort in which country",
+     "triviaqa|the prominent headland known as the great orme is close to which welsh town",
+     "triviaqa|who was british prime minister at the end of the second world war",
+     "triviaqa|what is analysed by and of special interest to a graphologist",
+     "triviaqa|who was walter mondale s running mate in the 1984 us presidential election",
+     "triviaqa|with what group are bobby seale and huey p newton associated",
+     "triviaqa|in which musical would you hear the song have yourself a merry little christmas",
+     "triviaqa|canaletto is famous for his landscapes of venice and which other city",
+     "triviaqa|what hit musical show includes the lambeth walk",
+     "triviaqa|which much loved actor won the best actor oscar for the philadelphia story",
+     "triviaqa|for which movie did katharine hepburn win her second oscar",
+     "triviaqa|the song seventy six trombones is from which musical show",
+     "triviaqa|the 2010 six nations championship the 11th series of an annual rugby union competition contested by the six major northern hemisphere rugby union national teams was won by france which nation won it in 2009 and came second in 2010 and 2011",
+     "triviaqa|english sportswoman charlotte edwards is associated with which sport",
+     "triviaqa|what type of animal is a bonobo",
+     "triviaqa|although he never won an oscar for best director one of hitchcock s films did win an oscar for best picture what was the film",
+     "triviaqa|what animals does a mahout work with",
+     "triviaqa|which cult film starring harrison ford was based on the story do androids dream of electric sheep"
+    ],
+    "heldout": [
+     "triviaqa|which element has the atomic number 1",
+     "triviaqa|what latin phrase means unaccompanied when applied to music",
+     "triviaqa|the former tory home secretary reginald maudling is quoted as saying for god s sake bring me a large scotch what a bloody awful country to where was he referring",
+     "triviaqa|who sang with serge gainsbourg on the hit je t aime",
+     "triviaqa|which country did tsar nicholas i of russia call the sick man of europe",
+     "triviaqa|in 1337 which english king claimed the throne of france precipitating the 100 years war",
+     "triviaqa|which british group who had most success in the 1970 s were fronted by lead singer lee brilleaux",
+     "triviaqa|which is the main sport played at the basin reserve in wellington new zealand",
+     "triviaqa|who first achieved stardom as the gangster duke mantee in the film the petrified forest",
+     "triviaqa|to what raf base near wooton bassett village were the bodies of servicemen killed in afghanistan formerly transported",
+     "triviaqa|david stern was the commissioner of what organization",
+     "triviaqa|which us singing duo started out under the names caesar and cleo",
+     "triviaqa|which country occupying 47 of south america has states including amazonas sao paulo bahia and para",
+     "triviaqa|prior to gordon brown who was the last british prime minister to represent a scottish constituency",
+     "triviaqa|what type of helpful businesses operate on the basis of the rochdale principles that were formulated in 1844",
+     "triviaqa|which long distance footpath links frodsham and whitchurch",
+     "triviaqa|in september 2006 the government of prime minister thaksin shinawatra was overthrown in which asian country",
+     "triviaqa|who directed the film gladiator starring russell crowe",
+     "triviaqa|what kind of animal are chip and dale",
+     "triviaqa|in the 80s who wrote the novel empire of the sun",
+     "triviaqa|which dish consisting of toast bacon poached egg and hollandaise sauce is named after a 19th century new york stockbroker",
+     "triviaqa|what international organisation was created in 1958 to bring about economic integration between european nations",
+     "triviaqa|what was the capital of poland prior to warsaw",
+     "triviaqa|what is the capital of rwanda",
+     "triviaqa|what city do brummies come from",
+     "triviaqa|by area what is the biggest country entirely in the southern hemisphere",
+     "triviaqa|what nhl hockey team was originally named after a disney movie",
+     "triviaqa|what is the more common term for the affliction called epistaxis the occurrence of which suggests sexual arousal in japanese manga and anime",
+     "triviaqa|labyrinth broad crested sharp crested piano keys and compound are types of",
+     "triviaqa|in greek mythology which of the olympian gods was the goddess of fertility agriculture horticulture grain and harvest",
+     "triviaqa|what are jimmy reed skip james elmore james big bill broonzy best known as",
+     "triviaqa|who was the first member of the british royal family to lie in state at westminster hall",
+     "triviaqa|tina turner highway tennessee links brownsville and which town",
+     "triviaqa|dave gilmore and roger waters were in which rock group",
+     "triviaqa|what singer is by far the most famous person from the island nation of barbados",
+     "triviaqa|what number is hurricane on the beaufort scale",
+     "triviaqa|what name is given to the home of a beaver",
+     "triviaqa|in which children s tv series does shaggy appear",
+     "triviaqa|which classic sci fi novel divides the human species into the gentle eloi and the bestial morlocks wells",
+     "triviaqa|the 1987 film cry freedom is a biographical drama about which south african civil rights leader",
+     "triviaqa|jb who wrote the novel greenmantle",
+     "triviaqa|in italian cookery what name is given to soft dumplings made from semolina or wheat flour",
+     "triviaqa|what is the trophy awarded to the women s world team champions in badminton",
+     "triviaqa|who succeeded nelson mandela as south african president",
+     "triviaqa|the ducati is manufactured in which city and what country",
+     "triviaqa|the oroville dam is in which us state",
+     "triviaqa|the bridge of the horns is a proposed construction project to build a bridge across the bab el mandeb the strait between the red sea and gulf of aden what two countries will it connect",
+     "triviaqa|what ancient african nation is at 2011 the most populated landlocked country of the world",
+     "triviaqa|in 480 bc leonidas led his 300 spartans against the persian army led by xerxes in which land battle",
+     "triviaqa|which famous british actor is was married to anouk aimee"
+    ]
+   },
+   "kilt_hotpotqa": {
+    "selection": [
+     "hotpotqa|martin flavin and peter benchley both did what occupation",
+     "hotpotqa|do the bands named phoenix and shearwater specialize in the exact same genre",
+     "hotpotqa|the welsh professional footballer dan hanford has association with which club that is based in clitheroe lancashire",
+     "hotpotqa|aroma scope used in spy kids 4 is reminiscent of what marketing gimmick used in polyester in 1981",
+     "hotpotqa|bride of the regiment was later remade into a 1948 film starring the actress and pin up girl who was the highest salaried american woman in which two years",
+     "hotpotqa|the song only a pawn in their game was based on a crime whose perpetrator was convicted in this year",
+     "hotpotqa|what profession did willi forst and elmer clifton share",
+     "hotpotqa|what is the population of the city in colombia where carlos vieco ortiz was born",
+     "hotpotqa|which film is older monsters inc or earth",
+     "hotpotqa|which cast member of pitch perfect 2 was born march 9 1986",
+     "hotpotqa|camp modin moved to the belgrade lakes region of maine from its previous location in what maine county",
+     "hotpotqa|what team does the new manager who made considerable changes to the celtic team for the 2010 11 season head coach for",
+     "hotpotqa|the ranters were a loose collection of radical so called heretics whose main objection was with what major division of christendom",
+     "hotpotqa|in what city is the football club that robin himmelmann is a goalkeeper for based",
+     "hotpotqa|what other teams played in the same division that chad clements played in",
+     "hotpotqa|what collaboration with dj muggs did gary grice participate do in 2005",
+     "hotpotqa|in the morpeth arms pub in london there s a spying room with a view overlooking the headquarters of which organisation",
+     "hotpotqa|who was born earlier johnny lujack or jim kelly",
+     "hotpotqa|which australian city founded in 1838 contains a boarding school opened by a prime minister of australia and named after a school in london of the same name",
+     "hotpotqa|which direction do both the m1 and the m6 motorways travel",
+     "hotpotqa|sachem central school district encompasses the cdps that include the hamlet in which new york county",
+     "hotpotqa|what film did tom wu appear in that also starred jason statham and ray liotta",
+     "hotpotqa|in the seventh largest country in africa what is the oil prodcution of the city at the mouth of the congo river",
+     "hotpotqa|who has a wider scope of profession jos echegaray or graham swift",
+     "hotpotqa|who was a member of cheney who won song of the year in 2009 chris cheney or mikael kerfeldt",
+     "hotpotqa|in which year was the author born that wrote about the former succubus jezebel now the mortal jesse harris as she tries to avoid her hellish past and learn how to be truly human",
+     "hotpotqa|who has written more 1 songs chris destefano or brett eldredge",
+     "hotpotqa|which wwe wrestler who performs on the smackdown brand has his initials as part of the team rated rko",
+     "hotpotqa|when was the earliest film of high school and the thorn in the heart shot",
+     "hotpotqa|which of the castle along the flow of river fiddich is a ruined castle near dufftown in the moray region of scotland",
+     "hotpotqa|in what year was the company founded whose manhattan branch was the site for the recording of the live album park avenue south by dave brubeck and his quartet",
+     "hotpotqa|who is the american singer songwriter who won an award for best female video at the 2009 mtv video music awards and wrote a song for the at t team usa soundtrack",
+     "hotpotqa|this singer of a rather blustery day also voiced what hedgehog",
+     "hotpotqa|during the 2004 05 atlanta hawks season the team acquired a former professional basketball player who is the current head coach of what team",
+     "hotpotqa|which is a flowering plant pueraria or pleiospilos",
+     "hotpotqa|steven covey the father of sean covey wrote what similar sounding title to the 7 habits of highly effective teens",
+     "hotpotqa|which is the younger brother in the composer duo that composed aati kya khandala",
+     "hotpotqa|the 1998 99 los angeles lakers season included the signing of the rebounding specialist who had what nickname",
+     "hotpotqa|what is the name of the range of characteristics pertaining to and differentiating between masculinity and femininity which mary karooro okurut was appointed to in 2012 as minister of",
+     "hotpotqa|predelta national park is located in which area of argentina comprising of the provinces misiones entre r os and corrientes",
+     "hotpotqa|blackfin is a family of processors developed by the company that is headquartered in what city",
+     "hotpotqa|fort snelling spurred growth of saint paul was located in this county",
+     "hotpotqa|what type of film was the benn f reyes s dr strangelove",
+     "hotpotqa|which utility holding company did alfred a marcus work as a consultant",
+     "hotpotqa|which physicist known for his work on parity violation has a son who became an american chemist teaching at cornell university",
+     "hotpotqa|what landmark event did bill miner achieve at silverdale british columbia coining the phrase hands up in doing so",
+     "hotpotqa|what 1958 born american television writer and actress contributed to the writing on i am not homer",
+     "hotpotqa|who was born first jos echegaray y eizaguirre or p j o rourke",
+     "hotpotqa|rafe hernandez is a fictional character who played with chrishell stause s charachter on days of our live",
+     "hotpotqa|ra l arellano played for mexico in which football tournament in 1954"
+    ],
+    "heldout": [
+     "hotpotqa|the compilation ep com lag by radiohead collects many b side singles from their album released in the uk by what record company",
+     "hotpotqa|who was president of the united states when jennifer hunt served under secretary of labor seth harris",
+     "hotpotqa|candy coburn has shared the stage with an american country music group with who playing guitar",
+     "hotpotqa|mamie gummer played the role of nancy crozier on the tv series airing on what network",
+     "hotpotqa|the singer known as the ballad prince was on a romantic comedy that aired on what state run channel from august 11 to september 30 2010",
+     "hotpotqa|which mall wilton mall or viaport rotterdam has had more owners",
+     "hotpotqa|tom araya and marcus mumford were both what",
+     "hotpotqa|what is the population of the town that gets it s water supply from canobie lake",
+     "hotpotqa|are grant nicholas and danny shirley both american singers",
+     "hotpotqa|what town did sean robert francis play in as part of the most successful club in the republic of ireland",
+     "hotpotqa|what shallow water table aquifer is located near the county seat of keith county nebraska",
+     "hotpotqa|the author of the young adult novel running before wind was the first woman to write the screenplay for which disney animated feature",
+     "hotpotqa|umi a liloa inherited authority of a kind which is a belief in what",
+     "hotpotqa|where was the maker of cougar bourbon whiskey headquartered before its acquisition by anheuser busch inbev",
+     "hotpotqa|who resides in the palace that was the inspiration for the kensington system s name",
+     "hotpotqa|which north american tribe inhabited the banks of the winnipesaukee river and were also known as the pawtucket people",
+     "hotpotqa|who is the son of the author of the short story the enormous radio",
+     "hotpotqa|victor koman s ph d in information technology was conferred by a university located in which city",
+     "hotpotqa|what is 25 miles south of groom lake",
+     "hotpotqa|which profession do david breashears and richard bass have in common",
+     "hotpotqa|who was the writer of these boots are made for walkin and who died in 2007",
+     "hotpotqa|in the television series green hornet which actor played the role of kato",
+     "hotpotqa|were maurice tourneur and greg mottola both american film directors",
+     "hotpotqa|rejuvelac is kind of grain water invented and promoted by a holistic health practitioner born in which year",
+     "hotpotqa|who has been a member of more music bands ian mackaye or brody dalle",
+     "hotpotqa|2014 s s is the debut album of a south korean boy group that was formed by who",
+     "hotpotqa|what album was released by 1948 born french composer in 1998",
+     "hotpotqa|where was the film set in which the daughter of shashi kapoor along side sarat pujari and navni parihar set",
+     "hotpotqa|where has kerwin swint s work appeared that draws 20 5 million unique visitors a month",
+     "hotpotqa|what country does washington dulles international airport and baltimore washington metropolitan area have in common",
+     "hotpotqa|what 1991 disney film is also a 1946 french romantic fantasy film directed by french poet and filmmaker jean cocteau",
+     "hotpotqa|the 1984 film marlene is a documentary about an actress born in what year",
+     "hotpotqa|richford is a town in franklin county vermont governed by what kind of body",
+     "hotpotqa|which other film did one of the supporting cast in sleepless in seattle appear",
+     "hotpotqa|which british independent private day school for boys did charles john godfrey saunders attend",
+     "hotpotqa|what year did the band that sang gives you hell form",
+     "hotpotqa|what country of origin does robert brothers and jacques charles have in common",
+     "hotpotqa|which tropical storm has been present in the central pacific ocean but not in the western north pacific ocean",
+     "hotpotqa|where will the 2017 atlantic 10 men s basketball tournament be hosted",
+     "hotpotqa|which acter director is known for depicting the russian working class life and directed a film that won an academy award in 1981",
+     "hotpotqa|woodland is a census designated place in a town that had this population as of the 2010 census",
+     "hotpotqa|what do eragrostis and rhexia have in common",
+     "hotpotqa|what kind of dinosaur does raymond ochoa voice in the pixar film the good dinosaur",
+     "hotpotqa|from where was the award which has matt james as a winner in 2012 has its name derived",
+     "hotpotqa|pajottenland has historically provided beers that include are fermented through yeasts native to what valley",
+     "hotpotqa|vincas kudirka is the author of both the music and lyrics of a national anthem which has how many words",
+     "hotpotqa|what is the full name of the company co founded by jay van andel",
+     "hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque",
+     "hotpotqa|who was born first juan rulfo or john le carr",
+     "hotpotqa|what career led brandon james routh to move to the city where brian ralston lives"
+    ]
+   },
+   "icl_banking77": {
+    "selection": [
+     "banking77|my card doesn t accept any transaction at all what s wrong",
+     "banking77|my disposable virtual card doesn t seem to work",
+     "banking77|is it possible to receive a visa and a mastercard",
+     "banking77|my pin is blocked what do i do",
+     "banking77|i want to know how many different currencies my money can be in",
+     "banking77|am i able to get a card in eu",
+     "banking77|i purchased some makeup through a site in china and i was under the impression that when i make transfers there is no fee why am i seeing this fee now i am not happy about this at all",
+     "banking77|how do i pay by check",
+     "banking77|i would like use the bank transfer but i don t understand the process can you please explain topping up",
+     "banking77|i thought transfers were free why was i charged a fee",
+     "banking77|it seems i was overcharged when i used an atm while on vacation if i knew about your fees in advance i sure would have gone somewhere else",
+     "banking77|why is my refund missing from my statement",
+     "banking77|how do i locate my card",
+     "banking77|how do i freeze my card using the app",
+     "banking77|how long does it take for funds to come through the us to my account",
+     "banking77|how can i get additional cards",
+     "banking77|is there a top up limit for my account",
+     "banking77|i would like to create a disposable virtual card how do i go about doing that",
+     "banking77|why is there more then one charge on my card i only paid for one not twice how can i fix this",
+     "banking77|what kind of currencies can i use to add money",
+     "banking77|why hasn t my recipient received their money",
+     "banking77|what are disposable cards",
+     "banking77|why do your exchange rates change",
+     "banking77|please explain why my card was declined",
+     "banking77|my transaction was just declined when i was using my disposable virtual card what can i do",
+     "banking77|i made a cash deposit almost a week ago but it s still not there please sort this out asap i need the money",
+     "banking77|is my card accepted everywhere",
+     "banking77|i am missing some funds from my account i tried to transfer them using my credit card number and it disappeared",
+     "banking77|my cash withdrawl was declined why",
+     "banking77|where is my deposit",
+     "banking77|the app failed to verify my identity",
+     "banking77|somebody has stolen my card i need help please",
+     "banking77|when will my funds transfer",
+     "banking77|how many cards can i have for one account",
+     "banking77|my card was taken from me",
+     "banking77|why hasn t my top up been completed",
+     "banking77|how do i make my virtual card work",
+     "banking77|how many days until the money will be in my account",
+     "banking77|cash deposit to my account but it has not appeared",
+     "banking77|where can i exchange my money for eur",
+     "banking77|do you know if there is a tracking number for the new card you sent me",
+     "banking77|i still haven t seen a refund on my account",
+     "banking77|how can i top ff my account using my apple watch",
+     "banking77|there is a transaction from my account that i don t recognize can you trace back the information so i can make sure it s something i did or not",
+     "banking77|i need to cancel my card that got stolen a little while ago someone has already taken some money out and i don t want them to take anymore can you please do that",
+     "banking77|i made an error in payment yesterday and i need it fixed asap because it s for my rent tomorrow",
+     "banking77|i tried to make a transfer and it was declined why",
+     "banking77|i can t find the top up verification code",
+     "banking77|why didn t the atm give me my money",
+     "banking77|will i be able to get a disposable virtual card as well"
+    ],
+    "heldout": [
+     "banking77|what stores will take my credit card as payment",
+     "banking77|i wish to close my account i do not like the service you provide",
+     "banking77|i need a physical card",
+     "banking77|i ve been unable to pay contactless with my card for over a week now is there a way to fix this issue",
+     "banking77|can i purchase extra non virtual cards",
+     "banking77|there is a suspicious direct debit payment",
+     "banking77|i lost my card",
+     "banking77|my card payment is still pending",
+     "banking77|can you help me with a weird charge it s a pound charge that never goes away from the statement view on the app i m using it s not described as anything but pending and that status has never changed during the last two days",
+     "banking77|if i am overseas how do i change my pin",
+     "banking77|can you tell me the total cost of a transfer",
+     "banking77|i don t understand how to top up my account can you please explain the process",
+     "banking77|how many transactions can i make with a disposable card",
+     "banking77|can i get a card despite the fact i m not in the uk",
+     "banking77|i have to verify the source of my funds",
+     "banking77|my atm cash out is still pending",
+     "banking77|how much will i pay to exchange foreign currency",
+     "banking77|i would like to know why my payment is still pending can you help",
+     "banking77|how long will it take to get my refund",
+     "banking77|my card isn t working anymore",
+     "banking77|i would like to change my card pin",
+     "banking77|my credit card was declined",
+     "banking77|if the transfer details have already but reviewed and confirmed that they are correct what other reason would cause my transfer to be declined",
+     "banking77|i used my card for a purchase and was charged a fee",
+     "banking77|at which atms can i use this card",
+     "banking77|what do i need to do to change the address on my account",
+     "banking77|i want to set a new pin",
+     "banking77|i am not happy with this product can i get a refund",
+     "banking77|the rate of exchange isn t right for my cash withdrawal",
+     "banking77|what are the fees to get a physical card",
+     "banking77|when adding money what are the currencies you take",
+     "banking77|i got topped up but the application reverted it",
+     "banking77|i no longer live at my address on file how do i change it",
+     "banking77|can i top up using an international card",
+     "banking77|how do i change my information",
+     "banking77|is using my card free",
+     "banking77|may i choose when it s delivered",
+     "banking77|i would like to verify the source of my money",
+     "banking77|why am i being charged when i withdraw cash",
+     "banking77|is there a fee for using a european bank card to top up",
+     "banking77|why was i charged a fee when i paid with card",
+     "banking77|when i deposit cheques and cash my balance does not update",
+     "banking77|for some reason my contactless won t work for me",
+     "banking77|the app will not let me into my account",
+     "banking77|do i really need to verify my identity",
+     "banking77|how can i find the nearest atm",
+     "banking77|where can i use this card at an atm",
+     "banking77|i didn t get all the cash i requested for at the atm",
+     "banking77|why does my money come from",
+     "banking77|how do i go about activating my new card"
+    ]
+   },
+   "icl_clinic150": {
+    "selection": [
+     "clinic150|absolutely not",
+     "clinic150|what is the process of reporting a lost card",
+     "clinic150|i just put steaks on the grill remind me to check them at the right time",
+     "clinic150|i want to know what the routing is for chase",
+     "clinic150|what you age on your last birthday",
+     "clinic150|what insurance do i have",
+     "clinic150|please schedule a meeting room for 9am on friday",
+     "clinic150|could you please raise your volume",
+     "clinic150|please abort the current process",
+     "clinic150|please change the language",
+     "clinic150|perhaps",
+     "clinic150|jason is my name",
+     "clinic150|confirm my johnny rockets reservation for this evening",
+     "clinic150|roll a 6 sided die and tell me the result",
+     "clinic150|i do not think that is proper",
+     "clinic150|i want your name to be henry",
+     "clinic150|how much to wait before dining in the jack in the box at 4 pm",
+     "clinic150|i need to make a vacation request how",
+     "clinic150|in what month does my credit card expire",
+     "clinic150|what does idiosyncratic mean",
+     "clinic150|i need my pin number for my bank of america account and i can t remember it",
+     "clinic150|is vacuuming on my todo list",
+     "clinic150|please tell me how much money i have in my bank accounts",
+     "clinic150|i ruined my card when it got washed",
+     "clinic150|what is our purpose",
+     "clinic150|i broke my card trying to do a magic trick",
+     "clinic150|does my calendar show anything for thursday the 14th",
+     "clinic150|what ingredients do i need for shrimp scampi",
+     "clinic150|allow me to turn on the lights",
+     "clinic150|whare the ingredients for the stir fry",
+     "clinic150|how long is the wait at applebee s",
+     "clinic150|how long before i m on e",
+     "clinic150|find list of ingredients i would need to bake a funnel cake",
+     "clinic150|who should i call for a w2",
+     "clinic150|can you tell me what the limit is on my capital one card",
+     "clinic150|see if all the doors are locked",
+     "clinic150|i want to pay a bill",
+     "clinic150|how do i get a w2 form",
+     "clinic150|does south korea require an international visa",
+     "clinic150|in what form is my name saved",
+     "clinic150|time in manhattan",
+     "clinic150|please send a text to danny saying that i m running late",
+     "clinic150|what are some good itialian restaurants in north salem",
+     "clinic150|for under 700 i need a flight from denver international to new york international on the 3rd",
+     "clinic150|are over the ear headphones better than in ear headphones",
+     "clinic150|i enjoyed speaking with you",
+     "clinic150|what is the time zone of china",
+     "clinic150|can anyone let me know the reason behind my frozen bank account",
+     "clinic150|i just don t know",
+     "clinic150|set an alarm for 235pm and another an hour later"
+    ],
+    "heldout": [
+     "clinic150|i want to know what the purpose of life is",
+     "clinic150|how to change oil of a car",
+     "clinic150|when is my cards end month",
+     "clinic150|do i need a visa if i go there",
+     "clinic150|would you talk a bit faster instead",
+     "clinic150|what are the possible reasons behind frozen bank account",
+     "clinic150|what kind of miles per gallon do i get while driving through a city",
+     "clinic150|how long does it take to make pho",
+     "clinic150|am i ready for an oil change soon",
+     "clinic150|i want to apply for a wells fargo credit card",
+     "clinic150|who can i call about my luggage",
+     "clinic150|what country are you from",
+     "clinic150|where are you from oroginally",
+     "clinic150|how do you know if your oil needs changed",
+     "clinic150|what to do if i lost my luggage",
+     "clinic150|did i make a note on my todo list to mop the bathroom floor",
+     "clinic150|please stop it",
+     "clinic150|how can i make changes for my insurance policy",
+     "clinic150|set a reminder for me to request time off work around the holidays",
+     "clinic150|i owe you one",
+     "clinic150|what is the total of all my bills combined",
+     "clinic150|tell me please what paean means",
+     "clinic150|i d like to book the next availability for an oil change",
+     "clinic150|i need quiet use whisper",
+     "clinic150|i am now out of checks how do i order new ones",
+     "clinic150|when is my order coming",
+     "clinic150|check my tires air levels please",
+     "clinic150|what was that question again",
+     "clinic150|what year were you born in",
+     "clinic150|how is the word umbrella spelled",
+     "clinic150|how much do i make in a year",
+     "clinic150|how long is the wait at chipotle",
+     "clinic150|when does my oil need to be changed",
+     "clinic150|i would like to know the limit for my credit",
+     "clinic150|convert my credit card points to cash",
+     "clinic150|i want to cancel my reservation for network to xaga such",
+     "clinic150|how much is 1 dollar worth in country b s money",
+     "clinic150|can you teach me to change my oil",
+     "clinic150|look up uber to downtown",
+     "clinic150|weather forecast please",
+     "clinic150|is the brexit finalized yet",
+     "clinic150|when was the last time i took my car in",
+     "clinic150|what is the apr on my citibank card",
+     "clinic150|i would like you to suggest a chinese dish",
+     "clinic150|you could say my name is nick",
+     "clinic150|i am happy you did that for me",
+     "clinic150|do i have any meetings on my calendar today",
+     "clinic150|what time is my flight going to land",
+     "clinic150|what are the cuban plugs like",
+     "clinic150|confirm four for my reservation at fiji"
+    ]
+   }
+  }
+ },
+ "5.155": {
+  "common": "band_5.155_05",
+  "task_specific": {
+   "json_kv": "band_5.155_05",
+   "kilt_nq": "band_5.155_05",
+   "kilt_triviaqa": "band_5.155_01",
+   "kilt_hotpotqa": "band_5.155_08",
+   "icl_banking77": "band_5.155_04",
+   "icl_clinic150": "band_5.155_04"
+  },
+  "ties": {
+   "common": [
+    "band_5.155_05"
+   ],
+   "task": {
+    "json_kv": [
+     "band_5.155_05"
+    ],
+    "kilt_nq": [
+     "band_5.155_05",
+     "band_5.155_07",
+     "band_5.155_10",
+     "band_5.155_12",
+     "band_5.155_19"
+    ],
+    "kilt_triviaqa": [
+     "band_5.155_01"
+    ],
+    "kilt_hotpotqa": [
+     "band_5.155_08"
+    ],
+    "icl_banking77": [
+     "band_5.155_04"
+    ],
+    "icl_clinic150": [
+     "band_5.155_04",
+     "band_5.155_12",
+     "band_5.155_16"
+    ]
+   }
+  },
+  "selection_macro_pct": {
+   "band_5.155_00": 56.00000000000001,
+   "band_5.155_01": 49.00000000000001,
+   "band_5.155_02": 51.66666666666667,
+   "band_5.155_03": 50.0,
+   "band_5.155_04": 51.33333333333333,
+   "band_5.155_05": 58.333333333333336,
+   "band_5.155_06": 52.66666666666667,
+   "band_5.155_07": 46.66666666666667,
+   "band_5.155_08": 55.99999999999999,
+   "band_5.155_09": 51.000000000000014,
+   "band_5.155_10": 55.666666666666664,
+   "band_5.155_11": 48.33333333333334,
+   "band_5.155_12": 52.99999999999999,
+   "band_5.155_13": 48.0,
+   "band_5.155_14": 50.66666666666667,
+   "band_5.155_15": 44.333333333333336,
+   "band_5.155_16": 47.333333333333336,
+   "band_5.155_17": 49.666666666666664,
+   "band_5.155_18": 45.33333333333333,
+   "band_5.155_19": 52.66666666666667
+  },
+  "contrasts": {
+   "task_specific_minus_common_heldout": {
+    "est_pp": 0.3333333333333332,
+    "se_pp": 1.9112983086085218,
+    "df": 175.23315231844654,
+    "tcrit": 1.9735941785604685,
+    "lo_pp": -3.4387938820289152,
+    "hi_pp": 4.105460548695581,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_nq": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_triviaqa": {
+      "diff_pp": -10.0,
+      "paired_sd_pp": 50.50762722761054,
+      "n": 50,
+      "se_pp": 7.142857142857143,
+      "a_only_wins": 4,
+      "b_only_wins": 9
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": 4.0,
+      "paired_sd_pp": 40.203563655629395,
+      "n": 50,
+      "se_pp": 5.685642497752114,
+      "a_only_wins": 5,
+      "b_only_wins": 3
+     },
+     "icl_banking77": {
+      "diff_pp": 2.0,
+      "paired_sd_pp": 31.879876577744852,
+      "n": 50,
+      "se_pp": 4.508495382302714,
+      "a_only_wins": 3,
+      "b_only_wins": 2
+     },
+     "icl_clinic150": {
+      "diff_pp": 6.0,
+      "paired_sd_pp": 37.30732816343027,
+      "n": 50,
+      "se_pp": 5.2760529464626815,
+      "a_only_wins": 5,
+      "b_only_wins": 2
+     }
+    }
+   },
+   "task_specific_minus_common_selection": {
+    "est_pp": 8.0,
+    "se_pp": 2.353171257258255,
+    "df": 189.9483962562194,
+    "tcrit": 1.972531616797637,
+    "lo_pp": 3.358295295318646,
+    "hi_pp": 12.641704704681354,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_nq": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_triviaqa": {
+      "diff_pp": 8.0,
+      "paired_sd_pp": 48.8228785446716,
+      "n": 50,
+      "se_pp": 6.904597699196898,
+      "a_only_wins": 8,
+      "b_only_wins": 4
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": 12.0,
+      "paired_sd_pp": 43.51870346207948,
+      "n": 50,
+      "se_pp": 6.154474065296577,
+      "a_only_wins": 8,
+      "b_only_wins": 2
+     },
+     "icl_banking77": {
+      "diff_pp": 10.0,
+      "paired_sd_pp": 50.50762722761054,
+      "n": 50,
+      "se_pp": 7.142857142857143,
+      "a_only_wins": 9,
+      "b_only_wins": 4
+     },
+     "icl_clinic150": {
+      "diff_pp": 18.0,
+      "paired_sd_pp": 56.02477586036451,
+      "n": 50,
+      "se_pp": 7.923099785064027,
+      "a_only_wins": 13,
+      "b_only_wins": 4
+     }
+    }
+   },
+   "task_specific_minus_knapsack_heldout": {
+    "est_pp": -14.000000000000002,
+    "se_pp": 2.41311608748951,
+    "df": 271.2561288047948,
+    "tcrit": 1.968747975324073,
+    "lo_pp": -18.750817411466922,
+    "hi_pp": -9.249182588533081,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": -26.0,
+      "paired_sd_pp": 48.69731585445518,
+      "n": 50,
+      "se_pp": 6.8868404532536855,
+      "a_only_wins": 1,
+      "b_only_wins": 14
+     },
+     "kilt_nq": {
+      "diff_pp": -20.0,
+      "paired_sd_pp": 45.17539514526256,
+      "n": 50,
+      "se_pp": 6.388765649999399,
+      "a_only_wins": 1,
+      "b_only_wins": 11
+     },
+     "kilt_triviaqa": {
+      "diff_pp": -24.0,
+      "paired_sd_pp": 47.638091430094484,
+      "n": 50,
+      "se_pp": 6.7370434986009125,
+      "a_only_wins": 1,
+      "b_only_wins": 13
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": -6.0,
+      "paired_sd_pp": 37.30732816343027,
+      "n": 50,
+      "se_pp": 5.2760529464626815,
+      "a_only_wins": 2,
+      "b_only_wins": 5
+     },
+     "icl_banking77": {
+      "diff_pp": -6.0,
+      "paired_sd_pp": 37.30732816343027,
+      "n": 50,
+      "se_pp": 5.2760529464626815,
+      "a_only_wins": 2,
+      "b_only_wins": 5
+     },
+     "icl_clinic150": {
+      "diff_pp": -2.0,
+      "paired_sd_pp": 31.87987657774485,
+      "n": 50,
+      "se_pp": 4.508495382302714,
+      "a_only_wins": 2,
+      "b_only_wins": 3
+     }
+    }
+   },
+   "common_minus_knapsack_heldout": {
+    "est_pp": -14.333333333333334,
+    "se_pp": 2.4164027535933856,
+    "df": 277.14825739849647,
+    "tcrit": 1.9685604255815292,
+    "lo_pp": -19.090168166323508,
+    "hi_pp": -9.57649850034316,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": -26.0,
+      "paired_sd_pp": 48.69731585445518,
+      "n": 50,
+      "se_pp": 6.8868404532536855,
+      "a_only_wins": 1,
+      "b_only_wins": 14
+     },
+     "kilt_nq": {
+      "diff_pp": -20.0,
+      "paired_sd_pp": 45.17539514526256,
+      "n": 50,
+      "se_pp": 6.388765649999399,
+      "a_only_wins": 1,
+      "b_only_wins": 11
+     },
+     "kilt_triviaqa": {
+      "diff_pp": -14.000000000000002,
+      "paired_sd_pp": 45.22054797526975,
+      "n": 50,
+      "se_pp": 6.395151224456969,
+      "a_only_wins": 2,
+      "b_only_wins": 9
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": -10.0,
+      "paired_sd_pp": 36.42156795423418,
+      "n": 50,
+      "se_pp": 5.150787536377128,
+      "a_only_wins": 1,
+      "b_only_wins": 6
+     },
+     "icl_banking77": {
+      "diff_pp": -8.0,
+      "paired_sd_pp": 39.58973274443148,
+      "n": 50,
+      "se_pp": 5.598833697790121,
+      "a_only_wins": 2,
+      "b_only_wins": 6
+     },
+     "icl_clinic150": {
+      "diff_pp": -8.0,
+      "paired_sd_pp": 34.04678653660853,
+      "n": 50,
+      "se_pp": 4.814942727529348,
+      "a_only_wins": 1,
+      "b_only_wins": 5
+     }
+    }
+   }
+  },
+  "decision": {
+   "outcome": "HOLD",
+   "win_flag": 0,
+   "kill_flag": 0,
+   "threshold_pp": 2.0
+  },
+  "heldout_arm_stats": {
+   "task_specific": {
+    "json_kv": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 72.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 36,
+      "partial_copy": 12,
+      "no_overlap": 2
+     }
+    },
+    "kilt_nq": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 30.0,
+     "hit_max": 8,
+     "mean_gen_tokens": 7.92,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 24,
+      "partial_overlap": 11,
+      "correct": 15
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "band_5.155_01",
+     "n": 50,
+     "mean_score_pct": 52.0,
+     "hit_max": 12,
+     "mean_gen_tokens": 8.16,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 23,
+      "correct": 26,
+      "partial_overlap": 1
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "band_5.155_08",
+     "n": 50,
+     "mean_score_pct": 32.0,
+     "hit_max": 3,
+     "mean_gen_tokens": 5.46,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 28,
+      "correct": 16,
+      "partial_overlap": 6
+     }
+    },
+    "icl_banking77": {
+     "arm": "band_5.155_04",
+     "n": 50,
+     "mean_score_pct": 82.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.82,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 41,
+      "wrong_valid_label": 7,
+      "invalid_label": 2
+     }
+    },
+    "icl_clinic150": {
+     "arm": "band_5.155_04",
+     "n": 50,
+     "mean_score_pct": 88.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.22,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 44,
+      "invalid_label": 1,
+      "wrong_valid_label": 5
+     }
+    }
+   },
+   "common": {
+    "json_kv": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 72.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 36,
+      "partial_copy": 12,
+      "no_overlap": 2
+     }
+    },
+    "kilt_nq": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 30.0,
+     "hit_max": 8,
+     "mean_gen_tokens": 7.92,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 24,
+      "partial_overlap": 11,
+      "correct": 15
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 62.0,
+     "hit_max": 4,
+     "mean_gen_tokens": 5.14,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 31,
+      "no_overlap": 18,
+      "partial_overlap": 1
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 28.000000000000004,
+     "hit_max": 6,
+     "mean_gen_tokens": 6.62,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 14,
+      "no_overlap": 30,
+      "partial_overlap": 6
+     }
+    },
+    "icl_banking77": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 80.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.78,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 40,
+      "wrong_valid_label": 9,
+      "invalid_label": 1
+     }
+    },
+    "icl_clinic150": {
+     "arm": "band_5.155_05",
+     "n": 50,
+     "mean_score_pct": 82.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.28,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 41,
+      "invalid_label": 6,
+      "wrong_valid_label": 3
+     }
+    }
+   },
+   "knapsack": {
+    "json_kv": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 98.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 49,
+      "partial_copy": 1
+     }
+    },
+    "kilt_nq": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 50.0,
+     "hit_max": 3,
+     "mean_gen_tokens": 5.98,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 18,
+      "correct": 25,
+      "partial_overlap": 7
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 76.0,
+     "hit_max": 1,
+     "mean_gen_tokens": 4.24,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 38,
+      "no_overlap": 10,
+      "partial_overlap": 2
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 38.0,
+     "hit_max": 1,
+     "mean_gen_tokens": 4.66,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 23,
+      "correct": 19,
+      "partial_overlap": 8
+     }
+    },
+    "icl_banking77": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 88.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.8,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 44,
+      "wrong_valid_label": 5,
+      "invalid_label": 1
+     }
+    },
+    "icl_clinic150": {
+     "arm": "knap7",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.28,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "wrong_valid_label": 4,
+      "invalid_label": 1
+     }
+    }
+   }
+  }
+ },
+ "5.762": {
+  "common": "band_5.762_13",
+  "task_specific": {
+   "json_kv": "band_5.762_13",
+   "kilt_nq": "band_5.762_09",
+   "kilt_triviaqa": "band_5.762_02",
+   "kilt_hotpotqa": "band_5.762_08",
+   "icl_banking77": "band_5.762_10",
+   "icl_clinic150": "band_5.762_09"
+  },
+  "ties": {
+   "common": [
+    "band_5.762_13"
+   ],
+   "task": {
+    "json_kv": [
+     "band_5.762_13",
+     "band_5.762_15"
+    ],
+    "kilt_nq": [
+     "band_5.762_09"
+    ],
+    "kilt_triviaqa": [
+     "band_5.762_02"
+    ],
+    "kilt_hotpotqa": [
+     "band_5.762_08"
+    ],
+    "icl_banking77": [
+     "band_5.762_10"
+    ],
+    "icl_clinic150": [
+     "band_5.762_09"
+    ]
+   }
+  },
+  "selection_macro_pct": {
+   "band_5.762_00": 62.33333333333334,
+   "band_5.762_01": 65.66666666666666,
+   "band_5.762_02": 66.66666666666666,
+   "band_5.762_03": 65.33333333333333,
+   "band_5.762_04": 58.333333333333336,
+   "band_5.762_05": 64.0,
+   "band_5.762_06": 61.66666666666667,
+   "band_5.762_07": 66.0,
+   "band_5.762_08": 66.66666666666666,
+   "band_5.762_09": 66.66666666666666,
+   "band_5.762_10": 69.33333333333334,
+   "band_5.762_11": 61.999999999999986,
+   "band_5.762_12": 67.66666666666666,
+   "band_5.762_13": 70.33333333333333,
+   "band_5.762_14": 66.66666666666666,
+   "band_5.762_15": 68.33333333333333,
+   "band_5.762_16": 66.66666666666666,
+   "band_5.762_17": 68.33333333333333,
+   "band_5.762_18": 65.33333333333331,
+   "band_5.762_19": 62.33333333333334
+  },
+  "contrasts": {
+   "task_specific_minus_common_heldout": {
+    "est_pp": -3.0,
+    "se_pp": 1.6516328758118692,
+    "df": 190.74030808625557,
+    "tcrit": 1.9724791122214347,
+    "lo_pp": -6.257811348597131,
+    "hi_pp": 0.25781134859713095,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_nq": {
+      "diff_pp": -12.0,
+      "paired_sd_pp": 32.82607226593159,
+      "n": 50,
+      "se_pp": 4.642307659791977,
+      "a_only_wins": 0,
+      "b_only_wins": 6
+     },
+     "kilt_triviaqa": {
+      "diff_pp": -6.0,
+      "paired_sd_pp": 31.363569143000213,
+      "n": 50,
+      "se_pp": 4.435478484645721,
+      "a_only_wins": 1,
+      "b_only_wins": 4
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": 2.0,
+      "paired_sd_pp": 42.80949732506199,
+      "n": 50,
+      "se_pp": 6.05417717154774,
+      "a_only_wins": 5,
+      "b_only_wins": 4
+     },
+     "icl_banking77": {
+      "diff_pp": -2.0,
+      "paired_sd_pp": 14.142135623730951,
+      "n": 50,
+      "se_pp": 2.0,
+      "a_only_wins": 0,
+      "b_only_wins": 1
+     },
+     "icl_clinic150": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 28.57142857142857,
+      "n": 50,
+      "se_pp": 4.040610178208842,
+      "a_only_wins": 2,
+      "b_only_wins": 2
+     }
+    }
+   },
+   "task_specific_minus_common_selection": {
+    "est_pp": 4.0,
+    "se_pp": 1.6916494922220582,
+    "df": 223.14229834443722,
+    "tcrit": 1.9706521041591758,
+    "lo_pp": 0.6663473686527999,
+    "hi_pp": 7.3336526313472,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": 0.0,
+      "paired_sd_pp": 0.0,
+      "n": 50,
+      "se_pp": 0.0,
+      "a_only_wins": 0,
+      "b_only_wins": 0
+     },
+     "kilt_nq": {
+      "diff_pp": 2.0,
+      "paired_sd_pp": 37.7424137532083,
+      "n": 50,
+      "se_pp": 5.3375833406484,
+      "a_only_wins": 4,
+      "b_only_wins": 3
+     },
+     "kilt_triviaqa": {
+      "diff_pp": 4.0,
+      "paired_sd_pp": 28.284271247461906,
+      "n": 50,
+      "se_pp": 4.000000000000001,
+      "a_only_wins": 3,
+      "b_only_wins": 1
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": 2.0,
+      "paired_sd_pp": 37.7424137532083,
+      "n": 50,
+      "se_pp": 5.3375833406484,
+      "a_only_wins": 4,
+      "b_only_wins": 3
+     },
+     "icl_banking77": {
+      "diff_pp": 8.0,
+      "paired_sd_pp": 27.404751561786966,
+      "n": 50,
+      "se_pp": 3.8756171332144382,
+      "a_only_wins": 4,
+      "b_only_wins": 0
+     },
+     "icl_clinic150": {
+      "diff_pp": 8.0,
+      "paired_sd_pp": 27.404751561786966,
+      "n": 50,
+      "se_pp": 3.8756171332144382,
+      "a_only_wins": 4,
+      "b_only_wins": 0
+     }
+    }
+   },
+   "task_specific_minus_knapsack_heldout": {
+    "est_pp": -6.0,
+    "se_pp": 1.7918940687835028,
+    "df": 249.50920856147334,
+    "tcrit": 1.9695172375176986,
+    "lo_pp": -9.529166256274834,
+    "hi_pp": -2.4708337437251666,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": -10.0,
+      "paired_sd_pp": 30.304576336566324,
+      "n": 50,
+      "se_pp": 4.285714285714286,
+      "a_only_wins": 0,
+      "b_only_wins": 5
+     },
+     "kilt_nq": {
+      "diff_pp": -8.0,
+      "paired_sd_pp": 39.58973274443148,
+      "n": 50,
+      "se_pp": 5.598833697790121,
+      "a_only_wins": 2,
+      "b_only_wins": 6
+     },
+     "kilt_triviaqa": {
+      "diff_pp": -2.0,
+      "paired_sd_pp": 31.879876577744852,
+      "n": 50,
+      "se_pp": 4.508495382302714,
+      "a_only_wins": 2,
+      "b_only_wins": 3
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": -10.0,
+      "paired_sd_pp": 30.304576336566324,
+      "n": 50,
+      "se_pp": 4.285714285714286,
+      "a_only_wins": 0,
+      "b_only_wins": 5
+     },
+     "icl_banking77": {
+      "diff_pp": 2.0,
+      "paired_sd_pp": 14.142135623730947,
+      "n": 50,
+      "se_pp": 1.9999999999999996,
+      "a_only_wins": 1,
+      "b_only_wins": 0
+     },
+     "icl_clinic150": {
+      "diff_pp": -8.0,
+      "paired_sd_pp": 34.04678653660853,
+      "n": 50,
+      "se_pp": 4.814942727529348,
+      "a_only_wins": 1,
+      "b_only_wins": 5
+     }
+    }
+   },
+   "common_minus_knapsack_heldout": {
+    "est_pp": -3.0,
+    "se_pp": 1.8201442717729897,
+    "df": 205.63583976406974,
+    "tcrit": 1.9715673002439686,
+    "lo_pp": -6.588536927953998,
+    "hi_pp": 0.5885369279539976,
+    "valid": true,
+    "why": "",
+    "decode_failures": [],
+    "per_task": {
+     "json_kv": {
+      "diff_pp": -10.0,
+      "paired_sd_pp": 30.304576336566324,
+      "n": 50,
+      "se_pp": 4.285714285714286,
+      "a_only_wins": 0,
+      "b_only_wins": 5
+     },
+     "kilt_nq": {
+      "diff_pp": 4.0,
+      "paired_sd_pp": 34.758643030275536,
+      "n": 50,
+      "se_pp": 4.9156144383100715,
+      "a_only_wins": 4,
+      "b_only_wins": 2
+     },
+     "kilt_triviaqa": {
+      "diff_pp": 4.0,
+      "paired_sd_pp": 19.79486637221574,
+      "n": 50,
+      "se_pp": 2.7994168488950604,
+      "a_only_wins": 2,
+      "b_only_wins": 0
+     },
+     "kilt_hotpotqa": {
+      "diff_pp": -12.0,
+      "paired_sd_pp": 47.97958749641904,
+      "n": 50,
+      "se_pp": 6.785338335450239,
+      "a_only_wins": 3,
+      "b_only_wins": 9
+     },
+     "icl_banking77": {
+      "diff_pp": 4.0,
+      "paired_sd_pp": 19.79486637221574,
+      "n": 50,
+      "se_pp": 2.7994168488950604,
+      "a_only_wins": 2,
+      "b_only_wins": 0
+     },
+     "icl_clinic150": {
+      "diff_pp": -8.0,
+      "paired_sd_pp": 27.404751561786973,
+      "n": 50,
+      "se_pp": 3.8756171332144396,
+      "a_only_wins": 0,
+      "b_only_wins": 4
+     }
+    }
+   }
+  },
+  "decision": {
+   "outcome": "KILL",
+   "win_flag": 0,
+   "kill_flag": 1,
+   "threshold_pp": 2.0
+  },
+  "heldout_arm_stats": {
+   "task_specific": {
+    "json_kv": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "partial_copy": 2,
+      "no_overlap": 3
+     }
+    },
+    "kilt_nq": {
+     "arm": "band_5.762_09",
+     "n": 50,
+     "mean_score_pct": 46.0,
+     "hit_max": 7,
+     "mean_gen_tokens": 7.24,
+     "output_types": {
+      "parsed": 49,
+      "unparsed": 1
+     },
+     "failure_kinds": {
+      "no_overlap": 17,
+      "partial_overlap": 10,
+      "correct": 23
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "band_5.762_02",
+     "n": 50,
+     "mean_score_pct": 78.0,
+     "hit_max": 4,
+     "mean_gen_tokens": 5.52,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 39,
+      "no_overlap": 8,
+      "partial_overlap": 3
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "band_5.762_08",
+     "n": 50,
+     "mean_score_pct": 36.0,
+     "hit_max": 16,
+     "mean_gen_tokens": 10.38,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 24,
+      "correct": 18,
+      "partial_overlap": 8
+     }
+    },
+    "icl_banking77": {
+     "arm": "band_5.762_10",
+     "n": 50,
+     "mean_score_pct": 88.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.8,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 44,
+      "wrong_valid_label": 5,
+      "invalid_label": 1
+     }
+    },
+    "icl_clinic150": {
+     "arm": "band_5.762_09",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.24,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "invalid_label": 3,
+      "wrong_valid_label": 2
+     }
+    }
+   },
+   "common": {
+    "json_kv": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "partial_copy": 2,
+      "no_overlap": 3
+     }
+    },
+    "kilt_nq": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 57.99999999999999,
+     "hit_max": 6,
+     "mean_gen_tokens": 6.88,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 29,
+      "no_overlap": 15,
+      "partial_overlap": 6
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 84.0,
+     "hit_max": 2,
+     "mean_gen_tokens": 4.42,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 42,
+      "no_overlap": 6,
+      "partial_overlap": 2
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 34.0,
+     "hit_max": 2,
+     "mean_gen_tokens": 4.98,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "partial_overlap": 7,
+      "correct": 17,
+      "no_overlap": 26
+     }
+    },
+    "icl_banking77": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.8,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "wrong_valid_label": 4,
+      "invalid_label": 1
+     }
+    },
+    "icl_clinic150": {
+     "arm": "band_5.762_13",
+     "n": 50,
+     "mean_score_pct": 90.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.28,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 45,
+      "invalid_label": 4,
+      "wrong_valid_label": 1
+     }
+    }
+   },
+   "knapsack": {
+    "json_kv": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 100.0,
+     "hit_max": 50,
+     "mean_gen_tokens": 100.0,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 50
+     }
+    },
+    "kilt_nq": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 54.0,
+     "hit_max": 5,
+     "mean_gen_tokens": 6.9,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "no_overlap": 18,
+      "correct": 27,
+      "partial_overlap": 5
+     }
+    },
+    "kilt_triviaqa": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 80.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.08,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 40,
+      "no_overlap": 8,
+      "partial_overlap": 2
+     }
+    },
+    "kilt_hotpotqa": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 46.0,
+     "hit_max": 1,
+     "mean_gen_tokens": 4.78,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 23,
+      "no_overlap": 19,
+      "partial_overlap": 8
+     }
+    },
+    "icl_banking77": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 86.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 3.8,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 43,
+      "wrong_valid_label": 6,
+      "invalid_label": 1
+     }
+    },
+    "icl_clinic150": {
+     "arm": "knap13",
+     "n": 50,
+     "mean_score_pct": 98.0,
+     "hit_max": 0,
+     "mean_gen_tokens": 4.26,
+     "output_types": {
+      "parsed": 50
+     },
+     "failure_kinds": {
+      "correct": 49,
+      "wrong_valid_label": 1
+     }
+    }
+   }
+  }
+ },
+ "unmeasured_caps": "eight other caps (4.548, 4.750, 4.953, 5.357, 5.559, 5.964, 6.165, 6.368 GiB) not measured"
+}

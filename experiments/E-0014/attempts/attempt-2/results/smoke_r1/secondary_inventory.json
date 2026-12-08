@@ -1,0 +1,1900 @@
+{
+ "taken": "2026-12-02T22:15:03",
+ "files": {
+  "save/logit/Qwen3-8B_a.jsonl": {
+   "sha256": "3ba4304b60e2852d1aac07820916c3194bba9e2f49fbbb6f5190ddd951cbcbe0",
+   "mtime": "2026-12-01T16:04:35",
+   "bytes": 1222395,
+   "rows": 27,
+   "tags": [
+    "finals:1",
+    "fp16",
+    "s0le:0"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine",
+    "json_kv",
+    "kilt_hotpotqa",
+    "kilt_nq",
+    "kilt_popqa",
+    "kilt_triviaqa"
+   ],
+   "label_coverage": {
+    "items_scalar_or_gold_only_logprob": 5400
+   },
+   "hardware": "not recorded in file",
+   "hardware_matches_archive_A100": false
+  },
+  "save/logit/Qwen3-8B_b.jsonl": {
+   "sha256": "ca747a7b487b50c272335582d9f670f7c5ee5876970d35783575cc5ea995d787",
+   "mtime": "2026-12-01T20:25:16",
+   "bytes": 1229219,
+   "rows": 27,
+   "tags": [
+    "finals:7",
+    "s0le:3",
+    "s0le:4"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine",
+    "json_kv",
+    "kilt_hotpotqa",
+    "kilt_nq",
+    "kilt_popqa",
+    "kilt_triviaqa"
+   ],
+   "label_coverage": {
+    "items_scalar_or_gold_only_logprob": 5400
+   },
+   "hardware": "not recorded in file",
+   "hardware_matches_archive_A100": false
+  },
+  "save/logit/Qwen3-8B_c.jsonl": {
+   "sha256": "00bf98a4faffe2c301a595b8d797282c44a842d45d2031f65c52d200bdd00ca5",
+   "mtime": "2026-12-01T20:33:28",
+   "bytes": 1228450,
+   "rows": 27,
+   "tags": [
+    "finals:13",
+    "finals:9",
+    "s0le:6"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine",
+    "json_kv",
+    "kilt_hotpotqa",
+    "kilt_nq",
+    "kilt_popqa",
+    "kilt_triviaqa"
+   ],
+   "label_coverage": {
+    "items_scalar_or_gold_only_logprob": 5400
+   },
+   "hardware": "not recorded in file",
+   "hardware_matches_archive_A100": false
+  },
+  "save/logit/Qwen3-8B_jkqk_ada.jsonl": {
+   "sha256": "9df90a46ed6c90571002591c017c45661e009054b2f076781bd59dea100ec2fc",
+   "mtime": "2026-12-01T18:16:23",
+   "bytes": 91227,
+   "rows": 2,
+   "tags": [
+    "path=save/awq_table/2612020400_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkqk#0",
+    "path=save/awq_table/2612020400_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkqk#1"
+   ],
+   "tasks": [
+    "json_kv"
+   ],
+   "label_coverage": {
+    "items_scalar_or_gold_only_logprob": 400
+   },
+   "hardware": "not recorded in file",
+   "hardware_matches_archive_A100": false
+  },
+  "save/logit/Qwen3-8B_jkswap_ada.jsonl": {
+   "sha256": "14a07ec673508583753417198b1f48965ef0354e3f7cdc8e9509c791fc2de453",
+   "mtime": "2026-12-01T17:51:05",
+   "bytes": 272912,
+   "rows": 6,
+   "tags": [
+    "finals:1",
+    "path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#0",
+    "path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#1",
+    "path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#2",
+    "path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#3",
+    "s0le:0"
+   ],
+   "tasks": [
+    "json_kv"
+   ],
+   "label_coverage": {
+    "items_scalar_or_gold_only_logprob": 1200
+   },
+   "hardware": "not recorded in file",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/Qwen3-8B_finals_13.jsonl": {
+   "sha256": "ed562290c3f243e6681f1d12049fa1b26c62f4e99ceb897da4f62970c02eb37c",
+   "mtime": "2026-12-02T03:02:40",
+   "bytes": 392785,
+   "rows": 4,
+   "tags": [
+    "finals:13"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine"
+   ],
+   "label_coverage": {
+    "items_partial_labels": 208,
+    "items_scalar_or_gold_only_logprob": 519
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/Qwen3-8B_finals_7.jsonl": {
+   "sha256": "5c5bbe1b96bb8dbd9b3e31f284fc91eeaab78e16ed5eafc866908cba3d1ad731",
+   "mtime": "2026-12-02T03:03:36",
+   "bytes": 394038,
+   "rows": 4,
+   "tags": [
+    "finals:7"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine"
+   ],
+   "label_coverage": {
+    "items_partial_labels": 210,
+    "items_scalar_or_gold_only_logprob": 517
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/Qwen3-8B_fp16.jsonl": {
+   "sha256": "f6c58e7ce48833a9689781656988e22e1a5d5bbb51a3fb270ba9601242433758",
+   "mtime": "2026-12-02T02:52:59",
+   "bytes": 397833,
+   "rows": 4,
+   "tags": [
+    "fp16"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine"
+   ],
+   "label_coverage": {
+    "items_partial_labels": 215,
+    "items_scalar_or_gold_only_logprob": 512
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/Qwen3-8B_s0le_3.jsonl": {
+   "sha256": "cd912489a6d41bf267f49f4739757cc35916766af979716853655f87f36ada24",
+   "mtime": "2026-12-02T03:08:48",
+   "bytes": 393386,
+   "rows": 4,
+   "tags": [
+    "s0le:3"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine"
+   ],
+   "label_coverage": {
+    "items_partial_labels": 209,
+    "items_scalar_or_gold_only_logprob": 518
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/Qwen3-8B_s0le_6.jsonl": {
+   "sha256": "7bd8d5dab560d14b0065208ebebd1f8ca45ed475da844e791166adfb9dc12ec9",
+   "mtime": "2026-12-02T02:56:10",
+   "bytes": 394115,
+   "rows": 4,
+   "tags": [
+    "s0le:6"
+   ],
+   "tasks": [
+    "icl_banking77",
+    "icl_clinic150",
+    "icl_trec_coarse",
+    "icl_trec_fine"
+   ],
+   "label_coverage": {
+    "items_partial_labels": 210,
+    "items_scalar_or_gold_only_logprob": 517
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rename/maps.json": {
+   "sha256": "53fdc36f12c5d331de9b7f9f85c131cb06610497389e23e5fca92c041ef5d0b7",
+   "mtime": "2026-12-02T01:54:12",
+   "bytes": 2700274,
+   "kind": "label maps (no scores)"
+  },
+  "save/rloop_e0002/finals_13.jsonl": {
+   "sha256": "468404b13610960626887737a6b064c9f8c2dc2083b6de56a5ec4d04381674f2",
+   "mtime": "2026-12-02T19:56:18",
+   "bytes": 275461,
+   "rows": 175,
+   "tags": [
+    "finals:13"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 175
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/finals_7.jsonl": {
+   "sha256": "1d8ef2a10c595fe318df33e2852c9617a8c0eacfbf8b095c2811c4ea8db9a4d1",
+   "mtime": "2026-12-02T19:03:21",
+   "bytes": 275078,
+   "rows": 175,
+   "tags": [
+    "finals:7"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 175
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/fp16.jsonl": {
+   "sha256": "09ea40c506d42d4eab8c8930a094d102923802f4abacf0a49f10a985003b2124",
+   "mtime": "2026-12-02T19:35:02",
+   "bytes": 274306,
+   "rows": 175,
+   "tags": [
+    "fp16"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 175
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/s0le_3.jsonl": {
+   "sha256": "fcbb0a922ff3b88a7def94d85e49bef3508116a8446d688f8c62807585adcaad",
+   "mtime": "2026-12-02T20:35:10",
+   "bytes": 275012,
+   "rows": 175,
+   "tags": [
+    "s0le:3"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 175
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/s0le_36.jsonl": {
+   "sha256": "df6e05e540dc5bad6c0233daedbddb7c5f04e29257383dbcfd946035b2a48101",
+   "mtime": "2026-12-02T20:33:21",
+   "bytes": 549839,
+   "rows": 350,
+   "tags": [
+    "s0le:3",
+    "s0le:6"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 350
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/s0le_6.jsonl": {
+   "sha256": "c8f5f941b57045ec29274f10b25fcd2881d18c06507f653ca22254689116c5e0",
+   "mtime": "2026-12-02T20:35:10",
+   "bytes": 274827,
+   "rows": 175,
+   "tags": [
+    "s0le:6"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 175
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  },
+  "save/rloop_e0002/smoke_finals13.jsonl": {
+   "sha256": "d57fcb88c7a32ee25483bc9263bf1e1b36dcdb5c045922b95d0a258fed7d27fc",
+   "mtime": "2026-12-02T18:12:05",
+   "bytes": 1709,
+   "rows": 1,
+   "tags": [
+    "finals:13"
+   ],
+   "tasks": [
+    "icl_trec_coarse"
+   ],
+   "label_coverage": {
+    "items_full_label_identity_map": 1
+   },
+   "hardware": "L40S (stated in tests/rloop/e0002_score.py docstring: \"same L40S hardware\" as tests/rename_probe.py)",
+   "hardware_matches_archive_A100": false
+  }
+ },
+ "criteria": "A cell (arm in {knapsack, s0le}, target budget, margin bin) is eligible only if it has >= 20 items in EACH FP16 stratum, where an item counts when (i) FP16 full-label scores exist for every class of the task under the archived label map (map k=0), (ii) those scores were computed on the same hardware as the archived official answers (A100), (iii) FP16 has an official scored answer on the same prompt hash (archived A100 run) and its full-label argmax equals that answer (prereg matching rule), and (iv) the arm has an official scored answer on the same prompt hash. The \"relaxed\" count drops (ii) and uses the L40S identity-map greedy prediction as the FP16 answer; it is descriptive only and does not enter metrics.",
+ "cells": {
+  "icl_banking77|K|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|K|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_banking77|S|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|K|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_clinic150|S|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 1,
+    "fp16_wrong": 4
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 4,
+    "fp16_wrong": 8
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 37
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 1
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 2
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 1,
+    "fp16_wrong": 4
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 4,
+    "fp16_wrong": 8
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 37
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 1
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 2
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|K|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 1,
+    "fp16_wrong": 4
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 4,
+    "fp16_wrong": 8
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 37
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 1
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 2
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 1,
+    "fp16_wrong": 4
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 4,
+    "fp16_wrong": 8
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 3,
+    "fp16_wrong": 37
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 1
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 2
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_coarse|S|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 6
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|K|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.155|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet200_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet200_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet200_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet200_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet50_a100|bin0": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet50_a100|bin1": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet50_a100|bin2": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  },
+  "icl_trec_fine|S|5.762|m_helmet50_a100|bin3": {
+   "strict": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "eligible": false,
+   "relaxed_descriptive": {
+    "fp16_right": 0,
+    "fp16_wrong": 0
+   },
+   "relaxed_would_be_eligible": false
+  }
+ },
+ "n_eligible_cells": 0,
+ "fp16_items_with_full_label_scores": {
+  "icl_trec_coarse": 175
+ }
+}

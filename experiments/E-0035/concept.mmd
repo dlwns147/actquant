@@ -1,0 +1,8 @@
+flowchart LR
+  P[Same short prompts] --> O[Ordinary positions]
+  P --> S["8,192-position gap (changed)"]
+  O --> A[Lock ordinary pick]
+  S --> B[Lock skipped pick]
+  A --> D[Independent dense prompts]
+  B --> D
+  D --> M[Exact-match gain and rank agreement]

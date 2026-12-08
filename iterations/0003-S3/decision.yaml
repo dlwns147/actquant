@@ -1,0 +1,113 @@
+iteration: 3
+from_stage: S3
+next: S1
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0022
+      - C-0029
+      - C-0031
+      - C-0014
+      reason: 'Run a zero-GPU diagnostic: trace the disputed PopQA exclusions and
+        other excluded clusters to tell real fresh-item exhaustion (C-0022) from wrongly
+        inferred exposure (C-0029), and resample the archived knapsack-vs-pick intervals
+        by query cluster (C-0031), so we know what the final verdict can resolve (C-0014).'
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - No verdict design yet satisfies charter section 7 given zero fresh clusters
+        in 11 required tasks and missing HELMET-200 grid outputs (C-0022, C-0014)
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0033
+      - C-0032
+      - C-0034
+      - C-0025
+      priority: high
+      escalate: true
+      escalate_reason: Charter section 7 needs your decision. Provisionally, eleven
+        required tasks have no fresh items left. Should a separately reported six-task
+        diagnostic be allowed after picks are locked, with success still requiring
+        a full eight-family fresh evaluation? Without this, no prospective verdict
+        can be run.
+    codex:
+      next: S1
+      focus:
+      - C-0022
+      - C-0029
+      reason: Trace each disputed PopQA exclusion to a previously used prompt and
+        verify the evidence behind each task reported to have zero unused queries.
+        This directly tests whether any evaluation material was excluded in error
+        without consuming fresh items or GPU time.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0031
+      - C-0033
+      - C-0032
+      - C-0034
+      - C-0024
+      priority: normal
+      escalate: true
+      escalate_reason: Please clarify whether the six tasks with provisionally unused
+        items may be reported as a separate diagnostic. The charter requires eight
+        task families for a success claim, and the available archive cannot currently
+        support that verdict.
+guard_notes: []
+focus:
+- C-0014
+- C-0022
+- C-0029
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 6
+thread: main
+split:
+- C-0024
+- C-0025
+- C-0031
+- C-0032
+- C-0033
+- C-0034
+spawned:
+- T01
+- T02
+- T03
+- T04
+- T05
+- T06
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 17.4785
+  tokens_cap: null
+  tokens_in: 19612716
+  tokens_out: 259057
+  agent_secs: 3893.7
+synthesis:
+  iter: 3
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T01:36:58'

@@ -1,0 +1,89 @@
+iteration: 28
+from_stage: S1
+next: S8
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S8
+      focus:
+      - C-0042
+      - C-0049
+      - C-0050
+      - C-0051
+      - C-0052
+      - C-0053
+      reason: 'Wait for E-0012 (the running shuffle-agreement experiment). All three
+        queued follow-ups for C-0042 (answer stability under shuffles predicts ranking)
+        depend on it: E-0015, a zero-GPU breakdown of agreement; E-0016, an archived-item
+        rerun; and E-0017, a uniform-pool rank test. New hypotheses or adversarial
+        review before E-0012 reports would rest on reasoning only, and only an S8
+        analysis can cancel or reshape the gated follow-ups.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S8
+      focus:
+      - C-0042
+      reason: The cheapest next step is to analyze the queued results for C-0042,
+        the hypothesis that answer agreement under shuffling predicts the benchmark
+        winner at equal memory. The saved-answer analysis can show whether repeated
+        correct answers or repeated errors account for an agreement advantage.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0042
+- C-0049
+- C-0050
+- C-0051
+- C-0052
+- C-0053
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 5
+thread: T11
+split: []
+spawned: []
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 68.3384
+  tokens_cap: null
+  tokens_in: 64349336
+  tokens_out: 991558
+  agent_secs: 79877.5
+synthesis:
+  iter: 28
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.11.0
+prompts_sha: 8ef1cd40d5ac
+t: '2026-12-03T05:06:51'

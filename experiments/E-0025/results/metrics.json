@@ -1,0 +1,108 @@
+{
+ "win_flag": {
+  "heldout_5.762": [
+   0
+  ]
+ },
+ "kill_flag": {
+  "heldout_5.762": [
+   1
+  ]
+ },
+ "task_specific_minus_common_heldout_pp": {
+  "heldout_5.155": [
+   0.3333333333333332
+  ],
+  "heldout_5.762": [
+   -3.0
+  ]
+ },
+ "task_specific_minus_common_heldout_lo95_pp": {
+  "heldout_5.155": [
+   -3.4387938820289152
+  ],
+  "heldout_5.762": [
+   -6.257811348597131
+  ]
+ },
+ "task_specific_minus_common_heldout_hi95_pp": {
+  "heldout_5.155": [
+   4.105460548695581
+  ],
+  "heldout_5.762": [
+   0.25781134859713095
+  ]
+ },
+ "task_specific_minus_common_selection_pp": {
+  "selection_5.155": [
+   8.0
+  ],
+  "selection_5.762": [
+   4.0
+  ]
+ },
+ "task_specific_minus_common_selection_lo95_pp": {
+  "selection_5.155": [
+   3.358295295318646
+  ],
+  "selection_5.762": [
+   0.6663473686527999
+  ]
+ },
+ "task_specific_minus_common_selection_hi95_pp": {
+  "selection_5.155": [
+   12.641704704681354
+  ],
+  "selection_5.762": [
+   7.3336526313472
+  ]
+ },
+ "task_specific_minus_knapsack_heldout_pp": {
+  "heldout_5.155": [
+   -14.000000000000002
+  ],
+  "heldout_5.762": [
+   -6.0
+  ]
+ },
+ "task_specific_minus_knapsack_heldout_lo95_pp": {
+  "heldout_5.155": [
+   -18.750817411466922
+  ],
+  "heldout_5.762": [
+   -9.529166256274834
+  ]
+ },
+ "task_specific_minus_knapsack_heldout_hi95_pp": {
+  "heldout_5.155": [
+   -9.249182588533081
+  ],
+  "heldout_5.762": [
+   -2.4708337437251666
+  ]
+ },
+ "common_minus_knapsack_heldout_pp": {
+  "heldout_5.155": [
+   -14.333333333333334
+  ],
+  "heldout_5.762": [
+   -3.0
+  ]
+ },
+ "common_minus_knapsack_heldout_lo95_pp": {
+  "heldout_5.155": [
+   -19.090168166323508
+  ],
+  "heldout_5.762": [
+   -6.588536927953998
+  ]
+ },
+ "common_minus_knapsack_heldout_hi95_pp": {
+  "heldout_5.155": [
+   -9.57649850034316
+  ],
+  "heldout_5.762": [
+   0.5885369279539976
+  ]
+ }
+}

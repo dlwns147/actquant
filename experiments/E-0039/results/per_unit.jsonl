@@ -1,0 +1,2 @@
+{"metric": "macro_delta_lower_pp", "group": "compound_vs_repaired", "unit": "seed-119-locked-pick-pair", "value": 0.0, "split": "eval", "basis": "empty_support_certificate"}
+{"metric": "macro_delta_upper_pp", "group": "compound_vs_repaired", "unit": "seed-119-locked-pick-pair", "value": 0.0, "split": "eval", "basis": "empty_support_certificate"}

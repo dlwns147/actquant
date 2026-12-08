@@ -1,0 +1,73 @@
+__RLOOP_T0 1796237699
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1701618_30852: E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/smoke
+c372a6eb65063e8c3919af26bda5a9bb90a4a02e3f5499e57d42af55b1cf6fca
+[stage] /local-data/leesangjun/leesangjun_actquant_1701618_30852 (synced to /home1 every 10 min and at exit)
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "b5f3ecf0287d5fd22ba1d4ed744be1529cb33a1f2501cb1da78e44dd2ec1e663", "slurm_job_id": null, "host": "c372a6eb6506", "cwd": "/NAS/SJ/actquant/search", "NR": 200, "seeds": [17, 31, 53]}
+=== (1) fixtures
+{
+ "F1_identical_weights_zero_diff": true,
+ "F1b_W8_equals_family_macro": true,
+ "F1c_weights_sum_to_one": true,
+ "F2_odd_4bit_codes": {
+  "n": 7,
+  "bits": 4,
+  "got": 4,
+  "hand": 4,
+  "ok": true
+ },
+ "F2b_33_4bit_codes": {
+  "got": 20,
+  "hand": 20,
+  "ok": true
+ },
+ "F3_partial_group": {
+  "n": 200,
+  "gs": 128,
+  "got": 8,
+  "hand": 8,
+  "ok": true
+ },
+ "F4_padded_mask": {
+  "heads": 3,
+  "dim": 40,
+  "got": 24,
+  "hand": 24,
+  "ok": true
+ },
+ "F5_boundary": {
+  "bytes": 36,
+  "at": true,
+  "one_below": false
+ },
+ "F5_ok": true,
+ "F6_planted_greedy_stop": true,
+ "F6_planted_length_cutoff": true,
+ "F6_no_record": true,
+ "all_pass": true
+}
+=== (2) load
+MISSING 4.750 s0le {'H:json_kv': 'missing'}
+MISSING 4.750 knap {'H:json_kv': 'missing'}
+MISSING 4.953 s0le {'H:json_kv': 'missing'}
+MISSING 4.953 knap {'H:json_kv': 'missing'}
+MISSING 5.559 s0le {'H:json_kv': 'missing'}
+MISSING 5.559 knap {'H:json_kv': 'missing'}
+MISSING 5.964 s0le {'H:json_kv': 'missing'}
+MISSING 5.964 knap {'H:json_kv': 'missing'}
+MISSING 6.165 s0le {'H:json_kv': 'missing'}
+MISSING 6.165 knap {'H:json_kv': 'missing'}
+MISSING 6.368 s0le {'H:json_kv': 'missing'}
+MISSING 6.368 knap {'H:json_kv': 'missing'}
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", line 129, in <module>
+    ks = sorted(set(R0[t]) & set(R1[t]))
+                    ~~^^^
+TypeError: 'NoneType' object is not subscriptable
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1701618_30852
+leesangjun_actquant_1701618_30852
+leesangjun_actquant_1701618_30852
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796237829

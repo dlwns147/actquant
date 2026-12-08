@@ -1,0 +1,8 @@
+{
+  "verdict": "kill",
+  "why": "kill condition met: kill_flag heldout_5.762 = 1 (> 0.5: met)",
+  "claims": [
+    "C-0096"
+  ],
+  "t": "2026-12-04T12:06:58"
+}

@@ -1,0 +1,81 @@
+{
+ "overall_margin_met": {
+  "allocation_cover": [
+   0
+  ]
+ },
+ "late_margin_met": {
+  "allocation_cover": [
+   0
+  ]
+ },
+ "overall_no_advantage": {
+  "allocation_cover": [
+   1
+  ]
+ },
+ "overall_adv_min_pp": {
+  "allocation_cover": [
+   -53.40001656651341
+  ]
+ },
+ "overall_adv_max_pp": {
+  "allocation_cover": [
+   -18.711258330721854
+  ]
+ },
+ "late_adv_min_pp": {
+  "allocation_cover": [
+   -84.33635867469803
+  ]
+ },
+ "late_adv_max_pp": {
+  "allocation_cover": [
+   -70.80698125693641
+  ]
+ },
+ "overall_adv_full_pp": {
+  "allocation_cover": [
+   -35.38626099029379
+  ]
+ },
+ "late_adv_full_pp": {
+  "allocation_cover": [
+   -76.81006159643229
+  ]
+ },
+ "overall_pooled_recovery_pct": {
+  "allocation_cover": [
+   34.94935479705279
+  ],
+  "gib_cover": [
+   55.08916751683488
+  ],
+  "first25": [
+   38.84413317143606
+  ],
+  "uniform": [
+   51.39125796068746
+  ],
+  "score_rank": [
+   70.33561578734658
+  ]
+ },
+ "late_pooled_recovery_pct": {
+  "allocation_cover": [
+   9.147134170289696
+  ],
+  "gib_cover": [
+   33.80052509634822
+  ],
+  "first25": [
+   39.688013831970565
+  ],
+  "uniform": [
+   50.0
+  ],
+  "score_rank": [
+   85.957195766722
+  ]
+ }
+}

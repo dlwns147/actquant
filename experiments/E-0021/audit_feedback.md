@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- The figure script clips the memory axis at 4.8 GiB (experiment/code/fig_grid_caps.py:14), hiding both sets of selections at 4.548 and 4.750 GiB while experiment/results/figures.yaml:3 claims to show the entire grid and all selections. The reading guide on line 4 also implies a uniform score penalty, but the hard-cap score is lower at 4.548 GiB (0.138671875 versus 0.139434814453125) and 6.165 GiB (0.009695053100585938 versus 0.0097198486328125). The figure misstates the coverage and direction of the score trade-off. Regenerate it from the existing results with the full memory range and show signed slack or explicit cap markers for each selection. Describe the score differences as budget-dependent.

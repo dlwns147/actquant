@@ -1,0 +1,24 @@
+E-0016, the planned test of answer stability on archived benchmark items, reports zero runs and zero GPU-hours. Its preregistration required cancellation if E-0012, the synthetic shuffle-agreement experiment, ranked the two configurations opposite to their archived benchmark ranking at two or more of four memory budgets. [OBS:experiment/prereg.md] [OBS:experiment/exec_report.md] The supplied values give three reversals, so the executor applied the rule correctly to those values. [OBS:experiment/results/gate_check.json] **Audit sign-off is blocked on source verification:** the packet contains the executor’s extract, but the upstream result and audit record cited as its sources are unavailable for comparison. [OBS:experiment/exec_report.md] [INFER]
+
+**Gate arithmetic.** Each configuration had one reported deterministic run per budget. Subtracting the search-selected configuration’s (`s0le`) agreement from the knapsack baseline’s agreement gives the following results. The locked rule uses the sign of the point estimate. [OBS:experiment/exec_report.md] [OBS:knowledge/claims.jsonl]
+
+| Memory budget | Knapsack minus `s0le` agreement | Archived winner | Reversal |
+|---|---:|---|---|
+| 4.548 GiB | +6.053 percentage points | `s0le` | Yes |
+| 5.155 GiB | −8.375 percentage points | Knapsack | Yes |
+| 5.357 GiB | +13.516 percentage points | `s0le` | Yes |
+| 5.762 GiB | +0.332 percentage points | Knapsack | No |
+
+All four differences and the reported confidence intervals agree with the extract to the report’s displayed precision. The highest extracted agreement is 90.216%, below the alternative cancellation threshold requiring every arm to exceed 98%. The three reversals alone suffice. [OBS:experiment/results/gate_check.json] [OBS:experiment/exec_report.md]
+
+**Execution and scope.** Cancellation preceded item sampling, decoding, and the one-item smoke test. The original-order reproduction check therefore has no observed pass or failure. There are zero reported E-0016 model runs requiring job logs, all three machine-readable prediction groups have empty value lists, and the figure manifest is empty. Model implementation, evaluation leakage, baseline fairness, and bootstrap correctness were never exercised. C-0053, the hypothesis that knapsack answers are more stable on benchmark items where both configurations originally had the same correctness, remains unmeasured. [OBS:experiment/prereg.md] [OBS:experiment/exec_report.md] [OBS:experiment/results/metrics.json] [OBS:experiment/results/figures.yaml] The executor reports zero changes outside the experiment directory. The supplied snapshot has no before-and-after change record from which to verify that declaration independently. [OBS:experiment/exec_stdout.md] [INFER]
+
+```verdict
+pass: false
+blocking:
+  - "The execution report at experiment/exec_report.md lines 9–11 attributes the cancellation inputs to the E-0012 synthetic shuffle experiment’s primary summary and passing audit. Neither upstream file is supplied, and lines 31–35 describe the extraction without giving the executable command or a job log. The arithmetic in the extract is correct, but a wrong source selection or transcription could cancel the benchmark test incorrectly. Supply the cited upstream summary and audit record, or immutable accessible copies, and compare the primary four-order results, configuration labels, archived winners, and audit status against experiment/results/gate_check.json. This check requires no benchmark rerun. [OBS:experiment/exec_report.md] [OBS:experiment/results/gate_check.json] [INFER]"
+nonblocking:
+  - "The machine-readable execution record at experiment/exec_stdout.md lines 13–20 sets sanity_test_passed to false, while experiment/exec_report.md lines 24–29 records that cancellation preceded the reproduction test. A consumer could count an unexecuted test as a failed reproduction. Record the test as skipped because of the gate, using a companion status or reason if the Boolean field is mandatory. [OBS:experiment/exec_stdout.md] [OBS:experiment/exec_report.md] [INFER]"
+  - "The preregistration at experiment/prereg.md lines 12–31 lists three machine-readable predictions, although lines 52–53 designate four primary comparisons. The missing prediction is the both-correct comparison at 5.155 GiB. The empty metric groups faithfully follow the three registered entries, so the omission affects no observation or cancellation decision. Document the discrepancy alongside the locked record and include all four comparisons in any future registration of this design. [OBS:experiment/prereg.md] [OBS:experiment/results/metrics.json] [INFER]"
+prereg_deviations: []
+```

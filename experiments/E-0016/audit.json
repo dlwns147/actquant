@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "rounds": 2,
+  "gpu_h": 0.0,
+  "gpu_h_source": "measured",
+  "jobs": 2,
+  "t": "2026-12-03T06:22:09"
+}

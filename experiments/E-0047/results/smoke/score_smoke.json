@@ -1,0 +1,507 @@
+{
+ "verdict": "kill",
+ "problems": [],
+ "units_short": {},
+ "units_required": 1,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "wrong_record_rate_state4",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.03,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "Nemotron-3-Nano-4B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "Qwen3.5-4B": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "cal512": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    },
+    "layer_type": {
+     "attention": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "none": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "recurrent": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "16": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "alloc_disagreement_4bit",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.15,
+   "value": 0.8619791666666666,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    0.8619791666666666,
+    0.8619791666666666
+   ],
+   "by": {
+    "model": {
+     "Nemotron-3-Nano-4B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "Qwen3.5-4B": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "cal512": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "layer_type": {
+     "attention": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "none": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "recurrent": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "16": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "wrong_record_rate_state4",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.005,
+   "value": 0.0,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "Nemotron-3-Nano-4B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "Qwen3.5-4B": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "cal512": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    },
+    "layer_type": {
+     "attention": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "none": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "recurrent": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "16": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "alloc_disagreement_4bit",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.05,
+   "value": 0.8619791666666666,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    0.8619791666666666,
+    0.8619791666666666
+   ],
+   "by": {
+    "model": {
+     "Nemotron-3-Nano-4B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "Qwen3.5-4B": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "context_length": {
+     "16384": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4096": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "all": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "cal512": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "layer_type": {
+     "attention": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "none": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "recurrent": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "state_bits": {
+     "16": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4": {
+      "value": 0.8619791666666666,
+      "ci95": [
+       0.8619791666666666,
+       0.8619791666666666
+      ],
+      "n": {
+       "all": 1
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "ed0448d2536a7425210285785657e7c9781e5caa7079aeff58d434febcde5230",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

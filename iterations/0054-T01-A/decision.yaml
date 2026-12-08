@@ -1,0 +1,69 @@
+iteration: 54
+from_stage: A
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0024
+      reason: The only test of the constant label-preference explanation (C-0024)
+        for the knapsack's TREC coarse gain failed its audit and may not be fixed
+        or cited per PI directive; its unaudited data point against it, so park it
+        and stop this low-priority diagnostic thread.
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - 'E-0002 audit blocker: renamed-map input identity was claimed from score matches,
+        not token hashes'
+      kill: []
+      park:
+      - C-0024
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: true
+      escalate_reason: E-0002 failed audit only on a wording issue (score-matched
+        renamed inputs called hash-identical); its unaudited outputs uniformly contradict
+        the constant-offset explanation C-0024. If you want an audited refutation,
+        approve a zero-GPU-hour re-audit of the stored original-map scores; otherwise
+        C-0024 stays parked.
+guard_notes: []
+focus:
+- C-0024
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0024
+claims_changed: 1
+thread: T01
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.209194
+  usd_cap: null
+  usd_used: 138.9445
+  tokens_cap: null
+  tokens_in: 163960334
+  tokens_out: 2009917
+  agent_secs: 144394.0
+synthesis:
+  iter: 54
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: a416a345fcf4
+t: '2026-12-04T03:06:13'

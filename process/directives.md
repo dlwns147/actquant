@@ -1,0 +1,70 @@
+# Directives (from the user)
+
+> Every instruction the user gives, recorded before acting on it. Active ones first; a new one that replaces an old
+> one says so and the old one moves to Retired. Scope: PI (the session), exec (executor briefs), audit, all.
+> D-002..D-014 were carried over from the engine-era file (archive/engine/process/directives_engine.md) on 12-07;
+> their wording is as recorded there (the engine era did not keep the user's words verbatim).
+
+## Active
+- D-001 · 2026-12-07 · PI · "@/home/leesangjun1/SJ/actquant/search 에서 @/home/leesangjun1/SJ/ai-research-loop-template 을 업데이트하고 프로세스를 진행해"
+  - PI reading: move this project (root /home1/leesangjun/SJ/actquant/rloop, session opened at actquant/search) from the rloop engine to the template kit (UPGRADING.md "From the rloop engine" + kit rows up to 86632a8), then run the PROCESS.md loop as PI. (The paths given are /home1/leesangjun/...; /home/leesangjun1 does not exist.)
+- D-002 · 2026-12-02 · all · "Observation, Research Gap and Hypothesis are the MOST important part. Verify every gap against literature found in this session. Derive hypotheses from named observations + a stated theory, not post hoc from a losing cell."
+- D-003 · 2026-12-02 · all · "Consider previous attempts (context/LEDGER.md, knowledge/graveyard.jsonl) and name the nearest previous attempt for every proposal. Part swaps, hybrids and allocation-matched configs were already done (Nov 4-18, Dec 1-2). Never again: the knapsack is a baseline only."
+  - PI reading: the value gate reads the graveyard and LEDGER for duplicates; scouts get it only through the charter's Out of scope.
+- D-004 · 2026-12-01 · all · "Never judge by the averaged score alone. Every rule names per-task results at every budget, generated tokens / output types, and a logit reading that can change the decision."
+- D-005 · 2026-11-28 / 11-01 · all · "No J variants as new search metrics. No benchmark data in calibration or selection. No racing / partial-document scoring."
+- D-006 · 2026-11-24 · all · "Stage-2 search budget is 50 x 200, no extension rounds. Memory is a hard upper bound (memory <= b) for every arm."
+- D-008 · 2026-11-05 / 11-06 · all · "Start from a mathematical model of perturbation, propagation and task effect. Check related work before spending compute. No additivity / decomposition analyses. Stage 1 is not the default suspect: show allocation-level reach failure at a SIMILAR budget AND that allocation-matched configs lose, before blaming stage 1 (but never build knapsack-matched configs)."
+- D-009 · 2026-12-02 · all · "Before ANY selector proposal: compute its retrospective upper bound inside its permitted candidate set (R14: the five independent arms' oracle loses by 1.01 / 0.92)."
+- D-010 · 2026-12-02 · exec · "Smoke-test every new probe on one item before submitting (12-02: OOM + missing no_grad cost a run)."
+- D-011 · 2026-12-02 · exec · Operations and security (as recorded): probes on L40S (QOS normal); benchmarks on A100-80GB / H200 (QOS add_hpgpu, exclude n65,n84,n49,n80,n60); never RTXPro6000; 4 CPUs per GPU; no --time; never sacct, `scontrol write batch_script`, pkill -f / pgrep -f, find /; kill only exact PIDs; cancel only own job ids; ghost-container cleanup after scancel of a running docker job; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit a file used by a running job in place; LONGBENCH_MAXLEN=16384 on every LongBench run; commit only when the user asks.
+  - PI reading: the details live in process/site_notes.md (carried into every brief). `python -m rloop job` is gone with the engine (D-001): jobs are submitted with sbatch per site_notes.md.
+- D-012 · 2026-12-02 · PI · "Record results in this project's knowledge/ AND append a dated one-line pointer to /home1/leesangjun/SJ/actquant/search/PROJECT.md before the anchor '- Next: stop selection-only variants;'."
+  - PI reading: done by the PI at every close (step 8), not by executors.
+- D-013 · 2026-12-03 · all · "GPUs are plentiful; use many Slurm GPUs in parallel. Budget 1500 GPU-h total, 64 GPU-h per experiment." (+ 12-03 02:30: the prospective verdict uses the task families that still have verified fresh items — json_kv, kilt_nq, kilt_triviaqa, kilt_hotpotqa, banking77, clinic150 — reported per task with tokens and logits, labelled 'fresh six-task'; LongBench-16K, msmarco, TREC only on the historical panel; success = positive lower bounds at 5.155 and 5.762 on the fresh six-task verdict plus no significant loss on the historical panel.)
+  - PI reading: the 02:30 part was a PI-proxy answer to a charter question; kept active, listed in decisions Q-003 for the user to confirm.
+- D-015 · 2026-12-07 · PI · "check progress and template update for every hours, 그리고 목표가 뭔지 설명해봐"
+  - PI reading: every wake and at least once an hour (waits capped at 3600 s): the PROCESS.md hourly check incl. `git pull` of the template clone vs `Kit:`, then a short progress note to the user; explain the project goal now.
+- D-016 · 2026-12-07 · all · "slurm gpu 만 사용하고 계속 시도해봐" (Slurm-only part superseded by D-023)
+  - PI reading: GPU work runs only as Slurm jobs (no gs14 or other ssh servers); keep going with the loop.
+- D-017 · 2026-12-07 · all · "왜 글고 L40S 만 대기하는 거임 A100-80GB H200 RTXPro6000 / L40S RTX6000ADA A6000 등도 묶어서 써도 되잖아"
+  - PI reading: submit to several partitions at once: probes `-p L40S,RTX6000ADA,A6000 -q normal`; A100-80GB / H200 (QOS add_hpgpu) also for probes when that queue is shorter. RTXPro6000 stays out until one test job shows the actquant image runs there (CHARTER §5 records that it did not); arms compared across jobs still share one GPU type.
+- D-018 · 2026-12-07 · PI · "걍 이번에 도커 컨테이너 새로 만들자 RTXPro6000도 쓰고 최신 모델도 쓰게, dockerhub pytorch 컨테이너 추천해"
+  - PI reading: recommend a Docker Hub PyTorch base image for a new actquant image that runs on RTXPro6000 (Blackwell) and newer models; the build itself waits for the user's choice of base.
+- D-019 · 2026-12-07 · all · "그걸로 컨테이너 만들고 KV 캐시 구현해봐 필요하면 codex랑 같이 설계나 만든거 리뷰해도 됨"
+  - PI reading: build a new image from pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel + transformers 5.26.0 and port the KIVI / ThinK / HQQ KV-cache path to it (Qwen3 and Llama-3.1 first), in a copy of search/ so running jobs are untouched; Codex reviews the design and the code. Run as engineering experiment E-0045 (executors write code, the PI does not).
+- D-020 · 2026-12-07 · all · "추천으로 진행하고 코드 만들어, 그냥 트랜스포머 버전별로 나누든가 하든지"
+  - PI reading: base = pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel + transformers 5.26.0; the port is organised by transformers version (the 4.x path kept unchanged, a 5.x path beside it, chosen at import by transformers.__version__), developed in search_tf5 and merged into search/ only after acceptance and when no job uses search/.
+- D-021 · 2026-12-07 · all · "HQQ 캐시는 애초에 작동안하는 거임 나중에 고려해도 됨"
+  - PI reading: the HQQ KV-cache path is not used (it never worked); no further port / test work on it now. E-0045's acceptance (KIVI / ThinK configurations) does not depend on it.
+- D-022 · 2026-12-07 · all · "@/home1/leesangjun 에서도 작업 마다 임시파일 같은거 지우도록"
+  - PI reading: every call and job removes the temporary files it creates, including anything under /home1/leesangjun outside the project (scratch files, logs, caches, venvs made for one test); files it did not create are not touched.
+- D-023 · 2026-12-08 · all · "GS15 GPU 0~8 및 slurm 사용하면서 진행해, 진행할 때마다 임시 파일들: gs15 @/SSD , slurm @/home/leesangjun 등을 정리" (repeated with "slurm @/home1/leesangjun")
+  - PI reading: GPU work may run on gs15 (8x RTX PRO 6000 Blackwell 96 GB, GPUs 0-7; ssh -F ~/.ssh/origin.conf gs02-gs15) as well as Slurm; supersedes D-016's "Slurm only". gs15 is shared with other users and the NLP project: a job takes only a GPU that is free (no process, < 1 GB used) when it starts. Every task removes its temporary files: on gs15 under /SSD (and its container / docker leftovers), for Slurm jobs under /home1/leesangjun and /home/leesangjun.
+- D-025 · 2026-12-08 · all · "root 정리했으니 다시 도커 받아서 해" + "니가 만든거는 지우고"
+  - PI reading: gs15's docker disk was freed by the user: use docker images there (pull / build) instead of venvs on an existing image; delete what this project had made on gs15 (done 10:20: container aqrl_E-0046_setup, /SSD/actquant_rloop 5.9 GB; Slurm job 1750616 cancelled).
+- D-026 · 2026-12-08 · all · "아니 /home1/leesangjun 에 actquant tar 처럼 docker 만들고 그거 계속 쓰면 되잖아" then "아니다 알아서 해라"
+  - PI reading (the user left it to the PI): one image per stack, built once and saved as a tar in /home/leesangjun/images with a symlink in /home1/leesangjun (as actquant_260518.tar), loaded wherever it runs (Slurm nodes, gs15): tf5 = built by E-0046 on gs15 now (Slurm blocked), saved as actquant_tf5_<yymmdd>.tar, the Slurm E-0045 build job then cancelled and its checks resubmitted on that tar; old stack on gs15 = the existing actquant_261031pro.tar (RTXPro6000 build) rather than a new tf4 image.
+- D-027 · 2026-12-08 · all · "도커는 최대한 새스택에 맞추는 방향으로 진행해"
+  - PI reading: the tf5 image (torch 2.11 cu128 + transformers 5.26) is THE image: new experiments, hybrid / linear models and gs15 runs use it; no old-stack image is built or loaded on gs15 (drops D-026's actquant_261031pro on gs15). The old Slurm image stays only for work already running on it (E-0038, E-0044 smoke and full run) and as E-0045's regression reference. Supersedes the old-stack part of D-026.
+- D-028 · 2026-12-08 · all · "blackwell mem efficient 를 반드시 구현해야함"
+  - PI reading: a REQUIRED deliverable of the tf5 port (E-0045): on Blackwell (RTXPro6000, sm_120, no flash-attn) the KIVI / ThinK path must run every phase (prefill, stride / chunked, fake-quant decode, packed GEMV decode) with memory that grows linearly in context length (no materialised L x L attention: torch flash backend where no mask is needed, mem-efficient where a mask is, FlexAttention or a custom kernel if those fail), verified at 16K and 32K against FA2 on L40S.
+- D-029 · 2026-12-08 · all · "blackwell mem efficient 를 반드시 구현해서 long context 되는지 확인"
+  - PI reading: D-028 plus a long-context check: on RTXPro6000 the ported path must actually run 16K, 32K, 64K and 128K contexts (D-007 range; Llama-3.1-8B to 128K, Qwen3-8B to its supported length with its rope scaling) and the report shows peak memory and the backend per phase at each length.
+- D-030 · 2026-12-08 · all · "kivi 쓰면 그냥 sdpa 혹은 fa2만 쓴다고 생각하셈 그냥 attn 은 절대 안쓸거임"
+  - PI reading: with KIVI the attention implementation is sdpa or flash_attention_2 only; eager attention is never used, so no code path, test or validation is needed for it (the tf5 port may refuse eager with KIVI).
+- D-031 · 2026-12-08 · all · "추가로 기존 kivi kernel이 qwen2.5 에서 fake quant랑 차이가 좀 났거든? 커널쪽도 같이 건드려서 효율화 하셈 내기억으론 attn map 이 불안정해서 attn map 의 평균을 저장하면서 빼는 걸로 해결하려고 했었음"
+  - PI reading: engineering experiment E-0048 on the KIVI packed kernels (quant/kivi_utils: csrc, gemv.py, matmul.py, new_pack.py) in search_tf5: find why packed decode differs from fake-quant decode on Qwen2.5 (the user's memory: unstable attention map; their attempted fix stored and subtracted the attention-map mean), make packed decode match fake quant within a stated tolerance on Qwen2.5 / Qwen3 / Llama, and make it faster (sm_120 and sm_89 builds), measured.
+- D-032 · 2026-12-08 · all · "그니까 packing과 kernel 을 가능하면 구현해봐"
+  - PI reading: E-0048's deliverable is a working implementation of KV packing and the packed-decode kernel on the new stack (sm_89 and sm_120), not only a diagnosis; where the existing kernel cannot be fixed, write a new one (e.g. Triton or CUDA with max-subtracted fp32 softmax). The next E-0048 brief carries this.
+- D-033 · 2026-12-08 · all · "gs14가 l40s 인데 커널 테스트 같은거만 gpu 자리나면 쓰셈 기본적으로는 gs15 위주로"
+  - PI reading: gs15 is the default ssh GPU server; gs14 (8x L40S) only for kernel tests (E-0048-type unit / parity / speed tests), on GPUs free at launch. Supersedes the "gs14 not ours" line of site_notes for kernel tests only.
+- D-034 · 2026-12-08 · all · "고쳐야지 당연히"
+  - PI reading (reply to the defect reports): fix the pre-existing defects instead of keeping 4.x parity: Q-004 (packed GEMV decode adds the 0/1 mask, padded keys get attention) and Q-006 (old-stack Qwen3 ROPE_YARN=4 runs factor 1.25), and the packed-vs-fake divergence (E-0048). Fixed first in search_tf5 (the new stack, D-027); search/ is patched only when no job uses it, and numbers made with the defects are marked in the records.
+
+## Retired
+- D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
+- D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
+- D-024 — moved to CHARTER 2a (12-08, kit fc5011e)
+- engine-era 12-02 E-0001 implementation fixes, 12-02 CPU-only `rloop job` route, 12-03 E-0001 stop, 12-03 06:45 E-0002/E-0009 accepted failed + T08 stop, 12-04 14:00 E-0034 re-audit, 12-04 15:05 E-0027 failed + T14 low — experiment-specific, those experiments are closed (archive/engine/process/directives_engine.md).
+- engine-era 12-03 02:30 (2) / 03:45 / 12-04 08:15 breadth rules ("at least three / four competing metrics or methods per answer, split into threads, up to 3 PoCs per synthesis") — superseded by D-001 (the kit: scouts + value gate, no quota, idle lanes filled). Their aim (new search METRICS / METHODS over the W/KV/pruning space, theory-derived) is in CHARTER §1-2.

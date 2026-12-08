@@ -1,0 +1,10 @@
+- file: figures/timing_primary.png
+  title: Evaluations to the archived target score at the two primary caps
+  caption: One deterministic replay per trajectory (Llama-3.1-8B 199 rounds, Qwen3-8B 200 rounds); k = min(25, round size) slots per round for every policy; H = total replay cost.
+  how_to_read: A dot further left reached the target with fewer complete evaluations; a grey arrow at H means the policy never shortlisted the target row. cap_gain is red.
+  claim: C-0139
+- file: figures/gain_recovery_by_cap.png
+  title: Pooled within-round gain recovery per policy and memory cap
+  caption: Sum over rounds of the shortlist's improvement of the entering feasible incumbent, as % of the full batch's improvement; blank = no improvement available at that cap.
+  how_to_read: 100 means the shortlist always contained the batch's best feasible row; compare rows within a column.
+  claim: C-0139

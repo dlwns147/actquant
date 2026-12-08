@@ -1,0 +1,50 @@
+{
+ "exact_S_early": {
+  "fp16": [
+   0.35
+  ],
+  "W_lean": [
+   0.23333333333333334
+  ],
+  "KVq_lean": [
+   0.0
+  ]
+ },
+ "exact_S_late": {
+  "fp16": [
+   0.37
+  ],
+  "W_lean": [
+   0.36666666666666664
+  ],
+  "KVq_lean": [
+   0.0
+  ]
+ },
+ "exact_R": {
+  "fp16": [
+   0.3075
+  ],
+  "W_lean": [
+   0.5333333333333333
+  ],
+  "KVq_lean": [
+   0.0
+  ]
+ },
+ "reversal_resolved": {
+  "contrast": [
+   0.0
+  ]
+ },
+ "interaction_dist_lo": {
+  "contrast": [
+   0.11666666666666664
+  ]
+ },
+ "interaction_abs_hi": {
+  "contrast": [
+   0.36666666666666664
+  ]
+ }
+}

@@ -1,0 +1,5136 @@
+{
+ "primary": {
+  "design": {
+   "units": 335,
+   "strata": 13,
+   "groups": {
+    "H:icl_banking77": 5,
+    "H:icl_clinic150": 2,
+    "H:icl_trec_coarse": 16,
+    "H:icl_trec_coarse+H:icl_trec_fine": 2,
+    "H:icl_trec_coarse+L:trec": 15,
+    "H:icl_trec_fine": 17,
+    "H:icl_trec_fine+L:trec": 17,
+    "H:json_kv": 50,
+    "H:kilt_hotpotqa": 14,
+    "H:kilt_nq": 7,
+    "H:kilt_popqa": 10,
+    "H:kilt_triviaqa": 12,
+    "L:trec": 168
+   }
+  },
+  "n_eligible_families": 4,
+  "bonferroni_m": 32,
+  "alpha_each": 0.0015625,
+  "families": {
+   "Recall|4.548": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [
+     "H:json_kv"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 12,
+      "E_S": 5,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -2.0,
+     "hi": 32.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|4.548": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:kilt_nq": 7,
+     "H:kilt_triviaqa": 12,
+     "H:kilt_hotpotqa": 14,
+     "H:kilt_popqa": 10
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 0,
+      "E_S": 2,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 0,
+      "E_S": 3,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -12.023809523809524,
+     "lo": -24.345238095238095,
+     "hi": -2.0833333333333335,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|4.548": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:icl_trec_fine": 36,
+     "H:icl_banking77": 5,
+     "H:icl_clinic150": 2
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 2,
+      "E_S": 5,
+      "W_K": 1,
+      "W_S": 3
+     },
+     "H:icl_banking77": {
+      "E_K": 1,
+      "E_S": 1,
+      "W_K": 1,
+      "W_S": 0
+     },
+     "H:icl_clinic150": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": 0.45,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.615,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -7.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 4.814814814814815,
+     "lo": -6.481481481481481,
+     "hi": 26.666666666666668,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -7.592592592592593,
+     "lo": -30.37037037037037,
+     "hi": 1.8518518518518519,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|4.548": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 6,
+      "E_S": 7,
+      "W_K": 3,
+      "W_S": 3
+     }
+    },
+    "frac": {
+     "point": 0.07142857142857145,
+     "lo": -1.0,
+     "hi": 0.8571428571428571,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 3.4999999999999996,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.5,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.155": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 1,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.155": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:kilt_nq": 7,
+     "H:kilt_triviaqa": 12,
+     "H:kilt_hotpotqa": 14,
+     "H:kilt_popqa": 10
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 1,
+      "E_S": 0,
+      "W_K": 1,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 1.7857142857142858,
+     "lo": 0.0,
+     "hi": 8.928571428571429,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.155": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:icl_trec_fine": 36,
+     "H:icl_banking77": 5,
+     "H:icl_clinic150": 2
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:icl_banking77": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:icl_clinic150": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.155": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 3,
+      "E_S": 6,
+      "W_K": 1,
+      "W_S": 3
+     }
+    },
+    "frac": {
+     "point": -0.16666666666666669,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.045,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -10.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -5.0,
+     "hi": 1.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.4999999999999996,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.357": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.357": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:kilt_nq": 7,
+     "H:kilt_triviaqa": 12,
+     "H:kilt_hotpotqa": 14,
+     "H:kilt_popqa": 10
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -3.5714285714285716,
+     "lo": -10.714285714285714,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.357": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:icl_trec_fine": 36,
+     "H:icl_banking77": 5,
+     "H:icl_clinic150": 2
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 2,
+      "E_S": 0,
+      "W_K": 1,
+      "W_S": 0
+     },
+     "H:icl_banking77": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:icl_clinic150": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.9259259259259259,
+     "lo": 0.0,
+     "hi": 3.7037037037037037,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.9259259259259259,
+     "lo": 0.0,
+     "hi": 4.62962962962963,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.357": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 3,
+      "E_S": 8,
+      "W_K": 2,
+      "W_S": 4
+     }
+    },
+    "frac": {
+     "point": 0.16666666666666663,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.08,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.762": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.762": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:kilt_nq": 7,
+     "H:kilt_triviaqa": 12,
+     "H:kilt_hotpotqa": 14,
+     "H:kilt_popqa": 10
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 2,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -3.5714285714285716,
+     "lo": -10.714285714285714,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.3809523809523814,
+     "lo": -5.357142857142857,
+     "hi": 10.714285714285714,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.762": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:icl_trec_fine": 36,
+     "H:icl_banking77": 5,
+     "H:icl_clinic150": 2
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 4,
+      "E_S": 1,
+      "W_K": 2,
+      "W_S": 1
+     },
+     "H:icl_banking77": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:icl_clinic150": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": -0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.345,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.9259259259259259,
+     "lo": -2.777777777777778,
+     "hi": 6.481481481481481,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 1.8518518518518519,
+     "lo": 0.0,
+     "hi": 6.481481481481481,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.762": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 2,
+      "E_S": 2,
+      "W_K": 2,
+      "W_S": 1
+     }
+    },
+    "frac": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.215,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.5,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.5,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   }
+  },
+  "tasks": {
+   "H:json_kv|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -2.0,
+     "hi": 32.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|4.548": {
+    "n_items": 7,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|4.548": {
+    "n_items": 12,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.09,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -16.666666666666668,
+     "lo": -50.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|4.548": {
+    "n_items": 14,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.05,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -21.428571428571427,
+     "lo": -42.857142857142854,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|4.548": {
+    "n_items": 10,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.355,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -10.0,
+     "lo": -40.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|4.548": {
+    "n_items": 33,
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.05,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 3.0303030303030303,
+     "lo": -9.090909090909092,
+     "hi": 18.181818181818183,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 3.0303030303030303,
+     "lo": 0.0,
+     "hi": 15.151515151515152,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|4.548": {
+    "n_items": 36,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.075,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.6,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -5.555555555555555,
+     "lo": -22.22222222222222,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -2.7777777777777777,
+     "lo": -13.88888888888889,
+     "hi": 5.555555555555555,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|4.548": {
+    "n_items": 5,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.355,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.3,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 20.0,
+     "lo": 0.0,
+     "hi": 80.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -20.0,
+     "lo": -80.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|4.548": {
+    "n_items": 2,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|4.548": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.42857142857142855,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 3.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.5,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.155": {
+    "n_items": 7,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.155": {
+    "n_items": 12,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.155": {
+    "n_items": 14,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.36,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 7.142857142857143,
+     "lo": 0.0,
+     "hi": 35.714285714285715,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.155": {
+    "n_items": 10,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.155": {
+    "n_items": 33,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.02,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 12.121212121212121,
+     "lo": 0.0,
+     "hi": 30.303030303030305,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.155": {
+    "n_items": 36,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.155": {
+    "n_items": 5,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.155": {
+    "n_items": 2,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.155": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.045,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -10.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -5.0,
+     "hi": 1.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.5,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.357": {
+    "n_items": 7,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.395,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -14.285714285714286,
+     "lo": -42.857142857142854,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.357": {
+    "n_items": 12,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.357": {
+    "n_items": 14,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.357": {
+    "n_items": 10,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.357": {
+    "n_items": 33,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.335,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 3.0303030303030303,
+     "lo": 0.0,
+     "hi": 12.121212121212121,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.357": {
+    "n_items": 36,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.17,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.7777777777777777,
+     "lo": 0.0,
+     "hi": 11.11111111111111,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.7777777777777777,
+     "lo": 0.0,
+     "hi": 13.88888888888889,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.357": {
+    "n_items": 5,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.357": {
+    "n_items": 2,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.357": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.08,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.762": {
+    "n_items": 7,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.395,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -14.285714285714286,
+     "lo": -42.857142857142854,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.762": {
+    "n_items": 12,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.145,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 16.666666666666668,
+     "lo": 0.0,
+     "hi": 50.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.762": {
+    "n_items": 14,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.345,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -7.142857142857143,
+     "lo": -35.714285714285715,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.762": {
+    "n_items": 10,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.762": {
+    "n_items": 33,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.045,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 3.0,
+     "lo": 0.0,
+     "hi": 9.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 9.090909090909092,
+     "lo": 0.0,
+     "hi": 27.272727272727273,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.762": {
+    "n_items": 36,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.005,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.7777777777777777,
+     "lo": -8.333333333333334,
+     "hi": 19.444444444444443,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 5.555555555555555,
+     "lo": 0.0,
+     "hi": 19.444444444444443,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.762": {
+    "n_items": 5,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.762": {
+    "n_items": 2,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.762": {
+    "n_items": 200,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.12,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.11,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.5,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.5,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   }
+  },
+  "indicators": {
+   "c41_supporting_families": [],
+   "c41_not_fraction_excluded_including_unresolved": [
+    "Recall",
+    "RAG",
+    "ICL",
+    "Few-shot"
+   ],
+   "c41_not_fraction_excluded_strict": [
+    "Few-shot"
+   ],
+   "c41_metric_definition_used_for_metrics_json": "including_unresolved: a family is counted unless its fraction upper bound is <= 0 at a target budget; families whose fraction is unresolved (empty defined set) are counted, because the registered falsifier (\"each eligible family has a fraction upper bound at or below 0\") is not met by an unresolved family. The strict count (defined and upper bound > 0 at both budgets) is reported alongside.",
+   "c41_refuted_rule": false,
+   "c41_joint_failed_rule": false,
+   "c47_supporting_families": [],
+   "c47_falsifier_met": true,
+   "c47_families_with_pres_ub_nonpos": [
+    "Recall",
+    "RAG",
+    "ICL",
+    "Few-shot"
+   ],
+   "c47_falsifier_denominators": {
+    "Recall": {
+     "5.155": {
+      "H:json_kv": 50
+     },
+     "5.762": {
+      "H:json_kv": 50
+     }
+    },
+    "RAG": {
+     "5.155": {
+      "H:kilt_nq": 7,
+      "H:kilt_triviaqa": 12,
+      "H:kilt_hotpotqa": 14,
+      "H:kilt_popqa": 10
+     },
+     "5.762": {
+      "H:kilt_nq": 7,
+      "H:kilt_triviaqa": 12,
+      "H:kilt_hotpotqa": 14,
+      "H:kilt_popqa": 10
+     }
+    },
+    "ICL": {
+     "5.155": {
+      "H:icl_trec_fine": 36,
+      "H:icl_banking77": 5,
+      "H:icl_clinic150": 2
+     },
+     "5.762": {
+      "H:icl_trec_fine": 36,
+      "H:icl_banking77": 5,
+      "H:icl_clinic150": 2
+     }
+    },
+    "Few-shot": {
+     "5.155": {
+      "L:trec": 200
+     },
+     "5.762": {
+      "L:trec": 200
+     }
+    }
+   },
+   "cells_all_three_lb_pos": [],
+   "helmet_eligible": [
+    "Recall",
+    "RAG",
+    "ICL"
+   ],
+   "longbench_eligible": [
+    "Few-shot"
+   ]
+  }
+ },
+ "h50": {
+  "design": {
+   "units": 598,
+   "strata": 14,
+   "groups": {
+    "H:icl_banking77": 50,
+    "H:icl_clinic150": 50,
+    "H:icl_trec_coarse": 24,
+    "H:icl_trec_coarse+H:icl_trec_fine": 3,
+    "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 3,
+    "H:icl_trec_coarse+L:trec": 20,
+    "H:icl_trec_fine": 21,
+    "H:icl_trec_fine+L:trec": 21,
+    "H:json_kv": 50,
+    "H:kilt_hotpotqa": 50,
+    "H:kilt_nq": 50,
+    "H:kilt_popqa": 50,
+    "H:kilt_triviaqa": 50,
+    "L:trec": 156
+   }
+  },
+  "n_eligible_families": 4,
+  "bonferroni_m": 32,
+  "alpha_each": 0.0015625,
+  "families": {
+   "Recall|4.548": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [
+     "H:json_kv"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 12,
+      "E_S": 5,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.005,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -8.0,
+     "hi": 32.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|4.548": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:kilt_nq": 50,
+     "H:kilt_triviaqa": 50,
+     "H:kilt_hotpotqa": 50,
+     "H:kilt_popqa": 50
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 1,
+      "E_S": 4,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 1,
+      "E_S": 4,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 2,
+      "E_S": 8,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_popqa": {
+      "E_K": 1,
+      "E_S": 4,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": -0.09375,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.77,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -5.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -2.5,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -6.5,
+     "lo": -12.5,
+     "hi": 0.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|4.548": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:icl_trec_fine": 48,
+     "H:icl_banking77": 50,
+     "H:icl_clinic150": 50
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 2,
+      "E_S": 8,
+      "W_K": 1,
+      "W_S": 3
+     },
+     "H:icl_banking77": {
+      "E_K": 3,
+      "E_S": 7,
+      "W_K": 2,
+      "W_S": 0
+     },
+     "H:icl_clinic150": {
+      "E_K": 5,
+      "E_S": 3,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": 0.26388888888888884,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.215,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -5.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -0.05555555555555566,
+     "lo": -3.5,
+     "hi": 4.083333333333333,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -5.4444444444444455,
+     "lo": -15.611111111111109,
+     "hi": 3.972222222222222,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|4.548": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 6,
+      "E_S": 7,
+      "W_K": 3,
+      "W_S": 3
+     }
+    },
+    "frac": {
+     "point": 0.07142857142857145,
+     "lo": -0.8571428571428571,
+     "hi": 0.8571428571428572,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.0,
+     "hi": 3.4999999999999996,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.155": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 1,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.155": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:kilt_nq": 50,
+     "H:kilt_triviaqa": 50,
+     "H:kilt_hotpotqa": 50,
+     "H:kilt_popqa": 50
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 3,
+      "E_S": 0,
+      "W_K": 2,
+      "W_S": 0
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 2,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 1,
+      "E_S": 2,
+      "W_K": 1,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 3,
+      "E_S": 1,
+      "W_K": 1,
+      "W_S": 1
+     }
+    },
+    "frac": {
+     "point": -0.2222222222222222,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.83,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": -6.0,
+     "hi": 9.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 4.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 1.5,
+     "lo": -2.5,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.155": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:icl_trec_fine": 48,
+     "H:icl_banking77": 50,
+     "H:icl_clinic150": 50
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 0,
+      "E_S": 2,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:icl_banking77": {
+      "E_K": 2,
+      "E_S": 2,
+      "W_K": 0,
+      "W_S": 2
+     },
+     "H:icl_clinic150": {
+      "E_K": 2,
+      "E_S": 3,
+      "W_K": 0,
+      "W_S": 1
+     }
+    },
+    "frac": {
+     "point": -0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.36,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -4.0,
+     "lo": -9.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.6944444444444446,
+     "lo": -6.055555555555556,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.6388888888888888,
+     "lo": -4.75,
+     "hi": 4.638888888888888,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.155": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 3,
+      "E_S": 6,
+      "W_K": 1,
+      "W_S": 3
+     }
+    },
+    "frac": {
+     "point": -0.16666666666666669,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.06,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.4999999999999996,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.357": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.357": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:kilt_nq": 50,
+     "H:kilt_triviaqa": 50,
+     "H:kilt_hotpotqa": 50,
+     "H:kilt_popqa": 50
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 1,
+      "E_S": 2,
+      "W_K": 1,
+      "W_S": 2
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 1
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 1,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 1,
+      "E_S": 3,
+      "W_K": 1,
+      "W_S": 1
+     }
+    },
+    "frac": {
+     "point": 0.2222222222222222,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.89,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -1.0,
+     "lo": -3.5,
+     "hi": 1.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.357": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "H:icl_trec_fine": 48,
+     "H:icl_banking77": 50,
+     "H:icl_clinic150": 50
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 2,
+      "E_S": 1,
+      "W_K": 1,
+      "W_S": 0
+     },
+     "H:icl_banking77": {
+      "E_K": 2,
+      "E_S": 2,
+      "W_K": 1,
+      "W_S": 2
+     },
+     "H:icl_clinic150": {
+      "E_K": 0,
+      "E_S": 3,
+      "W_K": 0,
+      "W_S": 2
+     }
+    },
+    "frac": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.57,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -11.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.3055555555555556,
+     "lo": -7.333333333333333,
+     "hi": 4.055555555555556,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -3.4166666666666665,
+     "hi": 4.777777777777778,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.357": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": false,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 3,
+      "E_S": 8,
+      "W_K": 2,
+      "W_S": 4
+     }
+    },
+    "frac": {
+     "point": 0.16666666666666663,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.03,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Recall|5.762": {
+    "tasks": [
+     "H:json_kv"
+    ],
+    "defined_tasks": [],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:json_kv": 50
+    },
+    "exclusive_wins": {
+     "H:json_kv": {
+      "E_K": 0,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": null,
+     "lo": null,
+     "hi": null,
+     "undefined_share": null,
+     "status": "unresolved (empty defined set)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "RAG|5.762": {
+    "tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "defined_tasks": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:kilt_nq": 50,
+     "H:kilt_triviaqa": 50,
+     "H:kilt_hotpotqa": 50,
+     "H:kilt_popqa": 50
+    },
+    "exclusive_wins": {
+     "H:kilt_nq": {
+      "E_K": 4,
+      "E_S": 1,
+      "W_K": 4,
+      "W_S": 1
+     },
+     "H:kilt_triviaqa": {
+      "E_K": 2,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_hotpotqa": {
+      "E_K": 0,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     },
+     "H:kilt_popqa": {
+      "E_K": 2,
+      "E_S": 1,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.79,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 3.0,
+     "lo": -2.0,
+     "hi": 9.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 1.5,
+     "lo": -1.0,
+     "hi": 4.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.5,
+     "lo": -3.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "ICL|5.762": {
+    "tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "defined_tasks": [
+     "H:icl_trec_fine",
+     "H:icl_banking77"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "H:icl_trec_fine": 48,
+     "H:icl_banking77": 50,
+     "H:icl_clinic150": 50
+    },
+    "exclusive_wins": {
+     "H:icl_trec_fine": {
+      "E_K": 4,
+      "E_S": 1,
+      "W_K": 2,
+      "W_S": 1
+     },
+     "H:icl_banking77": {
+      "E_K": 2,
+      "E_S": 1,
+      "W_K": 1,
+      "W_S": 1
+     },
+     "H:icl_clinic150": {
+      "E_K": 2,
+      "E_S": 0,
+      "W_K": 0,
+      "W_S": 0
+     }
+    },
+    "frac": {
+     "point": -0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.64,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -4.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.6944444444444445,
+     "lo": -2.75,
+     "hi": 4.805555555555555,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 3.3888888888888893,
+     "lo": 0.0,
+     "hi": 7.416666666666667,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "Few-shot|5.762": {
+    "tasks": [
+     "L:trec"
+    ],
+    "defined_tasks": [
+     "L:trec"
+    ],
+    "eligible": true,
+    "target": true,
+    "n_items": {
+     "L:trec": 200
+    },
+    "exclusive_wins": {
+     "L:trec": {
+      "E_K": 2,
+      "E_S": 2,
+      "W_K": 2,
+      "W_S": 1
+     }
+    },
+    "frac": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.185,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.0,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   }
+  },
+  "tasks": {
+   "H:json_kv|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.005,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 14.0,
+     "lo": -8.0,
+     "hi": 32.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.35,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.25,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.01,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -5.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -10.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -14.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.36,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.015,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -6.0,
+     "lo": -18.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.14,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.125,
+     "lo": 0.0,
+     "hi": 0.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -10.0,
+     "lo": -32.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.02,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -6.0,
+     "lo": -20.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.01,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.25,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.0,
+     "lo": -4.0,
+     "hi": 12.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -12.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|4.548": {
+    "n_items": 48,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.14,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.375,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -4.166666666666667,
+     "lo": -12.5,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -8.333333333333334,
+     "lo": -22.916666666666668,
+     "hi": 4.166666666666667,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.04,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 14.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -12.0,
+     "lo": -34.0,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|4.548": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.035,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": -10.0,
+     "hi": 20.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|4.548": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.42857142857142855,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -4.0,
+     "hi": 3.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.315,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.055,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 7.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 14.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.145,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 14.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.39,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.145,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -16.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.04,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.41,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -4.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -8.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.005,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 5.0,
+     "lo": 0.0,
+     "hi": 15.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 10.0,
+     "lo": 0.0,
+     "hi": 30.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.155": {
+    "n_items": 48,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.115,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -3.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0833333333333335,
+     "lo": -6.25,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -2.0833333333333335,
+     "lo": -8.333333333333334,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.145,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.08,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -4.0,
+     "lo": -12.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.155": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.125,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.3333333333333333,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.045,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -12.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.155": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.3333333333333333,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.06,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -7.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -3.5,
+     "hi": 2.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -3.0,
+     "hi": 3.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.395,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.155,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -6.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -12.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -4.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.36,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.4,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -8.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.365,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.3333333333333333,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.04,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -5.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -10.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -4.0,
+     "lo": -12.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.12,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.357": {
+    "n_items": 48,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.115,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.355,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": 0.0,
+     "hi": 4.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.0833333333333335,
+     "lo": 0.0,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -8.333333333333334,
+     "hi": 8.333333333333334,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.145,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.125,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -1.0,
+     "lo": -6.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -2.0,
+     "lo": -12.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.357": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.025,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -6.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -4.0,
+     "lo": -12.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.357": {
+    "n_items": 200,
+    "fK": {
+     "point": 0.6666666666666666,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.03,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "cnt": {
+     "point": -2.0,
+     "lo": -9.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": -1.0,
+     "lo": -4.5,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -1.5,
+     "lo": -4.5,
+     "hi": 1.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:json_kv|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_nq|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.035,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.375,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 3.0,
+     "lo": -2.0,
+     "hi": 9.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 6.0,
+     "lo": -4.0,
+     "hi": 18.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_triviaqa|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.16,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.35,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": -8.0,
+     "hi": 14.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_hotpotqa|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.3,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -2.0,
+     "lo": -8.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:kilt_popqa|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.125,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.39,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": -6.0,
+     "hi": 12.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_coarse|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.8333333333333334,
+     "lo": 0.0,
+     "hi": 1.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "fS": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.355,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 5.0,
+     "lo": 0.0,
+     "hi": 11.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 10.0,
+     "lo": 0.0,
+     "hi": 22.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 6.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_trec_fine|5.762": {
+    "n_items": 48,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.035,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -3.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 2.0833333333333335,
+     "lo": -6.25,
+     "hi": 10.416666666666666,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.166666666666667,
+     "lo": 0.0,
+     "hi": 12.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_banking77|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.15,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.34,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": -3.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": -6.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 2.0,
+     "lo": 0.0,
+     "hi": 10.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "H:icl_clinic150|5.762": {
+    "n_items": 50,
+    "fK": {
+     "point": 0.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.1,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": null,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 1.0,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": 4.0,
+     "lo": 0.0,
+     "hi": 12.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   },
+   "L:trec|5.762": {
+    "n_items": 200,
+    "fK": {
+     "point": 1.0,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.115,
+     "status": "unbounded endpoint(s)"
+    },
+    "fS": {
+     "point": 0.5,
+     "lo": "-inf",
+     "hi": "+inf",
+     "undefined_share": 0.09,
+     "status": "unbounded endpoint(s)"
+    },
+    "cnt": {
+     "point": 1.0,
+     "lo": -2.0,
+     "hi": 5.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "corr": {
+     "point": 0.5,
+     "lo": -1.0,
+     "hi": 2.5,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    },
+    "pres": {
+     "point": -0.5,
+     "lo": -2.0,
+     "hi": 0.0,
+     "undefined_share": 0.0,
+     "status": "bounded"
+    }
+   }
+  },
+  "indicators": {
+   "c41_supporting_families": [],
+   "c41_not_fraction_excluded_including_unresolved": [
+    "Recall",
+    "RAG",
+    "ICL",
+    "Few-shot"
+   ],
+   "c41_not_fraction_excluded_strict": [
+    "RAG",
+    "ICL",
+    "Few-shot"
+   ],
+   "c41_metric_definition_used_for_metrics_json": "including_unresolved: a family is counted unless its fraction upper bound is <= 0 at a target budget; families whose fraction is unresolved (empty defined set) are counted, because the registered falsifier (\"each eligible family has a fraction upper bound at or below 0\") is not met by an unresolved family. The strict count (defined and upper bound > 0 at both budgets) is reported alongside.",
+   "c41_refuted_rule": false,
+   "c41_joint_failed_rule": false,
+   "c47_supporting_families": [],
+   "c47_falsifier_met": false,
+   "c47_families_with_pres_ub_nonpos": [
+    "Recall",
+    "Few-shot"
+   ],
+   "c47_falsifier_denominators": {
+    "Recall": {
+     "5.155": {
+      "H:json_kv": 50
+     },
+     "5.762": {
+      "H:json_kv": 50
+     }
+    },
+    "RAG": {
+     "5.155": {
+      "H:kilt_nq": 50,
+      "H:kilt_triviaqa": 50,
+      "H:kilt_hotpotqa": 50,
+      "H:kilt_popqa": 50
+     },
+     "5.762": {
+      "H:kilt_nq": 50,
+      "H:kilt_triviaqa": 50,
+      "H:kilt_hotpotqa": 50,
+      "H:kilt_popqa": 50
+     }
+    },
+    "ICL": {
+     "5.155": {
+      "H:icl_trec_fine": 48,
+      "H:icl_banking77": 50,
+      "H:icl_clinic150": 50
+     },
+     "5.762": {
+      "H:icl_trec_fine": 48,
+      "H:icl_banking77": 50,
+      "H:icl_clinic150": 50
+     }
+    },
+    "Few-shot": {
+     "5.155": {
+      "L:trec": 200
+     },
+     "5.762": {
+      "L:trec": 200
+     }
+    }
+   },
+   "cells_all_three_lb_pos": [],
+   "helmet_eligible": [
+    "Recall",
+    "RAG",
+    "ICL"
+   ],
+   "longbench_eligible": [
+    "Few-shot"
+   ]
+  }
+ },
+ "secondary": {
+  "available": false,
+  "n_eligible_cells": 0,
+  "derived_from": "secondary_inventory.json",
+  "criteria": "A cell (arm in {knapsack, s0le}, target budget, margin bin) is eligible only if it has >= 20 items in EACH FP16 stratum, where an item counts when (i) FP16 full-label scores exist for every class of the task under the archived label map (map k=0), (ii) those scores were computed on the same hardware as the archived official answers (A100), (iii) FP16 has an official scored answer on the same prompt hash (archived A100 run) and its full-label argmax equals that answer (prereg matching rule), and (iv) the arm has an official scored answer on the same prompt hash. The \"relaxed\" count drops (ii) and uses the L40S identity-map greedy prediction as the FP16 answer; it is descriptive only and does not enter metrics."
+ }
+}

@@ -1,0 +1,689 @@
+{
+ "budget": "5.762",
+ "cond": "knee",
+ "delta_pp": 5.0,
+ "reps": 24,
+ "alpha": -5.360724484916897,
+ "p0": 0.012,
+ "B": 500,
+ "quantile": 0.00625,
+ "secs": 169.78873896598816,
+ "power_both": 0.0,
+ "win_mean": 0.0,
+ "win_raw": 0.041666666666666664,
+ "recovered": 0.875,
+ "rows": [
+  {
+   "rep": 0,
+   "planted": 204,
+   "found": [
+    [
+     89,
+     3
+    ],
+    [
+     204,
+     3
+    ],
+    [
+     240,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 0.5852046864948064,
+   "gain_raw": -0.1742796003709639,
+   "lb_mean": -1.9680547710859653,
+   "lb_raw": -1.7685885724641934,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.022705078125
+  },
+  {
+   "rep": 1,
+   "planted": 161,
+   "found": [
+    [
+     79,
+     3
+    ],
+    [
+     161,
+     3
+    ],
+    [
+     173,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 0.9307071302064074,
+   "gain_raw": -0.8329697234427829,
+   "lb_mean": -5.943864495796563,
+   "lb_raw": -3.0079150495225844,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.021728515625
+  },
+  {
+   "rep": 2,
+   "planted": 172,
+   "found": [
+    [
+     39,
+     3
+    ],
+    [
+     62,
+     3
+    ],
+    [
+     172,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 3.0748378595656907,
+   "gain_raw": 1.3291423589572742,
+   "lb_mean": -1.9646931946630308,
+   "lb_raw": -0.26674157825342615,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.01806640625
+  },
+  {
+   "rep": 3,
+   "planted": 11,
+   "found": [
+    [
+     11,
+     3
+    ],
+    [
+     91,
+     3
+    ],
+    [
+     139,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": -2.676795047495866,
+   "gain_raw": -1.8218804280140803,
+   "lb_mean": -9.670177537882882,
+   "lb_raw": -5.201704141128669,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.018798828125
+  },
+  {
+   "rep": 4,
+   "planted": 179,
+   "found": [
+    [
+     63,
+     3
+    ],
+    [
+     149,
+     4
+    ],
+    [
+     179,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 2.469948746941299,
+   "gain_raw": -2.281000630822814,
+   "lb_mean": -6.522946306004026,
+   "lb_raw": -7.1669301064712565,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.013916015625
+  },
+  {
+   "rep": 5,
+   "planted": 107,
+   "found": [
+    [
+     58,
+     3
+    ],
+    [
+     107,
+     3
+    ],
+    [
+     126,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 5.393140756705212,
+   "gain_raw": 1.000525321273682,
+   "lb_mean": -0.2935494854458146,
+   "lb_raw": -0.29525300616022865,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.022705078125
+  },
+  {
+   "rep": 6,
+   "planted": 163,
+   "found": [
+    [
+     124,
+     3
+    ],
+    [
+     139,
+     3
+    ],
+    [
+     163,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 3.5627345244089765,
+   "gain_raw": -0.464457903073189,
+   "lb_mean": -4.794529477755227,
+   "lb_raw": -3.9919795326989513,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.01708984375
+  },
+  {
+   "rep": 7,
+   "planted": 229,
+   "found": [
+    [
+     79,
+     3
+    ],
+    [
+     108,
+     3
+    ],
+    [
+     229,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 0.7651291762399266,
+   "gain_raw": 1.064565455256874,
+   "lb_mean": -3.420750355126122,
+   "lb_raw": -1.196789354118599,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.031982421875
+  },
+  {
+   "rep": 8,
+   "planted": 87,
+   "found": [
+    [
+     87,
+     3
+    ],
+    [
+     102,
+     3
+    ],
+    [
+     199,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 1.7979409959581163,
+   "gain_raw": 0.16389922949113545,
+   "lb_mean": -1.632356705764929,
+   "lb_raw": -1.9185139327045284,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.015869140625
+  },
+  {
+   "rep": 9,
+   "planted": 168,
+   "found": [
+    [
+     116,
+     3
+    ],
+    [
+     152,
+     3
+    ],
+    [
+     179,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": -14.928558169032005,
+   "gain_raw": -8.468804357872493,
+   "lb_mean": -35.92376675478808,
+   "lb_raw": -21.20495734121877,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": false,
+   "mean_wrong_disc": 0.01953125
+  },
+  {
+   "rep": 10,
+   "planted": 161,
+   "found": [
+    [
+     161,
+     3
+    ],
+    [
+     168,
+     3
+    ],
+    [
+     238,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 4.999191582608385,
+   "gain_raw": 0.6378275026736202,
+   "lb_mean": -1.5947200540588342,
+   "lb_raw": -1.4894211831399469,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.01806640625
+  },
+  {
+   "rep": 11,
+   "planted": 169,
+   "found": [
+    [
+     69,
+     3
+    ],
+    [
+     169,
+     3
+    ],
+    [
+     226,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 3.0610845603189993,
+   "gain_raw": 0.4966084015623351,
+   "lb_mean": -2.30386934957583,
+   "lb_raw": -1.630951029138658,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.013671875
+  },
+  {
+   "rep": 12,
+   "planted": 149,
+   "found": [
+    [
+     139,
+     3
+    ],
+    [
+     149,
+     3
+    ],
+    [
+     247,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 0.5816663283320622,
+   "gain_raw": -0.7794711695023366,
+   "lb_mean": -4.202171113313933,
+   "lb_raw": -2.331030870263916,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.020263671875
+  },
+  {
+   "rep": 13,
+   "planted": 25,
+   "found": [
+    [
+     1,
+     3
+    ],
+    [
+     25,
+     3
+    ],
+    [
+     106,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 3.8499430778084633,
+   "gain_raw": 2.070378481882834,
+   "lb_mean": -0.722153773594857,
+   "lb_raw": -0.2746189275120056,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.023193359375
+  },
+  {
+   "rep": 14,
+   "planted": 45,
+   "found": [
+    [
+     134,
+     4
+    ],
+    [
+     139,
+     4
+    ],
+    [
+     173,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": -9.204174735044178,
+   "gain_raw": -3.8777907146284445,
+   "lb_mean": -16.86442048170209,
+   "lb_raw": -6.988802373098373,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": false,
+   "mean_wrong_disc": 0.02197265625
+  },
+  {
+   "rep": 15,
+   "planted": 230,
+   "found": [
+    [
+     149,
+     3
+    ],
+    [
+     199,
+     3
+    ],
+    [
+     230,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 5.548413083708313,
+   "gain_raw": 0.3203287783740256,
+   "lb_mean": -2.7962873851059995,
+   "lb_raw": -4.14434454521708,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.0185546875
+  },
+  {
+   "rep": 16,
+   "planted": 77,
+   "found": [
+    [
+     77,
+     3
+    ],
+    [
+     114,
+     3
+    ],
+    [
+     169,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 1.8465041601667478,
+   "gain_raw": 3.268989389241864,
+   "lb_mean": -2.883882637745638,
+   "lb_raw": -0.058813388466596,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.026123046875
+  },
+  {
+   "rep": 17,
+   "planted": 199,
+   "found": [
+    [
+     39,
+     3
+    ],
+    [
+     169,
+     4
+    ],
+    [
+     199,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 5.465397114582704,
+   "gain_raw": 1.9303451628421424,
+   "lb_mean": -0.3019715743344778,
+   "lb_raw": 0.28907990287379637,
+   "win_mean": false,
+   "win_raw": true,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.021728515625
+  },
+  {
+   "rep": 18,
+   "planted": 192,
+   "found": [
+    [
+     127,
+     3
+    ],
+    [
+     192,
+     3
+    ],
+    [
+     296,
+     4
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 0.015986850073332892,
+   "gain_raw": 0.9258900548502105,
+   "lb_mean": -3.2090747141385823,
+   "lb_raw": -0.7770629152471058,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.018798828125
+  },
+  {
+   "rep": 19,
+   "planted": 75,
+   "found": [
+    [
+     75,
+     3
+    ],
+    [
+     106,
+     3
+    ],
+    [
+     162,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 1.5879505210452596,
+   "gain_raw": 1.129444311058923,
+   "lb_mean": -1.8568415608670976,
+   "lb_raw": -0.8593648431459715,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.016357421875
+  },
+  {
+   "rep": 20,
+   "planted": 199,
+   "found": [
+    [
+     96,
+     4
+    ],
+    [
+     173,
+     4
+    ],
+    [
+     199,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 2.6334419846534733,
+   "gain_raw": 1.2770463103129566,
+   "lb_mean": -1.7705355770885935,
+   "lb_raw": -0.7147288165791056,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.01708984375
+  },
+  {
+   "rep": 21,
+   "planted": 94,
+   "found": [
+    [
+     2,
+     3
+    ],
+    [
+     72,
+     3
+    ],
+    [
+     94,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 2.2605251407359113,
+   "gain_raw": -0.5759169274909444,
+   "lb_mean": -2.629896257245823,
+   "lb_raw": -2.314004059287893,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.014892578125
+  },
+  {
+   "rep": 22,
+   "planted": 112,
+   "found": [
+    [
+     2,
+     4
+    ],
+    [
+     96,
+     4
+    ],
+    [
+     112,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": 3.954153257346682,
+   "gain_raw": 0.5834255326469222,
+   "lb_mean": -1.6091966160879565,
+   "lb_raw": -0.9682132520425417,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": true,
+   "mean_wrong_disc": 0.01953125
+  },
+  {
+   "rep": 23,
+   "planted": 236,
+   "found": [
+    [
+     62,
+     3
+    ],
+    [
+     87,
+     3
+    ],
+    [
+     199,
+     3
+    ]
+   ],
+   "k": 3,
+   "gain_mean": -2.5118878607213855,
+   "gain_raw": -0.8954067396541516,
+   "lb_mean": -8.099878372172633,
+   "lb_raw": -4.451150849164376,
+   "win_mean": false,
+   "win_raw": false,
+   "win_both": false,
+   "recovered": false,
+   "mean_wrong_disc": 0.016357421875
+  }
+ ]
+}

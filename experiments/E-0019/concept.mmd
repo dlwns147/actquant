@@ -1,0 +1,12 @@
+flowchart LR
+  D[Disjoint gov_report docs, 4096 tokens] --> F[FP16 Qwen3-8B]
+  D --> K[knapsack]
+  D --> S[s0le]
+  F --> E["error e at J-mask positions"]
+  K --> E
+  S --> E
+  F --> V["own top-5 competitor directions (changed: per position)"]
+  E --> A["A projected"]
+  E --> T["T total"]
+  E --> L["L logit-scale"]
+  E --> W["top-1 winner change"]

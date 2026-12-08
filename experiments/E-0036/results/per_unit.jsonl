@@ -1,0 +1,16 @@
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-8", "value": 0.5310393306456078}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-9", "value": 0.5366082814611425}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-10", "value": 0.5617597915785459}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-11", "value": 0.5360710063282194}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-12", "value": 0.5054229889846427}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-13", "value": 0.5000995034734805}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-14", "value": 0.5276036347580952}
+{"metric": "joint_gain_mask_on", "group": "joint_vs_simple", "unit": "doc-15", "value": 0.6627210472802958}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-8", "value": 0.5226427362674184}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-9", "value": 0.5287821066988563}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-10", "value": 0.5579309590437547}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-11", "value": 0.5320668659470572}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-12", "value": 0.5037665670002835}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-13", "value": 0.48448891397394267}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-14", "value": 0.5232354101994126}
+{"metric": "joint_gain_mask_off", "group": "joint_vs_simple", "unit": "doc-15", "value": 0.6546322437343587}

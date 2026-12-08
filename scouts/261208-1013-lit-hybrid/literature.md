@@ -1,0 +1,218 @@
+# Literature map: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet; quantization; KV cache
+
+34 papers (newest 2026-12); showing 34. Ids listed here need not be searched again.
+
+- arXiv:2612.03029 (2026-12) Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error
+  - result: Across eight models, token grouping gave lower two-bit key loss than the centered channel-grouped layout. In Qwen2.5, shifted coordinates accounted for nearly all four-bit recovery.
+  - assumption: Rounding can convert a persistent channel offset into position-dependent relative-logit error.
+  - endpoint: Prediction loss under coordinate substitution after fitting complete quantization grids.
+  - open: When the same mechanism changes a generated answer under joint compression.
+- arXiv:2612.04275 (2026-12) Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization
+  - result: Regrouping changes reconstruction and correction | evidence: Matched-bit benchmark comparisons
+  - assumption: Cached key tokens share block scales
+  - endpoint: Multimodal generation
+  - open: Reconstruction and corrected attention quality can disagree
+- arXiv:2611.11079 (2026-11) When Calibration Data Matter in Sub-4-Bit Language Model Quantization
+  - result: Task-informed calibration improved two-bit SignRound V2 by 1.83 points averaged across ten tasks and six models. Incorrect answer designations retained about 90% of the gain.
+  - assumption: Coverage of fragile task families in calibration can influence quantizer fitting.
+  - endpoint: Downstream task accuracy following weight quantization.
+  - open: A benchmark-free rule for choosing among fixed joint allocations.
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: Joint agent-layer bit allocation under a shared budget from a calibration-free local attention-error bound (numbers not read)
+  - assumption: The local attention-error bound tracks task loss
+  - endpoint: Multi-agent tasks
+  - open: Whether the bound tracks answer identity
+- arXiv:2610.09827 (2026-10) Dual-QK: Sharp Queries and Flat Keys for Prunable 2-bit KV Caches
+  - result: At 40% query-channel sparsity, Dual-QK beats OSCAR on most evaluated tasks. At 128K it reports 6.8× cache compression and an estimated 8.3× reduction in cache reads versus unpruned BF16.
+  - assumption: Calibrated paired transforms can flatten key scales while concentrating enough query energy for dynamic pruning.
+  - endpoint: Generative benchmark accuracy and long-context retrieval across four models, with separate storage and read-volume measurements.
+  - open: Dynamic read-time pruning can revisit the channel choice. A persistent ThinK mask commits storage before later queries arrive.
+- arXiv:2610.11245 (2026-10) Read What Matters: Query-Adaptive Quantization for KV Caches
+  - result: Across six base models, reading four bits on average from eight stored bits increased C4 perplexity by at most 0.66% relative to the 16-bit cache.
+  - assumption: Progressive codes permit query-dependent reads under a separate retained-capacity budget.
+  - endpoint: C4 perplexity at specified stored and fetched bits, plus long-context QA and retrieval.
+  - open: Whether adaptive reads win when retained bytes are the binding deployment constraint.
+- arXiv:2609.24322 (2026-09) The Undetected Damage of Quantization on Retrieval and How to Fix It
+  - result: margin between top two scores governs retrieval damage | evidence: reported results (paper)
+  - assumption: top-1 survives only if gap exceeds twice the largest rounding error
+  - endpoint: quantized classification and retrieval models
+  - open: models not named on the page
+- arXiv:2610.08811 (2026-09) KVFetch: Temporal Prefetching for the Missing Half of KV Cache Compression
+  - result: Positional prefetch raised RULER-16K verbatim copying from 0.8 to 78.4 and the 13-task mean by 8.4 points under the paper's iso-budget control.
+  - assumption: A copy trajectory has already formed and an evicted successor can be recalled.
+  - endpoint: Generated retrieval answers at 16K, including separate multi-needle tasks.
+  - open: Mid-copy selection of a different, still-resident source.
+- arXiv:2610.02235 (2026-09) One Distribution, Two Channels: Coverage-Calibrated KV Retention and Compensation
+  - result: Eviction error = evicted mass x directional gap; up to +3.78 RULER at 90% compression
+  - assumption: Exact factorization of eviction error
+  - endpoint: RULER, LongBench
+  - open: Tokens only; no quantization interaction
+- arXiv:2608.21019 (2026-08) Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models
+  - result: Calibration mixtures affect preservation of answerability boundaries | evidence: Quantization experiments and ablations
+  - assumption: Target behavior can be expressed by scored answers
+  - endpoint: Weight quantization and uncertainty-score preservation
+  - open: Findings depend on the calibration target
+- arXiv:2608.04074 (2026-08) Spend Bits Where Queries Look
+  - result: attention-product distortion becomes MSE in a transform domain; at 2 bits/element recovers most retrieval accuracy lost by scalar quantization
+  - assumption: high-resolution quantization model
+  - endpoint: long-context retrieval accuracy
+  - open: low-rate validity; competitor-key margins not measured
+- arXiv:2608.02691 (2026-08) Output-Aware Rotation for INT2 KV-Cache Quantization
+  - result: Learned INT2 rotations improved both QuaRot and OSCAR across three models and five reasoning and coding benchmarks.
+  - assumption: Post-output-projection attention error supplies a useful objective for learning rotations.
+  - endpoint: Reasoning, coding and long-context retrieval after KV rotation.
+  - open: Whether this objective orders intact allocations that also change weights and pruning.
+- arXiv:2608.25188 (2026-08) Transforms for LLM Quantization: The Great Inversion and Format Co-Design
+  - result: Survey of 200 works / 43 transforms; allocation-flexible coding favours energy concentration, shared-scale grouped quantization favours flattening; no general optimality transfer between the two
+  - assumption: High-rate Gaussian source for transform coding; one absmax scale per group
+  - endpoint: Theory and taxonomy
+  - open: Which objective governs when pruning (wants concentration) and grouped quantization (wants flatness) act together
+- arXiv:2607.08734 (2026-07) The Illusion of Equivalency: Statistical Characterization of Quantization Effects in LLMs
+  - result: Across 8- to 2-bit settings, correct-item identity changes even when aggregate accuracy and perplexity are preserved. Q/K projections show greater sensitivity than V/O projections.
+  - assumption: Agreement on individual correct predictions captures behavioral changes that aggregate scores conceal.
+  - endpoint: Overlap of correct predictions on labeled items and statistical changes in attention projections.
+  - open: Projection sensitivity alone cannot tell whether a Q/K precision gain reaches the answer through attention arithmetic or pruning decisions.
+- arXiv:2607.00908 (2026-07) Beyond Activation Alignment: The Alignment-Diversity Tradeoff in Task-Aware LLM Quantization
+  - result: perplexity-based sensitivity has tau near 0 with reasoning influence | evidence: reported results (paper)
+  - assumption: uses task data and a gradient-trace alignment criterion
+  - endpoint: LLaMA-3-8B and Qwen2.5-7B mixed-precision, reasoning tasks
+  - open: target-only calibration hurts
+- arXiv:2607.23047 (2026-07) MixQuant: Adaptive Mixed-Precision Quantization for Large Language Models
+  - result: A separate greedy solve selects the highest-ranked upgrade that fits | evidence: Model experiments and comparison with an integer linear programming solver
+  - assumption: Shared calibration with a specified deployment cap
+  - endpoint: Weight-only allocation across memory caps
+  - open: Componentwise nesting across caps is not guaranteed
+- arXiv:2606.09864 (2026-06) Alignment Collapse Under KV Cache Quantization: Diagnosis and Mitigation
+  - result: The November revision reports 15.2% lost refusals on Mistral-7B at 1.03× perplexity. A 20-prompt diagnostic predicted the mitigation direction on nine primary models and one held-out model.
+  - assumption: Calibration prompts expose the activation channels carrying the refusal decision.
+  - endpoint: Refusal behavior across 1,894 prompts and eleven instruction-tuned models, with recovery measured after mitigation.
+  - open: Whether a similarly identifiable decision subspace transfers across retrieval, classification, generation and reranking remains unresolved.
+- arXiv:2606.24033 (2026-06) RoPE-Aware Bit Allocation for KV-Cache Quantization (Block-GTQ)
+  - result: per-RoPE-block key bits from Q/K second-moment energy; NIAH 6-task avg 70.6 -> 97.4 (fp16 99.6) and LongBench-EN 36.87 -> 53.31 (fp16 59.83) on Llama-3.1-8B K2V2; RoPE-logit MAE -32 to -80% vs uniform TQ-MSE
+  - assumption: key error that matters is energy-weighted logit error; values uniform
+  - endpoint: RoPE-logit MAE per layer; NIAH, LongBench-EN, AIME
+  - open: keys only; no pruning, no weights; calibration-sensitive at 2 bits
+  - contradicts: arXiv:2407.21018 (implicitly: importance is static, not query-driven)
+- arXiv:2606.00206 (2026-06) Quantized Reasoning Models Think They Need to Think Longer, but They Do Not
+  - result: 3-bit AWQ vs BF16 under identical prefixes: largest KL at forking or hesitation tokens ('Wait', 'Alternatively'); formatting and math tokens nearly unchanged
+  - assumption: quantization damage concentrates at high-uncertainty tokens
+  - endpoint: per-token KL, reasoning length, accuracy
+  - open: long-context retrieval decisions, which are low-entropy at the LM head yet wrong in identity
+- arXiv:2510.00636 (2025-10) Expected Attention: KV Cache Compression by Estimating Attention from Future Queries Distribution
+  - result: Forecast query statistics to score cached tokens | evidence: Method paper
+  - assumption: Future queries follow a predictable distribution
+  - endpoint: Token eviction
+  - open: Tokens, not channels
+- arXiv:2505.20276 (2025-05) Does quantization affect models' performance on long-context tasks?
+  - result: Compression can impair long-context performance | evidence: Multi-model quantization evaluation
+  - assumption: Effects vary by model and task
+  - endpoint: Long inputs and long outputs
+  - open: Comparison does not isolate attention keys
+- arXiv:2505.10938 (2025-05) Accurate KV Cache Quantization with Outlier Tokens Tracing
+  - result: outlier tokens distort shared ranges; excluded from quantization | evidence: benchmarks
+  - assumption: few tokens deviate from channel pattern
+  - endpoint: LLM KV cache quantization
+  - open: no allocation-ordering test
+- arXiv:2502.04420 (2025-02) KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference
+  - result: Reported nearly lossless math reasoning at average KV precisions of 3.25 bits on Llama-3.1-8B-Instruct and 4.0 bits on Qwen2.5-7B-Instruct.
+  - assumption: Layer sensitivity patterns support offline selection of reusable K/V precision pairs.
+  - endpoint: Model-level reasoning quality and serving throughput.
+  - open: Prospective selection under a joint weight, cache and pruning cap.
+- arXiv:2502.01563 (2025-02) Massive Values in Self-Attention Modules are the Key to Contextual Knowledge Understanding
+  - result: Massive values concentrate in low-frequency Q/K regions (not V); disrupting them breaks passkey retrieval and contextual tasks, while parametric recall changes only slightly; AWQ and SmoothQuant, which protect them, keep contextual performance
+  - assumption: Disrupting the massive values isolates their function
+  - endpoint: Contextual vs parametric task accuracy
+  - open: Graded quantization error versus disruption; whether the copy pointer lives in these values
+- arXiv:2406.13555 (2024-06) BiLD: Bi-directional Logits Difference Loss for Large Language Model Distillation
+  - result: pairwise top-k logit-difference loss | evidence: method paper
+  - assumption: top-k logit differences carry teacher knowledge
+  - endpoint: LLM distillation
+  - open: not about quantization allocation
+- arXiv:2405.20835 (2024-05) Outliers and Calibration Sets have Diminishing Effect on Quantization of Modern LLMs
+  - result: Some newer models resist calibration variation | evidence: Multi-model empirical comparison
+  - assumption: Model families differ in activation outliers
+  - endpoint: Post-training quantization
+  - open: Robustness depends on model
+- arXiv:2405.00632 (2024-05) When Quantization Affects Confidence of Large Language Models?
+  - result: Quantization lowers confidence in true labels, mostly on items already uncertain | evidence: Empirical comparison across models
+  - assumption: Full-precision confidence as reference
+  - endpoint: 4-bit GPTQ LLMs
+  - open: Does not separate per-class offsets from ordering
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+- arXiv:2311.09755 (2023-11) On the Impact of Calibration Data in Post-training Quantization and Pruning
+  - result: Calibration variation can change performance | evidence: Empirical comparison
+  - assumption: Calibration samples determine measured activations
+  - endpoint: Post-training model compression
+  - open: Relative sensitivity of two fixed allocations is unknown
+- arXiv:1811.08886 (2018-11) HAQ: Hardware-Aware Automated Quantization with Mixed Precision
+  - result: Layerwise precision policies adapt to resource constraints. | evidence: Hardware simulation and model accuracy experiments
+  - assumption: The hardware simulator supplies deployment feedback.
+  - endpoint: Hardware-aware mixed-precision neural-network inference
+  - open: Transfer to long-context language-model decision thresholds was not tested.
+- arXiv:1807.08305 (2018-07) Hardware-Limited Task-Based Quantization
+  - result: minimize distortion of the task projection, not of the signal | evidence: theory + simulation
+  - assumption: linear task function of the signal
+  - endpoint: signal processing, quantizer design
+  - open: nonlinear tasks
+- doi:10.18653/v1/2025.findings-emnlp.515 () FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference
+  - result: margin-based quantization objective | evidence: method paper
+  - assumption: top-k ranking matters under key quantization
+  - endpoint: KV cache retrieval
+  - open: attention ranking, not output decisions
+- doi:10.1007/s10791-026-10580-5 () PRISM a diagnostic framework for parametric recall degradation in quantized large language models
+  - result: Reduced memory competition can inflate contextual obedience | evidence: Closed-book, conflict and novel-fact probes
+  - assumption: Closed-book queries measure retained factual recall
+  - endpoint: Weight quantization and contextual knowledge conflict
+  - open: The effect depends on model and quantizer
+- doi:10.18653/v1/2026.eacl-industry.9 () KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: Weight and cache choices change the Pareto frontier | evidence: Long-context evaluations
+  - assumption: Candidate systems compared for memory and accuracy
+  - endpoint: Joint weight and cache compression
+  - open: Evidence co-membership is outside the targeted comparison
+
+## Searches already made
+
+- site:arxiv.org SparK query aware unstructured key channel pruning NOVA-KV query covariance low rank key quantization -> Calibration query statistics already guide low-bit key compression. The proposed evidence must isolate the final mask or show a decision gain from the transferred source against a direct rival.
+- LLM key cache static shared channel mask offline calibration LeanK query statistics channel pruning quantization -> Only a gain over same-document full-prompt moments plus an allocation change would be new.
+- Dual-QK Sharp Queries and Flat Keys for Prunable 2-bit KV Caches -> Post-dequantization clearing of pruned coordinates is not studied there.
+- EvoPress 2410.14649 arxiv accurate dynamic model compression evolutionary search mutations budget full candidate evaluations quantization pruning -> EvoPress provides a precedent for structured feasible proposals and leaves the downstream value of changing precision-count profile weights under equal full-document evaluation cost untested.
+- mixed-precision quantization KV cache and weights joint search LLM linkage-aware evolutionary dependency between layers allocation -> No work found that uses a measured causal graph to guide joint weight, KV and pruning proposals; nearest rivals are layer-clustering and depth-neighbour proposals. Titles for the three ids above are from search snippets, not fully verified (KVTuner and KVmix titles abbreviated).
+- fake quantization vs real quantized kernel accuracy discrepancy KV cache mixed-precision configuration ranking -> Generic fake-versus-real gaps are documented. No result on allocation-rank preservation for KV-cache or mixed-precision configurations turned up, so the gap's novelty is unresolved but its expected size is small.
+- grouped query attention shared value quantization error sibling query heads joint output projection alignment downstream allocation ranking mixed precision value cache -> The projection geometry is established. The located sources do not establish a complete-answer ranking reversal from shared value error.
+- KV cache grouped query attention shared value distortion output aware quantization angular projected error cross head interference FLAT LLM attention weighted value projection 2604.11501 2610.03027 -> Joint projected distortion already informs quantized layout selection in neighboring work. The papers located leave open whether a head-independent screen discards a better intact equal-memory allocation on complete answers.
+- grouped query attention KV quantization output projection grouped value compression joint least squares layerwise sensitivity KVTuner -> Layer-wise selection is established. A head-independent failure needs a specific screening rule that can change which feasible allocation survives.
+- KV cache grouped query attention shared value distortion output aware quantization angular projected error cross head interference -> Joint projected distortion exists in neighbouring work. No located paper compares an independent-head screen with a joint screen on complete answers at equal memory. These results are taken from the review's search, not rerun this session.
+- grouped query attention KV quantization output projection layerwise sensitivity KVTuner -> Layer-wise selection is established; a head-independent failure needs a specific screen that changes which feasible allocation survives.
+- KV cache mixed precision per KV head head-wise value bitwidth head importance HeadKV quantization value head bit allocation arxiv; LLM KV cache quantization head-wise bit allocation value tensor mixed precision head-level sensitivity GQA KVTuner attention head quantization arxiv -> The axis at which bits are assigned can differ from the axis at which sensitivity is measured. The verified layer-wise precedent does not isolate shared-value alignment in complete-answer ordering.
+- KV cache quantization sequential residual cache window length attention sink KIVI Reno KV latency fixed memory value quantization arxiv; KV cache quantization residual window policy boundary equal budget exact match quantization timing KIVI progressive window scale timing paper; arXiv:2402.02750 -> A residual-window sweep alone has direct prior work and supplies no distinct gap for this thread.
+- LLM joint mixed precision weight KV cache pruning architecture search asymmetric K V projection outlier ThinK KVTuner interaction weight cache -> Layerwise KV sensitivity and query-driven pruning are established. Neither result isolates the effect of weight precision on which channels survive.
+- 2026 arXiv quantization long context retrieval attention routing QK quantization correlated error key cache October November 2026 LLM quantization allocation -> Dual-QK establishes a conflict between quantization and pruning geometry. ReadKV establishes a benefit at matched read bandwidth. Neither tests a mask transplant at matched resident bytes.
+- LLM quantization decision metric benchmark free downstream quantization evaluation reasoning 2026 intervention in context learning functional evaluation quantized weights KV cache -> Correctness agreement requires labels. The causal mitigation evidence for low-dimensional decision features concerns refusal behavior. Neither establishes a general benchmark-free allocation metric.
+- KV cache pruning quantized query changes selected indices quantization before eviction selection policy quantization noise importance ranking KV pruning clean queries joint compression indices -> Future-query drift is a credible rival. These hits address which token windows to retain or recover. The proposed intervention holds each reader fixed and exchanges channel indices.
+- ThinK key channel pruning quantized weight mask ranking quantization induced selection errors joint quantization pruning KV cache selection order KVPruner ZipCache MiKV -> No direct test of the reciprocal mask intervention surfaced in this search.
+- mixed precision weight KV cache pruning ThinK joint allocation search ACTQUANT AMAQ compression NSGA weight cache pruning LLM joint search 2026 -> The closest search results optimize structural pruning or weight-only precision. Neither hit establishes how a weight-induced change in a cache mask affects a generated answer.
+- ThinK pruning key cache channel overlap static channels across prompts dynamic channel masks same accuracy key channel pruning offline static KV cache dimensions calibration query overlap static mask comparison Qwen long context -> LeanK directly tests static versus dynamic channel masks. It leaves open whether the benefit of increasing only the mask scorer’s weight precision transfers between documents.
+- quantized weights QK projection channel mask selection ThinK KV cache pruning mask transplant quantization static dynamic channel selection accuracy comparison mask across samples key cache Squeezed Attention -> No direct donor-document by donor-precision intervention surfaced.
+- joint mixed-precision weight quantization KV cache bits pruning allocation memory budget search LLM 2026 -> no paper searches weight bits, KV bits/groups and K-channel pruning jointly under one memory cap; 2606.07819 fixes KV at INT4
+- KV cache key quantization retrieval heads copy errors long-context needle prefix confusion -> no study of prefix-sharing competitor keys or copy-suffix errors under quantization
+- quantization error forking tokens decision tokens greedy divergence 2026 -> all locate decisions at the LM head or token level; none tests position-level retrieval decisions
+- quantization improves in-context learning over FP16 label bias -> gains over FP16 are treated as noise or artifacts, not explained
+- quantization near-duplicate keys shared prefix attention logit gap induction head -> no metric on the position-argmax margin against competitor keys
+- weight and KV cache quantization interaction non-additive -> no measured weight x KV interaction at the decision level
+- KV cache compression retrieval multi-token value copying retrieval heads long context quantization failure -> The paper separates continuation loss from initial mislocalization. Its multi-needle result makes a correct-looking prefix insufficient evidence of a mid-copy switch.
+- ThinK thinner key cache query channel pruning quantization rotation attention output error joint pruning quantization KVTuner search -> E-0037 compares transfer of a layer's bits and pruning depth with overlap of channel identities. A stable depth can coexist with query-specific masks. E-0036's joint advantage over a simple rule does not by itself establish interaction.
+- KV cache quantization pruning joint rotated keys query aware attention compression attention output error value aware asymmetric TurboQuant -> ReadKV distinguishes bits stored from bits read. OptR already optimizes errors after the output projection. The local-affine study shows that the affected coordinates and grouping layout matter. E-0028's range exposure alone gives no prediction for which complete allocation wins.
+- quantization changes in context learning classification label task accuracy perplexity calibration LLM quantization errors flip -> Reconstruction error and accuracy can move differently. This accommodates E-0019 and the archive's prose-fidelity reversals but leaves the direction of specific class decisions unexplained. E-0015 and the ICL first-token result also show why a shared format token cannot identify that decision. The observed task tradeoffs and E-0025's weak held-out gains do not establish a transferable selector.
+- KV cache quantization mixed precision allocation 2026 arXiv attention logit margin competitor keys retrieval -> Neither measures competitor-key margins; allocation is by query relevance and quantization difficulty, or by a local attention-error bound.
+- joint weight quantization KV cache precision key channel pruning search memory budget long-context LLM arXiv 2026 -> Still no joint W + KV-bits/groups + K-channel-pruning search under one cap.
+- rotation Hadamard KV cache quantization RoPE frequency channel pruning theory arXiv November 2026 -> Why post-RoPE Hadamard hurts long-context retrieval; whether energy-based allocation and pruning scores count decision-invisible carrier energy.
+- retrieval heads quantization sensitivity long-context KV cache copy heads induction heads bit allocation 2026 -> A retrieval cliff that does not depend on bit width (int8 = int4) is unexplained.
+- mixed-precision quantization search proxy metric fails to predict downstream accuracy perplexity KL ranking LLM 2026 arXiv -> Block-local proxy improves 4.6x while perplexity rises 32x; the role-aware rule is untested on KV and pruning axes.
+- KV cache quantization error grows with relative distance RoPE low-frequency channels long-range retrieval position-dependent precision 2026 -> No measurement of key-error impact against distance.
+- key cache mean subtraction softmax shift invariance quantization channel pruning importance score common-mode key bias 2026 arXiv -> Invariance is shown only for a token-shared shift; no pruning or allocation score removes the position-rotating carrier.
+- needle retrieval failure extreme value distractor logits quantization noise context length theory attention dilution 2026 -> No theory links quantization noise, distractor count and length to the retrieval cliff.
+- KV cache quantization copy errors induction heads previous-token heads high-frequency RoPE dimensions pruning breaks copying 2026 -> No paper links KV compression of high-frequency RoPE pairs to copy or pointer failures

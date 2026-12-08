@@ -1,0 +1,73 @@
+iteration: 2
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0014
+      - C-0022
+      - C-0023
+      reason: Execute the locked 0-GPU-h E-0001 audit (fresh-item inventory, replay
+        audit, joint §7 power) before any GPU spend on pools or PoCs
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S7
+      focus:
+      - C-0014
+      - C-0022
+      - C-0023
+      reason: '[INFER] E-0001 can identify a task with no fresh items or, given complete
+        coverage and paired archives, estimate the margin the joint charter verdict
+        can detect.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      escalate: true
+      escalate_reason: '[OBS:STATE.yaml] Retain the existing non-blocking PI review
+        of the twice-rejected synthesis.'
+guard_notes: []
+focus:
+- C-0014
+- C-0022
+- C-0023
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 7
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 150
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 14.9907
+  tokens_cap: null
+  tokens_in: 17044392
+  tokens_out: 214366
+  agent_secs: 2766.8
+synthesis:
+  iter: 2
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.2.0
+prompts_sha: 070e3a7952e2
+t: '2026-12-02T13:20:11'

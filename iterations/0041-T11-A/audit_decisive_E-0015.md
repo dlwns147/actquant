@@ -1,0 +1,12 @@
+**The decisive audit is blocked.** E-0017 is the queued experiment testing whether answer stability under prompt shuffling ranks uniformly sampled compression configurations by their six-task benchmark scores. [OBS:STATE.yaml] The supplied report and all four job records identify E-0015, an experiment that breaks down repeated answers for two fixed configurations. [OBS:experiment/exec_report.md] [OBS:experiment/results/jobs.jsonl] Those measurements leave C-0052 (the configuration-ranking hypothesis) unresolved. [INFER]
+
+The mismatch affects the unit of analysis. For example, line 2 of `experiment/results/per_item_components.csv` records four answers, `M, M, M, N`, with `N` correct. Three of the six unordered pairs repeat the wrong answer `M`, reproducing the reported same-wrong share of 0.5 for that item. [OBS:experiment/results/per_item_components.csv] E-0017 needs paired stability and benchmark scores **per configuration** to check their ranking at each memory budget. The supplied metrics contain an item-level decomposition contrast and a demonstration-order agreement contrast, neither of which measures that ranking. [OBS:experiment/results/metrics.json] [OBS:knowledge/claims.jsonl]
+
+```verdict
+pass: false
+blocking:
+  - "The requested and delivered experiments differ. PROMPT.md line 117 selects E-0017, the configuration-ranking experiment. STATE.yaml lines 1083–1096 list it as queued and unanalyzed. The supplied execution report identifies E-0015, the two-configuration repeated-answer diagnostic, at experiment/exec_report.md line 1. All four commands at experiment/results/jobs.jsonl lines 1–4 also name E-0015. Provide the E-0017 locked preregistration and execution bundle when available, then audit its configuration sampling, baseline and compute matching, sanity test, raw scores, metrics, figures, job logs, and reported file changes before deciding the ranking claim. [OBS:PROMPT.md] [OBS:STATE.yaml] [OBS:experiment/exec_report.md] [OBS:experiment/results/jobs.jsonl]"
+nonblocking: []
+prereg_deviations:
+  - "E-0017 preregistration conformance is unassessable from this packet. The supplied preregistration defines E-0015’s repeated-answer analysis, so attributing its execution deviations to E-0017 would be unsupported. [OBS:experiment/prereg.md]"
+```

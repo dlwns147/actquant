@@ -1,0 +1,532 @@
+{
+ "KA1_helmet": {
+  "scored_from": "HELMET post_process(prediction, rebuilt item) on icl_trec_fine items 0-3",
+  "detail": [
+   {
+    "item": 0,
+    "arm": "F",
+    "gold": "26",
+    "prediction": " 1\n\n",
+    "parsed": "1",
+    "official_score": 0.0
+   },
+   {
+    "item": 0,
+    "arm": "K",
+    "gold": "26",
+    "prediction": " 26\n\n",
+    "parsed": "26",
+    "official_score": 1.0
+   },
+   {
+    "item": 0,
+    "arm": "S",
+    "gold": "26",
+    "prediction": " 1\n\n",
+    "parsed": "1",
+    "official_score": 0.0
+   },
+   {
+    "item": 1,
+    "arm": "F",
+    "gold": "31",
+    "prediction": " 1\n\n",
+    "parsed": "1",
+    "official_score": 0.0
+   },
+   {
+    "item": 1,
+    "arm": "K",
+    "gold": "31",
+    "prediction": " 31\n\n",
+    "parsed": "31",
+    "official_score": 1.0
+   },
+   {
+    "item": 1,
+    "arm": "S",
+    "gold": "31",
+    "prediction": " 1\n\n",
+    "parsed": "1",
+    "official_score": 0.0
+   },
+   {
+    "item": 2,
+    "arm": "F",
+    "gold": "4",
+    "prediction": " 4\n\n",
+    "parsed": "4",
+    "official_score": 1.0
+   },
+   {
+    "item": 2,
+    "arm": "K",
+    "gold": "4",
+    "prediction": " 1\n\n",
+    "parsed": "1",
+    "official_score": 0.0
+   },
+   {
+    "item": 2,
+    "arm": "S",
+    "gold": "4",
+    "prediction": " 4\n\n",
+    "parsed": "4",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "F",
+    "gold": "33",
+    "prediction": " 33\n\n",
+    "parsed": "33",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "K",
+    "gold": "33",
+    "prediction": " 33\n\n",
+    "parsed": "33",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "S",
+    "gold": "33",
+    "prediction": " 33\n\n",
+    "parsed": "33",
+    "official_score": 1.0
+   }
+  ],
+  "scorer_reproduces_plan": true,
+  "result": {
+   "N": 4,
+   "E_K": 2,
+   "E_S": 1,
+   "W_K": 2,
+   "W_S": 0,
+   "f_K": 1.0,
+   "f_S": 0.0,
+   "corr_pp": 50.0,
+   "pres_pp": -25.0,
+   "official_pp": 25.0
+  },
+  "swapped": {
+   "N": 4,
+   "E_K": 1,
+   "E_S": 2,
+   "W_K": 0,
+   "W_S": 2,
+   "f_K": 0.0,
+   "f_S": 1.0,
+   "corr_pp": -50.0,
+   "pres_pp": 25.0,
+   "official_pp": -25.0
+  },
+  "pass_": true
+ },
+ "KA1_longbench": {
+  "scored_from": "utils.longbench.score_one(prediction, references) on trec items 0-3",
+  "detail": [
+   {
+    "item": 0,
+    "arm": "F",
+    "gold": "Other location",
+    "prediction": "Food",
+    "official_score": 0.0
+   },
+   {
+    "item": 0,
+    "arm": "K",
+    "gold": "Other location",
+    "prediction": "Other location",
+    "official_score": 1.0
+   },
+   {
+    "item": 0,
+    "arm": "S",
+    "gold": "Other location",
+    "prediction": "Food",
+    "official_score": 0.0
+   },
+   {
+    "item": 1,
+    "arm": "F",
+    "gold": "Individual",
+    "prediction": "Food",
+    "official_score": 0.0
+   },
+   {
+    "item": 1,
+    "arm": "K",
+    "gold": "Individual",
+    "prediction": "Individual",
+    "official_score": 1.0
+   },
+   {
+    "item": 1,
+    "arm": "S",
+    "gold": "Individual",
+    "prediction": "Food",
+    "official_score": 0.0
+   },
+   {
+    "item": 2,
+    "arm": "F",
+    "gold": "Color",
+    "prediction": "Color",
+    "official_score": 1.0
+   },
+   {
+    "item": 2,
+    "arm": "K",
+    "gold": "Color",
+    "prediction": "Food",
+    "official_score": 0.0
+   },
+   {
+    "item": 2,
+    "arm": "S",
+    "gold": "Color",
+    "prediction": "Color",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "F",
+    "gold": "Date",
+    "prediction": "Date",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "K",
+    "gold": "Date",
+    "prediction": "Date",
+    "official_score": 1.0
+   },
+   {
+    "item": 3,
+    "arm": "S",
+    "gold": "Date",
+    "prediction": "Date",
+    "official_score": 1.0
+   }
+  ],
+  "scorer_reproduces_plan": true,
+  "result": {
+   "N": 4,
+   "E_K": 2,
+   "E_S": 1,
+   "W_K": 2,
+   "W_S": 0,
+   "f_K": 1.0,
+   "f_S": 0.0,
+   "corr_pp": 50.0,
+   "pres_pp": -25.0,
+   "official_pp": 25.0
+  },
+  "swapped": {
+   "N": 4,
+   "E_K": 1,
+   "E_S": 2,
+   "W_K": 0,
+   "W_S": 2,
+   "f_K": 0.0,
+   "f_S": 1.0,
+   "corr_pp": -50.0,
+   "pres_pp": 25.0,
+   "official_pp": -25.0
+  },
+  "pass_": true
+ },
+ "KA5": {
+  "symmetric": [
+   [
+    37.983706720977594,
+    36.863136863136866,
+    982,
+    1001
+   ],
+   [
+    15.028248587570623,
+    15.376106194690264,
+    885,
+    904
+   ],
+   [
+    2.8762541806020065,
+    3.095558546433378,
+    1495,
+    1486
+   ],
+   [
+    0.1287001287001287,
+    0.11813349084465447,
+    1554,
+    1693
+   ]
+  ],
+  "gold_shift": [
+   [
+    64.35845213849288,
+    14.785214785214784,
+    982,
+    1001
+   ],
+   [
+    34.463276836158194,
+    4.092920353982301,
+    885,
+    904
+   ],
+   [
+    11.438127090301004,
+    0.6056527590847914,
+    1495,
+    1486
+   ],
+   [
+    0.32175032175032175,
+    0.05906674542232723,
+    1554,
+    1693
+   ]
+  ],
+  "pass_": true
+ },
+ "KA2": {
+  "pass_": true,
+  "cells": 80
+ },
+ "KA3": {
+  "method": "every stored output rescored with HELMET post_process against the rebuilt reference, then averaged",
+  "pass_": true,
+  "cells": {
+   "K|4.548|m_helmet200_a100": {
+    "stored": 72.5,
+    "rescored_mean": 72.5,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|4.548|m_helmet50_a100": {
+    "stored": 72.0,
+    "rescored_mean": 72.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.155|m_helmet200_a100": {
+    "stored": 81.5,
+    "rescored_mean": 81.5,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.155|m_helmet50_a100": {
+    "stored": 94.0,
+    "rescored_mean": 94.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.357|m_helmet200_a100": {
+    "stored": 81.5,
+    "rescored_mean": 81.5,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.357|m_helmet50_a100": {
+    "stored": 90.0,
+    "rescored_mean": 90.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.762|m_helmet200_a100": {
+    "stored": 80.0,
+    "rescored_mean": 80.0,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "K|5.762|m_helmet50_a100": {
+    "stored": 84.0,
+    "rescored_mean": 84.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|4.548|m_helmet200_a100": {
+    "stored": 73.0,
+    "rescored_mean": 73.0,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|4.548|m_helmet50_a100": {
+    "stored": 72.0,
+    "rescored_mean": 72.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.155|m_helmet200_a100": {
+    "stored": 76.5,
+    "rescored_mean": 76.5,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.155|m_helmet50_a100": {
+    "stored": 84.0,
+    "rescored_mean": 84.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.357|m_helmet200_a100": {
+    "stored": 81.0,
+    "rescored_mean": 81.0,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.357|m_helmet50_a100": {
+    "stored": 86.0,
+    "rescored_mean": 86.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.762|m_helmet200_a100": {
+    "stored": 71.5,
+    "rescored_mean": 71.5,
+    "n_rows": 200,
+    "n_rescored": 200,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "S|5.762|m_helmet50_a100": {
+    "stored": 74.0,
+    "rescored_mean": 74.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   },
+   "F|-|m_helmet50_a100": {
+    "stored": 70.0,
+    "rescored_mean": 70.0,
+    "n_rows": 50,
+    "n_rescored": 50,
+    "n_rescore_ne_stored": 0,
+    "equal": true
+   }
+  }
+ },
+ "KA4": {
+  "status": "unassessed",
+  "note": "No second FP16 pass on the same (A100) hardware exists, so same-hardware repeatability is unassessed. Cross-hardware FP16 disagreement counts (A100 vs H200, A100 vs A5000) are retained below for reference.",
+  "cells": {
+   "H200_axisalone|L:qasper": {
+    "n": 200,
+    "pred_disagree": 21,
+    "score_disagree": 15
+   },
+   "H200_axisalone|L:trec": {
+    "n": 200,
+    "pred_disagree": 48,
+    "score_disagree": 0
+   },
+   "H200_axisalone|L:triviaqa": {
+    "n": 200,
+    "pred_disagree": 43,
+    "score_disagree": 2
+   },
+   "H200_axisalone|L:samsum": {
+    "n": 200,
+    "pred_disagree": 158,
+    "score_disagree": 47
+   },
+   "H200_axisalone|L:qmsum": {
+    "n": 200,
+    "pred_disagree": 124,
+    "score_disagree": 117
+   },
+   "H200_axisalone|L:multi_news": {
+    "n": 200,
+    "pred_disagree": 196,
+    "score_disagree": 190
+   },
+   "H200_axisalone|L:lcc": {
+    "n": 500,
+    "pred_disagree": 120,
+    "score_disagree": 27
+   },
+   "H200_axisalone|L:repobench-p": {
+    "n": 500,
+    "pred_disagree": 135,
+    "score_disagree": 30
+   },
+   "A5000_axis_impact|L:qasper": {
+    "n": 200,
+    "pred_disagree": 14,
+    "score_disagree": 11
+   },
+   "A5000_axis_impact|L:trec": {
+    "n": 200,
+    "pred_disagree": 44,
+    "score_disagree": 0
+   },
+   "A5000_axis_impact|L:triviaqa": {
+    "n": 200,
+    "pred_disagree": 35,
+    "score_disagree": 0
+   },
+   "A5000_axis_impact|L:samsum": {
+    "n": 200,
+    "pred_disagree": 134,
+    "score_disagree": 32
+   },
+   "A5000_axis_impact|L:qmsum": {
+    "n": 200,
+    "pred_disagree": 105,
+    "score_disagree": 100
+   },
+   "A5000_axis_impact|L:multi_news": {
+    "n": 200,
+    "pred_disagree": 199,
+    "score_disagree": 197
+   },
+   "A5000_axis_impact|L:lcc": {
+    "n": 500,
+    "pred_disagree": 101,
+    "score_disagree": 23
+   },
+   "A5000_axis_impact|L:repobench-p": {
+    "n": 500,
+    "pred_disagree": 110,
+    "score_disagree": 20
+   }
+  },
+  "pass_": null
+ }
+}

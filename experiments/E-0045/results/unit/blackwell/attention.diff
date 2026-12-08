@@ -1,0 +1,202 @@
+73,81c73
+<     attn_output = torch.nn.functional.scaled_dot_product_attention(
+<         query,
+<         key,
+<         value,
+<         attn_mask=causal_mask,
+<         dropout_p=dropout,
+<         scale=scaling,
+<         is_causal=is_causal,
+<     )
+---
+>     attn_output = policy_sdpa(query, key, value, causal_mask, dropout, scaling, bool(is_causal))
+86a79,235
+> # ---------------------------------------------------------------------------------------------------------------------
+> # Blackwell memory-efficient attention (E-0045 prereg revisions 1-2, D-028 / D-029)
+> #
+> # On sm_120 there is no flash-attn package, so 'sdpa' runs every phase. torch picks its SDPA backend per call; a dense
+> # mask rules out the flash backend and, if the mem-efficient backend also rejects the call, torch silently falls back to
+> # MATH, which materialises the (q_len x k_len) score matrix (L x L at prefill -> OOM at long context). The policy pins
+> # the backend per call and never allows MATH on CUDA:
+> #   square causal, no mask (batch-1 prefill)      -> is_causal=True, mask None, FLASH (else EFFICIENT)
+> #   single query, no mask (fake-quant decode)      -> is_causal=False, mask None, FLASH (else EFFICIENT)
+> #   any mask (stride / chunked prefill = offset    -> EFFICIENT forced (additive mask, bottom-right causal rows built
+> #     causal, padding, sink)                          by transformers' mask function); never is_causal with q != k
+> #                                                     (torch aligns is_causal top-left)
+> #   mask None, q_len > 1, q_len != k_len, causal   -> error (would be top-left aligned: wrong), never reached via 5.26
+> # Each SDPA call is pinned to ONE backend with sdpa_kernel([b]); a backend that cannot run raises "No available kernel",
+> # so the backend recorded is the one that ran. If no non-MATH backend runs, RuntimeError (ACTQUANT_ATTN_STRICT=1, the
+> # default). The eager attention (also an L x L matrix) raises on CUDA under the same flag. CPU calls are not pinned
+> # (only MATH / CPU-flash exist there) and are recorded as 'cpu'.
+> # Env: ACTQUANT_SDPA_POLICY=off -> plain torch dispatch (recorded as 'unpinned'); ACTQUANT_ATTN_STRICT=0 -> record and warn
+> # instead of raising.
+> # The log: BACKEND_LOG[(phase, kind, backend)] = number of calls; phase is set by the patched attention forward
+> # (prefill / stride / decode_fake / decode_packed / nocache), 'plain' for an unconverted model.
+> # ---------------------------------------------------------------------------------------------------------------------
+> import collections
+> import warnings
+> 
+> BACKEND_LOG = collections.Counter()
+> _PHASE = ['plain']
+> _CHOICE = {}  # (kind, dtype, device) -> backend name that ran (avoids re-trying a backend that failed before)
+> 
+> 
+> def _policy_on():
+>     return os.environ.get('ACTQUANT_SDPA_POLICY', 'on').lower() != 'off'
+> 
+> 
+> def _strict():
+>     return os.environ.get('ACTQUANT_ATTN_STRICT', '1') != '0'
+> 
+> 
+> def reset_backend_log():
+>     BACKEND_LOG.clear()
+> 
+> 
+> def backend_log():
+>     """{'phase|kind|backend': calls} (json-friendly)."""
+>     return {'|'.join(k): v for k, v in sorted(BACKEND_LOG.items())}
+> 
+> 
+> def math_calls():
+>     return sum(v for (p, k, b), v in BACKEND_LOG.items() if b in ('math', 'eager'))
+> 
+> 
+> def classify(q_len: int, k_len: int, has_mask: bool, is_causal: bool) -> str:
+>     """Shape / mask class of one attention call."""
+>     if q_len == 1:
+>         return 'single_q_masked' if has_mask else 'single_q'
+>     if q_len == k_len:
+>         return 'square_masked' if has_mask else ('square_causal' if is_causal else 'square_full')
+>     return 'offset_masked' if has_mask else ('offset_causal_nomask' if is_causal else 'offset_full')
+> 
+> 
+> def choose_backends(kind: str):
+>     """Ordered SDPA backends allowed for a call class (MATH never). Raises for the one class that would be wrong."""
+>     from torch.nn.attention import SDPBackend
+>     if kind == 'offset_causal_nomask':
+>         raise RuntimeError('actquant sdpa policy: is_causal with q_len != k_len is top-left aligned in torch '
+>                            '(wrong for a chunk after a cache); a bottom-right mask is required')
+>     if kind.endswith('masked'):
+>         return [SDPBackend.EFFICIENT_ATTENTION]
+>     return [SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION]
+> 
+> 
+> _BNAME = {'FLASH_ATTENTION': 'flash', 'EFFICIENT_ATTENTION': 'mem_efficient', 'CUDNN_ATTENTION': 'cudnn', 'MATH': 'math'}
+> 
+> 
+> def _record(kind, backend):
+>     BACKEND_LOG[(_PHASE[0], kind, backend)] += 1
+> 
+> 
+> def policy_sdpa(query, key, value, attn_mask, dropout, scale, is_causal):
+>     """F.scaled_dot_product_attention under the per-phase backend policy (see the block comment above)."""
+>     from torch.nn.attention import sdpa_kernel
+>     F = torch.nn.functional
+>     kind = classify(query.shape[-2], key.shape[-2], attn_mask is not None, is_causal)
+>     if query.device.type != 'cuda':
+>         if kind == 'offset_causal_nomask':
+>             choose_backends(kind)  # raises: same rule on every device
+>         _record(kind, 'cpu')
+>         return F.scaled_dot_product_attention(query, key, value, attn_mask=attn_mask, dropout_p=dropout, scale=scale,
+>                                               is_causal=is_causal)
+>     if not _policy_on():
+>         _record(kind, 'unpinned')
+>         return F.scaled_dot_product_attention(query, key, value, attn_mask=attn_mask, dropout_p=dropout, scale=scale,
+>                                               is_causal=is_causal)
+>     backends = choose_backends(kind)
+>     ck = (kind, query.dtype, query.device.index)
+>     if ck in _CHOICE:
+>         backends = [b for b in backends if _BNAME[b.name] == _CHOICE[ck]] + [b for b in backends if _BNAME[b.name] != _CHOICE[ck]]
+>     errors = []
+>     for b in backends:
+>         try:
+>             with warnings.catch_warnings():
+>                 warnings.simplefilter('ignore')
+>                 with sdpa_kernel([b]):
+>                     out = F.scaled_dot_product_attention(query, key, value, attn_mask=attn_mask, dropout_p=dropout,
+>                                                          scale=scale, is_causal=is_causal)
+>         except RuntimeError as e:
+>             if 'No available kernel' not in str(e):
+>                 raise
+>             errors.append(f'{b.name}: {str(e).splitlines()[0][:160]}')
+>             continue
+>         name = _BNAME[b.name]
+>         if errors:
+>             _record(kind, f'rejected:{"+".join(x.split(":")[0] for x in errors)}')
+>         _CHOICE[ck] = name
+>         _record(kind, name)
+>         return out
+>     msg = (f'actquant sdpa policy: no non-MATH SDPA backend for {kind} q{tuple(query.shape)} k{tuple(key.shape)} '
+>            f'mask={None if attn_mask is None else (tuple(attn_mask.shape), attn_mask.dtype)} {query.dtype}: {errors}')
+>     if _strict():
+>         raise RuntimeError(msg)
+>     warnings.warn(msg + ' -> MATH')
+>     _record(kind, 'math')
+>     return F.scaled_dot_product_attention(query, key, value, attn_mask=attn_mask, dropout_p=dropout, scale=scale,
+>                                           is_causal=is_causal)
+> 
+> 
+> def record_interface(module, attention_interface, query_states, key_states, attention_mask):
+>     """Log a non-SDPA attention call of the patched forward (packed GEMV, flash_attention_2, eager)."""
+>     if attention_interface is forward_for_kivi_gemv_tf5:
+>         _record('single_q', 'kivi_gemv')
+>         return
+>     if attention_interface is sdpa_attention_forward_451:
+>         return  # policy_sdpa records it
+>     impl = getattr(module.config, '_attn_implementation', None) or 'unknown'
+>     q_len, k_len = query_states.shape[-2], key_states.shape[-2]
+>     kind = classify(q_len, k_len, isinstance(attention_mask, torch.Tensor), attention_mask is None and q_len > 1)
+>     name = {'flash_attention_2': 'fa2', 'eager': 'eager', 'sdpa': 'hf_sdpa(unpinned)'}.get(impl, impl)
+>     if name == 'eager' and query_states.device.type == 'cuda':
+>         msg = f'actquant attention policy: eager attention (materialises q x k scores) in phase {_PHASE[0]} {kind}'
+>         if _strict():
+>             raise RuntimeError(msg)
+>         warnings.warn(msg)
+>     _record(kind, name)
+> 
+> 
+> def phase_of(past_key_value, attention_interface):
+>     if past_key_value is None:
+>         return 'nocache'
+>     if attention_interface is forward_for_kivi_gemv_tf5:
+>         return 'decode_packed'
+>     if getattr(past_key_value, 'is_prefill', False):
+>         return 'prefill'
+>     if getattr(past_key_value, 'is_stride', False):
+>         return 'stride'
+>     return 'decode_fake'
+> 
+> 
+215,226c364,381
+<         attn_output, attn_weights = attention_interface(
+<             self,
+<             query_states,
+<             key_states,
+<             value_states,
+<             attention_mask,
+<             dropout=0.0 if not self.training else self.attention_dropout,
+<             scaling=self.scaling,
+<             past_key_value=past_key_value,
+<             **extra,
+<             **kwargs,
+<         )
+---
+>         prev_phase = _PHASE[0]
+>         _PHASE[0] = phase_of(past_key_value, attention_interface)  # backend log (Blackwell policy)
+>         try:
+>             record_interface(self, attention_interface, query_states, key_states, attention_mask)
+>             attn_output, attn_weights = attention_interface(
+>                 self,
+>                 query_states,
+>                 key_states,
+>                 value_states,
+>                 attention_mask,
+>                 dropout=0.0 if not self.training else self.attention_dropout,
+>                 scaling=self.scaling,
+>                 past_key_value=past_key_value,
+>                 **extra,
+>                 **kwargs,
+>             )
+>         finally:
+>             _PHASE[0] = prev_phase

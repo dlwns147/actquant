@@ -1,0 +1,9 @@
+{
+ "stack": "tf5",
+ "transformers": "5.26.0",
+ "torch": "2.11.0+cpu",
+ "qwen3/cache_type": "TF5KIVIFakeCache",
+ "qwen3/seconds": 0.4361293315887451,
+ "llama/cache_type": "TF5KIVIFakeCache",
+ "llama/seconds": 0.26954174041748047
+}

@@ -1,0 +1,5 @@
+- file: figures/intervals_by_design.png
+  title: Knapsack minus s0le macro interval under five resampling units
+  caption: Lines are pooled 95% percentile intervals (3 seeds x 10,000 replicates); tick = unchanged point estimate. row = archive-style per-task rows; row_control = rows stratified by task and question-membership group; query = all rows of an underlying question drawn together (primary); query_sepframe = query with HELMET and LongBench frames kept separate; document = LongBench document tasks clustered by source context.
+  how_to_read: Compare each colored line's left end with the dashed zero line at 5.155 and 5.762 GiB.
+  claim: C-0031

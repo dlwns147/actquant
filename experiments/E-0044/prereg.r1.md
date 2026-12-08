@@ -1,0 +1,32 @@
+# E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144
+
+- Id: E-0044
+- Type: feasibility (PROCESS.md step 1, PARK -> feasibility check). It counts eligible units and measures attainable precision; it gives no result on C-0144's contrast (b) vs (a), which is not computed.
+- Gap: which key subspace carries the copy decision under KV compression — high-frequency RoPE pairs of positional heads (arXiv:2410.06205) or high-energy pairs (arXiv:2606.24033 Block-GTQ; arXiv:2502.01563) — is untested on compressed long-context copy failures (C-0144, scouts/261207-1654-vyme K2).
+- Estimand: (1) eligible first-divergence events per allocation and budget; (2) recovery rates at the first divergent step for a full FP16 key-cache restore and a full FP16 q/k-projection-weight restore (descriptive, and the weight-error redirect below); (3) a conservative paired SE bound for C-0144's decisive contrast, from the UNSIGNED disagreement rate d of the two byte-matched targeted restores (positional high-frequency vs highest-energy): SE <= sqrt(d / n_decisive) with n_decisive = 300. Only d is computed and recorded; which of the two arms recovers more is never computed, printed or stored (the decisive test runs on fresh prompts).
+- Hypothesis: none tested here. Prereg of C-0144 proceeds only if the feasibility rows below hold.
+- Rival mechanism: the record (G-0143 / G-0144: key-cache swap -6.27 vs -6.06, q/k-weight swap -3.25) suggests weight error, not cache error, drives json_kv copy failures; then a key-cache restore cannot decide C-0144 and the registered arms are moot.
+- Code change: new
+- Inputs: the 40 metric-free band-uniform allocations of E-0022 (`experiments/E-0022/results/cfgs/*.json`, 20 per budget at 5.155 and 5.762 GiB; no knapsack-derived config); Qwen3-8B and the actquant evaluator stack (`/home1/leesangjun/SJ/actquant/search`: `evaluator.py`, `model/KIVICache.py`, `model/replace.py`, the json_kv generator used by `tests/rloop/e0013_prep.py`); `config/qwen3.json`.
+- Units: one fresh synthetic 16K JSON key-value lookup prompt (UUID values, new generator seed 44044, never a verdict item, prompt hashes checked against E-0022 / E-0029 panels: zero overlap) under one allocation. A divergence event = an output whose parsed value shares a correct prefix of >= 4 characters with the gold value and then differs; first divergent step = first generated position where the greedy token differs from the gold continuation under teacher forcing of the gold prefix.
+- Units per arm: 1          # the decision rows are aggregates (one unit "all"); event-level rows go to outputs.jsonl
+- Arms: 10 allocations (5 per budget, the first 5 E-0022 draws per budget by file order) x 100 prompts = 1,000 generations. First count eligible events in EVERY allocation; then select a restore panel of at most 300 events sampled within allocations in proportion to their event counts (at least one per nonempty allocation; seed 44045), and report pooled rates weighted by the observed event counts. On each panel event, teacher-forced re-forwards at the first divergent step: (r0) no restore; (r1) full FP16 key cache; (r2) full FP16 W_q, W_k (keys recomputed with them, other weights compressed); (r3) both; (ta) FP16 restore of the highest-energy key RoPE pairs, all heads; (tb) FP16 restore of the top-25%-frequency RoPE pairs in the positional / previous-token heads (identified once on FP16 by fixed-offset attention on non-verdict text), byte-matched to (ta). For (ta)/(tb) only the per-event indicator 'exactly one of the two recovers' is computed.
+- Scorer: gold next token is the argmax at the first divergent step (binary per event and arm); value-extracting parser for divergence detection (E-0035 lesson: whole-reply match is at floor).
+- Breakdown: budget (5.155 / 5.762), allocation (10), divergence type (splice to another record's suffix / near-miss / other), layer of largest K error
+- Recorded: per event: allocation id, prompt hash, divergent step, gold token and top-5 logits with log-probs at that step for every arm, LM-head top-2 margin, the generated suffix (32 tokens); per prompt: full generated text and token count.
+- Sanity test: (r0) re-forward reproduces the generated token at the divergent step in >= 99% of events; an FP16 model (no compression) yields 0 divergence events on 20 prompts.
+- Threshold basis: C-0144's decisive test needs ~300 fresh events (eligible rate x prompts makes that attainable when >= 300 here) and a paired SE <= 0.03 (95% half-width <= 0.06 against its 0.15 margin). weight_redirect = 1 when the full q/k-weight restore (r2) recovers > 0.5 of panel events AND the full key-cache restore (r1) recovers < 0.3: then weight error, not cache error, drives the splice. A low r1 alone does not park C-0144 (full-key recovery is not an upper bound on a selective restore).
+- Review 1 issue 1: accepted — full-key recovery is no longer a gate; the weight redirect needs r2 majority.
+- Review 1 issue 2: accepted — the precision gate uses the unsigned disagreement of the actual targeted masks, not a placebo pair; their direction is not computed.
+- Review 1 issue 3: accepted — events counted in every allocation first, proportional sampling, count-weighted pooling.
+- Revision 1: 2026-12-07, the three review fixes above (before any data).
+- Budget: <= 10 L40S GPU-h (1,000 generations at 16K + <= 1,800 re-forwards + head identification; one-item smoke first). Executor <= $10.
+- Where: Slurm L40S, QOS normal, jobs aqrl_E-0044-*; Slurm allocates GPUs.
+- Actions: win (all win rows hold) -> write C-0144's decisive prereg (arms a, b, b', c, d, e as in the gate notes, units from this count); kill (any kill row) -> C-0144 parked with the measured reason (too few events, or weight error drives the splice: then the question moves to q/k weight bits, a new candidate).
+
+```predictions
+- {role: win, metric: eligible_events, group: all, direction: above, threshold: 299}
+- {role: win, metric: decisive_se_bound, group: all, direction: below, threshold: 0.03}
+- {role: kill, metric: eligible_events, group: all, direction: below, threshold: 100}
+- {role: kill, metric: weight_redirect, group: all, direction: above, threshold: 0.5}
+```

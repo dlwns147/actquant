@@ -1,0 +1,922 @@
+{
+ "4.548": {
+  "H:json_kv": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 123,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 175,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 152,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "4.750": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "4.953": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "5.155": {
+  "H:json_kv": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 123,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 175,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 152,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "5.357": {
+  "H:json_kv": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 123,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 175,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 152,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "5.559": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "5.762": {
+  "H:json_kv": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 123,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 175,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 152,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "5.964": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "6.165": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ },
+ "6.368": {
+  "H:json_kv": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_nq": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_triviaqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_hotpotqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:kilt_popqa": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:msmarco_rerank_psg": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_coarse": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_trec_fine": {
+   "paired": 48,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_banking77": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "H:icl_clinic150": {
+   "paired": 50,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qasper": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:trec": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:triviaqa": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:samsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:qmsum": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:multi_news": {
+   "paired": 200,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:lcc": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  },
+  "L:repobench-p": {
+   "paired": 500,
+   "only_s0le": 0,
+   "only_knap": 0
+  }
+ }
+}

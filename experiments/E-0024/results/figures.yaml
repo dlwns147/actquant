@@ -1,0 +1,5 @@
+- file: figures/sizing.png
+  title: Per-task paired variability and required clusters per task, caps 5.155 and 5.762 GiB
+  caption: Left, per-task paired SD (percentage points) of the E-0023 grid-vs-knapsack score difference, 100 pairs each, one greedy run per arm. Right, smallest equal per-task cluster count for a 2-point lead across 4 one-sided contrasts (familywise alpha 0.05, 80% joint power), under measured and doubled variance.
+  how_to_read: Taller right-hand bars mean more independent questions per task are needed; the dashed line is the 100 per task used in E-0023.
+  claim: C-0094

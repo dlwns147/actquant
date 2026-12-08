@@ -1,0 +1,155 @@
+{
+ "llama/fp": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 5.3284389183302354e-11,
+  "mean_jsd": 1.4530615259378484e-13,
+  "bitwise_equal": true
+ },
+ "llama/gen_logits": {
+  "shape": [
+   40,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true
+ },
+ "llama/gen_seq": {
+  "shape": [
+   40
+  ],
+  "equal": true,
+  "n_diff": 0
+ },
+ "llama/inv_freq": {
+  "shape": [
+   16
+  ],
+  "max_abs": 0.0,
+  "equal": true
+ },
+ "llama/prefill_answer": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true
+ },
+ "llama/qkv_output": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true,
+  "tf4_jsd_to_fp_mean": 0.0015226816858270283
+ },
+ "llama/stride": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true,
+  "tf4_jsd_to_fp_mean": 0.0003783120664628542
+ },
+ "qwen3/fp": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true
+ },
+ "qwen3/gen_logits": {
+  "shape": [
+   40,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true
+ },
+ "qwen3/gen_seq": {
+  "shape": [
+   40
+  ],
+  "equal": true,
+  "n_diff": 0
+ },
+ "qwen3/prefill_answer": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true
+ },
+ "qwen3/qkv_output": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true,
+  "tf4_jsd_to_fp_mean": 0.0022702938896831735
+ },
+ "qwen3/stride": {
+  "shape": [
+   1,
+   300,
+   512
+  ],
+  "max_abs_logit": 0.0,
+  "mean_abs_logit": 0.0,
+  "top1_agree": 1.0,
+  "max_jsd": 0.0,
+  "mean_jsd": 0.0,
+  "bitwise_equal": true,
+  "tf4_jsd_to_fp_mean": 0.0005019076587112352
+ }
+}

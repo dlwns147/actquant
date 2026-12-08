@@ -1,0 +1,11 @@
+**What changed.** E-0022 (random memory allocations versus the knapsack at equal memory) finished. None of the 40 random allocations (20 per budget) scored as well as the knapsack on 600 fresh items, at 5.155 gibibytes or at 5.762 gibibytes.
+
+**What was run.** For each budget, 20 compression allocations were drawn at random. Each spends within 0.05 gibibytes below the budget. They were scored on Qwen3-8B on a new, self-built set of 600 items (100 per task over six tasks), against the knapsack allocation for the same budget on the same items. The plan was to re-score any allocation that tied or beat the knapsack on a second, separate item set. No allocation qualified, so the second set was not scored.
+
+**Result.** Winners: 0 of 20 at each budget. The prereg's refutation of "at least 10% of random allocations match the knapsack" needed 0 at both budgets, repeated in at least 80% of item resamples. Observed: 99.75% of 2,000 resamples. The upper bound on the share of winners is 13.9% per budget (95% one-sided). Gap from random allocation to knapsack, as a six-task average score: from −27.3 to −13.8 points at 5.155 gibibytes, and from −18.0 to −3.7 points at 5.762 gibibytes. "At most 1% are winners" was not refuted, because there were 0 confirmed winners where at least 2 were needed. For failed answers on the key-value lookup task, 70.3% were near-misses of the correct value (predicted above 50%) and 5.8% were another record's value (rival-hypothesis threshold 25%).
+
+**Checks.** All sanity tests passed. The self-comparison gave exactly 0. A planted +2-point effect was recovered inside its interval. One allocation run twice gave identical outputs on 600 of 600 items. The archived replay matched. The item sets were reproducible and did not overlap. Deviations: engine restarts meant launchers were restarted, and two CPU-only jobs have no compute record. The second item set was not scored because there was nothing to confirm. The analysis ran locally.
+
+**Caveats.** One scoring seed only. There are 20 allocations per budget, so a winner share up to 13.9% cannot be ruled out, and this run does not show that no winner exists. Compute was 26.39 graphics-processor hours, against a 45-hour hard stop.
+
+_E-0022 executed by claude. Codex audit: PASSED after 1 round(s); compute 25.8 GPU-h (measured). Interpretation happens in S8._

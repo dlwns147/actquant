@@ -1,0 +1,105 @@
+# Process changelog
+
+History of changes to the process (prompts, gates, decision rules, budgets, rubrics). Also log CHARTER changes here, one line each.
+Changes to gates, budgets or decision rules require human approval (`rloop/PROCESS.md` §6).
+
+- 0.2.0 (2026-12-02): template created — state machine S0–S8, blind cross-review, alternating synthesis, rule-based
+  decisions, claims ledger, prereg locks, citation verification, measured compute, format repair, budget caps,
+  git automation, notifications, scheduled retros, deferred tooling in `process/ROADMAP.md`.
+- 2026-12-02 (actquant adaptation by Claude, PI request "consider, verify and adapt"): jobs.py -- optional --time, in-allocation run-time measurement from __RLOOP_T0/T1 markers, sacct skipped when executor.slurm.measure != "sacct" (cluster rule: no sacct); cli.py -- `job --slurm=<sbatch option>` per-job partition / QOS. rloop.json -- Claude native binary path, Codex web search, SLURM L40S default, git off (commit only when the PI asks). CHARTER / directives / context / knowledge seeded from SJ/actquant/search/PROJECT.md and twin/codex (LEDGER -> 145 graveyard entries, 12 claims). STATE: calibration_passed = true (baselines and arms already verdict-scored, L40S re-measurement reproduced stored logits), stage S2.
+
+## 2026-12-02 18:18 — engine 0.3.0 (upstream 97f7a38: history views)
+- Merged upstream history.py, report_template.html, cli history/show/diff/report, auto HISTORY.md + process/report.html after each iteration. Local changes kept (jobs.py slurm_extra, --slurm, log-based timing). Unit tests 34/34 and smoke PASS in the template tree; installed by atomic mv (running iteration 3 keeps the old loop.py in memory, so HISTORY is regenerated manually after it).
+
+## 2026-12-02 19:01 — engine 0.4.1 (upstream dbd8c07, 8083dda: PI briefs, RESEARCH.md, outsider-readable writing)
+- Merged cleanly; tests 37/37 and smoke PASS in the template tree; installed by atomic mv. human_language = en (progress notes are English). Iteration 3 runs the old loop.py in memory but reads the new prompts from disk for its remaining calls; briefs and RESEARCH.md start fully from iteration 4.
+
+## 2026-12-02 19:45 — engine 0.5.0 (upstream de9ea09: idea lineage, hypothesis board, change line, digests)
+- Merged cleanly; tests 39/39 and smoke PASS in the template tree; installed by atomic mv. Iteration 3 keeps the old loop.py in memory; lineage/digest act from iteration 4 (digest_every 5).
+
+## 2026-12-02 20:01 — engine 0.6.0 (upstream 2d1d0cb: one-screen HISTORY.md, chapters, per-problem idea graphs, claim titles)
+- Merged cleanly; tests 40/40 and smoke PASS in the template tree; installed by atomic mv.
+
+## 2026-12-02 21:28 — engine 0.7.0 (upstream 9a46db7, 4c8cf5b: no truncation, research threads gap->hypothesis->test->PoC->result)
+- Merged cleanly; tests and smoke PASS in the template tree; installed by atomic mv.
+
+## 2026-12-03 00:47 — engine 0.8.0 (upstream 144c496: parallel research threads, model-managed work queue)
+- Merged cleanly (cli --slurm kept); tests 46/46 and smoke PASS; status/report verified on a copy of the real state before install; installed by atomic mv.
+- Project override: threads.exec_slots 2 and 2 concurrent calls per CLI, so parallel threads cannot flood the shared Slurm queue or the 150 GPU-h cap; raise later if the queue allows.
+- Iteration 3 still runs the old engine in memory; threads take effect from the next cycle.
+
+## 2026-12-03 01:20 — PI: many GPUs, breadth of ideas
+- CHARTER §5/§9: budget 150 -> 1500 GPU-h, per-experiment 8 -> 64 GPU-h; parallel threads expected. rloop.json threads.exec_slots 8, 4 concurrent calls per CLI. Directive added via resolve. STATE gpu_h_cap set to 1500 when iteration 3 ends (running process owns STATE now).
+
+## 2026-12-03 03:38 — engine 0.11.0 (upstream e09176e..5855ed1: readable status, PoC one-pagers, idea/experiment FIFO queue, usage)
+- Tests 52/52, smoke PASS; migration verified on a copy (S7 threads -> queue tickets). Old cycle stopped by exact PIDs; running Slurm jobs kept, pending ones cancelled. rloop.json: exec_slots 12, 6 calls per CLI, backlog_max 24. Paused-thread tickets E-0005/6/8 cancelled.
+
+## 2026-12-03 04:26 — engine 0.12.0 (upstream 0b7b904: model + effort per job, leaner bundles)
+- Tests 54/54, smoke PASS. Verified: our native claude binary accepts --model/--effort (sonnet -> claude-sonnet-5-5, haiku -> claude-haiku-5-5); codex accepts gpt-6.2-astra / gpt-6.2-sol / gpt-6-luna with model_reasoning_effort. Default route table kept (top tier for hypotheses, adversarial review, analysis, design, audits; sonnet/sol for votes/S2/S4 checks; haiku/luna for repair/digest).
+- Installed by atomic mv while the 0.11 cycle runs (9 experiments in flight; the queue cannot resume a killed running ticket), so routing takes effect at the next cycle start.
+
+## 2026-12-03 04:37 — engine 0.12.x (upstream 58d1267..590f66d: Codex follows Claude tier/effort per job)
+- Clean patch; tests and smoke PASS; models.py installed by atomic mv; takes effect at next cycle start.
+
+## 2026-12-03 05:20 — engine 0.13.0 (upstream b94fb78: fewer, lighter calls; cross review; votes in synthesis; engine pre-audit check)
+- Clean patch; tests and smoke PASS. Code installed by atomic mv; the changed prompts (review, synthesize, synthesis_check) are held in scratchpad/pending_prompts and swapped in at the next cycle restart, because the running 0.11 process reads prompts from disk and its call pattern does not match them.
+
+## 2026-12-03 06:55 — loop stopped by the PI
+- Cycle stopped (TaskStop). Three CPU-only Slurm jobs (1701989 E-0013, 1703044/1703045 E-0014) were left to finish and write their results; no GPU jobs remain. Queue state is left as is; on restart, tickets still marked running must be reset to queued (no auto-resume). Pending: 0.13.0 prompts in scratchpad/pending_prompts.
+- 2026-12-03: engine 0.13.0 -> 0.16.0 (template b94fb78..HEAD: solo_with_gates process, P/D gates, leases/reconcile/drain/health, ssh/pool executors, lighter model calls); local slurm_extra + log timing kept; process resumed.
+- 2026-12-03: template bccc22a (engine PROMOTE/KILL/HOLD verdict.json from preregistered win/kill rows); drained + restarted engine to load it.
+- 2026-12-03: local fix viz.metrics skips null metric values (E-0014 metrics.json has nulls -> TypeError interrupted the run).
+- 2026-12-03: Slurm job names now aqrl_* (executor.slurm.job_prefix; CHARTER §5 for direct sbatch) to tell this project's jobs from other sessions; max_interrupts 3 so the restart does not fail E-0013.
+- 2026-12-03: E-0019 raw npz (1.5 GB) moved to SSD (bundle warning 1552 MB); CHARTER §5 rule for raw files > 50 MB.
+- 2026-12-03 21:43: process stopped by the PI (engine killed; 5 CPU jobs aqrl_ 1712104-1712109 left to finish).
+- 2026-12-04: template bccc22a..1ebb2dc (restart adoption/resume, usage-limit stop, executor dontAsk permissions + launch probe, pre-run input checks, queue backpressure, slimmer bundles); local slurm_extra/log timing/job_prefix/viz null fix kept; exec_cmd moved to dontAsk + deny guards (also sacct, scontrol write); restarted per UPGRADING.md.
+- 2026-12-04 03:2x: template 1ebb2dc..55b4c97 (readable HISTORY/thread pages, idea stage: significance before cost, gaps toward methods); upstream viz null fix replaces ours. Engine had exited at 02:05 because cycle --max-iters defaults to 1; restarted with --max-iters 100000.
+- 2026-12-04 03:56: template 55b4c97..49ccf22 (admission checks, one-item pre-run, job provenance, engine-recomputed verdicts, prereg check before queueing); jobs.py rebuilt from upstream + local patches, adoption path also skips sacct; engine killed by pid (UPGRADING §6, PI asked for now) — E-0022 executor session resumed, its Slurm job 1714738 kept.
+- 2026-12-04 05:06: CHARTER §5 rule: prereg One-item command must be one runnable wrapped shell line (E-0023's was prose, rc 127).
+- 2026-12-04 06:06: template 49ccf22..ae37236 (component-review link fixes, model calls only where they decide, fix_resume, retro_on_signal, override report); engine killed by pid while it only waited on Slurm (no child calls), restarted; E-0022 continued, E-0023 executor resumed, jobs kept.
+- 2026-12-04 09:15: engine idle since 08:05 (T13 waiting on E-0022, main@S2 not rescanning): max_interrupts 3->5 (E-0022 at 3; its live SLURM jobs make a restart non-failing), scout requested (breadth >= 4 threads), engine restarted -> process/run_cycle_12040915.log.
+- 2026-12-04 11:50: T07 escalation (E-0022 0/40 draws reach knapsack) answered in directives: no pivot, charter 8 not met; E-0022 outputs are context for new threads.
+- 2026-12-04 13:01: S2 split only one thread per scan despite the breadth directive; engine stopped, four PI gap threads opened (search-method efficiency, decision-level metric, pruning coupling, length transfer), engine restarted.
+- 2026-12-04 13:52: E-0034 blocking escalation (pre-audit size check false positive: Size 520 = seed evals in one trajectory) answered in directives; formal resolve at next restart.
+- 2026-12-04 14:56: E-0027 blocking escalation answered (accept failed; design at floor/parser), T14 low priority; formal resolve at the 16:05 restart.
+- 2026-12-04 15:36: template 0f8332d..01fa79e (4 commits) adopted (stage19, 114 tests pass; local slurm/job_prefix/measure patches kept), E-0027/E-0034 escalations resolved, T14 low, engine restarted.
+- 2026-12-04 16:46: PI asked: template a4267c5..f89c2fb (3 commits) adopted (stage20, 117 tests pass; local slurm/job_prefix/measure patches kept), obsolete experiments.backlog_max removed, engine restarted -> process/run_cycle_12041646.log.
+- 2026-12-04 16:55: PI: stop the process for now; drain requested (start nothing new, finish running experiments/jobs, then exit).
+
+## 2026-12-07 16:40 — moved from the rloop engine to the template kit (D-001; template 86632a8)
+- UPGRADING "From the rloop engine" + all kit rows to 86632a8: PROCESS.md, prompts/, templates/, hooks/, scripts/ copied; CLAUDE.md built from templates/CLAUDE.md (Kit: 86632a8); hook in search/.claude/settings.local.json (--with-rules).
+- Engine pages (ESCALATIONS, HISTORY, history/, research/, README, RESEARCH, .github, engine process files and logs) -> archive/engine/; engine code and state (rloop/, STATE.yaml*, rloop.json, tests/, examples/) -> reference/engine/ (no job runs under the engine: squeue has no aqrl_ job).
+- knowledge/outcomes.jsonl written from the engine queue + verdict.json / audit.json (41 closed); E-0035 and E-0038 stay open with experiments/E/jobs.jsonl converted (all engine runs ended). map.jsonl from matrix.csv (72 rows, no dates).
+- Directives rewritten as D-001..D-014 (engine-era wording as recorded; experiment-specific and breadth rules retired). New: process/site_notes.md (sbatch instead of `python -m rloop job`), theses.md (T-1..T-3, Q-001), observations.md, decisions.jsonl (Q-001..Q-003), kit.json (issues).
+- CHARTER: proposal rule, Contributions, §2b (Q-002), §5 job submission; old charter in archive/engine/.
+
+## 2026-12-07 20:30 — kit 86632a8 -> 472080f (51e4136 watch.py / kit.sh / hook state-first; 0529b4f user-level kit-hook)
+- Copied PROCESS.md, prompts/, templates/, hooks/, scripts/ (watch.py, kit.sh, install_hook.py); CLAUDE.md rebuilt (Kit 472080f).
+- Kept the project's own SessionStart entry in search/.claude/settings.local.json (row 0529b4f says delete it): the
+  user-level kit-hook searches only the session folder and below, and the session opens at the sibling search/, so it
+  would find nothing. RESEARCH.md Now gains Method in use / Just finished / Armed wait; waits use scripts/watch.py.
+
+## 2026-12-07 21:32 — kit 472080f -> 563c2e4 (7ac5833: ex registers the claude pid via spawn)
+- Copied scripts/kit.sh, hooks/kit-hook.sh; calls_running.txt was empty (no old ex lines).
+
+## 2026-12-07 22:35 — kit 563c2e4 -> cc23c36 (9d8a7eb kit-gap rule in CLAUDE.md; 4421f33 literature.py yaml blocks; eea8af0 watch.py fixes + quota probe)
+- Copied kit; CLAUDE.md rebuilt (3,552 B; binary path concrete again since kit.sh reads the field). process/site_status.sh = quota probe only (Slurm, no lanes).
+- Kit gaps reported: 261207-2232-actquant-9799 (scout batch script + empty literature slice), 261207-2232-actquant-c3a0 (kit-hook and a sibling project root). Re-ran literature.py add on batch-1 claude.md: it has no searches block (nothing to file).
+- Quota probe: /home1 (/dev/sdb1) at 91% of 500 GB.
+
+## 2026-12-08 00:12 — kit cc23c36 -> d29cccb (d324f59 cleanup, fc07891 brief charter sections, d8ebfac .kit-root, 55454ba slots / bg, 45192ee ssh ControlMaster, 61832f0 watch job_id)
+- Copied kit; CLAUDE.md rebuilt (3,543 B). search/.kit-root -> this root; search/.claude/settings.local.json removed (it held only the SessionStart entry); the user-level kit-hook prints the Resume there (tested). process/site_cleanup.sh written (closed-experiment results/tmp, /tmp/aqrl_*, E-0045 venvs once closed); first run removed nothing. Issue 261207-2232-actquant-c3a0 done. Model calls now go through slot (slots.py).
+
+## 2026-12-08 02:11 — kit d29cccb -> 86f6978 (585a6b0 no Claude gate after a Codex REJECT; 18bcaa6 watch.py --reconcile; 43295c0 ssh mux not strays)
+- Copied PROCESS.md, scripts/watch.py. No project reconcile script to retire.
+
+## 2026-12-08 10:50 — kit 86f6978 -> 8e70a7a (3ae9068: cleanup only closed + finished experiments; pausing rule)
+- process/site_cleanup.sh uses the example's removable block; PROCESS.md copied.
+
+## 2026-12-08 12:41 — kit 8e70a7a -> b2dd29f (0806f61: executors refuse background waits via hooks/no-background.py; one-turn rule)
+- Copied scripts/kit.sh, hooks/, prompts/executor.md, PROCESS.md.
+
+## 2026-12-08 23:30 — kit b2dd29f -> 8805e9e (cd1eaa9 / 52553a0 / f5544a0 portable projects; fc5011e user directions -> CHARTER 2a)
+- Copied PROCESS.md, prompts/, templates/, hooks/, scripts/ (sites.py). process/sites.md (block gsai-login-2), process/memory.md (moved from Claude auto-memory; auto-memory now only points here), CLAUDE.md rebuilt (Site and memory), pid@host stamps, site_cleanup live-call parsing from the example, .gitignore merged, site_notes "## gsai-login-2".
+- CHARTER 2a: D-007, D-014, D-024 moved verbatim (retired in directives).
+- NOT done: commit / push of the records (D-011: commits only when the user asks) -> Q-008.

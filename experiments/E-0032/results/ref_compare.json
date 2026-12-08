@@ -1,0 +1,93 @@
+{
+ "float16|long|map0|b0-31": [
+  0.96875,
+  32,
+  31
+ ],
+ "float16|long|map0|b0-127": [
+  0.8828125,
+  128,
+  113
+ ],
+ "float16|long|map1|b0-31": [
+  1.0,
+  32,
+  32
+ ],
+ "float16|long|map1|b0-127": [
+  0.9140625,
+  128,
+  117
+ ],
+ "float16|short|map0|b0-31": [
+  0.9375,
+  32,
+  30
+ ],
+ "float16|short|map0|b0-127": [
+  0.90625,
+  128,
+  116
+ ],
+ "float16|short|map1|b0-31": [
+  0.96875,
+  32,
+  31
+ ],
+ "float16|short|map1|b0-127": [
+  0.8984375,
+  128,
+  115
+ ],
+ "bfloat16_round0|long|map0|b0-31": [
+  0.9375,
+  32,
+  30
+ ],
+ "bfloat16_round0|long|map0|b0-127": [
+  0.8671875,
+  128,
+  111
+ ],
+ "bfloat16_round0|long|map1|b0-31": [
+  1.0,
+  32,
+  32
+ ],
+ "bfloat16_round0|long|map1|b0-127": [
+  0.90625,
+  128,
+  116
+ ],
+ "bfloat16_round0|short|map0|b0-31": [
+  0.9375,
+  32,
+  30
+ ],
+ "bfloat16_round0|short|map0|b0-127": [
+  0.90625,
+  128,
+  116
+ ],
+ "bfloat16_round0|short|map1|b0-31": [
+  0.96875,
+  32,
+  31
+ ],
+ "bfloat16_round0|short|map1|b0-127": [
+  0.8984375,
+  128,
+  115
+ ],
+ "paired_score_agreement_fp16_vs_bf16": {
+  "short|True": 252,
+  "long|True": 243,
+  "long|False": 13,
+  "short|False": 4
+ },
+ "abs_contrast_diff_fp16_vs_bf16_median_p95_max": [
+  0.03902244567871094,
+  0.115264892578125,
+  0.2026348114013672
+ ]
+}

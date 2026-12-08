@@ -1,0 +1,60 @@
+iteration: 72
+from_stage: A
+next: P
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    codex:
+      next: P
+      focus:
+      - C-0094
+      reason: For C-0094, the question of what limits fixed-cost joint compression
+        search, verify the fresh question supply and use it to design a locked comparison
+        that can distinguish a search limitation.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0094
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 1
+thread: T13
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.679542
+  usd_cap: null
+  usd_used: 163.3408
+  tokens_cap: null
+  tokens_in: 197771792
+  tokens_out: 2468873
+  agent_secs: 154077.4
+synthesis:
+  iter: 72
+  by: codex
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T07:55:28'

@@ -1,0 +1,8 @@
+{
+  "verdict": "hold",
+  "why": "between win and kill, or a row without data: both_targets_both_traces_save_one_batch cap_gain = 0 (> 0.5: not met); no_target_cell_has_evaluation_lead cap_gain = 0 (> 0.5: not met)",
+  "claims": [
+    "C-0139"
+  ],
+  "t": "2026-12-04T17:10:24"
+}

@@ -1,0 +1,2 @@
+{"id": "Q-001", "opened": "2026-12-05", "what": "Use the 120B model as a baseline in Part A? (costs 6 GPU-h per run)", "for": "user", "status": "open"}
+{"id": "Q-001", "status": "closed", "closed": "2026-12-06", "answer": "yes, only on Euler", "directive": "D-014"}

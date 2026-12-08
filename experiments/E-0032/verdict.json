@@ -1,0 +1,8 @@
+{
+  "verdict": "hold",
+  "why": "between win and kill, or a row without data: pooled_concordance_gain passage_order vs measured_J = -0.02174 (> 0.05: not met); pooled_lower95 passage_order vs measured_J = -0.1522 (> 0.0: not met); minimum_target_or_map_gain passage_order vs measured_J = -0.04762 (> 0.0: not met); bridge_gain passage_order vs measured_J = -0.01449 (> 0.0: not met); pooled_upper95 passage_order vs measured_J = 0.1304 (< 0.05: not met); bridge_upper95 passage_order vs measured_J = 0.1014 (< 0.0: not met); fp16_reversal_detected passage_order = 0 (> 0.5: not met)",
+  "claims": [
+    "C-0121"
+  ],
+  "t": "2026-12-04T18:18:35"
+}

@@ -1,0 +1,58 @@
+__RLOOP_T0 1796242132
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702483_27687: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0012_shuffle.py --arm knap:5.762 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/raw/knap_5.762.jsonl
+6e2eff88981f515e41caba940da17d9ac84179bf6db15b3ac9464f168a4de6a8
+[stage] /local-data/leesangjun/leesangjun_actquant_1702483_27687 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[e0012] single-token vocab: 24 letters, 74 code words
+[e0012] 201 base prompts x 4 orders; gold invariance verified on all rendered orders
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2507  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.40it/s]
+Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.50it/s]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.57it/s]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.74it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.31it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.92it/s]
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.12it/s]
+Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.38it/s]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.51it/s]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.71it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.27it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.82it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+[e0012] arm knap:5.762: save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals idx 13 {'idx': '13', 'budget': '5.762', 'who': '5.762:knap'}
+
+pseudo weight quantization...: 0it [00:00, ?it/s]
+pseudo weight quantization...: 6it [00:00, 54.67it/s]
+pseudo weight quantization...: 12it [00:00, 54.61it/s]
+pseudo weight quantization...: 18it [00:00, 54.26it/s]
+pseudo weight quantization...: 24it [00:00, 53.08it/s]
+pseudo weight quantization...: 30it [00:00, 52.46it/s]
+pseudo weight quantization...: 36it [00:00, 51.91it/s]
+pseudo weight quantization...: 36it [00:00, 52.72it/s]
+[e0012] knap:5.762 20 prompts, 22 s; last [(' U', 1), (' U', 1), (' U', 1), (' U', 1), (' U', 1)]
+[e0012] knap:5.762 40 prompts, 45 s; last [(' The', 0), (' The', 0), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 60 prompts, 69 s; last [(' The', 0), (' hammer', 1), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 80 prompts, 91 s; last [(' G', 1), (' G', 1), (' G', 1), (' G', 1), (' G', 1)]
+[e0012] knap:5.762 100 prompts, 114 s; last [(' The', 0), (' The', 0), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 120 prompts, 139 s; last [(' The', 0), (' jungle', 1), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 140 prompts, 161 s; last [(' R', 1), (' R', 1), (' R', 1), (' R', 1), (' R', 1)]
+[e0012] knap:5.762 160 prompts, 185 s; last [(' The', 0), (' The', 0), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 180 prompts, 211 s; last [(' The', 0), (' The', 0), (' The', 0), (' The', 0), (' The', 0)]
+[e0012] knap:5.762 200 prompts, 233 s; last [(' N', 1), (' N', 1), (' N', 1), (' N', 1), (' N', 1)]
+[e0012] knap:5.762 done 201 prompts in 233 s
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1702483_27687
+leesangjun_actquant_1702483_27687
+leesangjun_actquant_1702483_27687
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796242592

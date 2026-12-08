@@ -1,0 +1,36 @@
+**Benchmark-free metrics are possible. At 4.548, the pair used to argue for better copy coverage already shows a trade.** Knapsack beats s0le on exact recall and loses on each of the other seven family means. A benchmark-free metric could still predict a declared deployment utility. A single ordering cannot satisfy every choice of task weights for that pair.
+
+### 1. Numerical and estimator audit
+
+I reproduced all four panel counts, variance totals, first-component shares, reported bootstrap intervals, and loading summaries. I also reproduced the 49/50 and 11/12 logit counts by joining the two generation files and the logit records on input hash. The read-only environment blocked an unused SciPy import, so I bypassed that import and ran the original item loading and numerical calculation. [Analysis code](/home1/leesangjun/SJ/actquant/search/tests/analysis/outcome_rank.py) · [Saved output](/home1/leesangjun/out/actquant/cpu/orank_1686655.out)
+
+| Budget | Configs | Raw variance | Script’s paired noise | Paired noise with matching denominator | First-component share [reported bootstrap interval] |
+|---|---:|---:|---:|---:|---:|
+| 4.548 | 8 | 676.6 | 134.8 | 154.1 | 0.78 [0.67, 0.91] |
+| 5.155 | 12 | 127.6 | 63.8 | 69.6 | 0.58 [0.43, 0.84] |
+| 5.357 | 9 | 67.7 | 50.5 | 56.8 | 0.44 [0.39, 0.77] |
+| 5.762 | 11 | 49.5 | 40.2 | 44.2 | 0.50 [0.42, 0.83] |
+
+Pairing is appropriate because each configuration sees the same items. The script subtracts the across-config mean for each item, which removes shared item difficulty. But it averages residual variances over \(m\) configs, while `np.cov` divides by \(m-1\). Under independent item sampling within each task, the matching diagonal correction is the script’s estimate times \(m/(m-1)\). Subtracting only a diagonal also assumes zero cross-task sampling covariance. Related tasks that share underlying examples need joint resampling.
+
+The first-component share is a **descriptive statistic for these selected configs**. With 18 tasks and 8–12 configs, the raw covariance has rank at most 7–11. Subtracting estimated noise produces negative eigenvalues, which the script discards from the denominator. At 5.357, for example, the script’s corrected trace is only 17.2, yet its positive eigenvalues sum to 44.5. Calling 44.5 “reliable variance” overstates what was estimated. The bootstrap repeats selected configs, holds the noise estimate fixed, and never resamples items. Its intervals reproduce, but they do not establish a population factor count or uncertainty for item-sampled outcomes.
+
+### 2. What the copy result establishes
+
+On the 200 `json_kv` items, knapsack scored **156/200** and s0le **118/200**. Of the 62 discordant items, teacher-forced gold-answer log probability favored the generation winner on **60**. The other 138 generation scores tied. Both arms averaged 100 generated tokens. This is a strong same-task diagnostic. It uses the verdict prompt and gold answer, and supplies no evidence that an unlabeled text metric would rank configs correctly on another task. [Logit records](/home1/leesangjun/SJ/actquant/search/save/logit/Qwen3-8B_a.jsonl)
+
+The strongest counterexample comes from the **same two configs**. On the panel items, knapsack gained 14.0 recall points but lost 10.13 on Qasper (paired item standard error 2.04), 7.5 on RAG, and 5.1 on re-ranking. Its eight-family macro fell **2.59 points**. The separate 200-item recall comparison confirms the recall gain at **19 points**. Removing `json_kv` from the panel calculation drops the first-component share from 0.78 to 0.49. Even the original 0.78 misses Claude’s proposed 0.80 cutoff and has an opposite-sign PopQA loading. A large recall variance tells us which task separates these configs most. It does not tell us which config to ship. [Paired verdict calculation](/home1/leesangjun/SJ/actquant/search/tests/analysis/verdict_len.py)
+
+Choosing long, high-entropy, deep-context copy text **because `json_kv` drove the verdict** would let verdict data determine calibration design, even with entirely fresh strings. Under the user’s rules that is benchmark targeting. An independently specified deployment corpus may naturally contain copying. Whether a metric measured on that corpus helps any other task remains open.
+
+### 3. Resolution above 5.155
+
+The available evidence leaves the **number of reliable factors** uncertain. It does not establish that measurement resolution is the binding limit for every comparison. The factor analysis covers four of ten budgets for one model at 16K. At 5.155 itself, knapsack improves all eight observed family means and gains 1.28 macro points. Strictly above it, the paired macro differences at budget indices 4 through 9 are −1.63, −0.09, +1.07, +0.60, −0.61, and +0.03. At 5.762 specifically, ICL rises 5.56 points while re-ranking falls 2.41. These are observed contrasts with differing uncertainty. A pooled variance-to-noise ratio cannot decide which are reproducible, and the analysis supplies no equivalence test that would establish the configs are equal. [Panel membership](/home1/leesangjun/SJ/actquant/search/save/rule/panel_rows.json) · [Paired verdict calculation](/home1/leesangjun/SJ/actquant/search/tests/analysis/verdict_len.py)
+
+### 4. One prospective test
+
+- **Observation.** The same 4.548 pair reverses order between recall and Qasper. The gold-span logits explain the recall ordering on discordant items.
+- **Gap.** There is no prospective test of whether broader, independently sourced context improves benchmark-free selection across tasks. The named logit file also lacks full task and budget coverage.
+- **Hypothesis.** If the existing metric misses a generally useful long-context signal, giving it intact deployment context should improve its held-out ordering across families. If fresh items confirm opposite task rankings for the same pair, even perfect coverage leaves a utility choice for that pair. Both effects can coexist.
+- **Falsification.** Freeze the metric, candidate sets, picks, and analysis before opening fresh verdicts. A replicated opposite-sign contrast for one equal-budget pair, with simultaneous paired uncertainty intervals excluding zero in both directions, falsifies a universal scalar ordering for that pair. A gain confined to recall fails the cross-task coverage prediction. Intervals spanning zero leave the comparison open.
+- **Minimal PoC.** Use one deployment-text stream selected independently of the verdicts. Score the same held-out continuations with the same token-mean FP-to-quantized next-token KL, once with the intact preceding context and once with that prefix removed. Apply both rules unchanged to every model, supported length, and budget, with no copy filters, task weights, or fitted cutoffs. Freeze each rule’s within-budget pick. On fresh paired items, report all task and family score differences, the declared macro, generated-token counts, and teacher-forced logit differences. Include the already identified knapsack–s0le pair as a fixed replication contrast even if the two rules pick the same config. This tests the value of context and the persistence of the trade without using verdicts to choose a corpus or a winner.

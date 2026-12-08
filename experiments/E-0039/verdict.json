@@ -1,0 +1,12 @@
+{
+  "verdict": "kill",
+  "why": "kill condition met: macro_delta_upper_pp compound_vs_repaired = 0 (< 2.0: met)",
+  "claims": [
+    "C-0135"
+  ],
+  "closed": [
+    "C-0135"
+  ],
+  "parked": [],
+  "t": "2026-12-04T17:07:06"
+}

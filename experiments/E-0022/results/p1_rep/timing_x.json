@@ -1,0 +1,16 @@
+{
+ "times": [
+  {
+   "cfg": "band_5.155_00",
+   "t_sample_s": 534.5594944953918,
+   "t_items_s": 1576.505075931549,
+   "n_items": 600,
+   "memory_bytes": 5531203776
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 2147.570385694504,
+ "slurm_job_id": null,
+ "host": "27ac2608be02",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

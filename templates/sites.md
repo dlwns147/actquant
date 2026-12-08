@@ -1,0 +1,25 @@
+# Sites
+<!-- One block per machine or container the project runs on (PROCESS.md, "Moving to another site"). The hook prints
+the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else the short host name; extra names after
+the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
+"Claude binary: auto" = the one found on the machine. -->
+
+## login-a  login01 login02
+- Session opened at: /home/user/proj
+- Project root: /home/user/proj
+- Claude binary: auto
+- Compute: Slurm partitions p1, p2 (48 GB cards); our GPUs on server-b: 4-7 (via ssh); never another GPU
+- Assets: /data/user/proj-assets (never > 1 GB under the project root)
+- Template clone: /home/user/ai-research-loop-template
+- Site notes: process/site_notes.md "## login-a"
+- Probe: process/site_status.login-a.sh
+
+## server-b-ctr  server-b 3f2a9c1e7b44
+- Session opened at: /shared/user/proj
+- Project root: /shared/user/proj
+- Claude binary: auto
+- Compute: local GPUs 4-7 (CUDA_VISIBLE_DEVICES); no Slurm here
+- Assets: /ssd/user/proj-assets
+- Template clone: /shared/user/ai-research-loop-template
+- Site notes: process/site_notes.md "## server-b-ctr"
+- Probe: process/site_status.server-b-ctr.sh

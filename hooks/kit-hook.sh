@@ -1,0 +1,51 @@
+#!/bin/bash
+# User-level SessionStart hook, installed once per machine by `python3 scripts/install_hook.py` (no per-project
+# install). On startup / resume / compact it finds the project the session is in and runs the kit's newest
+# hooks/session-start.sh on it:
+#   - cwd is a project root (CHARTER.md + hooks/session-start.sh)            -> its Resume;
+#   - exactly one project root up to 3 folders below cwd (a parent folder)   -> its Resume and its CLAUDE.md;
+#   - several below                                                            -> one line naming them;
+#   - a `.kit-root` file in the session folder (one line: the root, absolute or relative) -> that root.
+# Never upward (a packet folder inside a project must stay blind), never in `claude -p` calls (executors, scouts,
+# reviewers load user settings too), never when KIT_NO_HOOK is set, and not where the folder's own settings already
+# install session-start.sh (no double output).
+[ -n "$KIT_NO_HOOK" ] && exit 0
+p=$PPID
+for _ in 1 2 3 4 5 6; do
+  [ -z "$p" ] || [ "$p" -le 1 ] && break
+  a=$(ps -o args= -p "$p" 2>/dev/null)
+  exe=${a%% *}; exe=${exe##*/}                    # the claude binary itself, not a shell whose text names it
+  [ "$exe" = claude ] && { case " $a " in *" -p "*|*" --print "*) exit 0;; esac; break; }
+  p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
+done
+in=$(cat 2>/dev/null)
+cwd=$(printf '%s' "$in" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("cwd",""))' 2>/dev/null)
+cwd=${cwd:-$PWD}
+# the folder's own settings already run a session-start.sh that exists here (an old path from another machine does not count)
+for f in "$cwd/.claude/settings.json" "$cwd/.claude/settings.local.json"; do
+  for h in $(grep -hso '[^" ]*hooks/session-start\.sh' "$f"); do { [ -f "$h" ] || [ -f "$cwd/$h" ]; } && exit 0; done
+done
+KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # the template clone's hook is always the newest one
+[ -n "${KIT_SSH_DIR:-$HOME/.ssh}" ] && python3 "$KIT/../scripts/install_hook.py" --ssh-only --quiet \
+  --ssh-dir "${KIT_SSH_DIR:-$HOME/.ssh}" >/dev/null 2>&1   # machine setting: reuse ssh connections (idempotent)
+if [ -f "$cwd/.kit-root" ]; then                   # a pointer: the project root is elsewhere (e.g. a sibling folder)
+  r=$(head -1 "$cwd/.kit-root" | tr -d '\r'); case "$r" in /*) ;; *) r="$cwd/$r";; esac
+  r=$(cd "$r" 2>/dev/null && pwd)
+  [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && exec bash "$KIT/session-start.sh" "$r" --with-rules
+  echo "# .kit-root in $cwd does not name a project root (a folder with CHARTER.md)"; exit 0
+fi
+if [ -f "$cwd/CHARTER.md" ] && [ -f "$cwd/hooks/session-start.sh" ]; then
+  exec bash "$KIT/session-start.sh" "$cwd"
+fi
+roots=$(timeout 4 find "$cwd" -maxdepth 4 \( -name '.*' -o -name node_modules -o -name archive -o -name reference \
+  -o -name experiments -o -name data -o -name results -o -name scouts -o -name knowledge \) -prune \
+  -o -path '*/hooks/session-start.sh' -print 2>/dev/null | sed 's#/hooks/session-start.sh$##' |
+  while read -r r; do [ -f "$r/CHARTER.md" ] && echo "$r"; done)
+n=$(printf '%s' "$roots" | grep -c .)
+if [ "$n" = 1 ]; then
+  exec bash "$KIT/session-start.sh" "$roots" --with-rules
+elif [ "$n" -gt 1 ]; then
+  echo "# Research projects below this folder (open the one you work on, or run its hooks/session-start.sh):"
+  printf '%s\n' "$roots" | head -10 | sed 's/^/- /'
+fi
+exit 0

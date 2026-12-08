@@ -1,0 +1,126 @@
+{
+ "sanity_checks": {
+  "planted_pair_matches": true,
+  "one_byte_over_cap_discarded": true,
+  "second_edit_discarded": true,
+  "illegal_value_discarded": true,
+  "prior_evaluated_excluded": true,
+  "larger_parent_within_cap_skipped": true,
+  "score_swap_same_pair": true,
+  "score_swap_reverses_diff": true,
+  "strict_record": true,
+  "dual_eligible_excluded": true,
+  "deletion_minmax": true
+ },
+ "sanity_passed": true,
+ "input_checks": {
+  "csv_ten_caps_sorted": true,
+  "targets_have_larger_cap": true,
+  "csv_memory_reproduced": true
+ },
+ "caps_gib": [
+  "4.548",
+  "4.750",
+  "4.953",
+  "5.155",
+  "5.357",
+  "5.559",
+  "5.762",
+  "5.964",
+  "6.165",
+  "6.368"
+ ],
+ "target_caps_gib": [
+  "5.155",
+  "5.762"
+ ],
+ "memory_params": {
+  "n_token": 16384,
+  "residual_length": 128,
+  "think_residual": 32,
+  "sink": 8
+ },
+ "group_size": {
+  "w": 128,
+  "k": 128,
+  "v": 128
+ },
+ "archives": {
+  "qwen-genome": {
+   "archive": "qwen-genome",
+   "rounds": [
+    1,
+    1
+   ],
+   "n_rounds": 1,
+   "matched_pairs": 0,
+   "pair_checks_pass": true,
+   "per_cap": {
+    "5.155": {
+     "round_opportunities": 1,
+     "status_counts": {
+      "no_one_edit_repair_child": 1
+     },
+     "matched_pairs": 0,
+     "exact_byte_match_total": 0,
+     "eligible_repair_total": 0,
+     "eligible_direct_total": 0,
+     "excluded_dual_eligible_total": 0,
+     "excluded_prior_evaluated_total": 0,
+     "rounds_with_any_repair_child": 0,
+     "records_repair": 0,
+     "records_direct": 0,
+     "discordant": 0,
+     "discordant_repair_only": 0,
+     "discordant_direct_only": 0,
+     "net_record_diff": 0,
+     "frac_gain_diff_sum": 0,
+     "frac_gain_diff_mean": null
+    },
+    "5.762": {
+     "round_opportunities": 1,
+     "status_counts": {
+      "no_one_edit_repair_child": 1
+     },
+     "matched_pairs": 0,
+     "exact_byte_match_total": 0,
+     "eligible_repair_total": 0,
+     "eligible_direct_total": 0,
+     "excluded_dual_eligible_total": 0,
+     "excluded_prior_evaluated_total": 0,
+     "rounds_with_any_repair_child": 0,
+     "records_repair": 0,
+     "records_direct": 0,
+     "discordant": 0,
+     "discordant_repair_only": 0,
+     "discordant_direct_only": 0,
+     "net_record_diff": 0,
+     "frac_gain_diff_sum": 0,
+     "frac_gain_diff_mean": null
+    }
+   },
+   "record_diff_by_round": {},
+   "deletion": {
+    "full": 0,
+    "min": 0,
+    "max": 0
+   },
+   "discordant_each_target_cap": false,
+   "input_checks": {
+    "history_rounds": true,
+    "append_boundaries_monotone": true,
+    "archive_covers_prefix": true,
+    "qwen_full_length": true,
+    "seed_520_rows_match_seed_file": true,
+    "protocol_sink8_residual128": true,
+    "protocol_constant_over_rounds": true,
+    "scores_finite_positive": true,
+    "bytes_integer": true,
+    "feature_width": true
+   },
+   "integrity_pass": true
+  }
+ },
+ "decision_guard_pass": false,
+ "runtime_s": 6.7
+}

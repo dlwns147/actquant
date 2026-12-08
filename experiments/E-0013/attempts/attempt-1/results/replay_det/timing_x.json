@@ -1,0 +1,30 @@
+{
+ "times": [
+  {
+   "cfg": "knap7",
+   "t_sample_s": 8.874278545379639,
+   "t_items_s": 20.93006992340088,
+   "n_items": 3,
+   "memory_bytes": 5535126336
+  },
+  {
+   "cfg": "knap7_rep1",
+   "t_sample_s": 0.8215212821960449,
+   "t_items_s": 20.88515591621399,
+   "n_items": 3,
+   "memory_bytes": 5535126336
+  },
+  {
+   "cfg": "knap7_rep2",
+   "t_sample_s": 0.8458137512207031,
+   "t_items_s": 20.868536710739136,
+   "n_items": 3,
+   "memory_bytes": 5535126336
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 196.0287790298462,
+ "slurm_job_id": null,
+ "host": "410d7efbf71a",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

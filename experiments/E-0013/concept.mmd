@@ -1,0 +1,9 @@
+flowchart LR
+  S["feasible W/KV/ThinK space, memory ≤ b"] --> U["uniform sampler, n per budget (changed)"]
+  U --> C[sampled configs]
+  K[knapsack baseline, unchanged] --> M
+  C --> M[Qwen3-8B 16K, A100]
+  P["frozen fresh six-task panel"] --> M
+  M --> D[per-cluster paired differences]
+  D --> W["panel-winner count per budget"]
+  D --> G["joint cluster bootstrap: item-precision gate"]

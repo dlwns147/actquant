@@ -1,0 +1,138 @@
+__RLOOP_T0 1796232770
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1700943_22215: E4_NR=200 python3 -u tests/rloop/e0004_cluster_boot.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/smoke
+6dcc27d28543d195c9dc13b21a65c14324fd54c397abe6839918dde0d0b35538
+[stage] /local-data/leesangjun/leesangjun_actquant_1700943_22215 (synced to /home1 every 10 min and at exit)
+=== (1) sanity tests
+{
+ "KA1_singleton_row_eq_query": true,
+ "KA2_duplicate_rows_same_id_invariant": true,
+ "KA3_width_ratio": 0.7060984678157672,
+ "KA3_pass": true,
+ "KA4_means_equal_K_over_3": true,
+ "KA4_exact_cov": 0.05555555555555555,
+ "KA4_cov_pass": true,
+ "KA4_engine_mc_cov": 0.055517499584720235,
+ "KA4_engine_mc_pass": true,
+ "KA4_independent_cov": 3.799465663994295e-05,
+ "all_pass": true
+}
+=== (2) load + freeze keys
+key notes {}
+=== (3) pairing / duplicates
+4.548 m_helmet200_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+4.750 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+4.953 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+5.155 m_helmet200_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+5.357 m_helmet200_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+5.559 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+5.762 m_helmet200_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+5.964 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+6.165 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+6.368 m_helmet50_a100 dup-inconsistent 0 field mismatches 0 unpaired 0
+=== (4) archive replay (power_read.py logic, rng(0), 2000 draws)
+4.548 m_helmet50_a100: -2.5890 [-5.1357, -0.2352] reported (-2.59, -5.14, -0.24) reproduced=True
+4.548 m_helmet200_a100: -1.3096 [-2.6250, +0.0358] reported (-1.31, -2.62, 0.04) reproduced=True
+5.155 m_helmet50_a100: +1.2817 [+0.2466, +2.3788] reported (1.28, 0.25, 2.38) reproduced=True
+5.155 m_helmet200_a100: +0.8673 [+0.1129, +1.5973] reported (0.87, 0.11, 1.6) reproduced=True
+5.357 m_helmet50_a100: -1.6317 [-2.6133, -0.6513] reported (-1.63, -2.61, -0.65) reproduced=True
+5.357 m_helmet200_a100: -0.7439 [-1.4011, -0.0700] reported (-0.74, -1.4, -0.07) reproduced=True
+5.762 m_helmet50_a100: +1.0684 [+0.1708, +2.0157] reported (1.07, 0.17, 2.02) reproduced=True
+5.762 m_helmet200_a100: +1.0555 [+0.3818, +1.7532] reported (1.06, 0.38, 1.75) reproduced=True
+=== (5) bootstraps
+row units 4050 strata 18 multi-task groups {}
+query units 3731 strata 23 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 30, "('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec')": 27, "('H:icl_trec_coarse', 'L:trec')": 46, "('H:icl_trec_fine', 'L:trec')": 35, "('H:kilt_triviaqa', 'L:triviaqa')": 5}
+document units 3514 strata 23 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 30, "('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec')": 27, "('H:icl_trec_coarse', 'L:trec')": 46, "('H:icl_trec_fine', 'L:trec')": 35, "('H:kilt_triviaqa', 'L:triviaqa')": 5}
+row_control units 4050 strata 23 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 60, "('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec')": 81, "('H:icl_trec_coarse', 'L:trec')": 92, "('H:icl_trec_fine', 'L:trec')": 70, "('H:kilt_triviaqa', 'L:triviaqa')": 10}
+row         4.548: -1.3096 [-2.6385, -0.1067] width 2.5318 lo-simCI [-2.8477, -2.4654] seeds 17:-2.679/+0.017 31:-2.606/-0.200 53:-2.519/-0.313
+row         5.155: +0.8673 [+0.1294, +1.6414] width 1.5121 lo-simCI [+0.0466, +0.1875] seeds 17:+0.067/+1.634 31:+0.185/+1.655 53:+0.160/+1.641
+row         5.357: -0.7439 [-1.4648, -0.1012] width 1.3636 lo-simCI [-1.5892, -1.3916] seeds 17:-1.456/-0.163 31:-1.465/-0.076 53:-1.443/-0.160
+row         5.762: +1.0555 [+0.4742, +1.7465] width 1.2723 lo-simCI [+0.3923, +0.5123] seeds 17:+0.433/+1.766 31:+0.476/+1.729 53:+0.551/+1.730
+query       4.548: -1.3096 [-2.6651, -0.0658] width 2.5993 lo-simCI [-2.7392, -2.4891] seeds 17:-2.745/-0.066 31:-2.522/-0.152 53:-2.675/+0.245
+query       5.155: +0.8673 [+0.0695, +1.6530] width 1.5835 lo-simCI [-0.0919, +0.1402] seeds 17:+0.102/+1.653 31:+0.059/+1.623 53:+0.072/+1.672
+query       5.357: -0.7439 [-1.4684, -0.0823] width 1.3861 lo-simCI [-1.5487, -1.3911] seeds 17:-1.567/-0.150 31:-1.432/-0.070 53:-1.345/-0.082
+query       5.762: +1.0555 [+0.3792, +1.7487] width 1.3695 lo-simCI [+0.2573, +0.4004] seeds 17:+0.349/+1.667 31:+0.378/+1.743 53:+0.392/+1.759
+document    4.548: -1.3096 [-2.6236, +0.0591] width 2.6827 lo-simCI [-2.8334, -2.5262] seeds 17:-2.658/+0.193 31:-2.528/-0.259 53:-2.569/-0.081
+document    5.155: +0.8673 [+0.0298, +1.6704] width 1.6406 lo-simCI [-0.1621, +0.0789] seeds 17:+0.029/+1.700 31:-0.010/+1.778 53:+0.060/+1.450
+document    5.357: -0.7439 [-1.4933, +0.0115] width 1.5048 lo-simCI [-1.6525, -1.4115] seeds 17:-1.564/+0.012 31:-1.531/+0.031 53:-1.449/-0.117
+document    5.762: +1.0555 [+0.4351, +1.7014] width 1.2663 lo-simCI [+0.3861, +0.4689] seeds 17:+0.469/+1.688 31:+0.454/+1.778 53:+0.422/+1.685
+row_control 4.548: -1.3096 [-2.6257, -0.0452] width 2.5804 lo-simCI [-2.8105, -2.4880] seeds 17:-2.585/+0.050 31:-2.489/-0.060 53:-2.705/-0.065
+row_control 5.155: +0.8673 [+0.1048, +1.5940] width 1.4892 lo-simCI [-0.0084, +0.1413] seeds 17:+0.135/+1.501 31:+0.105/+1.670 53:+0.044/+1.511
+row_control 5.357: -0.7439 [-1.3926, -0.0779] width 1.3148 lo-simCI [-1.5557, -1.3456] seeds 17:-1.452/-0.087 31:-1.377/-0.078 53:-1.383/-0.067
+row_control 5.762: +1.0555 [+0.3697, +1.7698] width 1.4000 lo-simCI [+0.2875, +0.4439] seeds 17:+0.409/+1.824 31:+0.441/+1.675 53:+0.337/+1.720
+=== (6) per-task
+4.548 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 23 / 41
+5.155 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 15 / 41
+5.357 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 17 / 36
+5.762 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 13 / 35
+LOFO 5.155 row   drop Recall  : +1.134 [+0.319, +2.015]
+LOFO 5.155 row   drop RAG     : +0.688 [-0.131, +1.510]
+LOFO 5.155 row   drop Re-rank : +1.274 [+0.541, +1.975]
+LOFO 5.155 row   drop ICL     : +0.495 [-0.290, +1.352]
+LOFO 5.155 row   drop SDQA    : +0.515 [-0.283, +1.276]
+LOFO 5.155 row   drop Few-shot: +0.925 [+0.134, +1.776]
+LOFO 5.155 row   drop Summ    : +0.981 [+0.137, +1.855]
+LOFO 5.155 row   drop Code    : +0.926 [+0.113, +1.782]
+LOFO 5.155 query drop Recall  : +1.134 [+0.264, +1.950]
+LOFO 5.155 query drop RAG     : +0.688 [-0.138, +1.544]
+LOFO 5.155 query drop Re-rank : +1.274 [+0.503, +2.033]
+LOFO 5.155 query drop ICL     : +0.495 [-0.353, +1.282]
+LOFO 5.155 query drop SDQA    : +0.515 [-0.356, +1.292]
+LOFO 5.155 query drop Few-shot: +0.925 [+0.018, +1.793]
+LOFO 5.155 query drop Summ    : +0.981 [+0.080, +1.870]
+LOFO 5.155 query drop Code    : +0.926 [-0.043, +1.841]
+ten-budget availability: {'4.548|m_helmet50_a100': 'ok', '4.548|m_helmet200_a100': 'ok', '4.750|m_helmet50_a100': 'ok', '4.750|m_helmet200_a100': 'missing', '4.953|m_helmet50_a100': 'ok', '4.953|m_helmet200_a100': 'missing', '5.155|m_helmet50_a100': 'ok', '5.155|m_helmet200_a100': 'ok', '5.357|m_helmet50_a100': 'ok', '5.357|m_helmet200_a100': 'ok', '5.559|m_helmet50_a100': 'ok', '5.559|m_helmet200_a100': 'missing', '5.762|m_helmet50_a100': 'ok', '5.762|m_helmet200_a100': 'ok', '5.964|m_helmet50_a100': 'ok', '5.964|m_helmet200_a100': 'missing', '6.165|m_helmet50_a100': 'ok', '6.165|m_helmet200_a100': 'missing', '6.368|m_helmet50_a100': 'ok', '6.368|m_helmet200_a100': 'missing'}
+{
+ "sanity_all_pass": true,
+ "archive_replay_ok": true,
+ "query_lo": {
+  "4.548": -2.6650514731005255,
+  "5.155": 0.06954871907877881,
+  "5.357": -1.4683535550519249,
+  "5.762": 0.3791840134837189
+ },
+ "query_lo_sim_bounds": {
+  "4.548": [
+   -2.739234143870197,
+   -2.4891066163399347
+  ],
+  "5.155": [
+   -0.09186290377652855,
+   0.1401545030651158
+  ],
+  "5.357": [
+   -1.5486617489182533,
+   -1.3911304924176153
+  ],
+  "5.762": [
+   0.2573266250299996,
+   0.40041749713309044
+  ]
+ },
+ "document_lo": {
+  "4.548": -2.623590352338088,
+  "5.155": 0.02979469421715716,
+  "5.357": -1.493260982013932,
+  "5.762": 0.435145660932616
+ },
+ "row_lo": {
+  "4.548": -2.6385450148007297,
+  "5.155": 0.12935366124655887,
+  "5.357": -1.4648399420914728,
+  "5.762": 0.47419011209324224
+ },
+ "point": {
+  "4.548": -1.309592128541901,
+  "5.155": 0.867271987877387,
+  "5.357": -0.7438902471045189,
+  "5.762": 1.0555238432516436
+ }
+}
+done
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1700943_22215
+leesangjun_actquant_1700943_22215
+leesangjun_actquant_1700943_22215
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796233331

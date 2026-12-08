@@ -1,0 +1,66 @@
+iteration: 84
+from_stage: P
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0113
+      - C-0110
+      - C-0111
+      reason: 'Two experiments are queued: a screen of at most 10 GPU-hours testing
+        whether moving an extreme-key span into the answer''s key-quantization block
+        reverses which of two memory-matched allocations answers lookups better, with
+        the prompt held fixed, and a zero-GPU census of stored lookup and cap-hit
+        outputs; analyze when they return.'
+      est_cost_gpu_h: 10
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0110
+- C-0111
+- C-0113
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 1
+thread: T15
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 35.59371
+  usd_cap: null
+  usd_used: 179.3632
+  tokens_cap: null
+  tokens_in: 226389688
+  tokens_out: 2861857
+  agent_secs: 163045.0
+synthesis:
+  iter: 84
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T12:14:52'

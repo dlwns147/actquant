@@ -1,0 +1,11 @@
+# Keep LF in the repo on every OS (prereg locks, jsonl ledgers, shell wrappers)
+* text=auto eol=lf
+# Windows batch wrappers need CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# binary results
+*.pt binary
+*.ckpt binary
+*.safetensors binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,30 @@
+__RLOOP_T0 1796241224
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702030_1037: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj.py --arm s0le:4.548 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/raw
+cf05d4e6cf8c2a07dbdf451f66614d01e3d58795d5c12472d972df67c6d333e1
+[stage] /local-data/leesangjun/leesangjun_actquant_1702030_1037 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[e0011] 201 base prompts x 4 orders, identical to E-0012 manifest
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.252  rotated 0.2527 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.20it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.22it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.24it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.33it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.49it/s]
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.12it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.26it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.25it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.32it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:03<00:00,  1.49it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+[e0011] arm s0le:4.548: save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le idx 0 budget 4.548
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 1it [00:00,  4.63it/s]pseudo weight quantization...: 7it [00:00, 25.80it/s]pseudo weight quantization...: 13it [00:00, 36.63it/s]pseudo weight quantization...: 19it [00:00, 42.70it/s]pseudo weight quantization...: 25it [00:00, 46.11it/s]pseudo weight quantization...: 31it [00:00, 47.99it/s]pseudo weight quantization...: 36it [00:00, 41.22it/s]
+[e0011] s0le:4.548 1/201 1s ntok [552, 552, 552, 552] rel 1.67e-03 acc 0.25
+[e0011] s0le:4.548 21/201 20s ntok [553, 553, 553, 553] rel 1.67e-03 acc 0.0
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0011_proj.py", line 119, in <module>
+    g = tid1(bp['gold'])
+        ^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/actquant/search/tests/rloop/e0011_proj.py", line 100, in tid1
+    g = tok(' ' + s, add_special_tokens=False)['input_ids']; assert len(g) == 1, ('answer not single-token', s, g); return g[0]
+                                                                    ^^^^^^^^^^^
+AssertionError: ('answer not single-token', 'zebra', [1147, 50213])
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1702030_1037
+slurmstepd-n83: error: *** JOB 1702030 ON n83 CANCELLED AT 2026-12-03T04:57:02 ***

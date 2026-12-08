@@ -1,0 +1,78 @@
+iteration: 17
+from_stage: S1
+next: S8
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S8
+      focus:
+      - C-0040
+      reason: Wait for E-0009 (relocating a fixed bit inventory across modules to
+        test whether frozen module-precision thresholds predict fresh decision errors
+        better than a smooth precision model) and analyze it; designing more probes
+        for C-0040 (module precision thresholds cause benchmark damage) before that
+        result would mostly duplicate it.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S8
+      focus:
+      - C-0040
+      reason: Use the running fixed-memory experiment to determine whether module
+        cutoffs predict held-out wrong answers beyond a linear bit-width effect at
+        each budget. If too few errors occur to distinguish the models, leave the
+        threshold hypothesis unresolved.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0040
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T08
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 48.5503
+  tokens_cap: null
+  tokens_in: 49641339
+  tokens_out: 755870
+  agent_secs: 44633.6
+synthesis:
+  iter: 17
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.11.0
+prompts_sha: 4c7ba7b478c5
+t: '2026-12-03T03:56:40'

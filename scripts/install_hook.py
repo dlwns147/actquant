@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Install the kit's user-level SessionStart hook once per machine (no decisions; idempotent).
+
+  python3 scripts/install_hook.py [--settings ~/.claude/settings.json] [--uninstall]
+
+Adds `bash <this clone>/hooks/kit-hook.sh` to the user settings' SessionStart hooks (a copy of the old file is kept
+as settings.json.bak). Every session opened at a project root or a parent folder of one then gets the project's
+Resume after startup and after each compaction; projects need no hook entry of their own.
+
+It also makes ssh reuse one connection per server (`--ssh-only` does just this; the hook runs it at each session
+start, so it needs no step of its own): ~/.ssh/config and every ~/.ssh/*.conf with Host entries (configs passed with
+`ssh -F`) get a marked `Host *` block with ControlMaster auto / ControlPersist 30m, unless they set ControlMaster
+already. Why: every poll of a remote GPU through jump hosts opened a new multi-hop connection; dozens per minute put
+the login node at load 18 (12-07). With reuse a check costs ~0.15 s and ~0.004 s CPU.
+"""
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
+MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
+BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
+
+
+def ssh_reuse(d: Path, quiet=False, undo=False):
+    if not d.is_dir():
+        return
+    files = [d / "config"] + sorted(f for f in d.glob("*.conf") if f.is_file())
+    for f in files:
+        try:
+            t = f.read_text() if f.exists() else ""
+        except OSError:
+            continue
+        if undo:
+            if MARK in t:
+                f.write_text(t.replace(BLOCK, "").replace(MARK, ""))
+            continue
+        if f.name != "config" and "Host " not in t:
+            continue
+        if "controlmaster" in t.lower():
+            continue
+        (d / "cm").mkdir(mode=0o700, exist_ok=True)
+        if t:
+            shutil.copy(f, f.with_name(f.name + ".bak_rloop"))
+        f.write_text(t.rstrip("\n") + "\n" + BLOCK if t else BLOCK.lstrip("\n"))
+        f.chmod(0o600)
+        if not quiet:
+            print(f"ssh connection reuse added to {f}")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--settings", default=str(Path.home() / ".claude" / "settings.json"))
+    ap.add_argument("--uninstall", action="store_true")
+    ap.add_argument("--ssh-only", action="store_true")
+    ap.add_argument("--ssh-dir", default=str(Path.home() / ".ssh"))
+    ap.add_argument("--quiet", action="store_true")
+    a = ap.parse_args(argv)
+    ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
+    if a.ssh_only:
+        return 0
+    p = Path(a.settings).expanduser()
+    s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
+    groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
+    mine = lambda h: "kit-hook.sh" in h.get("command", "")
+    for g in groups:
+        g["hooks"] = [h for h in g.get("hooks", []) if not mine(h)]
+    groups[:] = [g for g in groups if g.get("hooks")]
+    if not a.uninstall:
+        groups.append({"hooks": [{"type": "command", "command": f"bash {HOOK}", "timeout": 30}]})
+    if not groups:
+        del s["hooks"]["SessionStart"]
+    if p.exists():
+        shutil.copy(p, p.with_name(p.name + ".bak"))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+    print(("removed" if a.uninstall else f"installed: bash {HOOK}") + f" in {p}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

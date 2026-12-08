@@ -1,0 +1,5 @@
+- file: figures/contributions.png
+  title: Knapsack-minus-s0le score contribution split by FP16 correctness, per eligible family and target budget
+  caption: Points are archived single runs; bars are simultaneous (Bonferroni) 95% query-cluster bootstrap bounds, 10,000 replicates. Left = prereg panel restricted to rows with an aligned FP16 output; right = HELMET-50 sensitivity frame (deviation).
+  how_to_read: Orange above zero means the knapsack gains on items FP16 got wrong; blue above zero means it gains on items FP16 got right. Every bar crosses or touches zero.
+  claim: C-0041

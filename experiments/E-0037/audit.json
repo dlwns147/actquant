@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "outcome": "done",
+  "audit_level": "top",
+  "code_change": "new",
+  "rounds": 1,
+  "gpu_h": 0.716018,
+  "gpu_h_source": "measured",
+  "tier_pilot": null,
+  "jobs": 6,
+  "t": "2026-12-04T15:08:29",
+  "decisive_pass": true
+}

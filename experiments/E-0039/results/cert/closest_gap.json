@@ -1,0 +1,9 @@
+{
+ "closest_gap_bytes": {
+  "524288": 2720,
+  "2097152": 64,
+  "6291456": 1440
+ },
+ "n_reachable": 6393,
+ "max_single_decrease": 6597504
+}

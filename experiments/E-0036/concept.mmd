@@ -1,0 +1,7 @@
+flowchart LR
+  D[gov_report doc 8K] --> K[post-RoPE keys, one layer]
+  K --> P["mask source: full prompt / transferred (changed in B)"]
+  P --> R["rotate + quantize K at 2/3/4 bits"]
+  R --> F["final mask on / off (changed in A)"]
+  F --> C["decode replay: old keys + FP recent"]
+  C --> E[post-o_proj error vs FP16]

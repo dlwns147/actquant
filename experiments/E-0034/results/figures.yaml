@@ -1,0 +1,10 @@
+- file: figures/pooled_recovery.png
+  title: Pooled recovered gain by 25-of-50 selection policy
+  caption: One logged Qwen3-8B search trace, pooled over ten memory caps; 100% = what scoring all 50 proposals recovers.
+  how_to_read: Higher bars recover more of the full-batch gain; allocation_cover is the claimed policy, the others are equal-count rivals.
+  claim: C-0126
+- file: figures/deletion_advantage.png
+  title: Coverage advantage over the strongest rival under single-round deletions
+  caption: Point 0 is the full slice; each later point deletes one productive round from the pooled sums.
+  how_to_read: Win needs every point at or above the green line in both slices; kill holds if every overall point is at or below the red line.
+  claim: C-0126

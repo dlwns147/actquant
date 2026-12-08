@@ -1,0 +1,9 @@
+{
+  "verdict": "kill",
+  "why": "kill condition met: c0038_refuted_flag band_uniform = 1 (> 0.5: met)",
+  "claims": [
+    "C-0038",
+    "C-0046"
+  ],
+  "t": "2026-12-04T11:41:30"
+}

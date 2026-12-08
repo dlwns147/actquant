@@ -1,0 +1,12 @@
+Files search/model/replace.py and search_tf5/model/replace.py differ
+Only in search_tf5/model: replace_tf4.py
+Only in search_tf5/model: tf5
+cmp replace_tf4 vs search/model/replace.py: identical
+f367176d84cc134fd4c9285fd9567a28fee61aad027e94ff6f1f168b052246c1  search/model/replace.py
+f367176d84cc134fd4c9285fd9567a28fee61aad027e94ff6f1f168b052246c1  search_tf5/model/replace_tf4.py
+b62194d8190289e59a8e3911ffe1d659895378b1e3caed73ca98fc1a5c2d9f3c  search_tf5/model/replace.py
+5cc24024674f1b554f819012715d2f825a119f52dd0efa0d7ee718ff346d7b8f  search_tf5/model/tf5/__init__.py
+3f15130b5409109a001479a33d0a99c8ff8558f128e464fef7830f5126584bfb  search_tf5/model/tf5/attention.py
+51b0de63e04bb335d3bc8587ff51614198304afab37645ba508168cc4d1da54b  search_tf5/model/tf5/caches.py
+17d3e274f6a4e092f1e838d46cdbfc66fc24e712b238a23f35a0fce94cb755ca  search_tf5/model/tf5/convert.py
+b349136b38069c17f753eacaf3a108f21d89944a5f02f8924f65e5feb658a1c4  search_tf5/model/tf5/replace.py

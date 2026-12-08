@@ -1,0 +1,63 @@
+iteration: 128
+from_stage: S2
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0136
+      reason: This thread's question (whether four query heads sharing one cached
+        value row make per-head value screening discard better allocations) is parked,
+        because the audited trace showed no past search used a per-head value screen.
+        The scan found no new gap, so the thread should end and the main scout should
+        continue; the already-running comparison E-0043 stays outstanding and its
+        results are diagnostic only.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0136
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T20
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 56.590111
+  usd_cap: null
+  usd_used: 223.7152
+  tokens_cap: null
+  tokens_in: 292254876
+  tokens_out: 3717892
+  agent_secs: 186594.9
+synthesis:
+  iter: 128
+  by: claude
+  checked_by: codex
+  approved: false
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.17.0
+prompts_sha: e53dca259d88
+t: '2026-12-04T16:28:08'

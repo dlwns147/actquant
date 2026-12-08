@@ -1,0 +1,5 @@
+- file: figures/grid_caps.png
+  title: Qwen3-8B grid rows, historical box picks vs hard-cap picks
+  caption: "(a) All 520 stored grid architectures (grey) over their full memory range (4.32-6.38 GiB, repository formula, 16,384 tokens) vs stored calibration score J; red x = replayed historical picks (identical to the archive at all 10 labels), green o = hard-cap picks, dotted lines = the 10 budget caps. (b) Signed slack (cap minus memory, MiB) of each selection per budget label; olive triangles = hard-cap picks for the alternate strings 5.560 and 6.166. (c) J(hard-cap) minus J(historical) per budget label, symlog scale. One deterministic enumeration, no seeds."
+  how_to_read: "In (b) every historical pick has negative slack (over its cap, by 5.3 to 26.1 MiB) and every hard-cap pick has positive slack. In (c) the score difference is budget-dependent: the hard-cap pick has a lower J at 4.548 and 6.165 GiB (blue bars) and a higher J at the other 8 labels (orange bars)."
+  claim: C-0073

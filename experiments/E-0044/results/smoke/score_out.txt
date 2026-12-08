@@ -1,0 +1,489 @@
+{
+ "verdict": "invalid",
+ "problems": [
+  "win and kill rows on disagreement_d_upper95 of all overlap"
+ ],
+ "units_short": {},
+ "units_required": 1,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "eligible_events",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 299.0,
+   "value": 1.0,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_lower95",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.15,
+   "value": 1.0,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "disagreement_d_upper95",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.27,
+   "value": 1.0,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "union_recovery_upper95",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 1.0,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "eligible_events",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 100.0,
+   "value": 1.0,
+   "status": "met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "disagreement_d_upper95",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.15,
+   "value": 1.0,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "union_recovery_upper95",
+   "group": "all",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.5,
+   "value": 1.0,
+   "status": "not met",
+   "n": {
+    "all": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "budget": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "allocation": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "divergence_type": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    },
+    "kerr_layer": {
+     "all": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": {
+       "all": 1
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "d05e44a8e74740a7f906e88696fbe3650b9906d29d82a9ee2d8db78701822825",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

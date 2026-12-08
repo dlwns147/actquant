@@ -1,0 +1,51 @@
+{
+ "fp16_archive_subdirs": [
+  "archs.csv",
+  "m_lbenv_a100",
+  "m_lbenv_pro"
+ ],
+ "fp16_helmet200_present": false,
+ "fp16_lb16k_present": false,
+ "fp16_rename_probe_tasks": [
+  "icl_banking77",
+  "icl_clinic150",
+  "icl_trec_coarse",
+  "icl_trec_fine"
+ ],
+ "row_fields": {
+  "run_id": 16200,
+  "arch_sha8": 16200,
+  "idx": 16200,
+  "task": 7400,
+  "dataset": 16200,
+  "length": 16200,
+  "i": 7400,
+  "id": 7400,
+  "score": 16200,
+  "metrics": 7400,
+  "parsed_output": 7400,
+  "output": 7400,
+  "context_tokens": 16200,
+  "generated_tokens": 16200,
+  "input_sha256": 16200,
+  "pred": 8800,
+  "answers": 8800,
+  "all_classes": 8800,
+  "_id": 8800
+ },
+ "stop_record_fields_present": [],
+ "stop_diagnostic": "unresolved: no stored stop record",
+ "exclusive_win_counts": "not computed: FP16 verdict outputs for HELMET-200 / LongBench-16K are not archived (only LongBench-E and the TREC/ICL rename probe)",
+ "json_kv_rows_at_100_generated_tokens": {
+  "5.155": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  },
+  "5.762": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  }
+ }
+}

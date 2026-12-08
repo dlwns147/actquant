@@ -1,0 +1,6 @@
+[    3.4s] manifest frozen; script 69c59a5f71877fdfec90e2057901fcefd7b4b0f9ef0ee22a3dd237e2b33ba26d
+[   10.6s] tokenizer Qwen2TokenizerFast True
+[   10.6s] === (1) fixtures
+[   26.4s] rebuilt icl_trec_fine 50 0 50
+[   26.5s] {"KA1_helmet": true, "KA1_longbench": true, "KA5": true}
+[   26.5s] === (2) run provenance

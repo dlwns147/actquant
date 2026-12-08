@@ -1,0 +1,519 @@
+{
+ "5.155": {
+  "H:json_kv": {
+   "n": 4,
+   "knap_win_s0le_out": {
+    "other": 1
+   },
+   "s0le_win_knap_out": {
+    "other": 3
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 68
+  },
+  "H:kilt_nq": {
+   "n": 22,
+   "knap_win_s0le_out": {
+    "other": 10,
+    "placeholder": 2
+   },
+   "s0le_win_knap_out": {
+    "other": 10
+   },
+   "mean_dtok": 0.5,
+   "gold_lp_rows": 198
+  },
+  "H:kilt_triviaqa": {
+   "n": 15,
+   "knap_win_s0le_out": {
+    "other": 8,
+    "placeholder": 2
+   },
+   "s0le_win_knap_out": {
+    "other": 5
+   },
+   "mean_dtok": 0.4,
+   "gold_lp_rows": 135
+  },
+  "H:kilt_hotpotqa": {
+   "n": 29,
+   "knap_win_s0le_out": {
+    "other": 15
+   },
+   "s0le_win_knap_out": {
+    "placeholder": 1,
+    "other": 13
+   },
+   "mean_dtok": -0.034482758620689655,
+   "gold_lp_rows": 261
+  },
+  "H:kilt_popqa": {
+   "n": 19,
+   "knap_win_s0le_out": {
+    "placeholder": 2,
+    "other": 12
+   },
+   "s0le_win_knap_out": {
+    "other": 5
+   },
+   "mean_dtok": 0.5263157894736842,
+   "gold_lp_rows": 171
+  },
+  "H:msmarco_rerank_psg": {
+   "n": 104,
+   "knap_win_s0le_out": {
+    "other": 37,
+    "repeat": 16
+   },
+   "s0le_win_knap_out": {
+    "other": 31,
+    "repeat": 20
+   },
+   "mean_dtok": 17.375,
+   "gold_lp_rows": 0
+  },
+  "H:icl_trec_coarse": {
+   "n": 19,
+   "knap_win_s0le_out": {
+    "other": 13
+   },
+   "s0le_win_knap_out": {
+    "other": 6
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 171
+  },
+  "H:icl_trec_fine": {
+   "n": 16,
+   "knap_win_s0le_out": {
+    "other": 14
+   },
+   "s0le_win_knap_out": {
+    "other": 2
+   },
+   "mean_dtok": -0.0625,
+   "gold_lp_rows": 144
+  },
+  "H:icl_banking77": {
+   "n": 12,
+   "knap_win_s0le_out": {
+    "other": 9
+   },
+   "s0le_win_knap_out": {
+    "other": 3
+   },
+   "mean_dtok": 0.08333333333333333,
+   "gold_lp_rows": 108
+  },
+  "H:icl_clinic150": {
+   "n": 8,
+   "knap_win_s0le_out": {
+    "other": 3
+   },
+   "s0le_win_knap_out": {
+    "other": 5
+   },
+   "mean_dtok": -0.125,
+   "gold_lp_rows": 72
+  },
+  "L:qasper": {
+   "n": 97,
+   "knap_win_s0le_out": {
+    "other": 61
+   },
+   "s0le_win_knap_out": {
+    "other": 36
+   },
+   "mean_dtok": 7.835051546391752,
+   "gold_lp_rows": 0
+  },
+  "L:trec": {
+   "n": 9,
+   "knap_win_s0le_out": {
+    "other": 1,
+    "repeat": 2
+   },
+   "s0le_win_knap_out": {
+    "repeat": 4,
+    "other": 2
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:triviaqa": {
+   "n": 10,
+   "knap_win_s0le_out": {
+    "other": 5
+   },
+   "s0le_win_knap_out": {
+    "other": 5
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:samsum": {
+   "n": 177,
+   "knap_win_s0le_out": {
+    "other": 91,
+    "repeat": 7
+   },
+   "s0le_win_knap_out": {
+    "other": 74,
+    "repeat": 5
+   },
+   "mean_dtok": -4.03954802259887,
+   "gold_lp_rows": 0
+  },
+  "L:qmsum": {
+   "n": 199,
+   "knap_win_s0le_out": {
+    "other": 94,
+    "repeat": 4
+   },
+   "s0le_win_knap_out": {
+    "other": 98,
+    "repeat": 3
+   },
+   "mean_dtok": -16.592964824120603,
+   "gold_lp_rows": 0
+  },
+  "L:multi_news": {
+   "n": 199,
+   "knap_win_s0le_out": {
+    "other": 105
+   },
+   "s0le_win_knap_out": {
+    "other": 93,
+    "repeat": 1
+   },
+   "mean_dtok": -48.22613065326633,
+   "gold_lp_rows": 0
+  },
+  "L:lcc": {
+   "n": 263,
+   "knap_win_s0le_out": {
+    "repeat": 7,
+    "other": 114,
+    "placeholder": 1
+   },
+   "s0le_win_knap_out": {
+    "other": 134,
+    "repeat": 7
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:repobench-p": {
+   "n": 280,
+   "knap_win_s0le_out": {
+    "other": 151,
+    "repeat": 5
+   },
+   "s0le_win_knap_out": {
+    "other": 124
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  }
+ },
+ "5.762": {
+  "H:json_kv": {
+   "n": 3,
+   "knap_win_s0le_out": {
+    "other": 1
+   },
+   "s0le_win_knap_out": {
+    "other": 2
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 51
+  },
+  "H:kilt_nq": {
+   "n": 15,
+   "knap_win_s0le_out": {
+    "other": 7
+   },
+   "s0le_win_knap_out": {
+    "other": 7,
+    "placeholder": 1
+   },
+   "mean_dtok": -1.8666666666666667,
+   "gold_lp_rows": 135
+  },
+  "H:kilt_triviaqa": {
+   "n": 6,
+   "knap_win_s0le_out": {
+    "other": 4
+   },
+   "s0le_win_knap_out": {
+    "other": 2
+   },
+   "mean_dtok": 1.0,
+   "gold_lp_rows": 54
+  },
+  "H:kilt_hotpotqa": {
+   "n": 10,
+   "knap_win_s0le_out": {
+    "other": 6
+   },
+   "s0le_win_knap_out": {
+    "other": 4
+   },
+   "mean_dtok": -0.6,
+   "gold_lp_rows": 90
+  },
+  "H:kilt_popqa": {
+   "n": 6,
+   "knap_win_s0le_out": {
+    "placeholder": 2,
+    "other": 3
+   },
+   "s0le_win_knap_out": {
+    "other": 1
+   },
+   "mean_dtok": -0.6666666666666666,
+   "gold_lp_rows": 54
+  },
+  "H:msmarco_rerank_psg": {
+   "n": 97,
+   "knap_win_s0le_out": {
+    "other": 40,
+    "repeat": 8
+   },
+   "s0le_win_knap_out": {
+    "other": 36,
+    "repeat": 13
+   },
+   "mean_dtok": 36.29896907216495,
+   "gold_lp_rows": 0
+  },
+  "H:icl_trec_coarse": {
+   "n": 19,
+   "knap_win_s0le_out": {
+    "other": 18
+   },
+   "s0le_win_knap_out": {
+    "other": 1
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 171
+  },
+  "H:icl_trec_fine": {
+   "n": 15,
+   "knap_win_s0le_out": {
+    "other": 12
+   },
+   "s0le_win_knap_out": {
+    "other": 3
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 135
+  },
+  "H:icl_banking77": {
+   "n": 5,
+   "knap_win_s0le_out": {
+    "other": 4
+   },
+   "s0le_win_knap_out": {
+    "other": 1
+   },
+   "mean_dtok": -0.2,
+   "gold_lp_rows": 45
+  },
+  "H:icl_clinic150": {
+   "n": 4,
+   "knap_win_s0le_out": {
+    "other": 4
+   },
+   "s0le_win_knap_out": {},
+   "mean_dtok": -0.5,
+   "gold_lp_rows": 36
+  },
+  "L:qasper": {
+   "n": 74,
+   "knap_win_s0le_out": {
+    "other": 44
+   },
+   "s0le_win_knap_out": {
+    "other": 30
+   },
+   "mean_dtok": -0.4864864864864865,
+   "gold_lp_rows": 0
+  },
+  "L:trec": {
+   "n": 4,
+   "knap_win_s0le_out": {
+    "repeat": 2
+   },
+   "s0le_win_knap_out": {
+    "repeat": 1,
+    "other": 1
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:triviaqa": {
+   "n": 4,
+   "knap_win_s0le_out": {
+    "other": 4
+   },
+   "s0le_win_knap_out": {},
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:samsum": {
+   "n": 161,
+   "knap_win_s0le_out": {
+    "other": 89,
+    "repeat": 1
+   },
+   "s0le_win_knap_out": {
+    "other": 70,
+    "repeat": 1
+   },
+   "mean_dtok": 1.8819875776397517,
+   "gold_lp_rows": 0
+  },
+  "L:qmsum": {
+   "n": 198,
+   "knap_win_s0le_out": {
+    "other": 104
+   },
+   "s0le_win_knap_out": {
+    "other": 94
+   },
+   "mean_dtok": 1.792929292929293,
+   "gold_lp_rows": 0
+  },
+  "L:multi_news": {
+   "n": 200,
+   "knap_win_s0le_out": {
+    "other": 122
+   },
+   "s0le_win_knap_out": {
+    "other": 78
+   },
+   "mean_dtok": 2.885,
+   "gold_lp_rows": 0
+  },
+  "L:lcc": {
+   "n": 191,
+   "knap_win_s0le_out": {
+    "other": 93,
+    "repeat": 3,
+    "placeholder": 1
+   },
+   "s0le_win_knap_out": {
+    "repeat": 3,
+    "other": 91
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  },
+  "L:repobench-p": {
+   "n": 209,
+   "knap_win_s0le_out": {
+    "other": 111,
+    "repeat": 1
+   },
+   "s0le_win_knap_out": {
+    "other": 93,
+    "placeholder": 2,
+    "repeat": 2
+   },
+   "mean_dtok": 0.0,
+   "gold_lp_rows": 0
+  }
+ },
+ "logit_files": {
+  "Qwen3-8B_a.jsonl|fp16|json_kv": 200,
+  "Qwen3-8B_a.jsonl|fp16|kilt_nq": 200,
+  "Qwen3-8B_a.jsonl|fp16|kilt_triviaqa": 200,
+  "Qwen3-8B_a.jsonl|fp16|kilt_hotpotqa": 200,
+  "Qwen3-8B_a.jsonl|fp16|kilt_popqa": 200,
+  "Qwen3-8B_a.jsonl|fp16|icl_trec_coarse": 175,
+  "Qwen3-8B_a.jsonl|fp16|icl_trec_fine": 152,
+  "Qwen3-8B_a.jsonl|fp16|icl_banking77": 200,
+  "Qwen3-8B_a.jsonl|fp16|icl_clinic150": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|json_kv": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|kilt_nq": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|kilt_triviaqa": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|kilt_hotpotqa": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|kilt_popqa": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|icl_trec_coarse": 175,
+  "Qwen3-8B_a.jsonl|s0le:0|icl_trec_fine": 152,
+  "Qwen3-8B_a.jsonl|s0le:0|icl_banking77": 200,
+  "Qwen3-8B_a.jsonl|s0le:0|icl_clinic150": 200,
+  "Qwen3-8B_a.jsonl|finals:1|json_kv": 200,
+  "Qwen3-8B_a.jsonl|finals:1|kilt_nq": 200,
+  "Qwen3-8B_a.jsonl|finals:1|kilt_triviaqa": 200,
+  "Qwen3-8B_a.jsonl|finals:1|kilt_hotpotqa": 200,
+  "Qwen3-8B_a.jsonl|finals:1|kilt_popqa": 200,
+  "Qwen3-8B_a.jsonl|finals:1|icl_trec_coarse": 175,
+  "Qwen3-8B_a.jsonl|finals:1|icl_trec_fine": 152,
+  "Qwen3-8B_a.jsonl|finals:1|icl_banking77": 200,
+  "Qwen3-8B_a.jsonl|finals:1|icl_clinic150": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|s0le:0|json_kv": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|finals:1|json_kv": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#0|json_kv": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#1|json_kv": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#2|json_kv": 200,
+  "Qwen3-8B_jkswap_ada.jsonl|path=save/awq_table/2612020100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkswap#3|json_kv": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|json_kv": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|kilt_nq": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|kilt_triviaqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|kilt_hotpotqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|kilt_popqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|icl_trec_coarse": 175,
+  "Qwen3-8B_b.jsonl|s0le:3|icl_trec_fine": 152,
+  "Qwen3-8B_b.jsonl|s0le:3|icl_banking77": 200,
+  "Qwen3-8B_b.jsonl|s0le:3|icl_clinic150": 200,
+  "Qwen3-8B_b.jsonl|finals:7|json_kv": 200,
+  "Qwen3-8B_b.jsonl|finals:7|kilt_nq": 200,
+  "Qwen3-8B_b.jsonl|finals:7|kilt_triviaqa": 200,
+  "Qwen3-8B_b.jsonl|finals:7|kilt_hotpotqa": 200,
+  "Qwen3-8B_b.jsonl|finals:7|kilt_popqa": 200,
+  "Qwen3-8B_b.jsonl|finals:7|icl_trec_coarse": 175,
+  "Qwen3-8B_b.jsonl|finals:7|icl_trec_fine": 152,
+  "Qwen3-8B_b.jsonl|finals:7|icl_banking77": 200,
+  "Qwen3-8B_b.jsonl|finals:7|icl_clinic150": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|json_kv": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|kilt_nq": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|kilt_triviaqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|kilt_hotpotqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|kilt_popqa": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|icl_trec_coarse": 175,
+  "Qwen3-8B_b.jsonl|s0le:4|icl_trec_fine": 152,
+  "Qwen3-8B_b.jsonl|s0le:4|icl_banking77": 200,
+  "Qwen3-8B_b.jsonl|s0le:4|icl_clinic150": 200,
+  "Qwen3-8B_jkqk_ada.jsonl|path=save/awq_table/2612020400_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkqk#0|json_kv": 200,
+  "Qwen3-8B_jkqk_ada.jsonl|path=save/awq_table/2612020400_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_jkqk#1|json_kv": 200,
+  "Qwen3-8B_c.jsonl|finals:9|json_kv": 200,
+  "Qwen3-8B_c.jsonl|finals:9|kilt_nq": 200,
+  "Qwen3-8B_c.jsonl|finals:9|kilt_triviaqa": 200,
+  "Qwen3-8B_c.jsonl|finals:9|kilt_hotpotqa": 200,
+  "Qwen3-8B_c.jsonl|finals:9|kilt_popqa": 200,
+  "Qwen3-8B_c.jsonl|finals:9|icl_trec_coarse": 175,
+  "Qwen3-8B_c.jsonl|finals:9|icl_trec_fine": 152,
+  "Qwen3-8B_c.jsonl|finals:9|icl_banking77": 200,
+  "Qwen3-8B_c.jsonl|finals:9|icl_clinic150": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|json_kv": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|kilt_nq": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|kilt_triviaqa": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|kilt_hotpotqa": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|kilt_popqa": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|icl_trec_coarse": 175,
+  "Qwen3-8B_c.jsonl|s0le:6|icl_trec_fine": 152,
+  "Qwen3-8B_c.jsonl|s0le:6|icl_banking77": 200,
+  "Qwen3-8B_c.jsonl|s0le:6|icl_clinic150": 200,
+  "Qwen3-8B_c.jsonl|finals:13|json_kv": 200,
+  "Qwen3-8B_c.jsonl|finals:13|kilt_nq": 200,
+  "Qwen3-8B_c.jsonl|finals:13|kilt_triviaqa": 200,
+  "Qwen3-8B_c.jsonl|finals:13|kilt_hotpotqa": 200,
+  "Qwen3-8B_c.jsonl|finals:13|kilt_popqa": 200,
+  "Qwen3-8B_c.jsonl|finals:13|icl_trec_coarse": 175,
+  "Qwen3-8B_c.jsonl|finals:13|icl_trec_fine": 152,
+  "Qwen3-8B_c.jsonl|finals:13|icl_banking77": 200,
+  "Qwen3-8B_c.jsonl|finals:13|icl_clinic150": 200
+ }
+}

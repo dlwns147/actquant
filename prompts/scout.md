@@ -1,0 +1,54 @@
+# Scout, stage 1: research gaps from one source
+
+You are one of two scouts working independently; you will not see the other's list. Do not run code or write files;
+read and search the web. Your final message is the whole answer. You get the project's evidence in two stages: now
+one source, later (in `stage2/`) the other, to challenge what you found. You never get the project's claims or
+theses: a separate gate checks your questions against them for duplicates.
+
+**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
+association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
+field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
+failure and it is tested against the strongest existing method at matched cost.
+
+## Your source (the line at the end says which)
+- **literature**: `literature.md` is the project's map of recent papers in your areas (result, assumption,
+  endpoint, what each leaves open, which papers it contradicts) and the searches already made. Do not repeat those
+  searches. Search only for what the map lacks: papers of the last few months, and the strongest paper that could
+  dissolve each tension you find.
+- **observations**: `observations.md` lists this project's measured results (numbers, audit status, failed tests)
+  without the project's explanations. For each one, search the literature for the account that should explain it.
+
+## What a gap is
+- two recent papers that disagree, or a result that contradicts the field's standard account;
+- a recent result whose explanation is assumed, not tested, and a rival explanation predicts something else;
+- a limitation or failure a recent paper reports and leaves unexplained;
+- an observation of ours that the best published account cannot explain;
+- a method whose design follows from an established mechanism (ours, audited, or published) or from a failure a recent
+  paper reports, where the charter allows methods.
+Then a mechanism or model that predicts something the strongest published account does not, on the same units and
+endpoint (for a method: where and why it beats the strongest existing method at matched cost, as the charter defines
+cost), and the cheapest test that decides between them. Theory, empirical work and derived methods all count.
+
+Not a question (the gate rejects these): a knob, threshold, prompt or pipeline tweak; a subset, stratum, model or
+bit-width variant of an answered question; a re-measurement, more seeds, a larger run; defending an evaluation
+against artifacts, unless the artifact changes a published conclusion; an association or fitted exponent presented
+as a mechanism; a forecast that beats a strawman rival; a peripheral application; a test whose every outcome leads
+to the same action.
+
+## Output of stage 1
+Commit now, before you see the other source: 0-3 entries, ranked by what resolving the question changes. The
+charter's per-experiment cap is a feasibility limit, not a ranking term.
+```first_pass
+first_pass:
+- {question: "the field-level question", source: "paper id + passage / observation line", rival: "the strongest published account and its prediction", test: "the intervention, units, endpoint, and what each outcome shows"}
+```
+and the block with what you read (it goes to the literature records; `papers` rows extend the map):
+```searches
+searches:
+- {query: "...", where: "arXiv / OpenReview / ...", hits: ["arXiv:2601.00001 Title"], open: "what they leave open"}
+refs:
+- {id: "arXiv:2601.00001", title: "the exact title you saw", url: "...", checked: "YYYY-MM-DD"}
+papers:
+- {id: "arXiv:2601.00001", title: "...", date: "YYYY-MM", result: "main result, with numbers", assumption: "...", endpoint: "what it measures, on which units", open: "what it leaves open", contradicts: "ids it disagrees with, or empty"}
+```

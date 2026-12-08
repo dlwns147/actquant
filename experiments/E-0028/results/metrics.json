@@ -1,0 +1,26 @@
+{
+ "reversal_S_lower95": {
+  "key_lean": [
+   -25.989310089213404
+  ],
+  "key_rich": [
+   0.0
+  ]
+ },
+ "reversal_S_upper95_if_exposed": {
+  "key_lean": [
+   NaN
+  ],
+  "key_rich": [
+   NaN
+  ]
+ },
+ "exposure_ratio": {
+  "key_lean": [
+   1.1385411785480184
+  ],
+  "key_rich": [
+   1.1389665099284114
+  ]
+ }
+}

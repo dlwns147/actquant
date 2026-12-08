@@ -1,0 +1,40 @@
+**Use the current J pick as a reproducible default. Its measured J tells you what the search optimized. The panel does not establish that the pick maximizes task performance, or that a `0.03` band safely contains the configurations worth considering.** I would keep verdict data out of selection, report the uncertainty on the current pick, and test a replacement on fresh configurations before adopting it.
+
+### 1. Numerical audit
+
+I recomputed the scores from the per-item prediction files, pairing on `input_sha256`, averaging within each task, and giving each of the eight families equal weight. The panel sizes, s0le ranks, band memberships, and reported macro ranges all reproduce. One correction changes the interpretation of the last budget. [Panel rows](/home1/leesangjun/SJ/actquant/search/save/rule/panel_rows.json) · [Raw J values](/home1/leesangjun/SJ/actquant/search/save/tail/Qwen3-8B_verdict.jsonl) · [Family and item definitions](/home1/leesangjun/SJ/actquant/search/tests/analysis/verdict_len.py)
+
+| Budget | s0le rank | Best panel arm | Gain over s0le | Gain over exact panel J-minimum¹ | `0.03` band range vs s0le |
+|---|---:|---|---:|---:|---:|
+| 4.548 | 1/8 | s0le | 0.000 | 0.000 | −2.540 to 0 |
+| 5.155 | 6/12 | knapsack | 1.282 | 1.282 | −1.399 to 0 |
+| 5.357 | 2/9 | knapJ | 0.087 | 0.087 | −0.318 to 0 |
+| 5.762 | 5/11 | knapsack | 1.068 | **0.850** | −0.795 to +0.231 |
+
+¹ Among arms with recorded J. At 5.762, `knapJ` has J `0.0167694092` and s0le has `0.0167732239`. Both print as `+0.000` above the minimum. s0le is the original search pick, but `knapJ` is the measured panel minimum and already gains 0.218 macro points. An oracle choosing inside the band could gain **0.013** more than that minimum, or **0.231** over s0le. Three of the 40 rows lack J and therefore have unknown band membership. [Panel analysis](/home1/leesangjun/SJ/actquant/search/tests/analysis/panel_trust.py) · [Job output](/home1/leesangjun/out/actquant/cpu/ptrust_1686457.out)
+
+Three other qualifications matter for the review.
+
+- **The sample size changes the family conclusion.** At 4.548, knapsack’s `json_kv` gain is +14 on HELMET-50 and +19 on HELMET-200. The `qasper` loss is −10.13. Across the 50-item panel, Recall spans −40 to +14 as reported, yet removing Recall entirely still leaves s0le first. At 5.155, all eight family point estimates favor knapsack on the panel. With HELMET-200, its eight-family gain falls to +0.87, Recall is −1.00, and Re-rank is −1.98. The Re-rank responses also average 19.24 more generated tokens. “Every family ≥ 0” is specific to the panel sample. [All-budget task and token results](/home1/leesangjun/SJ/actquant/search/save/rule/all_budget_task_tokens.json)
+- **The historical counts have narrower scope.** The `M_pool` result reproduces as 6/11 versus J’s 7/11 on comparisons retained after requiring an absolute verdict gap above 0.5. The MAD run found four significant pairs among 22 tested. That supports a statement about where differences were *detected*. I could not independently establish the separate November 26 claim of 2/4 knapsack-cell agreement or a common paired ln-J noise of 0.02–0.03 from the specified raw files. [M_pool analysis](/home1/leesangjun/SJ/actquant/search/tests/analysis/verdict_mpool.py) · [M_pool results](/home1/leesangjun/out/actquant/cpu/vmpool_1650899.out) · [MAD results](/home1/leesangjun/out/actquant/cpu/mad_read_1651322.out)
+- **B’s own numerical test is already infeasible on this panel.** At 4.548, 5.155, and 5.357, no measured in-band arm strictly beats s0le. A selector restricted to those arms can win at most **one of four** budgets against s0le. It cannot meet the proposed three-of-four criterion, even with perfect dev information. The normal-normal expression also describes an ungated maximum under an independent-noise model. It does not calculate the expected gain of B’s actual rule, which tests the observed winner and can fall back to J.
+
+### 2. Strongest flaws in A and B
+
+**A — the panel cannot validate J as a filter.** The relevant quantity is how often a good feasible configuration gets discarded *within the same budget*. The panel contains configurations nominated by existing methods. It has neither a probability sample of feasible configurations nor coverage of everything the filter discards. Across-budget agreement cannot answer that question because memory changes along with J. A paired document bootstrap could establish how precisely J orders two configurations. Even a perfectly reproducible ordering can be wrong about task utility.
+
+**B — disjoint benchmark items prevent leakage, but benchmark-family accuracy still determines the proposed pick.** That violates benchmark-agnostic selection and silently makes the dev task mix the deployment objective. A bootstrap can measure uncertainty under that mix. It cannot establish transfer to another mix. Restricting selection to the J band compounds the problem by removing both observed large winners before the dev comparison begins.
+
+### 3. What section D supports
+
+**The two panel winners are outside the specified band. The allocation-type bias remains a hypothesis.** At 5.155 and 5.762, knapsack’s measured gaps above the panel minimum are **0.06361** and **0.03969** ln J. Those numbers are proxy gaps. Calling their average a bias would require a reference relationship between J and utility, plus independent configurations of the same allocation type against which to estimate a residual. The winner at each budget was also identified using the same finite verdict sample used to quote its gain.
+
+There is a direct countercheck at 5.357. Knapsack is **0.05590** ln J above the minimum, squarely in the alleged bias range, and **loses 1.63** macro points to s0le. So “two selected winners fell outside the band” reproduces. A general correction of roughly 0.05 for knapsack-like allocations does not follow. [Raw J values](/home1/leesangjun/SJ/actquant/search/save/tail/Qwen3-8B_verdict.jsonl) · [Panel verdicts](/home1/leesangjun/out/actquant/cpu/ptrust_1686457.out)
+
+### 4. One alternative I would test
+
+- **Observation.** At 4.548, `sgap` is about 0.001 ln J from the minimum and loses 2.54 macro points. At 5.155, an arm 0.064 away gains 1.28. Changing the band width cannot explain both observations.
+- **Gap.** Mean J on fixed contexts measures local logit distortion. It leaves open how much distortion accumulates when a quantized model conditions on tokens it generated itself.
+- **Hypothesis.** Select the feasible search candidate with the smallest **sequence-level reverse KL to FP16** on held-out, unlabeled natural-text prefixes at the target length. For each candidate, sample its own continuations and sum the conditional next-token KL to FP16 along each path, including EOS and using the same generation cap. By the KL chain rule, the expected sum measures divergence between the two continuation distributions. This gives one score without benchmark labels, family weights, an indifference band, or an allocation-type adjustment.
+- **Falsification.** Freeze both selectors before opening fresh verdicts. Compare their picks at every budget, model, and length under the same candidate and compute budgets. Report paired task and family differences, generated-token counts, EOS and cap rates, and held-out logit divergence. Test the predicted macro gain on fresh items with paired uncertainty and publish every cell. A clear macro loss refutes the improvement claim. An interval spanning zero leaves it unvalidated. Lower KL alone establishes only improved distributional fidelity.
+- **Minimal PoC.** Start with the existing Qwen 16K search archives at all ten budgets. Give both selectors the same feasible search candidates, including candidates outside the `0.03` band. Use shared natural-text prefixes and paired sampling randomness, freeze one pick per selector per budget, then score the two picks on fresh verdict items. Keep knapsack as an evaluation baseline only. The existing 40 rows serve as a retrospective check. Adoption would require the same frozen procedure to transfer across models and lengths.

@@ -1,0 +1,64 @@
+iteration: 79
+from_stage: D
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0099
+      - C-0100
+      - C-0101
+      reason: The redesigned redundancy test (2/3-bit weights at 5.155 GiB, 3/4-bit
+        at 5.762 GiB if a 30-item pilot shows an arm answering fewer than 15% or more
+        than 85% of questions) is queued; analyse its results when they arrive.
+      est_cost_gpu_h: 7.5
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0099
+- C-0100
+- C-0101
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 1
+thread: T14
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.764264
+  usd_cap: null
+  usd_used: 169.9024
+  tokens_cap: null
+  tokens_in: 210727436
+  tokens_out: 2643625
+  agent_secs: 157699.3
+synthesis:
+  iter: 79
+  by: claude
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T09:57:01'

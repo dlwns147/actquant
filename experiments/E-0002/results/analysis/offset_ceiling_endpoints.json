@@ -1,0 +1,437 @@
+{
+ "definition": "Endpoints [min, max] over the optimisation brackets. raw minus ceiling uses [raw - FP16 upper, raw - FP16 lower]; ceiling minus ceiling subtracts opposing endpoints [arm lower - FP16 upper, arm upper - FP16 lower]. Counts out of 175 questions; in-sample, gold-informed, no interval.",
+ "contrasts": {
+  "5.155|finals:7|map0": {
+   "fp16_ceiling_correct": [
+    128,
+    129
+   ],
+   "arm_ceiling_correct": [
+    143,
+    144
+   ],
+   "arm_raw_correct": 137,
+   "raw_minus_fp16_ceiling_questions": [
+    8,
+    9
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0457,
+    0.0514
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    14,
+    16
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.08,
+    0.0914
+   ]
+  },
+  "5.155|finals:7|map1": {
+   "fp16_ceiling_correct": [
+    130,
+    130
+   ],
+   "arm_ceiling_correct": [
+    146,
+    147
+   ],
+   "arm_raw_correct": 136,
+   "raw_minus_fp16_ceiling_questions": [
+    6,
+    6
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0343,
+    0.0343
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    16,
+    17
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0914,
+    0.0971
+   ]
+  },
+  "5.155|finals:7|map2": {
+   "fp16_ceiling_correct": [
+    131,
+    131
+   ],
+   "arm_ceiling_correct": [
+    146,
+    147
+   ],
+   "arm_raw_correct": 137,
+   "raw_minus_fp16_ceiling_questions": [
+    6,
+    6
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0343,
+    0.0343
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    15,
+    16
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0857,
+    0.0914
+   ]
+  },
+  "5.155|finals:7|map3": {
+   "fp16_ceiling_correct": [
+    130,
+    131
+   ],
+   "arm_ceiling_correct": [
+    144,
+    145
+   ],
+   "arm_raw_correct": 136,
+   "raw_minus_fp16_ceiling_questions": [
+    5,
+    6
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0286,
+    0.0343
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    13,
+    15
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0743,
+    0.0857
+   ]
+  },
+  "5.155|s0le:3|map0": {
+   "fp16_ceiling_correct": [
+    128,
+    129
+   ],
+   "arm_ceiling_correct": [
+    140,
+    140
+   ],
+   "arm_raw_correct": 133,
+   "raw_minus_fp16_ceiling_questions": [
+    4,
+    5
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0229,
+    0.0286
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    11,
+    12
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0629,
+    0.0686
+   ]
+  },
+  "5.155|s0le:3|map1": {
+   "fp16_ceiling_correct": [
+    130,
+    130
+   ],
+   "arm_ceiling_correct": [
+    140,
+    140
+   ],
+   "arm_raw_correct": 133,
+   "raw_minus_fp16_ceiling_questions": [
+    3,
+    3
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0171,
+    0.0171
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    10,
+    10
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0571,
+    0.0571
+   ]
+  },
+  "5.155|s0le:3|map2": {
+   "fp16_ceiling_correct": [
+    131,
+    131
+   ],
+   "arm_ceiling_correct": [
+    135,
+    136
+   ],
+   "arm_raw_correct": 127,
+   "raw_minus_fp16_ceiling_questions": [
+    -4,
+    -4
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    -0.0229,
+    -0.0229
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    4,
+    5
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0229,
+    0.0286
+   ]
+  },
+  "5.155|s0le:3|map3": {
+   "fp16_ceiling_correct": [
+    130,
+    131
+   ],
+   "arm_ceiling_correct": [
+    141,
+    141
+   ],
+   "arm_raw_correct": 137,
+   "raw_minus_fp16_ceiling_questions": [
+    6,
+    7
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0343,
+    0.04
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    10,
+    11
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0571,
+    0.0629
+   ]
+  },
+  "5.762|finals:13|map0": {
+   "fp16_ceiling_correct": [
+    128,
+    129
+   ],
+   "arm_ceiling_correct": [
+    146,
+    146
+   ],
+   "arm_raw_correct": 139,
+   "raw_minus_fp16_ceiling_questions": [
+    10,
+    11
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0571,
+    0.0629
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    17,
+    18
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0971,
+    0.1029
+   ]
+  },
+  "5.762|finals:13|map1": {
+   "fp16_ceiling_correct": [
+    130,
+    130
+   ],
+   "arm_ceiling_correct": [
+    145,
+    145
+   ],
+   "arm_raw_correct": 133,
+   "raw_minus_fp16_ceiling_questions": [
+    3,
+    3
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0171,
+    0.0171
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    15,
+    15
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0857,
+    0.0857
+   ]
+  },
+  "5.762|finals:13|map2": {
+   "fp16_ceiling_correct": [
+    131,
+    131
+   ],
+   "arm_ceiling_correct": [
+    143,
+    144
+   ],
+   "arm_raw_correct": 135,
+   "raw_minus_fp16_ceiling_questions": [
+    4,
+    4
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0229,
+    0.0229
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    12,
+    13
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0686,
+    0.0743
+   ]
+  },
+  "5.762|finals:13|map3": {
+   "fp16_ceiling_correct": [
+    130,
+    131
+   ],
+   "arm_ceiling_correct": [
+    144,
+    144
+   ],
+   "arm_raw_correct": 136,
+   "raw_minus_fp16_ceiling_questions": [
+    5,
+    6
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    0.0286,
+    0.0343
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    13,
+    14
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0743,
+    0.08
+   ]
+  },
+  "5.762|s0le:6|map0": {
+   "fp16_ceiling_correct": [
+    128,
+    129
+   ],
+   "arm_ceiling_correct": [
+    127,
+    127
+   ],
+   "arm_raw_correct": 115,
+   "raw_minus_fp16_ceiling_questions": [
+    -14,
+    -13
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    -0.08,
+    -0.0743
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    -2,
+    -1
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    -0.0114,
+    -0.0057
+   ]
+  },
+  "5.762|s0le:6|map1": {
+   "fp16_ceiling_correct": [
+    130,
+    130
+   ],
+   "arm_ceiling_correct": [
+    129,
+    132
+   ],
+   "arm_raw_correct": 127,
+   "raw_minus_fp16_ceiling_questions": [
+    -3,
+    -3
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    -0.0171,
+    -0.0171
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    -1,
+    2
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    -0.0057,
+    0.0114
+   ]
+  },
+  "5.762|s0le:6|map2": {
+   "fp16_ceiling_correct": [
+    131,
+    131
+   ],
+   "arm_ceiling_correct": [
+    131,
+    131
+   ],
+   "arm_raw_correct": 124,
+   "raw_minus_fp16_ceiling_questions": [
+    -7,
+    -7
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    -0.04,
+    -0.04
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    0,
+    0
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    0.0,
+    0.0
+   ]
+  },
+  "5.762|s0le:6|map3": {
+   "fp16_ceiling_correct": [
+    130,
+    131
+   ],
+   "arm_ceiling_correct": [
+    129,
+    130
+   ],
+   "arm_raw_correct": 122,
+   "raw_minus_fp16_ceiling_questions": [
+    -9,
+    -8
+   ],
+   "raw_minus_fp16_ceiling_acc": [
+    -0.0514,
+    -0.0457
+   ],
+   "ceiling_minus_fp16_ceiling_questions": [
+    -2,
+    0
+   ],
+   "ceiling_minus_fp16_ceiling_acc": [
+    -0.0114,
+    0.0
+   ]
+  }
+ }
+}

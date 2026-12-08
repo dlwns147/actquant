@@ -1,0 +1,5902 @@
+{
+ "primary|4.548|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 150,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|4.548|H:kilt_nq": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 7,
+  "failures": {
+   "pair:id": 7
+  },
+  "reference_comparison": {
+   "identical": 7
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 193,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|4.548|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 1,
+  "hash_intersection": 12,
+  "failures": {
+   "pair:id": 10,
+   "K:newline_inside_output": 2,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 12
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 188,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|4.548|H:kilt_hotpotqa": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 14,
+  "failures": {
+   "pair:id": 14,
+   "K:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 14
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 186,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|4.548|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 8,
+  "hash_intersection": 10,
+  "failures": {
+   "K:newline_inside_output": 2,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 10
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 190,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|4.548|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 123,
+  "n_S": 123,
+  "F_only_missing": 73,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 2,
+  "hash_intersection": 33,
+  "failures": {
+   "pair:id": 31
+  },
+  "reference_comparison": {
+   "identical": 33
+  },
+  "n_F": 50,
+  "n_K": 175,
+  "n_S": 175,
+  "F_only_missing": 142,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|4.548|H:icl_trec_fine": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 36,
+  "failures": {
+   "pair:id": 36
+  },
+  "reference_comparison": {
+   "identical": 36
+  },
+  "n_F": 48,
+  "n_K": 152,
+  "n_S": 152,
+  "F_only_missing": 116,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|4.548|H:icl_banking77": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 5,
+  "failures": {
+   "pair:id": 5
+  },
+  "reference_comparison": {
+   "identical": 5
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 195,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|4.548|H:icl_clinic150": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 2,
+  "failures": {
+   "pair:id": 2
+  },
+  "reference_comparison": {
+   "identical": 2
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 198,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|4.548|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "primary|4.548|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|4.548|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 150,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.155|H:kilt_nq": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 7,
+  "failures": {
+   "pair:id": 7,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 7
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 193,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.155|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 1,
+  "hash_intersection": 12,
+  "failures": {
+   "pair:id": 10,
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 12
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 188,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.155|H:kilt_hotpotqa": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 14,
+  "failures": {
+   "pair:id": 14,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 14
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 186,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.155|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 10,
+  "hash_intersection": 10,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 10
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 190,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.155|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 123,
+  "n_S": 123,
+  "F_only_missing": 73,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 2,
+  "hash_intersection": 33,
+  "failures": {
+   "pair:id": 31
+  },
+  "reference_comparison": {
+   "identical": 33
+  },
+  "n_F": 50,
+  "n_K": 175,
+  "n_S": 175,
+  "F_only_missing": 142,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.155|H:icl_trec_fine": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 36,
+  "failures": {
+   "pair:id": 36
+  },
+  "reference_comparison": {
+   "identical": 36
+  },
+  "n_F": 48,
+  "n_K": 152,
+  "n_S": 152,
+  "F_only_missing": 116,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.155|H:icl_banking77": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 5,
+  "failures": {
+   "pair:id": 5
+  },
+  "reference_comparison": {
+   "identical": 5
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 195,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.155|H:icl_clinic150": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 2,
+  "failures": {
+   "pair:id": 2
+  },
+  "reference_comparison": {
+   "identical": 2
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 198,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.155|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "primary|5.155|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.155|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 150,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.357|H:kilt_nq": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 7,
+  "failures": {
+   "pair:id": 7
+  },
+  "reference_comparison": {
+   "identical": 7
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 193,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.357|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 1,
+  "hash_intersection": 12,
+  "failures": {
+   "pair:id": 10,
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 12
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 188,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.357|H:kilt_hotpotqa": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 14,
+  "failures": {
+   "pair:id": 14
+  },
+  "reference_comparison": {
+   "identical": 14
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 186,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.357|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 9,
+  "hash_intersection": 10,
+  "failures": {
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 10
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 190,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.357|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 123,
+  "n_S": 123,
+  "F_only_missing": 73,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 2,
+  "hash_intersection": 33,
+  "failures": {
+   "pair:id": 31
+  },
+  "reference_comparison": {
+   "identical": 33
+  },
+  "n_F": 50,
+  "n_K": 175,
+  "n_S": 175,
+  "F_only_missing": 142,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.357|H:icl_trec_fine": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 36,
+  "failures": {
+   "pair:id": 36
+  },
+  "reference_comparison": {
+   "identical": 36
+  },
+  "n_F": 48,
+  "n_K": 152,
+  "n_S": 152,
+  "F_only_missing": 116,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.357|H:icl_banking77": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 5,
+  "failures": {
+   "pair:id": 5
+  },
+  "reference_comparison": {
+   "identical": 5
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 195,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.357|H:icl_clinic150": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 2,
+  "failures": {
+   "pair:id": 2
+  },
+  "reference_comparison": {
+   "identical": 2
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 198,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.357|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "primary|5.357|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.357|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 150,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.762|H:kilt_nq": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 7,
+  "failures": {
+   "pair:id": 7
+  },
+  "reference_comparison": {
+   "identical": 7
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 193,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.762|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 1,
+  "hash_intersection": 12,
+  "failures": {
+   "pair:id": 10,
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 2,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 12
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 188,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.762|H:kilt_hotpotqa": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 14,
+  "failures": {
+   "pair:id": 14,
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 14
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 186,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.762|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 9,
+  "hash_intersection": 10,
+  "failures": {
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 10
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 190,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.762|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 123,
+  "n_S": 123,
+  "F_only_missing": 73,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 2,
+  "hash_intersection": 33,
+  "failures": {
+   "pair:id": 31
+  },
+  "reference_comparison": {
+   "identical": 33
+  },
+  "n_F": 50,
+  "n_K": 175,
+  "n_S": 175,
+  "F_only_missing": 142,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "primary|5.762|H:icl_trec_fine": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 36,
+  "failures": {
+   "pair:id": 36
+  },
+  "reference_comparison": {
+   "identical": 36
+  },
+  "n_F": 48,
+  "n_K": 152,
+  "n_S": 152,
+  "F_only_missing": 116,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.762|H:icl_banking77": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 5,
+  "failures": {
+   "pair:id": 5
+  },
+  "reference_comparison": {
+   "identical": 5
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 195,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.762|H:icl_clinic150": {
+  "status": "no_aligned_rows",
+  "aligned": 0,
+  "hash_intersection": 2,
+  "failures": {
+   "pair:id": 2
+  },
+  "reference_comparison": {
+   "identical": 2
+  },
+  "n_F": 50,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 198,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": false
+ },
+ "primary|5.762|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "primary|5.762|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "primary|5.762|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:kilt_nq": {
+  "status": "complete",
+  "aligned": 42,
+  "hash_intersection": 50,
+  "failures": {
+   "S:newline_inside_output": 3,
+   "K:newline_inside_output": 6,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 39,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 10,
+   "S:newline_inside_output": 2,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:kilt_hotpotqa": {
+  "status": "complete",
+  "aligned": 44,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 3,
+   "S:newline_inside_output": 4
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 39,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 11,
+   "S:newline_inside_output": 5
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:icl_trec_fine": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 48,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 48
+  },
+  "n_F": 48,
+  "n_K": 48,
+  "n_S": 48,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:icl_banking77": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|H:icl_clinic150": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|4.548|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "h50|4.548|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|4.548|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:kilt_nq": {
+  "status": "complete",
+  "aligned": 44,
+  "hash_intersection": 50,
+  "failures": {
+   "S:newline_inside_output": 4,
+   "K:newline_inside_output": 2,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:kilt_hotpotqa": {
+  "status": "complete",
+  "aligned": 44,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 6
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 45,
+  "hash_intersection": 50,
+  "failures": {
+   "S:newline_inside_output": 4,
+   "K:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:icl_trec_fine": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 48,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 48
+  },
+  "n_F": 48,
+  "n_K": 48,
+  "n_S": 48,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:icl_banking77": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|H:icl_clinic150": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.155|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "h50|5.155|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.155|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:kilt_nq": {
+  "status": "complete",
+  "aligned": 46,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 3,
+   "S:newline_inside_output": 3,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 50,
+  "failures": {
+   "S:newline_inside_output": 2,
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:kilt_hotpotqa": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 2,
+   "S:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 1,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:icl_trec_fine": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 48,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 48
+  },
+  "n_F": 48,
+  "n_K": 48,
+  "n_S": 48,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:icl_banking77": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|H:icl_clinic150": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.357|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "h50|5.357|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.357|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|H:json_kv": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:kilt_nq": {
+  "status": "complete",
+  "aligned": 47,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 3,
+   "S:newline_inside_output": 2,
+   "F:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:kilt_triviaqa": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 2,
+   "S:newline_inside_output": 1
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:kilt_hotpotqa": {
+  "status": "complete",
+  "aligned": 47,
+  "hash_intersection": 50,
+  "failures": {
+   "F:newline_inside_output": 1,
+   "K:newline_inside_output": 3,
+   "S:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:kilt_popqa": {
+  "status": "complete",
+  "aligned": 46,
+  "hash_intersection": 50,
+  "failures": {
+   "K:newline_inside_output": 4,
+   "S:newline_inside_output": 2
+  },
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "substring_exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:msmarco_rerank_psg": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "NDCG@10",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|H:icl_trec_coarse": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:icl_trec_fine": {
+  "status": "complete",
+  "aligned": 48,
+  "hash_intersection": 48,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 48
+  },
+  "n_F": 48,
+  "n_K": 48,
+  "n_S": 48,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:icl_banking77": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|H:icl_clinic150": {
+  "status": "complete",
+  "aligned": 50,
+  "hash_intersection": 50,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 50
+  },
+  "n_F": 50,
+  "n_K": 50,
+  "n_S": 50,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "exact_match",
+  "scorer_range": "binary {0,1}",
+  "binary_valued": true
+ },
+ "h50|5.762|L:qasper": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:trec": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "classification_score",
+  "scorer_range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+  "binary_valued": true
+ },
+ "h50|5.762|L:triviaqa": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "qa_f1_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:samsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:qmsum": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:multi_news": {
+  "status": "complete",
+  "aligned": 200,
+  "hash_intersection": 200,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 200
+  },
+  "n_F": 200,
+  "n_K": 200,
+  "n_S": 200,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "rouge_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:lcc": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ },
+ "h50|5.762|L:repobench-p": {
+  "status": "complete",
+  "aligned": 500,
+  "hash_intersection": 500,
+  "failures": {},
+  "reference_comparison": {
+   "identical": 500
+  },
+  "n_F": 500,
+  "n_K": 500,
+  "n_S": 500,
+  "F_only_missing": 0,
+  "run_provenance_ok": true,
+  "hardware": {
+   "F": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "K": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   },
+   "S": {
+    "directory_suffix": "a100",
+    "log_gpus": [
+     "NVIDIA A100-SXM4-80GB"
+    ],
+    "a100_confirmed_by_log": true
+   }
+  },
+  "scorer": "code_sim_score",
+  "scorer_range": "graded [0,1]",
+  "binary_valued": false
+ }
+}

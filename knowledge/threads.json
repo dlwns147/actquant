@@ -1,0 +1,62 @@
+{
+  "C-0073": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "The audited comparisons leave both baseline orderings plausible at both primary caps, so prospective power planning should carry both orderings and the final trial should retain both baselines.",
+    "iter": 67
+  },
+  "C-0094": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "The audited census establishes that uniform placement seldom reaches the reference profiles, and the next hypothesis must explain which layer assignments preserve scored answers at matched memory.",
+    "iter": 113
+  },
+  "C-0098": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "Thread parked: the only test failed its audit, so no hypothesis has support.",
+    "iter": 116
+  },
+  "C-0108": {
+    "key_hypothesis": "C-0113",
+    "key_solution": null,
+    "why": "Only the packing-reversal screen can show that key-block sharing matters for ranking allocations, which is the thread's route to a new search metric.",
+    "iter": 98
+  },
+  "C-0110": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "A free census that shows whether lookup failures ever splice two records.",
+    "iter": 84
+  },
+  "C-0111": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "A free census that shows whether some cap-hit failures had already answered correctly.",
+    "iter": 84
+  },
+  "C-0114": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "The allocation coverage prediction met its numerical kill rule, and the exploratory advantage of selecting proposals close to a memory cap needs a frozen test on a separate trajectory.",
+    "iter": 114
+  },
+  "C-0117": {
+    "key_hypothesis": "C-0122",
+    "key_solution": null,
+    "why": "Skipped-position calibration directly tests whether inexpensive short prompts can select a better compression allocation for longer contexts.",
+    "iter": 102
+  },
+  "C-0116": {
+    "key_hypothesis": "C-0123",
+    "key_solution": null,
+    "why": "Transferred query statistics were ruled out by E-0037; whether pruning deletes 2-bit key quantization noise and changes an allocation (the running E-0036) now decides whether this thread has anything left.",
+    "iter": 115
+  },
+  "C-0136": {
+    "key_hypothesis": "C-0142",
+    "key_solution": null,
+    "why": "The audited trace shows no past search used a per-head value screen, so this problem has no decision to change and is parked.",
+    "iter": 127
+  }
+}

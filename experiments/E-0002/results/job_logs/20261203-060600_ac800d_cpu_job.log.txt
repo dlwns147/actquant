@@ -1,0 +1,23 @@
+__RLOOP_T0 1796245562
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702952_13621: python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0002/code/e0002_fix1.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0002
+2667b9aca577d17095f3bf56c0579fbc291f1b2474ee14383187487c63f58aca
+[stage] /local-data/leesangjun/leesangjun_actquant_1702952_13621 (synced to /home1 every 10 min and at exit)
+[provenance] {"s0le:3": {"n_in_combined": 175, "n_in_split": 175, "identical_records_in_order": true}, "s0le:6": {"n_in_combined": 175, "n_in_split": 175, "identical_records_in_order": true}}
+[decoder-verify] code {'maps_for_identical': True, 'label_regex_identical': True, 'label_list_identical': True, 'substitution_identical': True, 'tokenize_identical': True, 'item_rebuild_identical': True, 'cand_lp_identical': True, 'generation_call': 'o = mod.generate(**enc, max_new_tokens=gen, do_sample=False, num_beams=1, temperature=1.0, eos_token_id=eos + NL, pad_token_id=tok.pad_token_id or eos[0])', 'parse_call': "pred = str(oth.get('parsed_output')).strip()"}
+[decoder-verify] {'fp16|map0': (68, 0.0, 0, 0.989), 'fp16|map1': (68, 0.0, 0, 0.989), 'fp16|map2': (68, 0.0, 0, 0.994), 'fp16|map3': (68, 0.0, 0, 1.0), 'finals:7|map0': (63, 0.0, 0, 0.926), 'finals:7|map1': (63, 0.0, 0, 0.909), 'finals:7|map2': (63, 0.0, 0, 0.937), 'finals:7|map3': (63, 0.0, 0, 0.954), 'finals:13|map0': (63, 0.0, 0, 0.989), 'finals:13|map1': (63, 0.0, 0, 0.96), 'finals:13|map2': (63, 0.0, 0, 0.994), 'finals:13|map3': (63, 0.0, 0, 0.966), 's0le:3|map0': (63, 0.0, 0, 0.943), 's0le:3|map1': (63, 0.0, 0, 0.931), 's0le:3|map2': (63, 0.0, 0, 0.931), 's0le:3|map3': (63, 0.0, 0, 0.971), 's0le:6|map0': (65, 0.0, 0, 0.954), 's0le:6|map1': (65, 0.0, 0, 0.943), 's0le:6|map2': (65, 0.0, 0, 0.949), 's0le:6|map3': (65, 0.0, 0, 0.971)}
+[ceiling] fp16 map0: raw 0.6800 in-sample opt 0.7314 (UB 0.7314, exact True) crossfit 0.6629
+[ceiling] fp16 map1: raw 0.7200 in-sample opt 0.7429 (UB 0.7429, exact False) crossfit 0.6457
+[ceiling] fp16 map2: raw 0.7086 in-sample opt 0.7486 (UB 0.7486, exact True) crossfit 0.6857
+[ceiling] fp16 map3: raw 0.7143 in-sample opt 0.7429 (UB 0.7486, exact False) crossfit 0.6800
+[ceiling] finals:7 map0: raw 0.7829 in-sample opt 0.8171 (UB 0.8229, exact False) crossfit 0.7600
+[ceiling] finals:7 map1: raw 0.7771 in-sample opt 0.8343 (UB 0.8343, exact True) crossfit 0.7657
+[ceiling] finals:7 map2: raw 0.7829 in-sample opt 0.8343 (UB 0.8343, exact True) crossfit 0.7714
+[ceiling] finals:7 map3: raw 0.7771 in-sample opt 0.8229 (UB 0.8286, exact False) crossfit 0.7600
+[ceiling] finals:13 map0: raw 0.7943 in-sample opt 0.8343 (UB 0.8343, exact True) crossfit 0.7943
+[ceiling] finals:13 map1: raw 0.7600 in-sample opt 0.8286 (UB 0.8286, exact True) crossfit 0.7771
+[ceiling] finals:13 map2: raw 0.7714 in-sample opt 0.8171 (UB 0.8229, exact False) crossfit 0.7543
+[ceiling] finals:13 map3: raw 0.7771 in-sample opt 0.8229 (UB 0.8229, exact True) crossfit 0.7600
+[ceiling] s0le:3 map0: raw 0.7600 in-sample opt 0.8000 (UB 0.8000, exact True) crossfit 0.7029
+[ceiling] s0le:3 map1: raw 0.7600 in-sample opt 0.8000 (UB 0.8000, exact True) crossfit 0.7314
+slurmstepd-n6: error: *** JOB 1702952 ON n6 CANCELLED AT 2026-12-03T06:07:01 ***

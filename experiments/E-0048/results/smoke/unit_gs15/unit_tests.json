@@ -1,0 +1,868 @@
+{
+ "env": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.26.0",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cap": [
+   12,
+   0
+  ],
+  "tf5_attn": "sdpa451",
+  "host": "8d93f89fee7a",
+  "slurm": null,
+  "gs15": "3"
+ },
+ "n": 140,
+ "failed": 0,
+ "results": [
+  {
+   "test": "qk torch.bfloat16 b2 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 1.52587890625e-05,
+   "max_abs": 61.274696350097656
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 2.38504958152771
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 58.00307083129883
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.745137929916382
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 40.330078125
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 2.1457672119140625e-06,
+   "max_abs": 2.478994607925415
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 34.18372344970703
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.3308441638946533
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 1.9073486328125e-05,
+   "max_abs": 70.16783905029297
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 1.0728836059570312e-06,
+   "max_abs": 2.993184804916382
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 52.98471450805664
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.14947509765625
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 48.635623931884766
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 2.549757957458496
+  },
+  {
+   "test": "qk torch.bfloat16 b2 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 45.524017333984375
+  },
+  {
+   "test": "pv torch.bfloat16 b2 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 1.8544843196868896
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 1.52587890625e-05,
+   "max_abs": 60.08055877685547
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 2.959510564804077
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 49.085533142089844
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.906123638153076
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 4.76837158203125e-06,
+   "max_abs": 40.289344787597656
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.5414233207702637
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 38.5581169128418
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.803468704223633
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 2.288818359375e-05,
+   "max_abs": 76.99893188476562
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 8.344650268554688e-07,
+   "max_abs": 2.243983745574951
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 45.759220123291016
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 8.344650268554688e-07,
+   "max_abs": 2.2205777168273926
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 45.792213439941406
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 3.158313751220703
+  },
+  {
+   "test": "qk torch.bfloat16 b4 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 32.640010833740234
+  },
+  {
+   "test": "pv torch.bfloat16 b4 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.133796215057373
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 46.18840408325195
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 8.344650268554688e-07,
+   "max_abs": 2.279174566268921
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 59.57640075683594
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 1.0728836059570312e-06,
+   "max_abs": 2.144462823867798
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 27.919483184814453
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.343994617462158
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 5.7220458984375e-06,
+   "max_abs": 37.98101806640625
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.108168840408325
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 9.5367431640625e-06,
+   "max_abs": 40.271095275878906
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.833042860031128
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 54.35116195678711
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 5.960464477539062e-07,
+   "max_abs": 1.9476468563079834
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 1.1444091796875e-05,
+   "max_abs": 66.98004913330078
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.0728836059570312e-06,
+   "max_abs": 3.179814577102661
+  },
+  {
+   "test": "qk torch.bfloat16 b8 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 7.62939453125e-06,
+   "max_abs": 38.11263656616211
+  },
+  {
+   "test": "pv torch.bfloat16 b8 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 2.384185791015625e-07,
+   "max_abs": 2.3192520141601562
+  },
+  {
+   "test": "qk torch.float16 b2 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 2.288818359375e-05,
+   "max_abs": 47.74224090576172
+  },
+  {
+   "test": "pv torch.float16 b2 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 1.430511474609375e-06,
+   "max_abs": 3.0380349159240723
+  },
+  {
+   "test": "qk torch.float16 b2 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 3.0517578125e-05,
+   "max_abs": 48.087440490722656
+  },
+  {
+   "test": "pv torch.float16 b2 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.674999475479126
+  },
+  {
+   "test": "qk torch.float16 b2 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 2.288818359375e-05,
+   "max_abs": 54.80699920654297
+  },
+  {
+   "test": "pv torch.float16 b2 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.0728836059570312e-06,
+   "max_abs": 2.263511896133423
+  },
+  {
+   "test": "qk torch.float16 b2 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 1.9073486328125e-05,
+   "max_abs": 48.074684143066406
+  },
+  {
+   "test": "pv torch.float16 b2 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.643996238708496
+  },
+  {
+   "test": "qk torch.float16 b2 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 2.6702880859375e-05,
+   "max_abs": 54.936466217041016
+  },
+  {
+   "test": "pv torch.float16 b2 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 2.598842144012451
+  },
+  {
+   "test": "qk torch.float16 b2 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 2.6702880859375e-05,
+   "max_abs": 62.312007904052734
+  },
+  {
+   "test": "pv torch.float16 b2 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 8.344650268554688e-07,
+   "max_abs": 2.4700605869293213
+  },
+  {
+   "test": "qk torch.float16 b2 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 1.33514404296875e-05,
+   "max_abs": 27.61990737915039
+  },
+  {
+   "test": "pv torch.float16 b2 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 3.608323812484741
+  },
+  {
+   "test": "qk torch.float16 b2 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 1.52587890625e-05,
+   "max_abs": 48.32136917114258
+  },
+  {
+   "test": "pv torch.float16 b2 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.02132511138916
+  },
+  {
+   "test": "qk torch.float16 b4 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 3.814697265625e-05,
+   "max_abs": 58.110374450683594
+  },
+  {
+   "test": "pv torch.float16 b4 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.534625768661499
+  },
+  {
+   "test": "qk torch.float16 b4 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 2.6702880859375e-05,
+   "max_abs": 41.956947326660156
+  },
+  {
+   "test": "pv torch.float16 b4 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.8951547145843506
+  },
+  {
+   "test": "qk torch.float16 b4 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 2.6702880859375e-05,
+   "max_abs": 61.767433166503906
+  },
+  {
+   "test": "pv torch.float16 b4 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.4536190032958984
+  },
+  {
+   "test": "qk torch.float16 b4 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 1.71661376953125e-05,
+   "max_abs": 37.02937698364258
+  },
+  {
+   "test": "pv torch.float16 b4 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.0140700340270996
+  },
+  {
+   "test": "qk torch.float16 b4 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 4.1961669921875e-05,
+   "max_abs": 62.993186950683594
+  },
+  {
+   "test": "pv torch.float16 b4 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.3314669132232666
+  },
+  {
+   "test": "qk torch.float16 b4 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 2.6702880859375e-05,
+   "max_abs": 48.62705993652344
+  },
+  {
+   "test": "pv torch.float16 b4 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 2.761383533477783
+  },
+  {
+   "test": "qk torch.float16 b4 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 1.52587890625e-05,
+   "max_abs": 41.22631072998047
+  },
+  {
+   "test": "pv torch.float16 b4 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 3.073669910430908
+  },
+  {
+   "test": "qk torch.float16 b4 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 2.288818359375e-05,
+   "max_abs": 42.35734176635742
+  },
+  {
+   "test": "pv torch.float16 b4 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 4.76837158203125e-07,
+   "max_abs": 2.6485402584075928
+  },
+  {
+   "test": "qk torch.float16 b8 g32 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 2.47955322265625e-05,
+   "max_abs": 39.84856033325195
+  },
+  {
+   "test": "pv torch.float16 b8 g32 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.4726765155792236
+  },
+  {
+   "test": "qk torch.float16 b8 g32 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 4.57763671875e-05,
+   "max_abs": 88.42630767822266
+  },
+  {
+   "test": "pv torch.float16 b8 g32 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.1035044193267822
+  },
+  {
+   "test": "qk torch.float16 b8 g32 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 1.71661376953125e-05,
+   "max_abs": 35.613311767578125
+  },
+  {
+   "test": "pv torch.float16 b8 g32 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.1920928955078125e-06,
+   "max_abs": 3.2683091163635254
+  },
+  {
+   "test": "qk torch.float16 b8 g32 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 1.9073486328125e-05,
+   "max_abs": 42.791988372802734
+  },
+  {
+   "test": "pv torch.float16 b8 g32 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 2.384185791015625e-07,
+   "max_abs": 2.501739740371704
+  },
+  {
+   "test": "qk torch.float16 b8 g128 B1 nkv4 R7 D128 T2048",
+   "ok": true,
+   "max_err": 3.4332275390625e-05,
+   "max_abs": 62.86647415161133
+  },
+  {
+   "test": "pv torch.float16 b8 g128 B1 nkv4 R7 T2048",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 3.4009475708007812
+  },
+  {
+   "test": "qk torch.float16 b8 g128 B1 nkv8 R4 D128 T16512",
+   "ok": true,
+   "max_err": 3.4332275390625e-05,
+   "max_abs": 53.80359649658203
+  },
+  {
+   "test": "pv torch.float16 b8 g128 B1 nkv8 R4 T16512",
+   "ok": true,
+   "max_err": 9.5367431640625e-07,
+   "max_abs": 2.148756742477417
+  },
+  {
+   "test": "qk torch.float16 b8 g128 B2 nkv2 R4 D96 T512",
+   "ok": true,
+   "max_err": 2.288818359375e-05,
+   "max_abs": 53.138641357421875
+  },
+  {
+   "test": "pv torch.float16 b8 g128 B2 nkv2 R4 T512",
+   "ok": true,
+   "max_err": 1.430511474609375e-06,
+   "max_abs": 2.6037096977233887
+  },
+  {
+   "test": "qk torch.float16 b8 g128 B1 nkv8 R1 D128 T256",
+   "ok": true,
+   "max_err": 1.33514404296875e-05,
+   "max_abs": 31.553565979003906
+  },
+  {
+   "test": "pv torch.float16 b8 g128 B1 nkv8 R1 T256",
+   "ok": true,
+   "max_err": 7.152557373046875e-07,
+   "max_abs": 2.8040664196014404
+  },
+  {
+   "test": "packer==fake_quant K b2 g32 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "packer==fake_quant V b2 g32 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "info: old packer vs fake_quant K b2 g32",
+   "ok": true,
+   "max_err": 0.0,
+   "negative_words": 16226
+  },
+  {
+   "test": "packer==fake_quant K b2 g128 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "packer==fake_quant V b2 g128 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "info: old packer vs fake_quant K b2 g128",
+   "ok": true,
+   "max_err": 0.0,
+   "negative_words": 16306
+  },
+  {
+   "test": "packer==fake_quant K b4 g32 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "packer==fake_quant V b4 g32 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "info: old packer vs fake_quant K b4 g32",
+   "ok": true,
+   "max_err": 0.0,
+   "negative_words": 32469
+  },
+  {
+   "test": "packer==fake_quant K b4 g128 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "packer==fake_quant V b4 g128 (fake arithmetic)",
+   "ok": true,
+   "max_err": 0.0
+  },
+  {
+   "test": "info: old packer vs fake_quant K b4 g128",
+   "ok": true,
+   "max_err": 0.0,
+   "negative_words": 32570
+  },
+  {
+   "test": "cache contents == fake cache b2 g32 sink0 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g32 sink0 think0",
+   "ok": true,
+   "rel_out_err": 0.0032844432775321723
+  },
+  {
+   "test": "cache contents == fake cache b2 g32 sink0 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g32 sink0 think1",
+   "ok": true,
+   "rel_out_err": 0.003767004107598033
+  },
+  {
+   "test": "cache contents == fake cache b2 g32 sink8 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1120,
+   "k_sink": 32,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g32 sink8 think0",
+   "ok": true,
+   "rel_out_err": 0.003663396453598108
+  },
+  {
+   "test": "cache contents == fake cache b2 g32 sink8 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1120,
+   "k_sink": 32,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g32 sink8 think1",
+   "ok": true,
+   "rel_out_err": 0.0035822491355167432
+  },
+  {
+   "test": "cache contents == fake cache b2 g128 sink0 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g128 sink0 think0",
+   "ok": true,
+   "rel_out_err": 0.0032441073580750613
+  },
+  {
+   "test": "cache contents == fake cache b2 g128 sink0 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g128 sink0 think1",
+   "ok": true,
+   "rel_out_err": 0.0034603040607803005
+  },
+  {
+   "test": "cache contents == fake cache b2 g128 sink8 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1024,
+   "k_sink": 128,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g128 sink8 think0",
+   "ok": true,
+   "rel_out_err": 0.003434037126889583
+  },
+  {
+   "test": "cache contents == fake cache b2 g128 sink8 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1024,
+   "k_sink": 128,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b2 g128 sink8 think1",
+   "ok": true,
+   "rel_out_err": 0.003433269173211146
+  },
+  {
+   "test": "cache contents == fake cache b4 g32 sink0 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g32 sink0 think0",
+   "ok": true,
+   "rel_out_err": 0.003698342325826228
+  },
+  {
+   "test": "cache contents == fake cache b4 g32 sink0 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g32 sink0 think1",
+   "ok": true,
+   "rel_out_err": 0.003773836547670621
+  },
+  {
+   "test": "cache contents == fake cache b4 g32 sink8 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1120,
+   "k_sink": 32,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g32 sink8 think0",
+   "ok": true,
+   "rel_out_err": 0.003511688862734816
+  },
+  {
+   "test": "cache contents == fake cache b4 g32 sink8 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1120,
+   "k_sink": 32,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g32 sink8 think1",
+   "ok": true,
+   "rel_out_err": 0.0034928566932020282
+  },
+  {
+   "test": "cache contents == fake cache b4 g128 sink0 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g128 sink0 think0",
+   "ok": true,
+   "rel_out_err": 0.00374737351608905
+  },
+  {
+   "test": "cache contents == fake cache b4 g128 sink0 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1152,
+   "k_sink": 0,
+   "v_sink": 0
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g128 sink0 think1",
+   "ok": true,
+   "rel_out_err": 0.0034943335868576585
+  },
+  {
+   "test": "cache contents == fake cache b4 g128 sink8 think0",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1024,
+   "k_sink": 128,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g128 sink8 think0",
+   "ok": true,
+   "rel_out_err": 0.0037307009035465783
+  },
+  {
+   "test": "cache contents == fake cache b4 g128 sink8 think1",
+   "ok": true,
+   "max_abs_diff": 0.0,
+   "k_quant_len": 1024,
+   "k_sink": 128,
+   "v_sink": 8
+  },
+  {
+   "test": "decode vs fp32 attention on the same cache b4 g128 sink8 think1",
+   "ok": true,
+   "rel_out_err": 0.003856570475543467
+  }
+ ]
+}

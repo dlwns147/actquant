@@ -1,0 +1,456 @@
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "1cd51d3a49d952b438b3a2d2fd5f70027855229b635b93ad61ab383e9f3ab779", "slurm_job_id": null, "host": "60c4a69f475d", "cwd": "/NAS/SJ/actquant/search", "NR": 200, "seeds": [17, 31, 53], "run_nonce": "423348fb03fa3c95", "job_id_note": "SLURM_JOB_ID is not exported into the docker container; the scheduler log links job id, container id (= host) and this run_nonce"}
+=== (1) fixtures
+{
+ "F1_identical_weights_zero_diff": true,
+ "F1d_positive_control_minus50": {
+  "got": -50.0,
+  "hand": -50.0,
+  "ok": true
+ },
+ "F1b_W8_equals_family_macro": true,
+ "F1c_weights_sum_to_one": true,
+ "F2_odd_4bit_codes": {
+  "n": 7,
+  "bits": 4,
+  "got": 4,
+  "hand": 4,
+  "ok": true
+ },
+ "F2b_33_4bit_codes": {
+  "got": 20,
+  "hand": 20,
+  "ok": true
+ },
+ "F3_partial_group": {
+  "n": 200,
+  "gs": 128,
+  "got": 8,
+  "hand": 8,
+  "ok": true
+ },
+ "F4_padded_mask": {
+  "heads": 3,
+  "dim": 40,
+  "got": 24,
+  "hand": 24,
+  "ok": true
+ },
+ "F4b_kivi_word_3bit": {
+  "n10": 4,
+  "n11": 8,
+  "hand": [
+   4,
+   8
+  ],
+  "ok": true
+ },
+ "F5_boundary": {
+  "bytes": 36,
+  "at": true,
+  "one_below": false
+ },
+ "F5_ok": true,
+ "F6_planted_greedy_stop": true,
+ "F6_planted_length_cutoff": true,
+ "F6_no_record": true,
+ "F6_note": "the stop classifier reads only finish-reason labels; it never inspects the answer or its reference, so it cannot recognise a correct partial answer. It is NOT used for score attribution; the archive stop diagnostic stays inconclusive.",
+ "all_pass": true
+}
+=== (2) load
+duplicate-prompt inventory {"total_dup_extra_rows": 608, "dup_groups": 328, "dup_groups_identical_output": 328, "dup_groups_identical_score": 328, "dup_groups_distinct_row_ids": 328, "dup_groups_same_run": 328, "helmet_official_scores_checked": 200, "helmet_official_scores_matching_all_rows_mean": 200, "rule": "official scorer (utils/helmet.py pred_helmet): one row per dataset item i, task score = mean over all rows; no deduplication"}
+key notes {}
+units 3840 strata 23 multi-task strata {'H:icl_trec_coarse+H:icl_trec_fine': 34, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 33, 'H:icl_trec_fine+L:trec': 36, 'H:icl_trec_coarse+L:trec': 48, 'H:kilt_triviaqa+L:triviaqa': 5}
+=== (3) known answers
+{
+ "contrast_4.548": {
+  "reproduced_dedup_rule": -1.3096,
+  "published": -1.31,
+  "match_2dp": true,
+  "all_rows_rule": -1.2975
+ },
+ "contrast_5.155": {
+  "reproduced_dedup_rule": 0.8673,
+  "published": 0.87,
+  "match_2dp": true,
+  "all_rows_rule": 0.8393
+ },
+ "contrast_5.357": {
+  "reproduced_dedup_rule": -0.7439,
+  "published": -0.74,
+  "match_2dp": true,
+  "all_rows_rule": -0.7404
+ },
+ "contrast_5.762": {
+  "reproduced_dedup_rule": 1.0555,
+  "published": 1.06,
+  "match_2dp": true,
+  "all_rows_rule": 1.0357
+ },
+ "trec_coarse_identity_fp16": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.155": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.762": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.155": {
+  "acc": 0.7428571428571429,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.762": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_knap_0.789": true,
+ "trec_fp16_0.680": true,
+ "trec_coarse_helmet200_acc_5.155": {
+  "knap": 0.815,
+  "s0le": 0.765
+ },
+ "trec_coarse_helmet200_acc_5.762": {
+  "knap": 0.8,
+  "s0le": 0.715
+ },
+ "all_contrasts_match": true,
+ "all_pass": true,
+ "budget_labels": {
+  "4.548": {
+   "archive_index": 0,
+   "s0le_arch_idx": 0,
+   "knap_arch_idx": 1,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "4.548"
+  },
+  "4.750": {
+   "archive_index": 1,
+   "s0le_arch_idx": 1,
+   "knap_arch_idx": 3,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "4.750"
+  },
+  "4.953": {
+   "archive_index": 2,
+   "s0le_arch_idx": 2,
+   "knap_arch_idx": 5,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "4.953"
+  },
+  "5.155": {
+   "archive_index": 3,
+   "s0le_arch_idx": 3,
+   "knap_arch_idx": 7,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "5.155"
+  },
+  "5.357": {
+   "archive_index": 4,
+   "s0le_arch_idx": 4,
+   "knap_arch_idx": 9,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "5.357"
+  },
+  "5.559": {
+   "archive_index": 5,
+   "s0le_arch_idx": 5,
+   "knap_arch_idx": 11,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "5.560"
+  },
+  "5.762": {
+   "archive_index": 6,
+   "s0le_arch_idx": 6,
+   "knap_arch_idx": 13,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "5.762"
+  },
+  "5.964": {
+   "archive_index": 7,
+   "s0le_arch_idx": 7,
+   "knap_arch_idx": 15,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "5.964"
+  },
+  "6.165": {
+   "archive_index": 8,
+   "s0le_arch_idx": 8,
+   "knap_arch_idx": 17,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "6.166"
+  },
+  "6.368": {
+   "archive_index": 9,
+   "s0le_arch_idx": 9,
+   "knap_arch_idx": 19,
+   "label_source": "archs.csv budget string (twin/qwen3_finals.py f\"{x:.3f}\")",
+   "charter_label": "6.368"
+  }
+ }
+}
+=== (4) joint query-cluster bootstrap [rule=all]
+[all] 4.548: 8fam -1.297 [-2.682,+0.018]  6task -0.333 [-2.737,+2.049]  6-8 +0.964 [-0.922,+2.812] covers0=True signmatch=True
+[all] 4.750: 8fam +0.730 [-1.007,+2.503]  6task +1.333 [-2.588,+5.265]  6-8 +0.603 [-2.359,+3.825] covers0=True signmatch=True
+[all] 4.953: 8fam +0.263 [-0.945,+1.600]  6task -2.667 [-5.750,+0.850]  6-8 -2.929 [-5.696,+0.257] covers0=True signmatch=False
+[all] 5.155: 8fam +0.839 [-0.030,+1.659]  6task +0.833 [-0.575,+2.255]  6-8 -0.006 [-1.321,+1.375] covers0=True signmatch=True
+[all] 5.357: 8fam -0.740 [-1.498,-0.041]  6task +0.333 [-0.827,+1.496]  6-8 +1.074 [-0.078,+2.333] covers0=True signmatch=False
+[all] 5.559: 8fam -0.091 [-1.136,+0.872]  6task +0.667 [-1.516,+2.808]  6-8 +0.758 [-1.144,+2.796] covers0=True signmatch=False
+[all] 5.762: 8fam +1.036 [+0.380,+1.693]  6task +0.750 [-0.333,+1.907]  6-8 -0.286 [-1.219,+0.807] covers0=True signmatch=True
+[all] 5.964: 8fam +0.607 [-0.261,+1.686]  6task +0.000 [-2.459,+2.664]  6-8 -0.607 [-2.697,+1.606] covers0=True signmatch=False
+[all] 6.165: 8fam -0.602 [-1.543,+0.185]  6task +1.000 [-0.315,+2.522]  6-8 +1.602 [+0.251,+3.141] covers0=False signmatch=False
+[all] 6.368: 8fam +0.031 [-0.628,+0.705]  6task +0.000 [+0.000,+0.000]  6-8 -0.031 [-0.705,+0.628] covers0=True signmatch=False
+{
+ "rule": "all",
+ "zero_diff_identical_weights_every_replicate": true,
+ "target_budgets_with_interval_covering_zero": 2,
+ "ten_budget_sign_matches": 4,
+ "targets": {
+  "5.155": {
+   "c8": 0.8393114615615972,
+   "c6": 0.8333333333333334,
+   "diff": -0.005978128228263824,
+   "diff_ci": [
+    -1.321328237764699,
+    1.3748916379213967
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  },
+  "5.762": {
+   "c8": 1.035669519943373,
+   "c6": 0.75,
+   "diff": -0.285669519943373,
+   "diff_ci": [
+    -1.218902690499341,
+    0.8067549604272857
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  }
+ }
+}
+=== (5) per-task contributions [rule=all]
+all 4.548 json_kv contrib 8fam +2.375 6task +3.167 | remaining 8fam -3.672 6task -3.500
+all 4.750 json_kv contrib 8fam +0.250 6task +0.333 | remaining 8fam +0.480 6task +1.000
+all 4.953 json_kv contrib 8fam -0.250 6task -0.333 | remaining 8fam +0.513 6task -2.333
+all 5.155 json_kv contrib 8fam -0.125 6task -0.167 | remaining 8fam +0.964 6task +1.000
+all 5.357 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.740 6task +0.333
+all 5.559 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.091 6task +0.667
+all 5.762 json_kv contrib 8fam -0.062 6task -0.083 | remaining 8fam +1.098 6task +0.833
+all 5.964 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.607 6task +0.000
+all 6.165 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.602 6task +1.000
+all 6.368 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.031 6task +0.000
+=== (4) joint query-cluster bootstrap [rule=dedup]
+[dedup] 4.548: 8fam -1.310 [-2.640,-0.000]  6task -0.333 [-2.737,+2.049]  6-8 +0.976 [-0.853,+2.813] covers0=True signmatch=True
+[dedup] 4.750: 8fam +0.792 [-0.948,+2.601]  6task +1.333 [-2.588,+5.265]  6-8 +0.541 [-2.447,+3.771] covers0=True signmatch=True
+[dedup] 4.953: 8fam +0.263 [-0.943,+1.600]  6task -2.667 [-5.750,+0.850]  6-8 -2.929 [-5.688,+0.260] covers0=True signmatch=False
+[dedup] 5.155: 8fam +0.867 [-0.008,+1.687]  6task +0.833 [-0.575,+2.255]  6-8 -0.034 [-1.381,+1.350] covers0=True signmatch=True
+[dedup] 5.357: 8fam -0.744 [-1.507,-0.041]  6task +0.333 [-0.827,+1.496]  6-8 +1.077 [-0.063,+2.332] covers0=True signmatch=False
+[dedup] 5.559: 8fam -0.086 [-1.140,+0.873]  6task +0.667 [-1.516,+2.808]  6-8 +0.753 [-1.155,+2.802] covers0=True signmatch=False
+[dedup] 5.762: 8fam +1.056 [+0.401,+1.697]  6task +0.750 [-0.333,+1.907]  6-8 -0.306 [-1.281,+0.768] covers0=True signmatch=True
+[dedup] 5.964: 8fam +0.605 [-0.261,+1.686]  6task +0.000 [-2.459,+2.664]  6-8 -0.605 [-2.683,+1.610] covers0=True signmatch=False
+[dedup] 6.165: 8fam -0.607 [-1.548,+0.185]  6task +1.000 [-0.315,+2.522]  6-8 +1.607 [+0.252,+3.148] covers0=False signmatch=False
+[dedup] 6.368: 8fam +0.031 [-0.628,+0.705]  6task +0.000 [+0.000,+0.000]  6-8 -0.031 [-0.705,+0.628] covers0=True signmatch=False
+{
+ "rule": "dedup",
+ "zero_diff_identical_weights_every_replicate": true,
+ "target_budgets_with_interval_covering_zero": 2,
+ "ten_budget_sign_matches": 4,
+ "targets": {
+  "5.155": {
+   "c8": 0.8672719878773867,
+   "c6": 0.8333333333333334,
+   "diff": -0.033938654544053315,
+   "diff_ci": [
+    -1.3814668561003123,
+    1.3499619324829188
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  },
+  "5.762": {
+   "c8": 1.0555238432516438,
+   "c6": 0.75,
+   "diff": -0.30552384325164383,
+   "diff_ci": [
+    -1.2814500751989248,
+    0.7677550874026713
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  }
+ }
+}
+=== (5) per-task contributions [rule=dedup]
+dedup 4.548 json_kv contrib 8fam +2.375 6task +3.167 | remaining 8fam -3.685 6task -3.500
+dedup 4.750 json_kv contrib 8fam +0.250 6task +0.333 | remaining 8fam +0.542 6task +1.000
+dedup 4.953 json_kv contrib 8fam -0.250 6task -0.333 | remaining 8fam +0.513 6task -2.333
+dedup 5.155 json_kv contrib 8fam -0.125 6task -0.167 | remaining 8fam +0.992 6task +1.000
+dedup 5.357 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.744 6task +0.333
+dedup 5.559 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.086 6task +0.667
+dedup 5.762 json_kv contrib 8fam -0.062 6task -0.083 | remaining 8fam +1.118 6task +0.833
+dedup 5.964 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.605 6task +0.000
+dedup 6.165 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.607 6task +1.000
+dedup 6.368 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.031 6task +0.000
+=== (6) memory recount
+s0le  5.155: budget 5535139102 code 5530530720 recount 5533229056 (+0.0487% of budget) deployed 5522743552 feasible code/recount/deployed True/True/True
+s0le  5.762: budget 6186900389 code 6182513760 recount 6183722112 (+0.0195% of budget) deployed 6173236608 feasible code/recount/deployed True/True/True
+knap  5.155: budget 5535139102 code 5535126336 recount 5537113984 (+0.0359% of budget) deployed 5526628480 feasible code/recount/deployed True/False/True
+knap  5.762: budget 6186900389 code 6186885792 recount 6188152192 (+0.0205% of budget) deployed 6177666688 feasible code/recount/deployed True/False/True
+{
+ "configurations_exceeding_half_percent_with_eligibility_loss_or_order_reversal": 0,
+ "qualifying": [],
+ "max_abs_disc_pct_targets": 0.048749199437915045,
+ "any_target_order_reversed": false,
+ "ordering": {
+  "4.548": {
+   "knap_minus_s0le_code": 1275200,
+   "knap_minus_s0le_recount": -411776,
+   "knap_minus_s0le_deployed": -411776,
+   "knap_minus_s0le_kivi_word": -483456,
+   "order_reversed": true,
+   "order_reversed_any_convention": true
+  },
+  "4.750": {
+   "knap_minus_s0le_code": 12261632,
+   "knap_minus_s0le_recount": 9869312,
+   "knap_minus_s0le_deployed": 9869312,
+   "knap_minus_s0le_kivi_word": 15559936,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "4.953": {
+   "knap_minus_s0le_code": 3393056,
+   "knap_minus_s0le_recount": 3848448,
+   "knap_minus_s0le_deployed": 3848448,
+   "knap_minus_s0le_kivi_word": 2814208,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.155": {
+   "knap_minus_s0le_code": 4595616,
+   "knap_minus_s0le_recount": 3884928,
+   "knap_minus_s0le_deployed": 3884928,
+   "knap_minus_s0le_kivi_word": 7131520,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.357": {
+   "knap_minus_s0le_code": 15729248,
+   "knap_minus_s0le_recount": 15282816,
+   "knap_minus_s0le_deployed": 15282816,
+   "knap_minus_s0le_kivi_word": 22938496,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.559": {
+   "knap_minus_s0le_code": 17658432,
+   "knap_minus_s0le_recount": 18834688,
+   "knap_minus_s0le_deployed": 18834688,
+   "knap_minus_s0le_kivi_word": 26049536,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.762": {
+   "knap_minus_s0le_code": 4372032,
+   "knap_minus_s0le_recount": 4430080,
+   "knap_minus_s0le_deployed": 4430080,
+   "knap_minus_s0le_kivi_word": 15363840,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "5.964": {
+   "knap_minus_s0le_code": 1573280,
+   "knap_minus_s0le_recount": 2927616,
+   "knap_minus_s0le_deployed": 2927616,
+   "knap_minus_s0le_kivi_word": 13862912,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "6.165": {
+   "knap_minus_s0le_code": 5600096,
+   "knap_minus_s0le_recount": 6704128,
+   "knap_minus_s0le_deployed": 6704128,
+   "knap_minus_s0le_kivi_word": 15486720,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  },
+  "6.368": {
+   "knap_minus_s0le_code": -52356960,
+   "knap_minus_s0le_recount": -51245056,
+   "knap_minus_s0le_deployed": -51245056,
+   "knap_minus_s0le_kivi_word": -39937536,
+   "order_reversed": false,
+   "order_reversed_any_convention": false
+  }
+ },
+ "eligibility_under_each_convention": {
+  "s0le@5.155": {
+   "code": true,
+   "recount_rotary_cache": true,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": true
+  },
+  "s0le@5.762": {
+   "code": true,
+   "recount_rotary_cache": true,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  },
+  "knap@5.155": {
+   "code": true,
+   "recount_rotary_cache": false,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  },
+  "knap@5.762": {
+   "code": true,
+   "recount_rotary_cache": false,
+   "recount_inv_freq_only": true,
+   "recount_kivi_word": false
+  }
+ },
+ "eligibility_status": "UNRESOLVED: the target knapsack configurations are feasible under the project formula (the accounting the selection used) and under the inv_freq-only recount, infeasible under the rotary-cache recount; no recount matches the runtime layout",
+ "cap_source": "twin/qwen3_finals.py: budgets are the 3-decimal strings f\"{a + p*(b-a):.3f}\" (line 28) and the knapsack is selected with TOT <= float(bb) in GiB (line 41); the cap is therefore exactly float(budget) * 2^30 bytes, and budget_bytes = floor of that is exact for integer byte counts (no rounding uncertainty)",
+ "runtime_layout_facts": [
+  "weights are NOT packed at runtime (model/replace.py: packing=False, simulated quantization in fp16), so no deployed weight layout exists to verify",
+  "KIVI KV codes are packed 32//bits per int32 word (quant/kivi_utils/new_pack.py: feat_per_int = 32 // bits), i.e. 10 codes per word at 3 bits; variant recount_kivi_word uses this",
+  "the KIVI attention sink is rounded up to a multiple of residual_length (model/KIVICache.py _sink_len: 8 -> 128 tokens) and the K residual is T mod residual_length; none of the recounts models this",
+  "transformers 4.51.3 Qwen3RotaryEmbedding registers only inv_freq (non-persistent) and computes cos/sin per forward; the project formula counts a max_position_embeddings x head_dim fp16 table"
+ ]
+}
+=== (7) auxiliary
+{
+ "fp16_archive_subdirs": [
+  "archs.csv",
+  "m_lbenv_a100",
+  "m_lbenv_pro"
+ ],
+ "fp16_helmet200_present": false,
+ "fp16_lb16k_present": false,
+ "fp16_rename_probe_tasks": [
+  "icl_banking77",
+  "icl_clinic150",
+  "icl_trec_coarse",
+  "icl_trec_fine"
+ ],
+ "stop_record_fields_present": [],
+ "stop_diagnostic": "unresolved: no stored stop record",
+ "exclusive_win_counts": "not computed: FP16 verdict outputs for HELMET-200 / LongBench-16K are not archived (only LongBench-E and the TREC/ICL rename probe)",
+ "json_kv_rows_at_100_generated_tokens": {
+  "5.155": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  },
+  "5.762": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  }
+ }
+}
+DONE

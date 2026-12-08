@@ -1,0 +1,63 @@
+iteration: 59
+from_stage: D
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0038
+      - C-0046
+      reason: The redesigned random full-budget allocation test (E-0020 never ran
+        because its item panel was missing) now builds and checks its own fresh item
+        panels on CPU and replicates apparent winners on a second panel; analyze it
+        when results arrive, about 26 to 35 A100 GPU-hours.
+      est_cost_gpu_h: 35
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0038
+- C-0046
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T07
+split: []
+spawned: []
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.209194
+  usd_cap: null
+  usd_used: 147.7844
+  tokens_cap: null
+  tokens_in: 178461643
+  tokens_out: 2214372
+  agent_secs: 146957.3
+synthesis:
+  iter: 59
+  by: claude
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: a416a345fcf4
+t: '2026-12-04T03:18:01'

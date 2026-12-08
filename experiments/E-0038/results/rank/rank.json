@@ -1,0 +1,596 @@
+{
+ "n_edges": 1914,
+ "strata": 229,
+ "fixed_point_edges": 213,
+ "score_quantiles": {
+  "0": 0.0142822265625,
+  "0.1": 0.0445556640625,
+  "0.5": 0.0792236328125,
+  "0.9": 0.2021484375,
+  "0.99": 0.244384765625,
+  "1": 0.2872314453125
+ },
+ "picks": [
+  {
+   "arm": "dependency",
+   "rank": 0,
+   "name": "dep0",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 1546,
+   "score": 0.2872314453125,
+   "r": "mlp.down_proj",
+   "s": 1,
+   "s2": 16,
+   "tg": "v",
+   "t": 2,
+   "t2": 4,
+   "arch_hash": "0043556938f2c66bfa42aff078d84abf39b2e525016a578a600d6b30299ca68b",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     64
+    ],
+    "kv_new": [
+     2,
+     128,
+     0
+    ],
+    "stratum": "mlp.down_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 1,
+   "name": "dep1",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 1547,
+   "score": 0.2647705078125,
+   "r": "mlp.down_proj",
+   "s": 1,
+   "s2": 22,
+   "tg": "v",
+   "t": 3,
+   "t2": 22,
+   "arch_hash": "015234ec04bf54b45d4cd60fa072c1aa913d9341a1cebb78d4a74eb9c721f9c7",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.down_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 2,
+   "name": "dep2",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 954,
+   "score": 0.2607421875,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 28,
+   "tg": "v",
+   "t": 2,
+   "t2": 30,
+   "arch_hash": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+   "signature": {
+    "w_old": 2,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     64
+    ],
+    "kv_new": [
+     2,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 3,
+   "name": "dep3",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 956,
+   "score": 0.259765625,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 2,
+   "tg": "v",
+   "t": 4,
+   "t2": 16,
+   "arch_hash": "0011ecca61e6b146ba02858518e46b3f492753d9ae03b87b896030d3ca037909",
+   "signature": {
+    "w_old": 2,
+    "w_new": 3,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 4,
+   "name": "dep4",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 955,
+   "score": 0.257568359375,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 25,
+   "tg": "v",
+   "t": 3,
+   "t2": 13,
+   "arch_hash": "000ba51e93852847670ade1929a9c13e1295d89864f23f4242f04196fcb18c36",
+   "signature": {
+    "w_old": 2,
+    "w_new": 3,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 5,
+   "name": "dep5",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 899,
+   "score": 0.2568359375,
+   "r": "mlp.up_proj",
+   "s": 0,
+   "s2": 16,
+   "tg": "v",
+   "t": 3,
+   "t2": 22,
+   "arch_hash": "00f600f4a509479cae7a9ebb4f767a1de56e37248cbb9d0fc87e107f859ef9c6",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 6,
+   "name": "dep6",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 922,
+   "score": 0.256103515625,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 19,
+   "tg": "k",
+   "t": 2,
+   "t2": 12,
+   "arch_hash": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+   "signature": {
+    "w_old": 2,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     64,
+     16
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|k|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "dependency",
+   "rank": 7,
+   "name": "dep7",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 310,
+   "score": 0.256103515625,
+   "r": "mlp.gate_proj",
+   "s": 2,
+   "s2": 16,
+   "tg": "v",
+   "t": 3,
+   "t2": 24,
+   "arch_hash": "00c2dc7cccbd7c6069f54d62b34b73adc719e365773141058f0f7bf2a3f27331",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.gate_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 0,
+   "name": "mat0",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 1603,
+   "score": 0.2872314453125,
+   "r": "mlp.down_proj",
+   "s": 2,
+   "s2": 23,
+   "tg": "v",
+   "t": 5,
+   "t2": 20,
+   "arch_hash": "005deaa6a1b94c06a2e327128560e8e96badfe9ee329a8135ba510de720950db",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.down_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 1,
+   "name": "mat1",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 1655,
+   "score": 0.2647705078125,
+   "r": "mlp.down_proj",
+   "s": 3,
+   "s2": 8,
+   "tg": "v",
+   "t": 5,
+   "t2": 19,
+   "arch_hash": "01596cdd294fede036ea35bc4b9a95392984572f5a1b35fda6802da1f4a4a083",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.down_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 2,
+   "name": "mat2",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 956,
+   "score": 0.2607421875,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 2,
+   "tg": "v",
+   "t": 4,
+   "t2": 16,
+   "arch_hash": "0011ecca61e6b146ba02858518e46b3f492753d9ae03b87b896030d3ca037909",
+   "signature": {
+    "w_old": 2,
+    "w_new": 3,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 3,
+   "name": "mat3",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 954,
+   "score": 0.259765625,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 28,
+   "tg": "v",
+   "t": 2,
+   "t2": 30,
+   "arch_hash": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+   "signature": {
+    "w_old": 2,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     64
+    ],
+    "kv_new": [
+     2,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 4,
+   "name": "mat4",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 955,
+   "score": 0.257568359375,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 25,
+   "tg": "v",
+   "t": 3,
+   "t2": 13,
+   "arch_hash": "000ba51e93852847670ade1929a9c13e1295d89864f23f4242f04196fcb18c36",
+   "signature": {
+    "w_old": 2,
+    "w_new": 3,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 5,
+   "name": "mat5",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 1064,
+   "score": 0.2568359375,
+   "r": "mlp.up_proj",
+   "s": 3,
+   "s2": 14,
+   "tg": "v",
+   "t": 6,
+   "t2": 3,
+   "arch_hash": "0056e24c866b2c1efe4c86c405686dfd831ac904dcee317c8097961d8d62f851",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     64
+    ],
+    "kv_new": [
+     2,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|v|0|0|0|3|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 6,
+   "name": "mat6",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 922,
+   "score": 0.256103515625,
+   "r": "mlp.up_proj",
+   "s": 1,
+   "s2": 19,
+   "tg": "k",
+   "t": 2,
+   "t2": 12,
+   "arch_hash": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+   "signature": {
+    "w_old": 2,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     64,
+     16
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.up_proj|k|0|0|0|2|2"
+   }
+  },
+  {
+   "arm": "matched",
+   "rank": 7,
+   "name": "mat7",
+   "archive_hit": false,
+   "s0le_hit": false,
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4,
+   "eid": 464,
+   "score": 0.256103515625,
+   "r": "mlp.gate_proj",
+   "s": 5,
+   "s2": 34,
+   "tg": "v",
+   "t": 7,
+   "t2": 16,
+   "arch_hash": "02abf91118d4e366167526ae68b4c0789a4b6e65d7bc20e48f6c6d51c3b2cc3f",
+   "signature": {
+    "w_old": 3,
+    "w_new": 4,
+    "kv_old": [
+     2,
+     128,
+     0
+    ],
+    "kv_new": [
+     3,
+     128,
+     0
+    ],
+    "stratum": "mlp.gate_proj|v|0|0|0|3|2"
+   }
+  }
+ ],
+ "shared_edges_between_arms": 4,
+ "n_distinct_endpoints": 13,
+ "all_bytes_equal": true,
+ "all_counts_equal": true,
+ "hold": false
+}

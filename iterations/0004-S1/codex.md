@@ -1,0 +1,35 @@
+The highest-value diagnostic is to trace three disputed PopQA question clusters to prompts actually used. E-0001 (the fresh-item and baseline-output audit) counted all three as exposed, but its reconstruction also examined demonstration sets from candidate prompts that never matched an observed prompt. [OBS:experiment/audit_codex.md] One verified fresh cluster would establish an inventory error. One fully witnessed exhausted task would independently establish that fresh-item scarcity limits the verdict. Both findings can hold at once. [INFER]
+
+## 1. Trace the three disputed PopQA exclusions
+
+**Question and measurement.** C-0029 (inferred demonstrations hide genuinely fresh clusters) predicts that at least one excluded cluster can be recovered. Its nearest previous test was the E-0001 inventory, which recorded demonstration membership without retaining a matched historical prompt for each of the three disputed clusters. [OBS:experiment/audit_codex.md] Measure the number of clusters with a direct exposure witness, verified fresh status, or unresolved provenance. A cluster groups records linked under the registered normalized-query and source-text rules. [OBS:experiment/prereg.md]
+
+**Smallest setup.** Freeze the three cluster identities and original inventory rules. For each alleged demonstration, retrieve the archived input or reproduce its observed prompt hash exactly, then identify the demonstration span and the record showing that the prompt was used. A failed reconstruction establishes uncertainty. To certify a cluster as fresh, also trace its aliases across prior verdict, diagnostic, and calibration manifests, including unresolved files that could overlap PopQA. Record the manifest coverage and the reason for each classification. This requires one deterministic archive pass, zero model runs, and an estimated **0 GPU-hours**. [INFER]
+
+| Competing explanation | Predicted observation | Ledger consequence after independent audit |
+|---|---|---|
+| A reconstruction falsely excluded a genuinely fresh cluster. | At least one exclusion exists only in an unused candidate reconstruction, and a complete exposure trace clears that cluster. [INFER] | Support C-0029 and correct the PopQA count. Exactly one recovered cluster still leaves its standard error unestimable. [OBS:process/directives.md] |
+| All three clusters had genuine prior exposure. | Each cluster has at least one independently verifiable historical exposure, possibly through a different prompt from the one originally inferred. [INFER] | Reject the inventory-error explanation for these three clusters. If the rest of the PopQA inventory is certified, PopQA itself witnesses exhaustion. [INFER] |
+| The surviving archive cannot distinguish those explanations. | At least one cluster lacks both a direct witness and complete clearance, and none is certified fresh. [INFER] | Keep C-0029 open and publish the unresolved count separately. [INFER] |
+
+**Known-answer check and next stage.** Use a fixture with one logged prompt and one rejected reconstruction that differs by a demonstration. Only the logged demonstration should receive an exposure witness. Add an untraceable historical hash and verify that the affected cluster becomes unresolved. After the check passes, advance to preregistration and execution, then return the audited classifications to synthesis. [INFER]
+
+## 2. Certify exhaustion one required task at a time
+
+**Question and gap.** C-0022 (at least one required task has zero eligible fresh clusters) needs only one fully certified exhausted task for support. Falsifying it requires verified fresh coverage in *every* required task with no unresolved provenance. [OBS:knowledge/claims.jsonl] The nearest previous attempt, E-0001, provisionally reported zero fresh clusters in all eight LongBench-16K tasks, the MS MARCO reranking task, and both TREC question-classification tasks. Its audit flagged count-based identity and unattributed hashes. [OBS:process/directives.md] [OBS:experiment/audit_codex.md] The verified benchmark paper describes the public tasks and data. Whether this project used each eligible cluster is a separate, archive-specific question. [*LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding*](https://arxiv.org/abs/2308.14508) [FACT:arXiv:2308.14508] [INFER]
+
+**Smallest setup and measurement.** Before inspecting outcomes, choose the provisionally exhausted task with the fewest canonical clusters, breaking ties by task name. Enumerate its complete eligible source split independently, then map every cluster to an observed historical exposure using the same witness rule as proposal 1. Include LongBench-E aliases where relevant. Report the source revision, denominator, witnessed count, verified-fresh count, and unresolved count per task. Compare with E-0001’s count on the identical split. If the first task cannot certify exhaustion, proceed in the frozen order. One deterministic archive audit requires zero model runs and an estimated **0 GPU-hours**. [INFER]
+
+| Competing explanation | Predicted observation | Ledger consequence after independent audit |
+|---|---|---|
+| At least one task is exhausted. | A complete task enumeration yields a direct exposure witness for every cluster. [INFER] | Support C-0022 and identify the task that blocks the prospective verdict. [INFER] |
+| Every task retains fresh material. | Every required task has at least one verified fresh cluster and no unresolved provenance. [OBS:knowledge/claims.jsonl] | Falsify C-0022. Recovering a cluster in only one task corrects that task’s count and leaves the global claim open unless another task certifies exhaustion. [INFER] |
+| Historical records are insufficient. | No task certifies exhaustion, and at least one task cannot certify fresh coverage. [INFER] | Retain C-0022 as hypothesized and name the missing source revision or exposure record. [INFER] |
+
+**Known-answer check and next stage.** Give the reader a fixture with two canonical clusters and two historical rows that both expose the first cluster. Equal row counts must still leave the second cluster fresh when provenance is complete. Preregister the enumeration order and fixture, execute, and send the per-task certificates to audit. [INFER]
+
+C-0014 (the effect size the prospective verdict can resolve against both baselines) stays open under every outcome above. The archived HELMET-200 grid outputs are missing at every budget, so correcting item counts alone cannot identify joint power. These diagnostics consume no fresh verdict items and yield no new task scores, generated tokens, or logits. [OBS:experiment/audit_codex.md] [INFER]
+
+## Why the top proposal beats the others
+
+Both proposals use zero GPU-hours, so a literal gain-per-GPU-hour ratio cannot rank them. PopQA ranks first on archive work per decisive observation. Three named exclusions give it a bounded starting point, and a single verified recovery answers the inventory-error question. The broader audit ranks second because even its smallest decisive positive result requires witnessing an entire task. [INFER]

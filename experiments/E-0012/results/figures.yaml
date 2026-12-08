@@ -1,0 +1,5 @@
+- file: figures/agreement_accuracy.png
+  title: Shuffle agreement and accuracy, knapsack vs s0le, at four memory budgets
+  caption: Qwen3-8B, 201 synthetic base prompts (102 in-context classification, 99 record lookup) x 4 answer-preserving orders, greedy single-token answers read through each arm's compressed cache. One run per arm (deterministic decoding). Both bar axes run from 0 to 1, so bar lengths are proportional to the plotted fractions (redrawn in fix1 after audit round 0).
+  how_to_read: Left panel is the mean fraction of order pairs with identical answers; right panel is the mean fraction of orders answered correctly. The x labels give the archived benchmark point-estimate winner at each budget.
+  claim: C-0042

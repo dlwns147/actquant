@@ -1,0 +1,258 @@
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "8c31e0490cf93f721b223a38deffda38bdd03615c4fffad8ebec900fe3fc28f2", "slurm_job_id": null, "host": "1ec582fc0bf4", "cwd": "/NAS/SJ/actquant/search", "NR": 10000, "seeds": [17, 31, 53]}
+=== (1) fixtures
+{
+ "F1_identical_weights_zero_diff": true,
+ "F1b_W8_equals_family_macro": true,
+ "F1c_weights_sum_to_one": true,
+ "F2_odd_4bit_codes": {
+  "n": 7,
+  "bits": 4,
+  "got": 4,
+  "hand": 4,
+  "ok": true
+ },
+ "F2b_33_4bit_codes": {
+  "got": 20,
+  "hand": 20,
+  "ok": true
+ },
+ "F3_partial_group": {
+  "n": 200,
+  "gs": 128,
+  "got": 8,
+  "hand": 8,
+  "ok": true
+ },
+ "F4_padded_mask": {
+  "heads": 3,
+  "dim": 40,
+  "got": 24,
+  "hand": 24,
+  "ok": true
+ },
+ "F5_boundary": {
+  "bytes": 36,
+  "at": true,
+  "one_below": false
+ },
+ "F5_ok": true,
+ "F6_planted_greedy_stop": true,
+ "F6_planted_length_cutoff": true,
+ "F6_no_record": true,
+ "all_pass": true
+}
+=== (2) load
+key notes {}
+units 3840 strata 23 multi-task strata {'H:icl_trec_coarse+H:icl_trec_fine': 34, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 33, 'H:icl_trec_fine+L:trec': 36, 'H:icl_trec_coarse+L:trec': 48, 'H:kilt_triviaqa+L:triviaqa': 5}
+=== (3) known answers
+{
+ "contrast_4.548": {
+  "reproduced": -1.3096,
+  "published": -1.31,
+  "match_2dp": true
+ },
+ "contrast_5.155": {
+  "reproduced": 0.8673,
+  "published": 0.87,
+  "match_2dp": true
+ },
+ "contrast_5.357": {
+  "reproduced": -0.7439,
+  "published": -0.74,
+  "match_2dp": true
+ },
+ "contrast_5.762": {
+  "reproduced": 1.0555,
+  "published": 1.06,
+  "match_2dp": true
+ },
+ "trec_coarse_identity_fp16": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.155": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.762": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.155": {
+  "acc": 0.7428571428571429,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.762": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_knap_0.789": true,
+ "trec_fp16_0.680": true,
+ "trec_coarse_helmet200_acc_5.155": {
+  "knap": 0.7885714285714286,
+  "s0le": 0.7485714285714286
+ },
+ "trec_coarse_helmet200_acc_5.762": {
+  "knap": 0.7885714285714286,
+  "s0le": 0.6914285714285714
+ },
+ "all_contrasts_match": true,
+ "all_pass": true
+}
+=== (4) joint query-cluster bootstrap
+4.548: 8fam -1.310 [-2.639,+0.008]  6task -0.333 [-2.767,+2.089]  6-8 +0.976 [-0.952,+2.909] covers0=True signmatch=True
+4.750: 8fam +0.792 [-1.042,+2.660]  6task +1.333 [-2.693,+5.393]  6-8 +0.541 [-2.662,+3.740] covers0=True signmatch=True
+4.953: 8fam +0.263 [-1.113,+1.603]  6task -2.667 [-6.214,+0.746]  6-8 -2.929 [-5.983,+0.014] covers0=True signmatch=False
+5.155: 8fam +0.867 [+0.055,+1.652]  6task +0.833 [-0.683,+2.367]  6-8 -0.034 [-1.457,+1.384] covers0=True signmatch=True
+5.357: 8fam -0.744 [-1.483,-0.022]  6task +0.333 [-0.832,+1.505]  6-8 +1.077 [-0.085,+2.251] covers0=True signmatch=False
+5.559: 8fam -0.086 [-1.084,+0.903]  6task +0.667 [-1.551,+2.989]  6-8 +0.753 [-1.263,+2.839] covers0=True signmatch=False
+5.762: 8fam +1.056 [+0.389,+1.728]  6task +0.750 [-0.327,+1.835]  6-8 -0.306 [-1.345,+0.742] covers0=True signmatch=True
+5.964: 8fam +0.605 [-0.349,+1.590]  6task +0.000 [-2.432,+2.432]  6-8 -0.605 [-2.770,+1.550] covers0=True signmatch=False
+6.165: 8fam -0.607 [-1.549,+0.225]  6task +1.000 [-0.370,+2.570]  6-8 +1.607 [+0.219,+3.157] covers0=False signmatch=False
+6.368: 8fam +0.031 [-0.596,+0.715]  6task +0.000 [+0.000,+0.000]  6-8 -0.031 [-0.715,+0.596] covers0=True signmatch=False
+{
+ "zero_diff_identical_weights_every_replicate": true,
+ "target_budgets_with_interval_covering_zero": 2,
+ "ten_budget_sign_matches": 4,
+ "targets": {
+  "5.155": {
+   "c8": 0.8672719878773867,
+   "c6": 0.8333333333333334,
+   "diff": -0.033938654544053315,
+   "diff_ci": [
+    -1.4572783642710314,
+    1.3844796616277633
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  },
+  "5.762": {
+   "c8": 1.0555238432516438,
+   "c6": 0.75,
+   "diff": -0.30552384325164383,
+   "diff_ci": [
+    -1.3449518137632714,
+    0.7422007387719802
+   ],
+   "diff_covers_zero": true,
+   "sign_match": true
+  }
+ }
+}
+=== (5) per-task contributions
+4.548 json_kv contrib 8fam +2.375 6task +3.167 | remaining 8fam -3.685 6task -3.500
+4.750 json_kv contrib 8fam +0.250 6task +0.333 | remaining 8fam +0.542 6task +1.000
+4.953 json_kv contrib 8fam -0.250 6task -0.333 | remaining 8fam +0.513 6task -2.333
+5.155 json_kv contrib 8fam -0.125 6task -0.167 | remaining 8fam +0.992 6task +1.000
+5.357 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.744 6task +0.333
+5.559 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.086 6task +0.667
+5.762 json_kv contrib 8fam -0.062 6task -0.083 | remaining 8fam +1.118 6task +0.833
+5.964 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.605 6task +0.000
+6.165 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam -0.607 6task +1.000
+6.368 json_kv contrib 8fam +0.000 6task +0.000 | remaining 8fam +0.031 6task +0.000
+=== (6) memory recount
+s0le  5.155: budget 5535139102 code 5530530720 recount 5533229056 (+0.0487% of budget) deployed 5522743552 feasible code/recount/deployed True/True/True
+s0le  5.762: budget 6186900389 code 6182513760 recount 6183722112 (+0.0195% of budget) deployed 6173236608 feasible code/recount/deployed True/True/True
+knap  5.155: budget 5535139102 code 5535126336 recount 5537113984 (+0.0359% of budget) deployed 5526628480 feasible code/recount/deployed True/False/True
+knap  5.762: budget 6186900389 code 6186885792 recount 6188152192 (+0.0205% of budget) deployed 6177666688 feasible code/recount/deployed True/False/True
+{
+ "configurations_exceeding_half_percent_with_eligibility_loss_or_order_reversal": 0,
+ "qualifying": [],
+ "max_abs_disc_pct_targets": 0.048749199437915045,
+ "any_target_order_reversed": false,
+ "ordering": {
+  "4.548": {
+   "knap_minus_s0le_code": 1275200,
+   "knap_minus_s0le_recount": -411776,
+   "knap_minus_s0le_deployed": -411776,
+   "order_reversed": true
+  },
+  "4.750": {
+   "knap_minus_s0le_code": 12261632,
+   "knap_minus_s0le_recount": 9869312,
+   "knap_minus_s0le_deployed": 9869312,
+   "order_reversed": false
+  },
+  "4.953": {
+   "knap_minus_s0le_code": 3393056,
+   "knap_minus_s0le_recount": 3848448,
+   "knap_minus_s0le_deployed": 3848448,
+   "order_reversed": false
+  },
+  "5.155": {
+   "knap_minus_s0le_code": 4595616,
+   "knap_minus_s0le_recount": 3884928,
+   "knap_minus_s0le_deployed": 3884928,
+   "order_reversed": false
+  },
+  "5.357": {
+   "knap_minus_s0le_code": 15729248,
+   "knap_minus_s0le_recount": 15282816,
+   "knap_minus_s0le_deployed": 15282816,
+   "order_reversed": false
+  },
+  "5.559": {
+   "knap_minus_s0le_code": 17658432,
+   "knap_minus_s0le_recount": 18834688,
+   "knap_minus_s0le_deployed": 18834688,
+   "order_reversed": false
+  },
+  "5.762": {
+   "knap_minus_s0le_code": 4372032,
+   "knap_minus_s0le_recount": 4430080,
+   "knap_minus_s0le_deployed": 4430080,
+   "order_reversed": false
+  },
+  "5.964": {
+   "knap_minus_s0le_code": 1573280,
+   "knap_minus_s0le_recount": 2927616,
+   "knap_minus_s0le_deployed": 2927616,
+   "order_reversed": false
+  },
+  "6.165": {
+   "knap_minus_s0le_code": 5600096,
+   "knap_minus_s0le_recount": 6704128,
+   "knap_minus_s0le_deployed": 6704128,
+   "order_reversed": false
+  },
+  "6.368": {
+   "knap_minus_s0le_code": -52356960,
+   "knap_minus_s0le_recount": -51245056,
+   "knap_minus_s0le_deployed": -51245056,
+   "order_reversed": false
+  }
+ },
+ "note": "budget_bytes = floor(published 3-decimal GiB x 2^30); the unrounded original budget is not stored in archs.csv"
+}
+=== (7) auxiliary
+{
+ "fp16_archive_subdirs": [
+  "archs.csv",
+  "m_lbenv_a100",
+  "m_lbenv_pro"
+ ],
+ "fp16_helmet200_present": false,
+ "fp16_lb16k_present": false,
+ "fp16_rename_probe_tasks": [
+  "icl_banking77",
+  "icl_clinic150",
+  "icl_trec_coarse",
+  "icl_trec_fine"
+ ],
+ "stop_record_fields_present": [],
+ "stop_diagnostic": "unresolved: no stored stop record",
+ "exclusive_win_counts": "not computed: FP16 verdict outputs for HELMET-200 / LongBench-16K are not archived (only LongBench-E and the TREC/ICL rename probe)",
+ "json_kv_rows_at_100_generated_tokens": {
+  "5.155": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  },
+  "5.762": {
+   "knap_100tok": 200,
+   "s0le_100tok": 200,
+   "n": 200
+  }
+ }
+}
+DONE

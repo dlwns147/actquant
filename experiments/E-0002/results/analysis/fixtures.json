@@ -1,0 +1,22 @@
+{
+ "planted": {
+  "pairwise_diff_maxerr": 2.4424906541753444e-15,
+  "res_acc": 0.0,
+  "kappa": 3.621132023271153e-31,
+  "dauc_mean": 0.0,
+  "passed": true
+ },
+ "doubling": {
+  "kappa": 1.0,
+  "dauc_mean": 0.0,
+  "offdiag_transitions": 0,
+  "winners_same": true,
+  "passed": true
+ },
+ "binary_reversal": {
+  "auc_before": 1.0,
+  "auc_after": 0.0,
+  "passed": true
+ },
+ "all_passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "outcome": "done",
+  "audit_level": "standard",
+  "code_change": "small",
+  "rounds": 1,
+  "gpu_h": 0.752639,
+  "gpu_h_source": "measured",
+  "tier_pilot": "standard",
+  "jobs": 4,
+  "t": "2026-12-04T14:39:05"
+}

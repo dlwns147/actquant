@@ -1,0 +1,208 @@
+{
+ "claim": "Identical archived inputs are SHOWN for all 175 questions on the original map (map0) in every arm, and on maps 1-3 only for the questions with exactly matching archived label scores (63-68 of 175 per arm and map). For the other maps 1-3 questions identity is NOT shown; it is only supported by identical mapped gold labels and identical source code. The round-1 statement \"identical archived inputs throughout\" is withdrawn.",
+ "flag_renamed": {
+  "item_rebuild_identical": "renamed fwd_helper_and_row_selection_identical: it compares the forward-call helper fwd() and the row-selection expression \"sel = [j * b + j % b ...\", not the rebuilt token sequences",
+  "fwd_helper_and_row_selection_identical": true
+ },
+ "code_identity_other_flags": {
+  "maps_for_identical": true,
+  "label_regex_identical": true,
+  "label_list_identical": true,
+  "substitution_identical": true,
+  "tokenize_identical": true,
+  "cand_lp_identical": true,
+  "generation_call": "o = mod.generate(**enc, max_new_tokens=gen, do_sample=False, num_beams=1, temperature=1.0, eos_token_id=eos + NL, pad_token_id=tok.pad_token_id or eos[0])",
+  "parse_call": "pred = str(oth.get('parsed_output')).strip()"
+ },
+ "archived_generator_record_keys": [
+  "gold",
+  "k",
+  "lp",
+  "n_tok",
+  "ok",
+  "pred"
+ ],
+ "generated_tokens": "UNAVAILABLE: the archived generator kept only the parsed class (pred) and the generated-token count (n_tok), not the generated token sequence or text, so the discordance table can list parsed predictions only. The 95% gate is therefore a parsed-class agreement gate.",
+ "cells": {
+  "fp16|map0": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 175,
+   "basis": "All questions: the archived generator asserted, at run time and for every question it recorded, that the identity-map token sequence hashes to the stored s0le-run input_sha256 h (assert at rename_probe_R17_archived_generator.py:115); the new scorer stored prompt_sha256 equal to h for 175/175 questions. Both token sequences therefore share one sha256.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9885714285714285,
+   "gate_095": true
+  },
+  "fp16|map1": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 68,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 68 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9885714285714285,
+   "gate_095": true
+  },
+  "fp16|map2": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 68,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 68 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9942857142857143,
+   "gate_095": true
+  },
+  "fp16|map3": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 68,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 68 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 1.0,
+   "gate_095": true
+  },
+  "finals:7|map0": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 175,
+   "basis": "All questions: the archived generator asserted, at run time and for every question it recorded, that the identity-map token sequence hashes to the stored s0le-run input_sha256 h (assert at rename_probe_R17_archived_generator.py:115); the new scorer stored prompt_sha256 equal to h for 175/175 questions. Both token sequences therefore share one sha256.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9257142857142857,
+   "gate_095": false
+  },
+  "finals:7|map1": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9085714285714286,
+   "gate_095": false
+  },
+  "finals:7|map2": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9371428571428572,
+   "gate_095": false
+  },
+  "finals:7|map3": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9542857142857143,
+   "gate_095": true
+  },
+  "finals:13|map0": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 175,
+   "basis": "All questions: the archived generator asserted, at run time and for every question it recorded, that the identity-map token sequence hashes to the stored s0le-run input_sha256 h (assert at rename_probe_R17_archived_generator.py:115); the new scorer stored prompt_sha256 equal to h for 175/175 questions. Both token sequences therefore share one sha256.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9885714285714285,
+   "gate_095": true
+  },
+  "finals:13|map1": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.96,
+   "gate_095": true
+  },
+  "finals:13|map2": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9942857142857143,
+   "gate_095": true
+  },
+  "finals:13|map3": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9657142857142857,
+   "gate_095": true
+  },
+  "s0le:3|map0": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 175,
+   "basis": "All questions: the archived generator asserted, at run time and for every question it recorded, that the identity-map token sequence hashes to the stored s0le-run input_sha256 h (assert at rename_probe_R17_archived_generator.py:115); the new scorer stored prompt_sha256 equal to h for 175/175 questions. Both token sequences therefore share one sha256.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9428571428571428,
+   "gate_095": false
+  },
+  "s0le:3|map1": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9314285714285714,
+   "gate_095": false
+  },
+  "s0le:3|map2": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9314285714285714,
+   "gate_095": false
+  },
+  "s0le:3|map3": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 63,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 63 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9714285714285714,
+   "gate_095": true
+  },
+  "s0le:6|map0": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 175,
+   "basis": "All questions: the archived generator asserted, at run time and for every question it recorded, that the identity-map token sequence hashes to the stored s0le-run input_sha256 h (assert at rename_probe_R17_archived_generator.py:115); the new scorer stored prompt_sha256 equal to h for 175/175 questions. Both token sequences therefore share one sha256.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9542857142857143,
+   "gate_095": true
+  },
+  "s0le:6|map1": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 65,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 65 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9428571428571428,
+   "gate_095": false
+  },
+  "s0le:6|map2": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 65,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 65 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9485714285714286,
+   "gate_095": false
+  },
+  "s0le:6|map3": {
+   "n_questions": 175,
+   "n_inputs_shown_identical": 65,
+   "basis": "No historical mapped-input hash exists (the archived generator stored only k, gold, pred, ok, n_tok and, for some questions, lp). Direct evidence of identical inputs is limited to the 65 questions whose archived teacher-forced label scores equal the new ones exactly; for the remaining questions only the mapped gold label (all 175 match) and code identity of the map construction, substitution and tokenisation support identity.",
+   "historical_mapped_input_hashes": 0,
+   "mapped_gold_match": 175,
+   "parsed_class_agreement_all": 0.9714285714285714,
+   "gate_095": true
+  }
+ }
+}

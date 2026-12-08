@@ -1,0 +1,54 @@
+{
+ "contrast_4.548": {
+  "reproduced": -1.3096,
+  "published": -1.31,
+  "match_2dp": true
+ },
+ "contrast_5.155": {
+  "reproduced": 0.8673,
+  "published": 0.87,
+  "match_2dp": true
+ },
+ "contrast_5.357": {
+  "reproduced": -0.7439,
+  "published": -0.74,
+  "match_2dp": true
+ },
+ "contrast_5.762": {
+  "reproduced": 1.0555,
+  "published": 1.06,
+  "match_2dp": true
+ },
+ "trec_coarse_identity_fp16": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.155": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.762": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.155": {
+  "acc": 0.7428571428571429,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.762": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_knap_0.789": true,
+ "trec_fp16_0.680": true,
+ "trec_coarse_helmet200_acc_5.155": {
+  "knap": 0.7885714285714286,
+  "s0le": 0.7485714285714286
+ },
+ "trec_coarse_helmet200_acc_5.762": {
+  "knap": 0.7885714285714286,
+  "s0le": 0.6914285714285714
+ },
+ "all_contrasts_match": true,
+ "all_pass": true
+}

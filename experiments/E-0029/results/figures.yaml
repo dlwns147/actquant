@@ -1,0 +1,5 @@
+- file: figures/census.png
+  title: E-0029 archive census - lookup splices and early-correct cap hits (after audit fix)
+  caption: Left, json_kv failures in the 40 random-allocation draw files (20 per budget) split by provenance; right, eligible wrong cap hits per task (both budgets summed) and how many scored correct at the first newline, first sentence end or first 32 tokens. Source results/census_summary.json.
+  how_to_read: The bottom (verified splice) segment on the left is the C-0110 count per budget; the right-hand bars of 0 are the C-0111 count.
+  claim: C-0110

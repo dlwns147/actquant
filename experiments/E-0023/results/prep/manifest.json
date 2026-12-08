@@ -1,0 +1,54 @@
+{
+ "sources": {
+  "../rloop/experiments/E-0021/results/selections.csv": "fdaf7d3e81681a053bbe8498074bd8305eff54ab3ea0dc79e6466d942ff85069",
+  "save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats": "e6afc7875774ce8c90a81251ac930df4a38e4f1f54fe3abd3aeeb0d2fa424c90",
+  "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv": "3aa1dcfe9c95a23605933c71fab6bafc5210eb48aef38ab96ebf507ea2b8c3ec",
+  "../rloop/experiments/E-0013/results/panel/panel_items.jsonl": "7d64ead9642966c216da710642f7d340ea968cdc6b7a972fafe77c3c1ef07970",
+  "../rloop/experiments/E-0013/results/panel/split.json": "1df9001a193242d431c1dc40652fe6865b124556945e76ac5b112ea3f6bc79c3",
+  "../rloop/experiments/E-0013/results/fresh/fresh_keys.json": "ce0b0c3f7e506146f3ee35c04e2c7617f56cf8344b136960df5129569c61589e",
+  "tests/rloop/e0013_score2.py": "fe0091bed4541c046aad220662241605a087f079e9d765c6ef8bfbdfc53cfd40",
+  "tests/rloop/e0013_frame.py": "d1fe3a327fa14b0a79837855a7ec61cfddafc6196bb66c90b30466f931b054e1",
+  "config/qwen3.json": "5103df9ef1f7b985e537bbf2279e6aa4c19e8366a006a685aa885aa18cc00c47"
+ },
+ "configs": {
+  "grid344": {
+   "budget": "5.155",
+   "cap_bytes": 5535139102,
+   "memory_bytes": 5533326336,
+   "slack_bytes": 1812766,
+   "arch_sha256": "9b3c3943793277d7d440ddd6c381058c9ad5acc880aa3d869a5a6f00266ff107",
+   "source": "save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats#archive[344]",
+   "arm": "grid"
+  },
+  "knap7": {
+   "budget": "5.155",
+   "cap_bytes": 5535139102,
+   "memory_bytes": 5535126336,
+   "slack_bytes": 12766,
+   "arch_sha256": "c7fae39789ed89659a4f15c698a53b9f1e36858e06abd340ed5a4c09f6b648ff",
+   "source": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv#idx=7",
+   "arm": "knapsack"
+  },
+  "grid89": {
+   "budget": "5.762",
+   "cap_bytes": 6186900389,
+   "memory_bytes": 6175729248,
+   "slack_bytes": 11171141,
+   "arch_sha256": "0af80ea60ddcc1723cc856683b05e00cc25001caca284a6d2c36c7356bb92bfa",
+   "source": "save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats#archive[89]",
+   "arm": "grid"
+  },
+  "knap13": {
+   "budget": "5.762",
+   "cap_bytes": 6186900389,
+   "memory_bytes": 6186885792,
+   "slack_bytes": 14597,
+   "arch_sha256": "95ccafed23d3df36f04b6ef8f86c345ece101c9b5562cff7f9ba3b07d864d46f",
+   "source": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv#idx=13",
+   "arm": "knapsack"
+  }
+ },
+ "shared_queries": {},
+ "panel_manifest_sha256": "7e5082b9f97ac74334f4385685d55b42bf9f92fcd3208b83ede8270aa724560d",
+ "checks_failed": []
+}

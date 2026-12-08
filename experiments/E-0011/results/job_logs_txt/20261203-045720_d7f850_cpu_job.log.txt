@@ -1,0 +1,19 @@
+__RLOOP_T0 1796241587
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702445_30937: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj_v2.py --arm knap:4.548 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/raw
+02275a17cf6aa536dbcdc6c6c7993869c58f5a88c383a929381f916d02f5909b
+[stage] /local-data/leesangjun/leesangjun_actquant_1702445_30937 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0011_proj_v2.py", line 72, in <module>
+    MAN = json.load(open(a.manifest)); assert len(MAN) == len(BASE)
+                                              ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1702445_30937
+leesangjun_actquant_1702445_30937
+leesangjun_actquant_1702445_30937
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796241659

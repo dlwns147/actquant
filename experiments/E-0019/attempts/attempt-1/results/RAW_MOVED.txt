@@ -1,0 +1,1 @@
+raw arrays (1.5 GB, selection/heldout npz) moved to /home/leesangjun/SSD/SJ/actquant_rloop/E-0019/attempt-1/raw to keep model bundles small; executors read them there.

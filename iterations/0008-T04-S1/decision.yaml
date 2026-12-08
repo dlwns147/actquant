@@ -1,0 +1,83 @@
+iteration: 8
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0032
+      reason: Execute E-0006 (re-quantize the unchanged knapsack and s0le allocations
+        at 5.155 and 5.762 GiB under three matched AWQ calibration draws). It is the
+        only planned measurement of whether the calibration draw can reverse the archived
+        knapsack lead of about 1 macro point (claim C-0032). The preregistration is
+        locked, and a timed pilot stops the run if the projected cost exceeds the
+        64 GPU-hour cap (estimated 30-45 A100-hours, a synthesis extrapolation). Priority
+        is low because, per the PI directive, diagnostic threads go behind new metric
+        and method threads.
+      est_cost_gpu_h: 40
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S7
+      focus:
+      - C-0032
+      reason: Using the same three calibration samples for both fixed allocations
+        at each memory budget directly tests whether the choice of sample can reverse
+        the knapsack baseline’s lead over the prose-search allocation.
+      est_cost_gpu_h: 42
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: true
+      escalate_reason: Please review whether re-quantizing the fixed knapsack allocation
+        on the same samples as its comparator is permitted under the unchanged-baseline
+        rule. The synthesis was applied after two review rejections, and the CPU provenance
+        check can proceed during review.
+guard_notes: []
+focus:
+- C-0032
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T04
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 36.4515
+  tokens_cap: null
+  tokens_in: 38547756
+  tokens_out: 550712
+  agent_secs: 33183.7
+synthesis:
+  iter: 8
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:52:49'

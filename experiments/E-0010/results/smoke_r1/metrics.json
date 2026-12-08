@@ -1,0 +1,12 @@
+{
+ "target_budgets_with_paired_95pct_panel_difference_interval_covering_zero": {
+  "historical_six_minus_eight": [
+   2
+  ]
+ },
+ "configurations_exceeding_half_percent_with_eligibility_loss_or_order_reversal": {
+  "target_budget_archive": [
+   0
+  ]
+ }
+}

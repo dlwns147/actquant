@@ -1,0 +1,315 @@
+{"metric": "overall_margin_met", "group": "allocation_cover", "unit": "trace-Qwen3-8B_eps_moo4", "value": 0}
+{"metric": "late_margin_met", "group": "allocation_cover", "unit": "trace-Qwen3-8B_eps_moo4", "value": 0}
+{"metric": "overall_no_advantage", "group": "allocation_cover", "unit": "trace-Qwen3-8B_eps_moo4", "value": 1}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-none", "value": -35.38626099029379}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-none", "value": 34.94935479705279}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-none", "value": 55.08916751683488}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-none", "value": 38.84413317143606}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-none", "value": 51.39125796068746}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-none", "value": 70.33561578734658}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-2", "value": -42.367083429531974}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-2", "value": 31.595196107699437}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-2", "value": 57.92968984123855}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-2", "value": 40.84702470926616}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-2", "value": 51.46299437411446}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-2", "value": 73.96227953723141}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-3", "value": -18.711258330721854}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-3", "value": 43.968807828607474}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-3", "value": 43.49893512078253}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-3", "value": 48.86871979758938}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-3", "value": 50.116107712264125}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-3", "value": 62.68006615932933}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-4", "value": -35.76781491618335}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-4", "value": 35.32619776256927}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-4", "value": 55.68316890471254}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-4", "value": 38.184717329620575}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-4", "value": 51.406259261247904}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-4", "value": 71.09401267875262}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-7", "value": -33.97598046797089}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-7", "value": 35.7121708032683}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-7", "value": 56.291561638127}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-7", "value": 39.691957879583086}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-7", "value": 51.42162401028551}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-7", "value": 69.68815127123919}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-8", "value": -35.49977011725027}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-8", "value": 35.06146245238812}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-8", "value": 54.94510625567335}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-8", "value": 38.647962430088704}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-8", "value": 51.39572072312885}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-8", "value": 70.56123256963839}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-16", "value": -33.5953557265637}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-16", "value": 35.91804944975831}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-16", "value": 56.61607930978323}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-16", "value": 37.149070085939684}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-16", "value": 51.429819592365014}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-16", "value": 69.51340517632201}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-20", "value": -36.19796911838886}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-20", "value": 33.457189872831385}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-20", "value": 56.352830978076824}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-20", "value": 39.73515973772715}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-20", "value": 51.42317134637342}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-20", "value": 69.65515899122025}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-24", "value": -37.65522251288413}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-24", "value": 30.778317596325387}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-24", "value": 58.62147632565529}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-24", "value": 41.33481291769519}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-24", "value": 51.48046520362458}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-24", "value": 68.43354010920952}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-29", "value": -37.225087790826095}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-29", "value": 36.76547801729809}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-29", "value": 57.28974280010509}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-29", "value": 35.66620355166093}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-29", "value": 51.46355388438699}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-29", "value": 73.99056580812419}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-30", "value": -36.11167690630111}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-30", "value": 33.61582104536008}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-30", "value": 56.218491661232825}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-30", "value": 39.640435229282666}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-30", "value": 51.41977865317406}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-30", "value": 69.72749795166119}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-32", "value": -35.9201128158475}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-32", "value": 35.476615274373316}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-32", "value": 55.92026557082716}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-32", "value": 37.9215103727543}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-32", "value": 51.412247055927935}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-32", "value": 71.39672809022082}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-33", "value": -36.70589836380478}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-33", "value": 32.523462369357205}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-33", "value": 53.41433634333133}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-33", "value": 36.56348624186724}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-33", "value": 51.347409351332885}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-33", "value": 69.22936073316198}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-35", "value": -32.851976239926735}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-35", "value": 36.32014092171945}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-35", "value": 53.32767159301476}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-35", "value": 40.3676805755386}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-35", "value": 51.445825981167864}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-35", "value": 69.17211716164618}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-36", "value": -35.919910746409364}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-36", "value": 35.476415699841006}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-36", "value": 55.919950990060045}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-36", "value": 37.92185959675546}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-36", "value": 51.41223911129896}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-36", "value": 71.39632644625037}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-38", "value": -35.793741992470046}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-38", "value": 35.351804723085465}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-38", "value": 54.572008864954995}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-38", "value": 38.13990918147859}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-38", "value": 51.40727861876892}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-38", "value": 71.14554671555551}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-45", "value": -34.74873428632593}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-45", "value": 35.29419085376546}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-45", "value": 55.63271778848941}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-45", "value": 39.22739797809822}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-45", "value": 51.40498513567594}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-45", "value": 70.04292514009138}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-46", "value": -34.47098981879335}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-46", "value": 35.444421905047854}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-46", "value": 55.86952054488891}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-46", "value": 37.97784369903924}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-46", "value": 51.41096550776729}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-46", "value": 69.9154117238412}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-49", "value": -35.487465216492986}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-49", "value": 34.76331083458587}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-49", "value": 55.24672178830845}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-49", "value": 38.669228222263165}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-49", "value": 51.39523693957403}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-49", "value": 70.25077605107886}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-50", "value": -34.61385658735457}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-50", "value": 35.36714574892873}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-50", "value": 55.74771345762725}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-50", "value": 39.30848301327802}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-50", "value": 51.407889311711706}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-50", "value": 69.9810023362833}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-56", "value": -33.37969277591412}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-56", "value": 36.0347008167021}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-56", "value": 53.694469572973254}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-56", "value": 40.0504308432861}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-56", "value": 51.43446323010391}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-56", "value": 69.41439359261622}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-67", "value": -53.40001656651341}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-67", "value": 26.29407165244121}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-67", "value": 49.113577725384175}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-67", "value": 30.707067940123064}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-67", "value": 51.576371137342}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-67", "value": 79.69408821895462}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-71", "value": -35.775008496543144}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-71", "value": 34.23471935960169}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-71", "value": 54.595784671549204}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-71", "value": 38.17228511355159}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-71", "value": 51.40654208643657}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-71", "value": 70.00972785614483}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-73", "value": -34.27798534491295}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-73", "value": 35.54881737787525}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-73", "value": 54.31884246495398}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-73", "value": 39.51040024434706}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-73", "value": 51.4151212649615}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-73", "value": 69.8268027227882}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-75", "value": -35.76879347192346}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-75", "value": 34.24614445369609}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-75", "value": 54.60367253315882}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-75", "value": 39.2640459354011}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-75", "value": 51.406297734469575}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-75", "value": 70.01493792561955}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-77", "value": -35.0360204104991}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-77", "value": 35.13879875239689}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-77", "value": 55.38777989041388}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-77", "value": 39.054688881910295}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-77", "value": 51.398799313382156}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-77", "value": 70.17481916289599}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-91", "value": -35.495649773115694}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-91", "value": 34.74826514526725}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-91", "value": 54.95033563227381}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-91", "value": 38.65508336375419}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-91", "value": 51.39555872631378}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-91", "value": 70.24391491838294}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-108", "value": -35.66476980240386}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-108", "value": 35.224424923597404}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-108", "value": 54.73569522968953}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-108", "value": 38.362803769930274}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-108", "value": 51.40220790541533}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-108", "value": 70.88919472600126}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-111", "value": -34.292110261783556}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-111", "value": 35.541177257697164}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-111", "value": 56.02203185335798}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-111", "value": 39.501908704306715}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-111", "value": 51.41481712835926}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-111", "value": 69.83328751948072}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-113", "value": -33.70239504095311}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-113", "value": 35.86015224348044}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-113", "value": 53.918769042238246}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-113", "value": 37.25038107887317}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-113", "value": 51.42751483024269}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-113", "value": 69.56254728443355}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-135", "value": -35.97645358425797}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-135", "value": 35.53226041600769}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-135", "value": 56.00797661862174}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-135", "value": 37.824140138276164}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-135", "value": 51.41446216824464}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-135", "value": 71.50871400026566}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-138", "value": -33.360430930294896}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-138", "value": 36.0451194844175}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-138", "value": 56.81637435003103}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-138", "value": 40.06201057397229}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-138", "value": 51.43487797465306}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-138", "value": 69.4055504147124}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-149", "value": -35.92591240474912}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-149", "value": 33.95731235706085}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-149", "value": 55.929294344017364}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-149", "value": 39.436518205136196}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-149", "value": 51.41247507448661}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-149", "value": 69.88322476180997}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-164", "value": -35.036175605839524}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-164", "value": 35.13871480775759}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-164", "value": 54.84583496408371}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-164", "value": 39.054595582426884}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-164", "value": 51.398795971728255}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-164", "value": 70.17489041359711}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-166", "value": -35.034565257786916}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-166", "value": 35.13958583962016}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-166", "value": 55.389020542212606}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-166", "value": 39.0555636826354}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-166", "value": 51.39883064561623}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-166", "value": 70.17415109740708}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-169", "value": -32.847837690229085}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-169", "value": 36.32237944937542}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-169", "value": 57.25340732943719}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-169", "value": 40.37016856614333}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-169", "value": 51.44591509209536}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-169", "value": 69.1702171396045}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-174", "value": -33.95005908770874}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-174", "value": 35.72619159094437}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-174", "value": 54.09091197478506}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-174", "value": 37.484791123760616}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-174", "value": 51.42218214741229}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-174", "value": 69.6762506786531}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-178", "value": -35.39310094296025}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-178", "value": 34.936780896288504}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-178", "value": 55.08048652144854}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-178", "value": 38.851641510119684}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-178", "value": 51.391526882532595}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-178", "value": 70.32988183924876}
+{"metric": "overall_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-179", "value": -35.60328039654577}
+{"metric": "overall_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-179", "value": 34.84508090474651}
+{"metric": "overall_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-179", "value": 55.01717703472475}
+{"metric": "overall_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-179", "value": 38.74610247163771}
+{"metric": "overall_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-179", "value": 51.39348809817972}
+{"metric": "overall_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-179", "value": 70.44836130129228}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-none", "value": -76.81006159643229}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-none", "value": 9.147134170289696}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-none", "value": 33.80052509634822}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-none", "value": 39.688013831970565}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-none", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-none", "value": 85.957195766722}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-108", "value": -80.2177600087368}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-108", "value": 9.552949163031226}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-108", "value": 30.863568129566584}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-108", "value": 37.012256838211385}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-108", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-108", "value": 89.77070917176803}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-111", "value": -74.5001909025369}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-111", "value": 10.058249016107078}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-111", "value": 37.16728015190793}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-111", "value": 43.64120156597849}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-111", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-111", "value": 84.55843991864398}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-113", "value": -73.0923415099632}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-113", "value": 10.613566889804028}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-113", "value": 23.18768459285002}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-113", "value": 30.019032460410212}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-113", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-113", "value": 83.70590839976724}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-135", "value": -84.33635867469803}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-135", "value": 10.043423637444008}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-135", "value": 37.11249735609068}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-135", "value": 33.77829424776014}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-135", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-135", "value": 94.37978231214204}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-138", "value": -72.21524085257718}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-138", "value": 10.959534061184064}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-138", "value": 40.497712090256016}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-138", "value": 47.55173930049067}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-138", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-138", "value": 83.17477491376124}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-149", "value": -83.64503426083839}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-149", "value": 1.0625572083325694}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-149", "value": 36.80827773024068}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-149", "value": 43.219666899394866}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-149", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-149", "value": 84.70759146917095}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-164", "value": -76.1097119927725}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-164", "value": 9.423382932977209}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-164", "value": 31.801262519431443}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-164", "value": 40.886614892204}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-164", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-164", "value": 85.53309492574971}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-166", "value": -76.10641069283835}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-166", "value": 9.42468511122834}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-166", "value": 34.82613239258563}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-166", "value": 40.8922648441431}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-166", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-166", "value": 85.5310958040667}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-169", "value": -70.80698125693641}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-169", "value": 11.515013737056861}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-169", "value": 42.55032270854492}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-169", "value": 49.961880515104546}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-169", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-169", "value": 82.32199499399327}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-174", "value": -73.69901770114579}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-174", "value": 10.374267051137208}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-174", "value": 24.91954108138019}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-174", "value": 31.596865286626212}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-174", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-174", "value": 84.073284752283}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-178", "value": -76.89089679572886}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-178", "value": 9.051520270712373}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-178", "value": 33.730856518613166}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-178", "value": 39.729781647815436}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-178", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-178", "value": 85.94241706644124}
+{"metric": "late_advantage_pp", "group": "allocation_cover", "vs": "score_rank", "unit": "deletion-round-179", "value": -78.36289185759045}
+{"metric": "late_pooled_recovery_pct", "group": "allocation_cover", "unit": "deletion-round-179", "value": 8.349220985375322}
+{"metric": "late_pooled_recovery_pct", "group": "gib_cover", "unit": "deletion-round-179", "value": 33.21912974489021}
+{"metric": "late_pooled_recovery_pct", "group": "first25", "unit": "deletion-round-179", "value": 39.15832521364955}
+{"metric": "late_pooled_recovery_pct", "group": "uniform", "unit": "deletion-round-179", "value": 50.0}
+{"metric": "late_pooled_recovery_pct", "group": "score_rank", "unit": "deletion-round-179", "value": 86.71211284296578}

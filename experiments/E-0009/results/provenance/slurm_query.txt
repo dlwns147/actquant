@@ -1,0 +1,28 @@
+# queried 2026-12-03T05:57:48+09:00 on gsai-login-2 by the round-2 executor
+$ scontrol show job 1701642
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1701667
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1701694
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702224
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702225
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702226
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702227
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702228
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702229
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702230
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702231
+slurm_load_jobs error: Invalid job id specified
+$ scontrol show job 1702232
+slurm_load_jobs error: Invalid job id specified
+$ sacct -j 1701694,1702224
+/bin/bash: line 1: /usr/bin/sacct: Permission denied
+-rwx------ 1 root root 439824 May  8  2025 /usr/bin/sacct

@@ -1,0 +1,10 @@
+# Project memory
+<!-- The project's own memory: travels with git to every machine and session (Claude's auto-memory stays on one
+machine and one folder, so the project never relies on it). One line per item, newest last, <= 3 KB; the hook
+prints the "- " lines in every Resume. User instructions go to process/directives.md, not here. What belongs here:
+lessons learned the hard way, user preferences about how to work and report, pointers (dashboards, data locations
+that hold on every site). Replace an item when it changes; delete it when it no longer holds. -->
+
+- (date) lesson: what happened, what to do instead.
+- (date) preference: how the user wants X.
+- (date) pointer: what lives where.

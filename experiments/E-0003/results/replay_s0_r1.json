@@ -1,0 +1,353 @@
+{
+ "seed": 0,
+ "rounds_run": 1,
+ "n_seed_configs": 520,
+ "n_archive": 10520,
+ "pool_check": [
+  {
+   "hit": true,
+   "archive_pos": 519,
+   "J": 0.008043289184570312
+  },
+  {
+   "hit": true,
+   "archive_pos": 463,
+   "J": 0.01833343505859375
+  },
+  {
+   "hit": true,
+   "archive_pos": 306,
+   "J": 0.0311431884765625
+  },
+  {
+   "hit": true,
+   "archive_pos": 299,
+   "J": 0.044677734375
+  },
+  {
+   "hit": true,
+   "archive_pos": 15,
+   "J": 0.063262939453125
+  },
+  {
+   "hit": true,
+   "archive_pos": 195,
+   "J": 0.08587646484375
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n": 50,
+   "hits": 5,
+   "positions": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    520,
+    521,
+    522,
+    null,
+    null,
+    null,
+    527,
+    null,
+    529,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "match_archived_round_set": false,
+   "match_archived_round_order": false,
+   "rows": [
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": true,
+     "archive_pos": 520,
+     "J": 0.08734130859375
+    },
+    {
+     "hit": true,
+     "archive_pos": 521,
+     "J": 0.2235107421875
+    },
+    {
+     "hit": true,
+     "archive_pos": 522,
+     "J": 0.1448974609375
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": true,
+     "archive_pos": 527,
+     "J": 0.11627197265625
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": true,
+     "archive_pos": 529,
+     "J": 0.0804443359375
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    },
+    {
+     "hit": false,
+     "archive_pos": null,
+     "J": null
+    }
+   ]
+  }
+ ],
+ "secs": 142.98702144622803,
+ "gpu": "NVIDIA L40S"
+}

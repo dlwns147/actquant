@@ -1,0 +1,10 @@
+- file: figures/energy_by_budget.png
+  title: Final-hidden-state error energy versus FP16, split into answer-direction and orthogonal parts
+  caption: Mean over 201 base prompts x 4 demonstration/record orders, Qwen3-8B, knapsack vs s0le at four budgets.
+  how_to_read: The prediction of C-0039 is that at the starred target budgets the knapsack bar is lower in the left panel and higher in the middle panel.
+  claim: C-0039
+- file: figures/paired_proj_vs_total.png
+  title: Per-prompt paired differences at the two target budgets
+  caption: Each point is one base prompt (energies averaged over 4 orders). x = total error difference, y = answer-direction error difference, knapsack minus s0le.
+  how_to_read: Points in the lower-right quadrant are prompts where the knapsack has more total error but less answer-direction error, which is the pattern C-0039 predicts.
+  claim: C-0039

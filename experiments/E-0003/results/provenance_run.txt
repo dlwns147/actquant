@@ -1,0 +1,20 @@
+{
+"recorded": 0.245555,
+"unrecorded": 0.30833333333333335,
+"prop": [
+119,
+139
+],
+"need": [
+0.525089605734767,
+0.7164351851851851
+]
+}
+{'hit_rate': 0.0, 'search_gpu_h_low': 112.8, 'search_gpu_h_high': 167.2, 'room_left_for_benchmarks_and_checks_low': -103.2, 'room_left_high': -48.8}
+{'hit_rate': 0.05, 'search_gpu_h_low': 108.2, 'search_gpu_h_high': 160.0, 'room_left_for_benchmarks_and_checks_low': -96.0, 'room_left_high': -44.2}
+{'hit_rate': 0.1, 'search_gpu_h_low': 103.5, 'search_gpu_h_high': 152.8, 'room_left_for_benchmarks_and_checks_low': -88.8, 'room_left_high': -39.5}
+{'hit_rate': 0.16, 'search_gpu_h_low': 98.0, 'search_gpu_h_high': 144.1, 'room_left_for_benchmarks_and_checks_low': -80.1, 'room_left_high': -34.0}
+{'hit_rate': 0.3, 'search_gpu_h_low': 84.9, 'search_gpu_h_high': 124.0, 'room_left_for_benchmarks_and_checks_low': -60.0, 'room_left_high': -20.9}
+{'hit_rate': 0.5, 'search_gpu_h_low': 66.3, 'search_gpu_h_high': 95.2, 'room_left_for_benchmarks_and_checks_low': -31.2, 'room_left_high': -2.3}
+{'hit_rate': 0.75, 'search_gpu_h_low': 43.1, 'search_gpu_h_high': 59.2, 'room_left_for_benchmarks_and_checks_low': 4.8, 'room_left_high': 20.9}
+{'hit_rate': 1.0, 'search_gpu_h_low': 19.8, 'search_gpu_h_high': 23.2, 'room_left_for_benchmarks_and_checks_low': 40.8, 'room_left_high': 44.2}

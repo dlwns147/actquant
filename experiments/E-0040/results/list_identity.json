@@ -1,0 +1,14 @@
+{
+ "llama-moo4": {
+  "rounds": 199,
+  "cap_gain_eq_rank_ordered": 196,
+  "cap_gain_eq_rank_as_set": 197,
+  "cap_gain_eq_hv_as_set": 0
+ },
+ "qwen-genome": {
+  "rounds": 200,
+  "cap_gain_eq_rank_ordered": 200,
+  "cap_gain_eq_rank_as_set": 200,
+  "cap_gain_eq_hv_as_set": 64
+ }
+}

@@ -1,0 +1,458 @@
+{
+ "manifest_sha": "5d3856a2f2470a175478e9b39b797325f25685e4b18e775a6a779d3d8bfe85a7",
+ "cuts": [
+  3
+ ],
+ "budgets": {
+  "5.155": {
+   "n_candidates_by_cut": {
+    "2": 0,
+    "3": 280,
+    "4": 0
+   },
+   "eligible_equal_sealed": true,
+   "aliased_c3": 0,
+   "aliased_c3_raw": 0,
+   "design_pass": true,
+   "loo_fast_vs_explicit_max_rel_diff": 6.033885465534205e-16,
+   "loo_pass": true,
+   "pair_identifiability": {
+    "n_pairs": 39060,
+    "n_pairs_with_unique_disc_pattern": 5791,
+    "frac_unique": 0.14825908858166922,
+    "n_unique_with_single_and_double_crossings_both_splits": 4292
+   },
+   "cases": [
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       158,
+       3
+      ]
+     ],
+     "found": [
+      [
+       158,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 2.1693674893577825e-30,
+     "recovered": true,
+     "gain_mean": 5.859375,
+     "gain_raw": 1.4846938775510203,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 1.4846938775510203,
+      "mean": 5.859375
+     },
+     "lb_mean": 1.6156005859375004,
+     "lb_raw": 0.6779416454081632,
+     "lb_mean_pos": true,
+     "lb_raw_pos": true,
+     "both_lb_pos": true
+    },
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       170,
+       3
+      ]
+     ],
+     "found": [
+      [
+       170,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.7749370367472766e-30,
+     "recovered": true,
+     "gain_mean": 5.37109375,
+     "gain_raw": 1.1935763888888897,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 1.1935763888888897,
+      "mean": 5.37109375
+     },
+     "lb_mean": 1.46484375,
+     "lb_raw": 0.47471788194444486,
+     "lb_mean_pos": true,
+     "lb_raw_pos": true,
+     "both_lb_pos": true
+    },
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       257,
+       3
+      ]
+     ],
+     "found": [
+      [
+       257,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 2.1693674893577825e-30,
+     "recovered": true,
+     "gain_mean": 6.15234375,
+     "gain_raw": 1.1738819832856404,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 1.1738819832856404,
+      "mean": 6.15234375
+     },
+     "lb_mean": 2.8619384765625004,
+     "lb_raw": 0.3169788753577003,
+     "lb_mean_pos": true,
+     "lb_raw_pos": true,
+     "both_lb_pos": true
+    },
+    {
+     "kind": "max_knee_2",
+     "planted": [
+      [
+       157,
+       3
+      ],
+      [
+       306,
+       3
+      ]
+     ],
+     "found": [
+      [
+       157,
+       3
+      ],
+      [
+       306,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.064962222048366e-29,
+     "recovered": true,
+     "both_crossed_rows_disc": 1,
+     "both_crossed_rows_hold": 1,
+     "heldout_mse_max_model": 0.0,
+     "sum_model_coefs": [
+      3.711340206185567,
+      3.8659793814432986
+     ],
+     "heldout_mse_sum_model": 0.9875746459506853,
+     "distinguishes_max_from_sum": true,
+     "gain_mean": 3.80859375,
+     "gain_raw": 1.9502796566077,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 1.9502796566077,
+      "mean": 3.80859375
+     },
+     "lb_mean": 0.0,
+     "lb_raw": 0.617503028258325,
+     "lb_mean_pos": false,
+     "lb_raw_pos": true,
+     "both_lb_pos": false
+    },
+    {
+     "kind": "raw_linear",
+     "planted": [
+      16
+     ],
+     "found": [
+      [
+       16,
+       3
+      ]
+     ],
+     "coef": 2.4444444444444446,
+     "threshold_win": false,
+     "gain_mean": 1.6232638888888888,
+     "gain_raw": -0.3611111111111111,
+     "mse": {
+      "hinge": 0.3611111111111111,
+      "raw": 0.0,
+      "mean": 1.984375
+     },
+     "lb_mean": 0.5792824074074074,
+     "lb_raw": -0.724537037037037,
+     "lb_mean_pos": true,
+     "lb_raw_pos": false,
+     "both_lb_pos": false
+    },
+    {
+     "kind": "mean_only",
+     "found": [],
+     "threshold_win": false,
+     "gain_mean": 0.0,
+     "gain_raw": 0.0,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 0.0,
+      "mean": 0.0
+     },
+     "lb_mean": 0.0,
+     "lb_raw": 0.0,
+     "lb_mean_pos": false,
+     "lb_raw_pos": false,
+     "both_lb_pos": false
+    }
+   ],
+   "pass": true
+  },
+  "5.762": {
+   "n_candidates_by_cut": {
+    "2": 0,
+    "3": 142,
+    "4": 0
+   },
+   "eligible_equal_sealed": true,
+   "aliased_c3": 0,
+   "aliased_c3_raw": 0,
+   "design_pass": true,
+   "loo_fast_vs_explicit_max_rel_diff": 4.305138612018191e-16,
+   "loo_pass": true,
+   "pair_identifiability": {
+    "n_pairs": 10011,
+    "n_pairs_with_unique_disc_pattern": 3661,
+    "frac_unique": 0.3656977324942563,
+    "n_unique_with_single_and_double_crossings_both_splits": 168
+   },
+   "cases": [
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       134,
+       3
+      ]
+     ],
+     "found": [
+      [
+       134,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.7256332301709633e-31,
+     "recovered": true,
+     "gain_mean": 3.80859375,
+     "gain_raw": 0.9816434703433927,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 0.9816434703433927,
+      "mean": 3.80859375
+     },
+     "lb_mean": 0.0,
+     "lb_raw": 0.2412247831441859,
+     "lb_mean_pos": false,
+     "lb_raw_pos": true,
+     "both_lb_pos": false
+    },
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       143,
+       3
+      ]
+     ],
+     "found": [
+      [
+       143,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.7256332301709633e-31,
+     "recovered": true,
+     "gain_mean": 2.734375,
+     "gain_raw": 0.6286621093749999,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 0.6286621093749999,
+      "mean": 2.734375
+     },
+     "lb_mean": 0.0,
+     "lb_raw": 0.0,
+     "lb_mean_pos": false,
+     "lb_raw_pos": false,
+     "both_lb_pos": false
+    },
+    {
+     "kind": "knee",
+     "planted": [
+      [
+       220,
+       3
+      ]
+     ],
+     "found": [
+      [
+       220,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.7256332301709633e-31,
+     "recovered": true,
+     "gain_mean": 5.37109375,
+     "gain_raw": 0.9616255560636126,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 0.9616255560636126,
+      "mean": 5.37109375
+     },
+     "lb_mean": 1.46484375,
+     "lb_raw": 0.2892632738390478,
+     "lb_mean_pos": true,
+     "lb_raw_pos": true,
+     "both_lb_pos": true
+    },
+    {
+     "kind": "max_knee_2",
+     "planted": [
+      [
+       121,
+       3
+      ],
+      [
+       240,
+       3
+      ]
+     ],
+     "found": [
+      [
+       121,
+       3
+      ],
+      [
+       240,
+       3
+      ]
+     ],
+     "coef": 5.0,
+     "loo_sse": 1.9721522630525295e-30,
+     "recovered": true,
+     "both_crossed_rows_disc": 1,
+     "both_crossed_rows_hold": 1,
+     "heldout_mse_max_model": 0.0,
+     "sum_model_coefs": [
+      3.448275862068964,
+      3.8793103448275876
+     ],
+     "heldout_mse_sum_model": 1.0245197309750305,
+     "distinguishes_max_from_sum": true,
+     "gain_mean": 6.15234375,
+     "gain_raw": 1.8494200138504155,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 1.8494200138504155,
+      "mean": 6.15234375
+     },
+     "lb_mean": 2.734375,
+     "lb_raw": 0.7948163906953345,
+     "lb_mean_pos": true,
+     "lb_raw_pos": true,
+     "both_lb_pos": true
+    },
+    {
+     "kind": "raw_linear",
+     "planted": [
+      25
+     ],
+     "found": [
+      [
+       4,
+       3
+      ],
+      [
+       24,
+       3
+      ],
+      [
+       245,
+       3
+      ]
+     ],
+     "coef": 2.380952380952381,
+     "threshold_win": false,
+     "gain_mean": -1.658163265306122,
+     "gain_raw": 0.12418676309568433,
+     "mse": {
+      "hinge": 4.158163265306122,
+      "raw": 4.282350028401806,
+      "mean": 2.5
+     },
+     "lb_mean": -3.5607993197278915,
+     "lb_raw": -1.8109255987116988,
+     "lb_mean_pos": false,
+     "lb_raw_pos": false,
+     "both_lb_pos": false
+    },
+    {
+     "kind": "mean_only",
+     "found": [],
+     "threshold_win": false,
+     "gain_mean": 0.0,
+     "gain_raw": 0.0,
+     "mse": {
+      "hinge": 0.0,
+      "raw": 0.0,
+      "mean": 0.0
+     },
+     "lb_mean": 0.0,
+     "lb_raw": 0.0,
+     "lb_mean_pos": false,
+     "lb_raw_pos": false,
+     "both_lb_pos": false
+    }
+   ],
+   "pass": true
+  }
+ },
+ "predictor_unit": {
+  "widths": [
+   [
+    2,
+    2,
+    4
+   ],
+   [
+    2,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4
+   ],
+   [
+    3,
+    2,
+    3
+   ]
+  ],
+  "max_shortfall": [
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "sum_shortfall": [
+   2.0,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "pass": true
+ },
+ "pass": true
+}

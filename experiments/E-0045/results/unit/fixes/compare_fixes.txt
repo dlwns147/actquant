@@ -1,0 +1,14 @@
+pre  F1_hqq_explicit_qwen3        PASS=False n_tensors=4 max_abs=nan tf5_error=TypeError("QuantizedCache.update() got an unexpected keyword argument 'kwargs'")
+pre  F1_hqq_generate_qwen3        PASS=False n_tensors=2 max_abs=nan tf5_error=TypeError("QuantizedCache.update() got an unexpected keyword argument 'kwargs'")
+pre  F2_reset_pos_qwen3_sdpa      PASS=False n_tensors=6 max_abs=1.84
+pre  F1_hqq_explicit_llama        PASS=False n_tensors=4 max_abs=nan tf5_error=TypeError("QuantizedCache.update() got an unexpected keyword argument 'kwargs'")
+pre  F1_hqq_generate_llama        PASS=False n_tensors=2 max_abs=nan tf5_error=TypeError("QuantizedCache.update() got an unexpected keyword argument 'kwargs'")
+pre  F2_reset_pos_llama_sdpa      PASS=False n_tensors=6 max_abs=1.75
+pre  F3_gemv_flash_2d_mask        PASS=False n_tensors=2 max_abs=0.0787
+post F1_hqq_explicit_qwen3        PASS=True n_tensors=4 max_abs=0
+post F1_hqq_generate_qwen3        PASS=True n_tensors=2 max_abs=0
+post F2_reset_pos_qwen3_sdpa      PASS=True n_tensors=6 max_abs=0
+post F1_hqq_explicit_llama        PASS=True n_tensors=4 max_abs=0
+post F1_hqq_generate_llama        PASS=True n_tensors=2 max_abs=0
+post F2_reset_pos_llama_sdpa      PASS=True n_tensors=6 max_abs=0
+post F3_gemv_flash_2d_mask        PASS=True n_tensors=2 max_abs=0

@@ -1,0 +1,11 @@
+**What changed.** E-0043 (joint versus independent-head value screen) cannot run as registered. On fresh 16K-token lookup prompts, cutting the value cache from 8 to 2 bits in the 9 layers that read the answer changes exact match only from 0.92 to 0.90 (100 items). The preregistered known-answer test needed a gap of at least 0.20.
+
+**What was run.** Both value-error screens were computed on the full-precision Qwen3-8B. They differ in whether the heads that share a cached value row are scored separately or together. The text was two independent sets of 16 public wikitext windows, and the 400 highest-memory archive configurations near the 5.155 and 5.762 GiB caps were scored. A check on 20 calibration lookup items found 9 layers that attend strongly to the answer record. Equal-memory pairs where the two screens disagree were then frozen. Last, a known-answer pair (2-bit versus 8-bit value cache in the answer-reading layers) was scored on 100 calibration lookup items.
+
+**Result.** No prediction could be tested. The known-answer gap was +0.02 exact match (95 percent interval −0.02 to 0.06) against the required 0.20. The value error on the gold rows was 0.248 at 2 bits versus 0.000078 at 8 bits, so the bits were applied. The mean gold-versus-rival logit margin rose from 3.589 to 3.859. Only one eligible disagreeing pair exists, at 5.762 GiB. At 5.155 GiB the 5 disagreeing pairs differ only in layers that do not read the answer.
+
+**Checks.** The one-item checks passed and the screen self-checks passed (error falls with bits; the joint value stays between 0 and 4 times the independent value). The known-answer test failed. Deviations: the one-item check ran inside the main job because of the queue, and the screens are per-layer tables computed on the full-precision model.
+
+**Caveats.** The known-answer test used one base configuration, one decoding run and 100 items. The base already uses 2-bit value cache in most other layers. A cancelled job is still billed at 0.33 GPU-hours in the job log. A redesign needs a judge whose exact match responds to value error, or the logit margin as the primary measure.
+
+_E-0043 executed by claude. Codex audit: FAILED after 1 round(s); compute 1.29 GPU-h (self_reported). Interpretation happens in S8._

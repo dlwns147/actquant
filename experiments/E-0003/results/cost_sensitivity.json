@@ -1,0 +1,88 @@
+{
+ "assumptions": {
+  "proposal_secs_per_round": [
+   119,
+   139
+  ],
+  "proposal_source": "round-1 proposal time in the 5 replay logs (L40S); later rounds not timed",
+  "miss_secs": [
+   11.16,
+   17.28
+  ],
+  "miss_source": "LEDGER stage-2 row: typical recorded cost 31-48 GPU-h per model for ~10,000 evaluations (includes the historical proposal overhead, so adding p double-counts some overhead); no per-evaluation trace timing exists in the archive",
+  "hit_secs": 0.0,
+  "hit_source": "archive lookup; evaluator never runs the model",
+  "rounds": 200,
+  "per_round": 50,
+  "seeds": 3,
+  "cap_gpu_h": 64.0,
+  "benchmark_and_check_reserve": "NOT PRICED: no recorded per-pick HELMET-200 / LongBench-16K or repeat-scoring cost was located for this report"
+ },
+ "rows": [
+  {
+   "hit_rate": 0.0,
+   "search_gpu_h_low": 112.8,
+   "search_gpu_h_high": 167.2,
+   "room_left_for_benchmarks_and_checks_low": -103.2,
+   "room_left_high": -48.8
+  },
+  {
+   "hit_rate": 0.05,
+   "search_gpu_h_low": 108.2,
+   "search_gpu_h_high": 160.0,
+   "room_left_for_benchmarks_and_checks_low": -96.0,
+   "room_left_high": -44.2
+  },
+  {
+   "hit_rate": 0.1,
+   "search_gpu_h_low": 103.5,
+   "search_gpu_h_high": 152.8,
+   "room_left_for_benchmarks_and_checks_low": -88.8,
+   "room_left_high": -39.5
+  },
+  {
+   "hit_rate": 0.16,
+   "search_gpu_h_low": 98.0,
+   "search_gpu_h_high": 144.1,
+   "room_left_for_benchmarks_and_checks_low": -80.1,
+   "room_left_high": -34.0
+  },
+  {
+   "hit_rate": 0.3,
+   "search_gpu_h_low": 84.9,
+   "search_gpu_h_high": 124.0,
+   "room_left_for_benchmarks_and_checks_low": -60.0,
+   "room_left_high": -20.9
+  },
+  {
+   "hit_rate": 0.5,
+   "search_gpu_h_low": 66.3,
+   "search_gpu_h_high": 95.2,
+   "room_left_for_benchmarks_and_checks_low": -31.2,
+   "room_left_high": -2.3
+  },
+  {
+   "hit_rate": 0.75,
+   "search_gpu_h_low": 43.1,
+   "search_gpu_h_high": 59.2,
+   "room_left_for_benchmarks_and_checks_low": 4.8,
+   "room_left_high": 20.9
+  },
+  {
+   "hit_rate": 1.0,
+   "search_gpu_h_low": 19.8,
+   "search_gpu_h_high": 23.2,
+   "room_left_for_benchmarks_and_checks_low": 40.8,
+   "room_left_high": 44.2
+  }
+ ],
+ "hit_rate_needed_for_search_alone_under_cap": {
+  "low_cost_end": 0.525,
+  "high_cost_end": 0.716
+ },
+ "observed_round1_hit_rates_new_seeds": [
+  0.16,
+  0.1,
+  0.0
+ ]
+}

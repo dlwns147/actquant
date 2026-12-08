@@ -1,0 +1,56 @@
+{
+ "bo3": {
+  "file": "save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats",
+  "n_archive": 10520,
+  "arch_top_keys": [
+   "p",
+   "q"
+  ],
+  "n_with_head_key_h": 0,
+  "v_len_set": [
+   36
+  ],
+  "route_fisher_protocol": null,
+  "route_fisher_elite": "",
+  "value": null,
+  "metric": "loss",
+  "loss_func": "jsd",
+  "note": null
+ },
+ "kv_pool_rescored": {
+  "file": "save/awq_table/rescored/2611080530_Qwen3-8B_kv_gjsdlog_keep/iter_0.stats",
+  "n_archive": 5196,
+  "arch_top_keys": [
+   "p",
+   "q"
+  ],
+  "n_with_head_key_h": 0,
+  "v_len_set": [
+   36
+  ],
+  "route_fisher_protocol": null,
+  "route_fisher_elite": null,
+  "value": null,
+  "metric": "loss",
+  "loss_func": "jsd",
+  "note": "2026-11-01: noise-resolution stage-1 set ((75) amendment): ln J - ln front(cost) <= 1.96 sd_D(cost)"
+ },
+ "kv_stage1": {
+  "file": "save/search/think/2611071650_Qwen3-8B_eff_kvbits_kivi_think_sk8_rot_awqt_w4kv234_gs3264128x2_128_r128_kd0to64x16_vd0to64x16_obj_0.1_5_st128_pp512_mgovj_n8q8192m8192_ct_bg16_plogy_rbf_keep/iter_200.stats",
+  "n_archive": 9767,
+  "arch_top_keys": [
+   "p",
+   "q"
+  ],
+  "n_with_head_key_h": 0,
+  "v_len_set": [
+   36
+  ],
+  "route_fisher_protocol": null,
+  "route_fisher_elite": null,
+  "value": null,
+  "metric": "loss",
+  "loss_func": "jsd",
+  "note": null
+ }
+}

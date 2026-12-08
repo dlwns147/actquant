@@ -1,0 +1,9 @@
+flowchart LR
+  F["FP16 prose prefix"] --> C["Reference answer and five competitors"]
+  F --> E["Paired head-input errors"]
+  C --> O["Own competitor span"]
+  C --> D["Matched donor span (changed)"]
+  E --> M["Project the same errors"]
+  O --> M
+  D --> M
+  M --> R["Compare own and donor advantages by document"]

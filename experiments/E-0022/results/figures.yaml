@@ -1,0 +1,15 @@
+- file: figures/draw_vs_knapsack.png
+  title: Band-uniform random allocations vs the knapsack at equal memory (panel P1)
+  caption: "One point per random draw (20 per budget, seed 0): equal-weighted six-task mean score difference to the knapsack (rows 7 and 13) on 600 fresh items; bars = 95% cluster-bootstrap interval (2,000 resamples)."
+  how_to_read: "A draw at or above the dashed line would be an apparent winner. No point reaches it at either budget; the closest are -13.8 points (5.155 GiB) and -3.7 points (5.762 GiB)."
+  claim: C-0038
+- file: figures/per_task_diff.png
+  title: Per-task score difference, random draw minus knapsack (panel P1)
+  caption: "Box = spread over the 20 draws per budget of the per-task mean difference (100 clusters per task)."
+  how_to_read: "json_kv carries the largest losses, most of all at 5.155 GiB; only a few draws reach or pass zero on a single task (kilt_nq, kilt_triviaqa, banking77 at 5.762 GiB)."
+  claim: C-0046
+- file: figures/jsonkv_typology.png
+  title: How failed json_kv outputs of the random draws fail
+  caption: "Share of failed json_kv outputs (first value not a well-formed UUID, or score 0) that are near-misses, another record's value, or degenerate repetition; 40 draws x 100 items."
+  how_to_read: "Near-misses are the majority at both budgets (dotted line = 50%); values copied from another record stay below the 25% line (dash-dot)."
+  claim: C-0055

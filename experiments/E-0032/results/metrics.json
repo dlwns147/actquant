@@ -1,0 +1,55 @@
+{
+ "pooled_concordance_gain": {
+  "passage_order": [
+   -0.021739130434782594
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "pooled_lower95": {
+  "passage_order": [
+   -0.15217391304347833
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "pooled_upper95": {
+  "passage_order": [
+   0.13043478260869568
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "minimum_target_or_map_gain": {
+  "passage_order": [
+   -0.047619047619047616
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "bridge_gain": {
+  "passage_order": [
+   -0.014492753623188415
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "bridge_upper95": {
+  "passage_order": [
+   0.10144927536231885
+  ],
+  "measured_J": [
+   0.0
+  ]
+ },
+ "fp16_reversal_detected": {
+  "passage_order": [
+   0.0
+  ]
+ }
+}

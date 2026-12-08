@@ -1,0 +1,147 @@
+# Knowledge index
+
+Every claim in one line (`id · kind · status · title`); full statements are in `claims.jsonl`.
+
+- C-0001 · observation · observed · Enlarged Qwen3-8B 16K verdict, knapsack minus s0le (8-family macro, paired 95% CI): 4.548 -1.31 [-2.62,+0.04]; 5.155 +0.87 [+0.11,+1.60]; 5.357 -0.74 [-1.40,-0.07]; 5.762 +1.06 [+0.38,+1.75].
+- C-0002 · observation · observed · J, TR (centred-logit MSE), D (branch-intervention), zero-drift H3 and the retokenization score all rank the knapsack below s0le at 5.155 and 5.762, where the knapsack wins; spectral S favours the knapsack only at 5.155, signed-drift H3 at both (and wrongly at 5.357).
+- C-0003 · observation · observed · On the five knapsack-independent arms with verdicts (s0le, rjsd, sgap, genome, cpf), even a benchmark oracle finishes -1.01 / -0.92 macro behind the knapsack at 5.155 / 5.762: no selector over the existing pool can beat the knapsack there.
+- C-0004 · observation · observed · No metric-free uniform sample of feasible configs has ever been verdict-scored; every verdict-scored pool (s0le, rjsd, sgap, genome, cpf, nvbed, dopt, prbf) was selected by J or a J-family / calibration-family score.
+- C-0005 · observation · observed · At 5.762 both finalists have gold first-token top-1 = 1.000 on all four HELMET ICL tasks, yet 38 items are correct only for the knapsack vs 5 only for s0le at equal generated length; the knapsack has higher full-span gold log-prob on all four tasks.
+- C-0006 · observation · observed · At 4.548 the macro hides a task trade: knapsack minus s0le json_kv +19.0, qasper -10.1, code family -5.0, RAG -6.5; json_kv losses of s0le are suffix copy errors (69 of 178 first-token-correct items fail generation; gold-span lp AUROC .952 vs first-token margin .675).
+- C-0007 · observation · observed · Label-renaming test (R17, interim, TREC coarse, 175 prompts, identity + 3 counterbalanced fixed-point-free renamings): errors persist as the same CLASS (0.15-0.25) not the same NAME (<= 0.01) for every arm; at 5.762 s0le minus knapsack same-class persistence +0.074 [+0.036,+0.114].
+- C-0008 · observation · observed · TREC coarse accuracy (L40S, identity numbering): FP16 0.680, s0le 5.762 0.680, knapsack 5.762 and 5.155 0.789 -- the knapsack beats FP16 itself on this task; on TREC fine (FP16 0.599, knapsack 0.599, s0le 0.539) and Banking77 (0.910 / 0.915 / 0.900) it only matches FP16.
+- C-0009 · observation · observed · Stage-2 search traces: 162 / 200 (Qwen3) and 175 / 200 (Llama) batches improved no budget incumbent; the target-budget picks arrived in rounds 149-174.
+- C-0010 · observation · observed · Length: historical 16K picks minus knapsack on the four-family HELMET macro, Llama +1.29 / +2.77 / +3.17 at 16 / 32 / 64K (recall +22 -> +44 at one budget); Qwen3 -0.82 / -1.84 at 16 / 32K (recall +4 -> -32 at one budget). Every historical 128K box pick overspent its budget.
+- C-0011 · question · open · Does a knapsack-independent candidate pool contain a feasible config that beats both knapsack and grid at 5.155 / 5.762 (generator vs selector problem)?
+- C-0012 · hypothesis · hypothesized · R16-H1 answer-name preference: s0le's extra ICL errors follow the label STRING rather than the class. Prediction: s0le - knapsack same-string incidence > 0 at 5.762. Falsified by: errors follow the class (same-class persistence) with no same-string excess. (Interim R17 evidence points to falsification.)
+- C-0013 · observation · observed · R17 full: under label renaming every arm's ICL errors persist as the same class (decision errors); at 5.762 s0le has +0.021 [+0.005,+0.037] more same-class persistence than the knapsack; knapsack is at FP16 level on TREC fine / banking / clinic and 11 pts above FP16 on TREC coarse, s0le is below FP16 on TREC fine (-6).
+- C-0014 · question · open · What effects can the prospective joint verdict resolve against both baselines given eligible fresh items and contrast-specific paired variance?
+- C-0015 · question · open · At fixed target-budget allocations, how much does the AWQ calibration draw change verdicts and how much does it change paired differences between independent intact allocations?
+- C-0016 · question · open · How do paired wins and losses against FP16 vary across tasks and budgets, and does their balance track measured within-budget fidelity concordance?
+- C-0017 · question · parked · Does a 16K configuration ranking transfer to longer contexts among allocations feasible at each deployment length?
+- C-0018 · question · parked · Did late J incumbents move substantially in allocation for sub-noise improvements at the target budgets?
+- C-0019 · question · open · How does the mix of placeholders, repeats, empty outputs and other failures vary by task, intact arm and budget?
+- C-0020 · question · open · Does the TREC coarse accuracy gain include improved within-map class-pair ordering, or can class preference shifts account for it?
+- C-0021 · question · open · Does blinded entity-level adjudication preserve a paired RAG advantage when first-listed gold probabilities and alias-substring generation scores disagree?
+- C-0022 · hypothesis · parked · Fresh-item scarcity limits the prospective joint verdict: at least one required HELMET or LongBench-16K task has zero eligible fresh clusters after deduplication by normalized query and source-text hash across all prior verdict, diagnostic and calibration manifests (including LongBench-E).
+- C-0023 · hypothesis · hypothesized · Paired variance and dependence limit the joint verdict: with full fresh coverage, the margin over the stronger baseline at both targets needed for 80% joint section-7 power (delta80) exceeds 1.3 macro points or is censored above 3.0, or the probability of at least one significant non-target loss when the pick ties the stronger baseline exceeds 0.25.
+- C-0024 · hypothesis · parked · A per-pair constant class-preference offset accounts for the knapsack's TREC coarse gain over FP16 under each fixed label map.
+- C-0025 · hypothesis · hypothesized · Compression allocation improves within-pair question ordering (class discrimination) on TREC coarse relative to FP16.
+- C-0026 · hypothesis · hypothesized · The TREC coarse gain arises from question-dependent log-odds changes that preserve within-pair ordering (neither a pure offset nor improved discrimination).
+- C-0027 · hypothesis · hypothesized · At a given target budget, more knapsack generations than s0le generations assert the correct RAG entity under blinded entity-level adjudication including scorer ties.
+- C-0028 · hypothesis · hypothesized · Alias handling or incidental substring matches produced the archived knapsack RAG advantage.
+- C-0029 · hypothesis · hypothesized · Inferred demonstrations hide fresh clusters
+- C-0030 · hypothesis · hypothesized · Independent candidates share item failures
+- C-0031 · hypothesis · refuted · Repeated queries narrow archived intervals
+- C-0032 · hypothesis · hypothesized · Calibration draw changes paired advantage
+- C-0033 · hypothesis · hypothesized · Search seeds select distinct near-ties
+- C-0034 · hypothesis · hypothesized · Key precision predicts retrieval loss
+- C-0035 · question · open · Opposing key/weight precision rankings exist
+- C-0036 · question · open · Six-task subset reproduces eight-family contrasts
+- C-0037 · hypothesis · hypothesized · Memory miscounting inflates knapsack advantage
+- C-0038 · hypothesis · killed · Small pool plus noise hides winners
+- C-0039 · hypothesis · killed · Error projected onto answer-discriminating directions
+- C-0040 · hypothesis · hypothesized · Module precision thresholds cause benchmark damage
+- C-0041 · hypothesis · parked · Compression corrects FP16 reference errors
+- C-0042 · hypothesis · hypothesized · Answer stability under shuffling explains wins
+- C-0043 · hypothesis · hypothesized · Compressed keys collide in retrieval
+- C-0044 · hypothesis · parked · Compressed model returns obsolete value
+- C-0045 · hypothesis · parked · Early stopping after a correct prefix
+- C-0046 · hypothesis · parked · Knapsack sits in the far tail
+- C-0047 · hypothesis · parked · Knapsack wins by preserving FP16-correct answers
+- C-0048 · hypothesis · parked · Compression flips close FP16 decisions symmetrically
+- C-0049 · hypothesis · parked · Shuffle agreement gap re-reads FP16 fidelity
+- C-0050 · hypothesis · parked · Repeated wrong answers carry agreement excess
+- C-0051 · hypothesis · parked · Agreement gap concentrated by gold-document position
+- C-0052 · hypothesis · parked · Shuffle agreement ranks a uniform configuration pool
+- C-0053 · hypothesis · parked · Archived winner more shuffle-stable on same items
+- C-0054 · hypothesis · hypothesized · Position-dependent access captures retrieval queries
+- C-0055 · hypothesis · hypothesized · Payload copy corrupted after correct record
+- C-0056 · hypothesis · hypothesized · Retrieval contributes little at target budgets
+- C-0057 · hypothesis · parked · Current competitors receive extra protection
+- C-0058 · hypothesis · parked · Protection follows the leading token
+- C-0059 · hypothesis · parked · Protection spans shared plausible tokens
+- C-0060 · hypothesis · parked · Confidence strata explain pooled projection
+- C-0061 · hypothesis · parked · Document sampling obscures energy orderings
+- C-0062 · hypothesis · parked · Extreme observations determine total error
+- C-0063 · hypothesis · parked · Knapsack error grows more slowly with context
+- C-0064 · observation · observed · Synthetic E-0011 projection test is adverse
+- C-0065 · observation · observed · Archived prose top-two gap error favors s0le
+- C-0066 · observation · observed · Fixed-seed first-round replay disagreement
+- C-0067 · observation · observed · Limited first-round archive reuse
+- C-0068 · observation · observed · Synthetic code-word lookup scores a preamble token
+- C-0069 · observation · observed · Synthetic first-token accuracy tracks archived sign
+- C-0070 · observation · observed · Classification shuffle agreement near ceiling, unresolved
+- C-0071 · hypothesis · hypothesized · Competitor projection merely tracks total error
+- C-0072 · hypothesis · parked · Energy orderings disagree across spaces
+- C-0073 · problem · supported · Grid comparator exceeds memory cap
+- C-0074 · question · open · Complete-answer readout of lookup edge
+- C-0075 · observation · observed · Hidden-state reversal is lookup-only
+- C-0076 · question · open · Lookup answers lack identifiable records
+- C-0077 · observation · observed · Uniform pilot draws lose heavily to knapsack
+- C-0078 · observation · observed · 5.762 GiB budget barely constrains the uniform frame
+- C-0079 · observation · observed · Random-config json_kv errors are corrupted copies
+- C-0080 · observation · observed · Question clustering barely widens archived intervals
+- C-0081 · observation · observed · 5.155 GiB knapsack edge rests on three families
+- C-0082 · observation · observed · Knapsack exclusive wins not enriched for FP16 errors
+- C-0083 · observation · observed · Archived advantage sits in graded partial-credit items
+- C-0084 · observation · observed · Knapsack worse on every prose error reading
+- C-0085 · observation · observed · Knapsack concentrates more error on competitor directions
+- C-0086 · observation · observed · Primary grid feasibility depends on recount
+- C-0087 · observation · observed · Hard-cap grid scores improve at two labels
+- C-0088 · observation · observed · Hard-cap baselines have unresolved ordering
+- C-0089 · problem · open · Inventory upgrade-compatible allocation pairs
+- C-0090 · problem · open · Classify stored answer failures
+- C-0091 · problem · open · Verify verdict cache commit boundary
+- C-0092 · observation · observed · Lookup first-token discordance is preamble-heavy
+- C-0093 · problem · open · Reconcile shuffle experiment audit status
+- C-0094 · problem · open · What limits fixed-cost joint compression search
+- C-0095 · observation · observed · Archived variance sets conditional trial size
+- C-0096 · hypothesis · killed · Task-specific allocation gains transfer
+- C-0097 · observation · observed · Qasper abstention by reference stratum
+- C-0098 · problem · parked · Redundant evidence and allocation ranking
+- C-0099 · hypothesis · parked · Second copy reverses allocation ranking
+- C-0100 · hypothesis · parked · Redundancy rescues all allocations equally
+- C-0101 · hypothesis · parked · Apparent redundancy gain is nearest-copy recency
+- C-0102 · observation · observed · 3-bit weight base exceeds 5.155 GiB cap
+- C-0103 · hypothesis · hypothesized · Low-bit weight base floors UUID retrieval
+- C-0104 · observation · observed · Band-uniform draws lose broadly to knapsack
+- C-0105 · observation · observed · Per-task oracle over random pool still loses
+- C-0106 · observation · observed · Random-draw json_kv failures are mostly near-miss copies
+- C-0107 · observation · observed · Random draws ramble to token limit on KILT
+- C-0108 · problem · open · Shared key scales and allocation ranking
+- C-0109 · problem · open · Trace weight-dependent ThinK mask turnover
+- C-0110 · problem · open · Trace wrong-record suffixes in lookup outputs
+- C-0111 · problem · parked · Check answer completion before cap hits
+- C-0112 · observation · observed · Selection gains shrink on held-out questions
+- C-0113 · hypothesis · hypothesized · Key packing reverses allocation order
+- C-0114 · problem · open · Search-METHOD gap (efficiency): 162/200 stage-2 batches impr
+- C-0115 · problem · open · Search-METRIC gap (decision level): every fidelity-to-FP16 r
+- C-0116 · problem · open · Pruning-axis coupling gap: ThinK channel pruning and K/V qua
+- C-0117 · problem · open · Length-transfer gap: the procedure must hold for every lengt
+- C-0118 · observation · observed · Splices make up 9% of lookup failures
+- C-0119 · observation · observed · No correct answers before cap hits
+- C-0120 · hypothesis · hypothesized · Feasible allocation coverage improves batch yield
+- C-0121 · hypothesis · hypothesized · Passage-order evidence predicts allocation rank
+- C-0122 · hypothesis · hypothesized · Skipped positions improve length-transfer ranking
+- C-0123 · hypothesis · hypothesized · Pruning deletes rotated K-quantization noise
+- C-0124 · hypothesis · killed · Transferred query moments beat prompt-tail mask
+- C-0125 · hypothesis · hypothesized · No pruning-quantization coupling at tested settings
+- C-0126 · hypothesis · hypothesized · Pooled allocation coverage improves gain recovery
+- C-0127 · observation · observed · UUID exact-match scorer rejects fp16
+- C-0128 · observation · observed · Uniform placements seldom reach incumbent profiles
+- C-0129 · observation · observed · Full-prompt and transferred ThinK masks equally accurate
+- C-0130 · observation · observed · 2-bit keys never chosen under 3-bit cap
+- C-0131 · observation · observed · Window ThinK mask worse at shallow depths
+- C-0132 · observation · observed · Historical score rank beats allocation coverage
+- C-0133 · observation · observed · Cap proximity recovers all archived gain
+- C-0134 · solution · hypothesized · Dependency-guided placement at fixed precision counts
+- C-0135 · solution · killed · Compound byte-balanced compression exchanges
+- C-0136 · problem · parked · Shared value errors and allocation ranking
+- C-0137 · problem · open · Verify simulated and packed operand parity
+- C-0138 · problem · open · Trace decisive value-cache migration
+- C-0139 · solution · hypothesized · Batch gain at deployment caps
+- C-0140 · solution · hypothesized · One-edit repair from larger cap
+- C-0141 · hypothesis · parked · Joint value screen beats independent-head screen
+- C-0142 · hypothesis · supported · Current search has no per-head value screen
+- C-0143 · observation · observed · Per-head value bits exist but unused

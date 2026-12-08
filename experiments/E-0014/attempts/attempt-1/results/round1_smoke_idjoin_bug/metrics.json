@@ -1,0 +1,27 @@
+{
+ "c41_n_families_fraction_count_contribution_lb_pos_both_budgets": {
+  "knapsack_minus_s0le": [
+   0
+  ]
+ },
+ "c41_n_families_not_fraction_excluded": {
+  "knapsack_minus_s0le": [
+   3
+  ]
+ },
+ "c46_n_families_pres_lb_pos_and_corr_ub_nonpos_both_budgets": {
+  "knapsack_minus_s0le": [
+   0
+  ]
+ },
+ "c47_n_cells_resolved_outside_equivalence": {
+  "both_arms": [
+   null
+  ]
+ },
+ "c47_all_cells_within_equivalence": {
+  "both_arms": [
+   null
+  ]
+ }
+}

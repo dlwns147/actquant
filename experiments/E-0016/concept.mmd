@@ -1,0 +1,12 @@
+flowchart LR
+  G[synthetic items from E-0012] --> S["demo / document order (changed)"]
+  S --> K[knapsack arm]
+  S --> L[s0le arm]
+  S --> F[FP16 reference]
+  K --> P[pairs of shuffled answers]
+  L --> P
+  P --> D["same-correct / same-wrong / different / invalid"]
+  F --> M[FP16-match adjustment]
+  D --> R[ranking test vs archived sign]
+  D --> X[mechanism: C-0049 C-0050 C-0051]
+  M --> X

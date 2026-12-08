@@ -1,0 +1,1228 @@
+{
+ "checks": {
+  "seed_rows_520": true,
+  "200_append_boundaries": true,
+  "ten_caps": true,
+  "final_min_cap4.548": true,
+  "final_min_cap4.75": true,
+  "final_min_cap4.953": true,
+  "final_min_cap5.155": true,
+  "final_min_cap5.357": true,
+  "final_min_cap5.559": true,
+  "final_min_cap5.762": true,
+  "final_min_cap5.964": true,
+  "final_min_cap6.165": true,
+  "final_min_cap6.368": true,
+  "planted_uniform_50pct": true,
+  "exact_cap_eligible": true,
+  "overcap_rep_excluded": true,
+  "incumbents_within_cap": true,
+  "decision_boundaries_inclusive": true,
+  "unique_25_ids": true,
+  "score_permutation_invariant": true,
+  "row_permutation_invariant": true,
+  "positive_feasible_entering": true
+ },
+ "sanity_passed": true,
+ "rounds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  200
+ ],
+ "caps": [
+  4.548,
+  4.75,
+  4.953,
+  5.155,
+  5.357,
+  5.559,
+  5.762,
+  5.964,
+  6.165,
+  6.368
+ ],
+ "final_min_rows": [
+  9432,
+  7236,
+  2246,
+  9192,
+  8949,
+  6056,
+  7955,
+  9409,
+  239,
+  7414
+ ],
+ "first_round_final_min": {
+  "4.548": 179,
+  "4.75": 135,
+  "4.953": 35,
+  "5.155": 174,
+  "5.357": 169,
+  "5.559": 111,
+  "5.762": 149,
+  "5.964": 178,
+  "6.165": 0,
+  "6.368": 138
+ },
+ "boundaries_first_last": [
+  520,
+  570,
+  10520
+ ],
+ "runtime_s": 49.8,
+ "overall": {
+  "rounds": [
+   1,
+   200
+  ],
+  "productive_rounds": 38,
+  "productive_round_ids": [
+   2,
+   3,
+   4,
+   7,
+   8,
+   16,
+   20,
+   24,
+   29,
+   30,
+   32,
+   33,
+   35,
+   36,
+   38,
+   45,
+   46,
+   49,
+   50,
+   56,
+   67,
+   71,
+   73,
+   75,
+   77,
+   91,
+   108,
+   111,
+   113,
+   135,
+   138,
+   149,
+   164,
+   166,
+   169,
+   174,
+   178,
+   179
+  ],
+  "largest_round_gain_share": 0.20513299033971885,
+  "largest_round": 3,
+  "pooled_pct_full_slice": {
+   "allocation_cover": 34.94935479705279,
+   "gib_cover": 55.08916751683488,
+   "first25": 38.84413317143606,
+   "uniform": 51.39125796068746,
+   "score_rank": 70.33561578734658
+  },
+  "deletions": [
+   {
+    "deleted_round": null,
+    "pooled_pct": {
+     "allocation_cover": 34.94935479705279,
+     "gib_cover": 55.08916751683488,
+     "first25": 38.84413317143606,
+     "uniform": 51.39125796068746,
+     "score_rank": 70.33561578734658
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.38626099029379
+   },
+   {
+    "deleted_round": 2,
+    "pooled_pct": {
+     "allocation_cover": 31.595196107699437,
+     "gib_cover": 57.92968984123855,
+     "first25": 40.84702470926616,
+     "uniform": 51.46299437411446,
+     "score_rank": 73.96227953723141
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -42.367083429531974
+   },
+   {
+    "deleted_round": 3,
+    "pooled_pct": {
+     "allocation_cover": 43.968807828607474,
+     "gib_cover": 43.49893512078253,
+     "first25": 48.86871979758938,
+     "uniform": 50.116107712264125,
+     "score_rank": 62.68006615932933
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -18.711258330721854
+   },
+   {
+    "deleted_round": 4,
+    "pooled_pct": {
+     "allocation_cover": 35.32619776256927,
+     "gib_cover": 55.68316890471254,
+     "first25": 38.184717329620575,
+     "uniform": 51.406259261247904,
+     "score_rank": 71.09401267875262
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.76781491618335
+   },
+   {
+    "deleted_round": 7,
+    "pooled_pct": {
+     "allocation_cover": 35.7121708032683,
+     "gib_cover": 56.291561638127,
+     "first25": 39.691957879583086,
+     "uniform": 51.42162401028551,
+     "score_rank": 69.68815127123919
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.97598046797089
+   },
+   {
+    "deleted_round": 8,
+    "pooled_pct": {
+     "allocation_cover": 35.06146245238812,
+     "gib_cover": 54.94510625567335,
+     "first25": 38.647962430088704,
+     "uniform": 51.39572072312885,
+     "score_rank": 70.56123256963839
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.49977011725027
+   },
+   {
+    "deleted_round": 16,
+    "pooled_pct": {
+     "allocation_cover": 35.91804944975831,
+     "gib_cover": 56.61607930978323,
+     "first25": 37.149070085939684,
+     "uniform": 51.429819592365014,
+     "score_rank": 69.51340517632201
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.5953557265637
+   },
+   {
+    "deleted_round": 20,
+    "pooled_pct": {
+     "allocation_cover": 33.457189872831385,
+     "gib_cover": 56.352830978076824,
+     "first25": 39.73515973772715,
+     "uniform": 51.42317134637342,
+     "score_rank": 69.65515899122025
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -36.19796911838886
+   },
+   {
+    "deleted_round": 24,
+    "pooled_pct": {
+     "allocation_cover": 30.778317596325387,
+     "gib_cover": 58.62147632565529,
+     "first25": 41.33481291769519,
+     "uniform": 51.48046520362458,
+     "score_rank": 68.43354010920952
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -37.65522251288413
+   },
+   {
+    "deleted_round": 29,
+    "pooled_pct": {
+     "allocation_cover": 36.76547801729809,
+     "gib_cover": 57.28974280010509,
+     "first25": 35.66620355166093,
+     "uniform": 51.46355388438699,
+     "score_rank": 73.99056580812419
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -37.225087790826095
+   },
+   {
+    "deleted_round": 30,
+    "pooled_pct": {
+     "allocation_cover": 33.61582104536008,
+     "gib_cover": 56.218491661232825,
+     "first25": 39.640435229282666,
+     "uniform": 51.41977865317406,
+     "score_rank": 69.72749795166119
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -36.11167690630111
+   },
+   {
+    "deleted_round": 32,
+    "pooled_pct": {
+     "allocation_cover": 35.476615274373316,
+     "gib_cover": 55.92026557082716,
+     "first25": 37.9215103727543,
+     "uniform": 51.412247055927935,
+     "score_rank": 71.39672809022082
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.9201128158475
+   },
+   {
+    "deleted_round": 33,
+    "pooled_pct": {
+     "allocation_cover": 32.523462369357205,
+     "gib_cover": 53.41433634333133,
+     "first25": 36.56348624186724,
+     "uniform": 51.347409351332885,
+     "score_rank": 69.22936073316198
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -36.70589836380478
+   },
+   {
+    "deleted_round": 35,
+    "pooled_pct": {
+     "allocation_cover": 36.32014092171945,
+     "gib_cover": 53.32767159301476,
+     "first25": 40.3676805755386,
+     "uniform": 51.445825981167864,
+     "score_rank": 69.17211716164618
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -32.851976239926735
+   },
+   {
+    "deleted_round": 36,
+    "pooled_pct": {
+     "allocation_cover": 35.476415699841006,
+     "gib_cover": 55.919950990060045,
+     "first25": 37.92185959675546,
+     "uniform": 51.41223911129896,
+     "score_rank": 71.39632644625037
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.919910746409364
+   },
+   {
+    "deleted_round": 38,
+    "pooled_pct": {
+     "allocation_cover": 35.351804723085465,
+     "gib_cover": 54.572008864954995,
+     "first25": 38.13990918147859,
+     "uniform": 51.40727861876892,
+     "score_rank": 71.14554671555551
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.793741992470046
+   },
+   {
+    "deleted_round": 45,
+    "pooled_pct": {
+     "allocation_cover": 35.29419085376546,
+     "gib_cover": 55.63271778848941,
+     "first25": 39.22739797809822,
+     "uniform": 51.40498513567594,
+     "score_rank": 70.04292514009138
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -34.74873428632593
+   },
+   {
+    "deleted_round": 46,
+    "pooled_pct": {
+     "allocation_cover": 35.444421905047854,
+     "gib_cover": 55.86952054488891,
+     "first25": 37.97784369903924,
+     "uniform": 51.41096550776729,
+     "score_rank": 69.9154117238412
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -34.47098981879335
+   },
+   {
+    "deleted_round": 49,
+    "pooled_pct": {
+     "allocation_cover": 34.76331083458587,
+     "gib_cover": 55.24672178830845,
+     "first25": 38.669228222263165,
+     "uniform": 51.39523693957403,
+     "score_rank": 70.25077605107886
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.487465216492986
+   },
+   {
+    "deleted_round": 50,
+    "pooled_pct": {
+     "allocation_cover": 35.36714574892873,
+     "gib_cover": 55.74771345762725,
+     "first25": 39.30848301327802,
+     "uniform": 51.407889311711706,
+     "score_rank": 69.9810023362833
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -34.61385658735457
+   },
+   {
+    "deleted_round": 56,
+    "pooled_pct": {
+     "allocation_cover": 36.0347008167021,
+     "gib_cover": 53.694469572973254,
+     "first25": 40.0504308432861,
+     "uniform": 51.43446323010391,
+     "score_rank": 69.41439359261622
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.37969277591412
+   },
+   {
+    "deleted_round": 67,
+    "pooled_pct": {
+     "allocation_cover": 26.29407165244121,
+     "gib_cover": 49.113577725384175,
+     "first25": 30.707067940123064,
+     "uniform": 51.576371137342,
+     "score_rank": 79.69408821895462
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -53.40001656651341
+   },
+   {
+    "deleted_round": 71,
+    "pooled_pct": {
+     "allocation_cover": 34.23471935960169,
+     "gib_cover": 54.595784671549204,
+     "first25": 38.17228511355159,
+     "uniform": 51.40654208643657,
+     "score_rank": 70.00972785614483
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.775008496543144
+   },
+   {
+    "deleted_round": 73,
+    "pooled_pct": {
+     "allocation_cover": 35.54881737787525,
+     "gib_cover": 54.31884246495398,
+     "first25": 39.51040024434706,
+     "uniform": 51.4151212649615,
+     "score_rank": 69.8268027227882
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -34.27798534491295
+   },
+   {
+    "deleted_round": 75,
+    "pooled_pct": {
+     "allocation_cover": 34.24614445369609,
+     "gib_cover": 54.60367253315882,
+     "first25": 39.2640459354011,
+     "uniform": 51.406297734469575,
+     "score_rank": 70.01493792561955
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.76879347192346
+   },
+   {
+    "deleted_round": 77,
+    "pooled_pct": {
+     "allocation_cover": 35.13879875239689,
+     "gib_cover": 55.38777989041388,
+     "first25": 39.054688881910295,
+     "uniform": 51.398799313382156,
+     "score_rank": 70.17481916289599
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.0360204104991
+   },
+   {
+    "deleted_round": 91,
+    "pooled_pct": {
+     "allocation_cover": 34.74826514526725,
+     "gib_cover": 54.95033563227381,
+     "first25": 38.65508336375419,
+     "uniform": 51.39555872631378,
+     "score_rank": 70.24391491838294
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.495649773115694
+   },
+   {
+    "deleted_round": 108,
+    "pooled_pct": {
+     "allocation_cover": 35.224424923597404,
+     "gib_cover": 54.73569522968953,
+     "first25": 38.362803769930274,
+     "uniform": 51.40220790541533,
+     "score_rank": 70.88919472600126
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.66476980240386
+   },
+   {
+    "deleted_round": 111,
+    "pooled_pct": {
+     "allocation_cover": 35.541177257697164,
+     "gib_cover": 56.02203185335798,
+     "first25": 39.501908704306715,
+     "uniform": 51.41481712835926,
+     "score_rank": 69.83328751948072
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -34.292110261783556
+   },
+   {
+    "deleted_round": 113,
+    "pooled_pct": {
+     "allocation_cover": 35.86015224348044,
+     "gib_cover": 53.918769042238246,
+     "first25": 37.25038107887317,
+     "uniform": 51.42751483024269,
+     "score_rank": 69.56254728443355
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.70239504095311
+   },
+   {
+    "deleted_round": 135,
+    "pooled_pct": {
+     "allocation_cover": 35.53226041600769,
+     "gib_cover": 56.00797661862174,
+     "first25": 37.824140138276164,
+     "uniform": 51.41446216824464,
+     "score_rank": 71.50871400026566
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.97645358425797
+   },
+   {
+    "deleted_round": 138,
+    "pooled_pct": {
+     "allocation_cover": 36.0451194844175,
+     "gib_cover": 56.81637435003103,
+     "first25": 40.06201057397229,
+     "uniform": 51.43487797465306,
+     "score_rank": 69.4055504147124
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.360430930294896
+   },
+   {
+    "deleted_round": 149,
+    "pooled_pct": {
+     "allocation_cover": 33.95731235706085,
+     "gib_cover": 55.929294344017364,
+     "first25": 39.436518205136196,
+     "uniform": 51.41247507448661,
+     "score_rank": 69.88322476180997
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.92591240474912
+   },
+   {
+    "deleted_round": 164,
+    "pooled_pct": {
+     "allocation_cover": 35.13871480775759,
+     "gib_cover": 54.84583496408371,
+     "first25": 39.054595582426884,
+     "uniform": 51.398795971728255,
+     "score_rank": 70.17489041359711
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.036175605839524
+   },
+   {
+    "deleted_round": 166,
+    "pooled_pct": {
+     "allocation_cover": 35.13958583962016,
+     "gib_cover": 55.389020542212606,
+     "first25": 39.0555636826354,
+     "uniform": 51.39883064561623,
+     "score_rank": 70.17415109740708
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.034565257786916
+   },
+   {
+    "deleted_round": 169,
+    "pooled_pct": {
+     "allocation_cover": 36.32237944937542,
+     "gib_cover": 57.25340732943719,
+     "first25": 40.37016856614333,
+     "uniform": 51.44591509209536,
+     "score_rank": 69.1702171396045
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -32.847837690229085
+   },
+   {
+    "deleted_round": 174,
+    "pooled_pct": {
+     "allocation_cover": 35.72619159094437,
+     "gib_cover": 54.09091197478506,
+     "first25": 37.484791123760616,
+     "uniform": 51.42218214741229,
+     "score_rank": 69.6762506786531
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -33.95005908770874
+   },
+   {
+    "deleted_round": 178,
+    "pooled_pct": {
+     "allocation_cover": 34.936780896288504,
+     "gib_cover": 55.08048652144854,
+     "first25": 38.851641510119684,
+     "uniform": 51.391526882532595,
+     "score_rank": 70.32988183924876
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.39310094296025
+   },
+   {
+    "deleted_round": 179,
+    "pooled_pct": {
+     "allocation_cover": 34.84508090474651,
+     "gib_cover": 55.01717703472475,
+     "first25": 38.74610247163771,
+     "uniform": 51.39348809817972,
+     "score_rank": 70.44836130129228
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -35.60328039654577
+   }
+  ],
+  "undefined": false,
+  "adv_min_pp": -53.40001656651341,
+  "adv_max_pp": -18.711258330721854
+ },
+ "late": {
+  "rounds": [
+   100,
+   200
+  ],
+  "productive_rounds": 12,
+  "productive_round_ids": [
+   108,
+   111,
+   113,
+   135,
+   138,
+   149,
+   164,
+   166,
+   169,
+   174,
+   178,
+   179
+  ],
+  "largest_round_gain_share": 0.20563410698738543,
+  "largest_round": 169,
+  "pooled_pct_full_slice": {
+   "allocation_cover": 9.147134170289696,
+   "gib_cover": 33.80052509634822,
+   "first25": 39.688013831970565,
+   "uniform": 50.0,
+   "score_rank": 85.957195766722
+  },
+  "deletions": [
+   {
+    "deleted_round": null,
+    "pooled_pct": {
+     "allocation_cover": 9.147134170289696,
+     "gib_cover": 33.80052509634822,
+     "first25": 39.688013831970565,
+     "uniform": 50.0,
+     "score_rank": 85.957195766722
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -76.81006159643229
+   },
+   {
+    "deleted_round": 108,
+    "pooled_pct": {
+     "allocation_cover": 9.552949163031226,
+     "gib_cover": 30.863568129566584,
+     "first25": 37.012256838211385,
+     "uniform": 50.0,
+     "score_rank": 89.77070917176803
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -80.2177600087368
+   },
+   {
+    "deleted_round": 111,
+    "pooled_pct": {
+     "allocation_cover": 10.058249016107078,
+     "gib_cover": 37.16728015190793,
+     "first25": 43.64120156597849,
+     "uniform": 50.0,
+     "score_rank": 84.55843991864398
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -74.5001909025369
+   },
+   {
+    "deleted_round": 113,
+    "pooled_pct": {
+     "allocation_cover": 10.613566889804028,
+     "gib_cover": 23.18768459285002,
+     "first25": 30.019032460410212,
+     "uniform": 50.0,
+     "score_rank": 83.70590839976724
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -73.0923415099632
+   },
+   {
+    "deleted_round": 135,
+    "pooled_pct": {
+     "allocation_cover": 10.043423637444008,
+     "gib_cover": 37.11249735609068,
+     "first25": 33.77829424776014,
+     "uniform": 50.0,
+     "score_rank": 94.37978231214204
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -84.33635867469803
+   },
+   {
+    "deleted_round": 138,
+    "pooled_pct": {
+     "allocation_cover": 10.959534061184064,
+     "gib_cover": 40.497712090256016,
+     "first25": 47.55173930049067,
+     "uniform": 50.0,
+     "score_rank": 83.17477491376124
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -72.21524085257718
+   },
+   {
+    "deleted_round": 149,
+    "pooled_pct": {
+     "allocation_cover": 1.0625572083325694,
+     "gib_cover": 36.80827773024068,
+     "first25": 43.219666899394866,
+     "uniform": 50.0,
+     "score_rank": 84.70759146917095
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -83.64503426083839
+   },
+   {
+    "deleted_round": 164,
+    "pooled_pct": {
+     "allocation_cover": 9.423382932977209,
+     "gib_cover": 31.801262519431443,
+     "first25": 40.886614892204,
+     "uniform": 50.0,
+     "score_rank": 85.53309492574971
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -76.1097119927725
+   },
+   {
+    "deleted_round": 166,
+    "pooled_pct": {
+     "allocation_cover": 9.42468511122834,
+     "gib_cover": 34.82613239258563,
+     "first25": 40.8922648441431,
+     "uniform": 50.0,
+     "score_rank": 85.5310958040667
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -76.10641069283835
+   },
+   {
+    "deleted_round": 169,
+    "pooled_pct": {
+     "allocation_cover": 11.515013737056861,
+     "gib_cover": 42.55032270854492,
+     "first25": 49.961880515104546,
+     "uniform": 50.0,
+     "score_rank": 82.32199499399327
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -70.80698125693641
+   },
+   {
+    "deleted_round": 174,
+    "pooled_pct": {
+     "allocation_cover": 10.374267051137208,
+     "gib_cover": 24.91954108138019,
+     "first25": 31.596865286626212,
+     "uniform": 50.0,
+     "score_rank": 84.073284752283
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -73.69901770114579
+   },
+   {
+    "deleted_round": 178,
+    "pooled_pct": {
+     "allocation_cover": 9.051520270712373,
+     "gib_cover": 33.730856518613166,
+     "first25": 39.729781647815436,
+     "uniform": 50.0,
+     "score_rank": 85.94241706644124
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -76.89089679572886
+   },
+   {
+    "deleted_round": 179,
+    "pooled_pct": {
+     "allocation_cover": 8.349220985375322,
+     "gib_cover": 33.21912974489021,
+     "first25": 39.15832521364955,
+     "uniform": 50.0,
+     "score_rank": 86.71211284296578
+    },
+    "strongest_rival": "score_rank",
+    "advantage_pp": -78.36289185759045
+   }
+  ],
+  "undefined": false,
+  "adv_min_pp": -84.33635867469803,
+  "adv_max_pp": -70.80698125693641
+ },
+ "per_cap": {
+  "overall": {
+   "4.548": {
+    "available_gain_sum": 0.10144008268159045,
+    "productive_rounds": 4,
+    "pooled_pct": {
+     "allocation_cover": 89.56699044883827,
+     "gib_cover": 91.97298994780833,
+     "first25": 100.0,
+     "uniform": 50.0,
+     "score_rank": 0.0
+    }
+   },
+   "4.75": {
+    "available_gain_sum": 0.10884190772775695,
+    "productive_rounds": 6,
+    "pooled_pct": {
+     "allocation_cover": 34.38751103687668,
+     "gib_cover": 13.460198234636463,
+     "first25": 65.61248896312333,
+     "uniform": 50.00000000000001,
+     "score_rank": 0.0
+    }
+   },
+   "4.953": {
+    "available_gain_sum": 0.061261605695225776,
+    "productive_rounds": 4,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 54.86767950160577,
+     "first25": 26.360171164102074,
+     "uniform": 50.0,
+     "score_rank": 73.63982883589793
+    }
+   },
+   "5.155": {
+    "available_gain_sum": 0.06045041498911209,
+    "productive_rounds": 5,
+    "pooled_pct": {
+     "allocation_cover": 58.90025218135205,
+     "gib_cover": 86.35665653595146,
+     "first25": 72.85258827175053,
+     "uniform": 51.16534934968942,
+     "score_rank": 100.0
+    }
+   },
+   "5.357": {
+    "available_gain_sum": 0.12546775652873005,
+    "productive_rounds": 6,
+    "pooled_pct": {
+     "allocation_cover": 45.14374539139911,
+     "gib_cover": 23.937410860922217,
+     "first25": 40.34489187312898,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   },
+   "5.559": {
+    "available_gain_sum": 0.21157387060076288,
+    "productive_rounds": 5,
+    "pooled_pct": {
+     "allocation_cover": 9.118965947154043,
+     "gib_cover": 84.8734827620662,
+     "first25": 1.0288724113293466,
+     "uniform": 54.68636627427594,
+     "score_rank": 100.0
+    }
+   },
+   "5.762": {
+    "available_gain_sum": 0.04401593290181207,
+    "productive_rounds": 4,
+    "pooled_pct": {
+     "allocation_cover": 26.04926575953015,
+     "gib_cover": 29.243334715832596,
+     "first25": 24.221785230213463,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   },
+   "5.964": {
+    "available_gain_sum": 0.01959435681608556,
+    "productive_rounds": 3,
+    "pooled_pct": {
+     "allocation_cover": 79.00715648876067,
+     "gib_cover": 21.745684668705703,
+     "first25": 0.0,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   },
+   "6.165": {
+    "available_gain_sum": 0.0,
+    "productive_rounds": 0,
+    "pooled_pct": null
+   },
+   "6.368": {
+    "available_gain_sum": 0.03066219571753523,
+    "productive_rounds": 2,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 0.0,
+     "first25": 0.0,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   }
+  },
+  "late": {
+   "4.548": {
+    "available_gain_sum": 0.001221597849987784,
+    "productive_rounds": 1,
+    "pooled_pct": {
+     "allocation_cover": 100.0,
+     "gib_cover": 100.0,
+     "first25": 100.0,
+     "uniform": 50.0,
+     "score_rank": 0.0
+    }
+   },
+   "4.75": {
+    "available_gain_sum": 0.01848277516814216,
+    "productive_rounds": 2,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 32.25018569201224,
+     "first25": 100.0,
+     "uniform": 50.0,
+     "score_rank": 0.0
+    }
+   },
+   "4.953": {
+    "available_gain_sum": 0.0,
+    "productive_rounds": 0,
+    "pooled_pct": null
+   },
+   "5.155": {
+    "available_gain_sum": 0.02072974177840266,
+    "productive_rounds": 2,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 80.06617038875103,
+     "first25": 80.06617038875103,
+     "uniform": 49.99999999999999,
+     "score_rank": 99.99999999999999
+    }
+   },
+   "5.357": {
+    "available_gain_sum": 0.04824081364420642,
+    "productive_rounds": 2,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 40.18786508767908,
+     "first25": 40.18786508767908,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   },
+   "5.559": {
+    "available_gain_sum": 0.012710408794228788,
+    "productive_rounds": 1,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 0.0,
+     "first25": 0.0,
+     "uniform": 50.00000000000001,
+     "score_rank": 100.00000000000001
+    }
+   },
+   "5.762": {
+    "available_gain_sum": 0.011465827338129496,
+    "productive_rounds": 1,
+    "pooled_pct": {
+     "allocation_cover": 100.00000000000001,
+     "gib_cover": 0.0,
+     "first25": 0.0,
+     "uniform": 50.00000000000001,
+     "score_rank": 100.00000000000001
+    }
+   },
+   "5.964": {
+    "available_gain_sum": 0.004260927046087009,
+    "productive_rounds": 2,
+    "pooled_pct": {
+     "allocation_cover": 3.462025541783856,
+     "gib_cover": 100.0,
+     "first25": 0.0,
+     "uniform": 50.0,
+     "score_rank": 100.0
+    }
+   },
+   "6.165": {
+    "available_gain_sum": 0.0,
+    "productive_rounds": 0,
+    "pooled_pct": null
+   },
+   "6.368": {
+    "available_gain_sum": 0.023204419889502764,
+    "productive_rounds": 1,
+    "pooled_pct": {
+     "allocation_cover": 0.0,
+     "gib_cover": 0.0,
+     "first25": 0.0,
+     "uniform": 50.00000000000001,
+     "score_rank": 100.00000000000001
+    }
+   }
+  }
+ },
+ "target_final_rounds": {
+  "5.155": {
+   "round": 174,
+   "recovered_gain": {
+    "full_batch": 0.016597510373443983,
+    "allocation_cover": 0.0,
+    "gib_cover": 0.016597510373443983,
+    "first25": 0.016597510373443983,
+    "uniform": 0.008298755186721992,
+    "score_rank": 0.016597510373443983
+   }
+  },
+  "5.762": {
+   "round": 149,
+   "recovered_gain": {
+    "full_batch": 0.011465827338129496,
+    "allocation_cover": 0.011465827338129496,
+    "gib_cover": 0.0,
+    "first25": 0.0,
+    "uniform": 0.005732913669064748,
+    "score_rank": 0.011465827338129496
+   }
+  }
+ },
+ "indicators": {
+  "overall_margin_met": 0,
+  "late_margin_met": 0,
+  "overall_no_advantage": 1
+ }
+}

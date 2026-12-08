@@ -1,0 +1,1 @@
+{"t": "2026-12-05T12:00", "exp": "E-0012", "outcome": "kill", "computed_verdict": "kill", "auditor_verdict": "kill", "audit_pass": true, "evidence": ["experiments/E-0012/verdict.json", "experiments/E-0012/audit.md"], "claims": ["C-0031"], "note": "the gain is inside the noise at 200 units; rival explanation fits", "override": "", "audit": "pass"}

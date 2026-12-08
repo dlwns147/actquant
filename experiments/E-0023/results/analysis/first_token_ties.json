@@ -1,0 +1,97 @@
+{
+ "n_flagged": 9,
+ "n_exact_ties": 9,
+ "all_resolved_as_ties": true,
+ "rows": [
+  {
+   "cfg": "grid344",
+   "task": "kilt_nq",
+   "cluster": "nq|who were the three elves who got rings",
+   "gen_first": 508,
+   "gen_first_logit": 22.125,
+   "max_logit": 22.125,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "grid344",
+   "task": "kilt_nq",
+   "cluster": "nq|when did the government change the retirement age",
+   "gen_first": 220,
+   "gen_first_logit": 25.625,
+   "max_logit": 25.625,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "knap7",
+   "task": "kilt_nq",
+   "cluster": "nq|who has access to the presidential daily briefing",
+   "gen_first": 279,
+   "gen_first_logit": 27.875,
+   "max_logit": 27.875,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "knap7",
+   "task": "kilt_nq",
+   "cluster": "nq|where did the last name edwards come from",
+   "gen_first": 504,
+   "gen_first_logit": 29.0,
+   "max_logit": 29.0,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "knap7",
+   "task": "kilt_nq",
+   "cluster": "nq|creating appropriation bills falls under which power of congress",
+   "gen_first": 576,
+   "gen_first_logit": 33.5,
+   "max_logit": 33.5,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "grid89",
+   "task": "kilt_nq",
+   "cluster": "nq|what does it mean when your baby comes out feet first",
+   "gen_first": 508,
+   "gen_first_logit": 29.875,
+   "max_logit": 29.875,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "grid89",
+   "task": "kilt_hotpotqa",
+   "cluster": "hotpotqa|the ranters were a loose collection of radical so called heretics whose main objection was with what major division of christendom",
+   "gen_first": 279,
+   "gen_first_logit": 26.75,
+   "max_logit": 26.75,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "knap13",
+   "task": "kilt_nq",
+   "cluster": "nq|created propaganda to support the war effort encourage the sale of war bonds",
+   "gen_first": 10341,
+   "gen_first_logit": 25.625,
+   "max_logit": 25.625,
+   "exact_tie": true,
+   "n_tied": 2
+  },
+  {
+   "cfg": "knap13",
+   "task": "kilt_triviaqa",
+   "cluster": "triviaqa|what was the capital of poland prior to warsaw",
+   "gen_first": 730,
+   "gen_first_logit": 29.75,
+   "max_logit": 29.75,
+   "exact_tie": true,
+   "n_tied": 2
+  }
+ ]
+}

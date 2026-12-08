@@ -1,0 +1,15 @@
+{
+ "script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py",
+ "script_sha256": "1cd51d3a49d952b438b3a2d2fd5f70027855229b635b93ad61ab383e9f3ab779",
+ "slurm_job_id": null,
+ "host": "66cb00fe0153",
+ "cwd": "/NAS/SJ/actquant/search",
+ "NR": 10000,
+ "seeds": [
+  17,
+  31,
+  53
+ ],
+ "run_nonce": "1243461f88eadc17",
+ "job_id_note": "SLURM_JOB_ID is not exported into the docker container; the scheduler log links job id, container id (= host) and this run_nonce"
+}

@@ -1,0 +1,322 @@
+7c7,12
+< contributions; (6) independent integer byte recount of every comparator at all budgets; (7) auxiliary FP16 / stop-evidence inventory."""
+---
+> contributions; (6) independent integer byte recount of every comparator at all budgets; (7) auxiliary FP16 / stop-evidence inventory.
+> Audit round 1 fixes: rows are paired by dataset row index (HELMET 'i', LongBench '_id') and EVERY scored row is kept, as the official
+> scorer does (utils/helmet.py: task score = mean over all rows); repeated prompts stay inside their query cluster.  The identical-weight
+> check runs through the production bootstrap path, with a hand-counted positive control.  Budget caps are the 3-decimal strings used
+> by the selection code (twin/qwen3_finals.py lines 28/41: knapsack feasible iff memory_GiB <= float(budget)).  Eligibility loss =
+> feasible under the project formula AND infeasible under the recount."""
+30c35,37
+<            slurm_job_id=os.environ.get('SLURM_JOB_ID'), host=os.uname().nodename, cwd=os.getcwd(), NR=NR, seeds=SEEDS)
+---
+>            slurm_job_id=os.environ.get('SLURM_JOB_ID'), host=os.uname().nodename, cwd=os.getcwd(), NR=NR, seeds=SEEDS,
+>            run_nonce=hashlib.sha256(os.urandom(16)).hexdigest()[:16],
+>            job_id_note='SLURM_JOB_ID is not exported into the docker container; the scheduler log links job id, container id (= host) and this run_nonce')
+47a55,57
+> def panel_pair(C, S, N, wa, wb):
+>     """PRODUCTION paired-panel path (used by section 4 and by fixture F1): task means under one count matrix, both macros, difference."""
+>     tm = task_means(C, S, N); ca = macro(tm, wa); cb = macro(tm, wb); return tm, ca, cb, cb - ca
+55c65,72
+< FX['F1_identical_weights_zero_diff'] = bool(np.all(macro(tmx, W8) - macro(tmx, W8) == 0))
+---
+> W8copy = {t: float(v) for t, v in W8.items()}                       # a distinct weight object fed through the production path
+> _, _, _, dx = panel_pair(Cx, Sx, Nx, W8, W8copy)
+> FX['F1_identical_weights_zero_diff'] = bool(np.all(dx == 0))
+> # positive control (hand-counted): task A diffs {unit0: +100, unit1: 0} -> mean 50; task B diffs {0, 0} -> mean 0;
+> # panel a = all weight on A, panel b = all weight on B  ->  b - a = -50 exactly with the all-ones count vector
+> _, _, _, dpc = panel_pair(np.ones((1, 2), np.int32), {'A': np.array([100., 0.]), 'B': np.zeros(2)}, {'A': np.ones(2), 'B': np.ones(2)},
+>                           {'A': 1.0, 'B': 0.0}, {'A': 0.0, 'B': 1.0})
+> FX['F1d_positive_control_minus50'] = dict(got=float(dpc[0]), hand=-50.0, ok=bool(dpc[0] == -50.0))
+62a80,81
+> def kivi_packed_bytes(n_codes, bits):              # KIVI runtime layout (quant/kivi_utils/new_pack.py): 32//bits codes per int32 word
+>     return int(math.ceil(n_codes / (32 // bits))) * 4
+68a88
+> FX['F4b_kivi_word_3bit'] = dict(n10=kivi_packed_bytes(10, 3), n11=kivi_packed_bytes(11, 3), hand=(4, 8), ok=(kivi_packed_bytes(10, 3), kivi_packed_bytes(11, 3)) == (4, 8))
+81,82c101,104
+< FX['all_pass'] = bool(FX['F1_identical_weights_zero_diff'] and FX['F1b_W8_equals_family_macro'] and FX['F1c_weights_sum_to_one'] and
+<                       all(FX[k]['ok'] for k in ('F2_odd_4bit_codes', 'F2b_33_4bit_codes', 'F3_partial_group', 'F4_padded_mask')) and FX['F5_ok'] and
+---
+> FX['F6_note'] = ('the stop classifier reads only finish-reason labels; it never inspects the answer or its reference, so it cannot '
+>                  'recognise a correct partial answer. It is NOT used for score attribution; the archive stop diagnostic stays inconclusive.')
+> FX['all_pass'] = bool(FX['F1_identical_weights_zero_diff'] and FX['F1d_positive_control_minus50']['ok'] and FX['F1b_W8_equals_family_macro'] and FX['F1c_weights_sum_to_one'] and
+>                       all(FX[k]['ok'] for k in ('F2_odd_4bit_codes', 'F2b_33_4bit_codes', 'F3_partial_group', 'F4_padded_mask', 'F4b_kivi_word_3bit')) and FX['F5_ok'] and
+92a115
+> def rowkey(t, x): return f"i:{x['i']}" if t[0] == 'H' else f"id:{x['_id']}"      # dataset row identity (HELMET item index / LongBench _id)
+93a117,118
+>     """Every scored row is kept (official rule: utils/helmet.py pred_helmet scores a task as the mean over ALL rows; repeated prompts are
+>     distinct dataset items with their own 'i'/'id').  Duplicate prompt hashes are inventoried, and their outputs/scores compared."""
+98c123
+<         xs = [json.loads(l) for l in open(f) if l.strip()]; inv[t] = dict(rows=len(xs), scored=sum('score' in x for x in xs))
+---
+>         xs = [json.loads(l) for l in open(f) if l.strip()]; sc = [x for x in xs if 'score' in x]
+100,101c125,138
+<         for x in xs:
+<             if 'score' in x: o[t][x['input_sha256']] = x          # archive semantics: last row per prompt hash wins
+---
+>         for x in sc:
+>             k = rowkey(t, x); assert k not in o[t], (f, k); o[t][k] = x
+>         g = collections.defaultdict(list)
+>         for x in sc: g[x['input_sha256']].append(x)
+>         dup = {h: v for h, v in g.items() if len(v) > 1}
+>         inv[t] = dict(rows=len(xs), scored=len(sc), unique_prompt_hashes=len(g), dup_hashes=len(dup), dup_extra_rows=sum(len(v) - 1 for v in dup.values()),
+>                       dup_identical_output=sum(len({str(x.get('output', x.get('pred'))) for x in v}) == 1 for v in dup.values()),
+>                       dup_identical_score=sum(len({float(x['score']) for x in v}) == 1 for v in dup.values()),
+>                       dup_distinct_row_ids=sum(len({rowkey(t, x) for x in v}) == len(v) for v in dup.values()),
+>                       dup_same_run_id=sum(len({x.get('run_id') for x in v}) == 1 for v in dup.values()))
+>         rj = os.path.join(os.path.dirname(f), 'result.json') if t[0] == 'H' else None     # official per-task score (HELMET only)
+>         if rj and os.path.exists(rj):
+>             off = json.load(open(rj)).get(t[2:]); mine = round(100 * float(np.mean([float(x['score']) for x in sc])), 2)
+>             inv[t]['official_score'] = off; inv[t]['all_rows_mean'] = mine; inv[t]['official_matches_all_rows'] = (off is not None and abs(off - mine) < 0.006)
+108c145,155
+< jdump(INV, 'inventory.json')
+---
+> DUPSUM = dict(total_dup_extra_rows=sum(v['dup_extra_rows'] for a in INV.values() for v in a.values()),
+>               dup_groups=sum(v['dup_hashes'] for a in INV.values() for v in a.values()),
+>               dup_groups_identical_output=sum(v['dup_identical_output'] for a in INV.values() for v in a.values()),
+>               dup_groups_identical_score=sum(v['dup_identical_score'] for a in INV.values() for v in a.values()),
+>               dup_groups_distinct_row_ids=sum(v['dup_distinct_row_ids'] for a in INV.values() for v in a.values()),
+>               dup_groups_same_run=sum(v['dup_same_run_id'] for a in INV.values() for v in a.values()),
+>               helmet_official_scores_checked=sum('official_matches_all_rows' in v for a in INV.values() for v in a.values()),
+>               helmet_official_scores_matching_all_rows_mean=sum(bool(v.get('official_matches_all_rows')) for a in INV.values() for v in a.values()),
+>               rule='official scorer (utils/helmet.py pred_helmet): one row per dataset item i, task score = mean over all rows; no deduplication')
+> P('duplicate-prompt inventory', json.dumps(DUPSUM))
+> jdump(INV, 'inventory.json'); jdump(DUPSUM, 'duplicates.json')
+127c174,179
+< DATA = {}; PAIR = {}
+---
+> # Two pairing rules over the same archived rows (audit r0, blocking 4):
+> #   'all'   (PRIMARY) = official scorer rule: every dataset row (HELMET 'i' / LongBench '_id') is one observation, paired across arms by row id;
+> #                       repeated prompts are distinct items and stay inside their query cluster (same cluster key -> same resampling unit).
+> #   'dedup' (published-replay) = tests/analysis/power_read.py:14 rule that produced the charter's published contrasts: a dict keyed by
+> #                       input_sha256, i.e. one row per distinct prompt (last row wins), paired by prompt hash.
+> DATA = {'all': {}, 'dedup': {}}; PAIR = {}
+129c181
+<     R0, R1 = RAW[(B, 's0le')], RAW[(B, 'knap')]; DATA[B] = {}; PAIR[B] = {}
+---
+>     R0, R1 = RAW[(B, 's0le')], RAW[(B, 'knap')]; DATA['all'][B] = {}; DATA['dedup'][B] = {}; PAIR[B] = {}
+132,133c184,189
+<         PAIR[B][t] = dict(paired=len(ks), only_s0le=len(set(R0[t]) - set(ks)), only_knap=len(set(R1[t]) - set(ks)))
+<         DATA[B][t] = [(qkey(t, h, R0[t][h]), 100 * float(R1[t][h]['score']) - 100 * float(R0[t][h]['score'])) for h in ks]
+---
+>         H0 = {x['input_sha256']: x for x in R0[t].values()}; H1 = {x['input_sha256']: x for x in R1[t].values()}; hs = sorted(set(H0) & set(H1))
+>         PAIR[B][t] = dict(paired_rows=len(ks), only_s0le=len(set(R0[t]) - set(ks)), only_knap=len(set(R1[t]) - set(ks)),
+>                           prompt_hash_mismatch=sum(R0[t][k]['input_sha256'] != R1[t][k]['input_sha256'] for k in ks),
+>                           paired_unique_prompts=len(hs))
+>         DATA['all'][B][t] = [(qkey(t, R0[t][k]['input_sha256'], R0[t][k]), 100 * float(R1[t][k]['score']) - 100 * float(R0[t][k]['score'])) for k in ks]
+>         DATA['dedup'][B][t] = [(qkey(t, h, H0[h]), 100 * float(H1[h]['score']) - 100 * float(H0[h]['score'])) for h in hs]
+135c191,192
+< units = sorted({q for B in BL for t in TASKS for q, _ in DATA[B][t]}); ix = {u: i for i, u in enumerate(units)}; U = len(units)
+---
+> units = sorted({q for B in BL for t in TASKS for q, _ in DATA['all'][B][t]}); ix = {u: i for i, u in enumerate(units)}; U = len(units)
+> assert {q for B in BL for t in TASKS for q, _ in DATA['dedup'][B][t]} <= set(units)
+139c196
+<         for q, _ in DATA[B][t]: mem[q].add(t)
+---
+>         for q, _ in DATA['all'][B][t]: mem[q].add(t)
+144,148c201,207
+< for B in BL:
+<     S = {t: np.zeros(U) for t in TASKS}; N = {t: np.zeros(U) for t in TASKS}
+<     for t in TASKS:
+<         for q, d in DATA[B][t]: S[t][ix[q]] += d; N[t][ix[q]] += 1
+<     SN[B] = (S, N)
+---
+> for rule in DATA:
+>     SN[rule] = {}
+>     for B in BL:
+>         S = {t: np.zeros(U) for t in TASKS}; N = {t: np.zeros(U) for t in TASKS}
+>         for t in TASKS:
+>             for q, d in DATA[rule][B][t]: S[t][ix[q]] += d; N[t][ix[q]] += 1
+>         SN[rule][B] = (S, N)
+150c209,210
+< jdump({'n_units': U, 'strata': {'+'.join(k): len(v) for k, v in sorted(g.items())}, 'key_notes': dict(KN_)}, 'units.json')
+---
+> jdump({'n_units': U, 'strata': {'+'.join(k): len(v) for k, v in sorted(g.items())}, 'key_notes': dict(KN_),
+>        'repeat_units': {f'{B}|{t}': int(sum(1 for c in collections.Counter(q for q, _ in DATA['all'][B][t]).values() if c > 1)) for B in TARGETS for t in TASKS}}, 'units.json')
+157,162c217,225
+< for B in BL:
+<     S, N = SN[B]; tm = task_means(np.ones((1, U), np.int32), S, N)
+<     POINT[B] = dict(c8=float(macro(tm, W8)[0]), c6=float(macro(tm, W6)[0]), task={t: float(tm[t][0]) for t in TASKS})
+<     POINT[B]['diff'] = POINT[B]['c6'] - POINT[B]['c8']
+< for B, v in PUB.items():
+<     KA[f'contrast_{B}'] = dict(reproduced=round(POINT[B]['c8'], 4), published=v, match_2dp=abs(round(POINT[B]['c8'], 2) - v) < 0.005)
+---
+> for rule in DATA:
+>     POINT[rule] = {}
+>     for B in BL:
+>         S, N = SN[rule][B]; tm = task_means(np.ones((1, U), np.int32), S, N)
+>         POINT[rule][B] = dict(c8=float(macro(tm, W8)[0]), c6=float(macro(tm, W6)[0]), task={t: float(tm[t][0]) for t in TASKS})
+>         POINT[rule][B]['diff'] = POINT[rule][B]['c6'] - POINT[rule][B]['c8']
+> for B, v in PUB.items():   # the published numbers were computed under the dedup rule (power_read.py); gate on that replay
+>     KA[f'contrast_{B}'] = dict(reproduced_dedup_rule=round(POINT['dedup'][B]['c8'], 4), published=v, match_2dp=abs(round(POINT['dedup'][B]['c8'], 2) - v) < 0.005,
+>                                all_rows_rule=round(POINT['all'][B]['c8'], 4))
+174c237
+< # archived HELMET-200 TREC coarse rows (A100 verdict) for the same arms, for comparison only
+---
+> # archived HELMET-200 TREC coarse rows (A100 verdict) for the same arms, for comparison only (all rows)
+178a242,243
+> KA['budget_labels'] = {B: dict(archive_index=b, s0le_arch_idx=b, knap_arch_idx=2 * b + 1, label_source='archs.csv budget string (twin/qwen3_finals.py f"{x:.3f}")',
+>                                charter_label={'5.559': '5.560', '6.165': '6.166'}.get(B, B)) for B, b in BUD.items()}
+180c245
+< if not KA['all_contrasts_match']: P('PUBLISHED CONTRASTS NOT REPRODUCED -> abort'); sys.exit(3)
+---
+> if not KA['all_pass']: P('KNOWN ANSWERS NOT REPRODUCED (contrasts or TREC accuracies) -> abort'); sys.exit(3)
+182,218c247,263
+< # ---------------------------------------------------------------- (4) joint bootstrap
+< P('=== (4) joint query-cluster bootstrap')
+< REP = {B: dict(c8=[], c6=[], d=[]) for B in BL}; TM = {B: {t: [] for t in TASKS} for B in BL}; ZERO_OK = True; SEEDQ = {}
+< for sd in SEEDS:
+<     rng = np.random.default_rng(sd); per = {B: dict(d=[]) for B in BL}
+<     for c0 in range(0, NR, CH):
+<         C = draw_counts(STRATA, min(CH, NR - c0), rng, U)
+<         for B in BL:
+<             S, N = SN[B]; tm = task_means(C, S, N); c8 = macro(tm, W8); c6 = macro(tm, W6)
+<             ZERO_OK &= bool(np.all(macro(tm, W8) - c8 == 0))
+<             REP[B]['c8'].append(c8); REP[B]['c6'].append(c6); REP[B]['d'].append(c6 - c8); per[B]['d'].append(c6 - c8)
+<             for t in TASKS: TM[B][t].append(tm[t])
+<     SEEDQ[sd] = {B: list(np.nanpercentile(np.concatenate(per[B]['d']), [2.5, 97.5])) for B in BL}
+< RES = {}
+< for B in BL:
+<     r = {k: np.concatenate(v) for k, v in REP[B].items()}; nan = {k: int(np.isnan(v).sum()) for k, v in r.items()}
+<     q = {k: list(np.nanpercentile(v, [2.5, 97.5])) for k, v in r.items()}
+<     p = POINT[B]
+<     RES[B] = dict(c8=p['c8'], c8_ci=q['c8'], c6=p['c6'], c6_ci=q['c6'], diff=p['diff'], diff_ci=q['d'], diff_covers_zero=bool(q['d'][0] <= 0 <= q['d'][1]),
+<                   sign8=int(np.sign(round(p['c8'], 10))), sign6=int(np.sign(round(p['c6'], 10))), sign_match=bool(np.sign(p['c8']) == np.sign(p['c6'])),
+<                   nan=nan, seed_diff_ci={sd: SEEDQ[sd][B] for sd in SEEDS}, n_reps=len(r['d']))
+<     P(f'{B}: 8fam {p["c8"]:+.3f} [{q["c8"][0]:+.3f},{q["c8"][1]:+.3f}]  6task {p["c6"]:+.3f} [{q["c6"][0]:+.3f},{q["c6"][1]:+.3f}]  '
+<       f'6-8 {p["diff"]:+.3f} [{q["d"][0]:+.3f},{q["d"][1]:+.3f}] covers0={RES[B]["diff_covers_zero"]} signmatch={RES[B]["sign_match"]}')
+< PRIMARY1 = int(sum(bool(RES[B]['diff_covers_zero']) for B in TARGETS))
+< SUMM1 = dict(zero_diff_identical_weights_every_replicate=ZERO_OK, target_budgets_with_interval_covering_zero=PRIMARY1,
+<              ten_budget_sign_matches=int(sum(RES[B]['sign_match'] for B in BL)),
+<              targets={B: {k: RES[B][k] for k in ('c8', 'c6', 'diff', 'diff_ci', 'diff_covers_zero', 'sign_match')} for B in TARGETS})
+< P(json.dumps(SUMM1, indent=1, default=str)); jdump(RES, 'panel_results.json'); jdump(SUMM1, 'panel_summary.json')
+< # per-replicate csv at targets (raw)
+< for B in TARGETS:
+<     np.savez_compressed(f'{OUT}/reps_{B}.npz', c8=np.concatenate(REP[B]['c8']), c6=np.concatenate(REP[B]['c6']), d=np.concatenate(REP[B]['d']))
+< 
+< # ---------------------------------------------------------------- (5) per-task contributions
+< P('=== (5) per-task contributions')
+< CON = {}
+< with open(f'{OUT}/per_task.csv', 'w') as f:
+<     wr = csv.writer(f); wr.writerow(['budget', 'task', 'n_pairs', 'mean_diff_pts', 'ci_lo', 'ci_hi', 'w8', 'contrib8', 'w6', 'contrib6'])
+---
+> # ---------------------------------------------------------------- (4) joint bootstrap, (5) per-task contributions -- per pairing rule
+> ZERO_OK = True; RESALL = {}; SUMMALL = {}; CONALL = {}
+> for rule in ('all', 'dedup'):
+>     sfx = '' if rule == 'all' else '_dedup'
+>     P(f'=== (4) joint query-cluster bootstrap [rule={rule}]')
+>     REP = {B: dict(c8=[], c6=[], d=[]) for B in BL}; TM = {B: {t: [] for t in TASKS} for B in BL}; SEEDQ = {}
+>     for sd in SEEDS:
+>         rng = np.random.default_rng(sd); per = {B: dict(d=[]) for B in BL}       # same seeds -> identical count vectors for both rules
+>         for c0 in range(0, NR, CH):
+>             C = draw_counts(STRATA, min(CH, NR - c0), rng, U)
+>             for B in BL:
+>                 S, N = SN[rule][B]; tm, c8, c6, _ = panel_pair(C, S, N, W8, W6)
+>                 ZERO_OK &= bool(np.all(panel_pair(C, S, N, W8, W8copy)[3] == 0))     # same production path, identical weights
+>                 REP[B]['c8'].append(c8); REP[B]['c6'].append(c6); REP[B]['d'].append(c6 - c8); per[B]['d'].append(c6 - c8)
+>                 for t in TASKS: TM[B][t].append(tm[t])
+>         SEEDQ[sd] = {B: list(np.nanpercentile(np.concatenate(per[B]['d']), [2.5, 97.5])) for B in BL}
+>     RES = {}
+220,229c265,295
+<         CON[B] = {}
+<         for t in TASKS:
+<             mt = POINT[B]['task'][t]; a = np.concatenate(TM[B][t]); lo, hi = np.nanpercentile(a, [2.5, 97.5])
+<             CON[B][t] = dict(mean=mt, ci=[lo, hi], c8=W8[t] * mt, c6=W6[t] * mt)
+<             wr.writerow([B, t, len(DATA[B][t]), f'{mt:.4f}', f'{lo:.4f}', f'{hi:.4f}', f'{W8[t]:.5f}', f'{W8[t]*mt:.4f}', f'{W6[t]:.5f}', f'{W6[t]*mt:.4f}'])
+<         CON[B]['json_kv_contrib8'] = CON[B]['H:json_kv']['c8']; CON[B]['json_kv_contrib6'] = CON[B]['H:json_kv']['c6']
+<         CON[B]['remaining8_after_json_kv'] = POINT[B]['c8'] - CON[B]['json_kv_contrib8']; CON[B]['remaining6_after_json_kv'] = POINT[B]['c6'] - CON[B]['json_kv_contrib6']
+<         P(B, 'json_kv contrib 8fam %+.3f 6task %+.3f | remaining 8fam %+.3f 6task %+.3f' % (CON[B]['json_kv_contrib8'], CON[B]['json_kv_contrib6'],
+<                                                                                          CON[B]['remaining8_after_json_kv'], CON[B]['remaining6_after_json_kv']))
+< jdump(CON, 'contributions.json')
+---
+>         r = {k: np.concatenate(v) for k, v in REP[B].items()}; nan = {k: int(np.isnan(v).sum()) for k, v in r.items()}
+>         q = {k: list(np.nanpercentile(v, [2.5, 97.5])) for k, v in r.items()}
+>         p = POINT[rule][B]
+>         RES[B] = dict(c8=p['c8'], c8_ci=q['c8'], c6=p['c6'], c6_ci=q['c6'], diff=p['diff'], diff_ci=q['d'], diff_covers_zero=bool(q['d'][0] <= 0 <= q['d'][1]),
+>                       sign8=int(np.sign(round(p['c8'], 10))), sign6=int(np.sign(round(p['c6'], 10))), sign_match=bool(np.sign(p['c8']) == np.sign(p['c6'])),
+>                       nan=nan, seed_diff_ci={sd: SEEDQ[sd][B] for sd in SEEDS}, n_reps=len(r['d']))
+>         P(f'[{rule}] {B}: 8fam {p["c8"]:+.3f} [{q["c8"][0]:+.3f},{q["c8"][1]:+.3f}]  6task {p["c6"]:+.3f} [{q["c6"][0]:+.3f},{q["c6"][1]:+.3f}]  '
+>           f'6-8 {p["diff"]:+.3f} [{q["d"][0]:+.3f},{q["d"][1]:+.3f}] covers0={RES[B]["diff_covers_zero"]} signmatch={RES[B]["sign_match"]}')
+>     PR = int(sum(bool(RES[B]['diff_covers_zero']) for B in TARGETS))
+>     SUMM1 = dict(rule=rule, zero_diff_identical_weights_every_replicate=ZERO_OK, target_budgets_with_interval_covering_zero=PR,
+>                  ten_budget_sign_matches=int(sum(RES[B]['sign_match'] for B in BL)),
+>                  targets={B: {k: RES[B][k] for k in ('c8', 'c6', 'diff', 'diff_ci', 'diff_covers_zero', 'sign_match')} for B in TARGETS})
+>     P(json.dumps(SUMM1, indent=1, default=str)); jdump(RES, f'panel_results{sfx}.json'); jdump(SUMM1, f'panel_summary{sfx}.json')
+>     for B in TARGETS:
+>         np.savez_compressed(f'{OUT}/reps_{B}{sfx}.npz', c8=np.concatenate(REP[B]['c8']), c6=np.concatenate(REP[B]['c6']), d=np.concatenate(REP[B]['d']))
+>     P(f'=== (5) per-task contributions [rule={rule}]')
+>     CON = {}
+>     with open(f'{OUT}/per_task{sfx}.csv', 'w') as f:
+>         wr = csv.writer(f); wr.writerow(['budget', 'task', 'n_pairs', 'mean_diff_pts', 'ci_lo', 'ci_hi', 'w8', 'contrib8', 'w6', 'contrib6'])
+>         for B in BL:
+>             CON[B] = {}
+>             for t in TASKS:
+>                 mt = POINT[rule][B]['task'][t]; a = np.concatenate(TM[B][t]); lo, hi = np.nanpercentile(a, [2.5, 97.5])
+>                 CON[B][t] = dict(mean=mt, ci=[lo, hi], c8=W8[t] * mt, c6=W6[t] * mt)
+>                 wr.writerow([B, t, len(DATA[rule][B][t]), f'{mt:.4f}', f'{lo:.4f}', f'{hi:.4f}', f'{W8[t]:.5f}', f'{W8[t]*mt:.4f}', f'{W6[t]:.5f}', f'{W6[t]*mt:.4f}'])
+>             CON[B]['json_kv_contrib8'] = CON[B]['H:json_kv']['c8']; CON[B]['json_kv_contrib6'] = CON[B]['H:json_kv']['c6']
+>             CON[B]['remaining8_after_json_kv'] = POINT[rule][B]['c8'] - CON[B]['json_kv_contrib8']; CON[B]['remaining6_after_json_kv'] = POINT[rule][B]['c6'] - CON[B]['json_kv_contrib6']
+>             P(rule, B, 'json_kv contrib 8fam %+.3f 6task %+.3f | remaining 8fam %+.3f 6task %+.3f' % (CON[B]['json_kv_contrib8'], CON[B]['json_kv_contrib6'],
+>                                                                                              CON[B]['remaining8_after_json_kv'], CON[B]['remaining6_after_json_kv']))
+>     jdump(CON, f'contributions{sfx}.json'); RESALL[rule] = RES; SUMMALL[rule] = SUMM1; CONALL[rule] = CON
+> PRIMARY1 = SUMMALL['all']['target_budgets_with_interval_covering_zero']; RES = RESALL['all']
+236c302
+< def recount(a, const='code'):
+---
+> def recount(a, const='code', kvpack='dense'):
+242c308
+<     br = collections.Counter()
+---
+>     br = collections.Counter(); kp = packed_bytes if kvpack == 'dense' else kivi_packed_bytes
+264c330
+<                     br['k_codes'] += dim * (full_g * packed_bytes(gs, bits) + (packed_bytes(rem, bits) if rem else 0)); br['k_meta'] += dim * ng * 4
+---
+>                     br['k_codes'] += dim * (full_g * kp(gs, bits) + (kp(rem, bits) if rem else 0)); br['k_meta'] += dim * ng * 4
+266c332
+<                     br['v_codes'] += ntok * nh * sum(packed_bytes(min(gs, (H - pd) - j), bits) for j in range(0, H - pd, gs)); br['v_meta'] += ntok * nh * group_meta_bytes(H - pd, gs)
+---
+>                     br['v_codes'] += ntok * nh * sum(kp(min(gs, (H - pd) - j), bits) for j in range(0, H - pd, gs)); br['v_meta'] += ntok * nh * group_meta_bytes(H - pd, gs)
+282,283c348,349
+<     rc, br = recount(x['a'], 'code'); rd, _ = recount(x['a'], 'deployed')
+<     bb = int(math.floor(float(x['budget']) * 2 ** 30)); half = int(0.0005 * 2 ** 30)
+---
+>     rc, br = recount(x['a'], 'code'); rd, _ = recount(x['a'], 'deployed'); rk, _ = recount(x['a'], 'deployed', 'kivi')
+>     bb = int(math.floor(float(x['budget']) * 2 ** 30))   # cap = float(3-decimal string) GiB exactly (twin/qwen3_finals.py:41); bytes <= B*2^30 <=> bytes <= floor
+286c352
+<                     recount_bytes=rc, recount_deployed_bytes=rd, disc_bytes=rc - code, disc_pct_budget=100 * (rc - code) / bb,
+---
+>                     recount_bytes=rc, recount_deployed_bytes=rd, recount_kivi_word_bytes=rk, disc_bytes=rc - code, disc_deployed_pct_budget=100 * (rd - code) / bb, disc_kivi_word_pct_budget=100 * (rk - code) / bb, disc_pct_budget=100 * (rc - code) / bb,
+288,289c354,355
+<                     feasible_code=code <= bb, feasible_recount=rc <= bb, feasible_recount_deployed=rd <= bb,
+<                     feasible_recount_low_budget=rc <= bb - half, breakdown=br))
+---
+>                     feasible_code=code <= bb, feasible_recount=rc <= bb, feasible_recount_deployed=rd <= bb, feasible_recount_kivi_word=rk <= bb,
+>                     slack_code=bb - code, slack_recount=bb - rc, slack_deployed=bb - rd, slack_kivi_word=bb - rk, breakdown=br))
+294c360
+<                   knap_minus_s0le_deployed=k['recount_deployed_bytes'] - s['recount_deployed_bytes'])
+---
+>                   knap_minus_s0le_deployed=k['recount_deployed_bytes'] - s['recount_deployed_bytes'], knap_minus_s0le_kivi_word=k['recount_kivi_word_bytes'] - s['recount_kivi_word_bytes'])
+295a362
+>     ORD[B]['order_reversed_any_convention'] = bool(any(np.sign(ORD[B]['knap_minus_s0le_code']) != np.sign(ORD[B][k]) for k in ('knap_minus_s0le_recount', 'knap_minus_s0le_deployed', 'knap_minus_s0le_kivi_word')))
+297c364
+<         (r['feasible_code'] != r['feasible_recount'] or ORD[r['budget']]['order_reversed'])]
+---
+>         ((r['feasible_code'] and not r['feasible_recount']) or ORD[r['budget']]['order_reversed'])]     # eligibility LOSS only (audit r0)
+301c368,378
+<              note='budget_bytes = floor(published 3-decimal GiB x 2^30); the unrounded original budget is not stored in archs.csv')
+---
+>              eligibility_under_each_convention={f"{r['arm']}@{r['budget']}": dict(code=r['feasible_code'], recount_rotary_cache=r['feasible_recount'],
+>                  recount_inv_freq_only=r['feasible_recount_deployed'], recount_kivi_word=r['feasible_recount_kivi_word']) for r in MEM if r['budget'] in TARGETS},
+>              eligibility_status='UNRESOLVED: the target knapsack configurations are feasible under the project formula (the accounting the selection used) '
+>                                 'and under the inv_freq-only recount, infeasible under the rotary-cache recount; no recount matches the runtime layout',
+>              cap_source='twin/qwen3_finals.py: budgets are the 3-decimal strings f"{a + p*(b-a):.3f}" (line 28) and the knapsack is selected with '
+>                         'TOT <= float(bb) in GiB (line 41); the cap is therefore exactly float(budget) * 2^30 bytes, and budget_bytes = floor of that is exact '
+>                         'for integer byte counts (no rounding uncertainty)',
+>              runtime_layout_facts=['weights are NOT packed at runtime (model/replace.py: packing=False, simulated quantization in fp16), so no deployed weight layout exists to verify',
+>                                    'KIVI KV codes are packed 32//bits per int32 word (quant/kivi_utils/new_pack.py: feat_per_int = 32 // bits), i.e. 10 codes per word at 3 bits; variant recount_kivi_word uses this',
+>                                    'the KIVI attention sink is rounded up to a multiple of residual_length (model/KIVICache.py _sink_len: 8 -> 128 tokens) and the K residual is T mod residual_length; none of the recounts models this',
+>                                    'transformers 4.51.3 Qwen3RotaryEmbedding registers only inv_freq (non-persistent) and computes cos/sin per forward; the project formula counts a max_position_embeddings x head_dim fp16 table'])
+304c381
+<             'feasible_code', 'feasible_recount', 'feasible_recount_deployed', 'feasible_recount_low_budget']
+---
+>             'feasible_code', 'feasible_recount', 'feasible_recount_deployed', 'recount_kivi_word_bytes', 'feasible_recount_kivi_word', 'slack_code', 'slack_recount', 'slack_deployed', 'slack_kivi_word']

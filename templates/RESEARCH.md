@@ -1,0 +1,24 @@
+# RESEARCH.md — {project} (PI state page; rewritten, not appended; <= 5 KB)
+
+Updated: {date}
+
+## Now
+<!-- What runs and why, what to do when it ends, the next action. Overwrite every time. -->
+- Method in use: (one line: what "ours" is right now; a summary loses this first)
+- Running: (experiment, run ids, executor / Codex calls — and what to do when each ends)
+- Just finished / reply owed: (the last thing done; any answer the user is still owed)
+- Armed wait: (`python3 scripts/watch.py --until HH:MM [--ok ...]`)
+- Next: (the next action and its trigger)
+- Open decisions: (ids in decisions.jsonl)
+
+## Standing
+<!-- Goal (one line, -> CHARTER.md) and the current claims with ids and the evidence experiment. -->
+- Goal:
+- Theses: (ids and one line each -> process/theses.md)
+- Claims:
+
+## Queue
+<!-- Gaps / hypotheses waiting for a prereg or a GPU lane, best first (one line each, with the source). -->
+
+## Recent
+<!-- The last 10 closed decisions, one line each (older ones live in knowledge/outcomes.jsonl). -->

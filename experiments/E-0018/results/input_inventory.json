@@ -1,0 +1,14 @@
+{
+  "checked": "2026-12-03",
+  "required_by_prereg": "E-0011 prose documents with multiple prefixes per document, per-prefix post-final-norm head-input states for FP16, knapsack and s0le at 5.155 and 5.762 GiB, and per-prefix reference top-6 token ids",
+  "found": {
+    "experiments/E-0011/results/raw/fp16.npz": {"H": [201, 4, 4096], "GOLD": [201], "COMP": [201, 4, 5], "WROWS": [201, 4, 6, 4096], "fam": [201], "note": "synthetic cls/kv prompts, one decision position (last token) per prompt-order; no document grouping; no prose"},
+    "experiments/E-0011/results/raw/{knap,s0le}_{5.155,5.762}.npz": {"H": [201, 4, 4096], "note": "same synthetic single positions"},
+    "/home1/leesangjun/SJ/actquant/search/save/spec/Qwen3-8B_H1q.jsonl": {"note": "gov_report prose, but only scalar summary stats per run (J, q1-q4, wdm2, dm2); no hidden states, no per-prefix token ids"},
+    "experiments/E-0010/results/full/reps_*.npz": {"keys": ["c8", "c6", "d"], "note": "scalar per-item values; no hidden states"}
+  },
+  "eligible_prose_documents": 0,
+  "eligible_recipients": 0,
+  "donor_maps_buildable": false,
+  "conclusion": "No archived prose head-input states exist; prereg budget allows 0 additional GPU-hours, so they cannot be generated under this registration."
+}

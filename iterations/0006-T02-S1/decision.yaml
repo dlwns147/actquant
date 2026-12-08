@@ -1,0 +1,77 @@
+iteration: 6
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0025
+      reason: Run E-0008, the locked six-class TREC coarse scoring diagnostic (175
+        archived questions x 4 label maps, at most 10 L40S GPU-hours). It is the one
+        experiment that tells whether the knapsack's TREC coarse gain over FP16 (C-0025)
+        comes from better class separation, from a constant label preference (C-0024),
+        or from question-dependent shifts that keep the ordering (C-0026).
+      est_cost_gpu_h: 10
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S7
+      focus:
+      - C-0025
+      reason: Execute E-0008 (the locked TREC coarse ranking test) to determine whether
+        the compressed knapsack model ranks archived questions within class pairs
+        better than the 16-bit floating-point baseline, as C-0025 predicts.
+      est_cost_gpu_h: 10
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0025
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T02
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 33.5022
+  tokens_cap: null
+  tokens_in: 34680460
+  tokens_out: 501000
+  agent_secs: 29336.1
+synthesis:
+  iter: 6
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:46:48'

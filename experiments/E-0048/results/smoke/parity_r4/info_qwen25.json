@@ -1,0 +1,28 @@
+{
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "cuda": "12.8",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cap": [
+  12,
+  0
+ ],
+ "tf5_attn": "sdpa451",
+ "host": "529fffb7c0eb",
+ "slurm": null,
+ "gs15": "1",
+ "attn_implementation": "sdpa",
+ "model": "qwen25",
+ "path": "/SSD/actquant_rloop/models/Qwen/Qwen2.5-7B-Instruct",
+ "args": {
+  "model": "qwen25",
+  "configs": "b2_g128_s8_t1,b2_g32_s0_t0",
+  "arms": "fake,fake32,new,old",
+  "old_configs": "b2_g32_s0_t0",
+  "out": "/NAS/SJ/actquant/rloop/experiments/E-0048/results/smoke/parity",
+  "n": 8,
+  "units": "json_kv_L2048_0,wikitext2_L16384_0",
+  "lengths": "2048,16384",
+  "steps": 64
+ }
+}

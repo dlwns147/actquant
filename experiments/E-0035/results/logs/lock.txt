@@ -1,0 +1,1 @@
+{"ordinary_pick": "65e7c12c9bbb", "skipped_pick": "9eb24d6d3a59", "cal_em": {"ordinary": [0.890625, 0.625, 1.0, 1.0, 0.84375, 1.0, 1.0, 0.0], "skipped": [0.8125, 0.359375, 0.59375, 0.953125, 0.78125, 0.96875, 0.9375, 0.0]}, "lock_sha256": "fed34aa8e5fe4292c377c47db513bf06bffd9c985dd6ba7b20ca9e70b0612787"}

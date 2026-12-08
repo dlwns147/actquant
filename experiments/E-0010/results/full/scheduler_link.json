@@ -1,0 +1,30 @@
+{
+ "job_record": {
+  "t": "2026-12-03T04:59:59",
+  "name": "20261203-045959_2677fe_cpu_job",
+  "cmd": [
+   "bash",
+   "/home1/leesangjun/sbatch/actquant/cpu_job.sh",
+   "python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full"
+  ],
+  "executor": "slurm",
+  "gpus": 0,
+  "job_id": "1702478",
+  "rc": 0,
+  "secs": 262.0,
+  "gpu_h": 0.0,
+  "log": "20261203-045959_2677fe_cpu_job.log"
+ },
+ "scheduler_log": "jobs/20261203-045959_2677fe_cpu_job.log",
+ "scheduler_log_copy": "jobs/20261203-045959_2677fe_cpu_job.log.txt",
+ "job_id_in_log": "1702478",
+ "job_id_in_jobs_jsonl": "1702478",
+ "container_id_in_log": "66cb00fe015380dd939773f900d27cf17a60da1618448d85d2a012fd9fe5fc02",
+ "manifest_host": "66cb00fe0153",
+ "container_matches_manifest_host": true,
+ "manifest_run_nonce": "1243461f88eadc17",
+ "nonce_in_log": true,
+ "manifest_script_sha256": "1cd51d3a49d952b438b3a2d2fd5f70027855229b635b93ad61ab383e9f3ab779",
+ "note": "SLURM_JOB_ID is not exported into the docker container (sbatch/actquant/cpu_job.sh), so run_manifest.slurm_job_id is null; the link is job id (log line [cpu_job] leesangjun_actquant_<jobid>_*) -> container id (log) = manifest host -> manifest run_nonce printed in the same log.",
+ "round0_logs_note": "Round-0 logs (jobs 1701618, 1701650, 1701676) were present on disk but excluded by the repository .gitignore rule \"*.log\"; every log now also has a .log.txt copy."
+}

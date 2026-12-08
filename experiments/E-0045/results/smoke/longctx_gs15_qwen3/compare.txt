@@ -1,0 +1,10 @@
+== pairs
+== jsd_to_fp
+== linear
+{"tag": "gs15", "model": "qwen3", "mode": "fake", "style": "chunked", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 18.081736087799072}}
+{"tag": "gs15", "model": "qwen3", "mode": "fake", "style": "forced", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 19.14117431640625}}
+{"tag": "gs15", "model": "qwen3", "mode": "fake", "style": "full", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 19.14117431640625}}
+{"tag": "gs15", "model": "qwen3", "mode": "fp", "style": "full", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 19.13674545288086}}
+{"tag": "gs15", "model": "qwen3", "mode": "packed", "style": "chunked", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 16.100411891937256}}
+{"tag": "gs15", "model": "qwen3", "mode": "packed", "style": "forced", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 17.158554077148438}}
+{"tag": "gs15", "model": "qwen3", "mode": "packed", "style": "full", "lengths": [16384], "errors": {}, "math_calls": {"16384": 0}, "peaks_GiB": {"16384": 17.158554077148438}}

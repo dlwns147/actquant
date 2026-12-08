@@ -1,0 +1,16 @@
+{
+ "times": [
+  {
+   "cfg": "grid344",
+   "t_sample_s": 477.91883730888367,
+   "t_items_s": 1518.7117099761963,
+   "n_items": 600,
+   "memory_bytes": 5533326336
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 2031.5891103744507,
+ "slurm_job_id": null,
+ "host": "93e84a305921",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

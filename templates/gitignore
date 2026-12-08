@@ -1,0 +1,22 @@
+# Copy to the project's .gitignore. The repository carries everything a session on another machine needs (records,
+# history, ideas, context, memory, code, results summaries); it leaves out machine state and large raw files.
+# --- machine state (pids and probes of the machine that wrote them) ---
+process/calls_running.txt
+process/helpers.txt
+process/helpers/
+process/*.lock
+# --- large raw artifacts: keep summaries (per_unit.jsonl, metrics.json, verdict.json, report.md) in git ---
+experiments/*/results/checkpoints/
+experiments/*/results/**/*.pt
+experiments/*/results/**/*.ckpt
+experiments/*/results/**/*.safetensors
+experiments/*/results/**/*.bin
+experiments/*/calls/*.err
+context/papers/*.pdf
+wandb/
+# --- caches ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

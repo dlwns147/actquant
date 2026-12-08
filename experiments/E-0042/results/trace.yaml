@@ -1,0 +1,36 @@
+# Round 1 (audit fix): s0le comes from tests/analysis/repick_le.py, which picks it from the bo3 archive.
+paths:
+  - path: tests/analysis/repick_le.py (s0le selection)
+    granularity: whole-model
+    scoring_expression: "repick_le.py:14 min stored J over bo3 archive entries with memory <= budget"
+    affected_option: null
+  - path: tests/elite_search.py product_bo3 (bo3 candidate admission, run 11-14)
+    granularity: whole-model
+    scoring_expression: "elite_search.py:517,519 KV part = a whole stage-1 KV-set member (key over all-layer k, v, p); docstring :497-499 every eps-set member admitted; products measured by whole-model JSD (protocol loss_func jsd); route_fisher '' (inactive)"
+    affected_option: null
+  - path: rescored KV pool 2611080530_Qwen3-8B_kv_gjsdlog_keep (upstream key/value pool)
+    granularity: whole-model
+    scoring_expression: "iter_0.stats note: ln J - ln front(cost) <= 1.96 sd_D(cost); J = whole-model JSD on gov_report"
+    affected_option: null
+  - path: search.py stage-1 eff_kvbits run 2611071650 (pool origin)
+    granularity: layer
+    scoring_expression: "per-layer genome (36 V entries, no 'h' key); whole-model JSD value; route_fisher (search.py:59, per-head Fisher-weighted routing) not recorded / unused"
+    affected_option: null
+  - path: search_mckp.py (knapsack, sanity anchor only)
+    granularity: layer
+    scoring_expression: "search_mckp.py:111-118 modules per (kv, layer); marginal d = metric - base at :353-357"
+    affected_option: null
+  - path: second_search_new.py (not the s0le source; kept from round 0)
+    granularity: whole-model
+    scoring_expression: "second_search_new.py:375 _psi_screen over acquisition cells"
+    affected_option: null
+  - path: baseline_search.py
+    granularity: whole-model
+    scoring_expression: "baseline_search.py:66 per-layer v_option bound"
+    affected_option: null
+head_granular_code_present_but_inactive:
+  - "evaluator.py:558-561 arch['h'] per-KV-head bits (added 11-30, after the 11-14 bo3 run); 0 of 10520 bo3, 5196 pool, 9767 stage-1 archive entries carry 'h' (results/trace_bo3.json)"
+  - "route_fisher head-gate Fisher term: '' in bo3 elite_search args, absent in pool and stage-1 protocols"
+manifest:
+  s0le_Qwen3-8B: found
+per_head_screens_found: 0

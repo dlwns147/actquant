@@ -1,0 +1,16 @@
+{
+ "times": [
+  {
+   "cfg": "knap7",
+   "t_sample_s": 588.305328130722,
+   "t_items_s": 1506.2105827331543,
+   "n_items": 600,
+   "memory_bytes": 5535126336
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 2131.093448162079,
+ "slurm_job_id": null,
+ "host": "1c9558128b86",
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

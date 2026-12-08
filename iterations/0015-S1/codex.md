@@ -1,0 +1,49 @@
+I would first check whether the two intact Qwen3-8B configurations satisfy the same memory limit. The archived eight-family benchmark favors the knapsack over `s0le`, the configuration selected by the project’s prose-fidelity search, at both 5.155 and 5.762 GiB. Whether that is an equal-memory comparison can be checked without model inference. [OBS:CHARTER.md] I rank a paired re-score of the archived answers second and a small synthetic decision probe third. The first two can resolve questions about the historical comparison. The third can establish whether two proposed mechanisms make distinguishable predictions. [INFER]
+
+## 1. Recount bytes at the two winning budgets
+
+**Target.** C-0037 (memory accounting inflates the apparent knapsack advantage) predicts a discrepancy large enough to change eligibility or reverse which comparator uses more memory. The alternative is that the archived eligibility decisions and memory ordering survive an independent recount. [OBS:knowledge/claims.jsonl]
+
+**Smallest setup and measurement.** Use one deterministic CPU audit of every archived comparator at the two target budgets. Treat the knapsack as an intact comparator. From each stored representation or its serialization manifest, count packed weight codes, scales, zero points, key and value cache codes and their metadata at the declared 16K context length, and pruning masks. Record padding and shared storage explicitly. Use the same memory definition for every arm, retain integer bytes until reporting, and compare against the original budget in bytes before rounding to GiB. Missing packing or cache metadata makes the affected comparison unresolved. Estimated cost is **0 GPU-hours**, with no model runs or random seeds. [INFER]
+
+| Predicted observation | Ledger consequence after audit |
+|---|---|
+| At either target, a discrepancy exceeds 0.5% of that budget and changes eligibility or reverses memory ordering. | Support the accounting prediction. If the winning knapsack is over budget, withdraw the equal-memory interpretation for that cell. An ordering reversal with both arms feasible establishes an accounting error but does not establish how many score points it explains. [INFER] |
+| Every discrepancy is within 0.5% at both targets, with unchanged eligibility and ordering. | Reject C-0037 under its stated falsifier and retain the historical comparison. [INFER] |
+| A discrepancy meets only part of the criterion, its direction favors `s0le`, or a required field is unavailable. | Report the discrepancy and its direction. Keep inflation of the knapsack advantage unresolved unless the error actually favors that interpretation. [INFER] |
+
+**Known-answer check and next stage.** Hand-count a toy representation containing an odd number of packed 4-bit codes, one partial quantization group and a byte-padded pruning mask. Set its budget first to the hand count and then one byte lower. The implementation must reproduce the byte count and change eligibility only on the second comparison. Advance to preregistration before reading arm-specific discrepancies. [INFER]
+
+## 2. Measure what changes when the historical verdict is restricted to six tasks
+
+**Target.** C-0036 (the six-task panel preserves the eight-family contrast) concerns the sign of a paired score difference. The six tasks with verified fresh items are `json_kv`, `kilt_nq`, `kilt_triviaqa`, `kilt_hotpotqa`, `banking77` and `clinic150`. The available diagnostic uses **historical items** from those tasks. A result on them cannot establish the outcome on fresh items. [OBS:process/directives.md] [INFER]
+
+**Smallest setup and measurement.** In one CPU analysis, reuse identical stored knapsack and `s0le` outputs at all ten archived budgets. Reproduce the official eight-family score first. Then compute the six-task macro with equal task weights. For each budget report both knapsack-minus-`s0le` contrasts, in score points, plus their difference. Resample unique question clusters jointly across arms, panels and budgets, retaining repeated observations of each cluster together. Report per-task contrasts and both target-budget intervals. Estimated cost is **0 GPU-hours**, with no new generations. [INFER]
+
+| Predicted observation | Ledger consequence after audit |
+|---|---|
+| At both targets the contrasts have the same sign and the paired 95% intervals for the panel differences cover zero. | Record sign preservation on the historical targets. Intervals covering zero leave the size of any panel effect uncertain. Report sign agreement separately at each of the other eight budgets. [INFER] |
+| At either target the contrast changes sign and the paired interval for the panel difference excludes zero. | Reject target-budget portability under C-0036. Historical eight-family superiority would then be insufficient evidence for even the direction of the six-task difference. [INFER] |
+| The sign persists despite a resolved change in magnitude, or a sign flip has a wide interval. | Record magnitude and direction separately. Keep population-level portability unresolved. [INFER] |
+
+**Known-answer check and next stage.** Give both panel readers identical task weights and cluster draws. Their difference must be zero in every replicate. Advance to preregistration as an archive diagnostic. Include `json_kv`’s weighted contribution at each target to establish how much of the observed gap a retrieval explanation could address. Leave C-0043 (two distinct retrieval keys lead to the same physical record) open because task scores cannot identify which record generated a wrong answer. [INFER]
+
+## 3. Check whether answer-direction error and shuffle stability disagree on the same prompts
+
+**Targets.** C-0039 (compression error projected onto answer-discriminating directions) predicts less error along answer-relevant directions for the knapsack despite greater total error at both winning budgets. C-0042 (answer stability under order-preserving changes in meaning) predicts that the arm giving the same answer across document shuffles follows the historical winner at four budgets, including two where `s0le` has the higher point estimate. Neither claim logically excludes the other. The informative observation is a prompt on which they favor opposite arms and only one arm answers correctly. [OBS:knowledge/claims.jsonl] [INFER]
+
+**Smallest setup and measurement.** Freeze one generator seed and 32 independent synthetic 16K prompts with unique keys and single-token payloads, each with one counterbalanced document shuffle that preserves the correct answer. Use intact arms at 4.548, 5.155, 5.357 and 5.762 GiB, greedy decoding and one shared 16-bit reference pass per prompt order. At the answer position, use the reference’s five highest-scoring non-gold tokens for both arms. Project each arm’s post-normalization hidden-state error onto the span of the five gold-minus-competitor unembedding vectors. Record squared projected, orthogonal and total error. Average energies across the two orders before comparing arms. Separately score exact answer agreement across orders and correctness on each order. Keep ties visible. [INFER]
+
+| Predicted observation | Ledger consequence after audit |
+|---|---|
+| The knapsack has lower projected but higher total and orthogonal error at both targets. On discordant prompts the lower-projected-error arm is more often correct. | Retain C-0039 for independent testing. Opposite projected ordering at either target, or projected and total error consistently favoring the same arm there, counts against its registered prediction. [INFER] |
+| Shuffle agreement favors the knapsack at both targets and `s0le` at both controls. On discordant prompts the more stable arm is more often correct. | Retain C-0042 for independent testing. Two opposite budget signs or agreement above 0.98 for every arm meets its stated falsifier. Report stable wrong answers explicitly. [INFER] |
+| The diagnostics agree almost everywhere, tie, or leave too few correctness differences to resolve their ordering. | Report the discordant prompt count and paired uncertainty across independent prompts. Leave comparative explanatory power unresolved even if both aggregate predictions hold. [INFER] |
+
+**Known-answer check, cost and next stage.** A reference-versus-itself comparison must give zero projected and orthogonal error. Repeating an identical prompt in deterministic mode must yield identical answer tokens. Start with one prompt on an L40S to check those invariants, memory and elapsed time. Budget **2–4 GPU-hours for the pilot**, a planning estimate rather than measured throughput. If the 32-prompt panel exceeds that allowance, report timing and leave the mechanism comparison open. Advance a discriminating result to independent preregistered replication. [INFER]
+
+C-0045 (greedy end-of-sequence emission after a correct answer prefix) remains parked. The ledger requires stored stop-decision evidence before reviving the earlier format-failure explanation. A truncated-looking decoded string alone cannot distinguish model termination from a generation limit. [OBS:knowledge/claims.jsonl] [INFER]
+
+## Why the top proposal beats the others
+
+The byte recount can invalidate or uphold the eligibility premise of the central comparison without sampling error or new inference. The panel re-score costs the same GPU time but answers a narrower question about historical task composition. The synthetic probe is the only proposal that directly distinguishes decision mechanisms, and its information yield depends on observing enough prompts where the two diagnostics disagree. [INFER]

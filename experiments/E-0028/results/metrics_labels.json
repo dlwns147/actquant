@@ -1,0 +1,6 @@
+{
+ "reversal_S_lower95": "AGGREGATE: simultaneous 95% lower bound of S (pp) from joint item bootstrap; key_lean=[bound], key_rich=[0.0] so (group - vs) = bound",
+ "reversal_S_upper95_if_exposed": "AGGREGATE: simultaneous 95% upper bound of S (pp); only applicable when mean exposure_ratio >= 2, else marked inapplicable",
+ "exposure_ratio": "AGGREGATE: mean over 100 items of the per-item answer-block key range ratio, together / apart",
+ "per_unit.jsonl": "ITEM-LEVEL: S rows carry per-item exact match (pp) on the binding side of S (kind=item_em), not the bound; em_<layout> rows carry every item x arm x layout exact match"
+}

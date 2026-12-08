@@ -1,0 +1,321 @@
+{
+ "n_doc": 16,
+ "calib_docs": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "eval_docs": [
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "n_layers": 36,
+ "n_boot": 1000,
+ "transfer_vs_full_ratio_cont_p64_k2": 0.99756053942385,
+ "ratio_ci95": [
+  0.9834195186205333,
+  1.014814734311107
+ ],
+ "switch_gain": 0.005944779261495503,
+ "switch_gain_ci95": [
+  -0.01638932472814872,
+  0.028309491429858696
+ ],
+ "n_layers_switched_transfer_vs_full": 0,
+ "gain_window_vs_full": -0.04251855208469668,
+ "gain_transferred_vs_window": 0.046486780738128175,
+ "copy_ratio_p64_k2": 0.995314223737231,
+ "noncopy_ratio_p64_k2": 0.9976877917903026,
+ "copy_fraction": 0.5078125,
+ "cap_bytes": 3656448.0,
+ "bytes_kb_p": [
+  [
+   2300192.0,
+   1983296.0,
+   1666400.0,
+   1349504.0
+  ],
+  [
+   3209632.0,
+   2762816.0,
+   2316000.0,
+   1869184.0
+  ],
+  [
+   4119072.0,
+   3542336.0,
+   2965600.0,
+   2388864.0
+  ]
+ ],
+ "choices": {
+  "window": [
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k3p16"
+  ],
+  "transferred": [
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k3p16"
+  ],
+  "full": [
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k3p16",
+   "k3p16",
+   "k3p16",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k4p32",
+   "k3p16"
+  ]
+ },
+ "jaccard_pruned_median": {
+  "window-transferred": [
+   0.6202531456947327,
+   0.7123745679855347,
+   0.7902097702026367,
+   0.8635138273239136
+  ],
+  "window-full": [
+   0.6202531456947327,
+   0.7066666483879089,
+   0.781902551651001,
+   0.8483754396438599
+  ],
+  "transferred-full": [
+   0.7534246444702148,
+   0.8156028389930725,
+   0.8640776872634888,
+   0.8998144865036011
+  ]
+ },
+ "secondary_ratios": {
+  "full_over_transferred_k2_p16": 1.000817443349719,
+  "full_over_transferred_k2_p32": 0.995752570854986,
+  "full_over_transferred_k2_p48": 1.0055957289372948,
+  "full_over_transferred_k2_p64": 0.99756053942385,
+  "full_over_transferred_k3_p16": 0.9857375380656376,
+  "full_over_transferred_k3_p32": 1.0172036502795263,
+  "full_over_transferred_k3_p48": 1.008690990466595,
+  "full_over_transferred_k3_p64": 0.9982370274935551,
+  "full_over_transferred_k4_p16": 1.0070264879018973,
+  "full_over_transferred_k4_p32": 1.0058226950995368,
+  "full_over_transferred_k4_p48": 1.0147371149975746,
+  "full_over_transferred_k4_p64": 0.9980213648228381,
+  "window_over_transferred_k2_p16": 1.0121154718436007,
+  "window_over_transferred_k2_p32": 0.9835308505417307,
+  "window_over_transferred_k2_p48": 1.0073822900351028,
+  "window_over_transferred_k2_p64": 0.9871603332318928,
+  "window_over_transferred_k3_p16": 1.0165257691021985,
+  "window_over_transferred_k3_p32": 1.0217632226418814,
+  "window_over_transferred_k3_p48": 1.020792914607117,
+  "window_over_transferred_k3_p64": 0.9974342274212065,
+  "window_over_transferred_k4_p16": 1.0321593837033924,
+  "window_over_transferred_k4_p32": 1.0304925968775964,
+  "window_over_transferred_k4_p48": 1.0025886635370407,
+  "window_over_transferred_k4_p64": 0.9835088574613329,
+  "window_over_full_k2_p16": 1.0010446463489822,
+  "window_over_full_k2_p32": 0.9932719598476444,
+  "window_over_full_k2_p48": 1.0049574453386243,
+  "window_over_full_k2_p64": 0.9887264473481994,
+  "window_over_full_k3_p16": 1.0398270816381345,
+  "window_over_full_k3_p32": 1.0010502177346257,
+  "window_over_full_k3_p48": 1.001910333371383,
+  "window_over_full_k3_p64": 0.9744512638268517,
+  "window_over_full_k4_p16": 1.0397079197566184,
+  "window_over_full_k4_p32": 1.0246071562434826,
+  "window_over_full_k4_p48": 0.9878243240964089,
+  "window_over_full_k4_p64": 0.9666381894840275
+ },
+ "sanity": {
+  "sanity_a_pass": true,
+  "sanity_a_max_rel": 0.0,
+  "planted_pass": true,
+  "planted_best": [
+   3,
+   6
+  ],
+  "planted_scorer": [
+   3,
+   6
+  ],
+  "planted_repo": [
+   3,
+   6
+  ],
+  "planted_keyonly": [
+   2,
+   6
+  ],
+  "transfer_self_fallback_full": false
+ },
+ "parity_onecheck": {
+  "parity_layers": [
+   0,
+   17,
+   35
+  ],
+  "parity_mask_match": [
+   true,
+   true,
+   true
+  ],
+  "parity_key_maxabs_first": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "parity_key_maxabs_final": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "parity_v_maxabs_first": [
+   0.0380859375,
+   0.01171875,
+   0.046875
+  ],
+  "parity_v_maxabs_final": [
+   0.0400390625,
+   0.0458984375,
+   0.0546875
+  ],
+  "parity_out_relerr_first": [
+   2.780277281999588e-05,
+   1.3077520861770608e-06,
+   1.0253406799165532e-06
+  ],
+  "parity_out_relerr_final": [
+   0.0002160946314688772,
+   2.5186791390297003e-06,
+   6.834105533926049e-06
+  ],
+  "parity_out_relerr_rawv_first": [
+   0.05083848908543587,
+   0.004932754207402468,
+   0.0001919846545206383
+  ],
+  "parity_out_relerr_rawv_final": [
+   0.061315473169088364,
+   0.0037560495547950268,
+   0.00026648942730389535
+  ],
+  "parity_resid_is_raw_first": [
+   true,
+   true,
+   true
+  ],
+  "parity_resid_is_raw_final": [
+   true,
+   true,
+   true
+  ],
+  "parity_pass": true
+ }
+}

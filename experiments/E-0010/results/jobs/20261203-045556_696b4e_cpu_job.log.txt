@@ -1,0 +1,130 @@
+__RLOOP_T0 1796241357
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702426_1363: E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/smoke_r1
+90d4dee6a08864ab54e50f1fd0ab60af00b4f8085e4b256ed63082244d3b72d0
+[stage] /local-data/leesangjun/leesangjun_actquant_1702426_1363 (synced to /home1 every 10 min and at exit)
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "d3b19c81614b39b6e6261788520951d5f6581fc5f0540f36411d5db341b492ff", "slurm_job_id": null, "host": "90d4dee6a088", "cwd": "/NAS/SJ/actquant/search", "NR": 200, "seeds": [17, 31, 53], "run_nonce": "6ca3bb10c06a4aeb", "job_id_note": "SLURM_JOB_ID is not exported into the docker container; the scheduler log links job id, container id (= host) and this run_nonce"}
+=== (1) fixtures
+{
+ "F1_identical_weights_zero_diff": true,
+ "F1d_positive_control_minus50": {
+  "got": -50.0,
+  "hand": -50.0,
+  "ok": true
+ },
+ "F1b_W8_equals_family_macro": true,
+ "F1c_weights_sum_to_one": true,
+ "F2_odd_4bit_codes": {
+  "n": 7,
+  "bits": 4,
+  "got": 4,
+  "hand": 4,
+  "ok": true
+ },
+ "F2b_33_4bit_codes": {
+  "got": 20,
+  "hand": 20,
+  "ok": true
+ },
+ "F3_partial_group": {
+  "n": 200,
+  "gs": 128,
+  "got": 8,
+  "hand": 8,
+  "ok": true
+ },
+ "F4_padded_mask": {
+  "heads": 3,
+  "dim": 40,
+  "got": 24,
+  "hand": 24,
+  "ok": true
+ },
+ "F4b_kivi_word_3bit": {
+  "n10": 4,
+  "n11": 8,
+  "hand": [
+   4,
+   8
+  ],
+  "ok": true
+ },
+ "F5_boundary": {
+  "bytes": 36,
+  "at": true,
+  "one_below": false
+ },
+ "F5_ok": true,
+ "F6_planted_greedy_stop": true,
+ "F6_planted_length_cutoff": true,
+ "F6_no_record": true,
+ "F6_note": "the stop classifier reads only finish-reason labels; it never inspects the answer or its reference, so it cannot recognise a correct partial answer. It is NOT used for score attribution; the archive stop diagnostic stays inconclusive.",
+ "all_pass": true
+}
+=== (2) load
+duplicate-prompt inventory {"total_dup_extra_rows": 608, "dup_groups": 328, "dup_groups_identical_output": 328, "dup_groups_identical_score": 328, "dup_groups_distinct_row_ids": 328, "dup_groups_same_run": 328, "helmet_official_scores_checked": 200, "helmet_official_scores_matching_all_rows_mean": 200, "rule": "official scorer (utils/helmet.py pred_helmet): one row per dataset item i, task score = mean over all rows; no deduplication"}
+key notes {}
+units 3840 strata 23 multi-task strata {'H:icl_trec_coarse+H:icl_trec_fine': 34, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 33, 'H:icl_trec_fine+L:trec': 36, 'H:icl_trec_coarse+L:trec': 48, 'H:kilt_triviaqa+L:triviaqa': 5}
+=== (3) known answers
+{
+ "contrast_4.548": {
+  "reproduced": -1.2975,
+  "published": -1.31,
+  "match_2dp": false
+ },
+ "contrast_5.155": {
+  "reproduced": 0.8393,
+  "published": 0.87,
+  "match_2dp": false
+ },
+ "contrast_5.357": {
+  "reproduced": -0.7404,
+  "published": -0.74,
+  "match_2dp": true
+ },
+ "contrast_5.762": {
+  "reproduced": 1.0357,
+  "published": 1.06,
+  "match_2dp": false
+ },
+ "trec_coarse_identity_fp16": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.155": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_knap_5.762": {
+  "acc": 0.7885714285714286,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.155": {
+  "acc": 0.7428571428571429,
+  "n": 175
+ },
+ "trec_coarse_identity_s0le_5.762": {
+  "acc": 0.68,
+  "n": 175
+ },
+ "trec_knap_0.789": true,
+ "trec_fp16_0.680": true,
+ "trec_coarse_helmet200_acc_5.155": {
+  "knap": 0.815,
+  "s0le": 0.765
+ },
+ "trec_coarse_helmet200_acc_5.762": {
+  "knap": 0.8,
+  "s0le": 0.715
+ },
+ "all_contrasts_match": false,
+ "all_pass": false
+}
+KNOWN ANSWERS NOT REPRODUCED (contrasts or TREC accuracies) -> abort
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1702426_1363
+leesangjun_actquant_1702426_1363
+leesangjun_actquant_1702426_1363
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796241408

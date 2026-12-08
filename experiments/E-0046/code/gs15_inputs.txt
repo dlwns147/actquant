@@ -1,0 +1,11 @@
+# E-0046 acceptance inputs (tools/gs15/push.sh)
+tree search
+tree search_tf5
+# (2) tf4: E-0044 one-item smoke pipeline (its code, FP16 heads, the E-0022 draws, the Qwen3-8B AWQ table, pile-10k)
+/NAS/SJ/actquant/rloop/experiments/E-0044/code
+/NAS/SJ/actquant/rloop/experiments/E-0044/results/heads
+/NAS/SJ/actquant/rloop/experiments/E-0022/results/cfgs
+/NAS/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16
+/SSD/hf_home/datasets/NeelNanda___pile-10k/default/0.0.0/127bfedcd5047750df5ccf3a12979a47bfa0bafa/pile-10k-train.arrow
+# (3) tf5: E-0045 check_gpu.py
+/NAS/SJ/actquant/rloop/experiments/E-0045/code/check_gpu.py

@@ -1,0 +1,667 @@
+{
+ "experiment": "E-0039",
+ "smoke": false,
+ "seed": 119,
+ "cap_gib": 5.762,
+ "cap_bytes": 6186900389,
+ "target_bytes": 6182513760,
+ "edit_limit": 5,
+ "incumbent": {
+  "idx": "6",
+  "hash": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+  "bytes": 6182513760,
+  "archived_memory_gib": "5.7579",
+  "recount_gib": 5.757914632558823,
+  "slack_to_cap": 4386629,
+  "archive_match": "6"
+ },
+ "n_weight_upgrades": 76,
+ "n_cache_decreases": 1380,
+ "fixture": {
+  "weight_delta": 5,
+  "cache_deltas": [
+   -1,
+   -1,
+   -3
+  ],
+  "join_solutions": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "exhaustive_solutions": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "join_equals_exhaustive": true,
+  "three_change_found": true,
+  "no_one_or_two": true,
+  "random_crosschecks": {
+   "n": 200,
+   "all_equal": true
+  },
+  "pass": true
+ },
+ "certificate": {
+  "empty_support": true,
+  "n_compound_endpoints": 0,
+  "per_upgrade_delta": {
+   "524288": 0,
+   "2097152": 0,
+   "6291456": 0
+  },
+  "value_relaxation_reachable": {
+   "524288": false,
+   "2097152": false,
+   "6291456": false
+  },
+  "n_reachable_sums_le4": 6393,
+  "cache_delta_gcd": 96,
+  "upgrade_deltas_mod_gcd": {
+   "524288": 32,
+   "2097152": 32,
+   "6291456": 0
+  },
+  "join_seconds": 1.0047073364257812
+ },
+ "compound_endpoints": [],
+ "ordinary_schedule": [
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.k_proj",
+     8
+    ],
+    "to_bits": 4,
+    "delta": 524288
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "v",
+      19
+     ],
+     "option": [
+      2,
+      64,
+      64
+     ],
+     "delta": -4257792
+    }
+   ],
+   "proposal_bytes": 6178780256,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      28
+     ],
+     "option": [
+      3,
+      32,
+      16
+     ],
+     "delta": 3713280,
+     "bytes_after": 6182493536
+    }
+   ],
+   "final_bytes": 6182493536,
+   "final_slack_to_target": 20224,
+   "final_slack_to_cap": 4406853,
+   "n_edits": 3,
+   "k_edits": 1,
+   "v_edits": 1,
+   "hash": "03363b88f26c2a1390c0a7d09b1896fa35e949530b39e9027a578c522aaf2239",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "mlp.gate_proj",
+     26
+    ],
+    "to_bits": 4,
+    "delta": 6291456
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "v",
+      20
+     ],
+     "option": [
+      2,
+      32,
+      64
+     ],
+     "delta": -3737856
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      29
+     ],
+     "option": [
+      2,
+      128,
+      64
+     ],
+     "delta": -6597504
+    },
+    {
+     "slot": [
+      "c",
+      "v",
+      34
+     ],
+     "option": [
+      3,
+      128,
+      64
+     ],
+     "delta": -1398144
+    }
+   ],
+   "proposal_bytes": 6177071712,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "v",
+      11
+     ],
+     "option": [
+      4,
+      128,
+      0
+     ],
+     "delta": 5378496,
+     "bytes_after": 6182450208
+    }
+   ],
+   "final_bytes": 6182450208,
+   "final_slack_to_target": 63552,
+   "final_slack_to_cap": 4450181,
+   "n_edits": 5,
+   "k_edits": 1,
+   "v_edits": 3,
+   "hash": "228ec99045566f08bfaccc2d7117a6d6fb6ea0c36b1faf47b9e34a2084b9492b",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.k_proj",
+     8
+    ],
+    "to_bits": 4,
+    "delta": 524288
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "k",
+      21
+     ],
+     "option": [
+      2,
+      64,
+      32
+     ],
+     "delta": -2729664
+    }
+   ],
+   "proposal_bytes": 6180308384,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      23
+     ],
+     "option": [
+      3,
+      64,
+      16
+     ],
+     "delta": 2193888,
+     "bytes_after": 6182502272
+    }
+   ],
+   "final_bytes": 6182502272,
+   "final_slack_to_target": 11488,
+   "final_slack_to_cap": 4398117,
+   "n_edits": 3,
+   "k_edits": 2,
+   "v_edits": 0,
+   "hash": "4ca08133988a2ef9457cb6d8a44a04882ff75a09814a5678f065a52d8407d247",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "mlp.down_proj",
+     1
+    ],
+    "to_bits": 4,
+    "delta": 6291456
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "k",
+      21
+     ],
+     "option": [
+      2,
+      128,
+      48
+     ],
+     "delta": -3729120
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      22
+     ],
+     "option": [
+      2,
+      32,
+      64
+     ],
+     "delta": -3737856
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      11
+     ],
+     "option": [
+      2,
+      128,
+      32
+     ],
+     "delta": -3298752
+    }
+   ],
+   "proposal_bytes": 6178039488,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      0
+     ],
+     "option": [
+      4,
+      128,
+      16
+     ],
+     "delta": 4428192,
+     "bytes_after": 6182467680
+    }
+   ],
+   "final_bytes": 6182467680,
+   "final_slack_to_target": 46080,
+   "final_slack_to_cap": 4432709,
+   "n_edits": 5,
+   "k_edits": 4,
+   "v_edits": 0,
+   "hash": "4e2cf9b3ec9a6d44147a1e3ea1320d328d017f76411d34179b670781ffdff708",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.k_proj",
+     10
+    ],
+    "to_bits": 4,
+    "delta": 524288
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "v",
+      19
+     ],
+     "option": [
+      2,
+      32,
+      32
+     ],
+     "delta": -2128896
+    },
+    {
+     "slot": [
+      "c",
+      "v",
+      28
+     ],
+     "option": [
+      2,
+      32,
+      64
+     ],
+     "delta": -1658112
+    }
+   ],
+   "proposal_bytes": 6179251040,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      27
+     ],
+     "option": [
+      4,
+      128,
+      16
+     ],
+     "delta": 3233760,
+     "bytes_after": 6182484800
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      18
+     ],
+     "option": [
+      2,
+      32,
+      16
+     ],
+     "delta": 24576,
+     "bytes_after": 6182509376
+    }
+   ],
+   "final_bytes": 6182509376,
+   "final_slack_to_target": 4384,
+   "final_slack_to_cap": 4391013,
+   "n_edits": 5,
+   "k_edits": 2,
+   "v_edits": 2,
+   "hash": "6dd382c42bb05fdf483f5dcde9ac3d74c9300b5d37d33b33af05a8bdf8ba63eb",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.q_proj",
+     1
+    ],
+    "to_bits": 4,
+    "delta": 2097152
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "v",
+      8
+     ],
+     "option": [
+      2,
+      32,
+      32
+     ],
+     "delta": -49152
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      31
+     ],
+     "option": [
+      2,
+      128,
+      0
+     ],
+     "delta": 358272
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      23
+     ],
+     "option": [
+      2,
+      128,
+      16
+     ],
+     "delta": -80832
+    },
+    {
+     "slot": [
+      "c",
+      "v",
+      20
+     ],
+     "option": [
+      2,
+      64,
+      48
+     ],
+     "delta": -3583296
+    }
+   ],
+   "proposal_bytes": 6181255904,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      31
+     ],
+     "option": [
+      3,
+      128,
+      16
+     ],
+     "delta": 1210272,
+     "bytes_after": 6182466176
+    }
+   ],
+   "final_bytes": 6182466176,
+   "final_slack_to_target": 47584,
+   "final_slack_to_cap": 4434213,
+   "n_edits": 5,
+   "k_edits": 2,
+   "v_edits": 2,
+   "hash": "c32528797fbbeadf3443fcf72d8977dcd9037c01cc25b931a6007a8dce522bc3",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.q_proj",
+     5
+    ],
+    "to_bits": 4,
+    "delta": 2097152
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "k",
+      15
+     ],
+     "option": [
+      2,
+      64,
+      32
+     ],
+     "delta": -2908800
+    }
+   ],
+   "proposal_bytes": 6181702112,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      31
+     ],
+     "option": [
+      3,
+      32,
+      48
+     ],
+     "delta": 804480,
+     "bytes_after": 6182506592
+    }
+   ],
+   "final_bytes": 6182506592,
+   "final_slack_to_target": 7168,
+   "final_slack_to_cap": 4393797,
+   "n_edits": 3,
+   "k_edits": 2,
+   "v_edits": 0,
+   "hash": "cbb0ff1c61de31b2559ab39195487f60b33e3dbea308139d789aa75ea3c0490a",
+   "archive_match": null,
+   "matched_compound": []
+  },
+  {
+   "upgrade": {
+    "slot": [
+     "w",
+     "self_attn.q_proj",
+     5
+    ],
+    "to_bits": 4,
+    "delta": 2097152
+   },
+   "proposal_edits": [
+    {
+     "slot": [
+      "c",
+      "k",
+      20
+     ],
+     "option": [
+      2,
+      128,
+      16
+     ],
+     "delta": -2689248
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      19
+     ],
+     "option": [
+      2,
+      32,
+      0
+     ],
+     "delta": -340800
+    },
+    {
+     "slot": [
+      "c",
+      "k",
+      27
+     ],
+     "option": [
+      2,
+      64,
+      0
+     ],
+     "delta": 723648
+    },
+    {
+     "slot": [
+      "c",
+      "v",
+      31
+     ],
+     "option": [
+      2,
+      64,
+      16
+     ],
+     "delta": -154560
+    }
+   ],
+   "proposal_bytes": 6182149952,
+   "repair_steps": [
+    {
+     "slot": [
+      "c",
+      "k",
+      19
+     ],
+     "option": [
+      4,
+      128,
+      32
+     ],
+     "delta": 340800,
+     "bytes_after": 6182490752
+    }
+   ],
+   "final_bytes": 6182490752,
+   "final_slack_to_target": 23008,
+   "final_slack_to_cap": 4409637,
+   "n_edits": 4,
+   "k_edits": 2,
+   "v_edits": 1,
+   "hash": "df430daea78e03157ca1760f2b2206794e4f029d0c1d41f348dd5ae6da25f4f5",
+   "archive_match": null,
+   "matched_compound": []
+  }
+ ],
+ "n_matched": 0,
+ "effective_pairs": 0,
+ "path": "empty_support_certificate",
+ "lock": {
+  "compound_pick": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+  "repaired_pick": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+  "identical": true
+ },
+ "bounds": {
+  "macro_delta_lower_pp": 0.0,
+  "macro_delta_upper_pp": 0.0
+ },
+ "calibration_score": null,
+ "calibration_note": "no matched compound/repaired pair exists, so no endpoint is scored (prereg: score only when a matched pair exists)",
+ "elapsed_s": 1.4344558715820312,
+ "peak_rss_mb": 99.94140625,
+ "peak_device_memory": null,
+ "host": "37267b77dd2a",
+ "slurm_job_id": null
+}

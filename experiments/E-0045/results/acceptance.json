@@ -1,0 +1,1919 @@
+{
+ "acceptance": {
+  "llama": {
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "n_runs": 28,
+   "errors_or_oom": [],
+   "math_calls_total": 0,
+   "backends_prefill": [
+    "plain|square_causal|flash",
+    "prefill|square_causal|flash",
+    "stride|offset_masked|mem_efficient"
+   ],
+   "backends_decode": [
+    "decode_fake|single_q|flash",
+    "decode_packed|single_q|kivi_gemv",
+    "plain|single_q|flash"
+   ],
+   "attn": [
+    "sdpa"
+   ]
+  },
+  "qwen3": {
+   "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+   ],
+   "n_runs": 28,
+   "errors_or_oom": [],
+   "math_calls_total": 0,
+   "backends_prefill": [
+    "plain|square_causal|flash",
+    "prefill|square_causal|flash",
+    "stride|offset_masked|mem_efficient"
+   ],
+   "backends_decode": [
+    "decode_fake|single_q|flash",
+    "decode_packed|single_q|kivi_gemv",
+    "plain|single_q|flash"
+   ],
+   "attn": [
+    "sdpa"
+   ]
+  },
+  "linear_memory_32k_le_1.15x2x16k": [
+   {
+    "model": "llama",
+    "mode": "fake",
+    "style": "chunked",
+    "peak16": 17.538379669189453,
+    "peak32": 20.031787872314453,
+    "total_ratio": 1.1421686752229052,
+    "above_weights_ratio": 1.9691436061208298,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "fake",
+    "style": "forced",
+    "peak16": 18.780357360839844,
+    "peak32": 22.599769592285156,
+    "total_ratio": 1.2033727132056293,
+    "above_weights_ratio": 2.001216100829996,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "fake",
+    "style": "full",
+    "peak16": 18.780357360839844,
+    "peak32": 22.599769592285156,
+    "total_ratio": 1.2033727132056293,
+    "above_weights_ratio": 2.001216100829996,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "fp",
+    "style": "full",
+    "peak16": 18.77703094482422,
+    "peak32": 22.59754180908203,
+    "total_ratio": 1.203467250785509,
+    "above_weights_ratio": 2.000295761841429,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "packed",
+    "style": "chunked",
+    "peak16": 15.770281791687012,
+    "peak32": 16.47828960418701,
+    "total_ratio": 1.0448950641372314,
+    "above_weights_ratio": 1.8798434201068634,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "packed",
+    "style": "forced",
+    "peak16": 17.01752471923828,
+    "peak32": 19.04766082763672,
+    "total_ratio": 1.1192967920947616,
+    "above_weights_ratio": 1.9893737984319224,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "llama",
+    "mode": "packed",
+    "style": "full",
+    "peak16": 17.01752471923828,
+    "peak32": 19.04766082763672,
+    "total_ratio": 1.1192967920947616,
+    "above_weights_ratio": 1.9893737984319224,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "fake",
+    "style": "chunked",
+    "peak16": 18.081736087799072,
+    "peak32": 20.830271244049072,
+    "total_ratio": 1.1520061537732882,
+    "above_weights_ratio": 1.975616757580538,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "fake",
+    "style": "forced",
+    "peak16": 19.14117431640625,
+    "peak32": 23.022598266601562,
+    "total_ratio": 1.202778778670255,
+    "above_weights_ratio": 2.001227189460611,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "fake",
+    "style": "full",
+    "peak16": 19.14117431640625,
+    "peak32": 23.022598266601562,
+    "total_ratio": 1.202778778670255,
+    "above_weights_ratio": 2.001227189460611,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "fp",
+    "style": "full",
+    "peak16": 19.13674545288086,
+    "peak32": 23.019756317138672,
+    "total_ratio": 1.2029086332270391,
+    "above_weights_ratio": 2.0007315684505604,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "packed",
+    "style": "chunked",
+    "peak16": 16.100411891937256,
+    "peak32": 16.83109426498413,
+    "total_ratio": 1.0453828372808764,
+    "above_weights_ratio": 1.8741222280661123,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "packed",
+    "style": "forced",
+    "peak16": 17.158554077148438,
+    "peak32": 19.028472900390625,
+    "total_ratio": 1.108978811083652,
+    "above_weights_ratio": 1.9872614078738644,
+    "pass_total": true,
+    "pass_above_weights": true
+   },
+   {
+    "model": "qwen3",
+    "mode": "packed",
+    "style": "full",
+    "peak16": 17.158554077148438,
+    "peak32": 19.028472900390625,
+    "total_ratio": 1.108978811083652,
+    "above_weights_ratio": 1.9872614078738644,
+    "pass_total": true,
+    "pass_above_weights": true
+   }
+  ],
+  "pass_linear_all": true,
+  "pass_no_oom_no_math": true,
+  "jsd_greedy_vs_L40S_FA2": null,
+  "jsd_greedy_vs_L40S_FA2_note": "pending: L40S tf4 FA2 reference and L40S tf5 sdpa runs are queued on Slurm (maintenance); cross-GPU tolerance not evaluable yet",
+  "gpu": "RTX PRO 6000 Blackwell (gs15), tf5 image actquant:tf5-gs15, sdpa"
+ },
+ "table": [
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 17.538379669189453,
+   "decode_peak_GiB": 17.28738021850586,
+   "prefill_s": 1.8914031982421875,
+   "decode_s": 2.1193039417266846,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 224
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "c2c731a6-2d6e-7b88-4f35-102a3cdcfb7d\".\nThe JSON object contains a large number of key-value pairs, e"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 18.780357360839844,
+   "decode_peak_GiB": 17.28830337524414,
+   "prefill_s": 1.0352847576141357,
+   "decode_s": 2.1147055625915527,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 33,
+   "jsd_to_fp_forced": {
+    "mean": 0.04443338923400066,
+    "max": 0.6772189432771016
+   },
+   "packed_vs_fake": null,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"a877df1d--c62e-889f-3"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 18.780357360839844,
+   "decode_peak_GiB": 17.28830337524414,
+   "prefill_s": 1.1551156044006348,
+   "decode_s": 2.114563465118408,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 33,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"a75d6f91-c6e5-dbd3-c4"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 14.95764970779419,
+   "prefill_peak_GiB": 18.77703094482422,
+   "decode_peak_GiB": 17.216022491455078,
+   "prefill_s": 1.2869536876678467,
+   "decode_s": 2.0987446308135986,
+   "backend_prefill": {
+    "plain|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"e9bbf1d7-c62e-889f-37"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 15.770281791687012,
+   "decode_peak_GiB": 15.219868659973145,
+   "prefill_s": 2.0730743408203125,
+   "decode_s": 2.3474557399749756,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 224
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "d8dec2a8-4ba7-3f84-db9a-c584a4243d0a\".\nQuestion: what is the value of the key \"d8dec2a8-4ba7-3f84-db"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 17.01752471923828,
+   "decode_peak_GiB": 15.214250564575195,
+   "prefill_s": 1.0668487548828125,
+   "decode_s": 2.362563371658325,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 33,
+   "jsd_to_fp_forced": {
+    "mean": 0.03430292446311631,
+    "max": 0.6860313842966939
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 33
+   },
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"37df1d2-c62e-889f-379"
+  },
+  {
+   "model": "llama",
+   "L": 16384,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96558427810669,
+   "prefill_peak_GiB": 17.01752471923828,
+   "decode_peak_GiB": 15.214250564575195,
+   "prefill_s": 1.4876303672790527,
+   "decode_s": 2.3704376220703125,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 33,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 33
+   },
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\".\nQuestion: what is the value of the key \"3f7a2e69-4688-9a5c-eb"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 20.031787872314453,
+   "decode_peak_GiB": 19.596660614013672,
+   "prefill_s": 5.323988914489746,
+   "decode_s": 3.2657856941223145,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 480
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "dc1875dd-7d4e-7a15-1468-b2fe0a9d4f28\".\nThe JSON object contains a large number of key-value pairs, e"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 22.599769592285156,
+   "decode_peak_GiB": 19.60173225402832,
+   "prefill_s": 2.481278896331787,
+   "decode_s": 3.257237672805786,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 23,
+   "jsd_to_fp_forced": {
+    "mean": 0.023332138363697977,
+    "max": 0.36051199872177503
+   },
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-6427-b10b0eb8cf63\".\nThe: what is the value of the key \"e8ed8cf-9e5e-0df3-06fb-8c3"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 22.599769592285156,
+   "decode_peak_GiB": 19.60173225402832,
+   "prefill_s": 2.4821107387542725,
+   "decode_s": 3.2573821544647217,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 23,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-6427-b10b0eb8cf63\".\nThe JSON object is a collection of key-value pairs, where eac"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 22.59754180908203,
+   "decode_peak_GiB": 19.46613883972168,
+   "prefill_s": 2.391401529312134,
+   "decode_s": 2.9892964363098145,
+   "backend_prefill": {
+    "plain|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-6427-b10b0eb8cf63\".\nQuestion: what is the value of the key \"eafed8cf-9e5e-0df3-06"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 16.47828960418701,
+   "decode_peak_GiB": 15.434201717376709,
+   "prefill_s": 6.045439720153809,
+   "decode_s": 2.3764960765838623,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 480
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "d8ad6e5-cc02-4d4a-8a9b-4d4a8d5e4a88\". \nQuestion: what is the value of the key \"e401b016-afad-4a0e-9d"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 19.04766082763672,
+   "decode_peak_GiB": 15.431686878204346,
+   "prefill_s": 2.4956681728363037,
+   "decode_s": 2.3538691997528076,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": {
+    "mean": 0.03701257546871335,
+    "max": 0.5401481101389141
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 2
+   },
+   "text": "d91f401-b-bfc8-061f-6427-b10b0eb8cf63\".\nHere: what is the value of the key \"e6ed8cb-9e5e-0df3-06fb-8"
+  },
+  {
+   "model": "llama",
+   "L": 32768,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96570634841919,
+   "prefill_peak_GiB": 19.04766082763672,
+   "decode_peak_GiB": 15.431686878204346,
+   "prefill_s": 2.741497039794922,
+   "decode_s": 2.34212589263916,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 2
+   },
+   "text": "d91f401b-fc8b-061f-6427-b10b0eb8cf63\".\nHere is the code to solve the problem:\n```python\ndef find_val"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 25.029590606689453,
+   "decode_peak_GiB": 24.2186336517334,
+   "prefill_s": 17.32494044303894,
+   "decode_s": 5.973793029785156,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 992
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "f2b4f0a9-2c68-6b5e-6b18-4e0a6e5e7c5d\"\nQuestion: what is the value of the key \"f2b4f0a9-2c68-6b5e-6"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 30.241004943847656,
+   "decode_peak_GiB": 24.225780487060547,
+   "prefill_s": 6.608842849731445,
+   "decode_s": 5.467496871948242,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": {
+    "mean": 0.11160004739032023,
+    "max": 0.693147069004397
+   },
+   "packed_vs_fake": null,
+   "text": "1915fa-6cab-2c70-1381-ad85a2d61121\".\nQuestion: what is the value of the key \"e3bab9-cc3-479f7-c47b-2"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 30.241004943847656,
+   "decode_peak_GiB": 24.225780487060547,
+   "prefill_s": 6.602184534072876,
+   "decode_s": 5.463830471038818,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "1915cb9e-b829-2c9f-8e7c-2f5c-2fda32b9e202\".\nQuestion: what is the value of the key \"e3e3bce0-64dd-9d"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 30.23865509033203,
+   "decode_peak_GiB": 23.96638298034668,
+   "prefill_s": 6.377310276031494,
+   "decode_s": 4.991746425628662,
+   "backend_prefill": {
+    "plain|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "191583fa-6cab-2c70-1381-ad85a2d61121\".\nQuestion: what is the value of the key \"e5861ab9-ccb3-47f6-c4"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 17.89961528778076,
+   "decode_peak_GiB": 15.869179248809814,
+   "prefill_s": 20.415171146392822,
+   "decode_s": 2.39565372467041,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 992
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "c80e7f48-ee87-fcb0-bdbe-7e946a81e25e\". \nQuestion: What is the value of the key \"c80e7f48-ee87-fcb0-b"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 23.110939025878906,
+   "decode_peak_GiB": 15.86682939529419,
+   "prefill_s": 6.661117792129517,
+   "decode_s": 2.400871515274048,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": {
+    "mean": 0.20886143101055926,
+    "max": 0.6931471901465355
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 33
+   },
+   "text": "1915fa-6cab-2c70-1381-ad85a2d61121\".\nQuestion: what is the value of the key \"e31c9-64-4c7-fb-2f7e0ff"
+  },
+  {
+   "model": "llama",
+   "L": 65536,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96595048904419,
+   "prefill_peak_GiB": 23.110939025878906,
+   "decode_peak_GiB": 15.86682939529419,
+   "prefill_s": 6.8406081199646,
+   "decode_s": 2.4003348350524902,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 3
+   },
+   "text": "1915cbdd-0a6c-ed8d-f480-e21e3761ecc3\".\nQuestion: what is the value of the key \"e3ac35f1-7d9a-5d9f-91"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 35.02946853637695,
+   "decode_peak_GiB": 33.4676570892334,
+   "prefill_s": 67.27949571609497,
+   "decode_s": 9.863851547241211,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 2016
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "d8d4b5f9e7a9d-8d94-8f7b-0c0e-4a4d7d8a3e7f\".\nQuestion: what is the value of the key \"d8d4b5f9e7a9d"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 45.523109436035156,
+   "decode_peak_GiB": 33.47746467590332,
+   "prefill_s": 19.710744619369507,
+   "decode_s": 9.852190256118774,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": {
+    "mean": 0.15669379318357823,
+    "max": 0.6931235805871752
+   },
+   "packed_vs_fake": null,
+   "text": "ea625f30-6a2-18-50f-6127b667bc7c\".\nStep 1: The problem asks for the value of the key \"72fef70f-9e20-"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 45.523109436035156,
+   "decode_peak_GiB": 33.47746467590332,
+   "prefill_s": 19.830436944961548,
+   "decode_s": 9.853000402450562,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "ea625dd9-7db5-4e5f-65b5-6c13e9d8d4b7\".\nStep 1: The problem asks for the value of the key \"72fef70f-9"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 45.52088165283203,
+   "decode_peak_GiB": 32.96716499328613,
+   "prefill_s": 19.240474939346313,
+   "decode_s": 9.012537717819214,
+   "backend_prefill": {
+    "plain|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2016
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "ea9fce30-11e2-5351-6096-df66cc61dc7c\".\nStep 1: The problem asks for the value of the key \"72fef70f-9"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 20.74811553955078,
+   "decode_peak_GiB": 16.744324684143066,
+   "prefill_s": 73.43217658996582,
+   "decode_s": 3.35050106048584,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32,
+    "stride|offset_masked|mem_efficient": 2016
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "a1b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-0e-4b-"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 31.236762046813965,
+   "decode_peak_GiB": 16.73906707763672,
+   "prefill_s": 19.771043062210083,
+   "decode_s": 3.350874185562134,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": {
+    "mean": 0.14073729795977083,
+    "max": 0.6906000648187819
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 2
+   },
+   "text": "ea625e30-1db2-58-6099-61cc6dc8c\".\nStep 1: The problem asks for the value of the key \"72fef70f-9e20-b"
+  },
+  {
+   "model": "llama",
+   "L": 131072,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 14.96643877029419,
+   "prefill_peak_GiB": 31.236762046813965,
+   "decode_peak_GiB": 16.738704204559326,
+   "prefill_s": 19.90901756286621,
+   "decode_s": 3.368229389190674,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 32
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2016
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 2
+   },
+   "text": "ea625d3c-ab4e-8a7c-ccf9-5614e4690cb4\".\nStep 1: The problem asks for the value of the key \"72fef70f-9"
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 18.081736087799072,
+   "decode_peak_GiB": 17.832542896270752,
+   "prefill_s": 2.1973326206207275,
+   "decode_s": 2.437681198120117,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 252
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "7953555b-396e-459e-8a9e-395959595959\".\nOkay, let's see. The user is asking for the value of the key "
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 19.14117431640625,
+   "decode_peak_GiB": 17.83444833755493,
+   "prefill_s": 1.162466049194336,
+   "decode_s": 2.434269428253174,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 3,
+   "jsd_to_fp_forced": {
+    "mean": 0.1530762385478658,
+    "max": 0.6867538104435869
+   },
+   "packed_vs_fake": null,
+   "text": "43a55ec3-54cf-16b-969e-4123852c948\"\nOkay, let's see. I need to find the value associated with the ke"
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 19.14117431640625,
+   "decode_peak_GiB": 17.83444833755493,
+   "prefill_s": 1.261610507965088,
+   "decode_s": 2.439453125,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 3,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "43a580d0-049e-1722-9c6e-4f3b8d52f69d\"\nBut the answer is not correct. What is the correct answer?\n\nTh"
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 15.25657320022583,
+   "prefill_peak_GiB": 19.13674545288086,
+   "decode_peak_GiB": 17.764992237091064,
+   "prefill_s": 2.0579402446746826,
+   "decode_s": 3.910966396331787,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "43a45ed3-03cf-51ea-9c56-4123cd52c348\"\nOkay, let's see. I need to find the value associated with the "
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 16.100411891937256,
+   "decode_peak_GiB": 15.551949977874756,
+   "prefill_s": 3.484894275665283,
+   "decode_s": 3.0061769485473633,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 252
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "9854f8c3-429e-98f0-98a3-999999999999\"\nOkay, let's see. I need to find the value of the key \"202ebd39"
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 17.158554077148438,
+   "decode_peak_GiB": 15.543727397918701,
+   "prefill_s": 1.1415965557098389,
+   "decode_s": 3.039332628250122,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 5,
+   "jsd_to_fp_forced": {
+    "mean": 0.0767137076060476,
+    "max": 0.6862096631447108
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 3
+   },
+   "text": "43a4553-03cf-118-5c62-4123852c348\"\nOkay, let's see. I need to find the value associated with the key"
+  },
+  {
+   "model": "qwen3",
+   "L": 16384,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26450777053833,
+   "prefill_peak_GiB": 17.158554077148438,
+   "decode_peak_GiB": 15.543727397918701,
+   "prefill_s": 1.5359587669372559,
+   "decode_s": 3.014688730239868,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 5,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 3
+   },
+   "text": "43a455e3-0444-51b2-9f8e-466668965c3d\"\nOkay, let's see. I need to find the value associated with the "
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 20.830271244049072,
+   "decode_peak_GiB": 20.39456033706665,
+   "prefill_s": 6.068016290664673,
+   "decode_s": 3.7308738231658936,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 540
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "77135c8e-3985-459e-8955-659299999999\". Is this correct? Please explain.\nOkay, let's see. The user is"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 23.022598266601562,
+   "decode_peak_GiB": 20.39700174331665,
+   "prefill_s": 2.7599847316741943,
+   "decode_s": 3.7192013263702393,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 18,
+   "jsd_to_fp_forced": {
+    "mean": 0.08767163293095784,
+    "max": 0.6931077530204256
+   },
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-6922-10befceb8c02\"But the answer is not correct. What is the correct answer?\n\n Th"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 23.022598266601562,
+   "decode_peak_GiB": 20.39700174331665,
+   "prefill_s": 2.843435049057007,
+   "decode_s": 3.7228903770446777,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 18,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-69b4-0b70e8d86c42\" (but this is not in the JSON). So, the answer is not in the JS"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 23.019756317138672,
+   "decode_peak_GiB": 20.265448093414307,
+   "prefill_s": 3.812511444091797,
+   "decode_s": 6.437319755554199,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "d91a4011-bfc8-061f-6427-b10b0eb8cf63\"\nBut the answer is not correct. What is the correct answer? The"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 16.83109426498413,
+   "decode_peak_GiB": 15.787243843078613,
+   "prefill_s": 6.854953765869141,
+   "decode_s": 2.991488456726074,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 540
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "598d1815-927c-4997-854a-9515c74981e3\"\nOkay, let's see. I need to find the value of the key \"ee28f0c5"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 19.028472900390625,
+   "decode_peak_GiB": 15.78797721862793,
+   "prefill_s": 2.742476224899292,
+   "decode_s": 3.0219314098358154,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 17,
+   "jsd_to_fp_forced": {
+    "mean": 0.07741631710296532,
+    "max": 0.6924640952441264
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 17
+   },
+   "text": "d91a4011-bfc8-061f-4727-b10be0eb4843\"But the answer is not correct. What is the correct answer?\n\n Le"
+  },
+  {
+   "model": "qwen3",
+   "L": 32768,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26462984085083,
+   "prefill_peak_GiB": 19.028472900390625,
+   "decode_peak_GiB": 15.78797721862793,
+   "prefill_s": 2.7598278522491455,
+   "decode_s": 2.983693838119507,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 17,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 17
+   },
+   "text": "d91a4011-bfc8-061f-4727-b10be84b0f84\".\nBut the value is not in the JSON. So the answer is wrong. Wha"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 26.328928470611572,
+   "decode_peak_GiB": 25.516870975494385,
+   "prefill_s": 19.713396310806274,
+   "decode_s": 6.204570055007935,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 1116
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "59555955-5955-5955-5955-595559555955\" (just an example). But when I check the JSON, I can't find thi"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 30.788711547851562,
+   "decode_peak_GiB": 25.52224588394165,
+   "prefill_s": 7.368905782699585,
+   "decode_s": 6.190447807312012,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": {
+    "mean": 0.23989914058505996,
+    "max": 0.687703270612511
+   },
+   "packed_vs_fake": null,
+   "text": "e7b1136-799e-4025-355-7a596599959\"But, let I need to find the value of the key \"c80e7f48-ee87-fcb0-b"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 30.788711547851562,
+   "decode_peak_GiB": 25.52224588394165,
+   "prefill_s": 7.396864891052246,
+   "decode_s": 6.194715261459351,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 1,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "e7dbc99c-929e-4595-999e-799999999999\" (but this is not in the JSON). So, what is the correct value? "
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 30.785869598388672,
+   "decode_peak_GiB": 25.265692234039307,
+   "prefill_s": 12.231996059417725,
+   "decode_s": 10.052598714828491,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "e6e61ff1-9225-2361-7cb4-1b153a94b5aa\"\nOkay, so I need to find the value of the key \"c80e7f48-ee87-fc"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 18.307305812835693,
+   "decode_peak_GiB": 16.27703094482422,
+   "prefill_s": 22.93550395965576,
+   "decode_s": 3.010549783706665,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 1116
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 1
+   },
+   "text": "54456565-6545-6545-6545-654565456545\" (the value is \"54456565-6545-6545-654"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 22.76904296875,
+   "decode_peak_GiB": 16.27465581893921,
+   "prefill_s": 7.331375598907471,
+   "decode_s": 3.0266692638397217,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": {
+    "mean": 0.23600506750088013,
+    "max": 0.6925783509881844
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 1
+   },
+   "text": "e6b6136-745e-4295-995-79599999999\"\nBut, let I need to find the value of the key \"c80e7f48-ee87-fcb0-"
+  },
+  {
+   "model": "qwen3",
+   "L": 65536,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26487398147583,
+   "prefill_peak_GiB": 22.76904296875,
+   "decode_peak_GiB": 16.27465581893921,
+   "prefill_s": 7.408310174942017,
+   "decode_s": 2.9833340644836426,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 1
+   },
+   "text": "e6b27594-3999-459e-8999-999999999999\" (but this is not in the JSON). So, the correct answer is the v"
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "fake",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 37.32660913467407,
+   "decode_peak_GiB": 35.76623010635376,
+   "prefill_s": 69.53145551681519,
+   "decode_s": 11.137237310409546,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 2268
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "57565290-799e-459e-929e-79967559599e\"\nOkay, I need to find the value associated with the key \"72fef7"
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "fake",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 46.32093811035156,
+   "decode_peak_GiB": 35.77273416519165,
+   "prefill_s": 22.102937936782837,
+   "decode_s": 11.123637914657593,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": {
+    "mean": 0.11379074478137075,
+    "max": 0.6890884379564681
+   },
+   "packed_vs_fake": null,
+   "text": "ea9830-13e2-5351-6996-f66151165\"\nOkay, let's see. The user provided asking for the value of the key "
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "fake",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIFakeCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 46.32093811035156,
+   "decode_peak_GiB": 35.77273416519165,
+   "prefill_s": 22.11520290374756,
+   "decode_s": 11.125868797302246,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_fake|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "ea98e42d-4643-404a-9999-999999999999\" (hypothetical). But in the JSON above, the value is \"9c52b93c-"
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "fp",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "DynamicCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 46.31809616088867,
+   "decode_peak_GiB": 35.26618051528931,
+   "prefill_s": 33.168501138687134,
+   "decode_s": 10.187187671661377,
+   "backend_prefill": {
+    "plain|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "plain|single_q|flash": 2268
+   },
+   "math_calls": 0,
+   "exact": true,
+   "n_gen": 64,
+   "greedy_identical_to_fp": null,
+   "first_div_vs_fp": null,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": null,
+   "text": "ea9fce30-11e2-5351-6096-df66cc61dc7c\"\nOkay, let's see. The user is asking for the value of the key \""
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "packed",
+   "style": "chunked",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 21.264207363128662,
+   "decode_peak_GiB": 17.257800579071045,
+   "prefill_s": 82.78097248077393,
+   "decode_s": 3.825385332107544,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36,
+    "stride|offset_masked|mem_efficient": 2268
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 0,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 0
+   },
+   "text": "1f9\", \"1f4-9000-90e5-90f4e1d6444f,  \"1f4e-9000-90e5-90f84e444444\",  \""
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "packed",
+   "style": "forced",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 30.251721382141113,
+   "decode_peak_GiB": 17.25313711166382,
+   "prefill_s": 22.006364345550537,
+   "decode_s": 3.8244144916534424,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": {
+    "mean": 0.18008382525273026,
+    "max": 0.6930475162295819
+   },
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 7
+   },
+   "text": "ea9830-1fe2-5351-7036-f35161764\"Okay, let's see. The user provided asking for the value of the key \""
+  },
+  {
+   "model": "qwen3",
+   "L": 131072,
+   "mode": "packed",
+   "style": "full",
+   "error": null,
+   "attn": "sdpa",
+   "cache": "TF5KIVIDynamicCache",
+   "base_GiB": 15.26536226272583,
+   "prefill_peak_GiB": 30.251721382141113,
+   "decode_peak_GiB": 17.25313711166382,
+   "prefill_s": 22.026517391204834,
+   "decode_s": 3.823302745819092,
+   "backend_prefill": {
+    "prefill|square_causal|flash": 36
+   },
+   "backend_decode": {
+    "decode_packed|single_q|kivi_gemv": 2268
+   },
+   "math_calls": 0,
+   "exact": false,
+   "n_gen": 64,
+   "greedy_identical_to_fp": false,
+   "first_div_vs_fp": 2,
+   "jsd_to_fp_forced": null,
+   "packed_vs_fake": {
+    "identical": false,
+    "first_divergence": 6
+   },
+   "text": "ea98e420-70f6-919c-75e5-603f5585e621\"\nBut the value is not in the JSON. So, the answer is not correc"
+  }
+ ]
+}

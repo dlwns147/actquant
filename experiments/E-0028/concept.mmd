@@ -1,0 +1,9 @@
+flowchart LR
+  P["fixed lookup prompt (tokens and positions frozen)"] --> K["fp16 keys"]
+  K --> S["swap key slots between blocks (changed): outlier span with answer block or away"]
+  S --> Q["per-block key quantizer, then restore token order"]
+  Q --> A1["2-bit-key allocation"]
+  Q --> A2["4-bit-key allocation, byte-matched"]
+  A1 --> E["exact match per layout"]
+  A2 --> E
+  E --> R["reversal S"]

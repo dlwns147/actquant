@@ -1,0 +1,10 @@
+- file: figures/em_by_layout.png
+  title: Exact match of the two byte-matched allocations in each key layout
+  caption: 100 synthetic json_kv items at about 16K tokens, one greedy run each; points = exact match, bars = 95% Wilson interval; y axis starts at 0; dashed line = unquantized FP16 (native layout only).
+  how_to_read: "Gap key_lean minus key_rich in points: native -17, apart -17, together -23. A reversal would need key_lean above key_rich in apart and below it in together."
+  claim: C-0113
+- file: figures/exposure_ratio.png
+  title: How much the swap widened the answer block's key range
+  caption: Per item, the answer block's key range (rotated basis, averaged over layers, KV heads and channels) in the together layout divided by the same block in the apart layout; grey = largest-channel variant.
+  how_to_read: "Mean ratio 1.139 (range 1.119-1.161); max-channel variant mean 1.127. The prereg requires 2.0; below 1.5 the swap counts as no material exposure."
+  claim: C-0113

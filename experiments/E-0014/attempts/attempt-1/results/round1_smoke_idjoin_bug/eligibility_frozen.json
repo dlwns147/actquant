@@ -1,0 +1,445 @@
+{
+ "primary": {
+  "binary_tasks_by_budget": {
+   "4.548": [
+    "H:json_kv",
+    "H:kilt_triviaqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "L:trec"
+   ],
+   "5.155": [
+    "H:json_kv",
+    "H:kilt_triviaqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "L:trec"
+   ],
+   "5.357": [
+    "H:json_kv",
+    "H:kilt_triviaqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "L:trec"
+   ],
+   "5.762": [
+    "H:json_kv",
+    "H:kilt_triviaqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "L:trec"
+   ]
+  },
+  "families_by_budget": {
+   "4.548": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.155": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.357": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.762": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_triviaqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   }
+  },
+  "eligible": [
+   "Recall",
+   "RAG",
+   "Few-shot"
+  ],
+  "task_type": {
+   "H:json_kv": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_nq": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_triviaqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_hotpotqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_popqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:msmarco_rerank_psg": {
+    "scorer": "NDCG@10",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "H:icl_trec_coarse": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_trec_fine": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_banking77": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_clinic150": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "L:qasper": {
+    "scorer": "qa_f1_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:trec": {
+    "scorer": "classification_score",
+    "range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+    "type": "fraction-capable"
+   },
+   "L:triviaqa": {
+    "scorer": "qa_f1_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:samsum": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:qmsum": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:multi_news": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:lcc": {
+    "scorer": "code_sim_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:repobench-p": {
+    "scorer": "code_sim_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   }
+  }
+ },
+ "h50": {
+  "binary_tasks_by_budget": {
+   "4.548": [
+    "H:json_kv",
+    "H:kilt_nq",
+    "H:kilt_triviaqa",
+    "H:kilt_hotpotqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "H:icl_trec_fine",
+    "H:icl_banking77",
+    "H:icl_clinic150",
+    "L:trec"
+   ],
+   "5.155": [
+    "H:json_kv",
+    "H:kilt_nq",
+    "H:kilt_triviaqa",
+    "H:kilt_hotpotqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "H:icl_trec_fine",
+    "H:icl_banking77",
+    "H:icl_clinic150",
+    "L:trec"
+   ],
+   "5.357": [
+    "H:json_kv",
+    "H:kilt_nq",
+    "H:kilt_triviaqa",
+    "H:kilt_hotpotqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "H:icl_trec_fine",
+    "H:icl_banking77",
+    "H:icl_clinic150",
+    "L:trec"
+   ],
+   "5.762": [
+    "H:json_kv",
+    "H:kilt_nq",
+    "H:kilt_triviaqa",
+    "H:kilt_hotpotqa",
+    "H:kilt_popqa",
+    "H:icl_trec_coarse",
+    "H:icl_trec_fine",
+    "H:icl_banking77",
+    "H:icl_clinic150",
+    "L:trec"
+   ]
+  },
+  "families_by_budget": {
+   "4.548": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.155": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.357": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   },
+   "5.762": {
+    "Recall": [
+     "H:json_kv"
+    ],
+    "RAG": [
+     "H:kilt_nq",
+     "H:kilt_triviaqa",
+     "H:kilt_hotpotqa",
+     "H:kilt_popqa"
+    ],
+    "Re-rank": [],
+    "ICL": [
+     "H:icl_trec_fine",
+     "H:icl_banking77",
+     "H:icl_clinic150"
+    ],
+    "SDQA": [],
+    "Few-shot": [
+     "L:trec"
+    ],
+    "Summ": [],
+    "Code": []
+   }
+  },
+  "eligible": [
+   "Recall",
+   "RAG",
+   "ICL",
+   "Few-shot"
+  ],
+  "task_type": {
+   "H:json_kv": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_nq": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_triviaqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_hotpotqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:kilt_popqa": {
+    "scorer": "substring_exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:msmarco_rerank_psg": {
+    "scorer": "NDCG@10",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "H:icl_trec_coarse": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_trec_fine": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_banking77": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "H:icl_clinic150": {
+    "scorer": "exact_match",
+    "range": "binary {0,1}",
+    "type": "binary"
+   },
+   "L:qasper": {
+    "scorer": "qa_f1_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:trec": {
+    "scorer": "classification_score",
+    "range": "fractional {0, 1/k: k>=1} (1/k when k class names occur in the first line)",
+    "type": "fraction-capable"
+   },
+   "L:triviaqa": {
+    "scorer": "qa_f1_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:samsum": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:qmsum": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:multi_news": {
+    "scorer": "rouge_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:lcc": {
+    "scorer": "code_sim_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   },
+   "L:repobench-p": {
+    "scorer": "code_sim_score",
+    "range": "graded [0,1]",
+    "type": "graded"
+   }
+  }
+ }
+}

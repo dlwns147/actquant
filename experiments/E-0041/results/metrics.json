@@ -1,0 +1,14 @@
+{
+ "robust_extra_record_on_both_traces": {
+  "cross_cap_repair": [
+   0,
+   0
+  ]
+ },
+ "neither_trace_has_positive_record_advantage": {
+  "cross_cap_repair": [
+   0,
+   0
+  ]
+ }
+}

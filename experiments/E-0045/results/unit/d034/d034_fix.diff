@@ -1,0 +1,129 @@
+--- rloop/experiments/E-0045/results/unit/d034/pre_src/attention.py	2026-12-08 11:51:21.532195534 +0900
++++ search_tf5/model/tf5/attention.py	2026-12-08 11:51:39.158728958 +0900
+@@ -5,8 +5,9 @@
+   a boolean mask is converted to the 4.51.3 additive form before the SDPA call, so the kernel sees what it saw on 4.51.3.
+   install_attention() registers it under the name 'sdpa' (both ALL_ATTENTION_FUNCTIONS; the mask function for 'sdpa'
+   stays transformers' sdpa_mask, whose None / is_causal-skip rule equals 4.51.3's _ignore_causal_mask_sdpa).
+-- to_additive_mask: the same conversion, also applied at the packed-GEMV boundary (forward_for_kivi_gemv adds the 4-D
+-  mask to the logits: a boolean False would add 0 and a padded key would receive attention weight).
++- to_additive_mask: the same conversion for the SDPA call. At the packed-GEMV boundary (forward_for_kivi_gemv adds the
++  mask to the logits) gemv_additive_mask converts every boolean / 0-1 integer mask, incl. the 2-D flash_attention_2
++  padding mask, to additive 0 / -inf (D-034 / Q-004, 2026-12-08).
+ - make_attention_forward(qk_norm, sliding): the 4.x qwen3_kivi / llama_kivi attention forward body with the 5.x call
+   signature (forward(hidden_states, position_embeddings, attention_mask, cache=None, **kwargs)); the KIVI insertions
+   (ThinK keep masks, quant_kv_output, cache.update with the ThinK kwargs, dispatch, lazy_update) call the SAME 4.x
+@@ -254,27 +255,29 @@
+     return choice
+ 
+ 
+-def expand_flash_2d_mask_451(module, attention_mask, query_states):
+-    """4.x kivi_utils.update_causal_mask, applied where 4.x applied it (model forward, before the layers) but at the GEMV
+-    boundary: with flash_attention_2, a cache that already holds tokens (always true when GEMV runs) and packing, a 2-D
+-    padding mask is expanded to (bsz, 1, q_len, kv_len) WITHOUT changing its values (code_review_1 item 3). 5.x gives a
+-    boolean 2-D mask, 4.x the caller's 0/1 integer mask; both add 0 / 1 to the logits in forward_for_kivi_gemv (the
+-    pre-existing 4.x defect, kept for parity: see report.md "Pre-existing defects")."""
+-    if (getattr(module.config, '_attn_implementation', None) == 'flash_attention_2' and isinstance(attention_mask, torch.Tensor)
+-            and attention_mask.dim() == 2 and module.config.kivi_config.packing):
+-        bsz, seq_len = attention_mask.shape
+-        if attention_mask.dtype == torch.bool:  # 5.x boolean -> the 0/1 integer mask 4.x received from generate()
+-            attention_mask = attention_mask.long()
+-        return attention_mask[:, None, None, :].expand(bsz, 1, query_states.shape[2], seq_len)
+-    return None
++def gemv_additive_mask(attention_mask, query_states):
++    """Mask handed to the packed decode kernels (forward_for_kivi_gemv / E-0048's packed_decode_forward), which ADD it to
++    the logits. 2026-12-08 (E-0045 exec_7, D-034 / Q-004 fixed): every non-float mask (5.x boolean, the caller's 0/1
++    integer 2-D padding mask under flash_attention_2) becomes ADDITIVE -- 0 where attended, -inf where masked (softmax
++    weight exactly 0) -- and a 2-D (bsz, kv_len) mask is expanded to (bsz, 1, q_len, kv_len). Before this fix the 2-D
++    flash_attention_2 mask was expanded with its 0/1 values (4.x parity: kivi_utils.update_causal_mask), so a padded key
++    got +0 instead of -inf and kept attention weight (CPU: 0.082). Float masks are already additive and pass unchanged.
++    Batch-1 runs have no padding mask (None) and are unchanged."""
++    m = attention_mask
++    if not isinstance(m, torch.Tensor):
++        return m
++    if m.dim() == 2:
++        m = m[:, None, None, :].expand(m.shape[0], 1, query_states.shape[2], m.shape[1])
++    if m.is_floating_point():
++        return m
++    keep = m.bool()
++    return torch.zeros(keep.shape, dtype=query_states.dtype, device=keep.device).masked_fill(~keep, float('-inf'))
+ 
+ 
+ def forward_for_kivi_gemv_tf5(module, query_states, key_states, value_states, attention_mask=None, **kwargs):
+-    """Packed decode (forward_for_kivi_gemv, unchanged 4.x code). 4-D boolean (sdpa / eager) masks -> 4.51.3 additive
+-    (design review corr. 3); a 2-D flash_attention_2 mask -> expanded to 4-D with its 0/1 values as 4.x did
+-    (code_review_1 item 3; NOT converted to additive, parity with the pre-existing 4.x defect)."""
+-    flash4d = expand_flash_2d_mask_451(module, attention_mask, query_states)
+-    mask = flash4d if flash4d is not None else to_additive_mask(attention_mask, query_states.dtype)
++    """Packed decode (forward_for_kivi_gemv, or E-0048's packed_decode_forward after kivi_packed.install()): the mask is
++    converted to additive 0 / -inf first (gemv_additive_mask; D-034 / Q-004)."""
++    mask = gemv_additive_mask(attention_mask, query_states)
+     return KU.forward_for_kivi_gemv(module, query_states, key_states, value_states, mask, **kwargs)
+ 
+ 
+--- rloop/experiments/E-0045/results/unit/d034/pre_src/func.py	2026-12-08 11:51:21.535195625 +0900
++++ search_tf5/utils/func.py	2026-12-08 11:51:54.111181458 +0900
+@@ -749,6 +749,39 @@
+             if ROPE_YARN else None)
+ 
+ 
++def _tf_major():
++    import transformers
++    return int(transformers.__version__.split('.')[0])
++
++
++def yarn_rope_parameters(config):
++    """2026-12-08 (E-0045 exec_7, D-034 / Q-006): the transformers-5.x rope_parameters for YaRN factor ROPE_YARN exactly.
++    5.x reads `factor` from rope_parameters as given (no max_position_embeddings / original recomputation); passing the
++    4.x `rope_scaling` dict replaced rope_parameters and dropped rope_theta (TypeError in get_hfmodel). Keeps the model's
++    rope_theta (and partial_rotary_factor), drops the checkpoint's own scaling keys (e.g. Llama-3.1's llama3 keys, as the
++    4.x override did); original_max_position_embeddings as rope_override (32,768 for Qwen3, else max_position_embeddings)."""
++    rp = dict(getattr(config, 'rope_parameters', None) or {})
++    theta = rp.get('rope_theta', getattr(config, 'rope_theta', None))
++    out = {k: rp[k] for k in ('partial_rotary_factor',) if k in rp}
++    orig = rope_override(config.max_position_embeddings, getattr(config, 'model_type', None))['original_max_position_embeddings']
++    out.update(rope_theta=theta, rope_type='yarn', factor=float(ROPE_YARN), original_max_position_embeddings=int(orig))
++    return out
++
++
++def apply_rope_yarn(config):
++    """Set ROPE_YARN on a loaded config in place (quant/base.py's loader). transformers 5.x: rope_parameters =
++    yarn_rope_parameters (factor exactly ROPE_YARN). 4.x: the previous assignment, unchanged (4.51.3 then recomputes the
++    factor as max_position_embeddings / original: Qwen3 ROPE_YARN=N runs 40,960 / 32,768 = 1.25 -- Q-006 on the old stack,
++    not changed here)."""
++    if not ROPE_YARN:
++        return config
++    if _tf_major() >= 5:
++        config.rope_parameters = yarn_rope_parameters(config)
++    else:
++        config.rope_scaling = rope_override(config.max_position_embeddings, getattr(config, 'model_type', None))
++    return config
++
++
+ def get_hfmodel(model_name_or_path: str,
+                 device_map='auto',
+                 dtype='auto',
+@@ -781,7 +814,10 @@
+     if ROPE_YARN:
+         from transformers import AutoConfig
+         _rc = AutoConfig.from_pretrained(model_name_or_path)
+-        kwargs['rope_scaling'] = rope_override(_rc.max_position_embeddings, getattr(_rc, 'model_type', None))
++        if _tf_major() >= 5:  # D-034 / Q-006: factor exactly ROPE_YARN, rope_theta kept
++            kwargs['rope_parameters'] = yarn_rope_parameters(_rc)
++        else:
++            kwargs['rope_scaling'] = rope_override(_rc.max_position_embeddings, getattr(_rc, 'model_type', None))
+     model = AutoModelForCausalLM.from_pretrained(
+         model_name_or_path, 
+         torch_dtype=dtype,
+--- rloop/experiments/E-0045/results/unit/d034/pre_src/base.py	2026-12-08 11:51:21.535195625 +0900
++++ search_tf5/quant/base.py	2026-12-08 11:51:56.742261081 +0900
+@@ -252,8 +252,8 @@
+ 
+         model_config = AutoConfig.from_pretrained(self.model_name, trust_remote_code=True)
+         import utils.func as _uf                                   # 2026-10-06: YaRN (correlation.py --rope_yarn)
+-        if _uf.ROPE_YARN:
+-            model_config.rope_scaling = _uf.rope_override(model_config.max_position_embeddings, getattr(model_config, 'model_type', None))
++        if _uf.ROPE_YARN:  # 2026-12-08 D-034 / Q-006: 5.x -> rope_parameters with factor exactly ROPE_YARN (4.x unchanged)
++            _uf.apply_rope_yarn(model_config)
+         # model_config.use_cache = use_cache
+         is_gemma3 = (getattr(model_config, "model_type", "") == "gemma3"
+                      and hasattr(model_config, "text_config"))

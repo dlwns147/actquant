@@ -1,0 +1,247 @@
+__RLOOP_T0 1796244422
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702850_31973: python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/analyze.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/raw
+36ff439e014d2dd1acbfc564f87f00c70452acb7d581b67aaab5c91b5a30c4ec
+[stage] /local-data/leesangjun/leesangjun_actquant_1702850_31973 (synced to /home1 every 10 min and at exit)
+known answers {'fp16_self_total_energy_max': 0.0, 'planted_inspan_proj_fraction_min': 0.9999999999999923, 'isotropic_mean_proj_fraction': 0.0012090876718300829, 'isotropic_expected_rank_over_d': 0.001220703125, 'isotropic_se': 2.747608252471596e-05, 'rank_min': 5, 'rank_mean': 5.0, 'passed': True}
+{"metric": "target_budgets_with_lower_projected_and_higher_orthogonal_energy", "value": 0, "per_generator_seed": [0, 0, 0], "pilot_value": 0} {
+ "4.548": {
+  "main_201x4": {
+   "diff_p_knap_minus_s0le": {
+    "mean": 8.74552325302215,
+    "ci95": [
+     6.75468732572927,
+     10.7360177043949
+    ],
+    "frac_prompts_knap_lower": 0.2736318407960199
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -974.4291391402344,
+    "ci95": [
+     -1168.691956016825,
+     -788.6383507525784
+    ],
+    "frac_prompts_knap_lower": 0.6865671641791045
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -965.6836158872121,
+    "ci95": [
+     -1158.5451216159652,
+     -773.1395194346541
+    ],
+    "frac_prompts_knap_lower": 0.681592039800995
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": false
+  },
+  "pilot_32x2": {
+   "diff_p_knap_minus_s0le": {
+    "mean": 14.199183220460005,
+    "ci95": [
+     7.0422920809521825,
+     21.418239652562768
+    ],
+    "frac_prompts_knap_lower": 0.21875
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -542.1354270790371,
+    "ci95": [
+     -1035.1105902930997,
+     -77.7217130907409
+    ],
+    "frac_prompts_knap_lower": 0.59375
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -527.936243858577,
+    "ci95": [
+     -1025.374843437657,
+     -53.21244702850695
+    ],
+    "frac_prompts_knap_lower": 0.59375
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": false
+  }
+ },
+ "5.155": {
+  "main_201x4": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -5.289745326657706,
+    "ci95": [
+     -7.48856425536113,
+     -3.0975177173717916
+    ],
+    "frac_prompts_knap_lower": 0.6368159203980099
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -863.6513610253323,
+    "ci95": [
+     -1412.3478118215671,
+     -328.14409324226915
+    ],
+    "frac_prompts_knap_lower": 0.527363184079602
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -868.94110635199,
+    "ci95": [
+     -1395.8128413301713,
+     -321.41035469025013
+    ],
+    "frac_prompts_knap_lower": 0.5223880597014925
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": true
+  },
+  "pilot_32x2": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -11.68406892999673,
+    "ci95": [
+     -21.047354548174955,
+     -3.9897056454887845
+    ],
+    "frac_prompts_knap_lower": 0.65625
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -731.7264854278668,
+    "ci95": [
+     -2080.9890844909223,
+     643.0888712971199
+    ],
+    "frac_prompts_knap_lower": 0.5
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -743.4105543578636,
+    "ci95": [
+     -2064.118473824252,
+     631.1737714327695
+    ],
+    "frac_prompts_knap_lower": 0.5
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": true
+  }
+ },
+ "5.357": {
+  "main_201x4": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -5.264278103171317,
+    "ci95": [
+     -6.3155238161176905,
+     -4.280474165412645
+    ],
+    "frac_prompts_knap_lower": 0.7313432835820896
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -75.05347756444448,
+    "ci95": [
+     -119.92896817353945,
+     -33.857984159557226
+    ],
+    "frac_prompts_knap_lower": 0.6318407960199005
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -80.31775566761581,
+    "ci95": [
+     -125.02683794407618,
+     -38.50090953868869
+    ],
+    "frac_prompts_knap_lower": 0.6368159203980099
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": true
+  },
+  "pilot_32x2": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -8.07244514965467,
+    "ci95": [
+     -11.105028262852354,
+     -5.166062517569607
+    ],
+    "frac_prompts_knap_lower": 0.78125
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": 2.2139834778697036,
+    "ci95": [
+     -62.530700764683566,
+     66.77895892479656
+    ],
+    "frac_prompts_knap_lower": 0.46875
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -5.858461671784937,
+    "ci95": [
+     -70.07001394502285,
+     61.940495678657314
+    ],
+    "frac_prompts_knap_lower": 0.5
+   },
+   "predicted_separation": true,
+   "projected_ranks_like_total": true
+  }
+ },
+ "5.762": {
+  "main_201x4": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -0.3254102157509157,
+    "ci95": [
+     -0.7442952535118712,
+     0.08656859645722649
+    ],
+    "frac_prompts_knap_lower": 0.6119402985074627
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -31.065109072778707,
+    "ci95": [
+     -56.70303404607412,
+     -3.1174502508433073
+    ],
+    "frac_prompts_knap_lower": 0.6169154228855721
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -31.39051928852962,
+    "ci95": [
+     -56.88505630003019,
+     -4.138018594597895
+    ],
+    "frac_prompts_knap_lower": 0.6169154228855721
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": true
+  },
+  "pilot_32x2": {
+   "diff_p_knap_minus_s0le": {
+    "mean": -0.7292744818186576,
+    "ci95": [
+     -2.3030326966802064,
+     0.6865858698128928
+    ],
+    "frac_prompts_knap_lower": 0.5625
+   },
+   "diff_o_knap_minus_s0le": {
+    "mean": -95.61147544166244,
+    "ci95": [
+     -203.10110665266427,
+     -7.292172180359977
+    ],
+    "frac_prompts_knap_lower": 0.625
+   },
+   "diff_t_knap_minus_s0le": {
+    "mean": -96.34074992348108,
+    "ci95": [
+     -203.38662205331326,
+     -8.331372627394874
+    ],
+    "frac_prompts_knap_lower": 0.625
+   },
+   "predicted_separation": false,
+   "projected_ranks_like_total": true
+  }
+ }
+}
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1702850_31973
+leesangjun_actquant_1702850_31973
+leesangjun_actquant_1702850_31973
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796244533

@@ -1,0 +1,74 @@
+"""E-0044 (CPU): count eligible events per allocation, check prompt-hash freshness, select the restore panel.
+    python3 -u select_panel.py --gen DIR --out DIR [--max 300] [--allocs 0-9]
+Panel: <= 300 events, sampled within allocations in proportion to their eligible counts (largest remainder, at least
+one per nonempty allocation), seed 44045. Writes panel.json and counts.json."""
+import argparse
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import common as C
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--gen", required=True)
+ap.add_argument("--out", required=True)
+ap.add_argument("--max", type=int, default=300)
+ap.add_argument("--allocs", default="0-9")
+ap.add_argument("--expect", type=int, default=C.N_PROMPTS)
+args = ap.parse_args()
+lo, hi = map(int, args.allocs.split("-"))
+OUT = Path(args.out)
+OUT.mkdir(parents=True, exist_ok=True)
+
+rows = {}
+for a in range(lo, hi + 1):
+    p = Path(args.gen) / f"gen_{a}.jsonl"
+    rows[a] = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    if args.expect:
+        assert len({r["item"] for r in rows[a]}) == args.expect, f"alloc {a}: {len(rows[a])} rows"
+
+# freshness: no prompt hash (text or ids) in the E-0022 / E-0029 panels, no gold key among their json_kv clusters
+old_txt = ""
+for f in ["E-0022/results/panel/prompt_sha256.json", "E-0022/results/panel2/prompt_sha256.json", "E-0029/results/prompt_check.jsonl",
+          "E-0029/results/splice_rows.jsonl"]:
+    p = Path("/NAS/SJ/actquant/rloop/experiments") / f
+    if p.exists():
+        old_txt += p.read_text()
+old_hashes = set(re.findall(r"[0-9a-f]{64}", old_txt))
+all_rows = [r for a in rows for r in rows[a]]
+hashes = [r["prompt_hash"] for r in all_rows]
+overlap = sum(h in old_hashes or i in old_hashes for h, i in zip(hashes, [r["ids_hash"] for r in all_rows]))
+key_overlap = sum(r["key"].replace("-", " ") in old_txt or r["key"] in old_txt for r in all_rows)
+counts = {a: sum(bool(r["event"] and r["event"]["eligible"]) for r in rows[a]) for a in rows}
+C_ = sum(counts.values())
+quota = {a: 0 for a in rows}
+if C_ <= args.max:
+    quota = dict(counts)
+else:
+    nonempty = [a for a in rows if counts[a]]
+    exact = {a: args.max * counts[a] / C_ for a in nonempty}
+    quota = {a: max(1, int(exact[a])) for a in nonempty}
+    left = args.max - sum(quota.values())
+    for a in sorted(nonempty, key=lambda a: -(exact[a] - int(exact[a]))):
+        if left <= 0:
+            break
+        if quota[a] < counts[a]:
+            quota[a] += 1
+            left -= 1
+    quota = {a: quota.get(a, 0) for a in rows}
+rng = random.Random(C.PANEL_SEED)
+panel = {}
+for a in rows:
+    elig = [r["item"] for r in rows[a] if r["event"] and r["event"]["eligible"]]
+    panel[a] = sorted(rng.sample(elig, min(quota[a], len(elig))))
+res = dict(counts=counts, eligible_events=C_, n_rows=len(all_rows), distinct_prompt_hashes=len(set(hashes)),
+           old_hashes=len(old_hashes), hash_overlap=overlap, key_overlap=key_overlap, quota=quota,
+           panel_size=sum(len(v) for v in panel.values()),
+           labels={a: {k: sum(r["label"] == k for r in rows[a]) for k in sorted({r["label"] for r in rows[a]})} for a in rows},
+           divergence_events={a: sum(r["event"] is not None for r in rows[a]) for a in rows})
+(OUT / "counts.json").write_text(json.dumps(res, indent=1))
+(OUT / "panel.json").write_text(json.dumps(panel))
+print(json.dumps(res), flush=True)

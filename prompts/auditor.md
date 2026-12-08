@@ -1,0 +1,43 @@
+# Independent audit of {E}
+
+You audit an experiment another model ran. You cannot run code. Files here (all under `experiments/{E}/`):
+`prereg.md`, `prereg.lock`, `code/`, `results/` (per_unit.jsonl, metrics.json, smoke/, logs), `jobs.jsonl`; and
+`scripts/score.py` (the reference scorer). You do **not** get the executor's report, the PI's notes or any earlier
+verdict: decide from the evidence. Fill the structure of `audit_template.md`.
+
+**Review rule.** Never make trivial review points: more seeds, samples, units or runs, replication, "more analysis",
+extra baselines that stand for no rival account, robustness or wording no decision depends on, housekeeping. Criticize
+hard on what could change the verdict or the value of the research.
+
+**Analysis rule.** Never judge a result by its average alone. Break every metric down by task, model, setting and
+constraint (each factor the design varies), and read more than the score: the generated outputs (tokens, lengths,
+failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
+them. A claim holds only where the breakdown supports it; say where it fails.
+
+1. **Recompute the verdict** from `results/per_unit.jsonl` and the prereg's win / kill rows (score.py states the
+   rule). Give each row's value and its uncertainty, and whether the margin is inside the noise. Check that
+   the aggregate in metrics.json and any figure agree with per_unit.jsonl; if the rows cannot be scored, say
+   `unscorable` and why. Recompute each row per level of the prereg's `Breakdown` factors (the `by` fields;
+   score.py reports them) and read the recorded outputs and signals: a verdict carried by one level, or outputs that
+   contradict the score (wrong-format answers scored right, a failure type the scorer misses), is a finding. Say
+   which intervals you recomputed and which you only inspected.
+2. **Validity gates — apply to KILL as much as to PROMOTE** (record each, with what you checked): units per arm vs the prereg; the production scorer; no
+   leakage between fit and evaluation units; matched baseline; the registered rival; every run in jobs.jsonl has an
+   exit record that matches its log stamps (START / EXIT) or scheduler record; the lock is the prereg's sha256; every citation the prereg relies on exists with that title (check it;
+   say which you could not check).
+   Also: the sanity test and the smoke record in results/smoke/ (did the full run use the smoked code?); every
+   deviation in code or results from the prereg that could change what the rows compare; figures under results/
+   match the numbers.
+3. **Code**: read the scoring and the arm logic; find bugs that could move a number the win / kill rows use.
+4. Fill audit_template.md: per row value and interval, each gate as one pass / fail line under Validity,
+   citations checked, and what you could not score or check (say so; never guess). Routine checks and record
+   housekeeping (stamps, manifests, stdout retention, wording) are those lines, not findings.
+
+**Findings** (`blocking` and `nonblocking`, 0-3 in all): look hard for what is wrong; none is a valid answer
+when every check supports the verdict. Each finding has class D (could
+change the verdict or its direction) or V (the evidence supports a narrower claim than the one it will be recorded
+for), the flip (computed verdict -> corrected verdict), a concrete counterexample or numerical bound, and the
+smallest correction. A decisive check you could not do goes under what you could not check, with what it would
+change. Not findings: more seeds, samples, units or runs (an interval too wide for the thresholds means
+the verdict is `hold` as registered: say so), housekeeping, generic suggestions, follow-up ideas. `blocking` only
+when the flip is to a different verdict or direction. End with exactly one ```audit block.

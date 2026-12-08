@@ -1,0 +1,53 @@
+{
+ "stack": "tf5",
+ "transformers": "5.26.0",
+ "torch": "2.11.0+cpu",
+ "qwen3/plain_fp/error": null,
+ "qwen3/plain_fp/backend_log": {
+  "plain|square_causal|cpu": 3
+ },
+ "qwen3/prefill_answer/error": null,
+ "qwen3/prefill_answer/backend_log": {
+  "prefill|square_causal|cpu": 3,
+  "stride|offset_masked|cpu": 3
+ },
+ "qwen3/stride/error": null,
+ "qwen3/stride/backend_log": {
+  "prefill|square_causal|cpu": 3,
+  "stride|offset_masked|cpu": 12
+ },
+ "qwen3/gen/error": null,
+ "qwen3/gen/backend_log": {
+  "decode_fake|single_q|cpu": 57,
+  "prefill|square_causal|cpu": 3
+ },
+ "qwen3/gen_padded/error": null,
+ "qwen3/gen_padded/backend_log": {
+  "decode_fake|single_q_masked|cpu": 33,
+  "prefill|square_masked|cpu": 3
+ },
+ "llama/plain_fp/error": null,
+ "llama/plain_fp/backend_log": {
+  "plain|square_causal|cpu": 3
+ },
+ "llama/prefill_answer/error": null,
+ "llama/prefill_answer/backend_log": {
+  "prefill|square_causal|cpu": 3,
+  "stride|offset_masked|cpu": 3
+ },
+ "llama/stride/error": null,
+ "llama/stride/backend_log": {
+  "prefill|square_causal|cpu": 3,
+  "stride|offset_masked|cpu": 12
+ },
+ "llama/gen/error": null,
+ "llama/gen/backend_log": {
+  "decode_fake|single_q|cpu": 57,
+  "prefill|square_causal|cpu": 3
+ },
+ "llama/gen_padded/error": null,
+ "llama/gen_padded/backend_log": {
+  "decode_fake|single_q_masked|cpu": 33,
+  "prefill|square_masked|cpu": 3
+ }
+}

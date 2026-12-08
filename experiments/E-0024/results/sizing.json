@@ -1,0 +1,153 @@
+{
+  "source": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json",
+  "known_answer": {
+    "six_tasks_sd24_n96_se1": true,
+    "double_var_doubles_exact_n": true,
+    "rejects_duplicate": true,
+    "rejects_missing": true,
+    "passed": true
+  },
+  "validation": {
+    "task_cap_entries": "ok",
+    "n_rows": 12,
+    "all_n_pairs_100": true,
+    "all_sd_finite_nonneg": true,
+    "bootstrap_scheme": "cluster resampling stratified by task; same draws for both arms and both budgets; 0 shared queries across tasks",
+    "no_shared_questions_across_tasks": true,
+    "sd2_matches_task_paired_var": true,
+    "rejected_pairs": {
+      "5.155": [],
+      "5.762": []
+    },
+    "known_answer_E0023_passed": true,
+    "passed": true
+  },
+  "design": {
+    "contrasts": 4,
+    "familywise_alpha_one_sided": 0.05,
+    "miss_per_contrast": 0.05,
+    "z_alpha": 2.2414027276049464,
+    "z_beta": 1.6448536269514715,
+    "lead_pp": 2.0,
+    "se_target_pp": 0.5146340893479948,
+    "formula": "SE_b(n)=sqrt(sum_t s_bt^2/(36 n)); smallest integer n with 2/SE_b(n) >= z_0.9875+z_0.95",
+    "variance_reference": "E-0023 grid344-vs-knap7 (5.155) and grid-vs-knap13 (5.762) paired differences; applied to all four future contrasts"
+  },
+  "per_task_table": {
+    "5.155": {
+      "json_kv": {
+        "paired_sd_score": 0.09999999999999999,
+        "paired_sd_pp": 10.0,
+        "paired_var_pp2": 100.0,
+        "n_pairs": 100,
+        "diff_pp": 1.0
+      },
+      "kilt_nq": {
+        "paired_sd_score": 0.2842676218074806,
+        "paired_sd_pp": 28.42676218074806,
+        "paired_var_pp2": 808.0808080808082,
+        "n_pairs": 100,
+        "diff_pp": 0.0
+      },
+      "kilt_triviaqa": {
+        "paired_sd_score": 0.2453609997575413,
+        "paired_sd_pp": 24.53609997575413,
+        "paired_var_pp2": 602.0202020202019,
+        "n_pairs": 100,
+        "diff_pp": -2.0
+      },
+      "kilt_hotpotqa": {
+        "paired_sd_score": 0.3013437917198242,
+        "paired_sd_pp": 30.134379171982424,
+        "paired_var_pp2": 908.0808080808081,
+        "n_pairs": 100,
+        "diff_pp": 1.0
+      },
+      "icl_banking77": {
+        "paired_sd_score": 0.2835560621888384,
+        "paired_sd_pp": 28.35560621888384,
+        "paired_var_pp2": 804.0404040404038,
+        "n_pairs": 100,
+        "diff_pp": -2.0
+      },
+      "icl_clinic150": {
+        "paired_sd_score": 0.2842676218074806,
+        "paired_sd_pp": 28.42676218074806,
+        "paired_var_pp2": 808.0808080808082,
+        "n_pairs": 100,
+        "diff_pp": 0.0
+      }
+    },
+    "5.762": {
+      "json_kv": {
+        "paired_sd_score": 0.0,
+        "paired_sd_pp": 0.0,
+        "paired_var_pp2": 0.0,
+        "n_pairs": 100,
+        "diff_pp": 0.0
+      },
+      "kilt_nq": {
+        "paired_sd_score": 0.2842676218074806,
+        "paired_sd_pp": 28.42676218074806,
+        "paired_var_pp2": 808.0808080808082,
+        "n_pairs": 100,
+        "diff_pp": 0.0
+      },
+      "kilt_triviaqa": {
+        "paired_sd_score": 0.22270150335361363,
+        "paired_sd_pp": 22.270150335361365,
+        "paired_var_pp2": 495.9595959595959,
+        "n_pairs": 100,
+        "diff_pp": 3.0
+      },
+      "kilt_hotpotqa": {
+        "paired_sd_score": 0.17378728435078386,
+        "paired_sd_pp": 17.378728435078386,
+        "paired_var_pp2": 302.0202020202021,
+        "n_pairs": 100,
+        "diff_pp": -1.0
+      },
+      "icl_banking77": {
+        "paired_sd_score": 0.19999999999999996,
+        "paired_sd_pp": 19.999999999999996,
+        "paired_var_pp2": 399.9999999999999,
+        "n_pairs": 100,
+        "diff_pp": 2.0
+      },
+      "icl_clinic150": {
+        "paired_sd_score": 0.09999999999999999,
+        "paired_sd_pp": 10.0,
+        "paired_var_pp2": 100.0,
+        "n_pairs": 100,
+        "diff_pp": -1.0
+      }
+    }
+  },
+  "per_cap": {
+    "5.155": {
+      "sum_var_pp2": 4030.30303030303,
+      "se_macro_pp_at_n100_measured": 1.0580777946486823,
+      "se_macro_pp_at_n100_double": 1.4963479672379814,
+      "required_n_measured": 423,
+      "exact_n_measured": 422.7056953478341,
+      "se_at_required_n_measured_pp": 0.5144550284018036,
+      "required_n_double": 846,
+      "exact_n_double": 845.4113906956682,
+      "se_at_required_n_double_pp": 0.5144550284018036
+    },
+    "5.762": {
+      "sum_var_pp2": 2106.060606060606,
+      "se_macro_pp_at_n100_measured": 0.76486393235453,
+      "se_macro_pp_at_n100_double": 1.0816809465057937,
+      "required_n_measured": 221,
+      "exact_n_measured": 220.88756260657496,
+      "se_at_required_n_measured_pp": 0.5145031584039282,
+      "required_n_double": 442,
+      "exact_n_double": 441.7751252131499,
+      "se_at_required_n_double_pp": 0.5145031584039282
+    }
+  },
+  "largest_required_n_measured": 423,
+  "largest_required_n_double": 846,
+  "unestimated_caps": "budgets 4.548, 4.750, 4.953, 5.357, 5.559/5.560, 5.964, 6.165/6.166, 6.368 and the historical eight-family verdict"
+}

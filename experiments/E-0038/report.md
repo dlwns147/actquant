@@ -1,0 +1,145 @@
+status: smoke_pending           # running | smoke_pending | done | failed | infeasible | blocked
+smoke run: E-0038-smoke-obj-v3 (slurm 1750571, L40S, --exclude=n85, PENDING/ReqNodeNotAvail at end of call; supersedes E-0038-smoke-obj-v2b, purged unstarted during the 12-07/08 maintenance)
+
+# Report E-0038
+
+## Fix round 2 (audit_1, class D: matched-arm score exchange across swap signatures) — in progress
+- Defect (audit_1): in the 12-04 rank step the stratum held only old weight bits / old cache bits, and each edge's endpoint
+  was chosen after the permutation, so matched-arm edge 954 (w 2->4, cache (2,128,64)->(2,128,0)) received edge 956's score
+  0.259765625 (w 2->3, cache (2,128,0)->(3,128,0)). The 12-04 matched picks and lock are therefore invalid; the kill verdict
+  of 18:01 is withdrawn pending the rerank.
+- Fix: `code/rerank_v2.py` (new; reference `tests/rloop/t13_dependency_poc.py` not edited): canonical endpoint per edge
+  fixed before permutation; stratum = (src role, receiver, sep bin, src band, receiver band, w_old, w_new, full kv_old,
+  full kv_new); seed-118 permutation over results/trace/; asserts every score exchange stays inside one full signature.
+- Rerank job: E-0038-rerank-v2 (slurm 1749861, CPU, rc 0). Re-run inside E-0038-smoke-obj-v2 with a naming fix (same picks).
+- Rerank result (`results/rank_v2/rank.json`, seed 118): strata 229 (v1) -> 814 (v2), 466 singleton strata, 817 of 1,914
+  edges are permutation fixed points; 1,914 distinct canonical endpoints; every score exchange stays inside one full
+  signature (asserted); all 16 picks byte-equal (6,182,513,760), role counts equal, under cap, edit distance 4, no archive hit.
+  | rank | dependency (unchanged) | matched v2: edge <- score source edge, score | objective record |
+  |---|---|---|---|
+  | 0 | dep0 (e1546, 0.28723) | dep0 e1546 <- e1546 (fixed point) | yes 0.03294 |
+  | 1 | dep1 (e1547, 0.26477) | **matv2_1** e1707 (down_proj s4->8, v t7->23) <- e1547 | **no** |
+  | 2 | dep2 (e954, 0.26074) | dep2 e954 <- e954 (fixed point) | yes **0.03158** |
+  | 3 | dep3 (e956, 0.25977) | dep3 e956 <- e956 | yes 0.03449 |
+  | 4 | dep4 (e955, 0.25757) | dep4 e955 <- e955 | yes 0.03451 |
+  | 5 | dep5 (e899, 0.25684) | **matv2_5** e1009 (up_proj s2->15, v t3->16) <- e899 | **no** |
+  | 6 | dep6 (e922, 0.25610) | dep6 e922 <- e922 | yes 0.03242 |
+  | 7 | dep7 (e310, 0.25610) | **matv2_7** e510 (gate_proj s6->16, v t7->26) <- e310 | **no** |
+  - Dependency arm: identical to 12-04 (`dependency_picks_unchanged: true`), lock pick dep2 stands.
+  - Matched arm v2 shares 5 of 8 endpoints with the dependency arm (v1 shared 4), including dep2 (the dependency pick, which
+    in v2 keeps its OWN measured score as a fixed point of a stratum). 3 endpoints need the objective: matv2_1, matv2_5, matv2_7.
+    The picks differ only if one of them scores JSD < 0.031585 (dep2); otherwise both arms lock dep2 again.
+- Smoke (rule 7): first attempt E-0038-smoke-obj-v2 (slurm 1749970, L40S n85) died in the objective phase with
+  `CUDA error: uncorrectable ECC error` (hardware on n85). Resubmitted as E-0038-smoke-obj-v2b (slurm 1749974, --exclude=n85):
+  re-evaluates dep7 (expected 0.03370386, tol 1e-5). PENDING at the end of this call. Details `results/smoke/smoke.md`.
+  v2b was purged unstarted in the cluster maintenance (end line "abandoned"); resubmitted 12-08 as E-0038-smoke-obj-v3
+  (slurm 1750571, L40S, --exclude=n85), same command, same wrap (diff = run_id only), code hash 79d5cdb9… unchanged.
+- **Next call (after the smoke passes)**, all with existing code (`code/launch.sh`, code hash 79d5cdb9…):
+  1. `EXCL=--exclude=n85 bash code/launch.sh E-0038-obj-v2 l40s 1 "bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \"pip install -q --no-deps <2 wheels> && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective --res /NAS/SJ/actquant/rloop/experiments/E-0038/results/obj_v2 && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase lock --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results\""`
+     (3 endpoints, ~2 min objective + model load; writes `results/obj_v2/objective/objective.jsonl`, `results/lock_v2/{lock,cfgs}.json`;
+     old `results/lock/` kept).
+  2. If `lock_v2.identical_picks`: re-run `code/finalize.sh` + score.py, status done. Otherwise: new verdict wrapper for
+     the matched pick (cfg from lock_v2/cfgs.json), smoke one item, 6 A100 jobs × 221, extend finalize to the paired contrast.
+- GPU-h so far: 3.66 (engine) + 12-07 verdict reruns and smoke (stamps in jobs.jsonl) + rerank (CPU, 0) + smoke-obj-v2
+  (died; ~0.03 GPU-h before the error). Remaining full-run need for step 1: ~0.1 GPU-h; within the 12 GPU-h ceiling.
+
+Full run launched 2026-12-07 (all PENDING/Priority in the A100-80GB queue at the check):
+| run_id | slurm | task | supersedes |
+|---|---|---|---|
+| E-0038-verdict-json_kv | 1749615 | json_kv | E-0038-20261204-185129_de53b2_cpu_job |
+| E-0038-verdict-kilt_triviaqa | 1749616 | kilt_triviaqa | E-0038-20261204-185129_630ae8_cpu_job |
+| E-0038-verdict-kilt_hotpotqa | 1749617 | kilt_hotpotqa | E-0038-20261204-185129_421134_cpu_job |
+| E-0038-verdict-icl_clinic150 | 1749618 | icl_clinic150 | E-0038-20261204-185129_d2dca2_cpu_job |
+
+Logs: `results/logs/<run_id>.log`. Each job writes its end line to jobs.jsonl. When all four are done: `bash code/finalize.sh`
+(fails without finalize.done if any of the 1,326 items is missing) → per_unit.jsonl, outputs.jsonl, metrics.json, bounds.json,
+finalize.done, verdict.json.
+
+## Milestones
+- [x] code written: `code/run_verdict.sh` (fixed verdict wrapper), `code/analyze.py` (analyze phase, scorer format),
+      `code/finalize.sh`. Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `fe6efaac0d4cbc0f…`
+- [x] sanity test (engine smoke 12-04, `results/smoke/smoke.json`): plant test max error 7.8e-16 (expected 0, tol 1e-6),
+      identity patch margin change 0.0 (expected 0), repeat-forward noise 0.0, byte / role-count equality of a matched pair: equal.
+- [x] smoke through the production scorer: E-0038-smoke-verdict1 (slurm 1749352): 1 json_kv item through `e0013_score2.py`
+      with the fix, then `analyze.py --partial`. rc 0, 1,867 s wall (START 1796629368 / EXIT 1796631235). The item was correct
+      for both arms, 100 gen tokens, first-token margin 13.375. `score.py --results results/smoke`: problems [], lock_ok true,
+      win row value 0.0 (not met), kill row value 0.0 (met). Code hash `fe6efaac0d4cbc0f79f523fa4cc29b75b3be4f828cdfb306a968c6108d9bc1d0`
+      (unchanged at launch). Details in `results/smoke/smoke.md`.
+- [x] full run launched: 4 A100-80GB jobs, 221 items each (slurm 1749615-1749618), see the table above.
+- [ ] done
+
+## Facts carried over from the engine run (exec_report.md, 12-04)
+- Incumbent: s0le `archs.csv` row 6, 6,182,513,760 bytes (cap 5.762 GiB = 6,186,900,389 bytes).
+- Menu: 1,914 edges (source roles o/gate/up/down_proj → K/V input of a later layer); all 1,914 traced in 8 L40S shards.
+- Objective (16 windows, token-mean JSD), `results/lock/lock.json` (locked 12-04 09:48 UTC, `verdict_labels_read_before_lock: false`):
+  | arm | candidates (JSD) | pick |
+  |---|---|---|
+  | dependency | incumbent 0.03330, dep0 0.03294, dep1 0.03381, dep2 **0.03158**, dep3 0.03449, dep4 0.03451, dep5 0.03507, dep6 0.03242, dep7 0.03370 | dep2 |
+  | matched | incumbent 0.03330, mat0 0.03356, mat1 0.03375, dep3 0.03449, dep2 **0.03158**, dep4 0.03451, mat5 0.03262, dep6 0.03242, mat7 0.03317 | dep2 |
+  - The matched arm's menu shares 4 of 8 endpoints with the dependency arm (dep2, dep3, dep4, dep6), and the
+    shared endpoint dep2 has the lowest JSD in both arms, so **`identical_picks: true`**: both arms locked arch hash
+    `00658932…059467`. By the prereg ("Valid identical picks give an exact zero contrast"), the primary contrast
+    is exactly 0 with bounds [0, 0]. When finalized, the win row (lower > 2) is not met and the kill row (upper < 2) is met.
+- Verdict (step 4, 12-04 18:51, A100-80GB): one config (`dependency_pick` = dep2) on 221 fresh clusters × 6 tasks
+  (1,326 panel items). icl_banking77 (0c5106) and kilt_nq (64eb1a): 221/221 items done. The other four (json_kv
+  de53b2, kilt_triviaqa 630ae8, kilt_hotpotqa 421134, icl_clinic150 d2dca2) ended with rc 1 and no output. Step 5
+  (analyze, 5aeaca) failed: `884 panel items without output` (= 4 × 221).
+
+## Diagnosis of the four failed verdict jobs
+All four logs fail the same way, inside `LlamaEvaluator.__init__` → `get_loader('chat:gov_report')` → `get_gov_report`.
+`datasets` printed `The repository for launch/gov_report contains custom code … Do you wish to run the custom code? [y/N]`,
+fell back to the cached dataset, and left its 15 s trust_remote_code SIGALRM armed. The alarm then fired during
+tokenization: `ValueError: Loading this dataset requires you to execute custom code … trust_remote_code=True`
+(`datasets/load.py _raise_timeout_error`). The two successful jobs printed no prompt (`[chat] 'chat:gov_report': no
+test-side loader …`). Whether the prompt appears depends on the node (seen on n77). This is an environment race, not
+a code or input defect. Every registered input exists.
+**Fix:** `code/run_verdict.sh` exports `HF_DATASETS_TRUST_REMOTE_CODE=1` in the container command, so the prompt and
+its alarm never happen. `tests/rloop/e0013_score2.py` is unchanged. No file outside the experiment folder was changed.
+
+## Planned full run (after the smoke passes)
+Four A100-80GB jobs, one per missing task, 221 items each, output to `results/verdict/<task>/`:
+`E-0038-verdict-json_kv` (supersedes …_de53b2), `-kilt_triviaqa` (…_630ae8), `-kilt_hotpotqa` (…_421134),
+`-icl_clinic150` (…_d2dca2). Then `code/finalize.sh` → `results/per_unit.jsonl`, `outputs.jsonl`, `metrics.json`,
+`analysis/bounds.json`, `finalize.done`, `verdict.json`.
+
+## Budget
+GPU-h spent by the engine runs (sum of `gpu_h` in jobs.jsonl): **3.66** of 12. The four reruns are about 0.28–0.35
+GPU-h each (from the two successful verdict jobs), so about 1.4 GPU-h. The smoke adds about 0.1. Projected total ≈ 5.2 GPU-h.
+
+## Calls
+- 2026-12-07 · fix round: diagnosed the 4 failed verdict jobs (datasets trust_remote_code alarm); wrote fix wrapper,
+  analyze and finalize; submitted the one-item smoke E-0038-smoke-verdict1 (slurm 1749352). Files: `report.md`,
+  `jobs.jsonl` (appended), `code/run_verdict.sh`, `code/analyze.py`, `code/finalize.sh`, `results/smoke/wrap_cmd.txt`,
+  `results/logs/` (new). Nothing outside `experiments/E-0038/`.
+
+- 2026-12-07 · post-smoke: recorded the smoke pass, launched the four verdict jobs (1749615-1749618) with `supersedes`.
+  Files: `report.md`, `jobs.jsonl` (appended), `results/smoke/smoke.md` (new), `results/launch/launch_full.sh` (new; kept out of
+  `code/` so the smoked code hash stays the same), `results/logs/E-0038-verdict-*.wrap.txt` (new). Nothing outside `experiments/E-0038/`.
+- 2026-12-07 · fix round 2 (audit_1 class D): wrote `code/rerank_v2.py` (canonical endpoint before permutation, full
+  old/new option signature in the stratum, rank + lock phases) and `code/launch.sh`; reranked with seed 118 (rank_v2:
+  dependency unchanged, matched has 3 endpoints without objective records); objective smoke hit an ECC error on n85, resubmitted
+  (1749974, pending) -> status smoke_pending. Files: `report.md`, `jobs.jsonl` (appended), `code/rerank_v2.py`, `code/launch.sh`,
+  `results/rank_v2/*`, `results/obj_v2/rank/endpoints.json` (+ menu symlink), `results/smoke/obj_v2/rank/endpoints.json`
+  (+ menu symlink), `results/smoke/smoke.md` (appended), `results/logs/E-0038-{rerank-v2,smoke-obj-v2,smoke-obj-v2b}.*`.
+  Nothing outside `experiments/E-0038/`. Old `results/rank/` and `results/lock/` untouched.
+- 2026-12-08 · resubmit only: E-0038-smoke-obj-v3 (slurm 1750571, L40S, supersedes v2b) with the identical command; launch line
+  written by hand (to carry "supersedes"; `code/` unchanged, hash 79d5cdb9…). Files: `report.md`, `jobs.jsonl` (appended 2 lines),
+  `results/logs/E-0038-smoke-obj-v3.wrap.txt` (new). Nothing outside `experiments/E-0038/`. Cleanup: nothing temporary created.
+
+## Breakdown and outputs
+Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kilt_nq,icl_banking77}/dependency_pick.jsonl` hold
+221 items each, with output, gen_ids and first-token top-20 logits.
+
+## Deviations from the prereg
+- Carried over from the engine: source roles are o/gate/up/down_proj only (q/k/v sources not traced, both arms same
+  menu). Each arm takes its top 8 edges with distinct endpoints.
+- The scorer contract vs the registered statistic: the prereg's primary is a task-stratified one-sided 95% bootstrap
+  bound. `score.py` takes the mean of per-unit values. `per_unit.jsonl` therefore carries the per-item paired delta
+  (pp) under both row metrics, and its mean equals the macro delta, because every task has 221 items. The registered
+  bounds are written to `metrics.json` / `analysis/bounds.json`. With identical picks, every per-item delta is 0, so
+  both readings agree exactly (0). They would differ only for non-identical picks.
+
+## Problems / what a fix round needs
+- None open. Next: once the four end lines are in jobs.jsonl, run `code/finalize.sh` (stdlib only; run it as a CPU Slurm job per site rules).
+- 2026-12-07 18:01 (PI): finalize.sh rc 0, score.py -> kill (macro_delta_upper_pp 0.0 < 2: met; identical picks), n = 1,326 paired items.
+  Withdrawn by audit_1 (matched-arm stratum defect); see "Fix round 2" at the top.

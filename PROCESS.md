@@ -1,0 +1,417 @@
+# Research process (session mode)
+
+One Claude session — the **PI** — runs a project. Fresh model calls do the work around it: Claude executors implement
+and run experiments, two scouts (both start from the recent literature, on rotating areas)
+propose questions blind to each other, both models run the value gate that tries to retire each one before it gets
+an id, and read-only reviews and audits go to the model that did not write what is judged.
+There is no engine and no orchestration code: the flow is carried by this procedure and by the records below. The
+only scripts are helpers that make no decision: `scripts/score.py`, `scripts/packet.py`, `scripts/history.py`,
+`scripts/literature.py`, `scripts/issue.py`. The old engine is in the template's `reference/engine/`, for reference only.
+
+## The three standing rules
+Every prompt that proposes carries the first, every prompt that reviews carries the second, every prompt that runs,
+reviews or audits an experiment carries the third, word for word (the PI follows all three; `tests/test_kit.py`
+checks the prompts):
+
+**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
+association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
+field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
+failure and it is tested against the strongest existing method at matched cost.
+
+**Review rule.** Never make trivial review points: more seeds, samples, units or runs, replication, "more analysis",
+extra baselines that stand for no rival account, robustness or wording no decision depends on, housekeeping. Criticize
+hard on what could change the verdict or the value of the research.
+
+**Analysis rule.** Never judge a result by its average alone. Break every metric down by task, model, setting and
+constraint (each factor the design varies), and read more than the score: the generated outputs (tokens, lengths,
+failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
+them. A claim holds only where the breakdown supports it; say where it fails.
+
+## Roles and models
+
+| Role | Who | Model / effort | Reads | Writes |
+|---|---|---|---|---|
+| PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
+| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
+| Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
+| Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-astra / medium | a review packet | `experiments/E/review_N.md` |
+| Executor | `claude -p`, a fresh call per brief | `Code change: new` -> Opus / medium, else Sonnet / medium; $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
+| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
+
+Nothing runs at top model / high effort by default; raise one call only, with the reason in its brief. Codex never runs
+code or experiments. Claude calls start with `--setting-sources user`: they never load the project's CLAUDE.md or its
+hook, so everything they need (directives in their scope, site notes, GPUs) goes into their brief.
+
+## Records
+
+| File | Who writes, when | Size |
+|---|---|---|
+| `CHARTER.md` | the user; the PI copies research the user asks for later ("also consider X", a new goal or criterion) verbatim and dated into "Directions the user added" at once, with a Changes line | |
+| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 3.5 KB |
+| `RESEARCH.md` | PI, rewritten after every decision: **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
+| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): id, date, scope, the user's words verbatim; your reading of them as a separate `PI reading:` line (a reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row); superseded ones under Retired | active <= 3 KB |
+| `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe; templates/sites.md); the hook prints this machine's block | |
+| `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
+| `process/site_notes.md` | PI: site rules every brief carries (servers, GPUs, containers, asset folder, cleanup), one `## <site>` section per site | |
+| `process/CHANGELOG.md` | PI: every change of a project rule or of the kit version (date, what, why, superseded directive) | |
+| `decisions.jsonl` | PI: questions for the user and deferred decisions (templates/decisions.example.jsonl); rows are updated by id, closed rows stay | |
+| `process/theses.md` | PI: the 1-4 directions every adopted claim must move (templates/theses.md) | |
+| `process/observations.md` | PI: results of ours that no account explains; the only project input scouts read (templates/observations.md) | |
+| `scouts/<batch>/` | the two scouts' lists, `candidates.md` + `keys.md`, the gate's `gate.md`, the PI's `dispositions.md` | |
+| `experiments/index.md`, `HISTORY.md` | generated by `python scripts/history.py` (after each decision and at every hourly check) | generated |
+| `experiments/E/prereg.md`, `prereg.lock` | PI; lock = `sha256sum prereg.md` after the review; earlier revisions as `prereg.rN.md` | |
+| `experiments/E/review_N.md`, `audit_N.md` | Codex | |
+| `experiments/E/calls/` | every brief (`exec_N.PROMPT.md`), packet and raw JSON receipt of the calls for E | |
+| `experiments/E/report.md` | the executor, from its first minute | 1 page |
+| `experiments/E/jobs.jsonl` | launch line by the executor before each launch, end line by the job itself; the PI fills only lines still `running` | |
+| `process/calls_running.txt` | `pid@host name output` per background call (`track` / `ex`); the PI removes a line once it has read the call; machine state, not in git | |
+| `process/site_status.sh` | optional probe of remote runs and our GPU lanes for watch.py (templates/site_status.example.sh) | |
+| `process/site_cleanup.sh` | optional: deletes our temporary files, caches and closed experiments' remote copies; run at every hourly check (templates/site_cleanup.example.sh) | |
+| `experiments/E/results/` | the executor (`smoke/`, per_unit.jsonl, metrics.json, logs); `code/finalize.sh` aggregates | |
+| `experiments/E/verdict.json` | `scripts/score.py` | |
+| `knowledge/` | PI: claims, graveyard, outcomes, literature (templates/knowledge/SCHEMA.md) | |
+| `archive/engine/` | engine-era pages, kept as is, read on demand | |
+
+State lives in these files, never only in the conversation or on one machine. Templates: `templates/`. The project is
+a git repository with a remote (templates/gitignore): everything above is committed except machine state
+(calls_running.txt, helpers.txt) and large raw files, so any machine that clones it resumes from the same records.
+
+## Setup (once per project)
+Work from the project root (the folder with CHARTER.md); every command below assumes it as the shell's cwd.
+1. `pip install -r <template clone>/requirements.txt` for the Python the session uses; `mkdir -p process experiments
+   knowledge/literature scouts`; copy PROCESS.md, prompts/, scripts/, hooks/, templates/; then copy
+   templates/CHARTER.md (fill it), templates/RESEARCH.md, templates/directives.md -> process/directives.md,
+   templates/theses.md -> process/theses.md, templates/observations.md -> process/observations.md, and write
+   process/site_notes.md, templates/sites.md -> process/sites.md (this machine's block), templates/memory.md ->
+   process/memory.md, templates/gitignore -> .gitignore (a git remote the next machine can clone); when runs go to
+   servers the session cannot see, or the project owns fixed GPU lanes, write process/site_status.<site>.sh from
+   templates/site_status.example.sh (watch.py runs this machine's probe, else process/site_status.sh).
+2. Build CLAUDE.md from templates/CLAUDE.md (kit sections as they are, the `project:` fields filled).
+3. The hook needs no per-project install: `python3 <template clone>/scripts/install_hook.py` once per machine adds
+   the kit's user-level SessionStart hook (hooks/kit-hook.sh). It finds the project from the session's folder (the
+   root, one root up to three folders below, or the root named in a `.kit-root` file of the session folder) and
+   prints its Resume at startup and after every compaction; it
+   stays silent in `claude -p` calls and packet folders.
+4. `python scripts/history.py`, then open a fresh session and check that "# Resume" appears.
+
+Shell helpers used below live in `scripts/kit.sh` (no decisions): put `source scripts/kit.sh` at the start of each Bash
+call that uses them (functions do not survive between calls or a compaction). It sets `CLAUDE` from CLAUDE.md's site
+field and defines `cresult`, `track`, `cx`, `cl`, `clr`, `cxr` and `ex` (the executor launcher, step 5).
+Every model call goes through `slot` (scripts/slots.py, used by `cx`, `cl`, `clr`, `cxr`, `ex`): it starts when the
+machine can take it (this user's calls below cores/8, 2-8, and half of that per project; 1-min load below half the
+cores; memory free) and waits otherwise, at low CPU and disk priority. There is no count limit per day or batch:
+start what the situation needs; the gate spaces it. `python3 scripts/slots.py status` shows the state.
+Background helpers that are not a call or a run (watch loops, queue drivers, pollers, syncs) start only with `bg <E|pi>
+<name> <hours> <cmd...>` (kit.sh): registered in process/helpers.txt and ended by `timeout` after <hours>; watch.py
+ends a helper when its experiment closes and wakes on an unregistered process of the project older than 2 h (end it,
+or restart it with `bg`). Nobody leaves a loop running that no record owns.
+Remote checks (GPU state, job alive, log tail) reuse one ssh connection per server: the hook adds ControlMaster /
+ControlPersist to ~/.ssh/config and every ~/.ssh/*.conf with hosts (configs passed with `ssh -F`); a config kept
+elsewhere needs the same block (templates/site_status.example.sh shows the options inline). A fresh connection per
+poll through jump hosts costs far more than the poll (12-07: load 18 -> 3.5 on the login node with the same pollers).
+A call started in the background is registered for the wait: `cx ... & track "<E or batch>/<role>" <out.md>`
+(`ex` does it itself); the line leaves `process/calls_running.txt` when you have read the call's output.
+`FORCE_PROMPT_CACHING_5M=1` (read-only calls only): a one-shot call never reuses its cache after 5 minutes, and the
+default 1-hour cache write costs 2x the input price against 1.25x (measured 12-06: $10 vs $6.25 per M tokens on
+Opus; cache writes were 61% of scout and gate spend). Executors keep the default: they wait on jobs between turns.
+`cx <packet> <out.md> <log>` is a read-only Codex call, `cl <packet> <out.md> <receipt.json>` the same for Claude:
+any read-only role (scout, gate, review, audit, cross-review) can go to either. Who judges: the model that did not
+write the thing judged (the PI and executors are Claude, so prereg reviews and audits go to Codex; a cross-review
+goes to the other model); where the author is hidden or both wrote (scout lists), both judge.
+`cresult receipt.json out.md` fails (exit 1) on an error or an empty answer: then the call did not deliver; record
+it and decide whether to retry (a new numbered attempt).
+
+## The loop
+Exactly one background wait is armed at any time, and none lasts longer than an hour:
+`python3 scripts/watch.py --until <next check HH:MM>` (run in the background). It reads the records (calls in
+`process/calls_running.txt`, open runs in jobs.jsonl, the optional `process/site_status.sh` probe of remote servers
+and our GPU lanes, templates/site_status.example.sh) and wakes you when a call ends, a run ends or leaves the queue
+without an end line, a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled:
+20 / 30 min; runs of an experiment whose executor is alive are left to it), a lane of ours stays idle
+(20 min), or at the check time; kit.json `"watch"` changes the minutes. An end or stall that already holds when the
+wait starts wakes at once, so nothing is slept through: handle it, or pass `--ok "<text>"` (a piece of the printed line) once its reason is in Now.
+Write in RESEARCH.md Now what the armed wait is. On every wake:
+1. Read the hook / RESEARCH.md Now. Look at what the wake is about. **Handle it in this wake**, never at a later
+   check: a call that ended -> read it (below), act on its status; a stalled call or run -> confirm with one look at
+   its last output lines, end it by its exact pid / job id, record it, and start the fix round or the retry; a run
+   gone without an end line -> `python3 scripts/watch.py --reconcile`; an idle lane -> the idle order below.
+2. **Hourly check** (also on any wake that has time):
+   - jobs: the last line per run_id counts. For each run still `running`:
+     SLURM still in `squeue -h -j <id>` -> running; if squeue itself fails, record nothing and look again next hour.
+     Gone from squeue -> ended: rc / run time from `sacct -j <id> -X -n -P -o State,ExitCode,ElapsedRaw,AllocTRES`
+     where sacct works, else from the log stamps (`START <epoch> <host> GPUS=..`, `EXIT <rc> <epoch>`; engine-era
+     `RLOOP_START_EPOCH` / `RLOOP_END_EPOCH <epoch> rc=<n>`). ssh / local: `kill -0` on the host, else the log.
+     `python3 scripts/watch.py --reconcile` does this for every ended Slurm / local run (and any run whose local log
+     has its EXIT stamp) and prints what it wrote; ssh runs with remote logs come from site_status.sh "end" lines.
+     By hand otherwise: append the end line with `"by": "PI check"` and the evidence (`"from": "sacct"` / `"log"`); nothing
+     anywhere -> `"status": "unknown"`; an unknown run stays on the hook's list until you confirm the job / process
+     is gone (then an end line `"status": "abandoned"`). gpu_h = gpus × (end - start) / 3600.
+   - **pausing** (the user stops GPU work, or a lane is taken back): first copy the partial results of each stopped
+     run home, then its end line with `"paused": true`; report.md keeps `status: running` (or `blocked` with the
+     reason) and Now says what resumes it. A paused experiment is open: cleanup never touches its copies or results.
+   - calls that ended: Claude calls -> `cresult` their JSON receipt; Codex calls -> the `--output-last-message` .md
+     (missing or empty = failed). Read only the produced .md.
+   - **our idle GPUs** (any lane idle at the check): start, in this order, (a) a locked experiment ready to run;
+     (b) the PoC or feasibility check of an adopted question; (c) a feasibility check of a question both gates
+     rated strong / moderate and that was parked or held for a design defect, once a redesign fixes the recorded
+     defect; (d) one scout batch on areas not scouted in the last three batches (once per idle episode: an unchanged
+     check does not start another). Never more seeds or units of a test that ran, never a candidate the gate did not
+     pass. When none applies, write in Now what blocks each lane. Waiting for a user answer never idles the lanes:
+     only the work that answer decides waits.
+   - **processes**: `python3 scripts/slots.py status` in the check line; every `stray` line of the wake handled
+     (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose is still open.
+   - **cleanup**: `bash process/site_cleanup.sh` when the project has one (templates/site_cleanup.example.sh: our
+     temporary files, caches, copies of closed experiments on other servers, task-only downloads); record the freed
+     space in the check line. Storage over 90% of a disk or quota is handled before anything else is started.
+   - `python scripts/issue.py list`; `git -C <template clone> pull` -> newer than `Kit:`? follow the clone's UPGRADING.md.
+   - `python scripts/history.py`; then commit and push the records (`git add -A; git diff --cached --quiet || git
+     commit -qm "records <time>"; git push -q` — pushes an earlier commit whose push failed too). Also right after a
+     decision or a user instruction you would not want to lose with the session.
+3. Act (below), update the records, re-arm the wait, end the turn.
+
+## One idea, end to end
+1. **Questions** (the step that decides the project's quality; most of a batch should not pass).
+   - **Theses first.** `process/theses.md` (templates/theses.md) holds 1-4 directions: the field-level question a
+     paper would answer, the competing accounts, the strongest prior result, the contribution if resolved, the
+     retire condition. Every adopted claim moves one of them; with none yet, the first batch's job is to propose
+     them (opening or retiring a thesis: a decisions.jsonl row for the user, not blocking).
+   - **A direction the user added** (CHARTER.md "Directions the user added") is acted on at once, not parked: a
+     field-level question -> a thesis opened without a decision row (the user asked for it; the row records it); a
+     topic or area -> the next batch's areas and a RESEARCH.md Queue item; a new goal or criterion -> the PI's
+     reading of what changes (theses, baselines, what counts) as a decisions row only where the words are unclear.
+   - **Run a batch only on a new input**: an experiment closed, `process/observations.md` changed, areas not
+     scouted in the last three batches, or idle lanes with nothing ready (the check's (d)). Never on a timer, and
+     idle GPUs never lower the bar.
+   - **Inputs** (kept by the PI, no extra model call):
+     - `process/observations.md` (templates/observations.md): at every close (step 8) the PI adds what was measured
+       — number, interval, audit status, failed tests — **without the project's explanation**, and removes lines a
+       claim now explains. This is how the history reaches the scouts.
+     - `knowledge/literature/map.jsonl`: one row per paper (result, assumption, endpoint, open, contradicts), filled
+       by `python scripts/literature.py add` from every scout and reader answer. `literature.py slice` writes the
+       rows of a batch's areas into the packet. When it prints few papers (< 10) or a newest month older than about
+       two months, refresh that area first with one **Codex** literature reader (prompts/literature_reader.md;
+       packet = charter + the slice; `cx`), then file its answer with `literature.py add`.
+   - **Scouts**, blind to each other and to you, in **two stages** (prompts/scout.md, then prompts/scout_stage2.md
+     by resuming the same session): one scout starts from the literature slice of its areas, the other from the
+     observations, and each commits its first pass before stage 2 hands it the other source. Neither ever gets the
+     claims or theses (a record-fed scout proposes descendants of old work); the gate uses them for duplicates.
+     Rotate which model starts from which source, and the areas, every batch; `roles.txt` records it.
+   ```
+   B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
+   A="areas of this batch, from the charter's scope"            # rotate every batch
+   last=$(ls -d scouts/*/roles.txt 2>/dev/null | sort | tail -1); grep -q 'codex=literature' "${last:-/dev/null}" \
+     && { L=claude; O=codex; } || { L=codex; O=claude; }
+   echo "$L=literature $O=observations | areas: $A" > $B/roles.txt
+   python scripts/literature.py slice --areas "$A" --out $B/literature.md
+   python scripts/packet.py $B/pk_$L CHARTER.md; cp $B/literature.md $B/pk_$L/
+   python scripts/packet.py $B/pk_$O CHARTER.md process/observations.md
+   for m in $L $O; do cp prompts/scout.md $B/pk_$m/PROMPT.md; done
+   echo "Your source: literature. Your areas: $A" >> $B/pk_$L/PROMPT.md
+   echo "Your source: observations. Search the literature in: $A" >> $B/pk_$O/PROMPT.md
+   stage2() { mkdir $B/pk_$1/stage2; cp prompts/scout_stage2.md $B/pk_$1/stage2/PROMPT.md; cp $2 $B/pk_$1/stage2/; }
+   nogap() { printf '```gaps\ngaps: []\n```\nfirst pass empty: no stage 2\n' > $B/$1.md; }
+   ( cx "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" && if grep -q 'question:' $B/codex_1.md; then \
+       stage2 codex $([ $L = codex ] && echo process/observations.md || echo $B/literature.md) \
+       && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl"; else nogap codex; fi ) & P1=$!
+   ( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" && if grep -q 'question:' $B/claude_1.md; then \
+       stage2 claude $([ $L = claude ] && echo process/observations.md || echo $B/literature.md) \
+       && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json"; else nogap claude; fi ) & P2=$!
+   wait $P1 || touch $B/codex.FAILED; wait $P2 || touch $B/claude.FAILED; [ -s $B/codex.md ] || touch $B/codex.FAILED
+   for m in codex claude; do for f in $B/${m}_1.md $B/$m.md; do [ -s $f ] && python scripts/literature.py add $f --batch $B --by $m; done; done
+   ```
+   (run it as a background Bash; a failed role is retried as a new attempt file). No quota: a scout may return
+   `gaps: []`; an empty first pass ends that seat without a stage 2.
+   **Dry batches.** Zero adoptions in three batches in a row: do not raise effort or rerun the same scouts. Read the
+   gates' reasons and act on the reason: descendants of one parent -> new areas; rival predictions that coincide ->
+   keep the question, change the observable or the intervention; the same missing feasibility fact -> measure it
+   first. When one pattern rejects most candidates, the directions are spent, not the field: say so in a decision
+   row for the user (name what the scope excludes that the rejections point to, e.g. methods in an explanation-only
+   charter). The row pauses only the spent directions: other authorized work and the idle-lane order go on. **Per-experiment cap** is the user's number in the charter; never invent or tighten it (a
+   quote like "not much GPU" is not a number: ask once). A strong question whose decisive test exceeds the cap is a
+   decision row with its cost, never closed as infeasible.
+   - **Value gate** (fresh calls, blind to each other: Codex on **every** candidate, Claude as below): both lists, and any
+     idea-board claim or graveyard entry you want to take up. Write `$B/candidates.md`: each candidate as `## K<n>` with its gaps fields, in
+     random order, without the scout's name or rank (keep the K -> source map in `$B/keys.md`, outside the packet).
+   ```
+   python scripts/packet.py $B/gate_codex CHARTER.md process/theses.md knowledge experiments/index.md HISTORY.md
+   cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
+   cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
+   ```
+   Then the Claude gate, blind to Codex's answer, on the candidates Codex rated strong or moderate with a verdict
+   other than REJECT (adoption needs both) and on every candidate Codex called MERGE (a MERGE is a factual claim about
+   a parent; a second reader checks what the parent tested and whether it is open): copy those `## K<n>` sections, ids
+   unchanged, into `$B/candidates_claude.md`; none -> no Claude call. A REJECT (any class) is not sent: the cautious
+   verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
+   flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
+   ```
+   python scripts/packet.py $B/gate_claude CHARTER.md process/theses.md knowledge experiments/index.md HISTORY.md
+   cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
+   cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
+   ```
+   - **Adopt** by the two gates' `class`: only when both say strong or moderate (0-3; zero is a normal result). When
+     they split (one strong / moderate, the other incremental / superficial), read both reasons and decide; write
+     which reason wins in dispositions.md. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
+     MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running); a
+     MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check (an
+     executor call that counts eligible units and measures attainable precision on development data, no result on
+     the question), then a prereg if it holds. incremental / superficial -> not adopted
+     (if you think the class used feasibility or a wrong record, override with a decision row, as below). Overriding a verdict needs a decisions.jsonl row
+     (what the gate said, why you disagree) so the user sees it. Write `$B/dispositions.md`: K, source, both gates' verdict
+     and class, your decision.
+   - every adopted candidate -> claims.jsonl (next free `C-` id, kind hypothesis, status hypothesized, `thesis`,
+     `root_question`, `value_class` and `gate` = the batch, its estimand, falsifier, source `scouts/<batch>`). A
+     `reuse:` of a claim updates that claim by id (keep its evidence and parents); one of a graveyard entry G gets a
+     new claim with `"revives": "G-.."` and the old claim ids as parents. A new thesis -> theses.md + the decision row.
+   - the scouts' and readers' `searches` blocks are filed by `scripts/literature.py add` (searches.jsonl, refs.jsonl,
+     map.jsonl), already in the batch command above.
+   - **Calibration**, every 4th batch: put 4 candidates of recent batches (2 adopted, 2 rejected, shuffled, verdicts
+     hidden) in one decisions.jsonl row asking the user to rate them strong / moderate / incremental / superficial.
+     It never blocks. Where the user and the gate disagree, add the pattern to CHARTER.md's "Weak for this project"
+     (ask the user) and note it in process/CHANGELOG.md.
+2. **New experiment.**
+   ```
+   n=$(ls -d experiments/E-* 2>/dev/null | grep -E '/E-[0-9]+$' | sed 's/.*E-//' | sort -n | tail -1); E=$(printf 'E-%04d' $((10#${n:-0}+1)))
+   D=experiments/$E; mkdir "$D" && mkdir -p "$D/calls" "$D/code" "$D/results" && sed -e "s/{id}/$E/" -e "s/{title}/<short title>/" templates/prereg.md > "$D/prereg.md"
+   ```
+   (`mkdir "$D"` fails if the id is taken: take the next.) Fill every line of the prereg, including `Where`: the
+   GPUs you assign (ssh GPUs never shared by two running experiments; SLURM allocates its own); write the same
+   assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
+3. **Review** (Codex): `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/code CHARTER.md process/theses.md experiments/index.md`
+   (+ any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
+   `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
+   write in the prereg why you override it; after a substantial fix, review again (N+1). Record each issue's
+   disposition in the prereg (`- Review N issue k: accepted | rejected — why`). A review with no issues is a valid
+   pass; review again only when a fix changed the rival, the estimand, the verdict rule or the action. An issue without a flip and a bound,
+   or one asking for more seeds, samples or units, is rejected without a fix (size counts only when the registered
+   precision cannot separate win and kill, and then the design changes, not the size).
+   **Cross-review** (when you want the other model's read of a scout list, a design or an analysis): packet with the
+   answer as `other.md` and the records it relies on, `cp prompts/cross_review.md <packet>/PROMPT.md`, `cx`; same
+   disposition rule.
+4. **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`. A locked prereg is never edited. A change **before any
+   data**: `(cd $D && cp prereg.md prereg.rN.md && mv prereg.lock prereg.rN.lock)`, edit, add `- Revision N: date, what, why`, review again, lock again. A change
+   **after data**: a new experiment with `- Revises: E-old`.
+5. **Execute.** Who does it:
+   - **You, directly**, only for work that changes no code and no data: submitting registered jobs whose code
+     exists and passed its smoke, re-running `finalize.sh` / `score.py`, `scancel`, filling end lines. You still
+     append the jobs.jsonl lines and never read raw logs.
+   - **An executor** for everything that writes or fixes code, data, data loaders or shared helpers, and for every
+     failure diagnosis. If you find a bug yourself, you do not fix it: it goes into a fix-round brief, or a prereg
+     revision when the registered procedure itself must change (a sandbox comparison, 12-06: the PI that fixed code
+     itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as
+     `blocked` and it went through a revision and a review).
+   - Model: `Code change: new` -> Opus / medium; `small` -> Sonnet / medium with a smaller cap; a fix round of a
+     few lines -> Sonnet.
+   The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
+   name the files to read or change (prereg lines, code paths, the helper that failed), and for a fix round quote
+   the previous report's status line and the failing step, so the call starts where the last one stopped:
+   ```
+   { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
+     echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
+     echo "## Directives for executors"; awk '/^## Retired/{exit} {print}' process/directives.md | grep -E '· (exec|all) ·';
+     echo "## GPUs: <assigned>"; echo "## This call"; echo "<files to read / change; for a fix round: previous status line and failing step>"; } > $D/calls/exec_1.PROMPT.md
+   source scripts/kit.sh; ex $E 1 opus 10        # background, streams to calls/exec_1.jsonl, registered for the wait
+   ```
+   (Sonnet calls: `ex $E N sonnet <cap>`.) When it ends, `cresult $D/calls/exec_N.jsonl /dev/null` (exit 1 = an
+   error or a budget stop: record it in Now) and read only `report.md`; no report.md -> the call ended early: next
+   brief says so. A call that stops writing to its stream for 20 minutes wakes you as stalled: one look at the last
+   lines of the stream, then end it by pid and start the next call with what it was doing.
+   - `running`: the jobs come in through the check.
+   - `smoke_pending`: when the smoke job's end line is there, `exec_2` with "continue after the smoke".
+   - `failed` / `blocked` / `infeasible` / smoke failed, or the call ended without a report: decide in the same wake — a fix round (`exec_N+1`, a short brief of what to
+     fix, the cap you choose), a prereg revision (step 4, only before data), or abandon (below).
+   Every brief and receipt stays in `calls/`, numbered.
+6. **Score**, when every run of E has an end line: retried shards count by their latest successful run (a retry has
+   its own run_id and `"supersedes": "<old run_id>"`; failed attempts stay). Then `bash $D/code/finalize.sh` unless
+   `results/finalize.done` names the current set of end lines (finalize.sh writes it when it succeeds), and
+   `python scripts/score.py $D --out $D/verdict.json`. A `problems` list means the result is not
+   decisive: data problems go to an executor fix round; `"lock_ok": false` is yours (was the prereg edited? restore it
+   or revise as in step 4). For detached runs, you set report.md `status: done` with the score line.
+7. **Audit** (Codex, blind):
+   ```
+   P=$D/calls/audit_N
+   python scripts/packet.py $P $D/prereg.md $D/prereg.lock $D/code $D/results $D/jobs.jsonl scripts/score.py \
+     --exclude 'verdict*.json' --blind
+   sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/audit_template.md
+   cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"
+   ```
+   Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or audits; `--blind` also blanks
+   verdict values printed inside logs and nested results (check its `redacted` counts). A failed audit: fix
+   (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible (`"audit": "fail: <why>"`)
+   wherever it is cited.
+8. **Close** — checklist from the records:
+   - **processes**: no helper, loop or driver of E is left (watch.py ends `bg` helpers of E; end any other by pid);
+   - **cleanup**: every file E created that nothing will read again is deleted — temporary files, caches, smoke
+     leftovers not cited, copies on other servers, task-only models / datasets / checkpoints (keep what the audit
+     and the report cite: code/, results/, logs, jobs.jsonl); the executors' report.md "Cleanup" lists are checked,
+     anything they left without a reason is removed now; the outcome line records `"cleanup": "<freed, kept: why>"`;
+   - no run of E whose last jobs.jsonl line is `running` (else wait, or end it: confirm the process / job is gone,
+     then an end line `"status": "abandoned"`);
+   - the outcome line has every field of templates/outcomes.example.jsonl (computed and auditor verdict, audit pass,
+     evidence paths; `"audit": "not run: <why>"` when nothing was scored);
+   - a claim becomes supported / refuted only when the evidence supports that claim in that direction and is an
+     experiment whose last audit says `pass: true` (legacy: audit.json), or a citation in refs.jsonl with
+     `verified: true`; otherwise it stays hypothesized;
+   - claims link the experiment as evidence; kill -> graveyard (next free `G-` id, with `revive_if`);
+   - the result is read per level (verdict.json `checks[].by`, report.md "Breakdown and outputs"): the outcome note
+     says where the claim holds and where it fails (task, model, setting, constraint) and what the outputs and
+     signals show; a win carried by one level is recorded as that level's result;
+   - RESEARCH.md: Now no longer lists E, its GPUs or its answered decisions (decisions.jsonl rows closed by id);
+     Recent gets one line; `process/observations.md` gets what E measured (number, interval and the levels where it
+     differs, audit status, failed tests, without our explanation) unless a claim now explains it; then `python scripts/history.py`.
+   A hold or a kill is not followed by the same test at a larger size or with more seeds; any follow-up is a new
+   candidate for the value gate, with the unresolved decision it settles.
+   Abandoning an experiment: same checklist with outcome `abandoned`, the reason, null verdicts, and the resources
+   it held released in Now.
+
+## Moving to another site (machine, container, or a session elsewhere)
+The research (history, ideas, context, memory, decisions) is in the committed files; the move carries only them and
+rewrites the machine facts. A fresh session on the same machine needs none of this: the hook's Resume is enough.
+- **Leaving** (in the old session, before it ends):
+  - runs that cannot keep going -> the pausing rule; what the next site needs to resume them (partial results,
+    checkpoints) goes to storage the next site can read (a shared disk, or copied there), its paths in Now, and
+    you check from the next site that it opens before this session ends;
+  - runs that keep going (Slurm, another server) stay open; Now names, per run, where to check it and how to bring
+    its end line and results to the new checkout (their jobs line carries the submitting `host`);
+  - end every call and `bg` helper of this machine by its pid and remove their lines; `python3 scripts/watch.py
+    --reconcile`; lessons not yet written -> process/memory.md; Now: "moving to <site>; next action ...";
+  - `git add -A && git commit && git push`. The old site's block stays in sites.md.
+- **Arriving** (every move, also to a site used before): pull the repository and the template clone, then
+  `bash hooks/session-start.sh .` (the Resume printed at startup predates the pull); no Resume at startup in this very
+  container or machine -> `python3 <template clone>/scripts/install_hook.py` once there, then reopen; a `NEW SITE` line -> write this machine's block in process/sites.md from the values it
+  found (KIT_SITE or the host name as the first name; a container: add its id or set KIT_SITE) and its `## <site>`
+  section in site_notes.md (our GPUs here, scratch disks, what must not be written to a shared network disk), and
+  process/site_status.<site>.sh when runs here need a probe; `pip install -r <template clone>/requirements.txt`;
+  commit; then continue Now. `away` wakes name runs and calls of the old machine: bring each one's end line and
+  results over as Now says, then `--ok` it.
+- watch.py judges only this machine's pids and Slurm jobs (`pid@host` lines, jobs' `host`); another machine's, and
+  Slurm when it is not reachable here, wake as `away` lines. Codex / Claude session ids (`cxr`, `clr`) do not resume
+  on another machine: start a new call from the brief.
+- One PI at a time per project: the leaving session ends before the arriving one acts. Two machines on one shared
+  checkout (a network disk) are still one PI; the other machine runs jobs only.
+- Nothing durable waits for the move: the hourly check commits and pushes the records (below), so a container that
+  disappears loses at most an hour of records.
+
+## Context
+- Read short outputs only: report.md, review_N.md, audit_N.md, verdict.json, scout lists. Never tail logs or read code;
+  send that to an executor (fix round) or the auditor.
+- The PI cannot run `/compact`; the session compacts itself when the context is full (measured 12-07: 11 of 11
+  compactions automatic, at 0.2-1M tokens). So the records are current before every turn ends, and Now carries what
+  a summary loses: the method in use (one line), what just finished, any reply owed to the user, the next action.
+  The user may open a fresh session daily.
+- After a compaction the hook brings back Now, the newest active directives (first line each), open runs and open
+  decisions in under 9,000 characters (a longer hook output reaches the model only as a 2 KB preview); when it says
+  more exist, or the preview note appears, run `bash hooks/session-start.sh .`. Numbers you report come from
+  report.md / verdict.json, never from the summary (12-05: a summary merged three arms into one count and the PI
+  reported it).
+
+## Keeping up with the kit
+Nobody updates a project for you; the template only publishes. When the template clone has a commit newer than
+CLAUDE.md's `Kit:` line, open **UPGRADING.md in the template clone** (not a copy) and do what it says.
+
+## Problems with the kit itself
+Report every kit gap, at once: a kit file that misbehaves, and any helper script, workaround or standing rule you are
+about to add because the kit lacks it (12-07: qtopics and the NLP project wrote their own wait, reconcile and batch
+scripts and reported none of it; the kit learned of it only by reading their folders):
+`python scripts/issue.py report "title" --body-file f.md` with what happened, the evidence and the smallest fix; then
+work around it locally. The template session answers with `fixed`; adopt it, then `python scripts/issue.py done <id>`.

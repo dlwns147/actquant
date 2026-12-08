@@ -1,0 +1,5 @@
+- file: figures/edit_distance_to_parents.png
+  title: How far each round's proposals are from the two incumbents the test would use as parents
+  caption: Per round, the minimum number of changed coordinates (out of 352 for Llama, 396 for Qwen3) between any proposal of that round and the best earlier allocation within the tight cap (solid) or within the next larger cap (dashed), for the 5.155 and 5.762 GiB caps; dotted grey = median proposal's distance to its nearest earlier allocation (any cap). One seed-0 trajectory per model.
+  how_to_read: The experiment needs proposals at distance exactly 1 (black line) from both incumbents in the same round. Solid and dashed lines stay well above 1 in every round except a few Qwen3 rounds whose distance-1 child exceeded the tight cap, so no matched pair exists.
+  claim: C-0140

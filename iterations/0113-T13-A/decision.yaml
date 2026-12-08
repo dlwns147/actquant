@@ -1,0 +1,61 @@
+iteration: 113
+from_stage: A
+next: P
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    codex:
+      next: P
+      focus:
+      - C-0094
+      reason: For C-0094 (what limits fixed-cost joint compression search), develop
+        a benchmark-free placement hypothesis after checking whether rare profiles
+        remain scarce at matched byte use and whether the archive supports a controlled
+        comparison.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0094
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 1
+thread: T13
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 56.590111
+  usd_cap: null
+  usd_used: 209.3617
+  tokens_cap: null
+  tokens_in: 266491003
+  tokens_out: 3465433
+  agent_secs: 180626.0
+synthesis:
+  iter: 113
+  by: codex
+  checked_by: null
+  approved: true
+  solo: true
+  gate: ''
+  endorsed: []
+engine_version: 0.17.0
+prompts_sha: e53dca259d88
+t: '2026-12-04T15:42:13'

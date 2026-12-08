@@ -1,0 +1,12 @@
+flowchart LR
+  A[Archived paired answers] --> W["Panel weights (changed)"]
+  W --> D[Paired score difference]
+  M[Stored configurations] --> B[Integer-byte eligibility]
+  P[Synthetic prompts] --> K[Intact model arms]
+  K --> E["Error projection (changed)"]
+  E --> G[Answer-direction error]
+  P --> S["Prompt order (changed)"]
+  S --> K
+  K --> T[Agreement and correctness]
+  G --> X[Discordant prompt comparison]
+  T --> X

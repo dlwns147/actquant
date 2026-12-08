@@ -1,0 +1,2586 @@
+{
+ "4.548|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "7f7c3f9d"
+   ],
+   "knap": [
+    "a10f822e"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "4.548|m_helmet200_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "7f7c3f9d"
+   ],
+   "knap": [
+    "a10f822e"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 123,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 175,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 152,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "4.750|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "a66838c2"
+   ],
+   "knap": [
+    "849726bc"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "4.953|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "4423e8fe"
+   ],
+   "knap": [
+    "7d9c4ea3"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.155|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "d084a012"
+   ],
+   "knap": [
+    "77e4d3e6"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.155|m_helmet200_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "d084a012"
+   ],
+   "knap": [
+    "77e4d3e6"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 123,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 175,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 152,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.357|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "893f8500"
+   ],
+   "knap": [
+    "79105a63"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.357|m_helmet200_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "893f8500"
+   ],
+   "knap": [
+    "79105a63"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 123,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 175,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 152,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.559|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "56e9ddea"
+   ],
+   "knap": [
+    "22b74e65"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.762|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "fcd7654c"
+   ],
+   "knap": [
+    "5b0ff2a2"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.762|m_helmet200_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_coarse": 25,
+   "H:icl_trec_fine": 48
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "fcd7654c"
+   ],
+   "knap": [
+    "5b0ff2a2"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 123,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 175,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 152,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "5.964|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "f114a341"
+   ],
+   "knap": [
+    "c862748c"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "6.165|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "1fb40545"
+   ],
+   "knap": [
+    "07bf626e"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ },
+ "6.368|m_helmet50_a100": {
+  "dup_rows_s0le": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_rows_knap": {
+   "H:icl_trec_fine": 2
+  },
+  "dup_inconsistent_s0le": [],
+  "dup_inconsistent_knap": [],
+  "n_dup_inconsistent": 0,
+  "arch_sha8": {
+   "s0le": [
+    "cece3cb9"
+   ],
+   "knap": [
+    "9fcbc28e"
+   ]
+  },
+  "per_task": {
+   "H:json_kv": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_nq": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_triviaqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_hotpotqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:kilt_popqa": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[substring_exact_match]"
+   },
+   "H:msmarco_rerank_psg": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[NDCG@10]"
+   },
+   "H:icl_trec_coarse": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_trec_fine": {
+    "paired": 48,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_banking77": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "H:icl_clinic150": {
+    "paired": 50,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "prompt hash + task + dataset variant + source id (HELMET rows store no gold field)",
+    "scorer": "score == metrics[exact_match]"
+   },
+   "L:qasper": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:trec": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:triviaqa": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:samsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:qmsum": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:multi_news": {
+    "paired": 200,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:lcc": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   },
+   "L:repobench-p": {
+    "paired": 500,
+    "only_s0le": 0,
+    "only_knap": 0,
+    "failures": {},
+    "excluded": 0,
+    "gold_source": "stored answers field, equal across arms",
+    "scorer": "utils.longbench.score_one rescore"
+   }
+  },
+  "n_excluded": 0
+ }
+}

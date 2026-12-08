@@ -1,0 +1,41 @@
+{
+ "F1_identical_weights_zero_diff": true,
+ "F1b_W8_equals_family_macro": true,
+ "F1c_weights_sum_to_one": true,
+ "F2_odd_4bit_codes": {
+  "n": 7,
+  "bits": 4,
+  "got": 4,
+  "hand": 4,
+  "ok": true
+ },
+ "F2b_33_4bit_codes": {
+  "got": 20,
+  "hand": 20,
+  "ok": true
+ },
+ "F3_partial_group": {
+  "n": 200,
+  "gs": 128,
+  "got": 8,
+  "hand": 8,
+  "ok": true
+ },
+ "F4_padded_mask": {
+  "heads": 3,
+  "dim": 40,
+  "got": 24,
+  "hand": 24,
+  "ok": true
+ },
+ "F5_boundary": {
+  "bytes": 36,
+  "at": true,
+  "one_below": false
+ },
+ "F5_ok": true,
+ "F6_planted_greedy_stop": true,
+ "F6_planted_length_cutoff": true,
+ "F6_no_record": true,
+ "all_pass": true
+}

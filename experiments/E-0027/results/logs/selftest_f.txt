@@ -1,0 +1,1 @@
+selftest ok {'planted_RmS': 0.15, 'dist_lo': 0.115, 'null_abs_hi': 0.026, 'null_sd': 0.24}

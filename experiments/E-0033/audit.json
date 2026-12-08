@@ -1,0 +1,10 @@
+{
+  "pass": false,
+  "outcome": "infeasible",
+  "audit_level": "engine",
+  "rounds": 0,
+  "gpu_h": 0.0,
+  "gpu_h_source": "measured",
+  "jobs": 0,
+  "t": "2026-12-04T13:11:30"
+}

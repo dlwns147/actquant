@@ -1,0 +1,306 @@
+{
+ "known_answer": {
+  "n_legal": 4,
+  "masses": {
+   "0": 0.25,
+   "1": 0.75
+  },
+  "percentiles": {
+   "0": 0.25,
+   "1": 1.0
+  },
+  "edges": {
+   "lo_in": true,
+   "hi_in": true,
+   "below_out": true,
+   "above_out": true
+  },
+  "edges2": {
+   "lo": true,
+   "hi": true,
+   "lo_m1": true,
+   "hi_p1": true
+  },
+  "ok": true
+ },
+ "fixture_status": "ok",
+ "n_roles": 9,
+ "n_layers": 36,
+ "caps": {
+  "5.762": {
+   "cap": "5.762",
+   "cap_bytes": 6186900389,
+   "band_lo_bytes": 6133213298,
+   "seed": 8605762,
+   "refs": {
+    "corrected_grid": {
+     "bytes": 6175729248,
+     "bytes_via_components": 6175729248,
+     "band_valid": true,
+     "slack_bytes": 11171141,
+     "arch_key": "0af80ea60ddcc1723cc856683b05e00cc25001caca284a6d2c36c7356bb92bfa",
+     "log10_multiplicity": 95.42812845592027,
+     "mult_str": "267996088827377784318937436417111193825556276726609569484623287973735268488314880000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       2,
+       4,
+       0,
+       1,
+       2,
+       11,
+       1,
+       0,
+       0,
+       1,
+       13
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       0,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       19,
+       0,
+       0,
+       0,
+       0,
+       1
+      ],
+      "('w', 'mlp.down_proj')": [
+       0,
+       18,
+       18
+      ],
+      "('w', 'mlp.gate_proj')": [
+       0,
+       26,
+       10
+      ],
+      "('w', 'mlp.up_proj')": [
+       1,
+       22,
+       13
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       3,
+       33
+      ],
+      "('w', 'self_attn.o_proj')": [
+       2,
+       13,
+       21
+      ],
+      "('w', 'self_attn.q_proj')": [
+       1,
+       14,
+       21
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       2,
+       34
+      ]
+     },
+     "n_le": 0,
+     "n": 1,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.7934506882081973
+    },
+    "s0le": {
+     "bytes": 6182513760,
+     "bytes_via_components": 6182513760,
+     "band_valid": true,
+     "slack_bytes": 4386629,
+     "arch_key": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+     "log10_multiplicity": 98.337856837014,
+     "mult_str": "217699201961622834452603250244630422354955240310896352858119795701611951599858483200000000000000000",
+     "profile_counts_by_role": {
+      "('k',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       3,
+       4,
+       1,
+       1,
+       4,
+       10,
+       2,
+       0,
+       2,
+       0,
+       2
+      ],
+      "('v',)": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       1,
+       1,
+       3,
+       0,
+       1,
+       1,
+       17,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       10,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "('w', 'mlp.down_proj')": [
+       0,
+       14,
+       22
+      ],
+      "('w', 'mlp.gate_proj')": [
+       0,
+       23,
+       13
+      ],
+      "('w', 'mlp.up_proj')": [
+       1,
+       21,
+       14
+      ],
+      "('w', 'self_attn.k_proj')": [
+       0,
+       4,
+       32
+      ],
+      "('w', 'self_attn.o_proj')": [
+       0,
+       5,
+       31
+      ],
+      "('w', 'self_attn.q_proj')": [
+       0,
+       7,
+       29
+      ],
+      "('w', 'self_attn.v_proj')": [
+       0,
+       1,
+       35
+      ]
+     },
+     "n_le": 0,
+     "n": 1,
+     "rarity_percentile": 0.0,
+     "wilson_lo": 0.0,
+     "wilson_hi": 0.7934506882081973
+    }
+   },
+   "input_sha256": {
+    "grid": "00efb8e212bf4acc237713bed59eaefeb5c255d1188333f63ed3e102da098a83",
+    "draws": "e2aca422e55b6664d593ea8fd53f64623aac0bc4da07b1e72ef7bf42c4147260",
+    "s0le_archs": "9fc5813e5adfa9a7b4d6751cdcb3c1ddadd51d4b97f8c2bdfc50fc293e9881cd",
+    "qwen3.json": "5103df9ef1f7b985e537bbf2279e6aa4c19e8366a006a685aa885aa18cc00c47",
+    "e0013_frame.py": "d1fe3a327fa14b0a79837855a7ec61cfddafc6196bb66c90b30466f931b054e1",
+    "e0013b_frame.py": "05ac12ec47b2f166ffc950ed57c9b7b83aecf719544115cacbb6b755599ea2bc"
+   },
+   "sampler": {
+    "accepted": 1,
+    "proposed": 1,
+    "rej_above": 0,
+    "rej_below": 0,
+    "n_requested": 1,
+    "byte_mismatch_or_out_of_band": 0,
+    "seconds": 0.004655361175537109
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+# E-0049 smoke (run E-0049-smoke2, gs15 GPU 0, RTXPro6000, tf5 image, attn sdpa; log results/logs/E-0049-smoke2.log)
+
+The smoke ran the same calib.py / run.py / finalize.py as the full run, at small sizes:
+- calib: 2 of 32 segments, 64 snapshots, `--check`
+- run: 2 MATH-500 items (192-token trace, 96-token generation), 2 lookups (4K, 16K)
+
+## Sanity tests (expected / actual / tolerance)
+| test | expected | actual | tolerance | pass |
+|---|---|---|---|---|
+| Eq. 6 adjoint vs autograd (layer 0, t=1999, fixed activations) | rel err 0 | 3.5e-8 | < 1e-4 | yes |
+| my fp32 readout o_t = S_tᵀq_t vs the model's core_attn_out (layer 0, every 64th token) | rel err 0 | 2.3e-3 max | < 1e-2 (bf16 model path) | yes |
+| fp arm (stepwise fp32 path) vs stock chunk forward, 192-token trace | identical NLL / KL 0 | NLL 0.13630 vs 0.13663; KL 2.6e-4; top-1 agreement 1.0; max abs Δ log p(target) 0.065 | KL < 1e-3, top-1 = 1 | yes |
+| quantizer: S_0 relative error, item 31 | naive INT4 > STEP INT4 > STEP INT6 (2 bits ≈ 4x) | naive4 0.237, uni4 0.093, uni6 0.021 | ordering | yes |
+| GGA@4 histogram vs paper Table 2 (4B: 369/139/151/77/32) | close | 344/168/168/56/32 (2-segment calibration) | qualitative | yes |
+| greedy text of every arm | coherent | yes (examples in log) | — | yes |
+
+## Production scorer on the smoke
+`python scripts/score.py experiments/E-0049 --results results/smoke` (results/smoke/score.json):
+- verdict hold, problems [], lock_ok true
+- win gga_minus_uniform_nll_4bit = +0.00237 (n=1 aggregate) not met
+- kill gga_minus_uniform_nll_4bit_lower95 = −0.01125 not met
+- 146 per_unit rows, each with by = {model, state_bits, task, context_length}
+
+Timing on 10 arms per batch row set:
+- teacher-forced: ≈ 29 ms per trace token
+- free generation: ≈ 62 ms per token
+- lookup: 4 s at 4K, 13 s at 16K
+- calibration: ≈ 9 s per segment containing snapshots
+
+## Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`)
+- smoke2 ran on `0201531fe38bf80452aa37634f6b46c97960ff21bc7568bae2ca0d4835b80018` (smoke v1 = 4b003264…, before the parity check was added).
+- After the smoke, only code/finalize.sh was added. It pulls the results, checks completeness and calls the smoke-tested finalize.py, and is never part of a job. Hash with it: `38ffc05d036037bd9e82df1a8fc4176bff4622c09de1127acb36d9941a6678bd`.

@@ -1,0 +1,49 @@
+{
+ "model": "qwen3",
+ "tf5": true,
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "cuda": "12.8",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "capability": [
+  12,
+  0
+ ],
+ "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB",
+ "host": "fff7003e394d",
+ "slurm_job": null,
+ "gs15_gpus": "1",
+ "attn_requested": "sdpa",
+ "tf5_attn": "sdpa451",
+ "sdpa_policy": "on",
+ "args": {
+  "model": "qwen3",
+  "out": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/smoke/longctx_gs15_qwen3",
+  "lengths": "16384",
+  "modes": "fp,fake,packed",
+  "styles": "full,chunked,forced",
+  "attn": "sdpa",
+  "inputs": "/NAS/SJ/actquant/rloop/experiments/E-0045/results/longctx/inputs",
+  "chunk": 2048,
+  "yarn": 4.0,
+  "new": 64,
+  "topk": 256
+ },
+ "flash_attn": null,
+ "kivi_gemv": "/usr/local/lib/python3.12/dist-packages/kivi_gemv.cpython-312-x86_64-linux-gnu.so",
+ "prompt_sha": {
+  "16384": "a35f62c3a0ee3543"
+ },
+ "load_s": 16.231101274490356,
+ "attn_implementation": "sdpa",
+ "rope_scaling": {
+  "rope_theta": 1000000,
+  "rope_type": "yarn",
+  "factor": 4.0,
+  "original_max_position_embeddings": 32768
+ },
+ "rope_parameters": "{'rope_theta': 1000000, 'rope_type': 'yarn', 'factor': 4.0, 'original_max_position_embeddings': 32768}",
+ "rotary_attention_scaling": 1.138629436111989,
+ "weights_GiB": 15.256451606750488,
+ "total_s": 48.18618941307068
+}

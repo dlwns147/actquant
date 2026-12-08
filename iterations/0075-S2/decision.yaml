@@ -1,0 +1,65 @@
+iteration: 75
+from_stage: S2
+next: S2
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    codex:
+      next: A
+      focus:
+      - C-0074
+      - C-0093
+      reason: Analyze the existing results for C-0074 (complete-answer lookup scoring),
+        record the operative veto for C-0093 (shuffle audit provenance), and advance
+        C-0098 (redundant evidence and allocation ranking) in an independent thread.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0098
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0074
+- C-0093
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 2
+thread: main
+split:
+- C-0098
+spawned:
+- T14
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.679542
+  usd_cap: null
+  usd_used: 165.4323
+  tokens_cap: null
+  tokens_in: 204212188
+  tokens_out: 2545428
+  agent_secs: 156544.7
+synthesis:
+  iter: 75
+  by: codex
+  checked_by: claude
+  approved: false
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T09:32:44'

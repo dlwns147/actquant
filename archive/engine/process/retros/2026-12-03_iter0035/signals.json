@@ -1,0 +1,28 @@
+{
+  "iterations": 35,
+  "metrics_lines": 431,
+  "prompt_versions": 6,
+  "round2_rate": 0.2,
+  "disagree_rate": 0.1,
+  "format_repairs": 4,
+  "current_prompt_version": {
+    "late_kill_rate": null,
+    "fabrication_flags_per_review": null,
+    "decisions": 1
+  },
+  "previous_prompt_versions": {
+    "late_kill_rate": null,
+    "fabrication_flags_per_review": 0.0,
+    "decisions": 28
+  },
+  "budget": {
+    "gpu_h_cap": 1500,
+    "gpu_h_used": 8.299748,
+    "usd_cap": null,
+    "usd_used": 127.255,
+    "tokens_cap": null,
+    "tokens_in": 143849159,
+    "tokens_out": 1788510,
+    "agent_secs": 140573.8
+  }
+}

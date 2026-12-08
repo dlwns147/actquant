@@ -1,0 +1,1304 @@
+{
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 166,
+  "newline_inside_output": 34
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 194,
+  "newline_inside_output": 6
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 1,
+  "rows": 50,
+  "ok": 49
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 172,
+  "newline_inside_output": 28
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 193,
+  "newline_inside_output": 7
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 21,
+  "rows": 200,
+  "ok": 179
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 176,
+  "newline_inside_output": 24
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 155,
+  "newline_inside_output": 45
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 185,
+  "newline_inside_output": 15
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet50_a100/helmet_0_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_1_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_0_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_lb16k_a100/longbench_0/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_1/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_0/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 197,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 176,
+  "newline_inside_output": 24
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 5,
+  "rows": 200,
+  "ok": 195
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 10,
+  "rows": 200,
+  "ok": 190
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 191,
+  "newline_inside_output": 9
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 181,
+  "newline_inside_output": 19
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 193,
+  "newline_inside_output": 7
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 179,
+  "newline_inside_output": 21
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_7/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_3/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 194,
+  "newline_inside_output": 6
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 192,
+  "newline_inside_output": 8
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 3,
+  "rows": 200,
+  "ok": 197
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 7,
+  "rows": 200,
+  "ok": 193
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 192,
+  "newline_inside_output": 8
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 191,
+  "newline_inside_output": 9
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 186,
+  "newline_inside_output": 14
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 187,
+  "newline_inside_output": 13
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_9_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_4_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_9/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_4/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 180,
+  "newline_inside_output": 20
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 192,
+  "newline_inside_output": 8
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 12,
+  "rows": 200,
+  "ok": 188
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 5,
+  "rows": 200,
+  "ok": 195
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 187,
+  "newline_inside_output": 13
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 192,
+  "newline_inside_output": 8
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 173,
+  "newline_inside_output": 27
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 181,
+  "newline_inside_output": 19
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 123,
+  "ok": 123
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 175,
+  "id_mismatch": 25
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 152,
+  "id_mismatch": 48
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/qasper.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/trec.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/samsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/qmsum.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/multi_news.jsonl": {
+  "status": "checked",
+  "rows": 200,
+  "ok": 200
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/lcc.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_lb16k_a100/longbench_13/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_lb16k_a100/longbench_6/pred/repobench-p.jsonl": {
+  "status": "checked",
+  "rows": 500,
+  "ok": 500
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 44,
+  "newline_inside_output": 6
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 40,
+  "newline_inside_output": 10
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 46,
+  "newline_inside_output": 4
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 39,
+  "newline_inside_output": 11
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 45,
+  "newline_inside_output": 5
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_1_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_0_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 46,
+  "newline_inside_output": 4
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 1,
+  "rows": 50,
+  "ok": 49
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 2,
+  "rows": 50,
+  "ok": 48
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 44,
+  "newline_inside_output": 6
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 46,
+  "newline_inside_output": 4
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_7_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_3_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 1,
+  "rows": 50,
+  "ok": 49
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 2,
+  "rows": 50,
+  "ok": 48
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 49,
+  "newline_inside_output": 1
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_9_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_4_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/json_kv.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_nq.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 2,
+  "rows": 50,
+  "ok": 48
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_triviaqa.jsonl": {
+  "status": "checked",
+  "newline_inside_output": 1,
+  "rows": 50,
+  "ok": 49
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 47,
+  "newline_inside_output": 3
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_hotpotqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 46,
+  "newline_inside_output": 4
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/kilt_popqa.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "newline_inside_output": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/msmarco_rerank_psg.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_trec_coarse.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_trec_fine.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 48,
+  "id_mismatch": 2
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_banking77.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet50_a100/helmet_13_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ },
+ "save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet50_a100/helmet_6_len16384/icl_clinic150.jsonl": {
+  "status": "checked",
+  "rows": 50,
+  "ok": 50
+ }
+}

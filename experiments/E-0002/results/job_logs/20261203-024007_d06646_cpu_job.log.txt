@@ -1,0 +1,16 @@
+__RLOOP_T0 1796234271
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1700992_19088: python3 -u tests/rloop/e0002_score.py --rows finals:13 --limit 1 --out save/rloop_e0002/smoke_finals13.jsonl
+5d5b1c510a267d01e479cc9178cb6a2db1134aa7dafbdfd4da59429faa1c25b8
+[stage] /local-data/leesangjun/leesangjun_actquant_1700992_19088 (synced to /home1 every 10 min and at exit)
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0002_score.py", line 15, in <module>
+    from evaluator import LlamaEvaluator
+ModuleNotFoundError: No module named 'evaluator'
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1700992_19088
+leesangjun_actquant_1700992_19088
+leesangjun_actquant_1700992_19088
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796234371

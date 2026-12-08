@@ -1,0 +1,16 @@
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-8", "value": 1.0169657524869344}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-8", "value": 0.06342620875119154}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-9", "value": 0.9745461408299274}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-9", "value": -0.028128171583714057}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-10", "value": 1.0026303307380204}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-10", "value": -0.013958283169034802}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-11", "value": 0.9634888994799153}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-11", "value": 0.023018136137345824}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-12", "value": 1.0148936234027546}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-12", "value": 0.018523564877067633}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-13", "value": 1.0117654920794696}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-13", "value": 0.011637665454425461}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-14", "value": 1.0363372474896864}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-14", "value": -0.02172607050584019}
+{"metric": "transfer_vs_full_ratio_cont", "group": "p64_k2", "unit": "doc-15", "value": 0.979512768232023}
+{"metric": "switch_gain", "group": "transfer_vs_full_cap", "unit": "doc-15", "value": -0.027354772374764025}

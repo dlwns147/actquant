@@ -1,0 +1,8 @@
+flowchart LR
+  P["16K UUID records: gold once (early or late) or twice (changed)"] --> M[Qwen3-8B]
+  A["Rung A 5.155 GiB: weights 2/3-bit (changed), K/V 4-bit vs 2-bit"] --> G{"30-item pilot gate: both arms 15-85% exact match"}
+  B["Rung B 5.762 GiB: weights 3/4-bit (fallback)"] --> G
+  G --> M
+  F[FP16 reference] --> E
+  M --> E[exact match per condition]
+  E --> I["R minus S interaction, 95% bootstrap"]

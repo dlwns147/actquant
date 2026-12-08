@@ -1,0 +1,8 @@
+{
+  "verdict": "hold",
+  "why": "between win and kill, or a row without data: joint_gain_mask_on joint_vs_simple = 0.5452 (> 0.1: met); joint_gain_mask_off joint_vs_simple = 0.5384 (< 0.05: not met); joint_gain_mask_on joint_vs_simple = 0.5452 (< 0.03: not met)",
+  "claims": [
+    "C-0123"
+  ],
+  "t": "2026-12-04T17:31:59"
+}

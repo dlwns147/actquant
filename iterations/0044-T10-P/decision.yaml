@@ -1,0 +1,78 @@
+iteration: 44
+from_stage: P
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0039
+      - C-0071
+      - C-0072
+      reason: Run the corrected 5-GPU-hour prose test of whether error along each
+        position's own decision directions favours the knapsack where J does not,
+        and analyze it; follow-up ideas C-0057 to C-0063 stay parked until it is decided.
+      est_cost_gpu_h: 5
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0057
+      - C-0058
+      - C-0059
+      - C-0060
+      - C-0061
+      - C-0062
+      - C-0063
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0039
+- C-0071
+- C-0072
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0057
+- C-0058
+- C-0059
+- C-0060
+- C-0061
+- C-0062
+- C-0063
+claims_changed: 9
+thread: T10
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 8.299748
+  usd_cap: null
+  usd_used: 132.0311
+  tokens_cap: null
+  tokens_in: 151032793
+  tokens_out: 1861668
+  agent_secs: 142450.9
+synthesis:
+  iter: 44
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 6a1d2e5ce9ed
+t: '2026-12-03T20:53:16'

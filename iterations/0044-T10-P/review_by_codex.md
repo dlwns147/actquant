@@ -1,0 +1,48 @@
+The gate should return the prose experiment for revision. The previous donor test found zero eligible prose documents, so it provided no evidence for or against the three follow-up hypotheses. A direct test of the parent claim is the highest-priority experiment in this thread, but the draft’s prediction rows can advance it without establishing its defining result: lower projected error **and** higher total error at both target budgets. [OBS:experiment/results/input_inventory.json] [OBS:knowledge/claims.jsonl] [OBS:draft.md] [INFER]
+
+## Review by target
+
+**C-0057 (current competitors receive extra protection).** Park the hypothesis. E-0018, the own-versus-borrowed competitor test, ran zero jobs because the archived states covered synthetic prompts with one scored position per prompt order. If the parent prose effect is established at both budgets, compare each prefix’s own span with same-document, same-leader donor spans on identical recipient positions. Match donor rank and report span overlap and recipient coverage. [OBS:experiment/exec_report.md] [INFER]
+
+**C-0058 (protection follows the leading token).** Park the hypothesis. Choosing a different leader within the same six-token set preserves the span of output-weight differences. A later test should compare same-leader and changed-leader donors on identical recipients, matching rank, token overlap and projector overlap. Fix the equivalence tolerance before scoring the arm contrast. [OBS:knowledge/claims.jsonl] [INFER]
+
+**C-0059 (protection spans shared plausible tokens).** Park the hypothesis. If the parent survives and a donor test is warranted, reuse the changed-leader recipients from C-0058 and add one fixed, rank-matched span defined from reference prose before scoring either compressed arm. That comparison can distinguish a broadly shared span from an advantage confined to each prefix’s own plausible tokens. [OBS:knowledge/claims.jsonl] [INFER]
+
+## Parent test and prior work
+
+C-0039 (lower competitor-span error despite higher total hidden-state error) ranks first. C-0071 (projected error tracks total error) and C-0072 (hidden-space and logit-space energy orderings disagree) belong in the same ticket as controls. The draft’s claim of decision relevance is stronger than either energy measure supports. If a reference winner leads by \(m>0\), a signed gap change of \(-2m\) flips the pair, while a change of \(+2m\) widens the lead. Both changes contribute the same squared logit error. The same forward pass can record the actual full-vocabulary winner and whether a replacement came from outside the reference top six. This gives the result a direct token-decision readout for the same prose prefixes. [OBS:draft.md] [INFER]
+
+*BiLD: Bi-directional Logits Difference Loss for Large Language Model Distillation* (arXiv:2406.13555) already uses position-specific top-\(k\) pairwise logit differences for distillation. *FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference* (doi:10.18653/v1/2025.findings-emnlp.515) explicitly uses margins to preserve top-\(k\) attention ranking under key quantization. The remaining distinction in this review is the orthogonal hidden-state projection measured on intact joint allocations. The searches did not establish a published equivalent for that test. [FACT:arXiv:2406.13555] [FACT:doi:10.18653/v1/2025.findings-emnlp.515] [BiLD](https://arxiv.org/html/2406.13555v3) · [FIER](https://aclanthology.org/2025.findings-emnlp.515.pdf)
+
+The proposed comparison is a retrospective screen of two fixed allocations at four memory budgets. A favorable result would justify reporting where the score discriminates between those allocations. The historical difference at 4.548 GiB was −1.31 eight-family macro points for knapsack minus `s0le`, with a paired 95% interval from −2.62 to +0.04, so that budget’s sign should remain descriptive. Before proposing a selector trial, compute the retrospective upper bound in its permitted candidate pool. [OBS:CHARTER.md] [OBS:process/directives.md] [INFER]
+
+```searches-jsonl
+{"query":"LLM quantization top k logits logit ranking preservation top competitors output space post training quantization calibration logit differences pairwise rank distillation quantization paper","where":"web","purpose":"Check whether per-position competitor-gap objectives or quantization-aware top-k rank preservation were published under other names.","found":[{"id":"arXiv:2406.13555","title":"BiLD: Bi-directional Logits Difference Loss for Large Language Model Distillation","relevance":"partial","note":"Uses top-k teacher and student pairwise logit differences in a distillation loss."},{"id":"doi:10.18653/v1/2025.findings-emnlp.515","title":"FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference","relevance":"partial","note":"Derives a margin-based quantization objective for preserving top-k attention-token rankings."}],"conclusion":"The two papers establish prior art for competitor-gap and ranking ingredients. Neither located method measures realized final-hidden-state error with a per-prefix orthogonal projector to screen intact mixed-precision allocations."}
+```
+
+```verdict
+pass: false
+rank: [C-0039, C-0071, C-0072]
+issues:
+  - id: I1
+    issue: "The machine-readable rows can promote C-0039, the projected-error hypothesis, when total error also favors the knapsack. They can also advance C-0072, the logit-energy disagreement hypothesis, without a projected reversal. The rows name an already-subtracted contrast as the group and then request another subtraction with vs."
+    counter_proposal: "Use one decision table for the prose and engine outcomes. Emit named paired contrast bounds without vs, or use raw arm groups with vs for arm means. Promote the parent only when the upper bound for projected error is below zero and the lower bound for total error is above zero at both 5.155 and 5.762 GiB. Use a resolved opposite ordering at either target as the parent kill criterion and hold on overlap or ties. Keep the historical sign screen separate. Test the decision implementation on fixtures for all three outcomes and failed sanity checks."
+    severity: fatal
+  - id: I2
+    issue: "The proposed hidden-state slice and the archived J score use different positions. The Jensen–Shannon divergence evaluator scores shifted next-token logits and includes the last prefill position, while the draft slices the last 512 hidden states. Matching the archived aggregate J can therefore pass even when the hidden-state and logit analyses are offset by one position. [OBS:/home1/leesangjun/SJ/actquant/search/utils/eval.py] [OBS:/home1/leesangjun/SJ/actquant/search/tests/spec_probe.py]"
+    counter_proposal: "Use the existing J evaluator with its 4,096-token inputs and 128-token cache chunks. Capture head inputs at the exact positions selected by its shifted loss mask, including the final prefill state. Freeze and log disjoint document IDs and token hashes before running. On one document with the reference and one compressed arm, require exact position alignment and check that signed gaps reconstructed from the captured states match the evaluated logits within a fixed numerical tolerance. Describe this run as a 4,096-token prose screen."
+    severity: fatal
+  - id: I3
+    issue: "Squared logit-gap energy cannot distinguish widening a lead from crossing a decision boundary. A difference between hidden-space and logit-space orderings establishes a difference between energy summaries, while same-sign estimates for projected and total error across four budgets do not establish equivalence."
+    counter_proposal: "Keep C-0071 and C-0072 as controls in the parent ticket. Report sign agreement for C-0071 descriptively. For C-0072, report a resolved projected-versus-logit ordering disagreement only at a budget with a resolved projected reversal. From the same logits, report paired full-vocabulary top-one changes and the share of replacement winners outside the reference top six. Use this readout to interpret decision relevance and cite BiLD as precedent for position-specific competitor gaps."
+    severity: major
+  - id: I4
+    issue: "The draft proposes killing the three follow-up hypotheses because their common premise is unmeasured. The failed input inventory establishes infeasibility of the archived donor design, while the leading-token argument establishes an identification problem with a particular control. Neither observation tests the follow-up hypotheses."
+    counter_proposal: "Park C-0057, C-0058 and C-0059 with the prerequisite and the donor-design requirements in their ledger notes. Queue only the corrected parent test. If the prerequisite is established, give the own-versus-borrowed contrast first priority among the parked hypotheses, because it directly tests the extra contribution of each prefix's competitor set."
+    severity: major
+  - id: I5
+    issue: "The decision table treats the uncertain historical sign at 4.548 GiB as a hard gate and uses a successful two-arm diagnostic to trigger prospective selection. The historical panel can screen a score, but the result does not establish that the permitted pool contains a competitive selection."
+    counter_proposal: "Report 4.548 GiB as descriptive and report the 5.357 GiB historical loss as a separate check. Show archived scores, output types and available token or logit diagnostics by task and budget. Keep any favorable outcome scoped to the fixed-pair screen. Compute the permitted-pool retrospective upper bound before proposing selection, then require locked picks and fresh verdict comparisons against both knapsack and grid."
+    severity: major
+endorse: []
+```

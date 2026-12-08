@@ -1,0 +1,76 @@
+{
+ "primary": {
+  "binary_tasks": [
+   "H:json_kv",
+   "H:kilt_triviaqa",
+   "H:kilt_popqa",
+   "H:icl_trec_coarse",
+   "L:trec"
+  ],
+  "families": {
+   "Recall": [
+    "H:json_kv"
+   ],
+   "RAG": [
+    "H:kilt_triviaqa",
+    "H:kilt_popqa"
+   ],
+   "Re-rank": [],
+   "ICL": [],
+   "SDQA": [],
+   "Few-shot": [
+    "L:trec"
+   ],
+   "Summ": [],
+   "Code": []
+  },
+  "eligible": [
+   "Recall",
+   "RAG",
+   "Few-shot"
+  ]
+ },
+ "h50": {
+  "binary_tasks": [
+   "H:json_kv",
+   "H:kilt_nq",
+   "H:kilt_triviaqa",
+   "H:kilt_hotpotqa",
+   "H:kilt_popqa",
+   "H:icl_trec_coarse",
+   "H:icl_trec_fine",
+   "H:icl_banking77",
+   "H:icl_clinic150",
+   "L:trec"
+  ],
+  "families": {
+   "Recall": [
+    "H:json_kv"
+   ],
+   "RAG": [
+    "H:kilt_nq",
+    "H:kilt_triviaqa",
+    "H:kilt_hotpotqa",
+    "H:kilt_popqa"
+   ],
+   "Re-rank": [],
+   "ICL": [
+    "H:icl_trec_fine",
+    "H:icl_banking77",
+    "H:icl_clinic150"
+   ],
+   "SDQA": [],
+   "Few-shot": [
+    "L:trec"
+   ],
+   "Summ": [],
+   "Code": []
+  },
+  "eligible": [
+   "Recall",
+   "RAG",
+   "ICL",
+   "Few-shot"
+  ]
+ }
+}

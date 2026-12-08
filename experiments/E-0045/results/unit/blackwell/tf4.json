@@ -1,0 +1,15 @@
+{
+ "stack": "tf4",
+ "transformers": "4.51.3",
+ "torch": "2.5.1+cpu",
+ "qwen3/plain_fp/error": null,
+ "qwen3/prefill_answer/error": null,
+ "qwen3/stride/error": null,
+ "qwen3/gen/error": null,
+ "qwen3/gen_padded/error": null,
+ "llama/plain_fp/error": null,
+ "llama/prefill_answer/error": null,
+ "llama/stride/error": null,
+ "llama/gen/error": null,
+ "llama/gen_padded/error": null
+}

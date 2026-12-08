@@ -1,0 +1,13 @@
+#!/bin/bash
+#SBATCH --job-name=fl_20261203-060954_e9cf70_gate_verify
+#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0016/results/jobs/20261203-060954_e9cf70_gate_verify.log
+#SBATCH --partition=L40S
+#SBATCH --qos=normal
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=64G
+cd /home1/leesangjun/SJ/actquant/rloop
+echo "__RLOOP_T0 $(date +%s)"
+python3 -u experiments/E-0016/code/verify_gate.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0016
+rc=$?
+echo "__RLOOP_T1 $(date +%s)"
+exit $rc

@@ -1,0 +1,13 @@
+{
+ "script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py",
+ "script_sha256": "8c31e0490cf93f721b223a38deffda38bdd03615c4fffad8ebec900fe3fc28f2",
+ "slurm_job_id": null,
+ "host": "1ec582fc0bf4",
+ "cwd": "/NAS/SJ/actquant/search",
+ "NR": 10000,
+ "seeds": [
+  17,
+  31,
+  53
+ ]
+}

@@ -1,0 +1,8 @@
+flowchart LR
+  I[Fixed bit inventory] --> P["Module receiving each width (changed)"]
+  P --> M[Qwen3-8B]
+  E[Shared fresh episodes] --> M
+  M --> O[Answers and label logits]
+  O --> D[Damage relative to FP16]
+  D --> T[Sealed prediction comparison]
+  H[Frozen threshold and controls] --> T

@@ -1,0 +1,18 @@
+{
+ "verified_splice_count": {
+  "draws": [
+   143
+  ],
+  "knapsack": [
+   0
+  ]
+ },
+ "verified_early_correct_count": {
+  "draws": [
+   0
+  ],
+  "knapsack": [
+   0
+  ]
+ }
+}

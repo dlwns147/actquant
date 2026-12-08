@@ -1,0 +1,5 @@
+- file: figures/balance_gap.png
+  title: Exact byte balance is unreachable for every one-bit weight upgrade
+  caption: Blue bars = smallest distance (bytes, log scale) between each weight-upgrade size and any sum of up to four byte-decreasing cache changes from the 5.762 GiB s0le incumbent (relaxed, slots may repeat, so this is a lower bound on the true gap). Orange = remaining bytes below target for the 8 greedy-repaired ordinary proposals (seed 119).
+  how_to_read: Every blue bar is above zero, so no compound exchange exists and both arms keep the common incumbent; the repaired arm also never hits the target exactly.
+  claim: C-0135

@@ -1,0 +1,15 @@
+[OBS:synthesis.md] The JSONL blocks parse, the CSV rows have consistent widths, and the new claim IDs run consecutively from C-0022 through C-0028. All seven new claims remain `hypothesized`. The synthesis addresses all three flaws R1 marked fatal, and neither review flagged fabrication. [OBS:reviews/R1.md] [OBS:reviews/R2.md]
+
+[INFER] The synthesis still needs revision before the preregistration is locked. Its sampling code breaks a dependence the design explicitly promises to preserve, and several decision rules can assign conflicting conclusions to the same evidence.
+
+```verdict
+approved: false
+issues:
+  - "[OBS:synthesis.md] The power simulation draws indices independently for each task, although the design treats TREC coarse and fine rows with the same query as one cluster. Draw each shared query once, carry its rows into both task scores with their original weights, and use the same clustering in the covariance check."
+  - "[OBS:synthesis.md] The replay audit calls discordant() before checking whether both outputs exist and match. A missing grid file can therefore interrupt the audit before outcome I is reached. Check availability and pairwise alignment first, audit only valid pairs, and return outcome I for failed late sanity checks as well."
+  - "[OBS:synthesis.md] The power decision table assigns C when the median source arm exceeds 1.3, but also assigns D when the classification changes across arms or gap endpoints. Both can occur together. Specify which scenario determines the ledger update and when sensitivity forces C-0014 to stay open. Also handle a task with exactly one eligible cluster, for which the stated within-task cluster SE cannot be estimated from the replicate."
+  - "[OBS:synthesis.md] [OBS:candidates/A.md] The TREC rules can both support and falsify C-0025 when the AUROC-change interval lies wholly between 0 and +0.02. Make the improvement and equivalence decisions disjoint. Also narrow C-0026 to question-dependent shifts with unresolved aggregate AUROC change, or measure individual rank reversals directly. Opposing reversals can cancel in AUROC, so A's inconclusive branch does not establish preserved ordering."
+  - "[OBS:synthesis.md] [OBS:candidates/B.md] K1 and the shortlist allow zero GPU-hours after an archive hit, but Step 0 checks the verdict archive and B still budgets about 1.4 GPU-hours for the train-split replication. Require verified coverage of every planned population, arm, budget and map before assigning zero cost. Restore B's exclusion of each scored question from its own demonstrations."
+  - "[OBS:synthesis.md] [OBS:reviews/R2.md] The C-0008 machine update records the 59% and 70% attribution while its own prose says the shares must first be re-derived per budget. Remove those figures from the update pending that check, or supply the per-budget derivation."
+  - "[OBS:synthesis.md] [OBS:candidates/B.md] The RAG shortlist specifies per-task intervals but makes a decision per budget. Restore B's pooled per-budget paired estimate and interval, with the archived scorer net and ambiguity bounds on the same denominator, so the C-0027/C-0028 rule has a defined input."
+```

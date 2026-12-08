@@ -1,0 +1,101 @@
+iteration: 14
+from_stage: S3
+next: S1
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0037
+      - C-0041
+      - C-0036
+      - C-0045
+      - C-0043
+      reason: 'Run zero-GPU archive checks first: a byte audit of memory accounting
+        (C-0037), the FP16-wrong share of exclusive wins (C-0041), json_kv''s contribution
+        at the target budgets (which decides whether the key-collision retrieval hypothesis
+        C-0043 matters), stop-after-correct-prefix counts (C-0045), and the panel
+        re-score (C-0036). These can eliminate several explanations for why no knapsack-free
+        pool beats the knapsack before any GPU is spent.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0037
+      - C-0039
+      - C-0042
+      reason: Recompute memory at 5.155 and 5.762 GiB, then measure how often an answer-direction
+        error score and a shuffle-stability score prefer different configurations.
+        That count determines whether a small paired test can distinguish the proposed
+        search metrics.
+      est_cost_gpu_h: 2
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0038
+      - C-0040
+      - C-0041
+      - C-0036
+      priority: high
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0036
+- C-0037
+- C-0039
+- C-0042
+- C-0043
+- C-0045
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 9
+thread: main
+split:
+- C-0036
+- C-0038
+- C-0040
+- C-0041
+spawned:
+- T07
+- T08
+- T09
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 38.9647
+  tokens_cap: null
+  tokens_in: 41625843
+  tokens_out: 597461
+  agent_secs: 35509.5
+synthesis:
+  iter: 14
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T03:17:56'

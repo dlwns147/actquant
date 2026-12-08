@@ -1,0 +1,23 @@
+# Knowledge apply log
+
+- ref arXiv:2411.00640: VERIFIED (found: 'Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations')
+- ref arXiv:2308.14508: VERIFIED (found: 'LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding')
+- ref arXiv:2309.17249: VERIFIED (found: 'Batch Calibration: Rethinking Calibration for In-Context Learning and Prompt Eng')
+- ref arXiv:2305.19148: VERIFIED (found: 'Mitigating Label Biases for In-context Learning')
+- ref arXiv:2405.02743: VERIFIED (found: 'Beyond Performance: Quantifying and Mitigating Label Bias in LLMs')
+- ref arXiv:2405.00632: VERIFIED (found: 'When Quantization Affects Confidence of Large Language Models?')
+- ref arXiv:2305.06984: VERIFIED (found: 'Evaluating Open-Domain Question Answering in the Era of Large Language Models')
+- ref doi:10.1023/A:1010920819831: VERIFIED (found: 'A Simple Generalisation of the Area Under the ROC Curve for Multiple Class Class')
+- update C-0014 (no status change)
+- update C-0020 (no status change)
+- update C-0021 (no status change)
+- update C-0008 (no status change)
+- add C-0022 [hypothesis/hypothesized]
+- add C-0023 [hypothesis/hypothesized]
+- add C-0024 [hypothesis/hypothesized]
+- add C-0025 [hypothesis/hypothesized]
+- add C-0026 [hypothesis/hypothesized]
+- add C-0027 [hypothesis/hypothesized]
+- add C-0028 [hypothesis/hypothesized]
+- matrix: +9 rows
+- created E-0001 with locked prereg

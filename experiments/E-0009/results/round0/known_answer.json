@@ -1,0 +1,149 @@
+{
+ "known_answer": {
+  "5.155": [
+   {
+    "kind": "knee",
+    "planted": [
+     18,
+     3
+    ],
+    "found": [
+     [
+      18,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 5.37109375,
+    "gain_raw": 1.531170280612245
+   },
+   {
+    "kind": "knee",
+    "planted": [
+     237,
+     3
+    ],
+    "found": [
+     [
+      237,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 5.859375,
+    "gain_raw": 1.4429606156631962
+   },
+   {
+    "kind": "knee",
+    "planted": [
+     193,
+     3
+    ],
+    "found": [
+     [
+      193,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 6.25,
+    "gain_raw": 1.267484169242139
+   },
+   {
+    "kind": "raw_linear",
+    "planted": [
+     168
+    ],
+    "found": [
+     [
+      168,
+      4
+     ]
+    ],
+    "gain_mean": 2.359375,
+    "gain_raw": -6.548161810916602e-32,
+    "threshold_win": false
+   },
+   {
+    "kind": "mean_only",
+    "found": [],
+    "gain_mean": 0.0,
+    "gain_raw": 0.0,
+    "threshold_win": false
+   }
+  ],
+  "5.762": [
+   {
+    "kind": "knee",
+    "planted": [
+     27,
+     3
+    ],
+    "found": [
+     [
+      27,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 4.6875,
+    "gain_raw": 0.9463252314814814
+   },
+   {
+    "kind": "knee",
+    "planted": [
+     200,
+     3
+    ],
+    "found": [
+     [
+      200,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 2.734375,
+    "gain_raw": 0.6582504325259513
+   },
+   {
+    "kind": "knee",
+    "planted": [
+     162,
+     3
+    ],
+    "found": [
+     [
+      162,
+      3
+     ]
+    ],
+    "recovered": true,
+    "gain_mean": 4.6875,
+    "gain_raw": 1.7861955783317585
+   },
+   {
+    "kind": "raw_linear",
+    "planted": [
+     141
+    ],
+    "found": [
+     [
+      141,
+      4
+     ]
+    ],
+    "gain_mean": 2.5,
+    "gain_raw": -4.6992690643048555e-32,
+    "threshold_win": false
+   },
+   {
+    "kind": "mean_only",
+    "found": [],
+    "gain_mean": 0.0,
+    "gain_raw": 0.0,
+    "threshold_win": false
+   }
+  ]
+ },
+ "pass_": true
+}

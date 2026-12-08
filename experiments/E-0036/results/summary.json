@@ -1,0 +1,2684 @@
+{
+ "cap_bytes_per_layer": 3656448.0,
+ "bytes_per_layer": {
+  "2b": {
+   "0": 2617088.0,
+   "16": 2300192.0,
+   "32": 1983296.0,
+   "48": 1666400.0,
+   "64": 1349504.0
+  },
+  "3b": {
+   "0": 3656448.0,
+   "16": 3209632.0,
+   "32": 2762816.0,
+   "48": 2316000.0,
+   "64": 1869184.0
+  },
+  "4b": {
+   "0": 4695808.0,
+   "16": 4119072.0,
+   "32": 3542336.0,
+   "48": 2965600.0,
+   "64": 2388864.0
+  },
+  "16b": {
+   "0": 16908288.0,
+   "16": 14804992.0,
+   "32": 12701696.0,
+   "48": 10598400.0,
+   "64": 8495104.0
+  }
+ },
+ "feasible": {
+  "2b": [
+   0,
+   16,
+   32,
+   48,
+   64
+  ],
+  "3b": [
+   0,
+   16,
+   32,
+   48,
+   64
+  ],
+  "4b": [
+   32,
+   48,
+   64
+  ],
+  "16b": []
+ },
+ "n_fit_docs": 8,
+ "n_test_docs": 8,
+ "n_layers": 36,
+ "choices_fit_mask_on": {
+  "joint": [
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "simple": [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ]
+ },
+ "joint_gain_mask_on": {
+  "mean_over_docs": 0.5451656980637537,
+  "pooled_ratio": 0.5529476263847928,
+  "per_doc": [
+   0.5310393306456078,
+   0.5366082814611425,
+   0.5617597915785459,
+   0.5360710063282194,
+   0.5054229889846427,
+   0.5000995034734805,
+   0.5276036347580952,
+   0.6627210472802958
+  ],
+  "boot95_mean": [
+   0.5184903446308152,
+   0.5840972268802967
+  ],
+  "boot95_pooled": [
+   0.5183926957995431,
+   0.5953651325255755
+  ],
+  "err_joint": [
+   15755.508203983307,
+   16200.959017276764,
+   18262.665851652622,
+   10897.829196989536,
+   16663.38624918461,
+   15854.973829567432,
+   13639.091471850872,
+   16424.3485776186
+  ],
+  "err_simple": [
+   33596.65156072378,
+   34961.693032324314,
+   41672.72993373871,
+   23490.295596182346,
+   33692.197328329086,
+   31716.259415090084,
+   28872.134663581848,
+   48696.63062334061
+  ]
+ },
+ "joint_gain_mask_off": {
+  "mean_over_docs": 0.5384432253581355,
+  "pooled_ratio": 0.5461522699115388,
+  "per_doc": [
+   0.5226427362674184,
+   0.5287821066988563,
+   0.5579309590437547,
+   0.5320668659470572,
+   0.5037665670002835,
+   0.48448891397394267,
+   0.5232354101994126,
+   0.6546322437343587
+  ],
+  "boot95_mean": [
+   0.5107559150692658,
+   0.5750318138016002
+  ],
+  "boot95_pooled": [
+   0.5107044400821621,
+   0.5887467321161391
+  ],
+  "err_joint": [
+   16037.605659604073,
+   16474.575336933136,
+   18422.223755836487,
+   10991.887638151646,
+   16719.19474554062,
+   16350.083335757256,
+   13765.211439549923,
+   16818.246056079865
+  ],
+  "err_simple": [
+   33596.65156072378,
+   34961.693032324314,
+   41672.72993373871,
+   23490.295596182346,
+   33692.197328329086,
+   31716.259415090084,
+   28872.134663581848,
+   48696.63062334061
+  ]
+ },
+ "secondary_refit_mask_off": {
+  "mean_over_docs": 0.5384432253581355,
+  "pooled_ratio": 0.5461522699115388,
+  "joint": [
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    4,
+    32
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "simple": [
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ]
+ },
+ "strict_layers": {
+  "2b": {
+   "n_gain_on_ge10_off_lt5": 7,
+   "n_gain_on_ge10": 25,
+   "gain_on": [
+    0.1695,
+    0.0917,
+    0.0598,
+    0.0678,
+    0.163,
+    0.4598,
+    0.1294,
+    0.0635,
+    0.2738,
+    0.1042,
+    0.5143,
+    0.4026,
+    0.3912,
+    0.0741,
+    0.2025,
+    0.1007,
+    0.1189,
+    0.1226,
+    0.138,
+    0.2216,
+    0.1112,
+    0.1894,
+    0.0252,
+    0.0241,
+    0.0536,
+    0.2543,
+    0.1374,
+    0.2164,
+    0.3907,
+    0.0685,
+    0.384,
+    0.0927,
+    0.1546,
+    -0.0699,
+    0.1912,
+    0.2728
+   ],
+   "gain_off": [
+    0.025,
+    0.0576,
+    -0.0332,
+    0.0345,
+    0.0819,
+    0.4292,
+    0.0494,
+    -0.0089,
+    0.2351,
+    0.0512,
+    0.471,
+    0.3714,
+    0.3281,
+    0.0109,
+    0.1224,
+    0.0457,
+    0.0498,
+    0.0229,
+    0.0025,
+    0.1062,
+    0.0145,
+    0.0976,
+    -0.0641,
+    -0.0482,
+    0.0107,
+    0.1973,
+    0.0941,
+    0.1588,
+    0.3343,
+    0.0272,
+    0.3399,
+    0.0647,
+    0.0787,
+    -0.0747,
+    0.1191,
+    0.1517
+   ],
+   "depth": [
+    64,
+    16,
+    32,
+    16,
+    48,
+    64,
+    32,
+    32,
+    32,
+    32,
+    48,
+    48,
+    48,
+    32,
+    48,
+    16,
+    32,
+    48,
+    48,
+    32,
+    48,
+    48,
+    48,
+    32,
+    32,
+    48,
+    32,
+    64,
+    64,
+    32,
+    64,
+    32,
+    48,
+    16,
+    64,
+    48
+   ]
+  },
+  "3b": {
+   "n_gain_on_ge10_off_lt5": 0,
+   "n_gain_on_ge10": 0,
+   "gain_on": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0014,
+    0.0,
+    -0.0684,
+    0.0,
+    0.0,
+    0.0,
+    -0.0047,
+    0.0,
+    -0.0542,
+    -0.1117,
+    0.0331,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gain_off": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0509,
+    0.0,
+    -0.0862,
+    0.0,
+    0.0,
+    0.0,
+    -0.0306,
+    0.0,
+    -0.0698,
+    -0.1222,
+    0.0006,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "depth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    0,
+    16,
+    0,
+    0,
+    0,
+    16,
+    0,
+    16,
+    16,
+    16,
+    0,
+    0,
+    0
+   ]
+  },
+  "4b": {
+   "n_gain_on_ge10_off_lt5": 0,
+   "n_gain_on_ge10": 0,
+   "gain_on": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gain_off": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "depth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "strict_count": 7
+ },
+ "sanity": {
+  "a_max_err_over_sig_16bit_p0": 0.0,
+  "a_pass": true,
+  "b_rows": [
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 0,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 0,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 1,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 1,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 2,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 2,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 3,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 3,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 4,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 4,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 5,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 5,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 6,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 6,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 7,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 7,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 8,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 8,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 9,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 9,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 10,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 10,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 11,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 11,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 12,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 12,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 13,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 13,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 14,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 14,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 15,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 15,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 16,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 16,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 17,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 17,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 18,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 18,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 19,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 19,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 20,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 20,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 21,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 21,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 22,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 22,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 23,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 23,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 24,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 24,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 25,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 25,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 26,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 26,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 27,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 27,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 28,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 28,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 29,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 29,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 30,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 30,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 31,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 31,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 32,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 32,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 33,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 33,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 34,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 34,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 35,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 2,
+    "depth": 32,
+    "layer": 35,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 0,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 0,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 1,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 1,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 2,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 2,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 3,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 3,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 4,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 4,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 5,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 5,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 6,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 6,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 7,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 7,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 8,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 8,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 9,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 9,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 10,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 10,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 11,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 11,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 12,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 12,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 13,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 13,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 14,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 14,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 15,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 15,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 16,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 16,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 17,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 17,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 18,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 18,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 19,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 19,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 20,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 20,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 21,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 21,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 22,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 22,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 23,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 23,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 24,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 24,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 25,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 25,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 26,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 26,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 27,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 27,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 28,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 28,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 29,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 29,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 30,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 30,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 31,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 31,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 32,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 32,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 33,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 33,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 34,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 34,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 35,
+    "step": 0,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   },
+   {
+    "bits": 3,
+    "depth": 64,
+    "layer": 35,
+    "step": 63,
+    "mask_match": true,
+    "key_maxabs": 0.0,
+    "out_relerr": 0.0,
+    "val_maxabs": 0.0,
+    "attn_in_relerr": 0.0
+   }
+  ],
+  "b_pass": true,
+  "c_max_rel_change_mask_on": 0.0,
+  "c_min_rel_change_mask_off": 0.19759132195674722,
+  "c_pass": true
+ },
+ "sanity_all_pass": true
+}

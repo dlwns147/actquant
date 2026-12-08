@@ -1,0 +1,169 @@
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py", "script_sha256": "b25d1c31fb1a08cf3f1b5f9e9927e6870b76af2555a207548840d14a89098ba0", "slurm_job_id": null, "host": "6edd83df6ed4", "cwd": "/NAS/SJ/actquant/search", "argv": ["tests/rloop/e0004_cluster_boot.py", "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/fix1_full"], "out_dir": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/fix1_full", "NR": 10000}
+=== (1) sanity tests
+{
+ "KA1_singleton_row_eq_query": true,
+ "KA2_duplicate_rows_same_id_invariant": true,
+ "KA3_width_ratio": 0.7060984678157672,
+ "KA3_pass": true,
+ "KA4_means_equal_K_over_3": true,
+ "KA4_exact_cov": 0.05555555555555555,
+ "KA4_cov_pass": true,
+ "KA4_engine_mc_cov": 0.055517499584720235,
+ "KA4_engine_mc_pass": true,
+ "KA4_independent_cov": 3.799465663994295e-05,
+ "KA5_rowcontrol_task_counts_fixed": true,
+ "KA5_pooled_coarse_count_range": [
+  16,
+  44
+ ],
+ "all_pass": true
+}
+=== (2) load + freeze keys
+raw inventory: files 452 unscored rows 0 unparseable 0 files missing a required field 0
+key notes {}
+=== (2b) key provenance
+partition H:kilt_popqa: ids 134 keys 134 splits 0 merges 0
+partition H:msmarco_rerank_psg: ids 41 keys 41 splits 0 merges 0
+partition L:qasper: ids 200 keys 200 splits 0 merges 0
+partition L:trec: ids 200 keys 200 splits 0 merges 0
+partition L:triviaqa: ids 200 keys 199 splits 0 merges 1
+partition L:samsum: ids 200 keys 200 splits 0 merges 0
+partition L:qmsum: ids 200 keys 200 splits 0 merges 0
+partition L:multi_news: ids 200 keys 200 splits 0 merges 0
+partition L:lcc: ids 500 keys 500 splits 0 merges 0
+partition L:repobench-p: ids 500 keys 500 splits 0 merges 0
+provenance: {"helmet_key_origin": "E-0001 inventory_v2 re-ran the HELMET loader (pred_helmet path, seed 42) and re-tokenized each item; cluster_map maps the resulting prompt sha256 -> (task, family|normalized question).", "helmet_id_is_row_index": {"H:json_kv": true, "H:kilt_nq": true, "H:kilt_triviaqa": true, "H:kilt_hotpotqa": true, "H:kilt_popqa": false, "H:msmarco_rerank_psg": false, "H:icl_trec_coarse": true, "H:icl_trec_fine": true, "H:icl_banking77": true, "H:icl_clinic150": true}, "shared_keys": {"H:kilt_triviaqa+L:triviaqa": 5, "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 27, "H:icl_trec_coarse+H:icl_trec_fine": 30, "H:icl_trec_coarse+L:trec": 46, "H:icl_trec_fine+L:trec": 35}, "trec_splits": {"train": {"rows": 5452, "normalized_keys": 5376, "collisions": 5, "collision_examples": [["What is `` dew point '' ?", "What is dew point ?"], ["How much would a black-and-white 1-cent stamp be worth , Thomas Jefferson on it , ?", "How much would a black-and-white 1-cent stamp be worth , Thomas Jefferson on it ?"], ["What is the per-capita income of Colombia , South America , ?", "What is the per-capita income of Colombia , South America ?"], ["What is the HIGHEST Roman numeral ?", "What is the highest Roman numeral ?"], ["Who said : `` What contemptible scoundrel stole the cork from my lunch ? ''", "Who said `` What contemptible scoundrel stole the cork from my lunch ? ''"]]}, "test": {"rows": 500, "normalized_keys": 500, "collisions": 0, "collision_examples": []}}, "lb_trec_frame": {"train": {"norm_in_split": 4, "raw_exact_in_split": 4}, "test": {"norm_in_split": 200, "raw_exact_in_split": 200}, "n_lb_trec_keys": 200}, "helmet_trec_frame": {"train": 5, "test": 270, "n_helmet_trec_keys": 270}, "helmet_triviaqa_file": {"path": "/NAS/SJ/HELMET/data/kilt/triviaqa-dev-multikilt_1000_k105_dep6.jsonl", "normalized_keys": 976, "collisions": 0}, "cross_benchmark": {"n": 113, "raw_exact": 113, "ambiguous": []}, "source_check_ok": true}
+=== (3) pairing / duplicates
+LongBench scorer import: True
+4.548 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['7f7c3f9d'], 'knap': ['a10f822e']}
+4.548 m_helmet200_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['7f7c3f9d'], 'knap': ['a10f822e']}
+4.750 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['a66838c2'], 'knap': ['849726bc']}
+4.953 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['4423e8fe'], 'knap': ['7d9c4ea3']}
+5.155 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['d084a012'], 'knap': ['77e4d3e6']}
+5.155 m_helmet200_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['d084a012'], 'knap': ['77e4d3e6']}
+5.357 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['893f8500'], 'knap': ['79105a63']}
+5.357 m_helmet200_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['893f8500'], 'knap': ['79105a63']}
+5.559 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['56e9ddea'], 'knap': ['22b74e65']}
+5.762 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['fcd7654c'], 'knap': ['5b0ff2a2']}
+5.762 m_helmet200_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['fcd7654c'], 'knap': ['5b0ff2a2']}
+5.964 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['f114a341'], 'knap': ['c862748c']}
+6.165 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['1fb40545'], 'knap': ['07bf626e']}
+6.368 m_helmet50_a100 dup-inconsistent 0 excluded pairs 0 failure kinds {} unpaired 0 arch {'s0le': ['cece3cb9'], 'knap': ['9fcbc28e']}
+=== (4) archive replay (power_read.py logic, rng(0), 2000 draws)
+4.548 m_helmet50_a100: -2.5890 [-5.1357, -0.2352] reported (-2.59, -5.14, -0.24) reproduced=True
+4.548 m_helmet200_a100: -1.3096 [-2.6250, +0.0358] reported (-1.31, -2.62, 0.04) reproduced=True
+5.155 m_helmet50_a100: +1.2817 [+0.2466, +2.3788] reported (1.28, 0.25, 2.38) reproduced=True
+5.155 m_helmet200_a100: +0.8673 [+0.1129, +1.5973] reported (0.87, 0.11, 1.6) reproduced=True
+5.357 m_helmet50_a100: -1.6317 [-2.6133, -0.6513] reported (-1.63, -2.61, -0.65) reproduced=True
+5.357 m_helmet200_a100: -0.7439 [-1.4011, -0.0700] reported (-0.74, -1.4, -0.07) reproduced=True
+5.762 m_helmet50_a100: +1.0684 [+0.1708, +2.0157] reported (1.07, 0.17, 2.02) reproduced=True
+5.762 m_helmet200_a100: +1.0555 [+0.3818, +1.7532] reported (1.06, 0.38, 1.75) reproduced=True
+=== (5) bootstraps
+row-control task-count check True
+row units 4050 strata 18 multi-task groups {}
+query units 3731 strata 23 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 30, "('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec')": 27, "('H:icl_trec_coarse', 'L:trec')": 46, "('H:icl_trec_fine', 'L:trec')": 35, "('H:kilt_triviaqa', 'L:triviaqa')": 5}
+document units 3514 strata 23 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 30, "('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec')": 27, "('H:icl_trec_coarse', 'L:trec')": 46, "('H:icl_trec_fine', 'L:trec')": 35, "('H:kilt_triviaqa', 'L:triviaqa')": 5}
+query_sepframe units 3844 strata 19 multi-task groups {"('H:icl_trec_coarse', 'H:icl_trec_fine')": 57}
+row_control units 4050 strata 29 multi-task groups {"('H:icl_banking77', ('H:icl_banking77',))": 200, "('H:icl_clinic150', ('H:icl_clinic150',))": 200, "('H:icl_trec_coarse', ('H:icl_trec_coarse',))": 72, "('H:icl_trec_coarse', ('H:icl_trec_coarse', 'H:icl_trec_fine'))": 30, "('H:icl_trec_coarse', ('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec'))": 27, "('H:icl_trec_coarse', ('H:icl_trec_coarse', 'L:trec'))": 46, "('H:icl_trec_fine', ('H:icl_trec_coarse', 'H:icl_trec_fine'))": 30, "('H:icl_trec_fine', ('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec'))": 27, "('H:icl_trec_fine', ('H:icl_trec_fine',))": 60, "('H:icl_trec_fine', ('H:icl_trec_fine', 'L:trec'))": 35, "('H:json_kv', ('H:json_kv',))": 200, "('H:kilt_hotpotqa', ('H:kilt_hotpotqa',))": 200, "('H:kilt_nq', ('H:kilt_nq',))": 200, "('H:kilt_popqa', ('H:kilt_popqa',))": 200, "('H:kilt_triviaqa', ('H:kilt_triviaqa',))": 195, "('H:kilt_triviaqa', ('H:kilt_triviaqa', 'L:triviaqa'))": 5, "('H:msmarco_rerank_psg', ('H:msmarco_rerank_psg',))": 123, "('L:lcc', ('L:lcc',))": 500, "('L:multi_news', ('L:multi_news',))": 200, "('L:qasper', ('L:qasper',))": 200, "('L:qmsum', ('L:qmsum',))": 200, "('L:repobench-p', ('L:repobench-p',))": 500, "('L:samsum', ('L:samsum',))": 200, "('L:trec', ('H:icl_trec_coarse', 'H:icl_trec_fine', 'L:trec'))": 27, "('L:trec', ('H:icl_trec_coarse', 'L:trec'))": 46, "('L:trec', ('H:icl_trec_fine', 'L:trec'))": 35, "('L:trec', ('L:trec',))": 92, "('L:triviaqa', ('H:kilt_triviaqa', 'L:triviaqa'))": 5, "('L:triviaqa', ('L:triviaqa',))": 195}
+row         4.548: -1.3096 [-2.6034, -0.0277] width 2.5758 lo-simCI [-2.6298, -2.5807] seeds 17:-2.606/-0.040 31:-2.584/-0.010 53:-2.627/-0.024
+row         5.155: +0.8673 [+0.0905, +1.6388] width 1.5483 lo-simCI [+0.0785, +0.1018] seeds 17:+0.075/+1.614 31:+0.100/+1.650 53:+0.097/+1.648
+row         5.357: -0.7439 [-1.4080, -0.0802] width 1.3278 lo-simCI [-1.4211, -1.3957] seeds 17:-1.408/-0.068 31:-1.412/-0.086 53:-1.408/-0.088
+row         5.762: +1.0555 [+0.3890, +1.7340] width 1.3450 lo-simCI [+0.3776, +0.3986] seeds 17:+0.396/+1.733 31:+0.372/+1.719 53:+0.395/+1.747
+query       4.548: -1.3096 [-2.6343, +0.0317] width 2.6660 lo-simCI [-2.6546, -2.6152] seeds 17:-2.629/+0.027 31:-2.620/+0.026 53:-2.653/+0.048
+query       5.155: +0.8673 [+0.0544, +1.6597] width 1.6054 lo-simCI [+0.0447, +0.0655] seeds 17:+0.066/+1.661 31:+0.047/+1.666 53:+0.054/+1.653
+query       5.357: -0.7439 [-1.4844, -0.0194] width 1.4650 lo-simCI [-1.4965, -1.4742] seeds 17:-1.478/-0.011 31:-1.486/-0.010 53:-1.487/-0.040
+query       5.762: +1.0555 [+0.3919, +1.7232] width 1.3313 lo-simCI [+0.3817, +0.4025] seeds 17:+0.393/+1.719 31:+0.397/+1.729 53:+0.389/+1.725
+document    4.548: -1.3096 [-2.6337, +0.0404] width 2.6741 lo-simCI [-2.6538, -2.6148] seeds 17:-2.618/+0.024 31:-2.636/+0.073 53:-2.648/+0.019
+document    5.155: +0.8673 [+0.0661, +1.6572] width 1.5911 lo-simCI [+0.0508, +0.0763] seeds 17:+0.083/+1.665 31:+0.062/+1.636 53:+0.054/+1.669
+document    5.357: -0.7439 [-1.4697, -0.0199] width 1.4498 lo-simCI [-1.4827, -1.4588] seeds 17:-1.470/-0.007 31:-1.485/-0.027 53:-1.460/-0.021
+document    5.762: +1.0555 [+0.3869, +1.7237] width 1.3368 lo-simCI [+0.3750, +0.3961] seeds 17:+0.385/+1.720 31:+0.387/+1.731 53:+0.390/+1.715
+query_sepframe 4.548: -1.3096 [-2.6264, +0.0072] width 2.6336 lo-simCI [-2.6537, -2.6099] seeds 17:-2.631/+0.012 31:-2.626/+0.025 53:-2.623/-0.016
+query_sepframe 5.155: +0.8673 [+0.0581, +1.6638] width 1.6057 lo-simCI [+0.0410, +0.0743] seeds 17:+0.078/+1.673 31:+0.051/+1.666 53:+0.049/+1.650
+query_sepframe 5.357: -0.7439 [-1.4810, -0.0205] width 1.4605 lo-simCI [-1.4898, -1.4703] seeds 17:-1.482/-0.017 31:-1.480/-0.015 53:-1.480/-0.030
+query_sepframe 5.762: +1.0555 [+0.3844, +1.7201] width 1.3357 lo-simCI [+0.3717, +0.3940] seeds 17:+0.382/+1.720 31:+0.380/+1.723 53:+0.394/+1.714
+row_control 4.548: -1.3096 [-2.6013, -0.0126] width 2.5887 lo-simCI [-2.6226, -2.5814] seeds 17:-2.616/-0.019 31:-2.575/+0.004 53:-2.612/-0.022
+row_control 5.155: +0.8673 [+0.0891, +1.6229] width 1.5338 lo-simCI [+0.0745, +0.1007] seeds 17:+0.084/+1.619 31:+0.084/+1.619 53:+0.092/+1.628
+row_control 5.357: -0.7439 [-1.4132, -0.0769] width 1.3363 lo-simCI [-1.4218, -1.4026] seeds 17:-1.404/-0.076 31:-1.419/-0.067 53:-1.415/-0.084
+row_control 5.762: +1.0555 [+0.3958, +1.7151] width 1.3192 lo-simCI [+0.3846, +0.4064] seeds 17:+0.400/+1.723 31:+0.387/+1.704 53:+0.400/+1.719
+=== (6) per-task
+4.548 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 23 / 41
+5.155 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 15 / 41
+5.357 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 17 / 36
+5.762 multi-row clusters 251 cross-task 143 {'H:kilt_triviaqa+L:triviaqa': 5, 'H:icl_trec_coarse+L:trec': 46, 'H:icl_trec_coarse+H:icl_trec_fine': 30, 'H:icl_trec_coarse+H:icl_trec_fine+L:trec': 27, 'H:icl_trec_fine+L:trec': 35} agree 13 / 35
+LOFO 5.155 row   drop Recall  : +1.134 [+0.289, +1.970]
+LOFO 5.155 row   drop RAG     : +0.688 [-0.132, +1.507]
+LOFO 5.155 row   drop Re-rank : +1.274 [+0.516, +2.023]
+LOFO 5.155 row   drop ICL     : +0.495 [-0.345, +1.326]
+LOFO 5.155 row   drop SDQA    : +0.515 [-0.240, +1.277]
+LOFO 5.155 row   drop Few-shot: +0.925 [+0.062, +1.786]
+LOFO 5.155 row   drop Summ    : +0.981 [+0.097, +1.858]
+LOFO 5.155 row   drop Code    : +0.926 [+0.067, +1.780]
+LOFO 5.155 query drop Recall  : +1.134 [+0.250, +1.994]
+LOFO 5.155 query drop RAG     : +0.688 [-0.184, +1.534]
+LOFO 5.155 query drop Re-rank : +1.274 [+0.525, +2.018]
+LOFO 5.155 query drop ICL     : +0.495 [-0.396, +1.360]
+LOFO 5.155 query drop SDQA    : +0.515 [-0.296, +1.307]
+LOFO 5.155 query drop Few-shot: +0.925 [+0.011, +1.813]
+LOFO 5.155 query drop Summ    : +0.981 [+0.059, +1.885]
+LOFO 5.155 query drop Code    : +0.926 [+0.029, +1.803]
+ten-budget availability: {'4.548|m_helmet50_a100': 'ok', '4.548|m_helmet200_a100': 'ok', '4.750|m_helmet50_a100': 'ok', '4.750|m_helmet200_a100': 'missing', '4.953|m_helmet50_a100': 'ok', '4.953|m_helmet200_a100': 'missing', '5.155|m_helmet50_a100': 'ok', '5.155|m_helmet200_a100': 'ok', '5.357|m_helmet50_a100': 'ok', '5.357|m_helmet200_a100': 'ok', '5.559|m_helmet50_a100': 'ok', '5.559|m_helmet200_a100': 'missing', '5.762|m_helmet50_a100': 'ok', '5.762|m_helmet200_a100': 'ok', '5.964|m_helmet50_a100': 'ok', '5.964|m_helmet200_a100': 'missing', '6.165|m_helmet50_a100': 'ok', '6.165|m_helmet200_a100': 'missing', '6.368|m_helmet50_a100': 'ok', '6.368|m_helmet200_a100': 'missing'}
+{
+ "sanity_all_pass": true,
+ "archive_replay_ok": true,
+ "query_lo": {
+  "4.548": -2.634319180275861,
+  "5.155": 0.05436098506662153,
+  "5.357": -1.484424615728065,
+  "5.762": 0.391882592947565
+ },
+ "query_lo_sim_bounds": {
+  "4.548": [
+   -2.6545822830888923,
+   -2.615157567835067
+  ],
+  "5.155": [
+   0.04471182139146707,
+   0.06550321130293832
+  ],
+  "5.357": [
+   -1.4964865212835174,
+   -1.4741639379453857
+  ],
+  "5.762": [
+   0.3817408185232332,
+   0.4025337529920191
+  ]
+ },
+ "document_lo": {
+  "4.548": -2.633670756335431,
+  "5.155": 0.06605087709237137,
+  "5.357": -1.4696938351982853,
+  "5.762": 0.38688645167830504
+ },
+ "query_sepframe_lo": {
+  "4.548": -2.62642656220121,
+  "5.155": 0.05811128523126839,
+  "5.357": -1.4809968541163308,
+  "5.762": 0.3843879244823063
+ },
+ "row_control_ok": true,
+ "n_excluded_pairs_helmet200": {
+  "4.548": 0,
+  "5.155": 0,
+  "5.357": 0,
+  "5.762": 0
+ },
+ "row_lo": {
+  "4.548": -2.6034257742576625,
+  "5.155": 0.09051794015749334,
+  "5.357": -1.408039272070676,
+  "5.762": 0.38895846445038745
+ },
+ "point": {
+  "4.548": -1.309592128541901,
+  "5.155": 0.867271987877387,
+  "5.357": -0.7438902471045189,
+  "5.762": 1.0555238432516436
+ }
+}
+done

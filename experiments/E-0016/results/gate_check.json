@@ -1,0 +1,76 @@
+{
+ "gate": "cancel unrun if E-0012's locked rule falsifies C-0042",
+ "E0012_audit": {
+  "pass": true,
+  "rounds": 2,
+  "gpu_h": 1.360002,
+  "gpu_h_source": "measured",
+  "jobs": 11,
+  "t": "2026-12-03T05:53:20"
+ },
+ "E0012_falsifier": "opposite sign at >=2 of 4 budgets, or every arm agreement > 0.98",
+ "per_budget": {
+  "4.548": {
+   "sign": "knap",
+   "archived_winner": "s0le",
+   "agreement": {
+    "knap": 0.8233830845771144,
+    "s0le": 0.7628524046434493
+   },
+   "agreement_diff_knap_minus_s0le": 0.06053067993366502,
+   "agreement_diff_ci95": [
+    0.018242122719734667,
+    0.1044776119402985
+   ]
+  },
+  "5.155": {
+   "sign": "s0le",
+   "archived_winner": "knap",
+   "agreement": {
+    "knap": 0.8142620232172472,
+    "s0le": 0.8980099502487562
+   },
+   "agreement_diff_knap_minus_s0le": -0.08374792703150911,
+   "agreement_diff_ci95": [
+    -0.11940298507462686,
+    -0.04975124378109453
+   ]
+  },
+  "5.357": {
+   "sign": "knap",
+   "archived_winner": "s0le",
+   "agreement": {
+    "knap": 0.902155887230514,
+    "s0le": 0.7669983416252074
+   },
+   "agreement_diff_knap_minus_s0le": 0.13515754560530682,
+   "agreement_diff_ci95": [
+    0.09618573797678276,
+    0.175787728026534
+   ]
+  },
+  "5.762": {
+   "sign": "knap",
+   "archived_winner": "knap",
+   "agreement": {
+    "knap": 0.8482587064676617,
+    "s0le": 0.8449419568822553
+   },
+   "agreement_diff_knap_minus_s0le": 0.0033167495854063006,
+   "agreement_diff_ci95": [
+    -0.03316749585406302,
+    0.03980099502487562
+   ]
+  }
+ },
+ "n_opposite": 3,
+ "opposite_budgets": [
+  "4.548",
+  "5.155",
+  "5.357"
+ ],
+ "max_agreement": 0.902155887230514,
+ "falsifier_met": true,
+ "decision": "cancelled_unrun",
+ "gpu_h_used": 0.0
+}

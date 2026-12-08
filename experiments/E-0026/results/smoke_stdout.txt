@@ -1,0 +1,2 @@
+[rloop 09:52:14] sbatch: 
+[rloop 09:52:14] job 20261204-095028_ed1d4e_cpu_job: rc=1 59.0s gpus=1 gpu_h=0.016389

@@ -1,0 +1,9 @@
+flowchart LR
+  P["16K records: gold once (early or late) or twice (changed)"] --> M[Qwen3-8B]
+  A["Cache-lean vs weight-lean at 5.155 GiB"] --> M
+  F[FP16 reference] --> E
+  M --> E[complete-answer exact match]
+  E --> S["gap S (one copy)"]
+  E --> R["gap R (two copies)"]
+  S --> I["R minus S with 95% interval"]
+  R --> I

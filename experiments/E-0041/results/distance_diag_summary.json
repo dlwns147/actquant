@@ -1,0 +1,46 @@
+{
+ "llama-eps": {
+  "5.155": {
+   "rounds": 199,
+   "min_over_rounds_dist_tight_parent": 11,
+   "min_over_rounds_dist_larger_parent": 18,
+   "median_of_round_min_dist_tight": 53.0,
+   "median_of_round_min_dist_larger": 64.0,
+   "median_parent_hamming": 63.0
+  },
+  "5.762": {
+   "rounds": 199,
+   "min_over_rounds_dist_tight_parent": 24,
+   "min_over_rounds_dist_larger_parent": 24,
+   "median_of_round_min_dist_tight": 71.0,
+   "median_of_round_min_dist_larger": 104.0,
+   "median_parent_hamming": 87.0
+  },
+  "children_total": 9950,
+  "children_dist1_any_prior": 1,
+  "min_dist_any_prior_over_all": 1,
+  "median_of_round_median_dist_any_prior": 19.0
+ },
+ "qwen-genome": {
+  "5.155": {
+   "rounds": 200,
+   "min_over_rounds_dist_tight_parent": 2,
+   "min_over_rounds_dist_larger_parent": 1,
+   "median_of_round_min_dist_tight": 53.0,
+   "median_of_round_min_dist_larger": 15.0,
+   "median_parent_hamming": 92.0
+  },
+  "5.762": {
+   "rounds": 200,
+   "min_over_rounds_dist_tight_parent": 2,
+   "min_over_rounds_dist_larger_parent": 22,
+   "median_of_round_min_dist_tight": 56.0,
+   "median_of_round_min_dist_larger": 45.0,
+   "median_parent_hamming": 58.0
+  },
+  "children_total": 9956,
+  "children_dist1_any_prior": 4711,
+  "min_dist_any_prior_over_all": 1,
+  "median_of_round_median_dist_any_prior": 2.0
+ }
+}

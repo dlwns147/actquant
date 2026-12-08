@@ -1,0 +1,31 @@
+## Summary
+
+I checked the synthesis against both candidates, both reviews, the PI directives, the ledger and the graveyard. Most of it is faithful. It fixes the evidence problems the reviews raised: Candidate A's misdescribed label-preference evidence, Candidate B's "effectively confirmed" exhaustion claim, B's miscount of eleven versus twelve tasks, and B's test that changed clustering and task composition together. Its machine-readable blocks are valid, the new ids run in order from C-0029, and every claim id it references exists in the ledger. I still reject it, with moderate-to-high confidence. It quietly drops one substantive mechanism. It ignores the fatal flaw one review raised about the 12-03 directive, which requires search-metric and search-method hypotheses each with a minimal GPU proof of concept. Its threads block brings in items neither candidate proposed. And the brief leaves out the blocking charter decision the PI has to make.
+
+## Findings
+
+**1. B's generator-reach mechanism is dropped as a hypothesis, not only as a measurement.** B's H3 says every independent pool came from search that optimizes the prose-fidelity objective J. J would then put bits in components that matter for prose and starve those that decide task answers, so the search never proposes a winning region. The synthesis drops only the measurement, a uniform best-of-32 sample, giving three reasons: the shelved graveyard test G-0091 has not been revived, the sample has only about a 28% chance of containing a winner, and the winner is scored on the same items it was picked on. It never records the mechanism as a claim. It never gives a different test for it. It never says why the mechanism itself goes. Review R2 called this flaw fixable: argue the G-0091 revival condition, or size N against the roughly 1% winner prevalence G-0091 forecast. The synthesis took neither route. C-0011 (whether a feasible independent pool can beat both baselines) is left open with no hypothesis about why the pool falls short, apart from C-0030 (shared failures inside the existing pool).
+
+**2. A review's fatal flaw about the 12-03 PI directive is ignored.** R2 marked as fatal that a candidate gave no competing search-metric or search-method hypotheses with minimal GPU proofs of concept. The 12-03 directive requires these for search metric, search method and verdict design. The synthesis gives no search-metric hypothesis with a GPU proof of concept. B's decision-event probe was dropped with a reason, and nothing replaced it. The metric item in the shortlist is the TREC label-offset replay, which explains a benchmark gain and does not propose a search metric. The synthesis neither meets the directive nor says why it doesn't.
+
+**3. The threads block brings in material neither candidate proposed and leaves out required proofs of concept.**
+- Threads keyed on C-0016/C-0025, C-0019, C-0021 and C-0028 (alias-scoring artifacts and blinded entity adjudication) come from neither A nor B. The body never discusses them; they appear only in the research-overview block and the threads block.
+- C-0030 is the key hypothesis for both C-0011 and C-0019, with no explanation.
+- No thread names a minimal GPU proof of concept, which the directive requires. Some threads are CPU-only (C-0030's item-wise ceiling, C-0022's provenance trace), and the directive's list of gaps has no search-method thread (B's C-0033 reseed).
+
+**4. The brief leaves out the blocking PI decision and uses unexplained terms.**
+- The body proposes interim wording for CHARTER §7: keep the eight-family primary endpoint and report a separately named six-task diagnostic. That is a decision only the PI can make. The brief never says a decision is needed or what the options are.
+- "Knapsack", "grid baseline", "search-selected configuration", "HELMET", "clusters" and "zero-count" are never explained.
+- The two target budgets (5.155 and 5.762 GiB) and the size of the gap (0.87 and 1.06 macro points) do not appear.
+
+**5. Minor overstatement in the claims block.** C-0030 and C-0033 cite `CHARTER.md` as log evidence. The charter is not an observation log. The real sources are the archived C-0003 oracle and C-0009/C-0018. This should be corrected so the ledger entries stand alone.
+
+```verdict
+approved: false
+issues:
+  - "Candidate B's generator-reach mechanism (search driven by the prose-fidelity objective J never proposes allocations in the winning region) is dropped without a stated reason. Only its uniform best-of-32 measurement is rejected. Either add it as a hypothesized claim under C-0011 with a test powered against G-0091's roughly 1% prevalence forecast and an explicit revive_if argument, or state why the mechanism itself is dropped."
+  - "Review R2's fatal flaw (no competing search-metric and search-method hypotheses with minimal GPU proofs of concept, as the 2026-12-03 PI directive requires) is not addressed. Add at least one search-metric hypothesis with a minimal GPU proof of concept, or state explicitly why none survives, and give every thread its minimal GPU proof of concept."
+  - "The threads block adds threads keyed on C-0016/C-0025, C-0019, C-0021 and C-0028 that neither candidate proposed and the body never discusses, reuses C-0030 for two problems without explanation, and has no search-method thread for C-0033. Justify these in the body or align the threads with the hypotheses the synthesis actually ranks."
+  - "The brief omits the blocking PI decision on CHARTER section 7: the eight-family fresh verdict is infeasible as written, and the body proposes interim wording for a six-task diagnostic. Add it, together with the target budgets (5.155 and 5.762 GiB), the archived gap (0.87 and 1.06 macro points), and plain definitions of knapsack, grid baseline, the search-selected configuration, HELMET and fresh clusters."
+  - "C-0030 and C-0033 cite CHARTER.md as log evidence. Cite the actual archived observations instead (the C-0003 fixed-choice oracle, and the late-improvement record in C-0009 / C-0018)."
+```

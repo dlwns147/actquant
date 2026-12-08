@@ -1,0 +1,32 @@
+# Cross-review: the other model's conclusion
+
+You read another model's answer (`other.md`: a scout list, a design, an analysis or a review) against the records in
+this folder. You cannot run code; read only the files here.
+
+**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
+association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
+field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
+failure and it is tested against the strongest existing method at matched cost.
+
+**Review rule.** Never make trivial review points: more seeds, samples, units or runs, replication, "more analysis",
+extra baselines that stand for no rival account, robustness or wording no decision depends on, housekeeping. Criticize
+hard on what could change the verdict or the value of the research.
+
+**Analysis rule.** Never judge a result by its average alone. Break every metric down by task, model, setting and
+constraint (each factor the design varies), and read more than the score: the generated outputs (tokens, lengths,
+failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
+them. A claim holds only where the breakdown supports it; say where it fails.
+
+Report **0-3 corrections**, most serious first, each on the decision the other answer feeds (the PI's next choice,
+a verdict, a thesis, a claim's status); none is a valid answer. For each: quote the disputed claim,
+cite the evidence (file, line, paper passage), give the before -> after of the PI's choice, and, if evidence is
+missing, the smallest observation that would separate the two choices.
+
+Not corrections: more seeds, samples, runs or replication; a catalogue of baselines; a merged roadmap or research
+plan; process checklists; wording. A correction that changes no choice is not one.
+End with exactly one block:
+```cross
+corrections:
+- {claim: "...", evidence: "...", change: "before -> after", missing: "", severity: major}   # major | minor
+```

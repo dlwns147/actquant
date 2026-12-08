@@ -1,0 +1,140 @@
+## non-correct rows in main / c0146_eval, with the FP row of the same prompt
+### c0146_eval Qwen3.5-4B dir4: 64 non-correct; ftypes Counter({'malformed': 64})
+   Qwen3.5-4B dir4 pid=s470453-0 L=4096 gold="orange lion" gen=" a 2228" ftype=malformed parsed=None target=None top_rec=None margin=-0.81 p_gold_first=0.002 nll=12.326
+     fp: Qwen3.5-4B fp pid=s470453-0 L=4096 gold="orange lion" gen=" orange lion." ftype=correct parsed=0 target=None top_rec=None margin=8.62 p_gold_first=0.992 nll=0.008
+   Qwen3.5-4B dir4 pid=s470453-1 L=8192 gold="quiet tiger" gen=" to of the" ftype=malformed parsed=None target=None top_rec=None margin=-0.53 p_gold_first=0.000 nll=22.225
+     fp: Qwen3.5-4B fp pid=s470453-1 L=8192 gold="quiet tiger" gen=" quiet tiger." ftype=correct parsed=6 target=None top_rec=None margin=5.50 p_gold_first=0.976 nll=0.025
+   Qwen3.5-4B dir4 pid=s470453-2 L=16384 gold="bold cow" gen="U0J isU0" ftype=malformed parsed=None target=None top_rec=None margin=-0.75 p_gold_first=0.000 nll=26.119
+     fp: Qwen3.5-4B fp pid=s470453-2 L=16384 gold="bold cow" gen=" bold cow." ftype=correct parsed=11 target=None top_rec=None margin=5.12 p_gold_first=0.956 nll=0.045
+### c0146_eval Qwen3.5-4B dir6: 40 non-correct; ftypes Counter({'malformed': 34, 'wrong_record': 6})
+   Qwen3.5-4B dir6 pid=s470453-1 L=8192 gold="quiet tiger" gen=" ." ftype=malformed parsed=None target=None top_rec=None margin=-3.84 p_gold_first=0.000 nll=12.645
+     fp: Qwen3.5-4B fp pid=s470453-1 L=8192 gold="quiet tiger" gen=" quiet tiger." ftype=correct parsed=6 target=None top_rec=None margin=5.50 p_gold_first=0.976 nll=0.025
+   Qwen3.5-4B dir6 pid=s470453-2 L=16384 gold="bold cow" gen=" **p**\n<think>\n" ftype=malformed parsed=None target=None top_rec=None margin=2.50 p_gold_first=0.102 nll=5.129
+     fp: Qwen3.5-4B fp pid=s470453-2 L=16384 gold="bold cow" gen=" bold cow." ftype=correct parsed=11 target=None top_rec=None margin=5.12 p_gold_first=0.956 nll=0.045
+   Qwen3.5-4B dir6 pid=s470453-3 L=4096 gold="rapid bee" gen=" 1" ftype=malformed parsed=None target=None top_rec=None margin=-2.50 p_gold_first=0.004 nll=9.802
+     fp: Qwen3.5-4B fp pid=s470453-3 L=4096 gold="rapid bee" gen=" rapid bee." ftype=correct parsed=13 target=None top_rec=None margin=6.31 p_gold_first=0.985 nll=0.016
+### c0146_eval Qwen3.5-4B fp: 0 non-correct; ftypes Counter()
+### c0146_eval Qwen3.5-4B gga4: 3 non-correct; ftypes Counter({'wrong_record': 2, 'malformed': 1})
+   Qwen3.5-4B gga4 pid=s470453-16 L=8192 gold="crimson frog" gen=" silver seal." ftype=wrong_record parsed=4 target=None top_rec=None margin=-0.12 p_gold_first=0.331 nll=1.115
+     fp: Qwen3.5-4B fp pid=s470453-16 L=8192 gold="crimson frog" gen=" crimson frog." ftype=correct parsed=5 target=None top_rec=None margin=7.81 p_gold_first=0.994 nll=0.006
+   Qwen3.5-4B gga4 pid=s470453-20 L=16384 gold="young sheep" gen=" orange lion." ftype=wrong_record parsed=7 target=None top_rec=None margin=-3.06 p_gold_first=0.019 nll=3.994
+     fp: Qwen3.5-4B fp pid=s470453-20 L=16384 gold="young sheep" gen=" young sheep." ftype=correct parsed=9 target=None top_rec=None margin=3.50 p_gold_first=0.934 nll=0.069
+   Qwen3.5-4B gga4 pid=s470453-44 L=16384 gold="ancient mouse" gen=" one of the few sources of" ftype=malformed parsed=None target=None top_rec=None margin=-0.56 p_gold_first=0.029 nll=3.534
+     fp: Qwen3.5-4B fp pid=s470453-44 L=16384 gold="ancient mouse" gen=" ancient mouse." ftype=correct parsed=4 target=None top_rec=None margin=6.31 p_gold_first=0.972 nll=0.029
+### c0146_eval Qwen3.5-4B gga6: 0 non-correct; ftypes Counter()
+### c0146_eval Qwen3.5-4B uni4: 0 non-correct; ftypes Counter()
+### c0146_eval Qwen3.5-4B uni6: 0 non-correct; ftypes Counter()
+### overlap c0146_eval Qwen3.5-4B: {'gga4': ['s470453-16', 's470453-20', 's470453-44']}
+   margin drop dir4: mean 9.979 median 9.719 p95 16.219 max 18.449
+   margin drop dir6: mean 6.347 median 6.437 p95 13.687 max 16.312
+   margin drop gga4: mean 2.016 median 2.125 p95 6.875 max 8.938
+   margin drop gga6: mean 0.683 median 0.688 p95 2.812 max 3.500
+   margin drop uni4: mean 0.195 median 0.125 p95 4.062 max 6.188
+   margin drop uni6: mean -0.386 median -0.375 p95 1.875 max 3.813
+   n_gen dir4: mean 4.47 max 6
+   n_gen dir6: mean 4.67 max 6
+   n_gen fp: mean 4.00 max 4
+   n_gen gga4: mean 3.97 max 6
+   n_gen gga6: mean 4.00 max 4
+   n_gen uni4: mean 4.00 max 4
+   n_gen uni6: mean 4.00 max 4
+### main Nemotron-3-Nano-4B all4_snap: 0 non-correct; ftypes Counter()
+### main Nemotron-3-Nano-4B all4_wb: 1 non-correct; ftypes Counter({'wrong_record': 1})
+   Nemotron-3-Nano-4B all4_wb pid=s470452-101 L=16384 gold="violet camel" gen=" bright wolf." ftype=wrong_record parsed=12 target=2 top_rec=2 margin=0.00 p_gold_first=0.456 nll=0.786
+     fp: Nemotron-3-Nano-4B fp pid=s470452-101 L=16384 gold="violet camel" gen=" violet camel." ftype=correct parsed=2 target=2 top_rec=2 margin=3.12 p_gold_first=0.906 nll=0.099
+### main Nemotron-3-Nano-4B fp: 0 non-correct; ftypes Counter()
+### main Nemotron-3-Nano-4B kv2: 18 non-correct; ftypes Counter({'wrong_record': 17, 'splice': 1})
+   Nemotron-3-Nano-4B kv2 pid=s470452-8 L=16384 gold="rough crow" gen=" violet salmon." ftype=wrong_record parsed=6 target=13 top_rec=6 margin=-0.38 p_gold_first=0.334 nll=1.097
+     fp: Nemotron-3-Nano-4B fp pid=s470452-8 L=16384 gold="rough crow" gen=" rough crow." ftype=correct parsed=13 target=13 top_rec=13 margin=9.38 p_gold_first=0.931 nll=0.072
+   Nemotron-3-Nano-4B kv2 pid=s470452-11 L=16384 gold="silver pig" gen=" bright mouse." ftype=wrong_record parsed=3 target=14 top_rec=3 margin=-0.88 p_gold_first=0.261 nll=1.361
+     fp: Nemotron-3-Nano-4B fp pid=s470452-11 L=16384 gold="silver pig" gen=" silver pig." ftype=correct parsed=14 target=14 top_rec=14 margin=3.25 p_gold_first=0.919 nll=0.086
+   Nemotron-3-Nano-4B kv2 pid=s470452-14 L=16384 gold="bright shark" gen=" wild rat." ftype=wrong_record parsed=8 target=15 top_rec=8 margin=0.00 p_gold_first=0.452 nll=0.830
+     fp: Nemotron-3-Nano-4B fp pid=s470452-14 L=16384 gold="bright shark" gen=" bright shark." ftype=correct parsed=15 target=15 top_rec=15 margin=4.12 p_gold_first=0.946 nll=0.055
+   Nemotron-3-Nano-4B kv2 pid=s470452-16 L=8192 gold="noble crow" gen=" proud horse." ftype=wrong_record parsed=4 target=1 top_rec=1 margin=0.00 p_gold_first=0.315 nll=1.157
+     fp: Nemotron-3-Nano-4B fp pid=s470452-16 L=8192 gold="noble crow" gen=" noble crow." ftype=correct parsed=1 target=1 top_rec=1 margin=5.88 p_gold_first=0.933 nll=0.069
+   Nemotron-3-Nano-4B kv2 pid=s470452-44 L=16384 gold="green seal" gen=" brave eagle." ftype=wrong_record parsed=7 target=3 top_rec=7 margin=-4.00 p_gold_first=0.012 nll=4.450
+     fp: Nemotron-3-Nano-4B fp pid=s470452-44 L=16384 gold="green seal" gen=" green seal." ftype=correct parsed=3 target=3 top_rec=3 margin=4.81 p_gold_first=0.893 nll=0.114
+   Nemotron-3-Nano-4B kv2 pid=s470452-62 L=16384 gold="broken rat" gen=" broken pig." ftype=splice parsed=None target=13 top_rec=13 margin=2.81 p_gold_first=0.745 nll=2.211
+     fp: Nemotron-3-Nano-4B fp pid=s470452-62 L=16384 gold="broken rat" gen=" broken rat." ftype=correct parsed=13 target=13 top_rec=13 margin=8.19 p_gold_first=0.918 nll=0.086
+   Nemotron-3-Nano-4B kv2 pid=s470452-68 L=16384 gold="eager frog" gen=" empty wolf." ftype=wrong_record parsed=12 target=9 top_rec=12 margin=-3.75 p_gold_first=0.018 nll=4.015
+     fp: Nemotron-3-Nano-4B fp pid=s470452-68 L=16384 gold="eager frog" gen=" eager frog." ftype=correct parsed=9 target=9 top_rec=9 margin=9.50 p_gold_first=0.980 nll=0.022
+   Nemotron-3-Nano-4B kv2 pid=s470452-83 L=16384 gold="heavy shark" gen=" black snake." ftype=wrong_record parsed=4 target=11 top_rec=4 margin=-3.88 p_gold_first=0.009 nll=6.824
+     fp: Nemotron-3-Nano-4B fp pid=s470452-83 L=16384 gold="heavy shark" gen=" heavy shark." ftype=correct parsed=11 target=11 top_rec=11 margin=4.62 p_gold_first=0.960 nll=0.041
+### overlap main Nemotron-3-Nano-4B: {'all4_wb': ['s470452-101']}
+   margin drop all4_snap: mean 0.013 median 0.000 p95 0.750 max 4.000
+   margin drop all4_wb: mean 0.267 median 0.188 p95 2.625 max 4.188
+   margin drop kv2: mean 2.510 median 2.125 p95 7.812 max 15.000
+   n_gen all4_snap: mean 4.01 max 6
+   n_gen all4_wb: mean 4.00 max 4
+   n_gen fp: mean 4.00 max 4
+   n_gen kv2: mean 4.03 max 6
+### main Qwen3.5-4B addr4_wb: 1 non-correct; ftypes Counter({'wrong_record': 1})
+   Qwen3.5-4B addr4_wb pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-2.00 p_gold_first=0.114 nll=2.169
+     fp: Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+### main Qwen3.5-4B all4_snap: 3 non-correct; ftypes Counter({'wrong_record': 3})
+   Qwen3.5-4B all4_snap pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-4.38 p_gold_first=0.012 nll=4.409
+     fp: Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+   Qwen3.5-4B all4_snap pid=s470452-136 L=8192 gold="gray seal" gen=" bright bat." ftype=wrong_record parsed=2 target=8 top_rec=2 margin=0.00 p_gold_first=0.452 nll=0.795
+     fp: Qwen3.5-4B fp pid=s470452-136 L=8192 gold="gray seal" gen=" gray seal." ftype=correct parsed=8 target=8 top_rec=8 margin=4.00 p_gold_first=0.929 nll=0.073
+   Qwen3.5-4B all4_snap pid=s470452-190 L=8192 gold="hollow tiger" gen=" brown bee." ftype=wrong_record parsed=10 target=3 top_rec=10 margin=-0.75 p_gold_first=0.303 nll=1.200
+     fp: Qwen3.5-4B fp pid=s470452-190 L=8192 gold="hollow tiger" gen=" hollow tiger." ftype=correct parsed=3 target=3 top_rec=3 margin=4.00 p_gold_first=0.932 nll=0.071
+### main Qwen3.5-4B all4_wb: 6 non-correct; ftypes Counter({'wrong_record': 6})
+   Qwen3.5-4B all4_wb pid=s470452-24 L=4096 gold="clever camel" gen=" lazy seal." ftype=wrong_record parsed=7 target=1 top_rec=7 margin=-0.25 p_gold_first=0.398 nll=0.921
+     fp: Qwen3.5-4B fp pid=s470452-24 L=4096 gold="clever camel" gen=" clever camel." ftype=correct parsed=1 target=1 top_rec=1 margin=8.38 p_gold_first=0.983 nll=0.018
+   Qwen3.5-4B all4_wb pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-7.75 p_gold_first=0.000 nll=7.778
+     fp: Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+   Qwen3.5-4B all4_wb pid=s470452-87 L=4096 gold="wild cow" gen=" white tiger." ftype=wrong_record parsed=3 target=4 top_rec=3 margin=-0.50 p_gold_first=0.209 nll=1.568
+     fp: Qwen3.5-4B fp pid=s470452-87 L=4096 gold="wild cow" gen=" wild cow." ftype=correct parsed=4 target=4 top_rec=4 margin=8.69 p_gold_first=0.992 nll=0.008
+   Qwen3.5-4B all4_wb pid=s470452-143 L=16384 gold="golden bee" gen=" eager seal." ftype=wrong_record parsed=4 target=1 top_rec=4 margin=-1.12 p_gold_first=0.224 nll=1.495
+     fp: Qwen3.5-4B fp pid=s470452-143 L=16384 gold="golden bee" gen=" golden bee." ftype=correct parsed=1 target=1 top_rec=1 margin=3.50 p_gold_first=0.946 nll=0.056
+   Qwen3.5-4B all4_wb pid=s470452-151 L=8192 gold="broken spider" gen=" silent snake." ftype=wrong_record parsed=14 target=10 top_rec=14 margin=-1.00 p_gold_first=0.238 nll=1.436
+     fp: Qwen3.5-4B fp pid=s470452-151 L=8192 gold="broken spider" gen=" broken spider." ftype=correct parsed=10 target=10 top_rec=10 margin=1.75 p_gold_first=0.833 nll=0.183
+   Qwen3.5-4B all4_wb pid=s470452-192 L=4096 gold="lucky hawk" gen=" fancy owl." ftype=wrong_record parsed=11 target=1 top_rec=11 margin=-4.81 p_gold_first=0.006 nll=5.085
+     fp: Qwen3.5-4B fp pid=s470452-192 L=4096 gold="lucky hawk" gen=" lucky hawk." ftype=correct parsed=1 target=1 top_rec=1 margin=5.62 p_gold_first=0.945 nll=0.057
+### main Qwen3.5-4B ctrl4_wb: 2 non-correct; ftypes Counter({'wrong_record': 2})
+   Qwen3.5-4B ctrl4_wb pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-6.75 p_gold_first=0.001 nll=6.770
+     fp: Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+   Qwen3.5-4B ctrl4_wb pid=s470452-132 L=4096 gold="broken camel" gen=" crimson horse." ftype=wrong_record parsed=2 target=1 top_rec=2 margin=-1.87 p_gold_first=0.041 nll=3.204
+     fp: Qwen3.5-4B fp pid=s470452-132 L=4096 gold="broken camel" gen=" broken camel." ftype=correct parsed=1 target=1 top_rec=1 margin=3.88 p_gold_first=0.940 nll=0.062
+### main Qwen3.5-4B fp: 1 non-correct; ftypes Counter({'wrong_record': 1})
+   Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+### main Qwen3.5-4B kv2: 17 non-correct; ftypes Counter({'wrong_record': 10, 'malformed': 7})
+   Qwen3.5-4B kv2 pid=s470452-3 L=4096 gold="happy duck" gen=" not explicitly stated in the provided" ftype=malformed parsed=None target=0 top_rec=0 margin=2.31 p_gold_first=0.018 nll=4.029
+     fp: Qwen3.5-4B fp pid=s470452-3 L=4096 gold="happy duck" gen=" happy duck." ftype=correct parsed=0 target=0 top_rec=0 margin=9.50 p_gold_first=0.992 nll=0.008
+   Qwen3.5-4B kv2 pid=s470452-6 L=4096 gold="fancy horse" gen=" found in the text: \"" ftype=malformed parsed=None target=12 top_rec=12 margin=1.19 p_gold_first=0.211 nll=1.566
+     fp: Qwen3.5-4B fp pid=s470452-6 L=4096 gold="fancy horse" gen=" fancy horse." ftype=correct parsed=12 target=12 top_rec=12 margin=7.69 p_gold_first=0.976 nll=0.024
+   Qwen3.5-4B kv2 pid=s470452-20 L=16384 gold="brave turtle" gen=" not present in the provided text" ftype=malformed parsed=None target=9 top_rec=12 margin=-1.00 p_gold_first=0.053 nll=2.948
+     fp: Qwen3.5-4B fp pid=s470452-20 L=16384 gold="brave turtle" gen=" brave turtle." ftype=correct parsed=9 target=9 top_rec=9 margin=7.94 p_gold_first=0.992 nll=0.008
+   Qwen3.5-4B kv2 pid=s470452-29 L=16384 gold="smooth seal" gen=" green hawk." ftype=wrong_record parsed=6 target=3 top_rec=6 margin=-2.50 p_gold_first=0.070 nll=2.660
+     fp: Qwen3.5-4B fp pid=s470452-29 L=16384 gold="smooth seal" gen=" smooth seal." ftype=correct parsed=3 target=3 top_rec=3 margin=5.38 p_gold_first=0.982 nll=0.018
+   Qwen3.5-4B kv2 pid=s470452-42 L=4096 gold="silver snake" gen=" clever lion." ftype=wrong_record parsed=11 target=6 top_rec=11 margin=-3.38 p_gold_first=0.017 nll=4.071
+     fp: Qwen3.5-4B fp pid=s470452-42 L=4096 gold="silver snake" gen=" silver snake." ftype=correct parsed=6 target=6 top_rec=6 margin=7.44 p_gold_first=0.992 nll=0.008
+   Qwen3.5-4B kv2 pid=s470452-67 L=8192 gold="golden bear" gen=" ancient horse." ftype=wrong_record parsed=6 target=2 top_rec=2 margin=0.00 p_gold_first=0.463 nll=0.784
+     fp: Qwen3.5-4B fp pid=s470452-67 L=8192 gold="golden bear" gen=" golden bear." ftype=correct parsed=2 target=2 top_rec=2 margin=7.25 p_gold_first=0.993 nll=0.007
+   Qwen3.5-4B kv2 pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-6.56 p_gold_first=0.001 nll=6.874
+     fp: Qwen3.5-4B fp pid=s470452-82 L=8192 gold="kind hawk" gen=" white crab." ftype=wrong_record parsed=12 target=11 top_rec=12 margin=-3.62 p_gold_first=0.025 nll=3.674
+   Qwen3.5-4B kv2 pid=s470452-92 L=16384 gold="amber frog" gen=" gentle crow." ftype=wrong_record parsed=4 target=2 top_rec=4 margin=-0.50 p_gold_first=0.179 nll=1.738
+     fp: Qwen3.5-4B fp pid=s470452-92 L=16384 gold="amber frog" gen=" amber frog." ftype=correct parsed=2 target=2 top_rec=2 margin=2.00 p_gold_first=0.739 nll=0.302
+### overlap main Qwen3.5-4B: {'addr4_wb': ['s470452-82'], 'all4_snap': ['s470452-136', 's470452-190', 's470452-82'], 'all4_wb': ['s470452-143', 's470452-151', 's470452-192', 's470452-24', 's470452-82', 's470452-87'], 'ctrl4_wb': ['s470452-132', 's470452-82'], 'fp': ['s470452-82']}
+   margin drop addr4_wb: mean 0.783 median 0.750 p95 2.875 max 4.250
+   margin drop all4_snap: mean 0.191 median 0.188 p95 2.875 max 4.750
+   margin drop all4_wb: mean 0.106 median 0.125 p95 4.625 max 10.438
+   margin drop ctrl4_wb: mean -0.100 median -0.188 p95 3.500 max 5.750
+   margin drop kv2: mean 2.490 median 2.375 p95 7.375 max 10.812
+   n_gen addr4_wb: mean 4.00 max 4
+   n_gen all4_snap: mean 4.00 max 4
+   n_gen all4_wb: mean 4.00 max 4
+   n_gen ctrl4_wb: mean 4.00 max 4
+   n_gen fp: mean 4.00 max 4
+   n_gen kv2: mean 4.07 max 6
+## restore per prompt
+  s470452-24 L=4096 base=wrong_record margin=-0.25 flags=None fixed_by=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 24, 25] top3_recovery=[('20', 9.75), ('16', 9.06), ('13', 8.19)]
+  s470452-82 L=8192 base=wrong_record margin=-7.75 flags=None fixed_by=[] top3_recovery=[('18', 2.75), ('1', 2.25), ('4', 2.12)]
+  s470452-87 L=4096 base=wrong_record margin=-0.50 flags=None fixed_by=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28] top3_recovery=[('8', 8.56), ('0', 7.19), ('4', 7.12)]
+  s470452-143 L=16384 base=wrong_record margin=-1.12 flags=None fixed_by=[1, 4, 6, 8, 9, 10, 12, 16, 17, 18] top3_recovery=[('10', 7.38), ('9', 3.38), ('1', 2.88)]
+  s470452-151 L=8192 base=wrong_record margin=-1.00 flags=None fixed_by=[0, 1, 2, 5, 6, 8, 9, 12, 13, 14] top3_recovery=[('0', 5.0), ('8', 3.88), ('2', 3.38)]
+  s470452-192 L=4096 base=wrong_record margin=-4.81 flags=None fixed_by=[1, 9, 14, 16, 18] top3_recovery=[('18', 7.94), ('16', 6.19), ('14', 5.81)]
+  s470452-3 L=4096 base=correct margin=2.88 flags=None fixed_by=[] top3_recovery=[('0', 6.38), ('1', 3.75), ('6', 3.06)]
+  s470452-48 L=4096 base=correct margin=3.88 flags=None fixed_by=[] top3_recovery=[('8', 8.94), ('0', 8.12), ('5', 8.0)]
+  s470452-121 L=8192 base=correct margin=4.88 flags=None fixed_by=[] top3_recovery=[('5', 4.75), ('14', 4.5), ('9', 3.75)]
+  s470452-126 L=4096 base=correct margin=1.38 flags=None fixed_by=[] top3_recovery=[('20', 5.75), ('16', 4.44), ('1', 4.31)]

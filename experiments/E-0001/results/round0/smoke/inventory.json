@@ -1,0 +1,762 @@
+{
+ "L:qmsum": {
+  "pool_items": 200,
+  "pool_clusters": 35,
+  "exposed_clusters": 35,
+  "eligible_clusters": 0,
+  "eligible_items": 0,
+  "eligible_ids": [],
+  "eligible_items_fit_16k_untruncated": 0,
+  "unresolved_rows": 0,
+  "splits": [
+   "qmsum"
+  ],
+  "note": "eligible = verdict pipeline at LONGBENCH_MAXLEN=16384 (middle truncation, as in the historical verdict); fit_16k_untruncated is the stricter count"
+ },
+ "L:trec": {
+  "pool_items": 500,
+  "pool_clusters": 372,
+  "exposed_clusters": 200,
+  "eligible_clusters": 172,
+  "eligible_items": 172,
+  "eligible_ids": [
+   "37ada5a32aa71f2b906e18d53a6b0e82ab87ba4590b65583",
+   "d737e335f7fd3d45fd9a07f23845711d21ce9dc038223ddf",
+   "40baa4766047cbbb543226998d7748c3140e8103efa2dcd6",
+   "7d9e6fb8b13da9cbdb9b68a727a1d563c29e85d0caf06b47",
+   "d5c9beedd5762aded651031b86e781db2dfda2c183e5447d",
+   "e660419e55969f5f323ad0dd25559df5127ac5ec4d792757",
+   "00bdd19a5f75ed386ea9a5bd5941e2ffaaebf2a447d5a294",
+   "7fc9a3c7417bd1de2e3dccd3e5c7044eb9cbfe4e6f45841f",
+   "a73f9622799addf2bea4304a8772b05f77dbde5ccb9ab240",
+   "e61fc1b69e987bbb38ad20c037bf33d3a0603f8d330a9b5f",
+   "1256ab95ac3bb8836c5143fe28b4eee4c50ede485801de68",
+   "15b9a0e65f5d63a1bd8e2a7011be96c28593401281a1737a",
+   "7c23598d1969c809dc61b21067f96177bbc1276e54dfbb8b",
+   "2c803c3186a4e1274de0fd098886ecd042b944e8337a4b85",
+   "4889ccd2b4d2920490066e05f9850b226f9e8c037862d630",
+   "68494dc8c7c64fbdf4abdba7d18e3caf02a4c30dc0d11c7f",
+   "c4aa8c23d63b2888f14928352f12d04a28e553b22197a188",
+   "1d03483680feacd45ac2d98f45ad6d7da6602b225d4170c8",
+   "146826ad2a404abd00a94fe3f8adde6876b499234a602f2f",
+   "739a6e9805d027428e9a688a0a9493ab11ebfab966c8097e",
+   "cf44f50f02719ada5c6ca386183b52a0c42550bdb7165205",
+   "5c80b4970e4e81dc421a11a6f349944a5951ce7d37138bac",
+   "000cbbd276a0783e96e7b1bdac8c038e26aced25ee9157d7",
+   "4721bfff9aa6ee1c5b9737c7888d75537210d4c301f19fa2",
+   "9fbd7ac098ed29cb3e1c81084c512f52b33c963dc1d75265",
+   "eaeba0c805904cea6c3b89f9067d4dd6e35d9914c2dd9d5b",
+   "f22beadff20b7f9e53d6b956dabb1c50563e481f098f8c98",
+   "f19f00ecedfed2f4ed6bd87c1ea239d0a369c7d1b1e4173b",
+   "f7c6f844b06e8bc924cfe7803a600c39727a3664eea8437c",
+   "6920dc5ab1fc7c4eb0768f2ac5ba7f65fa1ad44168b31380",
+   "d3e1dcadd28bf1a4b036c1669fb527ec547d0bd80dbfed1a",
+   "6ae279e06bb45ad1dbaf412f956a018d363cdc1f6d7329dd",
+   "0ca1752026a4d97eefda78e5af2a062dd953311a0c4cc88e",
+   "5c1b1f677c29055827b0ebb3927f776026b40d18c18d7fdf",
+   "6d4d182000c451bec72c390a9cc6240d1d6d787888507a3f",
+   "67e0121d83e2b8f3f87ece5a9c26d92cfde36a552b0067c9",
+   "6ca9796e90b35732f2cb065253bb25cd5fea45cb4b9fbb6b",
+   "68092da2a4729b3ceec74cdbeee8f882103816527070990f",
+   "a5d6f6e9587c607bdc44ebac221ffba75123bf2f07e2162a",
+   "6bf7613c871a1cf7b019fcb13e622e34b8d5f1b2130ca617",
+   "e1acdf8bc70360b3450db3f445787253ef82e47ad92801af",
+   "1a30dab66377ea5fae4c30e3eb58b8db9c7b56011b8eeb55",
+   "3224876a6b70a8e3e635cf65c150705e62f8e739a1c04c7d",
+   "132ca4e56241140797d3153d618d254a15a41bd3d5ce936b",
+   "29f2ff6cdf9a399e99ff9d965a68e61f47db0917bb73b4bc",
+   "8aaf0d6fd5b8bc24e21328d23bf3b47114761a1e00b5cf2b",
+   "d8c3b3d8d70e0ee13ed66bf3117c19f4c2dddde0ab129424",
+   "e43c1a5bf319b3a969871d6624100a04e12cf10db6410991",
+   "00d89171ccd33d74d91ade71aa13472c0c5167620f61a1db",
+   "481c3cee7ff60c4ae9263d8ff692ee4c855c317781fdb574",
+   "d3aa20c4c8d175a76a5d4ae23e5d562b1a9bfc6f0fad956f",
+   "cc60f81dd326ff09f58f43be2dce0697c64584436e134134",
+   "079dd8f6c84901a1045879a85d96693d9e7dd705da76e558",
+   "d1b12e1faba4b29cec17d78d0ae53f7d85433c4ec578c924",
+   "483d36e9e9465600f4a862f1f3c3e967c9b5038b91fcfde8",
+   "f6928484791855eaafa05bf0e14fda717f1326cd4a5b954d",
+   "018e31364b25fa5765b72b046540d7aa47ea3510a226b71e",
+   "3b24f23cb02226ef6f6e2f738626b55fb558e32d7766d8d1",
+   "a1c964702b1d4bc09a734ccd4957fe5f6ee031d0f288cf40",
+   "7251500f72710ca72783a609b2f89375857258fb74e3aec4",
+   "1534a0cf8f4004c66f8d53a2492af37a5f5ed1ead384a0fa",
+   "a88195c3c1e4547b09f774c381e0609be75acc9547168d0e",
+   "da8974387b8257cf36d89a6de731401708800d616a743629",
+   "047e72df3b20b45f9d12a1e9ebde2f68543874f9dc47408b",
+   "33d23ee379e8b0ef3f0ebdae3fadb74eb39fa80cb759237b",
+   "3359d75c3d48898cc401d4f40a784e1e50db579892f79a62",
+   "94a8661be1cf2e682bd868625ca4a8d010dff98320a96ae4",
+   "4029f6395e9048f5f683b213797a38915b76ecfeaf5c9972",
+   "515749c999fc11267e44295d0098d503d23e2b6057457f4c",
+   "a6480d55c324790d692cf500a9edd062f7852bbbddca2e1f",
+   "46d7ef5efe1f16c5232e719f1b62f7480a27f753de01874f",
+   "205dcfa17ddcc18d23777ed3094a06ae1d609eb4c4113c5a",
+   "136435c9ee9baf7acc297fbe8ab901c4b43b2485b151dd95",
+   "167b5426a284198ca6ac7a76ae5c545f18a2b9dc7ef7ddea",
+   "fac553ce8a7c108a1de56506c4c2e3f2324ee3ba2e568c48",
+   "ba6d2d5af063f31cb149cbda9e9beab01de7af583af0c214",
+   "7ff90e43c609a8775c6c9cfda28512a962956833a3afc212",
+   "2b49f773a00a252824e51703b83dc9bc8066c5d1dbd0af0f",
+   "2f430bd7590a63da52d1de97399425187c50b3f4aa31e76b",
+   "e3c4d8887cd3d87222e531a3338dcb65c9afbb8945388982",
+   "334bf7924ab500f10b8fcdb06062a2e81150d3669be26bf9",
+   "654e92e7f6abd5428f55061ee584ced7dfb4a2b2611c440c",
+   "be012d8ec9ecb6f924d8ae8001eda13fdf65ffdbd1332a81",
+   "6e70bede9da423c098179dd992a1c019ce1810d9a1a7767b",
+   "d26298ed658704328cfa0e3cefbc74d8bb9a2a1669f28d1d",
+   "907e96acdaa8343c0646bc138a4cec4a70b60728894d7817",
+   "bcbffe17ceec28da3eb6fa709b12c30926867319d49c299a",
+   "ad3a0f37af7e9df6a117d0c558a5f1f8a6d903eab9a3e188",
+   "c7898d7f30d63f9eb641d8d12611c113e7da23ebfd0a75a0",
+   "93d19f1f81db95b3a1c5b2fc098973de242ec19e9eb3f266",
+   "555c27c6c1b5c9c211f002305c32ee1a2aceffbdd4dbb147",
+   "3e34947d55c7afe595d09530ff519cb6cc02c09fd804a74e",
+   "84335c91ee227d9381288bf67a9a34585e2f468b214b0d15",
+   "e98774b7ed8318a2aaf9c9cfd7d2666c6bc6214da8bae1f5",
+   "ce7f21253f5b6998c0649a4315be625c7a9c0ff6e327e9ff",
+   "d4cd648b59acb911f9862234d3d23007ed063614cede02b1",
+   "62610f7d831f12b3ce9c466dccc2aba5f93839dd0abc9bc5",
+   "442dc17cdf684975b5edf810e3f7eaadef34c40f0b59c162",
+   "fee1d49dabfe3c43a89947d6932c20cf9fdf0b359d48039e",
+   "9675fef9b4fe163692b249c040670706b17cd5d1bb99dbae",
+   "cfeca2b089f80691984685165a6ca899925c9a0de9ea1c82",
+   "89cc3be8275670235382381c544b8f749a1e7a7cda03dc83",
+   "2243fc11d9985728ccd7b667cb920d5fc22eb26ef03d8c01",
+   "f6d3c92d21c053cfbb18ae6d19a63b1394570d2b8893c482",
+   "c771efaaaa65f424accdf148fe2d7392d9b9367e368949f0",
+   "069032c6bf96e26e56bb810a655bd09af87ab639cbcaa56b",
+   "ea8fcb2ba61055dda735f829215a77c20c2a2b1d35e5c22a",
+   "099dc6f0b644df54a941b3b679a687b35248d76fc85d319c",
+   "734f1501c0004bce496ba3f2491c745753fdd51c0225382a",
+   "9ec92bc9a565f0f8c2d066835334179d9d459e381596c1c5",
+   "918ee8ad13b1b12aca96b76a0c0013162100d8851cc9a74e",
+   "09f692cea356fed7f1ab1821256e7b3b965e31325b1eb027",
+   "25f8ee01870d4f76f2554be60627124192b6461c328dc05a",
+   "94c912d844649c333e88d675191216d264d29e2901d1c215",
+   "bc2ccda7eb5aff4c837dd84794da989c9099b692183ae3cb",
+   "516ceaa79f2964227decc8b62e1924532bcab71dfcd02161",
+   "750e50e6904ec7d16da3e16c81d392fad299f3bda2860189",
+   "9de729a8f3f2817e417b4ac0ea3812d988fed35c66e225be",
+   "dad1f1c38bf5fcf9c341f68ef995f98acba22ee61cfd086c",
+   "e018bfe8bed7b83adcfc5c486eb046fdfc98e6fcdbde539a",
+   "d0dadaf42e55eb0474c55d5bb00e3b69bd251e66d3ca372b",
+   "5ca30983675abf1e3a361b73ed0d82eef3ed1054b82179a4",
+   "8052b9a5b8a1cca192616d5cffc9ae696270f2f352139e2b",
+   "258d9a8a7ae6938881999b39e940a9a81bc27e2e276c1e67",
+   "ec2ed94183697432b5d1ae33da6778d630fa3d7e650ace18",
+   "3b6b720f00e71031e285ae597e39356a707ad00a4c3e8112",
+   "05f8c21e623c7e59c92bc6c592d85bea2217b76e760a5702",
+   "2c25353fd74ff64d441b3f1fcebacaac17039ca29f7b9ff7",
+   "39ab1a4a69c4e05686ed2552b41e2caf4e708448e13a315e",
+   "488608745263a305f9cae95a45436003e3ddac8035de8673",
+   "48025a5bfb9c7712539abe4e8d4c2ff64c09b7f0ec69ae51",
+   "071058df5a49fa6c1fab1c30758ab6ad733057bf4ef4b1ac",
+   "d25f1c9cd2abacee913c557afcaa49b80c3b7f906732e51c",
+   "a6b8105716b1c4759aff1965a80f5cfc339c49b8e286d7b3",
+   "d395acf86c300e844f6c49160568b1d1fadc04bd53a0b362",
+   "534084197c9adbfe83fb20a747e80de9064891e0f4c26003",
+   "c116b9fad380b16c1da5f567d789ff269fff9bc579389801",
+   "66bea5f7417676c613a721add9ff79146555f1538209e12e",
+   "8fc8f79b2b90be9ba10d84882b2b9701e8ef71bde626bcd7",
+   "5f059b6dfed7ba3af1a304b69c764a7a2f956cfc1b09b000",
+   "65f6c36f87e4c4c7a76a5bcfd94727aa2249f13a1ca36b19",
+   "b0ce14e1e020ae4905092a0d20ec4d9e4f4fe69c61b68ed5",
+   "0357f912c10ffe52c178fdda9ed442434fa9ba6b5dfb6dc3",
+   "7291dbe748c8bd29d7394071860a6c0caa882e30b27b8a0f",
+   "25897bc1a2816418d58c775a0582301e97e0ae26dd6ee50d",
+   "05e531e8aa028bc5551b4e8f56f4384fc2c85504fe9032f8",
+   "e4e692a7a8d063e08d9c0325343d90e92d7c3fb59148e898",
+   "f84dda7bd6decc80e34ba65b8af0eecdcc8707f83eaaf359",
+   "49d3a1bf97e4beace53a6b779c909b82e9f67b6c074fe57f",
+   "a03d0f4191d5e9c3a79d281bd110eddeaa93f667c84259e0",
+   "1bf27d1e48e7006f3b7f382cf3e91427cef1a74623a09816",
+   "da6cd00849b9492c0551f9a00c71111d401c422f28a8b65a",
+   "5e58ff1515261ae7ed493f212c894749dd03c8bcadac517e",
+   "93eaa7953207a8d9c7217d8e6632eabf31556df385f7dd45",
+   "c394d29d2d6df5949cdab451eb80aed7510c8f68d0716487",
+   "5c4edd68039dfa71fcd29990b54ddcbbe9ef6f33c733d46d",
+   "a584e2d9a3ce1da83f601f50955cbc10b83e38dc78115728",
+   "55a2580a6718c35da3618fcd5429fb3d2ad1196cce039dd5",
+   "9ccc59f1d6cfa837bcb644fedcb2fd9b4808942dc18348a7",
+   "14eeb43fbd075e012b037eb6dd4918db56b92588ed8a9545",
+   "288453825e8b0b66c70a395db34b6b19216679b2c768e9be",
+   "0acbe230ab8268ce07ec24819cb6e5715bd7a7cccb8edfab",
+   "750fcdb14e106ee340c61f52cd1eb62c7c7d9d387c8f864b",
+   "41a8875c0b2680a6aa5cf14f205c5df7e46d99712af7d9e3",
+   "9bd7e517959b6885e4d6c014d1e7c45f2219369975f70b8d",
+   "be4a9a08a522a063a020bfeac1563093d76d85d10ab0f3ad",
+   "5621b4b49632163698c252c3ab3042ae87d1e88497c3c5f4",
+   "97746f61c35bf4cfea4f51a5dc1d6f4906145f21eca21f14",
+   "1dfdafd2c4d8fe6dd3c5ef2730270f9eae90e48d9a528b79",
+   "7f14040216648f38daf6dad4ad6855c2d1668ed095c906d3",
+   "296462cf2d588617c449ef9d4a96d40c57ea48b65782788a",
+   "d05be8a38f1ea2533f7902935e1f6c99d1194450d10d45e7"
+  ],
+  "eligible_items_fit_16k_untruncated": 164,
+  "unresolved_rows": 0,
+  "splits": [
+   "trec",
+   "trec_e"
+  ],
+  "note": "eligible = verdict pipeline at LONGBENCH_MAXLEN=16384 (middle truncation, as in the historical verdict); fit_16k_untruncated is the stricter count"
+ },
+ "H:msmarco_rerank_psg": {
+  "pool_clusters": 41,
+  "pool_rows": 123,
+  "exposed_clusters": 41,
+  "eligible_clusters": 0,
+  "eligible_rows": 0,
+  "eligible_not_seen_as_demo": 0,
+  "unresolved_rows": 0,
+  "unresolved_files": [],
+  "exposure_sources": {
+   "helmet:Qwen2.5-7B-Instruct": 82,
+   "helmet:Llama-3.1-8B-Instruct": 157,
+   "helmet:Qwen3-8B": 116,
+   "helmet:Qwen3-4B": 34
+  },
+  "note": "data/msmarco/test_reranking_data_k130_dep3.jsonl (123 rows after HELMET filters)"
+ },
+ "H:json_kv": {
+  "pool_clusters": 600,
+  "pool_rows": 600,
+  "exposed_clusters": 227,
+  "eligible_clusters": 373,
+  "eligible_rows": 373,
+  "eligible_not_seen_as_demo": 373,
+  "unresolved_rows": 0,
+  "unresolved_files": [],
+  "exposure_sources": {
+   "file:logit": 200,
+   "helmet:Qwen3-8B": 275,
+   "helmet:Llama-3.1-8B-Instruct": 243,
+   "helmet:Qwen2.5-7B-Instruct": 159,
+   "helmet:Qwen3-4B": 50
+  },
+  "note": "data/json_kv/test_k220_dep6.jsonl (600 rows)"
+ },
+ "_trec_shared": {
+  "note": "icl_trec_coarse and icl_trec_fine draw from the same TREC test questions: one cluster set (family trec)",
+  "eligible_shared": 0
+ },
+ "_json_kv_regenerable": {
+  "generator_scripts_found": [],
+  "note": "json_kv items are synthetic UUID key-value pairs; regenerability = a generator script present in the HELMET checkout"
+ },
+ "_qmsum_ppl_corpus": "utils/data.py LONGBENCH_PPL_SUBSETS includes qmsum/qasper/multi_news/lcc/repobench-p source documents (PPL corpora; longbench:qmsum referenced in tests/bench_selection_regret.py and tests/rescore_archive.py). Which documents any run drew is not recorded in save/ outputs; not counted as exposure here.",
+ "_KA1": {
+  "seeded_used_flagged": "20/20",
+  "seeded_items": [
+   [
+    "L",
+    "trec",
+    "1e8f992d97411a7f0a833383900a0bf3ab7e8adeade4ff83"
+   ],
+   [
+    "H",
+    "json_kv",
+    "b6114954101787f721eb1ecf7430eeb2dd1d1aff0970be0f47b8a675876cb7fe"
+   ],
+   [
+    "H",
+    "json_kv",
+    "c6a6934f39a1f8b5536437b2d78c2ea2946c6ff15210649d8c00c90bc4b789e8"
+   ],
+   [
+    "L",
+    "trec",
+    "85189a86019c80861473ae5fec4a2a2ac6505770fcfb4326"
+   ],
+   [
+    "L",
+    "qmsum",
+    "e4ff47865e384089993a13d9758a3bf0ba2a6eca511207ef"
+   ],
+   [
+    "L",
+    "qmsum",
+    "a604016698c42f5694326bbba28d66f628f218a5cf6f7d89"
+   ],
+   [
+    "L",
+    "qmsum",
+    "03e102d88a0c17c0ee70ad09e848cd08354eff1db619c886"
+   ],
+   [
+    "L",
+    "trec",
+    "258eac8ce0c51298894895f7e29dafecfbf9f3064de5fa3c"
+   ],
+   [
+    "L",
+    "qmsum",
+    "26341aee783d9a99e9ded367172975abf2f39d62d8fbf62e"
+   ],
+   [
+    "L",
+    "qmsum",
+    "c51d91b59219381d853e798c0af85cf38754d61186e33b2e"
+   ],
+   [
+    "H",
+    "json_kv",
+    "2ced20bacc74aadd14b935ac8b4d8611121c845a9a330daeafa5d4b4a94bd165"
+   ],
+   [
+    "L",
+    "trec",
+    "cd34b068e5211051011049b00cf563b9d4993997d9c7e69f"
+   ],
+   [
+    "L",
+    "qmsum",
+    "c9ca0b248e72caee3e1d6e28747a81fab00b968618ba3d28"
+   ],
+   [
+    "H",
+    "msmarco_rerank_psg",
+    "80d7ae52690628a53c6bef5c87a7c5d68bdaa32f2ed8cf62b815fbc607d18dbb"
+   ],
+   [
+    "L",
+    "qmsum",
+    "30da039b34de89757a048d6ada97c24def61dc30a7706b77"
+   ],
+   [
+    "H",
+    "msmarco_rerank_psg",
+    "0fec794e45389ee2345523b8f509766768e22347648867859c0d0044b2b5dab8"
+   ],
+   [
+    "L",
+    "trec",
+    "1264141d08caf6f2f4105ce15f3c2d69d34749b96ece38de"
+   ],
+   [
+    "L",
+    "trec",
+    "00931a85ac36a559882280d7f885d6aa96737de71e862d60"
+   ],
+   [
+    "L",
+    "trec",
+    "be63e2d9490453d1b939ba8f850a386c7828f776df937d8c"
+   ],
+   [
+    "H",
+    "msmarco_rerank_psg",
+    "7206b17b5fae7dc6ce1b24762726941e15372705ba81687672a94846998486eb"
+   ]
+  ],
+  "reinsert": {
+   "helmet_msmarco_rerank_psg": [
+    0,
+    0
+   ],
+   "longbench_qmsum": [
+    0,
+    0
+   ]
+  },
+  "passed": true
+ },
+ "_light_vs_full_16k": {
+  "json_kv|S50|R0": true,
+  "json_kv|S100|R0": true,
+  "msmarco_rerank_psg|S100|R50": true,
+  "msmarco_rerank_psg|S200|R200": true,
+  "json_kv|S200|R200": true
+ },
+ "_groups": [
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 446,
+   "has_hashes": true,
+   "setting": [
+    50,
+    0
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611120900_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_swapmlp/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 100,
+   "n_files": 6,
+   "has_hashes": true,
+   "setting": [
+    100,
+    0
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611061620_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet16k_a5000/helmet_0_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 50,
+   "n_files": 350,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611120900_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_swapmlp/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 96,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611050500_Llama-3.1-8B-Instruct_axis_impact/m_helmet16k_a5000/helmet_0_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 32768,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 52,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611130100_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_top5/m_helmet50_32768_a100/helmet_1_len32768/json_kv.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 32768,
+   "task": "json_kv",
+   "n_rows": 100,
+   "n_files": 4,
+   "has_hashes": true,
+   "setting": [
+    100,
+    0
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611010900_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t32768_otherbench/m_rot_a100_helmet/helmet_0_len32768/json_kv.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 32768,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 56,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611130100_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_top5/m_helmet50_32768_a100/helmet_1_len32768/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 65536,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 18,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611030050_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t65536_helmet64/m_rot_a100_helmet/helmet_0_len65536/json_kv.jsonl"
+  },
+  {
+   "model": "Llama-3.1-8B-Instruct",
+   "length": 65536,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 18,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611030050_Llama-3.1-8B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t65536_helmet64/m_rot_a100_helmet/helmet_0_len65536/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 100,
+   "n_files": 4,
+   "has_hashes": true,
+   "setting": [
+    100,
+    0
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611010900_Qwen2.5-7B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_otherbench/m_rot_a100_helmet/helmet_0_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 4,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611010900_Qwen2.5-7B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_otherbench/m_rot_a100_helmet/helmet_0_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct",
+   "length": 32768,
+   "task": "json_kv",
+   "n_rows": 100,
+   "n_files": 2,
+   "has_hashes": true,
+   "setting": [
+    100,
+    0
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611010900_Qwen2.5-7B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t32768_otherbench/m_rot_a100_helmet/helmet_0_len32768/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct",
+   "length": 32768,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 2,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611010900_Qwen2.5-7B-Instruct_awq_kivi_think_w234k234v234_g128r128_sk8_t32768_otherbench/m_rot_a100_helmet/helmet_0_len32768/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen3-4B",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 22,
+   "has_hashes": true,
+   "setting": [
+    50,
+    0
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611222200_Qwen3-4B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_axisalone/m_helmet50_a100/helmet_1_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen3-4B",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 50,
+   "n_files": 22,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611222200_Qwen3-4B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_axisalone/m_helmet50_a100/helmet_1_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 440,
+   "has_hashes": true,
+   "setting": [
+    50,
+    0
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611132030_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_t16384_svbox/m_helmet50_a100/helmet_0_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 16384,
+   "task": "json_kv",
+   "n_rows": 200,
+   "n_files": 13,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 50,
+   "n_files": 338,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611132030_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_t16384_svbox/m_helmet50_a100/helmet_0_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 16384,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 110,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "hash-verified",
+   "hash_match": 1.0,
+   "example": "save/awq_table/2611050500_Qwen3-8B_axis_impact/m_helmet16k_a5000/helmet_0_len16384/msmarco_rerank_psg.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 32768,
+   "task": "json_kv",
+   "n_rows": 50,
+   "n_files": 62,
+   "has_hashes": true,
+   "setting": [
+    100,
+    50
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611130100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_top5/m_helmet50_32768_a100/helmet_1_len32768/json_kv.jsonl"
+  },
+  {
+   "model": "Qwen3-8B",
+   "length": 32768,
+   "task": "msmarco_rerank_psg",
+   "n_rows": 123,
+   "n_files": 62,
+   "has_hashes": true,
+   "setting": [
+    200,
+    200
+   ],
+   "status": "count-matched (hash not checkable at this length/model)",
+   "hash_match": null,
+   "example": "save/awq_table/2611130100_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_top5/m_helmet50_32768_a100/helmet_1_len32768/msmarco_rerank_psg.jsonl"
+  }
+ ],
+ "_other_files": [
+  {
+   "file": "save/logit/Qwen3-8B_a.jsonl",
+   "hash_rows": 5400,
+   "mapped": 600,
+   "tasks": {
+    "json_kv": 600
+   }
+  },
+  {
+   "file": "save/logit/Qwen3-8B_jkswap_ada.jsonl",
+   "hash_rows": 1200,
+   "mapped": 1200,
+   "tasks": {
+    "json_kv": 1200
+   }
+  },
+  {
+   "file": "save/logit/Qwen3-8B_b.jsonl",
+   "hash_rows": 5400,
+   "mapped": 600,
+   "tasks": {
+    "json_kv": 600
+   }
+  },
+  {
+   "file": "save/logit/Qwen3-8B_jkqk_ada.jsonl",
+   "hash_rows": 400,
+   "mapped": 400,
+   "tasks": {
+    "json_kv": 400
+   }
+  },
+  {
+   "file": "save/logit/Qwen3-8B_c.jsonl",
+   "hash_rows": 5400,
+   "mapped": 600,
+   "tasks": {
+    "json_kv": 600
+   }
+  },
+  {
+   "file": "save/rename/Qwen3-8B_fp16.jsonl",
+   "hash_rows": 727,
+   "mapped": 0,
+   "tasks": {}
+  },
+  {
+   "file": "save/rename/Qwen3-8B_s0le_6.jsonl",
+   "hash_rows": 727,
+   "mapped": 0,
+   "tasks": {}
+  },
+  {
+   "file": "save/rename/Qwen3-8B_s0le_3.jsonl",
+   "hash_rows": 727,
+   "mapped": 0,
+   "tasks": {}
+  },
+  {
+   "file": "save/rename/Qwen3-8B_finals_13.jsonl",
+   "hash_rows": 727,
+   "mapped": 0,
+   "tasks": {}
+  },
+  {
+   "file": "save/rename/Qwen3-8B_finals_7.jsonl",
+   "hash_rows": 727,
+   "mapped": 0,
+   "tasks": {}
+  }
+ ],
+ "_lb_unresolved": {},
+ "_runtime_s": 123.4
+}

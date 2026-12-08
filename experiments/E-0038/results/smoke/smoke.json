@@ -1,0 +1,230 @@
+{
+ "incumbent": {
+  "idx": 6,
+  "hash": "fb9909fe43df6b2edcd2243b6089f5260ff36f35653d5a7d76bcf8fbe3ee09e4",
+  "bytes": 6182513760,
+  "cap_bytes": 6186900389,
+  "n_edges": 1914
+ },
+ "plant_test": {
+  "big": {
+   "measured": [
+    0.14129762579087757,
+    -0.6638662140154343,
+    0.7124031958139965,
+    -0.2170467846480545
+   ],
+   "expected": [
+    0.14129762579087732,
+    -0.6638662140154336,
+    0.7124031958139966,
+    -0.2170467846480538
+   ],
+   "max_err": 7.771561172376096e-16,
+   "score": 0.43365345506709074
+  },
+  "small": {
+   "measured": [
+    0.010210661433002588,
+    0.0206721162406871,
+    0.010835979619445407,
+    -0.006265346655763615
+   ],
+   "expected": [
+    0.01021066143300257,
+    0.020672116240686766,
+    0.010835979619445612,
+    -0.006265346655763482
+   ],
+   "max_err": 3.3306690738754696e-16,
+   "score": 0.011996025987224677
+  },
+  "identity_toy_exact": true,
+  "ranking_ok": true,
+  "pass": true
+ },
+ "t_setup_s": 9.96874213218689,
+ "windows": {
+  "info": {
+   "n_conversations_read": 290,
+   "fit_conversations": 11,
+   "cross_split_overlap": 0,
+   "separator": "\n\n",
+   "parquet_sha256": "c18fd6e77395577652bdefbc5a87044ea799e989451ecfca5c6cf977ae5c6f70"
+  },
+  "fit": {
+   "k": 0,
+   "split": "fit",
+   "start": 0,
+   "conv_first": 0,
+   "conv_last": 10,
+   "n_conv": 11,
+   "sha256": "ab84d7db0e9611a692e1e73a478ff802bc21480275c32de12ca8f25e5c26f209"
+  },
+  "eval0": {
+   "k": 1,
+   "split": "eval",
+   "start": 17262,
+   "conv_first": 11,
+   "conv_last": 25,
+   "n_conv": 15,
+   "sha256": "488911debdd4cdfbc36feffb9224fe852f6b736b13ff90a339f34b94f1a2c2d4"
+  },
+  "n": 17
+ },
+ "t_teacher_window_s": 2.1827123165130615,
+ "matched_pair": [
+  {
+   "eid": 1514,
+   "source": "mlp.down_proj@1",
+   "receiver": "k_proj@2",
+   "partners": {
+    "s2": 32,
+    "t2": 12
+   },
+   "stratum": "mlp.down_proj|k|0|0|0|3|2",
+   "endpoint_hash": "002dca4077976b83b8276b3945b5e1d6ce747f877b847199bbe9fa14ecb28cde",
+   "signature": {
+    "w": [
+     3,
+     4
+    ],
+    "kv": [
+     [
+      2,
+      64,
+      16
+     ],
+     [
+      3,
+      128,
+      0
+     ]
+    ]
+   },
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4
+  },
+  {
+   "eid": 1626,
+   "source": "mlp.down_proj@3",
+   "receiver": "k_proj@6",
+   "partners": {
+    "s2": 12,
+    "t2": 15
+   },
+   "stratum": "mlp.down_proj|k|0|0|0|3|2",
+   "endpoint_hash": "0007cba06c9c70bfb920854b2effbb7af4d54719b5f960198e16a99b80985304",
+   "signature": {
+    "w": [
+     3,
+     4
+    ],
+    "kv": [
+     [
+      2,
+      128,
+      64
+     ],
+     [
+      3,
+      128,
+      0
+     ]
+    ]
+   },
+   "bytes": 6182513760,
+   "bytes_equal": true,
+   "counts_equal": true,
+   "under_cap": true,
+   "edit_distance": 4
+  }
+ ],
+ "t_build_s": 2.4795827865600586,
+ "t_forward_s": 2.23819637298584,
+ "repeat_forward": {
+  "mean_abs": 0.0,
+  "max_abs": 0.0
+ },
+ "identity_patch": {
+  "score": 0.0,
+  "signed": 0.0,
+  "maxabs": 0.0,
+  "w_rel_err": 0.21361033618450165,
+  "scale_used": [
+   [
+    "in",
+    "mlp.up_proj"
+   ]
+  ],
+  "top1_flips": 11,
+  "pass_": true
+ },
+ "t_identity_s": 2.3199448585510254,
+ "t_edge_s": 2.354724645614624,
+ "intervention": [
+  {
+   "eid": 1514,
+   "score": 0.2276611328125,
+   "signed": 0.0184326171875,
+   "maxabs": 2.375,
+   "w_rel_err": 0.21361033618450165,
+   "scale_used": [
+    [
+     "in",
+     "mlp.up_proj"
+    ]
+   ],
+   "top1_flips": 20
+  },
+  {
+   "eid": 1626,
+   "score": 0.2115478515625,
+   "signed": 0.0089111328125,
+   "maxabs": 1.625,
+   "w_rel_err": 0.21330079436302185,
+   "scale_used": [
+    [
+     "in",
+     "mlp.up_proj"
+    ]
+   ],
+   "top1_flips": 20
+  }
+ ],
+ "intervention_oproj": {
+  "eid": 0,
+  "score": 0.2254638671875,
+  "signed": 0.0203857421875,
+  "maxabs": 1.5,
+  "w_rel_err": 0.19609181582927704,
+  "scale_used": [],
+  "top1_flips": 22
+ },
+ "objective_window": {
+  "window": 1,
+  "jsd_token_mean": 0.005963768344372511,
+  "n_tokens": 512,
+  "t_s": 3.13047456741333
+ },
+ "peak_mem_gib": 19.66132879257202,
+ "elapsed_s": 33.36405348777771,
+ "projection": {
+  "trace_gpu_h": 1.5241054538885752,
+  "objective_gpu_h": 0.27409818410873416,
+  "verdict_gpu_h_est": 1.8416666666666666,
+  "total_gpu_h": 3.639870304663976,
+  "within_12": true
+ },
+ "checks": {
+  "plant": true,
+  "identity": true,
+  "bytes_equal": true,
+  "counts_equal": true,
+  "cross_split_overlap_zero": true
+ },
+ "pass": true
+}

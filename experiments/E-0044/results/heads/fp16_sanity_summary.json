@@ -1,0 +1,11 @@
+{
+ "n": 20,
+ "divergence_events": 0,
+ "eligible_events": 0,
+ "labels": {
+  "correct": 20
+ },
+ "expected_events": 0,
+ "pass_": true,
+ "seconds": 94.83966970443726
+}

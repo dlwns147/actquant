@@ -1,0 +1,425 @@
+{
+ "verdict": "kill",
+ "problems": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "pick_gain_pp",
+   "group": "transfer",
+   "vs": null,
+   "direction": "above",
+   "threshold": 10.0,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "transfer": 128
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 64
+      }
+     },
+     "odd": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 64
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 32
+      }
+     },
+     "032-063": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 32
+      }
+     },
+     "064-095": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 32
+      }
+     },
+     "096-127": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "transfer": 32
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "pick_gain_lcb_pp",
+   "group": "transfer",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.0,
+   "value": -1.4893674059393818,
+   "status": "not met",
+   "n": {
+    "transfer": 1
+   },
+   "paired": false,
+   "ci95": [
+    -1.4893674059393818,
+    -1.4893674059393818
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "odd": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "032-063": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "064-095": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "096-127": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "rho_skipped",
+   "group": "transfer",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.6,
+   "value": -2.0,
+   "status": "not met",
+   "n": {
+    "transfer": 1
+   },
+   "paired": false,
+   "ci95": [
+    -2.0,
+    -2.0
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "odd": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "032-063": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "064-095": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "096-127": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "rho_gain",
+   "group": "transfer",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.2,
+   "value": -2.0,
+   "status": "not met",
+   "n": {
+    "transfer": 1
+   },
+   "paired": false,
+   "ci95": [
+    -2.0,
+    -2.0
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "odd": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "032-063": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "064-095": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "096-127": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "pick_gain_ucb_pp",
+   "group": "transfer",
+   "vs": null,
+   "direction": "below",
+   "threshold": 0.0,
+   "value": 1.4893674059393847,
+   "status": "not met",
+   "n": {
+    "transfer": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.4893674059393847,
+    1.4893674059393847
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "odd": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "032-063": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "064-095": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "096-127": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "same_pick",
+   "group": "transfer",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 1.0,
+   "status": "met",
+   "n": {
+    "transfer": 1
+   },
+   "paired": false,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "by": {
+    "half": {
+     "even": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "odd": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    },
+    "query_block": {
+     "000-031": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "032-063": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "064-095": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     },
+     "096-127": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "transfer": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "9395ce680cce19632c6349affe8a5636add20ebb36034ab8431b02ab6660c8f2",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}

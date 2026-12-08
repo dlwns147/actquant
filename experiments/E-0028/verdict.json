@@ -1,0 +1,8 @@
+{
+  "verdict": "hold",
+  "why": "between win and kill, or a row without data: reversal_S_lower95 key_lean vs key_rich = -25.99 (> 10.0: not met); exposure_ratio key_lean = 1.139 (> 2.0: not met); reversal_S_upper95_if_exposed key_lean vs key_rich = no data (< 10: no data)",
+  "claims": [
+    "C-0113"
+  ],
+  "t": "2026-12-04T18:49:12"
+}

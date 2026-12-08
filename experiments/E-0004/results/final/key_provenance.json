@@ -1,0 +1,179 @@
+{
+ "helmet_key_origin": "E-0001 inventory_v2 re-ran the HELMET loader (pred_helmet path, seed 42) and re-tokenized each item; cluster_map maps the resulting prompt sha256 -> (task, family|normalized question).",
+ "partition": {
+  "H:json_kv": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:kilt_nq": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:kilt_triviaqa": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:kilt_hotpotqa": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:kilt_popqa": {
+   "source_ids": 134,
+   "query_keys": 134,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "H:msmarco_rerank_psg": {
+   "source_ids": 41,
+   "query_keys": 41,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "H:icl_trec_coarse": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:icl_trec_fine": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:icl_banking77": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "H:icl_clinic150": "stored id equals row position i (no source id stored); identity rests on the prompt-hash map",
+  "L:qasper": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:trec": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:triviaqa": {
+   "source_ids": 200,
+   "query_keys": 199,
+   "splits": 0,
+   "merges": 1,
+   "split_examples": {},
+   "merge_examples": {
+    "triviaqa|what is the flavouring of the liqueur amaretto": [
+     "149ce192c078944cc4223158ebee3fff5849184e5a50eaaf",
+     "fbb39c5e6c9eaaf09f7bfb71e6e99fd816e9bf3c48ef91d5"
+    ]
+   }
+  },
+  "L:samsum": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:qmsum": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:multi_news": {
+   "source_ids": 200,
+   "query_keys": 200,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:lcc": {
+   "source_ids": 500,
+   "query_keys": 500,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  },
+  "L:repobench-p": {
+   "source_ids": 500,
+   "query_keys": 500,
+   "splits": 0,
+   "merges": 0,
+   "split_examples": {},
+   "merge_examples": {}
+  }
+ },
+ "helmet_id_is_row_index": {
+  "H:json_kv": true,
+  "H:kilt_nq": true,
+  "H:kilt_triviaqa": true,
+  "H:kilt_hotpotqa": true,
+  "H:kilt_popqa": false,
+  "H:msmarco_rerank_psg": false,
+  "H:icl_trec_coarse": true,
+  "H:icl_trec_fine": true,
+  "H:icl_banking77": true,
+  "H:icl_clinic150": true
+ },
+ "shared_keys": {
+  "H:kilt_triviaqa+L:triviaqa": 5,
+  "H:icl_trec_coarse+H:icl_trec_fine+L:trec": 27,
+  "H:icl_trec_coarse+H:icl_trec_fine": 30,
+  "H:icl_trec_coarse+L:trec": 46,
+  "H:icl_trec_fine+L:trec": 35
+ },
+ "trec_splits": {
+  "train": {
+   "rows": 5452,
+   "normalized_keys": 5376,
+   "collisions": 5,
+   "collision_examples": [
+    [
+     "What is `` dew point '' ?",
+     "What is dew point ?"
+    ],
+    [
+     "How much would a black-and-white 1-cent stamp be worth , Thomas Jefferson on it , ?",
+     "How much would a black-and-white 1-cent stamp be worth , Thomas Jefferson on it ?"
+    ],
+    [
+     "What is the per-capita income of Colombia , South America , ?",
+     "What is the per-capita income of Colombia , South America ?"
+    ],
+    [
+     "What is the HIGHEST Roman numeral ?",
+     "What is the highest Roman numeral ?"
+    ],
+    [
+     "Who said : `` What contemptible scoundrel stole the cork from my lunch ? ''",
+     "Who said `` What contemptible scoundrel stole the cork from my lunch ? ''"
+    ]
+   ]
+  },
+  "test": {
+   "rows": 500,
+   "normalized_keys": 500,
+   "collisions": 0,
+   "collision_examples": []
+  }
+ },
+ "lb_trec_frame": {
+  "train": {
+   "norm_in_split": 4,
+   "raw_exact_in_split": 4
+  },
+  "test": {
+   "norm_in_split": 200,
+   "raw_exact_in_split": 200
+  },
+  "n_lb_trec_keys": 200
+ },
+ "helmet_trec_frame": {
+  "train": 5,
+  "test": 270,
+  "n_helmet_trec_keys": 270
+ },
+ "helmet_triviaqa_file": {
+  "path": "/NAS/SJ/HELMET/data/kilt/triviaqa-dev-multikilt_1000_k105_dep6.jsonl",
+  "normalized_keys": 976,
+  "collisions": 0
+ },
+ "cross_benchmark": {
+  "n": 113,
+  "raw_exact": 113,
+  "ambiguous": []
+ },
+ "source_check_ok": true
+}

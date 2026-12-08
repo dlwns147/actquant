@@ -1,0 +1,95 @@
+{
+ "alignment": {
+  "fp16": {
+   "n_questions": 175,
+   "misaligned": 0,
+   "generated_records": 175
+  },
+  "finals:7": {
+   "n_questions": 175,
+   "misaligned": 0,
+   "generated_records": 175
+  },
+  "finals:13": {
+   "n_questions": 175,
+   "misaligned": 0,
+   "generated_records": 175
+  },
+  "s0le:3": {
+   "n_questions": 175,
+   "misaligned": 0,
+   "generated_records": 175
+  },
+  "s0le:6": {
+   "n_questions": 175,
+   "misaligned": 0,
+   "generated_records": 175
+  }
+ },
+ "reproduction": {
+  "archived_A100_200row_generated_acc": {
+   "s0le:3": 0.765,
+   "s0le:6": 0.715,
+   "finals:7": 0.815,
+   "finals:13": 0.8
+  },
+  "rows": 200,
+  "unique_matched": 175,
+  "fp16": {
+   "R17_L40S_unique": 0.68,
+   "R17_L40S_rowweighted": 0.705,
+   "per_map_unique": [
+    0.68,
+    0.7085714285714285,
+    0.7028571428571428,
+    0.7142857142857143
+   ]
+  },
+  "finals:7": {
+   "R17_L40S_unique": 0.7885714285714286,
+   "R17_L40S_rowweighted": 0.815,
+   "per_map_unique": [
+    0.7885714285714286,
+    0.7942857142857143,
+    0.7657142857142857,
+    0.7657142857142857
+   ]
+  },
+  "finals:13": {
+   "R17_L40S_unique": 0.7885714285714286,
+   "R17_L40S_rowweighted": 0.8,
+   "per_map_unique": [
+    0.7885714285714286,
+    0.7828571428571428,
+    0.7714285714285715,
+    0.7771428571428571
+   ]
+  },
+  "s0le:3": {
+   "R17_L40S_unique": 0.7428571428571429,
+   "R17_L40S_rowweighted": 0.76,
+   "per_map_unique": [
+    0.7428571428571429,
+    0.7428571428571429,
+    0.7257142857142858,
+    0.7771428571428571
+   ]
+  },
+  "s0le:6": {
+   "R17_L40S_unique": 0.68,
+   "R17_L40S_rowweighted": 0.705,
+   "per_map_unique": [
+    0.68,
+    0.7142857142857143,
+    0.7028571428571428,
+    0.68
+   ]
+  },
+  "targets": {
+   "fp16": 0.68,
+   "finals:7": 0.789,
+   "finals:13": 0.789,
+   "s0le:6": 0.68
+  }
+ }
+}

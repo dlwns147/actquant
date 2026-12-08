@@ -1,0 +1,9 @@
+flowchart LR
+  F[frame: per-layer weight, KV and pruning options] --> B["band sampler: memory in [b-0.05, b] GiB (changed)"]
+  B --> D[20 draws per budget]
+  K[knapsack, unchanged] --> S
+  D --> S[score on 100 fresh clusters per task: P1]
+  P["panels built and hashed in step 0 (changed)"] --> S
+  S --> W[count draws at or above knapsack]
+  W --> R["replicate nominees on disjoint panel P2 (changed)"]
+  S --> T[json_kv failure types]

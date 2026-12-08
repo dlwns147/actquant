@@ -1,0 +1,10 @@
+- file: figures/ratio_by_layer.png
+  title: Full-prompt mask error over transferred mask error, per layer (2-bit keys, prune 64)
+  caption: Pooled over the 8 evaluation documents (8-15), 64 continuation queries each; one run (deterministic, no seeds). Dashed lines at 1.08 (win) and 1.03 (kill) thresholds.
+  how_to_read: Points above 1 mean the transferred-moment mask gives lower post-o_proj error than the document's own full-prompt mask in that layer; the preregistered statistic is the median of the circles.
+  claim: C-0124
+- file: figures/ratio_by_depth.png
+  title: Median-over-layers error ratios between mask sources, by key bits and prune depth
+  caption: Evaluation documents 8-15; ratios above 1 mean the second-named source has lower error.
+  how_to_read: Compare the full/transferred curve with 1.0 across bit widths and depths; window/full shows how much the last-32-query ThinK mask loses against using all prompt queries.
+  claim: C-0124

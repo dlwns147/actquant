@@ -1,0 +1,124 @@
+iteration: 27
+from_stage: S1
+next: S3
+rule_applied: agreement
+agreed: true
+rounds: 2
+votes:
+  round1:
+    claude:
+      next: S3
+      focus:
+      - C-0039
+      reason: While E-0011 (the running prose projection experiment) and E-0018 (the
+        zero-cost check of whether a position's own competitor set matters) wait in
+        the queue, restate C-0039 (compression keeps error small in the directions
+        separating the likely answer from its top competitors) as a benchmark-free
+        search metric. Give it a metric-level falsifier, a retrospective upper bound
+        and a literature check, so it can go to a prospective selection test on the
+        fresh six-task items if E-0011 confirms the reversal.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S8
+      focus:
+      - C-0039
+      reason: Wait for the audited test of whether the knapsack has greater total
+        error but less error along competing-token directions at both memory budgets.
+        If that ordering holds, the queued comparison can test whether the advantage
+        is stronger for the current prefix’s competitors at zero additional GPU cost.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+  round2:
+    claude:
+      next: S3
+      focus:
+      - C-0039
+      reason: While E-0011 (the running prose test of whether the knapsack has more
+        total error but less error in answer-separating directions) and E-0018 (the
+        zero-cost check of whether a position's own competitors matter) are still
+        running, turn C-0039 (compression keeps error small in the directions separating
+        the likely answer from its top competitors) into a benchmark-free search metric.
+        That means choosing between gap error and projection energy, writing a metric-level
+        falsifier, computing the PI-required retrospective upper bound, and doing
+        the outstanding literature check, all at zero GPU cost, so it can go straight
+        to a prospective test on the fresh six-task items if E-0011 confirms the reversal.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S3
+      focus:
+      - C-0039
+      reason: Use C-0039 (compression error along directions separating competing
+        tokens) to define a benchmark-free selection rule before the diagnostic results
+        arrive. Specify what would count as failure against equal-memory grid search
+        and knapsack on the fresh six-task evaluation at both memory budgets.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0039
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T10
+split: []
+spawned: []
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 73.491
+  tokens_cap: null
+  tokens_in: 72462542
+  tokens_out: 1055248
+  agent_secs: 85263.3
+synthesis:
+  iter: 27
+  by: codex
+  checked_by: claude
+  approved: false
+engine_version: 0.11.0
+prompts_sha: 8ef1cd40d5ac
+t: '2026-12-03T05:08:46'

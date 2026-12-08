@@ -1,0 +1,5 @@
+- file: figures/concordance.png
+  title: Concordance with the verdict macro, passage-order M vs measured J
+  caption: Point estimates on the fixed 25-configuration panel; one panel, seed 95; pairs are within budget (10, 28, 10, 21 pairs at 4.548, 5.155, 5.357, 5.762 GB).
+  how_to_read: Higher bar = ranks configurations in the same order as the archived verdict macro; 0.5 is chance.
+  claim: C-0121

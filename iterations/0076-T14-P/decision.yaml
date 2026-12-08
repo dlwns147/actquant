@@ -1,0 +1,64 @@
+iteration: 76
+from_stage: P
+next: A
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: A
+      focus:
+      - C-0099
+      - C-0100
+      - C-0101
+      reason: Analyze the three-arm redundancy experiment, which tests whether a second
+        copy of the evidence reverses the ranking of an equal-memory cache-lean and
+        weight-lean configuration of Qwen3-8B at 5.155 GiB (about 10 GPU-hours).
+      est_cost_gpu_h: 10
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0099
+- C-0100
+- C-0101
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 3
+thread: T14
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.679542
+  usd_cap: null
+  usd_used: 168.489
+  tokens_cap: null
+  tokens_in: 208785213
+  tokens_out: 2597602
+  agent_secs: 157134.8
+synthesis:
+  iter: 76
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: 1d18a49dfdfc
+t: '2026-12-04T09:43:00'

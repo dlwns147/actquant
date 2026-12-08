@@ -1,0 +1,27 @@
+{
+ "c0038_refuted_flag": {
+  "band_uniform": [
+   1
+  ]
+ },
+ "c0038_supported_flag": {
+  "band_uniform": [
+   0
+  ]
+ },
+ "c0046_refuted_flag": {
+  "band_uniform": [
+   0
+  ]
+ },
+ "jsonkv_nearmiss_share": {
+  "band_uniform": [
+   0.7028714107365793
+  ]
+ },
+ "jsonkv_rival_value_share": {
+  "band_uniform": [
+   0.05805243445692884
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "identical_arms_all_draws_zero": true,
+ "one_of_100_raises_macro_by_1_6_pp": true,
+ "changed_hash_rejects_pair": true,
+ "passed": true
+}

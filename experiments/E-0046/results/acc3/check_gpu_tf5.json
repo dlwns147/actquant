@@ -1,0 +1,104 @@
+{
+ "checks": {
+  "torch_cuda": {
+   "ok": true,
+   "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "capability": "sm_120",
+   "arch_list": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+   ],
+   "n_devices": 1,
+   "free_total_gib": [
+    94.4,
+    95.0
+   ]
+  },
+  "bf16_matmul": {
+   "ok": true,
+   "rel_err_vs_fp32": 0.0016611561877653003
+  },
+  "sdpa": {
+   "ok": true,
+   "rel_err_vs_fp32": 0.001997114159166813
+  },
+  "kivi_cuda_gemv": {
+   "ok": false,
+   "rel_err_vs_dequant_ref": 4.521533966064453,
+   "bits": 4,
+   "group": 64,
+   "so": "/usr/local/lib/python3.12/dist-packages/kivi_gemv.cpython-312-x86_64-linux-gnu.so"
+  },
+  "kivi_cuda_gemv_outer": {
+   "ok": true,
+   "rel_err_bit2": 0.00032974881469272077,
+   "rel_err_bit4": 0.0005227169021964073
+  },
+  "kivi_triton_pack": {
+   "ok": true,
+   "bit2": {
+    "code_agree_torch": 1.0,
+    "dequant_rel_err": 0.45035290718078613
+   },
+   "bit4": {
+    "code_agree_torch": 1.0,
+    "dequant_rel_err": 0.08970768004655838
+   },
+   "bit8": {
+    "code_agree_torch": 1.0,
+    "dequant_rel_err": 0.005397764965891838
+   }
+  },
+  "kivi_triton_bmm": {
+   "ok": true,
+   "rel_err_bit2": 0.0006017438718117774,
+   "rel_err_bit4": 0.00078718172153458
+  },
+  "tf5_imports": {
+   "ok": true,
+   "transformers": "5.26.0",
+   "has_DynamicLayer": true,
+   "attn_functions": [
+    "flash_attention_2",
+    "flash_attention_3",
+    "flash_attention_4",
+    "flex_attention",
+    "paged|eager",
+    "sdpa"
+   ]
+  }
+ },
+ "required": [
+  "torch_cuda",
+  "bf16_matmul",
+  "sdpa",
+  "kivi_cuda_gemv",
+  "kivi_cuda_gemv_outer",
+  "kivi_triton_pack",
+  "kivi_triton_bmm"
+ ],
+ "env": {
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "transformers": "5.26.0",
+  "huggingface_hub": "2.6.0",
+  "tokenizers": "0.23.3",
+  "accelerate": "1.16.0",
+  "datasets": "5.2.0",
+  "hqq": "0.2.8.post1",
+  "pymoo": "0.6.1.3",
+  "triton": "3.6.0",
+  "numpy": "2.4.3",
+  "lm_eval": "0.4.13",
+  "kivi_gemv": "/usr/local/lib/python3.12/dist-packages/kivi_gemv.cpython-312-x86_64-linux-gnu.so",
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887 MiB"
+ },
+ "pass": false,
+ "seconds": 6.0
+}

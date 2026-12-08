@@ -1,0 +1,84 @@
+iteration: 4
+from_stage: S1
+next: S3
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S3
+      focus:
+      - C-0014
+      - C-0029
+      reason: Per the PI's 2026-12-03 directive, stop adding diagnostics and propose
+        at least three competing, derived search metrics or methods, each with a falsifier
+        and a minimal GPU proof of concept on fresh items. Park C-0022 (some required
+        task has no fresh items), because the PI's fresh six-task verdict decision
+        makes certifying exhaustion unnecessary. The E-0007 archive audit stays locked
+        to run later at low priority.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0022
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S3
+      focus:
+      - C-0011
+      reason: Develop at least three independent search metrics or methods derived
+        from how weight quantization, key/value cache quantization, and pruning affect
+        scored decisions. Give each a falsifier and a minimal GPU test on fresh items,
+        then split candidates needing different experiments into separate threads.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0011
+- C-0014
+- C-0029
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0022
+claims_changed: 2
+thread: main
+split: []
+spawned: []
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 33.5022
+  tokens_cap: null
+  tokens_in: 34571308
+  tokens_out: 500461
+  agent_secs: 28754.4
+synthesis:
+  iter: 4
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:46:44'

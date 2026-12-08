@@ -1,0 +1,5 @@
+- file: figures/power.png
+  title: Simulated sensitivity of the corrected threshold analysis (CPU only, no model responses)
+  caption: "Each point is the fraction of 100 simulated runs in which the named event occurred. The simulated analysis is the corrected version of the registered one: up to 3 modules, a predictor equal to the largest shortfall below a 3-bit cutoff with one nonnegative coefficient, leave-one-configuration-out selection with each training fold refitted, then a frozen hold-out on 16 configurations with Bonferroni-simultaneous bootstrap lower bounds (500 replicates). Simulated wrong answers share episode and query difficulty across configurations. The 0 pp points are the mean-only null. The gray curve uses knee runs only."
+  how_to_read: "The thick blue line is the per-budget success event: both simultaneous lower bounds (gain over the mean baseline and gain over raw widths) are above zero. It stays below the dashed 80 % line at every planted size up to 40 pp (maximum 62 % at 5.155 GiB, 12 % at 5.762 GiB), although the planted module is selected in 99-100 % of runs from 20 pp upward."
+  claim: C-0040

@@ -1,0 +1,28 @@
+{
+ "torch": "2.11.0+cu128",
+ "transformers": "5.26.0",
+ "cuda": "12.8",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cap": [
+  12,
+  0
+ ],
+ "tf5_attn": "sdpa451",
+ "host": "888caff0e5a1",
+ "slurm": null,
+ "gs15": "6",
+ "attn_implementation": "sdpa",
+ "model": "llama",
+ "path": "/SSD/huggingface/meta-llama/Llama-3.1-8B-Instruct",
+ "args": {
+  "model": "llama",
+  "configs": "b2_g32_s0_t0,b2_g32_s0_t1,b2_g32_s8_t0,b2_g32_s8_t1,b2_g128_s0_t0,b2_g128_s0_t1,b2_g128_s8_t0,b2_g128_s8_t1",
+  "arms": "fake,fake32,new,old",
+  "old_configs": "b2_g32_s0_t0,b2_g128_s0_t0,b4_g32_s0_t0,b4_g128_s0_t0",
+  "out": "/NAS/SJ/actquant/rloop/experiments/E-0048/results/full/llama-b2",
+  "n": 8,
+  "units": null,
+  "lengths": "2048,16384",
+  "steps": 64
+ }
+}

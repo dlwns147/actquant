@@ -1,0 +1,72 @@
+{
+ "checks": {
+  "seed_rows_520": true,
+  "200_append_boundaries": true,
+  "ten_caps": true,
+  "final_min_cap4.548": true,
+  "final_min_cap4.75": true,
+  "final_min_cap4.953": true,
+  "final_min_cap5.155": true,
+  "final_min_cap5.357": true,
+  "final_min_cap5.559": true,
+  "final_min_cap5.762": true,
+  "final_min_cap5.964": true,
+  "final_min_cap6.165": true,
+  "final_min_cap6.368": true,
+  "planted_uniform_50pct": true,
+  "exact_cap_eligible": true,
+  "overcap_rep_excluded": true,
+  "incumbents_within_cap": true,
+  "decision_boundaries_inclusive": true,
+  "unique_25_ids": true,
+  "score_permutation_invariant": true,
+  "row_permutation_invariant": true,
+  "positive_feasible_entering": true
+ },
+ "sanity_passed": true,
+ "rounds": [
+  1
+ ],
+ "caps": [
+  4.548,
+  4.75,
+  4.953,
+  5.155,
+  5.357,
+  5.559,
+  5.762,
+  5.964,
+  6.165,
+  6.368
+ ],
+ "final_min_rows": [
+  9432,
+  7236,
+  2246,
+  9192,
+  8949,
+  6056,
+  7955,
+  9409,
+  239,
+  7414
+ ],
+ "first_round_final_min": {
+  "4.548": 179,
+  "4.75": 135,
+  "4.953": 35,
+  "5.155": 174,
+  "5.357": 169,
+  "5.559": 111,
+  "5.762": 149,
+  "5.964": 178,
+  "6.165": 0,
+  "6.368": 138
+ },
+ "boundaries_first_last": [
+  520,
+  570,
+  10520
+ ],
+ "runtime_s": 6.6
+}

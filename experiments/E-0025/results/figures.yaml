@@ -1,0 +1,10 @@
+- file: figures/gap_selection_vs_heldout.png
+  title: Task-specific minus common allocation, selection half vs held-out half
+  caption: Exact paired differences over 50 question clusters per task per half (one greedy run per allocation, one frozen pool of 20 draws per cap). Black = held-out half with approximate 95% intervals (per task normal; 6-task mean Welch t, choices held fixed). Open grey diamonds = selection half, shown as point values only; these scores chose the allocations, so they are descriptive and carry no interval or coverage claim. The red +2 pp criterion applies only to the primary cap, 5.762 GiB.
+  how_to_read: The grey selection-half values are biased upward by selection and are not evidence of transfer. Only the black held-out 6-task interval is the test. At 5.762 GiB its upper bound (+0.26 pp) lies below the +2 pp line, which is the preregistered KILL outcome. At 5.155 GiB (secondary) no decision threshold is applied.
+  claim: C-0096
+- file: figures/heldout_contrasts.png
+  title: Held-out six-task contrasts against each other and against the knapsack
+  caption: Six-task equal-weight mean paired difference on the held-out half (50 clusters per task), 95% Welch-Satterthwaite intervals; knapsack = knap7 at 5.155 GiB, knap13 at 5.762 GiB. The dashed zero line is a sign reference only; the red dotted +2 pp mark is the preregistered criterion for the primary task-specific-minus-common contrast at 5.762 GiB.
+  how_to_read: Position relative to zero shows the sign of each difference (an interval crossing zero leaves the sign unresolved). The primary decision is read only against the +2 pp mark at 5.762 GiB; there the task-specific-minus-common interval (-6.26 to +0.26 pp) crosses zero but its upper bound is below +2 pp, which meets the KILL criterion. The knapsack contrasts are pointwise secondary comparisons with no decision threshold.
+  claim: C-0096

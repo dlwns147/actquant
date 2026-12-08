@@ -1,0 +1,78 @@
+iteration: 9
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0033
+      reason: Run E-0003 (full-budget seed replay of the Qwen3-8B stage-2 search)
+        for C-0033 (different search seeds pick different near-tied allocations with
+        different benchmark scores). Start with the 0-GPU-hour check of cached replay
+        and cost, and launch the three-seed GPU phase only if the projected total
+        fits within 64 GPU-hours.
+      est_cost_gpu_h: 64
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S7
+      focus:
+      - C-0033
+      reason: Execute the locked three-seed comparison for C-0033, which asks whether
+        changing only the search seed changes the allocation and benchmark score while
+        prose scores remain tied. Start with the zero-GPU replay and stop at feasibility
+        if the complete comparison cannot fit within 64 GPU-hours.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0033
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T05
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 29.9289
+  tokens_cap: null
+  tokens_in: 31022808
+  tokens_out: 453372
+  agent_secs: 20618.9
+synthesis:
+  iter: 9
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:17:23'

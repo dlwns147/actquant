@@ -1,0 +1,147 @@
+# Executor: implement and run E-0045
+
+You implement and run one preregistered experiment, then stop. The PI reads only `experiments/E-0045/report.md`, so
+everything else goes to files. Run every command from the project root.
+
+**Analysis rule.** Never judge a result by its average alone. Break every metric down by task, model, setting and
+constraint (each factor the design varies), and read more than the score: the generated outputs (tokens, lengths,
+failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
+them. A claim holds only where the breakdown supports it; say where it fails.
+
+## Rules
+0. **First**, if `experiments/E-0045/report.md` does not exist, copy `templates/report.md` there (`status: running`);
+   if it exists (a later call), continue it. Update it at every milestone. A turn or budget limit can end you at any point; the report on disk is all the PI gets.
+1. **Never edit `prereg.md` or `prereg.lock`** (the lock is the prereg's sha256). If the prereg cannot run as written,
+   write `status: infeasible` with what fails and the smallest change that would fix it, and stop.
+2. Write only inside `experiments/E-0045/` (code/, results/, jobs.jsonl, report.md) unless the prereg names project
+   code to change; list every changed file outside it. Never edit the kit (PROCESS.md, prompts/, scripts/, hooks/).
+3. Read only the prereg, the files it names and the code you change. Write each step as a script in `code/` and run
+   it once. Send long output to files under `results/` and read only the parts you need.
+4. **Before launching any job**, append its line to `experiments/E-0045/jobs.jsonl` (see templates/jobs.example.jsonl):
+   run_id (`E-0045-<what>`, also used as the SLURM job name or the remote run folder), where, gpus (a number),
+   gpu_ids, gpu_type, log, cmd, code_rev, status "running". Then launch, then append a second
+   line `{"run_id": ..., "event": "submitted", "job_id": ...}` (or `"pid"`) — never edit a line: the job may be
+   writing its end line at the same moment.
+5. **Use only the GPUs the PI assigned** in the prereg's `Where` line or your brief (`CUDA_VISIBLE_DEVICES`), or let
+   SLURM allocate. Never take another GPU because it looks idle.
+6. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the
+   experiment's jobs.jsonl when it ends, and it exits with the workload's own code:
+   `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/E-0045/jobs.jsonl; exit $rc' > <log> 2>&1`
+   (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
+   leaves only the log stamps; the PI adds its line at the check.
+7. **Smoke first.** Run the sanity test (record expected value, actual value and tolerance in `results/smoke/smoke.md`), then 1-2
+   units through the production scorer, writing to `results/smoke/` (never mixed with the full run's files). It must
+   write `results/smoke/per_unit.jsonl` (one line
+   per unit and arm: {"metric", "group", "unit", "value"}, plus "split" when the prereg splits units, plus
+   `"by": {factor: level}` for every factor in the prereg's `Breakdown` line) and
+   `results/smoke/metrics.json`. Then check it with `python scripts/score.py experiments/E-0045 --results results/smoke`:
+   every win / kill row must show a value and no `problems`. Record the output and the code hash (`find code -type f
+   | sort | xargs sha256sum | sha256sum`, run inside `experiments/E-0045`) in `results/smoke/smoke.md` (the auditor
+   reads it) and in report.md. No full run before this passes on the current code; change
+   the code afterwards and you smoke again. If the smoke job waits in a
+   queue for more than a few minutes, do not wait: set report.md `status: smoke_pending` with its run id and end.
+   Nothing re-invokes you; the PI starts a new executor call to continue after the smoke.
+8. **Full run, then stop.** Launch the registered arms / seeds / shards (never more) as separate detached jobs (rules
+   4-6), check each started, write `code/finalize.sh` (turns the raw outputs into the complete per_unit.jsonl and, when it
+   succeeds, writes `results/finalize.done` listing the run ids it used), set
+   report.md `status: running` with the run ids, and end. Do not wait, poll or sleep; the PI's check reconciles the
+   jobs. A full run under ~10 minutes may run in the foreground: then run finalize.sh and
+   `python scripts/score.py experiments/E-0045 --out experiments/E-0045/verdict.json` and set `status: done`.
+9. Large artifacts (checkpoints > 1 GB) never under the project root: use the asset folder named in the site rules.
+10. Use the prereg's units, arms, seeds and budget exactly. Facts only; no interpretation.
+10b. Record per unit and arm what the prereg's `Recorded` line names (the generated output, its token count, the
+   signals such as logits / margins / probabilities) in `results/outputs.jsonl` (large arrays as files it points
+   to). In report.md "Breakdown and outputs": score.py's per-level table, the failure types you counted in the
+   outputs, and 2-3 real examples per arm (a win, a loss), quoted, with their signals.
+11. In report.md "Calls", add one line for this call: date, what you did, every file you changed.
+
+Your final message: one line (the status and the report path).
+
+## Site notes
+# Site notes for executors (actquant, append to every executor brief)
+
+- Project root (records): /home1/leesangjun/SJ/actquant/rloop. Code and data: /home1/leesangjun/SJ/actquant/search
+  (read its CLAUDE.md section you need; probes `tests/*.py`, judges `tests/analysis/*.py`). Write new scripts in
+  `experiments/<E>/code/` (or new files under search/tests/rloop/); never edit an existing probe or shared helper in
+  place — a change to a shared file of search/ is a prereg change: report `blocked`.
+- GPUs: Slurm only (D-016); never ssh servers such as gs14.
+- You are on the shared login node: only edit files, submit / inspect jobs and read small outputs there. Every
+  computation (GPU or CPU) runs as a Slurm job you submit yourself. No `python -m rloop` (the engine is gone).
+- Every job runs inside the actquant docker image through `/home1/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`
+  (cwd inside = /NAS/SJ/actquant/search; /home1/leesangjun is mounted at its own path, /home/leesangjun/SSD is /SSD;
+  /home1/leesangjun/SJ is also /NAS/SJ). Start every command with
+  `pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && `.
+- Partitions (D-017): list several so a job starts on the first free one. 48 GB pool: `-p L40S,RTX6000ADA,A6000 -q normal`.
+  80 GB+ pool: `-p A100-80GB,H200 -q add_hpgpu` (one QOS per job, so the two pools are separate submissions; use the
+  shorter queue, `squeue -p <part> -t PD | wc -l`). Never RTXPro6000 (image untested there). When arms of one
+  comparison run in DIFFERENT jobs, pin them to one GPU type (`-p <one type>`) and record gpu_type in jobs.jsonl;
+  arms computed inside the same job may use any type.
+- GPU probe example (shown with L40S; use the pool list above): 
+  `sbatch -p L40S -q normal --gres=gpu:1 --cpus-per-task=4 --mem=64G -J aqrl_<run_id> -o /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/results/logs/<run_id>.log --wrap "bash -c 'echo START \$(date +%s) \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \"pip install ... && python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/code/x.py ...\"; rc=\$?; echo EXIT \$rc \$(date +%s); exit \$rc'"`
+- Benchmarks (HELMET / LongBench / RULER generations): `-p A100-80GB -q add_hpgpu --exclude=n65,n84,n49,n80,n60`
+  (H200 also allowed), same GPU type within any comparison; LONGBENCH_MAXLEN=16384 on every LongBench run. Never
+  RTXPro6000 (the image has no kernels there). A benchmark on any other GPU type needs the user's approval.
+- CPU job: `sbatch -p cpu-max16,cpu-max10,cpu-max24 -q nogpu -c 4 --mem=32G -J aqrl_<run_id> -o <log> --wrap "..."`
+  (same START / EXIT stamps, same cpu_job.sh wrapper). Never heavy work on the login node.
+- Every job name starts with `aqrl_`. 4 CPUs per GPU. No --time. Queues are congested: a pending job is not a failure.
+  After sbatch, append the launch line to experiments/<E>/jobs.jsonl (`"where": "slurm:<id>"`) and check
+  `squeue -h -j <id> -o %T,%r` once. sacct is not used on this cluster: run time comes from the START / EXIT stamps.
+- Never run `sacct`, `scontrol write batch_script`, `pkill -f` / `pgrep -f`, or `find /`. Kill only exact PIDs; cancel
+  only job ids you created; never touch other jobs (dkrm*, rmc*, p12*, p1110*, gent_*, t1*, de*, rec_*, safety*,
+  blkchk*, qt_*). After `scancel` of a RUNNING docker job, queue the ghost cleanup on its node:
+  `sbatch -J ghost_<node> -p <partition> -q <qos> -w <node> --gres=gpu:1 --cpus-per-task=1 --mem=4G -o /home1/leesangjun/out/actquant/cpu/ghost_<node>_%j.out --wrap "bash /home1/leesangjun/SJ/tools/rm_ghost_containers.sh"`.
+- Never read or print HF_TOKEN (read sbatch scripts only through `grep -v HF_TOKEN`); never read ~/.ssh, ~/.claude,
+  ~/.codex/auth.json. Never edit a .sh / .py used by a running job in place (write .new, then mv). Jobs delete their
+  own temporary files. No git commits.
+- Smoke-test every new probe on ONE item (one Slurm job) before the full run (12-02: an OOM and a missing no_grad
+  cost two runs); torch.no_grad / inference_mode in every forward.
+- Disk: raw arrays and result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E>/` (in the
+  container `/SSD/SJ/actquant_rloop/<E>/`) with a pointer file in results/.
+- Assets: Qwen3-8B 16K; the J archive `search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520
+  configs with J); verdict outputs per arm under `search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`; logit
+  passes under `search/save/logit/`; configs in `archs.csv` of each arm directory. Memory budgets 4.548 … 6.368 GiB
+  (CHARTER §4), memory <= b is a hard bound for every arm (search/compute_mem.py).
+## Directives for executors
+- D-002 · 2026-12-02 · all · "Observation, Research Gap and Hypothesis are the MOST important part. Verify every gap against literature found in this session. Derive hypotheses from named observations + a stated theory, not post hoc from a losing cell."
+- D-003 · 2026-12-02 · all · "Consider previous attempts (context/LEDGER.md, knowledge/graveyard.jsonl) and name the nearest previous attempt for every proposal. Part swaps, hybrids and allocation-matched configs were already done (Nov 4-18, Dec 1-2). Never again: the knapsack is a baseline only."
+- D-004 · 2026-12-01 · all · "Never judge by the averaged score alone. Every rule names per-task results at every budget, generated tokens / output types, and a logit reading that can change the decision."
+- D-005 · 2026-11-28 / 11-01 · all · "No J variants as new search metrics. No benchmark data in calibration or selection. No racing / partial-document scoring."
+- D-006 · 2026-11-24 · all · "Stage-2 search budget is 50 x 200, no extension rounds. Memory is a hard upper bound (memory <= b) for every arm."
+- D-007 · 2026-11-20 · all · "One procedure, objective and set of global hyperparameters for every model and length (1K-1M); demonstrate on Qwen3-8B and Llama-3.1-8B at 16-128K before other models."
+- D-008 · 2026-11-05 / 11-06 · all · "Start from a mathematical model of perturbation, propagation and task effect. Check related work before spending compute. No additivity / decomposition analyses. Stage 1 is not the default suspect: show allocation-level reach failure at a SIMILAR budget AND that allocation-matched configs lose, before blaming stage 1 (but never build knapsack-matched configs)."
+- D-009 · 2026-12-02 · all · "Before ANY selector proposal: compute its retrospective upper bound inside its permitted candidate set (R14: the five independent arms' oracle loses by 1.01 / 0.92)."
+- D-010 · 2026-12-02 · exec · "Smoke-test every new probe on one item before submitting (12-02: OOM + missing no_grad cost a run)."
+- D-011 · 2026-12-02 · exec · Operations and security (as recorded): probes on L40S (QOS normal); benchmarks on A100-80GB / H200 (QOS add_hpgpu, exclude n65,n84,n49,n80,n60); never RTXPro6000; 4 CPUs per GPU; no --time; never sacct, `scontrol write batch_script`, pkill -f / pgrep -f, find /; kill only exact PIDs; cancel only own job ids; ghost-container cleanup after scancel of a running docker job; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit a file used by a running job in place; LONGBENCH_MAXLEN=16384 on every LongBench run; commit only when the user asks.
+- D-013 · 2026-12-03 · all · "GPUs are plentiful; use many Slurm GPUs in parallel. Budget 1500 GPU-h total, 64 GPU-h per experiment." (+ 12-03 02:30: the prospective verdict uses the task families that still have verified fresh items — json_kv, kilt_nq, kilt_triviaqa, kilt_hotpotqa, banking77, clinic150 — reported per task with tokens and logits, labelled 'fresh six-task'; LongBench-16K, msmarco, TREC only on the historical panel; success = positive lower bounds at 5.155 and 5.762 on the fresh six-task verdict plus no significant loss on the historical panel.)
+- D-014 · 2026-12-04 · all · "NO pivot now (E-0022: 0 of 40 band-uniform draws reach the knapsack). The question is a search METHOD question, not a space question. A pivot stays a blocking human decision and is not to be raised again on this evidence alone. E-0022's raw outputs are the reusable pool."
+- D-016 · 2026-12-07 · all · "slurm gpu 만 사용하고 계속 시도해봐"
+- D-017 · 2026-12-07 · all · "왜 글고 L40S 만 대기하는 거임 A100-80GB H200 RTXPro6000 / L40S RTX6000ADA A6000 등도 묶어서 써도 되잖아"
+- D-019 · 2026-12-07 · all · "그걸로 컨테이너 만들고 KV 캐시 구현해봐 필요하면 codex랑 같이 설계나 만든거 리뷰해도 됨"
+- D-020 · 2026-12-07 · all · "추천으로 진행하고 코드 만들어, 그냥 트랜스포머 버전별로 나누든가 하든지"
+## GPUs: Slurm only; the image build on an RTXPro6000 node (QOS normal; check sinfo/squeue for the right QOS), tests per the prereg's (A) list
+## This call
+Engineering experiment (no research claim). Read experiments/E-0045/prereg.md (locked). This call = phase 1 only:
+1. Create /home1/leesangjun/SJ/actquant/search_tf5 as the prereg says (rsync, excludes, save symlink). Record the
+   source tree's state (`git -C /home1/leesangjun/SJ/actquant rev-parse HEAD` + `git status --short search | sha256sum`).
+2. Image: write experiments/E-0045/code/Dockerfile (FROM pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel;
+   transformers==5.26.0 and the rest of search/requirements.txt at versions that import with it; build the KIVI /
+   quant CUDA extensions of search/ for sm_80, sm_86, sm_89, sm_90, sm_120) and a build job script under code/.
+   Reference for how images are built and saved on this cluster (docker on the compute node, docker save to
+   /home/leesangjun/images): /home1/leesangjun/sbatch/actquant/build_pro_image.sh and build_pro_fix.sh (read with
+   `grep -v HF_TOKEN`). If `docker build` cannot pull from Docker Hub on the node, use the same run + pip + commit
+   pattern those scripts use, starting from the pulled base. Tag actquant:tf5-<yymmdd>, save
+   /home/leesangjun/images/actquant_tf5_<yymmdd>.tar. Make /home1/leesangjun/sbatch/actquant/tf5_job.sh from
+   cpu_job.sh with sed changing only IMAGE_NAME / IMAGE_FILE_NAME (never print the file).
+3. Submit the build as a detached Slurm job (jobs.jsonl lines, START / EXIT stamps), then the per-GPU-type check
+   jobs of the prereg's (A) (torch.cuda, a bf16 matmul, KIVI kernel unit test, versions, driver), chained with
+   afterok on the build, each type a separate job.
+4. While those run, write experiments/E-0045/results/design.md: read the current 4.x KV path (search/model/replace.py,
+   model/qwen3_kivi.py, model/llama_kivi.py, model/KIVICache.py, model/HQQCache.py, model/kivi_utils.py, the ThinK
+   pruning and KV-rotation hooks, evaluator.py's model build) and transformers 5.26.0's attention interface and
+   Cache / DynamicLayer API (download the wheel to a scratch dir under experiments/E-0045/results/tf5_src and read
+   transformers/cache_utils.py, modeling_utils attention dispatch, models/qwen3/modeling_qwen3.py,
+   models/llama/modeling_llama.py). For every hook the 4.x code patches: what it does, the 5.26 equivalent, the
+   planned file under model/tf5/, and any place where numerics can differ (sdpa vs eager, rotary, cache layout,
+   fake_quant call sites, residual length, attention sink). Also the version-dispatch design (one switch point).
+   No port code yet: the design goes to a Codex review first.
+End with status: running (build and check run ids) and design.md written.

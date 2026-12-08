@@ -1,0 +1,132 @@
+{
+ "score_files": {
+  "smoke_finals13": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/smoke_finals13.jsonl",
+   "original_sha256": "d57fcb88c7a32ee25483bc9263bf1e1b36dcdb5c045922b95d0a258fed7d27fc",
+   "original_lines": 1,
+   "original_mtime": 1796235125.1846223,
+   "copy_sha256": "d57fcb88c7a32ee25483bc9263bf1e1b36dcdb5c045922b95d0a258fed7d27fc",
+   "copy_identical": true,
+   "tags": [
+    "finals:13"
+   ]
+  },
+  "fp16": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/fp16.jsonl",
+   "original_sha256": "09ea40c506d42d4eab8c8930a094d102923802f4abacf0a49f10a985003b2124",
+   "original_lines": 175,
+   "original_mtime": 1796240102.953297,
+   "copy_sha256": "09ea40c506d42d4eab8c8930a094d102923802f4abacf0a49f10a985003b2124",
+   "copy_identical": true,
+   "tags": [
+    "fp16"
+   ]
+  },
+  "finals_7": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/finals_7.jsonl",
+   "original_sha256": "1d8ef2a10c595fe318df33e2852c9617a8c0eacfbf8b095c2811c4ea8db9a4d1",
+   "original_lines": 175,
+   "original_mtime": 1796238201.5323207,
+   "copy_sha256": "1d8ef2a10c595fe318df33e2852c9617a8c0eacfbf8b095c2811c4ea8db9a4d1",
+   "copy_identical": true,
+   "tags": [
+    "finals:7"
+   ]
+  },
+  "finals_13": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/finals_13.jsonl",
+   "original_sha256": "468404b13610960626887737a6b064c9f8c2dc2083b6de56a5ec4d04381674f2",
+   "original_lines": 175,
+   "original_mtime": 1796241378.157448,
+   "copy_sha256": "468404b13610960626887737a6b064c9f8c2dc2083b6de56a5ec4d04381674f2",
+   "copy_identical": true,
+   "tags": [
+    "finals:13"
+   ]
+  },
+  "s0le_3": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/s0le_3.jsonl",
+   "original_sha256": "fcbb0a922ff3b88a7def94d85e49bef3508116a8446d688f8c62807585adcaad",
+   "original_lines": 175,
+   "original_mtime": 1796243710.7549634,
+   "copy_sha256": "fcbb0a922ff3b88a7def94d85e49bef3508116a8446d688f8c62807585adcaad",
+   "copy_identical": true,
+   "tags": [
+    "s0le:3"
+   ]
+  },
+  "s0le_6": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/s0le_6.jsonl",
+   "original_sha256": "c8f5f941b57045ec29274f10b25fcd2881d18c06507f653ca22254689116c5e0",
+   "original_lines": 175,
+   "original_mtime": 1796243710.7609634,
+   "copy_sha256": "c8f5f941b57045ec29274f10b25fcd2881d18c06507f653ca22254689116c5e0",
+   "copy_identical": true,
+   "tags": [
+    "s0le:6"
+   ]
+  },
+  "s0le_36": {
+   "original": "/home1/leesangjun/SJ/actquant/search/save/rloop_e0002/s0le_36.jsonl",
+   "original_sha256": "df6e05e540dc5bad6c0233daedbddb7c5f04e29257383dbcfd946035b2a48101",
+   "original_lines": 350,
+   "original_mtime": 1796243601.8487883,
+   "copy_sha256": null,
+   "copy_identical": null,
+   "tags": [
+    "s0le:3",
+    "s0le:6"
+   ]
+  }
+ },
+ "archived_sources": {
+  "R17_rename_fp16": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/rename/Qwen3-8B_fp16.jsonl",
+   "sha256": "f6c58e7ce48833a9689781656988e22e1a5d5bbb51a3fb270ba9601242433758"
+  },
+  "R17_rename_finals:7": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/rename/Qwen3-8B_finals_7.jsonl",
+   "sha256": "5c5bbe1b96bb8dbd9b3e31f284fc91eeaab78e16ed5eafc866908cba3d1ad731"
+  },
+  "R17_rename_finals:13": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/rename/Qwen3-8B_finals_13.jsonl",
+   "sha256": "ed562290c3f243e6681f1d12049fa1b26c62f4e99ceb897da4f62970c02eb37c"
+  },
+  "R17_rename_s0le:3": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/rename/Qwen3-8B_s0le_3.jsonl",
+   "sha256": "cd912489a6d41bf267f49f4739757cc35916766af979716853655f87f36ada24"
+  },
+  "R17_rename_s0le:6": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/rename/Qwen3-8B_s0le_6.jsonl",
+   "sha256": "7bd8d5dab560d14b0065208ebebd1f8ca45ed475da844e791166adfb9dc12ec9"
+  },
+  "A100_verdict_s0le:3": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_3_len16384/icl_trec_coarse.jsonl",
+   "sha256": "0129941a6b78509fca0551b39e0501c69cfc75d74837f1464028d9ef84ab6b82"
+  },
+  "A100_verdict_s0le:6": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/m_helmet200_a100/helmet_6_len16384/icl_trec_coarse.jsonl",
+   "sha256": "e41b1452caeb347eb80495d8e096770ad74e69337d3619dcdefae4bc85c708a0"
+  },
+  "A100_verdict_finals:7": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_7_len16384/icl_trec_coarse.jsonl",
+   "sha256": "e9125d3272be844c3a2d3724c9d51bd7d8524193a99cd4d569ea377bcf1ef6b9"
+  },
+  "A100_verdict_finals:13": {
+   "path": "/home1/leesangjun/SJ/actquant/search/save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/m_helmet200_a100/helmet_13_len16384/icl_trec_coarse.jsonl",
+   "sha256": "3cb410abfa0026cec1def4ed12d9b9f72957583021262f5b26b261c344068c80"
+  }
+ },
+ "s0le_split": {
+  "s0le:3": {
+   "n_in_combined": 175,
+   "n_in_split": 175,
+   "identical_records_in_order": true
+  },
+  "s0le:6": {
+   "n_in_combined": 175,
+   "n_in_split": 175,
+   "identical_records_in_order": true
+  }
+ }
+}

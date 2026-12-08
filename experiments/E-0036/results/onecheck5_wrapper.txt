@@ -1,0 +1,1 @@
+[rloop 16:42:44] job 20261204-153449_6de69a_cpu_job: rc=0 336.0s gpus=1 gpu_h=0.093333

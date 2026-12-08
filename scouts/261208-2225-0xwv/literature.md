@@ -1,0 +1,134 @@
+# Literature map: weight quantization; mixed precision; NVFP4; MXFP4; outlier; rotation
+
+16 papers (newest 2026-11); showing 16. Ids listed here need not be searched again.
+
+- arXiv:2611.11079 (2026-11) When Calibration Data Matter in Sub-4-Bit Language Model Quantization
+  - result: Task-informed calibration improved two-bit SignRound V2 by 1.83 points averaged across ten tasks and six models. Incorrect answer designations retained about 90% of the gain.
+  - assumption: Coverage of fragile task families in calibration can influence quantizer fitting.
+  - endpoint: Downstream task accuracy following weight quantization.
+  - open: A benchmark-free rule for choosing among fixed joint allocations.
+- arXiv:2611.26857 (2026-11) CarrierKV
+  - result: Qwen3-4B 32K RULER: NVFP4 92.6 -> 79.4, Hadamard -> 57.7, CarrierKV 91.1 at the same cache size; perplexity increase over NVFP4 cut 1.8-5.9x on 4 models; 3-bit TurboQuant perplexity increase 69.7 -> 0.76
+  - assumption: A per-head positional carrier rotated by RoPE dominates key energy and can be regenerated
+  - endpoint: RULER 32K, PG19 perplexity, accelerator energy
+  - open: Why rotation hurts decisions; whether energy-based allocation and pruning scores count carrier energy; accuracy reported on one model
+  - contradicts: arXiv:2610.09827 (rotation/flattening helps low-bit keys), arXiv:2606.24033 (energy sets bits)
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: decayed recurrences have weaker outliers (extra-state easy); LoReS = value-axis scales + decay-based mixed precision + stochastic rounding → robust 8-bit state; lower bits only on short horizons
+  - assumption: slow-decay heads need precision
+  - endpoint: Qwen3.5-9B, Nemotron-H-8B, Kimi-Linear-48B; vLLM speed
+  - open: low-bit at long horizons
+  - contradicts: arXiv:2611.38968
+- arXiv:2610.26722 (2026-10) Copying Under Repetition: From Prefix Matching to Position Hashing
+  - result: Trained value/output-rotation models copied repeated strings with near-perfect accuracy to about 5,005 positions, the product of the chosen periods.
+  - assumption: The constructive model can encode distance from a delimiter through periodic value/output rotations.
+  - endpoint: Exact copying and stopping on synthetic repeated strings.
+  - open: Which source a pretrained Q/K-RoPE model follows when compression makes an interior match ambiguous.
+- arXiv:2610.13778 (2026-10) ReplaySSM: Cache SSM Inputs, Not State
+  - result: At batch 256, replaying buffered inputs accelerated standard decoding 1.20–1.47× over tuned vLLM across four Nemotron-3 and Qwen3.5 hybrids. Shared NVFP4 with stochastic rounding changed RULER-128K by −0.3 to +0.1 points. The longest FP32-length quartile on Nemotron-3-Super GPQA-Diamond lost up to 28.2 points with that shared checkpoint.
+  - assumption: Periodic checkpoints permit replay. A low-precision copy can answer reads while a separate, higher-precision checkpoint propagates the recurrence. Generation-length bins are defined by an independent FP32 run.
+  - endpoint: Serving throughput at fixed batch, RULER score at 128K input, reasoning accuracy by reference output-length quartile, and truncation. Appendix E.4.6–E.4.7, Table 13 and Figure 14.
+  - open: Separate checkpoints and the replay ring consume storage. Benchmark difficulty also rises across output-length bins; the within-bin gap to FP32 is the relevant comparison.
+  - contradicts: The direct rival is a shared low-precision checkpoint with the same replay scheme. Its near-perfect 128K retrieval result failed to predict long-generation accuracy. LeapQuant also buffers writes, but uses a different boundary-state representation.
+- arXiv:2609.04098 (2026-09) Why Gated DeltaNet Survives 4-Bit Quantization
+  - result: NVFP4 W4A4 for all 496 linears of Qwen3.8-27B incl. GDN gates; 5-task avg -0.52 vs BF16; delta recurrence keeps injected noise on a flat plateau over 32K and forgets impulses in hundreds of steps
+  - assumption: state kept high precision; noise enters via weights/activations
+  - endpoint: PPL 4K/32K, MMLU-Pro, GSM8K, AIME25, GPQA, LCB, RULER ≤64K
+  - open: whether damping holds for requantized states
+  - contradicts: arXiv:2611.38968
+- arXiv:2608.21019 (2026-08) Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models
+  - result: Calibration mixtures affect preservation of answerability boundaries | evidence: Quantization experiments and ablations
+  - assumption: Target behavior can be expressed by scored answers
+  - endpoint: Weight quantization and uncertainty-score preservation
+  - open: Findings depend on the calibration target
+- arXiv:2608.02691 (2026-08) Output-Aware Rotation for INT2 KV-Cache Quantization
+  - result: Learned INT2 rotations improved both QuaRot and OSCAR across three models and five reasoning and coding benchmarks.
+  - assumption: Post-output-projection attention error supplies a useful objective for learning rotations.
+  - endpoint: Reasoning, coding and long-context retrieval after KV rotation.
+  - open: Whether this objective orders intact allocations that also change weights and pruning.
+- arXiv:2608.27513 (2026-08) DAMP
+  - result: FP16 for high-risk key channels (decay-retained error), INT8 rest; 9.9 bits/value near FP32; -69.1% state storage; INT4/NVFP4 uniform → near-zero reasoning accuracy
+  - assumption: risk = quant error × decay retention
+  - endpoint: 6 reasoning/code benchmarks; Qwen3.6-35B, Kimi-Linear-48B, Kimi-K3
+  - open: test vs non-decay accounts
+  - contradicts: arXiv:2611.38968
+- arXiv:2606.15007 (2026-06) Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning
+  - result: On a fixed intermediate Nemotron-3-Ultra checkpoint, increasing effective weight precision from 4.85 to 5.03 bits/element raised AA-LCR from 62.25 to 64.69, while GPQA-Diamond went from 84.66 to 84.33. In the scale-selection ablation, Four-Over-Six recovered 98.50% of BF16 median accuracy at 5.03 bits/element but only 84.71% at 4.85, versus 98.32% for max scaling at 4.85.
+  - assumption: A mixed per-layer recipe informed by Nemotron-3-Super sensitivity analysis transfers to Ultra. The 4.85-bit recipe extends NVFP4 to Mamba layers. The weight-scale comparison fixes activation calibration and keeps SSM cache FP32.
+  - endpoint: Effective bits per weight element, repeated pass@1 task scores, and median accuracy recovery over six tasks. §4.1, Tables 13–14.
+  - open: Several tensor classes change between recipes. The aggregate sweep cannot identify the causal contribution of one Mamba projection. The authors flag near-floor CritPt scores as noise-dominated.
+  - contradicts: Within Table 14 the ordering of Four-Over-Six and max scaling reverses across precision recipes. The report establishes no direct contradiction with a joint state/weight method.
+- doi:10.18653/v1/2025.findings-acl.551 (2025-07) Q-Mamba: Towards more efficient Mamba models via post-training quantization
+  - result: On Mamba2-2.7B, W8A8H4, meaning 8-bit weights, 8-bit activations and a 4-bit state cache, reduced reported memory consumption by 50% with a 2.13% average zero-shot accuracy degradation in the authors' units.
+  - assumption: Separate scales along state and channel dimensions mitigate outliers. Blockwise selectivity reconstruction calibrates the quantized recurrence using a parallel-scan simulation.
+  - endpoint: Model-level memory consumption and mean zero-shot accuracy. ACL Findings paper, abstract and Mamba2-2.7B W8A8H4 experiment.
+  - open: The aggregate result combines three compressed tensors. It does not isolate 4-bit recurrent write-back over a long generation. I could not verify an equal-resident-byte hybrid retrieval result from this paper.
+  - contradicts: STEPQuant Table H16 reports a substantial improvement over a Q-Mamba state-only adaptation on WikiText-2. That later test uses a different endpoint and does not invalidate the original joint W8A8H4 result.
+- arXiv:2505.10938 (2025-05) Accurate KV Cache Quantization with Outlier Tokens Tracing
+  - result: outlier tokens distort shared ranges; excluded from quantization | evidence: benchmarks
+  - assumption: few tokens deviate from channel pattern
+  - endpoint: LLM KV cache quantization
+  - open: no allocation-ordering test
+- arXiv:2405.20835 (2024-05) Outliers and Calibration Sets have Diminishing Effect on Quantization of Modern LLMs
+  - result: Some newer models resist calibration variation | evidence: Multi-model empirical comparison
+  - assumption: Model families differ in activation outliers
+  - endpoint: Post-training quantization
+  - open: Robustness depends on model
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+- arXiv:1811.08886 (2018-11) HAQ: Hardware-Aware Automated Quantization with Mixed Precision
+  - result: Layerwise precision policies adapt to resource constraints. | evidence: Hardware simulation and model accuracy experiments
+  - assumption: The hardware simulator supplies deployment feedback.
+  - endpoint: Hardware-aware mixed-precision neural-network inference
+  - open: Transfer to long-context language-model decision thresholds was not tested.
+- doi:10.1007/s10791-026-10580-5 () PRISM a diagnostic framework for parametric recall degradation in quantized large language models
+  - result: Reduced memory competition can inflate contextual obedience | evidence: Closed-book, conflict and novel-fact probes
+  - assumption: Closed-book queries measure retained factual recall
+  - endpoint: Weight quantization and contextual knowledge conflict
+  - open: The effect depends on model and quantizer
+
+## Searches already made
+
+- language model quantization fidelity ranking reversals same mixed precision allocations input distributions calibration downstream prompt length quantization layer sensitivities -> The retrieved study does not test the same fixed joint allocations at matched positions on prose and lookup prompts.
+- mixed-precision weight quantization LLM search proxy perplexity does not predict downstream task ranking allocation arXiv -> The failure of perplexity-style sensitivity is reported by others; no benchmark-free, task-data-free fix was found.
+- joint mixed precision LLM weights KV cache pruning equal memory dynamic sequence lengths workload prompt decode memory KV cache serving quality quantization -> Shared budgets do not resolve first-cache-commit effects.
+- mixed precision weight KV cache pruning joint quantization proxy equal memory bit allocation calibration loss EvoPress LLM compression budget search -> The value of componentwise nesting across joint allocations remained open.
+- mixed precision LLM quantization bit allocation nested budgets monotone optimal bit-width assignment GAMMA Any-Precision LLM progressive rate successive refinement -> Progressive weight representation and componentwise joint budget compatibility are distinct questions.
+- neural network compression budget path nested submodels Pareto optimal rank regret mixed precision quantization budget dependent allocation non nested -> The paper does not measure the downstream regret of joint componentwise nesting.
+- KV cache mixed precision quantization cross budget nested ordering precision assignments KVTuner budget monotone sensitivity memory tiers -> The paper does not settle joint cross-cap compatibility.
+- large language model mixed precision quantization evolutionary search offline archive replay logged search policy candidate support calibration resampling EvoPress optimization -> No retrieved result supplied an independently repeated tabular comparison for joint weight, cache and pruning allocation.
+- kv cache quantization cache compression redundant evidence conjunctive retrieval intersection multiple needles quantization mixed precision evidence robustness LLM benchmark -> The studies motivate inspecting evidence use but do not compare matched redundant contexts across joint allocations.
+- weight quantization closed-book recall retained contextual factual conflict counterfactual evidence position distance PRISM long context quantization paired -> Distance under matched allocation is narrower than the established result.
+- mixed precision model compression quantization alias equivalent verbalizers semantic probability mass surface form competition answer decoding in-context classification quantized LLM -> The query did not identify relevant evidence that natural alias competition changes equal-memory allocation rankings.
+- KV cache quantization error independent across tokens averaging attention versus weight quantization correlated error -> No located work compares cross-position error correlation of KV and weight quantization or tests it under duplicated evidence.
+- KV cache quantization group scale contamination outlier token neighbors same group error evidence token retrieval mixed-precision layer allocation robustness to context layout -> The mechanism is known under other names. Cross-allocation ordering under layout change was not found, but the novelty margin is narrower than the draft states.
+- ThinK channel pruning mixed precision quantization changes selected channels query dependent channel mask stability joint LLM KV cache compression quantization pruning order -> The draft located close mechanisms without a direct match for the proposed trace.
+- long context quantization attention quantization grouping token blocks rotation position shift permutation equivariance group boundaries cache LLM group position error -> The numerical mechanism is established in close precedents.
+- text-only LLM key cache quantization token axis block boundary outlier neighbor next retrieval same group accuracy group size matched memory KIVI KVQuant sliding scale interference -> Outlier handling is direct precedent for the local mechanism.
+- ThinK query-dependent key channel selection quantized projection weights mask disagreement hard top k near ties mixed precision allocation long context -> No closer direct trace surfaced.
+- KV cache quantization outlier tokens shared key scale allocation ranking group sizes text retrieval outlier token accurate KV cache quantization 2505.10938 -> Shared-scale distortion has direct text-model precedent and is no longer presented as novel.
+- arxiv KV cache quantization mixed precision allocation group size ranking prompt layout scale contamination alternative configs text fixed memory retrieval benchmark calibration -> Related fixed-budget cache allocation work surfaced, while no close comparison isolated evidence-group co-membership across intact joint allocations.
+- "group size" "mixed precision" KV cache quantization long context calibration allocation group size search text KVTuner KIVI ranking -> The located search studies do not test whether an irrelevant span sharing a scale with fixed evidence reverses allocation ordering.
+- KV cache quantization quantization block contamination token regrouping outlier scale sharing token-group partition channel key shift permutation paper KV cache -> Shared-scale interference and downstream effects are established. The located tests do not report a complete-answer ordering reversal between memory-matched intact joint allocations on identical text lookup items.
+- KV cache quantization key group size versus bit width trade-off equal memory per-channel token group outlier tokens -> The mechanism is known. Neither the draft's searches nor the reviewer's found an equal-memory complete-answer ordering test.
+- LLM KV quantization mixed precision allocation ranking skipped position sparse rotary synthetic retrieval long context proxy PoSE -> The located work establishes close precedents for positional transfer and quantizer interaction. The search did not locate the frozen joint-allocation ranking comparison.
+- KV cache compression joint channel sparsity quantization mixed precision key cache channel prune dimension retained subspace quantization RotateKV CSKV xKV low rank OSCAR -> Dual-QK is the closest joint precedent. The reviewed sources leave open whether the second mask in the repository's cache path changes which fixed prune depths are preferable across bit widths.
+- Hadamard rotation quantization noise pruned channels masking denoising key cache low-bit -> Only rotation-for-quantization papers surfaced; none on masking away rotated noise in pruned channels.
+- grouped query attention shared value quantization error sibling query heads joint output projection alignment downstream allocation ranking mixed precision value cache -> The projection geometry is established. The located sources do not establish a complete-answer ranking reversal from shared value error.
+- KV cache mixed precision per KV head head-wise value bitwidth head importance HeadKV quantization value head bit allocation arxiv; LLM KV cache quantization head-wise bit allocation value tensor mixed precision head-level sensitivity GQA KVTuner attention head quantization arxiv -> The axis at which bits are assigned can differ from the axis at which sensitivity is measured. The verified layer-wise precedent does not isolate shared-value alignment in complete-answer ordering.
+- LLM joint mixed precision weight KV cache pruning architecture search asymmetric K V projection outlier ThinK KVTuner interaction weight cache -> Layerwise KV sensitivity and query-driven pruning are established. Neither result isolates the effect of weight precision on which channels survive.
+- mixed precision weight KV cache pruning ThinK joint allocation search ACTQUANT AMAQ compression NSGA weight cache pruning LLM joint search 2026 -> The closest search results optimize structural pruning or weight-only precision. Neither hit establishes how a weight-induced change in a cache mask affects a generated answer.
+- joint mixed-precision weight quantization KV cache bits pruning allocation memory budget search LLM 2026 -> no paper searches weight bits, KV bits/groups and K-channel pruning jointly under one memory cap; 2606.07819 fixes KV at INT4
+- ThinK thinner key cache query channel pruning quantization rotation attention output error joint pruning quantization KVTuner search -> E-0037 compares transfer of a layer's bits and pruning depth with overlap of channel identities. A stable depth can coexist with query-specific masks. E-0036's joint advantage over a simple rule does not by itself establish interaction.
+- KV cache quantization mixed precision allocation 2026 arXiv attention logit margin competitor keys retrieval -> Neither measures competitor-key margins; allocation is by query relevance and quantization difficulty, or by a local attention-error bound.
+- joint weight quantization KV cache precision key channel pruning search memory budget long-context LLM arXiv 2026 -> Still no joint W + KV-bits/groups + K-channel-pruning search under one cap.
+- rotation Hadamard KV cache quantization RoPE frequency channel pruning theory arXiv November 2026 -> Why post-RoPE Hadamard hurts long-context retrieval; whether energy-based allocation and pruning scores count decision-invisible carrier energy.
+- 2026 linear attention recurrent state quantization Gated DeltaNet Qwen3-Next state quantization mixed precision arxiv -> Papers count different objects: persistent state, active-request buffers, paged cache or total serving memory. Their compression factors cannot be directly ranked.
+- December 2026 StateQuant recurrent state quantization across families arxiv PACE ReplaySSM mixed precision weights hybrid Falcon-H1 Nemotron-H quantization -> Framework support for a model family does not establish that a paper evaluated that family. Only measured model results are recorded below.
+- arxiv 2026 weight quantization hybrid language models Mamba Nemotron Qwen GPTQ AWQ weight quantization hybrid layers selective NVFP4 sensitivity Mamba mixed precision PTQ hybrid architecture -> The published weight-scale ablation fixes the SSM cache at FP32. I did not verify a matched weight-allocation trial for Qwen3-Next, Jamba, Zamba or RecurrentGemma.
+- Mamba 2 hybrid Mamba quantization recurrent state mixed precision 2025 2026 arxiv Quamba -> The original papers use different model sizes and evaluation protocols. Later state-only comparisons hold different tensors fixed.
+- quantization hybrid linear attention model recurrent state mixed precision 2026 -> per-layer sensitivity origin; NLL-only endpoints; no joint W+KV+state search vs knapsack/grid
+- quantization perplexity KL fidelity does not predict long-context task accuracy mixed precision allocation 2026 -> KL Lens validated on perplexity only; whether forward KL ranks state-bit choices on decode-time tasks

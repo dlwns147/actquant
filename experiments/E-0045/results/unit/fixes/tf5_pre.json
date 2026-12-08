@@ -1,0 +1,59 @@
+{
+ "stack": "tf5",
+ "tag": "pre",
+ "transformers": "5.26.0",
+ "torch": "2.11.0+cpu",
+ "status": {
+  "F1_hqq_explicit_qwen3": {
+   "ok": false,
+   "error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "tb": "        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py\", line 301, in forward\n    hidden_states, _ = self.self_attn(\n                       ^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n    return orig_forward(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py\", line 253, in forward\n    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: QuantizedCache.update() got an unexpected keyword argument 'kwargs'\n"
+  },
+  "F1_hqq_generate_qwen3": {
+   "ok": false,
+   "error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "tb": "        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py\", line 301, in forward\n    hidden_states, _ = self.self_attn(\n                       ^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n    return orig_forward(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py\", line 253, in forward\n    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: QuantizedCache.update() got an unexpected keyword argument 'kwargs'\n"
+  },
+  "F2_reset_pos_qwen3_sdpa": {
+   "ok": true,
+   "mean_abs_logit": {
+    "plain/reset": 0.25304126739501953,
+    "plain/contig": 0.2472747415304184,
+    "plain/none": 0.2472747415304184,
+    "qkv/reset": 0.257129967212677,
+    "qkv/contig": 0.25667324662208557,
+    "qkv/none": 0.25667324662208557
+   }
+  },
+  "F1_hqq_explicit_llama": {
+   "ok": false,
+   "error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "tb": "        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 299, in forward\n    hidden_states, _ = self.self_attn(\n                       ^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n    return orig_forward(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 252, in forward\n    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: QuantizedCache.update() got an unexpected keyword argument 'kwargs'\n"
+  },
+  "F1_hqq_generate_llama": {
+   "ok": false,
+   "error": "TypeError(\"QuantizedCache.update() got an unexpected keyword argument 'kwargs'\")",
+   "tb": "        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 299, in forward\n    hidden_states, _ = self.self_attn(\n                       ^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/kernels/_internals/layer/layer.py\", line 616, in new_forward\n    return orig_forward(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 252, in forward\n    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: QuantizedCache.update() got an unexpected keyword argument 'kwargs'\n"
+  },
+  "F2_reset_pos_llama_sdpa": {
+   "ok": true,
+   "mean_abs_logit": {
+    "plain/reset": 0.25819602608680725,
+    "plain/contig": 0.2528214156627655,
+    "plain/none": 0.2528214156627655,
+    "qkv/reset": 0.2592998147010803,
+    "qkv/contig": 0.25491490960121155,
+    "qkv/none": 0.25491490960121155
+   }
+  },
+  "F3_gemv_flash_2d_mask": {
+   "ok": true,
+   "weight_on_padded_keys_row0_mean_over_heads": 0.19503021240234375,
+   "mask_at_attention": [
+    2,
+    24
+   ],
+   "dtype": "torch.bool"
+  }
+ }
+}

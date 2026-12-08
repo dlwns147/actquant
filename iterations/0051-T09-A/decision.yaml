@@ -1,0 +1,77 @@
+iteration: 51
+from_stage: A
+next: STOP
+rule_applied: owner
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: STOP
+      focus:
+      - C-0041
+      - C-0047
+      - C-0048
+      reason: E-0014 (archive split of knapsack vs s0le exclusive wins by FP16 correctness)
+        could not decide whether compression corrects FP16 errors, its counts lean
+        against it, and the preservation refutation waits on a missing audit; park
+        this diagnostic thread and free effort for search-metric and search-method
+        threads.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park:
+      - C-0041
+      - C-0047
+      - C-0048
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: low
+      escalate: true
+      escalate_reason: E-0014 finished (0 GPU-hours), but its results folder has no
+        final Codex audit and no engine verdict, and its summary page still shows
+        no data. Please recover or rerun the audit. If it passes, C-0047 (knapsack
+        wins by preserving FP16-correct answers) should be marked refuted per its
+        locked rule; note that this refutation rests on cells with no disagreements
+        and does not hold on the larger 50-question set.
+guard_notes: []
+focus:
+- C-0041
+- C-0047
+- C-0048
+killed: []
+kill_one_sided_ignored: []
+parked:
+- C-0041
+- C-0047
+- C-0048
+claims_changed: 5
+thread: T09
+split: []
+spawned: []
+priority: low
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 9.209194
+  usd_cap: null
+  usd_used: 144.8866
+  tokens_cap: null
+  tokens_in: 174872431
+  tokens_out: 2154641
+  agent_secs: 146317.8
+synthesis:
+  iter: 51
+  by: claude
+  checked_by: codex
+  approved: true
+  solo: true
+  gate: gate stage
+  endorsed: []
+engine_version: 0.16.0
+prompts_sha: a416a345fcf4
+t: '2026-12-04T03:10:58'

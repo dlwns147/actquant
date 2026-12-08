@@ -1,0 +1,151 @@
+{
+ "inputs_sha256": {
+  "summary.json": {
+   "copy": "afd8a5ef3ba0d59d86e5780854ddc7ba4b0f9e4f45929fc9b202eaa880ac80b4",
+   "original": "afd8a5ef3ba0d59d86e5780854ddc7ba4b0f9e4f45929fc9b202eaa880ac80b4"
+  },
+  "audit.json": {
+   "copy": "ab1fd7b30db57e657e6cd87459dc5ad20f6c076c732f13ab1708ca890fc25ff9",
+   "original": "ab1fd7b30db57e657e6cd87459dc5ad20f6c076c732f13ab1708ca890fc25ff9"
+  },
+  "prereg.md": {
+   "copy": "dc472b8dfe79c5128b827c588781b33e3789ff2b9e2680988aefd554f113e0ce",
+   "original": "dc472b8dfe79c5128b827c588781b33e3789ff2b9e2680988aefd554f113e0ce"
+  },
+  "prereg.lock": {
+   "copy": "5248f4fc71633956cbaf679f65101acfbaafc774419ace5874b3ae4b9fa48029",
+   "original": "5248f4fc71633956cbaf679f65101acfbaafc774419ace5874b3ae4b9fa48029"
+  },
+  "e0012_analyze_fix1.py": {
+   "copy": "f027c4a1c5be57dd7ff3bb49856c24861a44b269b055bd92d893ca1c2093cd5e",
+   "original": "f027c4a1c5be57dd7ff3bb49856c24861a44b269b055bd92d893ca1c2093cd5e"
+  }
+ },
+ "copies_identical_to_E0012": true,
+ "E0012_prereg_lock_matches": true,
+ "C0042_prediction_text_matches_archived_winners": true,
+ "design": "primary_all_prompts_4_orders",
+ "per_budget": {
+  "4.548": {
+   "agreement": {
+    "knap": 0.8233830845771144,
+    "s0le": 0.7628524046434493
+   },
+   "diff": 0.06053067993366512,
+   "ci95": [
+    0.018242122719734667,
+    0.1044776119402985
+   ],
+   "sign_recomputed": "knap",
+   "sign_in_summary": "knap",
+   "archived_winner_summary": "s0le",
+   "archived_winner_code": "s0le",
+   "archived_winner_claim": "s0le",
+   "checks": {
+    "agreement_knap": true,
+    "agreement_s0le": true,
+    "diff": true,
+    "diff_recomputed": true,
+    "ci95": true,
+    "sign": true,
+    "archived_winner": true
+   }
+  },
+  "5.155": {
+   "agreement": {
+    "knap": 0.8142620232172472,
+    "s0le": 0.8980099502487562
+   },
+   "diff": -0.08374792703150902,
+   "ci95": [
+    -0.11940298507462686,
+    -0.04975124378109453
+   ],
+   "sign_recomputed": "s0le",
+   "sign_in_summary": "s0le",
+   "archived_winner_summary": "knap",
+   "archived_winner_code": "knap",
+   "archived_winner_claim": "knap",
+   "checks": {
+    "agreement_knap": true,
+    "agreement_s0le": true,
+    "diff": true,
+    "diff_recomputed": true,
+    "ci95": true,
+    "sign": true,
+    "archived_winner": true
+   }
+  },
+  "5.357": {
+   "agreement": {
+    "knap": 0.902155887230514,
+    "s0le": 0.7669983416252074
+   },
+   "diff": 0.13515754560530657,
+   "ci95": [
+    0.09618573797678276,
+    0.175787728026534
+   ],
+   "sign_recomputed": "knap",
+   "sign_in_summary": "knap",
+   "archived_winner_summary": "s0le",
+   "archived_winner_code": "s0le",
+   "archived_winner_claim": "s0le",
+   "checks": {
+    "agreement_knap": true,
+    "agreement_s0le": true,
+    "diff": true,
+    "diff_recomputed": true,
+    "ci95": true,
+    "sign": true,
+    "archived_winner": true
+   }
+  },
+  "5.762": {
+   "agreement": {
+    "knap": 0.8482587064676617,
+    "s0le": 0.8449419568822553
+   },
+   "diff": 0.0033167495854063977,
+   "ci95": [
+    -0.03316749585406302,
+    0.03980099502487562
+   ],
+   "sign_recomputed": "knap",
+   "sign_in_summary": "knap",
+   "archived_winner_summary": "knap",
+   "archived_winner_code": "knap",
+   "archived_winner_claim": "knap",
+   "checks": {
+    "agreement_knap": true,
+    "agreement_s0le": true,
+    "diff": true,
+    "diff_recomputed": true,
+    "ci95": true,
+    "sign": true,
+    "archived_winner": true
+   }
+  }
+ },
+ "n_opposite": 3,
+ "opposite_budgets": [
+  "4.548",
+  "5.155",
+  "5.357"
+ ],
+ "max_agreement": 0.902155887230514,
+ "saturation_met": false,
+ "falsifier_met": true,
+ "top_level_checks": {
+  "n_opposite": true,
+  "opposite_budgets": true,
+  "max_agreement": true,
+  "falsifier_met": true,
+  "audit_record": true,
+  "audit_pass": true,
+  "design_has_4_orders_201_prompts": true
+ },
+ "mismatches": [],
+ "gate_check_json_verified": true,
+ "decision": "cancelled_unrun"
+}

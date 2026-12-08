@@ -1,0 +1,45 @@
+__RLOOP_T0 1796240467
+SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1701739_31613: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0012_shuffle.py --arm knap:5.155 --smoke --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/smoke/knap_5.155.jsonl
+7070927b09147b7de62f1fff9bada53c1ef8a8fbf70ca50db44e46ec63b52b7b
+[stage] /local-data/leesangjun/leesangjun_actquant_1701739_31613 (synced to /home1 every 10 min and at exit)
+DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[e0012] 2 base prompts x 4 orders; gold invariance verified on all rendered orders
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.249  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.qwen3_kivi', 'model.mistral_kivi', 'model.gemma3_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[chat] 'chat:gov_report': no test-side loader (loss/train side only); measure PPL on the raw corpus instead.
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.50it/s]
+Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.51it/s]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.53it/s]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.65it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.17it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.85it/s]
+
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:03,  1.12it/s]
+Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:02,  1.33it/s]
+Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.42it/s]
+Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  1.57it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.08it/s]
+Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  1.70it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+[e0012] arm knap:5.155: save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals idx 7 {'idx': '7', 'budget': '5.155', 'who': '5.155:knap'}
+Traceback (most recent call last):
+  File "/NAS/SJ/actquant/search/tests/rloop/e0012_shuffle.py", line 106, in <module>
+    for v in VALUES: tid1(v)
+                     ^^^^^^^
+  File "/NAS/SJ/actquant/search/tests/rloop/e0012_shuffle.py", line 104, in tid1
+    g = tok(' ' + s, add_special_tokens=False)['input_ids']; assert len(g) == 1, ('answer not single-token', s, g); return g[0]
+                                                                    ^^^^^^^^^^^
+AssertionError: ('answer not single-token', 'falcon', [25484, 443])
+script/cleanup.sh activated
+[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1701739_31613
+leesangjun_actquant_1701739_31613
+leesangjun_actquant_1701739_31613
+Total reclaimed space: 0B
+Total reclaimed space: 0B
+__RLOOP_T1 1796240942

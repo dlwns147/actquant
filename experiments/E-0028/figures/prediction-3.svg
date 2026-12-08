@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" font-family="sans-serif">
+<rect width="420" height="220" fill="#ffffff"/>
+<text x="48" y="16" font-size="12" fill="#52514e">reversal_S_upper95_if_exposed (lower is predicted)</text>
+<line x1="48" x2="404" y1="nan" y2="nan" stroke="#dddcd7"/>
+<text x="42" y="nan" font-size="11" text-anchor="end" fill="#7a7974">nan</text>
+<text x="42" y="nan" font-size="11" text-anchor="end" fill="#7a7974">nan</text>
+<circle cx="137.0" cy="nan" r="4.5" fill="#2a78d6"/>
+<line x1="117.0" x2="157.0" y1="nan" y2="nan" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="137.0" y="198" font-size="12" text-anchor="middle" fill="#52514e">key_lean</text>
+<text x="137.0" y="212" font-size="11" text-anchor="middle" fill="#7a7974">mean nan · n=1</text>
+<circle cx="315.0" cy="nan" r="4.5" fill="#888780"/>
+<line x1="295.0" x2="335.0" y1="nan" y2="nan" stroke="#888780" stroke-width="2.5"/>
+<text x="315.0" y="198" font-size="12" text-anchor="middle" fill="#52514e">key_rich</text>
+<text x="315.0" y="212" font-size="11" text-anchor="middle" fill="#7a7974">mean nan · n=1</text>
+<text x="404" y="16" font-size="12" text-anchor="end" fill="#7a7974">no data</text>
+</svg>

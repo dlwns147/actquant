@@ -1,0 +1,11052 @@
+{
+"knapsack|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.0,
+"recorded": 34.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 28.0,
+"recorded": 28.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 26.2,
+"recorded": 26.2,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.42,
+"recorded": 34.42,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|10|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 37.71,
+"recorded": 37.71,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|11|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.87,
+"recorded": 36.87,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|12|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 41.32,
+"recorded": 41.32,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|13|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 39.23,
+"recorded": 39.23,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|14|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 43.13,
+"recorded": 43.13,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|15|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.47,
+"recorded": 42.47,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|16|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|17|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 41.08,
+"recorded": 41.08,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|18|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.86,
+"recorded": 40.86,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|19|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 26.0,
+"recorded": 26.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 26.0,
+"recorded": 26.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 24.0,
+"recorded": 24.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 23.81,
+"recorded": 23.81,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.16,
+"recorded": 34.16,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 29.51,
+"recorded": 29.51,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 33.19,
+"recorded": 33.19,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.18,
+"recorded": 34.18,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.63,
+"recorded": 32.63,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 37.83,
+"recorded": 37.83,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.42,
+"recorded": 34.42,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|8|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.75,
+"recorded": 30.75,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 99.0,
+"recorded": 99.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 51.5,
+"recorded": 51.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 83.5,
+"recorded": 83.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 53.5,
+"recorded": 53.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 57.0,
+"recorded": 57.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 42.22,
+"recorded": 42.22,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 65.5,
+"recorded": 65.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 91.0,
+"recorded": 91.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|13|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 93.5,
+"recorded": 93.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 22.5,
+"recorded": 22.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 54.5,
+"recorded": 54.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 30.5,
+"recorded": 30.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 30.5,
+"recorded": 30.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 24.76,
+"recorded": 24.76,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 72.5,
+"recorded": 72.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 58.5,
+"recorded": 58.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 79.0,
+"recorded": 79.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|1|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 79.5,
+"recorded": 79.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 98.5,
+"recorded": 98.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 82.5,
+"recorded": 82.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 56.5,
+"recorded": 56.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 36.99,
+"recorded": 36.99,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 81.5,
+"recorded": 81.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 67.5,
+"recorded": 67.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 88.5,
+"recorded": 88.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|7|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 88.5,
+"recorded": 88.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 50.5,
+"recorded": 50.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 57.5,
+"recorded": 57.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 33.91,
+"recorded": 33.91,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 81.5,
+"recorded": 81.5,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"knapsack|m_helmet200_a100|9|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 90.5,
+"recorded": 90.5,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 20.0,
+"recorded": 20.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.0,
+"recorded": 30.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 14.81,
+"recorded": 14.81,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.0,
+"recorded": 34.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 26.97,
+"recorded": 26.97,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.47,
+"recorded": 30.47,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.65,
+"recorded": 34.65,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.66,
+"recorded": 38.66,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.35,
+"recorded": 38.35,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 39.18,
+"recorded": 39.18,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.94,
+"recorded": 40.94,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.28,
+"recorded": 38.28,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|8|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 41.08,
+"recorded": 41.08,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"grid|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.0,
+"recorded": 30.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 28.96,
+"recorded": 28.96,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 29.13,
+"recorded": 29.13,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.55,
+"recorded": 36.55,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 37.36,
+"recorded": 37.36,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.97,
+"recorded": 36.97,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 39.86,
+"recorded": 39.86,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 43.72,
+"recorded": 43.72,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.58,
+"recorded": 40.58,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.24,
+"recorded": 44.24,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|8|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.05,
+"recorded": 40.05,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"s0le|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 59.0,
+"recorded": 59.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 31.5,
+"recorded": 31.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 63.0,
+"recorded": 63.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 34.5,
+"recorded": 34.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 35.0,
+"recorded": 35.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 29.44,
+"recorded": 29.44,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 73.0,
+"recorded": 73.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 59.5,
+"recorded": 59.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 76.5,
+"recorded": 76.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|0|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 81.5,
+"recorded": 81.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 99.5,
+"recorded": 99.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 47.0,
+"recorded": 47.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 47.5,
+"recorded": 47.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 38.97,
+"recorded": 38.97,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 76.5,
+"recorded": 76.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 61.5,
+"recorded": 61.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 85.5,
+"recorded": 85.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|3|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 89.5,
+"recorded": 89.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 50.5,
+"recorded": 50.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 84.5,
+"recorded": 84.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 55.5,
+"recorded": 55.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 36.48,
+"recorded": 36.48,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 81.0,
+"recorded": 81.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 60.5,
+"recorded": 60.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 88.5,
+"recorded": 88.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|4|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 89.5,
+"recorded": 89.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|json_kv": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 99.5,
+"recorded": 99.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|kilt_nq": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|kilt_triviaqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 82.5,
+"recorded": 82.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|kilt_hotpotqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 52.5,
+"recorded": 52.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|kilt_popqa": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 55.0,
+"recorded": 55.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|msmarco_rerank_psg": {
+"setting": [
+200,
+200
+],
+"n": 123,
+"hash_match": 123,
+"score_is_metric": 123,
+"rescore_equal": 123,
+"mean": 42.33,
+"recorded": 42.33,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|icl_trec_coarse": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 71.5,
+"recorded": 71.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|icl_trec_fine": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 59.0,
+"recorded": 59.0,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|icl_banking77": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 89.5,
+"recorded": 89.5,
+"recorded_equal": true
+},
+"s0le|m_helmet200_a100|6|icl_clinic150": {
+"setting": [
+200,
+200
+],
+"n": 200,
+"hash_match": 200,
+"score_is_metric": 200,
+"rescore_equal": 200,
+"mean": 91.5,
+"recorded": 91.5,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 20.0,
+"recorded": 20.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.0,
+"recorded": 30.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.78,
+"recorded": 30.78,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 28.45,
+"recorded": 28.45,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.97,
+"recorded": 34.97,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 33.59,
+"recorded": 33.59,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 37.54,
+"recorded": 37.54,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.42,
+"recorded": 40.42,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 35.72,
+"recorded": 35.72,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.12,
+"recorded": 38.12,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.98,
+"recorded": 38.98,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"rjsd|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.0,
+"recorded": 36.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 24.69,
+"recorded": 24.69,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 37.05,
+"recorded": 37.05,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 33.33,
+"recorded": 33.33,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 35.99,
+"recorded": 35.99,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.38,
+"recorded": 36.38,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.86,
+"recorded": 40.86,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 68.0,
+"recorded": 68.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.27,
+"recorded": 42.27,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.56,
+"recorded": 42.56,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|8|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.82,
+"recorded": 42.82,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"sgap|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 16.0,
+"recorded": 16.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.0,
+"recorded": 34.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 27.52,
+"recorded": 27.52,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 72.0,
+"recorded": 72.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 35.41,
+"recorded": 35.41,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 35.22,
+"recorded": 35.22,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.61,
+"recorded": 38.61,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.74,
+"recorded": 34.74,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 36.03,
+"recorded": 36.03,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.7,
+"recorded": 38.7,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.36,
+"recorded": 40.36,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.03,
+"recorded": 42.03,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"genome|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.0,
+"recorded": 34.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.0,
+"recorded": 40.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 32.0,
+"recorded": 32.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 23.11,
+"recorded": 23.11,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 70.0,
+"recorded": 70.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|0|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.0,
+"recorded": 34.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 74.0,
+"recorded": 74.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.0,
+"recorded": 42.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 30.74,
+"recorded": 30.74,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|1|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 98.0,
+"recorded": 98.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 46.0,
+"recorded": 46.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.0,
+"recorded": 38.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|2|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 33.45,
+"recorded": 33.45,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|3|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 62.0,
+"recorded": 62.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 34.17,
+"recorded": 34.17,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 88.0,
+"recorded": 88.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|4|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 44.0,
+"recorded": 44.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 40.86,
+"recorded": 40.86,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 78.0,
+"recorded": 78.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|5|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 54.0,
+"recorded": 54.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 39.15,
+"recorded": 39.15,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 80.0,
+"recorded": 80.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|6|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 60.0,
+"recorded": 60.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 42.28,
+"recorded": 42.28,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 92.0,
+"recorded": 92.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|7|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 96.0,
+"recorded": 96.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 82.0,
+"recorded": 82.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 52.0,
+"recorded": 52.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 58.0,
+"recorded": 58.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 38.89,
+"recorded": 38.89,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 64.0,
+"recorded": 64.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 86.0,
+"recorded": 86.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|8|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|json_kv": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 100.0,
+"recorded": 100.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|kilt_nq": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 48.0,
+"recorded": 48.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|kilt_triviaqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 84.0,
+"recorded": 84.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|kilt_hotpotqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 50.0,
+"recorded": 50.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|kilt_popqa": {
+"setting": [
+50,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 56.0,
+"recorded": 56.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|msmarco_rerank_psg": {
+"setting": [
+100,
+50
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 41.02,
+"recorded": 41.02,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|icl_trec_coarse": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 76.0,
+"recorded": 76.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|icl_trec_fine": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 66.0,
+"recorded": 66.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|icl_banking77": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 90.0,
+"recorded": 90.0,
+"recorded_equal": true
+},
+"cpf|m_helmet50_a100|9|icl_clinic150": {
+"setting": [
+50,
+0
+],
+"n": 50,
+"hash_match": 50,
+"score_is_metric": 50,
+"rescore_equal": 50,
+"mean": 94.0,
+"recorded": 94.0,
+"recorded_equal": true
+}
+}

@@ -1,0 +1,10 @@
+- file: figures/paired_diff.png
+  title: Grid minus knapsack per task at each memory cap
+  caption: Points are exact panel differences over 100 question clusters per task (seed 0, greedy, one run per configuration); bars are two-sided 97.5% paired cluster-bootstrap intervals (10,000 draws); red = equal-weight six-task macro.
+  how_to_read: A macro bar entirely right of the dashed zero line means the grid leads at that cap; entirely left means the knapsack leads; crossing zero means unresolved.
+  claim: C-0073
+- file: figures/task_scores.png
+  title: Native task scores of the four configurations
+  caption: Mean native HELMET metric (%) over 100 clusters per task for each arm at each cap.
+  how_to_read: Compare adjacent bars within a task; differences are the per-task values in paired_diff.png.
+  claim: C-0073

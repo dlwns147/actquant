@@ -1,0 +1,11 @@
+# Round 16 brief — GAP-FINDING ROUND (no PoCs). Fresh session, WITH the record, sealed (write before reading any R16_claude file).
+User (verbatim, 12-02): "do we consider finding research gaps, observations, and suggesting hypothesis importantly? it is the most important part".
+User goal (excerpt): theory-based, efficient and effective search methods / search metrics (excluding J variants) for mixed-precision W / KV (+ ThinK pruning) allocation of long-context LLMs, leading to better benchmark results than grid and knapsack baselines; analyse with tokens, logits and every clue.
+READ FIRST: twin/codex/LEDGER.md and PROTOCOL.md (project-rules block). You may grep search/PROJECT.md and read raw result files.
+Task (NO minimal PoCs this round; depth over breadth):
+1. OBSERVATIONS (8-12): facts from the raw data with numbers and file paths. Go BEYOND the knapsack-vs-s0le losing cells: across budgets, models (Qwen3, Llama), lengths (16K-128K), tasks, generated tokens, logits, search traces (archive / iter stats), cost. Mark each as robust (replicated / CI) or fragile.
+2. RESEARCH GAPS (3-5): for each, do a real literature search (web; 2023-2026; mixed-precision quantization search, KV-cache quantization / eviction, proxy metrics for LLM compression, Bayesian / multi-fidelity NAS, evaluation of compressed LLMs on long context). Give the closest papers with arXiv ids, verified, and state EXACTLY what they do and what is missing that our observations require. No 'novelty unverified'.
+3. HYPOTHESES (3-5): each DERIVED from specific observations + a theory (state it), with what it predicts that the competing explanations do not, and how it would be falsified in principle (no PoC design yet). Rank them by expected value for the goal, with reasons.
+4. Self-critique: which of your observations are selection effects of how the project chose what to measure.
+Rules (check first): no J variants; knapsack baseline only (no hybrids / part swaps / allocation-matched configs); no additivity / decomposition; no racing; no benchmark data in calibration or selection; one procedure for every model and length; nothing heuristic or incremental.
+Do not read sbatch/, ~/.ssh, ~/.claude, ~/.codex/auth.json, or any twin/codex/R16_claude* file.

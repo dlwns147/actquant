@@ -1,0 +1,77 @@
+iteration: 7
+from_stage: S1
+next: S7
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S7
+      focus:
+      - C-0031
+      reason: 'Run the locked E-0004 replay (zero GPU-hours, a few CPU-hours): resample
+        the stored knapsack vs prose-fidelity (s0le) paired scores with every repeat
+        of a question drawn together, to test C-0031 (repeated questions made the
+        archived 5.155 GiB interval of +0.11 to +1.60 macro points too narrow).'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S7
+      focus:
+      - C-0031
+      reason: Run E-0004 to test whether the 95% confidence interval for knapsack’s
+        advantage over the prose-selected configuration includes zero at 5.155 GiB
+        when repeated questions are sampled together. Positive lower bounds at both
+        5.155 and 5.762 GiB would refute C-0031.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0031
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T03
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 1500
+  gpu_h_used: 0
+  usd_cap: null
+  usd_used: 31.4427
+  tokens_cap: null
+  tokens_in: 32005534
+  tokens_out: 481104
+  agent_secs: 22386.9
+synthesis:
+  iter: 7
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.8.0
+prompts_sha: b66a26d87232
+t: '2026-12-03T02:26:38'

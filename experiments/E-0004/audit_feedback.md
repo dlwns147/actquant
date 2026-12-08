@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- All six records in experiment/results/jobs.jsonl, lines 1–6, name scheduler logs that are absent from experiment/results/jobs/, which contains six submission scripts. The execution report explicitly says the original logs are present. The final application manifest supplies a matching script digest and output path, but its scheduler job ID is null. Restore the six named logs and check their invocation and output paths against the register before accepting measured-run provenance. [OBS:experiment/results/jobs.jsonl] [OBS:experiment/results/jobs/] [OBS:experiment/results/final/run_manifest.json] [OBS:experiment/exec_report.md]

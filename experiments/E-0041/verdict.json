@@ -1,0 +1,8 @@
+{
+  "verdict": "hold",
+  "why": "between win and kill, or a row without data: robust_extra_record_on_both_traces cross_cap_repair = 0 (> 0.5: not met); neither_trace_has_positive_record_advantage cross_cap_repair = 0 (> 0.5: not met)",
+  "claims": [
+    "C-0140"
+  ],
+  "t": "2026-12-04T17:32:33"
+}
