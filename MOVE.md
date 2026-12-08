@@ -11,8 +11,8 @@ helpers (03:2x) and will not run again until the user says so.
    NOT git clones, and the search_tf5 copy was cut off (its tar pipe was killed 12-09 03:3x; it had been blocking
    aqrl_main for 40 min). Remove both copies and clone instead:
    `git clone -b rloop-records git@github.com:dlwns147/actquant /NAS/SJ/actquant/rloop` and
-   `git clone -b search-tf5 git@github.com:dlwns147/actquant /NAS/SJ/actquant/search_tf5_git` then move the inner
-   search_tf5/ into place (the branch holds the folder at its root). Never touch the other folders in /NAS/SJ/actquant.
+   `git clone -b search-tf5 git@github.com:dlwns147/actquant /NAS/SJ/actquant/search_tf5` (each branch holds its
+   folder's contents at the repository root). Never touch the other folders in /NAS/SJ/actquant.
    Template clone: `git clone git@github.com:dlwns147/ai-research-loop-template /NAS/SJ/ai-research-loop-template`.
 3. Open Claude in /NAS/SJ/actquant/rloop: .claude/settings.json prints the Resume. process/sites.md "## gs15" is this
    machine's block (sites.py name may print the container id: add it to the block's names if NEW SITE shows).
