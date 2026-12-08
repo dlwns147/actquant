@@ -6,3 +6,13 @@ scripts/packet.py crashes (IsADirectoryError in shutil.copy2) when a folder it c
 launch-check packets for one experiment failed at build() line 64 until each symlink name was passed with --exclude.
 Smallest fix: in build(), for a symlink that resolves to a directory, either copy the tree (copytree of the resolved
 path, under the size limits) or skip it and print "skipped symlinked dir <path>"; never crash.
+
+## score.py: one-aggregate-unit decision rows and count-based kills (12-09)
+A prereg whose decision rows are single aggregate statistics (bootstrap bounds over events, unit "all") is flagged
+"one-unit row" on the full-results path -> invalid; with zero events the bound rows are undefined and a registered
+count-based kill becomes hold. Evidence: E-0044 exec_7 report. Smallest fix: allow a registered aggregate unit
+(prereg `unit: aggregate`), and let a complete count-based kill row stand when other rows are undefined.
+
+## claude -p executor processes stay alive after their result line (12-09)
+Four `ex` calls wrote their final "result" event and kept running (pid alive 20+ min), so watch.py woke them as
+stalled. Smallest fix: ex/cresult or watch.py treat a stream whose last event is type "result" as ended (and kill the pid).

@@ -12,6 +12,8 @@ rk = json.load(open(f'{a.rank}/rank.json')); eps = {e['arch_hash']: e for e in j
 obj = {}
 for x in open(a.obj):
     r = json.loads(x)
+    # fix round 4: only the registered complete-window objective on all 16 windows (16,383 positions each) may lock
+    assert r.get('objective') == 'complete_window' and r.get('n_windows') == 16 and r.get('n_positions_per_window') == [16383] * 16, (r['name'], r.get('objective'), r.get('n_windows'))
     if r.get('repeat', 0) == 0: obj.setdefault(r['arch_hash'], r)
 inc = next(h for h, e in eps.items() if e['name'] == 'incumbent')
 lock = {}

@@ -7,19 +7,11 @@ Updated: 2026-12-09 07:25 KST
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
 - User 12-09 (D-047; §1 main topic): continue here, hourly check + kit pull, keep GPUs busy with gated ideas; **hybrid-model
   W/KV quantization is the main interest** -> T-4 active and first (Q-005 closed). Reply owed: none beyond this turn.
-- 07:0x KST: the earlier executors had died (container restart). All three had reached `ready`; launch_1 checks
-  (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
-  2,3,4), E-0038 launch_2 false (HELMET absent, complete-window objective, JSD floor) -> exec_8 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
-- User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
-  built on it. Answered 12-09: benchmark-free not required; score must reflect what drives each benchmark.
-- User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B at /SSD/huggingface/Qwen/Qwen3.5-2B (D-051: models go to /SSD/huggingface;
-  move Qwen3.5-4B / Llama from /SSD/actquant_rloop/models after E-0049/E-0051 end);
-  hybrid baselines = related work: Codex reader scouts/261208-2229-hybrid-baselines -> propose the comparator set to the user.
-- Lanes 22:23 UTC: GPUs 0-5 idle but held by the fix-round executors (their smokes); idle order (a)-(c) empty, (d) done:
-  batch 3t3O ended (3 candidates) -> Codex gate running; prGv Codex gate: K1 (calibration) PARK strong, K3 (horizon state
-  bits, T-4) PARK strong, K2 REJECT -> Claude gate running on K1, K3; PARK both -> feasibility checks fill GPUs.
-- T-4: E-0049 exec_5 (Opus, GPUs 6,7) = re-issue of exec_4 (byte-matched GGA arm after audit_2 fail) -> rescore,
-  audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
+- 22:40 UTC: E-0044 exec_7 ready (hash ca46883f) -> launch_2 (verdict path results/registered_verdict.json: score.py cannot
+  score one-unit rows, PI note calls/pi_scoring_note.md); GPUs 2-4. E-0051 exec_6 ready -> PI: J = all 512 positions
+  (project J), no predictions block is fine (engineering) -> exec_7 Sonnet small fix (GPUs 0,1) -> launch_2.
+  E-0038 exec_8 (GPU 5, HELMET copy). Executors linger after their result line (kill pid; kit issue pending).
+- T-4: E-0049 byte-matched shards E-0049-bm-s0..s5 running on GPUs 6,7 (end ~23:25 UTC) -> finalize, rescore, audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.
 - D-049: GPU + result checks every <=30 min (probe site_status.gs15-nas.sh: free GPU = idle lane, 10 min). Armed wait: watch.py --until 22:45 UTC; full hourly check 23:05 (kit pull,
