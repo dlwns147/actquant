@@ -15,4 +15,13 @@
 {"check": "K4 qwen3 complete, its criteria as in K0", "expected": true, "actual": true, "ok": true}
 {"check": "K4 score.py rows: llama not met, value 0 on every llama unit", "expected": ["not met", 0.0], "actual": ["not met", 0.0], "ok": true}
 {"check": "K5 tie in fake, broken in packed: identical / tau_b / pass", "expected": [false, null, false], "actual": [false, null, false], "ok": true}
+{"check": "K7 NaN packed J: c1_rank_gov unevaluable, names (b3_g32_t1, packed), fails", "expected": [true, [["b3_g32_t1", "packed"]], false], "actual": [true, [["b3_g32_t1", "packed"]], false], "ok": true}
+{"check": "K7 c2 fails, lists b3_g32_t1/gov undefined", "expected": [false, [["b3_g32_t1", "gov"]]], "actual": [false, [["b3_g32_t1", "gov"]]], "ok": true}
+{"check": "K7 c4 fails naming b3_g32_t1", "expected": [false, ["b3_g32_t1"]], "actual": [false, ["b3_g32_t1"]], "ok": true}
+{"check": "K7 other llama criteria and qwen3 as in K0", "expected": true, "actual": true, "ok": true}
+{"check": "K7 acceptance per-unit rows c1_rank_gov / c2 gov b3_g32_t1 / c4 = 0", "expected": [0.0, 0.0, 0.0], "actual": [0.0, 0.0, 0.0], "ok": true}
+{"check": "K8 fake J 0: rel_diff None, c2 fails listing (b2_g128_t1, wiki) undefined", "expected": [null, false, [["b2_g128_t1", "wiki"]]], "actual": [null, false, [["b2_g128_t1", "wiki"]]], "ok": true}
+{"check": "K8 other llama criteria (except c1_rank_wiki, whose fake order changed) and qwen3 as in K0", "expected": true, "actual": true, "ok": true}
+{"check": "K9 sanity NaN: c4 fails, qwen3 names s0le6, llama names b2_g128_t1", "expected": [false, ["s0le6"], false, ["b2_g128_t1"]], "actual": [false, ["s0le6"], false, ["b2_g128_t1"]], "ok": true}
+{"check": "K9 every other criterion as in K0", "expected": true, "actual": true, "ok": true}
 KNOWN_ANSWER PASS

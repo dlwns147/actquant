@@ -151,3 +151,29 @@ results/smoke/known_answer.txt): KNOWN_ANSWER PASS, all 17 checks. K0 now: both 
 (scratch copy with a predictions block) llama 1.0 met, qwen3 1.0 met. K1 packed J of llama/b3_g32_t1 := fake x 1.05 ->
 rel_diff +0.0500 gov and wiki, c2 fails with b3_g32_t1 listed; K2 diff_pp -50.0; K3 tau_b -1, c1 fails; K4 incomplete
 -> no finalize.done; K5 tie broken -> c1 fails; K6 packed := fake -> promote.
+
+## exec_8 (launch_2.md issues 1-3: NaN / undefined values)
+Changes: finalize.py: (1) c1: a nonfinite configuration mean J (either mode) makes that model x corpus ranking
+`unevaluable` (pass false, `nonfinite_mean_J` names configuration and mode), no rank is computed, and the entry goes
+into c4; acceptance.json is always written. (2) c2: iterates over every expected configuration x corpus; a ratio that is
+missing, nonfinite or undefined (fake mean J = 0) is listed in `c2_rel_J.undefined` and `fails`; pass needs a finite
+ratio <= 2% for all of them. (4) c4 also fails on nonfinite row values (independent of the row 'nan' flag), on the
+nonfinite mean J of (1), and on sanity nonfinite values (sanity.json `nonfinite` list, or, for files without it, any
+nonfinite number anywhere in sanity.json / info.json sanity); `failing_cfgs` names the configurations.
+run51.py phase_sanity: records per layer `nonfinite_packed` / `nonfinite_fake` counts of the compared K / V, and a
+`nonfinite` list (by configuration: cache layer, prefill / decode logits per mode, logit max-abs differences); a NaN
+rel_mean is no longer hidden by max() in `worst`. Additive only (no change to any scored value); not re-run on GPU
+(syntax check only): the smoke's sanity.json files are read by finalize.py's value scan instead.
+
+Known-answer cases added (code/known_answer.py, through finalize.py and score.py on copies of the smoke raw;
+results/smoke/known_answer.txt, all 26 checks PASS incl. K0-K6 unchanged):
+| case | change | predicted | computed |
+|---|---|---|---|
+| K7 | llama/b3_g32_t1 gov packed J := NaN, row nan flag 0 | finalize rc 0; c1_rank_gov unevaluable naming (b3_g32_t1, packed), fails; c2 lists b3_g32_t1/gov undefined; c4 fails, failing_cfgs [b3_g32_t1]; per-unit rows c1_rank_gov / c2 gov b3_g32_t1 / c4 = 0; every other criterion and qwen3 as K0 | as predicted |
+| K8 | llama/b2_g128_t1 wiki fake J := 0 (packed > 0) | rel_diff None; c2 fails, undefined [(b2_g128_t1, wiki)]; others as K0 (c1_rank_wiki excluded: fake order changed) | as predicted |
+| K9 | qwen3/s0le6 sanity decode1_logit_maxabs := NaN with a `nonfinite` entry; llama/b2_g128_t1 sanity.json (old format) layers[0].k.rel_mean := NaN | c4 fails for both, failing_cfgs [s0le6] / [b2_g128_t1]; every other criterion as K0 | as predicted |
+
+Smoke re-finalized on this code (results/smoke/finalize_out.txt, rc 0): every criterion passes for both models, as in
+exec_7 (c2 max |rel J| qwen3 0.10%, llama 0.94%; c2 undefined [], c4 sanity_nonfinite [], nonfinite_row_values []);
+per_unit.jsonl 60 lines; score.py (results/smoke/score_out.txt): verdict none, lock_ok true, problem "no predictions
+block" (PI decision, exec_7). Code hash (exec_8): 5050f5965a874e80bfd905d612774d413cb48e6c031b06a8d443a5b28ce20c19.

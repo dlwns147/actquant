@@ -2,11 +2,12 @@ status: ready        # running | smoke_pending | done | failed | infeasible | bl
 
 # Report E-0051
 
-Pre-launch hand-over after the exec_7 fix round (PI decisions on exec_6 Problems 1-2: J = all 512 positions; no
-predictions block). Code hash `44679b3bea670979423dcbeac2424b70339fb1408828d20b4193c49c2e2c4054` (`find code -type f |
-sort | xargs sha256sum | sha256sum` in experiments/E-0051). J part of the smoke re-run on this code (E-0051-smoke5-*,
-rc 0), finalize.py on the smoke: every acceptance criterion passes for both models; known-answer contrast PASS
-(results/smoke/smoke.md, section exec_7). Full run: `bash code/launch.sh` (not launched), then `bash code/finalize.sh`.
+Pre-launch hand-over after the exec_8 fix round (launch_2.md issues 1-3: NaN / undefined values in finalize.py and
+run51.py phase_sanity). Code hash `5050f5965a874e80bfd905d612774d413cb48e6c031b06a8d443a5b28ce20c19` (`find code -type f |
+sort | xargs sha256sum | sha256sum` in experiments/E-0051). finalize.py re-run on the smoke: every acceptance criterion
+passes for both models (unchanged from exec_7); known-answer contrast PASS, 26 checks incl. new K7 (planted NaN J), K8
+(fake J = 0), K9 (NaN in sanity) (results/smoke/smoke.md, section exec_8). run51.py change is additive (sanity records
+nonfinite values) and was not re-run on GPU. Full run: `bash code/launch.sh` (not launched), then `bash code/finalize.sh`.
 
 ## Milestones
 - [x] code written: run51.py, prep_inputs.py, finalize.py, packed_ext.py (exec_2); csrc/packed3.cu, packed3.py,
@@ -20,6 +21,9 @@ rc 0), finalize.py on the smoke: every acceptance criterion passes for both mode
       known-answer contrast PASS (K0-K6, incl. the score.py path on a scratch copy with a predictions block)
 - [x] exec_7: J = all 512 positions (run51.py); J smoke re-run E-0051-smoke5-qwen3 (gpu0) / -llama (gpu1), rc 0;
       finalize.py, score.py, known-answer contrast re-run (PASS)
+- [x] exec_8: finalize.py c1 unevaluable on nonfinite mean J, c2 finite ratio for every expected configuration x
+      corpus, c4 incl. sanity / row nonfinite values; run51.py phase_sanity records nonfinite values; known-answer
+      K7-K9 added; smoke re-finalized (no GPU run)
 - [ ] full run launched (by the PI after the check: `bash code/launch.sh`)
 - [ ] done
 
@@ -109,6 +113,10 @@ No item where one mode is right and the other wrong occurred in the smoke.
   as search_tf5 utils/eval.py eval_loss does; the scored positions are the same.
 - **Resolved by the PI (exec_7 brief), score.py:** no predictions block — E-0051 is an engineering experiment; its
   acceptance is results/acceptance.json from finalize.py (as E-0048). score.py's verdict "none" is expected; no change.
+- **Fixed (exec_8), launch_2.md issues 1-3:** NaN mean J -> c1 unevaluable + c4 fail naming the configuration
+  (acceptance.json still written); zero / undefined fake J -> listed c2 failure; nonfinite sanity values -> c4. Known
+  answers K7-K9 pass. Open: run51.py's new sanity fields are untested on GPU (additive code; an exception there would
+  be caught per phase and fail c4 visibly, not silently).
 - (exec_5) jobs.jsonl: the launch / submitted lines of E-0051-smoke2-* carry host 5db169831d83 (hard-coded in the old job.sh);
   the container is now 163f1ef530de — a correction "note" line was appended; job.sh now records `hostname -s`.
 
@@ -150,6 +158,13 @@ No item where one mode is right and the other wrong occurred in the smoke.
   results/smoke/raw/E-0051-smoke5-* (new), results/smoke/raw/E-0051-smoke4-*/*/rows.jsonl (J rows removed),
   results/logs/E-0051-smoke5-{qwen3,llama}.log (new); report.md, jobs.jsonl. Nothing outside experiments/E-0051 changed.
 
+- 2026-12-09 exec_8: fix round on launch_2.md issues 1-3 (NaN / undefined values): finalize.py (c1 unevaluable +
+  c4 on nonfinite mean J; c2 finite ratio for every expected configuration x corpus; c4 reads sanity and row nonfinite
+  values), run51.py phase_sanity (nonfinite list), known_answer.py (K7-K9). No GPU job. finalize.py, score.py,
+  known_answer.py on the smoke. Files: code/finalize.py, code/run51.py, code/known_answer.py (changed);
+  results/smoke/{smoke.md, per_unit.jsonl, outputs.jsonl, metrics.json, acceptance.json, breakdown.md, finalize.done,
+  finalize_out.txt, score_out.txt, known_answer.txt} (rewritten); report.md. Nothing outside experiments/E-0051 changed.
+
 ## Cleanup
 - Deleted (exec_5): /SSD/actquant_rloop/E-0051/nas/actquant/search_tf5/results/ (stray E-0051-smoke2 outputs, < 1 MB);
   results/smoke/raw/E-0051-smoke2-* (empty folders); the known-answer copy in the session scratchpad (the script
@@ -166,4 +181,7 @@ No item where one mode is right and the other wrong occurred in the smoke.
   their rows.jsonl (superseded by smoke5's all-512 J); code/__pycache__; the known-answer scratch copy and a breakdown
   copy in the session scratchpad. Left on purpose: results/smoke/raw/E-0051-smoke4-* (sanity / json / niah rows, cited by
   finalize.done) and -smoke5-* (J); /SSD/actquant_rloop/E-0051 (the full run needs it). No process of this call is
+  running.
+- Deleted (exec_8): code/__pycache__ (88 KB, from the syntax check); the known-answer scratch copies and output copy
+  in the session scratchpad. Left on purpose: everything listed above for the full run. No process of this call is
   running.

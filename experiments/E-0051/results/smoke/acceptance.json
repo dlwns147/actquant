@@ -1,12 +1,12 @@
 {
  "llama": {
   "per_config": {
-   "b2_g128_t1": {
-    "c2_rel_gov": 0.009430581800537336,
-    "c2_rel_wiki": 0.005720226459100624,
+   "b3_g32_t1": {
+    "c2_rel_gov": -0.0017782309042414526,
+    "c2_rel_wiki": 0.00031192729995262793,
     "c3_json": {
-     "fake": 0.0,
-     "packed": 0.0,
+     "fake": 1.0,
+     "packed": 1.0,
      "diff_pp": 0.0,
      "ci95_pp": [
       0.0,
@@ -25,12 +25,12 @@
      "pass_": true
     }
    },
-   "b3_g32_t1": {
-    "c2_rel_gov": -0.0017782309042414526,
-    "c2_rel_wiki": 0.00031192729995262793,
+   "b2_g128_t1": {
+    "c2_rel_gov": 0.009430581800537336,
+    "c2_rel_wiki": 0.005720226459100624,
     "c3_json": {
-     "fake": 1.0,
-     "packed": 1.0,
+     "fake": 0.0,
+     "packed": 0.0,
      "diff_pp": 0.0,
      "ci95_pp": [
       0.0,
@@ -140,6 +140,7 @@
     ]
    ],
    "fails": [],
+   "undefined": [],
    "pass_": true,
    "pass_computed": true
   },
@@ -162,6 +163,10 @@
   "c4_no_error_nan": {
    "errors": [],
    "nan": [],
+   "nonfinite_row_values": [],
+   "sanity_nonfinite": [],
+   "nonfinite_mean_J": [],
+   "failing_cfgs": [],
    "pass_": true,
    "pass_computed": true
   },
@@ -271,6 +276,7 @@
     ]
    ],
    "fails": [],
+   "undefined": [],
    "pass_": true,
    "pass_computed": true
   },
@@ -293,6 +299,10 @@
   "c4_no_error_nan": {
    "errors": [],
    "nan": [],
+   "nonfinite_row_values": [],
+   "sanity_nonfinite": [],
+   "nonfinite_mean_J": [],
+   "failing_cfgs": [],
    "pass_": true,
    "pass_computed": true
   },

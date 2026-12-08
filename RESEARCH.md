@@ -7,8 +7,8 @@ Updated: 2026-12-09 07:25 KST
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
 - User 12-09 (D-047; §1 main topic): continue here, hourly check + kit pull, keep GPUs busy with gated ideas; **hybrid-model
   W/KV quantization is the main interest** -> T-4 active and first (Q-005 closed). Reply owed: none beyond this turn.
-- 23:10 UTC lanes: GPUs 0,1 E-0051 (exec_7 ready -> launch_2 Codex check) + E-0053 exec_1 (Opus; C-0147 feasibility,
-  small GPU smoke); 2-4 E-0044 exec_8 (Sonnet fix after launch_2 false: scorer overrun, prompt length, hash); 5 E-0038
+- 23:10 UTC lanes: GPUs 0,1 E-0051 (exec_8 ready -> launch_3 Codex check) + E-0053 exec_1 (Opus; C-0147 feasibility,
+  small GPU smoke); 2-4 E-0044 exec_9 (Sonnet fix after launch_3: replay exact-match, short hex run); 5 E-0038
   exec_8 (HELMET copy, objective); 6,7 E-0049 bm shards. (d) batch scouts/261208-2306-leV0 (T-1 per-benchmark
   mechanisms, user criterion) running. Gates: prGv -> C-0147 adopted (K1), K3 not (Claude reason wins); 3t3O K3
   (KV handoff) Claude REJECT -> 3t3O adopted 0. E-0038 RUNNING E-0038-full-tf5 (GPU 5, ~2 h; launch_3 issue = pre-lock exposure: distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> finalize, score, audit; E-0051 launch_2 false (NaN
