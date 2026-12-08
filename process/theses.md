@@ -5,7 +5,7 @@ A thesis is the field-level question a paper would answer, not a topic. Every ad
 decisions.jsonl row for the user (it does not block work on the other theses). Retired theses move to the bottom.
 T-1..T-3 opened 12-07 by the PI from CHARTER §1 and the engine threads T13 / T15-T19; the user confirms (Q-001).
 
-## T-1 · What a benchmark-free search metric must measure · active, Transformer priority (user 12-09, CHARTER §2a: score first, search method built on it) · opened 2026-12-07
+## T-1 · What a search metric must measure to reflect each benchmark (benchmark-free dropped 12-09) · active, Transformer priority (user 12-09, CHARTER §2a: score first, search method built on it) · opened 2026-12-07
 - Question: mixed-precision LLM compression (weights + KV cache + KV pruning) is selected by fidelity to the FP16 model (KL / JSD / hidden-state error on calibration text); why does an allocation with WORSE fidelity win the downstream decisions, and what quantity predicts it?
 - Competing accounts: (a) fidelity is right but noisy (better estimation fixes it); (b) decisions depend on error reaching specific decision tokens / answer identity (copy suffixes, class labels, abstention), which average fidelity on prose does not weight; (c) some errors help (compression corrects FP16 errors).
 - Strongest prior result: KL / JSD-guided mixed-precision search (HAWQ / sensitivity-based, AMQ / EvoPress style) and "Accuracy is not all you need" (arXiv:2407.09141: flips cancel in aggregate accuracy); none explains a fidelity-ranking reversal at matched memory.

@@ -17,7 +17,7 @@ solve
 
 ## 3. Scope / Non-goals
 **In scope**
-- New benchmark-free search metrics. Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
 - New search or selection METHODS over the W / KV / pruning space.
 - Diagnostics on existing intact configurations that explain why a baseline wins, with tokens, logits and generated outputs as evidence.
 - Prospective selection trials, with picks locked before fresh verdict items are scored.
@@ -31,7 +31,7 @@ solve
   - priors derived from them;
   - "why" ablations built from them.
   The knapsack is an unchanged comparator only.
-- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis.
+- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis. (§2a 2026-12-09: task-format inputs of a benchmark may be used; the items that judge a locked pick stay held out.)
 - Additivity / decomposition / rate-distortion / Lagrangian analyses of the loss.
 - Racing, successive elimination or partial-document scoring of candidates.
 - Heuristic, easy or incremental ideas: hand-tuned constants, bins, margins, model-specific fixes.
@@ -52,6 +52,9 @@ solve
 
 - 2026-12-09 · hybrid · "2b 로하고 hybrid 는 기준선을 knapsack grid 말고 관련 연구 부터 찾아서 제안, knapsack grid는 tf쪽 기준선임"
   - acted on: hybrid development model = Qwen3.5-2B (verdicts on Qwen3.5-4B); hybrid baselines are the strongest published hybrid / SSM quantization and allocation methods, found by a literature search and proposed to the user; knapsack and grid stay the Transformer baselines only.
+
+- 2026-12-09 · Transformer · "benchmark free 여부는 크게 상관 없고 어쨋든 benchmark 마다의 특성 (데이터 같은 걸 말하는게 아니라 실제로 무었때문에 성능이 오르는지)를 반영할수 있기만 하면 됨"
+  - acted on: benchmark-free is no longer required. A score counts when it captures, per benchmark, the mechanism that actually moves that benchmark's score (what makes accuracy rise or fall: e.g. copy fidelity of records, class-decision shifts, abstention, length / termination), not when it fits benchmark data. Task-format inputs may be used; the fresh items that judge a locked pick stay held out (validity, not a scope rule). Score quality is read per benchmark.
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
@@ -120,7 +123,7 @@ Full record: `context/LEDGER.md` (every attempt with outcome), `context/PROJECT_
 - **Length.** Llama's lead grows 16K→64K. Qwen3 shows recall losses at 32K. Every historical 128K box pick overspent.
 
 ## 7. Success criteria for this charter
-A frozen, benchmark-free procedure (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
 - fresh knapsack-independent candidate pools;
 - fresh verdict items;
 - simultaneous positive lower bounds at 5.155 and 5.762 on Qwen3;
@@ -148,3 +151,4 @@ Results are reported per task with tokens and logits. A mechanism supported by a
 - 2026-12-09 · §1: main research topic = hybrid-model W/KV quantization (user, verbatim; a research topic, not a directive).
 - 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
 - 2026-12-09 · §2a: hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B (user, verbatim).
+- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.

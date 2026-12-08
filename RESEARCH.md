@@ -11,7 +11,7 @@ Updated: 2026-12-09 07:25 KST
   (Codex) all ok_to_launch: false -> fix rounds running: E-0051 exec_6 (Opus, GPUs 0,1), E-0044 exec_7 (Opus, GPUs
   2,3,4), E-0038 exec_7 (Sonnet, GPU 5). When each ends: cresult + report.md; `ready` -> launch_2 check -> launch.
 - User 12-09 (CHARTER §2a): Transformer side = an efficient, effective score per benchmark first (T-1), search method
-  built on it. Owed: user answer on per-task unlabelled inputs for scores (train-split prompts allowed?).
+  built on it. Answered 12-09: benchmark-free not required; score must reflect what drives each benchmark.
 - User 12-09 (CHARTER §2a): hybrid dev model Qwen3.5-2B (download helper pi/dl_qwen35_2b -> /SSD/actquant_rloop/models/Qwen);
   hybrid baselines = related work: Codex reader scouts/261208-2229-hybrid-baselines -> propose the comparator set to the user.
 - Lanes 22:23 UTC: GPUs 0-5 idle but held by the fix-round executors (their smokes); idle order (a)-(c) empty, (d) done:
@@ -25,9 +25,9 @@ Updated: 2026-12-09 07:25 KST
   history, git push of rloop-records from this clone). Open decisions: Q-001-3, Q-007.
 
 ## Standing
-- Goal: a frozen benchmark-free search metric / method for W + KV + ThinK-pruning allocation whose locked picks beat
+- Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
-- Theses: T-1 what a benchmark-free metric must measure; T-2 why a structured allocation beats search at equal
+- Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal
   memory; T-3 do axis couplings / length reorder allocations; T-4 (proposed) hybrid / linear models.
 - Claims: C-0073 supported (E-0021: archived grid overspends its caps); C-0142 supported (E-0042). Comparator state:
   grid vs knapsack tie at 5.155 / 5.762 (E-0023). Uniform draws never reach the knapsack (E-0022, kill of C-0038).

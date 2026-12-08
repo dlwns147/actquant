@@ -2,7 +2,7 @@
 
 ## Project
 <!-- project:scope -->
-- Goal: a benchmark-free search metric / method beating knapsack AND grid at equal memory (CHARTER §1, §7).
+- Goal: a search metric (reflecting each benchmark's mechanism) / method beating knapsack AND grid at equal memory (CHARTER §1, §7).
   Directives -> process/directives.md
 <!-- /project:scope -->
 
