@@ -1,0 +1,85 @@
+==== run=qeft ====
+w_outlier : True, n_qeft_column : [0, 32, 64, 96, 128]
+q_proj_option : [(2, 0), (2, 32), (2, 64), (2, 96), (2, 128), (3, 0), (3, 32), (3, 64), (3, 96), (3, 128), (4, 0)]
+k_pruning_dim_option : [0, 16, 32, 48, 64]
+v_pruning_dim_option : [0, 16, 32, 48, 64]
+pass_idx_list : []
+qeft=True  archive N=10500  n_var=352
+encoded 10500 in 31s  |  batch=50  windows(train prefix)=[1650, 7150, 8450, 9100, 7100, 7450]
+
+-- window train A[:1650] -> test A[1650:1700]  (true loss [0.313,0.669]) --
+   rbf_cubic_e1e-6    RMSE= 0.0649 rho= 0.862 worst|err|= 0.163 ||c||inf=3.9e+13 (   1s)
+   rbf_cubic_e1e-3    RMSE= 0.1598 rho= 0.575 worst|err|= 0.434 ||c||inf=1.2e+14 (   1s)
+   rbf_cubic_e1e-2    RMSE= 0.1143 rho= 0.523 worst|err|= 0.317 ||c||inf=9.4e+13 (   1s)
+   rbf_linear         RMSE= 0.1703 rho= 0.403 worst|err|= 0.506 ||c||inf=1.1e+14 (   1s)  <== SPIKE
+   rbf_tps            RMSE= 0.4088 rho= 0.037 worst|err|= 1.031 ||c||inf=2.8e+14 (   1s)  <== SPIKE
+   sqrty_rbf_cubic    RMSE= 0.0593 rho= 0.886 worst|err|= 0.129 ||c||inf=1.6e+13 (   1s)
+   rbf_cubic_cap64    RMSE= 0.1221 rho= 0.777 worst|err|= 0.287 ||c||inf=2.5e+05 (   0s)
+   badd_quad          RMSE= 0.7625 rho= 0.492 worst|err|= 1.935                (   1s)  <== SPIKE
+   gam                RMSE= 1.5449 rho= 0.416 worst|err|= 3.678                (   1s)  <== SPIKE
+   carts              RMSE= 0.0973 rho= 0.827 worst|err|= 0.203                (   4s)
+   gp_iso             RMSE= 0.0805 rho= 0.793 worst|err|= 0.149                (   8s)
+   gp_ard             RMSE= 0.1106 rho= 0.815 worst|err|= 0.197                (   0s)
+
+-- window train A[:7150] -> test A[7150:7200]  (true loss [0.453,0.673]) --
+   rbf_cubic_e1e-6    RMSE= 0.0203 rho= 0.934 worst|err|= 0.042 ||c||inf=5.2e+12 (  46s)
+   rbf_cubic_e1e-3    RMSE= 0.0335 rho= 0.934 worst|err|= 0.101 ||c||inf=9.8e+12 (  51s)
+   rbf_cubic_e1e-2    RMSE= 0.0210 rho= 0.948 worst|err|= 0.052 ||c||inf=3.4e+12 (  45s)
+   rbf_linear         RMSE= 0.0431 rho= 0.892 worst|err|= 0.106 ||c||inf=1.5e+13 (  45s)
+   rbf_tps            RMSE= 0.0386 rho= 0.834 worst|err|= 0.079 ||c||inf=2.6e+13 (  46s)
+   sqrty_rbf_cubic    RMSE= 0.0231 rho= 0.928 worst|err|= 0.046 ||c||inf=4.4e+12 (  45s)
+   rbf_cubic_cap64    RMSE= 0.1152 rho= 0.797 worst|err|= 0.262 ||c||inf=2.5e+05 (  10s)
+   badd_quad          RMSE= 0.1478 rho= 0.571 worst|err|= 0.378                (   2s)
+   gam                RMSE= 0.1655 rho= 0.489 worst|err|= 0.383                (   1s)  <== SPIKE
+   carts              RMSE= 0.1073 rho= 0.816 worst|err|= 0.209                (   4s)
+   gp_iso             RMSE= 0.1476 rho= 0.730 worst|err|= 0.310                (  11s)
+   gp_ard             RMSE= 0.1662 rho= 0.744 worst|err|= 0.286                (   0s)
+
+-- window train A[:8450] -> test A[8450:8500]  (true loss [0.056,0.665]) --
+   rbf_cubic_e1e-6    RMSE= 0.0183 rho= 0.988 worst|err|= 0.057 ||c||inf=2.7e+12 (  71s)
+   rbf_cubic_e1e-3    RMSE= 0.0495 rho= 0.907 worst|err|= 0.120 ||c||inf=2.1e+13 (  71s)
+   rbf_cubic_e1e-2    RMSE= 0.0259 rho= 0.974 worst|err|= 0.067 ||c||inf=7.2e+12 (  71s)
+   rbf_linear         RMSE= 0.0313 rho= 0.988 worst|err|= 0.068 ||c||inf=1.3e+13 (  71s)
+   rbf_tps            RMSE= 0.1942 rho= 0.556 worst|err|= 0.444 ||c||inf=9.6e+13 (  72s)
+   sqrty_rbf_cubic    RMSE= 0.0234 rho= 0.975 worst|err|= 0.063 ||c||inf=6.1e+12 (  72s)
+   rbf_cubic_cap64    RMSE= 0.1797 rho= 0.590 worst|err|= 0.356 ||c||inf=2.6e+05 (  15s)
+   badd_quad          RMSE= 0.1611 rho= 0.574 worst|err|= 0.355                (   2s)
+   gam                RMSE= 0.1500 rho= 0.637 worst|err|= 0.362                (   1s)
+   carts              RMSE= 0.1283 rho= 0.875 worst|err|= 0.267                (   3s)
+   gp_iso             RMSE= 0.1443 rho= 0.713 worst|err|= 0.278                (  15s)
+   gp_ard             RMSE= 0.1850 rho= 0.736 worst|err|= 0.307                (   0s)
+
+-- window train A[:9100] -> test A[9100:9150]  (true loss [0.161,0.670]) --
+   rbf_cubic_e1e-6    RMSE= 0.0477 rho= 0.985 worst|err|= 0.116 ||c||inf=8.4e+12 (  88s)
+   rbf_cubic_e1e-3    RMSE= 0.0270 rho= 0.987 worst|err|= 0.090 ||c||inf=4.3e+12 (  89s)
+   rbf_cubic_e1e-2    RMSE= 0.0318 rho= 0.961 worst|err|= 0.076 ||c||inf=1.3e+13 (  89s)
+   rbf_linear         RMSE= 1.5479 rho=-0.311 worst|err|= 2.895 ||c||inf=7.0e+14 (  78s)  <== SPIKE
+   rbf_tps            RMSE= 0.0335 rho= 0.971 worst|err|= 0.086 ||c||inf=7.1e+12 (  80s)
+   sqrty_rbf_cubic    RMSE= 0.0302 rho= 0.986 worst|err|= 0.104 ||c||inf=5.7e+12 (  79s)
+   rbf_cubic_cap64    RMSE= 0.1557 rho= 0.615 worst|err|= 0.307 ||c||inf=2.6e+05 (  18s)
+   badd_quad          RMSE= 0.1685 rho= 0.521 worst|err|= 0.365                (   2s)
+   gam                RMSE= 0.1898 rho= 0.459 worst|err|= 0.532                (   1s)  <== SPIKE
+   carts              RMSE= 0.1087 rho= 0.745 worst|err|= 0.192                (   5s)
+   gp_iso             RMSE= 0.1303 rho= 0.766 worst|err|= 0.304                (  11s)
+   gp_ard             RMSE= 0.1449 rho= 0.719 worst|err|= 0.318                (   0s)
+
+-- window train A[:7100] -> test A[7100:7150]  (true loss [0.021,0.488]) --
+   rbf_cubic_e1e-6    RMSE= 0.0200 rho= 0.960 worst|err|= 0.055 ||c||inf=9.9e+12 (  39s)
+   rbf_cubic_e1e-3    RMSE= 0.0094 rho= 0.996 worst|err|= 0.038 ||c||inf=2.2e+12 (  38s)
+   rbf_cubic_e1e-2    RMSE= 0.0212 rho= 0.969 worst|err|= 0.075 ||c||inf=1.8e+13 (  38s)
+   rbf_linear         RMSE= 0.0141 rho= 0.984 worst|err|= 0.043 ||c||inf=1.1e+13 (  38s)
+   rbf_tps            RMSE= 0.0101 rho= 0.995 worst|err|= 0.044 ||c||inf=5.2e+12 (  39s)
+   sqrty_rbf_cubic    RMSE= 0.0131 rho= 0.996 worst|err|= 0.052 ||c||inf=6.1e+12 (  38s)
+   rbf_cubic_cap64    RMSE= 0.0786 rho= 0.633 worst|err|= 0.208 ||c||inf=2.5e+05 (  10s)
+   badd_quad          RMSE= 0.0769 rho= 0.634 worst|err|= 0.192                (   2s)
+   gam                RMSE= 0.1296 rho= 0.453 worst|err|= 0.439                (   1s)  <== SPIKE
+   carts              RMSE= 0.0491 rho= 0.816 worst|err|= 0.147                (   3s)
+   gp_iso             RMSE= 0.0591 rho= 0.813 worst|err|= 0.210                (  12s)
+   gp_ard             RMSE= 0.0595 rho= 0.778 worst|err|= 0.162                (   0s)
+
+-- window train A[:7450] -> test A[7450:7500]  (true loss [0.028,0.375]) --
+   rbf_cubic_e1e-6    RMSE= 0.0062 rho= 0.995 worst|err|= 0.016 ||c||inf=1.1e+12 (  52s)
+   rbf_cubic_e1e-3    RMSE= 0.0058 rho= 0.995 worst|err|= 0.015 ||c||inf=9.2e+11 (  51s)
+   rbf_cubic_e1e-2    RMSE= 0.0266 rho= 0.953 worst|err|= 0.084 ||c||inf=1.5e+13 (  51s)
+   rbf_linear         RMSE= 0.0264 rho= 0.951 worst|err|= 0.066 ||c||inf=8.5e+12 ( 159s)
+   rbf_tps            RMSE= 0.0175 rho= 0.962 worst|err|= 0.047 ||c||inf=6.5e+12 (  97s)

@@ -1,0 +1,39 @@
+{
+ "model": "Llama-3.1-8B-Instruct",
+ "rates": {
+  "qk2_E": 0.841389595482432,
+  "vo2_E": 1.2233211370607655,
+  "mlp2_E": 1.142966799744526,
+  "kc2_E": 0.04227784184936889,
+  "vc2_E": 1.0,
+  "kp64_E": 0.1238893726021717,
+  "vp64_E": 0.24949326715823272,
+  "qk2_M": 1.9560135884970111,
+  "vo2_M": 1.1728563416684832,
+  "mlp2_M": 0.9998520987467597,
+  "kc2_M": 0.2683103875535231,
+  "vc2_M": 0.3865467876140728,
+  "kp64_M": 0.38558118221964555,
+  "vp64_M": 0.16591031872808237,
+  "qk2_L": 0.7003284245791621,
+  "vo2_L": 0.9371874649966538,
+  "mlp2_L": 0.10793468053619937,
+  "kc2_L": 0.16618354263820878,
+  "vc2_L": 1.0,
+  "kp64_L": 0.702402927000138,
+  "vp64_L": 0.3168094639246518
+ },
+ "table": "save/search/mckp/2611161146_Llama-3.1-8B-Instruct_wbits-eff_kvbits_loss_w_awq_table_kv_kivi-think_w234kv234bits_128res_sk8_rot_obj_2-1_5-5_jsd_gov_report_128sample_4096seq_128stride_pp512_ct/iter_mckp.stats",
+ "tau2": 0.3374763023752504,
+ "families": [
+  "RULER retrieval",
+  "RULER tracing",
+  "RULER aggregation",
+  "RULER QA",
+  "LB single-doc QA",
+  "LB summarization",
+  "LBE multi-doc QA",
+  "LBE synthetic"
+ ],
+ "source": "non-verdict map (RULER, LongBench narrativeqa / multifieldqa_en / gov_report, LongBench-E hotpotqa / 2wikimqa / passage_*)"
+}

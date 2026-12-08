@@ -1,0 +1,22 @@
+w_outlier : True, n_qeft_column : [0, 32, 64, 96, 128]
+q_proj_option : [(2, 0), (2, 32), (2, 64), (2, 96), (2, 128), (3, 0), (3, 32), (3, 64), (3, 96), (3, 128), (4, 0)]
+k_pruning_dim_option : [0, 16, 32, 48, 64]
+v_pruning_dim_option : [0, 16, 32, 48, 64]
+pass_idx_list : []
+encoded 7200 in 20s
+
+iter134 matrix: (7503, 7503), active=352  (production logged RMSE 9.38, rho 0.056)
+
+[eta=1e-6, the production setting]
+  (1) float64 solve  [= CPU, the good ref]   rel_resid= 6.34e-02  ||c||inf=5.22e+12  RMSE= 0.0203  rho= 0.934
+  (2) float32 solve  [GPU-spike proxy]       rel_resid= 1.94e+05  ||c||inf=3.84e+12  RMSE=45404.6761  rho= 0.863
+  (3) + iter-refine step 1 (reuse LU)        rel_resid= 9.46e-02  ||c||inf=7.13e+12  RMSE= 0.0202  rho= 0.949
+  (3) + iter-refine step 2 (reuse LU)        rel_resid= 1.70e-01  ||c||inf=1.80e+13  RMSE= 0.0218  rho= 0.950
+  (4) lstsq (QR, stays on GPU)               rel_resid= 5.13e-12  ||c||inf=3.61e-02  RMSE= 0.0212  rho= 0.940
+
+[eta=1e-2, mild Tikhonov — lowers conditioning]
+  (5a) float64 solve                         rel_resid= 4.90e-02  ||c||inf=3.44e+12  RMSE= 0.0210  rho= 0.948
+  (5b) float32 solve [low-prec now safe?]    rel_resid= 1.94e+05  ||c||inf=2.96e+12  RMSE=45404.6651  rho= 0.669
+
+note: float32 here stands in for cuSOLVER's error on the cond~1e13 matrix; on the real GPU the
+factorization is float64, so refinement (3) reuses float64 LU and recovers CPU-quality accuracy.

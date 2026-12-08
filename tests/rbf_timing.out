@@ -1,0 +1,6 @@
+CPU float64 RBF timing (cubic kernel, d_active=352, predict batch=50)
+     N |   build  LU solve  QR lstsq LUfac+2ref | predict50
+  2000 |    0.72      0.25      2.26       0.28 |      0.6ms
+  4000 |    3.02      1.18     22.00       0.67 |      1.1ms
+  6000 |    7.90      3.29     69.76       1.90 |      1.6ms
+  8000 |   17.81      7.13    139.49       3.48 |      2.3ms

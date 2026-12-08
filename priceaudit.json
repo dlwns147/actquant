@@ -1,0 +1,593 @@
+[
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "arm": "4.168:knap+oursK",
+  "dmem": -0.008,
+  "dlogJ": 0.023,
+  "adj": [
+   -0.005,
+   -0.012,
+   0.004
+  ],
+  "fam": {
+   "Recall": [
+    -18.0,
+    true
+   ],
+   "RAG": [
+    -3.0,
+    true
+   ],
+   "Re-rank": [
+    -2.5,
+    false
+   ],
+   "ICL": [
+    -1.5,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "arm": "4.168:knap+oursV",
+  "dmem": -0.008,
+  "dlogJ": 0.036,
+  "adj": [
+   0.008,
+   -0.001,
+   0.017
+  ],
+  "fam": {
+   "Recall": [
+    -12.0,
+    true
+   ],
+   "RAG": [
+    -5.0,
+    true
+   ],
+   "Re-rank": [
+    -4.2,
+    true
+   ],
+   "ICL": [
+    -1.5,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "arm": "4.168:knap+oursattn",
+  "dmem": -0.009,
+  "dlogJ": -0.005,
+  "adj": [
+   -0.038,
+   -0.054,
+   -0.022
+  ],
+  "fam": {
+   "Recall": [
+    -18.0,
+    true
+   ],
+   "RAG": [
+    -5.0,
+    false
+   ],
+   "Re-rank": [
+    -3.3,
+    false
+   ],
+   "ICL": [
+    -2.0,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Llama-3.1-8B-Instruct",
+  "arm": "4.168:ours+knapmlp",
+  "dmem": -0.041,
+  "dlogJ": 0.215,
+  "adj": [
+   0.068,
+   0.048,
+   0.088
+  ],
+  "fam": {
+   "Recall": [
+    0.0,
+    false
+   ],
+   "RAG": [
+    -10.5,
+    true
+   ],
+   "Re-rank": [
+    -2.1,
+    false
+   ],
+   "ICL": [
+    -7.0,
+    true
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.548:knap+oursK",
+  "dmem": 0.044,
+  "dlogJ": -0.012,
+  "adj": [
+   0.118,
+   0.102,
+   0.136
+  ],
+  "fam": {},
+  "in_box": "False"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.548:knap+oursV",
+  "dmem": -0.024,
+  "dlogJ": 0.062,
+  "adj": [
+   -0.008,
+   -0.024,
+   0.009
+  ],
+  "fam": {
+   "Recall": [
+    -4.0,
+    false
+   ],
+   "RAG": [
+    -1.0,
+    false
+   ],
+   "Re-rank": [
+    -0.2,
+    false
+   ],
+   "ICL": [
+    -0.5,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.548:knap+oursattn",
+  "dmem": -0.034,
+  "dlogJ": 0.017,
+  "adj": [
+   -0.082,
+   -0.095,
+   -0.067
+  ],
+  "fam": {
+   "Recall": [
+    -30.0,
+    true
+   ],
+   "RAG": [
+    -2.5,
+    false
+   ],
+   "Re-rank": [
+    -1.0,
+    false
+   ],
+   "ICL": [
+    0.0,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.548:ours+knapmlp",
+  "dmem": -0.035,
+  "dlogJ": 0.142,
+  "adj": [
+   0.039,
+   0.022,
+   0.055
+  ],
+  "fam": {
+   "Recall": [
+    -10.0,
+    false
+   ],
+   "RAG": [
+    -11.5,
+    true
+   ],
+   "Re-rank": [
+    -1.1,
+    false
+   ],
+   "ICL": [
+    -2.0,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:ours+knapK",
+  "dmem": -0.085,
+  "dlogJ": 0.03,
+  "adj": [
+   -0.116,
+   -0.127,
+   -0.106
+  ],
+  "fam": {
+   "Recall": [
+    0.0,
+    false
+   ],
+   "RAG": [
+    -0.5,
+    false
+   ],
+   "Re-rank": [
+    1.9,
+    false
+   ],
+   "ICL": [
+    -2.0,
+    false
+   ],
+   "Single-doc QA": [
+    1.5,
+    true
+   ],
+   "Few-shot": [
+    -0.3,
+    false
+   ],
+   "Summarization": [
+    0.1,
+    false
+   ],
+   "Code": [
+    0.8,
+    true
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:knap+oursK",
+  "dmem": 0.085,
+  "dlogJ": -0.024,
+  "adj": [
+   0.122,
+   0.107,
+   0.14
+  ],
+  "fam": {
+   "Recall": [
+    2.0,
+    false
+   ],
+   "RAG": [
+    0.5,
+    false
+   ],
+   "Re-rank": [
+    0.0,
+    false
+   ],
+   "ICL": [
+    0.0,
+    false
+   ],
+   "Single-doc QA": [
+    -0.2,
+    false
+   ],
+   "Few-shot": [
+    -0.1,
+    false
+   ],
+   "Summarization": [
+    0.1,
+    false
+   ],
+   "Code": [
+    -0.9,
+    false
+   ]
+  },
+  "in_box": "False"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:ours+knapV",
+  "dmem": 0.004,
+  "dlogJ": -0.003,
+  "adj": [
+   0.003,
+   -0.006,
+   0.012
+  ],
+  "fam": {
+   "Recall": [
+    -2.0,
+    false
+   ],
+   "RAG": [
+    0.5,
+    false
+   ],
+   "Re-rank": [
+    0.5,
+    false
+   ],
+   "ICL": [
+    0.5,
+    false
+   ],
+   "Single-doc QA": [
+    0.1,
+    false
+   ],
+   "Few-shot": [
+    0.0,
+    false
+   ],
+   "Summarization": [
+    0.1,
+    false
+   ],
+   "Code": [
+    0.1,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:knap+oursV",
+  "dmem": -0.004,
+  "dlogJ": -0.005,
+  "adj": [
+   -0.011,
+   -0.019,
+   -0.004
+  ],
+  "fam": {
+   "Recall": [
+    0.0,
+    false
+   ],
+   "RAG": [
+    1.5,
+    false
+   ],
+   "Re-rank": [
+    2.5,
+    false
+   ],
+   "ICL": [
+    -0.5,
+    false
+   ],
+   "Single-doc QA": [
+    0.1,
+    false
+   ],
+   "Few-shot": [
+    0.1,
+    false
+   ],
+   "Summarization": [
+    0.2,
+    false
+   ],
+   "Code": [
+    -0.4,
+    false
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:ours+knapattn",
+  "dmem": 0.064,
+  "dlogJ": -0.08,
+  "adj": [
+   0.032,
+   0.009,
+   0.053
+  ],
+  "fam": {
+   "Recall": [
+    6.0,
+    false
+   ],
+   "RAG": [
+    0.0,
+    false
+   ],
+   "Re-rank": [
+    6.2,
+    true
+   ],
+   "ICL": [
+    6.1,
+    true
+   ],
+   "Single-doc QA": [
+    0.9,
+    false
+   ],
+   "Few-shot": [
+    0.6,
+    false
+   ],
+   "Summarization": [
+    0.5,
+    true
+   ],
+   "Code": [
+    -2.9,
+    true
+   ]
+  },
+  "in_box": "False"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:knap+oursattn",
+  "dmem": -0.064,
+  "dlogJ": 0.102,
+  "adj": [
+   -0.009,
+   -0.029,
+   0.011
+  ],
+  "fam": {
+   "Recall": [
+    0.0,
+    false
+   ],
+   "RAG": [
+    -3.5,
+    false
+   ],
+   "Re-rank": [
+    -1.6,
+    false
+   ],
+   "ICL": [
+    -2.5,
+    false
+   ],
+   "Single-doc QA": [
+    0.8,
+    false
+   ],
+   "Few-shot": [
+    -0.7,
+    false
+   ],
+   "Summarization": [
+    -0.5,
+    false
+   ],
+   "Code": [
+    2.4,
+    true
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:ours+knapmlp",
+  "dmem": 0.0,
+  "dlogJ": 0.151,
+  "adj": [
+   0.151,
+   0.129,
+   0.174
+  ],
+  "fam": {
+   "Recall": [
+    2.0,
+    false
+   ],
+   "RAG": [
+    -3.0,
+    false
+   ],
+   "Re-rank": [
+    -2.5,
+    false
+   ],
+   "ICL": [
+    5.1,
+    true
+   ],
+   "Single-doc QA": [
+    1.8,
+    false
+   ],
+   "Few-shot": [
+    3.2,
+    true
+   ],
+   "Summarization": [
+    0.1,
+    false
+   ],
+   "Code": [
+    3.7,
+    true
+   ]
+  },
+  "in_box": "True"
+ },
+ {
+  "model": "Qwen3-8B",
+  "arm": "4.953:knap+oursmlp",
+  "dmem": 0.0,
+  "dlogJ": -0.132,
+  "adj": [
+   -0.132,
+   -0.161,
+   -0.104
+  ],
+  "fam": {
+   "Recall": [
+    0.0,
+    false
+   ],
+   "RAG": [
+    -1.0,
+    false
+   ],
+   "Re-rank": [
+    3.3,
+    false
+   ],
+   "ICL": [
+    -1.0,
+    false
+   ],
+   "Single-doc QA": [
+    0.3,
+    false
+   ],
+   "Few-shot": [
+    -2.6,
+    true
+   ],
+   "Summarization": [
+    -0.1,
+    false
+   ],
+   "Code": [
+    -4.4,
+    true
+   ]
+  },
+  "in_box": "True"
+ }
+]
