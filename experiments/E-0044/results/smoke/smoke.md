@@ -1,3 +1,53 @@
+# E-0044 smoke — fix round exec_8 (launch_2.md issues; gs15 container 163f1ef530de, RTXPro6000, tf5 stack)
+
+Run **E-0044-smoke9-tf5** (`code/smoke.sh`, GPU 2, pid 25761, rc 0, 1796771169 → 1796771244, log
+`results/logs/E-0044-smoke9-tf5.log`) on code hash **f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c**.
+**The one hash command** (smoke.sh, gate.py, launch.sh, full.sh; run inside experiments/E-0044):
+`find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum`.
+smoke.sh records it at its start (`results/smoke/smoke_code_hash.txt` = f41ad280…), gate.py recomputes it after the
+smoke and fails if they differ (gate.json `code_hash` = `smoke_code_hash` = f41ad280…), and launch.sh refuses to start
+unless the launch tree's hash equals a passing gate.json's hash (exit 4). Supersedes smoke8 (code ca46883f…).
+
+Why launch_2 saw b058ac8f… vs ca46883f…: two obsolete launchers deleted by exec_6 (`code/drive.sh`, `code/launch_full.sh`,
+tracked in git) were back in code/ at launch_2 time; with them the tree hashes to b058ac8f…, without them to ca46883f…
+(smoke8's tree). exec_8 deleted them again; the launch tree now is exactly the 15 files smoke9 ran on.
+
+Changes since smoke8 (launch_2.md):
+1. `common.replay_status` (moved from `panel.check`): a value character (hex or `-`) at the gold endpoint index → `bad`
+   (e.g. gold ends `ab`, replay emits `abc`); a delimiter after the complete value → `ok`; a replay ending exactly at
+   the gold endpoint is `short` (one more greedy step decides) unless the token was EOS / `<|im_end|>` (→ `ok`).
+   panel.py writes `status` per arm (r0-r3).
+2. `common.make_prompt` → `fit_prompt`: the final prompt with its selected query is re-encoded; while > 16,284 tokens the
+   last non-gold record is dropped (deterministic), the gold record is asserted kept, `n_trimmed` recorded (gen rows
+   carry it). No assertion abort. Untrimmed prompts are byte-identical to before (same RNG use).
+   `code/scan_prompts.py` (CPU, tokenizer) over all 1,000 registered prompts (`results/prompt_scan.json`): **15 prompts
+   need a trim of 1 record** (allocs 1,2,4,5,6,7,8,9; none in alloc 0) — each of them would have aborted its shard
+   under smoke8's code; token range after fit 16,205-16,284. Alloc 0 items 0-19 (FP16 sanity + smoke) are not
+   trimmed, so `results/heads/` (FP16 sanity prompts) and smoke prompts are unchanged.
+3. Hash reconciled (above).
+
+## exec_8 checks
+| check | expected | tolerance | actual |
+|---|---|---|---|
+| replay_status fixtures (`test_parser.py`): `…ab` gold; `abc`, `ab-` | bad | exact | bad, bad |
+| `ab"`, `ab\n`, `ab`+EOS / `ab` (no next char) / before w / wrong at w / nothing emitted | ok / short / short / bad / bad | exact | ok, ok, ok / short / short / bad / bad |
+| fit_prompt forced trims (cap = full − 100, gold at 59, 58, 0, 30 of 60) | gold kept, ≤ cap, deterministic, order kept; no trim when it fits | exact | all pass (2 records dropped each) |
+| registered prompts needing a trim | any count, no abort | — | 15 / 1,000 (1 record each) |
+| FP16 sanity (`results/heads`, unchanged prompts) | 0 events | exact | 0 / 20 |
+| r0 replay reproduces the generated token | ≥ 0.99 | — | 2/2 = 1.00 |
+| known-answer A / B / C (`results/smoke/known_answer/`) | d 0.375 / 0 / kill [eligible_events] alone | exact | same (KNOWN_ANSWER_OK) |
+| score.py on results/smoke | value on every win/kill row, problems [] | — | yes; problems [], lock_ok true |
+| smoke-start hash = gate hash = launch-tree hash | equal | exact | f41ad280… ×3 |
+
+Smoke9 panel (same 2 events as smoke8, identical outcomes): item 2 splice — r0 `9` bad, r1 `8` bad, r2 `9` bad, r3
+`8` bad (gold `b` rank 5,825 / 8,962 / 6,149 / 7,996), disagree 0, union 0; item 4 near_miss — r0 `f` bad (gold `4`
+lp −1.02, rank 1), r1 `4` ok (lp −0.0), r2 `6` bad, r3 `4` ok (lp −0.008), disagree 1, union 1. n_cont 0 in every arm.
+Known-answer contrast for the registered difference (unchanged code path, rerun by smoke9): case A d = 0.375 expected
+and reported (rec(ta) − rec(tb) = +0.375 ≤ d), case B d = 0, case C zero events → kill [eligible_events] alone.
+
+---
+(exec_7 record below, kept for the audit trail; its hash ca46883f… is superseded.)
+
 # E-0044 smoke — fix round exec_7 (gs15 container 163f1ef530de, RTXPro6000, transformers-5 stack, fake-quant KIVI + ThinK)
 
 Run **E-0044-smoke8-tf5** (`code/smoke.sh`, GPU 2, pid 8036, rc 0, 1796767892 → 1796767969, log
@@ -60,6 +110,22 @@ rows to `results/registered_verdict.json` (see report.md Problems).
 ## gs15 / tf5 smoke gate (code/gate.py, 2026-12-08T22:13:35)
 - passed: **True** []
 - code hash ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010
+- FP16 sanity: 0 events / 20 prompts (expected 0, exact); backend {'transformers': '5.26.0', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'TF5': True, 'attn': 'sdpa451', 'attn_implementation': 'sdpa', 'hub_kernels': False, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'gs15_gpus': None}
+- r0 reproduces: 1.0 on 2 smoke events (threshold >= 0.99)
+- score.py verdict kill, problems []
+  - win eligible_events: 2.0 (not met)
+  - win disagreement_d_lower95: 0.0 (not met)
+  - win disagreement_d_upper95_headroom: -0.73 (not met)
+  - win union_recovery_upper95: 1.0 (met)
+  - kill eligible_events: 2.0 (met)
+  - kill disagreement_d_upper95: 1.0 (not met)
+  - kill union_recovery_upper95: 1.0 (not met)
+- same rows through score.py's FULL-results path (scratch copy as results/, deleted): verdict invalid, 7 problems (['eligible_events/all has 1 unit in the full run: one aggregate row gives no interval; register and write per-unit rows'] ...), short {}
+- prereg rows applied as written (code/aggregate.py -> registered_verdict.json): kill ['eligible_events']
+
+## gs15 / tf5 smoke gate (code/gate.py, 2026-12-08T23:07:35)
+- passed: **True** []
+- code hash f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c (smoke start f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c; `find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum` inside experiments/E-0044)
 - FP16 sanity: 0 events / 20 prompts (expected 0, exact); backend {'transformers': '5.26.0', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'TF5': True, 'attn': 'sdpa451', 'attn_implementation': 'sdpa', 'hub_kernels': False, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'gs15_gpus': None}
 - r0 reproduces: 1.0 on 2 smoke events (threshold >= 0.99)
 - score.py verdict kill, problems []

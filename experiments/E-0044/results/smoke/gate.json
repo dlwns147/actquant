@@ -1,8 +1,10 @@
 {
- "time": "2026-12-08T22:13:35",
+ "time": "2026-12-08T23:07:35",
  "passed": true,
  "fails": [],
- "code_hash": "ca46883f10f23f8a75814f61289ce5e24b0d8e121d78d72ab5e2911afbdf7010",
+ "code_hash": "f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c",
+ "smoke_code_hash": "f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c",
+ "hash_cmd": "find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum",
  "verdict": "kill",
  "rows": [
   {

@@ -1,0 +1,25 @@
+# E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineering)
+
+- Id: E-0054
+- Gap: hybrid baselines must be the published methods (CHARTER §2a 12-09); E-0047's GGA replica failed to reproduce its paper, so every baseline is first reproduced on our stack before any comparison
+- Parent: T-4; Q-008 (stack proposal, open); scouts/261208-2229-hybrid-baselines, scouts/261208-2245-hybrid-components
+- Premises: published numbers (unverified here): HybridQuant arXiv:2611.38968 Qwen3.5-4B GSM8K (200 problems) BF16 0.600, KV4 alone 0.595, KV4/S8 + error feedback 0.600, S8 without feedback 0.345, KV2 needle 16K 0.92; PACE-4/8 arXiv:2610.29545 4B 32K PPL 7.687 at 6.44 resident bits
+- Strongest comparator: n/a (engineering: reproduction)
+- Estimand: per baseline, our reproduced value minus the published value on the published endpoint, plus measured resident bytes per arm
+- Hypothesis: n/a
+- Rival mechanism: n/a
+- Code change: new
+- Inputs: https://github.com/skytinstone/hybridquant (MIT), https://github.com/HallerPatrick/StateQuant (Apache-2.0; GGA, PACE, STEPQuant); models /SSD/huggingface/Qwen/Qwen3.5-2B and /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B; GSM8K test (first 200 as in the paper), the repos' needle / PPL scripts
+- Units: problem (GSM8K), needle prompt, PPL document
+- Units per arm: as published (200 GSM8K; needle and PPL as the repos define)
+- Pairing: paired
+- Arms: BF16 reference (FP32 running state); HybridQuant KV4, S8 no-feedback, KV4/S8 + feedback, KV2 needle 16K; PACE-4/8 32K PPL; GGA@4 and STEPQuant@4 (StateQuant implementation) trace NLL on 50 MATH-500 items vs E-0049's own GGA@4 (same items)
+- Scorer: the repos' own scorers, unchanged; GGA trace NLL with E-0049's scorer
+- Breakdown: model (2B, 4B), arm, task, length
+- Recorded: per item generated answer, correctness, token count, length-cap hits; per arm measured resident bytes (codes + scales + residual / feedback buffers)
+- Sanity test: BF16 GSM8K on 4B within 0.05 of 0.600; identity quantizer (16 bit) arm equals BF16 exactly
+- Threshold basis: acceptance = reproduced within the published value's binomial 95% interval at the published n (GSM8K n=200: about +-0.07); PPL within 2%
+- Budget: 16 GPU-h; executor $12
+- Where: gs15 GPUs 3,4 (free ones only)
+- Actions: reproduced -> these implementations are the hybrid baselines (after Q-008); not reproduced -> record the gap and its cause (our port vs the paper), do not use that baseline's published numbers
+- Report (engineering, no predictions block): acceptance per baseline and model, resident bytes per arm, the 2B values (new: no published 2B numbers for most arms), cleanup
