@@ -8,5 +8,18 @@ malformed malformed None
 truncated '717\n\nKey' truncated
 truncated 'db67-717' truncated
 truncated '717", "x' truncated
+replay_status '12345678-' short
+replay_status '12345678-a' ok
+replay_status '12345678-abc' bad
+replay_status '12345678-ab-' bad
+replay_status '12345678-ab' short
+replay_status '12345678-ab"' ok
+replay_status '12345678-ab\n' ok
+replay_status '12345678-b' bad
+replay_status '1234' bad
+fit_prompt gold 59 trimmed 2 kept 58 tokens 4055 <= 4096
+fit_prompt gold 58 trimmed 2 kept 58 tokens 4063 <= 4096
+fit_prompt gold 0 trimmed 2 kept 58 tokens 4057 <= 4093
+fit_prompt gold 30 trimmed 2 kept 58 tokens 4056 <= 4092
 allocations [('band_5.155_01', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_02', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_03', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_04', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.155_05', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.762_00', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_01', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_02', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_03', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_04', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json')]
 PARSER_OK

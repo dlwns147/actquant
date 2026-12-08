@@ -52,3 +52,4 @@
 - E-0050 · kill · E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocation (C-0146, T-4) · paired difference in teacher-forced thinking-trace NLL (and greedy accuracy) between the allocation chosen
 - E-0051 · ready · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
 - E-0052 · abandoned · E-0052 — Engineering: one persistent gs15 container (D-039) · ESTIMAND MISSING
+- E-0053 · running · E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration) · feasibility only — counts and attainable precision, no result on the question

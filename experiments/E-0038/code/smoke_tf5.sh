@@ -4,7 +4,7 @@
 # projection), evaluated twice (repeat-forward determinism). In-run asserts: teacher repeat-forward equal (max|dlogit| 0; teacher = ev.model before any sample), identity JSD < 1e-6.
 # Known answers: (a) the last block is the reference's scored set, so its JSD under the OLD floored formula (diagnostic field
 # jsd_last512_floor_old_per_window) must equal the exec_7 gs15 last-512 record (results/smoke/obj_tf5_r3/objective_last512.jsonl) within 1e-9;
-# (b) the NEW formula on window 1's last block must equal the diagnostic's jsd_new(S_fresh, T_ref) 0.10464169085025787 within 1e-9
+# (b) the NEW formula on window 1's last block must equal the diagnostic's jsd_new(S_fresh, T_ref) 0.10464169085025787 within 1e-7 (the diagnostic took a float32 mean, the objective a float64 mean)
 # (results/smoke/diag_last512.json). Then the lock known-answer check on planted records (A-D). Output: results/smoke/obj_tf5/.
 set -e -o pipefail
 E=/SSD/actquant_rloop/work/rloop/experiments/E-0038; S=$E/results/smoke/obj_tf5
@@ -20,9 +20,9 @@ c = dict(repeat_equal=R[0]['jsd_per_window'] == R[1]['jsd_per_window'], position
          positions_ok=R[0]['n_positions_per_window'] == [16383] * n, teacher_repeat_maxdiff=R[0]["teacher_repeat_maxdiff"],
          identity_jsd_max=R[0]['jsd_identity_max'], jsd_complete_per_window=R[0]['jsd_per_window'],
          jsd_last512_per_window=R[0]['jsd_last512_per_window'], jsd_last512_floor_old_per_window=R[0]['jsd_last512_floor_old_per_window'],
-         ref_last512_floor_old_per_window=ref['jsd_per_window'][:n], last512_floor_old_absdiff=d, w1_last512_new_vs_diag_absdiff=d2, tol=1e-9, t_s_per_window=R[0]['t_s'] / n, projected_full_run_min=(12 * (16 * R[0]['t_s'] / n + R[0]['t_build_s']) + 60) / 60,
+         ref_last512_floor_old_per_window=ref['jsd_per_window'][:n], last512_floor_old_absdiff=d, w1_last512_new_vs_diag_absdiff=d2, tol_floor_old=1e-9, tol_new_vs_diag=1e-7, t_s_per_window=R[0]['t_s'] / n, projected_full_run_min=(12 * (16 * R[0]['t_s'] / n + R[0]['t_build_s']) + 60) / 60,
          peak_mem_gib=R[0]['peak_mem_gib'])
-c['pass'] = c['repeat_equal'] and c['positions_ok'] and c["teacher_repeat_maxdiff"] == 0 and c['identity_jsd_max'] < 1e-6 and max(d) < 1e-9 and d2 < 1e-9
+c['pass'] = c['repeat_equal'] and c['positions_ok'] and c["teacher_repeat_maxdiff"] == 0 and c['identity_jsd_max'] < 1e-6 and max(d) < 1e-9 and d2 < 1e-7
 print(json.dumps(c)); sys.exit(0 if c['pass'] else 1)
 PY
 python3 -u $E/code/known_answer_lock.py $S/known_answer

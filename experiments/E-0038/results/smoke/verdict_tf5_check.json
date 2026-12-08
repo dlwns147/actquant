@@ -1,0 +1,318 @@
+{
+ "provenance": {
+  "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/obj_tf5/known_answer/lock_A/lock.json",
+  "cfgs_sha256": "043c6956c15628dc2a20a305695fb9c1660ac10f2ea0500a478a48576ef9771b",
+  "identical_picks": false,
+  "arch_hash": {
+   "dependency_pick": "00658932237521d50d3332ce90314e7927ba82e83655d3f2204521aa39059467",
+   "matched_pick": "01ceb626a6a4470277b67f892494251ff1d4a80f84aa35dbb02419ba59b60eb2"
+  },
+  "mode": "scored_gs15",
+  "verdict_dir": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/smoke/verdict_tf5",
+  "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa",
+  "panel": "/SSD/actquant_rloop/E-0038/panel_rebuilt/panel_items.jsonl",
+  "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET"
+ },
+ "rows": [
+  {
+   "task": "json_kv",
+   "cluster": "jsonkv|f6513af5 8c6b 449e 83ea b55a2a967977",
+   "prompt_match": true,
+   "context_tokens": 15315,
+   "answer": "da5f3737-0871-4f20-84e1-4f34e1877332",
+   "dep": {
+    "score": 1.0,
+    "out": " da5f3737-0871-4f20-84e1-4f34e1877332\n\nKey: 59c9843e-a517-41cb-b2ea-808f2b76f90b\nCorresponding value: 31a78fa0-34e1-4877-9a39",
+    "ntok": 100,
+    "top2": [
+     43.75,
+     30.5
+    ],
+    "top_id": 2994
+   },
+   "mat": {
+    "score": 1.0,
+    "out": " da5f3737-0871-4f20-84e1-4f34e1877332\n\nKey: 59c9843e-a517-41cb-b2ea-808f2b76f90b\nCorresponding value: 31a78fa0-34e1-4877-9a39",
+    "ntok": 100,
+    "top2": [
+     44.25,
+     30.5
+    ],
+    "top_id": 2994
+   },
+   "dep_a100": {
+    "score": 1.0,
+    "out": " da5f3737-0871-4f20-84e1-4f34e1877332\n\nKey: 59c9843e-a517-41cb-b2ea-808f2b76f90b\nCorresponding value: 31a78fa0-34e1-4877-9a39",
+    "ntok": 100,
+    "top2": [
+     44.0,
+     30.625
+    ],
+    "top_id": 2994
+   },
+   "dep_text_equal_a100": true
+  },
+  {
+   "task": "kilt_nq",
+   "cluster": "nq|when was the last time clemson won the national championship",
+   "prompt_match": true,
+   "context_tokens": 14606,
+   "answer": [
+    "2016"
+   ],
+   "dep": {
+    "score": 0.0,
+    "out": " 2019\n\n",
+    "ntok": 6,
+    "top2": [
+     31.125,
+     26.75
+    ],
+    "top_id": 220
+   },
+   "mat": {
+    "score": 0.0,
+    "out": " 2019\n\n",
+    "ntok": 6,
+    "top2": [
+     31.125,
+     25.875
+    ],
+    "top_id": 220
+   },
+   "dep_a100": {
+    "score": 0.0,
+    "out": " 2019\n\n",
+    "ntok": 6,
+    "top2": [
+     31.375,
+     26.875
+    ],
+    "top_id": 220
+   },
+   "dep_text_equal_a100": true
+  },
+  {
+   "task": "kilt_triviaqa",
+   "cluster": "triviaqa|which us president had the middle name rudolph",
+   "prompt_match": true,
+   "context_tokens": 13805,
+   "answer": [
+    "Gerald Rudolph, Jr. Ford",
+    "president gerald r ford",
+    "gerald fod",
+    "u s president gerald ford",
+    "38th president of united states",
+    "President Gerald R. Ford",
+    "Presidency of Gerald Ford",
+    "Gerald R. Ford, Jr",
+    "president gerald ford",
+    "Leslie Lynch King, Jr",
+    "gerald rudolph jr ford",
+    "Presidency of gerald ford",
+    "presidency of gerald ford",
+    "Gerald Rudolph Ford",
+    "Gerald fod",
+    "Leslie L. King",
+    "Ford administration",
+    "Gerald R. Ford, Jr.",
+    "President Gerald Ford",
+    "Gerald R. Ford",
+    "Leslie King, Jr.",
+    "Presidency of Gerald Ford administration",
+    "Leslie Lynch King, Jr.",
+    "Gerald Rudolph Ford Jr.",
+    "leslie l king",
+    "gerald r ford jr",
+    "gerald ford jr",
+    "Ford Administration",
+    "leslie lynch king",
+    "Gerald Ford, Jr.",
+    "birth and life of gerald ford",
+    "assassination attempts on gerald ford",
+    "Gerald Rudolph Ford, Jr.",
+    "leslie king jr",
+    "vice president ford",
+    "ford administration",
+    "Gerald ford",
+    "president ford",
+    "Gerry Ford",
+    "Jerry Ford",
+    "leslie lynch king jr",
+    "Leslie L King",
+    "Gerald Ford",
+    "U.S. President Gerald Ford",
+    "presidency of gerald r ford",
+    "nixon pardon",
+    "Nixon pardon",
+    "gerald rudolph ford jr",
+    "Assassination attempts on Gerald Ford",
+    "Birth and life of Gerald Ford",
+    "gerry ford",
+    "presidency of gerald ford administration",
+    "Leslie Lynch King Jr",
+    "gerald ford",
+    "38th President of the United States",
+    "Presidency of Gerald R. Ford",
+    "Leslie King, Jr",
+    "Gerald R Ford",
+    "jerry ford",
+    "Vice President Ford",
+    "gerald r ford",
+    "Leslie Lynch King",
+    "Gerald R. Ford Jr.",
+    "Leslie Lynch King Jr.",
+    "gerald rudolph ford",
+    "President Ford"
+   ],
+   "dep": {
+    "score": 0.0,
+    "out": " James A. Garfield\n",
+    "ntok": 6,
+    "top2": [
+     25.625,
+     21.75
+    ],
+    "top_id": 7801
+   },
+   "mat": {
+    "score": 0.0,
+    "out": " James A. Garfield\n",
+    "ntok": 6,
+    "top2": [
+     26.0,
+     21.75
+    ],
+    "top_id": 7801
+   },
+   "dep_a100": {
+    "score": 0.0,
+    "out": " James A. Garfield\n",
+    "ntok": 6,
+    "top2": [
+     25.625,
+     21.875
+    ],
+    "top_id": 7801
+   },
+   "dep_text_equal_a100": true
+  },
+  {
+   "task": "kilt_hotpotqa",
+   "cluster": "hotpotqa|jennifer gordon received a bachelor of arts degree from which women s liberal arts college in cambridge massachusetts and functioned as a female coordinate institution for the all male harvard college",
+   "prompt_match": true,
+   "context_tokens": 13959,
+   "answer": [
+    "Radcliffe College"
+   ],
+   "dep": {
+    "score": 1.0,
+    "out": " Radcliffe College\n",
+    "ntok": 4,
+    "top2": [
+     37.0,
+     27.375
+    ],
+    "top_id": 20605
+   },
+   "mat": {
+    "score": 1.0,
+    "out": " Radcliffe College\n",
+    "ntok": 4,
+    "top2": [
+     35.75,
+     26.0
+    ],
+    "top_id": 20605
+   },
+   "dep_a100": {
+    "score": 1.0,
+    "out": " Radcliffe College\n",
+    "ntok": 4,
+    "top2": [
+     36.75,
+     27.25
+    ],
+    "top_id": 20605
+   },
+   "dep_text_equal_a100": true
+  },
+  {
+   "task": "icl_banking77",
+   "cluster": "banking77|i need to get an actual card so that i can use it for in person transactions how would i do this",
+   "prompt_match": true,
+   "context_tokens": 13928,
+   "answer": "38",
+   "dep": {
+    "score": 1.0,
+    "out": " 38\n\n",
+    "ntok": 4,
+    "top2": [
+     29.625,
+     15.6875
+    ],
+    "top_id": 220
+   },
+   "mat": {
+    "score": 1.0,
+    "out": " 38\n\n",
+    "ntok": 4,
+    "top2": [
+     29.75,
+     15.1875
+    ],
+    "top_id": 220
+   },
+   "dep_a100": {
+    "score": 1.0,
+    "out": " 38\n\n",
+    "ntok": 4,
+    "top2": [
+     29.625,
+     15.625
+    ],
+    "top_id": 220
+   },
+   "dep_text_equal_a100": true
+  },
+  {
+   "task": "icl_clinic150",
+   "cluster": "clinic150|is my order at the delivery address",
+   "prompt_match": true,
+   "context_tokens": 14469,
+   "answer": "74",
+   "dep": {
+    "score": 1.0,
+    "out": " 74\n\n",
+    "ntok": 4,
+    "top2": [
+     31.0,
+     17.625
+    ],
+    "top_id": 220
+   },
+   "mat": {
+    "score": 1.0,
+    "out": " 74\n\n",
+    "ntok": 4,
+    "top2": [
+     31.25,
+     17.125
+    ],
+    "top_id": 220
+   },
+   "dep_a100": {
+    "score": 1.0,
+    "out": " 74\n\n",
+    "ntok": 4,
+    "top2": [
+     30.875,
+     17.625
+    ],
+    "top_id": 220
+   },
+   "dep_text_equal_a100": true
+  }
+ ],
+ "pass_": true
+}

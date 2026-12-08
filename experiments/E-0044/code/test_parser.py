@@ -45,5 +45,42 @@ assert label == "divergence" and ev["prefix_chars"] == len(ans) - 1, (label, ev)
 # echoed key before the value is blanked
 label, ev, _ = C.detect_event(tok, tok.encode(f" Key: {pr['key']}\nCorresponding value: {ans}"), pr, hexv)
 assert label == "correct", label
+# exec_8 (launch_2.md issue 1): replay_status. text = prefix (6 chars) + value; gold "...ab" ends at vend
+pre = 'value "'                                                   # vstart = 7
+g = "12345678-ab"
+vs, vend = 7, 7 + len(g)
+w = vs + 9                                                         # wrong char was at gold index 9 ('a')
+RS = lambda t, ended=False: C.replay_status(t, vs + 4, w, vs, g, ended)
+fx = [(pre + g[:9], "short"),                                       # correct, before w
+      (pre + g[:10], "ok"),                                         # reached w, stops inside gold
+      (pre + g + "c", "bad"),                                       # launch_2 case: 'abc' past the gold endpoint
+      (pre + g + "-", "bad"),                                       # dash continues the value
+      (pre + g, "short"),                                           # complete value, next token decides
+      (pre + g + '"', "ok"),                                        # delimiter after the complete value
+      (pre + g + "\n", "ok"),
+      (pre + g[:9] + "b", "bad"),                                   # wrong char at w
+      (pre + g[:4], "bad")]                                         # nothing emitted after the prefix
+for t, want in fx:
+    got = RS(t)
+    print("replay_status", repr(t[vs:]), got)
+    assert got == want, (t, got, want)
+assert RS(pre + g, ended=True) == "ok"                              # EOS right after the complete value
+assert RS(pre + g[:9], ended=True) == "bad"                         # EOS before w
+# exec_8 (launch_2.md issue 2): the final prompt is checked with its selected query and trimmed, keeping the gold record
+import random, uuid
+rng = random.Random(1)
+uid = lambda: str(uuid.UUID(int=rng.getrandbits(128), version=4))
+pairs = [(uid(), uid()) for _ in range(60)]
+demo = "Key: a\nCorresponding value: b\n\n"
+for gpos in (59, 58, 0, 30):
+    full = len(tok.encode(C.build_prompt(pairs, range(60), gpos, demo)[0]))
+    idx, text, key, val, ids, nt = C.fit_prompt(tok, pairs, range(60), gpos, demo, full - 100)
+    assert gpos in idx and len(ids) <= full - 100 and nt >= 1 and key == pairs[gpos][0] and val == pairs[gpos][1]
+    assert idx == [i for i in range(60) if i in idx] and len(idx) == 60 - nt, idx
+    idx2, *_ , nt2 = C.fit_prompt(tok, pairs, range(60), gpos, demo, full - 100)
+    assert idx2 == idx and nt2 == nt                                # deterministic
+    idx3, *_, nt3 = C.fit_prompt(tok, pairs, range(60), gpos, demo, full)
+    assert nt3 == 0 and idx3 == list(range(60))                     # fits: unchanged
+    print("fit_prompt gold", gpos, "trimmed", nt, "kept", len(idx), "tokens", len(ids), "<=", full - 100)
 print("allocations", [(x["name"], x["file"]) for x in C.allocations()])
 print("PARSER_OK")

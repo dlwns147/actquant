@@ -3,14 +3,15 @@
 Updated: 2026-12-09 07:25 KST
 
 ## Now
-- Method in use: kit 37609d5; site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
+- Method in use: kit a8cadaa; site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
 - User 12-09 (D-047; §1 main topic): continue here, hourly check + kit pull, keep GPUs busy with gated ideas; **hybrid-model
   W/KV quantization is the main interest** -> T-4 active and first (Q-005 closed). Reply owed: none beyond this turn.
-- 22:40 UTC: E-0044 exec_7 ready (hash ca46883f) -> launch_2 (verdict path results/registered_verdict.json: score.py cannot
-  score one-unit rows, PI note calls/pi_scoring_note.md); GPUs 2-4. E-0051 exec_6 ready -> PI: J = all 512 positions
-  (project J), no predictions block is fine (engineering) -> exec_7 Sonnet small fix (GPUs 0,1) -> launch_2.
-  E-0038 exec_8 (GPU 5, HELMET copy). Executors linger after their result line (kill pid; kit issue pending).
+- 23:10 UTC lanes: GPUs 0,1 E-0051 (exec_7 ready -> launch_2 Codex check) + E-0053 exec_1 (Opus; C-0147 feasibility,
+  small GPU smoke); 2-4 E-0044 exec_8 (Sonnet fix after launch_2 false: scorer overrun, prompt length, hash); 5 E-0038
+  exec_8 (HELMET copy, objective); 6,7 E-0049 bm shards. (d) batch scouts/261208-2306-leV0 (T-1 per-benchmark
+  mechanisms, user criterion) running. Gates: prGv -> C-0147 adopted (K1), K3 not (Claude reason wins); 3t3O K3
+  (KV handoff of recurrent error) Codex PARK/strong -> Claude gate running; hybrid preregs wait for the stack survey.
 - T-4: E-0049 byte-matched shards E-0049-bm-s0..s5 running on GPUs 6,7 (end ~23:25 UTC) -> finalize, rescore, audit_3. Scout batch scouts/261208-2204-3t3O (hybrid W / KV / state areas, §1 main topic): litread -> scouts -> gate.
   Batch prGv: Codex gate running on 3 Claude candidates (K? = horizon-dependent state bits, T-4) -> Claude gate on
   strong / moderate -> dispositions. Old hypothesized claims (C-0042..C-0140): no new input from E-0049/50, not re-gated.

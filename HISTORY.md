@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-08 22:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-08 23:05 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 52 · closed 48 (abandoned 9, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 5, win 2) · running jobs 0 · measured GPU-h 140.1 · claims 146 · graveyard 165 · open decisions 7
+Experiments 53 · closed 48 (abandoned 9, done 13, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 5, win 2) · running jobs 6 · measured GPU-h 140.5 · claims 147 · graveyard 165 · open decisions 7
 
 ## Decisions (newest first)
 
@@ -59,24 +59,26 @@ Experiments 52 · closed 48 (abandoned 9, done 13, done (engineering; acceptance
 
 ## Theses (process/theses.md)
 
-- T-1 · What a benchmark-free search metric must measure · active · opened 2026-12-07
+- T-1 · What a search metric must measure to reflect each benchmark (benchmark-free dropped 12-09) · active, Transformer priority (user 12-09, CHARTER §2a: score first, search method built on it) · opened 2026-12-07
 - T-2 · Why a structured per-layer allocation beats search at equal memory · active · opened 2026-12-07
 - T-3 · Do axis couplings and context length change which allocation is best · active · opened 2026-12-07
-- T-4 · What has to be kept precise when part of the memory is recurrent state · active (user priority, D-048, 12-09) · opened 2026-12-08
+- T-4 · What has to be kept precise when part of the memory is recurrent state · active (CHARTER §1 main topic, user 12-09) · opened 2026-12-08
 
 ## Experiments in flight
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | ready | – | – | 13 |
+| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual… | feasibility only — counts and attainable precision, no resu… | new | – | ✓ | running | – | – | 0 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | ready | – | – | 18 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
-| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | ready | – | – | 7 |
-| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | ready | kill | fail (hold) | 62 |
+| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | ready | – | – | 9 |
+| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | – | kill | fail (hold) | 71 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0147 | hypothesis | hypothesized | moderate | Quantization as accidental contextual calibration on class-decision tasks |
 | C-0144 | hypothesis | hypothesized | moderate | High-frequency positional key pairs carry the copy pointer |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
@@ -159,7 +161,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0142 
 
 **refuted** (2): C-0031 Repeated queries narrow archived intervals; C-0146 Update-direction score for state-bit allocation
 
-**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0134 Dependency-guided placement at fixed precision counts; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0144 High-frequency positional key pairs carry the copy pointer
+**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0134 Dependency-guided placement at fixed precision counts; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0144 High-frequency positional key pairs carry the copy pointer; C-0147 Quantization as accidental contextual calibration on class-decision t…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -173,38 +175,41 @@ Graveyard entries with a revive condition (check whether it is now met): G-0142 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261208-2245-hybrid-components (codex=literature reader (per-component hybrid quantizers, user 12-09) | areas: quantization of hybrid / linear-attention / SSM language models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear, MiniMax): weight quantizers, KV-cache quantizers for the attention layers, recurrent / conv state quantizers, and the calibration or optimization each uses | new input: user asked to survey W/KV/state quantizers first) | – | – | – | – | 0 |
+| 261208-2229-hybrid-baselines (codex=literature reader (hybrid baselines, user 12-09) | areas: hybrid and linear-attention / SSM models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear): post-training quantization of weights, KV cache of the attention layers, and recurrent state; mixed-precision bit allocation across these | new input: user asked for related-work baselines for hybrid models) | – | – | – | – | 0 |
 | 261208-2225-0xwv (claude=literature codex=observations | areas: weight quantization; mixed precision; NVFP4; MXFP4; outlier; rotation) | [0 gaps](scouts/261208-2225-0xwv/codex.md) | [2 gaps](scouts/261208-2225-0xwv/claude.md) (bridge 1, lit-lit 1) | [codex](scouts/261208-2225-0xwv/gate_codex.md): 0 / 0 / 0 / 2 | codex: incremental 2 | 0 |
-| 261208-2204-3t3O (claude=literature codex=observations | areas: hybrid and linear-attention models (Gated DeltaNet, Mamba-2 / SSM, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba): weight, KV-cache and recurrent-state quantization and bit allocation; state error propagation over long decode; KV precision of the few full-attention layers at long context (thesis T-4) | new input: user direction D-048 (12-09: hybrid W/KV quantization is the main interest); E-0050 scored; hybrid areas not scouted in the last three batches) | – | – | – | – | 0 |
-| 261208-2127-prGv (codex=literature claude=observations | areas: search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length) | new input: E-0050 scored (observations changed); areas not in the last three batches; idle GPUs (user 12-09: propose and test gap ideas)) | [0 gaps](scouts/261208-2127-prGv/codex.md) | [3 gaps](scouts/261208-2127-prGv/claude.md) (bridge 3) | [codex](scouts/261208-2127-prGv/gate_codex.md): 0 / 0 / 2 / 1 | codex: strong 2, incremental 1 | 0 |
+| 261208-2204-3t3O (claude=literature codex=observations | areas: hybrid and linear-attention models (Gated DeltaNet, Mamba-2 / SSM, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba): weight, KV-cache and recurrent-state quantization and bit allocation; state error propagation over long decode; KV precision of the few full-attention layers at long context (thesis T-4) | new input: CHARTER §1 main research topic (user 12-09: hybrid W/KV quantization); E-0050 scored; hybrid areas not scouted in the last three batches) | [0 gaps](scouts/261208-2204-3t3O/codex.md) (bridge 1) | [2 gaps](scouts/261208-2204-3t3O/claude.md) (bridge 2) | [claude](scouts/261208-2204-3t3O/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261208-2204-3t3O/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, incremental 1; split 1 | 0 |
+| 261208-2127-prGv (codex=literature claude=observations | areas: search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length) | new input: E-0050 scored (observations changed); areas not in the last three batches; idle GPUs (user 12-09: propose and test gap ideas)) | [0 gaps](scouts/261208-2127-prGv/codex.md) | [3 gaps](scouts/261208-2127-prGv/claude.md) (bridge 3) | [claude](scouts/261208-2127-prGv/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261208-2127-prGv/gate_codex.md): 0 / 0 / 2 / 1 | claude: moderate 1, incremental 1; codex: strong 2, incremental 1; split 1 | C-0147 |
 | 261208-1019-avJo (codex=literature claude=observations | areas: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet) | [0 gaps](scouts/261208-1019-avJo/codex.md) | [2 gaps](scouts/261208-1019-avJo/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261208-1019-avJo/gate_claude.md): 0 / 0 / 2 / 0<br>[codex](scouts/261208-1019-avJo/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 2; codex: strong 2; split 0 | C-0145, C-0146 |
 | 261208-1013-lit-hybrid | – | – | – | – | 0 |
 | 261207-1654-vyme (claude=literature codex=observations | areas: KV cache; pruning; rotation; long-context; position) | [0 gaps](scouts/261207-1654-vyme/codex.md) (bridge 1) | [1 gaps](scouts/261207-1654-vyme/claude.md) (bridge 1) | [claude](scouts/261207-1654-vyme/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261207-1654-vyme/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | C-0144 |
 | 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
 | 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 43 gate verdicts, 0 PASS, 6 candidates the two gates split on, 24 adopted.
+Last 30 batches: 49 gate verdicts, 1 PASS, 8 candidates the two gates split on, 25 adopted.
 
-Adopted claims by gate class: moderate 3, incremental 15, superficial 6
+Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | – | – | – | 0.00 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
-| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.30 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.45 |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocat… | kill | kill | pass (kill) | 24.27 |
-| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | win | promote | fail (unscorable) | 0.00 |
+| [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | win | promote | fail (unscorable) | 0.05 |
 | [E-0048](experiments/E-0048/) | E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and eff… | done (eng… | none | pass (unscorable) | 0.04 |
 | [E-0047](experiments/E-0047/) | E-0047 — Hybrid stack on tf5 + feasibility for C-0145 / C-0146 (T-4, D-024) | hold | hold | pass (hold) | 0.18 |
 | [E-0046](experiments/E-0046/) | E-0046 — Engineering: gs15 GPU lanes for this project (D-023) | done | – | – | 0.00 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / transformers 5… | – | – | – | 0.30 |
-| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 | – | – | – | 0.26 |
+| [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 | – | – | – | 0.30 |
 | [E-0043](experiments/E-0043/) | Preregistration — E-B: Matched-memory disagreement between independent-head and… | infeasible | none | fail | 1.63 |
 | [E-0042](experiments/E-0042/) | Preregistration — E-A: Is any per-head value screen active in the non-knapsack … | done | none | pass | 0.00 |
 | [E-0041](experiments/E-0041/) | Preregistration — One-edit repair from the next larger cap | hold | hold | pass | 0.05 |
 | [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | pass | 0.04 |
 | [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | pass | 0.05 |
-| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | – | kill | fail (hold) | 9.49 |
+| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | – | kill | fail (hold) | 9.68 |
 | [E-0037](experiments/E-0037/) | Preregistration — Transferred query moments versus the same document's full-pro… | kill | kill | pass | 0.72 |
 | [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | pass | 2.41 |
 | [E-0035](experiments/E-0035/) | Preregistration — E-0035: Skipped-position calibration transfer | hold | kill | fail (hold) | 9.00 |

@@ -4,7 +4,11 @@
 #   -> verdict stage (run_verdict.sh: reuse the verified 12-04 outputs only for identical picks of that same arch hash; otherwise
 #      score every locked pick from lock_tf5/cfgs.json on the 1,326 paired clusters on gs15; rc 3 VERDICT_BLOCKED if HELMET
 #      data or the frozen panel is missing) -> finalize.sh (analyze -> per_unit.jsonl ... -> finalize.done -> score.py verdict.json).
-# START/EXIT stamps and its own end line in jobs.jsonl; exits with the first failing stage's code.
+# Fix round 4 (12-09 exec_8): objective = complete windows (16 x 16,383 positions, per-block single prefill), ~21.5 s per window,
+#   ~70 min for the 12 endpoints; the teacher logits are held in CPU RAM (~80 GB, bf16); GPU peak ~42 GiB. Verdict (distinct or new
+#   identical lock): HELMET copy /SSD/actquant_rloop/E-0038/HELMET via code/score2_helmet.py; ~12 task-config runs.
+# START/EXIT stamps and its own end line in jobs.jsonl; exits with the first failing stage's code. The submitted line's pid is the job's
+# own bash (written by it to <log>.pid; $! would be the setsid fork).
 # usage (project root): bash experiments/E-0038/code/launch.sh <gpu id>   (a GPU with no process and < 1 GB used)
 set -eu
 G=$1; E=/SSD/actquant_rloop/work/rloop/experiments/E-0038; R=E-0038-full-tf5; LOG=$E/results/logs/$R.log

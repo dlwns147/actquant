@@ -1,0 +1,42 @@
+START 1796771169 163f1ef530de GPUS=2
+f41ad280cb011235e9d97554c6e9e11141de746dc39dd37ab9d6e8e69c1c065c
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 0 MiB
+6, NVIDIA RTX PRO 6000 Blackwell Server Edition, 35093 MiB
+7, NVIDIA RTX PRO 6000 Blackwell Server Edition, 34783 MiB
+prompt tokens 16224 records 233 depth 0.142
+JSON data:\n{\n    "7034fcdb-f784-4c6d-a8a9-4375cb8e98fe": "f34af71f-12c2-4bf5-9b57-121be8ae96a3",\n    "9a155546-0f6f-4566-9e12-bf0e2ef846d7": "85ff0a70-1164-4900-b022-18e56c52e79f",\n    "4e4fc6c8-de5b- ...  55e6eaff-a1e8-43e4-90ce-7dbc193bd688\nCorresponding value: 7ee5d49d-79fb-4bbd-b6c7-cda9ba82bfb6\n\nKey: a9b55967-1796-461c-9b5b-8407d0b501de\nCorresponding value: 1bf1b2cd-d104-4838-9b67-d7eb339caf23\n\nKey: 0b99ead3-5b43-4227-ba22-4e11a90665e1\nCorresponding value:
+correct correct None
+splice divergence {'scored_step': 9, 'wrong_char_pos': 10, 'prefix_chars': 9, 'eligible': True, 'divergence_type': 'splice', 'wrong_token_str': '1'}
+near_miss divergence {'scored_step': 19, 'wrong_char_pos': 21, 'prefix_chars': 20, 'eligible': True, 'divergence_type': 'near_miss', 'wrong_token_str': '0'}
+wrong_record wrong_record None
+malformed malformed None
+truncated '717\n\nKey' truncated
+truncated 'db67-717' truncated
+truncated '717", "x' truncated
+replay_status '12345678-' short
+replay_status '12345678-a' ok
+replay_status '12345678-abc' bad
+replay_status '12345678-ab-' bad
+replay_status '12345678-ab' short
+replay_status '12345678-ab"' ok
+replay_status '12345678-ab\n' ok
+replay_status '12345678-b' bad
+replay_status '1234' bad
+fit_prompt gold 59 trimmed 2 kept 58 tokens 4055 <= 4096
+fit_prompt gold 58 trimmed 2 kept 58 tokens 4063 <= 4096
+fit_prompt gold 0 trimmed 2 kept 58 tokens 4057 <= 4093
+fit_prompt gold 30 trimmed 2 kept 58 tokens 4056 <= 4092
+allocations [('band_5.155_01', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_02', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_03', 'p1_band_5.155_01_band_5.155_02_band_5.155_03.json'), ('band_5.155_04', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.155_05', 'p1_band_5.155_04_band_5.155_05_band_5.155_06.json'), ('band_5.762_00', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_01', 'p1_band_5.155_19_band_5.762_00_band_5.762_01.json'), ('band_5.762_02', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_03', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json'), ('band_5.762_04', 'p1_band_5.762_02_band_5.762_03_band_5.762_04.json')]
+PARSER_OK
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2524  rotated 0.2502 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:02, 156.69it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:02, 174.34it/s]Loading weights:  14%|█▍        | 55/399 [00:00<00:01, 173.86it/s]Loading weights:  18%|█▊        | 73/399 [00:00<00:01, 165.49it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:01, 169.13it/s]Loading weights:  27%|██▋       | 109/399 [00:00<00:01, 167.47it/s]Loading weights:  32%|███▏      | 126/399 [00:00<00:01, 160.32it/s]Loading weights:  37%|███▋      | 147/399 [00:00<00:01, 173.38it/s]Loading weights:  41%|████▏     | 165/399 [00:00<00:01, 167.81it/s]Loading weights:  46%|████▌     | 182/399 [00:01<00:01, 166.60it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 172.39it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 178.98it/s]Loading weights:  61%|██████    | 243/399 [00:01<00:00, 180.80it/s]Loading weights:  66%|██████▌   | 263/399 [00:01<00:00, 178.37it/s]Loading weights:  70%|███████   | 281/399 [00:01<00:00, 174.55it/s]Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 175.20it/s]Loading weights:  80%|████████  | 320/399 [00:01<00:00, 178.66it/s]Loading weights:  85%|████████▍ | 338/399 [00:01<00:00, 173.55it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 164.67it/s]Loading weights:  94%|█████████▍| 375/399 [00:02<00:00, 168.50it/s]Loading weights:  98%|█████████▊| 392/399 [00:02<00:00, 166.79it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 172.82it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 67.52it/s]pseudo weight quantization...: 15it [00:00, 71.83it/s]pseudo weight quantization...: 23it [00:00, 72.08it/s]pseudo weight quantization...: 31it [00:00, 71.42it/s]pseudo weight quantization...: 36it [00:00, 70.94it/s]

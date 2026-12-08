@@ -68,7 +68,14 @@ def sites():
 
 
 def alive(pid: str) -> bool:
-    return pid.isdigit() and os.path.exists(f"/proc/{pid}")
+    """A zombie (state Z: ended, not yet reaped by its parent, e.g. a detached spawn's child) counts as ended."""
+    if not pid.isdigit():
+        return False
+    try:
+        st = open(f"/proc/{pid}/stat").read()
+    except OSError:
+        return False
+    return st[st.rfind(")") + 2:][:1] not in ("Z", "X")
 
 
 def pidhost(tok: str):
@@ -371,6 +378,28 @@ def reconcile():
     return 0
 
 
+def lanes() -> int:
+    """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
+    try:
+        probe = sites().probe()
+    except Exception:                                  # noqa: BLE001
+        probe = "process/site_status.sh" if os.path.exists("process/site_status.sh") else ""
+    if not probe:
+        print("NO GPU PROBE: our lanes are unchecked -> write process/site_status.sh (templates/site_status.example.sh)")
+        return 1
+    try:
+        out = subprocess.run(["bash", probe], capture_output=True, text=True, timeout=120).stdout
+    except (OSError, subprocess.TimeoutExpired) as e:
+        print(f"GPU PROBE FAILED ({probe}): {e}")
+        return 1
+    ls = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    idle = [ln for ln in ls if ln.startswith("idle")]
+    print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
+    if idle:
+        print(f"{len(idle)} idle lane(s) -> fill now (PROCESS.md idle order)")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=3600)
@@ -379,9 +408,12 @@ def main(argv=None) -> int:
     ap.add_argument("--now", action="store_true")
     ap.add_argument("--reconcile", action="store_true", help="append end lines for ended runs, then exit")
     ap.add_argument("--poll", type=int, default=60)
+    ap.add_argument("--lanes", action="store_true", help="the GPU checker: run the lane probe once, print every lane line")
     a = ap.parse_args(argv)
     if a.reconcile:
         return reconcile()
+    if a.lanes:
+        return lanes()
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
     ok = lambda k, m="": any(s in k or s in m for s in a.ok)   # a substring of the key or of the printed message

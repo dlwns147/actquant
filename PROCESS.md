@@ -153,13 +153,20 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      reason) and Now says what resumes it. A paused experiment is open: cleanup never touches its copies or results.
    - calls that ended: Claude calls -> `cresult` their JSON receipt; Codex calls -> the `--output-last-message` .md
      (missing or empty = failed). Read only the produced .md.
-   - **our idle GPUs** (any lane idle at the check): start, in this order, (a) a locked experiment ready to run;
-     (b) the PoC or feasibility check of an adopted question; (c) a feasibility check of a question both gates
-     rated strong / moderate and that was parked or held for a design defect, once a redesign fixes the recorded
-     defect; (d) one scout batch on areas not scouted in the last three batches (once per idle episode: an unchanged
-     check does not start another). Never more seeds or units of a test that ran, never a candidate the gate did not
-     pass. When none applies, write in Now what blocks each lane. Waiting for a user answer never idles the lanes:
-     only the work that answer decides waits.
+   - **GPU checker**: `python3 scripts/watch.py --lanes` at every check and before ending any wake, its output in
+     the check line (idle lanes first). A project with GPUs and no probe (`NO GPU PROBE`) writes
+     process/site_status.sh before anything else; "no idle lane" is never assumed without this output.
+   - **ready buffer**: keep several preregs written ahead (about one per lane of ours) and run their reviews in
+     parallel, never one after another, so a lane that frees takes a locked experiment at once instead of waiting
+     for a write-review round.
+   - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state. Start, in this order,
+     (a) a locked experiment ready to run; (b) the PoC or feasibility check of an adopted question; (c) a feasibility
+     check of a question both gates rated strong / moderate and that was parked or held for a design defect, once a
+     redesign fixes the recorded defect; (d) **propose many**: a scout batch on areas not scouted in the last three
+     batches plus the PI's own new candidates, several per idle lane, through the gate to their cheapest first test
+     on those lanes. Repeat (d) while lanes stay idle. Never more seeds or units of a test that ran, never a
+     candidate the gate did not pass. When a lane still cannot be filled, write in Now what blocks it and what (d)
+     produced. Waiting for a user answer never idles the lanes: only the work that answer decides waits.
    - **processes**: `python3 scripts/slots.py status` in the check line; every `stray` line of the wake handled
      (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose is still open.
    - **cleanup**: `bash process/site_cleanup.sh` when the project has one (templates/site_cleanup.example.sh: our

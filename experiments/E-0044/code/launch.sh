@@ -17,7 +17,10 @@ if [ -z "${GPUS:-}" ]; then
 fi
 [ -n "$GPUS" ] || { echo "no free GPU" >&2; exit 3; }
 NG=$(echo $GPUS | tr , '\n' | wc -l)
-REV=$(cd $X && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
+# exec_8 (launch_2.md issue 3): the launch tree must be the tree the passing smoke gate ran on (same hash command)
+REV=$(cd $X && find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)
+GATE=$(python3 -c "import json; g=json.load(open('$X/results/smoke/gate.json')); print(g['code_hash'] if g['passed'] and g.get('smoke_code_hash')==g['code_hash'] else 'FAIL')")
+[ "$GATE" = "$REV" ] || { echo "code tree $REV is not the smoke-gated tree ($GATE): refusing" >&2; exit 4; }
 mkdir -p $X/results/logs
 CMD="bash $X/code/full.sh"
 python3 -c "import json,sys,datetime; print(json.dumps(dict(run_id=sys.argv[1], exp='E-0044', event='launch', launched=datetime.datetime.now().astimezone().isoformat(timespec='seconds'), where='local:gpu'+sys.argv[2], host=sys.argv[6], gpus=int(sys.argv[3]), gpu_ids=sys.argv[2], gpu_type='RTXPro6000', stack='tf5', log=sys.argv[4], cmd=sys.argv[5], code_rev=sys.argv[7], status='running')))" \

@@ -89,3 +89,49 @@ smoke_finalize_tf5.sh (7 checks).
   complete lines of the truncated restored results/panel/panel_items.jsonl (21:56, not ours, untouched); all 1,326 prompt
   hashes equal the input_sha256 of the existing verdict outputs; cluster sets identical.
 - PASS (code hash above).
+
+## Fix round 4 (12-09, exec_8; launch_2.md) — code hash 2673cd6d765bd0b07d13195456006effeab3ebd74a0105ae9a0ffba5650d4391
+All three smokes below ran on this hash (`find code -type f | sort | xargs sha256sum | sha256sum` inside experiments/E-0038).
+
+### A. Objective smoke E-0038-smoke-obj-tf5-r7 (gs15 GPU 5, pid 20853, rc 0, 135 s) — `code/smoke_tf5.sh`, check `results/smoke/obj_tf5/smoke_check.json`
+dep7, complete-window objective (all 16,383 next-token positions per window, per-block single prefill), first 2 windows, 2 repeats.
+| check | expected | actual | tol | pass |
+|---|---|---|---|---|
+| repeat-forward (repeat 0 vs 1, per-window JSD) | equal | equal | exact | yes |
+| positions per window | 16,383 | 16,383, 16,383 | exact | yes |
+| teacher repeat-forward max abs dlogit | 0 | 0.0 | exact | yes |
+| identity JSD (jsd_tok(x, x), max over 512 real positions) | 0 | 2.87e-8 | 1e-6 | yes (float32 rounding) |
+| last block, OLD floored JSD vs the exec_7 gs15 last-512 record (same computation as the reference) | 0.0060979872941970825, 0.10416533797979355 | identical (abs diff 0.0, 0.0) | 1e-9 | yes |
+| window 1 last block, NEW JSD vs diagnostic jsd_new(S_fresh, T_ref) | 0.10464169085025787 | 0.1046416938996621 (diff 3.0e-9: float64 vs float32 mean) | 1e-7 | yes |
+| lock known answers A (distinct), B (identical), C (HOLD), D (last-512 records refused: rc != 0, no lock) | as planted | as planted | exact | yes |
+Values: complete-window JSD 0.028330, 0.096394 (windows 1, 2 of 16); last-512 (new formula) 0.006120, 0.104642.
+Timing: 21.5 s per window, so the full run takes about 70 min for 12 endpoints (`projected_full_run_min` 70.3). GPU peak 42.1 GiB.
+Teacher RAM: 5.0 GB per window, about 80 GB for 16.
+Superseded runs (same check, earlier code): r4 (512-token running-cache chunks; killed by the executor after 8 windows, rc 143);
+r5 (the deep-copy teacher; failed: last-512 0.00224 / 0.02295 vs 0.00610 / 0.10417); r6 (failed only on the 1e-9 tolerance of the
+new-vs-diagnostic check, 3.0e-9). Diagnostic E-0038-diag-last512 (rc 0, `results/smoke/diag_last512.json`): the deep copy taken
+before ev.sample changes after it (max abs dlogit 23.875). The full-length teacher equals the logits_to_keep teacher (0.0). The
+student shows no state carried between calls (0.0). On window 1, old JSD 0.104165 vs new 0.104642.
+
+### B. Verdict-stage smoke E-0038-smoke-verdict-tf5-r3 (GPU 5, pid 21686, rc 0, 176 s) — `code/smoke_verdict_tf5.sh`, `results/smoke/verdict_tf5_check.json`
+Distinct lock `obj_tf5/known_answer/lock_A` (dependency dep2 00658932…, matched matv2_5 01ceb626…). run_verdict.sh mode scored_gs15,
+HELMET copy /SSD/actquant_rloop/E-0038/HELMET, 1 item per task (E0038_M=1), 6 tasks, 2 configs. Expected: 12 rows, the same prompt
+for both arms and equal to the 12-04 panel prompt, generated tokens > 0. Actual: all true (pass).
+| task | gold | dep2 gs15 (score, out, ntok, top-1 margin) | matv2_5 gs15 | dep2 A100 12-04 |
+|---|---|---|---|---|
+| json_kv | da5f3737-… | 1, ' da5f3737-…', 100, 13.25 | 1, same, 100, 13.75 | 1, same text, 100, 13.375 |
+| kilt_nq | 2016 | 0, ' 2019', 6, 4.375 | 0, ' 2019', 6, 5.25 | 0, ' 2019', 6, 4.5 |
+| kilt_triviaqa | Gerald Ford | 0, ' James A. Garfield', 6, 3.875 | 0, same, 6, 4.25 | 0, same, 6, 3.75 |
+| kilt_hotpotqa | Radcliffe College | 1, same, 4, 9.625 | 1, same, 4, 9.75 | 1, same, 4, 9.5 |
+| icl_banking77 | 38 | 1, ' 38', 4, 13.938 | 1, ' 38', 4, 14.562 | 1, ' 38', 4, 14.0 |
+| icl_clinic150 | 74 | 1, ' 74', 4, 13.375 | 1, ' 74', 4, 14.125 | 1, ' 74', 4, 13.25 |
+For all 6 items, the gs15 dep2 text equals the A100 text. The margins differ by up to 0.375 (platform). Per item 1-5 s per config,
+plus 11-22 s setup per task. Projected full verdict: 221 x 2 configs x 6 tasks, about 1.5-2.5 h on one GPU.
+Earlier attempts (code before this hash): -tf5 (rc 1: evaluator init loads gov_report, offline, not cached), -tf5-r2 (rc 1: hub kernels offline).
+
+### C. Finalize-path smoke (CPU, `code/smoke_finalize_tf5.sh`, `results/smoke/smoke_finalize_tf5.log`): 7/7 pass
+ident (score.py: kill, win 0.0 / kill 0.0, problems []); known-answer contrast (planted +50 pp: macro 50.0, bounds [0, 100], score.py
+win 0.0, kill 100.0, verdict hold); reuse (1,326 real outputs: kill 0/0); blocked (E0038_HELMET_DIR missing -> rc 3); distinct
+(planted matched = 0: macro 74.585 = dep2's mean task accuracy, score.py values = bounds [72.851, 76.320], promote); hash guard (rc 1);
+pipefail guard (rc 4).
+- PASS (code hash above).

@@ -23,7 +23,7 @@ VERDICT_BLOCKED: {
  },
  "mode": "blocked",
  "why": [
-  "HELMET data dir /NAS/SJ/HELMET (utils/helmet.py HELMET_DIR) missing or empty"
+  "HELMET copy /nonexistent/HELMET (E0038_HELMET_DIR) lacks ['data.py', 'utils.py', 'scripts/generate_configs.py', 'data/json_kv/test_k220_dep6.jsonl', 'data/kilt/nq-dev-multikilt_1000_k105_dep6.jsonl', 'data/kilt/nq-train-multikilt_1000_k3_dep6.jsonl', 'data/kilt/triviaqa-dev-multikilt_1000_k105_dep6.jsonl', 'data/kilt/triviaqa-train-multikilt_1000_k3_dep6.jsonl', 'data/kilt/hotpotqa-dev-multikilt_1000_k105_dep3.jsonl', 'data/kilt/hotpotqa-train-multikilt_1000_k3_dep3.jsonl', 'hf_offline/PolyAI__banking77', 'hf_offline/clinc__clinc_oos__plus']"
  ]
 }
 BLOCKED_PATH rc 3 pass
@@ -37,7 +37,7 @@ BLOCKED_PATH rc 3 pass
  },
  "mode": "blocked",
  "why": [
-  "HELMET data dir /NAS/SJ/HELMET (utils/helmet.py HELMET_DIR) missing or empty"
+  "HELMET copy /nonexistent/HELMET (E0038_HELMET_DIR) lacks ['data.py', 'utils.py', 'scripts/generate_configs.py', 'data/json_kv/test_k220_dep6.jsonl', 'data/kilt/nq-dev-multikilt_1000_k105_dep6.jsonl', 'data/kilt/nq-train-multikilt_1000_k3_dep6.jsonl', 'data/kilt/triviaqa-dev-multikilt_1000_k105_dep6.jsonl', 'data/kilt/triviaqa-train-multikilt_1000_k3_dep6.jsonl', 'data/kilt/hotpotqa-dev-multikilt_1000_k105_dep3.jsonl', 'data/kilt/hotpotqa-train-multikilt_1000_k3_dep3.jsonl', 'hf_offline/PolyAI__banking77', 'hf_offline/clinc__clinc_oos__plus']"
  ]
 }== 5 distinct
 DISTINCT_PATH {"expected_macro": 74.58521870286576, "macro": 74.58521870286576, "bounds": [72.85067873303167, 76.31975867269985], "score_values": {"win": 72.85067873303167, "kill": 76.31975867269985}, "verdict": "promote", "problems": [], "per_task_acc_dep": {"json_kv": 99.09502262443439, "kilt_nq": 42.98642533936651, "kilt_triviaqa": 87.33031674208145, "kilt_hotpotqa": 49.321266968325794, "icl_banking77": 82.8054298642534, "icl_clinic150": 85.97285067873302}, "pass_": true}

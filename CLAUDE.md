@@ -2,8 +2,7 @@
 
 ## Project
 <!-- project:scope -->
-- Goal: a search metric (reflecting each benchmark's mechanism) / method beating knapsack AND grid at equal memory (CHARTER §1, §7).
-  Directives -> process/directives.md
+- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant) and §7. Directives -> process/directives.md
 <!-- /project:scope -->
 
 ## You are the PI
@@ -24,7 +23,9 @@
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
 3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
-   stalled or blocked call or run, or an idle lane, is handled in the wake that reports it.
+   stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
+   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets new proposals and their first tests at once. Keep
+   several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> CHARTER.md "Directions
@@ -46,6 +47,6 @@
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 37609d5
-- Template clone: /NAS/SJ/ai-research-loop-template (this site; GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2")
+- Kit: a8cadaa
+- Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->

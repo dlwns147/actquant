@@ -116,3 +116,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 1914ea8: PROCESS.md, templates/sites.md copied from the clone's origin/main; Container line in the gs15-nas block (create line unknown; IS_SANDBOX=1 exported per call).
 - No ssh key in the container: template fetch and records push are blocked until the user adds one.
 - 2026-12-09 · kit 325f19f -> 37609d5 (site_cleanup example: ${USER:-$(id -un)}); process/site_cleanup.sh patched the same way
+- 2026-12-09 · kit 37609d5 -> a8cadaa (watch.py zombie = ended, --lanes GPU checker; PROCESS idle lanes: propose many, ready buffer of preregs)

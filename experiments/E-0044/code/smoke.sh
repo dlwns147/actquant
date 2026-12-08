@@ -7,6 +7,9 @@ E=/SSD/actquant_rloop/work/rloop/experiments/E-0044
 R=$E/results
 S=$R/smoke
 mkdir -p $S/raw/gen $S/raw/panel $R/heads
+export PYTHONDONTWRITEBYTECODE=1
+# exec_8: record the code tree hash at the smoke's start (same command as gate.py / launch.sh / full.sh)
+(cd $E && find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum | cut -d' ' -f1) | tee $S/smoke_code_hash.txt
 nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
 python3 -u $E/code/test_parser.py 2>&1 | tee $S/test_parser.log
 # exec_7: heads regenerated in FP16 with the global top-N ta rule (run once, by E-0044-smoke7-tf5; reused after)

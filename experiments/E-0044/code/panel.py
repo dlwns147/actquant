@@ -4,6 +4,8 @@ Arms: r0 no restore; r1 full FP16 key cache; ta / tb targeted FP16 key restores 
 rebuilt with FP16 W_q, W_k: r2 (no cache restore), r3 (+ full key restore).
 Recovery (every arm): from the exact replay prefix, the argmax token's value characters agree with gold and the text
 reaches the original wrong-character position; a correct token ending before it is continued greedily (same arm).
+exec_8: common.replay_status; a value char past the gold endpoint is a failure, a delimiter after the complete value is
+not (a replay ending exactly at the gold endpoint is continued one more greedy step to see which).
 BLINDING: for ta / tb only two per-event indicators are written: disagree = exactly one of the two recovers,
 union = at least one recovers. Their individual outcomes and logits are never written or printed."""
 import argparse
@@ -53,6 +55,7 @@ def masks_from(units):
     return [x if bool(x.any()) else None for x in m]
 
 
+EOS = {tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>")}
 FULL = [torch.ones(NKV, D, dtype=torch.bool, device="cuda") for _ in range(L)]
 TA, TB = masks_from(heads["ta_units"]), masks_from(heads["tb_units"])
 
@@ -67,37 +70,28 @@ def summary(logits, ext):
                 gold_rank=int((logits > logits[g]).sum()))
 
 
-def check(text, pre_len, w, vstart, answer):
-    """'ok' = reached w with all value chars correct, 'bad' = a wrong char, 'short' = correct so far, before w."""
-    vend = vstart + len(answer)
-    for pos in range(pre_len, min(len(text), vend)):
-        if text[pos] != answer[pos - vstart]:
-            return "bad"
-    if len(text) > w:
-        return "ok"
-    return "short" if len(text) > pre_len else "bad"         # nothing emitted (e.g. a special token) is not a copy step
-
-
 def arm(model, r, masks, record_err=False, keep=True):
     e = r["event"]
     s = e["scored_step"]
     pr = C.make_prompt(tok, args.alloc, r["item"])
     assert pr["prompt_hash"] == r["prompt_hash"]
     prefix = r["generated_ids"][:s]
+    check = lambda q: C.replay_status(tok.decode(q, skip_special_tokens=True), e["prefix_len_chars"], e["wrong_char_pos"],
+                                      e["value_start"], r["answer"], ended=q[-1] in EOS)
     cache = RC(model.config.kivi_config, masks=masks, record_err=record_err)
     logits, cache = C.run_prefix(model, pr["ids"], prefix, cache, n_logits_from=len(prefix))
     lg = logits[-1]
     first = int(lg.argmax())
     seq = list(prefix) + [first]
     out = dict(summary=summary(lg, e["gold_ext_tokens"]) if keep else None, argmax=first)
-    status = check(tok.decode(seq, skip_special_tokens=True), e["prefix_len_chars"], e["wrong_char_pos"], e["value_start"], r["answer"])
+    status = check(seq)
     n_cont = 0
     while status == "short" and n_cont < MAXCONT:
         res = model.model(input_ids=torch.tensor([[seq[-1]]], device="cuda"), past_key_values=cache, use_cache=True)
         seq.append(int(model.lm_head(res.last_hidden_state[:, -1])[0].float().argmax()))
         n_cont += 1
-        status = check(tok.decode(seq, skip_special_tokens=True), e["prefix_len_chars"], e["wrong_char_pos"], e["value_start"], r["answer"])
-    out.update(recovered=status == "ok", n_cont=n_cont)
+        status = check(seq)
+    out.update(recovered=status == "ok", status=status, n_cont=n_cont)
     if keep:
         out["replay_tokens"] = seq[s:]
         out["replay_text"] = tok.decode(seq[s:], skip_special_tokens=True)

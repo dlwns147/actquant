@@ -9,6 +9,7 @@ E=/SSD/actquant_rloop/work/rloop/experiments/E-0044
 R=$E/results
 L=$R/logs
 mkdir -p $R/raw/gen $R/raw/panel $L
+export PYTHONDONTWRITEBYTECODE=1
 IFS=, read -ra G <<< "$CUDA_VISIBLE_DEVICES"
 N=${#G[@]}
 lanes() {   # lanes <step>  : runs step_<step> <alloc> per lane in parallel, returns 1 if any failed
@@ -25,7 +26,7 @@ lanes() {   # lanes <step>  : runs step_<step> <alloc> per lane in parallel, ret
 }
 step_gen() { python3 -u $E/code/gen.py --alloc $1 --out $R/raw/gen; }
 step_panel() { python3 -u $E/code/panel.py --alloc $1 --gen $R/raw/gen --panel $R/raw/panel/panel.json --heads $R/heads/heads.json --out $R/raw/panel; }
-echo "[full] lanes ${G[*]} code $(cd $E && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)"
+echo "[full] lanes ${G[*]} code $(cd $E && find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)"
 lanes gen || exit 11
 python3 -u $E/code/select_panel.py --gen $R/raw/gen --out $R/raw/panel --allocs 0-9 > $L/E-0044-full-select.log 2>&1 || exit 12
 tail -1 $L/E-0044-full-select.log

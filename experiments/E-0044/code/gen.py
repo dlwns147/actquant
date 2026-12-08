@@ -51,7 +51,7 @@ with open(path, "a") as f, torch.inference_mode():
         gen, steps = C.greedy(model, tok, pr["ids"], RC(kc))
         label, evt, text = C.detect_event(tok, gen, pr, hexv)
         row = dict(alloc=args.alloc, name=alloc["name"], budget=alloc["budget"], item=item, item_id=pr["item_id"],
-                   prompt_hash=pr["prompt_hash"], ids_hash=pr["ids_hash"], n_prompt=len(pr["ids"]), n_records=pr["n_records"],
+                   prompt_hash=pr["prompt_hash"], ids_hash=pr["ids_hash"], n_prompt=len(pr["ids"]), n_records=pr["n_records"], n_trimmed=pr["n_trimmed"],
                    depth=round(pr["depth"], 4), key=pr["key"], answer=pr["answer"], generated_ids=gen, text=text,
                    n_gen=len(gen), label=label, event=evt, steps=steps, seconds=round(time.time() - t, 2))
         f.write(json.dumps(row) + "\n")

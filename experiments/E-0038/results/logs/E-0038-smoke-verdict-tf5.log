@@ -1,0 +1,43 @@
+START 1796770084 163f1ef530de GPUS=5
+PANEL_REBUILT 1326 bytes 111227723 restored-prefix lines 599 verdict hashes checked True
+VERDICT_MODE scored_gs15
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2515  rotated 0.2477 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0038/code/score2_helmet.py", line 18, in <module>
+    runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/SSD/actquant_rloop/E-0038/search_tf5/tests/rloop/e0013_score2.py", line 34, in <module>
+    ev = LlamaEvaluator(config, accelerator=acc, device_map={'': 0}, model_id=f'{pth}/{m}', method={'w': [a.w_method], 'kv': ['kivi', 'think']}, n_sample=128, **_EVK,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0038/search_tf5/evaluator.py", line 171, in __init__
+    self.train_loaders = {dataset: accelerator.prepare(_docs(get_loader(dataset, model=model_id, n_sample=loss_proto['n_sample'], batch_size=loss_proto['batch_size'], train=True, seed=seed, seqlen=loss_proto['seqlen'], min_seqlen=loss_proto['min_seqlen'], answer_tokens=_split))) for dataset in loss_proto['datasets']}
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0038/search_tf5/utils/data.py", line 886, in get_loader
+    return get_chat_loader(name, seed=seed, n_sample=n_sample, tokenizer=tokenizer,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0038/search_tf5/utils/data.py", line 724, in get_chat_loader
+    base_loader = get_loader(base, n_sample=n_sample, train=train, seed=seed,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0038/search_tf5/utils/data.py", line 910, in get_loader
+    return get_gov_report(seed=seed, n_sample=n_sample, batch_size=batch_size, seqlen=seqlen, tokenizer=tokenizer, split='test', min_seqlen=min_seqlen, cache_dir=cache_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0038/search_tf5/utils/data.py", line 185, in get_gov_report
+    traindata = load_dataset('launch/gov_report', 'plain_text', split=split, cache_dir=cache_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1125, in dataset_module_factory
+    raise ConnectionError(f"Couldn't reach '{path}' on the Hub ({e.__class__.__name__})") from e
+ConnectionError: Couldn't reach 'launch/gov_report' on the Hub (OfflineModeIsEnabled)
+EXIT 1 1796770093

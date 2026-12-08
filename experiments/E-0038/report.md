@@ -1,9 +1,61 @@
 Status: ready           # running | smoke_pending | done | failed | infeasible | blocked
-code hash: 6f26b20f0944f9bf948f096656b76d4aeb46449203391b8b06b900ff410b5f95 (smoked on this code, 12-09, exec_7)
-launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root): one job E-0038-full-tf5 carries
-objective -> lock -> verdict stage -> finalize -> score.py. Move aside nothing: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
+code hash: 2673cd6d765bd0b07d13195456006effeab3ebd74a0105ae9a0ffba5650d4391 (smoked on this code, 12-09, exec_8)
+launch: `bash experiments/E-0038/code/launch.sh <one free gs15 GPU id>` (from the project root). It runs one job, E-0038-full-tf5:
+objective (about 70 min, about 80 GB host RAM) -> lock -> verdict stage (HELMET copy) -> finalize -> score.py. Nothing needs moving
+aside: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
 
 # Report E-0038
+
+## Fix round 4 (12-09, exec_8; launch_2.md ok_to_launch false): smokes passed, ready for the pre-launch check
+1. **HELMET on gs15.** I copied the prereg's source, /home1/leesangjun/SJ/HELMET (login node, `ssh ai_cluster_23`), as one tar stream to
+   `/SSD/actquant_rloop/E-0038/HELMET` (1.3 GB, not on /NAS). The copy holds data.py, utils.py, arguments.py, model_utils.py, eval.py,
+   scripts/, prompts/, configs/, pydeps/ and the six tasks' 16K files: json_kv test_k220; kilt nq / triviaqa / hotpotqa dev k105 plus
+   train k3 demos; hf_offline banking77 and clinic150.
+   - New `code/score2_helmet.py` runs the unchanged `tests/rloop/e0013_score2.py` with `utils.helmet.HELMET_DIR` set to the copy
+     (env E0038_HELMET_DIR). The tf5 tree's helmet.py is not edited.
+   - Three environment gaps came up in the smokes, each fixed in the wrapper or run_verdict.sh:
+     - HELMET's vendored pytrec_eval is cp311 and gs15 has python 3.12. A cp312 build (pytrec_eval-terrier 0.5.11, 1.1 MB) is in
+       /SSD/actquant_rloop/E-0038/pydeps312 and goes on PYTHONPATH. pytrec_eval is used only by msmarco.
+     - The scorer's LlamaEvaluator init loads `chat:gov_report`, which is not cached on gs15 (HF offline). The wrapper passes empty
+       evaluator loaders, as objective_tf5.py does. Those loaders feed only the evaluator's loss/ppl and the FP-teacher logits it
+       stores at init; e0013_score2.py never reads them, and generation is greedy.
+     - Hub kernels are off (USE_HUB_KERNELS=0, as in the objective).
+   - `run_verdict.sh` checks every needed HELMET file before any generation. A missing file gives rc 3, VERDICT_BLOCKED.
+   - **Smoke E-0038-smoke-verdict-tf5-r3** (GPU 5, rc 0): the distinct lock dep2 vs matv2_5 reached generation for both arms,
+     1 item × 6 tasks × 2 configs. All 6 prompts were the same for both arms and equal to the 12-04 panel prompt (input_sha256).
+     The dep2 texts on gs15 equal the A100 / tf4.51 texts on all 6 items. The top-1 margins differ by ≤ 0.375. Table in smoke.md §B.
+2. **Complete-window objective** (`code/objective_tf5.py`). Each window now scores all 16,383 valid next-token positions, not the
+   last 512.
+   - Student: the reference's scored block runs at every 512-token offset. For each prefix Pn = 512 … 15,872, one prefill of
+     x[:Pn] goes through the KIVI cache and the next 512 tokens go through that cache. Block 0 covers positions 0–510 with no
+     prefix. So each position reads a cache built by one prefill of everything before its block, as a benchmark prompt does.
+   - The last block is exactly the reference's. Under the old formula it reproduces the exec_7 record bit for bit (diff 0.0 on
+     both smoke windows).
+   - Teacher: ev.model before any `ev.sample`, full length, bf16, held in CPU RAM (about 80 GB for 16 windows).
+   - Why not a deep-copied teacher: it is changed by `ev.sample` (diagnostic E-0038-diag-last512: max |Δlogit| 23.9 after
+     sampling). My first try (smoke r5) used it, and that showed up as a wrong last-512.
+   - Why not a running 512-chunk cache (smoke r4): it builds ThinK masks and quant groups differently from a single prefill, so
+     I dropped it.
+   - `lock_tf5.py` now accepts only complete-window records on all 16 windows. Old last-512 records are refused (known answer D).
+   - Cost: 21.5 s per window, about 70 min for the 12 endpoints. GPU peak 42 GiB.
+   - **Deviation:** the 12-04 L40S lock records (results/objective/, results/lock/) and the exec_6/7 gs15 smoke values used only
+     the last 512 positions. They do not match the registered objective. Both arms are re-measured anyway.
+   - Smoke dep7, windows 1–2: complete-window JSD 0.02833 / 0.09639; last-512 0.00612 / 0.10464.
+3. **jsd_tok.** It now computes log m = logaddexp(log q, log p) − log 2 from the log-probabilities, with no 1e-7 floor.
+   - Identical distributions give 2.9e-8 (float32 rounding; asserted < 1e-6 in every run).
+   - The floor mattered: on dep7 window 1's last block, the old formula gives 0.104165 and the new one 0.104642.
+- Also fixed: the launch's `submitted` pid. `$!` was the setsid fork (smoke r4 logged 16542; the job was 16544). launch.sh now
+  records the job bash's own pid, which it writes to `<log>.pid`.
+- Smokes (all on hash 2673cd6d…, details `results/smoke/smoke.md` "Fix round 4"):
+  - objective E-0038-smoke-obj-tf5-r7 (rc 0): 6 checks + lock known answers A–D, all pass.
+  - verdict E-0038-smoke-verdict-tf5-r3 (rc 0): pass.
+  - finalize-path smoke: 7/7 pass. score.py on results/smoke gives kill, values 0/0, problems []. The known-answer contrast of
+    +50 pp gives bounds [0, 100] and verdict hold.
+- Expected full-run cost on 1 GPU:
+  - objective about 1.2 GPU-h;
+  - verdict (unless the lock is identical-dep2): 221 × 6 × 2 configs, about 1.5–2.5 GPU-h.
+  - Total about 3–4 GPU-h. Spent so far is about 5 GPU-h of the 12 GPU-h ceiling.
+- Breakdown and outputs: no full-run outputs yet (not launched, as the brief says). The smoke's 6 paired items are in smoke.md §B.
 
 ## Fix round 3 (12-09, exec_7; launch_1.md ok_to_launch false) — smokes passed, ready for the pre-launch check
 1. **Scored values = the registered bounds.** `code/analyze.py` now writes the decision rows `macro_delta_lower_pp` /
@@ -214,6 +266,17 @@ GPU-h each (from the two successful verdict jobs), so about 1.4 GPU-h. The smoke
   `results/logs/E-0038-smoke-obj-tf5-r3.log`. Nothing outside `experiments/E-0038/` except the temporary
   /SSD/actquant_rloop/E-0038/panel_rebuilt (deleted).
 
+- 2026-12-09 · fix round 4 (exec_8, launch_2.md): copied HELMET (code + six tasks' 16K data) to /SSD/actquant_rloop/E-0038/HELMET plus a
+  cp312 pytrec_eval to /SSD/actquant_rloop/E-0038/pydeps312. Made the objective complete-window (per-block single prefill, teacher in RAM).
+  jsd_tok now uses logaddexp. Fixed the pid recording. Ran these smokes on GPU 5: obj r4 (killed), r5 (failed), diag-last512, r6 (failed
+  on tolerance), r7 (pass); verdict -tf5, -r2 (failed on env), -r3 (pass); finalize path 7/7. Status ready, hash 2673cd6d….
+  Files: `report.md`; `jobs.jsonl` (appended); `code/{objective_tf5.py, lock_tf5.py, known_answer_lock.py, smoke_tf5.sh, run_verdict.sh,
+  launch.sh, smoke_finalize_tf5.sh}` (changed); `code/{score2_helmet.py, smoke_verdict_tf5.sh, diag_last512.py}` (new);
+  `results/smoke/{smoke.md (appended), obj_tf5/, obj_tf5_r3/ (exec_7 record moved), verdict_tf5/, verdict_tf5_check.json,
+  diag_last512.json, smoke_finalize_tf5.log, score_tf5.txt, per_unit.jsonl, metrics.json, outputs.jsonl, ka/, fin_*/}`;
+  `results/logs/E-0038-{smoke-obj-tf5-r4..r7, diag-last512, smoke-verdict-tf5, -r2, -r3}.log`. Outside the project:
+  /SSD/actquant_rloop/E-0038/{HELMET, pydeps312} (new). Nothing else outside `experiments/E-0038/`.
+
 ## Breakdown and outputs
 Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kilt_nq,icl_banking77}/dependency_pick.jsonl` hold
 221 items each, with output, gen_ids and first-token top-20 logits.
@@ -227,6 +290,10 @@ Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kil
 - Verdict platform for new picks: gs15 RTX PRO 6000 / tf5, both arms (not A100 / tf4.51.3 as registered). It is blocked until
   HELMET is restored.
 - Frozen panel: rebuilt from the 12-04 parts with the registered merge, because the restored panel_items.jsonl is truncated.
+- (Fix round 4.) The objective scores all 16,383 positions of each of the 16 windows, as registered. The 12-04 lock records and the
+  reference phase_objective used the last 512 only. Neither is used by the gs15 lock.
+- (Fix round 4.) The verdict scorer runs through code/score2_helmet.py on a gs15 copy of HELMET. It uses empty evaluator loaders
+  (gov_report is not cached; the scorer never reads them), hub kernels off, and a cp312 pytrec_eval build.
 
 ## Problems / what a fix round needs
 - None open. Next: once the four end lines are in jobs.jsonl, run `code/finalize.sh` (stdlib only; run it as a CPU Slurm job per site rules).
@@ -238,6 +305,18 @@ Pending (needs all six tasks). For the two finished tasks, `results/verdict/{kil
 - Kept on purpose: `/SSD/actquant_rloop/E-0038/search_tf5` (488 MB; tf5 tree + AWQ-table link used by objective_tf5.py / launch.sh);
   `results/smoke/{tf5_verdict,ka}/` (2-item inputs of the cited finalize smoke); `results/smoke/v1_1207/` (12-07 smoke cited in smoke.md).
 - No background process started; no GPU used in this call.
+
+## Cleanup (12-09, exec_8)
+- Deleted:
+  - /SSD/actquant_rloop/E-0038/panel_rebuilt (107 MB; the verdict smoke rebuilt it, and launch rebuilds it);
+  - results/smoke/fin_{dist,hash,pipe}/verdict_tf5 (planted copies, ~9 MB) and results/smoke/fin_{dist,reuse}/outputs.jsonl (~6 MB);
+  - results/logs/*.pid; my scratchpad helper and lock-test scratch.
+- Kept on purpose (launch.sh and the scorer use them):
+  - /SSD/actquant_rloop/E-0038/HELMET (1.3 GB) and /SSD/actquant_rloop/E-0038/pydeps312 (1.1 MB);
+  - /SSD/actquant_rloop/E-0038/search_tf5 (488 MB).
+- Kept as cited smoke evidence: results/smoke/obj_tf5_r3/objective_last512.jsonl (the exec_7 reference record),
+  results/smoke/{obj_tf5,verdict_tf5,diag_last512.json,verdict_tf5_check.json}.
+- No process of mine is running; GPU 5 is free (0 MiB).
 
 ## Cleanup (12-09, exec_7)
 - Deleted: /SSD/actquant_rloop/E-0038/panel_rebuilt (107 MB, the smoke's rebuilt panel; launch rebuilds it); the planted

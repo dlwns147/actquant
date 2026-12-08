@@ -26,7 +26,9 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
 3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
-   stalled or blocked call or run, or an idle lane, is handled in the wake that reports it.
+   stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
+   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets new proposals and their first tests at once. Keep
+   several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> CHARTER.md "Directions

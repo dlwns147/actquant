@@ -1,0 +1,8 @@
+```launch
+ok_to_launch: false
+code_sha256: 44679b3bea670979423dcbeac2424b70339fb1408828d20b4193c49c2e2c4054
+issues:
+- {where: "code/finalize.py:241-244 (c1_rank)", registered: "A NaN fails c4, and the report identifies the affected metric and configuration.", computed: "A NaN document J propagates to the configuration mean and ranks. Converting a NaN rank to int raises before acceptance.json is written.", flip: "One NaN can suppress the verdict for both models.", fix: "Check J means for finiteness before ranking. Mark the affected model and corpus ranking unevaluable, identify the configuration, and finish writing acceptance.json with c4 failed."}
+- {where: "code/finalize.py:213,252-256 (c2_rel_J)", registered: "Every configuration must satisfy the 2% relative J bound on both corpora.", computed: "A zero fake mean produces a null relative difference. The model-level c2 check skips that configuration and corpus, although its per-unit acceptance row fails.", flip: "If the other ratios pass, acceptance.json reports c2 passed even when fake J is zero and packed J is positive.", fix: "Require a finite ratio within the bound for every expected configuration and corpus. List each undefined ratio in the c2 failures."}
+- {where: "code/run51.py:phase_sanity and code/finalize.py:295-298 (c4_no_error_nan)", registered: "A NaN fails c4 for the affected model.", computed: "phase_sanity can write a NaN cache or logit difference to sanity.json without raising. The c4 check reads exceptions and metric-row NaN flags only.", flip: "A sanity-phase NaN can coexist with a passing c4 verdict when the scored rows are finite.", fix: "Record nonfinite sanity results by configuration and include them in the c4 check."}
+```

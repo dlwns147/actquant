@@ -1,0 +1,26 @@
+# E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration)
+
+- Id: E-0053
+- Gap: whether the knapsack's ICL / TREC wins over s0le (and over FP16 on TREC coarse) come from a prompt-independent label-prior shift (Zhao et al. 2021 contextual calibration; arXiv:2606.19558 leaves the direction of near-FP16 errors open)
+- Parent: C-0147 (PARK, scouts/261208-2127-prGv K1); context E-0002 (held-out class offsets on TREC coarse, failed), C-0025 / E-0008 (parked / abandoned)
+- Premises: CHARTER §6 facts (TREC coarse 0.789 vs 0.680; ICL 38 vs 5 uniquely correct at 5.762) — engine-era, not re-audited; this check re-derives them from stored outputs
+- Strongest comparator: volume / fidelity account (prompt-specific errors); tested in the later prereg, not here
+- Estimand: feasibility only — counts and attainable precision, no result on the question
+- Hypothesis: none tested (feasibility)
+- Rival mechanism: none tested (feasibility)
+- Code change: new
+- Inputs: stored FP16 / knapsack / s0le outputs of HELMET ICL + TREC coarse at 5.155 and 5.762 GiB (Qwen3-8B 16K) on the login node (ssh ai_cluster_23; E-0014 / E-0022 / E-0002 folders under /home1/leesangjun/SJ/actquant/rloop/experiments and the engine archive), E-0002 report / audit; Qwen3-8B at /SSD/huggingface/Qwen/Qwen3-8B; the knapsack and s0le configs (as unchanged comparators only)
+- Units: one verdict item (question) per task
+- Units per arm: all stored items
+- Pairing: paired
+- Arms: FP16, knapsack, s0le at 5.762 (5.155 secondary)
+- Scorer: none (counts); full label-set log-prob scoring is only smoke-tested on <= 20 items per arm
+- Breakdown: task (ICL dataset, TREC coarse / fine), budget, arm, predicted class
+- Recorded: per discordant item: gold, each arm's prediction, class; per smoke item: full label-set log-probs per arm
+- Sanity test: the re-derived uniquely-correct counts equal the CHARTER §6 / archive numbers (exact), else report the difference
+- Threshold basis: the later prereg needs >= ~30 net discordant items for a gap-fraction SE <= 0.2 (gate estimate)
+- Budget: 4 GPU-h; executor $8
+- Where: gs15 GPUs 0,1 (free ones only), CPU for counting
+- Actions: holds (enough discordant items; the pile-up pattern measured; label-set scoring works on the 16K path; E-0002's failure cause named and avoided) -> decisive prereg for C-0147 (review); fails -> record the failing count / cause, C-0147 stays parked with that reason
+- Report (feasibility, no predictions): (1) why E-0002 failed (from its report / audit); (2) discordant item counts per task x budget x arm pair, and the distribution of discordant predictions over classes (do they pile into 1-2 classes?); (3) whether full label-set log-probs (multi-token labels, length-normalized, arXiv:2511.14385) can be scored on the 16K path for all three arms, cost per item; (4) whether content-free prompts can be built from training-split demonstrations only (no verdict items) for each task; (5) projected GPU-h of the decisive run.
+- Code change type: feasibility (no predictions block: no review / audit of a verdict; the decisive prereg is reviewed)

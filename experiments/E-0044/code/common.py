@@ -2,6 +2,7 @@
 allocation loading, the evaluator build (t19_gap.py settings), a key-restore KIVIFakeCache and the single-token
 forward used by BOTH generation and replay (so r0 replays reproduce the generated tokens).
 Adapted from search/tests/rloop/t19_gap.py (no shared file edited).
+exec_8: fit_prompt (final prompt checked and trimmed with its query), replay_status (no overrun past gold).
 Revision 6 (12-09, D-040): ported to the transformers-5 stack (search_tf5, model/tf5 KIVI + ThinK fake-quant path of
 E-0045 / E-0048), run on gs15 (RTXPro6000) inside the actquant:tf5-gs15 image; attention = the 4.51.3 sdpa that
 model.tf5 registers under 'sdpa' (recorded per run via model.tf5.describe)."""
@@ -80,36 +81,59 @@ TEMPLATE = ("{context}\n\nExtract the value corresponding to the specified key i
             "\nCorresponding value:")
 
 
-def make_prompt(tokenizer, alloc_idx, item):
+def build_prompt(pairs, idx, gpos, demo_txt):
+    """Prompt text for the records pairs[i], i in idx (in that order), query = pairs[gpos]."""
+    body = ",\n".join(f'    "{pairs[i][0]}": "{pairs[i][1]}"' for i in idx)
+    ctx = "JSON data:\n{\n" + body + "\n}"
+    key, val = pairs[gpos]
+    return TEMPLATE.format(context=ctx, demos=demo_txt, question=key), key, val
+
+
+def fit_prompt(tokenizer, pairs, idx, gpos, demo_txt, cap):
+    """exec_8 (launch_2.md issue 2): check the FINAL prompt (with its selected query) against cap; while it is too
+    long, drop the last record of idx that is not the gold record (deterministic). Returns (idx, text, key, val, ids,
+    n_trimmed); asserts the gold record is kept."""
+    idx = list(idx)
+    text, key, val = build_prompt(pairs, idx, gpos, demo_txt)
+    ids = tokenizer.encode(text)
+    n_trim = 0
+    while len(ids) > cap:
+        drop = idx[-1] if idx[-1] != gpos else idx[-2]
+        idx.remove(drop)
+        n_trim += 1
+        text, key, val = build_prompt(pairs, idx, gpos, demo_txt)
+        ids = tokenizer.encode(text)
+    assert gpos in idx and len(ids) <= cap
+    return idx, text, key, val, ids, n_trim
+
+
+def make_prompt(tokenizer, alloc_idx, item, cap=PROMPT_TOKENS):
     rng = random.Random(f"{GEN_SEED}/{alloc_idx}/{item}")
     uid = lambda: str(uuid.UUID(int=rng.getrandbits(128), version=4))
     demos = [(uid(), uid()) for _ in range(2)]
     demo_txt = "\n\n".join(f"Key: {k}\nCorresponding value: {v}" for k, v in demos) + "\n\n"
     pairs = [(uid(), uid()) for _ in range(470)]
-    # choose the number of records so the prompt fits PROMPT_TOKENS (largest n that fits), then the gold position
-    def build(k, gpos):
-        body = ",\n".join(f'    "{a}": "{b}"' for a, b in pairs[:k])
-        ctx = "JSON data:\n{\n" + body + "\n}"
-        key, val = pairs[gpos]
-        return TEMPLATE.format(context=ctx, demos=demo_txt, question=key), key, val
+    # choose the number of records so the prompt fits cap (largest n that fits, measured with record 0 as the query),
+    # then the gold position; the final prompt (selected query) is re-checked and trimmed by fit_prompt
+    build = lambda k, gpos: build_prompt(pairs, range(k), gpos, demo_txt)
     lo, hi = 50, len(pairs)
-    while len(tokenizer.encode(build(hi, 0)[0])) <= PROMPT_TOKENS:
+    while len(tokenizer.encode(build(hi, 0)[0])) <= cap:
         for _ in range(50):
             pairs.append((uid(), uid()))
         hi = len(pairs)
-    while hi - lo > 1:                                   # largest k with len <= PROMPT_TOKENS
+    while hi - lo > 1:                                   # largest k with len <= cap
         mid = (lo + hi) // 2
-        if len(tokenizer.encode(build(mid, 0)[0])) <= PROMPT_TOKENS:
+        if len(tokenizer.encode(build(mid, 0)[0])) <= cap:
             lo = mid
         else:
             hi = mid
     k = lo
     gpos = rng.randrange(k)
-    text, key, val = build(k, gpos)
-    ids = tokenizer.encode(text)
-    assert len(ids) <= PROMPT_TOKENS
-    values = [b for _, b in pairs[:k]]
-    return dict(text=text, ids=ids, key=key, answer=val, depth=gpos / k, n_records=k, gold_pos=gpos,
+    idx, text, key, val, ids, n_trim = fit_prompt(tokenizer, pairs, range(k), gpos, demo_txt, cap)
+    values = [pairs[i][1] for i in idx]
+    pos = idx.index(gpos)
+    return dict(text=text, ids=ids, key=key, answer=val, depth=pos / len(idx), n_records=len(idx), gold_pos=pos,
+                n_trimmed=n_trim, n_records_search=k,
                 values=values, prompt_hash=hashlib.sha256(text.encode()).hexdigest(), ids_hash=digest(ids),
                 item_id=f"{GEN_SEED}/{alloc_idx}/{item}")
 
@@ -187,6 +211,27 @@ def detect_event(tokenizer, generated, prompt, hex_tokens):
               divergence_type=divergence_type(parsed, answer, prompt["values"], cp),
               wrong_token=int(generated[s]), wrong_token_str=tokenizer.decode([generated[s]]))
     return "divergence", ev, text
+
+
+def replay_status(text, pre_len, w, vstart, answer, ended=False):
+    """Replay recovery status of the decoded text (prefix + replay tokens).
+    'bad'   = a value char differs from gold; or the value continues past the gold endpoint (a value char at index
+              vend; exec_8, launch_2.md issue 1); or nothing was emitted / the replay ended before reaching w;
+    'ok'    = reached w with every emitted value char correct, and either the text stops strictly inside the gold
+              value (len < vend) or a delimiter (non-value char) / end of generation follows the complete value;
+    'short' = correct so far but before w, or exactly the complete gold value with no following char yet (the next
+              greedy token decides between a delimiter and an overrun)."""
+    vend = vstart + len(answer)
+    for pos in range(pre_len, min(len(text), vend)):
+        if text[pos] != answer[pos - vstart]:
+            return "bad"
+    if len(text) > vend and text[vend] in VALUE_CHARS:
+        return "bad"
+    if len(text) > w:
+        return "short" if (len(text) == vend and not ended) else "ok"
+    if ended:
+        return "bad"
+    return "short" if len(text) > pre_len else "bad"         # nothing emitted (e.g. a special token) is not a copy step
 
 
 def hex_vocab(tokenizer):

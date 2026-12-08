@@ -1,0 +1,23 @@
+{
+ "times": [
+  {
+   "cfg": "dependency_pick",
+   "t_sample_s": 2.1745898723602295,
+   "t_items_s": 5.231783628463745,
+   "n_items": 1,
+   "memory_bytes": 6182513760
+  },
+  {
+   "cfg": "matched_pick",
+   "t_sample_s": 0.6338164806365967,
+   "t_items_s": 4.868764877319336,
+   "n_items": 1,
+   "memory_bytes": 6182513760
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 23.397125959396362,
+ "slurm_job_id": null,
+ "host": "163f1ef530de",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}
