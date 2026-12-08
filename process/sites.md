@@ -30,5 +30,7 @@ facts here; research state stays in the other files. -->
 - Template clone: /NAS/SJ/ai-research-loop-template (git clone; pull hourly)
 - Site notes: process/site_notes.md "## gs15"
 - Probe: process/site_status.gs15.sh (local nvidia-smi + .rc files; to be written on arrival)
+- Containers we create always get `-e IS_SANDBOX=1` (D-044; bypassPermissions as root); aqrl_main: enter with
+  `docker exec -e IS_SANDBOX=1 -it aqrl_main bash` until recreated with it.
 - Moving note: eco_user is a SHARED account: keep Claude / Codex credentials and the GitHub push key readable by
   us only; one PI at a time (the login-node session stops when the gs15 session starts).
