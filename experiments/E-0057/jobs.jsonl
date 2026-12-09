@@ -26,3 +26,5 @@
 {"run_id": "E-0057-full-8k", "event": "submitted", "pid": 108532, "host": "163f1ef530de"}
 {"run_id": "E-0057-full-32k", "exp": "E-0057", "event": "launch", "launched": "2026-12-09T03:24:16+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "experiments/E-0057/results/logs/E-0057-full-32k.log", "cmd": "python -u experiments/E-0057/code/run57.py --length 32768 --n 200 --out experiments/E-0057/results/raw", "code_rev": "9f3782ac18686653", "status": "running"}
 {"run_id": "E-0057-full-32k", "event": "submitted", "pid": 108548, "host": "163f1ef530de"}
+{"run_id": "E-0057-full-8k", "event": "end", "status": "done", "rc": 0, "start": 1796786656, "end": 1796791569}
+{"run_id": "E-0057-full-32k", "event": "end", "status": "done", "rc": 0, "start": 1796786656, "end": 1796801362}

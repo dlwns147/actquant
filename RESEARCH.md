@@ -10,7 +10,7 @@ Updated: 2026-12-09 13:00 KST
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
 - Runs (07:35 UTC):   GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
   GDN a/b gates BF16 = standard recipe) exec_3 requantize + relaunch -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
-  r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4 (ETA ~11:00) -> finalize.sh. GPU 6 E-0057 32K -> finalize.sh -> audit.
+  r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh. E-0057 finalized: KILL every state cell (<= 4-bit ingestion writeback turns 96-100% of answers malformed, not wrong records); audit_1 running.
   GPU 7 E-0055 s0le-r2 (relaunched 06:06; original hung on a zombie pid) -> finalize -> audit.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.

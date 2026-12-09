@@ -1,0 +1,169 @@
+{
+ "verdict": "kill",
+ "problems": [],
+ "notes": [
+  "wrong_record_32k/s3_ing: all 200 units have the same value (0.0); check that the metric is per unit",
+  "wrong_record_32k/s3_ing: all 200 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {},
+ "units_required": 200,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "wrong_record_32k",
+   "group": "s3_ing",
+   "vs": "fp",
+   "direction": "above",
+   "threshold": 0.0975,
+   "value": -0.01,
+   "status": "not met",
+   "n": {
+    "s3_ing": 200,
+    "fp": 200
+   },
+   "paired": true,
+   "ci95": [
+    -0.025,
+    0.0
+   ],
+   "by": {
+    "length": {
+     "32k": {
+      "value": -0.01,
+      "ci95": [
+       -0.025,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 200,
+       "fp": 200
+      }
+     },
+     "8k": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "s3_ing": 0,
+       "fp": 0
+      }
+     }
+    },
+    "position": {
+     "first": {
+      "value": -0.013888888888888888,
+      "ci95": [
+       -0.041666666666666664,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 72,
+       "fp": 72
+      }
+     },
+     "last": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 63,
+       "fp": 63
+      }
+     },
+     "middle": {
+      "value": -0.015384615384615385,
+      "ci95": [
+       -0.046153846153846156,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 65,
+       "fp": 65
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "wrong_record_32k",
+   "group": "s3_ing",
+   "vs": "fp",
+   "direction": "below",
+   "threshold": 0.0475,
+   "value": -0.01,
+   "status": "met",
+   "n": {
+    "s3_ing": 200,
+    "fp": 200
+   },
+   "paired": true,
+   "ci95": [
+    -0.025,
+    0.0
+   ],
+   "by": {
+    "length": {
+     "32k": {
+      "value": -0.01,
+      "ci95": [
+       -0.025,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 200,
+       "fp": 200
+      }
+     },
+     "8k": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "s3_ing": 0,
+       "fp": 0
+      }
+     }
+    },
+    "position": {
+     "first": {
+      "value": -0.013888888888888888,
+      "ci95": [
+       -0.041666666666666664,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 72,
+       "fp": 72
+      }
+     },
+     "last": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 63,
+       "fp": 63
+      }
+     },
+     "middle": {
+      "value": -0.015384615384615385,
+      "ci95": [
+       -0.046153846153846156,
+       0.0
+      ],
+      "n": {
+       "s3_ing": 65,
+       "fp": 65
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "d58c169191a1322c85beb8058224e1f99b3afad97d0eac3e8b517c17d09ebfcc",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
