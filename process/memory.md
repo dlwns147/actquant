@@ -22,3 +22,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09) lesson: `ex` only starts the call; write $D/calls/exec_N.PROMPT.md first (PROCESS.md step 5 brief block) — E-0059 exec_1 started without it and ended at once.
 - (12-09) preference: never hold work for the user's answer (D-052): decide open questions with the best-supported default, record why, proceed.
 - (12-09) lesson: in this container PID 1 is 'sleep infinity', which never reaps orphans: an ended detached process stays a zombie and 'kill -0 <pid>' keeps succeeding. Never chain jobs with 'while kill -0 PID'; wait on an end line / log stamp or 'ps -o stat= -p PID | grep -qv Z'. E-0055 s0le waited 1.5 h on a zombie.
+- (12-09) lesson: when editing a copied brief, check the old '## This call' block is fully gone before `ex` (exec_4 of E-0061 first started with two This-call blocks; stopped and restarted).
