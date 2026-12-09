@@ -80,6 +80,9 @@ solve
 - 2026-12-09 · Transformer · "지금 transformer kv 캐시쪽 연구를 우리 kv 캐시 압축에 확장 할만하지 않나?" + "아니 dense model w kv joint 압축에 최신 kv 캐시 연구를 확장할만하지 않냐고" + "hybrid 도 물론 고려하면 좋지만"
   - acted on (PI 15:35): dense W+KV joint allocation gets its own lane next to T-4 (Q-013 default "T-4 first" relaxed: GPUs freed by E-0067 go to whichever of the two has a gated question first); latest KV-cache research enters as search METHOD / METRIC (rate-distortion allocation, length-progressive KV precision, cliff-aware scores), not as menu items (D-014); scout batch dense-wkv-mQfg.
 
+- 2026-12-09 · Transformer + hybrid · "pmqkv 도 확장하는게 좋을거 같은데" (= PM-KVQ, arXiv:2505.18610)
+  - acted on (PI 15:40): two PI candidates to the value gate with batch dense-only-CuA3: PI-6 dense joint W + progressive-KV allocation (PM-KVQ extended to weights) vs knapsack and PM-KVQ at equal peak memory on long-CoT; PI-7 PM-KVQ's progressive schedule on a hybrid (Qwen3.5-4B, Q-014 long-generation protocol). The user's request supersedes D-014 for this axis.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
