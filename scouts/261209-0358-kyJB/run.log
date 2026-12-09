@@ -1,0 +1,6 @@
+weight-precision allocation in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B) under a byte cap, judged per benchmark (thesis T-4 with T-1): which layer types (GDN in_proj q/k/v, gates, out_proj, conv1d, attention projections, MLP) set accuracy on retrieval vs reasoning vs long-context QA, cheap per-benchmark sensitivity scores for hybrid weights (output-level margins, Fisher / Hessian traces, activation-outlier statistics) and whether they rank allocations the way the benchmarks do, against published hybrid / Mamba weight quantizers (Quamba, QuaRot-style rotation on SSMs, MambaQuant, hybrid PTQ): 4 papers, newest 2026-10, 4 searches -> scouts/261209-0358-kyJB/literature.md
+CHARTER.md
+CHARTER.md
+scouts/261209-0358-kyJB/observations.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...

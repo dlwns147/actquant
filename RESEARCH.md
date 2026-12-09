@@ -12,10 +12,10 @@ Updated: 2026-12-09 13:00 KST
   ingestion state writeback, Qwen3.5-2B; 8K ~1.3 h, 32K ~4.1 h from 03:25) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149
   feasibility: GDN key producers vs stored K; launched 03:43; only 8K spend-testable) -> finalize -> audit. GPU 4 E-0054
   trace-4b (last job) -> finalize + score.py + breakdown. GPU 7 E-0055 (3 jobs, ETA ~08:00; s0le waits by design) -> finalize -> audit.
-  GPU 0 / 2 / 5 FREE: scout batch jBs9 (T-3 x T-4 length dependence, codex=literature) running -> gate (pi-Tw6v not adopted: a head-local score must beat the output-level copy margin).
+  GPU 0 / 2 / 5 FREE: jBs9 adopted 0; batch kyJB (T-4 x T-1 hybrid weight allocation scores, claude=literature) running -> gate (pi-Tw6v not adopted: a head-local score must beat the output-level copy margin).
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0.
+- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal
