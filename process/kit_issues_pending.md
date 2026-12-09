@@ -17,3 +17,4 @@ count-based kill becomes hold. Evidence: E-0044 exec_7 report. Smallest fix: all
 Four `ex` calls wrote their final "result" event and kept running (pid alive 20+ min), so watch.py woke them as
 stalled. Smallest fix: ex/cresult or watch.py treat a stream whose last event is type "result" as ended (and kill the pid).
 - score.py value for paired binary rows subtracts separately rounded means (0.55-0.40 = 0.15000000000000002 passes a strict > 0.15 row): sum within-pair differences first (E-0056 launch_1 issue 2).
+- (12-09) site/kit: detached-job chaining with 'while kill -0 PID' hangs forever when PID 1 does not reap (docker 'sleep infinity'); watch.py / executor rule 6 could say: chain on the end line in jobs.jsonl, not on a pid.
