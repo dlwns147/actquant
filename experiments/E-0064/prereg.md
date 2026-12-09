@@ -108,3 +108,5 @@ Max 8 GPU-h (measured 3.3 GPU-h for 6 arms x 300 on 4B; 2B less); wall-clock ≤
   including PACE's); E-0064 decides only C-0151 recovery and reports the paired comparisons; adoption goes to a
   separate engineering experiment that verifies packed live caches for every candidate arm first.
 - Revision 4: 2026-12-09 10:10, before any verdict data.
+- Review 5: no issues (ok_to_lock).
+- Reviewed: review_5, sha256 fa4c1ce91f00173ad3ee29e92dcc22e2129c7e4d6534d4249d2bb99afd6f8cae (the version locked; review 5 saw it without these two lines)

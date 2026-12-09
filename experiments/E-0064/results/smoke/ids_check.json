@@ -1,0 +1,19 @@
+{
+ "n_ids": 300,
+ "n_unique": 300,
+ "in_range": true,
+ "pool_size": 1119,
+ "redraw_equal": true,
+ "overlap_E0054_subset": 0,
+ "overlap_E0054_rows": 0,
+ "overlap_E0061_rows": 0,
+ "known_question_not_in_draw": true,
+ "loader": {
+  "n_test": 1319,
+  "idx": 0,
+  "question_head": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakf",
+  "gold": "18",
+  "pass": true
+ },
+ "pass": true
+}
