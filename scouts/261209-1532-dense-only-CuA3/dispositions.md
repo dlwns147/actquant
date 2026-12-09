@@ -1,0 +1,4 @@
+# Dispositions (PI 15:45)
+- K1 = PI-6 (dense joint W + progressive-KV / PM-KVQ): Codex PARK strong, Claude REJECT incremental (coupling not derived; under a peak cap W and progressive KV interact through one W/KV split that a separable arm captures and arXiv:2510.10964 already studies; per-layer residual ~0 by internal Sobol 0.99 / E-0037 0.998; MATH500 half-width ~0.034 makes the kill zone unreachable). Split -> cautious verdict; not adopted. Claude's revision path taken as PI-6r (mechanism check first: does weight quantization reorder the block KV-sensitivity ranking?).
+- K2 = PI-7 (PM-KVQ on hybrid): Codex REJECT incremental (both codecs protect recent tokens; recovery cannot be attributed). Not adopted.
+- K3 (cache rounding erases target-competitor key gap): Codex REJECT strong (value-prefix planting does not establish key collisions). Not adopted.
