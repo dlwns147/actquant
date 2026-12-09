@@ -14,6 +14,7 @@ Updated: 2026-12-09 13:00 KST
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
+- Scout batch FwXU (hybrid allocation; started 09:01, scout_batch.sh pid 167641) -> candidates.py, gates.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010).
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
@@ -43,4 +44,3 @@ Updated: 2026-12-09 13:00 KST
 - 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.
 - 12-08/09 · E-0048 done, audit pass but locked parity criteria not met (48/48); packed allowed only where E-0051 shows metric-level equivalence.
 - 12-08 · E-0047 hold (feasibility): C-0145 parked, C-0146 needs a faithful GGA (E-0049).
-- 12-07 · E-0035 HOLD, audit fail (strict scorer 0/2048 = floor; parsed: rank corr 0.862, pick gain +0.78 pp [-4.98, +6.63]); C-0122 stays hypothesized.

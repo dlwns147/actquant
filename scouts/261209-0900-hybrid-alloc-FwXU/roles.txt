@@ -1,0 +1,1 @@
+codex=literature claude=observations | areas: hybrid; linear attention; state quantization; mixed precision; KV cache
