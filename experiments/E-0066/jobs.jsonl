@@ -44,3 +44,5 @@
 {"run_id": "E-0066-full-2B-bf16-sample", "status": "done", "rc": 0, "start": 1796816376, "end": 1796821964}
 {"run_id": "E-0066-full-2B-kv2-sample", "status": "done", "rc": 0, "start": 1796816376, "end": 1796822292}
 {"run_id": "E-0066-full-2B-w3-sample", "status": "done", "rc": 0, "start": 1796816376, "end": 1796822304}
+{"run_id": "E-0066-full-4B-bf16-greedy", "status": "done", "rc": 0, "start": 1796816376, "end": 1796823168}
+{"run_id": "E-0066-full-4B-bf16-sample", "status": "done", "rc": 0, "start": 1796816376, "end": 1796823436}

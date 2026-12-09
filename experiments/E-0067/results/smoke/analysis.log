@@ -1,0 +1,76 @@
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:109: RuntimeWarning: Mean of empty slice
+  rec["kl_bins"][x] = {f"{s}-{e}": float(np.nanmean(np.where(v[:, s:e], kl[:, s:e], np.nan))) for s, e in BINS}
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:111: RuntimeWarning: Mean of empty slice
+  rec["head"][x] = {f"ck{c}": float(np.nanmean(e[:, j])) for j, c in enumerate(z["CK"])}
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:115: RuntimeWarning: Mean of empty slice
+  return np.stack([np.nanmean(np.where(v[:, s:e], kl[:, s:e], np.nan), 1) for s, e in BINS], 1)   # [n, nb]
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:122: RuntimeWarning: Mean of empty slice
+  share = lambda gg: np.nanmean(gg, 0)[0] / np.nanmean(gg, 0).sum()   # early (first bin) share of the reduction
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:123: RuntimeWarning: Mean of empty slice
+  rel = lambda gg, bb=None: np.nanmean(gg, 0) / np.nanmean(base if bb is None else bb, 0)   # relative per bin
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:130: RuntimeWarning: Mean of empty slice
+  "n_items": int(n), "n_items_by_bin": (~np.isnan(g)).sum(0).tolist(), "gain_by_bin": np.nanmean(g, 0).tolist(), "rel_gain_by_bin": rel(g).tolist(),
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:140: RuntimeWarning: Mean of empty slice
+  r = np.log(np.nanmean(el[idx], 0) / np.nanmean(eh[idx], 0))   # [CK, L, H] log error ratio (>0: hi better)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:576: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:3015: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:2888: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:2888: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:153: RuntimeWarning: Mean of empty slice
+  "mean_log_ratio_by_ck": np.nanmean(np.log(np.nanmean(el, 0) / np.nanmean(eh, 0)), (1, 2)).tolist()}
+| cap | arm | acc | cap rate | mean tokens | failure types |
+|---|---|---|---|---|---|
+| 1K | fp | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+| 1K | gga-rtn | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+| 1K | gga-weyl | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+| 1K | gga+pw-rtn | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+| 1K | gga+pw-weyl | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+| 1K | pace48 | 0.000 | 1.000 | 1024 | {'cap_open_think': 2} |
+
+| cap | pair | diff | only hi / only lo | SE(100) | z at 300 |
+|---|---|---|---|---|---|
+| 1K | gga+pw-rtn - gga-rtn | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | gga-weyl - gga-rtn | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | gga+pw-weyl - gga-weyl | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | fp - gga-weyl | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | gga+pw-weyl - gga+pw-rtn | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | pace48 - gga-weyl | +0.000 | 0 / 0 | 0.000 | nan |
+| 1K | fp - gga+pw-weyl | +0.000 | 0 / 0 | 0.000 | nan |
+{
+ "a": {
+  "by_cap": {
+   "1K": {
+    "fp_cap_rate": 1.0,
+    "pw_minus_rtn": 0.0,
+    "met": false
+   }
+  },
+  "met": false
+ },
+ "b": {
+  "by_cap": {
+   "1K": {
+    "fp_minus_weyl": 0.0,
+    "se_at_300": 0.0,
+    "z_at_300": NaN,
+    "met": false
+   }
+  },
+  "met": false
+ },
+ "c": {
+  "1K": {
+   "gpu_h_300x6": 0.4012605365117391,
+   "met": true
+  }
+ },
+ "all_met_at_same_cap": {
+  "1K": false
+ }
+}

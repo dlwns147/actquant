@@ -1,0 +1,2 @@
+{"arm": "gga+pw-rtn", "idx": 0, "task_id": "HumanEval/0", "n_tokens": 3072, "hit_cap": true, "think_closed": false, "pass": false, "why": "no_code"}
+{"arm": "gga+pw-rtn", "idx": 1, "task_id": "HumanEval/1", "n_tokens": 1074, "hit_cap": false, "think_closed": true, "pass": true, "why": "ok"}

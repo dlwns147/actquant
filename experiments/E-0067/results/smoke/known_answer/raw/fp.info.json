@@ -1,0 +1,26 @@
+{
+ "arm": "fp",
+ "task": "gsm8k",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "ids": [
+  51,
+  156
+ ],
+ "cap": 1024,
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 40.208460092544556,
+   "gen_tokens": 2048,
+   "steps": 1024,
+   "peak_mem_GiB": 8.035438060760498
+  }
+ ],
+ "gen_tokens": 2048,
+ "wall_s": 40.208460092544556,
+ "acc": 0.0,
+ "cap_rate": 1.0,
+ "tok_per_s": 50.93455445163242
+}

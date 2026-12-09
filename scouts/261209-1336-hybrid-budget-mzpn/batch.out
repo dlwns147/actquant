@@ -1,1 +1,6 @@
 mixed-precision allocation; hybrid models; KV cache quantization; weight quantization; memory budget: 16 papers, newest 2026-12, 40 searches -> scouts/261209-1336-hybrid-budget-mzpn/literature.md
+searches +5, refs 9, papers 9 -> map 290 rows
+searches +3, refs 6, papers 2 -> map 290 rows
+searches +4, refs 7, papers 6 -> map 290 rows
+searches +2, refs 2, papers 1 -> map 291 rows
+ended 13:41: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1336-hybrid-budget-mzpn

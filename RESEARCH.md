@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (13:37): GPU 0 -> E-0066 last job (4B bf16 sample) -> finalize -> decisions row fixes the T-4 reasoning protocol -> T-4 allocation prereg. GPUs 2,3,5,6,7 reserved for E-0067 (C-0153 feasibility, exec_1 coding). GPUs 1,4 idle: no gated question; scout batch hybrid-budget-mzpn (T-4 joint W/KV/state allocation vs seqlen/batch) running to fill them. T-1 dry x3 -> Q-013.
+- Runs (13:52): GPUs 2,3,5,6,7 -> E-0067 (C-0153 feasibility; exec_1 coding; Q-014: read at 4B think 16K too). GPUs 0,1,4 idle: gate mzpn K1 (Codex PARK strong; Claude gate running) -> feasibility on adoption; next T-4 allocation prereg uses Q-014 protocol (nothink 1K + 4B think 16K for KV/state). T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.
@@ -24,6 +24,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0066 done: thinking caps never get BF16 <=10% capped; non-thinking 1K is the protocol (Q-014), but KV2/S8 gaps vanish there and grow with generation length -> state/KV claims also read at 4B think 16K.
 - E-0064 HOLD (audit pass): Weyl-8 recovers 80% of EF-8 on 4B but caps more; GDN state quant changes termination (unfinished thinking), not arithmetic; matched-byte EF < RTN; PACE48 ~ Weyl-8.
 - E-0065 feasibility: KV2 Jensen bias = group-constant offset (7-15% of perturbation), corrections ~0 -> C-0152 parked; 2B GSM8K@4K cap-dominated.
 - E-0062 done (audit pass): within-cap J rho -0.25..0.39 per task (pooled 0.6-0.8 is the cap effect); memory bytes > J in 10/12; only 10-37% of within-cap pairs separable at 100 items.

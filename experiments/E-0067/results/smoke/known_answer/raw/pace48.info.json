@@ -1,0 +1,30 @@
+{
+ "arm": "pace48",
+ "task": "gsm8k",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "ids": [
+  51,
+  156
+ ],
+ "cap": 1024,
+ "bytes": {
+  "bits_per_value": 6.4375,
+  "basis": "statequant.report formula (E-0064)"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 48.24735188484192,
+   "gen_tokens": 2048,
+   "steps": 1024,
+   "peak_mem_GiB": 8.036181926727295
+  }
+ ],
+ "gen_tokens": 2048,
+ "wall_s": 48.24735188484192,
+ "acc": 0.0,
+ "cap_rate": 1.0,
+ "tok_per_s": 42.44792553357585
+}

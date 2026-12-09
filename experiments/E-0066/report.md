@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0066
 
@@ -88,3 +88,17 @@ Facts for the decision (not yet applied, thinking caps missing): at non-thinking
 - Left on purpose: results/smoke/ (cited by smoke.md), results/full/raw/ (being written by the running jobs), results/logs/,
   results/interim_nothink/ (symlinks to the full-run nothink files + the interim tables cited above; may be deleted after
   finalize.sh).
+
+## Result (PI, 13:50; finalize ok; full tables: results/tables.md, examples: results/examples.md)
+- No thinking cap meets "BF16 caps <= 10%": 2B sample caps 0.78 / 0.71 / 0.54 / 0.33 at 4K / 8K / 16K / 32K; 4B sample 0.64 /
+  0.31 / 0.18 / 0.12. Greedy thinking loops (2B greedy stuck at 0.15 with 85% looping caps at every cap; 4B greedy 0.55 at 32K).
+- Registered rule -> non-thinking mode (1K cap): 2B BF16 greedy 0.79 (cap 0.14), sample 0.61; 4B greedy 0.93, sample 0.87.
+- Quantized gaps (2B, sampled, paired vs BF16, n=100):
+  | cell | nothink 1K | think 4K | 8K | 16K | 32K |
+  |---|---|---|---|---|---|
+  | KV2 | +0.01 (SE .05) | -0.16 | -0.20 | -0.28 | -0.33 |
+  | S8 RTN state | -0.04 | -0.21 | -0.28 | -0.44 | -0.63 |
+  | W3 | -0.58 | -0.21 | -0.28 | -0.45 | -0.66 |
+  KV2 and S8-RTN cost nothing measurable on short answers (~400-550 tokens) but grow with generation length; W3 breaks
+  both. S8-RTN at 32K: 73% of runs loop; W3 loops at every cap (84-98%).
+- Cost per 300 items x 6 arms: nothink 0.5 GPU-h; think 16K ~12 GPU-h; think 32K ~35 GPU-h.

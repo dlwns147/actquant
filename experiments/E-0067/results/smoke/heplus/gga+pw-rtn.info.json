@@ -1,0 +1,37 @@
+{
+ "arm": "gga+pw-rtn",
+ "task": "heplus",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "ids": [
+  0,
+  1
+ ],
+ "cap": 3072,
+ "bytes_formula": {
+  "bytes": 9088096.0,
+  "bits_per_value": 5.778055826822917,
+  "heads": 768
+ },
+ "bytes_measured": {
+  "layers": 24,
+  "bits_per_value_state": 4.746744791666667,
+  "roundtrip_ok_all": true,
+  "basis": "old-state codes + fp16 factors + pivots packed at store 64 (first batch); PW queue bytes are formula (FP8 codes + fp32 scales)"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 391.05638551712036,
+   "gen_tokens": 4146,
+   "steps": 3072,
+   "peak_mem_GiB": 8.295361518859863
+  }
+ ],
+ "gen_tokens": 4146,
+ "wall_s": 391.05638551712036,
+ "acc": 0.5,
+ "cap_rate": 0.5,
+ "tok_per_s": 10.602051656866472
+}

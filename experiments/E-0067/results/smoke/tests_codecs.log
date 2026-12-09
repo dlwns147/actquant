@@ -1,0 +1,21 @@
+{
+ "weyl_phase_identity_hash": true,
+ "weyl_phase_identity_table": true,
+ "rtn_equals_statequant_fit": true,
+ "weyl_differs_from_rtn_frac": 0.2028188705444336,
+ "weyl_scales_equal_rtn": true,
+ "weyl_mean_code_minus_y_maxabs_int_heads": 0.01284027099609375,
+ "rtn_code_minus_y_meanabs_int_heads": 0.24747644364833832,
+ "weyl_2bit_mean_code_minus_y_maxabs": 0.025234460830688477,
+ "rtn_2bit_mean_code_minus_y_meanabs": 0.5451635122299194,
+ "pack_roundtrip_ok": true,
+ "bytes_measured_per_seq": 473348.0,
+ "bytes_formula_per_seq": 473348.0,
+ "bytes_match": true,
+ "pw_fp32_identity_max_rel_state_err": 1.4901952738455293e-07,
+ "pw_fp32_identity_max_rel_readout_err": 1.8300454485142836e-07,
+ "pw_fp8_identity_max_rel_state_err": 0.049208227545022964,
+ "pw_fp8_identity_max_rel_readout_err": 0.0663904994726181,
+ "pw_merge_exact_sum": true,
+ "ALL_PASS": true
+}
