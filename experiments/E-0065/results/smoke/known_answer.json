@@ -1,0 +1,113 @@
+{
+ "A_log_sinhc_max_abs_err": 7.105427357601002e-15,
+ "A_pass": true,
+ "B_max_err_over_halfstep": 1.0043762922286987,
+ "B_pass": true,
+ "C_groups": [
+  {
+   "group": 0,
+   "bias_mc": 5.952669376011887,
+   "mc_se": 0.029818139707361316,
+   "bias_exact": 5.934719571299635,
+   "bias_taylor": 7.828881382381814
+  },
+  {
+   "group": 1,
+   "bias_mc": 7.659320998486855,
+   "mc_se": 0.030975787518572134,
+   "bias_exact": 7.646522645369104,
+   "bias_taylor": 11.08178188296953
+  },
+  {
+   "group": 2,
+   "bias_mc": 7.256912153083617,
+   "mc_se": 0.025127180394375913,
+   "bias_exact": 7.238167214032938,
+   "bias_taylor": 10.380859421665587
+  },
+  {
+   "group": 3,
+   "bias_mc": 5.689942626410943,
+   "mc_se": 0.01791404264970436,
+   "bias_exact": 5.695743355916859,
+   "bias_taylor": 7.82117445184114
+  }
+ ],
+ "C_exact_max_abs_z": 0.7460024864100728,
+ "C_pass": true,
+ "D_log_recovered_after_exact_correction": [
+  0.017949804712252503,
+  0.01279835311775116,
+  0.018744939050678717,
+  -0.0058007295059155405
+ ],
+ "D_pass": true,
+ "E": {
+  "kv2_taylor": {
+   "max_abs_mass_err": 0.0011310027992059712,
+   "max_abs_logratio_shift_err": 0.004902245092001767,
+   "example_bias_b0h0": [
+    0.0029,
+    0.0167,
+    0.0615,
+    0.1321
+   ],
+   "example_logratio_shift_b0h0": [
+    -0.0016,
+    -0.0133,
+    -0.0589,
+    -0.1289
+   ],
+   "expected_sign": -1,
+   "pass": true
+  },
+  "kv2_exact": {
+   "max_abs_mass_err": 0.0011302506152092162,
+   "max_abs_logratio_shift_err": 0.00490292368636891,
+   "example_bias_b0h0": [
+    0.0029,
+    0.0167,
+    0.0615,
+    0.132
+   ],
+   "example_logratio_shift_b0h0": [
+    -0.0016,
+    -0.0133,
+    -0.0589,
+    -0.1289
+   ],
+   "expected_sign": -1,
+   "pass": true
+  },
+  "fp_inject": {
+   "max_abs_mass_err": 0.0020392873883756657,
+   "max_abs_logratio_shift_err": 0.006131381824046933,
+   "example_bias_b0h0": [
+    0.0029,
+    0.0167,
+    0.0615,
+    0.1321
+   ],
+   "example_logratio_shift_b0h0": [
+    0.0028,
+    0.015,
+    0.0639,
+    0.1326
+   ],
+   "expected_sign": 1,
+   "pass": true
+  }
+ },
+ "F_max_abs_diff_zero_bias_vs_sdpa": 0.0,
+ "F_out_absmax": 1.5,
+ "F_pass": true,
+ "G_hadamard_orth_err": 0.0,
+ "G_rot2_relerr": 0.33270514011383057,
+ "G_kivi2_relerr": 0.3922944962978363,
+ "G_bytes_per_token_per_kvhead_K": {
+  "kivi2": 96.0,
+  "rot2": 96.0
+ },
+ "G_pass": true,
+ "all_pass": true
+}

@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (11:14): GPUs 0,1,3,4,6 -> E-0065 feasibility for C-0152 (KV2 Jensen softmax bias vs accumulated error, 2B GSM8K; exec_1 opus) -> prereg if gap >= 0.10, bias varies across groups, <= 64 GPU-h. THsu: K2 adopted, K1/K3 rejected.
+- Runs (11:42): GPUs 0,1,3,4,6 -> E-0066 reasoning-protocol check (blocker: 2B thinking GSM8K at 4K cap is cap-dominated even in BF16; caps 4-32K + non-thinking, BF16 2B/4B + W3/KV2/S8 cells; exec_1 opus) -> decisions row fixes the T-4 reasoning protocol. E-0065 done: C-0152 parked (bias constant within KIVI groups, corrections recover ~0).
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) RUNNING since 11:00 on GPUs 2/5/7: 12 jobs E-0064-full-{4B,2B}-{rtn8,weyl8,ef8,ef62,pace48,fp}, code 8da834d2, ETA ~12:20 (5 launch checks; Q-012) -> finalize.sh -> score.py -> blind audit (+ parser-pattern item list) -> close.
@@ -24,6 +24,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0065 feasibility: KV2 Jensen bias = group-constant offset (7-15% of perturbation), corrections ~0 -> C-0152 parked; 2B GSM8K@4K cap-dominated.
 - E-0062 done (audit pass): within-cap J rho -0.25..0.39 per task (pooled 0.6-0.8 is the cap effect); memory bytes > J in 10/12; only 10-37% of within-cap pairs separable at 100 items.
 - E-0061 done (audit pass, descriptive): 2B standard W4/KV3 ~ref; W3 and KV2 keep retrieval, collapse GSM8K; AWQ+GPTQ >> RTN.
 - E-0055 HOLD (audit pass): knapsack ICL edge (+41 q, TREC) not a constant label shift (corrections remove 5-12%); C-0147 parked.

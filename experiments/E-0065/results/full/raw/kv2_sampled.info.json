@@ -1,0 +1,24 @@
+{
+ "arm": "kv2",
+ "decoder": "sampled",
+ "n": 100,
+ "bs": 100,
+ "batches": [
+  {
+   "n": 100,
+   "wall_s": 368.05575489997864,
+   "gen_tokens": 396736,
+   "steps": 4096,
+   "tok_per_s": 1077.9236425954416,
+   "peak_mem_GiB": 11.681032180786133,
+   "kv_quant_tokens_layer0": 4224
+  }
+ ],
+ "gen_tokens": 396736,
+ "wall_s": 368.05575489997864,
+ "acc": 0.06,
+ "cap_rate": 0.94,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "cuda_visible": "6",
+ "tok_per_s": 1077.9236425954416
+}

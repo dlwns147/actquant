@@ -1,0 +1,13 @@
+{
+ "verdict": "none",
+ "problems": [
+  "no ```predictions block with rows in prereg.md"
+ ],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "a4dd812f27ebce710391db98719f7d2875007e2084082dbf7ab1f4b5218fcad9",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
