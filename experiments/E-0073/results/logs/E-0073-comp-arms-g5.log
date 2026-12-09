@@ -125,3 +125,4 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {"bucket": 2, "opt": "st:0:ggapw", "wall_s": 111.99240946769714, "steps": 1844, "bs": 16, "s_per_step": 0.06073341077423923, "peak_GiB": 37.53839921951294, "lpte_c_mean": -0.6724672913551331, "nll_mean": 0.2848591208457947}
 {"bucket": 2, "opt": "st:1:rtn8", "wall_s": 63.00732636451721, "steps": 1844, "bs": 16, "s_per_step": 0.03416883208487918, "peak_GiB": 37.11084032058716, "lpte_c_mean": -0.850746750831604, "nll_mean": 0.29595479369163513}
 {"bucket": 2, "opt": "st:1:pace48", "wall_s": 69.3589859008789, "steps": 1844, "bs": 16, "s_per_step": 0.03761333291804713, "peak_GiB": 37.0683217048645, "lpte_c_mean": -0.718734622001648, "nll_mean": 0.2867249548435211}
+{"bucket": 2, "opt": "st:1:ggapw", "wall_s": 111.9830813407898, "steps": 1844, "bs": 16, "s_per_step": 0.06072835213708774, "peak_GiB": 37.51880693435669, "lpte_c_mean": -0.672766923904419, "nll_mean": 0.2863099277019501}
