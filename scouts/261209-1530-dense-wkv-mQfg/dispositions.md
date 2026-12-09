@@ -1,0 +1,5 @@
+# Dispositions (PI 15:40)
+Note: this batch was meant for dense W+KV (user 15:30) but drifted to hybrid (full hybrid-heavy observations); the dense batch was rerun as dense-only-CuA3 with scoped observations.
+- K1 (6-bit GDN state: rounding bias x scale-state feedback, zero-byte fix): Codex PARK strong, Claude PARK moderate -> ADOPT as C-0155, PARK. Feasibility waits for E-0067 (Weyl at ~4-5 b) and needs a fixed-width Weyl-6/7 dev run with float64 phase confirming the looping (Claude); compare against PACE48 at near-equal bytes (Codex: adoption rule must not pass on a loss to PACE48). If Weyl does not fail below 8 b, the question reduces to resolution (2610.15139 R3) and dies.
+- K2 (record switching after a correct opening): Codex PASS moderate, Claude REJECT incremental (measurement-only; copy-fidelity metrics on these events failed before; ~9% of one task's failures). Cautious verdict; not adopted.
+- K3 (stored key vs reader query route of W4 wrong records): Codex PARK strong, Claude REJECT incremental (splits a ~2 pp, two-sided effect of E-0058 below its design's resolution; either route leaves the K-bit upgrade decision). Not adopted.
