@@ -1,0 +1,43 @@
+[finalize] 100 pairs; cells 1; all_within=False; out=['json_kv|knap7']
+  json_kv|knap7                    n=100 a100=0.990 gs15=0.900 diff=-0.090 ci=[-0.166,-0.031] agree=0.89 text=0.89 ids=1.00 top1=1.00 top20=1.00 within=False
+{
+ "expected": {
+  "diff": -0.09,
+  "a100_only": 10,
+  "gs15_only": 1,
+  "item_agreement": 0.89,
+  "text_identity": 0.89,
+  "genids_identity": 1.0,
+  "within": false
+ },
+ "actual": {
+  "diff": -0.09,
+  "a100_only": 10,
+  "gs15_only": 1,
+  "item_agreement": 0.89,
+  "text_identity": 0.89,
+  "genids_identity": 1.0,
+  "within": false
+ },
+ "ci95": [
+  -0.16620639716342456,
+  -0.030957609173813648
+ ],
+ "mcnemar_p": 0.01171875,
+ "tango_b0c0": [
+  -0.03699349820698568,
+  0.03699349820698568
+ ],
+ "tango_closed_form": 0.03699349820698568,
+ "checks": {
+  "diff": true,
+  "a100_only": true,
+  "gs15_only": true,
+  "item_agreement": true,
+  "text_identity": true,
+  "genids_identity": true,
+  "within": true,
+  "tango_b0c0": true
+ },
+ "pass_": true
+}

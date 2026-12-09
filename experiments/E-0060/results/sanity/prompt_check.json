@@ -1,0 +1,152 @@
+{
+ "cfg_hash": {
+  "knap7": {
+   "sha8": "77e4d3e6",
+   "expected": "77e4d3e6",
+   "equals_finals_archs_csv_idx7": true,
+   "ok": true
+  },
+  "band_5.762_00": {
+   "sha8": "a5de34d8",
+   "expected": "a5de34d8",
+   "ok": true
+  },
+  "band_5.762_01": {
+   "sha8": "7332f14b",
+   "expected": "7332f14b",
+   "ok": true
+  },
+  "band_5.762_02": {
+   "sha8": "6df3d1ec",
+   "expected": "6df3d1ec",
+   "ok": true
+  },
+  "fp16": {
+   "sha8": "dd8734d0",
+   "expected": "dd8734d0",
+   "ok": true
+  }
+ },
+ "e22": {
+  "json_kv": {
+   "n": 100,
+   "missing_in_pool": 0,
+   "hash_equal": 100,
+   "cluster_order_equal_across_cfgs": true,
+   "stored_hash_equal_across_cfgs": true,
+   "mismatches": [],
+   "gen": 100
+  },
+  "kilt_hotpotqa": {
+   "n": 100,
+   "missing_in_pool": 0,
+   "hash_equal": 100,
+   "cluster_order_equal_across_cfgs": true,
+   "stored_hash_equal_across_cfgs": true,
+   "mismatches": [],
+   "gen": 20
+  },
+  "kilt_nq": {
+   "n": 100,
+   "missing_in_pool": 0,
+   "hash_equal": 100,
+   "cluster_order_equal_across_cfgs": true,
+   "stored_hash_equal_across_cfgs": true,
+   "mismatches": [],
+   "gen": 20
+  },
+  "icl_banking77": {
+   "n": 100,
+   "missing_in_pool": 0,
+   "hash_equal": 100,
+   "cluster_order_equal_across_cfgs": true,
+   "stored_hash_equal_across_cfgs": true,
+   "mismatches": [],
+   "gen": 20
+  }
+ },
+ "fp16": {
+  "icl_banking77": {
+   "n": 50,
+   "hash_equal": 0,
+   "hash_equal_with_S200_templates": 0,
+   "mismatches": [
+    {
+     "i": 0,
+     "rebuilt": "a59ede49bf61abce8581ee47cf31ed68ec3efbd244181ae4572790c5cc6a6423",
+     "rebuilt_S200": "a59ede49bf61abce8581ee47cf31ed68ec3efbd244181ae4572790c5cc6a6423",
+     "stored": "344aba0cee308979b449a7ee156fd5da6071eaa9ce8407f195e4f6e5fd591b5a"
+    },
+    {
+     "i": 1,
+     "rebuilt": "fc604ae90776e0f6fac889c28fcc6dd806b8f018cb7df75a14b8c31cb442a9c9",
+     "rebuilt_S200": "fc604ae90776e0f6fac889c28fcc6dd806b8f018cb7df75a14b8c31cb442a9c9",
+     "stored": "d64627bc358ce94e281094be26130323d5169fd81b36f835c7b47f902025d6a9"
+    },
+    {
+     "i": 2,
+     "rebuilt": "947611f1208d332c84cf04f64846719350d72752e564c3504ac9a31424252ff0",
+     "rebuilt_S200": "947611f1208d332c84cf04f64846719350d72752e564c3504ac9a31424252ff0",
+     "stored": "7b0107a66797c0c6cfadafd2b10867e86671b47280d8a620951ee3d541b5f25b"
+    },
+    {
+     "i": 3,
+     "rebuilt": "e48fe32cd0a8a2ca82d23399b5f424dec1d2637c3fa405258b68f4a4815ee088",
+     "rebuilt_S200": "e48fe32cd0a8a2ca82d23399b5f424dec1d2637c3fa405258b68f4a4815ee088",
+     "stored": "6b8d314037a28718ef93dda449af54c4a0170f2ddf0af56106981ee5e617323f"
+    },
+    {
+     "i": 4,
+     "rebuilt": "4a0a1009e8e82b87cc031a94901ac726f06391133d541adca7eaa55b318b4ace",
+     "rebuilt_S200": "4a0a1009e8e82b87cc031a94901ac726f06391133d541adca7eaa55b318b4ace",
+     "stored": "c5c9c6e1cf8c7d3b485da0e813d588e47b2728a978c9da03dea4a59f23f71ce5"
+    }
+   ],
+   "gen": 20
+  },
+  "icl_clinic150": {
+   "n": 50,
+   "hash_equal": 0,
+   "hash_equal_with_S200_templates": 0,
+   "mismatches": [
+    {
+     "i": 0,
+     "rebuilt": "5e9d4f6cad37372b6d1698141ebc11c79d0155179b910bd0c4b7c2765a567bbd",
+     "rebuilt_S200": "5e9d4f6cad37372b6d1698141ebc11c79d0155179b910bd0c4b7c2765a567bbd",
+     "stored": "f3bbec85aa5b7f3119da48bd5eb9353a158eaafe5a00d7ab7fb42eaf620c910b"
+    },
+    {
+     "i": 1,
+     "rebuilt": "39731ff727495bbac2c3e01d98c3461da3c695bf6ae28b9cbc19bf67181c4c16",
+     "rebuilt_S200": "39731ff727495bbac2c3e01d98c3461da3c695bf6ae28b9cbc19bf67181c4c16",
+     "stored": "05d4c3125e08b1c4a8af88c49e7fa7c45775688036560169eeaa41347191f77b"
+    },
+    {
+     "i": 2,
+     "rebuilt": "fb3ac3b87be47a2da17ca62ef4891bbc7cf9f5d0670e9d9fc368f3e6c3a02c84",
+     "rebuilt_S200": "fb3ac3b87be47a2da17ca62ef4891bbc7cf9f5d0670e9d9fc368f3e6c3a02c84",
+     "stored": "60c968c8812e580afbacc252a41c6070aa481a485e851bf79a23623abc7f4cca"
+    },
+    {
+     "i": 3,
+     "rebuilt": "0d0452f47040671111d10c1bae895f1e14d959c4aeef187d591a270ad1937a06",
+     "rebuilt_S200": "0d0452f47040671111d10c1bae895f1e14d959c4aeef187d591a270ad1937a06",
+     "stored": "f641c1c70ce2e9025742c50851093e34a388346493a2471da97853689d2cce11"
+    },
+    {
+     "i": 4,
+     "rebuilt": "7f27d8803de7fcb11f68f8ae6117f5d8464dd89854b4869ce3983e721ef78119",
+     "rebuilt_S200": "7f27d8803de7fcb11f68f8ae6117f5d8464dd89854b4869ce3983e721ef78119",
+     "stored": "00bec2dada5fbf23b7396ab63013d70e1a3a622a93769c929f2ed668e4f1963a"
+    }
+   ],
+   "gen": 20
+  }
+ },
+ "panel_sha256": {
+  "panel_e22.jsonl": "e97cc470bc41d8e8552b8e3cef5a0bdf532b4a8d5616f827bf884879b92f0bae",
+  "panel_fp16.jsonl": "2214c98db611701cb1aaab1b469c72a1917f4ce9a6e15c6ee229986c51d076de"
+ },
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET",
+ "all_ok": false
+}

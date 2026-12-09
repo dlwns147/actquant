@@ -1,0 +1,7 @@
+[finalize] 6 pairs; cells 6; all_within=True; out=[]
+  icl_banking77|fp16               n=  1 a100=1.000 gs15=1.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=1.00 ids=nan top1=nan top20=nan within=True
+  icl_banking77|knap7              n=  1 a100=0.000 gs15=0.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=1.00 ids=1.00 top1=1.00 top20=0.90 within=True
+  icl_clinic150|fp16               n=  1 a100=1.000 gs15=1.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=1.00 ids=nan top1=nan top20=nan within=True
+  json_kv|knap7                    n=  1 a100=1.000 gs15=1.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=0.00 ids=0.00 top1=1.00 top20=0.90 within=True
+  kilt_hotpotqa|knap7              n=  1 a100=0.000 gs15=0.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=0.00 ids=0.00 top1=1.00 top20=0.95 within=True
+  kilt_nq|knap7                    n=  1 a100=1.000 gs15=1.000 diff=+0.000 ci=[-0.793,+0.793] agree=1.00 text=0.00 ids=0.00 top1=1.00 top20=0.95 within=True

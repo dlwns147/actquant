@@ -1,0 +1,16 @@
+{
+ "times": [
+  {
+   "cfg": "knap7",
+   "t_sample_s": 397.8907036781311,
+   "t_items_s": 8.966147184371948,
+   "n_items": 4,
+   "memory_bytes": 5535126336
+  }
+ ],
+ "t_setup_s": null,
+ "t_total_s": 409.55141139030457,
+ "slurm_job_id": null,
+ "host": "163f1ef530de",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+}

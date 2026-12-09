@@ -1,0 +1,1082 @@
+{
+ "cells": {
+  "icl_banking77|band_5.762_00": {
+   "n": 100,
+   "n_discordant": 4,
+   "a100_only": 0,
+   "gs15_only": 4,
+   "types_all": {
+    "identical": 94,
+    "later_in_answer": 6
+   },
+   "types_discordant": {
+    "later_in_answer": 4
+   },
+   "margin_a100_median_discordant": 12.375,
+   "margin_a100_median_other": 11.5,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 1.5,
+   "ntok_mean_a100": 3.85,
+   "ntok_mean_gs15": 3.86,
+   "dlogit_top1_median_abs": 0.25,
+   "examples": [
+    {
+     "cluster": "banking77|how long will it take to get my refund",
+     "answer": "12",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 19\n\n",
+     "out_gs15": " 12\n\n",
+     "parsed_a100": "19",
+     "parsed_gs15": "12",
+     "first_div": 2,
+     "margin_a100": 10.375,
+     "margin_gs15": 10.125,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "banking77|i lost my card",
+     "answer": "50",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 25\n\n",
+     "out_gs15": " 50\n\n",
+     "parsed_a100": "25",
+     "parsed_gs15": "50",
+     "first_div": 1,
+     "margin_a100": 13.0,
+     "margin_gs15": 12.375,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "banking77|my transaction was just declined when i was using my disposa",
+     "answer": "29",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 41\n\n",
+     "out_gs15": " 29\n\n",
+     "parsed_a100": "41",
+     "parsed_gs15": "29",
+     "first_div": 1,
+     "margin_a100": 12.75,
+     "margin_gs15": 12.375,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "icl_banking77|band_5.762_01": {
+   "n": 100,
+   "n_discordant": 0,
+   "a100_only": 0,
+   "gs15_only": 0,
+   "types_all": {
+    "identical": 99,
+    "later_in_answer": 1
+   },
+   "types_discordant": {},
+   "margin_a100_median_discordant": null,
+   "margin_a100_median_other": 10.375,
+   "share_margin_below_1_discordant": null,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 3.86,
+   "ntok_mean_gs15": 3.85,
+   "dlogit_top1_median_abs": 0.125,
+   "examples": []
+  },
+  "icl_banking77|band_5.762_02": {
+   "n": 100,
+   "n_discordant": 2,
+   "a100_only": 0,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 97,
+    "later_in_answer": 3
+   },
+   "types_discordant": {
+    "later_in_answer": 2
+   },
+   "margin_a100_median_discordant": 11.375,
+   "margin_a100_median_other": 10.5,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 3.88,
+   "ntok_mean_gs15": 3.87,
+   "dlogit_top1_median_abs": 0.125,
+   "examples": [
+    {
+     "cluster": "banking77|the app will not let me into my account",
+     "answer": "70",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 31\n\n",
+     "out_gs15": " 70\n\n",
+     "parsed_a100": "31",
+     "parsed_gs15": "70",
+     "first_div": 1,
+     "margin_a100": 11.875,
+     "margin_gs15": 11.875,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "banking77|when adding money what are the currencies you take",
+     "answer": "2",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 27\n\n",
+     "out_gs15": " 2\n\n",
+     "parsed_a100": "27",
+     "parsed_gs15": "2",
+     "first_div": 2,
+     "margin_a100": 10.875,
+     "margin_gs15": 11.625,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "icl_banking77|fp16": {
+   "n": 50,
+   "n_discordant": 0,
+   "a100_only": 0,
+   "gs15_only": 0,
+   "types_all": {
+    "identical": 50
+   },
+   "types_discordant": {},
+   "examples": []
+  },
+  "icl_banking77|knap7": {
+   "n": 100,
+   "n_discordant": 1,
+   "a100_only": 0,
+   "gs15_only": 1,
+   "types_all": {
+    "identical": 99,
+    "later_in_answer": 1
+   },
+   "types_discordant": {
+    "later_in_answer": 1
+   },
+   "margin_a100_median_discordant": 14.125,
+   "margin_a100_median_other": 12.25,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 3.85,
+   "ntok_mean_gs15": 3.85,
+   "dlogit_top1_median_abs": 0.25,
+   "examples": [
+    {
+     "cluster": "banking77|my credit card was declined",
+     "answer": "60",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 67\n\n",
+     "out_gs15": " 60\n\n",
+     "parsed_a100": "67",
+     "parsed_gs15": "60",
+     "first_div": 2,
+     "margin_a100": 14.125,
+     "margin_gs15": 14.25,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "icl_clinic150|fp16": {
+   "n": 50,
+   "n_discordant": 0,
+   "a100_only": 0,
+   "gs15_only": 0,
+   "types_all": {
+    "identical": 50
+   },
+   "types_discordant": {},
+   "examples": []
+  },
+  "json_kv|band_5.762_00": {
+   "n": 100,
+   "n_discordant": 15,
+   "a100_only": 7,
+   "gs15_only": 8,
+   "types_all": {
+    "same_parsed": 61,
+    "later_in_answer": 26,
+    "identical": 12,
+    "first_token": 1
+   },
+   "types_discordant": {
+    "later_in_answer": 14,
+    "first_token": 1
+   },
+   "margin_a100_median_discordant": 17.0,
+   "margin_a100_median_other": 16.75,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 36.0,
+   "ntok_mean_a100": 100,
+   "ntok_mean_gs15": 100,
+   "dlogit_top1_median_abs": 1.5,
+   "examples": [
+    {
+     "cluster": "jsonkv|09f3c4a7 f49d 428a bc1f c9b0b69bd9d4",
+     "answer": "75941e51-523c-482c-8ae0-8466ecc4a075",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 75941e51-523c-443c-8ae0-8466ecc4a075\n\nKey: 384cbe84-09a2-4822-a98d-b59d27e7cb30\nCorresponding value: d864c3b2-e72b-40cc",
+     "out_gs15": " 75941e51-523c-482c-8ae0-8466ecc4a075\n\nKey: 3818b28d-3fee-4e78-82ae-4a442103fb14\nCorresponding value: 65f2ce97-5d45-4de4",
+     "parsed_a100": "75941e51-523c-443c-8ae0-8466ecc4a075",
+     "parsed_gs15": "75941e51-523c-482c-8ae0-8466ecc4a075",
+     "first_div": 16,
+     "margin_a100": 13.125,
+     "margin_gs15": 12.125,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "jsonkv|0c721712 0d2a 4538 a1bc c5f89f8289e5",
+     "answer": "9401e652-b5ca-4f52-8cf3-4229a49df677",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 9401e652-b5ca-4f52-8cf3-4229a49d6677\n\nKey: 6228ab5a-5580-4b4c-b19a-84fac886cd47\nCorresponding value: 3e7efbde-1c92-4aa8",
+     "out_gs15": " 9401e652-b5ca-4f52-8cf3-4229a49df677\n\nKey: 5241c69a-2aee-4793-817b-5099b1b4aa39\nCorresponding value: 98388378-3573-4b21",
+     "parsed_a100": "9401e652-b5ca-4f52-8cf3-4229a49d6677",
+     "parsed_gs15": "9401e652-b5ca-4f52-8cf3-4229a49df677",
+     "first_div": 29,
+     "margin_a100": 21.75,
+     "margin_gs15": 21.5,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "jsonkv|17680cb4 d792 4d96 bdd2 b62b30fabd82",
+     "answer": "2face224-5d6f-4e68-957f-de9a90248ae7",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " 2face224-5d6f-4e68-957f-de9a90248ae7\n\nKey: 5d99002e-926e-4073-bf36-2b86527901ec\nCorresponding value: 96ed97ce-a7e8-4673",
+     "out_gs15": " 2face224-5d6f-4e68-957f-de9a90247800\n\nKey: 532dd4ff-5f13-4316-9430-90e9f90ca59d\nCorresponding value: 934edf79-c9b7-4274",
+     "parsed_a100": "2face224-5d6f-4e68-957f-de9a90248ae7",
+     "parsed_gs15": "2face224-5d6f-4e68-957f-de9a90247800",
+     "first_div": 28,
+     "margin_a100": 21.5,
+     "margin_gs15": 19.0,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "json_kv|band_5.762_01": {
+   "n": 100,
+   "n_discordant": 10,
+   "a100_only": 4,
+   "gs15_only": 6,
+   "types_all": {
+    "same_parsed": 53,
+    "identical": 28,
+    "later_in_answer": 19
+   },
+   "types_discordant": {
+    "later_in_answer": 10
+   },
+   "margin_a100_median_discordant": 9.5,
+   "margin_a100_median_other": 10.0,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 37.0,
+   "ntok_mean_a100": 100,
+   "ntok_mean_gs15": 100,
+   "dlogit_top1_median_abs": 0.375,
+   "examples": [
+    {
+     "cluster": "jsonkv|292e904f b4e6 4cb5 8bce 5f3d1111ad3e",
+     "answer": "882fc890-eb4a-47e9-ac2c-0679eab63f92",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 882fc890-eb4a-47e9-ac2c-0679-e550-8d5a-4c65-8d5a-4c65-8d5a-4c65-8d5a-4c65-8d5a-4c65-8d5a-4c65-8d5a-4c65-",
+     "out_gs15": " 882fc890-eb4a-47e9-ac2c-0679eab63f92\n\nKey: 2a355add-5af3-4ac9-a6cf-63efa0846a4c\nCorresponding value: 73982825-a25d-4304",
+     "parsed_a100": "882fc890-eb4a-47e9-ac2c-0679-e550-8d5a-4c65-8d5a-4c65-8d5a-4",
+     "parsed_gs15": "882fc890-eb4a-47e9-ac2c-0679eab63f92",
+     "first_div": 25,
+     "margin_a100": 11.125,
+     "margin_gs15": 11.0,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "jsonkv|3ae6464d cdfb 48cf 91d9 bf8f8eedd8f2",
+     "answer": "f11bf283-d107-47dc-a928-41385076dee9",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " f11bf283-d107-47dc-a928-41385076dee9\n\nKey: 34dfad5c-340c-4fc9-a7e9-b5fa93e280bd\nCorresponding value: 03db232d-adc8-4596",
+     "out_gs15": " f11bf283-d107-47dc-9d28-41385076dee9\n\nKey: 34dfad5c-340c-4fc9-a7e9-b5fa93e280bd\nCorresponding value: 03db232d-adc8-4596",
+     "parsed_a100": "f11bf283-d107-47dc-a928-41385076dee9",
+     "parsed_gs15": "f11bf283-d107-47dc-9d28-41385076dee9",
+     "first_div": 15,
+     "margin_a100": 11.0,
+     "margin_gs15": 10.25,
+     "top1_a100": 282,
+     "top1_gs15": 282
+    },
+    {
+     "cluster": "jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd",
+     "answer": "86461489-f443-4a3c-bc75-e62d1683e992",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 86461489-f443-4a3c-932d-6d0c0d000000\n\nWait, the value for the key 4f80e0ee-014f-4d9f-976b-5d3a1b4892bd is 86461489-f443",
+     "out_gs15": " 86461489-f443-4a3c-bc75-e62d1683e992\nOkay, so I need to figure out how to extract the value corresponding to a specific",
+     "parsed_a100": "86461489-f443-4a3c-932d-6d0c0d000000",
+     "parsed_gs15": "86461489-f443-4a3c-bc75-e62d1683e992",
+     "first_div": 18,
+     "margin_a100": 8.375,
+     "margin_gs15": 9.125,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "json_kv|band_5.762_02": {
+   "n": 100,
+   "n_discordant": 14,
+   "a100_only": 3,
+   "gs15_only": 11,
+   "types_all": {
+    "same_parsed": 53,
+    "identical": 27,
+    "later_in_answer": 20
+   },
+   "types_discordant": {
+    "later_in_answer": 14
+   },
+   "margin_a100_median_discordant": 9.375,
+   "margin_a100_median_other": 9.625,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 36,
+   "ntok_mean_a100": 100,
+   "ntok_mean_gs15": 100,
+   "dlogit_top1_median_abs": 0.25,
+   "examples": [
+    {
+     "cluster": "jsonkv|2d98362d 9309 43fe b574 7c97a1832b4d",
+     "answer": "32928084-f142-47ea-8dac-f3d4885c1a4a",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 32928084-f142-4d7c-8dac-f3d4885c1a4a\n\nKey: 5586b7ac-57ca-4b1a-8e6d-2abe8e08939f\nCorresponding value: 21c5eea2-7ca5-4d1e",
+     "out_gs15": " 32928084-f142-47ea-8dac-f3d4885c1a4a\n\nKey: 43d7b7a9-4447-41e2-934b-9f7546353be5\nCorresponding value: 2859f7e8-3c51-464e",
+     "parsed_a100": "32928084-f142-4d7c-8dac-f3d4885c1a4a",
+     "parsed_gs15": "32928084-f142-47ea-8dac-f3d4885c1a4a",
+     "first_div": 15,
+     "margin_a100": 11.375,
+     "margin_gs15": 10.375,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "jsonkv|5cf792ca 85da 48f6 982d f4728a5b5bfd",
+     "answer": "cd3f59f3-0e4c-4eb5-9fa1-dc6157b5606d",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " cd3f59f3-0e4c-4eb5-9fa1-dc6157b5606d\n\nKey: 3b73b852-883a-446c-a8f5-7ee35913fb04\nCorresponding value: e71d844b-8e21-4d59",
+     "out_gs15": " cd3f59f3-0e4c-4e21-9fa1-dc6157b5606d\n\nKey: 3b73b852-883a-446c-a8f5-7ee35913fb04\nCorresponding value: e71d844b-8e21-4d59",
+     "parsed_a100": "cd3f59f3-0e4c-4eb5-9fa1-dc6157b5606d",
+     "parsed_gs15": "cd3f59f3-0e4c-4e21-9fa1-dc6157b5606d",
+     "first_div": 14,
+     "margin_a100": 7.75,
+     "margin_gs15": 7.0,
+     "top1_a100": 15307,
+     "top1_gs15": 15307
+    },
+    {
+     "cluster": "jsonkv|6506abac 754a 487e 821f 117c5e75952a",
+     "answer": "e00cd677-1710-4131-ac65-eb311cdebb11",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " e00cd677-1710-4131-af65-eb311cdebb11\n\nKey: 532d20ae-2850-44fc-9509-1013ea8f59d4\nCorresponding value: 42358b6e-b4e6-449e",
+     "out_gs15": " e00cd677-1710-4131-ac65-eb311cdebb11\n\nKey: 56df84b5-57f1-4020-86ea-2b882c77c8d0\nCorresponding value: 9668059f-edc2-4676",
+     "parsed_a100": "e00cd677-1710-4131-af65-eb311cdebb11",
+     "parsed_gs15": "e00cd677-1710-4131-ac65-eb311cdebb11",
+     "first_div": 17,
+     "margin_a100": 6.0,
+     "margin_gs15": 6.375,
+     "top1_a100": 384,
+     "top1_gs15": 384
+    }
+   ]
+  },
+  "json_kv|knap7": {
+   "n": 100,
+   "n_discordant": 0,
+   "a100_only": 0,
+   "gs15_only": 0,
+   "types_all": {
+    "identical": 54,
+    "same_parsed": 46
+   },
+   "types_discordant": {},
+   "margin_a100_median_discordant": null,
+   "margin_a100_median_other": 8.875,
+   "share_margin_below_1_discordant": null,
+   "share_margin_below_1_other": 0.0,
+   "first_div_pos_median": 37.0,
+   "ntok_mean_a100": 100,
+   "ntok_mean_gs15": 100,
+   "dlogit_top1_median_abs": 0.5,
+   "examples": []
+  },
+  "kilt_hotpotqa|band_5.762_00": {
+   "n": 100,
+   "n_discordant": 4,
+   "a100_only": 2,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 63,
+    "first_token": 10,
+    "later_in_answer": 20,
+    "same_parsed": 7
+   },
+   "types_discordant": {
+    "same_parsed": 1,
+    "later_in_answer": 3
+   },
+   "margin_a100_median_discordant": 2.6875,
+   "margin_a100_median_other": 2.0,
+   "share_margin_below_1_discordant": 0.25,
+   "share_margin_below_1_other": 0.3229166666666667,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 7.54,
+   "ntok_mean_gs15": 7.23,
+   "dlogit_top1_median_abs": 0.5,
+   "examples": [
+    {
+     "cluster": "hotpotqa|in what city is the football club that robin himmelmann is a ",
+     "answer": "['Hamburg']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "same_parsed",
+     "out_a100": " [answer]\nAnswer: St. Pauli\n\n",
+     "out_gs15": " [answer]\nAnswer: St. Pauli, Hamburg\n\n",
+     "parsed_a100": "[answer]",
+     "parsed_gs15": "[answer]",
+     "first_div": 9,
+     "margin_a100": 3.0,
+     "margin_gs15": 4.0,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "hotpotqa|rejuvelac is kind of grain water invented and promoted by a h",
+     "answer": "['1909']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 1939\n",
+     "out_gs15": " 1909\n\n",
+     "parsed_a100": "1939",
+     "parsed_gs15": "1909",
+     "first_div": 3,
+     "margin_a100": 6.5,
+     "margin_gs15": 5.875,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "hotpotqa|which is a flowering plant pueraria or pleiospilos",
+     "answer": "['Pleiospilos']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " [answer] Answer: Both Pueraria and Pleiospilos are flowering plants. Puer",
+     "out_gs15": " [both are flowering plants]\n\nDocument (Title: Pueraria): Pueraria is a genus",
+     "parsed_a100": "[answer] Answer: Both Pueraria and Pleiospilos are flowering",
+     "parsed_gs15": "[both are flowering plants]",
+     "first_div": 1,
+     "margin_a100": 0.125,
+     "margin_gs15": 0.125,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    }
+   ]
+  },
+  "kilt_hotpotqa|band_5.762_01": {
+   "n": 100,
+   "n_discordant": 3,
+   "a100_only": 1,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 73,
+    "later_in_answer": 11,
+    "same_parsed": 9,
+    "first_token": 7
+   },
+   "types_discordant": {
+    "later_in_answer": 3
+   },
+   "margin_a100_median_discordant": 0.25,
+   "margin_a100_median_other": 1.5,
+   "share_margin_below_1_discordant": 1.0,
+   "share_margin_below_1_other": 0.32989690721649484,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 6.89,
+   "ntok_mean_gs15": 6.78,
+   "dlogit_top1_median_abs": 0.375,
+   "examples": [
+    {
+     "cluster": "hotpotqa|fort snelling spurred growth of saint paul was located in thi",
+     "answer": "['Hennepin County']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " Hennepin\n",
+     "out_gs15": " Hennepin County\n",
+     "parsed_a100": "Hennepin",
+     "parsed_gs15": "Hennepin County",
+     "first_div": 4,
+     "margin_a100": 0.125,
+     "margin_gs15": 0.875,
+     "top1_a100": 472,
+     "top1_gs15": 472
+    },
+    {
+     "cluster": "hotpotqa|predelta national park is located in which area of argentina ",
+     "answer": "['Mesopotamia']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " The Predelta National Park is located in the province of Entre R\u00edos, Argentina, in the",
+     "out_gs15": " The Predelta National Park is located in the Argentine Mesopotamia, specifically in the province of",
+     "parsed_a100": "The Predelta National Park is located in the province of Ent",
+     "parsed_gs15": "The Predelta National Park is located in the Argentine Mesop",
+     "first_div": 9,
+     "margin_a100": 0.25,
+     "margin_gs15": 0.625,
+     "top1_a100": 576,
+     "top1_gs15": 576
+    },
+    {
+     "cluster": "hotpotqa|what year did the band that sang gives you hell form",
+     "answer": "['1999']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " 1999\n\n",
+     "out_gs15": " 2001\n\n",
+     "parsed_a100": "1999",
+     "parsed_gs15": "2001",
+     "first_div": 1,
+     "margin_a100": 0.375,
+     "margin_gs15": 0.375,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  },
+  "kilt_hotpotqa|band_5.762_02": {
+   "n": 100,
+   "n_discordant": 4,
+   "a100_only": 3,
+   "gs15_only": 1,
+   "types_all": {
+    "same_parsed": 14,
+    "identical": 67,
+    "first_token": 8,
+    "later_in_answer": 11
+   },
+   "types_discordant": {
+    "later_in_answer": 3,
+    "first_token": 1
+   },
+   "margin_a100_median_discordant": 0.75,
+   "margin_a100_median_other": 2.125,
+   "share_margin_below_1_discordant": 0.75,
+   "share_margin_below_1_other": 0.25,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 7.06,
+   "ntok_mean_gs15": 6.71,
+   "dlogit_top1_median_abs": 0.375,
+   "examples": [
+    {
+     "cluster": "hotpotqa|what is the name of the range of characteristics pertaining t",
+     "answer": "['Gender and Social Issues']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " [answer]\nAnswer: Ministry of Gender and Social Issues\n",
+     "out_gs15": " [answer] Answer: The range of characteristics pertaining to, and differentiating between, masculinity and femin",
+     "parsed_a100": "[answer]",
+     "parsed_gs15": "[answer] Answer: The range of characteristics pertaining to,",
+     "first_div": 2,
+     "margin_a100": 0.875,
+     "margin_gs15": 0.875,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "hotpotqa|what profession did willi forst and elmer clifton share",
+     "answer": "['actor']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " [answer] Answer: film director and screenwriter\n\n",
+     "out_gs15": " [answer] Answer: film director and actor\n",
+     "parsed_a100": "[answer] Answer: film director and screenwriter",
+     "parsed_gs15": "[answer] Answer: film director and actor",
+     "first_div": 8,
+     "margin_a100": 0.625,
+     "margin_gs15": 0.5,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "hotpotqa|where will the 2017 atlantic 10 men s basketball tournament b",
+     "answer": "['PPG Paints Arena']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "first_token",
+     "out_a100": " PPG Paints Arena\n\n",
+     "out_gs15": " Barclays Center\n\n",
+     "parsed_a100": "PPG Paints Arena",
+     "parsed_gs15": "Barclays Center",
+     "first_div": 0,
+     "margin_a100": 0.0,
+     "margin_gs15": 0.875,
+     "top1_a100": 88745,
+     "top1_gs15": 88745
+    }
+   ]
+  },
+  "kilt_hotpotqa|knap7": {
+   "n": 100,
+   "n_discordant": 1,
+   "a100_only": 0,
+   "gs15_only": 1,
+   "types_all": {
+    "identical": 84,
+    "same_parsed": 8,
+    "first_token": 5,
+    "later_in_answer": 3
+   },
+   "types_discordant": {
+    "first_token": 1
+   },
+   "margin_a100_median_discordant": 0.375,
+   "margin_a100_median_other": 4.375,
+   "share_margin_below_1_discordant": 1.0,
+   "share_margin_below_1_other": 0.12121212121212122,
+   "first_div_pos_median": 1.5,
+   "ntok_mean_a100": 5.11,
+   "ntok_mean_gs15": 5.24,
+   "dlogit_top1_median_abs": 0.75,
+   "examples": [
+    {
+     "cluster": "hotpotqa|which mall wilton mall or viaport rotterdam has had more owne",
+     "answer": "['Viaport Rotterdam']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "first_token",
+     "out_a100": " Wilton Mall\n",
+     "out_gs15": " Viaport Rotterdam\n",
+     "parsed_a100": "Wilton Mall",
+     "parsed_gs15": "Viaport Rotterdam",
+     "first_div": 0,
+     "margin_a100": 0.375,
+     "margin_gs15": 0.375,
+     "top1_a100": 10562,
+     "top1_gs15": 11401
+    }
+   ]
+  },
+  "kilt_nq|band_5.762_00": {
+   "n": 100,
+   "n_discordant": 7,
+   "a100_only": 5,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 68,
+    "same_parsed": 5,
+    "later_in_answer": 15,
+    "first_token": 12
+   },
+   "types_discordant": {
+    "first_token": 4,
+    "later_in_answer": 3
+   },
+   "margin_a100_median_discordant": 0.75,
+   "margin_a100_median_other": 2.125,
+   "share_margin_below_1_discordant": 0.5714285714285714,
+   "share_margin_below_1_other": 0.25806451612903225,
+   "first_div_pos_median": 2.0,
+   "ntok_mean_a100": 8.93,
+   "ntok_mean_gs15": 8.92,
+   "dlogit_top1_median_abs": 0.625,
+   "examples": [
+    {
+     "cluster": "nq|when did the cubs won a world series",
+     "answer": "['1907', '1908', '2016']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "first_token",
+     "out_a100": " 1901, 1907, 1909, 1",
+     "out_gs15": " [the answer should be a single phrase, not a sentence.]\nAnswer: 190",
+     "parsed_a100": "1901, 1907, 1909, 1",
+     "parsed_gs15": "[the answer should be a single phrase, not a sentence.]",
+     "first_div": 0,
+     "margin_a100": 0.75,
+     "margin_gs15": 0.625,
+     "top1_a100": 220,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "nq|when does the 2017 college football season end",
+     "answer": "['December 9 , 2017']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " The 2017 college football season ended on December 1, 2017",
+     "out_gs15": " The 2017 college football season ended on December 9, 2017",
+     "parsed_a100": "The 2017 college football season ended on December 1, 2017",
+     "parsed_gs15": "The 2017 college football season ended on December 9, 2017",
+     "first_div": 13,
+     "margin_a100": 1.375,
+     "margin_gs15": 0.375,
+     "top1_a100": 576,
+     "top1_gs15": 576
+    },
+    {
+     "cluster": "nq|where is dancing on ice filmed this year",
+     "answer": "['a purpose - built studio at RAF Bovingdon', 'RAF Bovingdon']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "later_in_answer",
+     "out_a100": " [answer]\nAnswer: The show is filmed at RAF Bovingdon, as it was relocated there",
+     "out_gs15": " [answer] Answer: The 2018 series of Dancing on Ice was filmed at RAF",
+     "parsed_a100": "[answer]",
+     "parsed_gs15": "[answer] Answer: The 2018 series of Dancing on Ice was filme",
+     "first_div": 2,
+     "margin_a100": 0.0,
+     "margin_gs15": 0.625,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    }
+   ]
+  },
+  "kilt_nq|band_5.762_01": {
+   "n": 100,
+   "n_discordant": 4,
+   "a100_only": 3,
+   "gs15_only": 1,
+   "types_all": {
+    "identical": 65,
+    "later_in_answer": 16,
+    "first_token": 5,
+    "same_parsed": 14
+   },
+   "types_discordant": {
+    "first_token": 1,
+    "later_in_answer": 1,
+    "same_parsed": 2
+   },
+   "margin_a100_median_discordant": 0.875,
+   "margin_a100_median_other": 1.6875,
+   "share_margin_below_1_discordant": 0.5,
+   "share_margin_below_1_other": 0.3125,
+   "first_div_pos_median": 4,
+   "ntok_mean_a100": 7.87,
+   "ntok_mean_gs15": 8.04,
+   "dlogit_top1_median_abs": 0.375,
+   "examples": [
+    {
+     "cluster": "nq|when did the cubs won a world series",
+     "answer": "['1907', '1908', '2016']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "first_token",
+     "out_a100": " 2016\n\n",
+     "out_gs15": " [the answer is in the documents]\nAnswer: The Chicago Cubs won the 1984",
+     "parsed_a100": "2016",
+     "parsed_gs15": "[the answer is in the documents]",
+     "first_div": 0,
+     "margin_a100": 0.125,
+     "margin_gs15": 0.25,
+     "top1_a100": 220,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "nq|when did the united states became a nation",
+     "answer": "['July 4 , 1776', '1776', 'In 1776']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 1781\n",
+     "out_gs15": " 1776\n",
+     "parsed_a100": "1781",
+     "parsed_gs15": "1776",
+     "first_div": 3,
+     "margin_a100": 2.125,
+     "margin_gs15": 2.25,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    },
+    {
+     "cluster": "nq|where is dancing on ice filmed this year",
+     "answer": "['a purpose - built studio at RAF Bovingdon', 'RAF Bovingdon']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "same_parsed",
+     "out_a100": " \nAnswer: the purpose-built studio at RAF Bovingdon\n",
+     "out_gs15": " \nThe 2018 series of \"Dancing on Ice\" was filmed at the RAF",
+     "parsed_a100": "",
+     "parsed_gs15": "",
+     "first_div": 1,
+     "margin_a100": 0.625,
+     "margin_gs15": 0.625,
+     "top1_a100": 715,
+     "top1_gs15": 715
+    }
+   ]
+  },
+  "kilt_nq|band_5.762_02": {
+   "n": 100,
+   "n_discordant": 5,
+   "a100_only": 3,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 52,
+    "first_token": 16,
+    "same_parsed": 16,
+    "later_in_answer": 16
+   },
+   "types_discordant": {
+    "first_token": 1,
+    "later_in_answer": 3,
+    "same_parsed": 1
+   },
+   "margin_a100_median_discordant": 1.375,
+   "margin_a100_median_other": 1.375,
+   "share_margin_below_1_discordant": 0.2,
+   "share_margin_below_1_other": 0.3894736842105263,
+   "first_div_pos_median": 2.0,
+   "ntok_mean_a100": 10.21,
+   "ntok_mean_gs15": 9.49,
+   "dlogit_top1_median_abs": 0.4375,
+   "examples": [
+    {
+     "cluster": "nq|where was the rise of the planet of the apes filmed",
+     "answer": "['Vancouver , British Columbia', 'San Francisco , California', 'Oahu , Hawaii']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "first_token",
+     "out_a100": " [answer]\nAnswer: The film was primarily shot in Vancouver, British Columbia, with additional filming in",
+     "out_gs15": " British Columbia\n",
+     "parsed_a100": "[answer]",
+     "parsed_gs15": "British Columbia",
+     "first_div": 0,
+     "margin_a100": 0.0,
+     "margin_gs15": 0.625,
+     "top1_a100": 508,
+     "top1_gs15": 7855
+    },
+    {
+     "cluster": "nq|who had the most governmental power under the articles of confedera",
+     "answer": "['the states']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " [answer] The Congress of the Confederation\n\n",
+     "out_gs15": " [answer] The Articles of Confederation granted the most power to the states, but the central government",
+     "parsed_a100": "[answer] The Congress of the Confederation",
+     "parsed_gs15": "[answer] The Articles of Confederation granted the most powe",
+     "first_div": 4,
+     "margin_a100": 1.0,
+     "margin_gs15": 1.0,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    },
+    {
+     "cluster": "nq|who is the first wife on sister wives",
+     "answer": "['Meri']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "same_parsed",
+     "out_a100": " [answer]\nAnswer: The first wife on Sister Wives is Meri Brown, who is K",
+     "out_gs15": " [answer]\nAnswer: The first wife on Sister Wives is Cynthia, who is the first wife",
+     "parsed_a100": "[answer]",
+     "parsed_gs15": "[answer]",
+     "first_div": 13,
+     "margin_a100": 1.375,
+     "margin_gs15": 0.5,
+     "top1_a100": 508,
+     "top1_gs15": 508
+    }
+   ]
+  },
+  "kilt_nq|knap7": {
+   "n": 100,
+   "n_discordant": 4,
+   "a100_only": 2,
+   "gs15_only": 2,
+   "types_all": {
+    "identical": 71,
+    "first_token": 10,
+    "same_parsed": 13,
+    "later_in_answer": 6
+   },
+   "types_discordant": {
+    "first_token": 3,
+    "later_in_answer": 1
+   },
+   "margin_a100_median_discordant": 0.4375,
+   "margin_a100_median_other": 3.6875,
+   "share_margin_below_1_discordant": 0.75,
+   "share_margin_below_1_other": 0.19791666666666666,
+   "first_div_pos_median": 2,
+   "ntok_mean_a100": 6.06,
+   "ntok_mean_gs15": 6.14,
+   "dlogit_top1_median_abs": 0.875,
+   "examples": [
+    {
+     "cluster": "nq|what is the collection of the districts to the east of the jordan r",
+     "answer": "['Golan Heights', 'Jordan']",
+     "score_a100": 1.0,
+     "score_gs15": 0.0,
+     "type": "first_token",
+     "out_a100": " the East Bank of the Jordan\n\n",
+     "out_gs15": " Gilead\n",
+     "parsed_a100": "the East Bank of the Jordan",
+     "parsed_gs15": "Gilead",
+     "first_div": 0,
+     "margin_a100": 0.375,
+     "margin_gs15": 0.375,
+     "top1_a100": 279,
+     "top1_gs15": 479
+    },
+    {
+     "cluster": "nq|what is the name of the chief justice of ghana",
+     "answer": "['Sophia Akuffo']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "first_token",
+     "out_a100": " Georgina Theodora Wood\n",
+     "out_gs15": " Sophia Akuffo\n",
+     "parsed_a100": "Georgina Theodora Wood",
+     "parsed_gs15": "Sophia Akuffo",
+     "first_div": 0,
+     "margin_a100": 0.125,
+     "margin_gs15": 0.375,
+     "top1_a100": 13326,
+     "top1_gs15": 70371
+    },
+    {
+     "cluster": "nq|what year did the us hockey team won the olympics",
+     "answer": "['1980', '1960', '1960 and 1980']",
+     "score_a100": 0.0,
+     "score_gs15": 1.0,
+     "type": "later_in_answer",
+     "out_a100": " 1920, 1924, 1932, 1",
+     "out_gs15": " 1932, 1960, 1972, 1",
+     "parsed_a100": "1920, 1924, 1932, 1",
+     "parsed_gs15": "1932, 1960, 1972, 1",
+     "first_div": 3,
+     "margin_a100": 4.75,
+     "margin_gs15": 4.25,
+     "top1_a100": 220,
+     "top1_gs15": 220
+    }
+   ]
+  }
+ },
+ "pooled": {
+  "icl_banking77": {
+   "n": 400,
+   "n_discordant": 7,
+   "types_all": {
+    "identical": 389,
+    "later_in_answer": 11
+   },
+   "types_discordant": {
+    "later_in_answer": 7
+   },
+   "margin_a100_median_discordant": 12.0,
+   "margin_a100_median_other": 11.125,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0
+  },
+  "json_kv": {
+   "n": 400,
+   "n_discordant": 39,
+   "types_all": {
+    "same_parsed": 213,
+    "later_in_answer": 65,
+    "identical": 121,
+    "first_token": 1
+   },
+   "types_discordant": {
+    "later_in_answer": 38,
+    "first_token": 1
+   },
+   "margin_a100_median_discordant": 11.0,
+   "margin_a100_median_other": 10.0,
+   "share_margin_below_1_discordant": 0.0,
+   "share_margin_below_1_other": 0.0
+  },
+  "kilt_hotpotqa": {
+   "n": 400,
+   "n_discordant": 12,
+   "types_all": {
+    "identical": 287,
+    "first_token": 30,
+    "later_in_answer": 45,
+    "same_parsed": 38
+   },
+   "types_discordant": {
+    "same_parsed": 1,
+    "later_in_answer": 9,
+    "first_token": 2
+   },
+   "margin_a100_median_discordant": 0.5,
+   "margin_a100_median_other": 2.25,
+   "share_margin_below_1_discordant": 0.6666666666666666,
+   "share_margin_below_1_other": 0.2551546391752577
+  },
+  "kilt_nq": {
+   "n": 400,
+   "n_discordant": 20,
+   "types_all": {
+    "identical": 256,
+    "same_parsed": 48,
+    "later_in_answer": 53,
+    "first_token": 43
+   },
+   "types_discordant": {
+    "first_token": 9,
+    "later_in_answer": 8,
+    "same_parsed": 3
+   },
+   "margin_a100_median_discordant": 0.875,
+   "margin_a100_median_other": 1.875,
+   "share_margin_below_1_discordant": 0.5,
+   "share_margin_below_1_other": 0.2894736842105263
+  }
+ }
+}

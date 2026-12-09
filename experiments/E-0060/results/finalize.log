@@ -1,0 +1,19 @@
+[finalize] 1700 pairs; cells 18; all_within=False; out=['icl_banking77|band_5.762_00', 'json_kv|band_5.762_02', 'kilt_nq|band_5.762_00']
+  icl_banking77|band_5.762_00      n=100 a100=0.740 gs15=0.780 diff=+0.040 ci=[+0.002,+0.098] agree=0.96 text=0.94 ids=0.94 top1=1.00 top20=0.91 within=False
+  icl_banking77|band_5.762_01      n=100 a100=0.790 gs15=0.790 diff=+0.000 ci=[-0.037,+0.037] agree=1.00 text=0.99 ids=0.99 top1=1.00 top20=0.94 within=True
+  icl_banking77|band_5.762_02      n=100 a100=0.790 gs15=0.810 diff=+0.020 ci=[-0.018,+0.070] agree=0.98 text=0.97 ids=0.97 top1=1.00 top20=0.92 within=True
+  icl_banking77|fp16               n= 50 a100=0.880 gs15=0.880 diff=+0.000 ci=[-0.071,+0.071] agree=1.00 text=1.00 ids=nan top1=nan top20=nan within=True
+  icl_banking77|knap7              n=100 a100=0.840 gs15=0.850 diff=+0.010 ci=[-0.027,+0.054] agree=0.99 text=0.99 ids=0.99 top1=1.00 top20=0.93 within=True
+  icl_clinic150|fp16               n= 50 a100=0.960 gs15=0.960 diff=+0.000 ci=[-0.071,+0.071] agree=1.00 text=1.00 ids=nan top1=nan top20=nan within=True
+  json_kv|band_5.762_00            n=100 a100=0.750 gs15=0.760 diff=+0.010 ci=[-0.071,+0.092] agree=0.85 text=0.12 ids=0.12 top1=0.99 top20=0.92 within=True
+  json_kv|band_5.762_01            n=100 a100=0.840 gs15=0.860 diff=+0.020 ci=[-0.048,+0.092] agree=0.90 text=0.28 ids=0.28 top1=1.00 top20=0.95 within=True
+  json_kv|band_5.762_02            n=100 a100=0.820 gs15=0.900 diff=+0.080 ci=[+0.008,+0.162] agree=0.86 text=0.27 ids=0.27 top1=1.00 top20=0.94 within=False
+  json_kv|knap7                    n=100 a100=0.990 gs15=0.990 diff=+0.000 ci=[-0.037,+0.037] agree=1.00 text=0.54 ids=0.54 top1=1.00 top20=0.93 within=True
+  kilt_hotpotqa|band_5.762_00      n=100 a100=0.350 gs15=0.350 diff=+0.000 ci=[-0.053,+0.053] agree=0.96 text=0.63 ids=0.63 top1=0.89 top20=0.93 within=True
+  kilt_hotpotqa|band_5.762_01      n=100 a100=0.360 gs15=0.370 diff=+0.010 ci=[-0.037,+0.061] agree=0.97 text=0.73 ids=0.73 top1=0.93 top20=0.93 within=True
+  kilt_hotpotqa|band_5.762_02      n=100 a100=0.350 gs15=0.330 diff=-0.020 ci=[-0.076,+0.028] agree=0.96 text=0.67 ids=0.67 top1=0.94 top20=0.94 within=True
+  kilt_hotpotqa|knap7              n=100 a100=0.420 gs15=0.430 diff=+0.010 ci=[-0.027,+0.054] agree=0.99 text=0.84 ids=0.84 top1=0.93 top20=0.91 within=True
+  kilt_nq|band_5.762_00            n=100 a100=0.360 gs15=0.330 diff=-0.030 ci=[-0.095,+0.027] agree=0.93 text=0.68 ids=0.68 top1=0.87 top20=0.93 within=False
+  kilt_nq|band_5.762_01            n=100 a100=0.390 gs15=0.370 diff=-0.020 ci=[-0.076,+0.028] agree=0.96 text=0.65 ids=0.65 top1=0.94 top20=0.93 within=True
+  kilt_nq|band_5.762_02            n=100 a100=0.440 gs15=0.430 diff=-0.010 ci=[-0.068,+0.044] agree=0.95 text=0.52 ids=0.52 top1=0.87 top20=0.94 within=True
+  kilt_nq|knap7                    n=100 a100=0.390 gs15=0.390 diff=+0.000 ci=[-0.053,+0.053] agree=0.96 text=0.71 ids=0.71 top1=0.90 top20=0.92 within=True

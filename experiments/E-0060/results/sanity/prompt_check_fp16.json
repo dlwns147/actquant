@@ -1,0 +1,30 @@
+{
+ "tried": [
+  {
+   "S": 50,
+   "R": 0,
+   "result": {
+    "icl_banking77": {
+     "n_pool": 50,
+     "n_rows": 50,
+     "hash_equal": 50
+    },
+    "icl_clinic150": {
+     "n_pool": 50,
+     "n_rows": 50,
+     "hash_equal": 50
+    }
+   }
+  }
+ ],
+ "chosen": {
+  "S": 50,
+  "R": 0
+ },
+ "hash_equal_with_S1_templates": {
+  "icl_banking77": 50,
+  "icl_clinic150": 50
+ },
+ "panel_sha256": "89a4e7a3795b79cc2c1a579fda3def837cdb18631955297f31db735238592230",
+ "all_ok": true
+}

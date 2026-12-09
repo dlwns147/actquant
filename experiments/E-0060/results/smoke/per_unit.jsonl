@@ -1,0 +1,36 @@
+{"metric": "score", "group": "fp16|a100", "unit": "icl_banking77|h50:0", "value": 1.0, "by": {"task": "icl_banking77", "config": "fp16", "stack": "a100"}}
+{"metric": "score", "group": "fp16|gs15", "unit": "icl_banking77|h50:0", "value": 1.0, "by": {"task": "icl_banking77", "config": "fp16", "stack": "gs15"}}
+{"metric": "agree", "group": "fp16", "unit": "icl_banking77|h50:0", "value": 1.0, "by": {"task": "icl_banking77", "config": "fp16"}}
+{"metric": "text_identical", "group": "fp16", "unit": "icl_banking77|h50:0", "value": 1.0, "by": {"task": "icl_banking77", "config": "fp16"}}
+{"metric": "score", "group": "fp16|a100", "unit": "icl_clinic150|h50:0", "value": 1.0, "by": {"task": "icl_clinic150", "config": "fp16", "stack": "a100"}}
+{"metric": "score", "group": "fp16|gs15", "unit": "icl_clinic150|h50:0", "value": 1.0, "by": {"task": "icl_clinic150", "config": "fp16", "stack": "gs15"}}
+{"metric": "agree", "group": "fp16", "unit": "icl_clinic150|h50:0", "value": 1.0, "by": {"task": "icl_clinic150", "config": "fp16"}}
+{"metric": "text_identical", "group": "fp16", "unit": "icl_clinic150|h50:0", "value": 1.0, "by": {"task": "icl_clinic150", "config": "fp16"}}
+{"metric": "score", "group": "knap7|a100", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 0.0, "by": {"task": "icl_banking77", "config": "knap7", "stack": "a100"}}
+{"metric": "score", "group": "knap7|gs15", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 0.0, "by": {"task": "icl_banking77", "config": "knap7", "stack": "gs15"}}
+{"metric": "agree", "group": "knap7", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 1.0, "by": {"task": "icl_banking77", "config": "knap7"}}
+{"metric": "text_identical", "group": "knap7", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 1.0, "by": {"task": "icl_banking77", "config": "knap7"}}
+{"metric": "genids_identical", "group": "knap7", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 1.0, "by": {"task": "icl_banking77", "config": "knap7"}}
+{"metric": "top1_equal", "group": "knap7", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 1.0, "by": {"task": "icl_banking77", "config": "knap7"}}
+{"metric": "top20_overlap", "group": "knap7", "unit": "icl_banking77|banking77|how many transactions can i make with a disposable card", "value": 0.9, "by": {"task": "icl_banking77", "config": "knap7"}}
+{"metric": "score", "group": "knap7|a100", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 1.0, "by": {"task": "json_kv", "config": "knap7", "stack": "a100"}}
+{"metric": "score", "group": "knap7|gs15", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 1.0, "by": {"task": "json_kv", "config": "knap7", "stack": "gs15"}}
+{"metric": "agree", "group": "knap7", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 1.0, "by": {"task": "json_kv", "config": "knap7"}}
+{"metric": "text_identical", "group": "knap7", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 0.0, "by": {"task": "json_kv", "config": "knap7"}}
+{"metric": "genids_identical", "group": "knap7", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 0.0, "by": {"task": "json_kv", "config": "knap7"}}
+{"metric": "top1_equal", "group": "knap7", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 1.0, "by": {"task": "json_kv", "config": "knap7"}}
+{"metric": "top20_overlap", "group": "knap7", "unit": "json_kv|jsonkv|4f80e0ee 014f 4d9f 976b 5d3a1b4892bd", "value": 0.9, "by": {"task": "json_kv", "config": "knap7"}}
+{"metric": "score", "group": "knap7|a100", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 0.0, "by": {"task": "kilt_hotpotqa", "config": "knap7", "stack": "a100"}}
+{"metric": "score", "group": "knap7|gs15", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 0.0, "by": {"task": "kilt_hotpotqa", "config": "knap7", "stack": "gs15"}}
+{"metric": "agree", "group": "knap7", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 1.0, "by": {"task": "kilt_hotpotqa", "config": "knap7"}}
+{"metric": "text_identical", "group": "knap7", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 0.0, "by": {"task": "kilt_hotpotqa", "config": "knap7"}}
+{"metric": "genids_identical", "group": "knap7", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 0.0, "by": {"task": "kilt_hotpotqa", "config": "knap7"}}
+{"metric": "top1_equal", "group": "knap7", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 1.0, "by": {"task": "kilt_hotpotqa", "config": "knap7"}}
+{"metric": "top20_overlap", "group": "knap7", "unit": "kilt_hotpotqa|hotpotqa|what is name of the city in istanbul which has both column of the goths and g l mosque", "value": 0.95, "by": {"task": "kilt_hotpotqa", "config": "knap7"}}
+{"metric": "score", "group": "knap7|a100", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 1.0, "by": {"task": "kilt_nq", "config": "knap7", "stack": "a100"}}
+{"metric": "score", "group": "knap7|gs15", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 1.0, "by": {"task": "kilt_nq", "config": "knap7", "stack": "gs15"}}
+{"metric": "agree", "group": "knap7", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 1.0, "by": {"task": "kilt_nq", "config": "knap7"}}
+{"metric": "text_identical", "group": "knap7", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 0.0, "by": {"task": "kilt_nq", "config": "knap7"}}
+{"metric": "genids_identical", "group": "knap7", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 0.0, "by": {"task": "kilt_nq", "config": "knap7"}}
+{"metric": "top1_equal", "group": "knap7", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 1.0, "by": {"task": "kilt_nq", "config": "knap7"}}
+{"metric": "top20_overlap", "group": "knap7", "unit": "kilt_nq|nq|who did the minnesota vikings lose to in the super bowl", "value": 0.95, "by": {"task": "kilt_nq", "config": "knap7"}}

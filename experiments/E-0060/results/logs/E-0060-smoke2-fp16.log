@@ -1,0 +1,29 @@
+START 1796798188 163f1ef530de GPUS=1
+QEFT CUDA kernel extension is not installed.
+[score60] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty; run_awq tf5 tuple shim on
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2478  rotated 0.2478 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.39 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.32 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.65 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.63 examples/s]
+[e0013] 2 items, 1 configurations; setup 3s
+12/09/2026 06:36:36 - WARNING - kernels._internals.hf_hub - Skipping publisher trust check for 'kernels-community/flash-attn2' because Hugging Face Hub is in offline mode.
+[load_model] attn_implementation='flash_attention_2' failed (ImportError: FlashAttention2 has been toggled on, but it cannot be used due to the following error: the package for FlashAttention2 d); trying next
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 5722.36it/s]
+[load_model] flash_attention_2 unavailable; using attn_implementation='sdpa'
+groupsize : 128
+Clipping asymmetrically
+Quantization config: {'zero_point': True, 'q_group_size': 128}
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+12/09/2026 06:36:37 - WARNING - datasets.load - Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+12/09/2026 06:36:37 - WARNING - datasets.packaged_modules.cache.cache - Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+ * Split into 59 blocks
+Running AWQ...:   0%|          | 0/36 [00:00<?, ?it/s]Running AWQ...:   3%|▎         | 1/36 [00:11<06:37, 11.36s/it]Running AWQ...:   6%|▌         | 2/36 [00:22<06:14, 11.01s/it]Running AWQ...:   8%|▊         | 3/36 [00:32<05:55, 10.78s/it]Running AWQ...:  11%|█         | 4/36 [00:43<05:42, 10.71s/it]Running AWQ...:  14%|█▍        | 5/36 [00:53<05:31, 10.70s/it]Running AWQ...:  17%|█▋        | 6/36 [01:04<05:19, 10.66s/it]Running AWQ...:  19%|█▉        | 7/36 [01:15<05:07, 10.62s/it]Running AWQ...:  22%|██▏       | 8/36 [01:25<04:57, 10.64s/it]Running AWQ...:  25%|██▌       | 9/36 [01:36<04:46, 10.61s/it]Running AWQ...:  28%|██▊       | 10/36 [01:46<04:35, 10.59s/it]Running AWQ...:  31%|███       | 11/36 [01:57<04:24, 10.56s/it]Running AWQ...:  33%|███▎      | 12/36 [02:08<04:14, 10.62s/it]Running AWQ...:  36%|███▌      | 13/36 [02:19<04:07, 10.75s/it]Running AWQ...:  39%|███▉      | 14/36 [02:30<04:00, 10.94s/it]Running AWQ...:  42%|████▏     | 15/36 [02:41<03:52, 11.06s/it]Running AWQ...:  44%|████▍     | 16/36 [02:53<03:43, 11.19s/it]Running AWQ...:  47%|████▋     | 17/36 [03:04<03:33, 11.26s/it]Running AWQ...:  50%|█████     | 18/36 [03:16<03:23, 11.32s/it]Running AWQ...:  53%|█████▎    | 19/36 [03:27<03:11, 11.29s/it]Running AWQ...:  56%|█████▌    | 20/36 [03:38<03:01, 11.37s/it]Running AWQ...:  58%|█████▊    | 21/36 [03:50<02:51, 11.42s/it]Running AWQ...:  61%|██████    | 22/36 [04:01<02:39, 11.42s/it]Running AWQ...:  64%|██████▍   | 23/36 [04:13<02:28, 11.45s/it]Running AWQ...:  67%|██████▋   | 24/36 [04:24<02:16, 11.38s/it]Running AWQ...:  69%|██████▉   | 25/36 [04:35<02:04, 11.33s/it]Running AWQ...:  72%|███████▏  | 26/36 [04:46<01:52, 11.26s/it]Running AWQ...:  75%|███████▌  | 27/36 [04:58<01:40, 11.22s/it]Running AWQ...:  78%|███████▊  | 28/36 [05:09<01:29, 11.22s/it]Running AWQ...:  81%|████████  | 29/36 [05:20<01:18, 11.23s/it]Running AWQ...:  83%|████████▎ | 30/36 [05:31<01:07, 11.24s/it]Running AWQ...:  86%|████████▌ | 31/36 [05:42<00:56, 11.21s/it]Running AWQ...:  89%|████████▉ | 32/36 [05:53<00:44, 11.10s/it]Running AWQ...:  92%|█████████▏| 33/36 [06:04<00:32, 10.99s/it]Running AWQ...:  94%|█████████▍| 34/36 [06:15<00:21, 10.92s/it]Running AWQ...:  97%|█████████▋| 35/36 [06:26<00:10, 10.86s/it]Running AWQ...: 100%|██████████| 36/36 [06:36<00:00, 10.84s/it]Running AWQ...: 100%|██████████| 36/36 [06:36<00:00, 11.02s/it]
+12/09/2026 06:43:18 - WARNING - kernels._internals.hf_hub - Skipping publisher trust check for 'kernels-community/flash-attn2' because Hugging Face Hub is in offline mode.
+[load_model] attn_implementation='flash_attention_2' failed (ImportError: FlashAttention2 has been toggled on, but it cannot be used due to the following error: the package for FlashAttention2 d); trying next
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6365.71it/s]
+[load_model] flash_attention_2 unavailable; using attn_implementation='sdpa'
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1271.35it/s]
+[e0013] fp16: mean score 1.0000 over 2 items; sample 407s, items 2s
+[e0013] done
+EXIT 0 1796798607

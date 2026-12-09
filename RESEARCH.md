@@ -8,8 +8,8 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (06:40 UTC): GPU 0 / 1 E-0060 r1 (TF anchor: A100 stored outputs vs gs15, 4 HELMET tasks x knap7 + 3 band draws,
-  FP16 ICL 50) exec_2 -> report. GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
+- Runs (07:35 UTC): E-0060 done (3 of 16 cells move > 2 pp across stacks; 2-10% items flip) -> audit_1 running; GPU 0 / 1
+  free -> join E-0062 once relaunched. GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
   GDN a/b gates BF16 = standard recipe) exec_3 requantize + relaunch -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
   r1: awq_table instead of fresh AWQ per config) exec_2 -> relaunch on GPUs 3 + 4 -> finalize.sh. GPU 6 E-0057 32K -> finalize.sh -> audit.
   GPU 7 E-0055 s0le-r2 (relaunched 06:06; original hung on a zombie pid) -> finalize -> audit.
