@@ -1,0 +1,24 @@
+[
+ {
+  "case": "HybridQuant GSM8K s8",
+  "n": 200,
+  "expected_ours": 0.345,
+  "ours": 0.345,
+  "expected_diff": 0.0,
+  "diff": 0.0,
+  "expected_reproduced": true,
+  "reproduced": true,
+  "pass_": true
+ },
+ {
+  "case": "HybridQuant GSM8K fp",
+  "n": 200,
+  "expected_ours": 0.345,
+  "ours": 0.345,
+  "expected_diff": -0.255,
+  "diff": -0.255,
+  "expected_reproduced": false,
+  "reproduced": false,
+  "pass_": true
+ }
+]

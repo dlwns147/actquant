@@ -1,0 +1,7 @@
+PASS LOO joint backfit = lstsq (max |diff| 2.84e-12, 12 iterations)
+PASS semantic shift on s0le -> WIN (S): verdict WIN passed=['S', 'J'] gap_raw=90 f_S=1.000[1.000,1.000] d_S=1.000[1.000,1.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
+PASS literal '0' shift, balanced perms -> WIN (L), f_S ~ 0: verdict WIN passed=['L', 'J'] gap_raw=90 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=1.000[1.000,1.000] d_L=1.000[1.000,1.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
+PASS semantic + literal, only jointly -> WIN via J, f_S = f_L = 0: verdict WIN passed=['J'] gap_raw=80 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
+PASS straddling interval -> HOLD: verdict HOLD passed=[] gap_raw=60 f_S=0.333[0.193,0.483] d_S=0.333[0.193,0.483] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=0.333[0.193,0.483] d_J=0.333[0.193,0.483]
+PASS raw net 19 -> HOLD (precondition): verdict HOLD passed=[] gap_raw=19 f_S=1.000[1.000,1.000] d_S=1.000[1.000,1.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
+PASS review_5 overshoot -> d = 0, not WIN: verdict HOLD passed=[] gap_raw=58 f_S=1.000[1.000,1.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=0.000[0.000,0.000]

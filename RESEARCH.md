@@ -17,7 +17,7 @@ Updated: 2026-12-09 07:25 KST
   answered, or a new gated candidate. Batches today: prGv 1 adopted (C-0147), 3t3O 0, leV0 0.
 - Next new input for a batch: E-0049 closed (pivot bytes, no-pivot GGA wins) -> hybrid allocation batch once Q-008 fixes
   the stack. Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Armed wait: watch.py --until 23:55 UTC (next full hourly check ~00:05: kit pull, history, push). Open: Q-001-3, Q-007, Q-008.
+- 00:05 hourly check done (kit a8cadaa current; spend 24 h Claude $117, Codex 32M tok). Armed wait: watch.py --until 00:35 UTC; next hourly 01:05. Open: Q-001-3, Q-007, Q-008.
 
 ## Standing
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat

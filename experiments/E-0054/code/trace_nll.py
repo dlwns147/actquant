@@ -47,6 +47,9 @@ def make(arm):
         ids = tok("\n".join(load_dataset("wikitext", "wikitext-2-raw-v1", split="train")["text"]),
                   return_tensors="pt").input_ids[0]
         t0 = time.time()
+        if arm == "stepquant4":  # calibrate() calls finalize() on CPU (torch fit, hours); the repo's fused fit runs on CUDA
+            import functools
+            q.finalize = functools.partial(q.finalize, device="cuda")
         q = sq.calibrate(model, q, ids[:32 * 2048].view(32, 2048)) or q
         print(f"calibrated {arm} in {time.time() - t0:.0f}s", flush=True)
     return q

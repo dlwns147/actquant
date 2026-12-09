@@ -24,3 +24,27 @@ QEFT CUDA kernel extension is not installed.
 [run51] s0le6 json 81/200 516s exact fake/packed 80.0/80.0
 [run51] s0le6 json 101/200 627s exact fake/packed 98.0/98.0
 [run51] s0le6 json 121/200 738s exact fake/packed 118.0/118.0
+[run51] s0le6 json 141/200 850s exact fake/packed 137.0/137.0
+[run51] s0le6 json 161/200 962s exact fake/packed 156.0/156.0
+[run51] s0le6 json 181/200 1073s exact fake/packed 176.0/176.0
+[run51] s0le6 niah 1/100 1187s exact fake/packed 1.0/1.0
+[run51] s0le6 niah 21/100 1331s exact fake/packed 21.0/21.0
+[run51] s0le6 niah 41/100 1476s exact fake/packed 41.0/41.0
+[run51] s0le6 niah 61/100 1620s exact fake/packed 61.0/61.0
+[run51] s0le6 niah 81/100 1764s exact fake/packed 81.0/81.0
+[run51] s0le6 done: {"build_s": 2.1905593872070312, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "s0le6", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.7221622467041016, "j_fake": {"n": 48, "mean": 0.06081896628408382, "nan": 0}, "j_packed": {"n": 48, "mean": 0.06081896628408382, "nan": 0}, "j_s": 43.42896032333374, "json_fake": {"n": 200, "mean": 0.975, "nan": 0}, "json_packed": {"n": 200, "mean": 0.975, "nan": 0}, "json_s": 1113.4570779800415, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 722.0910310745239, "seconds": 1882.8921315670013}
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.20it/s]pseudo weight quantization...: 22it [00:00, 101.22it/s]pseudo weight quantization...: 33it [00:00, 97.84it/s] pseudo weight quantization...: 36it [00:00, 98.22it/s]
+[run51] knap7 sanity {"cfg": "knap7", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] knap7 j gov 4/16 1911s
+[run51] knap7 j gov 8/16 1919s
+[run51] knap7 j gov 12/16 1926s
+[run51] knap7 j gov 16/16 1934s
+[run51] knap7 j wiki 8/32 1937s
+[run51] knap7 j wiki 16/32 1941s
+[run51] knap7 j wiki 24/32 1945s
+[run51] knap7 j wiki 32/32 1948s
+[run51] knap7 json 1/200 1954s exact fake/packed 1.0/1.0
+[run51] knap7 json 21/200 2067s exact fake/packed 21.0/21.0
+[run51] knap7 json 41/200 2180s exact fake/packed 41.0/41.0
+[run51] knap7 json 61/200 2292s exact fake/packed 61.0/61.0
+[run51] knap7 json 81/200 2405s exact fake/packed 81.0/81.0

@@ -22,3 +22,30 @@ QEFT CUDA kernel extension is not installed.
 [run51] b2_g32_t0 json 101/200 522s exact fake/packed 96.0/96.0
 [run51] b2_g32_t0 json 121/200 614s exact fake/packed 114.0/114.0
 [run51] b2_g32_t0 json 141/200 707s exact fake/packed 134.0/134.0
+[run51] b2_g32_t0 json 161/200 798s exact fake/packed 152.0/152.0
+[run51] b2_g32_t0 json 181/200 888s exact fake/packed 169.0/169.0
+[run51] b2_g32_t0 niah 1/100 981s exact fake/packed 1.0/1.0
+[run51] b2_g32_t0 niah 21/100 1088s exact fake/packed 21.0/21.0
+[run51] b2_g32_t0 niah 41/100 1195s exact fake/packed 41.0/41.0
+[run51] b2_g32_t0 niah 61/100 1303s exact fake/packed 61.0/61.0
+[run51] b2_g32_t0 niah 81/100 1410s exact fake/packed 81.0/81.0
+[run51] b2_g32_t0 done: {"build_s": 0.0018498897552490234, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b2_g32_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.5768191814422607, "j_fake": {"n": 48, "mean": 0.012130507869490733, "nan": 0}, "j_packed": {"n": 48, "mean": 0.012130507869490733, "nan": 0}, "j_s": 39.162516355514526, "json_fake": {"n": 200, "mean": 0.94, "nan": 0}, "json_packed": {"n": 200, "mean": 0.94, "nan": 0}, "json_s": 918.496591091156, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 536.6745309829712, "seconds": 1495.914433479309}
+[run51] b2_g32_t1 sanity {"cfg": "b2_g32_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b2_g32_t1 j gov 4/16 1521s
+[run51] b2_g32_t1 j gov 8/16 1528s
+[run51] b2_g32_t1 j gov 12/16 1534s
+[run51] b2_g32_t1 j gov 16/16 1541s
+[run51] b2_g32_t1 j wiki 8/32 1545s
+[run51] b2_g32_t1 j wiki 16/32 1548s
+[run51] b2_g32_t1 j wiki 24/32 1551s
+[run51] b2_g32_t1 j wiki 32/32 1555s
+[run51] b2_g32_t1 json 1/200 1560s exact fake/packed 1.0/1.0
+[run51] b2_g32_t1 json 21/200 1656s exact fake/packed 21.0/21.0
+[run51] b2_g32_t1 json 41/200 1751s exact fake/packed 37.0/38.0
+[run51] b2_g32_t1 json 61/200 1846s exact fake/packed 55.0/56.0
+[run51] b2_g32_t1 json 81/200 1942s exact fake/packed 74.0/75.0
+[run51] b2_g32_t1 json 101/200 2037s exact fake/packed 91.0/92.0
+[run51] b2_g32_t1 json 121/200 2132s exact fake/packed 111.0/112.0
+[run51] b2_g32_t1 json 141/200 2227s exact fake/packed 131.0/132.0
+[run51] b2_g32_t1 json 161/200 2322s exact fake/packed 151.0/152.0
+[run51] b2_g32_t1 json 181/200 2417s exact fake/packed 167.0/168.0

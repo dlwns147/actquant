@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-08 23:26 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 00:05 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 6 · measured GPU-h 147.6 · claims 147 · graveyard 165 · open decisions 8
+Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 8 · measured GPU-h 148.4 · claims 147 · graveyard 165 · open decisions 8
 
 ## Decisions (newest first)
 
@@ -70,8 +70,8 @@ Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | – | – | – | – | 0 |
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 2 (1 running) |
+| [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 3 (3 running) |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 3 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | running | – | – | 12 (1 running) |
@@ -198,7 +198,7 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 0.00 |
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 0.07 |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 0.85 |
 | [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | done | – | – | 0.26 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.48 |

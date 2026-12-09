@@ -90,3 +90,89 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5  1659.2s] window dep3 0 6 0.03183124 last512 0.03084842
 [obj_tf5  1681.4s] window dep3 0 7 0.02582857 last512 0.03079431
 [obj_tf5  1703.6s] window dep3 0 8 0.02981906 last512 0.03743504
+[obj_tf5  1725.8s] window dep3 0 9 0.03137945 last512 0.03930731
+[obj_tf5  1747.9s] window dep3 0 10 0.03109382 last512 0.02718113
+[obj_tf5  1770.1s] window dep3 0 11 0.03261298 last512 0.02978491
+[obj_tf5  1792.3s] window dep3 0 12 0.0316448 last512 0.03409232
+[obj_tf5  1814.4s] window dep3 0 13 0.03299122 last512 0.03051698
+[obj_tf5  1836.6s] window dep3 0 14 0.02611626 last512 0.01723515
+[obj_tf5  1858.8s] window dep3 0 15 0.03146057 last512 0.03287877
+[obj_tf5  1858.9s] objective dep3 0 0.03581896 last512 0.03455031 agree 0.8609 354
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.37it/s]pseudo weight quantization...: 22it [00:00, 101.34it/s]pseudo weight quantization...: 33it [00:00, 97.79it/s] pseudo weight quantization...: 36it [00:00, 98.17it/s]
+[obj_tf5  1881.8s] window dep4 0 0 0.02838833 last512 0.0052123
+[obj_tf5  1904.0s] window dep4 0 1 0.09353921 last512 0.10980119
+[obj_tf5  1926.2s] window dep4 0 2 0.03459385 last512 0.04393125
+[obj_tf5  1948.3s] window dep4 0 3 0.03601596 last512 0.02222181
+[obj_tf5  1970.5s] window dep4 0 4 0.0298574 last512 0.02916544
+[obj_tf5  1992.7s] window dep4 0 5 0.03639789 last512 0.03100408
+[obj_tf5  2015.2s] window dep4 0 6 0.03278371 last512 0.03396066
+[obj_tf5  2037.4s] window dep4 0 7 0.0262824 last512 0.02934068
+[obj_tf5  2059.6s] window dep4 0 8 0.03029872 last512 0.03791944
+[obj_tf5  2081.7s] window dep4 0 9 0.03176303 last512 0.04062462
+[obj_tf5  2103.9s] window dep4 0 10 0.0317372 last512 0.02662135
+[obj_tf5  2126.1s] window dep4 0 11 0.03374797 last512 0.03181026
+[obj_tf5  2148.2s] window dep4 0 12 0.03220967 last512 0.03342237
+[obj_tf5  2170.4s] window dep4 0 13 0.03387359 last512 0.03195005
+[obj_tf5  2192.5s] window dep4 0 14 0.0269918 last512 0.01956701
+[obj_tf5  2214.6s] window dep4 0 15 0.0317213 last512 0.03152292
+[obj_tf5  2214.8s] objective dep4 0 0.03563763 last512 0.03487971 agree 0.8612 355
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.28it/s]pseudo weight quantization...: 22it [00:00, 101.17it/s]pseudo weight quantization...: 33it [00:00, 97.72it/s] pseudo weight quantization...: 36it [00:00, 98.15it/s]
+[obj_tf5  2237.7s] window dep5 0 0 0.02813706 last512 0.00575676
+[obj_tf5  2259.9s] window dep5 0 1 0.10127797 last512 0.11544221
+[obj_tf5  2282.0s] window dep5 0 2 0.03430063 last512 0.04295009
+[obj_tf5  2304.3s] window dep5 0 3 0.0361527 last512 0.02164103
+[obj_tf5  2326.4s] window dep5 0 4 0.02957782 last512 0.02932711
+[obj_tf5  2348.6s] window dep5 0 5 0.03618155 last512 0.03100037
+[obj_tf5  2370.7s] window dep5 0 6 0.03238963 last512 0.02990399
+[obj_tf5  2392.9s] window dep5 0 7 0.0262059 last512 0.02944929
+[obj_tf5  2415.1s] window dep5 0 8 0.03033686 last512 0.03571193
+[obj_tf5  2437.3s] window dep5 0 9 0.0315555 last512 0.03948446
+[obj_tf5  2459.4s] window dep5 0 10 0.03213183 last512 0.0279469
+[obj_tf5  2481.6s] window dep5 0 11 0.03336469 last512 0.03082961
+[obj_tf5  2503.8s] window dep5 0 12 0.03164595 last512 0.03323902
+[obj_tf5  2525.9s] window dep5 0 13 0.03389267 last512 0.03217743
+[obj_tf5  2548.1s] window dep5 0 14 0.02654352 last512 0.01793993
+[obj_tf5  2570.2s] window dep5 0 15 0.03159045 last512 0.03177019
+[obj_tf5  2570.4s] objective dep5 0 0.0359553 last512 0.03466064 agree 0.8605 355
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.30it/s]pseudo weight quantization...: 22it [00:00, 101.33it/s]pseudo weight quantization...: 33it [00:00, 97.66it/s] pseudo weight quantization...: 36it [00:00, 98.16it/s]
+[obj_tf5  2593.2s] window dep6 0 0 0.0285162 last512 0.00696836
+[obj_tf5  2615.4s] window dep6 0 1 0.05614106 last512 0.06417607
+[obj_tf5  2637.5s] window dep6 0 2 0.03516687 last512 0.04538216
+[obj_tf5  2659.7s] window dep6 0 3 0.03595227 last512 0.02276935
+[obj_tf5  2681.8s] window dep6 0 4 0.02947266 last512 0.03125169
+[obj_tf5  2703.9s] window dep6 0 5 0.03655461 last512 0.03019828
+[obj_tf5  2726.0s] window dep6 0 6 0.03268981 last512 0.03245977
+[obj_tf5  2748.1s] window dep6 0 7 0.02616573 last512 0.03013653
+[obj_tf5  2770.2s] window dep6 0 8 0.03017135 last512 0.03823072
+[obj_tf5  2792.3s] window dep6 0 9 0.0315221 last512 0.0412914
+[obj_tf5  2814.4s] window dep6 0 10 0.03184217 last512 0.02684077
+[obj_tf5  2836.5s] window dep6 0 11 0.03354963 last512 0.03354315
+[obj_tf5  2858.6s] window dep6 0 12 0.03203383 last512 0.03227213
+[obj_tf5  2880.7s] window dep6 0 13 0.03391598 last512 0.03410926
+[obj_tf5  2903.5s] window dep6 0 14 0.02661565 last512 0.01761424
+[obj_tf5  2925.7s] window dep6 0 15 0.03216608 last512 0.03130012
+[obj_tf5  2925.9s] objective dep6 0 0.03327975 last512 0.032409 agree 0.8643 355
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.45it/s]pseudo weight quantization...: 22it [00:00, 101.07it/s]pseudo weight quantization...: 33it [00:00, 97.72it/s] pseudo weight quantization...: 36it [00:00, 98.03it/s]
+[obj_tf5  2948.8s] window dep7 0 0 0.02833028 last512 0.00612011
+[obj_tf5  2970.9s] window dep7 0 1 0.09639351 last512 0.10464169
+[obj_tf5  2993.1s] window dep7 0 2 0.03397984 last512 0.04318325
+[obj_tf5  3015.2s] window dep7 0 3 0.0366574 last512 0.02160942
+[obj_tf5  3037.3s] window dep7 0 4 0.02932327 last512 0.02927575
+[obj_tf5  3059.5s] window dep7 0 5 0.03596781 last512 0.03198855
+[obj_tf5  3081.6s] window dep7 0 6 0.03256828 last512 0.03248129
+[obj_tf5  3103.7s] window dep7 0 7 0.02582543 last512 0.02829819
+[obj_tf5  3125.8s] window dep7 0 8 0.03033372 last512 0.03737571
+[obj_tf5  3147.9s] window dep7 0 9 0.03125283 last512 0.03983057
+[obj_tf5  3170.1s] window dep7 0 10 0.03177796 last512 0.02762711
+[obj_tf5  3192.2s] window dep7 0 11 0.03277599 last512 0.02990679
+[obj_tf5  3214.6s] window dep7 0 12 0.03181574 last512 0.03265082
+[obj_tf5  3236.7s] window dep7 0 13 0.03317478 last512 0.03102627
+[obj_tf5  3258.8s] window dep7 0 14 0.02627944 last512 0.01691368
+[obj_tf5  3280.9s] window dep7 0 15 0.0316788 last512 0.03248829
+[obj_tf5  3281.1s] objective dep7 0 0.03550844 last512 0.03408859 agree 0.8611 354
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.52it/s]pseudo weight quantization...: 22it [00:00, 101.60it/s]pseudo weight quantization...: 33it [00:00, 97.95it/s] pseudo weight quantization...: 36it [00:00, 98.41it/s]
+[obj_tf5  3304.0s] window matv2_1 0 0 0.02823109 last512 0.00583462
+[obj_tf5  3326.1s] window matv2_1 0 1 0.10326047 last512 0.11458441
+[obj_tf5  3348.2s] window matv2_1 0 2 0.03489565 last512 0.0421841
+[obj_tf5  3370.4s] window matv2_1 0 3 0.03567731 last512 0.02240785
+[obj_tf5  3392.5s] window matv2_1 0 4 0.02949598 last512 0.03197474

@@ -22,3 +22,30 @@ QEFT CUDA kernel extension is not installed.
 [run51] b3_g128_t0 json 101/200 522s exact fake/packed 100.0/100.0
 [run51] b3_g128_t0 json 121/200 614s exact fake/packed 120.0/120.0
 [run51] b3_g128_t0 json 141/200 707s exact fake/packed 140.0/140.0
+[run51] b3_g128_t0 json 161/200 799s exact fake/packed 159.0/160.0
+[run51] b3_g128_t0 json 181/200 891s exact fake/packed 178.0/179.0
+[run51] b3_g128_t0 niah 1/100 983s exact fake/packed 1.0/1.0
+[run51] b3_g128_t0 niah 21/100 1091s exact fake/packed 21.0/21.0
+[run51] b3_g128_t0 niah 41/100 1198s exact fake/packed 41.0/41.0
+[run51] b3_g128_t0 niah 61/100 1305s exact fake/packed 61.0/61.0
+[run51] b3_g128_t0 niah 81/100 1413s exact fake/packed 81.0/81.0
+[run51] b3_g128_t0 done: {"build_s": 0.0015425682067871094, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b3_g128_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.140625, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.574176549911499, "j_fake": {"n": 48, "mean": 0.004806525966462989, "nan": 0}, "j_packed": {"n": 48, "mean": 0.004806525966462989, "nan": 0}, "j_s": 38.73300051689148, "json_fake": {"n": 200, "mean": 0.98, "nan": 0}, "json_packed": {"n": 200, "mean": 0.99, "nan": 0}, "json_s": 921.8195827007294, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 537.0508625507355, "seconds": 1499.1813852787018}
+[run51] b3_g128_t1 sanity {"cfg": "b3_g128_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b3_g128_t1 j gov 4/16 1524s
+[run51] b3_g128_t1 j gov 8/16 1530s
+[run51] b3_g128_t1 j gov 12/16 1537s
+[run51] b3_g128_t1 j gov 16/16 1544s
+[run51] b3_g128_t1 j wiki 8/32 1548s
+[run51] b3_g128_t1 j wiki 16/32 1551s
+[run51] b3_g128_t1 j wiki 24/32 1554s
+[run51] b3_g128_t1 j wiki 32/32 1557s
+[run51] b3_g128_t1 json 1/200 1562s exact fake/packed 1.0/1.0
+[run51] b3_g128_t1 json 21/200 1660s exact fake/packed 21.0/21.0
+[run51] b3_g128_t1 json 41/200 1757s exact fake/packed 41.0/41.0
+[run51] b3_g128_t1 json 61/200 1853s exact fake/packed 61.0/61.0
+[run51] b3_g128_t1 json 81/200 1950s exact fake/packed 81.0/81.0
+[run51] b3_g128_t1 json 101/200 2047s exact fake/packed 101.0/101.0
+[run51] b3_g128_t1 json 121/200 2144s exact fake/packed 121.0/121.0
+[run51] b3_g128_t1 json 141/200 2241s exact fake/packed 141.0/141.0
+[run51] b3_g128_t1 json 161/200 2338s exact fake/packed 161.0/161.0
+[run51] b3_g128_t1 json 181/200 2434s exact fake/packed 180.0/180.0

@@ -3,3 +3,7 @@
 {"run_id": "E-0054-smoke-2b", "exp": "E-0054", "event": "launch", "launched": "2026-12-08T23:17:41+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPRO6000", "log": "experiments/E-0054/results/logs/E-0054-smoke-2b.log", "cmd": "bash experiments/E-0054/code/smoke.sh 2b", "code_rev": "e68f06127d6353c6", "smoke": "experiments/E-0054/results/smoke/", "status": "running"}
 {"run_id": "E-0054-smoke-2b", "event": "submitted", "pid": 36166, "host": "163f1ef530de"}
 {"run_id": "E-0054-smoke-2b", "status": "done", "rc": 0, "start": 1796771861, "end": 1796772121}
+{"run_id": "E-0054-smoke-4b", "status": "failed", "rc": 14, "start": 1796771861, "end": 1796773856}
+{"run_id": "E-0054-smoke-trace-4b", "exp": "E-0054", "event": "launch", "launched": "2026-12-08T23:51:25", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPRO6000", "log": "experiments/E-0054/results/logs/E-0054-smoke-trace-4b.log", "cmd": "python $E54/code/trace_nll.py --model $M4B --n_items 2 --max_gen 256 --out $E54/results/smoke/trace/4b.jsonl > $E54/results/smoke/trace/4b.log 2>&1", "code_rev": "51f3bea706ba3ee6", "status": "running"}
+{"run_id": "E-0054-smoke-trace-4b", "event": "submitted", "pid": 51485, "host": "163f1ef530de"}
+{"run_id": "E-0054-smoke-trace-4b", "status": "done", "rc": 0, "start": 1796773885, "end": 1796774703}

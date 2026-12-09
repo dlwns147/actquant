@@ -1,0 +1,402 @@
+{
+ "gsm8k/4b_fp": {
+  "acc": 0.8,
+  "n": 5,
+  "mean_tokens": 3626.6,
+  "cap_hits": 4,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.08445087615705546,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 50331648,
+   "total_bytes": 184549376,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "ours": 0.8,
+   "published": 0.6,
+   "ours_only_correct": 1,
+   "published_only_correct": 0,
+   "published_mean_tokens": 2579.4,
+   "published_cap_hits": 2
+  }
+ },
+ "gsm8k/4b_kv4": {
+  "acc": 0.6,
+  "n": 5,
+  "mean_tokens": 2446.2,
+  "cap_hits": 2,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.0658595388388588,
+  "bytes_at_T4096": {
+   "kv_bytes": 35651584.0,
+   "state_bytes": 50331648,
+   "total_bytes": 85983232.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "ours": 0.6,
+   "published": 0.6,
+   "ours_only_correct": 1,
+   "published_only_correct": 1,
+   "published_mean_tokens": 3694.8,
+   "published_cap_hits": 4
+  }
+ },
+ "gsm8k/4b_s8": {
+  "acc": 0.4,
+  "n": 5,
+  "mean_tokens": 3257.0,
+  "cap_hits": 3,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.13680981195954012,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 12976128.0,
+   "total_bytes": 147193856.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "ours": 0.4,
+   "published": 0.6,
+   "ours_only_correct": 0,
+   "published_only_correct": 1,
+   "published_mean_tokens": 4096.0,
+   "published_cap_hits": 5
+  }
+ },
+ "gsm8k/4b_s8ef": {
+  "acc": 0.2,
+  "n": 5,
+  "mean_tokens": 3647.2,
+  "cap_hits": 4,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.09647815773829052,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 63307776.0,
+   "total_bytes": 197525504.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "ours": 0.2,
+   "published": 0.8,
+   "ours_only_correct": 0,
+   "published_only_correct": 3,
+   "published_mean_tokens": 3237.0,
+   "published_cap_hits": 2
+  }
+ },
+ "gsm8k/2b_fp": {
+  "acc": 0.2,
+  "n": 5,
+  "mean_tokens": 3560.8,
+  "cap_hits": 4,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.10523962845789465,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 18874368,
+   "total_bytes": 69206016,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_kv4": {
+  "acc": 0.2,
+  "n": 5,
+  "mean_tokens": 4096.0,
+  "cap_hits": 5,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.10716556615309365,
+  "bytes_at_T4096": {
+   "kv_bytes": 13369344.0,
+   "state_bytes": 18874368,
+   "total_bytes": 32243712.0,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_s8": {
+  "acc": 0.0,
+  "n": 5,
+  "mean_tokens": 4096.0,
+  "cap_hits": 5,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.16903888481291268,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 4866048.0,
+   "total_bytes": 55197696.0,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_s8ef": {
+  "acc": 0.0,
+  "n": 5,
+  "mean_tokens": 4096.0,
+  "cap_hits": 5,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.11650770359501102,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 23740416.0,
+   "total_bytes": 74072064.0,
+   "T": 4096
+  }
+ },
+ "niah16k/4b_niah_fp": {
+  "acc": 1.0,
+  "n": 5,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 536870912,
+   "state_bytes": 50331648,
+   "total_bytes": 587202560,
+   "T": 16384
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "same_needle_code": 5,
+   "ours": 1.0,
+   "published": 1.0
+  }
+ },
+ "niah16k/4b_niah_kv2": {
+  "acc": 1.0,
+  "n": 5,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 75497472.0,
+   "state_bytes": 50331648,
+   "total_bytes": 125829120.0,
+   "T": 16384
+  },
+  "paired_vs_published_rows": {
+   "n": 5,
+   "same_needle_code": 5,
+   "ours": 1.0,
+   "published": 1.0
+  }
+ },
+ "niah16k/2b_niah_fp": {
+  "acc": 1.0,
+  "n": 5,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 201326592,
+   "state_bytes": 18874368,
+   "total_bytes": 220200960,
+   "T": 16384
+  }
+ },
+ "niah16k/2b_niah_kv2": {
+  "acc": 0.6,
+  "n": 5,
+  "by_depth": {
+   "0.1": 0.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 0.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 28311552.0,
+   "state_bytes": 18874368,
+   "total_bytes": 47185920.0,
+   "T": 16384
+  }
+ },
+ "ppl32k/4b_ppl32k_none": {
+  "ppl": 11.504571118030933,
+  "windows": 1,
+  "per_window_ppl": [
+   11.504571118030933
+  ]
+ },
+ "ppl32k/4b_ppl32k_pace48": {
+  "ppl": 10.433335613305122,
+  "windows": 1,
+  "per_window_ppl": [
+   10.433335613305122
+  ],
+  "resident_bits_per_state_value": 6.8046875,
+  "state_bytes": 10702848.0
+ },
+ "ppl32k/2b_ppl32k_none": {
+  "ppl": 10.409708968893478,
+  "windows": 1,
+  "per_window_ppl": [
+   10.409708968893478
+  ]
+ },
+ "ppl32k/2b_ppl32k_pace48": {
+  "ppl": 11.546523925530904,
+  "windows": 1,
+  "per_window_ppl": [
+   11.546523925530904
+  ],
+  "resident_bits_per_state_value": 6.9296875,
+  "state_bytes": 4087296.0
+ },
+ "acceptance": [
+  {
+   "baseline": "HybridQuant GSM8K fp",
+   "model": "4b",
+   "published": 0.6,
+   "ours": 0.8,
+   "n": 5,
+   "interval": [
+    0.5321036083433,
+    0.6678963916567
+   ],
+   "reproduced": false,
+   "note": "smoke n=5"
+  },
+  {
+   "baseline": "HybridQuant GSM8K kv4",
+   "model": "4b",
+   "published": 0.595,
+   "ours": 0.6,
+   "n": 5,
+   "interval": [
+    0.5269658335834119,
+    0.6630341664165881
+   ],
+   "reproduced": true,
+   "note": "smoke n=5"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8",
+   "model": "4b",
+   "published": 0.345,
+   "ours": 0.4,
+   "n": 5,
+   "interval": [
+    0.279117317905234,
+    0.41088268209476597
+   ],
+   "reproduced": true,
+   "note": "smoke n=5"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8ef",
+   "model": "4b",
+   "published": 0.6,
+   "ours": 0.2,
+   "n": 5,
+   "interval": [
+    0.5321036083433,
+    0.6678963916567
+   ],
+   "reproduced": false,
+   "note": "smoke n=5"
+  },
+  {
+   "baseline": "HybridQuant GSM8K fp",
+   "model": "2b",
+   "published": null,
+   "ours": 0.2,
+   "n": 5,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K kv4",
+   "model": "2b",
+   "published": null,
+   "ours": 0.2,
+   "n": 5,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8",
+   "model": "2b",
+   "published": null,
+   "ours": 0.0,
+   "n": 5,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8ef",
+   "model": "2b",
+   "published": null,
+   "ours": 0.0,
+   "n": 5,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant NIAH 16K KV2",
+   "model": "4b",
+   "published": 0.92,
+   "ours": 1.0,
+   "n": 5,
+   "interval": [
+    0.8448013617144566,
+    0.9951986382855434
+   ],
+   "reproduced": false,
+   "note": "smoke n=5"
+  },
+  {
+   "baseline": "HybridQuant NIAH 16K KV2",
+   "model": "2b",
+   "published": null,
+   "ours": 0.6,
+   "n": 5,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "PACE-4/8 32K PPL",
+   "model": "4b",
+   "published": 7.687,
+   "ours": 10.433335613305122,
+   "n": 1,
+   "interval": [
+    7.53326,
+    7.84074
+   ],
+   "reproduced": false,
+   "note": ""
+  },
+  {
+   "baseline": "PACE-4/8 32K PPL",
+   "model": "2b",
+   "published": null,
+   "ours": 11.546523925530904,
+   "n": 1,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  }
+ ]
+}
