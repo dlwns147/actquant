@@ -1,0 +1,2 @@
+# Dispositions (PI 13:55)
+- K1 (early-layer damage via stored memories vs same-token path): Codex PARK strong, Claude REJECT incremental (strawman rival: on lookup the answer lives only in stored context memories, so clean memories must rescue; the two accounts are not exclusive; both outcomes lead to the same next step; RTN weight arm). Split -> the cautious verdict (Claude) wins; its reason holds. Not adopted.
