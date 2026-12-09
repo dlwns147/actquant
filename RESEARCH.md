@@ -10,8 +10,10 @@ Updated: 2026-12-09 13:00 KST
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-008 answer.
 - Runs (04:50 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149 feasibility) -> finalize ->
   audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
-  KV4/S8+EF unrun; PACE preset != published config) -> exec_3 fix round on GPU 4 (relabel, PACE matched protocol) -> audit_2. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
-  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 4 E-0054 exec_3. GPU 1 / 5 FREE: ka85 adopted 0 -> next: E-0057 8K
+  KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
+  only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
+  4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
+  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 4 E-0054 joint jobs. GPU 1 / 5 FREE: batch ie6c (T-1 Transformer per-benchmark scores) -> gate: ka85 adopted 0 -> next: E-0057 8K
   done (32K pending) / E-0058 results feed the next batch.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.

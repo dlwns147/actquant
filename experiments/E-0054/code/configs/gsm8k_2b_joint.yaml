@@ -1,0 +1,18 @@
+# E-0054: published r2/r3 GSM8K settings (configs/r2_gsm8k_4b.yaml, r3_gsm8k_s8ef_4b.yaml), one cell, local model path
+model: /SSD/huggingface/Qwen/Qwen3.5-2B
+dtype: auto
+dataset: gsm8k
+n_problems: 200
+subset_seed: 0
+subset_file: /SSD/actquant_rloop/E-0054/hybridquant/results/gsm8k_subset200.json
+thinking: true
+max_new_tokens: 4096
+temperature: 1.0
+top_p: 0.95
+top_k: 20
+min_p: 0.0
+batch_size: 8
+cells:
+- {kv_bits: 4, state_bits: 8, error_feedback: true}
+seeds: [0]
+out: /SSD/actquant_rloop/work/rloop/experiments/E-0054/results/gsm8k/2b_joint.jsonl

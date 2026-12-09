@@ -16,7 +16,10 @@ import numpy as np
 HQ = "/SSD/actquant_rloop/E-0054/hybridquant/results"
 E49 = "/SSD/actquant_rloop/work/rloop/experiments/E-0049/results/tf"
 MODELS = {"4b": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B", "2b": "/SSD/huggingface/Qwen/Qwen3.5-2B"}
-GSM_ARMS = {"fp": (16, 16, False), "kv4": (4, 16, False), "s8": (16, 8, False), "s8ef": (16, 8, True)}
+GSM_ARMS = {"fp": (16, 16, False), "kv4": (4, 16, False), "s8": (16, 8, False), "s8ef": (16, 8, True), "joint": (4, 8, True)}
+ARM_NAME = {"s8ef": "s8ef = state-only S8 + error feedback, BF16 KV (the paper's state-only arm)",
+            "joint": "joint KV4/S8 + error feedback (registered arm; the paper reports no joint GSM8K value)"}
+BYTES_BASIS = "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
 PUB = {  # published values (prereg Premises), n
     ("gsm8k", "4b", "fp"): (0.600, 200), ("gsm8k", "4b", "kv4"): (0.595, 200), ("gsm8k", "4b", "s8"): (0.345, 200),
     ("gsm8k", "4b", "s8ef"): (0.600, 200), ("niah16k", "4b", "kv2"): (0.92, 50), ("ppl32k", "4b", "pace48"): (7.687, None)}
@@ -47,7 +50,7 @@ def hq_bytes(m, kv_bits, st_bits, ef, T):
     s = sizes(m)
     kv = s["kv_per_token"] * T * (2 if kv_bits >= 16 else kv_bits / 8 + 4 / 128)
     st = s["state_elems"] * (4 if st_bits >= 16 else st_bits / 8 + 4 / 128) + (s["state_elems"] * 4 if ef else 0)
-    return dict(kv_bytes=kv, state_bytes=st, total_bytes=kv + st, T=T)
+    return dict(kv_bytes=kv, state_bytes=st, total_bytes=kv + st, T=T, basis=BYTES_BASIS)
 
 
 def ci(p, n):
@@ -72,6 +75,8 @@ for m in MODELS:
     for arm, (kb, sb, ef) in GSM_ARMS.items():
         rows = jl(f"{R}/gsm8k/{m}_{arm}.jsonl")
         if not rows:
+            if arm == "joint":
+                acc_rows.append(dict(baseline=f"HybridQuant GSM8K {ARM_NAME[arm]}", model=m, published=None, ours=float("nan"), n=0, interval=None, reproduced=None, note="not run"))
             continue
         g = f"{m}_{arm}"
         for r in rows:
@@ -86,11 +91,11 @@ for m in MODELS:
                                          else "no_answer" if r["answer"] is None else
                                          "loop" if r["repeat_ratio"] > 0.5 else "wrong_answer")))
         n = len(rows); acc = sum(r["correct"] for r in rows) / n
-        mt = dict(acc=acc, n=n, mean_tokens=float(np.mean([r["n_tokens"] for r in rows])),
+        mt = dict(acc=acc, n=n, arm_meaning=ARM_NAME.get(arm, arm), mean_tokens=float(np.mean([r["n_tokens"] for r in rows])),
                   cap_hits=sum(r["hit_budget"] for r in rows), no_answer=sum(r["answer"] is None for r in rows),
                   mean_repeat_ratio=float(np.mean([r["repeat_ratio"] for r in rows])),
                   bytes_at_T4096=hq_bytes(m, kb, sb, ef, 4096))
-        if m == "4b":
+        if m == "4b" and arm in PUB_LABEL:
             pr = [pub_gsm.get((PUB_LABEL[arm], r["idx"])) for r in rows]
             pr_ok = [(r["correct"], p["correct"]) for r, p in zip(rows, pr) if p]
             if pr_ok:
@@ -104,12 +109,12 @@ for m in MODELS:
         key = ("gsm8k", m, arm)
         if key in PUB:
             p, pn = PUB[key]; lo, hi = ci(p, pn)
-            acc_rows.append(dict(baseline=f"HybridQuant GSM8K {arm}", model=m, published=p, ours=acc, n=n,
+            acc_rows.append(dict(baseline=f"HybridQuant GSM8K {ARM_NAME.get(arm, arm)}", model=m, published=p, ours=acc, n=n,
                                  interval=[lo, hi], reproduced=(lo <= acc <= hi) if n >= pn or not a.require_full else None,
                                  note="" if n >= pn else f"smoke n={n}"))
         else:
-            acc_rows.append(dict(baseline=f"HybridQuant GSM8K {arm}", model=m, published=None, ours=acc, n=n,
-                                 interval=None, reproduced=None, note="no published 2B value"))
+            acc_rows.append(dict(baseline=f"HybridQuant GSM8K {ARM_NAME.get(arm, arm)}", model=m, published=None, ours=acc, n=n,
+                                 interval=None, reproduced=None, note="new, unscored: no published joint GSM8K value" if arm == "joint" else "no published 2B value"))
 
 # ---------------------------------------------------------------- NIAH
 pub_niah = {(r["label"], r["depth"], r["idx"]): r for r in jl(f"{HQ}/r2_niah_4b.jsonl") if r["context_len"] == 16384}
@@ -129,7 +134,7 @@ for m in MODELS:
         mt = dict(acc=acc, n=len(rr), by_depth={str(d): float(np.mean([r["correct"] for r in rr if r["depth"] == d]))
                                                  for d in sorted({r["depth"] for r in rr})},
                   bytes_at_T16384=hq_bytes(m, 2 if arm == "kv2" else 16, 16, False, 16384))
-        if m == "4b":
+        if m == "4b" and arm in PUB_LABEL:
             pp = [(r["correct"], pub_niah[(lab, r["depth"], r["idx"])]["correct"]) for r in rr
                   if (lab, r["depth"], r["idx"]) in pub_niah]
             same_code = sum(1 for r in rr if (lab, r["depth"], r["idx"]) in pub_niah
@@ -164,13 +169,32 @@ for m in MODELS:
         if s and pre == "pace48":
             mt["resident_bits_per_state_value"] = s[-1]["report"].get("resident_bits_per_value")
             mt["state_bytes"] = mt["resident_bits_per_state_value"] * st / 8
+            mt["bytes_basis"] = BYTES_BASIS
         metrics[f"ppl32k/{g}"] = mt
         if pre == "pace48" and s:
             p = PUB[("ppl32k", "4b", "pace48")][0] if m == "4b" else None
-            acc_rows.append(dict(baseline="PACE-4/8 32K PPL", model=m, published=p, ours=s[-1]["ppl"], n=len(w),
-                                 interval=[p * 0.98, p * 1.02] if p else None,
-                                 reproduced=(p * 0.98 <= s[-1]["ppl"] <= p * 1.02) if p else None,
-                                 note="" if p else "no published 2B value"))
+            acc_rows.append(dict(baseline="PACE-4/8 32K PPL, LOCAL preset (int4 key buffer, 6.80 b; the paper's 6.82-b variant, NOT the 7.687 / 6.44-b cell)", model=m, published=None, ours=s[-1]["ppl"], n=len(w),
+                                 interval=None, reproduced=None, note="not compared to 7.687 (different configuration)"))
+
+# PACE published configuration (int8 k/v buffer, 6.44 resident bits; PACE Table 2: FP 7.713, PACE-4/8 7.687), exec_3
+PUB_FP, PUB_PACE = 7.713, 7.687
+for m in MODELS:
+    rows = [r for fn in sorted(glob.glob(f"{R}/pace_pub/{m}*.jsonl")) for r in jl(fn)]
+    for var in sorted({r["variant"] for r in rows}):
+        sm = {r["preset"]: r for r in rows if r["variant"] == var and r["kind"] == "summary"}
+        for pre, pubv in (("none", PUB_FP), ("pace48_int8buf", PUB_PACE), ("pace48", None)):
+            if pre not in sm:
+                continue
+            r = sm[pre]
+            for w in [x for x in rows if x["variant"] == var and x["preset"] == pre and x["kind"] == "window"]:
+                unit("ppl32k_pub_window_nll", f"{m}_pub_{var}_{pre}", f"wt103test_{var}_w{w['window']}", w["nll"], model=m, arm=pre, task="ppl", length="32768")
+            metrics[f"ppl32k_pub/{m}_{var}_{pre}"] = dict(ppl=r["ppl"], windows=r["windows"], resident_bits=r["resident_bits"], bytes_basis=BYTES_BASIS)
+            p = pubv if m == "4b" else None
+            if pre == "pace48": p = None
+            ok = (p * 0.98 <= r["ppl"] <= p * 1.02) if p else None
+            acc_rows.append(dict(baseline=f"PACE published cfg ({'BF16 control' if pre == 'none' else 'PACE-4/8 int8 buffer, %.2f resident b (formula)' % r['resident_bits'] if pre == 'pace48_int8buf' else 'local int4-key-buffer preset, %.2f b (formula), not the 7.687 cell' % r['resident_bits']}), protocol {var}", model=m, published=p, ours=r["ppl"], n=r["windows"],
+                                 interval=[p * 0.98, p * 1.02] if p else None, reproduced=ok,
+                                 note="" if p else "new (no published 2B value), unscored"))
 
 # ---------------------------------------------------------------- trace NLL (4B, E-0049 traces)
 rows = [r for f in sorted(glob.glob(f"{R}/trace/*.jsonl")) for r in jl(f)]
@@ -212,6 +236,7 @@ with open(f"{R}/per_unit.jsonl", "w") as f:
     f.writelines(json.dumps(r) + "\n" for r in pu)
 with open(f"{R}/outputs.jsonl", "w") as f:
     f.writelines(json.dumps(r) + "\n" for r in outputs)
+metrics["bytes_label"] = BYTES_BASIS
 metrics["acceptance"] = acc_rows
 json.dump(metrics, open(f"{R}/metrics.json", "w"), indent=1)
 with open(f"{R}/acceptance.md", "w") as f:
