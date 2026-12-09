@@ -36,10 +36,11 @@ pipeline) during [0, T_r), BF16 after; with its kvswap / recip.
 Window W = post-release steps [20h, 40h). Per document: E_x = mean excess NLL of stream x vs fp over W.
 T_s = mean over docs of E_pert; F_rm,s = 1 - mean(E_kvswap) / mean(E_pert); F_car,s = mean(E_recip) / mean(E_pert).
 Paired bootstrap over documents within source (10,000 resamples, seed 70001, percentile 2.5 / 97.5), ratios per resample.
-Floor tau = 0.002 nats: the smallest tail worth pricing (one fifth of the smallest state-allocation NLL gain measured
-in this project, ~0.01 nats, E-0049); applies only to the registered horizon [20h, 40h).
+Floor tau = 0.002 nats/token: an explicit decision cost fixed before any verdict data (a tail below it is not worth a
+term in the state-bit score at this horizon); not derived from an earlier result. Applies only to [20h, 40h).
 Per source:
-- CARRIER-KV: T lo95 > tau AND F_rm lo95 >= 0.5 AND F_car lo95 >= 0.3.
+- CARRIER-KV: T lo95 > tau AND F_rm lo95 >= 0.5 AND F_car lo95 >= 0.3 AND the KV-removable damage
+  R_s = mean(E_pert) - mean(E_kvswap) has lo95 > tau (repairing historical KV saves more than the decision cost).
 - NO-TAIL (decay-lifetime at this horizon): T hi95 < tau.
 - CARRIER-RECURRENT: T lo95 > tau AND F_rm hi95 < 0.25 AND F_car hi95 < 0.25.
 - REDUNDANT: T lo95 > tau AND F_rm hi95 < 0.25 AND F_car lo95 >= 0.3 (historical KV sufficient but not necessary).
@@ -55,7 +56,7 @@ Secondary (reported): windows [2h,5h), [5h,10h), [10h,20h); the 2B level under t
 ```
 
 ## Hypotheses
-- H (C-0154): historical KV rows written while layer 0's state was perturbed carry the lasting damage.
+- H (C-0154, registered form): a priceable (> tau) tail at 20-40 layer-0 half-lives on 4B exists and is carried by the historical KV rows written while layer 0's state was perturbed.
 - Rival 1 (decay-lifetime): no tail worth pricing at 20-40 half-lives.
 - Rival 2 (downstream recurrence): a tail exists, carried by later GDN states, not by historical KV.
 
@@ -63,7 +64,7 @@ Secondary (reported): windows [2h,5h), [5h,10h), [10h,20h); the 2B level under t
 | outcome (4B) | claim | next |
 |---|---|---|
 | WIN | C-0154 supported (after audit) | method prereg: a KV-exposure term in the T-4 state-bit score vs GGA, PACE and fixed early-layer protection at matched bytes, fresh 4B GSM8K thinking 16K (Q-014) |
-| KILL | C-0154 refuted -> graveyard (revive_if: a tail above tau at a longer horizon, or another model) | decay- or recurrence-based pricing stands at this horizon |
+| KILL | C-0154 refuted IN ITS REGISTERED FORM: "a priceable (> tau) KV-mediated tail at 20-40 layer-0 half-lives on 4B" -> graveyard (revive_if: the earlier-window carrier result below, or another model / horizon). A NO-TAIL kill retires only the long-horizon pricing rationale: it says nothing about what carried the damage earlier | decay- or recurrence-based pricing stands for the long horizon; the earlier windows' F_rm / F_car (secondary, [2h,20h)) are recorded in the outcome as the carrier evidence for a separate short-horizon claim if they meet CARRIER-KV |
 | HOLD | stays hypothesized | report per source / window; REDUNDANT keeps both paths as candidates |
 
 ## Sanity
@@ -73,4 +74,6 @@ No-op splice identical NLL; E-0069's 64 dev documents reproduce its [256, 1024) 
 4B: up to 400 docs, ~2x the 2B per-step cost (to be measured in the smoke) ~ 12 GPU-h; 2B secondary ~ 5 GPU-h; wpert ~ 3 GPU-h. Total <= 24 GPU-h.
 
 ## Review log
+- rev 4 (review_3, 1 blocking): CARRIER-KV also needs the absolute KV-removable damage R lo95 > tau.
+- rev 3 (review_2, 2 blocking): tau is an explicit decision cost (no derived premise); KILL scoped to the registered long-horizon form, earlier-window carrier evidence recorded for a separate claim.
 - rev 2 (review_1, 5 blocking): book-level units and frozen panel; tau floor justified and used for both carrier and kill; per-source rule with REDUNDANT outcome; recurrent kill needs low removal AND low reciprocal carriage; 4B decides, decode horizon max(5376, 40h+256).
