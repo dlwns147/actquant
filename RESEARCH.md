@@ -15,7 +15,7 @@ Updated: 2026-12-09 13:00 KST
   4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 / 2 / 5 FREE: batches ie6c (T-1 TF scores) + new T-4 batch (E-0059 Fisher input) (yvoF) -> gates.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0.
+- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal

@@ -5,3 +5,7 @@ scouts/261209-0512-ie6c/observations.md
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +5, refs 7, papers 7 -> map 247 rows
+searches +4, refs 6, papers 2 -> map 249 rows
+searches +10, refs 12, papers 8 -> map 256 rows
+searches +4, refs 4, papers 3 -> map 259 rows

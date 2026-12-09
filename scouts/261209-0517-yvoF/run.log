@@ -4,3 +4,8 @@ CHARTER.md
 scouts/261209-0517-yvoF/observations.md
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +4, refs 4, papers 4 -> map 259 rows
+searches +2, refs 2, papers 2 -> map 259 rows
+searches +10, refs 11, papers 6 -> map 260 rows
+searches +2, refs 3, papers 0 -> map 260 rows
