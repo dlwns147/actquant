@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (15:20): all GPUs busy. E-0067: chains g2 (HE+ step, GPU 2) and g3 (GPU 3) left -> exec_2 finalize + decision conditions (~16:30). E-0068: queued jobs spread to GPUs 2,5,6,7 (think-a1 waits for E-0067 g2 on GPU 2); ETA ~18:30 -> finalize -> T-4 comparator table -> next T-4 allocation prereg. T-1 dry x3 -> Q-013.
+- Runs (15:20): all GPUs busy. E-0067: chains g2 (HE+ step, GPU 2) and g3 (GPU 3) left -> exec_2 finalize + decision conditions (~16:30). E-0068: queued jobs spread to GPUs 2,5,6,7 (think-a1 waits for E-0067 g2 on GPU 2); ETA ~18:30 -> finalize -> T-4 comparator table -> next T-4 allocation prereg. Scout batch hybrid-kv-transfer-Mgu1 (user 15:25: Transformer KV methods -> hybrid KV) -> gate. T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.
