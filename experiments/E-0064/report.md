@@ -2,7 +2,7 @@ status: ready          # running | smoke_pending | ready | done | failed | infea
 
 # Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Fix round exec_2: ready for the pre-launch check
 
-Code hash: **62a241b0a44702d6089eb8e79801cc1aac9bb6ae290a28b838c91c0ce389c35d** (exec_1's c73ac9c9… is superseded).
+Code hash: **e572ac0eb1734a741ebef4525a46dd283d66e4c8efb3f691c360c87a1065a143** (exec_3; exec_2's 62a241b0… and exec_1's c73ac9c9… are superseded).
 - The code is built against the **locked prereg rev 4** (sha256 a1362d2a…). prereg.lock matches, and score.py reports lock_ok true.
 - Nothing has run on the 300 verdict ids.
 - This round fixes all 5 issues in launch_1.md. The tests, the smoke (2 train items) and the prereg (v) dev re-check were then rerun on the new hash.
@@ -72,6 +72,16 @@ GPU use, exec_2: smoke3 and devcheck2 ran together for about 11 min on GPUs 2, 5
   
   Nothing outside E-0064 was changed. prereg.md and prereg.lock were not touched.
 
+## exec_3 fix round (launch_2.md issue 1: boxed answer priority)
+Scorer now parses the LAST number of the post-</think> text, boxed or not (scorer.last_number; same number regex as extract_answer). Tests (results/smoke/tests_scorer_exec3.log, ALL_PASS, 15 cases): boxed 17 then "the final answer is 18" -> correct; boxed 18 then "which is half of 36" -> wrong_number (ans 36, the registered convention); plus the 11 earlier cases.
+Rescored saved completions from their token ids (code/rescore.py, no new generation; old rows kept as results/dev_recheck/*.exec2.jsonl):
+| set | arm | correct old -> new | changed rows |
+|---|---|---|---|
+| smoke 4B / 2B (12 files, 2 items each) | all | unchanged (4B rtn8 0, weyl8 1, ef8 1, ef62 1, pace48 1, fp 0; 2B all 0) | 0 |
+| dev re-check 4B (40) | rtn8 | 6 -> 6 | 0 |
+| dev re-check 4B (40) | ef8 | 20 -> 22 | 3: idx 434 "80\%" -> 80 (wrong -> correct), idx 5629 "50\%" -> 50 (wrong -> correct), idx 1319 "\$25.00" -> "25.00" (still wrong) |
+Dev gate re-applied (dev_check.py): ef8 0.55 - rtn8 0.15 = +0.40 [0.225, 0.575], only-ef8 18, only-rtn8 2, threshold 0.10: **pass**. The 2 flips come from boxed answers with a "\%" suffix that the old path left un-normalised; the last-number rule reads the number. Smoke aggregate / score.py rerun on the rescored smoke: problems [], verdict hold, 4B INCONCLUSIVE (n 2) as before. test_aggregate and test_sampler ALL_PASS on this hash; the known-answer contrast does not use the scorer (synthetic rows), unchanged.
+
 ## Breakdown and outputs (smoke and dev only; no verdict data)
 score.py per level (smoke): win and kill flags are 0.0 on 4B (n 2), with no 2B rows (the flags carry the 4B decision only).
 
@@ -121,13 +131,16 @@ In these 2 items, the wins have low late entropy (≤ 0.1) and high margins (≥
 9. The Weyl phase does not depend on the layer index, as in E-0063's table. This is needed for exact code identity.
 10. Flag rows exist only on 4B units ("4B:<idx>"). Accuracy, cap and token rows are written for both models with `by: {model}`.
 
+- 2026-12-09 exec_3 (fix round after launch_2.md): scorer.py last_number (no boxed priority); test_scorer.py +4 cases; new code/rescore.py; rescored results/smoke/raw and results/dev_recheck (rows and info.json acc; dev old rows kept as *.exec2.jsonl); reran dev_check.py, aggregate.py and score.py on the smoke. Changed: code/{scorer,test_scorer,rescore}, results/smoke/{tests_scorer_exec3.log, tests_other_exec3.log, rescore_exec3.json, score.out, aggregate.log, per_unit, metrics, outputs, table, raw/*}, results/dev_recheck/*, smoke.md, report.md. Nothing outside E-0064.
+
 ## Problems / what a fix round needs
 None blocking. Open items:
 - The 2B memory peak at bs 40 has not been measured; the estimate is ≤ ~60 GiB per GPU in total.
 - The dev numbers moved slightly under the corrected sampler and scorer: rtn8 5 → 6 and ef8 19 → 20. The two runs use different random draws, so the moves are expected.
 
 ## Cleanup
-- Deleted:
+- Deleted (exec_3): results/smoke/raw/*.exec2.jsonl (old smoke rows, identical scores, ~tens of KB). Kept on purpose: results/dev_recheck/*.exec2.jsonl (old dev rows, for the old-vs-new count).
+- Deleted (exec_2):
   - The synthetic raw rows of the known-answer contrast (results/smoke/known_answer/{win,kill}/raw, ~1.1 MB; regenerable with code/known_answer.py).
   - The validation test's temporary folder (results/smoke/_tmp_validate, removed by test_aggregate.py itself).
 - Overwritten in place by this round's reruns: the smoke2 raw outputs and the exec_1 dev re-check outputs (same paths). Their logs remain in results/logs, and their jobs.jsonl lines are untouched.

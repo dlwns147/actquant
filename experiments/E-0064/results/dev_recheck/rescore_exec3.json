@@ -1,0 +1,54 @@
+{
+ "4B_ef8.jsonl": {
+  "n": 40,
+  "old_correct": 20,
+  "new_correct": 22,
+  "changed": [
+   {
+    "idx": 434,
+    "old": [
+     "80\\%",
+     false,
+     "wrong_number"
+    ],
+    "new": [
+     "80",
+     true,
+     "correct"
+    ]
+   },
+   {
+    "idx": 1319,
+    "old": [
+     "\\$25.00",
+     false,
+     "wrong_number"
+    ],
+    "new": [
+     "25.00",
+     false,
+     "wrong_number"
+    ]
+   },
+   {
+    "idx": 5629,
+    "old": [
+     "50\\%",
+     false,
+     "wrong_number"
+    ],
+    "new": [
+     "50",
+     true,
+     "correct"
+    ]
+   }
+  ]
+ },
+ "4B_rtn8.jsonl": {
+  "n": 40,
+  "old_correct": 6,
+  "new_correct": 6,
+  "changed": []
+ }
+}

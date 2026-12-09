@@ -1,3 +1,8 @@
+# exec_3 update (2026-12-09), CURRENT: code hash **e572ac0eb1734a741ebef4525a46dd283d66e4c8efb3f691c360c87a1065a143**
+Fix for launch_2.md issue 1: scorer parses the last number after </think> (no boxed priority). Tests in both directions (tests_scorer_exec3.log, ALL_PASS): boxed 17 then "the final answer is 18" (gold 18) -> correct; boxed 18 then "which is half of 36" -> wrong_number (answer 36, registered convention). test_aggregate and test_sampler ALL_PASS (tests_other_exec3.log).
+Rescore of saved completions (no generation; rescore_exec3.json): smoke 12 files unchanged; dev re-check rtn8 6 -> 6, ef8 20 -> 22 (idx 434 and 5629 "\\%" answers now read as 80 / 50). Dev gate: +0.40 [0.225, 0.575] >= 0.10 pass. score.py on the smoke: problems [], verdict hold (score.out). Known-answer contrast: unchanged (synthetic rows, aggregate/score code unchanged).
+Everything below this section describes exec_2's hash 62a241b0…; its test outputs and smoke3 raw outputs stand with the rescored numbers above.
+
 # E-0064 smoke — exec_2 fix round (2026-12-09), CURRENT
 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0064):

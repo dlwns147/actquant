@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (10:45): all 8 GPUs idle; E-0062 closed. E-0064 exec_2 done (5 fixes; dev re-check rtn8 6 / ef8 20 of 40) -> launch_2 false (boxed-priority parse vs registered last number) -> exec_3 rescore -> launch_3 -> launch on 2/5/7. PI-T1a (held-out teacher-forced gold-answer lp as within-cap score) at Codex gate (QPLL) -> GPUs 0,1,3,4,6.
+- Runs (10:45): all 8 GPUs idle; E-0062 closed. E-0064 exec_2 done (5 fixes; dev re-check rtn8 6 / ef8 20 of 40) -> launch_2 false -> exec_3 last-number scorer (dev gate +0.40 pass) -> launch_3 false (".18" parse) -> exec_4 full number parser + 30-case table -> launch_4 -> launch on 2/5/7. PI-T1a rejected by both gates (data proxy excluded by user 12-09; cost; G-0005). T-1 mechanism scout batch 261209-1047-t1-mech-aGro running (E-0062 observations first) -> gates -> GPUs 0,1,3,4,6.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151): review_1 (6 acc, hw rejected: D-040), review_2 (3), review_3 (2) accepted + review_4 (adoption moved out) -> rev 4; review_5 ok -> LOCKED 09:56; exec_1 (opus, pid 178369) builds scorer/aggregate/loader + smoke on GPUs 2/5/7, stops at ready -> lock -> launch. PI-3r rejected (kstk; next form = prefill-vs-decode time split); T-1 batch NhL4: 0 adopted (K1 Claude incremental, K2 rejected); T-1 waits on E-0062 ground truth.
@@ -39,4 +39,3 @@ Updated: 2026-12-09 13:00 KST
 - 12-09 · E-0053 done (feasibility C-0147): pooled knapsack-vs-s0le +35 net at 5.762; no class pile-up beyond FP16's own.
 - 12-09 · E-0049 KILL (audit pass): at equal stored bytes pivoted GGA loses to uniform (+0.0070 NLL); no-pivot GGA wins (-0.0086).
 - 12-09 · CHARTER §1 main topic: hybrid W/KV (user); T-4 active. Kit -> 37609d5. E-0052 abandoned.
-- 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).

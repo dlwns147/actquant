@@ -1,0 +1,264 @@
+# Literature map: retrieval head; copy; induction; long context; HELMET
+
+44 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.07603 (2026-12) Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving
+  - result: Across 153 restored agent turns on Qwen3.5-9B, value-axis INT8 reproduced the uncached reference action on 76.5% of turns, compared with 80.4% for FP32 checkpoints. Mean absolute changes in reference-action NLL were 0.0024 and 0.0020.
+  - assumption: Active recurrence resumes in FP32 after a single checkpoint reconstruction.
+  - endpoint: Action agreement and reference-action NLL per resumed turn.
+  - open: No localization of changed actions to keys written after restore.
+  - contradicts: The apparent conflict with STEPQuant concerns which copy gets compressed. StateTier tests its released code on Qwen3.5-9B, but STEPQuant's headline results use different checkpoints. The paper supplies a direct within-model control for repeated versus one-time rounding.
+- rStation:kv_cache_pareto_frontier/1 (2026-11) Question-guided 4-bit pages over a 2-bit KV cache: a pre-registered noninferiority test on a hybrid and a dense model
+  - result: On Qwen3.5-4B's eight full-attention layers, upgrading 10% of 16-token pages over a K2V2 base gave −0.1 LongBench points versus K4V4, interval [−1.7, +1.5], at 0.74× resident bytes. On fresh SQuAD retrieval the deficit shrank from 7.8 to 0.8 points, but the uncertainty interval missed the preregistered margin.
+  - assumption: The question arrives after the document. Each layer and KV head selects pages once from resident two-bit keys. A four-bit host copy remains available until selection. The noninferiority margin was three points.
+  - endpoint: Held-out 10-task LongBench mean, retrieval QA scores, measured GPU allocation, and 16K request admission. Abstract and §§5.2–6, v4.
+  - open: Quality used simulated quantization. The page fraction needed calibration per model. Both K4V4 and guided pages lost roughly seven code-completion points against the uncompressed control. The packed-kernel quality evidence comes from later work.
+  - contradicts: Guidance beat equal-byte random pages in every tested cell, but beat question-free saliency significantly in only one of four. Cocktail's dense retriever was unavailable, so there is no head-to-head result against the closest published method.
+- arXiv:2612.00550 (2026-11) Native Compressed Attention: Trainable Attention with Non-Uniform KV Compression
+  - result: At 4× KV compression on Qwen3.5-4B, 128K RULER scored 95.01 vs 94.87 dense, while 128K HELMET scored 48.37 vs 52.83. At 256K, RULER fell to 89.26 vs 94.33.
+  - assumption: Learned token retention and summaries, per-head budgets, 2,000 training steps, and 12.4M additional parameters on 4B. The Table 2 model trained at 64K.
+  - endpoint: Benchmark score points at fixed context and KV compression ratio. Tables 1–2 and §4.2.
+  - open: Hard multi-key retrieval and QA account for much of the 256K loss. Added weights and training distinguish this from post-training cache rounding.
+  - contradicts: At 4×, long-reasoning scores averaged over two hybrids were 72.4 for NCA vs 67.1 for the strongest listed baseline, Random Attention. This comparison fixes the cache ratio, not total resident bytes.
+- arXiv:2611.11319 (2026-11) Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference
+  - result: Across 32K and 128K RULER and LOFT, VerKV retained 96% of dense quality at 8× GPU compression and 86% at 32×. KVzip variants retained 2–12% at extreme compression.
+  - assumption: The complete cache remains in host memory. The current query and a two-bit sketch guide additional fetches, amounting to 2–23% of the cache per generated token.
+  - endpoint: Table 1 gives the mean fraction of dense task score, resident GPU memory fraction, and fetch fraction per generated token across three models.
+  - open: The headline pools tasks and lengths. The certificate estimates attention error for the current query. It does not certify the answer or a permanent allocation.
+  - contradicts: Against KVzip and Fast KVzip, query-conditioned recovery changes quality markedly at matched GPU residency. The full host copy precludes an equal-total-memory interpretation.
+- arXiv:2611.05344 (2026-11) A Circuit for In-Context Learning
+  - result: Patching label-token values in 72 KV groups across layers 21–29 transferred 86% of a label exchange’s effect on the answer margin. Accuracy was about 20% with one demonstration per class, 60–80% with two, and 96% with six in the reported repetition experiment.
+  - assumption: Controlled few-shot sentence classification with arbitrary labels. Paired prompts exchange labels or demonstration sentences. Interventions distinguish stored class keys, copied label values, and a repetition-sensitive readout.
+  - endpoint: Fraction of a paired logit-margin effect transferred by patching, and generated label accuracy. See Figure 7 and the repetition-gate experiment.
+  - open: A change in demonstration count also changes repetition. The study does not measure 16K-to-128K transfer, a TREC class-confusion matrix, or quantized allocations.
+  - contradicts: Simple copying alone cannot account for the repetition intervention. Function-vector work supplies a rival description of ICL, but I found no direct refutation of function vectors on their original tasks.
+- arXiv:2611.29663 (2026-11) Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers...
+  - result: Exact serving features flip 1.47-1.78% of graded outcomes, against a scheduling floor of 1.72%. An FP8 KV cache flips 3.36% (2.80-3.96), and 3.91% under batch-invariant kernels, where the floor is 0. All configurations stay within 1 accuracy point.
+  - assumption: One 4B model, vLLM, 3,380 requests over 5 benchmarks
+  - endpoint: Flip rate of graded outcomes against reorder and restart floors
+  - open: No long context; does not say which items flip or whether FP8 KV and FP8 weights flip the same items
+- arXiv:2611.20441 (2026-11) Abstention Direction in Large Language Models
+  - result: A difference-of-means abstention direction; steering in middle layers raises or lowers abstention across ambiguity, knowledge and values perspectives, with cross-perspective effects (no numbers in the abstract)
+  - assumption: Counterfactual template pairs
+  - endpoint: Abstention rate under steering
+  - open: Compressed models; document QA over long context
+- arXiv:2611.32848 (2026-11) Measurement Artifacts in Trustworthiness Evaluations of Quantized Small Language Models
+  - result: cloze vs lettered-MC estimates of quantization effects correlate rho=0.10 (ceiling ~0.77); LLM.int8 answers depend on batch composition (8-bit activation rounding); largest calibration losses are response-bias shifts
+  - assumption: measured change = true change + instrument term; only error that interacts with quantization can create or reverse an effect
+  - endpoint: item-level answers of 8 sub-2B models at fp16/int8/NF4
+  - open: whether response-bias shift sets the sign of accuracy changes; long context; larger models
+- arXiv:2610.26401 (2026-10) One Fact, Many Places: Redundant Evidence in Long Visual Documents Breaks Single-Gold Evaluation of Retrieval, Citation and Attribution
+  - result: Masking one instance leaves other valid support available | evidence: Evidence annotations and all-copy versus single-copy masking
+  - assumption: Several locations can independently establish the same fact
+  - endpoint: Long visual document retrieval and question answering
+  - open: Studies retrieval, citation and attribution without matched compression allocations
+- arXiv:2610.18674 (2026-10) From Relation-Specific Heads to Shared Interventions: Contextual Entrainment in Language Models
+  - result: Some attention heads mediate unwanted copying | evidence: Ablation and transfer comparisons
+  - assumption: Irrelevant context can influence completions
+  - endpoint: Factual relation completion with distractors
+  - open: No matched-memory exact-copy comparison
+- arXiv:2610.26722 (2026-10) Copying Under Repetition: From Prefix Matching to Position Hashing
+  - result: A two-layer construction copies repeated strings and stops correctly. Trained models with value/output rotations achieved near-perfect copying up to length approximately 5,005.
+  - assumption: Distances from delimiters can jointly identify a source position when repeated content leaves multiple matches.
+  - endpoint: Exact copy and stopping on synthetic sequences up to a specified length.
+  - open: Whether pretrained quantized decoders retain record position or reacquire it from generated content.
+- OpenReview:34VlQmtqkM (2026-10) Compress Locally, Predict Globally: Composable Margin Statistics for Estimating Compressed LLM Accuracy
+  - result: In exhaustive MMLU quantization and pruning spaces, predicted accuracy had MAE 0.61–3.83 percentage points. Over five K2-Horizon-7B quantization spaces, mean MAE was 1.10 points, versus 1.55 for additive and 1.42 for multiplicative composition of block accuracies. The predictor selected the best measured allocation in the complete Gemma-31B quantization space.
+  - assumption: Fixed competing answers, labeled reference examples, dense-model answer scores, and separably measured block effects whose margin changes can be composed in a Gaussian model.
+  - endpoint: Accuracy MAE in percentage points and best-allocation recovery. Setup requires evaluations with one block compressed at a time. Subsequent candidate scoring uses cached statistics and requires zero assembled-candidate forward passes.
+  - open: No verified per-task rank coefficient for joint W/KV/pruning, exact-copy suffixes or free generation. The composition assumption also places the method outside the charter’s admissible metric designs.
+  - contradicts: Outperforms both scalar accuracy-composition baselines in the five-space comparison. MAE alone does not establish ordering of neighboring candidates.
+- arXiv:2610.28393 (2026-10) When Copying Is Hard: Copy-Constrained Decoding for Exact Span Reproduction
+  - result: CopyGen improved mean exact match by 35% relative across three backbones and four tasks.
+  - assumption: A decoder can separately control entry into copy mode, continuation length and stopping.
+  - endpoint: Whole-span exact match with a decoding intervention.
+  - open: Source of spontaneous donor switches under ordinary greedy decoding.
+- arXiv:2610.08811 (2026-09) KVFetch: Temporal Prefetching for the Missing Half of KV Cache Compression
+  - result: On Qwen2.5-7B, fetching positional successors raised the RULER-16K single-needle-3 score from 0.8 to 78.4. The longest gold-matching output prefix increased from 10.84 to 28.86 tokens, against 31.25 for FullKV. The 13-task mean rose from 56.45 to 64.88 in the budget control.
+  - assumption: A sequential copy can be detected from a moving read position. KVFetch has a 4-bit cold tier. Measured total storage was 20.36% of FullKV and the OBCache+SnapKV budget control received 22.9%.
+  - endpoint: Correct prefix tokens before first divergence, single-task score points, and RULER macro points. See §§4.2–4.4 and Tables 1–2.
+  - open: Never fetching returned the score to 0.8. Fetching at every step reached only 24.0. A correct prefix localizes the first visible error but does not identify whether the emitted suffix belongs to another real record.
+  - contradicts: OBCache+SnapKV and other content-scored eviction baselines retained enough evidence to start many copies but failed to sustain them. Enlarging the host budget from 10% to 40% raised its score only from 0.8 to 3.2.
+- arXiv:2609.25916 (2026-09) Beyond Scalar Sensitivity (CASA)
+  - result: scalar MCKP proxies distort by up to sqrt(kappa(A)kappa(B)) (10^1-10^13); a Kronecker-Hessian MCKP plus cross-layer local search on end-to-end loss gives lower perplexity below 3 bits; zero-shot gains track the condition number
+  - assumption: end-to-end loss (fidelity) is the right objective
+  - endpoint: perplexity, 6-task zero-shot
+  - open: per-benchmark decision objectives; long context; KV
+  - contradicts: Outperforms the paper's GPTQ reimplementation of scalar-proxy Q-Palette in the cited Qwen row. The original Q-Palette uses condensed quantizers, so this comparison concerns its allocator under a substituted backend.
+- arXiv:2609.32663 (2026-09) Distance-KV: Exploiting Relative Distance for Efficient Long-Context Inference
+  - result: On Llama-3.1-8B at 128K, the layer/head/distance pattern averaged 63.7 on RULER. A head-only pattern lost 19.2 points and a distance-only pattern lost 51.0 at matched physical retention. Against external compressors, the eight-group mean advantage reached 5.7 points on Llama and 9.3 on Qwen2.5-7B.
+  - assumption: One model-specific offline pattern, frozen across evaluations. Shared-query-head decisions are unioned into physical KV retention in GQA. External baseline configurations have different physical footprints.
+  - endpoint: Table 3 averages 13 tasks for the controlled ablation. Figure 4 averages eight task groups for the external comparison. Appendix C reports individual tasks.
+  - open: The ablation identifies joint dependence on head and distance. It does not identify which layers change weight-bit sensitivity. On Llama Qasper, MoA scored 44.50 and Distance-KV 44.09, with no decomposition into refusals and wrong answers.
+  - contradicts: The matched-retention ablation challenges a head-only allocation of the kind motivated by DuoAttention. It preserves the earlier finding that retrieval heads matter while showing that their useful distance ranges matter too.
+- arXiv:2609.15545 (2026-09) The Token Before the Value Is the Key
+  - result: Source-key restoration identifies a route through which upstream context disambiguates competing records. The reported intervention protocol used 200 prompts per model, run and checkpoint. This is a sample count; I did not verify a numerical restoration effect in v3.
+  - assumption: Controlled induction and restoration probes isolate source preparation and matching. The November v3 expands the contextual-disambiguation analysis.
+  - endpoint: Causal changes in source selection and retrieval under donor interventions.
+  - open: Does the same route mediate naturally occurring low-bit weight errors in a deployed hybrid?
+- arXiv:2609.23125 (2026-09) Perplexity Ranks Activation Quantisers but Understates What They Remove
+  - result: error split into deadzone / grid / clip parts plus matched-Gaussian, sign-randomised and gain-only controls. 3-bit residual quantisation: induction retained 0.001 vs 0.681 under Gaussian noise. 6-bit no rotation: deadzone alone reproduces 0.54 of Llama-3.2-3B induction damage and 1.25 of Qwen3-1.7B retrieval16 damage; 4-bit Llama retrieval16 1.02. 93-98% of Qwen3-4B down-proj inputs round to zero at 4 bits (19-31% of energy), 19-22% after rotation (0.5% of energy).
+  - assumption: per-token activation quantisation; random-token probes rule out answering from the language prior
+  - endpoint: induction / at-distance copy / KV retrieval (16, 64 pairs) damage ratios; perplexity; closed-book QA loss
+  - open: weights, KV cache and allocation untested; Appendix C (attention-margin test) not read
+  - contradicts: arXiv:2611.35589, arXiv:2609.25916 (energy-only sensitivity)
+- arXiv:2608.25358 (2026-08) Right Values, Wrong Places: Diagnosing and Fixing Record Misplacement in LLM-Generated JSON
+  - result: Whole-record moves are 98.6% of traceable misplacements; two targeted interventions give exact matches for three 8-12B models
+  - assumption: Flat-to-hierarchical JSON conversion; preregistered predictions
+  - endpoint: Exact structural match
+  - open: No quantization; no token-level copy-slip analysis
+- arXiv:2607.00908 (2026-07) Beyond Activation Alignment (TASA)
+  - result: perplexity vs reasoning layer sensitivity Kendall τ≈0; 3.5-bit matches 4-bit uniform; GSM8K +20 pp over the best W3 on LLaMA-3-8B
+  - assumption: reasoning-oriented sensitivity plus calibration-mixture alignment
+  - endpoint: aggregate accuracy, GSM8K; LLaMA-3-8B, Qwen2.5-7B
+  - open: signed vs unsigned not stated; long context
+  - contradicts: arXiv:2509.12019 (one proxy for all tasks)
+- arXiv:2607.16072 (2026-07) Frontier Language Models Struggle to Copy: Text Can Be Better Viewed in 2D
+  - result: Exact copying deteriorated as substring repetition increased. The advantage of two-dimensional positional encoding persisted in pretraining experiments up to 1.4B parameters.
+  - assumption: Local content can be ambiguous about the next source position, while an explicit within-string coordinate can identify it.
+  - endpoint: Exact reproduction of strings under controlled length and repetition.
+  - open: Whether a matching substring in a separate record causes an attributable donor switch under quantization.
+- arXiv:2608.21382 (2026-07) There Is No Neutral Harness: Modern LLM Leaderboards Are Manufactured by Config-Fragile Items
+  - result: Across 26 harness configurations, gemma4-31b scores 31-89%. Config-fragile items carry 95.7% of the gap between adjacent models; item discrimination correlates with fragility at 0.28
+  - assumption: 12 models, 3,679 short multiple-choice items
+  - endpoint: Per-item correctness across harness configurations
+  - open: Untested for quantization configurations or long context
+- arXiv:2606.21249 (2026-06) Does RoPE Prevent or Degrade Retrieval Heads?
+  - result: masking 87 retrieval heads in OLMo-2: recall 1.00→0.00; zeroing 32/128 lowest-frequency dims in retrieval heads: 1.00→0.18 (random 0.98); direction holds in 5 models
+  - assumption: NIAH-detected heads; zeroing as intervention
+  - endpoint: NIAH recall
+  - open: length dependence; quantization/pruning per band
+  - contradicts: ICLR 2026 low-frequency-dims-replaceable-by-NoPE claim (snippet only)
+- arXiv:2604.01094 (2026-04) Temporal Dependencies in In-Context Learning: The Role of Induction Heads
+  - result: On Llama-3.1-8B-Instruct, ablating 50 high-induction heads reduced conditional probability of the next recalled item being the original successor from 0.98 to 0.28. Ablating 50 random heads gave 0.90. Differences became apparent from about 10 ablated heads.
+  - assumption: Ordered recall is scored explicitly. A separate diagnostic uses 500 shuffled tokens followed by a repeated cue, so the correct successor and its logit are known.
+  - endpoint: Conditional recall probability at lag +1 on the prompted task. The short diagnostic reads one next-token distribution per input. The published lag curves average 5,000 permutations.
+  - open: Mistral and Gemma did not reliably learn the prompted serial-recall task. The endpoint does not establish exact match of a multi-token JSON value or class identity in semantic ICL.
+  - contradicts: Beats matched random-head ablation for ordered recall. The cited abstractive-ICL literature finds that broader few-shot behavior can emerge with substantially reduced copying, so the findings apply to different tasks.
+- arXiv:2604.19884 (2026-04) From Signal Degradation to Computation Collapse: Uncovering the Two Failure Modes of LLM Quantization
+  - result: Two failure modes of 2-bit PTQ: signal degradation, which training-free repair fixes, and computation collapse of key components, which it does not
+  - assumption: Weight-only PTQ at 4 and 2 bits
+  - endpoint: Mechanistic analysis and repair success
+  - open: No per-task-family assignment of failure modes; no KV cache or long context
+  - contradicts: Continuous error-magnitude proxies (arXiv:2606.24033)
+- ACL:2026.eacl-industry.9 (2026-03) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: Reports 68–78% total memory reduction with 1–3% long-context accuracy degradation for selected configurations.
+  - assumption: A frontier selected on LongBench provides useful deployment candidates for other tasks and context lengths.
+  - endpoint: Total memory and task performance per model and system configuration, with transfer checks on retrieval, GSM8K and MMLU.
+  - open: Whether local layerwise pruning removes candidates that would survive a frontier built from per-task decisions.
+- 2026.eacl-industry.9 (2026-03) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: The authors report 68–78% lower total memory with 1–3% accuracy degradation at model-specific operating points across Qwen, Llama and Mistral.
+  - assumption: The deployment frontier is selected over measured combinations of AWQ weights, KV formats and prefill chunking.
+  - endpoint: Total memory and long-context task accuracy per configuration, with additional checks up to 128K.
+  - open: The frontier does not price a native recurrent state or establish which memory supplied the identity of a recovered answer.
+- arXiv:2512.01953 (2025-12) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: At 10K context the measured systems frontiers saved 68–78% of total memory with a reported 1–3% task-score drop. With 4-bit AWQ weights, the selected cache format was K4/V4 for Qwen2.5-3B and K8/V8 for Qwen2.5-7B.
+  - assumption: The sweep combines chunked prefill, weight precision, and K/V precision and granularity. The main frontier fixes chunk size and uses round-to-nearest KV quantization.
+  - endpoint: Measured total inference memory and HotpotQA/Qasper scores at 10K. Additional checks included needle retrieval, GSM8K, MMLU, and contexts up to 128K.
+  - open: The authors identify chunk size as consequential at 128K. They leave layer-specific adaptive quantization and latency outside the main frontier. Their proposed smoothing explanation for a Qasper improvement remains a hypothesis.
+  - contradicts: The model-specific winners limit transfer of any single K/V profile. No matched-cost head-to-head with a layerwise search such as KVTuner was verified.
+- arXiv:2511.06516 (2025-11) You Had One Job (TAQ)
+  - result: task-aware layer precision from unlabeled task prompts (TAQ-IS/KL/O); Phi-4 42.33 EM / 50.81 F1 vs AWQ 2.25 / 7.07
+  - assumption: task-prompt activation importance / KL predicts task accuracy
+  - endpoint: per-task EM/F1, short context
+  - open: signed decision effects; long context; KV
+  - contradicts: arXiv:2607.00908
+- arXiv:2510.16092 (2025-10) Compressing Many-Shots in In-Context Learning
+  - result: On Gemma and Mistral models at 3K–6K tokens and 3×–8× compression, MemCom's reported performance drop was typically under 10%, while baseline drops at higher ratios often exceeded 20–30%.
+  - assumption: A learned layerwise representation can retain information useful across many classification queries.
+  - endpoint: Classification performance with compressed many-shot prompts.
+  - open: No test of whether early labels alter later demonstration states enough to reverse a joint allocation choice at long context.
+- arXiv:2505.18610 (2025-05) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% better reasoning performance at matched memory and 2.73–5.18× throughput versus 16-bit inference for the complete method.
+  - assumption: Interpolating positions in short calibration sequences approximates the long-context key-channel distribution needed for quantization.
+  - endpoint: Reasoning benchmark performance and inference throughput on 7B–70B long-CoT models.
+  - open: The complete-method result does not isolate the ability of positional calibration to rank long-prefill exact-copy accuracy.
+- arXiv:2502.01563 (2025-02) Massive Values in Self-Attention Modules are the Key to Contextual Knowledge Understanding
+  - result: Massive values concentrate in low-frequency Q/K regions (not V); disrupting them breaks passkey retrieval and contextual tasks, while parametric recall changes only slightly; AWQ and SmoothQuant, which protect them, keep contextual performance
+  - assumption: Disrupting the massive values isolates their function
+  - endpoint: Contextual vs parametric task accuracy
+  - open: Graded quantization error versus disruption; whether the copy pointer lives in these values
+- OpenReview:6rnonj5BAZ (2024-11) Inducing Induction in Llama via Linear Probe Interventions
+  - result: On random sequences, the previous-token intervention increased copying accuracy above the altered-input baseline by a reported 34% for Llama-2-7b and 26% for Llama-3-8b.
+  - assumption: Probe-identified previous-token information can be transplanted into a candidate source representation.
+  - endpoint: Identity of the next copied token, with 100 examples per intervention cell.
+  - open: Compression-specific redirection of a complete suffix after a correct opening.
+- arXiv:2410.02694 (2024-10) HELMET: How to Evaluate Long-Context Language Models Effectively and Thoroughly
+  - result: Across 51 models and seven task categories at lengths up to 128K, simple needle retrieval poorly predicted downstream performance and categories exhibited low mutual correlation.
+  - assumption: Different long-context tasks exercise distinct capabilities and warrant separate endpoints.
+  - endpoint: Per-category performance across long-context models and input lengths.
+  - open: Whether a causal retrieval probe predicts exact-match gains between equal-memory configurations of the same model.
+- arXiv:2410.06205 (2024-10) Round and Round We Go! What makes Rotary Positional Encodings useful?
+  - result: Gemma-7B uses the highest RoPE frequencies to build positional heads with a provably robust construction, and the lowest frequencies as semantic channels that are not robust at long context; removing the lowest frequencies (p-RoPE) keeps or improves performance at 2B
+  - assumption: Frequency use measured by per-frequency Q/K norm and attention patterns
+  - endpoint: Mechanistic analysis; perplexity at 2B
+  - open: No compression interaction; Qwen not tested
+  - contradicts: arXiv:2508.02215 (implicitly: treats high-frequency dims as prunable)
+- arXiv:2407.21018 (2024-07) ThinK: Thinner Key Cache by Query-Driven Pruning
+  - result: Reports over 20% lower KV-cache memory cost relative to the vanilla eviction and quantization methods evaluated, while maintaining or improving tested model accuracy.
+  - assumption: Observed query and key magnitudes reveal which key channels can be removed with little attention error.
+  - endpoint: Cache memory and long-context task performance under key-channel pruning.
+  - open: Do channels used to locate a record remain the important channels when copying its suffix?
+- arXiv:2407.10949 (2024-07) Representing Rule-based Chatbots with Transformers
+  - result: Content-based (induction) copying assumes unique n-gram prefixes. Models trained with little repetition degrade severely on repetitive data; models prefer content over position once the prefix match is at least 3 tokens.
+  - assumption: Small trained Transformers on synthetic ELIZA-style tasks
+  - endpoint: Copy accuracy vs a Dirichlet repetition parameter; attention preference
+  - open: Pretrained LLMs, long context, quantization noise
+- 2024.findings-naacl.124 (2024-06) When Quantization Affects Confidence of Large Language Models?
+  - result: GPTQ 4-bit lowers confidence on true labels and raises calibration error (search snippet)
+  - assumption: zero-shot classification
+  - endpoint: confidence / calibration
+  - open: directional shifts; long context
+- arXiv:2404.15574 (2024-04) Retrieval Head Mechanistically Explains Long-Context Factuality
+  - result: Fewer than 5% of heads were identified as retrieval heads. In Llama-2-7B, 12 attended to the required information across tested contexts.
+  - assumption: Attention to source tokens during copying identifies candidate retrieval heads, which head ablation then tests.
+  - endpoint: Token retrieval and downstream performance after masking selected heads.
+  - open: Which source cue controls the next copied token when a record key and a value prefix identify different donors?
+- arXiv:2308.14508 (2023-08) LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding
+  - result: Coverage includes summarization and code completion | evidence: Benchmark construction and model evaluation
+  - assumption: Distinct tasks evaluate distinct capabilities
+  - endpoint: Multitask long-context evaluation
+  - open: Dropping tasks removes capabilities from evaluation
+
+## Searches already made
+
+- KV cache quantization attention sink tokens outlier tokens full precision long context retrieval failure int8 int4 -> Sink preservation never tested as the cause of the length cliff
+- ThinK key channel pruning long context 128K query-dependent channel importance changes with length -> No length dependence of channel importance reported
+- retrieval heads quantization long context weight quantization damages retrieval heads needle -> No weight-quantization effect on retrieval heads at length
+- RoPE low-frequency dimensions quantization error long context BFloat16 breaks RoPE key quantization length-dependent -> Quantization error never resolved by RoPE frequency band and distance
+- frequency-aware KV cache quantization RoPE frequency band key channels long context 128K per-band error 2026 -> Band allocation by energy; no dependence on deployment length tested
+- mixed precision weights KV cache joint allocation layer search LLM 2026 long context KVTuner GEAR github benchmark task Pareto search -> The papers use different resource units: packed KV bytes, retained token slots, and total peak inference memory.
+- KVtuner layer groups task dependent retrieval heads key quantization search space pruning Pareto attention score precision pairs KVtuner full text -> The paper establishes the relevant pruning comparator. It leaves open the downstream value of a pair discarded by its own local error criterion.
+- quantization weight query key cache error cancellation attention routing joint precision configuration Q K matched quantization long context task retrieval arxiv 2026 -> ReadKV accounts for query-dependent demand by varying fetched bits. Its equal-read comparison permits more retained bits, a distinct resource from the charter’s storage cap.
+- KV quantization keys values retrieval position already known value precision payload copying task-dependent key versus value quantization ablation retrieval exact match cache LLM -> The reported accuracy advantage for keys is large on reasoning. The paper also reports near-ties and small reversals on QA without intervening on which record receives attention.
+- LLM long context key value retrieval common prefix generation suffix switches to distractor record copying attention retrieval heads prefix collision associative recall multi token values quantization keys values routing -> Query-dependent access gives a reason for routing to change across decoding steps. The paper does not identify the source of a generated wrong-record suffix under a fixed retained-byte cap.
+- mixed precision quantization query key projection weights versus KV cache key precision joint allocation retrieval exact match attention map restoration quantized Q K long context retrieval bits 2026 -> Changing attention projections while holding the cache format fixed can recover perplexity and still leave associative retrieval impaired. The intervention learns adapters rather than exchanging precision at equal bytes.
+- Gated DeltaNet Qwen3.5 recurrent state quantization long context error accumulation state cache quantization chunk boundaries hybrid arxiv 2026 -> Window frequency, outlier treatment and lifetime-aware precision already have published methods. The unresolved issue is whether an error leaves the recurrence through a persistent attention write.
+- hybrid attention recurrent state quantization retrieval upstream state corrupts written KV keys values exact restoration Qwen long context Gated DeltaNet memory routing causal tracing retrieval relay -> Post-prefill swaps locate the memory from which an answer is read. Source-key interventions locate how an address is formed. Neither establishes whether realistic checkpoint rounding damages that address enough to change a generated answer.
+- arxiv Transformer long context mixed precision weight KV cache allocation calibration length transfer retrieval quantization key ranking errors distractors November 2026 Llama Qwen3 -> Precision cliffs and positional coverage during short-context calibration already have published accounts. This search did not establish a separate Transformer question with a decisive same-endpoint test.
+- Qwen3.5 recurrent quantization checkpoint one time error exported downstream KV cache long context retrieval exact answer wrong records state tier prefix chain multi needle after restore -> Neither report gives a paired exact-record rescue rate by target position relative to restore and subsequent query distance. PrefixChain does give real prefix-hit retrieval results through 32K.
+- quantization recurrent state Gated DeltaNet hybrid model error accumulation long context -> The flat-plateau claim (2609.04098, context up to 32K) and the decode-accumulation claims (2611.38968, 2610.15139) have not been reconciled. The difference may be context length vs decode requantization count.
+- Qwen3.5 hybrid attention Gated DeltaNet retrieval activation patching attention retrieval heads reasoning associative recall relay hybrid circuits -> These results reconcile recurrent query construction with KV-limited retrieval. Neither measures which packed weights cause wrong-record answers.
+- hybrid Gated DeltaNet Qwen3.5 weight quantization GDN projection full attention exact retrieval mixed precision cache upstream writer retrieval heads Wq Wk long context quantization weight cache swap -> Cross-key transplants identify the question-side computation. They do not measure whether naturally occurring quantization errors enter there or what an allocator should pay to protect it.
+- mixed-precision quantization retrieval heads query key weights copy errors long context -> nothing compares W_q/W_k weight precision with key-cache precision for retrieval failures
+- quantization weight vs KV cache error retrieval heads attention logits needle copy failures W_q W_k precision 2026 -> no weight-side study
+- weight quantization long-context retrieval degradation query key projection retrieval heads sensitivity -> no per-projection/per-head weight sensitivity for retrieval
+- LLM verbatim copying positional pointer copying successor induction heads source position repeated prefix counterfactual positional copying -> Positional ambiguity and causal retrieval heads are established. The unresolved quantity is whether record identity survives in the generated prefix of an otherwise identical mixed-precision decode.
+- LLM quantization abstention answerable questions selective answering forced answer sufficient context calibration long context quantized Question Answering abstain -> Evidence perturbation and separate answerability probes are established. Recoverability of the document-specific answer on quantization-induced refusals remains open.
+- long context benchmark compression quantitative retrieval reasoning summarization code predictive surrogate HELMET KV cache benchmark proxies 2026 -> The supplied observations did not isolate a causal contrast for summarization, multi-hop QA or code that justified a separate proposal. In particular, the failed cap-hit truncation test on observation line 25 argues against treating excess output length itself as the cause of lost correctness.
+- LLM copying induction head successor shared prefix source position answer tokens cached state question content local matching repeated cue -> Ordered successor recall and whole-payload retention are experimentally supported. Neither validates an answer-cache transplant as a selective intervention on record identity.
+- retrieval heads quantization KV cache long-context failure mechanism attention fidelity needle tokens 2026 -> No head-level causal account of retrieval loss under KV quantization
+- exact copy key-value retrieval quantized KV cache error position induction head -> No token-position analysis of copy errors within the answer
+- transformer copying n-gram lookup induction heads fail repeated n-grams -> No test in pretrained long-context models, or under quantization, of whether copy slips concentrate at ambiguous k-grams
+- LLM copy error splice jumps to another record sharing prefix key-value retrieval -> Whole-record misplacement explained by input/traversal order, not by copy-step ambiguity; no quantization
+- ICL classification relies on label of most similar demonstration; copying vs task recognition -> No study of how compression shifts the balance between similar-example copying and task recognition
+- Gated DeltaNet hybrid retrieval circuit full attention associative recall query key value causal interventions 2026 Qwen November retrieval heads -> The papers distinguish token encoding, query construction and storage of exact values. Neither tests whether an actual weight-quantization error transfers between occurrences of the same token bound to different keys.
+- hybrid language models Carrying Matching local convolution first GDN layers source value previous key causal retrieval Qwen3.5 donor token copy 2026 binding -> Both papers identify context carried into historical keys. Neither inspected result establishes whether corrections from the same low-bit weight rows transfer between two bindings of an identical value.
+- early layers MLP down_proj quantization sensitivity retrieval copy induction heads low-bit weights -> sensitivity measured on perplexity only; no link to retrieval failure type
+- hybrid linear attention retrieval mechanism early layers previous-token induction gated deltanet mechanistic 2026 -> the Encode/Address roles are not linked to compression or quantization; 2B/4B Encode indices are not reported
+- quantization long-context retrieval failure modes wrong needle vs corrupted copy low-bit weight -> no paper separates malformed-copy from wrong-record errors under low-bit weights
+- retrieval heads copying record successors attention long context retrieval heads multi token tracing -> The head intervention identifies circuitry needed for copying. It does not distinguish a competing key from a competing value prefix as the cause of a particular donated suffix.
+- language model copying long strings induction heads copy position repeated substring suffix exact match pointer mechanism copying errors -> Repeated content can make source position ambiguous. Whether cross-record ambiguity predicts the order of equal-memory allocations on ordinary short-value retrieval remains open.
+- long context benchmarks HELMET qasper unanswerable abstention quantization downstream benchmark evaluation few shot calibration rank correlation -> Cross-model benchmark correlations do not establish selection gains among allocations of one model at one cap.
+- transformers copying verbatim multi token span distractor same prefix different continuation source switching retrieval heads copying induction heads long context fuzzy copying counterfactual repeated prefix LLM -> A decoding plugin can repair span drift. Its gain does not identify which competing record drew an unmodified decoder away from the target.
+- dithered rounding key cache quantization exact copy retrieval long context LLM Weyl dither attention KV 2026 -> no test of dithered or deadzone-free rounding on attention-KV copying or retrieval
