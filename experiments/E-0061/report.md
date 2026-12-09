@@ -1,18 +1,9 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0061
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
-**Running (exec_5, 2026-12-09 09:05 UTC).** Done: E-0061-mkniah-r3 (rc 0, 100 items x 19 cells), E-0061-ppl-r3 (GPU 7, rc 0, 152 = 19 cells x 8 windows, peak 8.7 GiB), lookup 8K rows from E-0061-lookup-ppl-r2 (1900 = 100 items x 19 cells; that run's PPL part failed by OOM and is superseded by ppl-r3). Still running:
-| run id | GPU | pid | what | progress at 09:05 | ETA (UTC) |
-|---|---|---|---|---|---|
-| E-0061-gsm-a-r2 | 2 | 161621 | GSM8K 200, 10 cells | 1400 / 2000 rows | ~09:30 |
-| E-0061-gsm-b-r2 | 5 | 161637 | GSM8K 200, 9 cells | 1000 / 1800 rows | ~09:40 |
-Registered jobs now: gsm-a-r2, gsm-b-r2, mkniah-r3 (supersedes mkniah-r2), lookup-ppl-r2 (lookup rows), ppl-r3 (ppl rows); quant w4/w3/w2-r2 done.
-**Next (PI or next call):** when the gsm-a-r2 and gsm-b-r2 end lines are in jobs.jsonl: `bash code/finalize.sh` (merges the GSM8K
-row files, writes results/per_unit.jsonl, metrics.json, tables.md, outputs.jsonl, bytes.json, results/finalize.done,
-deletes the r1 weights /SSD/actquant_rloop/E-0061/qweights/discarded_r1 (7.7 GB), then score.py -> verdict.json). It
-exits non-zero without finalize.done if any cell is short of its registered units.
+**Done (exec_6, 2026-12-09).** All registered jobs ended (gsm-a-r2, gsm-b-r2, mkniah-r3, lookup-ppl-r2 lookup rows, ppl-r3, quant w4/w3/w2-r2); `bash code/finalize.sh` ran, results/finalize.done present (run ids listed there), per_unit.jsonl / metrics.json / tables.md / outputs.jsonl / bytes.json written, score.py -> verdict.json (not opened; engineering prereg). Full tables: results/tables.md (accuracy/PPL with paired CI, failure types, depth deciles, bytes, Pareto fronts); only the readings below are added.
 
 ## Milestones
 - [x] code written (code/: awqgptq61.py, e61.py, common59.py (copy), run61.py, gsm61.py, ppl61.py, sanity61.py,
@@ -113,6 +104,7 @@ Registered sanity is unchanged by r2 (BF16 cell, no quantized weights); results/
 - Code hash: cc439855fb5d04406b322430b2c4b44ed4f04798616afb019bc47d4c9e478ef4
 
 ## Calls
+- 2026-12-09 exec_6 (write-up, no runs): read results/tables.md, outputs.jsonl, bytes.json, r1_vs_r2; wrote the Breakdown section, status done. Changed only experiments/E-0061/report.md.
 - 2026-12-09 exec_5 (fix round): E-0061-lookup-ppl-r2 (GPU 5) failed rc 1 (OOM in the WikiText PPL phase; co-tenant gsm-b-r2 held 87.7 GiB). Checked results/full/rows_lookup8k.jsonl: 1900 rows = 100 r2 items (pids s61001-*) x 19 cells, complete, not redone. ppl61.py already skips finished (cell, window) rows (71 of 152 were on disk, from r2), so it needed no change. Launched E-0061-ppl-r3 on GPU 7 (`python code/ppl61.py --cells all --windows 8 --out results/full`; jobs.jsonl launch / submitted / note `supersedes E-0061-lookup-ppl-r2` for the PPL part only; the r2 end line stays failed). r3 ran 09:00-09:03 UTC, rc 0, 81 new windows, rows_ppl.jsonl now 152 = 19 cells x 8 windows. Measured peak of the r3 process: 8.7 GiB (nvidia-smi, sampled every 5 s). code/finalize.sh: the run-id line now lists E-0061-lookup-ppl-r2 (lookup8k rows) and E-0061-ppl-r3 (ppl rows); finalize61.py reads results/full/rows_*.jsonl and needed no change. Files changed: code/launch.sh (comment only), code/finalize.sh, jobs.jsonl, report.md; new results/full/rows_ppl.jsonl, results/logs/E-0061-ppl-r3.log.
 - 2026-12-09 exec_4 (fix round): E-0061-mkniah-r2 died by OOM on GPU 2 (co-tenant gsm-a, ~78 GiB peak). run61.py was already resumable on (pid, cell); results/full/rows_mkniah16k.jsonl holds only r2 rows (seed 61101, 57 items x 19 cells = 1083 rows, no duplicates, whole items only). Added to code/run61.py an optional hard cap `E61_MEM_GIB` (set_per_process_memory_fraction) and a per-item `peak_gib` log field; added E-0061-mkniah-r3 to the run ids in code/finalize.sh. Launched E-0061-mkniah-r3 (pid 165544, GPU 7, most free memory: 34 GB used by E-0055 only, E61_MEM_GIB=40), same seed/n/cells; it resumed at item 57 of 100. Measured peak 16.8 GiB allocated. ~35-40 s/item, 43 items left: ETA ~09:05 UTC. Files changed: code/run61.py, code/finalize.sh, results/full/rows_mkniah16k.jsonl (appended by the job), jobs.jsonl, results/logs/E-0061-mkniah-r3.log, report.md. Code hash changed (rev b8bfc3de527ebc23); the r2 smoke covered the earlier code, the change only adds the cap and a log field.
 - 2026-12-09 · exec_2 · wrote the AWQ+GPTQ adapter and produced W4/W3/W2 weights (3 jobs), the runners, sanity, smoke,
@@ -131,8 +123,59 @@ Registered sanity is unchanged by r2 (BF16 cell, no quantized weights); results/
   search_tf5 or other experiment edited.
 
 ## Breakdown and outputs
-Pending the full run (finalize writes tables.md: per task x cell accuracy / PPL with paired loss vs BF16, failure types,
-depth deciles, bytes per regime, Pareto fronts, equal-memory neighbours; outputs.jsonl has per-unit answers and signals).
+All numbers from results/tables.md and results/outputs.jsonl (7752 rows: 19 cells x (100 + 100 + 200 units) + 152 PPL windows). Units: MK-NIAH 16K n=100, lookup 8K n=100, GSM8K n=200, PPL 8 windows. Loss = cell - BF16 reference (paired bootstrap 95% CI in tables.md).
+
+**Per task x cell (value; loss vs BF16 in tables.md).** BF16 ref: MK 1.00, lookup 1.00, GSM8K 0.365, PPL 9.549.
+| cell | MK-NIAH | lookup | GSM8K | PPL |
+|---|---|---|---|---|
+| w16 kv16 S8EF | 1.00 | 1.00 | 0.330 | 9.561 |
+| w16 kv4 / kv3 / kv2 | 1.00 / 1.00 / 0.99 | 1.00 / 1.00 / 0.99 | 0.315 / 0.310 / 0.155 | 9.565 / 9.579 / 9.935 |
+| w4 kv16 / kv4 / kv3 / kv2 | 1.00 / 1.00 / 1.00 / 1.00 | 0.99 / 0.99 / 0.99 / 0.96 | 0.295 / 0.330 / 0.270 / 0.180 | 9.908 / 9.914 / 9.939 / 10.328 |
+| w3 kv16 / kv4 / kv3 / kv2 | 0.97 / 0.97 / 0.98 / 0.95 | 0.87 / 0.87 / 0.82 / 0.65 | 0.010 / 0.065 / 0.045 / 0.020 | 12.23 / 12.23 / 12.26 / 12.82 |
+| w2 kv16 / kv4 / kv3 / kv2 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0.015 / 0.005 / 0.005 / 0.000 | 159 / 159 / 161 / 176 |
+| rtn3 kv16 | 0.80 | 0.30 | 0.020 | 26.44 |
+| rtn4 kv16 | 1.00 | 1.00 | 0.195 | 10.64 |
+Sanity read-outs: chunked BF16 PPL 9.5485 vs E-0054 9.5487 (rel -1.9e-5); GSM8K S8EF 0.33 inside E-0054's Wilson interval [0.231, 0.356] (E-0054 0.29).
+
+**Factor reading.**
+- KV bits (weights BF16): MK / lookup / PPL move only at KV2 (-0.01 / -0.01 / +0.040 NLL-PPL units in tables.md); KV4 and KV3 are inside noise on retrieval. GSM8K: KV2 -0.21 [-0.285, -0.135]; KV4 / KV3 CIs include 0.
+- Weight bits (KV16): W4 changes MK 0.00, lookup -0.01, PPL +0.037, GSM8K -0.07 [-0.15, +0.005]; W3 breaks lookup (-0.13 [-0.19, -0.07]) and GSM8K (0.01) with MK -0.03; W2 is 0 on both retrieval tasks, ~0 on GSM8K, PPL 159.
+- Interaction (W x KV): at W4, KV2 costs lookup -0.04 more than KV16 and PPL +0.04; at W3, KV2 takes lookup from 0.87 to 0.65 (KV4 0.87, KV3 0.82); at W2 KV bits make no difference (all 0).
+- Quantizer: AWQ+GPTQ vs RTN at equal bytes (neighbour pairs in tables.md): W3 0.87 / 0.97 (lookup / MK) vs RTN3 0.30 / 0.80; PPL 12.23 vs 26.44; W4 vs RTN4: retrieval equal (1.00), GSM8K 0.295 vs 0.195, PPL 9.91 vs 10.64.
+- Depth deciles (tables.md): W3 lookup failures are spread over deciles d4-d9 (w3 kv16: d4 0.76/17, d6 0.62/8, d9 0.69/13) and, at KV2, also d0-d3 (0.40, 0.58, 0.75, 0.64); MK-NIAH failures at W3 are 2-5 items with no depth pattern (d2 0.89/9, d7 0.86/7, d9 0.86-0.93/14). RTN3 lookup drops in every decile except d0 (0.80/5). W2: 0 in every decile.
+- Failure types (task x cell, n units): MK W3: 2-5 wrong_record, 0 malformed; RTN3 MK: 19 wrong_record + 1 malformed. Lookup **W3 kv16: 12 wrong_record + 1 malformed + 87 correct; W3 kv2: 19 wrong_record + 16 malformed + 65 correct; RTN3: 13 wrong_record + 57 malformed + 30 correct.** So W3 AWQ+GPTQ fails mostly by retrieving another record (wrong_record) while RTN3 fails mostly by not producing a well-formed answer (malformed); at W3 KV2 malformed rises from 1 to 16.
+- W2 malformed (all 400 retrieval units, every cell): output is not an answer. Samples (answer given / gold, margin of first answer token): MK `'1913, 1914, 1916, 1918, 1918, '` / 6379973 (-1.88); MK `'100000000000000000000000000000'` / 6163319 (-3.13); lookup `' 100% of the value of the reco'` / loyal wolf (-6.47); lookup `' 1000000. The value of record '` / shiny buffalo (-4.25); lookup `' the value of the 130th engine'` / small jelly (-1.63). Digit strings or template fragments; the first-token margin is negative (gold is not the top token).
+
+**GSM8K outputs (4096-token cap; `cap` = cap hit and no \boxed in the text; hit_budget = 4096 tokens, a \boxed answer may exist earlier).** Per cell: finished (<4096) n (correct) | cap-hit with a box n (correct) | cap, no box n | median repeat ratio (finished / cap-box / cap-no-box) | cap-no-box with repeat ratio > 0.5.
+| cell | finished (corr) | cap+box (corr) | cap no box | repeat ratio | cap no box rep>0.5 |
+|---|---|---|---|---|---|
+| bf16 ref | 38 (34) | 84 (39) | 78 | 0.08 / 0.11 / 0.12 | 0 |
+| w16 kv16 S8EF | 34 (30) | 79 (36) | 87 | 0.07 / 0.10 / 0.12 | 0 |
+| w16 kv4 | 34 (33) | 77 (30) | 89 | 0.07 / 0.11 / 0.11 | 0 |
+| w16 kv3 | 23 (23) | 91 (39) | 86 | 0.07 / 0.10 / 0.12 | 0 |
+| w16 kv2 | 6 (6) | 52 (25) | 142 | 0.08 / 0.12 / 0.15 | 6 |
+| w4 kv16 | 39 (36) | 45 (23) | 116 | 0.08 / 0.13 / 0.14 | 0 |
+| w4 kv4 | 31 (29) | 66 (37) | 103 | 0.09 / 0.12 / 0.14 | 0 |
+| w4 kv3 | 33 (31) | 50 (23) | 117 | 0.09 / 0.12 / 0.14 | 0 |
+| w4 kv2 | 14 (14) | 46 (22) | 140 | 0.09 / 0.14 / 0.18 | 8 |
+| rtn4 kv16 | 13 (12) | 60 (27) | 127 | 0.11 / 0.17 / 0.17 | 3 |
+| w3 kv16 | 2 (1) | 12 (1) | 186 | 0.02 / 0.78 / 0.73 | 172 |
+| w3 kv4 | 1 (0) | 25 (13) | 174 | 0.10 / 0.71 / 0.74 | 156 |
+| w3 kv3 | 0 (0) | 20 (9) | 180 | - / 0.75 / 0.72 | 165 |
+| w3 kv2 | 0 (0) | 8 (4) | 192 | - / 0.73 / 0.83 | 183 |
+| rtn3 kv16 | 0 (0) | 35 (4) | 165 | - / 0.91 / 0.95 | 154 |
+| w2 kv16 / kv4 / kv3 / kv2 | 20 / 14 / 24 / 15 (all 0) | 3 / 1 / 1 / 0 (3 / 1 / 1 / 0) | 177 / 185 / 175 / 185 | cap-no-box 0.39 / 0.33 / 0.36 / 0.37 | 69 / 52 / 64 / 71 |
+- Accuracy among completed generations (finished, <4096 tokens): bf16 34/38 = 0.89, w4 kv16 36/39 = 0.92, w4 kv4 29/31, w16 kv4 33/34, w16 kv3 23/23, w16 kv2 6/6, w4 kv2 14/14; i.e. in every cell with >=6 finished items the finished generations are 0.89-1.00 correct. The loss in GSM8K accuracy at KV2 / W3 is mostly a loss of finishing (finished count 38 -> 6 at w16 kv2, -> 0-2 at W3), not wrong finished answers.
+- What the BF16 capped outputs look like (78 no-box cap, 84 more with a box): not loops. Repeat ratio 0.05-0.12, the text is still reasoning; the model keeps re-reading the problem ("Is there another interpretation?", "The wording ... is ambiguous", "What if the 30 comic books already account for the 15 lbs?"). Example unit 42 (gold 26, extracted 8): tail `...The wording "cut each pie into 8 pieces and set the five pies out" is ambiguous. It could mean "She cut each pie into 8 pieces, and she set the [cut] pies`. Unit 4 (gold 20, correct, hit the cap after answering): tail `... Is "final meal" the 3rd meal? The question asks: "How many cups of feed ... final meal of the day if the size of Wendi's flock is 20 chickens`. Unit 36 finished (2227 tokens, \boxed{75.00}, gold 75, ftype wrong_number: the string `75.00` is not normalised to 75; first-answer token `7`, logprob -4e-5, margin 11.75).
+- W3 / RTN3 capped outputs are loops: repeat ratio 0.72-0.95, e.g. w3 kv16 unit 11 tail `3 $\times$68 = 196. Wait, 3 $\times$68 = 204. Wait, 3 $\times$68 = 196. Wait, ...`; unit 3 tail `"3 sprints 3 times a week." Okay, I will interpret ... as "3 sprints 3 times a week." Wait, "3 sprints 3 times a week`. This is a different failure from BF16's long-but-on-track outputs (repeat ratio 0.1). W4 / KV3-4 cells sit with BF16 (repeat 0.12-0.14, 0 loops among cap-no-box); at KV2 (w16, w4) cap-no-box starts looping (6 / 8 of 142 / 140).
+- W2 GSM8K: output is digit / whitespace noise (repeat 0.04-0.79); e.g. w2 kv16 unit 3 tail `11 1 1 1 1 8 1 2 250 11 11 1 1 1 "1" 4.300 ...` (answer 1, gold 540), unit 4 tail `0 00 000 0000 10 00 3000 0 1 0 000 ...` (answer 0, gold 20). The 3 correct at w2 kv16 are boxed numerals by chance in noisy text.
+- Note on ftype `correct` in tables.md: it includes capped outputs whose last \boxed value is right (BF16: 39 of 73 correct are cap-hit). So 'accuracy' at 4096 counts answers given before the cap.
+
+**Failure-type counts for GSM8K (tables.md, ftype):** BF16 correct 73 / wrong_number 49 / cap 78; w4 kv16 59 / 25 / 116; w3 kv16 2 / 12 / 186; w2 kv16 3 / 17 / 177 (+3 no_answer); rtn3 4 / 29 / 165 (+2 no_answer); rtn4 39 / 34 / 127.
+
+**Per-bit reconstruction error (AWQ+GPTQ, per-linear tr(dW H dW^T)/tr(W H W^T), mean over layers; full table with r1 vs r2 in the Step 1 section above, results/qweights/r1_vs_r2.md):** GDN in_proj_qkv 0.0017 / 0.0082 / 0.0555 (W4 / W3 / W2); in_proj_z 0.0011 / 0.0054 / 0.0342; out_proj 0.0072 / 0.0314 / 0.136; attn q / k / v 0.00096 / 0.0040 / 0.0042 (W4), 0.0047 / 0.019 / 0.019 (W3), 0.038 / 0.111 / 0.106 (W2); o_proj 0.0069 / 0.032 / 0.143; mlp gate / up / down 0.0021 / 0.0050 / 0.0060 (W4), 0.0099 / 0.024 / 0.027 (W3), 0.067 / 0.142 / 0.127 (W2). Block-output relative MSE (median / mean / max): W4 0.0030 / 0.0038 / 0.012, W3 0.0148 / 0.0178 / 0.055, W2 0.102 / 0.112 / 0.343. Error ratio per bit: about x4.8 from W4 to W3 and x6.8 from W3 to W2 in the linears; block MSE x4.9 and x6.4.
+
+**Bytes per cell (results/bytes.json, packing-formula; GB, total excl. the fp32 EF residual, which adds 0.019 / 0.151 / 1.208 GB at 1x32K / 8x32K / 64x4K).** Weights: BF16 3.764, W4 1.749, W3 1.578, W2 1.406. KV (1x32K / 8x32K / 64x4K): KV16 0.403 / 3.221 / 3.221, KV4 0.126 / 1.009 / 1.024, KV3 0.101 / 0.808 / 0.824, KV2 0.076 / 0.607 / 0.624. State 0.006 / 0.044 / 0.354 (BF16 state 0.010 / 0.081 / 0.646). Totals 1x32K: bf16 4.176, w4 kv4 1.881, w3 kv3 1.684, w2 kv2 1.488; 8x32K: 7.066 / 2.802 / 2.430 / 2.057; 64x4K: 7.631 / 3.127 / 2.756 / 2.385. Full per-cell table, Pareto fronts and <=5% equal-memory neighbours: results/tables.md. Facts from the neighbours: at 8x32K w16_kv4 (4.817) and w3_kv16 (4.843) are within 0.6% memory: GSM8K 0.315 vs 0.010, lookup 1.00 vs 0.87, PPL 9.565 vs 12.23; w16_kv3 (4.616) vs w2_kv16 (4.672): 1.00 vs 0 on retrieval.
 
 ## Deviations from the prereg
 1. Weight quantizer adapter (prereg allows it: "fix the minimal adapter in E-0061/code"). search_tf5/awqgptq.py has no
@@ -167,6 +210,8 @@ None of these changes what the (absent) win / kill rows compare.
 - launch.sh header now says 4 jobs (was "5").
 
 ## Cleanup
+**exec_6:** created nothing outside report.md (analysis ran from stdin, no files). Confirmed: finalize.sh deleted the r1 weights (/SSD/actquant_rloop/E-0061/qweights now holds only w2/w3/w4.safetensors, 7.7 GB total for the folder; discarded_r1/ is gone). Left on purpose: r2 weights (audit / later experiments), results/discarded_r1 (11 MB, read by r1_vs_r2), logs, rows. No background process.
+
 **exec_5:** deleted the 5-second nvidia-smi sampling file for r3's peak (/SSD/actquant_rloop/E-0061/ppl_mem.txt, <1 MB). Left on purpose: r2 weights (read by the running GSM8K jobs), all logs and rows. No background process of mine remains (ppl-r3 and mkniah-r3 have ended).
 
 **exec_3:** deleted nothing of value: r1 outputs kept on purpose in results/discarded_r1/ (11 MB: the r1-vs-r2 table reads its

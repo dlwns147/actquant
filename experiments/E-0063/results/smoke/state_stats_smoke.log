@@ -1,75 +1,0 @@
-Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:58,  7.24it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:02, 156.49it/s]Loading weights:  15%|█▍        | 63/426 [00:00<00:01, 219.63it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 234.58it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:01, 239.58it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 248.29it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:01, 255.02it/s]Loading weights:  46%|████▌     | 196/426 [00:00<00:00, 253.63it/s]Loading weights:  52%|█████▏    | 222/426 [00:00<00:00, 254.58it/s]Loading weights:  58%|█████▊    | 248/426 [00:01<00:00, 252.91it/s]Loading weights:  64%|██████▍   | 274/426 [00:01<00:00, 250.36it/s]Loading weights:  70%|███████   | 300/426 [00:01<00:00, 252.08it/s]Loading weights:  77%|███████▋  | 326/426 [00:01<00:00, 254.00it/s]Loading weights:  83%|████████▎ | 354/426 [00:01<00:00, 257.13it/s]Loading weights:  89%|████████▉ | 380/426 [00:01<00:00, 253.00it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 250.03it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 239.81it/s]
-Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
-Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
-[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1353381 > 262144). Running this sequence through the model will result in indexing errors
-1353381 tokens, 2 segments of 261, stride 676560
-/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
-  return forward_call(*args, **kwargs)
-[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-forward done 0.6s
-{
- "ratio8_median": {
-  "p10": 0.0008060027612373233,
-  "p50": 0.058886729180812836,
-  "p90": 7.100197792053223,
-  "max": 490.6674499511719
- },
- "ratio6_median": {
-  "p10": 0.01320492010563612,
-  "p50": 0.9647541046142578,
-  "p90": 116.32408905029297,
-  "max": 8038.71240234375
- },
- "dead8_median": {
-  "p10": 0.06873168796300888,
-  "p50": 0.433685302734375,
-  "p90": 0.9366394281387329,
-  "max": 0.99822998046875
- },
- "dead6_median": {
-  "p10": 0.23690186440944672,
-  "p50": 0.78558349609375,
-  "p90": 0.992877185344696,
-  "max": 0.99993896484375
- },
- "drift8_median": {
-  "p10": 0.002151080872863531,
-  "p50": 0.3527683615684509,
-  "p90": 19.191078186035156,
-  "max": 85.56927490234375
- },
- "drift6_median": {
-  "p10": 0.0005314435111358762,
-  "p50": 0.08715453743934631,
-  "p90": 4.741325378417969,
-  "max": 21.14064598083496
- },
- "a_median": {
-  "p10": 0.34040316939353943,
-  "p50": 0.9848330616950989,
-  "p90": 0.9999185800552368,
-  "max": 0.9999988079071045
- },
- "mem_len_median": {
-  "p10": 1.5160795450210571,
-  "p50": 65.96833801269531,
-  "p90": 12283.6875,
-  "max": 838860.8125
- },
- "rms_u_median": {
-  "p10": 6.415772077161819e-05,
-  "p50": 0.0006590000120922923,
-  "p90": 0.003246152773499489,
-  "max": 0.03470451757311821
- },
- "s8_median": {
-  "p10": 4.4140608224552125e-05,
-  "p50": 0.0001794534473447129,
-  "p90": 0.0006915025878697634,
-  "max": 0.004267469979822636
- }
-}
-hi_heads {'0': [19, 11, 18, 29, 5, 10, 8, 9], '1': [22, 16, 9, 3, 15, 13, 14, 21], '2': [29, 2, 19, 3, 23, 14, 15, 25], '4': [30, 11, 8, 9, 26, 12, 27, 5], '5': [23, 22, 1, 25, 27, 10, 4, 15], '6': [30, 11, 18, 27, 9, 22, 24, 20], '8': [9, 6, 19, 31, 14, 21, 15, 27], '9': [26, 27, 20, 21, 14, 30, 31, 15], '10': [24, 11, 18, 16, 13, 15, 22, 23], '12': [14, 31, 1, 22, 23, 3, 2, 10], '13': [12, 18, 0, 27, 11, 10, 25, 24], '14': [28, 25, 15, 21, 17, 23, 30, 31], '16': [20, 14, 27, 26, 9, 3, 8, 15], '17': [16, 6, 7, 0, 26, 1, 19, 15], '18': [23, 1, 0, 22, 11, 7, 19, 20], '20': [18, 13, 19, 10, 27, 5, 26, 4], '21': [10, 27, 6, 19, 7, 25, 16, 15], '22': [28, 15, 20, 25, 7, 16, 17, 21], '24': [9, 8, 3, 2, 27, 30, 18, 23], '25': [19, 9, 8, 30, 15, 31, 14, 24], '26': [19, 28, 16, 29, 27, 17, 26, 13], '28': [19, 1, 23, 10, 11, 29, 12, 13], '29': [5, 28, 12, 8, 0, 13, 23, 9], '30': [5, 16, 17, 19, 9, 22, 1, 3]}
