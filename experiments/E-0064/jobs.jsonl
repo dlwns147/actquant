@@ -150,3 +150,7 @@
 {"run_id": "E-0064-full-2B-weyl8", "status": "done", "rc": 0, "start": 1796813903, "end": 1796818403}
 {"run_id": "E-0064-full-2B-rtn8", "status": "done", "rc": 0, "start": 1796813903, "end": 1796818413}
 {"run_id": "E-0064-full-4B-pace48", "status": "done", "rc": 0, "start": 1796813904, "end": 1796818530}
+{"run_id": "E-0064-full-4B-rtn8", "status": "done", "rc": 0, "start": 1796813903, "end": 1796819563}
+{"run_id": "E-0064-full-4B-weyl8", "status": "done", "rc": 0, "start": 1796813903, "end": 1796819566}
+{"run_id": "E-0064-full-4B-ef8", "status": "done", "rc": 0, "start": 1796813903, "end": 1796820672}
+{"run_id": "E-0064-full-4B-ef62", "status": "done", "rc": 0, "start": 1796813904, "end": 1796820734}

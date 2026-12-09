@@ -14,3 +14,7 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 851.7107737064362, "gen_tokens": 129481, "steps": 4096, "peak_mem_GiB": 15.552496433258057}
 {"n": 40, "wall_s": 822.1934847831726, "gen_tokens": 133647, "steps": 4096, "peak_mem_GiB": 15.534162044525146}
 {"n": 40, "wall_s": 615.7723369598389, "gen_tokens": 119606, "steps": 4096, "peak_mem_GiB": 15.55983591079712}
+{"n": 40, "wall_s": 524.9265556335449, "gen_tokens": 129989, "steps": 4096, "peak_mem_GiB": 15.57940673828125}
+{"n": 20, "wall_s": 283.74182772636414, "gen_tokens": 60856, "steps": 4096, "peak_mem_GiB": 14.998873233795166}
+{"arm": "weyl8", "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B", "model_tag": "4B", "split": "test", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx", "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"}, "stop": {"eos_token_id": 248046, "pad_token_id": 248044, "credit": "EOS before slot cap"}, "measured": {"layers": 24, "bytes_total_all_layers": 526909440, "values_total": 503316480, "bits_per_value": 8.375, "bytes_per_seq": 13172736.0, "roundtrip_ok_all": true, "basis": "packed tensors nbytes (measured at store 64, first batch)"}, "n": 300, "bs": 40, "gen_tokens": 960690, "wall_s": 5643.239820480347, "tok_per_s": 170.23731589670896, "acc": 0.42, "cap_rate": 0.58}
+EXIT 0 1796819566

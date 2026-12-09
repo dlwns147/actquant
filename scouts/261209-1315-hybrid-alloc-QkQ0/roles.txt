@@ -1,0 +1,1 @@
+codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation

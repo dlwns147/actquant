@@ -1,0 +1,599 @@
+{
+ "models": {
+  "4B": {
+   "arms": {
+    "rtn8": {
+     "n": 300,
+     "acc": 0.17666666666666667,
+     "cap_rate": 0.8233333333333334,
+     "acc_any_answer_stored_style": 0.38,
+     "tok_median": 4096.0,
+     "tok_mean": 3697.193333333333,
+     "stop_token_counts": {
+      "None": 247,
+      "248046": 53
+     },
+     "ent_mean": 0.4810995991031329,
+     "margin_median": 5.125,
+     "ent_mean_correct": 0.26252766937579747,
+     "ent_mean_wrong": 0.5279996488017109,
+     "margin_median_correct": 8.5,
+     "margin_median_wrong": 4.25,
+     "repeat_ratio_mean": 0.12917568232377666,
+     "ftypes": {
+      "cap_open_think": 246,
+      "correct": 53,
+      "cap_after_think": 1
+     },
+     "measured": {
+      "layers": 24,
+      "bytes_total_all_layers": 526909440,
+      "values_total": 503316480,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 13172736.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 5644.501352548599,
+     "tok_per_s": 196.50238891327294,
+     "peak_mem_GiB": 15.57940673828125
+    },
+    "weyl8": {
+     "n": 300,
+     "acc": 0.42,
+     "cap_rate": 0.58,
+     "acc_any_answer_stored_style": 0.57,
+     "tok_median": 4096.0,
+     "tok_mean": 3202.3,
+     "stop_token_counts": {
+      "None": 174,
+      "248046": 126
+     },
+     "ent_mean": 0.495527202685674,
+     "margin_median": 4.75,
+     "ent_mean_correct": 0.3243376404520065,
+     "ent_mean_wrong": 0.6194920580962608,
+     "margin_median_correct": 8.0,
+     "margin_median_wrong": 3.5,
+     "repeat_ratio_mean": 0.09281433349642157,
+     "ftypes": {
+      "correct": 126,
+      "cap_open_think": 167,
+      "cap_after_think": 7
+     },
+     "measured": {
+      "layers": 24,
+      "bytes_total_all_layers": 526909440,
+      "values_total": 503316480,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 13172736.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 5643.239820480347,
+     "tok_per_s": 170.23731589670896,
+     "peak_mem_GiB": 15.57940673828125
+    },
+    "ef8": {
+     "n": 300,
+     "acc": 0.48,
+     "cap_rate": 0.5133333333333333,
+     "acc_any_answer_stored_style": 0.6266666666666667,
+     "tok_median": 4096.0,
+     "tok_mean": 2979.95,
+     "stop_token_counts": {
+      "None": 154,
+      "248046": 146
+     },
+     "ent_mean": 0.4257954911887646,
+     "margin_median": 5.75,
+     "ent_mean_correct": 0.2771878650205003,
+     "ent_mean_wrong": 0.5629717614979316,
+     "margin_median_correct": 9.0625,
+     "margin_median_wrong": 3.875,
+     "repeat_ratio_mean": 0.0861192301815795,
+     "ftypes": {
+      "correct": 144,
+      "cap_open_think": 146,
+      "cap_after_think": 8,
+      "wrong_number": 2
+     },
+     "measured": {
+      "layers": 24,
+      "bytes_total_all_layers": 1533542400,
+      "values_total": 503316480,
+      "bits_per_value": 24.375,
+      "bytes_per_seq": 38338560.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 6750.317968130112,
+     "tok_per_s": 132.43598364117364,
+     "peak_mem_GiB": 16.51690673828125
+    },
+    "ef62": {
+     "n": 300,
+     "acc": 0.10666666666666667,
+     "cap_rate": 0.8933333333333333,
+     "acc_any_answer_stored_style": 0.2733333333333333,
+     "tok_median": 4096.0,
+     "tok_mean": 3852.4933333333333,
+     "stop_token_counts": {
+      "None": 268,
+      "248046": 32
+     },
+     "ent_mean": 0.5363259686529637,
+     "margin_median": 4.375,
+     "ent_mean_correct": 0.2675229930318892,
+     "ent_mean_wrong": 0.5684218463390621,
+     "margin_median_correct": 8.375,
+     "margin_median_wrong": 4.0625,
+     "repeat_ratio_mean": 0.1322919147302842,
+     "ftypes": {
+      "correct": 32,
+      "cap_open_think": 266,
+      "cap_after_think": 2
+     },
+     "measured": {
+      "layers": 24,
+      "bytes_total_all_layers": 526909440,
+      "values_total": 503316480,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 13172736.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 6811.411011457443,
+     "tok_per_s": 169.67820588948774,
+     "peak_mem_GiB": 17.501742362976074
+    },
+    "pace48": {
+     "n": 300,
+     "acc": 0.4266666666666667,
+     "cap_rate": 0.5733333333333334,
+     "acc_any_answer_stored_style": 0.57,
+     "tok_median": 4096.0,
+     "tok_mean": 3179.82,
+     "stop_token_counts": {
+      "None": 172,
+      "248046": 128
+     },
+     "ent_mean": 0.4359987206757069,
+     "margin_median": 5.5,
+     "ent_mean_correct": 0.28689329500775784,
+     "ent_mean_wrong": 0.5469608979169712,
+     "margin_median_correct": 8.75,
+     "margin_median_wrong": 4.125,
+     "repeat_ratio_mean": 0.0957532494011554,
+     "ftypes": {
+      "correct": 128,
+      "cap_open_think": 163,
+      "cap_after_think": 9
+     },
+     "measured": {
+      "bits_per_value": 6.4375,
+      "bytes_per_seq": 10125312.0,
+      "basis": "statequant.report formula over the calibrated masks"
+     },
+     "wall_s": 4597.004768133163,
+     "tok_per_s": 207.51468578254185,
+     "peak_mem_GiB": 15.580150604248047
+    },
+    "fp": {
+     "n": 300,
+     "acc": 0.47,
+     "cap_rate": 0.53,
+     "acc_any_answer_stored_style": 0.6133333333333333,
+     "tok_median": 4096.0,
+     "tok_mean": 3059.346666666667,
+     "stop_token_counts": {
+      "None": 159,
+      "248046": 141
+     },
+     "ent_mean": 0.4328582337498665,
+     "margin_median": 5.75,
+     "ent_mean_correct": 0.28614601503449977,
+     "ent_mean_wrong": 0.5629615220446257,
+     "margin_median_correct": 8.625,
+     "margin_median_wrong": 3.875,
+     "repeat_ratio_mean": 0.08424929009653093,
+     "ftypes": {
+      "correct": 141,
+      "cap_open_think": 150,
+      "cap_after_think": 9
+     },
+     "measured": null,
+     "wall_s": 4295.158328056335,
+     "tok_per_s": 213.6833918332712,
+     "peak_mem_GiB": 15.57940673828125
+    }
+   },
+   "rule": {
+    "n": 300,
+    "counts": {
+     "rtn8": 53,
+     "weyl8": 126,
+     "ef8": 144,
+     "ef62": 32,
+     "pace48": 128
+    },
+    "cap_counts": {
+     "rtn8": 247,
+     "weyl8": 174,
+     "ef8": 154,
+     "ef62": 268,
+     "pace48": 172
+    },
+    "acc": {
+     "rtn8": 0.17666666666666667,
+     "weyl8": 0.42,
+     "ef8": 0.48,
+     "ef62": 0.10666666666666667,
+     "pace48": 0.4266666666666667
+    },
+    "cap_rate": {
+     "rtn8": 0.8233333333333334,
+     "weyl8": 0.58,
+     "ef8": 0.5133333333333333,
+     "ef62": 0.8933333333333333,
+     "pace48": 0.5733333333333334
+    },
+    "gap_ef8_rtn8": {
+     "diff": 0.30333333333333334,
+     "diff_count": 91,
+     "ci95": [
+      0.24666666666666667,
+      0.36333333333333334
+     ]
+    },
+    "gain_weyl8_rtn8": {
+     "diff": 0.24333333333333335,
+     "diff_count": 73,
+     "ci95": [
+      0.18666666666666668,
+      0.3
+     ]
+    },
+    "R": 0.8021978021978022,
+    "R_ci95": [
+     0.6309523809523809,
+     1.0109920634920635
+    ],
+    "R_zero_denominator_resamples": 0,
+    "R_negative_denominator_resamples": 0,
+    "R_zero_denominator_convention": "zero-denominator resamples count as -inf for the lower and +inf for the upper percentile",
+    "precondition_met": true,
+    "cap_rule_met": false,
+    "R_point_win": true,
+    "R_point_kill": false,
+    "phase_identity_ok": true,
+    "decision": "HOLD",
+    "weyl8_minus_ef62": {
+     "diff": 0.31333333333333335,
+     "diff_count": 94,
+     "ci95": [
+      0.25666666666666665,
+      0.37
+     ]
+    },
+    "weyl8_minus_pace48": {
+     "diff": -0.006666666666666667,
+     "diff_count": -2,
+     "ci95": [
+      -0.07,
+      0.056666666666666664
+     ]
+    },
+    "ef_dominated_at_matched_bytes": true
+   },
+   "fp_reference": {
+    "acc": 0.47,
+    "ci95": [
+     0.41333333333333333,
+     0.5266666666666666
+    ],
+    "E0054_4B_fp_capped_wrong": 0.41,
+    "E0054_4B_fp_stored": 0.585,
+    "note": "E-0054: 200 other test items, batch-seeded T 1.0, capped = wrong / stored scoring (E-0063 item 2)"
+   }
+  },
+  "2B": {
+   "arms": {
+    "rtn8": {
+     "n": 300,
+     "acc": 0.03333333333333333,
+     "cap_rate": 0.9666666666666667,
+     "acc_any_answer_stored_style": 0.12666666666666668,
+     "tok_median": 4096.0,
+     "tok_mean": 4007.17,
+     "stop_token_counts": {
+      "None": 290,
+      "248046": 10
+     },
+     "ent_mean": 0.7422425577541193,
+     "margin_median": 2.875,
+     "ent_mean_correct": 0.3567206636071205,
+     "ent_mean_wrong": 0.7555364161729813,
+     "margin_median_correct": 6.9375,
+     "margin_median_wrong": 2.8125,
+     "repeat_ratio_mean": 0.17149889234796253,
+     "ftypes": {
+      "cap_open_think": 289,
+      "correct": 10,
+      "cap_open_think+loop": 1
+     },
+     "measured": {
+      "layers": 18,
+      "bytes_total_all_layers": 197591040,
+      "values_total": 188743680,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 4939776.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 4492.167374372482,
+     "tok_per_s": 267.61046501922254,
+     "peak_mem_GiB": 6.789383888244629
+    },
+    "weyl8": {
+     "n": 300,
+     "acc": 0.05,
+     "cap_rate": 0.95,
+     "acc_any_answer_stored_style": 0.16,
+     "tok_median": 4096.0,
+     "tok_mean": 3977.38,
+     "stop_token_counts": {
+      "None": 285,
+      "248046": 15
+     },
+     "ent_mean": 0.7033658895393212,
+     "margin_median": 3.125,
+     "ent_mean_correct": 0.4391937603553136,
+     "ent_mean_wrong": 0.7172696858121638,
+     "margin_median_correct": 5.5,
+     "margin_median_wrong": 3.125,
+     "repeat_ratio_mean": 0.23414894640752323,
+     "ftypes": {
+      "cap_open_think": 272,
+      "cap_open_think+loop": 13,
+      "correct": 15
+     },
+     "measured": {
+      "layers": 18,
+      "bytes_total_all_layers": 197591040,
+      "values_total": 188743680,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 4939776.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 4487.865655660629,
+     "tok_per_s": 265.87560581163495,
+     "peak_mem_GiB": 6.789383888244629
+    },
+    "ef8": {
+     "n": 300,
+     "acc": 0.16666666666666666,
+     "cap_rate": 0.8333333333333334,
+     "acc_any_answer_stored_style": 0.3433333333333333,
+     "tok_median": 4096.0,
+     "tok_mean": 3752.7,
+     "stop_token_counts": {
+      "None": 250,
+      "248046": 50
+     },
+     "ent_mean": 0.6731665907303492,
+     "margin_median": 3.0,
+     "ent_mean_correct": 0.41026034474372863,
+     "ent_mean_wrong": 0.7257478399276733,
+     "margin_median_correct": 6.125,
+     "margin_median_wrong": 2.75,
+     "repeat_ratio_mean": 0.1073814946179292,
+     "ftypes": {
+      "cap_open_think": 246,
+      "correct": 50,
+      "cap_after_think": 4
+     },
+     "measured": {
+      "layers": 18,
+      "bytes_total_all_layers": 575078400,
+      "values_total": 188743680,
+      "bits_per_value": 24.375,
+      "bytes_per_seq": 14376960.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 4387.9668073654175,
+     "tok_per_s": 256.5675743285644,
+     "peak_mem_GiB": 7.140946388244629
+    },
+    "ef62": {
+     "n": 300,
+     "acc": 0.01,
+     "cap_rate": 0.99,
+     "acc_any_answer_stored_style": 0.06,
+     "tok_median": 4096.0,
+     "tok_mean": 4072.2166666666667,
+     "stop_token_counts": {
+      "None": 297,
+      "248046": 3
+     },
+     "ent_mean": 0.7977518010139465,
+     "margin_median": 2.75,
+     "ent_mean_correct": 0.3088274896144867,
+     "ent_mean_wrong": 0.8026904304220219,
+     "margin_median_correct": 7.75,
+     "margin_median_wrong": 2.75,
+     "repeat_ratio_mean": 0.18733585422268262,
+     "ftypes": {
+      "cap_open_think": 296,
+      "cap_after_think": 1,
+      "correct": 3
+     },
+     "measured": {
+      "layers": 18,
+      "bytes_total_all_layers": 197591040,
+      "values_total": 188743680,
+      "bits_per_value": 8.375,
+      "bytes_per_seq": 4939776.0,
+      "roundtrip_ok_all": true,
+      "basis": "packed tensors nbytes (measured at store 64, first batch)"
+     },
+     "wall_s": 4474.228935718536,
+     "tok_per_s": 273.04481231329913,
+     "peak_mem_GiB": 7.492508888244629
+    },
+    "pace48": {
+     "n": 300,
+     "acc": 0.11,
+     "cap_rate": 0.89,
+     "acc_any_answer_stored_style": 0.2833333333333333,
+     "tok_median": 4096.0,
+     "tok_mean": 3897.59,
+     "stop_token_counts": {
+      "None": 267,
+      "248046": 33
+     },
+     "ent_mean": 0.7110770158469677,
+     "margin_median": 2.875,
+     "ent_mean_correct": 0.3964707205692927,
+     "ent_mean_wrong": 0.7499609399824106,
+     "margin_median_correct": 6.375,
+     "margin_median_wrong": 2.75,
+     "repeat_ratio_mean": 0.12010512604050164,
+     "ftypes": {
+      "cap_open_think": 267,
+      "correct": 33
+     },
+     "measured": {
+      "bits_per_value": 6.6875,
+      "bytes_per_seq": 3944448.0,
+      "basis": "statequant.report formula over the calibrated masks"
+     },
+     "wall_s": 3528.1407520771027,
+     "tok_per_s": 331.4144990705425,
+     "peak_mem_GiB": 6.789667129516602
+    },
+    "fp": {
+     "n": 300,
+     "acc": 0.16666666666666666,
+     "cap_rate": 0.83,
+     "acc_any_answer_stored_style": 0.35333333333333333,
+     "tok_median": 4096.0,
+     "tok_mean": 3727.34,
+     "stop_token_counts": {
+      "None": 249,
+      "248046": 51
+     },
+     "ent_mean": 0.6603875691692035,
+     "margin_median": 3.0,
+     "ent_mean_correct": 0.37370530128479,
+     "ent_mean_wrong": 0.7177240227460862,
+     "margin_median_correct": 6.6875,
+     "margin_median_wrong": 2.875,
+     "repeat_ratio_mean": 0.11120284796121561,
+     "ftypes": {
+      "cap_open_think": 243,
+      "cap_after_think": 6,
+      "correct": 50,
+      "wrong_number": 1
+     },
+     "measured": null,
+     "wall_s": 3166.659291267395,
+     "tok_per_s": 353.1172434886296,
+     "peak_mem_GiB": 6.789383888244629
+    }
+   },
+   "rule": {
+    "n": 300,
+    "counts": {
+     "rtn8": 10,
+     "weyl8": 15,
+     "ef8": 50,
+     "ef62": 3,
+     "pace48": 33
+    },
+    "cap_counts": {
+     "rtn8": 290,
+     "weyl8": 285,
+     "ef8": 250,
+     "ef62": 297,
+     "pace48": 267
+    },
+    "acc": {
+     "rtn8": 0.03333333333333333,
+     "weyl8": 0.05,
+     "ef8": 0.16666666666666666,
+     "ef62": 0.01,
+     "pace48": 0.11
+    },
+    "cap_rate": {
+     "rtn8": 0.9666666666666667,
+     "weyl8": 0.95,
+     "ef8": 0.8333333333333334,
+     "ef62": 0.99,
+     "pace48": 0.89
+    },
+    "gap_ef8_rtn8": {
+     "diff": 0.13333333333333333,
+     "diff_count": 40,
+     "ci95": [
+      0.09325000000000007,
+      0.17666666666666667
+     ]
+    },
+    "gain_weyl8_rtn8": {
+     "diff": 0.016666666666666666,
+     "diff_count": 5,
+     "ci95": [
+      -0.01,
+      0.04666666666666667
+     ]
+    },
+    "R": 0.125,
+    "R_ci95": [
+     -0.0975609756097561,
+     0.3333333333333333
+    ],
+    "R_zero_denominator_resamples": 0,
+    "R_negative_denominator_resamples": 0,
+    "R_zero_denominator_convention": "zero-denominator resamples count as -inf for the lower and +inf for the upper percentile",
+    "precondition_met": true,
+    "cap_rule_met": false,
+    "R_point_win": false,
+    "R_point_kill": true,
+    "phase_identity_ok": true,
+    "decision": "KILL",
+    "weyl8_minus_ef62": {
+     "diff": 0.04,
+     "diff_count": 12,
+     "ci95": [
+      0.013333333333333334,
+      0.06666666666666667
+     ]
+    },
+    "weyl8_minus_pace48": {
+     "diff": -0.06,
+     "diff_count": -18,
+     "ci95": [
+      -0.09666666666666666,
+      -0.023333333333333334
+     ]
+    },
+    "ef_dominated_at_matched_bytes": true
+   },
+   "fp_reference": {
+    "acc": 0.16666666666666666,
+    "ci95": [
+     0.12666666666666668,
+     0.21
+    ],
+    "E0054_4B_fp_capped_wrong": 0.41,
+    "E0054_4B_fp_stored": 0.585,
+    "note": "E-0054: 200 other test items, batch-seeded T 1.0, capped = wrong / stored scoring (E-0063 item 2)"
+   }
+  }
+ },
+ "problems": [],
+ "decision_4B": "HOLD"
+}
