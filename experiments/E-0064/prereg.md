@@ -13,8 +13,12 @@ transitions defeat the dither and EF (or PACE) stays the state quantizer.
   (i) a test-split loader reading E-0063's draw_ids (300 GSM8K TEST ids), checked against one known test question, and
   each decision arm required to cover exactly those 300 ids; (ii) code/aggregate.py implementing the paired 4B rule
   below, unit-tested on constructed WIN, KILL, HOLD and INCONCLUSIVE outcome tables; (iii) the completion scorer below;
-  (iv) Weyl phase generated from (layer, head, row, col, step) indices by a counter hash with no persistent table,
-  verified to give identical codes to E-0063's table version on 1 item (or the table's bytes counted at batch 1).
+  (iv) Weyl phase recomputed from its indices (the original coordinate phase and the store-index rotation, with
+  StateArm._u's casts preserved) with no persistent table, verified to give identical codes to E-0063's table version
+  on 1 item. Equal resident bytes (no table) is a PREREQUISITE for any C-0151 verdict: if code identity fails, the
+  run reports R for the table-backed implementation only and the C-0151 verdict is INCONCLUSIVE.
+  (v) Dev re-check before any verdict generation (review 2): the 40 E-0063 dev items (GSM8K train) re-run for rtn8 and
+  ef8 on 4B with the registered sampler and token-level scorer; the verdict run starts only if ef8 − rtn8 ≥ 0.10 there.
 - Depends on: E-0063 (done; feasibility conditions a-c met)
 - Where: gs15 GPUs 2, 5, 7 (released when the last arm writes its end line). Hardware: RTX PRO 6000, not A100/H200:
   the user moved all work to gs15 (D-040 "slurm 이 점검이라 gs15 에서 진행할거임", D-047, D-041); every arm runs on the
@@ -26,14 +30,14 @@ transitions defeat the dither and EF (or PACE) stays the state quantizer.
 
 ## Units and size
 300 fresh GSM8K test items (E-0063 verdict draw from the 1,119 not used by E-0054; disjoint from E-0063's 40 train-split
-dev items), thinking mode, 4,096-token cap identical across arms. Decoder: the model's recommended thinking sampler (temperature
-0.6, top_p 0.95, top_k 20, as E-0054 / E-0063 ran), with one seed per item shared by every arm (paired; arms diverge
-only where their logits differ). Scoring (review 1): generated token ids are recorded through the actual stop event;
+dev items), thinking mode, 4,096-token cap identical across arms. Decoder: temperature 1.0, top_p 0.95, top_k 20 (the sampler E-0063's
+run_dev.py ran), with the sampling generator seeded per item (seed = 64000 + item id), identical in every arm (paired;
+arms diverge only where their logits differ); the fp reference check uses the same decoder and scorer. Scoring (review 1): generated token ids are recorded through the actual stop event;
 an answer counts only when </think> was emitted, then EOS, before the 4,096 cap, and the final number parsed AFTER
 </think> equals the gold; everything else is wrong, split into cap-open-thinking, cap-after-thinking, no-number,
 wrong-number. Closure, EOS order and cap exhaustion are decided on token ids before any display truncation.
-Size: the dev gap (40 items, same sampler, capped = wrong: rtn8 4, ef8 19) and E-0054's 4B gap 0.27 suggest
-EF-8 − RTN-8 ≈ 0.25-0.35; the precision of R is taken from the joint bootstrap of (RTN, Weyl, EF) outcomes, not from a
+Size: E-0063's dev counts (rtn8 4, ef8 19 of 40, batch-seeded, stored scoring) and E-0054's 4B gap 0.27 only
+suggest EF-8 − RTN-8 ≈ 0.25-0.35 under the old protocol; the registered protocol's gap is checked by (v) first; the precision of R is taken from the joint bootstrap of (RTN, Weyl, EF) outcomes, not from a
 fixed denominator; the precondition below guards a small denominator.
 Levels: model ∈ {Qwen3.5-4B (primary, decides), Qwen3.5-2B (secondary, reported per level, does not decide)}.
 Weights and KV BF16; only the GDN recurrent state is quantized (conv state BF16), at every write (ingestion + decode).
@@ -52,7 +56,8 @@ R = (acc_weyl8 − acc_rtn8) / (acc_ef8 − acc_rtn8), paired bootstrap over ite
 The verdict is about Weyl-8's recovery of EF-8's gain only (review 1 issue 4): no conclusion about the cause (bias vs
 non-diagonal transitions) is drawn from it. ADOPTION as the T-4 8-bit state quantizer (review 1 issue 5) is a separate
 rule, needing WIN and also weyl8 − ef62 ≥ 0 (paired, lower 95% > −0.03) at the same 8.375 counted bits and
-weyl8 ≥ pace48 − 0.03 (paired); confined to 8 bits (no lower-bit Weyl is adopted from this test).
+weyl8 − pace48 > 0 (paired point estimate; its 95% interval reported), since pace48 is cheaper (6.4375 b); if
+PACE wins the paired comparison, PACE is kept at this cap. Confined to 8 bits (no lower-bit Weyl adopted from this test).
 - otherwise HOLD. Precondition: acc_ef8 − acc_rtn8 ≥ 0.10 with lower 95% > 0 (else INCONCLUSIVE, no claim change).
 Secondary (reported, not deciding): weyl8 − ef62 at equal bytes (if weyl8 > ef62 with lower 95% > 0, EF is dominated at
 matched bytes regardless of R); pace48 vs weyl8; 2B: R and its interval; failure types (capped thinking-open, loops,
@@ -90,3 +95,7 @@ Max 8 GPU-h (measured 3.3 GPU-h for 6 arms x 300 on 4B; 2B less); wall-clock ≤
   phase from a counter hash (no table) or its bytes counted.
 - Review 1 issue 7: rejected — the user moved all work to gs15 (D-040, D-041, D-047); arms are paired on one hardware.
 - Revision 1: 2026-12-09 09:55, before any verdict data.
+- Review 2 issues 1-3: accepted — sampler locked to run_dev.py's (T 1.0, top_p 0.95, top_k 20) with item-keyed seeds and
+  a dev re-check of the EF-RTN gap under the registered scorer as a start condition; table-free Weyl phase mandatory
+  (equal bytes is a verdict prerequisite); adoption needs a positive paired edge over the cheaper PACE.
+- Revision 2: 2026-12-09 10:00, before any verdict data.

@@ -1,0 +1,2 @@
+# Dispositions (PI 09:51)
+- K1 (PI-3r): Codex REJECT strong, strawman-rival: q rows exceed the write budget in attention layers (GQA); plain V sensitivity can win against random compute rows without accumulation. Not adopted. The accumulation account needs a time-split intervention (same W3 write rows applied only in prefill vs only in decode), not a row split; held as an idea for a later batch, not resubmitted now (3rd rejection of this line).

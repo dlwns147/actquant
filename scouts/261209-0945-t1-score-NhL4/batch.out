@@ -1,1 +1,6 @@
 proxy; rank correlation; benchmark; perplexity; downstream: 81 papers, newest 2026-12, 40 searches -> scouts/261209-0945-t1-score-NhL4/literature.md
+searches +6, refs 8, papers 8 -> map 263 rows
+searches +3, refs 5, papers 5 -> map 265 rows
+searches +6, refs 7, papers 7 -> map 270 rows
+searches +2, refs 2, papers 1 -> map 270 rows
+ended 09:51: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-0945-t1-score-NhL4

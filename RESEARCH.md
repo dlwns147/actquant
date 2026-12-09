@@ -13,7 +13,7 @@ Updated: 2026-12-09 13:00 KST
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- E-0064 (C-0151): review_1 7 blocking (6 accepted, hardware rejected: D-040) -> rev 1, review_2 running; exec_1 (opus, pid 178369) builds scorer/aggregate/loader + smoke on GPUs 2/5/7, stops at ready -> lock -> launch. PI-3r at Codex gate (kstk); T-1 scout batch NhL4 running.
+- E-0064 (C-0151): review_1 (6 acc, hw rejected: D-040), review_2 (3 acc) -> rev 2, review_3 running; exec_1 (opus, pid 178369) builds scorer/aggregate/loader + smoke on GPUs 2/5/7, stops at ready -> lock -> launch. PI-3r rejected (kstk; next form = prefill-vs-decode time split); T-1 batch NhL4: 2 candidates at Codex gate.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010), FwXU 1 (C-0151).
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
