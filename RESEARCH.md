@@ -8,10 +8,11 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit.  GPU 7 E-0055 fp16 + knapsack done; s0le relaunched 06:06 as E-0055-full-s0le-r2 (the original hung on a zombie pid) -> finalize -> audit. GPU 4 free -> E-0062 shard once its smoke passes. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
-  2B, state S8EF fixed; W AWQ+GPTQ via adapter, error ~1/2 of RTN) 4 jobs running, ETA 08:30-09:00 -> finalize.sh.
-- GPU 3 E-0062 (T-1 ground truth: E-0022 pool, 44 configs x 6 HELMET tasks, re-measured on gs15; ~17 GPU-h, more GPUs
-  join as E-0060 / E-0055 free) exec_1.
+- Runs (06:40 UTC): GPU 0 / 1 E-0060 r1 (TF anchor: A100 stored outputs vs gs15, 4 HELMET tasks x knap7 + 3 band draws,
+  FP16 ICL 50) exec_2 -> report. GPU 2 / 5 E-0061 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ adapter)
+  4 jobs, ETA 08:30-09:00 -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
+  ~17 GPU-h) exec_1 building -> GPU 4 joins as a shard once smoke passes. GPU 6 E-0057 32K -> finalize.sh -> audit.
+  GPU 7 E-0055 s0le-r2 (relaunched 06:06; original hung on a zombie pid) -> finalize -> audit.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010).
