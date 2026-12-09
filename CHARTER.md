@@ -76,6 +76,9 @@ solve
 
 - 2026-12-09 · hybrid · "하이브리드 모델 양자화에서 W/KV/state 가 seqlen (16, 32, 64, 128K), batch 에 따라 메모리를 얼마나 먹는지 분석해봐"
   - acted on: knowledge/hybrid_memory_model.md (Qwen3.5-2B, Qwen3.8-27B, Qwen3.6-35B-A3B; 16-128K x batch 1/4/16/64).
+- 2026-12-09 · hybrid · "왜 코덱을 쓰지 양자화등 많은 경량화가 있잖아"
+  - acted on (PI 15:10): the next T-4 allocation design puts non-quantization options (KV channel pruning / ThinK, KV eviction, state head pruning, low-rank state) in the menu next to bit widths, through the value gate after E-0068.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
