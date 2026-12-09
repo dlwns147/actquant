@@ -39,9 +39,9 @@ def main(raw_root, out):
                       per_doc_head_censored_frac=float(np.isinf(first).mean()),
                       windows={k: [int(round(a * h)), int(round(b * h))] for k, (a, b) in WINDOWS.items()})
     res["D_max"] = max(v["D"] for v in res.values() if isinstance(v, dict))
-    res["min_tokens_eligible"] = 4096 + 1024 + res["D_max"] + 1
-    res["note"] = ("eligibility uses the larger D of the two models so that one frozen panel serves both; +1 token for the "
-                   "last teacher-forced target")
+    res["min_tokens_eligible"] = 4096 + 1024 + res["D_max"]
+    res["note"] = ("eligibility uses the larger D of the two models so that one frozen panel serves both; the registered "
+                   "4096 + 1024 + D tokens (launch_2 issue 1: the final decode step has no target, no +1)")
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps({k: (v if not isinstance(v, dict) else {kk: v[kk] for kk in ("h", "D", "windows", "n_censored_heads")})
                       for k, v in res.items() if k != "note"}, indent=1))

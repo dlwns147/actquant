@@ -9,6 +9,12 @@ omitted there, R = -0.0005 and C = +0.0005 nats/token reported with intervals).
 Case D (exec_2, launch_1 issue 3): W20_40 as B (both sources below tau -> KILL) and in W5_10 the A pattern scaled to
 +0.0015 / +0.00045 / +0.00105 (below tau, T lo > 0, F_rm 0.70, F_car 0.70) -> revival flag 1 while the verdict is KILL;
 W5_10 gets no pricing label.
+exec_3 (launch_2): the synthetic streams now have the target-less final step (NLL NaN at S-1), no-op splices
+noop_fp / noop_pert on the first 4 documents over [T_r, T_r + 256) (NaN after) and noop_steps in run.json, as run70
+writes them. Gate cases (launch_2 issue 2): G1 one NaN at one tested no-op step, G2 one no-op value off by 1e-3,
+G3 a NaN in the reference pert stream inside the no-op window, G4 the no-op window cut to 255 steps: each must make
+aggregate.py exit 2 and write no per_unit.jsonl / metrics.json (a stale per_unit.jsonl placed in --out beforehand must
+be gone), and write sanity_failed.json.
 usage: python code/known_answer.py <out dir>
 """
 import json
@@ -24,7 +30,10 @@ a0, b0 = int(round(20 * h)), int(round(40 * h))
 WB = {"W20_40": (a0, b0), "W5_10": (int(round(5 * h)), int(round(10 * h)))}
 
 
-def make(raw, plant, seed):
+NOOP_DOCS, NOOP_STEPS = 4, 256
+
+
+def make(raw, plant, seed, breakage=None):
     """plant {source: {stream: excess}} in W20_40, or {window: {source: {stream: excess}}}."""
     if "pg19" in plant:
         plant = {"W20_40": plant}
@@ -45,15 +54,31 @@ def make(raw, plant, seed):
         if s != "pert":
             x[:, :TR] = np.nan
         arr[f"{s}.nll"] = x
+    for k in arr:
+        arr[k][:, S - 1] = np.nan                       # final decode step: no target in the document
+    for nm, ref in (("noop_fp", "fp.nll"), ("noop_pert", "pert.nll")):
+        x = np.full((NOOP_DOCS, S), np.nan, np.float32)
+        x[:, TR:TR + NOOP_STEPS] = arr[ref][:NOOP_DOCS, TR:TR + NOOP_STEPS]
+        arr[f"{nm}.nll"] = x
+    if breakage == "G1_noop_nan":
+        arr["noop_pert.nll"][2, TR + 200] = np.nan
+    elif breakage == "G2_noop_mismatch":
+        arr["noop_fp.nll"][1, TR + 17] += 1e-3
+    elif breakage == "G3_ref_nan":
+        arr["pert.nll"][0, TR + 100] = np.nan
+        arr["noop_pert.nll"][0, TR + 100] = np.nan
+    elif breakage == "G4_short_window":
+        arr["noop_fp.nll"][:, TR + NOOP_STEPS - 1] = np.nan
     full = {}
     for k, v in arr.items():
         s = k.split(".")[0]
         full[f"{s}.nll"] = v
-        full[f"{s}.margin"] = np.ones((n, S), np.float16)
-        full[f"{s}.argmax"] = np.zeros((n, S), np.int32)
+        full[f"{s}.margin"] = np.ones((len(v), S), np.float16)       # noop_*: NOOP_DOCS rows, as run70 writes
+        full[f"{s}.argmax"] = np.zeros((len(v), S), np.int32)
     docs = np.array([f"{src[i]}-{i}" for i in range(n)])
     np.savez_compressed(os.path.join(raw, "batch0.npz"), docs=docs, **full)
     json.dump(dict(model="4b", S=S, timing=[dict(batch=0, B=n, stream="fp", steps=S, sec=1.0)], gpu="none", max_mem_gb=0,
+                   noop="first", noop_steps=NOOP_STEPS,
                    docs=[dict(doc=d, source=d.split("-")[0]) for d in docs]), open(os.path.join(raw, "run.json"), "w"))
 
 
@@ -112,6 +137,20 @@ def main(out):
                          revival_expected=exp_revival[name], revival=rv, W5_10=w5, revival_ok=bool(rev_ok),
                          pass_=bool(c["verdict"] == exp and vals_ok and flag_ok and frac_ok and unpriced_ok and rev_ok))
         ok &= res[name]["pass_"]
+    # sanity-gate cases: aggregate must refuse (exit 2) and leave no verdict rows
+    for i, g in enumerate(("G1_noop_nan", "G2_noop_mismatch", "G3_ref_nan", "G4_short_window")):
+        raw, o = os.path.join(out, f"ka_raw_{g}"), os.path.join(out, f"ka_out_{g}")
+        make(raw, dict(pg19=A, freelaw=A), 10 + i, breakage=g)
+        os.makedirs(o, exist_ok=True)
+        open(os.path.join(o, "per_unit.jsonl"), "w").write('{"stale": 1}\n')
+        p = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "aggregate.py"), "--raw", f"4b={raw}",
+                            "--clock", clock, "--out", o], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        written = [f for f in ("per_unit.jsonl", "metrics.json", "outputs.jsonl") if os.path.exists(os.path.join(o, f))]
+        sf = os.path.join(o, "sanity_failed.json")
+        fails = json.load(open(sf))["failures"] if os.path.exists(sf) else None
+        res[g] = dict(rc=p.returncode, files_written=written, failures=fails,
+                      pass_=bool(p.returncode == 2 and not written and fails))
+        ok &= res[g]["pass_"]
     res["all_pass"] = bool(ok)
     json.dump(res, open(os.path.join(out, "known_answer.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))

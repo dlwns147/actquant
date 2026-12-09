@@ -1,0 +1,6 @@
+panel v2 (exec_2, L=10497) vs v3 (exec_3, L=10496)
+same doc list, same order: True n 345 345
+same eligible_not_drawn: True
+counts equal: True | dev equal: True
+panel_ids shape v2 (345, 10497) v3 (345, 10496) v3 == v2[:, :10496]: True meta equal: True
+dev_ids shape v2 (2, 10497) v3 (2, 10496) v3 == v2[:, :10496]: True meta equal: True

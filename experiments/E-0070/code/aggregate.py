@@ -20,6 +20,13 @@ Registered (prereg 'Primary metric and rule'):
   The same claim rule is reported (never deciding) at W20_40 for the 2B level and the wpert family.
   Revival flag (W5_10, from the KILL row of the decision table): 1 iff on BOTH sources T lo > 0 and carrier DOMINANT-KV
   (no pricing floor). Computed directly from the two sources' W5_10 T intervals and carrier labels.
+Sanity gate (launch_2 issue 2; runs BEFORE anything is written): for every model, the no-op splices noop_fp and
+  noop_pert must exist and, for EVERY tested document, have finite NLLs identical (bit for bit) to the reference stream
+  over the FULL no-op window [T_r, T_r + noop_steps) (noop_steps from run.json); the reference must be finite there too;
+  fp must be identical across the main / w processes (when two are given); the step-0 excess of pert / wpert must be 0;
+  every window mean must be over finite steps only. With --expect_n / --expect_streams also the document count and the
+  stream set. If any check fails: per_unit.jsonl / metrics.json / outputs.jsonl are NOT written (stale copies in --out
+  are removed at the start), <out>/sanity_failed.json lists the failures, exit code 2.
 Per-unit decision flags (score.py rows): verdict_win_flag / verdict_kill_flag, group 'all', one line per 4B panel
 document, value = the claim's flag (1 / 0), by {model, source}.
 """
@@ -154,7 +161,23 @@ def win_bounds(h, k1, k2):
 
 
 def wmean(x, a, b):
-    return np.nanmean(x[:, TR + a:TR + b], 1)
+    seg = x[:, TR + a:TR + b]
+    assert np.isfinite(seg).all(), f"non-finite excess NLL inside window [{a}, {b})"
+    return seg.mean(1)
+
+
+def noop_check(D, nm, ref, ns):
+    """Full-window no-op check: every tested document, every step of [T_r, T_r + ns): both finite and identical."""
+    x = D[f"{nm}.nll"]
+    k = len(x)
+    xw, yw = x[:, TR:TR + ns], D[f"{ref}.nll"][:k, TR:TR + ns]
+    fin_x, fin_y = np.isfinite(xw), np.isfinite(yw)
+    same = bool(xw.shape == (k, ns) and fin_x.all() and fin_y.all() and np.array_equal(xw, yw))
+    am_same = bool(np.array_equal(D[f"{nm}.argmax"][:, TR:TR + ns], D[f"{ref}.argmax"][:k, TR:TR + ns]))
+    d = np.abs(xw - yw)
+    return dict(docs=int(k), window=[TR, TR + ns], steps=int(ns), nonfinite_noop=int((~fin_x).sum()),
+                nonfinite_ref=int((~fin_y).sum()), identical=bool(same and am_same and k > 0), argmax_identical=am_same,
+                max_abs_diff=float(np.nanmax(d)) if np.isfinite(d).any() else None)
 
 
 def main():
@@ -164,8 +187,13 @@ def main():
     ap.add_argument("--panel", default="", help="panel.json (source of every doc); default: from run.json meta")
     ap.add_argument("--out", required=True)
     ap.add_argument("--docs", default="", help="ids .pt for quoted examples (optional)")
+    ap.add_argument("--expect_n", type=int, default=0, help="required n_docs per model (0 = not checked)")
+    ap.add_argument("--expect_streams", default="", help="comma list: required stream set per model")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    for f in ("per_unit.jsonl", "metrics.json", "outputs.jsonl", "sanity_failed.json"):
+        if os.path.exists(os.path.join(a.out, f)):
+            os.remove(os.path.join(a.out, f))          # no stale verdict rows survive a failed gate
     clock = json.load(open(a.clock))
     KS = {"W20_40": (20, 40), "W2_5": (2, 5), "W5_10": (5, 10), "W10_20": (10, 20)}
     M = dict(tau=TAU, nboot=NBOOT, boot_seed=BSEED, models={})
@@ -181,7 +209,7 @@ def main():
         S = run["S"]
         W = {k: win_bounds(h, *v) for k, v in KS.items()}
         for k, (lo, hi) in W.items():
-            assert TR + hi <= S, f"{m}: window {k} {lo, hi} past the decode horizon S={S}"
+            assert TR + hi <= S - 1, f"{m}: window {k} {lo, hi} reaches the target-less final step S-1={S - 1}"
         fp = D["fp.nll"]
         streams = [s for s in ("pert", "kvswap", "recip", "wpert", "wkvswap", "wrecip") if f"{s}.nll" in D]
         ex = {s: D[f"{s}.nll"] - fp for s in streams}
@@ -189,20 +217,40 @@ def main():
         MM = dict(h=h, S=S, windows=W, n_docs=len(docs), sources={s: int((src == s).sum()) for s in sorted(set(src))},
                   streams=streams, gpu=run["gpu"], max_mem_gb=run["max_mem_gb"], batch=run.get("batch"))
         # sanity
-        san = {}
+        san, fails = {}, []
+        ns = int(run["noop_steps"])
         for nm, ref in (("noop_fp", "fp"), ("noop_pert", "pert")):
-            if f"{nm}.nll" in D:
-                k = len(D[f"{nm}.nll"])
-                x, y = D[f"{nm}.nll"][:, TR:], D[f"{ref}.nll"][:k, TR:]
-                ok = np.isfinite(x)
-                san[nm] = dict(docs=k, steps=int(ok[0].sum()), identical=bool(np.array_equal(x[ok], y[ok])),
-                               max_abs_diff=float(np.abs(x[ok] - y[ok]).max()))
+            if f"{nm}.nll" not in D or ref not in ("fp",) + tuple(streams):
+                fails.append(f"{m}: {nm} missing")
+                continue
+            san[nm] = noop_check(D, nm, ref, ns)
+            if not san[nm]["identical"]:
+                fails.append(f"{m}: {nm} not finite+identical over [{TR}, {TR + ns}): {san[nm]}")
         san["fp_equal_across_processes"] = D["_fp_equal_across_processes"]
-        san["step0_excess_pert_maxabs"] = float(np.abs(ex["pert"][:, 0]).max())
-        if "wpert" in ex:
-            san["step0_excess_wpert_maxabs"] = float(np.abs(ex["wpert"][:, 0]).max())
+        if len(raw.split("+")) > 1 and san["fp_equal_across_processes"] is not True:
+            fails.append(f"{m}: fp differs across processes")
+        for s in ("pert", "wpert"):
+            if s in ex:
+                v = ex[s][:, 0]
+                san[f"step0_excess_{s}_maxabs"] = float(np.abs(v).max()) if np.isfinite(v).all() else None
+                if san[f"step0_excess_{s}_maxabs"] != 0.0:
+                    fails.append(f"{m}: step-0 excess of {s} not 0 ({san[f'step0_excess_{s}_maxabs']})")
         san["splice_nan_before_TR"] = bool(np.isnan(D["kvswap.nll"][:, :TR]).all())
+        san["final_step_nll_nan"] = bool(np.isnan(fp[:, S - 1]).all())     # the target-less final step
+        san["fp_finite_before_final_step"] = bool(np.isfinite(fp[:, :S - 1]).all())
+        if not san["fp_finite_before_final_step"]:
+            fails.append(f"{m}: fp NLL non-finite before the final step")
+        if a.expect_n and len(docs) != a.expect_n:
+            fails.append(f"{m}: n_docs {len(docs)} != {a.expect_n}")
+        if a.expect_streams and set(streams) != set(a.expect_streams.split(",")):
+            fails.append(f"{m}: streams {streams} != {a.expect_streams}")
+        san["gate_pass"] = not fails
         MM["sanity"] = san
+        if fails:
+            json.dump(dict(failures=fails, sanity=san, model=m), open(os.path.join(a.out, "sanity_failed.json"), "w"),
+                      indent=1, default=float)
+            print("SANITY GATE FAILED (nothing written):\n" + "\n".join(fails), flush=True)
+            raise SystemExit(2)
         # per-doc window excess
         E = {s: {w: wmean(ex[s], *W[w]) for w in W} for s in streams}
         Epre = {s: np.nanmean(ex[s][:, :TR], 1) for s in streams if s in ("pert", "wpert")}

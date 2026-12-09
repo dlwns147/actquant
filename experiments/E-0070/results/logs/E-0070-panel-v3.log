@@ -1,0 +1,18 @@
+{
+ "L": 10496,
+ "counts": {
+  "pg19_frame": 150,
+  "pg19_excluded_e69_overlap": 0,
+  "pg19_eligible": 145,
+  "freelaw_frame": 5094,
+  "freelaw_excluded_e69": 33,
+  "freelaw_tokenized": 5061,
+  "freelaw_eligible": 360,
+  "pg19_panel": 145,
+  "freelaw_panel": 200
+ },
+ "dev": [
+  "devpg-111137",
+  "devpg-117493"
+ ]
+}

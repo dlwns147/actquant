@@ -3,7 +3,9 @@
 BF16 weights / KV, FP32 recurrent states, sdpa. Per batch of documents (equal length, no padding):
   prefill P = 4096 tokens in FP (one prefill; its cache deep-copied for every stream);
   teacher-forced decode of S = T_r + D steps (T_r = 1024, D from results/clock.json): step i feeds token P+i and
-  scores token P+i+1.
+  scores token P+i+1. A document has P + S tokens (launch_2 issue 1: eligibility 4096 + 1024 + 5376 = 10,496): the
+  final step S-1 has no target inside the window, so its NLL stays NaN (margin / argmax are still recorded). No
+  registered window reaches that step (the last one ends at T_r + 40h <= S - 256).
 Streams (lockstep = same batch, same inputs / positions, run one after another with snapshots at T_r):
   fp       FP stream; snapshot of its cache before step T_r.
   pert     layer-0 GDN recurrent state stored at 4-bit RTN (groups of 128 along d_v, E-0064 / E-0069 grid) after every
@@ -118,7 +120,8 @@ class Rec:
 
     def add(self, i, logits, tgt):
         lf = logits.float()
-        self.nll[:, i] = torch.logsumexp(lf, -1) - lf.gather(1, tgt[:, None])[:, 0]
+        if tgt is not None:                       # tgt None: final step, no next token in the document (NLL NaN)
+            self.nll[:, i] = torch.logsumexp(lf, -1) - lf.gather(1, tgt[:, None])[:, 0]
         t2 = lf.topk(2, -1)
         self.margin[:, i] = t2.values[:, 0] - t2.values[:, 1]
         self.argmax[:, i] = t2.indices[:, 0].int()
@@ -172,7 +175,7 @@ def run_stream(model, cache, ids, start, S, layers=(), bits=0, release_from=None
                 if snap:
                     out_snap = copy.deepcopy(cache)
             logits = model(input_ids=ids[:, P + i:P + i + 1], past_key_values=cache, use_cache=True).logits[:, -1]
-            rec.add(i, logits, ids[:, P + i + 1])
+            rec.add(i, logits, ids[:, P + i + 1] if P + i + 1 < ids.shape[1] else None)
             if layers and i < TR:
                 for l in layers:
                     st = cache.layers[l].recurrent_states[0]
@@ -222,7 +225,7 @@ def main():
     else:
         sel = list(range(len(meta)))
     S = a.clock_steps if a.mode == "clock" else TR + a.D
-    assert d["ids"].shape[1] >= P + S + 1, (d["ids"].shape, P + S + 1)
+    assert d["ids"].shape[1] >= P + S, (d["ids"].shape, P + S)
     model = load(a.model)
     gdn = gdn_modules(model)
     wswap = WSwap(model, a.wq) if (a.wq and a.mode == "main") else None
@@ -233,7 +236,7 @@ def main():
         if os.path.exists(fn):                      # resume after an interruption (same panel order, same batch size)
             done.append(bi)
             continue
-        ids = d["ids"][idx, :P + S + 1].cuda()
+        ids = d["ids"][idx, :P + S].cuda()             # P + S tokens: the last decode step has no target
         B = len(idx)
         torch.cuda.synchronize(); t0 = time.time()
         base = model(input_ids=ids[:, :P], use_cache=True, logits_to_keep=1).past_key_values
@@ -285,7 +288,7 @@ def main():
     json.dump(dict(model=a.model, mode=a.mode, arms=a.arms, S=S, D=a.D, TR=TR, P=P, timing=timing, resumed_batches=done,
                    gpu=torch.cuda.get_device_name(), max_mem_gb=torch.cuda.max_memory_allocated() / 2**30,
                    wq=a.wq, wq_rel_err=dict(zip(WQ_NAMES, wswap.rel_err)) if wswap else None,
-                   batch=a.batch, docs=[meta[j] for j in sel]),
+                   batch=a.batch, noop=a.noop, noop_steps=a.noop_steps, docs=[meta[j] for j in sel]),
               open(os.path.join(a.out, "run.json"), "w"), indent=1)
     print("DONE", flush=True)
 

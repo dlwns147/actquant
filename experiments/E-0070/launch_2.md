@@ -1,0 +1,7 @@
+```launch
+ok_to_launch: false
+code_sha256: e08db234e32393141a2a4d5671fa2bbefcb8d163525a3dc9cf2fed5d582f31ba
+issues:
+- {where: "code/clock.py:main, code/panel.py:main", registered: "Documents with at least 4,096 + 1,024 + 5,376 = 10,496 tokens qualify for the seeded draw.", computed: "The eligibility cutoff is 10,497 tokens because run70.py requests a next-token target for the final decode step, beyond every scored window.", flip: "An in-frame document of exactly 10,496 tokens is excluded before the seed-70070 draw. If present, it can change the panel and either verdict flag.", fix: "Use 10,496 tokens for eligibility, allow the final decode step to have no target when the document ends there, and regenerate the seeded panel."}
+- {where: "code/aggregate.py:main (no-op check), code/finalize.sh", registered: "The no-op splice must reproduce the reference NLL at every tested step before scoring.", computed: "The check selects positions where the no-op NLL is finite. A NaN at a tested step is skipped even when the reference is finite. The aggregate also writes per_unit.jsonl before finalize.sh enforces the check.", flip: "A partially non-finite no-op can pass finalization. Even a detected mismatch leaves WIN/KILL flags readable by score.py, which does not check finalize.done.", fix: "Require finite, identical NLLs across the full 256-step no-op window for every tested document, and publish the verdict rows only after the sanity checks pass."}
+```

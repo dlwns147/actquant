@@ -419,5 +419,37 @@
   "revival_ok": true,
   "pass_": true
  },
+ "G1_noop_nan": {
+  "rc": 2,
+  "files_written": [],
+  "failures": [
+   "4b: noop_pert not finite+identical over [1024, 1280): {'docs': 4, 'window': [1024, 1280], 'steps': 256, 'nonfinite_noop': 1, 'nonfinite_ref': 0, 'identical': False, 'argmax_identical': True, 'max_abs_diff': 0.0}"
+  ],
+  "pass_": true
+ },
+ "G2_noop_mismatch": {
+  "rc": 2,
+  "files_written": [],
+  "failures": [
+   "4b: noop_fp not finite+identical over [1024, 1280): {'docs': 4, 'window': [1024, 1280], 'steps': 256, 'nonfinite_noop': 0, 'nonfinite_ref': 0, 'identical': False, 'argmax_identical': True, 'max_abs_diff': 0.001000046730041504}"
+  ],
+  "pass_": true
+ },
+ "G3_ref_nan": {
+  "rc": 2,
+  "files_written": [],
+  "failures": [
+   "4b: noop_pert not finite+identical over [1024, 1280): {'docs': 4, 'window': [1024, 1280], 'steps': 256, 'nonfinite_noop': 1, 'nonfinite_ref': 1, 'identical': False, 'argmax_identical': True, 'max_abs_diff': 0.0}"
+  ],
+  "pass_": true
+ },
+ "G4_short_window": {
+  "rc": 2,
+  "files_written": [],
+  "failures": [
+   "4b: noop_fp not finite+identical over [1024, 1280): {'docs': 4, 'window': [1024, 1280], 'steps': 256, 'nonfinite_noop': 4, 'nonfinite_ref': 0, 'identical': False, 'argmax_identical': True, 'max_abs_diff': 0.0}"
+  ],
+  "pass_": true
+ },
  "all_pass": true
 }
