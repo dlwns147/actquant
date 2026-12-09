@@ -1,0 +1,254 @@
+{
+ "arms": {
+  "rtn8": {
+   "n": 1,
+   "acc": 0.0,
+   "acc_stored": 0.0,
+   "cap_rate": 1.0,
+   "tok_median": 4096.0,
+   "ent_mean": 0.40011072158813477,
+   "margin_median": 8.25,
+   "repeat_ratio_mean": 0.15431645879188066,
+   "ftypes": {
+    "capped_open_think": 1
+   },
+   "measured": {
+    "layers": 24,
+    "bytes_total_all_layers": 13172736,
+    "values_total": 12582912,
+    "bits_per_value": 8.375,
+    "bytes_per_seq": 13172736.0,
+    "roundtrip_ok_all": true,
+    "basis": "packed tensors nbytes"
+   },
+   "tok_per_s": 12.10799326876713,
+   "wall_s": 338.28892278671265,
+   "bs": 1,
+   "gpu_h_300_items": 28.190743565559387,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 338.28892278671265,
+     "gen_tokens": 4096,
+     "steps": 4096,
+     "peak_mem_GiB": 8.030504703521729
+    }
+   ]
+  },
+  "weyl8": {
+   "n": 1,
+   "acc": 1.0,
+   "acc_stored": 1.0,
+   "cap_rate": 0.0,
+   "tok_median": 3035.0,
+   "ent_mean": 0.4974145293235779,
+   "margin_median": 6.5,
+   "repeat_ratio_mean": 0.07793923381770146,
+   "ftypes": {
+    "correct": 1
+   },
+   "measured": {
+    "layers": 24,
+    "bytes_total_all_layers": 13172736,
+    "values_total": 12582912,
+    "bits_per_value": 8.375,
+    "bytes_per_seq": 13172736.0,
+    "roundtrip_ok_all": true,
+    "basis": "packed tensors nbytes"
+   },
+   "tok_per_s": 10.821746342162916,
+   "wall_s": 280.4538106918335,
+   "bs": 1,
+   "gpu_h_300_items": 23.371150890986126,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 280.4538106918335,
+     "gen_tokens": 3035,
+     "steps": 3036,
+     "peak_mem_GiB": 8.00204610824585
+    }
+   ]
+  },
+  "ef8": {
+   "n": 1,
+   "acc": 1.0,
+   "acc_stored": 1.0,
+   "cap_rate": 0.0,
+   "tok_median": 2088.0,
+   "ent_mean": 0.28265663981437683,
+   "margin_median": 10.0,
+   "repeat_ratio_mean": 0.10427679000480539,
+   "ftypes": {
+    "correct": 1
+   },
+   "measured": {
+    "layers": 24,
+    "bytes_total_all_layers": 38338560,
+    "values_total": 12582912,
+    "bits_per_value": 24.375,
+    "bytes_per_seq": 38338560.0,
+    "roundtrip_ok_all": true,
+    "basis": "packed tensors nbytes"
+   },
+   "tok_per_s": 9.672413137233976,
+   "wall_s": 215.87167239189148,
+   "bs": 1,
+   "gpu_h_300_items": 17.989306032657623,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 215.87167239189148,
+     "gen_tokens": 2088,
+     "steps": 2089,
+     "peak_mem_GiB": 7.998256206512451
+    }
+   ]
+  },
+  "ef62": {
+   "n": 1,
+   "acc": 0.0,
+   "acc_stored": 0.0,
+   "cap_rate": 1.0,
+   "tok_median": 4096.0,
+   "ent_mean": 0.44022056460380554,
+   "margin_median": 7.5,
+   "repeat_ratio_mean": 0.13744191733920275,
+   "ftypes": {
+    "capped_open_think": 1
+   },
+   "measured": {
+    "layers": 24,
+    "bytes_total_all_layers": 13172736,
+    "values_total": 12582912,
+    "bits_per_value": 8.375,
+    "bytes_per_seq": 13172736.0,
+    "roundtrip_ok_all": true,
+    "basis": "packed tensors nbytes"
+   },
+   "tok_per_s": 12.066730112817993,
+   "wall_s": 339.4457290172577,
+   "bs": 1,
+   "gpu_h_300_items": 28.287144084771473,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 339.4457290172577,
+     "gen_tokens": 4096,
+     "steps": 4096,
+     "peak_mem_GiB": 8.08128547668457
+    }
+   ]
+  },
+  "pace48": {
+   "n": 1,
+   "acc": 1.0,
+   "acc_stored": 1.0,
+   "cap_rate": 0.0,
+   "tok_median": 1772.0,
+   "ent_mean": 0.21520556509494781,
+   "margin_median": 11.0,
+   "repeat_ratio_mean": 0.10708215297450425,
+   "ftypes": {
+    "correct": 1
+   },
+   "measured": {
+    "bits_per_value": 6.4375,
+    "payload_bits": 5.65625,
+    "buffer_bits": 0.78125,
+    "bytes_per_seq": 10125312.0,
+    "basis": "statequant.report formula over the calibrated masks (fake-quant reference path holds no packed container)"
+   },
+   "tok_per_s": 16.716847313440997,
+   "wall_s": 106.00084853172302,
+   "bs": 1,
+   "gpu_h_300_items": 8.833404044310251,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 106.00084853172302,
+     "gen_tokens": 1772,
+     "steps": 1773,
+     "peak_mem_GiB": 7.96234655380249
+    }
+   ]
+  },
+  "weyl644": {
+   "n": 1,
+   "acc": 0.0,
+   "acc_stored": 0.0,
+   "cap_rate": 0.0,
+   "tok_median": 3309.0,
+   "ent_mean": 0.22561626136302948,
+   "margin_median": 6.375,
+   "repeat_ratio_mean": 0.7725620835857057,
+   "ftypes": {
+    "wrong_number+loop": 1
+   },
+   "measured": {
+    "layers": 24,
+    "bytes_total_all_layers": 10125312,
+    "values_total": 12582912,
+    "bits_per_value": 6.4375,
+    "bytes_per_seq": 10125312.0,
+    "roundtrip_ok_all": true,
+    "basis": "packed tensors nbytes"
+   },
+   "tok_per_s": 8.157276920265652,
+   "wall_s": 405.650075674057,
+   "bs": 1,
+   "gpu_h_300_items": 33.80417297283808,
+   "batches": [
+    {
+     "n": 1,
+     "wall_s": 405.650075674057,
+     "gen_tokens": 3309,
+     "steps": 4096,
+     "peak_mem_GiB": 8.034440994262695
+    }
+   ]
+  }
+ },
+ "paired_vs_rtn8": {
+  "weyl8": {
+   "n": 1,
+   "diff": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "ef8": {
+   "n": 1,
+   "diff": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "ef62": {
+   "n": 1,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pace48": {
+   "n": 1,
+   "diff": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "weyl644": {
+   "n": 1,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

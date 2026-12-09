@@ -47,3 +47,5 @@
 {"run_id": "E-0061-ppl-r3", "event": "note", "supersedes": "E-0061-lookup-ppl-r2", "scope": "PPL part only; lookup8k rows stay from r2"}
 {"run_id": "E-0061-mkniah-r3", "event": "end", "status": "done", "rc": 0, "start": 1796805470, "end": 1796807013}
 {"run_id": "E-0061-ppl-r3", "event": "end", "status": "done", "rc": 0, "start": 1796806722, "end": 1796807028}
+{"run_id": "E-0061-gsm-a-r2", "event": "end", "status": "done", "rc": 0, "start": 1796802072, "end": 1796808434}
+{"run_id": "E-0061-gsm-b-r2", "event": "end", "status": "done", "rc": 0, "start": 1796802072, "end": 1796808726}

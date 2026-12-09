@@ -1,0 +1,689 @@
+{
+ "model_shapes": {
+  "n_lin": 1371537408,
+  "n_other": 510287680,
+  "n_att": 6,
+  "n_rec": 18
+ },
+ "regimes": {
+  "1x32K": [
+   1,
+   32768
+  ],
+  "8x32K": [
+   8,
+   32768
+  ],
+  "64x4K": [
+   64,
+   4096
+  ]
+ },
+ "cells": {
+  "w16_kv16_bf16": {
+   "1x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 9437184,
+    "state_ef_residual": 0,
+    "conv": 663552,
+    "total_excl_ef": 4176404096,
+    "total_incl_ef": 4176404096,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 75497472,
+    "state_ef_residual": 0,
+    "conv": 5308416,
+    "total_excl_ef": 7065681536,
+    "total_incl_ef": 7065681536,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 603979776,
+    "state_ef_residual": 0,
+    "conv": 42467328,
+    "total_excl_ef": 7631322752,
+    "total_incl_ef": 7631322752,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w16_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 4171832960.0,
+    "total_incl_ef": 4190707328.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 7029112448.0,
+    "total_incl_ef": 7180107392.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 7338770048.0,
+    "total_incl_ef": 8546729600.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w16_kv4_s8ef": {
+   "1x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 126099456.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 3895279232.0,
+    "total_incl_ef": 3914153600.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 1008795648.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4816682624.0,
+    "total_incl_ef": 4967677568.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 1023934464.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 5141479040.0,
+    "total_incl_ef": 6349438592.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w16_kv3_s8ef": {
+   "1x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 100958208.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 3870137984.0,
+    "total_incl_ef": 3889012352.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 807665664.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4615552640.0,
+    "total_incl_ef": 4766547584.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 824180736.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 4941725312.0,
+    "total_incl_ef": 6149684864.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w16_kv2_s8ef": {
+   "1x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 75816960.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 3844996736.0,
+    "total_incl_ef": 3863871104.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 606535680.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4414422656.0,
+    "total_incl_ef": 4565417600.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 2743074816,
+    "w_other": 1020575360,
+    "kv": 624427008.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 4741971584.0,
+    "total_incl_ef": 5949931136.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w4_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 2157387392.0,
+    "total_incl_ef": 2176261760.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 5014666880.0,
+    "total_incl_ef": 5165661824.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 5324324480.0,
+    "total_incl_ef": 6532284032.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w4_kv4_s8ef": {
+   "1x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 126099456.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1880833664.0,
+    "total_incl_ef": 1899708032.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 1008795648.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2802237056.0,
+    "total_incl_ef": 2953232000.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 1023934464.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 3127033472.0,
+    "total_incl_ef": 4334993024.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w4_kv3_s8ef": {
+   "1x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 100958208.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1855692416.0,
+    "total_incl_ef": 1874566784.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 807665664.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2601107072.0,
+    "total_incl_ef": 2752102016.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 824180736.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2927279744.0,
+    "total_incl_ef": 4135239296.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w4_kv2_s8ef": {
+   "1x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 75816960.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1830551168.0,
+    "total_incl_ef": 1849425536.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 606535680.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2399977088.0,
+    "total_incl_ef": 2550972032.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 624427008.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2727526016.0,
+    "total_incl_ef": 3935485568.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w3_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1985945216.0,
+    "total_incl_ef": 2004819584.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4843224704.0,
+    "total_incl_ef": 4994219648.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 5152882304.0,
+    "total_incl_ef": 6360841856.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w3_kv4_s8ef": {
+   "1x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 126099456.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1709391488.0,
+    "total_incl_ef": 1728265856.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 1008795648.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2630794880.0,
+    "total_incl_ef": 2781789824.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 1023934464.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2955591296.0,
+    "total_incl_ef": 4163550848.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w3_kv3_s8ef": {
+   "1x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 100958208.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1684250240.0,
+    "total_incl_ef": 1703124608.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 807665664.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2429664896.0,
+    "total_incl_ef": 2580659840.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 824180736.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2755837568.0,
+    "total_incl_ef": 3963797120.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w3_kv2_s8ef": {
+   "1x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 75816960.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1659108992.0,
+    "total_incl_ef": 1677983360.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 606535680.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2228534912.0,
+    "total_incl_ef": 2379529856.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 624427008.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2556083840.0,
+    "total_incl_ef": 3764043392.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w2_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1814503040.0,
+    "total_incl_ef": 1833377408.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4671782528.0,
+    "total_incl_ef": 4822777472.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 4981440128.0,
+    "total_incl_ef": 6189399680.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w2_kv4_s8ef": {
+   "1x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 126099456.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1537949312.0,
+    "total_incl_ef": 1556823680.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 1008795648.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2459352704.0,
+    "total_incl_ef": 2610347648.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 1023934464.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2784149120.0,
+    "total_incl_ef": 3992108672.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w2_kv3_s8ef": {
+   "1x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 100958208.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1512808064.0,
+    "total_incl_ef": 1531682432.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 807665664.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2258222720.0,
+    "total_incl_ef": 2409217664.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 824180736.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2584395392.0,
+    "total_incl_ef": 3792354944.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "w2_kv2_s8ef": {
+   "1x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 75816960.0,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1487666816.0,
+    "total_incl_ef": 1506541184.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 606535680.0,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 2057092736.0,
+    "total_incl_ef": 2208087680.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 385744896.0,
+    "w_other": 1020575360,
+    "kv": 624427008.0,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 2384641664.0,
+    "total_incl_ef": 3592601216.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "rtn3_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 1985945216.0,
+    "total_incl_ef": 2004819584.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 4843224704.0,
+    "total_incl_ef": 4994219648.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 557187072.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 5152882304.0,
+    "total_incl_ef": 6360841856.0,
+    "note": "packing-formula estimate"
+   }
+  },
+  "rtn4_kv16_s8ef": {
+   "1x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 402653184,
+    "state": 4866048.0,
+    "state_ef_residual": 18874368,
+    "conv": 663552,
+    "total_excl_ef": 2157387392.0,
+    "total_incl_ef": 2176261760.0,
+    "note": "packing-formula estimate"
+   },
+   "8x32K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 38928384.0,
+    "state_ef_residual": 150994944,
+    "conv": 5308416,
+    "total_excl_ef": 5014666880.0,
+    "total_incl_ef": 5165661824.0,
+    "note": "packing-formula estimate"
+   },
+   "64x4K": {
+    "w_linear": 728629248.0,
+    "w_other": 1020575360,
+    "kv": 3221225472,
+    "state": 311427072.0,
+    "state_ef_residual": 1207959552,
+    "conv": 42467328,
+    "total_excl_ef": 5324324480.0,
+    "total_incl_ef": 6532284032.0,
+    "note": "packing-formula estimate"
+   }
+  }
+ }
+}

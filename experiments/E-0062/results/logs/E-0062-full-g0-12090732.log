@@ -42,3 +42,9 @@ QEFT CUDA kernel extension is not installed.
 [e62] band_5.762_11: claimed by another shard, skip
 [e62] band_5.155_12: claimed by another shard, skip
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.30it/s]pseudo weight quantization...: 22it [00:00, 101.24it/s]pseudo weight quantization...: 33it [00:00, 97.64it/s] pseudo weight quantization...: 36it [00:00, 98.06it/s]
+[e62] band_5.762_12: 600 rows, mean 0.6917; sample 1s, 600 new items 1091s (1.82 s/item), bad_hash 0, J {'J_gov': 0.055593977915123105, 'J_wiki': 0.06054956710431725, 'error': None}
+[e62] band_5.155_13: claimed by another shard, skip
+[e62] band_5.762_13: claimed by another shard, skip
+[e62] band_5.155_14: claimed by another shard, skip
+[e62] band_5.762_14: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.34it/s]pseudo weight quantization...: 22it [00:00, 101.12it/s]pseudo weight quantization...: 33it [00:00, 97.67it/s] pseudo weight quantization...: 36it [00:00, 98.11it/s]

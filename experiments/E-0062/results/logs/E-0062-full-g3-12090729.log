@@ -40,3 +40,15 @@ QEFT CUDA kernel extension is not installed.
 [e62] band_5.155_10: claimed by another shard, skip
 [e62] band_5.762_10: claimed by another shard, skip
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.06it/s]pseudo weight quantization...: 22it [00:00, 101.01it/s]pseudo weight quantization...: 33it [00:00, 97.62it/s] pseudo weight quantization...: 36it [00:00, 98.04it/s]
+[e62] band_5.155_11: 600 rows, mean 0.5133; sample 1s, 600 new items 1093s (1.82 s/item), bad_hash 0, J {'J_gov': 0.09034399269148707, 'J_wiki': 0.11903036176227033, 'error': None}
+[e62] band_5.762_11: claimed by another shard, skip
+[e62] band_5.155_12: claimed by another shard, skip
+[e62] band_5.762_12: claimed by another shard, skip
+[e62] band_5.155_13: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.65it/s]pseudo weight quantization...: 22it [00:00, 101.55it/s]pseudo weight quantization...: 33it [00:00, 98.19it/s] pseudo weight quantization...: 36it [00:00, 98.60it/s]
+[e62] band_5.762_13: 600 rows, mean 0.7217; sample 1s, 600 new items 1087s (1.81 s/item), bad_hash 0, J {'J_gov': 0.04693879885599017, 'J_wiki': 0.056179947103373706, 'error': None}
+[e62] band_5.155_14: claimed by another shard, skip
+[e62] band_5.762_14: claimed by another shard, skip
+[e62] band_5.155_15: claimed by another shard, skip
+[e62] band_5.762_15: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.56it/s]pseudo weight quantization...: 22it [00:00, 101.10it/s]pseudo weight quantization...: 33it [00:00, 97.77it/s] pseudo weight quantization...: 36it [00:00, 98.22it/s]

@@ -1,0 +1,38 @@
+{
+ "S1_rtn8_equals_hybridquant": true,
+ "S2_pack_roundtrip": {
+  "rtn8": {
+   "roundtrip_ok": true,
+   "bits_per_value": 8.375
+  },
+  "weyl8": {
+   "roundtrip_ok": true,
+   "bits_per_value": 8.375
+  },
+  "ef8": {
+   "roundtrip_ok": true,
+   "bits_per_value": 24.375
+  },
+  "ef62": {
+   "roundtrip_ok": true,
+   "bits_per_value": 8.375
+  },
+  "weyl644": {
+   "roundtrip_ok": true,
+   "bits_per_value": 6.4375
+  }
+ },
+ "K_known_answer": {
+  "expected_rtn_err_steps": 20.0,
+  "rtn8_err_steps": 20.000001907348633,
+  "weyl8_err_steps": 1.2279223203659058,
+  "registered_diff_rtn_minus_weyl": 18.772079586982727,
+  "expected_sign": "+",
+  "pass": true
+ },
+ "S3_fp_vs_nohook_maxabs": 0.0,
+ "S3_rtn8_vs_hybridquant_s8_maxabs": 0.0,
+ "S3_rtn8_vs_fp_maxabs": 0.3828125,
+ "S3_weyl8_vs_fp_maxabs": 1.25,
+ "pass": true
+}

@@ -32,3 +32,10 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 09:13:34 cell w2_kv3_s8ef batch 0: 200 problems 555s steps 4096 acc 0.005 mean tok 3777
 09:13:34 cell w2_kv3_s8ef acc 0.005 on 200
 09:13:34 cell w2_kv2_s8ef todo 200
+09:22:49 cell w2_kv2_s8ef batch 0: 200 problems 554s steps 4096 acc 0.0 mean tok 3822
+09:22:50 cell w2_kv2_s8ef acc 0.0 on 200
+09:22:50 cell rtn3_kv16_s8ef todo 200
+09:32:04 cell rtn3_kv16_s8ef batch 0: 200 problems 554s steps 4096 acc 0.02 mean tok 4096
+09:32:04 cell rtn3_kv16_s8ef acc 0.02 on 200
+09:32:04 done
+EXIT 0 1796808726

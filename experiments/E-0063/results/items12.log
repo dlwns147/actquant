@@ -1,0 +1,150 @@
+   "tok_mean": 3035.095
+  },
+  "4b_kv4": {
+   "n": 200,
+   "acc_stored": 0.58,
+   "acc_capped_wrong": 0.405,
+   "cap_rate": 0.57,
+   "failure_types": {
+    "correct_finished": 81,
+    "correct_but_capped": 35,
+    "capped_wrong": 79,
+    "finished_wrong": 5,
+    "no_answer_finished": 0
+   },
+   "capped_with_think_closed": 9,
+   "tok_median": 4096.0,
+   "tok_mean": 3147.5
+  },
+  "4b_s8": {
+   "n": 200,
+   "acc_stored": 0.38,
+   "acc_capped_wrong": 0.175,
+   "cap_rate": 0.82,
+   "failure_types": {
+    "correct_finished": 35,
+    "correct_but_capped": 41,
+    "capped_wrong": 123,
+    "finished_wrong": 1,
+    "no_answer_finished": 0
+   },
+   "capped_with_think_closed": 0,
+   "tok_median": 4096.0,
+   "tok_mean": 3745.59
+  },
+  "4b_s8ef": {
+   "n": 200,
+   "acc_stored": 0.61,
+   "acc_capped_wrong": 0.445,
+   "cap_rate": 0.515,
+   "failure_types": {
+    "correct_finished": 89,
+    "correct_but_capped": 33,
+    "capped_wrong": 70,
+    "finished_wrong": 8,
+    "no_answer_finished": 0
+   },
+   "capped_with_think_closed": 2,
+   "tok_median": 4096.0,
+   "tok_mean": 2988.985
+  }
+ },
+ "gaps": {
+  "4b fp-s8 [stored]": {
+   "n": 200,
+   "diff": 0.205,
+   "ci95": [
+    0.12,
+    0.29
+   ]
+  },
+  "4b fp-s8 [capped_wrong]": {
+   "n": 200,
+   "diff": 0.235,
+   "ci95": [
+    0.165,
+    0.31
+   ]
+  },
+  "4b s8ef-s8 [stored]": {
+   "n": 200,
+   "diff": 0.23,
+   "ci95": [
+    0.15,
+    0.31
+   ]
+  },
+  "4b s8ef-s8 [capped_wrong]": {
+   "n": 200,
+   "diff": 0.27,
+   "ci95": [
+    0.195,
+    0.3451249999999981
+   ]
+  },
+  "4b fp-s8ef [stored]": {
+   "n": 200,
+   "diff": -0.025,
+   "ci95": [
+    -0.1,
+    0.05
+   ]
+  },
+  "4b fp-s8ef [capped_wrong]": {
+   "n": 200,
+   "diff": -0.035,
+   "ci95": [
+    -0.105,
+    0.03
+   ]
+  },
+  "2b fp-s8 [stored]": {
+   "n": 200,
+   "diff": 0.21,
+   "ci95": [
+    0.14,
+    0.28
+   ]
+  },
+  "2b fp-s8 [capped_wrong]": {
+   "n": 200,
+   "diff": 0.105,
+   "ci95": [
+    0.06,
+    0.155
+   ]
+  },
+  "2b s8ef-s8 [stored]": {
+   "n": 200,
+   "diff": 0.175,
+   "ci95": [
+    0.11,
+    0.245
+   ]
+  },
+  "2b s8ef-s8 [capped_wrong]": {
+   "n": 200,
+   "diff": 0.1,
+   "ci95": [
+    0.055,
+    0.15
+   ]
+  },
+  "2b fp-s8ef [stored]": {
+   "n": 200,
+   "diff": 0.035,
+   "ci95": [
+    -0.035,
+    0.1
+   ]
+  },
+  "2b fp-s8ef [capped_wrong]": {
+   "n": 200,
+   "diff": 0.005,
+   "ci95": [
+    -0.04,
+    0.05
+   ]
+  }
+ }
+}
