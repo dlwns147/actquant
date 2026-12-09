@@ -108,3 +108,20 @@ QEFT CUDA kernel extension is not installed.
 [run51] band_5.155_02 niah 1/100 6962s exact fake/packed 1.0/1.0
 [run51] band_5.155_02 niah 21/100 7111s exact fake/packed 21.0/21.0
 [run51] band_5.155_02 niah 41/100 7260s exact fake/packed 40.0/40.0
+[run51] band_5.155_02 niah 61/100 7409s exact fake/packed 60.0/60.0
+[run51] band_5.155_02 niah 81/100 7557s exact fake/packed 80.0/80.0
+[run51] band_5.155_02 done: {"build_s": 0.7959437370300293, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "band_5.155_02", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.1662511825561523, "j_fake": {"n": 48, "mean": 0.10814798126618068, "nan": 0}, "j_packed": {"n": 48, "mean": 0.10814798126618068, "nan": 0}, "j_s": 44.96792483329773, "json_fake": {"n": 200, "mean": 0.27, "nan": 0}, "json_packed": {"n": 200, "mean": 0.27, "nan": 0}, "json_s": 1152.0835585594177, "niah_fake": {"n": 100, "mean": 0.99, "nan": 0}, "niah_packed": {"n": 100, "mean": 0.99, "nan": 0}, "niah_s": 744.5326354503632, "seconds": 1943.5502231121063}
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.45it/s]pseudo weight quantization...: 22it [00:00, 101.27it/s]pseudo weight quantization...: 33it [00:00, 97.97it/s] pseudo weight quantization...: 36it [00:00, 98.39it/s]
+[run51] band_5.155_03 sanity {"cfg": "band_5.155_03", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": false, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] band_5.155_03 j gov 4/16 7709s
+[run51] band_5.155_03 j gov 8/16 7716s
+[run51] band_5.155_03 j gov 12/16 7724s
+[run51] band_5.155_03 j gov 16/16 7731s
+[run51] band_5.155_03 j wiki 8/32 7735s
+[run51] band_5.155_03 j wiki 16/32 7739s
+[run51] band_5.155_03 j wiki 24/32 7742s
+[run51] band_5.155_03 j wiki 32/32 7746s
+[run51] band_5.155_03 json 1/200 7752s exact fake/packed 0.0/0.0
+[run51] band_5.155_03 json 21/200 7866s exact fake/packed 7.0/6.0
+[run51] band_5.155_03 json 41/200 7981s exact fake/packed 9.0/8.0
+[run51] band_5.155_03 json 61/200 8096s exact fake/packed 10.0/9.0

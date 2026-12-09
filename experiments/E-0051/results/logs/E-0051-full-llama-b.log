@@ -127,3 +127,21 @@ QEFT CUDA kernel extension is not installed.
 [run51] b4_g128_t0 niah 1/100 7089s exact fake/packed 1.0/1.0
 [run51] b4_g128_t0 niah 21/100 7196s exact fake/packed 21.0/21.0
 [run51] b4_g128_t0 niah 41/100 7302s exact fake/packed 41.0/41.0
+[run51] b4_g128_t0 niah 61/100 7409s exact fake/packed 61.0/61.0
+[run51] b4_g128_t0 niah 81/100 7516s exact fake/packed 81.0/81.0
+[run51] b4_g128_t0 done: {"build_s": 0.0010952949523925781, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b4_g128_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 0.9588220119476318, "j_fake": {"n": 48, "mean": 0.0010405334238991297, "nan": 0}, "j_packed": {"n": 48, "mean": 0.0010405334238991297, "nan": 0}, "j_s": 38.94938850402832, "json_fake": {"n": 200, "mean": 1.0, "nan": 0}, "json_packed": {"n": 200, "mean": 1.0, "nan": 0}, "json_s": 894.355800151825, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 533.004576921463, "seconds": 1467.2737934589386}
+[run51] b4_g128_t1 sanity {"cfg": "b4_g128_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b4_g128_t1 j gov 4/16 7625s
+[run51] b4_g128_t1 j gov 8/16 7632s
+[run51] b4_g128_t1 j gov 12/16 7639s
+[run51] b4_g128_t1 j gov 16/16 7646s
+[run51] b4_g128_t1 j wiki 8/32 7649s
+[run51] b4_g128_t1 j wiki 16/32 7652s
+[run51] b4_g128_t1 j wiki 24/32 7656s
+[run51] b4_g128_t1 j wiki 32/32 7659s
+[run51] b4_g128_t1 json 1/200 7664s exact fake/packed 1.0/1.0
+[run51] b4_g128_t1 json 21/200 7758s exact fake/packed 21.0/21.0
+[run51] b4_g128_t1 json 41/200 7853s exact fake/packed 41.0/41.0
+[run51] b4_g128_t1 json 61/200 7948s exact fake/packed 61.0/61.0
+[run51] b4_g128_t1 json 81/200 8042s exact fake/packed 81.0/81.0
+[run51] b4_g128_t1 json 101/200 8137s exact fake/packed 101.0/101.0

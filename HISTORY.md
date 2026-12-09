@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 01:26 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 01:39 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 55 · closed 51 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 8, win 1) · running jobs 15 · measured GPU-h 153.4 · claims 147 · graveyard 167 · open decisions 8
+Experiments 56 · closed 51 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 8, win 1) · running jobs 15 · measured GPU-h 153.4 · claims 148 · graveyard 167 · open decisions 8
 
 ## Decisions (newest first)
 
@@ -72,6 +72,7 @@ Experiments 55 · closed 51 (abandoned 9, done 14, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy… | paired difference in first-divergence recovery, W_q+W_k FP1… | small | ✓ | – | – | – | – | 0 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 6 (3 running) |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 14 (9 running) |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
@@ -81,6 +82,7 @@ Experiments 55 · closed 51 (abandoned 9, done 14, done (engineering; acceptance
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0148 | hypothesis | hypothesized | moderate | Copy failures enter through retrieval heads' W_q/W_k, not their cached keys |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
 | C-0139 | solution | hypothesized | not gated | Batch gain at deployment caps |
@@ -162,7 +164,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0144 
 
 **refuted** (4): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0146 Update-direction score for state-bit allocation
 
-**hypothesized** (9): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0147 Quantization as accidental contextual calibration on class-decision t…
+**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -176,7 +178,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0144 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261209-0121-Gw3u (codex=literature claude=observations | areas: efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1) | new input: E-0044 finalized (kill: union recovery upper95 0.26 < 0.5; disagreement d 0.197), E-0038 closed (dependency search picks the same config), E-0053 (HELMET permutes labels per item)) | – | – | – | – | 0 |
+| 261209-0121-Gw3u (codex=literature claude=observations | areas: efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1) | new input: E-0044 finalized (kill: union recovery upper95 0.26 < 0.5; disagreement d 0.197), E-0038 closed (dependency search picks the same config), E-0053 (HELMET permutes labels per item)) | [0 gaps](scouts/261209-0121-Gw3u/codex.md) (bridge 1) | [2 gaps](scouts/261209-0121-Gw3u/claude.md) (bridge 2) | [claude](scouts/261209-0121-Gw3u/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-0121-Gw3u/gate_codex.md): 1 / 0 / 1 / 1 | claude: moderate 1, incremental 1; codex: strong 2, moderate 1; split 1 | C-0148 |
 | 261209-0105-3Ra8 (claude=literature codex=observations | areas: joint bit allocation across weights, attention-layer KV cache and recurrent state in hybrid Gated-DeltaNet / SSM models at matched resident bytes (including quantizer side storage: scales, pivots, residual buffers); where a byte buys the most accuracy in a hybrid and how that depends on context length (thesis T-4) | new input: E-0049 closed (pivoted GGA loses to uniform at exact equal bytes; no-pivot GGA wins), hybrid stack survey done; GPU 5 idle) | [0 gaps](scouts/261209-0105-3Ra8/codex.md) (bridge 1) | [1 gaps](scouts/261209-0105-3Ra8/claude.md) (bridge 1) | [claude](scouts/261209-0105-3Ra8/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0105-3Ra8/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: strong 1, moderate 1; split 1 | 0 |
 | 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | [codex](scouts/261208-2306-leV0/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
 | 261208-2245-hybrid-components (codex=literature reader (per-component hybrid quantizers, user 12-09) | areas: quantization of hybrid / linear-attention / SSM language models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear, MiniMax): weight quantizers, KV-cache quantizers for the attention layers, recurrent / conv state quantizers, and the calibration or optimization each uses | new input: user asked to survey W/KV/state quantizers first) | – | – | – | – | 0 |
@@ -190,14 +192,15 @@ Graveyard entries with a revive condition (check whether it is now met): G-0144 
 | 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
 | 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 54 gate verdicts, 1 PASS, 9 candidates the two gates split on, 25 adopted.
+Last 30 batches: 59 gate verdicts, 3 PASS, 10 candidates the two gates split on, 26 adopted.
 
-Adopted claims by gate class: moderate 4, incremental 15, superficial 6
+Adopted claims by gate class: moderate 5, incremental 15, superficial 6
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergenc… | – | – | – | 0.00 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 0.68 |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 1.28 |
 | [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | done | – | – | 0.26 |

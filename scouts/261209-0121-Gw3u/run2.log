@@ -1,0 +1,8 @@
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +4, refs 7, papers 7 -> map 192 rows
+searches +4, refs 2, papers 2 -> map 194 rows
+searches +8, refs 9, papers 6 -> map 196 rows
+searches +3, refs 3, papers 3 -> map 198 rows
+BATCH_DONE

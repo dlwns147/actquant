@@ -127,3 +127,21 @@ QEFT CUDA kernel extension is not installed.
 [run51] b3_g32_t0 niah 1/100 7069s exact fake/packed 1.0/1.0
 [run51] b3_g32_t0 niah 21/100 7175s exact fake/packed 21.0/21.0
 [run51] b3_g32_t0 niah 41/100 7282s exact fake/packed 41.0/41.0
+[run51] b3_g32_t0 niah 61/100 7389s exact fake/packed 61.0/61.0
+[run51] b3_g32_t0 niah 81/100 7497s exact fake/packed 81.0/81.0
+[run51] b3_g32_t0 done: {"build_s": 0.0011093616485595703, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b3_g32_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.17236328125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 0.9815082550048828, "j_fake": {"n": 48, "mean": 0.001930344811019798, "nan": 0}, "j_packed": {"n": 48, "mean": 0.001930344811019798, "nan": 0}, "j_s": 39.189443588256836, "json_fake": {"n": 200, "mean": 0.995, "nan": 0}, "json_packed": {"n": 200, "mean": 0.995, "nan": 0}, "json_s": 911.7468020915985, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 535.267420053482, "seconds": 1487.1905009746552}
+[run51] b3_g32_t1 sanity {"cfg": "b3_g32_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b3_g32_t1 j gov 4/16 7607s
+[run51] b3_g32_t1 j gov 8/16 7614s
+[run51] b3_g32_t1 j gov 12/16 7621s
+[run51] b3_g32_t1 j gov 16/16 7627s
+[run51] b3_g32_t1 j wiki 8/32 7631s
+[run51] b3_g32_t1 j wiki 16/32 7634s
+[run51] b3_g32_t1 j wiki 24/32 7637s
+[run51] b3_g32_t1 j wiki 32/32 7641s
+[run51] b3_g32_t1 json 1/200 7646s exact fake/packed 1.0/1.0
+[run51] b3_g32_t1 json 21/200 7742s exact fake/packed 21.0/21.0
+[run51] b3_g32_t1 json 41/200 7838s exact fake/packed 41.0/41.0
+[run51] b3_g32_t1 json 61/200 7935s exact fake/packed 61.0/61.0
+[run51] b3_g32_t1 json 81/200 8031s exact fake/packed 81.0/81.0
+[run51] b3_g32_t1 json 101/200 8127s exact fake/packed 101.0/101.0

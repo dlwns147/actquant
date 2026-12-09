@@ -15,7 +15,7 @@ Updated: 2026-12-09 07:25 KST
   answered, or a new gated candidate. Batches today: prGv 1 adopted (C-0147), 3t3O 0, leV0 0.
 - Next new input for a batch: E-0049 closed (pivot bytes, no-pivot GGA wins) -> hybrid allocation batch once Q-008 fixes
   the stack. Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- 01:3x: batch 3Ra8 adopted 0 (K1 codex PARK/strong, claude REJECT/incremental: G-0164 revive_if unmet, underpowered; K2 codex REJECT). Batch scouts/261209-0121-Gw3u (T-1 capability behind each benchmark + cheap per-config signals) running -> gates -> GPU 2/5. Armed wait: watch.py --until 02:05 (hourly). Open: Q-001-3, Q-007, Q-008.
+- 01:4x: batch 3Ra8 adopted 0; batch Gw3u adopted 1 -> C-0148 (T-1: copy failures via retrieval heads' W_q/W_k vs their key cache) -> prereg E-0056 (GPUs 2+5, <=8 GPU-h) review_1 running -> fix / lock -> Opus executor to ready -> launch_check -> launch. Armed wait: watch.py --until 02:05 (hourly). Open: Q-001-3, Q-007, Q-008.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal
