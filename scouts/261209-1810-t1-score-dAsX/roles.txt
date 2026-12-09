@@ -1,1 +1,1 @@
-codex=literature claude=observations | areas: benchmark sensitivity; rotation quantization; outlier smoothing; layer importance; evaluation proxies
+codex=literature claude=observations | areas: rotation; outlier; flips; proxy; evaluation
