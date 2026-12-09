@@ -1,12 +1,11 @@
-status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0068
 
 **Handed over for the pre-launch check. Nothing from the full run has been launched.** Code hash
 (`find code -type f | sort | xargs sha256sum | sha256sum`, inside experiments/E-0068):
-`eba507e409355fbcb94847585eb790e43a7449ad8f6fbd1596c738fa7318c2aa`. The smoke ran on
-`5995f490...b41e5`; after it, only the orchestration files code/launch.sh and code/finalize.sh were added. No runner,
-arm, scorer or finalize68.py has changed since.
+`45ae158c60efb2663f0d44d3b2766d1c7bbef82f7d80c3bb68e3ab73c955e1cc` (fix round 1, after launch_1.md). The smoke runners ran on
+`5995f490...b41e5`; since then only orchestration files and code/finalize68.py changed (finalize re-run on the smoke outputs, see Calls).
 To launch: `bash experiments/E-0068/code/launch.sh` starts 18 detached jobs on gs15 GPUs 0, 1 and 4. When every
 run id has a `done` line: `bash experiments/E-0068/code/finalize.sh`, then
 `python scripts/score.py experiments/E-0068 --out experiments/E-0068/verdict.json`.
@@ -121,3 +120,15 @@ None open. Risks for the check:
   - results/logs/: every job's log.
   - results/items.json: the locked item draw.
   - results/qweights/*_meta.json: quantization meta.
+
+## Calls (fix round 1, 2026-12-09)
+Fixed the 2 issues of launch_1.md, both in code/finalize68.py only: (1) new table "Tokens to </think>, paired by item":
+per arm vs a0 and vs a5, jointly closed count, arm/ref closed counts, means on the joint items, gap in tokens ("undefined"
+when the joint count is 0; also in metrics.json `paired["think_end_pos|arm|ref"]`), plus arm-only / ref-only closed counts.
+(2) The paired table has an `event` column and the discordant headings read "arm-only event / ref-only event" with the
+event per metric: correct, hit cap (think_cap), looped (think_loop); arithmetic unchanged. Re-ran finalize68 on the smoke
+rows (per_unit 213, outputs 98, problems none; results/smoke/tables.md, metrics.json regenerated; per_unit.jsonl
+unchanged in content) and score.py on results/smoke (lock_ok true, no problems). Smoke: a1 vs a0 has 0 jointly closed
+items -> gap undefined; item 51 cap row now reads "hit cap, arm-only 0, ref-only 1". New code hash: `45ae158c60efb2663f0d44d3b2766d1c7bbef82f7d80c3bb68e3ab73c955e1cc`.
+Changed files: code/finalize68.py, results/smoke/{tables.md,metrics.json,per_unit.jsonl,outputs.jsonl,examples.md}
+(regenerated), report.md. No launch; no GPU used; nothing deleted.

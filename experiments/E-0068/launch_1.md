@@ -1,0 +1,7 @@
+```launch
+ok_to_launch: false
+code_sha256: eba507e409355fbcb94847585eb790e43a7449ad8f6fbd1596c738fa7318c2aa
+issues:
+- {where: "code/finalize68.py:main", registered: "Report tokens to </think> per arm and paired against a0 and a5.", computed: "The finalizer records think_end_pos for closed items and reports each arm’s median, but excludes think_end_pos from the paired metrics.", flip: "The paired timing contrast is unreadable. For a1 versus a0, the smoke has zero jointly closed items, yet the report gives no pair count to distinguish an undefined gap from an omitted calculation.", fix: "Pair closure positions by item for each arm and reference. Report the jointly closed count and the arm-minus-reference gap in tokens, with an explicit undefined gap when the count is zero."}
+- {where: "code/finalize68.py:main", registered: "Report paired cap and loop rates with discordant counts.", computed: "The table labels discordances as arm-only correct and reference-only correct for every metric. For think_cap and think_loop, paired() counts which side alone hit the cap or looped.", flip: "On smoke item 51, only a0 capped. The a1-minus-a0 cap gap is -0.5, but the heading describes that reference-only cap as a reference-only correct answer.", fix: "Label the counts by event for each metric: correct, hit cap, or looped. Preserve the existing arm-minus-reference arithmetic."}
+```

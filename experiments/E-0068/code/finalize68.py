@@ -6,8 +6,8 @@ Per-unit metrics (group = arm, unit = item id; `by` = endpoint factors):
   gsm_nothink_greedy_correct, gsm_nothink_sample_correct, gsm_think_correct      (unit = GSM8K test idx)
   think_cap, think_loop, think_closed, think_tokens (generated tokens), think_end_pos (tokens to </think>, closed only)
   lc_correct (unit = item pid; by task = mk16k / lk16k / mk64k / lk64k, gen, L, depth decile), lc_margin
-Paired gaps: every arm vs a0 and vs a5 on the shared units: diff of means, discordant counts (arm-only correct /
-reference-only correct), paired bootstrap 95% CI (2000 resamples, seed 0), exact two-sided sign-test p on the
+Paired gaps: every arm vs a0 and vs a5 on the shared units: diff of means, discordant counts labelled by event (correct / hit cap /
+looped; arm-only vs reference-only), jointly-closed think_end_pos gap, paired bootstrap 95% CI (2000 resamples, seed 0), exact two-sided sign-test p on the
 discordant pairs."""
 import argparse
 import glob
@@ -20,6 +20,7 @@ from collections import Counter, defaultdict
 
 ARMS = ["a0", "a1", "a2", "a3", "a4", "a5", "a6"]
 GSM_RUNS = [("nothink", "greedy"), ("nothink", "sample"), ("think", "sample")]
+EVENT = {"think_cap": "hit cap", "think_loop": "looped"}
 LC_TASKS = ["mk16k", "lk16k", "mk64k", "lk64k"]
 
 
@@ -168,9 +169,11 @@ def main():
         metrics["lc"][f"{t}_{arm}"] = m
         L.append(f"| {t} | {arm} | {n} | {m['acc']:.3f} | {m['wrong_record']:.3f} | {m['malformed']:.3f} | "
                  f"{m['cap']:.3f} | {m['margin_median']:.2f} | {m['gold_lp_median']:.2f} | {' '.join(dec_acc)} |")
-    L.append("\n## Paired gaps vs a0 and vs a5 (arm - ref; discordant = arm-only correct / ref-only correct)\n")
-    L.append("| metric | arm | ref | n | arm | ref | diff | 95% CI (paired bootstrap) | arm-only | ref-only | sign p |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    L.append("\n## Paired gaps vs a0 and vs a5 (arm - ref; discordant counts are labelled by the metric's event: "
+             "correct / hit cap / looped)\n")
+    L.append("| metric | arm | ref | n | arm | ref | diff | 95% CI (paired bootstrap) | event | arm-only event | "
+             "ref-only event | sign p |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     keys = [k for k in vals if k.endswith("_correct") or k.startswith("lc_correct:") or k in ("think_cap", "think_loop")]
     for k in keys:
         for ref in ("a0", "a5"):
@@ -180,9 +183,36 @@ def main():
                 pg = paired(vals[k][arm], vals[k][ref])
                 metrics["paired"][f"{k}|{arm}|{ref}"] = pg
                 if pg["n"]:
+                    ev = EVENT.get(k, "correct" if "correct" in k else k)
+                    pg["event"] = ev
                     L.append(f"| {k} | {arm} | {ref} | {pg['n']} | {pg['arm']:.3f} | {pg['ref']:.3f} | {pg['diff']:+.3f} | "
-                             f"[{pg['ci95'][0]:+.3f}, {pg['ci95'][1]:+.3f}] | {pg['arm_only']} | {pg['ref_only']} | "
+                             f"[{pg['ci95'][0]:+.3f}, {pg['ci95'][1]:+.3f}] | {ev} | {pg['arm_only']} | {pg['ref_only']} | "
                              f"{pg['sign_p']:.3g} |")
+    # think_end_pos is defined only for items whose </think> closed: pair by item over the jointly closed items
+    L.append("\n## Tokens to </think>, paired by item (arm - ref in tokens; only items closed in BOTH arms count)\n")
+    L.append("| arm | ref | jointly closed | arm closed | ref closed | arm mean | ref mean | gap (tokens) | "
+             "arm-only closed | ref-only closed |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    for ref in ("a0", "a5"):
+        for arm in ARMS:
+            if arm == ref or arm not in vals["think_end_pos"] and arm not in vals["think_closed"]:
+                continue
+            xa, xr = vals["think_end_pos"].get(arm, {}), vals["think_end_pos"].get(ref, {})
+            joint = sorted(set(xa) & set(xr), key=str)
+            n = len(joint)
+            gap = sum(xa[k] - xr[k] for k in joint) / n if n else None
+            ca, cr = vals["think_closed"].get(arm, {}), vals["think_closed"].get(ref, {})
+            sh = set(ca) & set(cr)
+            ao = sum(1 for k in sh if ca[k] and not cr[k])
+            ro = sum(1 for k in sh if cr[k] and not ca[k])
+            metrics["paired"][f"think_end_pos|{arm}|{ref}"] = dict(
+                n_joint=n, arm_closed=len(xa), ref_closed=len(xr), gap_tokens=gap if n else "undefined",
+                arm_mean=sum(xa[k] for k in joint) / n if n else None, ref_mean=sum(xr[k] for k in joint) / n if n else None,
+                arm_only_closed=ao, ref_only_closed=ro)
+            L.append(f"| {arm} | {ref} | {n} | {len(xa)} | {len(xr)} | "
+                     f"{fmt(sum(xa[k] for k in joint) / n, 1) if n else 'undefined'} | "
+                     f"{fmt(sum(xr[k] for k in joint) / n, 1) if n else 'undefined'} | "
+                     f"{f'{gap:+.1f}' if n else 'undefined'} | {ao} | {ro} |")
     if a.memory and os.path.exists(a.memory):
         mem = json.load(open(a.memory))
         metrics["memory"] = mem["per_arm"]

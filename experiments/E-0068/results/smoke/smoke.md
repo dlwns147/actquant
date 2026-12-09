@@ -63,3 +63,6 @@ for a2 vs a5 (+0.5, 1 / 0) and a3 vs a0 (0.0, 0 / 0). Constructed case in sanity
 ## Smoke values (2 items; not results)
 See results/smoke/tables.md and examples.md. All arms 2/2 on nothink and on every LC task; think at the 2048 smoke cap:
 a1, a2, a4 1/2 (item 51 closed), a0, a3, a5, a6 0/2 (both capped).
+
+## Fix round 1 (2026-12-09)
+finalize68.py changed (paired think_end_pos table, event-labelled discordant counts); finalize re-run on smoke rows, score.py ok. Code hash now `45ae158c60efb2663f0d44d3b2766d1c7bbef82f7d80c3bb68e3ab73c955e1cc`.
