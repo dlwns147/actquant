@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 01:39 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 02:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 56 · closed 51 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 8, win 1) · running jobs 15 · measured GPU-h 153.4 · claims 148 · graveyard 167 · open decisions 8
+Experiments 56 · closed 51 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 8, win 1) · running jobs 15 · measured GPU-h 158.6 · claims 148 · graveyard 167 · open decisions 8
 
 ## Decisions (newest first)
 
@@ -72,10 +72,10 @@ Experiments 56 · closed 51 (abandoned 9, done 14, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy… | paired difference in first-divergence recovery, W_q+W_k FP1… | small | ✓ | – | – | – | – | 0 |
+| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy… | paired difference in first-divergence recovery, W_q+W_k FP1… | small | ✓ | ✓ | running | – | – | 4 (1 running) |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 6 (3 running) |
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 14 (9 running) |
-| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | – | – | 15 (10 running) |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -178,6 +178,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0144 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-0205-g9yk (claude=literature codex=observations | areas: context-length transfer of allocation sensitivity: how per-layer weight / KV / ThinK-pruning sensitivity and the per-benchmark mechanisms (copy heads, label mapping, abstention, termination) change from 16K to 64-128K, why rankings of compressed configurations reorder with length, and whether a score measured cheaply at short length (or on few positions) predicts long-length benchmark results (thesis T-3, with T-1's per-benchmark score) | new input: E-0044 closed (copy divergences: W_q/W_k restore 0.63 > key cache 0.54; targeted key subspaces <= 0.26), E-0038 closed, C-0148 adopted) | – | – | – | – | 0 |
 | 261209-0121-Gw3u (codex=literature claude=observations | areas: efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1) | new input: E-0044 finalized (kill: union recovery upper95 0.26 < 0.5; disagreement d 0.197), E-0038 closed (dependency search picks the same config), E-0053 (HELMET permutes labels per item)) | [0 gaps](scouts/261209-0121-Gw3u/codex.md) (bridge 1) | [2 gaps](scouts/261209-0121-Gw3u/claude.md) (bridge 2) | [claude](scouts/261209-0121-Gw3u/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-0121-Gw3u/gate_codex.md): 1 / 0 / 1 / 1 | claude: moderate 1, incremental 1; codex: strong 2, moderate 1; split 1 | C-0148 |
 | 261209-0105-3Ra8 (claude=literature codex=observations | areas: joint bit allocation across weights, attention-layer KV cache and recurrent state in hybrid Gated-DeltaNet / SSM models at matched resident bytes (including quantizer side storage: scales, pivots, residual buffers); where a byte buys the most accuracy in a hybrid and how that depends on context length (thesis T-4) | new input: E-0049 closed (pivoted GGA loses to uniform at exact equal bytes; no-pivot GGA wins), hybrid stack survey done; GPU 5 idle) | [0 gaps](scouts/261209-0105-3Ra8/codex.md) (bridge 1) | [1 gaps](scouts/261209-0105-3Ra8/claude.md) (bridge 1) | [claude](scouts/261209-0105-3Ra8/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0105-3Ra8/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: strong 1, moderate 1; split 1 | 0 |
 | 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | [codex](scouts/261208-2306-leV0/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
@@ -200,12 +201,12 @@ Adopted claims by gate class: moderate 5, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergenc… | – | – | – | 0.00 |
+| [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergenc… | – | – | – | 0.11 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 0.68 |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | – | – | 1.28 |
 | [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | done | – | – | 0.26 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
-| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 0.48 |
+| [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | – | – | – | 5.57 |
 | [E-0050](experiments/E-0050/) | E-0050 — Update-direction score vs faithful GGA for recurrent-state bit allocat… | kill | kill | pass (kill) | 24.27 |
 | [E-0049](experiments/E-0049/) | E-0049 — Feasibility (redesign): a faithful GGA baseline for C-0146 | kill | kill | pass (kill) | 6.74 |
 | [E-0048](experiments/E-0048/) | E-0048 — Engineering: KIVI packed-decode kernel parity with fake quant, and eff… | done (eng… | none | pass (unscorable) | 0.04 |

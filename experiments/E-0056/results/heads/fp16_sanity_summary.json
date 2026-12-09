@@ -1,0 +1,11 @@
+{
+ "n": 20,
+ "seed": 56002,
+ "divergence_events": 0,
+ "labels": {
+  "correct": 20
+ },
+ "expected_events": 0,
+ "pass_": true,
+ "seconds": 194.7
+}

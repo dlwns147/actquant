@@ -27,3 +27,6 @@ seed 0 Kfp_Vfp_Sfp: 200 to do, 0 done
   problems 112/200 (365s/batch)
   problems 120/200 (366s/batch)
   problems 128/200 (367s/batch)
+  problems 136/200 (366s/batch)
+  problems 144/200 (366s/batch)
+  problems 152/200 (367s/batch)

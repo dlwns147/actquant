@@ -31,3 +31,5 @@
 {"run_id": "E-0054-trace-4b", "event": "submitted", "pid": 56700, "host": "163f1ef530de"}
 {"run_id": "E-0054-niah-pace-4b", "status": "failed", "rc": 1, "start": 1796774749, "end": 1796775495}
 {"run_id": "E-0054-niah-pace-2b", "status": "done", "rc": 0, "start": 1796774765, "end": 1796775564}
+{"run_id": "E-0054-niah-pace-4b-r2", "exp": "E-0054", "event": "launch", "launched": "2026-12-09T02:05:55", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPRO6000", "log": "experiments/E-0054/results/logs/E-0054-niah-pace-4b-r2.log", "cmd": "export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python $HQ/scripts/run_niah.py --config $E54/code/configs/niah_4b.yaml && python $E54/code/pace_ppl.py --model $M4B --out $E54/results/pace/4b.jsonl", "code_rev": "98e6d53f302445f3", "status": "running", "supersedes": "E-0054-niah-pace-4b"}
+{"run_id": "E-0054-niah-pace-4b-r2", "event": "submitted", "pid": 81049, "host": "163f1ef530de"}

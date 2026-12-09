@@ -1,0 +1,94 @@
+# Literature map: context-length transfer of allocation sensitivity: how per-layer weight / KV / ThinK-pruning sensitivity and the per-benchmark mechanisms (copy heads, label mapping, abstention, termination) change from 16K to 64-128K, why rankings of compressed configurations reorder with length, and whether a score measured cheaply at short length (or on few positions) predicts long-length benchmark results (thesis T-3, with T-1's per-benchmark score)
+
+13 papers (newest 2026-11); showing 13. Ids listed here need not be searched again.
+
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: round-to-nearest state quantization lengthens AIME responses and raises budget exhaustion for Qwen-3.5 and Nemotron-H; stochastic rounding keeps mean length near FP32 state (search snippet only)
+  - assumption: rounding bias, not variance, drives length drift
+  - endpoint: response length, budget exhaustion, AIME accuracy
+  - open: Transformer weight/KV quantization; abstention decisions; per-configuration prediction
+  - contradicts: arXiv:2611.38968 (half-life fails)
+- ACL:2026.aacl-long.153 (2026-11) Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models
+  - result: Across three frozen models, explicit abstention prompting still produced answers on 41.6% of misleading questions. Of those answers, 63% reproduced the planted entity.
+  - assumption: Editing retrieved passages creates controlled evidence conditions for the same question.
+  - endpoint: Generated answers and abstentions on paired Natural Questions and HotpotQA items.
+  - open: Whether a native refusal hides recoverable answer content when the supplied evidence is valid.
+- arXiv:2608.01631 (2026-10) Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression
+  - result: Across 3 models and 11 compression methods, eviction could preserve final answers while degrading supporting reasoning. The single coverage-preserving quantization control showed less separation.
+  - assumption: Replaying a fixed reasoning trace isolates the usability of cached evidence after that trace has been produced.
+  - endpoint: Final-answer accuracy, answer-chain consistency, and response to misleading intermediate claims per replayed question and reasoning trace.
+  - open: The replay establishes that a correct answer can survive damage to supporting reasoning. It leaves open the converse case relevant to abstention: recoverable evidence behind a refusal.
+- arXiv:2610.16318 (2026-10) Strong yet Controllable LLM Abstention without Learning to Abstain
+  - result: Across three LLMs and three factual QA benchmarks, TAPS with a learned confidence probe lowered mean risk by 1.5–9.4 percentage points against three abstention-training methods at matched coverage.
+  - assumption: Comparing policies at the same answer rate permits a comparison of error among the answers each policy elects to give.
+  - endpoint: Incorrect-answer rate among answered factual QA items at matched coverage.
+  - open: It does not determine whether compression weakens document evidence enough to trigger an unchanged abstention policy.
+- ACL:2026.wmt-main.129 (2026-10) Probe Before you Answer! Answerability Probing for Abstention in Cross-Lingual Context-Based Question Answering
+  - result: Changing the question language cost 0.014 AUROC on TyDi natural negatives and 0.048 on negatives made by deleting the answer sentence. Ranking transferred more readily than the operating threshold.
+  - assumption: A frozen Qwen3.5-9B representation supplies an answerability signal separately from the answer-trained adapter.
+  - endpoint: Item-level answerability discrimination and generated-answer quality across languages and negative constructions.
+  - open: Whether a gate that discriminates items can predict native QA score differences between allocations.
+- ACL:2026.emnlp-main.549 (2026-10) LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty
+  - result: In the §4.1 true/false comparison, accuracy fell by 19.8 percentage points on average and abstention reached 34.5% after the uncertainty cue was introduced.
+  - assumption: The underlying problem stays solvable across the prompt manipulation.
+  - endpoint: Question-level accuracy and abstention rate under changes to the available response format.
+  - open: Whether joint compression changes access to supported document answers or the decision to emit them with the original prompt held fixed.
+- arXiv:2608.09412 (2026-08) KVDiagnosis
+  - result: Qwen3-8B, 59,800 compressed runs; item-level gold-token rank shift AUROC 0.871, KL 0.869 for C→W vs C→C; 63.2% of failures low/partial evidence coverage; evidence-attention boost repairs 29.2% (sham 6.3%)
+  - assumption: failures arise from lost evidence coverage/attention
+  - endpoint: item-level failure separation, AUROC
+  - open: configuration-level per-benchmark ranking; quantization (ThinK, QuantizedCache) representation fidelity N/A; no abstention/termination analysis
+  - contradicts: The sham weakens a generic attention-boost explanation for this selected subset. Most failures in the intervention subset still persisted. No named compressor’s overall ranking follows from the AUROC.
+- arXiv:2608.29934 (2026-08) Compression-Aware Abstention
+  - result: 10.1M LoRA trained on 2.6K MuSiQue cuts hallucination 97% under truncation; 6-22x lift on evidence-retaining items under compressed decoding; prompt abstention over-abstains
+  - assumption: abstention should track evidence survival
+  - endpoint: hallucination/abstention on MuSiQue 2-hop
+  - open: how compression itself shifts the abstention prior without evidence loss (quantization)
+  - contradicts: Prompt-only abstention over-abstained on answerable high-retention cases. The actual-cache result also qualifies the much stronger headline from prompt truncation.
+- arXiv:2608.21019 (2026-08) Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models
+  - result: On SQuAD2 across eight models, DPQ-r75 had 0.8495 agreement with full-precision answerability decisions and 0.1000 answerability-rate deviation. GPTQ-WikiText had 0.7446 agreement and 0.2271 deviation. The boundary-random control was closer at 0.8413 and 0.1135.
+  - assumption: 128 calibration examples in the reported DPQ recipe, drawn from a target-oriented pool. Each test prompt supplies answerable and unanswerable options whose continuations are length-normalized and scored.
+  - endpoint: Decision agreement and absolute deviation in answerability rate, both on a 0–1 scale. See Table 2, evaluation protocol, and limitations on the candidate pool.
+  - open: Rate deviation gives magnitude without direction. It does not reveal false abstentions on answerable items, and the protocol does not measure the frequency of generating the bare word 'unanswerable'.
+  - contradicts: DPQ-r75 leads on the boundary target. Milder or single-signal recipes do better on broader multiple-choice preservation. The controlled evidence contradicts a universal calibration-recipe ordering.
+- arXiv:2607.08456 (2026-07) Two Axes of LLM Abstention: Answer Correctness and Question Answerability
+  - result: On CREPE, hidden-state probes reached 0.69–0.77 AUROC for false premises while several output-confidence measures stayed near chance.
+  - assumption: Answer correctness and question answerability admit separately measurable readouts.
+  - endpoint: Item-level AUROC and selective-answering risk across five instruction-tuned models.
+  - open: Whether native abstention or answer recovery determines the order of same-byte configurations on document QA.
+- ACL:2024.findings-emnlp.197 (2024-11) Characterizing LLM Abstention Behavior in Science QA with Context Perturbations
+  - result: Six models on four QA datasets showed context-dependent abstention. In the authors’ Qasper error analysis, they attributed about 50% of GPT-3.5 failures on inspected answerable questions to unresolved anaphora when context was removed.
+  - assumption: Perturbing supplied evidence changes what the model can establish from context; the effect depends on the question type.
+  - endpoint: Generated-answer task score and abstention behavior under context perturbation, including Qasper.
+  - open: Whether a refused answer remains recoverable when both document versions contain sufficient evidence.
+- arXiv:2404.12452 (2024-04) Characterizing LLM Abstention Behavior in Science QA with Context Perturbations
+  - result: Context and question type affect abstention | evidence: Matched context perturbations across datasets and models
+  - assumption: Gold evidence can be removed or replaced
+  - endpoint: Context-dependent scientific question answering
+  - open: Boolean items can behave differently from other question types
+- doi:10.18653/2026.emnlp-main.549 () LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty
+  - result: Adding an option changes abstention behavior | evidence: Controlled prompt experiments
+  - assumption: The response options are part of the prompt structure
+  - endpoint: Prompted abstention under choice manipulation
+  - open: The tested mechanism involves explicit response options
+
+## Searches already made
+
+- quantized LLM selective prediction abstention evidence removal paired answerable unanswerable long-context KV cache compression -> C-0097's closest_work must be redone against arXiv:2608.29934 before it is ranked.
+- long context large language model abstention unanswerable questions evidence absence answerability calibration quantization SQuAD2 qasper Lost in the Middle -> Evidence-conditioned abstention has a direct evaluation precedent.
+- post training quantization unanswerability abstention selective prediction coverage risk compressed language models arxiv uncertainty quantization -> Quantization and answerability have already been studied using scored options.
+- Characterizing LLM Abstention Behavior in Science QA with Context Wen acl anthology arxiv -> Keep response instructions fixed in any matched evidence diagnostic.
+- quantization long context results benchmark few shot label contextual calibration majority label bias accurate before test QA abstention -> The published label-prior account can change classification accuracy without improving model-wide fidelity. The same-class errors after label renaming constrain a label-name explanation, but do not distinguish a class-prior shift from a change in how the input is classified.
+- quantization large language models abstention unanswerable calibration selective prediction weight quantization classification label flips -> The strongest answerability study scores two alternatives. A literal generated abstention on Qasper is a different endpoint.
+- KV cache compression evidence absent abstention forced choice evidence recoverable answerable causal answer refusal quantization after:2026-08-01 -> Neither study tests whether a joint W/KV/pruning configuration that freely refuses can still follow counterfactual changes to the answer on the identical cached prompt.
+- LLM over abstention forced answer correctly would have answered correctly context counterfactual evidence quantization refusal Qasper forced answer abstention risk coverage paper -> Both papers supply rivals for interpreting a correct forced answer after refusal. Neither identifies the cause of the 60 versus 4 Qasper refusals.
+- mixed precision quantization language model abstention QASPER counterfactual evidence forced choice refusal answerability quantization after:2026-01-01 -> The retrieved quantization controls concern safety refusal and bias. They do not establish a document-answerability mechanism.
+- quantized LLM abstention unanswerable rate shift calibration -> no text-LLM study of quantization's effect on unanswerable/abstention rates
+- KV cache compression long-context QA unanswerable abstention eviction quantization -> covers eviction only, not quantization; does not separate evidence loss from abstention bias
+- KV compression abstention answerable evidence removal long context; quantization failure to stop repetition termination -> The studies distinguish missing evidence, over-abstention and failure to close a reasoning trace. None establishes the cause of a Qasper abstention or a LongBench code restart.
+- induction heads copy serial recall ablation; in-context learning label mapping function-vector heads -> Causal head ablations identify separate effects on ordered recall and rule-correct labels. Their ranking of compressed configurations is unverified.
+- long context unanswerable question answering context removal abstention mechanistic evidence answerability attention heads 2026 October November -> These papers distinguish evidence conditions and readouts. None exchanges native abstention decisions between compressed configurations and scores the resulting answers on the same documents.
+- QASPER over abstention answerable forced answering abstention scientific document QA Wen Oracle evidence rescue correct answer language model refusal override question answering hidden answer span document context -> Changing the supplied context can change both abstention and score. The paper does not test recovery under an answer-preserving evidence exchange at fixed compression.
+- site:aclanthology.org Characterizing LLM Abstention Behavior in Science QA with Context Wen -> The newer paper explains why an altered prompt can produce an apparent rescue. It leaves recoverability under a fixed document-QA prompt and fixed allocation open.
+- LLM over abstention correct answer forced answer document question answering false abstention in context SQuAD answerable would have answered correctly counterfactual evaluation refusal 2026 -> These stage-one sources separate answerability from answering. Neither supplies the item-level counterfactual needed for the allocation comparison.
+- quantized LLM abstention unanswerable rate long-context QA -> no measurement of the abstention prior shift caused by weight/KV quantization

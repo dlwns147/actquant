@@ -1,0 +1,42 @@
+START 1796781402 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<03:11,  2.08it/s]Loading weights:   6%|▌         | 23/399 [00:00<00:07, 51.38it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:05, 69.97it/s]Loading weights:  14%|█▍        | 57/399 [00:00<00:03, 102.54it/s]Loading weights:  18%|█▊        | 73/399 [00:00<00:03, 104.24it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:02, 124.41it/s]Loading weights:  27%|██▋       | 109/399 [00:01<00:02, 132.37it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 127.78it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 142.71it/s]Loading weights:  41%|████      | 164/399 [00:01<00:01, 146.93it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 147.77it/s]Loading weights:  49%|████▉     | 197/399 [00:01<00:01, 150.89it/s]Loading weights:  54%|█████▍    | 215/399 [00:01<00:01, 153.35it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 161.16it/s]Loading weights:  63%|██████▎   | 252/399 [00:02<00:00, 155.16it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 156.10it/s]Loading weights:  71%|███████▏  | 285/399 [00:02<00:00, 150.56it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 147.33it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 162.80it/s]Loading weights:  85%|████████▌ | 340/399 [00:02<00:00, 160.09it/s]Loading weights:  89%|████████▉ | 357/399 [00:02<00:00, 161.90it/s]Loading weights:  94%|█████████▎| 374/399 [00:02<00:00, 162.48it/s]Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 155.50it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 133.28it/s]
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)

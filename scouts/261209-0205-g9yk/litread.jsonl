@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"01a2588c-de60-7be0-ba32-179df69b05e7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll read `PROMPT.md` and check what it asks me to deliver."}}
