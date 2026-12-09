@@ -1,0 +1,26 @@
+START 1796786117 163f1ef530de GPUS=6
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 61/320 [00:00<00:00, 607.29it/s]Loading weights:  38%|███▊      | 122/320 [00:00<00:00, 517.48it/s]Loading weights:  55%|█████▍    | 175/320 [00:00<00:00, 517.84it/s]Loading weights:  71%|███████▏  | 228/320 [00:00<00:00, 522.24it/s]Loading weights:  88%|████████▊ | 281/320 [00:00<00:00, 511.29it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 514.00it/s]
+03:15:24 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+03:15:24 recurrent 18 attention [3, 7, 11, 15, 19, 23] stop ids 202
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+03:16:13 0 s57057-0 8192 7625 23.9s {'s4_ing': ('malfo', ' the value of record Z9T', -4.25), 's3_ing': ('malfo', ' **', -6.72), 's2_ing': ('malfo', '$\\\u2001\\\\B\\\\   \\\\B \\\\ \\\\ (B ', -5.26), 'fp': ('corre', ' sunny wolf.', 9.0), 's3_dec': ('wrong', ' "proud owl".', -1.38), 'kv2': ('corre', ' sunny wolf.', 4.75)}
+03:16:13 done 1
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:00, 518.92it/s]Loading weights:  33%|███▎      | 105/320 [00:00<00:00, 493.84it/s]Loading weights:  48%|████▊     | 155/320 [00:00<00:00, 495.95it/s]Loading weights:  64%|██████▍   | 205/320 [00:00<00:00, 496.03it/s]Loading weights:  80%|████████  | 257/320 [00:00<00:00, 499.81it/s]Loading weights:  96%|█████████▌| 307/320 [00:00<00:00, 496.60it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 499.69it/s]
+03:16:20 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+03:16:21 recurrent 18 attention [3, 7, 11, 15, 19, 23] stop ids 202
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+03:17:59 0 s57057-1 32768 32278 74.1s {'s4_ing': ('malfo', ' 00700000000000000000000', -2.12), 's3_ing': ('malfo', ' the natural history of ', -0.72), 's2_ing': ('malfo', '2 ', -2.18), 'fp': ('corre', ' fresh bee.', 9.5), 's3_dec': ('malfo', ' **GULI 207ZD ( **ZDZDZD', -2.88), 'kv2': ('corre', ' fresh bee.', 5.81)}
+03:17:59 done 1
+EXIT 0 1796786281

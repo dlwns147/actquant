@@ -1,3 +1,15 @@
 weight vs KV-cache vs recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B / 4B): which weights form the attention keys and the recurrent state's keys (GDN in_proj q/k, attention W_q / W_k, conv1d, gates) and whether their weight rounding or the stored cache / state causes retrieval and reasoning errors, at matched resident bytes against published hybrid quantizers (HybridQuant, GGA, PACE, STEPQuant) (thesis T-4): 15 papers, newest 2026-12, 19 searches -> scouts/261209-0301-0y0e/literature.md
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+searches +5, refs 14, papers 14 -> map 228 rows
+weight vs KV-cache vs recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B / 4B): which weights form the attention keys and the recurrent state's keys (GDN in_proj q/k, attention W_q / W_k, conv1d, gates) and whether their weight rounding or the stored cache / state causes retrieval and reasoning errors, at matched resident bytes against published hybrid quantizers (HybridQuant, GGA, PACE, STEPQuant) (thesis T-4): 20 papers, newest 2026-12, 20 searches -> scouts/261209-0301-0y0e/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+waiting for a slot: load 33 >= 32
+slot free, starting
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +5, refs 8, papers 7 -> map 229 rows
+searches +3, refs 6, papers 4 -> map 230 rows
+searches +5, refs 7, papers 5 -> map 231 rows
+searches +2, refs 2, papers 2 -> map 231 rows
+BATCH_DONE

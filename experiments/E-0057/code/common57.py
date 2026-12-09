@@ -181,10 +181,10 @@ def position_third(pr):
 
 # ------------------------------------------------------------------------------------------------ locked answer rule
 def norm_answer(ans: str) -> str:
+    """Locked rule: strip only allowed punctuation and whitespace at the ENDS; case and internal whitespace are kept
+    (exec_3, launch_2 issue 1: no lowercasing, no whitespace collapsing)."""
     s = ans.split("\n", 1)[0]
-    s = s.strip().strip(PUNCT + " \t").strip()
-    s = re.sub(r"\s+", " ", s)
-    return s.lower()
+    return s.strip(PUNCT + " \t\r\f\v")
 
 
 def classify(ans: str, pr):
@@ -193,14 +193,14 @@ def classify(ans: str, pr):
     subtype) with ftype in correct / wrong_record / malformed; subtype 'splice' marks a malformed answer that is the
     adj of one record and the animal of another (reported in the breakdown, scored malformed)."""
     s = norm_answer(ans)
-    vals = {f"{r['adj']} {r['ani']}".lower(): i for i, r in enumerate(pr["recs"])}
+    vals = {f"{r['adj']} {r['ani']}": i for i, r in enumerate(pr["recs"])}
     if s in vals:
         i = vals[s]
         return ("correct" if i == pr["target"] else "wrong_record"), i, None
     w = s.split(" ")
     if len(w) == 2:
-        adj = {r["adj"].lower(): i for i, r in enumerate(pr["recs"])}
-        ani = {r["ani"].lower(): i for i, r in enumerate(pr["recs"])}
+        adj = {r["adj"]: i for i, r in enumerate(pr["recs"])}
+        ani = {r["ani"]: i for i, r in enumerate(pr["recs"])}
         if w[0] in adj and w[1] in ani:
             return "malformed", None, "splice"
     return "malformed", None, None
@@ -350,9 +350,19 @@ def answer(model, sess, cache, pr, stops, gen_cap=GEN_CAP):
 
 
 def scored_text(tok, gen):
-    """The scored answer: generated text up to the stop (text of a newline token cut at its newline; EOS dropped)."""
-    t = tok.decode(gen, skip_special_tokens=True)
+    """The scored answer: generated text up to the stop. A terminal EOS token (eos / <|im_end|> / <|endoftext|>) is
+    dropped; the remaining tokens are decoded with skip_special_tokens=False (so a non-stop special token inside the
+    answer stays in the text) and the text before the first newline is kept (exec_3, launch_2 issue 2)."""
+    gen = list(gen)
+    if gen and gen[-1] in eos_ids(tok):
+        gen = gen[:-1]
+    t = tok.decode(gen, skip_special_tokens=False)
     return t.split("\n", 1)[0]
+
+
+def eos_ids(tok):
+    return set(x for x in [tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>"),
+                           tok.convert_tokens_to_ids("<|endoftext|>")] if isinstance(x, int) and x >= 0)
 
 
 def write_jsonl(path, rows, mode="a"):

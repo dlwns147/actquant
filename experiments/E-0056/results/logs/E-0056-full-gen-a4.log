@@ -1,0 +1,21 @@
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2498  rotated 0.249 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:02, 153.12it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:02, 172.12it/s]Loading weights:  14%|█▍        | 55/399 [00:00<00:01, 174.84it/s]Loading weights:  18%|█▊        | 73/399 [00:00<00:02, 158.24it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:01, 160.90it/s]Loading weights:  27%|██▋       | 109/399 [00:00<00:01, 163.37it/s]Loading weights:  32%|███▏      | 126/399 [00:00<00:01, 155.14it/s]Loading weights:  37%|███▋      | 147/399 [00:00<00:01, 165.52it/s]Loading weights:  41%|████      | 164/399 [00:01<00:01, 159.97it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 152.61it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 160.64it/s]Loading weights:  55%|█████▍    | 219/399 [00:01<00:01, 161.24it/s]Loading weights:  59%|█████▉    | 236/399 [00:01<00:01, 154.31it/s]Loading weights:  64%|██████▎   | 254/399 [00:01<00:00, 159.91it/s]Loading weights:  68%|██████▊   | 271/399 [00:01<00:00, 160.73it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 159.45it/s]Loading weights:  78%|███████▊  | 312/399 [00:01<00:00, 170.20it/s]Loading weights:  83%|████████▎ | 330/399 [00:02<00:00, 156.75it/s]Loading weights:  88%|████████▊ | 353/399 [00:02<00:00, 170.34it/s]Loading weights:  93%|█████████▎| 371/399 [00:02<00:00, 170.71it/s]Loading weights:  97%|█████████▋| 389/399 [00:02<00:00, 171.10it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 164.81it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 66.99it/s]pseudo weight quantization...: 15it [00:00, 71.53it/s]pseudo weight quantization...: 23it [00:00, 70.92it/s]pseudo weight quantization...: 31it [00:00, 70.76it/s]pseudo weight quantization...: 36it [00:00, 70.35it/s]
+[gen] alloc 4 item 0 correct elig=False 2.99s '3eeddbb0-6750-4172-8ef4-763af13f4ea4\n\nKey'
+[gen] alloc 4 item 1 correct elig=False 2.73s '60f75fa3-3755-40c6-adf3-d2b831cebcbf\n\nKey'
+[gen] alloc 4 item 2 divergence elig=True 2.84s '8ae3dedc-68be-4d32-8f55-8c92f028d8d0\n\nKey'
+[gen] alloc 4 item 3 correct elig=False 2.8s 'e5005dd0-16c4-4c83-beb0-14164a6378fd\n\nKey'
+[gen] alloc 4 item 4 correct elig=False 2.8s '9f24b229-1393-4bd5-b336-b45985afb319\n\nKey'
+[gen] alloc 4 item 5 divergence elig=True 2.95s '300f3b58-276e-480c-a36c-9d0c95c8d6d1\n\nKey'
+[gen] alloc 4 item 6 correct elig=False 2.77s '42461d79-7505-408a-aa63-dac44fd70ffd\n\nKey'
+[gen] alloc 4 item 7 correct elig=False 2.8s 'e233e10d-65f8-4051-8d6e-9fded1ccc68a\n\nKey'
+[gen] alloc 4 item 8 correct elig=False 2.94s '68a0684b-4f32-41b9-bd19-1e082994c118\n\nKey'
+[gen] alloc 4 item 9 correct elig=False 2.88s '1528068c-4ff2-46fe-93d9-80f32de71a11\n\nKey'
+[gen] alloc 4 item 10 correct elig=False 2.88s 'a6328f19-5922-4ab0-9700-71c7eb43625e\n\nKey'
+[gen] alloc 4 item 11 correct elig=False 2.79s '34fbbc06-6816-4f57-bb72-c7141f03d6fa\n\nKey'
+[gen] alloc 4 item 12 correct elig=False 2.8s '57fee057-d53c-47fc-87d2-73ab8f1e316b\n\nKey'
+[gen] alloc 4 item 13 correct elig=False 2.9s 'c9b7cd0e-0b45-4a8f-b84e-782150c2360e\n\nKey'

@@ -1,0 +1,35 @@
+[arms] alloc 8: 25 eligible events, 25 to do; heads sha ea64604be76c
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2529  rotated 0.2493 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:01, 190.93it/s]Loading weights:  10%|█         | 41/399 [00:00<00:01, 188.41it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:02, 163.91it/s]Loading weights:  20%|██        | 81/399 [00:00<00:01, 173.24it/s]Loading weights:  25%|██▍       | 99/399 [00:00<00:01, 167.97it/s]Loading weights:  29%|██▉       | 116/399 [00:00<00:01, 162.43it/s]Loading weights:  33%|███▎      | 133/399 [00:00<00:01, 164.19it/s]Loading weights:  38%|███▊      | 150/399 [00:00<00:01, 163.44it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 163.07it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 169.43it/s]Loading weights:  52%|█████▏    | 208/399 [00:01<00:01, 166.55it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:01, 166.75it/s]Loading weights:  62%|██████▏   | 246/399 [00:01<00:00, 175.88it/s]Loading weights:  66%|██████▋   | 265/399 [00:01<00:00, 179.08it/s]Loading weights:  71%|███████   | 283/399 [00:01<00:00, 176.68it/s]Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 174.25it/s]Loading weights:  80%|████████  | 320/399 [00:01<00:00, 177.16it/s]Loading weights:  85%|████████▍ | 338/399 [00:01<00:00, 173.91it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 166.06it/s]Loading weights:  95%|█████████▍| 378/399 [00:02<00:00, 174.92it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 173.23it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 66.98it/s]pseudo weight quantization...: 15it [00:00, 71.93it/s]pseudo weight quantization...: 23it [00:00, 72.54it/s]pseudo weight quantization...: 31it [00:00, 71.97it/s]pseudo weight quantization...: 36it [00:00, 71.36it/s]
+[arms] env {"alloc": 8, "name": "band_5.762_03", "budget": "5.762", "heads_sha256": "ea64604be76cb5297266b5b33cbb6302199965631e031268fe8d77ec6dae71ea", "backend": {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "gs15_gpus": null}, "verify_scaled_max_abs_diff": 0.0, "qk_rel_err_mean": 0.3341985872636239, "k_bits": [3, 2, 3, 3, 3, 2, 4, 2, 3, 3, 3, 2, 3, 4, 4, 2, 3, 3, 2, 3, 4, 4, 3, 3, 2, 2, 2, 3, 2, 3, 2, 2, 3, 4, 4, 3], "k_pruning_dim": [48, 48, 32, 64, 0, 64, 16, 48, 0, 0, 32, 16, 32, 16, 48, 64, 0, 0, 64, 48, 0, 0, 16, 64, 0, 16, 0, 0, 16, 64, 64, 32, 64, 64, 64, 64], "w_bits_q": [3, 3, 4, 4, 3, 3, 3, 3, 3, 2, 4, 4, 4, 3, 3, 2, 2, 2, 2, 3, 4, 2, 3, 3, 4, 2, 4, 3, 4, 3, 3, 2, 3, 4, 2, 2], "w_bits_k": [2, 4, 2, 2, 3, 2, 2, 3, 2, 4, 4, 3, 3, 3, 2, 4, 4, 3, 4, 2, 3, 2, 2, 4, 3, 2, 2, 4, 3, 2, 3, 2, 3, 2, 2, 2], "n_params_cast_fp16": 180, "sanity": false}
+[arms] alloc 8 item 0 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 18.1s
+[arms] alloc 8 item 5 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 16.6s
+[arms] alloc 8 item 9 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 18.2s
+[arms] alloc 8 item 14 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 16.5s
+[arms] alloc 8 item 15 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 17.4s
+[arms] alloc 8 item 16 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.2s
+[arms] alloc 8 item 21 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.0s
+[arms] alloc 8 item 24 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 14.8s
+[arms] alloc 8 item 26 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.3s
+[arms] alloc 8 item 31 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=1 full_qk=1 r0rep=True 13.7s
+[arms] alloc 8 item 33 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 15.9s
+[arms] alloc 8 item 35 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 10.5s
+[arms] alloc 8 item 41 r0=0 qkS=1 kG=0 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 13.2s
+[arms] alloc 8 item 45 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 19.3s
+[arms] alloc 8 item 49 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.8s
+[arms] alloc 8 item 56 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.3s
+[arms] alloc 8 item 58 r0=0 qkS=1 kG=0 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.5s
+[arms] alloc 8 item 60 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 13.0s
+[arms] alloc 8 item 61 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.1s
+[arms] alloc 8 item 65 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 18.0s
+[arms] alloc 8 item 69 r0=0 qkS=1 kG=0 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 14.0s
+[arms] alloc 8 item 70 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 11.9s
+[arms] alloc 8 item 73 r0=0 qkS=0 kG=0 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.8s
+[arms] alloc 8 item 79 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 14.8s
+[arms] alloc 8 item 86 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 13.2s
+[arms] alloc 8 done 390s

@@ -1,0 +1,2 @@
+{"cell": "s3_ing@32k vs fp", "arm": "s3_ing", "length": "32k", "n": 1, "net": 0, "lower_250th": 0, "upper_9750th": 0, "rate_diff": 0.0, "wrong_arm": 0, "wrong_fp": 0, "decision": "KILL", "g0164_action": "close this cell", "role": "state", "verdict": "KILL"} 
+revived [] closed ['s4_ing@8k', 's3_ing@8k', 's2_ing@8k', 's3_dec@8k', 's4_ing@32k', 's3_ing@32k', 's2_ing@32k', 's3_dec@32k']

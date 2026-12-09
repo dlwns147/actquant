@@ -21,3 +21,27 @@ QEFT CUDA kernel extension is not installed.
 [arms] alloc 2 item 30 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 15.1s
 [arms] alloc 2 item 32 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 14.6s
 [arms] alloc 2 item 35 r0=0 qkS=0 kG=0 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.9s
+[arms] alloc 2 item 41 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 13.3s
+[arms] alloc 2 item 44 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 18.3s
+[arms] alloc 2 item 45 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 14.1s
+[arms] alloc 2 item 49 r0=0 qkS=1 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 14.6s
+[arms] alloc 2 item 50 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 13.9s
+[arms] alloc 2 item 51 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 14.3s
+[arms] alloc 2 item 54 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 12.5s
+[arms] alloc 2 item 61 r0=0 qkS=1 kG=0 kcG=1 kR=1 qkR=0 full_qk=1 r0rep=True 12.0s
+[arms] alloc 2 item 67 r0=0 qkS=1 kG=0 kcG=0 kR=1 qkR=1 full_qk=1 r0rep=True 12.3s
+[arms] alloc 2 item 68 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 14.9s
+[arms] alloc 2 item 69 r0=0 qkS=1 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 14.9s
+[arms] alloc 2 item 73 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=1 full_qk=1 r0rep=True 14.6s
+[arms] alloc 2 item 75 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=0 full_qk=1 r0rep=True 13.1s
+[arms] alloc 2 item 81 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 14.7s
+[arms] alloc 2 item 82 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 17.3s
+[arms] alloc 2 item 83 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.2s
+[arms] alloc 2 item 84 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 12.2s
+[arms] alloc 2 item 87 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 17.8s
+[arms] alloc 2 item 88 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=0 full_qk=1 r0rep=True 18.6s
+[arms] alloc 2 item 92 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 16.5s
+[arms] alloc 2 item 93 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 16.5s
+[arms] alloc 2 item 94 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=0 full_qk=1 r0rep=True 17.0s
+[arms] alloc 2 item 97 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 17.8s
+[arms] alloc 2 done 564s

@@ -1,6 +1,6 @@
 # Literature map: weight vs KV-cache vs recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B / 4B): which weights form the attention keys and the recurrent state's keys (GDN in_proj q/k, attention W_q / W_k, conv1d, gates) and whether their weight rounding or the stored cache / state causes retrieval and reasoning errors, at matched resident bytes against published hybrid quantizers (HybridQuant, GGA, PACE, STEPQuant) (thesis T-4)
 
-15 papers (newest 2026-12); showing 15. Ids listed here need not be searched again.
+20 papers (newest 2026-12); showing 20. Ids listed here need not be searched again.
 
 - arXiv:2612.02307 (2026-12) Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual
   - result: At batch one on Qwen3.5-4B, Plane compressed recurrent state 7.21×, scoring 0.04 points below dense on RULER and 0.12 below on LongBench. On 2B at batch eight, INT8 packing achieved 9.17× including bases and scales.
@@ -8,6 +8,18 @@
   - endpoint: Persistent state storage and RULER/LongBench scores under 4K prompt budgets.
   - open: Whether reallocating the released bytes to upstream weights or KV changes exact retrieval at longer contexts.
   - contradicts: No established quality win over PACE-4 or STEPQuant. The PACE footprint was estimated, and the STEPQuant comparison covered 130 RULER prompts. A fully adaptive control also scored slightly higher on RULER.
+- arXiv:2611.38968 (2026-11) Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs
+  - result: State-only four-bit rounding raised loss by 1.808 nats/token on 2B and 0.825 on 4B. KV-only four-bit rounding raised it by 0.011 and 0.001 respectively. On 4B, state8 lowered GSM8K from 0.600 to 0.345. KV4/state6 with feedback scored 0.555, losing 35 previously correct problems and gaining 26.
+  - assumption: BF16 weights, asymmetric group-128 fake quantization, full-precision chunked prefill, one boundary-state write, then state rounding every decode token. K and V share the selected bit width.
+  - endpoint: Teacher-forced excess NLL, 200-problem thinking-mode GSM8K exact match, and 50 retrieval prompts per length at 4K and 16K. Table 1 and §§6.3–6.6.
+  - open: One GSM8K seed. Joint KV4/state8 with feedback was untested on GSM8K. The 32K frontier extrapolates memory while holding the 512-token loss fixed. The unusually high state4 loss at 2B remains unexplained.
+  - contradicts: Four-bit state left 4B retrieval at 0.96/1.00 at 4K/16K, whereas Jiang finds retrieval collapse under prolonged quantized decode. Prompt length and repeated state writes differ. HybridQuant did not run GGA, PACE, or STEPQuant inside its joint allocation.
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: On Qwen3.5-9B at batch 64, switching FP32 to INT8 state reduced time per output token from 9.60 to 8.67 ms with BF16 weights and from 9.57 to 8.59 ms with rotated INT4 weights. At batch one under INT4 weights the change was 5.70 to 5.67 ms.
+  - assumption: H100 vLLM, BF16 activations, group-128 weight-only GPTQ for W4, and stochastic state rounding with value-axis grouping. The timing sweep used short prompts.
+  - endpoint: Median milliseconds per output token, seven repetitions. Appendix timing protocol and Table 24. The controlled weight/activation outlier study used separate 1.3B models.
+  - open: The crossed weight/state timing table gives no matched-byte retrieval or reasoning comparison on 2B/4B.
+  - contradicts: PACE's 4B ablation favored key-axis groups over value-axis groups at equal width. LoReS uses a different rounding rule, model, and decode protocol. A common-protocol reversal was unverified.
 - arXiv:2611.14246 (2026-11) SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
   - result: Section 5, Figures 8 and 10. Across four Mamba-2/GDN hybrids, adaptive low rank reduces peak recurrent-state memory 1.6–2.6× and averages 1.25× decode speedup. Across 24 task/model pairs the score change ranges from −1.6 to +2.6 points. On four 16K RULER needle subsets, the largest reported drop is 0.1%.
   - assumption: Active state admits a low-rank approximation with a variable rank. Buffered updates and asynchronous CPU consolidation maintain it.
@@ -26,6 +38,12 @@
   - endpoint: task accuracy at matched state memory
   - open: only shown on Qwen hybrids; why periodic rounding helps
   - contradicts: Beats the authors' DSQ implementation at equal resident bits on all four backbones. DSQ omits original Q-Mamba fine-tuning. The default mixed buffer helps on the three larger models and loses on 4B.
+- arXiv:2610.15709 (2026-10) Preserving Updates in Low-Bit Recurrent State Quantization
+  - result: At 8K on the tested GDN, PG-19 perplexity was 220.36 for INT4, 137.94 with Hadamard, 72.28 with low-rank bypass and bounded directional rounding, and 66.84 for FP32.
+  - assumption: A low-rank buffer accumulates small updates. The rounding rule corrects selected reversals in update direction and can increase instantaneous rounding error.
+  - endpoint: PG-19 perplexity, §4 comparison table. Effective state rates were 4.50 bits/value for both INT4 controls and 5.25 for the proposed method.
+  - open: Part of the gain comes with additional storage. The GDN result does not establish a generated-answer ranking on Qwen3.5-2B/4B.
+  - contradicts: Its rounding ablation shows that larger one-step rounding error can improve model behavior. Its main PG-19 comparison does not establish a win over an equal-byte GGA or PACE configuration.
 - OpenReview:34VlQmtqkM (2026-10) Compress Locally, Predict Globally: Composable Margin Statistics for Estimating Compressed LLM Accuracy
   - result: In exhaustive MMLU quantization and pruning spaces, predicted accuracy had MAE 0.61–3.83 percentage points. Over five K2-Horizon-7B quantization spaces, mean MAE was 1.10 points, versus 1.55 for additive and 1.42 for multiplicative composition of block accuracies. The predictor selected the best measured allocation in the complete Gemma-31B quantization space.
   - assumption: Fixed competing answers, labeled reference examples, dense-model answer scores, and separably measured block effects whose margin changes can be composed in a Gaussian model.
@@ -44,6 +62,18 @@
   - endpoint: Packed recurrent-state bytes per request and separately reported task scores.
   - open: No paired, equal-total-byte retrieval comparison between preserving a key producer and preserving its stored output.
   - contradicts: Beats adapted Q-Mamba with matched pivots and allocation. Later GGA substantially improves STEPQuant@4 on Qwen3.5-4B/9B, especially on long math generation.
+- arXiv:2609.04098 (2026-09) Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM
+  - result: On Qwen3.8-27B, quantizing one GDN projection at a time gave median layer-output errors of 10.4% for fused QKV, 9.9% for z, 12.7% for out, 2.1% for decay projection a, and 2.6% for write-strength projection b. W4A16 gave more output error than W16A4 for every projection.
+  - assumption: NVFP4 with 16-element blocks. The replay used 96 layer/sequence cases of 8K tokens. The deployed model quantized 496 linear tensors while retaining BF16 conv1d, norms, A_log, and dt_bias.
+  - endpoint: Relative layer-output error in Table 3. On the complete model the five-task average was 0.52 points below BF16, with a 17.5 GiB checkpoint.
+  - open: The Q/K/V rows were perturbed together. Convolution weights were preserved. The replay endpoint is layer-output error on 27B, leaving isolated 2B/4B key-weight effects unverified.
+  - contradicts: Challenges the Unsloth and RadixArk recipes' protection of a/b on this model. The result coexists with DAMP and STEPQuant because those methods round stored state repeatedly.
+- arXiv:2608.27513 (2026-08) DAMP: Decay-Aware Mixed-Precision Recurrent-State Quantization
+  - result: On Qwen3.6-35B at a fixed mean of 16 protected key channels per head, changing fast/slow-head allocation from 16/16 to 4/28 reduced state relative RMSE from 0.008748 to 0.007979, while AIME accuracy fell from 83.65% to 81.46%.
+  - assumption: Offline channel selection, FP16 protected state channels, INT8 remainder. The default layout uses 9.875 bits/state value. These key channels are coordinates of the stored matrix.
+  - endpoint: Held-out trajectory relative RMSE and AIME 2026 accuracy, v1 Appendix Table 7. The averages charge the same count of protected channels.
+  - open: In GDN, persistence is shared within a head, so multiplying by persistence cannot change the within-head channel ranking. Transfer of this ablation to 2B/4B was unverified.
+  - contradicts: Its matched-budget ablation reverses the ranking obtained from state RMSE. PACE later found that 4B head allocation beat its adapted INT4 DAMP control, with a different result on 27B IFEval.
 - arXiv:2607.09739 (2026-07) Coresets Before Score Sets: Evaluation-Unsupervised Prompt Subset Selection for LLM Benchmarks
   - result: Across subset budgets of 70–200 prompts, facility-location selection on text embeddings achieved mean method rank 1.1, versus 1.8 for the strongest rival, covariance-kernel determinantal point selection, and 2.4 for clustering. Evaluation covered 18 frontier models, 35 benchmarks and 61,498 prompts.
   - assumption: Semantic coverage in a frozen prompt embedding space captures redundant evaluation information. Subset construction uses no candidate-model outcomes.
@@ -111,3 +141,4 @@
 - GGA calibration details (fetched arXiv:2610.39931 HTML, first 100K characters only) -> adjoint truncated at the ends of 2048-token WikiText segments; no gains by decode position; no short-answer vs long-generation split; 32 FP16 pivot heads counted at 16 bits; PW queues add about 1.03 bit/value; 2-5 samples per problem
 - KV cache channel pruning ThinK channel 128k context length; Tailoring the Quantization Space; Distance-KV retrieval heads -> Physical bytes, channels read, and logical head retention differ. Only some ablations match physical retention.
 - KVtuner layer groups task dependent retrieval heads key quantization search space pruning Pareto attention score precision pairs KVtuner full text -> The paper establishes the relevant pruning comparator. It leaves open the downstream value of a pair discarded by its own local error criterion.
+- Qwen3.5 2B 4B modeling_qwen3_5 in_proj_qkv conv1d k_proj config transformers -> The code establishes tensor identity and order of operations. It supplies no accuracy ranking.

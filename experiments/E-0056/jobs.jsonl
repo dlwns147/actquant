@@ -17,3 +17,4 @@
 {"run_id": "E-0056-full-b5155", "event": "submitted", "pid": 87963, "host": "163f1ef530de", "gpu_ids": "2"}
 {"run_id": "E-0056-full-b5762", "exp": "E-0056", "event": "launch", "launched": "2026-12-09T02:24:35+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "stack": "tf5", "log": "experiments/E-0056/results/logs/E-0056-full-b5762.log", "cmd": "bash /SSD/actquant_rloop/work/rloop/experiments/E-0056/code/run_budget.sh 5.762", "code_rev": "645454149c11a6bf853186426bbd306d86a3380ac1704200274cec12a4042c35", "status": "running"}
 {"run_id": "E-0056-full-b5762", "event": "submitted", "pid": 87996, "host": "163f1ef530de", "gpu_ids": "5"}
+{"run_id": "E-0056-full-b5762", "status": "done", "rc": 0, "start": 1796783075, "end": 1796786510}

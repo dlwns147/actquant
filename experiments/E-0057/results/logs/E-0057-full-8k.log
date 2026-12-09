@@ -1,0 +1,4 @@
+START 1796786656 163f1ef530de GPUS=1
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 61/320 [00:00<00:00, 575.43it/s]Loading weights:  37%|███▋      | 119/320 [00:00<00:00, 505.02it/s]Loading weights:  53%|█████▎    | 171/320 [00:00<00:00, 501.51it/s]Loading weights:  69%|██████▉   | 222/320 [00:00<00:00, 500.01it/s]Loading weights:  85%|████████▌ | 273/320 [00:00<00:00, 489.16it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 493.63it/s]
+03:24:23 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+03:24:24 recurrent 18 attention [3, 7, 11, 15, 19, 23] stop ids 202

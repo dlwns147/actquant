@@ -6,3 +6,9 @@ START 1796783075 163f1ef530de GPUS=5
 [full] arms a6 done 1796784431
 [full] gen a7 done 1796784733
 [full] arms a7 done 1796785157
+[full] gen a8 done 1796785458
+[full] arms a8 done 1796785851
+[full] gen a9 done 1796786155
+[full] arms a9 done 1796786510
+[full] budget 5.762 complete
+EXIT 0 1796786510

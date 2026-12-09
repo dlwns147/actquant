@@ -1,7 +1,9 @@
 """E-0057 sanity tests (prereg "Sanity test") -> results/smoke/sanity.json.
 
  1. answer-rule fixtures (locked rule): exact distractor -> wrong_record; same value + second record -> malformed;
-    gold + trailing period -> correct (+ extra cases).
+    gold + trailing period -> correct (+ extra cases; case and internal whitespace are kept: capitalized gold or
+    distractor -> malformed). 1b (after the tokenizer loads): scored_text drops a terminal EOS, keeps a non-stop
+    special token inside the answer (-> malformed).
  2. bootstrap known answer: count bootstrap on constructed paired data.
  3. FP parity: the fp arm (HybridQ with no quant, chunked prefill, question token by token) vs the stock model called
     with the same calls: max |d logits| <= 1e-3 on 4 prompts at 8K. Descriptive: one-shot prefill vs chunked; B=3
@@ -33,7 +35,8 @@ res = {}
 pr = dict(target=0, recs=[dict(adj="silver", ani="falcon"), dict(adj="golden", ani="tiger"),
                           dict(adj="quiet", ani="otter")])
 fx = [(" golden tiger.", "wrong_record"), (" golden tiger. The value of record ABC is quiet otter.", "malformed"),
-      (" silver falcon.", "correct"), (" Silver Falcon", "correct"), (' "silver falcon".', "correct"),
+      (" silver falcon.", "correct"), (" Silver Falcon", "malformed"), (" Golden Tiger.", "malformed"),
+      (" silver  falcon", "malformed"), (' "silver falcon".', "correct"),
       (" **silver falcon**", "correct"), (" silver tiger.", "malformed"), (" silver falcon and golden tiger", "malformed"),
       (" the value is silver falcon", "malformed"), ("", "malformed")]
 got = [(t, want, classify(t, pr)[0], classify(t, pr)[2]) for t, want in fx]
@@ -66,6 +69,20 @@ REC = [i for i, k in kinds.items() if k == "recurrent"]
 ATT = [i for i, k in kinds.items() if k == "attention"]
 ARMS = arm_cfgs(REC, ATT)
 stops = stop_ids(tok)
+
+# 1b. scored_text fixtures (exec_3): terminal EOS dropped; a non-stop special token inside the answer stays -> malformed
+enc = lambda x: tok.encode(x, add_special_tokens=False)  # noqa: E731
+IM_END, VS = tok.convert_tokens_to_ids("<|im_end|>"), tok.convert_tokens_to_ids("<|vision_start|>")
+NL = [i for i in enc(".\n") if i in stops][:1]
+assert VS not in stops and IM_END in stops
+tfx = [("gold + <|im_end|>", enc(" silver falcon") + [IM_END], "correct"),
+       ("gold + newline token", enc(" silver falcon") + NL, "correct"),
+       ("distractor + <|im_end|>", enc(" golden tiger.") + [IM_END], "wrong_record"),
+       ("non-stop special token inside the answer", enc(" silver") + [VS] + enc(" falcon") + [IM_END], "malformed"),
+       ("non-stop special token inside a distractor", enc(" golden") + [VS] + enc(" tiger"), "malformed")]
+tgot = [(name, ids, scored_text(tok, ids), want, classify(scored_text(tok, ids), pr)[0]) for name, ids, want in tfx]
+res["fixtures_scored_text"] = dict(cases=tgot, pass_=all(g == w for *_, w, g in tgot) and len(NL) == 1)
+log("scored_text fixtures", res["fixtures_scored_text"])
 man = {json.loads(x)["pid"]: json.loads(x) for x in open(os.path.join(E, "results", "manifest.jsonl"))}
 P8 = [p for p in make_prompts(tok, wiki_paragraphs("train")) if p["L"] == 8192][:20]
 for p in P8:
@@ -163,7 +180,7 @@ for pr in P8:
     _, g_fp, _, _ = answer(model, s, c, pr, stops)
     caches, rel = batched_ingest(model, pr["ctx_ids"], [ARMS["s8_ing"]["cfg"]])  # B=1, as in production
     if len(ing) < 4:  # parity: B=1 ingestion path with no rounding == the fp chunked prefill
-        c0, _ = batched_ingest(model, pr["ctx_ids"], [{}])
+        c0 = batched_ingest(model, pr["ctx_ids"], [{}])[0][0]
         ing_par.append(dict(pid=pr["pid"], maxabs_state=max(float((c0.layers[i].recurrent_states[0].float() - fpc.layers[i].recurrent_states[0].float()).abs().max()) for i in REC)))
         del c0
     s8 = HybridQ(model, ARMS["s8_ing"]["cfg"])

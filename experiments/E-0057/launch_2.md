@@ -1,0 +1,7 @@
+```launch
+ok_to_launch: false
+code_sha256: 6c6ed7d817be8eb09a16f53a707809d6160b8579353c504b03c38f002e4c33dc
+issues:
+- {where: "code/common57.py:norm_answer", registered: "After stripping allowed punctuation and whitespace, the complete answer must equal a record value.", computed: "The scorer also lowercases the answer and collapses internal whitespace. The smoke fixture accepts 'Silver Falcon' for 'silver falcon'. The same rule counts 'Golden Tiger' as wrong_record for the distractor 'golden tiger'.", flip: "One such distractor in s3_ing adds 1 to the paired net count and can move it from 19 to the WIN cutoff of 20.", fix: "Preserve case and internal whitespace when matching record values. Update the capitalization fixture and check that a capitalized distractor scores as malformed."}
+- {where: "code/common57.py:scored_text", registered: "Score the complete generated answer up to newline, EOS, or the token cap.", computed: "Decoding with skip_special_tokens=True removes every special token, including any non-stop special token generated inside the answer.", flip: "Removing an internal token can turn a malformed answer into an exact distractor match and change the paired net count by one.", fix: "Drop the terminal EOS token when present, decode the remaining tokens with skip_special_tokens=False, and retain the text before the first newline."}
+```
