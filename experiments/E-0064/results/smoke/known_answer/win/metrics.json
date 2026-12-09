@@ -143,6 +143,20 @@
    },
    "rule": {
     "n": 300,
+    "counts": {
+     "rtn8": 90,
+     "weyl8": 174,
+     "ef8": 180,
+     "ef62": 90,
+     "pace48": 180
+    },
+    "cap_counts": {
+     "rtn8": 210,
+     "weyl8": 126,
+     "ef8": 120,
+     "ef62": 210,
+     "pace48": 120
+    },
     "acc": {
      "rtn8": 0.3,
      "weyl8": 0.58,
@@ -159,40 +173,48 @@
     },
     "gap_ef8_rtn8": {
      "diff": 0.3,
+     "diff_count": 90,
      "ci95": [
-      0.2466666666666667,
+      0.24666666666666667,
       0.35333333333333333
      ]
     },
     "gain_weyl8_rtn8": {
-     "diff": 0.27999999999999997,
+     "diff": 0.28,
+     "diff_count": 84,
      "ci95": [
-      0.22999999999999998,
+      0.23,
       0.3333333333333333
      ]
     },
-    "R": 0.9333333333333332,
+    "R": 0.9333333333333333,
     "R_ci95": [
-     0.8764044943820226,
-     0.9784946236559139
+     0.8764044943820225,
+     0.978494623655914
     ],
-    "R_undefined_resamples": 0,
+    "R_zero_denominator_resamples": 0,
+    "R_negative_denominator_resamples": 0,
+    "R_zero_denominator_convention": "zero-denominator resamples count as -inf for the lower and +inf for the upper percentile",
     "precondition_met": true,
     "cap_rule_met": true,
+    "R_point_win": true,
+    "R_point_kill": false,
     "phase_identity_ok": true,
     "decision": "WIN",
     "weyl8_minus_ef62": {
-     "diff": 0.27999999999999997,
+     "diff": 0.28,
+     "diff_count": 84,
      "ci95": [
-      0.22999999999999998,
+      0.23,
       0.3333333333333333
      ]
     },
     "weyl8_minus_pace48": {
-     "diff": -0.020000000000000018,
+     "diff": -0.02,
+     "diff_count": -6,
      "ci95": [
-      -0.036666666666666736,
-      -0.006666666666666599
+      -0.03666666666666667,
+      -0.006666666666666667
      ]
     },
     "ef_dominated_at_matched_bytes": true

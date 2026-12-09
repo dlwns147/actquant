@@ -1,0 +1,89 @@
+| model | arm | n | acc | cap hits | median tok | stop tokens | ent mean (ok / wrong) | margin med (ok / wrong) | bits/value | ftypes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4B | rtn8 | 300 | 0.300 | 0.700 | 4096 | {'None': 210, '248046': 90} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 90, 'cap_open_think': 210} |
+| 4B | weyl8 | 300 | 0.317 | 0.683 | 4096 | {'None': 205, '248046': 95} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 95, 'cap_open_think': 205} |
+| 4B | ef8 | 300 | 0.600 | 0.400 | 100 | {'None': 120, '248046': 180} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 180, 'cap_open_think': 120} |
+| 4B | ef62 | 300 | 0.300 | 0.700 | 4096 | {'None': 210, '248046': 90} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 90, 'cap_open_think': 210} |
+| 4B | pace48 | 300 | 0.600 | 0.400 | 100 | {'None': 120, '248046': 180} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 180, 'cap_open_think': 120} |
+| 4B | fp | 300 | 0.600 | 0.400 | 100 | {'None': 120, '248046': 180} | 0.10 / 0.10 | 5.00 / 5.00 | nan | {'correct': 180, 'cap_open_think': 120} |
+{
+ "4B": {
+  "n": 300,
+  "counts": {
+   "rtn8": 90,
+   "weyl8": 95,
+   "ef8": 180,
+   "ef62": 90,
+   "pace48": 180
+  },
+  "cap_counts": {
+   "rtn8": 210,
+   "weyl8": 205,
+   "ef8": 120,
+   "ef62": 210,
+   "pace48": 120
+  },
+  "acc": {
+   "rtn8": 0.3,
+   "weyl8": 0.31666666666666665,
+   "ef8": 0.6,
+   "ef62": 0.3,
+   "pace48": 0.6
+  },
+  "cap_rate": {
+   "rtn8": 0.7,
+   "weyl8": 0.6833333333333333,
+   "ef8": 0.4,
+   "ef62": 0.7,
+   "pace48": 0.4
+  },
+  "gap_ef8_rtn8": {
+   "diff": 0.3,
+   "diff_count": 90,
+   "ci95": [
+    0.24666666666666667,
+    0.35333333333333333
+   ]
+  },
+  "gain_weyl8_rtn8": {
+   "diff": 0.016666666666666666,
+   "diff_count": 5,
+   "ci95": [
+    0.0033333333333333335,
+    0.03333333333333333
+   ]
+  },
+  "R": 0.05555555555555555,
+  "R_ci95": [
+   0.011764705882352941,
+   0.1089278448392782
+  ],
+  "R_zero_denominator_resamples": 0,
+  "R_negative_denominator_resamples": 0,
+  "R_zero_denominator_convention": "zero-denominator resamples count as -inf for the lower and +inf for the upper percentile",
+  "precondition_met": true,
+  "cap_rule_met": false,
+  "R_point_win": false,
+  "R_point_kill": true,
+  "phase_identity_ok": true,
+  "decision": "KILL",
+  "weyl8_minus_ef62": {
+   "diff": 0.016666666666666666,
+   "diff_count": 5,
+   "ci95": [
+    0.0033333333333333335,
+    0.03333333333333333
+   ]
+  },
+  "weyl8_minus_pace48": {
+   "diff": -0.2833333333333333,
+   "diff_count": -85,
+   "ci95": [
+    -0.3334166666666666,
+    -0.23
+   ]
+  },
+  "ef_dominated_at_matched_bytes": true
+ }
+}
+problems: []

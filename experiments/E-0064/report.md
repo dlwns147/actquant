@@ -1,99 +1,135 @@
-status: running        # exec_2 fix round in progress (smoke3 + devcheck2 running)
+status: ready          # running | smoke_pending | ready | done | failed | infeasible | blocked
 
-# Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Build round, ready for the pre-launch check
+# Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Fix round exec_2: ready for the pre-launch check
 
-Code hash: **c73ac9c99f241c45f2af50b28850f22df3248c216de40e590c67dce3900a36d9**. Built against the **locked prereg rev 4**
-(sha256 a1362d2a…, prereg.lock matches; score.py lock_ok true). The brief was written for rev 1. Where the two differ, the locked
-text was followed: sampler T 1.0 with seed 64000 + id; adoption not decided; dev re-check (v); phase identity is a verdict
-prerequisite. Nothing ran on the 300 verdict ids. The id check read the ids only.
+Code hash: **62a241b0a44702d6089eb8e79801cc1aac9bb6ae290a28b838c91c0ce389c35d** (exec_1's c73ac9c9… is superseded).
+- The code is built against the **locked prereg rev 4** (sha256 a1362d2a…). prereg.lock matches, and score.py reports lock_ok true.
+- Nothing has run on the 300 verdict ids.
+- This round fixes all 5 issues in launch_1.md. The tests, the smoke (2 train items) and the prereg (v) dev re-check were then rerun on the new hash.
+- Full details are in results/smoke/smoke.md (the exec_2 section on top).
 
 ## Milestones
-- [x] code written. All files are in code/:
-  - env.sh, job.sh
-  - arms.py: E-0063 arms, plus a counter-hash Weyl phase with no table (iv)
-  - items.py: test/train loader (i)
-  - scorer.py: token-id completion scorer (iii)
-  - run_eval.py: production runner with the per-item seeded sampler
-  - aggregate.py: the registered 4B rule (ii)
-  - ids_check.py: 300-id check
-  - sanity.py, known_answer.py
-  - dev_check.py, devcheck.sh: prereg (v)
-  - test_scorer.py, test_aggregate.py
-  - smoke.sh, launch.sh, finalize.sh
-  
-  E-0063's run_dev.py, finalize.py, items12.py and state_stats.py were not carried over.
-- [x] sanity PASS. Details and the expected / actual / tolerance table are in results/smoke/smoke.md, sanity.json, ids_check.json and tests.log:
-  - rtn8 equals hybridquant exactly.
-  - Pack/unpack round trip is exact for rtn8, weyl8, ef8 and ef62 on both head counts, at 8.375 / 8.375 / 24.375 / 8.375 b.
-  - Known-answer erasure test: RTN 20.000 steps, Weyl 1.228 (difference +18.77).
-  - **(iv) The counter-hash phase gives the same codes as E-0063's table** at every store of every GDN layer on item train:51 (4B: 1560 stores; 2B: 1170). Logits differ by 0, and no phase tensor persists between stores.
-  - The fp hook equals no hook (0). The store-point state is float32.
-  - Loader: test[0] is the ducks question with gold 18.
-  - 300 ids: equal to a fresh re-draw (seed 63063, pool 1119), with 0 overlap with E-0054 and E-0061.
-  - Constructed tests: all 9 scorer cases and all 8 aggregate outcomes pass (WIN, KILL, HOLD, INCONCLUSIVE, cap rule, phase-fail).
-- [x] smoke through the production scorer: 2 train items × 6 arms × 2 models (E-0064-smoke2-*, 12 jobs, all rc 0).
-  per_unit.jsonl and metrics.json are written. `score.py --results results/smoke`: hold, **problems []**, lock_ok true. Both the win and kill rows show values (0.0, n 2).
-- [x] known-answer contrast, end to end on synthetic data (aggregate.py → score.py):
-  - Expected R = +0.9333, computed 0.9333 [0.876, 0.978] → WIN → score.py promote.
-  - Expected R = 0.0556, computed 0.0556 [0.012, 0.109] → KILL → score.py kill.
-- [x] **prereg (v) dev re-check passes**: on 40 E-0063 train dev items (4B, registered sampler and scorer), rtn8 got 5/40 and ef8 got 19/40. ef8 − rtn8 = **+0.35 [0.175, 0.50]**, against a threshold of ≥ 0.10 (results/dev_recheck/dev_check.json). launch.sh refuses to start unless this file says pass.
-- [ ] full run: **not launched** (brief: stop at ready). `bash experiments/E-0064/code/launch.sh 2 5 7` starts the 12 registered jobs (E-0064-full-{4B,2B}-{rtn8,weyl8,ef8,ef62,pace48,fp}).
-  - GPU allocation: one arm group per GPU (2: rtn8 + weyl8; 5: ef8 + ef62; 7: pace48 + fp), each for 4B and 2B, so 4 concurrent jobs per GPU.
-  - Each job runs 300 test ids, bs 40, 8 batches.
-  - launch.sh first checks dev_check pass and that each GPU has < 1 GiB in use.
-  - After the run, finalize.sh needs all 12 jobs done. It then writes results/{per_unit,outputs,metrics}.json(l) and finalize.done. aggregate.py writes finalize.done only if every model × arm covers exactly the 300 ids.
+- [x] code (exec_1). exec_2 changed scorer.py, run_eval.py, aggregate.py, finalize.sh, smoke.sh, devcheck.sh, test_scorer.py and test_aggregate.py, and added sampler.py and test_sampler.py.
+- [x] **Fix 1, stop and cap.** generate() now stops on the tokenizer EOS 248046 only, with eos_token_id=248046 and pad 248044.
+  - The scorer no longer treats pad 248044 as a stop. A body token 248044 is counted in `n_pad_in_body`.
+  - An answer gets credit only if EOS lands before slot 4,096 (index ≤ 4094). An EOS in the cap slot is typed cap_* and flagged `eos_in_last_slot`.
+  - Tests:
+    - pad_only_no_stop → cap_after_think (it was "correct" in exec_1).
+    - stop_at_last_slot → cap_after_think (it was "correct").
+    - New: pad_then_eos → correct, and stop_one_before_last_slot → correct.
+- [x] **Fix 2, integer gates.** Every point gate is decided on integer counts:
+  - Gap ≥ 0.10 ⇔ 10·(c_ef8−c_rtn8) ≥ n.
+  - R ≥ 0.8 ⇔ 5·Δw ≥ 4·Δe.
+  - R ≤ 0.3 ⇔ 10·Δw ≤ 3·Δe.
+  - Cap rule ⇔ 20·(k_w−k_e) ≤ n.
+  - The bootstrap uses per-resample integer counts and paired count differences.
+  - Tests:
+    - The launch check's case (EF 90, RTN 60 shared, Weyl = EF, n 300) now gives **WIN with R = 1**. In floats, 0.3−0.2 = 0.09999999999999998 fails the gate.
+    - Exact boundaries: R = 0.8 with cap gap 15/300 → WIN; 16/300 → HOLD; R 0.79 → HOLD; R = 0.3 → KILL; R 0.31 → HOLD; gap 29/300 → INCONCLUSIVE.
+- [x] **Fix 3, R interval.** Every resample with a nonzero denominator keeps its ratio, negative denominators included.
+  - Zero-denominator resamples (R undefined) follow a stated **convention: they enter the 2.5th percentile as −inf and the 97.5th as +inf**.
+  - So they can only widen the interval and count against both WIN and KILL. If more than 2.5% of resamples have a zero denominator, the interval is (−inf, +inf).
+  - Counts of zero- and negative-denominator resamples are reported in metrics.json.
+  - Test: 700 resamples with ratio −2 among 10,000 → lower −2.0 (the old denb > 0 filter gave 0.5). 2% zeros → [0.8, 0.8]; 3% zeros → (−inf, inf).
+- [x] **Fix 4, sampler** (code/sampler.py). It calls HF's own warpers in generate()'s order for E-0063's call: TopK(20), which keeps ties at the 20th logit, then TopP(0.95), then MinP(0); temperature 1.0 is skipped as HF skips it. It then takes the float32 softmax.
+  - Per-item seeds are kept: item i uses a CPU generator seeded 64000 + i.
+  - Each step draws one float64 uniform and maps it through the inverse CDF in token-id order. This samples the reference distribution exactly, but it is not HF's multinomial random stream.
+  - **Equality shown** (results/smoke/sampler_test.json). The reference is the list built by `GenerationMixin._get_logits_processor`. On 3 fixed logit vectors with ties at the 20th logit (ties surviving top-p, ties cut by top-p, random vocab with a forced tie), the kept sets are equal and the **max abs prob difference is 0.0**.
+  - The exec_1 sampler differed by up to 0.018 on the same vectors.
+  - 400k draws vs p: max z 1.65. Chi² vs torch.multinomial: 13.3 (df 19, critical value 43). No zero-probability token was drawn.
+  - An item's draws are the same alone and inside any batch.
+  - Real data hit this case: **2B weyl8 kept 21 candidates at 2 steps** of the smoke, where exec_1 would have cut to 20.
+- [x] **Fix 5, full-run validation.** `aggregate.py --full`, which finalize.sh now uses, validates before writing anything.
+  - It requires every model {4B, 2B} × arm {rtn8, weyl8, ef8, ef62, pace48, fp} to have exactly one split-"test" row per verdict draw id: 300 rows, no duplicates, missing or extra ids, and no non-test rows.
+  - Otherwise it exits 2 and writes nothing: no per_unit.jsonl, no flags, no finalize.done.
+  - Without --full, test-split rows are refused. finalize.done is written only under --full.
+  - Tests:
+    - A complete set gives rc 0.
+    - These each give rc 2 with nothing written: one id missing, a missing file, one train row (mixed split), a duplicate id, and test rows without --full.
+- [x] tests.log: test_scorer (11 cases), test_aggregate (15 outcomes, 3 R-interval checks, 6 validation cases) and test_sampler all report ALL_PASS.
+- [x] **smoke3** through the production runner: 2 train items × 6 arms × 2 models, 12 jobs (E-0064-smoke3-*), all rc 0.
+  - `score.py --results results/smoke`: hold, **problems []**, lock_ok true. The win and kill rows show values (0.0, n 2).
+- [x] **known-answer contrast** on the current code:
+  - R expected +0.9333, computed 0.9333 [0.876, 0.978] → WIN → score.py promote.
+  - R expected 0.0556, computed 0.0556 [0.012, 0.109] → KILL → score.py kill.
+- [x] **prereg (v) dev re-check, corrected scorer and sampler, passes** (E-0064-devcheck2-4B-{rtn8,ef8}). On the 40 train dev items (4B), rtn8 got **6/40** and ef8 got **20/40**.
+  - ef8 − rtn8 = **+0.35 [0.175, 0.525]** against a threshold of ≥ 0.10 (results/dev_recheck/dev_check.json).
+  - launch.sh still refuses to start unless this file says pass.
+- [ ] full run: **not launched** (brief: stop at ready). `bash experiments/E-0064/code/launch.sh 2 5 7` starts the 12 registered jobs E-0064-full-{4B,2B}-{rtn8,weyl8,ef8,ef62,pace48,fp}. The layout is unchanged from exec_1 (one arm group per GPU, 300 test ids, bs 40). finalize.sh then runs `aggregate.py --full`.
 - [ ] done
 
-**Estimate for the full run:**
-- Measured: 529-585 s per 4096-step batch of 40 for 4B, with co-tenants. That gives about 8 × 560 s ≈ 75 min per job, and all 12 jobs run at once, so about 1.3 h of wall time, ≈ 4 GPU-h of the 8 GPU-h cap.
-- Co-tenant peak per GPU: 4B at bs 40 measured 15.4 / 16.4 GiB (rtn8 / ef8), and E-0063 measured ef62 at 17.5. 2B at bs 40 has not been measured; the 2B smoke at bs 2 peaked at 3.7 GiB. Estimated total ≤ ~60 GiB of 96.
+Estimate (unchanged): about 75 min per job and about 1.3 h of wall time, ≈ 4 GPU-h of the 8 GPU-h cap. The 4B peak at bs 40 is 15.5 / 16.5 GiB (rtn8 / ef8, measured again here). The 2B peak at bs 40 is still not measured; the bs 2 smoke peaked at 3.7 GiB.
 
-GPU use this call: about 0.02 for sanity, about 0.6 GPU-h for the 2 smokes, and 0.3 for the dev re-check (GPUs 2, 5, 7). Total ≈ 0.9 GPU-h.
+GPU use, exec_2: smoke3 and devcheck2 ran together for about 11 min on GPUs 2, 5 and 7, about 0.55 GPU-h. Running total for E-0064 ≈ 1.45 GPU-h.
 
 ## Calls
-- 2026-12-09 exec_1 (build): copied E-0063 code, then implemented (i)-(v), the scorer, the sampler, aggregate.py and the tests. Ran the sanity checks, the id check, smoke (T 0.6, superseded), smoke2, the dev re-check and the known-answer contrast. Wrote launch.sh and finalize.sh. Files changed: experiments/E-0064/{report.md, jobs.jsonl, code/*, results/*}. Nothing outside E-0064 was changed. E-0063 and E-0054 files were only read.
+- 2026-12-09 exec_1 (build): copied E-0063 code, then implemented (i)-(v), the scorer, the sampler, aggregate.py and the tests. Ran the sanity checks, the id check, smoke (T 0.6, superseded), smoke2, the dev re-check and the known-answer contrast. Wrote launch.sh and finalize.sh. Files changed: experiments/E-0064/{report.md, jobs.jsonl, code/*, results/*}. Nothing outside E-0064 was changed.
+- 2026-12-09 exec_2 (fix round after launch_1.md): fixed issues 1-5 and reran the tests, smoke3 (12 jobs), devcheck2 (2 jobs), the known-answer contrast and score.py. Files changed:
+  - code/{scorer.py, run_eval.py, aggregate.py, finalize.sh, smoke.sh, devcheck.sh, test_scorer.py, test_aggregate.py}
+  - new: code/{sampler.py, test_sampler.py}
+  - results/smoke/{smoke.md, tests.log, sampler_test.json, raw/*, per_unit.jsonl, outputs.jsonl, metrics.json, table.md, aggregate.log, score.json, known_answer/*}
+  - results/dev_recheck/*, results/logs/E-0064-{smoke3,devcheck2}-*.log, jobs.jsonl, report.md
+  
+  Nothing outside E-0064 was changed. prereg.md and prereg.lock were not touched.
 
-## Breakdown and outputs (smoke only; no verdict data)
-score.py per level: win/kill flags 0.0 on 4B (n 2), with no 2B rows (the flags carry the 4B decision only). Per model × arm on train items 51 and 156:
-- 4B: fp 1/2, ef8 1/2. rtn8, weyl8, ef62 and pace48 got 0/2.
+## Breakdown and outputs (smoke and dev only; no verdict data)
+score.py per level (smoke): win and kill flags are 0.0 on 4B (n 2), with no 2B rows (the flags carry the 4B decision only).
+
+Per model × arm, smoke items 51 and 156:
+- 4B: weyl8, ef8, ef62 and pace48 each got 1/2 (item 51). fp and rtn8 got 0/2.
 - 2B: every arm got 0/2.
-- Failure types: every failure was cap_open_think (one 2B pace48 item also had +loop). There were no stop_open_think, no_number or wrong_number cases. Every stop was <|im_end|>.
+- Every failure is cap_open_think.
+- There are no stop_open_think, no_number, wrong_number or loop cases in the smoke, no pad token in any body, and no EOS in the cap slot.
 
-Pairing: each arm sampled the same tokens as fp up to its first differing logit, at tokens 16-195 (pace48 diverged at token 0 on item 51). This shows the per-item seed pairs the arms.
+Dev (4B, 40 items):
+- rtn8: 6 correct, 34 cap_open_think.
+- ef8: 20 correct, 17 cap_open_think, 3 wrong_number.
 
-Examples (4B; signals = mean entropy / median top1−top2 logit margin / sum log p of the sampled tokens):
-- ef8 win, item 51 (gold 160): 3169 tokens, entropy 0.29, margin 9.00, log p −751. It ends "…= 160 \text{ square feet}$$\n\n\boxed{160}<|im_end|>".
-- weyl8 loss, item 51: capped with thinking still open, 4096 tokens, entropy 0.55 (last 256 tokens: 0.48), margin 5.75, log p −1744. It ends "*   Yes, square feet.\n    *   Okay.\n    *   Ready to output.\n\n   ", so it reached the answer but did not close </think> within the cap.
-- rtn8 loss, item 51: capped, entropy 0.44, margin 7.50, ending "The answer is 160.\n\n    Let's double-check…". This is a correct number inside unfinished thinking, which the scorer marks wrong.
-- fp win, item 51: 1448 tokens, entropy 0.18, margin 11.88. fp loss, item 156 (gold 21): capped, entropy 0.60, margin 3.38.
-- weyl8 loss, item 156: entropy 0.71 (last 256 tokens: 0.82), margin 2.50, still deliberating "…the answer is 21. The prompt asks me to 'reason step by step'…" when it hit the cap.
+Pairing: every arm shares fp's sampled tokens up to its first differing logit.
+- 4B: rtn8 at tokens 34 / 59; weyl8, ef8 and pace48 at 34 / 42; ef62 at 34 / 25.
+- 2B: between tokens 37 and 101.
+- The per-item seeds therefore pair the arms under the new sampler too.
+
+Examples (4B; signals = mean entropy / entropy over the last 256 tokens / median top1−top2 logit margin / sum log p of the sampled tokens):
+- **weyl8 win**, item 51 (gold 160): 1921 tokens; signals 0.27 / 0.06 / 10.6 / −415.
+  - Ends "…$$192 \text{ square feet} - 32 \text{ square feet} = 160 \text{ square feet}$$\n\n\boxed{160}<|im_end|>".
+- **weyl8 loss**, item 156 (gold 21): capped with thinking still open; signals 0.67 / 0.67 / 2.88 / −2183.
+  - Still deliberating at the cap: "…are generated by scripts that use "times more" to mean "multiplication".\n    *   I will assume Juice = $8$.\n\n    *   Let's write down the steps clearly.\n    *   ".
+- **ef8 win**, item 51: 1445 tokens; signals 0.21 / 0.07 / 11.75 / −212. It ends with the same "\boxed{160}<|im_end|>".
+- **ef8 loss**, item 156: capped; signals 0.54 / 0.70 / 3.75 / −1746.
+  - It ends "…Let's check if "two times more expensive" is a specific idiom.\n    *   Dictionary: "More expensive by a factor of X" vs "X times as expensive".
+- **rtn8 loss**, item 51: capped; signals 0.43 / 0.72 / 7.25 / −1379.
+  - It ends "…If they were overlapping or she cut the same spot twice, the area calculation would be different (Set Theory: $A \cup B$). But in the context of making curtains, you".
+- **fp loss**, item 51: capped; signals 0.48 / 0.65 / 6.25 / −1630. It is still at "Step 2: Dimensions of curtain 1: "4 foot by 6 foot".\n    Area = 24.".
+
+In these 2 items, the wins have low late entropy (≤ 0.1) and high margins (≥ 9.9). The capped losses have late entropy ≥ 0.5 and margins of 2.9-7.3.
 
 ## Deviations from the prereg / interpretations (for the pre-launch check)
-1. **Sampler mechanics.** Each item has a CPU torch.Generator seeded 64000 + id that draws 20 uniforms per decode step. The token is sampled by Gumbel-max over the candidates kept after temperature 1.0, top-k 20 and top-p 0.95 (HF order and top-p rule), then forced through generate()'s greedy step.
-   - This matches the registered distribution, and an item's draws are independent of its batch and arm.
-   - It is not HF's multinomial stream.
-   - Top-k ties at rank 20 are not kept (HF keeps them).
+1. **Sampler mechanics** (exec_2). The distribution is HF's exactly, from the reference warpers with ties at the 20th logit kept.
+   - The draw is one per-item seeded uniform per step through the inverse CDF in token-id order.
+   - This is not HF's multinomial stream. The registered per-item seeding (seed 64000 + id) required replacing E-0063's batch seed in any case.
    - Batch composition (fixed item order, bs 40) is the same in every arm.
-2. **Stop event.** Both <|im_end|> (eos) and a model-emitted <|endoftext|> (pad) count as the stop. The stop token is recorded per row.
-3. **An extra failure type, stop_open_think** (a stop with no preceding </think>). It is scored wrong, and the prereg's four types do not cover it. The answer is parsed from the text after the *first* </think>, and the count of </think> tokens is recorded.
-4. **When R is undefined.** In a bootstrap resample with acc_ef8 − acc_rtn8 ≤ 0, R has no value. Its interval is computed over the resamples where R is defined. If more than 2.5% of resamples are undefined, the interval becomes (−inf, inf), so neither WIN nor KILL can be met. The prereg does not say how to handle this case.
-5. **Adoption.** The brief asked for adoption-rule tests, but the locked rev 4 removed adoption. aggregate.py reports weyl8 − ef62 and weyl8 − pace48 (paired, 95%) and the "EF dominated at matched bytes" flag only. The phase-identity prerequisite (iv) is wired in: if sanity.json H fails, the decision is INCONCLUSIVE.
-6. **The fp reference check is reported, not used as a gate.** metrics.json shows fp accuracy and its interval next to E-0054's 4B fp of 0.410 (capped = wrong) and 0.585 (stored). E-0054 used other items and batch-seeded sampling, so the comparison is not like for like.
-7. **Model paths.** 4B comes from /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B (the E-0063 path; it is not under /SSD/huggingface). 2B comes from /SSD/huggingface/Qwen/Qwen3.5-2B.
-8. **pace48 bytes on 2B.** The formula gives **6.6875** b on 2B, against 6.4375 on 4B, because the calibration picks different heads. These remain formula bytes, not measured.
-9. The Weyl phase does not depend on the layer index (neither did E-0063's table). This is needed for exact code identity.
-10. The flag rows are written only on 4B units (unit ids "4B:<idx>"). Accuracy, cap and token rows are written for both models with `by: {model}`.
+2. **Stop event** (exec_2). Only EOS 248046 stops a row and earns credit, and only before slot 4,096. A model-emitted 248044 is an ordinary token. The stop token, `eos_in_last_slot` and `n_pad_in_body` are recorded per row.
+3. **An extra failure type, stop_open_think** (EOS with no preceding </think>). It is scored wrong; the prereg's four types do not cover it. The answer is parsed after the first </think>, and the count of </think> tokens is recorded.
+4. **R interval convention** (exec_2). Ratios from all nonzero denominators are kept. Zero-denominator resamples count as −inf for the lower and +inf for the upper percentile. The prereg does not state a convention.
+5. **Adoption.** It is not decided (locked rev 4). weyl8 − ef62 and weyl8 − pace48 (paired, 95%, from count differences) and the "EF dominated at matched bytes" flag are reported only. The phase-identity prerequisite (iv) is wired in: if it fails, the result is INCONCLUSIVE.
+6. **The fp reference check is reported, not used as a gate.** It sits next to E-0054's 4B fp of 0.410 / 0.585, which came from other items and batch-seeded sampling.
+7. **Model paths.**
+   - 4B: /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B (not under /SSD/huggingface).
+   - 2B: /SSD/huggingface/Qwen/Qwen3.5-2B.
+8. **pace48 bytes.** The formula gives 6.4375 b on 4B and 6.6875 b on 2B. These are not measured.
+9. The Weyl phase does not depend on the layer index, as in E-0063's table. This is needed for exact code identity.
+10. Flag rows exist only on 4B units ("4B:<idx>"). Accuracy, cap and token rows are written for both models with `by: {model}`.
 
 ## Problems / what a fix round needs
-None blocking. One open item: the 2B memory peak at bs 40 has not been measured; the estimate is ≤ 60 GiB per GPU in total.
+None blocking. Open items:
+- The 2B memory peak at bs 40 has not been measured; the estimate is ≤ ~60 GiB per GPU in total.
+- The dev numbers moved slightly under the corrected sampler and scorer: rtn8 5 → 6 and ef8 19 → 20. The two runs use different random draws, so the moves are expected.
 
 ## Cleanup
 - Deleted:
-  - The outputs of the superseded first smoke (results/smoke/raw, per_unit, outputs, metrics, table, aggregate.log, score.json; ~1 MB).
-  - The synthetic raw rows of the known-answer contrast (regenerable with code/known_answer.py; ~1 MB).
-  - code/__pycache__.
-- Kept:
-  - results/logs. All smoke, smoke2 and devcheck logs are referenced in jobs.jsonl.
-  - results/smoke: smoke2 raw, per_unit, metrics, outputs, score.json, smoke.md, sanity, ids_check, tests.log, and the known_answer metrics and scores.
-  - results/dev_recheck: the start condition for launch.sh.
-- No processes are left. GPUs 2, 5 and 7 are free. Nothing was created outside E-0064. Total size is ~6 MB.
+  - The synthetic raw rows of the known-answer contrast (results/smoke/known_answer/{win,kill}/raw, ~1.1 MB; regenerable with code/known_answer.py).
+  - The validation test's temporary folder (results/smoke/_tmp_validate, removed by test_aggregate.py itself).
+- Overwritten in place by this round's reruns: the smoke2 raw outputs and the exec_1 dev re-check outputs (same paths). Their logs remain in results/logs, and their jobs.jsonl lines are untouched.
+- Kept: results/logs (all runs), results/smoke (smoke3 raw, per_unit, outputs, metrics, score.json, smoke.md, sanity, ids_check, tests.log, sampler_test.json, and known_answer metrics and scores), and results/dev_recheck (launch.sh's start condition).
+- No processes are left; all 14 jobs ended with rc 0. GPUs 2, 5 and 7 are free. Nothing was created outside E-0064, and no code/__pycache__ exists.

@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 09:48 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 10:43 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 64 · closed 61 (abandoned 9, done 19, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 5 · measured GPU-h 225.3 · claims 151 · graveyard 169 · open decisions 9
+Experiments 64 · closed 62 (abandoned 9, done 20, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 0 · measured GPU-h 243.2 · claims 151 · graveyard 169 · open decisions 9
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T10:50 | [E-0062](experiments/E-0062/) | **done** | none / unscorable | T-1 ground truth on gs15 (Qwen3-8B, E-0022 pool: 42 configs + fp16, 6 HELMET tasks x 100 items, AWQ table). Reproduces A100 rankings (Kendall 0.80-0.95 per tas… |
 | 2026-12-09T10:00 | [E-0061](experiments/E-0061/) | **done** | none / unscorable | Engineering matrix, Qwen3.5-2B, standard W (AWQ+GPTQ g128; GDN a/b gates, conv1d, norms, embed, head BF16) x attention KV {16,4,3,2} x state S8EF. MK-NIAH 16K … |
 | 2026-12-09T09:55 | [E-0063](experiments/E-0063/) | **done** | none /  | Feasibility for C-0151 (Qwen3.5-4B, state-only, GSM8K-train dev 40, 4096 cap, capped=wrong): conditions met: E-0054 gap recomputed fp-RTN8 0.235 [0.165,0.31], … |
 | 2026-12-09T09:35 | [E-0055](experiments/E-0055/) | **hold** | hold / hold | Qwen3-8B HELMET ICL (trec_coarse 175, trec_fine 152, banking77 200, clinic150 200; 727 q x fp16/knapsack/s0le): knapsack-only minus s0le-only correct = +41 (pr… |
@@ -82,8 +83,7 @@ Experiments 64 · closed 61 (abandoned 9, done 19, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | none (E-0063 code: arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8, run_dev.py, finalize.py, all validated | ✓ | – | – | – | – | 0 |
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022… | per config x task, accuracy and per-item records on gs15; p… | new (experiments/E-0062/code); reuse read-only the search_tf5 evaluation path used by E-0038 / E-0051 and | – | ✓ | running | – | – | 16 (5 running) |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | ready | – | – | 40 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -185,8 +185,10 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1017-pi-hybrid-CLhR | – | – | [codex](scouts/261209-1017-pi-hybrid-CLhR/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
+| 261209-0949-pi-hybrid-kstk | – | – | [codex](scouts/261209-0949-pi-hybrid-kstk/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0946-pi-hybrid-0vRt | – | – | [codex](scouts/261209-0946-pi-hybrid-0vRt/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
-| 261209-0945-t1-score-NhL4 (claude=literature codex=observations | areas: proxy; rank correlation; benchmark; perplexity; downstream) | – | – | – | – | 0 |
+| 261209-0945-t1-score-NhL4 (claude=literature codex=observations | areas: proxy; rank correlation; benchmark; perplexity; downstream) | [0 gaps](scouts/261209-0945-t1-score-NhL4/codex.md) (bridge 1) | [1 gaps](scouts/261209-0945-t1-score-NhL4/claude.md) (bridge 1) | [claude](scouts/261209-0945-t1-score-NhL4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0945-t1-score-NhL4/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: moderate 2; split 1 | 0 |
 | 261209-0943-pi-redesign-lus3 | – | – | [codex](scouts/261209-0943-pi-redesign-lus3/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0900-hybrid-alloc-FwXU (codex=literature claude=observations | areas: hybrid; linear attention; state quantization; mixed precision; KV cache) | [0 gaps](scouts/261209-0900-hybrid-alloc-FwXU/codex.md) | [1 gaps](scouts/261209-0900-hybrid-alloc-FwXU/claude.md) (lit-lit 1) | [claude](scouts/261209-0900-hybrid-alloc-FwXU/gate_claude.md): 1 / 0 / 0 / 0<br>[codex](scouts/261209-0900-hybrid-alloc-FwXU/gate_codex.md): 0 / 0 / 1 / 2 | claude: moderate 1; codex: strong 1, moderate 1, incremental 1; split 0 | 0 |
 | 261209-0520-lowbit-state-uOgL (literature reader | areas: sub-4-bit recurrent-state quantization (1, 2 and 3 bits per value, or mixed with an average below 4) in linear-attention / SSM / Gated-DeltaNet / Mamba / RWKV / hybrid models: which papers go below 4 bits, which fixes make it work (error feedback, stochastic rounding, low-rank or sparse residuals, rotation / Hadamard, vector or codebook quantization, decay- or lifetime-aware precision, periodic refresh to higher precision, outlier channels), what breaks first (long decode horizon, reasoning length, retrieval), and state-compression alternatives at equal bytes (low-rank state, state pruning, head dropping) | asked by the user 12-09 ('state 저비트도 더 찾아봐')) | – | – | – | – | 0 |
@@ -213,7 +215,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
 | 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 99 gate verdicts, 5 PASS, 17 candidates the two gates split on, 28 adopted.
+Last 30 batches: 104 gate verdicts, 5 PASS, 18 candidates the two gates split on, 28 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -221,9 +223,9 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 0.00 |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 4.22 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | – | – | – | 0.26 |
+| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |
 | [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | done | none | pass (unscorable) | 8.57 |
 | [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | done | none | pass (unscorable) | 3.26 |
 | [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |

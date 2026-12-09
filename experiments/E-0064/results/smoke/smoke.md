@@ -1,3 +1,62 @@
+# E-0064 smoke — exec_2 fix round (2026-12-09), CURRENT
+
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0064):
+**62a241b0a44702d6089eb8e79801cc1aac9bb6ae290a28b838c91c0ce389c35d**. The tests, smoke3 (E-0064-smoke3-*, 12 jobs), the dev
+re-check (E-0064-devcheck2-4B-{rtn8,ef8}), the known-answer contrast and score.py all ran on this hash. No code changed afterwards.
+sanity.py / ids_check.py / arms.py / items.py are unchanged since exec_1, so the sanity, H phase-identity and 300-id rows of the
+exec_1 table below still hold.
+
+## Fixes (launch_1.md issues 1-5) and their tests (tests.log: scorer, aggregate and sampler all ALL_PASS)
+| # | fix | test | expected | actual | tol | pass |
+|---|---|---|---|---|---|---|
+| 1 | generate stops on EOS 248046 only; scorer: pad 248044 is not a stop; EOS credited only at index <= cap-2 | test_scorer pad_only_no_stop / pad_then_eos / stop_at_last_slot (EOS idx 63, cap 64) / stop_one_before_last_slot (idx 62) | cap_after_think / correct / cap_after_think / correct | same | exact | yes |
+| 2 | point gates from integer counts | gap exactly 0.10 (EF 90, RTN 60 shared, Weyl = EF, n 300) | WIN, R = 1 (float 0.3-0.2 = 0.09999999999999998 fails) | WIN, R 1.000 [1.0, 1.0] | exact | yes |
+| 2 | | gap 29/300 | INCONCLUSIVE | INCONCLUSIVE | exact | yes |
+| 2 | | R exactly 0.8 with cap gap exactly 15/300 = 0.05; cap gap 16/300 | WIN; HOLD | WIN [0.72, 0.875]; HOLD | exact | yes |
+| 2 | | R 0.79; R exactly 0.3; R 0.31 | HOLD; KILL; HOLD | same | exact | yes |
+| 3 | R interval keeps negative-denominator ratios; zero-denominator draws = -inf (lower) / +inf (upper) | _ci_R on 9000 x 0.8, 700 x (-2), 300 x 0.5 | lower = np.percentile of all ratios = -2.0 (old filter: 0.5) | [-2.0, 0.8] | exact | yes |
+| 3 | | 2% / 3% zero denominators | [0.8, 0.8] / [-inf, inf] | same | exact | yes |
+| 4 | sampler = HF's own warpers (TopK 20 keeps ties, TopP 0.95, MinP 0) + 1 uniform/step inverse CDF, per-item seed 64000 + id | test_sampler.py (sampler_test.json): reference = GenerationMixin._get_logits_processor for E-0063's call | kept set equal, max abs prob diff 0 on 3 tie vectors | 0.0, 0.0, 0.0 (kept 20/5/19); exec_1 sampler differed by 0.018 / 3e-8 / 0.016 (kept 18/5/17) | exact | yes |
+| 4 | | 400,000 inverse-CDF draws vs p; vs torch.multinomial | max z < 5; chi2 < 43.0 (df 19); 0 zero-prob draws | z 1.65; chi2 13.3; 0 | stated | yes |
+| 4 | | item draws alone vs in batches of 3, any order | identical | identical | exact | yes |
+| 5 | aggregate --full validates every model x arm (12) = exactly one test row per draw id, else exit 2 writing nothing | complete; 4B/weyl8 one id missing; 2B/fp file missing; 4B/rtn8 one train row (mixed split); 4B/ef8 duplicate | rc 0 + files; rc 2, nothing written (x4) | same | exact | yes |
+| 5 | | test rows without --full | rc 2, nothing written | same | exact | yes |
+
+## Production smoke (smoke3): 2 GSM8K-TRAIN dev items (51, 156) x 6 arms x 2 models, bs 2, cap 4096, GPUs 2 / 5 / 7, all 12 rc 0
+| model | arm | correct | ftypes | tokens (51 / 156) | first token differing from fp (51 / 156) | max kept / steps kept > 20 |
+|---|---|---|---|---|---|---|
+| 4B | fp | 0 | 2 cap_open_think | 4096 / 4096 | — | 19 / 0 |
+| 4B | rtn8 | 0 | 2 cap_open_think | 4096 / 4096 | 34 / 59 | 19 / 0 |
+| 4B | weyl8 | 1 | correct (51), cap_open_think | 1921 / 4096 | 34 / 42 | 18 / 0 |
+| 4B | ef8 | 1 | correct (51), cap_open_think | 1445 / 4096 | 34 / 42 | 19 / 0 |
+| 4B | ef62 | 1 | correct (51), cap_open_think | 2164 / 4096 | 34 / 25 | 18 / 0 |
+| 4B | pace48 | 1 | correct (51), cap_open_think | 1704 / 4096 | 34 / 42 | 18 / 0 |
+| 2B | all six | 0 | cap_open_think | 4096 | rtn8 37/38, weyl8 75/67, ef8 101/52, ef62 37/46, pace48 37/39 | 19-21; 2B weyl8: 2 steps with 21 kept (a real tie at the 20th logit) |
+Every stop is EOS 248046; no pad token was emitted in any body; no EOS fell in the cap slot. Measured bits/value as before
+(rtn8 / weyl8 / ef62 8.375, ef8 24.375; pace48 formula 6.4375 on 4B, 6.6875 on 2B). Peak 8.3 GiB (4B, bs 2), 3.7 GiB (2B).
+
+score.py (`python scripts/score.py experiments/E-0064 --results results/smoke` -> score.json): verdict hold, **problems []**,
+lock_ok true; win row verdict_win_flag/all 0.0 (not met, n 2), kill row verdict_kill_flag/all 0.0 (not met, n 2); by model 4B
+0.0 (n 2), 2B no rows. aggregate on the smoke: 4B counts rtn8 0, weyl8 1, ef8 1 -> R 1.0, interval (-inf, inf) (2,473 of
+10,000 resamples have a zero denominator), INCONCLUSIVE (gap lower 0.0).
+
+## Known-answer contrast (known_answer.py -> aggregate.py -> score.py; known_answer/{win,kill}), current code
+Synthetic 300 units: rtn8 0-89, ef8 0-179, ef62 = rtn8, pace48 = ef8.
+- weyl8 0-173: registered R = (174 - 90) / (180 - 90) = **+0.9333** expected; computed 0.9333 [0.876, 0.978], 0 zero-denominator
+  draws, WIN; weyl8 - ef62 +0.28, weyl8 - pace48 -0.02; score.py **promote** (win 1.0 met, kill 0.0), problems [].
+- weyl8 0-94: expected R = 5 / 90 = 0.0556; computed 0.0556 [0.012, 0.109], KILL; score.py **kill**, problems [].
+
+## Dev re-check, prereg (v), corrected scorer + sampler (dev_recheck/dev_check.json; GPUs 7 / 5, bs 40)
+40 E-0063 dev items (train), 4B: rtn8 **6 / 40** (cap 0.85; 34 cap_open_think), ef8 **20 / 40** (cap 0.425; 17 cap_open_think,
+3 wrong_number). ef8 - rtn8 = **+0.35** [0.175, 0.525] (only-ef8 16, only-rtn8 2). Start condition >= 0.10: **pass**.
+Wall 546 s (rtn8) / 622 s (ef8), co-tenant with smoke3; peak 15.5 / 16.5 GiB. Max kept candidates 20 (rtn8) / 19 (ef8), 0
+steps with > 20; 0 pad tokens in bodies; 0 EOS in the cap slot.
+
+---
+
+# SUPERSEDED: exec_1 record (hash c73ac9c9…; sampler / scorer / aggregate since fixed). Raw files of smoke2 and the exec_1
+# dev re-check were overwritten by smoke3 / devcheck2 (same paths).
+
 # E-0064 smoke (exec_1, 2026-12-09)
 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0064):
