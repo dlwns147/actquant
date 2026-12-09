@@ -1,0 +1,14 @@
+# Candidates (batch 261209-1017-pi-hybrid-CLhR; order random; source hidden)
+
+## K1
+- title: Does 3-bit weight error collapse a GatedDeltaNet hybrid's reasoning because it compounds through self-generated memory writes during decoding, rather than because it corrupts the encoded prompt?
+- root_question: E-0061 (Qwen3.5-2B, standard AWQ+GPTQ g128, gates BF16): uniform W3 keeps MK-NIAH 16K at 0.95-0.98 (prompt encoding largely intact) but GSM8K falls 0.365 -> 0.010 with 186/200 generations capped in open thinking; W4 keeps 0.30. A time split separates the two routes without choosing rows or bytes: run the same W3 weights only while encoding the prompt (prefill; decode in W4) versus only while generating (prefill in W4; decode in W3). If error compounds through generation (each decode step writes its own error into the recurrent state and KV cache and the next step reads it), decode-only W3 reproduces the collapse and prefill-only W3 does not; if the encoded prompt is what breaks, the reverse.
+- contribution: Identifies which phase carries the sub-4-bit reasoning collapse in a hybrid, with a direct deployment consequence: if decoding carries it, a hybrid can store W3 weights for prefill-heavy serving and keep a W4 copy (or W4 rows) only for decode, or reasoning workloads need a decode-time precision floor; if prefill carries it, the opposite split. No hybrid or Transformer quantization paper reports this phase split for reasoning collapse.
+- source_type: pi (fourth form of the 0vRt / kstk line after Codex REJECTs of row splits: "bundle mixes writes with readout", "V sensitivity can win without accumulation"; the time split holds rows, bytes and depth identical across arms)
+- thesis: T-4
+- hypothesis: decode-only W3 GSM8K <= 0.10 with cap hits >= 0.8x uniform W3's, and prefill-only W3 >= 0.25 (within 0.06 of W4); difference (prefill-only − decode-only) >= +0.15.
+- rival: Prompt corruption: prefill-only W3 <= 0.10 and decode-only W3 >= 0.25. Or additive: both in between, difference < +0.05 in either direction.
+- estimand: Paired GSM8K accuracy (completed boxed answers after </think>; cap hits reported) on 200 fresh test items for uniform W4, uniform W3, prefill-only W3, decode-only W3; per-step divergence of the decode-only arm from W4 (first-divergence token position) as a mechanism readout.
+- poc: E-0061 r2 W4 / W3 files loaded together (2 weight sets, 2B fits twice), switched at the prefill/decode boundary; state S8EF, KV BF16; same sampler and seeds per item across arms. ~4 arms x 200 items at E-0061 pace: ~2.5 GPU-h on 2-3 GPUs.
+- win_kill: Win (decode compounding): prefill-only − decode-only >= +0.15 with lower 95% >= +0.08, decode-only <= 0.10. Kill: |difference| < 0.05 with the 95% interval inside ±0.10, or prefill-only <= 0.10 (prompt route).
+- cost: ~2.5 GPU-h.

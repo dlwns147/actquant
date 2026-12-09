@@ -1,5 +1,13 @@
 #!/bin/bash
-# requires E-0063-full-a and E-0063-full-b ended done in jobs.jsonl
-cd /SSD/actquant_rloop/work/rloop/experiments/E-0063
-for r in E-0063-full-a E-0063-full-b; do grep -q "\"run_id\": \"$r\", \"status\": \"done\"" jobs.jsonl || { echo "$r not done"; exit 1; }; done
-python code/finalize.py results/full E-0063-full-a E-0063-full-b && cp results/full/per_unit.jsonl results/full/outputs.jsonl results/full/metrics.json results/ && cp results/full/finalize.done results/
+# E-0064 finalize: requires all 12 E-0064-full-* jobs ended done in jobs.jsonl; aggregates results/full/raw into
+# results/{per_unit.jsonl, outputs.jsonl, metrics.json, table.md} and writes results/finalize.done with the run ids
+# (aggregate.py refuses finalize.done unless every model x arm covers exactly the 300 verdict ids).
+cd /SSD/actquant_rloop/work/rloop/experiments/E-0064
+source code/env.sh
+RIDS=""
+for m in 4B 2B; do for a in rtn8 weyl8 ef8 ef62 pace48 fp; do
+  r=E-0064-full-$m-$a
+  grep -q "\"run_id\": \"$r\", \"status\": \"done\"" jobs.jsonl || { echo "$r not done"; exit 1; }
+  RIDS="$RIDS $r"
+done; done
+python code/aggregate.py results --raw results/full/raw $RIDS

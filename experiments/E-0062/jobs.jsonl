@@ -41,3 +41,5 @@
 {"run_id": "E-0062-full-g1-12090732", "event": "submitted", "pid": 158904, "host": "163f1ef530de"}
 {"run_id": "E-0062-full-g6-12090734", "exp": "E-0062", "event": "launch", "launched": "2026-12-09T07:34:27+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0062/results/logs/E-0062-full-g6-12090734.log", "cmd": "python3 -u /SSD/actquant_rloop/work/rloop/experiments/E-0062/code/score62.py --cfgs /SSD/actquant_rloop/work/rloop/experiments/E-0062/results/inputs/cfgs.json --panel_dir /SSD/actquant_rloop/E-0062 --m 100 --out /SSD/actquant_rloop/E-0062/raw --run_id E-0062-full-g6-12090734", "code_rev": "d92835e5a5132c69cc9e66406c1c3d77cb826cb4fdfc151dd2c6f6bfc841aa70", "status": "running"}
 {"run_id": "E-0062-full-g6-12090734", "event": "submitted", "pid": 160023, "host": "163f1ef530de"}
+{"run_id": "E-0062-full-g0-12090732", "status": "done", "rc": 0, "start": 1796801565, "end": 1796810796}
+{"run_id": "E-0062-full-g6-12090734", "status": "done", "rc": 0, "start": 1796801667, "end": 1796810800}

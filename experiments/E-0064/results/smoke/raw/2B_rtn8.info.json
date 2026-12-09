@@ -1,0 +1,41 @@
+{
+ "arm": "rtn8",
+ "model": "/SSD/huggingface/Qwen/Qwen3.5-2B",
+ "model_tag": "2B",
+ "split": "train",
+ "ids": [
+  51,
+  156
+ ],
+ "sampler": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": "64000 + item idx"
+ },
+ "measured": {
+  "layers": 18,
+  "bytes_total_all_layers": 9879552,
+  "values_total": 9437184,
+  "bits_per_value": 8.375,
+  "bytes_per_seq": 4939776.0,
+  "roundtrip_ok_all": true,
+  "basis": "packed tensors nbytes (measured at store 64, first batch)"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 410.4589455127716,
+   "gen_tokens": 8192,
+   "steps": 4096,
+   "peak_mem_GiB": 3.6595563888549805
+  }
+ ],
+ "gen_tokens": 8192,
+ "wall_s": 410.4589455127716,
+ "tok_per_s": 19.958147068194673,
+ "acc": 0.0,
+ "cap_rate": 1.0
+}

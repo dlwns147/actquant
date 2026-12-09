@@ -1,0 +1,41 @@
+{
+ "arm": "ef8",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "model_tag": "4B",
+ "split": "train",
+ "ids": [
+  51,
+  156
+ ],
+ "sampler": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": "64000 + item idx"
+ },
+ "measured": {
+  "layers": 24,
+  "bytes_total_all_layers": 76677120,
+  "values_total": 25165824,
+  "bits_per_value": 24.375,
+  "bytes_per_seq": 38338560.0,
+  "roundtrip_ok_all": true,
+  "basis": "packed tensors nbytes (measured at store 64, first batch)"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 466.40230083465576,
+   "gen_tokens": 7265,
+   "steps": 4096,
+   "peak_mem_GiB": 8.268451690673828
+  }
+ ],
+ "gen_tokens": 7265,
+ "wall_s": 466.40230083465576,
+ "tok_per_s": 15.576681304956757,
+ "acc": 0.5,
+ "cap_rate": 0.5
+}

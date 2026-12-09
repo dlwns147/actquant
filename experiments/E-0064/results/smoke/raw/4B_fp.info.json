@@ -1,0 +1,32 @@
+{
+ "arm": "fp",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "model_tag": "4B",
+ "split": "train",
+ "ids": [
+  51,
+  156
+ ],
+ "sampler": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": "64000 + item idx"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 244.81295776367188,
+   "gen_tokens": 5544,
+   "steps": 4096,
+   "peak_mem_GiB": 8.214032649993896
+  }
+ ],
+ "gen_tokens": 5544,
+ "wall_s": 244.81295776367188,
+ "tok_per_s": 22.645860131929183,
+ "acc": 0.5,
+ "cap_rate": 0.5
+}

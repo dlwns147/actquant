@@ -8,8 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (10:00 UTC): E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15, awq_table) on GPUs
-  0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh -> audit -> T-1 scores judged on it.
+- Runs (10:17): E-0062 g0/g6 done, g1/g3/g4 on last configs (44 raw files) -> all end lines -> finalize.sh -> audit -> T-1. Idle 0/2/5/6/7: E-0064 exec_1 smoke running; at ready the PI launches E-0064 spread over every idle GPU (edit launch.sh GPU list). PI-3t (prefill vs decode W3 time split) at Codex gate (CLhR).
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.

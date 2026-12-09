@@ -9,8 +9,10 @@ Registered rule (4B decides; 2B reported with the same numbers, never deciding):
   WIN : R >= 0.8 and R lower 95% >= 0.5 and cap_rate(weyl8) <= cap_rate(ef8) + 0.05.
   KILL: R <= 0.3 and R upper 95% < 0.5.
   else HOLD.
-  ADOPTION (separate): WIN and weyl8 - ef62 >= 0 with its lower 95% > -0.03, and weyl8 - pace48 >= -0.03 (paired
-  point estimate; its interval is reported).
+  Prerequisite (prereg code change iv): the table-free Weyl phase gives E-0063's table codes on 1 item
+  (results/smoke/sanity.json H_hash_equals_table, both models); otherwise the decision is INCONCLUSIVE.
+  Adoption is NOT decided by E-0064 (prereg rev 4); weyl8 - ef62 and weyl8 - pace48 (paired, 95%) are reported only.
+  fp (FP32 state) is the reference check: its accuracy and interval are reported next to E-0054's 4B fp.
 Resamples whose denominator acc_ef8 - acc_rtn8 is <= 0 leave R undefined; R's interval is taken over the defined
 resamples, and if more than 2.5% are undefined the interval is (-inf, +inf) (neither WIN nor KILL can be met).
 Per-unit flags verdict_win_flag / verdict_kill_flag (group "all") carry the 4B decision on every 4B unit row.
@@ -29,7 +31,7 @@ def _ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-def decide(acc, cap):
+def decide(acc, cap, phase_identity_ok=True):
     """acc, cap: {arm: np.array over the same items (0/1)}; arms rtn8, weyl8, ef8 required, ef62 / pace48 optional."""
     n = len(acc["rtn8"])
     idx = np.random.default_rng(BSEED).integers(0, n, (NBOOT, n))
@@ -49,7 +51,7 @@ def decide(acc, cap):
            "R": R, "R_ci95": Rci, "R_undefined_resamples": n_undef}
     pre = den >= 0.10 and out["gap_ef8_rtn8"]["ci95"][0] > 0
     capok = out["cap_rate"]["weyl8"] <= out["cap_rate"]["ef8"] + 0.05
-    if not pre:
+    if not pre or not phase_identity_ok:
         dec = "INCONCLUSIVE"
     elif R >= 0.8 and Rci[0] >= 0.5 and capok:
         dec = "WIN"
@@ -57,17 +59,14 @@ def decide(acc, cap):
         dec = "KILL"
     else:
         dec = "HOLD"
-    out.update({"precondition_met": bool(pre), "cap_rule_met": bool(capok), "decision": dec})
+    out.update({"precondition_met": bool(pre), "cap_rule_met": bool(capok), "phase_identity_ok": bool(phase_identity_ok),
+                "decision": dec})
     for rival in ("ef62", "pace48"):
         if rival in acc:
             d = mb["weyl8"] - mb[rival]
             out[f"weyl8_minus_{rival}"] = {"diff": m["weyl8"] - m[rival], "ci95": _ci(d)}
-    if "ef62" in acc and "pace48" in acc:
-        e, pc = out["weyl8_minus_ef62"], out["weyl8_minus_pace48"]
-        adopt_ef62 = e["diff"] >= 0 and e["ci95"][0] > -0.03
-        adopt_pace = pc["diff"] >= -0.03
-        out["adoption"] = {"vs_ef62_met": bool(adopt_ef62), "vs_pace48_met": bool(adopt_pace),
-                           "adopt_weyl8": bool(dec == "WIN" and adopt_ef62 and adopt_pace)}
+    if "ef62" in acc:
+        e = out["weyl8_minus_ef62"]
         out["ef_dominated_at_matched_bytes"] = bool(e["diff"] > 0 and e["ci95"][0] > 0)
     return out
 
@@ -89,7 +88,11 @@ def main():
     if args[:1] == ["--raw"]:
         raw, args = args[1], args[2:]
     rows = load_raw(raw)
-    problems, pu, outs, met = [], [], [], {"models": {}, "problems": problems}
+    san = "/SSD/actquant_rloop/work/rloop/experiments/E-0064/results/smoke/sanity.json"
+    phase_ok = os.path.exists(san) and all(v["codes_identical"] and v["persistent_phase_tensors_hash_mode"] == 0
+                                           for v in json.load(open(san))["H_hash_equals_table"].values())
+    problems, pu, outs = [], [], []
+    met = {"models": {}, "problems": problems}
     split = {r["split"] for v in rows.values() for r in v}
     if split == {"test"}:
         import items as I
@@ -151,7 +154,12 @@ def main():
         if all(a in by for a in ("rtn8", "weyl8", "ef8")):
             acc = {a: np.array([float(by[a][i]["correct"]) for i in ids]) for a in have}
             cap = {a: np.array([float(by[a][i]["hit_cap"]) for i in ids]) for a in have}
-            mm["rule"] = decide({a: v for a, v in acc.items() if a != "fp"}, {a: v for a, v in cap.items() if a != "fp"})
+            mm["rule"] = decide({a: v for a, v in acc.items() if a != "fp"}, {a: v for a, v in cap.items() if a != "fp"},
+                                phase_identity_ok=phase_ok)
+            if "fp" in acc:
+                mm["fp_reference"] = {"acc": float(acc["fp"].mean()), "ci95": _ci(acc["fp"][np.random.default_rng(BSEED).integers(0, len(ids), (NBOOT, len(ids)))].mean(1)),
+                                      "E0054_4B_fp_capped_wrong": 0.410, "E0054_4B_fp_stored": 0.585,
+                                      "note": "E-0054: 200 other test items, batch-seeded T 1.0, capped = wrong / stored scoring (E-0063 item 2)"}
             if mdl == "4B":
                 d = mm["rule"]["decision"]
                 for i in ids:
@@ -160,13 +168,18 @@ def main():
         met["models"][mdl] = mm
     if "4B" in met["models"] and "rule" in met["models"]["4B"]:
         met["decision_4B"] = met["models"]["4B"]["rule"]["decision"]
-        met["adoption_4B"] = met["models"]["4B"]["rule"].get("adoption")
     os.makedirs(R, exist_ok=True)
     with open(os.path.join(R, "per_unit.jsonl"), "w") as f:
         f.writelines(json.dumps(x) + "\n" for x in pu)
     with open(os.path.join(R, "outputs.jsonl"), "w") as f:
         f.writelines(json.dumps(x) + "\n" for x in outs)
-    json.dump(met, open(os.path.join(R, "metrics.json"), "w"), indent=1)
+    def clean(x):  # strict JSON: non-finite numbers -> strings ("nan", "inf", "-inf")
+        if isinstance(x, dict):
+            return {k: clean(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [clean(v) for v in x]
+        return str(x) if isinstance(x, float) and not math.isfinite(x) else x
+    json.dump(clean(met), open(os.path.join(R, "metrics.json"), "w"), indent=1, allow_nan=False)
     L = ["| model | arm | n | acc | cap hits | median tok | stop tokens | ent mean (ok / wrong) | margin med (ok / wrong) | bits/value | ftypes |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     f2 = lambda x: "-" if x is None else f"{x:.2f}"

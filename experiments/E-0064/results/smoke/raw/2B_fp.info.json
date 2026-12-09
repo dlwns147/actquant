@@ -1,0 +1,32 @@
+{
+ "arm": "fp",
+ "model": "/SSD/huggingface/Qwen/Qwen3.5-2B",
+ "model_tag": "2B",
+ "split": "train",
+ "ids": [
+  51,
+  156
+ ],
+ "sampler": {
+  "temperature": 1.0,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": "64000 + item idx"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 242.31068778038025,
+   "gen_tokens": 8192,
+   "steps": 4096,
+   "peak_mem_GiB": 3.657728672027588
+  }
+ ],
+ "gen_tokens": 8192,
+ "wall_s": 242.31068778038025,
+ "tok_per_s": 33.80783602671653,
+ "acc": 0.0,
+ "cap_rate": 1.0
+}

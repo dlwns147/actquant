@@ -1,7 +1,7 @@
 """E-0064 production runner: one model x one arm over a list of GSM8K items, state-only rounding (W, KV BF16; conv state
 BF16; GDN recurrent state rounded at every store, ingestion + decode), thinking mode, 4096-token cap.
 
-Sampler (prereg): temperature 0.6, top_k 20, top_p 0.95 (HF order: temperature, top-k, top-p), one seed per item shared
+Sampler (prereg rev 4): temperature 1.0, top_k 20, top_p 0.95 (HF order: temperature, top-k, top-p), one seed per item shared
 by every arm: item i draws from its own CPU torch.Generator seeded SEED_BASE + i, consuming exactly TOPK uniforms per
 decode step whatever the logits, and samples by Gumbel-max over the kept candidates. Its token is then forced through
 generate()'s greedy step (all other logits -inf). So two arms on the same item sample the same token at step k whenever
@@ -23,8 +23,8 @@ import items as I
 import scorer as S
 
 PROMPT_SUFFIX = "\nPlease reason step by step, and put your final answer within \\boxed{}."
-SEED_BASE = 64_000_000
-TEMP, TOPK, TOPP = 0.6, 20, 0.95
+SEED_BASE = 64000                    # prereg rev 4: seed = 64000 + item id
+TEMP, TOPK, TOPP = 1.0, 20, 0.95      # prereg rev 4: E-0063 run_dev.py sampler
 p = argparse.ArgumentParser()
 p.add_argument("--arm", required=True, choices=[a for a in A.ARMS if a != "weyl644"])
 p.add_argument("--model", required=True)

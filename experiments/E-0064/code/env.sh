@@ -9,3 +9,4 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 USE_HUB_KER
 export M4B=/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B
 export M2B=/SSD/huggingface/Qwen/Qwen3.5-2B
 export PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export PYTHONDONTWRITEBYTECODE=1

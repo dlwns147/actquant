@@ -1,26 +1,14 @@
 status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0064
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
+- [x] code written (code/: env.sh, arms.py, items.py, scorer.py, run_eval.py, aggregate.py, ids_check.py, sanity.py,
+  test_scorer.py, test_aggregate.py, job.sh, smoke.sh, launch.sh, finalize.sh)
+- [x] sanity test PASS (results/smoke/sanity.json, ids_check.json, smoke.md)
+- [ ] smoke through the production scorer (2 train items x 6 arms x 2 models) — running, code hash f652d3bd28020e2c
 - [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [ ] done
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
-
-## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
-
-## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
-
-## Problems / what a fix round needs
-
-## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
+- 2026-12-09 exec_1 (build round): in progress.

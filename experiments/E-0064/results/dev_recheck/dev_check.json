@@ -1,0 +1,38 @@
+{
+ "n": 40,
+ "ids_cover_dev40": true,
+ "acc": {
+  "rtn8": 0.125,
+  "ef8": 0.475
+ },
+ "correct": {
+  "rtn8": 5,
+  "ef8": 19
+ },
+ "cap_rate": {
+  "rtn8": 0.85,
+  "ef8": 0.475
+ },
+ "ftypes": {
+  "rtn8": {
+   "cap_open_think": 34,
+   "correct": 5,
+   "wrong_number": 1
+  },
+  "ef8": {
+   "cap_after_think": 1,
+   "cap_open_think": 18,
+   "correct": 19,
+   "wrong_number": 2
+  }
+ },
+ "ef8_minus_rtn8": 0.35,
+ "ci95": [
+  0.175,
+  0.5
+ ],
+ "only_ef8": 15,
+ "only_rtn8": 1,
+ "threshold": 0.1,
+ "pass": true
+}

@@ -1,0 +1,93 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [
+  "verdict_win_flag/all: all 2 units have the same value (0.0); check that the metric is per unit",
+  "verdict_kill_flag/all: all 2 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "verdict_win_flag",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 2
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "2B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4B": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "verdict_kill_flag",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 2
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "2B": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4B": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "a1362d2a9500edc984435c8040bbb9193672335df2f8b3228f137e76f14baa42",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}
