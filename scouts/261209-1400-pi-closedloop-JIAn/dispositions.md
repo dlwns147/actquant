@@ -1,0 +1,2 @@
+# Dispositions (PI 13:50)
+- PI-5 (closed-loop vs teacher-forced allocation score): Codex REJECT strong (strawman rival: only the rollout score observes completion, and E-0066 completion counts alone reproduce the 16K ordering; the decidable form — same termination-sensitive score on BF16 vs quantized prefixes — is near OnPTQ arXiv:2609.36828 / RTAQ arXiv:2611.37751). Not adopted; not re-sent (the narrowed form is mostly published).

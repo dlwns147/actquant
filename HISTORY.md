@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 13:45 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 13:49 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 67 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 5 · measured GPU-h 272.3 · claims 153 · graveyard 169 · open decisions 10
+Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 5 · measured GPU-h 272.3 · claims 153 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -86,6 +86,7 @@ Experiments 67 · closed 65 (abandoned 9, done 22, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | – | – | – | 0 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (5 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -189,6 +190,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1400-pi-closedloop-JIAn | – | – | [codex](scouts/261209-1400-pi-closedloop-JIAn/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-1336-hybrid-budget-mzpn (claude=literature codex=observations | areas: mixed-precision allocation; hybrid models; KV cache quantization; weight quantization; memory budget) | [0 gaps](scouts/261209-1336-hybrid-budget-mzpn/codex.md) | [1 gaps](scouts/261209-1336-hybrid-budget-mzpn/claude.md) (lit-lit 1) | [claude](scouts/261209-1336-hybrid-budget-mzpn/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1336-hybrid-budget-mzpn/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: strong 1; split 1 | 0 |
 | 261209-1315-hybrid-alloc-QkQ0 (codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation) | [0 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/codex.md) | [2 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/claude.md) (lit-lit 2) | [claude](scouts/261209-1315-hybrid-alloc-QkQ0/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1315-hybrid-alloc-QkQ0/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1; codex: strong 2; split 0 | 0 |
 | 261209-1059-hybrid-reason-THsu (claude=literature codex=observations | areas: Mamba; SSM; reasoning; long generation; bit allocation) | [0 gaps](scouts/261209-1059-hybrid-reason-THsu/codex.md) (bridge 1) | [2 gaps](scouts/261209-1059-hybrid-reason-THsu/claude.md) (bridge 2) | [claude](scouts/261209-1059-hybrid-reason-THsu/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1059-hybrid-reason-THsu/gate_codex.md): 1 / 0 / 1 / 1 | claude: strong 1, incremental 1; codex: strong 3; split 1 | 0 |
@@ -218,9 +220,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261208-2225-0xwv (claude=literature codex=observations | areas: weight quantization; mixed precision; NVFP4; MXFP4; outlier; rotation) | [0 gaps](scouts/261208-2225-0xwv/codex.md) | [2 gaps](scouts/261208-2225-0xwv/claude.md) (bridge 1, lit-lit 1) | [codex](scouts/261208-2225-0xwv/gate_codex.md): 0 / 0 / 0 / 2 | codex: incremental 2 | 0 |
 | 261208-2204-3t3O (claude=literature codex=observations | areas: hybrid and linear-attention models (Gated DeltaNet, Mamba-2 / SSM, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba): weight, KV-cache and recurrent-state quantization and bit allocation; state error propagation over long decode; KV precision of the few full-attention layers at long context (thesis T-4) | new input: CHARTER §1 main research topic (user 12-09: hybrid W/KV quantization); E-0050 scored; hybrid areas not scouted in the last three batches) | [0 gaps](scouts/261208-2204-3t3O/codex.md) (bridge 1) | [2 gaps](scouts/261208-2204-3t3O/claude.md) (bridge 2) | [claude](scouts/261208-2204-3t3O/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261208-2204-3t3O/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, incremental 1; split 1 | 0 |
 | 261208-2127-prGv (codex=literature claude=observations | areas: search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length) | new input: E-0050 scored (observations changed); areas not in the last three batches; idle GPUs (user 12-09: propose and test gap ideas)) | [0 gaps](scouts/261208-2127-prGv/codex.md) | [3 gaps](scouts/261208-2127-prGv/claude.md) (bridge 3) | [claude](scouts/261208-2127-prGv/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261208-2127-prGv/gate_codex.md): 0 / 0 / 2 / 1 | claude: moderate 1, incremental 1; codex: strong 2, incremental 1; split 1 | C-0147 |
-| 261208-1019-avJo (codex=literature claude=observations | areas: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet) | [0 gaps](scouts/261208-1019-avJo/codex.md) | [2 gaps](scouts/261208-1019-avJo/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261208-1019-avJo/gate_claude.md): 0 / 0 / 2 / 0<br>[codex](scouts/261208-1019-avJo/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 2; codex: strong 2; split 0 | C-0145, C-0146 |
 
-Last 30 batches: 85 gate verdicts, 8 PASS, 15 candidates the two gates split on, 6 adopted.
+Last 30 batches: 82 gate verdicts, 8 PASS, 15 candidates the two gates split on, 4 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -228,6 +229,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 0.00 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 0.47 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |

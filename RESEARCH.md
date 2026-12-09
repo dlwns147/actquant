@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (14:00): GPUs 2,3,5,6,7 -> E-0067 (C-0153 feasibility; exec_1 coding; Q-014: read at 4B think 16K too). GPUs 0,1,4 idle: mzpn K1 rejected (Claude incremental); PI-5 (closed-loop vs teacher-forced allocation score, from E-0066 length growth) in Codex gate -> feasibility / prereg on adoption. T-1 dry x3 -> Q-013.
+- Runs (13:55): GPUs 2,3,5,6,7 -> E-0067 (C-0153 feasibility, exec_1 coding). GPUs 0,1,4 -> E-0068 (T-4 related-work comparator ladder on 4B under Q-014: BF16, HybridQuant, AWQ/GPTQ W4/W3 + KIVI KV4/KV2 + S8EF/PACE/FP32 state; exec_1 opus to ready -> launch check). PI-5 rejected (strawman rival). T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.
