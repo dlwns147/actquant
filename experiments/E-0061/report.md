@@ -225,3 +225,4 @@ No background process of mine besides the 4 registered jobs.
   inspection script, the synthetic known-answer folder.
 - Left on purpose: /SSD/actquant_rloop/E-0061/qweights (7.7 GB; the running jobs read it and the audit / next experiments
   need the weights); results/sanity, results/smoke (cited); logs.
+- PI 22:45: /SSD/actquant_rloop/E-0061/qweights (2B W2-W4, 7.7 GB) deleted (disk 98%; regenerable by code/awqgptq61.py; no open experiment reads it).
