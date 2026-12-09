@@ -1,1 +1,6 @@
 margin; decision; subset; recoverable; allocat: 118 papers, newest 2026-12, 40 searches -> scouts/261209-2205-frontier-score-V82r/literature.md
+searches +4, refs 7, papers 2 -> map 352 rows
+searches +2, refs 4, papers 1 -> map 353 rows
+searches +6, refs 10, papers 5 -> map 356 rows
+searches +3, refs 5, papers 4 -> map 356 rows
+ended 21:49: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-2205-frontier-score-V82r
