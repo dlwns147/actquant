@@ -1,4 +1,4 @@
-status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0076
 
@@ -132,3 +132,4 @@ None in arms, items, seeds or thresholds. Choices the prereg leaves open:
 - Kept: /SSD/huggingface/actquant_E-0076/qweights, 7.1 GB for each of 6 sets. Thinking needs the two w3-* sets here; the four w2-* sets failed the gate and can go at close (28 GB).
 - Kept: /SSD/actquant_rloop/venvs/e76ar (no job uses it now; it is what reruns ar76.py, removable at close); results/interim/ (cited above); results/smoke/.
 - exec_2 deleted: exec_1's smoke rows and sanity_awq.json (replaced; copies remain in calls/launch_1/) and its scratch test folder. No process of this experiment is running.
+- PI 23:58: W2 weight sets (w2-ar, w2-ar-g32, w2-awqclip, w2-awqclip-g32) deleted after their non-thinking results and sanity76 entries were recorded (disk 98%; regenerable by code/quant76).

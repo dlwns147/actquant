@@ -9,13 +9,13 @@ Updated: 2026-12-09 20:20
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015); T-1 per-benchmark score; hybrid baselines =
   related work; Korean replies; checks <= 30 min; never wait for the user.
 - E-0068 comparator (4B): W4+KV4+any state codec ~fp; KV2 -.14 think; W3 collapses (saves only 0.4 of 24 GiB at 128Kx16, KV2 saves 8) -> lever = per-layer KV bits.
-- T-4 menu (user 19:55 / 20:00): W {2,3,4} (W2 via AWQ asym+clip or AutoRound), KV {2,3,4} (KIVI); state = per-head
+- T-4 menu (user 19:55 / 20:00): W {3 (AutoRound),4} (W2 out: E-0076), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Runs (23:25):
   - GPU 3: E-0070 (C-0154): 4b-w last job -> finalize -> score -> audit.
   - E-0074 done: C-0157 parked (dev says protect SLOW heads). E-0075 done: C-0158 parked.
-  - E-0076 (user W2/W3): exec_2 fix -> launch check -> thinking 16K on GPUs 0,4,5 (w3-ar, w3-awqclip, w3-awqgptq).
+  - E-0076 (user W2/W3): thinking 16K RUNNING on GPUs 0,4,5 (w3-awqgptq, w3-awqclip, w3-ar; since 23:57, ~2.5 h) -> finalize; W2 dropped from the menu (all <= .18).
   - Idle 1,2,6,7: next candidates needed (frontier batch). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
 - Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
