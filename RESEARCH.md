@@ -9,8 +9,8 @@ Updated: 2026-12-09 13:00 KST
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-008 answer.
 - Runs (04:50 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149 feasibility) -> finalize ->
-  audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 finalized (HybridQuant reproduces on
-  4B; PACE PPL does not: 8.75 vs 7.69); audit_1 running -> close. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
+  audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
+  KV4/S8+EF unrun; PACE preset != published config) -> exec_3 fix round on GPU 4 (relabel, PACE matched protocol) -> audit_2. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
   spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 1 / 4 / 5 FREE: batch ka85 (T-2
   search methods, codex=literature) running -> gate.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
