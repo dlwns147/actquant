@@ -145,3 +145,10 @@ QEFT CUDA kernel extension is not installed.
 [run51] b3_g32_t1 json 61/200 7935s exact fake/packed 61.0/61.0
 [run51] b3_g32_t1 json 81/200 8031s exact fake/packed 81.0/81.0
 [run51] b3_g32_t1 json 101/200 8127s exact fake/packed 101.0/101.0
+[run51] b3_g32_t1 json 121/200 8224s exact fake/packed 121.0/121.0
+[run51] b3_g32_t1 json 141/200 8320s exact fake/packed 141.0/141.0
+[run51] b3_g32_t1 json 161/200 8416s exact fake/packed 161.0/161.0
+[run51] b3_g32_t1 json 181/200 8512s exact fake/packed 181.0/181.0
+[run51] b3_g32_t1 niah 1/100 8610s exact fake/packed 1.0/1.0
+[run51] b3_g32_t1 niah 21/100 8722s exact fake/packed 21.0/21.0
+[run51] b3_g32_t1 niah 41/100 8835s exact fake/packed 41.0/41.0

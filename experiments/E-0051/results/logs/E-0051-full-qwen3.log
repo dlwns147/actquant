@@ -125,3 +125,9 @@ QEFT CUDA kernel extension is not installed.
 [run51] band_5.155_03 json 21/200 7866s exact fake/packed 7.0/6.0
 [run51] band_5.155_03 json 41/200 7981s exact fake/packed 9.0/8.0
 [run51] band_5.155_03 json 61/200 8096s exact fake/packed 10.0/9.0
+[run51] band_5.155_03 json 81/200 8210s exact fake/packed 10.0/9.0
+[run51] band_5.155_03 json 101/200 8324s exact fake/packed 11.0/10.0
+[run51] band_5.155_03 json 121/200 8439s exact fake/packed 11.0/10.0
+[run51] band_5.155_03 json 141/200 8553s exact fake/packed 11.0/10.0
+[run51] band_5.155_03 json 161/200 8667s exact fake/packed 12.0/11.0
+[run51] band_5.155_03 json 181/200 8781s exact fake/packed 14.0/13.0
