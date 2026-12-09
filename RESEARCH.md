@@ -14,16 +14,17 @@ Updated: 2026-12-09 20:20
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Runs (23:25):
   - GPU 3: E-0070 (C-0154): 4b-w last job -> finalize -> score -> audit.
-  - E-0074 done -> exec_2 finalize (C-0157 conditions). E-0075 done: C-0158 parked.
+  - E-0074 done: C-0157 parked (dev says protect SLOW heads). E-0075 done: C-0158 parked.
   - E-0076 (user W2/W3): exec_2 fix -> launch check -> thinking 16K on GPUs 0,4,5 (w3-ar, w3-awqclip, w3-awqgptq).
   - Idle 1,2,6,7: next candidates needed (frontier batch). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
-- Open claims under test: C-0154, C-0157 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0158.
+- Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 
 ## Queue
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
 - E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
 - E-0075 (C-0158 parked): second-order error model predicts held-out loss no better than GGA diagonal.
 - E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
