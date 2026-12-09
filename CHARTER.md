@@ -83,6 +83,9 @@ solve
 - 2026-12-09 · Transformer + hybrid · "pmqkv 도 확장하는게 좋을거 같은데" (= PM-KVQ, arXiv:2505.18610)
   - acted on (PI 15:40): two PI candidates to the value gate with batch dense-only-CuA3: PI-6 dense joint W + progressive-KV allocation (PM-KVQ extended to weights) vs knapsack and PM-KVQ at equal peak memory on long-CoT; PI-7 PM-KVQ's progressive schedule on a hybrid (Qwen3.5-4B, Q-014 long-generation protocol). The user's request supersedes D-014 for this axis.
 
+- 2026-12-09 · hybrid · "그럼 stage quant 의 경우는 수학적인 모델링이 가능할거 같은데" (= recurrent-state quantization)
+  - acted on (PI 19:40): PI-12 to the value gate — an analytic error-propagation model of quantized GDN state (rounding bias / erasure + correlated rounding transported through the delta-rule transitions + KV write-through) used as the per-head allocation and codec-choice metric, tested against GGA and PACE.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
