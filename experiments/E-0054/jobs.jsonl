@@ -59,3 +59,5 @@
 {"run_id": "E-0054-pace-pub-4b", "status": "done", "rc": 0, "start": 1796792059, "end": 1796793110}
 {"run_id": "E-0054-pace-pub2-2b", "status": "done", "rc": 0, "start": 1796792898, "end": 1796793115}
 {"run_id": "E-0054-pace-pub2-4b", "status": "done", "rc": 0, "start": 1796792898, "end": 1796793136}
+{"run_id": "E-0054-gsm8k-2b-joint", "status": "done", "rc": 0, "start": 1796792059, "end": 1796795862}
+{"run_id": "E-0054-gsm8k-4b-joint", "status": "done", "rc": 0, "start": 1796792059, "end": 1796797065}

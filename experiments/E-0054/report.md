@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0054
 

@@ -100,13 +100,13 @@
   }
  },
  "gsm8k/4b_joint": {
-  "acc": 0.625,
-  "n": 16,
+  "acc": 0.615,
+  "n": 200,
   "arm_meaning": "joint KV4/S8 + error feedback (registered arm; the paper reports no joint GSM8K value)",
-  "mean_tokens": 2996.125,
-  "cap_hits": 8,
+  "mean_tokens": 3035.095,
+  "cap_hits": 104,
   "no_answer": 0,
-  "mean_repeat_ratio": 0.09233915922453934,
+  "mean_repeat_ratio": 0.088718386326187,
   "bytes_at_T4096": {
    "kv_bytes": 35651584.0,
    "state_bytes": 63307776.0,
@@ -180,13 +180,13 @@
   }
  },
  "gsm8k/2b_joint": {
-  "acc": 0.34375,
-  "n": 32,
+  "acc": 0.32,
+  "n": 200,
   "arm_meaning": "joint KV4/S8 + error feedback (registered arm; the paper reports no joint GSM8K value)",
-  "mean_tokens": 3762.84375,
-  "cap_hits": 26,
+  "mean_tokens": 3880.405,
+  "cap_hits": 174,
   "no_answer": 0,
-  "mean_repeat_ratio": 0.103576131100048,
+  "mean_repeat_ratio": 0.11185367126782148,
   "bytes_at_T4096": {
    "kv_bytes": 13369344.0,
    "state_bytes": 23740416.0,
@@ -347,6 +347,12 @@
   "resident_bits": 32.0,
   "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
  },
+ "ppl32k_pub/4b_nn_pace48_int8buf": {
+  "ppl": 8.675435152259084,
+  "windows": 8,
+  "resident_bits": 6.4375,
+  "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
+ },
  "ppl32k_pub/4b_nojoin_none": {
   "ppl": 7.717014799212055,
   "windows": 8,
@@ -357,6 +363,12 @@
   "ppl": 8.016372411108012,
   "windows": 8,
   "resident_bits": 6.4375,
+  "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
+ },
+ "ppl32k_pub/4b_nojoin_pace48": {
+  "ppl": 7.714693767384272,
+  "windows": 8,
+  "resident_bits": 6.8046875,
   "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
  },
  "ppl32k_pub/4b_repo_none": {
@@ -381,6 +393,18 @@
   "ppl": 9.724126174987184,
   "windows": 9,
   "resident_bits": 6.4375,
+  "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
+ },
+ "ppl32k_pub/2b_nojoin_none": {
+  "ppl": 9.548723171072696,
+  "windows": 8,
+  "resident_bits": 32.0,
+  "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
+ },
+ "ppl32k_pub/2b_nojoin_pace48_int8buf": {
+  "ppl": 9.649828615631813,
+  "windows": 8,
+  "resident_bits": 6.6875,
   "bytes_basis": "packing-formula estimate (codes + scales + buffers by the format's bit layout), NOT measured residency"
  },
  "ppl32k_pub/2b_repo_none": {
@@ -495,8 +519,8 @@
    "baseline": "HybridQuant GSM8K joint KV4/S8 + error feedback (registered arm; the paper reports no joint GSM8K value)",
    "model": "4b",
    "published": null,
-   "ours": 0.625,
-   "n": 16,
+   "ours": 0.615,
+   "n": 200,
    "interval": null,
    "reproduced": null,
    "note": "new, unscored: no published joint GSM8K value"
@@ -545,8 +569,8 @@
    "baseline": "HybridQuant GSM8K joint KV4/S8 + error feedback (registered arm; the paper reports no joint GSM8K value)",
    "model": "2b",
    "published": null,
-   "ours": 0.34375,
-   "n": 32,
+   "ours": 0.32,
+   "n": 200,
    "interval": null,
    "reproduced": null,
    "note": "new, unscored: no published joint GSM8K value"
@@ -608,6 +632,19 @@
    "note": ""
   },
   {
+   "baseline": "PACE published cfg (PACE-4/8 int8 buffer, 6.44 resident b (formula)), protocol nn",
+   "model": "4b",
+   "published": 7.687,
+   "ours": 8.675435152259084,
+   "n": 8,
+   "interval": [
+    7.53326,
+    7.84074
+   ],
+   "reproduced": false,
+   "note": ""
+  },
+  {
    "baseline": "PACE published cfg (BF16 control), protocol nojoin",
    "model": "4b",
    "published": 7.713,
@@ -632,6 +669,16 @@
    ],
    "reproduced": false,
    "note": ""
+  },
+  {
+   "baseline": "PACE published cfg (local int4-key-buffer preset, 6.80 b (formula), not the 7.687 cell), protocol nojoin",
+   "model": "4b",
+   "published": null,
+   "ours": 7.714693767384272,
+   "n": 8,
+   "interval": null,
+   "reproduced": null,
+   "note": "new (no published 2B value), unscored"
   },
   {
    "baseline": "PACE published cfg (BF16 control), protocol repo",
@@ -684,6 +731,26 @@
    ],
    "reproduced": false,
    "note": ""
+  },
+  {
+   "baseline": "PACE published cfg (BF16 control), protocol nojoin",
+   "model": "2b",
+   "published": null,
+   "ours": 9.548723171072696,
+   "n": 8,
+   "interval": null,
+   "reproduced": null,
+   "note": "new (no published 2B value), unscored"
+  },
+  {
+   "baseline": "PACE published cfg (PACE-4/8 int8 buffer, 6.69 resident b (formula)), protocol nojoin",
+   "model": "2b",
+   "published": null,
+   "ours": 9.649828615631813,
+   "n": 8,
+   "interval": null,
+   "reproduced": null,
+   "note": "new (no published 2B value), unscored"
   },
   {
    "baseline": "PACE published cfg (BF16 control), protocol repo",

@@ -11,7 +11,7 @@ Updated: 2026-12-09 13:00 KST
 - Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit.  GPU 7 E-0055 fp16 + knapsack done; s0le relaunched 06:06 as E-0055-full-s0le-r2 (the original hung on a zombie pid) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
   KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
   only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
-  4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
+  4B 0.615 / 2B 0.320 (new); finalized, audit_2 running. GPU 4 free -> E-0062 shard once its smoke passes. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
   2B, state S8EF fixed; W AWQ+GPTQ via adapter, error ~1/2 of RTN) 4 jobs running, ETA 08:30-09:00 -> finalize.sh.
 - GPU 3 E-0062 (T-1 ground truth: E-0022 pool, 44 configs x 6 HELMET tasks, re-measured on gs15; ~17 GPU-h, more GPUs
   join as E-0060 / E-0055 free) exec_1.
