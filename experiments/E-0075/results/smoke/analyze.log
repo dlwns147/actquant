@@ -1,0 +1,251 @@
+{
+ "accuracy": {
+  "whole/all": {
+   "full": [
+    0.25,
+    4
+   ],
+   "diag": [
+    0.5,
+    4
+   ],
+   "tau": [
+    0.5,
+    4
+   ],
+   "within": [
+    0.25,
+    4
+   ],
+   "diagfp": [
+    0.25,
+    4
+   ]
+  },
+  "whole/raw_sign_disagree": {
+   "full": [
+    0.0,
+    1
+   ],
+   "diag": [
+    1.0,
+    1
+   ],
+   "tau": [
+    1.0,
+    1
+   ],
+   "within": [
+    0.0,
+    1
+   ],
+   "diagfp": [
+    0.0,
+    1
+   ]
+  },
+  "whole/equal_bytes": {
+   "full": [
+    0.0,
+    0
+   ],
+   "diag": [
+    0.0,
+    0
+   ],
+   "tau": [
+    0.0,
+    0
+   ],
+   "within": [
+    0.0,
+    0
+   ],
+   "diagfp": [
+    0.0,
+    0
+   ]
+  },
+  "whole/unequal_bytes": {
+   "full": [
+    0.25,
+    4
+   ],
+   "diag": [
+    0.5,
+    4
+   ],
+   "tau": [
+    0.5,
+    4
+   ],
+   "within": [
+    0.25,
+    4
+   ],
+   "diagfp": [
+    0.25,
+    4
+   ]
+  },
+  "stop/all": {
+   "full": [
+    0.25,
+    4
+   ],
+   "diag": [
+    0.5,
+    4
+   ],
+   "tau": [
+    0.5,
+    4
+   ],
+   "within": [
+    0.25,
+    4
+   ],
+   "diagfp": [
+    0.0,
+    4
+   ]
+  },
+  "stop/raw_sign_disagree": {
+   "full": [
+    0.0,
+    1
+   ],
+   "diag": [
+    1.0,
+    1
+   ],
+   "tau": [
+    1.0,
+    1
+   ],
+   "within": [
+    0.0,
+    1
+   ],
+   "diagfp": [
+    0.0,
+    1
+   ]
+  },
+  "stop/equal_bytes": {
+   "full": [
+    0.0,
+    0
+   ],
+   "diag": [
+    0.0,
+    0
+   ],
+   "tau": [
+    0.0,
+    0
+   ],
+   "within": [
+    0.0,
+    0
+   ],
+   "diagfp": [
+    0.0,
+    0
+   ]
+  },
+  "stop/unequal_bytes": {
+   "full": [
+    0.25,
+    4
+   ],
+   "diag": [
+    0.5,
+    4
+   ],
+   "tau": [
+    0.5,
+    4
+   ],
+   "within": [
+    0.25,
+    4
+   ],
+   "diagfp": [
+    0.0,
+    4
+   ]
+  }
+ },
+ "boot": {
+  "whole": {
+   "full-diag": {
+    "point": -0.25,
+    "lo95": -0.25,
+    "hi95": 0.25
+   },
+   "full-tau": {
+    "point": -0.25,
+    "lo95": -0.25,
+    "hi95": 0.25
+   }
+  },
+  "stop": {
+   "full-diag": {
+    "point": -0.25,
+    "lo95": -0.25,
+    "hi95": 0.25
+   },
+   "full-tau": {
+    "point": -0.25,
+    "lo95": -0.25,
+    "hi95": 0.25
+   }
+  }
+ },
+ "conditions": {
+  "a": {
+   "share_full_vs_diag": 0.7044270833333334,
+   "full_vs_locked": {
+    "n": 642,
+    "share": 0.8359375
+   },
+   "met": true
+  },
+  "b": {
+   "whole": {
+    "full-diag": {
+     "point": -0.25,
+     "lo95": -0.25,
+     "hi95": 0.25
+    },
+    "full-tau": {
+     "point": -0.25,
+     "lo95": -0.25,
+     "hi95": 0.25
+    }
+   },
+   "stop": {
+    "full-diag": {
+     "point": -0.25,
+     "lo95": -0.25,
+     "hi95": 0.25
+    },
+    "full-tau": {
+     "point": -0.25,
+     "lo95": -0.25,
+     "hi95": 0.25
+    }
+   },
+   "met_whole": false
+  },
+  "c": {
+   "share_cross_time": 0.7631296196953657,
+   "met": true
+  },
+  "d": {
+   "total_gpu_h_16K": 17.46064,
+   "met": true
+  }
+ }
+}

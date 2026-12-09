@@ -93,3 +93,30 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {"bucket": 1, "opt": "kv:6:2", "wall_s": 39.58353781700134, "steps": 1207, "bs": 16, "s_per_step": 0.03279497747887435, "peak_GiB": 27.314505577087402, "lpte_c_mean": -0.3753257095813751, "nll_mean": 0.23097924888134003}
 {"bucket": 1, "opt": "kv:6:4", "wall_s": 39.39607787132263, "steps": 1207, "bs": 16, "s_per_step": 0.03263966683622422, "peak_GiB": 27.314505577087402, "lpte_c_mean": -0.378124862909317, "nll_mean": 0.22921469807624817}
 {"bucket": 1, "opt": "kv:7:2", "wall_s": 39.3665668964386, "steps": 1207, "bs": 16, "s_per_step": 0.03261521698130787, "peak_GiB": 27.314505577087402, "lpte_c_mean": -0.41596490144729614, "nll_mean": 0.23074355721473694}
+{"bucket": 1, "opt": "kv:7:4", "wall_s": 39.39112997055054, "steps": 1207, "bs": 16, "s_per_step": 0.03263556749838487, "peak_GiB": 27.314505577087402, "lpte_c_mean": -0.3576802611351013, "nll_mean": 0.22929933667182922}
+{"bucket": 1, "opt": "fpsf", "wall_s": 2.0378530025482178, "tokens": 19273, "bs": 1, "nll_mean": 0.22945530712604523}
+{"bucket": 1, "opt": "w:0:attn:3", "wall_s": 1.760373830795288, "tokens": 19273, "bs": 1, "nll_mean": 0.2327679991722107}
+{"bucket": 1, "opt": "w:0:attn:4", "wall_s": 1.7715415954589844, "tokens": 19273, "bs": 1, "nll_mean": 0.23026429116725922}
+{"bucket": 1, "opt": "w:0:gdn:3", "wall_s": 1.7728092670440674, "tokens": 19273, "bs": 1, "nll_mean": 0.2338486909866333}
+{"bucket": 1, "opt": "w:0:gdn:4", "wall_s": 1.772932767868042, "tokens": 19273, "bs": 1, "nll_mean": 0.2300654649734497}
+{"bucket": 1, "opt": "w:0:mlp:3", "wall_s": 2.1178038120269775, "tokens": 19273, "bs": 1, "nll_mean": 0.2376849353313446}
+{"bucket": 1, "opt": "w:0:mlp:4", "wall_s": 1.7711403369903564, "tokens": 19273, "bs": 1, "nll_mean": 0.2310376763343811}
+{"bucket": 1, "opt": "w:1:attn:3", "wall_s": 1.7707180976867676, "tokens": 19273, "bs": 1, "nll_mean": 0.23714099824428558}
+{"bucket": 1, "opt": "w:1:attn:4", "wall_s": 1.770068883895874, "tokens": 19273, "bs": 1, "nll_mean": 0.23172445595264435}
+{"bucket": 1, "opt": "w:1:gdn:3", "wall_s": 1.7718570232391357, "tokens": 19273, "bs": 1, "nll_mean": 0.23873543739318848}
+{"bucket": 1, "opt": "w:1:gdn:4", "wall_s": 2.047053813934326, "tokens": 19273, "bs": 1, "nll_mean": 0.23103058338165283}
+{"bucket": 1, "opt": "w:1:mlp:3", "wall_s": 1.7704434394836426, "tokens": 19273, "bs": 1, "nll_mean": 0.24865709245204926}
+{"bucket": 1, "opt": "w:1:mlp:4", "wall_s": 1.7702968120574951, "tokens": 19273, "bs": 1, "nll_mean": 0.23326998949050903}
+{"bucket": 1, "opt": "w:2:attn:3", "wall_s": 1.7696936130523682, "tokens": 19273, "bs": 1, "nll_mean": 0.23378193378448486}
+{"bucket": 1, "opt": "w:2:attn:4", "wall_s": 1.771413803100586, "tokens": 19273, "bs": 1, "nll_mean": 0.23035767674446106}
+{"bucket": 1, "opt": "w:2:gdn:3", "wall_s": 1.7731549739837646, "tokens": 19273, "bs": 1, "nll_mean": 0.23928502202033997}
+{"bucket": 1, "opt": "w:2:gdn:4", "wall_s": 1.7715215682983398, "tokens": 19273, "bs": 1, "nll_mean": 0.23156070709228516}
+{"bucket": 1, "opt": "w:2:mlp:3", "wall_s": 1.7708492279052734, "tokens": 19273, "bs": 1, "nll_mean": 0.25014856457710266}
+{"bucket": 1, "opt": "w:2:mlp:4", "wall_s": 1.769984245300293, "tokens": 19273, "bs": 1, "nll_mean": 0.23435933887958527}
+{"bucket": 1, "opt": "w:3:attn:3", "wall_s": 2.075204849243164, "tokens": 19273, "bs": 1, "nll_mean": 0.2307814061641693}
+{"bucket": 1, "opt": "w:3:attn:4", "wall_s": 1.7697651386260986, "tokens": 19273, "bs": 1, "nll_mean": 0.22942332923412323}
+{"bucket": 1, "opt": "w:3:gdn:3", "wall_s": 1.7731187343597412, "tokens": 19273, "bs": 1, "nll_mean": 0.23225298523902893}
+{"bucket": 1, "opt": "w:3:gdn:4", "wall_s": 1.7714252471923828, "tokens": 19273, "bs": 1, "nll_mean": 0.22932684421539307}
+{"bucket": 1, "opt": "w:3:mlp:3", "wall_s": 1.7708406448364258, "tokens": 19273, "bs": 1, "nll_mean": 0.23893292248249054}
+{"bucket": 1, "opt": "w:3:mlp:4", "wall_s": 2.0286335945129395, "tokens": 19273, "bs": 1, "nll_mean": 0.230463907122612}
+{"bucket": 2, "opt": "fp", "wall_s": 60.71346974372864, "steps": 1844, "bs": 16, "s_per_step": 0.03292487513217388, "peak_GiB": 37.04759216308594, "lpte_c_mean": -0.6948811411857605, "nll_mean": 0.2847062051296234}

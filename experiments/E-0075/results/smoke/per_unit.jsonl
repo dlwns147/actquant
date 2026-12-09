@@ -1,0 +1,15 @@
+{"metric": "sign_correct_whole", "group": "full", "unit": "L3H31", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "rtn4->weyl4+pw"}}
+{"metric": "sign_correct_whole", "group": "diag", "unit": "L3H31", "split": "B", "value": 1, "by": {"bytes": "unequal", "pair": "rtn4->weyl4+pw"}}
+{"metric": "sign_correct_whole", "group": "tau", "unit": "L3H31", "split": "B", "value": 1, "by": {"bytes": "unequal", "pair": "rtn4->weyl4+pw"}}
+{"metric": "sign_correct_whole", "group": "full", "unit": "L4H27", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "fp16->weyl6"}}
+{"metric": "sign_correct_whole", "group": "diag", "unit": "L4H27", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "fp16->weyl6"}}
+{"metric": "sign_correct_whole", "group": "tau", "unit": "L4H27", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "fp16->weyl6"}}
+{"metric": "sign_correct_whole", "group": "full", "unit": "L10H19", "split": "B", "value": 1, "by": {"bytes": "unequal", "pair": "rtn4->weyl6"}}
+{"metric": "sign_correct_whole", "group": "diag", "unit": "L10H19", "split": "B", "value": 1, "by": {"bytes": "unequal", "pair": "rtn4->weyl6"}}
+{"metric": "sign_correct_whole", "group": "tau", "unit": "L10H19", "split": "B", "value": 1, "by": {"bytes": "unequal", "pair": "rtn4->weyl6"}}
+{"metric": "sign_correct_whole", "group": "full", "unit": "L0H0", "split": "B", "value": 1, "by": {"bytes": "equal", "pair": "rtn6->rtn6"}}
+{"metric": "sign_correct_whole", "group": "diag", "unit": "L0H0", "split": "B", "value": 1, "by": {"bytes": "equal", "pair": "rtn6->rtn6"}}
+{"metric": "sign_correct_whole", "group": "tau", "unit": "L0H0", "split": "B", "value": 1, "by": {"bytes": "equal", "pair": "rtn6->rtn6"}}
+{"metric": "sign_correct_whole", "group": "full", "unit": "L0H1", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "rtn2->fp16"}}
+{"metric": "sign_correct_whole", "group": "diag", "unit": "L0H1", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "rtn2->fp16"}}
+{"metric": "sign_correct_whole", "group": "tau", "unit": "L0H1", "split": "B", "value": 0, "by": {"bytes": "unequal", "pair": "rtn2->fp16"}}
