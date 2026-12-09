@@ -459,3 +459,4 @@ QEFT CUDA kernel extension is not installed.
 [e55] knapsack icl_banking77 i=117 gold=17 argmax=17 gen=' 17\n\n' parsed=17 t=2.1+10.0s cf 2.1+9.9s gen 2.3s
 [e55] knapsack icl_banking77 i=118 gold=31 argmax=31 gen=' 31\n\n' parsed=31 t=2.0+9.9s cf 2.1+9.7s gen 2.3s
 [e55] knapsack icl_banking77 i=119 gold=67 argmax=67 gen=' 67\n\n' parsed=67 t=2.1+9.9s cf 2.1+9.9s gen 2.3s
+[e55] knapsack icl_banking77 i=120 gold=31 argmax=75 gen=' 75\n\n' parsed=75 t=2.1+10.0s cf 2.1+10.0s gen 2.3s
