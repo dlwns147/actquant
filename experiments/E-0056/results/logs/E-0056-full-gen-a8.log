@@ -45,3 +45,8 @@ QEFT CUDA kernel extension is not installed.
 [gen] alloc 8 item 37 correct elig=False 2.82s 'f50b7330-d374-4058-ab45-9f5069260bbf\n\nKey'
 [gen] alloc 8 item 38 correct elig=False 2.86s '5d598090-b1ab-4972-810a-94e24bab8f5d\n\nKey'
 [gen] alloc 8 item 39 wrong_record elig=False 2.74s '9aeddc2e-e727-4c42-9514-a3e3fbf31be8\n\nKey'
+[gen] alloc 8 item 40 correct elig=False 2.78s '9f9c13c0-7f65-4eb0-b363-aeb4dd834ce8\n\nKey'
+[gen] alloc 8 item 41 divergence elig=True 2.97s '2d8f606d-09ae-45d7-9d8f-322522222222\n\nKey'
+[gen] alloc 8 item 42 correct elig=False 2.86s '99eaee55-594a-4737-b104-e87d2e6151e6\n\nKey'
+[gen] alloc 8 item 43 other_value elig=False 2.93s '83bb7f5a-5227-4416-b05a-222c7d32412a\n\nKey'
+[gen] alloc 8 item 44 correct elig=False 2.86s '9e785464-e3a4-49ff-9bd2-7e2be2991550\n\nKey'

@@ -5,10 +5,11 @@
  2. bootstrap known answer: count bootstrap on constructed paired data.
  3. FP parity: the fp arm (HybridQ with no quant, chunked prefill, question token by token) vs the stock model called
     with the same calls: max |d logits| <= 1e-3 on 4 prompts at 8K. Descriptive: one-shot prefill vs chunked; B=3
-    batched FP rows vs B=1 (the batching used for the ingestion arms).
+    batched FP rows vs B=1 (descriptive only; since exec_2 every arm prefills at B=1).
  4. s3_dec vs the inherited E-0047 implementation (e47_ref.run_arm and its snapshot-and-step call sequence) on 4
     prompts: state and logits equal under matched calls.
- 5. 8-bit ingestion writeback on 20 prompts at 8K (batched as in production: rows [s8_ing, s3_ing, s2_ing]) gives the
+ 5. 8-bit ingestion writeback on 20 prompts at 8K (B=1, as in production; first 4 prompts also check that the B=1
+    ingestion path without rounding reproduces the fp chunked-prefill state exactly) gives the
     fp answer on >= 19/20.
 """
 import json
@@ -163,7 +164,7 @@ for pr in P8:
     caches, rel = batched_ingest(model, pr["ctx_ids"], [ARMS["s8_ing"]["cfg"]])  # B=1, as in production
     if len(ing) < 4:  # parity: B=1 ingestion path with no rounding == the fp chunked prefill
         c0, _ = batched_ingest(model, pr["ctx_ids"], [{}])
-        ing_par.append(dict(pid=pr["pid"], maxabs_state=state_maxabs(c0, fpc)))
+        ing_par.append(dict(pid=pr["pid"], maxabs_state=max(float((c0.layers[i].recurrent_states[0].float() - fpc.layers[i].recurrent_states[0].float()).abs().max()) for i in REC)))
         del c0
     s8 = HybridQ(model, ARMS["s8_ing"]["cfg"])
     drift = state_drift(caches[0], fpc)
