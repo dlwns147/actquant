@@ -120,3 +120,8 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {"bucket": 1, "opt": "w:3:mlp:3", "wall_s": 1.7708406448364258, "tokens": 19273, "bs": 1, "nll_mean": 0.23893292248249054}
 {"bucket": 1, "opt": "w:3:mlp:4", "wall_s": 2.0286335945129395, "tokens": 19273, "bs": 1, "nll_mean": 0.230463907122612}
 {"bucket": 2, "opt": "fp", "wall_s": 60.71346974372864, "steps": 1844, "bs": 16, "s_per_step": 0.03292487513217388, "peak_GiB": 37.04759216308594, "lpte_c_mean": -0.6948811411857605, "nll_mean": 0.2847062051296234}
+{"bucket": 2, "opt": "st:0:rtn8", "wall_s": 63.19430708885193, "steps": 1844, "bs": 16, "s_per_step": 0.03427023161000647, "peak_GiB": 37.11071825027466, "lpte_c_mean": -0.5907782912254333, "nll_mean": 0.28885501623153687}
+{"bucket": 2, "opt": "st:0:pace48", "wall_s": 69.38082933425903, "steps": 1844, "bs": 16, "s_per_step": 0.037625178597754355, "peak_GiB": 37.068199634552, "lpte_c_mean": -0.5399630665779114, "nll_mean": 0.28708967566490173}
+{"bucket": 2, "opt": "st:0:ggapw", "wall_s": 111.99240946769714, "steps": 1844, "bs": 16, "s_per_step": 0.06073341077423923, "peak_GiB": 37.53839921951294, "lpte_c_mean": -0.6724672913551331, "nll_mean": 0.2848591208457947}
+{"bucket": 2, "opt": "st:1:rtn8", "wall_s": 63.00732636451721, "steps": 1844, "bs": 16, "s_per_step": 0.03416883208487918, "peak_GiB": 37.11084032058716, "lpte_c_mean": -0.850746750831604, "nll_mean": 0.29595479369163513}
+{"bucket": 2, "opt": "st:1:pace48", "wall_s": 69.3589859008789, "steps": 1844, "bs": 16, "s_per_step": 0.03761333291804713, "peak_GiB": 37.0683217048645, "lpte_c_mean": -0.718734622001648, "nll_mean": 0.2867249548435211}

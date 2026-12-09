@@ -1,0 +1,2 @@
+{"run_id": "E-0075-pipe", "exp": "E-0075", "event": "launch", "launched": "2026-12-09T20:00:03+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPRO6000", "log": "experiments/E-0075/results/logs/E-0075-pipe.log", "cmd": "bash code/pipeline.sh", "code_rev": "bbcd573ece8ad6d3", "status": "running"}
+{"run_id": "E-0075-pipe", "event": "submitted", "pid": 382689, "host": "163f1ef530de"}
