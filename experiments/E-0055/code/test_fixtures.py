@@ -225,9 +225,30 @@ def fx_joint_exact():
     print(f"{'PASS' if ok else 'FAIL'} LOO joint backfit = lstsq (max |diff| {err:.2e}, {nit} iterations)")
     return ok
 
+# 12. launch_1 boundary: raw gap 20, 14 remaining after correction (f = d = 6/20 exactly) -> lower bound 0.3 is not > 0.3
+def fx_boundary():
+    n = 20; ones, zeros = np.ones(n, int), np.zeros(n, int)
+    cor_K = ones.copy(); cor_K[14:] = 0                      # correction turns 6 K-only questions into ties
+    st = {'raw': {'K': ones, 'S': zeros}, 'cor': {c: {'K': cor_K, 'S': zeros} for c in V.CORR},
+          'cred': {c: {'K': cor_K, 'S': zeros} for c in V.CORR}}
+    real = V.task_stats
+    V.task_stats = lambda t, w, detail=False: st
+    try:
+        p, _ = V.pooled([None], [np.ones(n)])
+    finally:
+        V.task_stats = real
+    b = {'f': dict(p['f']), 'd': dict(p['d'])}               # lower = upper = the point value (degenerate interval)
+    v, passed, why = V.decide(p['gap_raw'], b, b)
+    ok = (p['gap_raw'] == 20 and all(p['f'][c] == 0.3 and p['d'][c] == 0.3 for c in V.CORR) and v != 'WIN'
+          and (1 - 14 / 20) > 0.3)                           # the old formula would have passed the strict gate
+    print(f"{'PASS' if ok else 'FAIL'} lower bound exactly 6/20 -> not WIN: gap_raw={p['gap_raw']:.0f} f={p['f']} d={p['d']} "
+          f"verdict {v} ({why}); old 1-14/20 = {1 - 14 / 20!r}", flush=True)
+    return ok
+
+
 # known answer: constant added to one label's real AND content-free score leaves the per-item calibrated prediction
 # unchanged and moves the raw one (prereg sanity b; same identity checked on real scores in code/smoke_check.py)
-ok_all = [fx_joint_exact()]
+ok_all = [fx_joint_exact(), fx_boundary()]
 for fx in (fx_semantic, fx_literal, fx_joint, fx_straddle, fx_net19, fx_overshoot, fx_wrong_arm, fx_partial, fx_new_disc,
            fx_common_bias, fx_noisy):
     ok_all.append(fx())

@@ -1,4 +1,5 @@
 PASS LOO joint backfit = lstsq (max |diff| 2.84e-12, 12 iterations)
+PASS lower bound exactly 6/20 -> not WIN: gap_raw=20 f={'S': 0.3, 'L': 0.3, 'J': 0.3} d={'S': 0.3, 'L': 0.3, 'J': 0.3} verdict HOLD (no correction passes WIN and not all fail (KILL)); old 1-14/20 = 0.30000000000000004
 PASS semantic shift on s0le -> WIN (S): verdict WIN passed=['S', 'J'] gap_raw=90 f_S=1.000[1.000,1.000] d_S=1.000[1.000,1.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
 PASS literal '0' shift, balanced perms -> WIN (L), f_S ~ 0: verdict WIN passed=['L', 'J'] gap_raw=90 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=1.000[1.000,1.000] d_L=1.000[1.000,1.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
 PASS semantic + literal, only jointly -> WIN via J, f_S = f_L = 0: verdict WIN passed=['J'] gap_raw=80 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
@@ -11,4 +12,5 @@ PASS review_3 new discordance -> f high, d ~ 0, not WIN: verdict HOLD passed=[] 
      (reported full-offset calibration f_vs_raw: full_S 1.000, full_L 0.000)
 PASS review_2 common bias -> f ~ 0, not WIN: verdict KILL passed=[] gap_raw=90 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=0.000[0.000,0.000] d_J=0.000[0.000,0.000]
 PASS refit SE exceeds margins -> wide interval, not WIN: verdict HOLD passed=[] gap_raw=60 f_S=0.650[-2.147,0.855] d_S=0.600[0.143,0.804] f_L=0.183[-2.140,0.283] d_L=0.367[0.149,0.545] f_J=-0.167[-3.522,-0.295] d_J=0.367[0.081,0.530]
-fixtures: 12/12 passed (B=10000)
+fixtures: 13/13 passed (B=10000)
+FIXEXIT 0

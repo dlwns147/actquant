@@ -10,6 +10,12 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 - [x] sanity test: (a) constrained raw argmax = E-0053 smoke predictions 36/36 (12/12 per arm; scores bit-identical);
   (b) +50 on one label in real and content-free scores: calibrated prediction unchanged (diff 8.9e-16), raw moves 2 -> 0. PASS.
 - [x] fixtures: 12/12 PASS at B = 10,000 (results/fixtures.txt).
+- [x] exec_2 fix (launch_1 issue): code/verdict.py computes f and d as (gap_raw - remaining) / gap_raw from exact integer
+  counts (`frac_removed`), so 6/20 = float(0.3) fails the strict > 0.3 gates (old 1 - 14/20 = 0.30000000000000004 passed).
+  New fixture 'lower bound exactly 6/20 -> not WIN' (drives the real pooled -> decide path): PASS. Fixtures 13/13 PASS at
+  B = 10,000; the 11 other fixture lines are identical to exec_1. verdict.py re-run on results/smoke (B 10,000, seed 55):
+  HOLD (precondition, gap 9), upper.d.S now 0.3 (was 0.30000000000000004), all other bounds equal up to float rounding;
+  `score.py --results results/smoke`: problems [], all values 0.0 (unchanged). score_items.py not changed.
 - [x] smoke through the production scorer: 32 questions per arm (5 first + E-0053's 3 per task), verdict.py -> per_unit.jsonl
   (992 lines) -> `scripts/score.py --results results/smoke`: both rows show a value (0.0, not met), problems [], lock_ok true.
   Known-answer contrast PASS (planted semantic shift: gap 15 = direct count, f_S = d_S = 1; real-only shift: f_S = 0).
@@ -22,7 +28,8 @@ status: running        # running | smoke_pending | ready | done | failed | infea
   fixtures at B 10,000, verdict.py B 10,000 seed 55 (~10 min CPU), make_outputs.py, results/finalize.done, score.py ->
   verdict.json).
 
-Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `ed0d34a2167711d2aa12b7f7a1b9762411aeac24640cb7ab292b6df6d01257c8`
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `6d2423f7b8e252e58557c5b44d47bee2905e24075f863d214f0b7eba6a27d135`
+(exec_2; before exec_2: `ed0d34a2167711d2aa12b7f7a1b9762411aeac24640cb7ab292b6df6d01257c8`)
 (the jobs' code_rev b59c1fdd114c is the same code plus a stray code/__pycache__ file, deleted; finalize.sh got
 `export PYTHONDONTWRITEBYTECODE=1` after the launch. code/score_items.py, the only file the GPU jobs run, sha256 c0a17d2e..., is
 unchanged since the smoke).
@@ -37,6 +44,10 @@ arm). fp16 + knapsack share GPU 7 (each ~2x slower: smoke 935 s vs 556 s alone),
   results/smoke/* (raw/, smoke.md, smoke_check.txt, verdict.log, registered_verdict.json, item_table.jsonl,
   per_unit.jsonl, metrics.json, outputs.jsonl, breakdown.json, score_smoke.json), results/logs/E-0055-{smoke,full}-*.log.
   Nothing outside the experiment folder.
+- 2026-12-09 exec_2: CPU fix from launch_1.md (exact f / d before percentiles), new boundary fixture, fixtures B 10,000
+  13/13 PASS, verdict.py + score.py re-run on results/smoke. Files changed: code/verdict.py, code/test_fixtures.py,
+  results/fixtures.txt, results/smoke/{verdict.log, registered_verdict.json, item_table.jsonl, smoke.md}, report.md.
+  Full GPU jobs not touched. Nothing outside the experiment folder.
 
 ## Breakdown and outputs
 Full-run breakdown: pending (finalize.sh). Smoke only (32 questions per arm, not a result):
@@ -76,5 +87,6 @@ Examples (outputs.jsonl, real label scores):
 
 ## Cleanup
 - Deleted: code/__pycache__ (verdict.cpython-312.pyc, ~30 KB).
+- exec_2: ran with PYTHONDONTWRITEBYTECODE=1 (no __pycache__); deleted its scratch copies (old fixtures.txt, score.py output) in the session scratchpad.
 - Left on purpose: results/smoke/* (cited by smoke.md / the audit), results/raw/shards (being written by the running jobs).
 - No files created outside experiments/E-0055; no helpers or background processes besides the three registered jobs.

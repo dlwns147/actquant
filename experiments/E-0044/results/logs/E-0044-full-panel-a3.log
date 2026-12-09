@@ -1,0 +1,36 @@
+[panel] alloc 3: 44 events, 44 to do
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2502  rotated 0.2495 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:28,  2.69it/s]Loading weights:   2%|▏         | 6/399 [00:00<00:25, 15.52it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:05, 64.04it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:04, 82.00it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 113.35it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 124.89it/s]Loading weights:  24%|██▎       | 94/399 [00:01<00:02, 136.91it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:01, 147.59it/s]Loading weights:  33%|███▎      | 131/399 [00:01<00:01, 151.46it/s]Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 159.25it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 166.55it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 172.67it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 180.92it/s]Loading weights:  58%|█████▊    | 232/399 [00:01<00:00, 178.19it/s]Loading weights:  63%|██████▎   | 252/399 [00:01<00:00, 176.95it/s]Loading weights:  68%|██████▊   | 270/399 [00:02<00:00, 176.29it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 180.56it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 175.60it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 178.03it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 172.41it/s]Loading weights:  95%|█████████▍| 379/399 [00:02<00:00, 177.38it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 148.07it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 67.58it/s]pseudo weight quantization...: 15it [00:00, 70.55it/s]pseudo weight quantization...: 23it [00:00, 71.69it/s]pseudo weight quantization...: 31it [00:00, 70.60it/s]pseudo weight quantization...: 36it [00:00, 70.39it/s]
+[panel] backend {"transformers": "5.26.0", "torch": "2.11.0+cu128", "cuda": "12.8", "TF5": true, "attn": "sdpa451", "attn_implementation": "sdpa", "hub_kernels": false, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "gs15_gpus": null}
+[panel] alloc 3 item 0 phase A 10s
+[panel] alloc 3 item 3 phase A 10s
+[panel] alloc 3 item 5 phase A 10s
+[panel] alloc 3 item 6 phase A 8s
+[panel] alloc 3 item 14 phase A 8s
+[panel] alloc 3 item 15 phase A 9s
+[panel] alloc 3 item 16 phase A 7s
+[panel] alloc 3 item 17 phase A 8s
+[panel] alloc 3 item 25 phase A 9s
+[panel] alloc 3 item 26 phase A 8s
+[panel] alloc 3 item 27 phase A 8s
+[panel] alloc 3 item 32 phase A 7s
+[panel] alloc 3 item 33 phase A 8s
+[panel] alloc 3 item 38 phase A 8s
+[panel] alloc 3 item 39 phase A 10s
+[panel] alloc 3 item 40 phase A 10s
+[panel] alloc 3 item 41 phase A 9s
+[panel] alloc 3 item 44 phase A 9s
+[panel] alloc 3 item 45 phase A 8s
+[panel] alloc 3 item 47 phase A 9s
+[panel] alloc 3 item 48 phase A 9s
+[panel] alloc 3 item 49 phase A 9s
+[panel] alloc 3 item 54 phase A 9s
+[panel] alloc 3 item 61 phase A 8s
+[panel] alloc 3 item 63 phase A 9s
+[panel] alloc 3 item 64 phase A 7s
+[panel] alloc 3 item 65 phase A 9s

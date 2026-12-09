@@ -24,3 +24,60 @@ QEFT CUDA kernel extension is not installed.
 [panel] alloc 2 item 30 phase A 9s
 [panel] alloc 2 item 34 phase A 9s
 [panel] alloc 2 item 39 phase A 8s
+[panel] alloc 2 item 41 phase A 9s
+[panel] alloc 2 item 44 phase A 8s
+[panel] alloc 2 item 48 phase A 8s
+[panel] alloc 2 item 50 phase A 8s
+[panel] alloc 2 item 51 phase A 9s
+[panel] alloc 2 item 52 phase A 7s
+[panel] alloc 2 item 53 phase A 9s
+[panel] alloc 2 item 54 phase A 8s
+[panel] alloc 2 item 55 phase A 7s
+[panel] alloc 2 item 61 phase A 8s
+[panel] alloc 2 item 62 phase A 7s
+[panel] alloc 2 item 67 phase A 8s
+[panel] alloc 2 item 68 phase A 10s
+[panel] alloc 2 item 72 phase A 10s
+[panel] alloc 2 item 74 phase A 9s
+[panel] alloc 2 item 78 phase A 9s
+[panel] alloc 2 item 89 phase A 9s
+[panel] alloc 2 item 94 phase A 11s
+[panel] alloc 2 item 96 phase A 9s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 82.37it/s]pseudo weight quantization...: 18it [00:00, 80.81it/s]pseudo weight quantization...: 27it [00:00, 79.05it/s]pseudo weight quantization...: 35it [00:00, 77.40it/s]pseudo weight quantization...: 36it [00:00, 78.28it/s]
+[panel] alloc 2 item 0 done 13.1s
+[panel] alloc 2 item 1 done 13.6s
+[panel] alloc 2 item 2 done 15.0s
+[panel] alloc 2 item 5 done 12.8s
+[panel] alloc 2 item 7 done 12.6s
+[panel] alloc 2 item 13 done 11.3s
+[panel] alloc 2 item 15 done 13.4s
+[panel] alloc 2 item 17 done 13.7s
+[panel] alloc 2 item 18 done 15.6s
+[panel] alloc 2 item 20 done 12.9s
+[panel] alloc 2 item 22 done 10.6s
+[panel] alloc 2 item 23 done 12.8s
+[panel] alloc 2 item 24 done 13.7s
+[panel] alloc 2 item 27 done 16.2s
+[panel] alloc 2 item 30 done 12.9s
+[panel] alloc 2 item 34 done 13.1s
+[panel] alloc 2 item 39 done 12.6s
+[panel] alloc 2 item 41 done 13.1s
+[panel] alloc 2 item 44 done 11.5s
+[panel] alloc 2 item 48 done 12.6s
+[panel] alloc 2 item 50 done 11.2s
+[panel] alloc 2 item 51 done 14.0s
+[panel] alloc 2 item 52 done 10.8s
+[panel] alloc 2 item 53 done 13.2s
+[panel] alloc 2 item 54 done 11.5s
+[panel] alloc 2 item 55 done 10.1s
+[panel] alloc 2 item 61 done 12.7s
+[panel] alloc 2 item 62 done 11.1s
+[panel] alloc 2 item 67 done 12.0s
+[panel] alloc 2 item 68 done 14.2s
+[panel] alloc 2 item 72 done 15.2s
+[panel] alloc 2 item 74 done 13.5s
+[panel] alloc 2 item 78 done 13.4s
+[panel] alloc 2 item 89 done 13.9s
+[panel] alloc 2 item 94 done 16.1s
+[panel] alloc 2 item 96 done 12.7s
+[panel] alloc 2 done 481s

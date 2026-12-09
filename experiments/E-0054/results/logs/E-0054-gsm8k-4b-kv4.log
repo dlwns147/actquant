@@ -13,3 +13,5 @@ seed 0 Kint4g128_Vint4g128_Sfp: 200 to do, 0 done
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
   problems 8/200 (473s/batch)
   problems 16/200 (428s/batch)
+  problems 24/200 (376s/batch)
+  problems 32/200 (376s/batch)

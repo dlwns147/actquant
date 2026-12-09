@@ -58,3 +58,19 @@ QEFT CUDA kernel extension is not installed.
 [run51] knap7 niah 41/100 3377s exact fake/packed 41.0/41.0
 [run51] knap7 niah 61/100 3523s exact fake/packed 61.0/61.0
 [run51] knap7 niah 81/100 3669s exact fake/packed 81.0/81.0
+[run51] knap7 done: {"build_s": 0.6836519241333008, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "knap7", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.1466248035430908, "j_fake": {"n": 48, "mean": 0.05926774597416321, "nan": 0}, "j_packed": {"n": 48, "mean": 0.05926774597416321, "nan": 0}, "j_s": 44.41112303733826, "json_fake": {"n": 200, "mean": 0.99, "nan": 0}, "json_packed": {"n": 200, "mean": 0.99, "nan": 0}, "json_s": 1128.391462802887, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 731.8816213607788, "seconds": 1906.517442703247}
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.65it/s]pseudo weight quantization...: 22it [00:00, 101.51it/s]pseudo weight quantization...: 33it [00:00, 97.92it/s] pseudo weight quantization...: 36it [00:00, 98.40it/s]
+[run51] band_5.155_01 sanity {"cfg": "band_5.155_01", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] band_5.155_01 j gov 4/16 3818s
+[run51] band_5.155_01 j gov 8/16 3826s
+[run51] band_5.155_01 j gov 12/16 3833s
+[run51] band_5.155_01 j gov 16/16 3841s
+[run51] band_5.155_01 j wiki 8/32 3845s
+[run51] band_5.155_01 j wiki 16/32 3848s
+[run51] band_5.155_01 j wiki 24/32 3852s
+[run51] band_5.155_01 j wiki 32/32 3856s
+[run51] band_5.155_01 json 1/200 3861s exact fake/packed 1.0/1.0
+[run51] band_5.155_01 json 21/200 3977s exact fake/packed 7.0/7.0
+[run51] band_5.155_01 json 41/200 4093s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 61/200 4208s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 81/200 4324s exact fake/packed 10.0/10.0

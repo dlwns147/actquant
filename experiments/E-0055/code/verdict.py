@@ -126,6 +126,17 @@ def task_stats(t, w, detail=False):
     return out
 
 
+def frac_removed(gap_raw, remaining):
+    """(gap_raw - remaining) / gap_raw (0 when gap_raw <= 0). Counts are integers (integer bootstrap multiplicities),
+    so the numerator and denominator are exact integers and one IEEE division gives the correctly rounded rational:
+    6/20 -> exactly float(0.3), which fails a strict '> 0.3' gate (1 - 14/20 gave 0.30000000000000004; launch_1)."""
+    if gap_raw <= 0:
+        return 0.0
+    num, den = round(gap_raw - remaining), round(gap_raw)
+    assert abs((gap_raw - remaining) - num) < 1e-6 and abs(gap_raw - den) < 1e-6, (gap_raw, remaining)
+    return num / den
+
+
 def pooled(tasks, ws, detail=False):
     """f_c, d_c and counts pooled over tasks for weights ws (list of (n_t,) arrays)."""
     gap_raw = 0.0; gap = {c: 0.0 for c in CORR}; net_after = {c: 0.0 for c in CORR}
@@ -144,8 +155,8 @@ def pooled(tasks, ws, detail=False):
                 tie[c][f'{arm}_gain'] += float((w * tied * ((rr == 0) & (cc == 1))).sum())
                 tie[c][f'{arm}_loss'] += float((w * tied * ((rr == 1) & (cc == 0))).sum())
         per_task.append(st)
-    f = {c: (1 - gap[c] / gap_raw) if gap_raw > 0 else 0.0 for c in CORR}
-    d = {c: (1 - net_after[c] / gap_raw) if gap_raw > 0 else 0.0 for c in CORR}
+    f = {c: frac_removed(gap_raw, gap[c]) for c in CORR}
+    d = {c: frac_removed(gap_raw, net_after[c]) for c in CORR}
     return dict(gap_raw=gap_raw, gap=gap, net_after=net_after, f=f, d=d, tied=tie), per_task
 
 

@@ -50,3 +50,11 @@ class, q_in_demos, arm, calib.
 - problems: [] ; lock_ok true; notes: the flag groups have the same value on every unit (by design: the verdict of
   record is results/registered_verdict.json; the flag is repeated per question, and a zero "none" group carries the
   rows' `vs: none`, see report Deviations).
+
+## exec_2 (2026-12-09): exact f / d fix (launch_1)
+- code/verdict.py: f, d = (gap_raw - remaining) / gap_raw from exact integer counts (frac_removed); 6/20 == 0.3 exactly.
+- Known-answer boundary: gap_raw 20, 14 remaining -> f = d = 0.3 exactly (old: 0.30000000000000004); with lower = 0.3
+  the verdict is HOLD, not WIN (fixture 'lower bound exactly 6/20 -> not WIN', PASS). Fixtures 13/13 PASS at B 10,000.
+- verdict.py re-run on results/smoke: HOLD (precondition: raw gap 9 < 20); upper.d.S = 0.3 (was 0.30000000000000004).
+- `python scripts/score.py experiments/E-0055 --results results/smoke`: problems [], every row value 0.0 (unchanged).
+- Code hash: 6d2423f7b8e252e58557c5b44d47bee2905e24075f863d214f0b7eba6a27d135
