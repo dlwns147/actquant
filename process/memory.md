@@ -19,3 +19,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09) lesson: never pkill -f with a pattern that also appears in the current shell's command line (it kills that shell and its background calls); kill by exact pid.
 - (12-09) lesson: an executor brief must stop at 'ready' (never 'launch'); the Codex pre-launch check comes before any full run (E-0055 launched unchecked; checked after the fact).
 - (12-09) lesson: start a scout batch from PROCESS.md step 1's command block, not by copying an older batch's run.sh (prGv's run.sh lacked the packet steps: Gw3u's first run failed with no packets, rerun as run2.sh).
+- (12-09) lesson: `ex` only starts the call; write $D/calls/exec_N.PROMPT.md first (PROCESS.md step 5 brief block) — E-0059 exec_1 started without it and ended at once.
