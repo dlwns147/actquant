@@ -1,12 +1,21 @@
-status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0070
 
-**Ready for the pre-launch check (after fix round exec_2 for launch_1's 4 issues). Nothing from the full run has
+**Ready for the pre-launch check (after fix round exec_3 for launch_2's 2 issues). Nothing from the full run has
 been launched.**
 - Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, inside experiments/E-0070):
-  `e08db234e32393141a2a4d5671fa2bbefcb8d163525a3dc9cf2fed5d582f31ba`. The exec_2 re-smoke ran on this hash.
-  run70.py is byte-identical to the version that produced the smoke streams.
+  `6afec839decbee009b324e0826e3c9c6587f73eb7418e0d5ef9639e795e5f300`.
+  - The exec_3 re-smoke GPU runs are E-0070-smoke3-{4b,2b}-{main,w} (all rc 0). They ran on the current run70.py.
+  - The smoke check, known-answer and unit tests ran on this hash.
+- **launch_2 fixes (exec_3):**
+  1. **Eligibility is 10,496 tokens.** The final decode step has no target, and its NLL is NaN. The panel was
+     regenerated: same 345 documents, same draw, and ids equal to the old ids[:, :10496]. No document has exactly
+     10,496 tokens.
+  2. **No-op gate before any verdict row.** Every tested document must have finite, identical NLL and argmax over
+     the full 256-step window, and the reference must be finite too. Otherwise aggregate.py exits 2 and writes no
+     per_unit.jsonl / metrics.json, and finalize.sh fails. Four known-answer gate cases (NaN, mismatch, NaN in both
+     streams, short window) each exit 2 with nothing written.
 - To launch: `bash experiments/E-0070/code/launch.sh`. It refuses to start if GPU 3 has ≥ 1 GiB in use. Otherwise it
   starts two detached chains on GPU 3, each running its jobs **one after the other**:
   - chain-4b: E-0070-full-4b-main, then E-0070-full-4b-w (batch 32);
@@ -34,7 +43,8 @@ been launched.**
   2B's h on these 32 docs is 124; E-0069 measured 132 on all 64. The decode horizon is 1024 + 5376 = 6400 steps after
   the 4096-token prefill.
 - [x] **Panel frozen** (results/panel.json, token ids in results/panel_ids.pt), built before any verdict stream ran.
-  - Eligible = ≥ 10,497 tokens (4096 + 1024 + 5376 + 1).
+  - Eligible = ≥ 10,496 tokens (4096 + 1024 + 5376). exec_1 / exec_2 used 10,497; that was corrected in exec_3.
+    See the exec_3 milestone.
   - PG-19 test + validation: frame 150 books, 145 eligible, 0 overlap with E-0069, **all 145 in the panel**.
   - FreeLaw (pile-val): frame 5,094 opinions, 33 E-0069 documents excluded, 1,179 long enough to tokenize, 359 eligible.
     **200 drawn** (default_rng(70070)).
@@ -63,6 +73,22 @@ been launched.**
 - [x] **exec_2 fix round** (launch_1 issues 1–4): memory probe and two-chain schedule, panel refrozen, aggregate
   pricing / revival / fractions fixed, unit tests 29/29, known-answer 4/4, re-smoke through score.py (details below
   and in results/smoke/smoke.md).
+- [x] **exec_3 fix round** (launch_2 issues 1–2):
+  - **Eligibility 10,496.**
+    - run70 scores steps 0..S−2; the final step S−1 has NaN NLL, and margin / argmax are still recorded.
+    - clock.json's field was rewritten by code/elig_v3.py (old value kept as min_tokens_eligible_exec1).
+    - Panel regenerated (results/panel_v3_diff.txt):
+      - counts identical (PG-19 145 / 145 eligible; FreeLaw 360 eligible, 200 drawn);
+      - doc list, order and eligible_not_drawn identical;
+      - panel_ids [345, 10496] equals the old [:, :10496] exactly; dev_ids likewise.
+  - **Sanity gate in aggregate.py, before any file is written** (full window, finite and identical, every tested
+    document).
+    - finalize.sh passes --expect_n / --expect_streams, re-checks the gate, and removes the verdict rows on failure.
+    - Known-answer 4/4 plus gate cases 4/4; label tests 25/25 PASS.
+  - **Re-smoke** (E-0070-smoke3-*, GPU 3, rc 0, 17:13–17:35 wall):
+    - gate_pass on both models; no-op identical over all 256 steps (0 non-finite); fp equal across processes;
+      final-step NLL NaN.
+    - score.py: problems [], lock_ok true; win / kill rows 0.0 / 0.0 (n 2).
 - [ ] full run launched (by the PI after the pre-launch check)
 - [ ] done
 
@@ -74,7 +100,9 @@ been launched.**
   - kvswap and recip (attention KV rows of steps [0, 1024) swapped at T_r);
   - wpert (layer-0 GDN in_proj_qkv / in_proj_z / out_proj at AWQ+GPTQ W3 g128 for steps < 1024, BF16 after);
   - wkvswap and wrecip.
-- Teacher-forced decode of 6400 steps after a 4096-token FP prefill.
+- Teacher-forced decode of 6400 steps after a 4096-token FP prefill. Each document has 10,496 tokens, so the last
+  step (6399) has no target and its NLL is NaN. No window reaches it: the last window ends at post-release step 4960
+  (2B), that is, decode step 5984.
 - No-op splices run on the first batch of each 'main' job.
 - Per model there are two processes. 'main' runs fp, pert, kvswap and recip. 'w' runs fp, wpert, wkvswap and wrecip.
   The fp stream is recomputed in 'w', and aggregate / finalize require it to be bit-identical (it was in the smoke).
@@ -100,9 +128,19 @@ been launched.**
   - The 2B chain is about 2 × 384 × 23,552 × 0.52 ms ≈ 2.6 h; 384 is 8 batches of 48, the last one with 9 docs.
   - Running both at once slows each by an amount not yet measured. **Expect ≈ 6–8 h of wall time on GPU 3, ≈ 6–8 GPU-h**
     (cap 24).
-- finalize.sh checks that all 4 run ids are done, n = 345 per model, the no-op splices are identical, fp is identical
-  across processes, the step-0 pert excess is 0, and all six streams are present. It then writes per_unit.jsonl,
-  metrics.json and outputs.jsonl, plus finalize.done.
+- finalize.sh checks that all 4 run ids are done and removes any old finalize.done.
+  - aggregate.py then runs the **sanity gate before writing anything**:
+    - the no-op splices are finite and identical (NLL and argmax) over all 256 steps for every tested document, and
+      the reference is finite;
+    - fp is identical across processes;
+    - the pert step-0 excess is 0;
+    - fp is finite before the final step;
+    - n = the panel size (345);
+    - all six streams are present.
+  - On a failure, aggregate.py writes no per_unit.jsonl / metrics.json / outputs.jsonl, only sanity_failed.json, and
+    exits 2, which stops finalize.
+  - finalize re-checks the written sanity block and deletes the verdict rows if that check fails. Only then does it
+    write finalize.done.
 
 ## What aggregate.py computes (registered rule, code/aggregate.py)
 - **Per document:** E_x = mean excess NLL over the window, for each stream x. The windows are relative to T_r, in units
@@ -160,9 +198,10 @@ None of these changes what the win / kill rows compare.
    were checked equal to deepmind/pg19 data/{test,validation}_files.txt. deepmind/pg19 itself is a script dataset that
    reads from GCS.
    - Downloaded to /SSD/huggingface/datasets/emozilla_pg19 (35 MB) and deepmind_pg19_lists (48 KB).
-2. **Window and eligibility.** One window per document = its first 10,497 tokens. The prereg does not fix the
-   position. Eligibility adds +1 token for the last teacher-forced target and uses the larger D of the two models; both
-   are 5376.
+2. **Window and eligibility.** One window per document = its first 10,496 tokens (4096 + 1024 + 5376, the registered
+   count; exec_3). The prereg does not fix the position. The final decode step has no target and is scored by no
+   window. Eligibility uses the larger D of the two models; both are 5376. (exec_1 / exec_2 used 10,497. The
+   regeneration left the panel unchanged.)
 3. **Exclusion.** E-0069's 2 smoke dev documents are excluded as well as its 64 units (33 FreeLaw excluded, not 32).
    PG-19 test / validation books were also checked against E-0069's pile-val Gutenberg texts (0 overlap).
 4. **Smoke dev documents** are 2 pile-val "Gutenberg (PG-19)" documents outside the frame. E-0069's own dev
@@ -182,7 +221,8 @@ None of these changes what the win / kill rows compare.
 9. **Bootstrap generator.** A fresh default_rng(70001) for every model × family × window × source, so no value
    depends on the order of computation.
 10. **No-op splices** are compared over the first 256 steps after T_r, on the first batch of each 'main' job.
-    Identical snapshots give identical continuations from then on.
+    Identical snapshots give identical continuations from then on. exec_3: every one of the 256 steps must be finite
+    and identical for every tested document, and this gates every verdict row.
 11. **Raw per-step arrays** of the full run are written outside the project (/SSD/huggingface/actquant_E-0070/full).
     results/raw_pointer.txt points to them.
 12. **Panel refrozen in exec_2** (see Milestones). The rule is unchanged: tokenizer eligibility, then the seed-70070
@@ -228,6 +268,19 @@ None of these changes what the win / kill rows compare.
     code_hash.txt}, logs/{E-0070-memprobe.log, E-0070-panel-v2.log}}}.
   - No file outside experiments/E-0070 was changed.
 
+- 2026-12-09 · exec_3 (fix round after launch_2, 2 issues):
+  - Set eligibility to 10,496: the final decode step has no target. Regenerated the panel (unchanged draw).
+  - Added a full-window no-op sanity gate before any verdict row is written, and hardened finalize.sh.
+  - Added 4 gate cases to the known-answer contrast. Re-ran the unit tests and the smoke (E-0070-smoke3-*) and
+    score.py.
+  - Status ready, not launched. GPU use ≈ 0.37 GPU-h (GPU 3, 17:13–17:35, four smoke processes at once).
+  - Files: experiments/E-0070/{report.md, jobs.jsonl, code/{run70.py, clock.py, aggregate.py, finalize.sh,
+    known_answer.py, smoke_check.sh, elig_v3.py (new)}, results/{clock.json (eligibility field), panel.json,
+    panel_ids.pt, dev_ids.pt, panel_v3_diff.txt (new), sanity/test_labels.json, smoke/{smoke.md, known_answer.json,
+    metrics.json, per_unit.jsonl, outputs.jsonl, aggregate_out.json, score_out.json, code_hash.txt, raw_*}},
+    logs/{E-0070-panel-v3.log, E-0070-smoke3-*.log}}}.
+  - No file outside experiments/E-0070 was changed.
+
 ## Cleanup
 - **Deleted:**
   - results/smoke/ka_raw_* (3 × 6.5 MB), ka_out_* (3 × 0.3 MB) and ka_clock.json: synthetic known-answer data. The
@@ -245,4 +298,11 @@ None of these changes what the win / kill rows compare.
 - exec_2 deleted:
   - the exec_1 copy of panel_ids.pt (28 MB), whose draw is kept as results/panel_v1_exec1.json;
   - the scratchpad known-answer raw data (28 MB) and the chain self-test files (20 KB).
-- **Processes:** none running. GPU 3 is back at 0 MiB (exec_2 end).
+- exec_3 deleted:
+  - results/smoke/raw_{4b,2b}-{main,w} of exec_1 (1.2 MB). The smoke3 runs replaced them in the same folders; a
+    stale batch0.npz would have been resumed instead of recomputed.
+  - results/panel_v2_exec2.json: identical to the new panel.json except L. The comparison is kept in
+    results/panel_v3_diff.txt.
+  - Scratchpad copies of the v2 panel_ids / dev_ids (29 MB) and the known-answer synthetic data (~50 MB).
+  - Kept: the old smoke logs (results/logs/E-0070-smoke-*.log), cited by the exec_1 smoke section.
+- **Processes:** none running. GPU 3 is back at 0 MiB (exec_3 end).

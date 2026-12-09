@@ -1,5 +1,12 @@
 # E-0070 smoke
 
+**Current code hash (exec_3, launch_2 fix round): `6afec839decbee009b324e0826e3c9c6587f73eb7418e0d5ef9639e795e5f300`.**
+The exec_3 smoke GPU runs (E-0070-smoke3-{4b,2b}-{main,w}) ran on launch code_rev `1a7cdeeb4338d813`. After the runs,
+only aggregate.py changed: the gate exempts wpert's step-0 excess, which is nonzero by design. run70.py (sha256 4c98d2dc…)
+is unchanged since that launch. The smoke check (aggregate + score.py) and the known-answer / unit tests ran on 6afec839….
+See "exec_3 re-smoke" at the end. The sections below are from exec_1 / exec_2 and are kept for the audit trail.
+
+(exec_1 header:) 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0070), current and the one the
 smoke check (aggregate + score.py) ran on: `f0e4aede186acb77877d663ea71b6ffefde0b65d48472540c23483b128d89e51`.
 The smoke GPU jobs ran with launch code_rev `1777776482f2eb5f`. Between that and f0e4aede… only these changed:
@@ -108,3 +115,80 @@ live cache at P+S = 10,496 rows) is rebuilt and the last 40 steps are decoded. m
 | 2B | 64 | 37.4 | 40,482 | 25.2 / 35.1 | 0.47 |
 At every size the peak equals the prefill peak (the reference torch chunk_gated_delta_rule over 4,096 tokens). The decode-time cache set stays below it.
 Chosen: 4B batch 32 + 2B batch 48, one process per model at a time: 77,690 MiB worst case of 97,887 MiB.
+
+## exec_3 re-smoke (fix round after launch_2; code hash 6afec839decbee009b324e0826e3c9c6587f73eb7418e0d5ef9639e795e5f300)
+Changed code:
+- **run70.py.** A document has P + S = 10,496 tokens. The final decode step S−1 has no target, so its NLL stays NaN;
+  margin and argmax are still recorded. The input assert is now ≥ P + S (was P + S + 1). run.json records noop and
+  noop_steps.
+- **clock.py.** min_tokens_eligible = 4096 + 1024 + D_max (no +1).
+- **elig_v3.py (new).** Rewrites only that field of results/clock.json, 10,497 → 10,496, and keeps the old value as
+  min_tokens_eligible_exec1. h, D and the windows are unchanged, so no GPU rerun was needed.
+- **aggregate.py: sanity gate before any write.**
+  - Checks:
+    - noop_fp and noop_pert exist and, for every tested document, are finite and bit-identical (NLL and argmax) to
+      the reference over the full window [T_r, T_r + noop_steps). The reference must be finite there too.
+    - fp is identical across the two processes.
+    - pert's step-0 excess is 0.
+    - fp is finite before the final step.
+    - With --expect_n / --expect_streams: the document count and the stream set.
+  - Window means use np.mean and assert finite values (they were nanmean). Windows must end at or before S−1.
+  - On a failure: exit 2, write sanity_failed.json, and write no per_unit.jsonl, metrics.json or outputs.jsonl.
+    Stale copies are removed at the start.
+- **finalize.sh.**
+  - Removes finalize.done first.
+  - Passes --expect_n (panel size) and --expect_streams (all six).
+  - Checks the written sanity block again: steps 256, 0 non-finite, gate_pass. If that check fails, it deletes the
+    verdict rows and exits 1.
+- **known_answer.py.** The synthetic streams now match run70's layout: NaN final step, no-op rows over 256 steps, and
+  noop_steps. Four gate cases were added.
+- **smoke_check.sh.** Uses the smoke3 run ids and the gate arguments.
+
+### Panel regenerated at 10,496 tokens (code/panel.py, log results/logs/E-0070-panel-v3.log; diff results/panel_v3_diff.txt)
+| | exec_2 (L = 10,497) | exec_3 (L = 10,496) |
+|---|---|---|
+| PG-19 frame / eligible / panel | 150 / 145 / 145 | 150 / 145 / 145 |
+| FreeLaw frame / tokenized / eligible / panel | 5,094 / 5,061 / 360 / 200 | 5,094 / 5,061 / 360 / 200 |
+| panel doc list and order, eligible_not_drawn | — | identical |
+| panel_ids / dev_ids | [345, 10497] / [2, 10497] | [345, 10496] / [2, 10496] = exec_2 ids[:, :10496] exactly |
+
+No in-frame document has exactly 10,496 tokens, so the seed-70070 draw is unchanged.
+
+### Sanity (smoke3 streams, metrics.json "sanity"; gate_pass true for both models)
+| check | expected | 4B | 2B | tolerance |
+|---|---|---|---|---|
+| noop_fp vs fp over [1024, 1280), 2 docs, all 256 steps | finite, identical NLL and argmax | 0 non-finite (noop and ref), identical, max diff 0.0 | same | exact |
+| noop_pert vs pert, same window | same | same | same | exact |
+| fp main vs fp w process (6400 steps) | identical | true | true | exact |
+| pert step-0 excess | 0 | 0.0 | 0.0 | exact |
+| wpert step-0 excess (reported, not gated) | ≠ 0 (W3 acts at step 0) | 0.0139 | 0.0630 | — |
+| fp NLL at final step S−1 = 6399 | NaN (no target) | NaN, NaN | NaN, NaN | exact |
+| fp NLL finite at steps 0..6398 | all finite | true | true | exact |
+| label unit tests (results/sanity/test_labels.json) | all pass | 25/25 named tests PASS, 0 FAIL | | exact |
+
+Smoke readings are equal to exec_2's (the final step lies in no window). 4B pert W20_40: T +0.00553, R +0.00763,
+C +0.00281. 2B: T +0.00632, R +0.00457, C +0.00367.
+
+### Known-answer contrast + gate cases (results/smoke/known_answer.json; all_pass true)
+| case | planted | expected | actual | pass |
+|---|---|---|---|---|
+| A | W20_40 +0.010 / +0.003 / +0.007 both | T 0.010, R 0.007, F_rm 0.70, F_car 0.70, WIN | T 0.0100, R 0.0070, F_rm 0.700, F_car 0.700 both; WIN | yes |
+| B | +0.001 / +0.0005 / +0.0005 | KILL | KILL | yes |
+| C | pg19 A; freelaw −0.001 / −0.0005 / +0.0005 | HOLD, freelaw R −0.0005, C +0.0005, no fractions | HOLD; R −0.0005, C +0.0005, fractions absent | yes |
+| D | W20_40 as B; W5_10 A×0.15 | KILL, revival 1 | KILL, revival 1 | yes |
+| G1 | one NaN in noop_pert at one tested step (doc 2, step T_r+200) | exit 2, nothing written | rc 2, files [], "noop_pert not finite+identical … nonfinite_noop 1" | yes |
+| G2 | noop_fp off by 1e-3 at one step | exit 2 | rc 2, max_abs_diff 0.001 | yes |
+| G3 | NaN in pert AND noop_pert at the same step (the old check skipped it) | exit 2 | rc 2, nonfinite_noop 1, nonfinite_ref 1 | yes |
+| G4 | no-op window 255 of 256 steps | exit 2 | rc 2, nonfinite_noop 4 | yes |
+
+The exec_2 check compared only positions where the no-op was finite, so it would have passed G1, G3 and G4. A stale
+per_unit.jsonl placed in --out before each gate case was gone afterwards.
+
+### Production scorer (results/smoke/score_out.json)
+`python scripts/score.py experiments/E-0070 --results results/smoke`: verdict hold, problems [], lock_ok true. The win
+row verdict_win_flag has value 0.0 (n 2) and the kill row verdict_kill_flag has value 0.0 (n 2). The claim is HOLD,
+"a registered source is missing" (the dev documents are from neither source).
+
+Note: the first smoke_check on the smoke3 streams stopped at the gate with "4b: step-0 excess of wpert not 0 (0.0139)".
+That was a gate bug, not a data fault: wpert's W3 linears act at step 0. The gate now requires 0 only for pert. After
+the fix the check passed as above.
