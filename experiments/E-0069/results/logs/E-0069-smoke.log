@@ -1,0 +1,27 @@
+START 1796830621 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:45,  7.06it/s]Loading weights:  19%|█▉        | 62/320 [00:00<00:00, 307.67it/s]Loading weights:  33%|███▎      | 107/320 [00:00<00:00, 365.71it/s]Loading weights:  48%|████▊     | 153/320 [00:00<00:00, 395.29it/s]Loading weights:  64%|██████▍   | 205/320 [00:00<00:00, 432.13it/s]Loading weights:  80%|████████  | 257/320 [00:00<00:00, 453.71it/s]Loading weights:  96%|█████████▌| 307/320 [00:00<00:00, 463.30it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 410.69it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+batch 0 B=2 prefill 0.7s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  fp: 48.0s
+  l0q4: 45.8s
+  l12q4: 45.9s
+  l20q4: 45.8s
+  l0q6: 45.8s
+  kvswap: 22.7s
+  recip: 22.8s
+  noop_fp: 22.7s
+  noop_l0q4: 22.8s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0069/code/run69.py", line 191, in <module>
+    main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0069/code/run69.py", line 178, in main
+    arrays["A_log0"] = gdn[0].A_log.float().cpu().numpy()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+EXIT 1 1796830951

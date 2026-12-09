@@ -1,0 +1,29 @@
+START 1796831744 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:37,  8.60it/s]Loading weights:  19%|█▉        | 61/320 [00:00<00:00, 332.49it/s]Loading weights:  32%|███▎      | 104/320 [00:00<00:00, 372.42it/s]Loading weights:  48%|████▊     | 153/320 [00:00<00:00, 409.97it/s]Loading weights:  64%|██████▍   | 205/320 [00:00<00:00, 441.64it/s]Loading weights:  80%|████████  | 257/320 [00:00<00:00, 462.51it/s]Loading weights:  96%|█████████▌| 307/320 [00:00<00:00, 467.06it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 420.22it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+batch 0 B=32 prefill 3.9s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  fp: 55.7s
+  l0q4: 47.6s
+  l12q4: 47.7s
+  l20q4: 47.5s
+  l0q6: 47.5s
+  kvswap: 23.5s
+  recip: 23.6s
+  noop_fp: 23.5s
+  noop_l0q4: 23.5s
+batch 1 B=32 prefill 3.3s
+  fp: 55.6s
+  l0q4: 47.5s
+  l12q4: 47.9s
+  l20q4: 47.8s
+  l0q6: 47.6s
+  kvswap: 23.9s
+  recip: 23.8s
+DONE
+EXIT 0 1796832399

@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 15:35 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 16:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 69 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 18 · measured GPU-h 279.1 · claims 155 · graveyard 169 · open decisions 10
+Experiments 70 · closed 66 (abandoned 9, done 23, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 18 · measured GPU-h 279.5 · claims 155 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T16:15 | [E-0069](experiments/E-0069/) | **done** | none /  | Feasibility (2B, 64 dev docs): layer-0 4-bit state released at 1024 leaves a tail (+0.0153 nats lo95 +0.008 at 5.8-7.7 effective half-lives); swapping only the… |
 | 2026-12-09T13:50 | [E-0066](experiments/E-0066/) | **done** | none /  | Protocol check: no thinking cap gets BF16 caps <= 10% (2B .33 at 32K; 4B .12 at 32K, .18 at 16K). Non-thinking 1K: 2B .79 greedy / .61 sampled, 4B .93 / .87. K… |
 | 2026-12-09T13:20 | [E-0064](experiments/E-0064/) | **hold** | hold / hold | 4B (decides): R=0.80 [0.63,1.01] Weyl-8 recovers EF-8's gain over RTN-8 but caps more (0.580 vs 0.513+0.05) -> HOLD; parser item 1001 credited -> R=0.79. 2B: R… |
 | 2026-12-09T11:40 | [E-0065](experiments/E-0065/) | **done** | none /  | Feasibility for C-0152 (Qwen3.5-2B, KV only, GSM8K-train dev 100, 4096 cap): (a) FP-KV2 gap +0.12 greedy/sampled (lower bounds 0.04); (b) KIVI K groups share D… |
@@ -86,7 +87,7 @@ Experiments 69 · closed 65 (abandoned 9, done 22, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an… |  |  | – | ✓ | running | – | – | 0 |
+| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | – | – | – | – | 0 |
 | [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 40 (17 running) |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
@@ -193,7 +194,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261209-1532-dense-only-CuA3 (codex=literature claude=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; search metrics; long-context evaluation) | [0 gaps](scouts/261209-1532-dense-only-CuA3/codex.md) | – | – | – | 0 |
+| 261209-1545-pi-pmkvq-Wlq | – | – | [claude](scouts/261209-1545-pi-pmkvq-Wlq/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1545-pi-pmkvq-Wlq/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: moderate 1; split 1 | 0 |
+| 261209-1532-dense-only-CuA3 (codex=literature claude=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; search metrics; long-context evaluation) | [0 gaps](scouts/261209-1532-dense-only-CuA3/codex.md) | [1 gaps](scouts/261209-1532-dense-only-CuA3/claude.md) (bridge 1) | [claude](scouts/261209-1532-dense-only-CuA3/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1532-dense-only-CuA3/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, incremental 1; split 1 | 0 |
 | 261209-1530-dense-wkv-mQfg (claude=literature codex=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; KV cache eviction; long-context reasoning) | [2 gaps](scouts/261209-1530-dense-wkv-mQfg/codex.md) (bridge 2) | [1 gaps](scouts/261209-1530-dense-wkv-mQfg/claude.md) (bridge 1) | [claude](scouts/261209-1530-dense-wkv-mQfg/gate_claude.md): 0 / 0 / 1 / 2<br>[codex](scouts/261209-1530-dense-wkv-mQfg/gate_codex.md): 1 / 0 / 2 / 0 | claude: moderate 1, incremental 2; codex: strong 2, moderate 1; split 2 | 0 |
 | 261209-1525-hybrid-kv-transfer-Mgu1 (codex=literature claude=observations | areas: KV cache quantization; KV cache eviction; KV channel pruning; hybrid models; long-context reasoning) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/codex.md) (bridge 1) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/claude.md) (bridge 1) | [claude](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | 0 |
 | 261209-1400-pi-closedloop-JIAn | – | – | [codex](scouts/261209-1400-pi-closedloop-JIAn/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
@@ -222,9 +224,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261209-0105-3Ra8 (claude=literature codex=observations | areas: joint bit allocation across weights, attention-layer KV cache and recurrent state in hybrid Gated-DeltaNet / SSM models at matched resident bytes (including quantizer side storage: scales, pivots, residual buffers); where a byte buys the most accuracy in a hybrid and how that depends on context length (thesis T-4) | new input: E-0049 closed (pivoted GGA loses to uniform at exact equal bytes; no-pivot GGA wins), hybrid stack survey done; GPU 5 idle) | [0 gaps](scouts/261209-0105-3Ra8/codex.md) (bridge 1) | [1 gaps](scouts/261209-0105-3Ra8/claude.md) (bridge 1) | [claude](scouts/261209-0105-3Ra8/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0105-3Ra8/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: strong 1, moderate 1; split 1 | 0 |
 | 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | [codex](scouts/261208-2306-leV0/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
 | 261208-2245-hybrid-components (codex=literature reader (per-component hybrid quantizers, user 12-09) | areas: quantization of hybrid / linear-attention / SSM language models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear, MiniMax): weight quantizers, KV-cache quantizers for the attention layers, recurrent / conv state quantizers, and the calibration or optimization each uses | new input: user asked to survey W/KV/state quantizers first) | – | – | – | – | 0 |
-| 261208-2229-hybrid-baselines (codex=literature reader (hybrid baselines, user 12-09) | areas: hybrid and linear-attention / SSM models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear): post-training quantization of weights, KV cache of the attention layers, and recurrent state; mixed-precision bit allocation across these | new input: user asked for related-work baselines for hybrid models) | – | – | – | – | 0 |
 
-Last 30 batches: 81 gate verdicts, 9 PASS, 16 candidates the two gates split on, 3 adopted.
+Last 30 batches: 87 gate verdicts, 9 PASS, 18 candidates the two gates split on, 3 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -232,7 +233,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | – | – | – | 0.00 |
+| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 0.00 |
+| [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | done | none | – | 0.46 |
 | [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 1.18 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 6.02 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |

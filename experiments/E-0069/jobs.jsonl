@@ -1,0 +1,12 @@
+{"run_id": "E-0069-smoke", "exp": "E-0069", "event": "launch", "launched": "2026-12-09T15:37:01", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0069/results/logs/E-0069-smoke.log", "cmd": "python -u code/run69.py --docs results/docs.pt --split dev --batch 2 --noop all --out results/smoke/raw", "code_rev": "dddd279d58b1329d", "status": "running"}
+{"run_id": "E-0069-smoke", "event": "submitted", "pid": 297681, "host": "163f1ef530de"}
+{"run_id": "E-0069-smoke", "status": "failed", "rc": 1, "start": 1796830621, "end": 1796830951}
+{"run_id": "E-0069-smoke2", "exp": "E-0069", "event": "launch", "launched": "2026-12-09T15:42:53", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0069/results/logs/E-0069-smoke2.log", "cmd": "python -u code/run69.py --docs results/docs.pt --split dev --batch 2 --noop all --out results/smoke/raw", "code_rev": "abc198f744f7d927", "status": "running"}
+{"run_id": "E-0069-smoke2", "event": "submitted", "pid": 299640, "host": "163f1ef530de"}
+{"run_id": "E-0069-smoke2", "status": "done", "rc": 0, "start": 1796830973, "end": 1796831304}
+{"run_id": "E-0069-smoke3", "exp": "E-0069", "event": "launch", "launched": "2026-12-09T15:49:59", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0069/results/logs/E-0069-smoke3.log", "cmd": "python -u code/run69.py --docs results/docs.pt --split dev --batch 2 --noop all --out results/smoke/raw", "code_rev": "7af844bf8acce3f7", "status": "running"}
+{"run_id": "E-0069-smoke3", "event": "submitted", "pid": 301361, "host": "163f1ef530de"}
+{"run_id": "E-0069-smoke3", "status": "done", "rc": 0, "start": 1796831399, "end": 1796831738}
+{"run_id": "E-0069-full", "exp": "E-0069", "event": "launch", "launched": "2026-12-09T15:55:44", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0069/results/logs/E-0069-full.log", "cmd": "python -u code/run69.py --docs results/docs.pt --split unit --batch 32 --noop first --out results/raw", "code_rev": "7af844bf8acce3f7", "status": "running"}
+{"run_id": "E-0069-full", "event": "submitted", "pid": 302370, "host": "163f1ef530de"}
+{"run_id": "E-0069-full", "status": "done", "rc": 0, "start": 1796831744, "end": 1796832399}

@@ -1,0 +1,92 @@
+{
+ "timing": [
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "prefill",
+   "steps": 0,
+   "sec": 0.7388806343078613
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "fp",
+   "steps": 2048,
+   "sec": 54.197062730789185
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "l0q4",
+   "steps": 2048,
+   "sec": 46.32882499694824
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "l12q4",
+   "steps": 2048,
+   "sec": 46.35443639755249
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "l20q4",
+   "steps": 2048,
+   "sec": 46.187164306640625
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "l0q6",
+   "steps": 2048,
+   "sec": 46.071438789367676
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "kvswap",
+   "steps": 1024,
+   "sec": 23.019367218017578
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "recip",
+   "steps": 1024,
+   "sec": 23.00759744644165
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "noop_fp",
+   "steps": 1024,
+   "sec": 22.938148260116577
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "noop_l0q4",
+   "steps": 1024,
+   "sec": 22.978652000427246
+  }
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "max_mem_gb": 4.572291851043701,
+ "docs": [
+  {
+   "doc": "pg19-108371",
+   "source": "pg19",
+   "pile_index": 108371,
+   "n_tokens_full": 194543,
+   "split": "dev"
+  },
+  {
+   "doc": "freelaw-5246",
+   "source": "freelaw",
+   "pile_index": 5246,
+   "n_tokens_full": 11935,
+   "split": "dev"
+  }
+ ]
+}
