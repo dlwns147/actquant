@@ -20,7 +20,7 @@ ended = set()
 for x in open(sys.argv[1]):
     try: r = json.loads(x)
     except Exception: continue
-    if r.get('status') in ('done', 'failed') and 'rc' in r: ended.add(r['run_id'])
+    if r.get('status') in ('done', 'failed', 'abandoned') and 'rc' in r: ended.add(r['run_id'])
 for c in os.listdir(sys.argv[2]):
     d = os.path.join(sys.argv[2], c)
     try: own = json.load(open(f'{d}/owner.json'))['run_id']

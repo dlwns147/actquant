@@ -16,8 +16,8 @@
    "gen_tokens_gs15": 100.0,
    "hit_max_gs15": 1.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.00010525113225412497,
-   "decision_margin_mean": 11.625
+   "gold_lp_mean": -0.0001226520166710543,
+   "decision_margin_mean": 11.375
   },
   "fp16|kilt_nq": {
    "n": 2,
@@ -30,8 +30,8 @@
    "gen_tokens_gs15": 9.0,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.10212408378720284,
-   "decision_margin_mean": 3.0625
+   "gold_lp_mean": -0.09711484424769878,
+   "decision_margin_mean": 3.1875
   },
   "fp16|kilt_triviaqa": {
    "n": 2,
@@ -44,8 +44,8 @@
    "gen_tokens_gs15": 3.5,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.21283236706949538,
-   "decision_margin_mean": 5.375
+   "gold_lp_mean": -0.1631899372659973,
+   "decision_margin_mean": 5.5625
   },
   "fp16|kilt_hotpotqa": {
    "n": 2,
@@ -58,8 +58,8 @@
    "gen_tokens_gs15": 3.0,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -6.734339952095979,
-   "decision_margin_mean": 6.25
+   "gold_lp_mean": -6.578132271468348,
+   "decision_margin_mean": 6.125
   },
   "fp16|icl_banking77": {
    "n": 2,
@@ -72,8 +72,8 @@
    "gen_tokens_gs15": 4.0,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -4.5005395981133915,
-   "decision_margin_mean": 8.375
+   "gold_lp_mean": -4.562979942376842,
+   "decision_margin_mean": 8.5
   },
   "fp16|icl_clinic150": {
    "n": 2,
@@ -86,8 +86,8 @@
    "gen_tokens_gs15": 4.5,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.005823622028401587,
-   "decision_margin_mean": 6.8125
+   "gold_lp_mean": -0.00591498427093029,
+   "decision_margin_mean": 6.75
   },
   "knap7|json_kv": {
    "n": 2,
@@ -96,12 +96,12 @@
    "acc_a100_same_items": 1.0,
    "acc_gs15_same_items": 1.0,
    "score_agree": 1.0,
-   "text_agree": 0.0,
+   "text_agree": 1.0,
    "gen_tokens_gs15": 100.0,
    "hit_max_gs15": 1.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -8.808793788261937e-05,
-   "decision_margin_mean": 12.625
+   "gold_lp_mean": -9.541801392742855e-05,
+   "decision_margin_mean": 12.3125
   },
   "knap7|kilt_nq": {
    "n": 2,
@@ -110,12 +110,12 @@
    "acc_a100_same_items": 1.0,
    "acc_gs15_same_items": 1.0,
    "score_agree": 1.0,
-   "text_agree": 0.5,
+   "text_agree": 1.0,
    "gen_tokens_gs15": 17.5,
    "hit_max_gs15": 0.5,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.81239253282547,
-   "decision_margin_mean": 0.5625
+   "gold_lp_mean": -1.1672244668006897,
+   "decision_margin_mean": 0.75
   },
   "knap7|kilt_triviaqa": {
    "n": 2,
@@ -124,12 +124,12 @@
    "acc_a100_same_items": 0.5,
    "acc_gs15_same_items": 0.5,
    "score_agree": 1.0,
-   "text_agree": 0.5,
+   "text_agree": 1.0,
    "gen_tokens_gs15": 4.0,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.921893687453121,
-   "decision_margin_mean": 4.3125
+   "gold_lp_mean": -0.9483858359744772,
+   "decision_margin_mean": 4.375
   },
   "knap7|kilt_hotpotqa": {
    "n": 2,
@@ -138,12 +138,12 @@
    "acc_a100_same_items": 0.5,
    "acc_gs15_same_items": 0.5,
    "score_agree": 1.0,
-   "text_agree": 0.5,
+   "text_agree": 1.0,
    "gen_tokens_gs15": 2.5,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -6.64486890984881,
-   "decision_margin_mean": 5.9375
+   "gold_lp_mean": -6.991589426806058,
+   "decision_margin_mean": 6.1875
   },
   "knap7|icl_banking77": {
    "n": 2,
@@ -156,8 +156,8 @@
    "gen_tokens_gs15": 4.0,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -4.62529079894739,
-   "decision_margin_mean": 8.875
+   "gold_lp_mean": -4.562690016362467,
+   "decision_margin_mean": 9.3125
   },
   "knap7|icl_clinic150": {
    "n": 2,
@@ -170,8 +170,8 @@
    "gen_tokens_gs15": 4.5,
    "hit_max_gs15": 0.0,
    "hash_ok": 1.0,
-   "gold_lp_mean": -0.09398033571778797,
-   "decision_margin_mean": 5.0
+   "gold_lp_mean": -0.021631004638038576,
+   "decision_margin_mean": 5.75
   }
  },
  "per_task": {},
@@ -220,44 +220,44 @@
  },
  "J": {
   "fp16": {
-   "J_gov": 0.00016715300444047898,
-   "J_wiki": 0.000179912312887609,
-   "top1_agree_gov": 0.9833984375,
-   "top1_agree_wiki": 0.98046875,
+   "J_gov": 0.00016338808927685022,
+   "J_wiki": 0.00016670289915055037,
+   "top1_agree_gov": 0.9873046875,
+   "top1_agree_wiki": 0.9853515625,
    "resident_bytes": 16381471232,
    "memory_bytes": 19062347776,
    "ctype": "TF5KIVIFakeCache",
-   "seconds": 6.3722083568573
+   "seconds": 6.547150611877441
   },
   "knap7": {
-   "J_gov": 0.0466916561126709,
-   "J_wiki": 0.0624857135117054,
-   "top1_agree_gov": 0.8154296875,
-   "top1_agree_wiki": 0.7978515625,
+   "J_gov": 0.04624185338616371,
+   "J_wiki": 0.06138967350125313,
+   "top1_agree_gov": 0.806640625,
+   "top1_agree_wiki": 0.79296875,
    "resident_bytes": 16381471232,
    "memory_bytes": 5535126336,
    "ctype": "TF5KIVIFakeCache",
-   "seconds": 3.0740034580230713
+   "seconds": 3.066396474838257
   }
  },
  "throughput": {
   "fp16": [
    {
-    "run_id": "E-0062-smoke-r2",
-    "t_sample_s": 388.3038647174835,
-    "s_per_item": 1.760776420434316,
+    "run_id": "E-0062-smoke-r1-12090728",
+    "t_sample_s": 1.7527697086334229,
+    "s_per_item": 1.776351531346639,
     "n_new_items": 12,
-    "j_s": 6.3722083568573,
+    "j_s": 6.547150611877441,
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
    }
   ],
   "knap7": [
    {
-    "run_id": "E-0062-smoke-r2",
-    "t_sample_s": 373.58907294273376,
-    "s_per_item": 1.846656342347463,
+    "run_id": "E-0062-smoke-r1-12090728",
+    "t_sample_s": 0.6398847103118896,
+    "s_per_item": 1.8506264487902324,
     "n_new_items": 12,
-    "j_s": 3.0740034580230713,
+    "j_s": 3.066396474838257,
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
    }
   ]

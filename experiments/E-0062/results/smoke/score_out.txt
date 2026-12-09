@@ -7,7 +7,7 @@
  "units_short": {},
  "units_required": 0,
  "checks": [],
- "prereg_sha256": "66994dbe0978ae504521fbb00064ad442a43b46e5636f0c9d227bf5e651c0b69",
+ "prereg_sha256": "a0c2ddde10e7a10b5e16234db997da799669f472906cfebc29f122709b1b4fa2",
  "lock_ok": true,
  "source": "results/smoke/per_unit.jsonl"
 }

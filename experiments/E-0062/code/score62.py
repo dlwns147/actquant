@@ -1,5 +1,5 @@
 """E-0062 scorer driver (gs15, tf5 tree as cwd). The per-item generation and scoring are tests/rloop/e0013_score2.py's (E-0022's
-scorer, --w_method awq --seed 0) line for line: same evaluator construction, ev.sample(arch), utils/helmet._tokenize prompt, greedy
+scorer, --seed 0) line for line except weights: w_method awq_table (r1) instead of --w_method awq: same evaluator construction, ev.sample(arch), utils/helmet._tokenize prompt, greedy
 mod.generate (same eos / newline stops, max_new_tokens, pad id), HELMET post_process and metric, first-token top-20 logits,
 F.memory bytes. As E-0060 score60.py: utils.helmet.HELMET_DIR -> the HELMET copy and the evaluator's loss loaders emptied
 (e0013_score2 never reads them). Added (prereg `Recorded`), read-only on the same logits:
@@ -47,28 +47,14 @@ import model.tf5.convert as CV
 import datasets
 from transformers import AutoTokenizer
 import e0013_frame as F
-# tf5 compatibility shim for the fresh-AWQ build (E-0022's --w_method awq), applied only while run_awq runs: transformers 5
-# decoder layers return a tensor where 4.51 returned a 1-tuple, so quant/awq_utils/pre_quant.py:184 `inps = layer(inps, **kw)[0]`
-# took sample 0 of the calibration batch and the next layer failed (smoke 12-09: rotary size mismatch 32 vs 128). Inside run_awq
-# the Qwen3 decoder layer returns (out,) as in 4.51; everything else (auto_scale / auto_clip already accept tuples) is unchanged.
-import quant.awq as QA
-from transformers.models.qwen3 import modeling_qwen3 as MQ3
-_TUP = [False]; _layer_fwd = MQ3.Qwen3DecoderLayer.forward
-def _layer_fwd_shim(self, *x, **kw):
-    o = _layer_fwd(self, *x, **kw)
-    return (o,) if _TUP[0] and torch.is_tensor(o) else o
-MQ3.Qwen3DecoderLayer.forward = _layer_fwd_shim
-_run_awq = QA.run_awq
-def _run_awq_shim(*x, **kw):
-    _TUP[0] = True
-    try: return _run_awq(*x, **kw)
-    finally: _TUP[0] = False
-QA.run_awq = _run_awq_shim
-# ---- = e0013_score2.py (w_method awq) ----
+# r1 (12-09): weights from the project's AWQ table (save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16, w_method
+# 'awq_table': FP16 master + looked-up per-layer AWQ scales / clips per bit width, as E-0038 / E-0051 run51.py), not a fresh
+# --w_method awq calibration per config (E-0022's A100 path). The r0 tf5 run_awq shim is gone with it. Linears at 16 bits stay FP16.
+# ---- = e0013_score2.py except w_method awq -> awq_table ----
 m = 'Qwen3-8B'; pth = '/SSD/huggingface/Qwen'; L = 16384
 config = json.load(open('config/qwen3.json'))[m]; self_test(); enable_kv_rotation(parts='kv'); acc = Accelerator()
 set_seed(a.seed)
-ev = LlamaEvaluator(config, accelerator=acc, device_map={'': 0}, model_id=f'{pth}/{m}', method={'w': ['awq'], 'kv': ['kivi', 'think']}, n_sample=128,
+ev = LlamaEvaluator(config, accelerator=acc, device_map={'': 0}, model_id=f'{pth}/{m}', method={'w': ['awq_table'], 'kv': ['kivi', 'think']}, n_sample=128,
                     seqlen=2048, min_seqlen=0, datasets=[], dtype=process_dtype('bfloat16'), bits={'w': [2, 3, 4], 'k': [2, 3, 4], 'v': [2, 3, 4]},
                     group_size={'w': 128, 'k': [[32, 64, 128], [32, 64, 128], [128]], 'v': [[32, 64, 128], [32, 64, 128], [128]]}, residual_length=128, attn_sink=8,
                     k_quant_scheme='channel', v_quant_scheme='token', loss_func='cross_entropy', last_tokens=None, awq_table=f'save/awq_table/{m}_w234_g128_pileval128x512_asym_bf16')
