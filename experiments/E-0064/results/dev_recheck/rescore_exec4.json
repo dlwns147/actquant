@@ -1,0 +1,28 @@
+{
+ "4B_ef8.jsonl": {
+  "n": 40,
+  "old_correct": 22,
+  "new_correct": 23,
+  "changed": [
+   {
+    "idx": 1319,
+    "old": [
+     "25.00",
+     false,
+     "wrong_number"
+    ],
+    "new": [
+     "25.00",
+     true,
+     "correct"
+    ]
+   }
+  ]
+ },
+ "4B_rtn8.jsonl": {
+  "n": 40,
+  "old_correct": 6,
+  "new_correct": 6,
+  "changed": []
+ }
+}

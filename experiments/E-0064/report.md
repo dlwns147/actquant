@@ -1,8 +1,8 @@
-status: ready          # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
-# Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Fix round exec_2: ready for the pre-launch check
+# Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Fix round exec_5: ready for the pre-launch check
 
-Code hash: **e572ac0eb1734a741ebef4525a46dd283d66e4c8efb3f691c360c87a1065a143** (exec_3; exec_2's 62a241b0… and exec_1's c73ac9c9… are superseded).
+Code hash: **8da834d2da42268f7437364e17e58f90699c67f8c08efd4849ff091869c2feb4** (exec_5; exec_4's 026b2872… is superseded; exec_3's e572ac0e… and exec_2's 62a241b0… and exec_1's c73ac9c9… are superseded).
 - The code is built against the **locked prereg rev 4** (sha256 a1362d2a…). prereg.lock matches, and score.py reports lock_ok true.
 - Nothing has run on the 300 verdict ids.
 - This round fixes all 5 issues in launch_1.md. The tests, the smoke (2 train items) and the prereg (v) dev re-check were then rerun on the new hash.
@@ -82,6 +82,11 @@ Rescored saved completions from their token ids (code/rescore.py, no new generat
 | dev re-check 4B (40) | ef8 | 20 -> 22 | 3: idx 434 "80\%" -> 80 (wrong -> correct), idx 5629 "50\%" -> 50 (wrong -> correct), idx 1319 "\$25.00" -> "25.00" (still wrong) |
 Dev gate re-applied (dev_check.py): ef8 0.55 - rtn8 0.15 = +0.40 [0.225, 0.575], only-ef8 18, only-rtn8 2, threshold 0.10: **pass**. The 2 flips come from boxed answers with a "\%" suffix that the old path left un-normalised; the last-number rule reads the number. Smoke aggregate / score.py rerun on the rescored smoke: problems [], verdict hold, 4B INCONCLUSIVE (n 2) as before. test_aggregate and test_sampler ALL_PASS on this hash; the known-answer contrast does not use the scorer (synthetic rows), unchanged.
 
+## exec_4 fix round (launch_3.md: ".18" parsed as 18)
+Code hash (exec_4, `find code -type f | sort | xargs sha256sum | sha256sum`): **026b2872a030333766fca719d44f8d67b4a69add0fc788ee830f71e640ed706c**.
+exec_4 fix for launch_3.md ("My answer is .18" read as 18): scorer.py now has ONE number tokenizer (`numbers`, `last_number`, `equals_gold`): sign (not glued to a preceding word/digit), thousands commas, leading-point (.18 -> 0.18) and trailing-point (18. -> 18) decimals, a/b, LaTeX \frac/\dfrac/\tfrac, scientific (1.8e1, 1.8 \times 10^{1}), percent / currency / units skipped; credit = numeric equality with gold, tolerance 1e-6 (a zero denominator is dropped). Tests: results/smoke/tests_numbers_exec4.log (53 table-driven cases incl. every launch_1/2/3 number case, ALL_PASS), tests_scorer_exec4.log (18 token-level cases incl. .18 -> wrong_number, "18." -> correct, ALL_PASS), tests_other_exec4.log (aggregate + sampler ALL_PASS).
+Rescore of saved completions (no generation; results/smoke/rescore_exec4.json, results/dev_recheck/rescore_exec4.json): smoke 12 files unchanged (4B rtn8 0, weyl8 1, ef8 1, ef62 1, pace48 1, fp 0; 2B all 0). Dev re-check 4B: rtn8 6 -> 6; ef8 20 (exec_2) -> 22 (exec_3) -> **23** (exec_4; the one new credit is idx 1319 "25.00" vs gold 25, now numerically equal). Dev gate re-applied: ef8 0.575 - rtn8 0.15 = **+0.425** [0.25, 0.60], only-ef8 19, only-rtn8 2, cap rate rtn8 0.85 / ef8 0.425, threshold 0.10: **pass**. score.py on the smoke (rerun after aggregate.py): problems [], verdict hold, lock_ok true (score.out). Known-answer contrast unchanged (synthetic rows; aggregate / score code unchanged).
+
 ## Breakdown and outputs (smoke and dev only; no verdict data)
 score.py per level (smoke): win and kill flags are 0.0 on 4B (n 2), with no 2B rows (the flags carry the 4B decision only).
 
@@ -93,7 +98,7 @@ Per model × arm, smoke items 51 and 156:
 
 Dev (4B, 40 items):
 - rtn8: 6 correct, 34 cap_open_think.
-- ef8: 20 correct, 17 cap_open_think, 3 wrong_number.
+- ef8 (exec_4 scorer): 23 correct, 17 cap_open_think, 0 wrong_number (exec_2: 20 / 3).
 
 Pairing: every arm shares fp's sampled tokens up to its first differing logit.
 - 4B: rtn8 at tokens 34 / 59; weyl8, ef8 and pace48 at 34 / 42; ef62 at 34 / 25.
@@ -137,6 +142,7 @@ In these 2 items, the wins have low late entropy (≤ 0.1) and high margins (≥
 None blocking. Open items:
 - The 2B memory peak at bs 40 has not been measured; the estimate is ≤ ~60 GiB per GPU in total.
 - The dev numbers moved slightly under the corrected sampler and scorer: rtn8 5 → 6 and ef8 19 → 20. The two runs use different random draws, so the moves are expected.
+- 2026-12-09 exec_4 (fix round after launch_3.md): scorer.py one number tokenizer + numeric equality; new code/test_numbers.py (53 cases); test_scorer.py +3 cases; rescore.py (backup suffix .exec3, skips backups); rescored results/smoke/raw and results/dev_recheck (no generation), reran dev_check.py, aggregate.py, score.py on the smoke. Changed: code/{scorer,test_scorer,test_numbers,rescore}.py, results/smoke/{tests_numbers_exec4.log,tests_scorer_exec4.log,tests_other_exec4.log,rescore_exec4.json,score.out,score.json,aggregate.log,per_unit.jsonl,outputs.jsonl,metrics.json,table.md,smoke.md,raw/*}, results/dev_recheck/{*.jsonl,*.info.json,dev_check.json,rescore_exec4.json}, report.md. Nothing outside E-0064. No job launched.
 
 ## Cleanup
 - Deleted (exec_3): results/smoke/raw/*.exec2.jsonl (old smoke rows, identical scores, ~tens of KB). Kept on purpose: results/dev_recheck/*.exec2.jsonl (old dev rows, for the old-vs-new count).
@@ -146,3 +152,10 @@ None blocking. Open items:
 - Overwritten in place by this round's reruns: the smoke2 raw outputs and the exec_1 dev re-check outputs (same paths). Their logs remain in results/logs, and their jobs.jsonl lines are untouched.
 - Kept: results/logs (all runs), results/smoke (smoke3 raw, per_unit, outputs, metrics, score.json, smoke.md, sanity, ids_check, tests.log, sampler_test.json, and known_answer metrics and scores), and results/dev_recheck (launch.sh's start condition).
 - No processes are left; all 14 jobs ended with rc 0. GPUs 2, 5 and 7 are free. Nothing was created outside E-0064, and no code/__pycache__ exists.
+- Deleted (exec_4): results/smoke/raw/*.exec3.jsonl (old smoke rows, identical scores). Kept: results/dev_recheck/*.exec2.jsonl and *.exec3.jsonl (old dev rows for the old-vs-new counts).
+
+## exec_5 fix round (launch_4.md: 4 scorer issues) — CURRENT, code hash **8da834d2da42268f7437364e17e58f90699c67f8c08efd4849ff091869c2feb4**
+Details, tests and the branch table: results/smoke/smoke.md (top section). Summary: sign kept across a currency prefix (-$18 = -18); an undefined / unparsable final numeric token keeps its position and the item is wrong_number (no fallback); equality is exact Fraction (no tolerance, no float; 1e400 vs 18 -> wrong_number). Tests: 78 number cases + token-level cases + aggregate / sampler ALL_PASS.
+Real-output branch counts (115 closed-think completions, 2,955 numeric tokens; E-0063 dev 6 arms, E-0064 smoke + dev re-check): final token currency 6, percent 3, LaTeX frac 1, sign 1, fraction / leading point / scientific / undefined 0; anywhere in the span currency 588, LaTeX 38, percent 35, sign 11, fraction 4, others 0. Old vs new scorer disagree on 0 of 115 completions. Rescore: smoke unchanged, dev rtn8 6, ef8 23 (0 changed rows); dev gate +0.425 [0.25, 0.60] pass. score.py on the smoke: problems [], hold, lock_ok true. Nothing launched; no job ran (no GPU needed).
+- 2026-12-09 exec_5 (fix round after launch_4.md): scorer.py (currency sign, None-valued tokens, exact equality); test_numbers.py (+25 cases, one expectation flipped), test_scorer.py (+4); new code/branch_count.py and code/scorer_exec4.py (frozen exec_4 scorer, used only by branch_count.py for the old/new comparison); rescored results/smoke/raw and results/dev_recheck (no generation); reran dev_check.py, aggregate.py, score.py. Changed: code/{scorer,test_numbers,test_scorer}.py, code/{branch_count,scorer_exec4}.py (new), results/smoke/{smoke.md,tests_*_exec5.log,rescore_exec5.json,branch_count_exec5.json,score.out,score.json,aggregate.log,per_unit.jsonl,outputs.jsonl,metrics.json,table.md,raw/*}, results/dev_recheck/{*.jsonl,*.info.json,dev_check.json,rescore_exec5.json,*.exec3.jsonl}, report.md. Nothing outside E-0064.
+- Cleanup (exec_5): deleted results/smoke/raw/*.exec3.jsonl (old smoke rows, identical scores). No processes, no temp files, no __pycache__ left.

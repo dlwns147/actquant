@@ -1,0 +1,112 @@
+WIN                                                            R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> WIN OK
+WIN with pace48 above weyl8 (adoption not decided here)        R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> WIN OK
+KILL                                                           R=0.056 ci=[0.012, 0.109] gap=90/300 ci_lo=0.247 cap w/e=205/120 zero-den 0 neg-den 0 -> KILL OK
+HOLD (R = 0.5)                                                 R=0.500 ci=[0.395, 0.602] gap=90/300 ci_lo=0.247 cap w/e=165/120 zero-den 0 neg-den 0 -> HOLD OK
+HOLD (R = 0.7)                                                 R=0.700 ci=[0.6, 0.791] gap=90/300 ci_lo=0.247 cap w/e=147/120 zero-den 0 neg-den 0 -> HOLD OK
+INCONCLUSIVE (gap 0.033)                                       R=-0.100 ci=[-0.429, 0.0] gap=10/300 ci_lo=0.013 cap w/e=211/200 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+cap rule blocks WIN -> HOLD                                    R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=150/120 zero-den 0 neg-den 0 -> HOLD OK
+phase identity failed -> INCONCLUSIVE                          R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+gap exactly 0.10 (EF 90, RTN 60 shared, Weyl = EF) -> WIN, R = 1 R=1.000 ci=[1.0, 1.0] gap=30/300 ci_lo=0.067 cap w/e=210/210 zero-den 0 neg-den 0 -> WIN OK
+gap 0.0967 (EF 89, RTN 60) -> INCONCLUSIVE                     R=1.000 ci=[1.0, 1.0] gap=29/300 ci_lo=0.067 cap w/e=211/211 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+R exactly 0.8, cap gap exactly 0.05 -> WIN                     R=0.800 ci=[0.72, 0.875] gap=100/300 ci_lo=0.280 cap w/e=125/110 zero-den 0 neg-den 0 -> WIN OK
+R exactly 0.8, cap gap 16/300 > 0.05 -> HOLD                   R=0.800 ci=[0.72, 0.875] gap=100/300 ci_lo=0.280 cap w/e=126/110 zero-den 0 neg-den 0 -> HOLD OK
+R 0.79 -> HOLD                                                 R=0.790 ci=[0.706, 0.867] gap=100/300 ci_lo=0.280 cap w/e=110/110 zero-den 0 neg-den 0 -> HOLD OK
+R exactly 0.3 -> KILL                                          R=0.300 ci=[0.211, 0.393] gap=100/300 ci_lo=0.280 cap w/e=180/110 zero-den 0 neg-den 0 -> KILL OK
+R 0.31 -> HOLD                                                 R=0.310 ci=[0.221, 0.402] gap=100/300 ci_lo=0.280 cap w/e=179/110 zero-den 0 neg-den 0 -> HOLD OK
+float: 90/300 - 60/300 = 0.09999999999999998 (>= 0.10: False); integer: 10*30 >= 300: True
+_ci_R negative tail kept: ci=[-2.0, 0.8] (expected lower -2.0; old denb>0 filter would give 0.5) zero 0 neg 700 OK
+_ci_R 2% zero-den: ci=[0.8, 0.8] OK; 3% zero-den: ci=[-inf, inf] OK
+--full complete                                      rc=0 written=['finalize.done', 'metrics.json', 'outputs.jsonl', 'per_unit.jsonl', 'table.md'] ['  "n": 300,', '  "counts": {', '   "rtn8": 150,'] OK
+--full 4B/weyl8 one id missing                       rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/weyl8: rows 299, non-test 0, duplicates 0, missing 1, extra 0'] OK
+--full 2B/fp missing file                            rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  2B/fp: missing'] OK
+--full 4B/rtn8 one row split train (mixed split)     rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/rtn8: rows 300, non-test 1, duplicates 0, missing 0, extra 0'] OK
+--full 4B/ef8 duplicate id replacing another         rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/ef8: rows 300, non-test 0, duplicates 1, missing 1, extra 0'] OK
+no --full with test rows rc=2 OK
+ALL_PASS
+{
+ "A": {
+  "tie20_survives_topp": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 20,
+   "n_kept_mine": 20,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  },
+  "tie20_cut_by_topp": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 5,
+   "n_kept_mine": 5,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  },
+  "random_with_tie": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 19,
+   "n_kept_mine": 19,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  }
+ },
+ "B": {
+  "tie20_survives_topp": {
+   "n_kept_exec1": 18,
+   "max_abs_prob_diff_exec1_vs_ref": 0.018192335963249207
+  },
+  "tie20_cut_by_topp": {
+   "n_kept_exec1": 5,
+   "max_abs_prob_diff_exec1_vs_ref": 2.9802322387695312e-08
+  },
+  "random_with_tie": {
+   "n_kept_exec1": 17,
+   "max_abs_prob_diff_exec1_vs_ref": 0.01589854806661606
+  }
+ },
+ "C": {
+  "draws": 400000,
+  "max_z_inverse_cdf_vs_p": 1.653458364146206,
+  "zero_prob_tokens_drawn": 0,
+  "chi2_inverse_cdf_vs_multinomial": 13.29503724786284,
+  "df": 19,
+  "chi2_crit_0.999": 43.04803926917414
+ },
+ "D": {
+  "item_draws_identical_across_batches": true,
+  "draws": {
+   "51": [
+    1349,
+    2040,
+    377,
+    220,
+    769
+   ],
+   "156": [
+    1427,
+    1256,
+    170,
+    45,
+    1755
+   ],
+   "7": [
+    825,
+    496,
+    1039,
+    1058,
+    802
+   ]
+  }
+ },
+ "pass": true
+}
+ALL_PASS

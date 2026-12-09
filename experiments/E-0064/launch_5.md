@@ -1,0 +1,8 @@
+```launch
+ok_to_launch: false
+code_sha256: 8da834d2da42268f7437364e17e58f90699c67f8c08efd4849ff091869c2feb4
+issues:
+- {where: "code/scorer.py:tokens", registered: "After </think> and before timely EOS, the final number must equal gold.", computed: 'With gold 18, \frac{-36}{2} is scored as 2. The fraction pattern accepts only unsigned operands, so the denominator becomes the final token. Conversely, \frac{-1}{18} earns credit for 18.', flip: "One false Weyl8 credit moves a gain of 71/90 to 72/90, changing HOLD to WIN when the interval and cap gates pass.", fix: "Parse signed numerators and denominators as part of the fraction in both LaTeX and slash notation. Test both examples through score_ids."}
+- {where: "code/scorer.py:last_number", registered: "Credit requires exact equality of the final numeric answer with gold.", computed: "With gold 18, a final answer of '1 18/18' earns credit for neither 2 nor 18 because the scorer reads only 18/18, or 1. With gold 1, the same answer earns false credit.", flip: "A false credit for a mixed number can move a 4B arm across a recovery threshold.", fix: "Recognize a whole number followed by a proper fraction as one mixed number. Test '2 1/2' against both 2.5 and 0.5."}
+- {where: "code/scorer.py:tokens", registered: "A signed final monetary amount must equal gold numerically.", computed: "With timely EOS and gold 18, '-£18' earns credit. The sign pattern spans a dollar symbol only, so tokenization skips the minus and pound signs and returns positive 18.", flip: "One false EF8 credit can change the recovery ratio from 72/90 to 72/91, taking a qualifying WIN below 0.8.", fix: "Preserve the unary sign across currency symbols. Test '-£18' against both 18 and -18."}
+```

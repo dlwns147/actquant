@@ -1,0 +1,47 @@
+{
+ "rows_with_think_end": {
+  "E0063_dev": 82,
+  "E0064_smoke": 4,
+  "E0064_dev": 29
+ },
+ "numeric_tokens": 2955,
+ "final_token_branch_counts": {
+  "currency": 6,
+  "percent": 3,
+  "latex": 1,
+  "sign": 1
+ },
+ "any_token_branch_counts": {
+  "currency": 588,
+  "fraction": 4,
+  "latex": 38,
+  "percent": 35,
+  "sign": 11
+ },
+ "per_source": {
+  "E0063_dev": {
+   "any:currency": 442,
+   "final:currency": 5,
+   "any:fraction": 4,
+   "any:latex": 21,
+   "any:percent": 18,
+   "final:percent": 1,
+   "any:sign": 7,
+   "final:latex": 1,
+   "final:sign": 1
+  },
+  "E0064_smoke": {
+   "any:currency": 10
+  },
+  "E0064_dev": {
+   "any:currency": 136,
+   "any:percent": 17,
+   "any:latex": 17,
+   "final:percent": 2,
+   "final:currency": 1,
+   "any:sign": 4
+  }
+ },
+ "n_disagree": 0,
+ "disagreements": []
+}
