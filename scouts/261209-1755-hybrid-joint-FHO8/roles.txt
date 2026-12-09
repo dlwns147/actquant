@@ -1,0 +1,1 @@
+claude=literature codex=observations | areas: hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics

@@ -1,0 +1,112 @@
+# Literature map: hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics
+
+12 papers (newest 2026-12); showing 12. Ids listed here need not be searched again.
+
+- arXiv:2612.04275 (2026-12) Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization
+  - result: Regrouping changes reconstruction and correction | evidence: Matched-bit benchmark comparisons
+  - assumption: Cached key tokens share block scales
+  - endpoint: Multimodal generation
+  - open: Reconstruction and corrected attention quality can disagree
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: At average 3-bit KV on Gemma-4-31B-it, CoMixKV averaged 68.35% across four benchmarks versus 67.76% for TurboQuant. The per-task comparison included a tie on AIME25 at 90.00% and a loss on GPQA, 84.85% versus 85.86%.
+  - assumption: Simultaneously resident agent caches. The controller pairs low- and high-precision layers of equal block size within an invocation. It charges packed codes, scales, offsets, native states, and observation storage. A chosen width applies to newly sealed blocks.
+  - endpoint: Task accuracy in percent and a physical-byte reservation checked each allocation round. Separately, Qwen3-32B used 32.08% less peak KV memory and ran 1.38× faster than FullKV.
+  - open: Recent-window attention error estimates future block sensitivity. The paper explicitly limits its error bound to the observed window. Agent task outcomes do not enter allocation.
+  - contradicts: The mean favors CoMixKV over TurboQuant in this setting. The task-wise reversal on GPQA limits any claim of per-task dominance.
+- arXiv:2610.15709 (2026-10) Preserving Updates in Low-Bit Recurrent State Quantization
+  - result: Low-Rank Bypass + Bounded Directional Rounding beat INT4; up to 5.3x state memory, 1.9x decode vs FP32
+  - assumption: update direction (reversals) matters more than per-step error
+  - endpoint: model quality on GDN/GLA/Mamba2/RetNet
+  - open: reversal and error power are confounded
+  - contradicts: our E-0050 (reversal removal at fixed norm: no effect)
+- arXiv:2609.38169 (2026-09) STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization
+  - result: Lifetime-aware bits plus key-row/value-column scale fitting; 6-bit matches FP32; 4-bit beats uniform INT8; up to 68.7% serving-memory cut.
+  - assumption: Long-lived memory errors persist across steps.
+  - endpoint: Long/short generation accuracy (Qwen3.8-27B, Kimi-Linear-48B).
+  - open: Beaten by GGA (2610.39931); lifetime account untested against the layer-0 null.
+  - contradicts: arXiv:2611.38968
+- arXiv:2609.38166 (2026-09) LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization
+  - result: Per-step INT8 state: Qwen3.5-9B AIME 87.9 to 3.9. Window p=16 write-back plus rank-4 compensator tokens plus smoothing: average 84.4 at 8 and 6 bits, 78.3 at 4 bits vs TurboQuant 45.0. SR helps little.
+  - assumption: Failure is accumulation of requantization error plus outlier-widened ranges
+  - endpoint: Reasoning and code accuracy across 5 GDN/KDA models; kernel speed
+  - open: Does not separate erasure bias from variance
+  - contradicts: arXiv:2611.12127 (SR fixes bf16)
+- arXiv:2505.18610v2 (2026-07) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% higher reasoning benchmark performance at matched memory across experiments on 7B–70B models. The full method combines progressive quantization, block allocation and positional calibration.
+  - assumption: Short calibration contexts undersample low-frequency rotary channels, and errors can accumulate during long decoding.
+  - endpoint: Reasoning benchmark performance at a fixed cache memory budget.
+  - open: The full-method gain does not quantify the value of common-origin shifts for selecting a joint allocation.
+- arXiv:2606.09864 (2026-06) Alignment Collapse Under KV Cache Quantization: Diagnosis and Mitigation
+  - result: The November revision reports 15.2% lost refusals on Mistral-7B at 1.03× perplexity. A 20-prompt diagnostic predicted the mitigation direction on nine primary models and one held-out model.
+  - assumption: Calibration prompts expose the activation channels carrying the refusal decision.
+  - endpoint: Refusal behavior across 1,894 prompts and eleven instruction-tuned models, with recovery measured after mitigation.
+  - open: Whether a similarly identifiable decision subspace transfers across retrieval, classification, generation and reranking remains unresolved.
+- arXiv:2512.19206 (2025-12) MixKVQ: Query-Aware Mixed-Precision KV Cache Quantization for Long-Context Reasoning
+  - result: Existing methods degrade sharply on complex reasoning at 2-bit; long outputs accumulate quantization error (snippet only)
+  - assumption: Error accumulation over sequence
+  - endpoint: Reasoning benchmarks
+  - open: No test of a systematic attention-mass bias
+  - contradicts: arXiv:2605.26266 (implicitly)
+- arXiv:2505.10938 (2025-05) Accurate KV Cache Quantization with Outlier Tokens Tracing
+  - result: outlier tokens distort shared ranges; excluded from quantization | evidence: benchmarks
+  - assumption: few tokens deviate from channel pattern
+  - endpoint: LLM KV cache quantization
+  - open: no allocation-ordering test
+- arXiv:2505.18610 (2025-05) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: Reported up to 8% better reasoning performance than prior methods at equal memory, with 2.73–5.18× throughput versus 16-bit inference.
+  - assumption: Progressive quantization limits cumulative KV error; interpolated positions approximate long-context calibration.
+  - endpoint: Reasoning benchmark performance and inference throughput on 7B–70B models.
+  - open: Which lost answers arise from failed termination versus incorrect intermediate computation.
+- arXiv:2502.04420 (2025-02) KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference
+  - result: Reports nearly lossless mathematical reasoning at 3.25 average KV bits on Llama-3.1-8B-Instruct and 4.0 on Qwen2.5-7B-Instruct.
+  - assumption: Layerwise attention-output error and precision provide a useful frontier for pruning before offline search.
+  - endpoint: Layerwise relative attention-output error for pruning, downstream reasoning accuracy for selected whole-model configurations.
+  - open: Whether restoring an equal-byte pair discarded by local pruning improves exact answer identity at matched search cost.
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+
+## Searches already made
+
+- GGA recurrent state quantization Gated DeltaNet STEPQuant Qwen3.5 long math generation -> why a recent-write buffer beats more state bits at equal storage; KV and weights not allocated jointly
+- recurrent state quantization allocation decode position dependent sensitivity short-answer vs long generation linear attention heads adjoint -> no paper resolves allocation gains by decode position or conditions allocation on the task's decision horizon; existing work warns only that short tests under-certify
+- KV cache quantization error grows with sequence length attention logit noise extreme value distractors retrieval margin theory -> No extreme-value / margin theory of quantization at length; bit-independence of the cliff unexplained
+- mixed-precision allocation calibrated at short context fails at long context layer-wise bit allocation context length dependence -> MixQuant shows allocation depends on context choice, not length; no recalibration-at-length study
+- KV cache quantization attention sink tokens outlier tokens full precision long context retrieval failure int8 int4 -> Sink preservation never tested as the cause of the length cliff
+- frequency-aware KV cache quantization RoPE frequency band key channels long context 128K per-band error 2026 -> Band allocation by energy; no dependence on deployment length tested
+- quantization perplexity vs downstream accuracy mixed-precision allocation 2026 -> the Besov paper reports perplexity only
+- GGA PACE STEPQuant recurrent state quantization gradient pivots reasoning Qwen3.5 -> These are substantive state-codec rivals. Their reported gains do not establish the return from spending the same bytes on the weights that generate recurrent keys.
+- arXiv December 2026 recurrent state quantization linear attention hybrid LLM retrieval error -> No December 2026 paper found; LeapQuant lacks 2B/4B, retrieval, and STEPQuant/DAMP/PACE comparisons.
+- Gated DeltaNet Qwen3.5 recurrent state quantization long context error accumulation state cache quantization chunk boundaries hybrid arxiv 2026 -> Window frequency, outlier treatment and lifetime-aware precision already have published methods. The unresolved issue is whether an error leaves the recurrence through a persistent attention write.
+- hybrid attention recurrent state quantization retrieval upstream state corrupts written KV keys values exact restoration Qwen long context Gated DeltaNet memory routing causal tracing retrieval relay -> Post-prefill swaps locate the memory from which an answer is read. Source-key interventions locate how an address is formed. Neither establishes whether realistic checkpoint rounding damages that address enough to change a generated answer.
+- KV cache quantization error grows with context length number of distractor keys softmax retrieval failure -> No study varies the distractor count while holding context length fixed, and none does so in a hybrid.
+- recurrent state quantization decode horizon dependent bit allocation, early vs late tokens -> No paper reports allocation gain by decode position.
+- error feedback vs stochastic rounding recurrent state quantization equal memory -> No comparison of EF and SR at equal bytes. No model of where SR beats RTN.
+- Gated DeltaNet joint weight recurrent state quantization low rank basis calibration quantized value projection Qwen3.5 -> The shared-basis work directly covers both target model sizes. It holds weights fixed and measures recurrent storage, so its compression ratio cannot establish a whole-model allocation win.
+- Gated DeltaNet hybrid model quantization recurrent state quantization 2026 -> none tests whether state sensitivity is stationary over decode position; joint W/KV/state allocation under one byte cap is not studied
+- time-varying precision recurrent state quantization decode position schedule linear attention -> no position-scheduled allocation exists
+- recurrent state quantization Gated DeltaNet overwrite stale old value repeated updates rounding fixed point hysteresis revised facts lost updates low bit overwrite old association experiment -> Loss of small updates already has direct rounding interventions. A stale-answer endpoint alone would not distinguish lost updates from retrieval of an older KV entry.
+- recurrent state quantization linear attention Gated DeltaNet low-bit state cache 2026 -> no paper separates bias (lost sub-step updates) from noise in RTN state error; SR helps or hurts depending on the paper
+- recurrent state quantization rounding bias versus noise swamping small updates error feedback stochastic rounding crossover linear attention -> no width/horizon crossover model tested on GDN; no EF vs unbiased rounding at equal bytes
+- KV cache quantization zero rounding small values deletes signal versus noise retrieval dithering stochastic rounding 2026 -> no test of dither / energy-matched noise vs deletion on attention-KV retrieval
+- stochastic rounding vs error feedback recurrent state quantization SSM low bits variance accumulation -> No matched-byte comparison of stochastic rounding vs error feedback with the residual counted
+- noise shaping error feedback decay-dependent per-head recurrent state quantization hybrid LLM equal bytes residual counted -> Noise-shaping view applied to weights only; no decay-dependent error-feedback allocation for state
+- KV cache quantization softmax bias correction key noise inflates attention Jensen LLM reasoning 2026 -> No LLM long-generation test of the Jensen correction; KVLinC uses trained adapters
+- 2-bit KV cache quantization long chain-of-thought reasoning length repetition collapse while retrieval preserved -> All attribute the reasoning loss to accumulated error; none tests a systematic attention-mass bias or reports the retrieval-vs-reasoning split
+- joint weight KV cache quantization learned rotation key query separate rotations SpinQuant OSTQuant KV cache downstream ablation incoherence attention query key; 2026 weight KV quantization low bit hybrid shared rotation keys before RoPE learned bases weight cache incompatible deployment length rotation -> CarrierKV gives a measurable positional term. Joint rotation results do not isolate a change in that term caused by weight quantization.
+- recurrent state quantization linear attention Gated DeltaNet low-bit state cache error accumulation -> no paper separates update loss (swamping) from recency precision or per-write variance as the cause of the gains
+- delta rule recurrent state quantization small updates swamped rounding Gated DeltaNet vs Mamba-2 fragility -> the attribution of GDN fragility to the delta rule is untested
+- LeapQuant recurrent state quantization linear attention 8-bit -> windowed quantization's gain is not compared with zero-byte unbiased rounding
+- GGA recurrent cache quantization gradient guided allocation Qwen3.5; PACE recurrent state quantization Qwen3.5 deferred updates -> Both are substantive state comparators. Their score and generation-length results already account for much of E-0049, E-0050, E-0054, and E-0064 without establishing where a retrieved record resides.
+- first layer sensitivity recurrent state quantization hybrid model downstream attention KV error propagation depth not decay -> No paper tests whether state error is carried by the downstream KV cache or by same-token depth amplification.
+- recurrent state quantization Gated DeltaNet small updates rounded away dead zone stagnation rounding weak writes sign aligned error feedback quantization signal hybrid Qwen3.5 -> Loss of small recurrent writes already has a published mechanism and remedy. It does not establish what information a lost write carried on a particular retrieval decision.
+- recurrent state quantization gated delta net linear attention hybrid low-bit state cache -> Which error statistic drives the damage; why layer 0 dominates despite a short half-life; whether decay-based allocation is right.
+- recurrent state quantization decay rounded away forget gate below quantization step repetition -> Decay-stall under RTN is known; it does not explain the bit-dependent behaviour of unbiased rules.
+- KV cache quantization reasoning long generation termination failure intervention forced thinking quantization reasoning loops -> E-0061 and E-0063 to E-0066: cumulative error and output length already have published accounts. Accuracy under a cap does not separate arithmetic from termination.
+- recurrent state quantization round-to-nearest small updates swallowed stagnation Kahan compensated linear attention delta rule -> Erasure is named and fixed, but no paper tests erasure rate as the per-head sensitivity predictor against decay weighting
+- KV cache quantization hybrid model Qwen3.5 full attention layers only long context retrieval December 2026 arXiv -> Nothing specific to Qwen3.5 attention-layer KV allocation
+- Low-Rank Bypass recurrent state quantization Bounded Directional Rounding -> Decay-weighted allocators do not control for erasure
+- noise shaping sigma-delta error feedback recurrent state quantization decay transfer function stochastic rounding variance linear attention SSM cache 2026 -> No paper combines a zero-byte debiasing dither with persistent scaling, or tests whether bias and scale feedback are separable causes in GDN states
+- KV cache quantization stochastic rounding dither near-duplicate keys distinct tokens same code retrieval failure -> no study of key collisions or erasure of target-competitor differences by KV rounding; dither is used for isotropy, not tested on retrieval identity
