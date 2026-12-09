@@ -1,5 +1,7 @@
-"""E-0061 step 1: AWQ scaling + GPTQ (group 128, asymmetric) on every decoder nn.Linear of Qwen3.5-2B, incl. the GDN
-projections (in_proj_qkv / in_proj_z / in_proj_b / in_proj_a / out_proj) and the attention projections.
+"""E-0061 step 1: AWQ scaling + GPTQ (group 128, asymmetric) on the decoder nn.Linear layers of Qwen3.5-2B: attention
+q/k/v/o, MLP, GDN in_proj_qkv / in_proj_z / out_proj. Prereg r2 (standard released GDN recipe): GDN in_proj_a and
+in_proj_b (decay / beta gates) stay BF16 (KEEP_BF16): they get no Hessian, no AWQ scale and no GPTQ, so the sequential
+GPTQ of later layers sees BF16 gates. (r1 quantized them too; its outputs are in results/discarded_r1/.)
 
 Why an adapter: search_tf5's AWQ (quant/awq_utils/auto_scale.py) dispatches on the decoder-layer class (Llama / Qwen2 /
 ...) and has no Qwen3.5 branch (GDN layers, gated attention); its GPTQ (quant/gptq.py GPTQ.run) assumes
@@ -11,7 +13,8 @@ model.model.layers and one causal mask for every layer. The algorithmic pieces a
   - GPTQ = quant/gptq.py GPTQ_METHOD.fasterquant + Quantizer (asym, per-channel groups of 128, percdamp 0.01,
     act_order False = the project default, static_groups False).
 Scale groups (only those that fold exactly into a preceding op, as AWQ does):
-  input_layernorm   -> linear_attn.{in_proj_qkv,in_proj_z,in_proj_b,in_proj_a}  (GDN layers; inspect linear_attn)
+  input_layernorm   -> linear_attn.{in_proj_qkv,in_proj_z}  (GDN layers; inspect linear_attn; in_proj_a / b are BF16
+                       consumers of the same norm: a real fold multiplies their columns by 1/s in BF16, not simulated)
   input_layernorm   -> self_attn.{q_proj,k_proj,v_proj}                          (attention layers; inspect self_attn)
   post_attention_ln -> mlp.{gate_proj,up_proj}                                   (inspect mlp)
   mlp.up_proj       -> mlp.down_proj                                             (inspect down_proj)
@@ -55,6 +58,7 @@ ap.add_argument("--bs", type=int, default=8)
 a = ap.parse_args()
 G = 128
 N_GRID = 20
+KEEP_BF16 = ("linear_attn.in_proj_a", "linear_attn.in_proj_b")  # prereg r2
 dev = "cuda:0"
 t_start = time.time()
 
@@ -154,13 +158,13 @@ meta = dict(bits=a.bits, group=G, model=a.model, quantizer="AWQ scale search (n_
             "percdamp 0.01, act_order False, static_groups False), sequential", calib="pileval (mit-han-lab/pile-val-"
             "backup validation, shuffle seed 42, lines <= 512 tokens, concatenated, cut into blocks)",
             nsamples=a.nsamples, seqlen=a.seqlen, calib_tokens=int(calib.numel()), awq_nsamples=a.awq_nsamples,
-            awq_tokens=a.awq_nsamples * a.seqlen, layers={})
+            awq_tokens=a.awq_nsamples * a.seqlen, keep_bf16=list(KEEP_BF16), prereg_rev="r2", layers={})
 qweights = {}
 for i in range(NL):
     t0 = time.time()
     layer = layers[i]
     kind = "gdn" if hasattr(layer, "linear_attn") else "attn"
-    lins = {n: m for n, m in layer.named_modules() if isinstance(m, nn.Linear)}
+    lins = {n: m for n, m in layer.named_modules() if isinstance(m, nn.Linear) and n not in KEEP_BF16}
     # 1) inputs of every linear + inputs / kwargs of the inspected modules (on the AWQ subset), Hessians on all
     feats, Hs, nH = {}, {n: None for n in lins}, {n: 0 for n in lins}
     insp = {"linear_attn": None, "self_attn": None, "mlp": None}
@@ -213,8 +217,7 @@ for i in range(NL):
 
     # 2) AWQ scale search per group
     if kind == "gdn":
-        groups = [("ln1", "linear_attn", ["linear_attn.in_proj_qkv", "linear_attn.in_proj_z", "linear_attn.in_proj_b",
-                                          "linear_attn.in_proj_a"])]
+        groups = [("ln1", "linear_attn", ["linear_attn.in_proj_qkv", "linear_attn.in_proj_z"])]
     else:
         groups = [("ln1", "self_attn", ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"])]
     groups += [("ln2", "mlp", ["mlp.gate_proj", "mlp.up_proj"]), ("up", "mlp.down_proj", ["mlp.down_proj"])]

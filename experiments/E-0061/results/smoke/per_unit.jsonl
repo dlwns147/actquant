@@ -16,9 +16,9 @@
 {"metric": "acc_gsm8k", "group": "w4_kv4_s8ef", "unit": "4", "value": 0, "by": {"task": "gsm8k", "w_bits": 4, "kv_bits": 4, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "cap"}}
 {"metric": "acc_gsm8k", "group": "w2_kv2_s8ef", "unit": "3", "value": 0, "by": {"task": "gsm8k", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "cap"}}
 {"metric": "acc_gsm8k", "group": "w2_kv2_s8ef", "unit": "4", "value": 0, "by": {"task": "gsm8k", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "cap"}}
-{"metric": "nll_wiki32k", "group": "w16_kv16_bf16", "unit": "0", "value": 2.27720231876297, "by": {"task": "ppl", "w_bits": 16, "kv_bits": 16, "wq": "bf16", "state": "bf16", "decile": "na", "ftype": "na"}}
-{"metric": "nll_wiki32k", "group": "w16_kv16_bf16", "unit": "1", "value": 2.0894322344245926, "by": {"task": "ppl", "w_bits": 16, "kv_bits": 16, "wq": "bf16", "state": "bf16", "decile": "na", "ftype": "na"}}
-{"metric": "nll_wiki32k", "group": "w4_kv4_s8ef", "unit": "0", "value": 2.3172522445410015, "by": {"task": "ppl", "w_bits": 4, "kv_bits": 4, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
-{"metric": "nll_wiki32k", "group": "w4_kv4_s8ef", "unit": "1", "value": 2.1285133837969603, "by": {"task": "ppl", "w_bits": 4, "kv_bits": 4, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
-{"metric": "nll_wiki32k", "group": "w2_kv2_s8ef", "unit": "0", "value": 5.014553394993438, "by": {"task": "ppl", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
-{"metric": "nll_wiki32k", "group": "w2_kv2_s8ef", "unit": "1", "value": 5.062313461571474, "by": {"task": "ppl", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w16_kv16_bf16", "unit": "0", "value": 2.277202317831619, "by": {"task": "ppl", "w_bits": 16, "kv_bits": 16, "wq": "bf16", "state": "bf16", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w16_kv16_bf16", "unit": "1", "value": 2.089432248860533, "by": {"task": "ppl", "w_bits": 16, "kv_bits": 16, "wq": "bf16", "state": "bf16", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w4_kv4_s8ef", "unit": "0", "value": 2.3172891670199345, "by": {"task": "ppl", "w_bits": 4, "kv_bits": 4, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w4_kv4_s8ef", "unit": "1", "value": 2.1281101148689574, "by": {"task": "ppl", "w_bits": 4, "kv_bits": 4, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w2_kv2_s8ef", "unit": "0", "value": 5.085758861290633, "by": {"task": "ppl", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}
+{"metric": "nll_wiki32k", "group": "w2_kv2_s8ef", "unit": "1", "value": 5.120273250261196, "by": {"task": "ppl", "w_bits": 2, "kv_bits": 2, "wq": "awqgptq", "state": "s8ef", "decile": "na", "ftype": "na"}}

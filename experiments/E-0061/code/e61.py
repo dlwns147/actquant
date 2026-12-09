@@ -37,6 +37,9 @@ STATE_SPEC = QuantSpec(8, 128, symmetric=False, stochastic=False, error_feedback
 QW = os.environ.get("QW", "/SSD/actquant_rloop/E-0061/qweights")
 W_GROUP = 128
 SKIP = ("lm_head", "embed", "visual", "mtp")
+# prereg r2: GDN decay / beta gate projections stay BF16 in every weight set (AWQ+GPTQ and the RTN references); they are
+# not "quantized linears" here, so byte_model counts them in the BF16 remainder (n_other).
+KEEP_BF16 = ("linear_attn.in_proj_a", "linear_attn.in_proj_b")
 
 
 # ------------------------------------------------------------------------------------------------------------ cells
@@ -63,47 +66,63 @@ def wkey(c):
 def linear_names(model):
     lname, layers = decoder_layers(model)
     return lname, [(n, m) for n, m in layers.named_modules()
-                   if isinstance(m, torch.nn.Linear) and not any(x in n for x in SKIP)]
+                   if isinstance(m, torch.nn.Linear) and not any(x in n for x in SKIP)
+                   and not any(n.endswith(x) for x in KEEP_BF16)]
 
 
 class WeightSets:
     """BF16 originals + the AWQ+GPTQ weights (from results of awqgptq61.py) + RTN g128 copies, on the GPU; set(key)
     swaps the .data pointers of every decoder linear."""
 
-    def __init__(self, model, keys):
-        from safetensors.torch import load_file
+    def __init__(self, model, keys, lazy=False):
+        """lazy: hold at most one quantized set on the GPU (built at set(); for runners that visit sets in order)."""
         lname, lins = linear_names(model)
         self.mods = dict(lins)
         self.fp = {n: m.weight.data for n, m in self.mods.items()}
         self.sets = {"bf16": self.fp}
-        dev = next(model.parameters()).device
+        self.dev = next(model.parameters()).device
         self.sha = {}
-        for k in keys:
-            if k == "bf16" or k in self.sets:
-                continue
-            if k.startswith("rtn"):
-                b = int(k[3:])
-                self.sets[k] = {n: fq_asym(W, b, W_GROUP if W.shape[1] % W_GROUP == 0 else W.shape[1], -1)
-                                for n, W in self.fp.items()}
-            else:
-                b = int(k[len("awqgptq"):])
-                path = os.path.join(QW, f"w{b}.safetensors")
-                sd = load_file(path, device=str(dev))
-                # keys are model.layers.<i>.<sub>; local names are <i>.<sub> under the decoder ModuleList
-                d = {}
-                for n in self.fp:
-                    full = f"model.layers.{n}"
-                    assert full in sd, (full, list(sd)[:3])
-                    assert sd[full].shape == self.fp[n].shape
-                    d[n] = sd[full]
-                self.sets[k] = d
-                import hashlib
-                self.sha[k] = hashlib.sha256(open(path, "rb").read(1 << 24)).hexdigest()[:16]
+        self.lazy = lazy
+        if not lazy:
+            for k in keys:
+                self._load(k)
         self.cur = "bf16"
+
+    def _load(self, k):
+        from safetensors.torch import load_file
+        dev = self.dev
+        if k == "bf16" or k in self.sets:
+            return
+        if k.startswith("rtn"):
+            b = int(k[3:])
+            self.sets[k] = {n: fq_asym(W, b, W_GROUP if W.shape[1] % W_GROUP == 0 else W.shape[1], -1)
+                            for n, W in self.fp.items()}
+        else:
+            b = int(k[len("awqgptq"):])
+            path = os.path.join(QW, f"w{b}.safetensors")
+            sd = load_file(path, device=str(dev))
+            # keys are model.layers.<i>.<sub>; local names are <i>.<sub> under the decoder ModuleList
+            d = {}
+            for n in self.fp:
+                full = f"model.layers.{n}"
+                assert full in sd, (full, list(sd)[:3])
+                assert sd[full].shape == self.fp[n].shape
+                d[n] = sd[full]
+            self.sets[k] = d
+            import hashlib
+            self.sha[k] = hashlib.sha256(open(path, "rb").read(1 << 24)).hexdigest()[:16]
 
     def set(self, key):
         if key == self.cur:
             return
+        if self.lazy:
+            for n, m in self.mods.items():
+                m.weight.data = self.fp[n]
+            self.cur = "bf16"
+            for k in [k for k in self.sets if k not in ("bf16", key)]:
+                del self.sets[k]
+            torch.cuda.empty_cache()
+            self._load(key)
         for n, m in self.mods.items():
             m.weight.data = self.sets[key][n]
         self.cur = key

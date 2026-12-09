@@ -1,0 +1,486 @@
+START 1796801359 163f1ef530de GPUS=5
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:36,  8.63it/s]Loading weights:  20%|██        | 65/320 [00:00<00:00, 354.64it/s]Loading weights:  37%|███▋      | 119/320 [00:00<00:00, 427.43it/s]Loading weights:  54%|█████▍    | 173/320 [00:00<00:00, 463.82it/s]Loading weights:  70%|███████   | 225/320 [00:00<00:00, 477.98it/s]Loading weights:  87%|████████▋ | 279/320 [00:00<00:00, 497.25it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 452.02it/s]
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292535 > 262144). Running this sequence through the model will result in indexing errors
+ * Split into 497 blocks
+07:29:46 calib (128, 2048) tokens 262144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+07:29:47 kwargs keys {0: ['attention_mask', 'cache', 'position_embeddings', 'position_ids'], 3: ['attention_mask', 'cache', 'position_embeddings', 'position_ids']}
+gptq groupsize : 128
+time 0.46
+error 177.11692810058594
+gptq groupsize : 128
+time 0.35
+error 167361.03125
+gptq groupsize : 128
+time 0.35
+error 49165.73046875
+gptq groupsize : 128
+time 0.35
+error 18783.4453125
+gptq groupsize : 128
+time 0.35
+error 11823.8359375
+gptq groupsize : 128
+time 1.07
+error 57.47467041015625
+07:29:53 layer 0 gdn 6.1s block_rel_mse 0.05496 {'out_proj': (None, 0.01804, 0.06872), 'in_proj_qkv': (0.05, 0.00548, 0.01273), 'in_proj_z': (0.05, 0.0101, 0.02353), 'gate_proj': (0.35, 0.01586, 0.0292), 'up_proj': (0.35, 0.02538, 0.0497), 'down_proj': (0.3, 0.02424, 0.03811)}
+gptq groupsize : 128
+time 0.35
+error 57.82068634033203
+gptq groupsize : 128
+time 0.35
+error 135459.5
+gptq groupsize : 128
+time 0.35
+error 45860.6640625
+gptq groupsize : 128
+time 0.35
+error 37937.3359375
+gptq groupsize : 128
+time 0.35
+error 22323.69140625
+gptq groupsize : 128
+time 1.06
+error 110.97111511230469
+07:29:59 layer 1 gdn 5.9s block_rel_mse 0.02855 {'out_proj': (None, 0.02669, 0.04284), 'in_proj_qkv': (0.35, 0.01262, 0.029), 'in_proj_z': (0.35, 0.00759, 0.01892), 'gate_proj': (0.4, 0.02094, 0.04381), 'up_proj': (0.4, 0.03026, 0.05466), 'down_proj': (0.3, 0.03314, 0.04462)}
+gptq groupsize : 128
+time 0.35
+error 109.12738037109375
+gptq groupsize : 128
+time 0.35
+error 215129.9375
+gptq groupsize : 128
+time 0.35
+error 76519.59375
+gptq groupsize : 128
+time 0.35
+error 71156.421875
+gptq groupsize : 128
+time 0.35
+error 26353.97265625
+gptq groupsize : 128
+time 1.07
+error 195.74642944335938
+07:30:05 layer 2 gdn 5.9s block_rel_mse 0.02857 {'out_proj': (None, 0.01671, 0.04692), 'in_proj_qkv': (0.4, 0.01422, 0.02789), 'in_proj_z': (0.4, 0.00772, 0.0146), 'gate_proj': (0.45, 0.01455, 0.02986), 'up_proj': (0.45, 0.03207, 0.06056), 'down_proj': (0.25, 0.02211, 0.03258)}
+gptq groupsize : 128
+time 0.35
+error 151058.40625
+gptq groupsize : 128
+time 0.36
+error 12712.27734375
+gptq groupsize : 128
+time 0.35
+error 9954.4267578125
+gptq groupsize : 128
+time 0.35
+error 123.1238021850586
+gptq groupsize : 128
+time 0.36
+error 79582.328125
+gptq groupsize : 128
+time 0.36
+error 32754.853515625
+gptq groupsize : 128
+time 1.07
+error 220.48135375976562
+07:30:10 layer 3 attn 5.0s block_rel_mse 0.0291 {'q_proj': (0.3, 0.00383, 0.00803), 'k_proj': (0.3, 0.01802, 0.03331), 'v_proj': (0.3, 0.02069, 0.04203), 'o_proj': (None, 0.03303, 0.104), 'gate_proj': (0.4, 0.01182, 0.01986), 'up_proj': (0.4, 0.0331, 0.05937), 'down_proj': (0.25, 0.03014, 0.04299)}
+gptq groupsize : 128
+time 0.35
+error 156.39573669433594
+gptq groupsize : 128
+time 0.35
+error 288117.8125
+gptq groupsize : 128
+time 0.35
+error 72455.609375
+gptq groupsize : 128
+time 0.35
+error 79567.4609375
+gptq groupsize : 128
+time 0.35
+error 35698.1875
+gptq groupsize : 128
+time 1.06
+error 264.89447021484375
+07:30:16 layer 4 gdn 5.9s block_rel_mse 0.02795 {'out_proj': (None, 0.03923, 0.07205), 'in_proj_qkv': (0.35, 0.00944, 0.01745), 'in_proj_z': (0.35, 0.00632, 0.01162), 'gate_proj': (0.4, 0.01065, 0.01806), 'up_proj': (0.4, 0.03257, 0.05938), 'down_proj': (0.25, 0.03053, 0.04512)}
+gptq groupsize : 128
+time 0.35
+error 212.28851318359375
+gptq groupsize : 128
+time 0.35
+error 255308.640625
+gptq groupsize : 128
+time 0.35
+error 59749.953125
+gptq groupsize : 128
+time 0.35
+error 72651.03125
+gptq groupsize : 128
+time 0.36
+error 35265.76953125
+gptq groupsize : 128
+time 1.06
+error 261.70867919921875
+07:30:22 layer 5 gdn 5.9s block_rel_mse 0.02482 {'out_proj': (None, 0.03788, 0.07436), 'in_proj_qkv': (0.4, 0.00947, 0.01788), 'in_proj_z': (0.4, 0.00713, 0.01361), 'gate_proj': (0.4, 0.01047, 0.01933), 'up_proj': (0.4, 0.03106, 0.05872), 'down_proj': (0.25, 0.0306, 0.04553)}
+gptq groupsize : 128
+time 0.35
+error 232.83436584472656
+gptq groupsize : 128
+time 0.35
+error 183503.296875
+gptq groupsize : 128
+time 0.35
+error 46924.59375
+gptq groupsize : 128
+time 0.35
+error 68149.1953125
+gptq groupsize : 128
+time 0.35
+error 36643.9375
+gptq groupsize : 128
+time 1.06
+error 278.922119140625
+07:30:28 layer 6 gdn 5.9s block_rel_mse 0.02019 {'out_proj': (None, 0.03514, 0.06665), 'in_proj_qkv': (0.3, 0.01014, 0.02222), 'in_proj_z': (0.3, 0.0046, 0.01017), 'gate_proj': (0.4, 0.01038, 0.02135), 'up_proj': (0.4, 0.02733, 0.05567), 'down_proj': (0.2, 0.02984, 0.04828)}
+gptq groupsize : 128
+time 0.35
+error 87344.1875
+gptq groupsize : 128
+time 0.35
+error 9326.466796875
+gptq groupsize : 128
+time 0.35
+error 8177.1376953125
+gptq groupsize : 128
+time 0.35
+error 192.65478515625
+gptq groupsize : 128
+time 0.35
+error 56418.03515625
+gptq groupsize : 128
+time 0.35
+error 36071.53125
+gptq groupsize : 128
+time 1.06
+error 251.30514526367188
+07:30:33 layer 7 attn 5.0s block_rel_mse 0.02068 {'q_proj': (0.55, 0.00582, 0.01134), 'k_proj': (0.55, 0.01941, 0.03453), 'v_proj': (0.55, 0.01794, 0.03747), 'o_proj': (None, 0.03319, 0.17948), 'gate_proj': (0.4, 0.01019, 0.01939), 'up_proj': (0.4, 0.02932, 0.05853), 'down_proj': (0.1, 0.03007, 0.04582)}
+gptq groupsize : 128
+time 0.35
+error 168.557861328125
+gptq groupsize : 128
+time 0.35
+error 193243.5
+gptq groupsize : 128
+time 0.35
+error 43057.89453125
+gptq groupsize : 128
+time 0.35
+error 47481.37890625
+gptq groupsize : 128
+time 0.36
+error 34447.4140625
+gptq groupsize : 128
+time 1.06
+error 224.46981811523438
+07:30:38 layer 8 gdn 5.9s block_rel_mse 0.01572 {'out_proj': (None, 0.04243, 0.08003), 'in_proj_qkv': (0.35, 0.00614, 0.01379), 'in_proj_z': (0.35, 0.00394, 0.00868), 'gate_proj': (0.4, 0.01073, 0.02129), 'up_proj': (0.4, 0.02745, 0.05564), 'down_proj': (0.15, 0.031, 0.04718)}
+gptq groupsize : 128
+time 0.35
+error 176.46588134765625
+gptq groupsize : 128
+time 0.35
+error 172485.484375
+gptq groupsize : 128
+time 0.35
+error 44319.2890625
+gptq groupsize : 128
+time 0.35
+error 39578.66796875
+gptq groupsize : 128
+time 0.35
+error 33712.9296875
+gptq groupsize : 128
+time 1.06
+error 212.503173828125
+07:30:44 layer 9 gdn 5.9s block_rel_mse 0.01401 {'out_proj': (None, 0.03602, 0.07771), 'in_proj_qkv': (0.4, 0.01005, 0.02179), 'in_proj_z': (0.4, 0.00488, 0.01006), 'gate_proj': (0.4, 0.01194, 0.02526), 'up_proj': (0.4, 0.02509, 0.05357), 'down_proj': (0.2, 0.03056, 0.04916)}
+gptq groupsize : 128
+time 0.35
+error 216.919921875
+gptq groupsize : 128
+time 0.35
+error 170367.875
+gptq groupsize : 128
+time 0.35
+error 44812.75
+gptq groupsize : 128
+time 0.35
+error 39702.59765625
+gptq groupsize : 128
+time 0.35
+error 33431.7734375
+gptq groupsize : 128
+time 1.06
+error 213.3616485595703
+07:30:50 layer 10 gdn 5.9s block_rel_mse 0.01381 {'out_proj': (None, 0.03168, 0.0749), 'in_proj_qkv': (0.4, 0.01006, 0.0232), 'in_proj_z': (0.4, 0.00307, 0.00573), 'gate_proj': (0.35, 0.01005, 0.02339), 'up_proj': (0.35, 0.0246, 0.05611), 'down_proj': (0.2, 0.02842, 0.04929)}
+gptq groupsize : 128
+time 0.35
+error 55871.65234375
+gptq groupsize : 128
+time 0.35
+error 6949.2548828125
+gptq groupsize : 128
+time 0.35
+error 10400.724609375
+gptq groupsize : 128
+time 0.35
+error 257.8058166503906
+gptq groupsize : 128
+time 0.35
+error 45425.90234375
+gptq groupsize : 128
+time 0.35
+error 37300.734375
+gptq groupsize : 128
+time 1.06
+error 261.38958740234375
+07:30:55 layer 11 attn 5.0s block_rel_mse 0.01567 {'q_proj': (0.25, 0.00419, 0.01015), 'k_proj': (0.25, 0.0142, 0.03281), 'v_proj': (0.25, 0.01902, 0.04013), 'o_proj': (None, 0.0426, 0.22848), 'gate_proj': (0.4, 0.01074, 0.02211), 'up_proj': (0.4, 0.02559, 0.05713), 'down_proj': (0.15, 0.02935, 0.04836)}
+gptq groupsize : 128
+time 0.35
+error 192.73495483398438
+gptq groupsize : 128
+time 0.35
+error 269581.53125
+gptq groupsize : 128
+time 0.35
+error 57006.84375
+gptq groupsize : 128
+time 0.35
+error 52135.6796875
+gptq groupsize : 128
+time 0.35
+error 38111.484375
+gptq groupsize : 128
+time 1.05
+error 314.77264404296875
+07:31:01 layer 12 gdn 5.9s block_rel_mse 0.01265 {'out_proj': (None, 0.03622, 0.08047), 'in_proj_qkv': (0.4, 0.00816, 0.01776), 'in_proj_z': (0.4, 0.00439, 0.00889), 'gate_proj': (0.4, 0.0103, 0.02138), 'up_proj': (0.4, 0.02392, 0.05462), 'down_proj': (0.3, 0.03089, 0.05428)}
+gptq groupsize : 128
+time 0.35
+error 268.45849609375
+gptq groupsize : 128
+time 0.35
+error 218577.828125
+gptq groupsize : 128
+time 0.35
+error 48546.54296875
+gptq groupsize : 128
+time 0.35
+error 55797.78125
+gptq groupsize : 128
+time 0.35
+error 40995.66796875
+gptq groupsize : 128
+time 1.06
+error 432.13232421875
+07:31:07 layer 13 gdn 5.9s block_rel_mse 0.01309 {'out_proj': (None, 0.03157, 0.07084), 'in_proj_qkv': (0.4, 0.00852, 0.01945), 'in_proj_z': (0.4, 0.00404, 0.00852), 'gate_proj': (0.35, 0.00956, 0.02133), 'up_proj': (0.35, 0.02156, 0.05095), 'down_proj': (0.3, 0.03045, 0.05813)}
+gptq groupsize : 128
+time 0.35
+error 539.2992553710938
+gptq groupsize : 128
+time 0.35
+error 230860.265625
+gptq groupsize : 128
+time 0.35
+error 58919.21875
+gptq groupsize : 128
+time 0.35
+error 84319.3359375
+gptq groupsize : 128
+time 0.35
+error 51413.1484375
+gptq groupsize : 128
+time 1.06
+error 993.6495361328125
+07:31:13 layer 14 gdn 5.9s block_rel_mse 0.01779 {'out_proj': (None, 0.03515, 0.07211), 'in_proj_qkv': (0.4, 0.0088, 0.02027), 'in_proj_z': (0.4, 0.00353, 0.00687), 'gate_proj': (0.3, 0.00885, 0.02048), 'up_proj': (0.3, 0.0163, 0.03908), 'down_proj': (0.4, 0.02771, 0.06812)}
+gptq groupsize : 128
+time 0.35
+error 85008.75
+gptq groupsize : 128
+time 0.35
+error 10545.953125
+gptq groupsize : 128
+time 0.35
+error 27772.9765625
+gptq groupsize : 128
+time 0.35
+error 753.099365234375
+gptq groupsize : 128
+time 0.35
+error 111798.015625
+gptq groupsize : 128
+time 0.35
+error 66146.421875
+gptq groupsize : 128
+time 1.05
+error 1542.111083984375
+07:31:18 layer 15 attn 5.0s block_rel_mse 0.01813 {'q_proj': (0.3, 0.00452, 0.01026), 'k_proj': (0.3, 0.01675, 0.03655), 'v_proj': (0.3, 0.02583, 0.04943), 'o_proj': (None, 0.03299, 0.13719), 'gate_proj': (0.35, 0.00806, 0.01538), 'up_proj': (0.35, 0.0205, 0.04494), 'down_proj': (0.35, 0.02978, 0.0592)}
+gptq groupsize : 128
+time 0.35
+error 1029.249755859375
+gptq groupsize : 128
+time 0.35
+error 423492.6875
+gptq groupsize : 128
+time 0.35
+error 67280.484375
+gptq groupsize : 128
+time 0.35
+error 139748.03125
+gptq groupsize : 128
+time 0.35
+error 70804.0703125
+gptq groupsize : 128
+time 1.07
+error 1707.3565673828125
+07:31:24 layer 16 gdn 5.9s block_rel_mse 0.01267 {'out_proj': (None, 0.03288, 0.0691), 'in_proj_qkv': (0.3, 0.00613, 0.01237), 'in_proj_z': (0.3, 0.00415, 0.00837), 'gate_proj': (0.35, 0.0075, 0.0141), 'up_proj': (0.35, 0.01981, 0.04351), 'down_proj': (0.4, 0.03057, 0.05731)}
+gptq groupsize : 128
+time 0.35
+error 909.9295043945312
+gptq groupsize : 128
+time 0.35
+error 469276.3125
+gptq groupsize : 128
+time 0.35
+error 72708.140625
+gptq groupsize : 128
+time 0.35
+error 183990.375
+gptq groupsize : 128
+time 0.35
+error 79513.828125
+gptq groupsize : 128
+time 1.05
+error 1749.10986328125
+07:31:30 layer 17 gdn 5.9s block_rel_mse 0.009368 {'out_proj': (None, 0.03351, 0.06666), 'in_proj_qkv': (0.25, 0.00613, 0.01248), 'in_proj_z': (0.25, 0.00568, 0.01163), 'gate_proj': (0.35, 0.00689, 0.01247), 'up_proj': (0.35, 0.02042, 0.04248), 'down_proj': (0.4, 0.03074, 0.05731)}
+gptq groupsize : 128
+time 0.35
+error 1114.3779296875
+gptq groupsize : 128
+time 0.35
+error 585139.5
+gptq groupsize : 128
+time 0.35
+error 88230.5859375
+gptq groupsize : 128
+time 0.35
+error 224097.453125
+gptq groupsize : 128
+time 0.35
+error 89808.578125
+gptq groupsize : 128
+time 1.06
+error 1936.86865234375
+07:31:36 layer 18 gdn 5.9s block_rel_mse 0.008459 {'out_proj': (None, 0.03287, 0.06092), 'in_proj_qkv': (0.3, 0.00533, 0.0105), 'in_proj_z': (0.3, 0.00556, 0.01088), 'gate_proj': (0.35, 0.00637, 0.01165), 'up_proj': (0.35, 0.02053, 0.04253), 'down_proj': (0.4, 0.02578, 0.05558)}
+gptq groupsize : 128
+time 0.35
+error 94285.90625
+gptq groupsize : 128
+time 0.35
+error 13187.201171875
+gptq groupsize : 128
+time 0.35
+error 67255.609375
+gptq groupsize : 128
+time 0.35
+error 1722.047607421875
+gptq groupsize : 128
+time 0.35
+error 208098.4375
+gptq groupsize : 128
+time 0.35
+error 92216.9296875
+gptq groupsize : 128
+time 1.06
+error 2256.48095703125
+07:31:41 layer 19 attn 5.0s block_rel_mse 0.01015 {'q_proj': (0.05, 0.00534, 0.01131), 'k_proj': (0.05, 0.01729, 0.03542), 'v_proj': (0.05, 0.02494, 0.04135), 'o_proj': (None, 0.02446, 0.13129), 'gate_proj': (0.3, 0.00674, 0.01253), 'up_proj': (0.3, 0.01997, 0.03959), 'down_proj': (0.35, 0.02566, 0.0632)}
+gptq groupsize : 128
+time 0.35
+error 1865.789794921875
+gptq groupsize : 128
+time 0.35
+error 519478.75
+gptq groupsize : 128
+time 0.35
+error 85492.8828125
+gptq groupsize : 128
+time 0.35
+error 187694.625
+gptq groupsize : 128
+time 0.35
+error 91329.125
+gptq groupsize : 128
+time 1.06
+error 2560.79150390625
+07:31:47 layer 20 gdn 5.9s block_rel_mse 0.006912 {'out_proj': (None, 0.02353, 0.04837), 'in_proj_qkv': (0.25, 0.00585, 0.01154), 'in_proj_z': (0.25, 0.00501, 0.00943), 'gate_proj': (0.3, 0.00714, 0.01386), 'up_proj': (0.3, 0.01992, 0.04127), 'down_proj': (0.4, 0.028, 0.0526)}
+gptq groupsize : 128
+time 0.35
+error 1564.6470947265625
+gptq groupsize : 128
+time 0.35
+error 464077.4375
+gptq groupsize : 128
+time 0.35
+error 85591.15625
+gptq groupsize : 128
+time 0.35
+error 203988.671875
+gptq groupsize : 128
+time 0.35
+error 100061.578125
+gptq groupsize : 128
+time 1.06
+error 2919.503173828125
+07:31:53 layer 21 gdn 5.9s block_rel_mse 0.005681 {'out_proj': (None, 0.02884, 0.05887), 'in_proj_qkv': (0.25, 0.00567, 0.01157), 'in_proj_z': (0.25, 0.0048, 0.00958), 'gate_proj': (0.3, 0.00673, 0.01321), 'up_proj': (0.3, 0.01911, 0.03993), 'down_proj': (0.4, 0.02674, 0.05385)}
+gptq groupsize : 128
+time 0.35
+error 2094.984375
+gptq groupsize : 128
+time 0.35
+error 294554.5
+gptq groupsize : 128
+time 0.35
+error 78783.359375
+gptq groupsize : 128
+time 0.35
+error 213153.9375
+gptq groupsize : 128
+time 0.35
+error 106359.7734375
+gptq groupsize : 128
+time 1.05
+error 3656.68603515625
+07:31:58 layer 22 gdn 5.9s block_rel_mse 0.006892 {'out_proj': (None, 0.02676, 0.08897), 'in_proj_qkv': (0.15, 0.00511, 0.01129), 'in_proj_z': (0.15, 0.00449, 0.01001), 'gate_proj': (0.25, 0.00578, 0.01228), 'up_proj': (0.25, 0.01527, 0.03228), 'down_proj': (0.4, 0.01639, 0.05305)}
+gptq groupsize : 128
+time 0.35
+error 126136.34375
+gptq groupsize : 128
+time 0.35
+error 14437.125
+gptq groupsize : 128
+time 0.35
+error 48957.96875
+gptq groupsize : 128
+time 0.35
+error 7472.89013671875
+gptq groupsize : 128
+time 0.35
+error 213602.828125
+gptq groupsize : 128
+time 0.35
+error 106786.8984375
+gptq groupsize : 128
+time 1.05
+error 5699.30859375
+07:32:03 layer 23 attn 5.0s block_rel_mse 0.01057 {'q_proj': (0.05, 0.00468, 0.01036), 'k_proj': (0.05, 0.02689, 0.05789), 'v_proj': (0.05, 0.0035, 0.0069), 'o_proj': (None, 0.02553, 0.14257), 'gate_proj': (0.2, 0.00417, 0.01012), 'up_proj': (0.2, 0.00834, 0.01876), 'down_proj': (0.35, 0.00332, 0.02813)}
+07:32:05 saved /SSD/actquant_rloop/E-0061/qweights/w3.safetensors 150 linears 159.3s
+EXIT 0 1796801527

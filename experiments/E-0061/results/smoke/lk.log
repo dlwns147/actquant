@@ -1,6 +1,6 @@
-Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:00, 518.16it/s]Loading weights:  33%|███▎      | 105/320 [00:00<00:00, 510.76it/s]Loading weights:  50%|████▉     | 159/320 [00:00<00:00, 520.73it/s]Loading weights:  66%|██████▋   | 212/320 [00:00<00:00, 518.62it/s]Loading weights:  82%|████████▎ | 264/320 [00:00<00:00, 512.79it/s]Loading weights:  99%|█████████▉| 316/320 [00:00<00:00, 514.01it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 517.90it/s]
-06:05:59 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
-06:06:00 cells ['w16_kv16_bf16', 'w4_kv4_s8ef', 'w2_kv2_s8ef'] weight sets ['bf16', 'awqgptq4', 'awqgptq2'] sha {'awqgptq4': '1825ee96f1f844f8', 'awqgptq2': 'ade73abb40c22164'}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:37,  8.55it/s]Loading weights:  15%|█▍        | 47/320 [00:00<00:01, 254.86it/s]Loading weights:  31%|███       | 99/320 [00:00<00:00, 365.10it/s]Loading weights:  47%|████▋     | 151/320 [00:00<00:00, 422.88it/s]Loading weights:  62%|██████▎   | 200/320 [00:00<00:00, 445.59it/s]Loading weights:  79%|███████▉  | 252/320 [00:00<00:00, 463.05it/s]Loading weights:  94%|█████████▍| 301/320 [00:00<00:00, 466.92it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 411.45it/s]
+07:35:06 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+07:35:07 cells ['w16_kv16_bf16', 'w4_kv4_s8ef', 'w2_kv2_s8ef'] weight sets ['bf16', 'awqgptq4', 'awqgptq2'] sha {'awqgptq4': '818c8182220e9cbe', 'awqgptq2': 'a651854ad2681c1c'}
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
@@ -8,6 +8,6 @@
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-06:06:08 0 s61001-0 7611 6.8s {'w16_kv16_bf16': ('corr', ' loyal wolf.', 11.0), 'w4_kv4_s8ef': ('corr', ' loyal wolf.', 10.0), 'w2_kv2_s8ef': ('malf', ' a. The valu', -7.75)}
-06:06:14 1 s61001-1 7716 6.5s {'w16_kv16_bf16': ('corr', ' shiny buffa', 11.88), 'w4_kv4_s8ef': ('corr', ' shiny buffa', 9.69), 'w2_kv2_s8ef': ('malf', ' a. The valu', -6.0)}
-06:06:14 done 2
+07:35:15 0 s61001-0 7611 6.6s {'w16_kv16_bf16': ('corr', ' loyal wolf.', 11.0), 'w4_kv4_s8ef': ('corr', ' loyal wolf.', 9.0), 'w2_kv2_s8ef': ('malf', ' a high valu', -6.56)}
+07:35:21 1 s61001-1 7716 6.3s {'w16_kv16_bf16': ('corr', ' shiny buffa', 11.88), 'w4_kv4_s8ef': ('corr', ' shiny buffa', 10.44), 'w2_kv2_s8ef': ('malf', ' 10000 is th', -3.62)}
+07:35:21 done 2

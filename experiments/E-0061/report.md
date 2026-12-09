@@ -3,18 +3,22 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 # Report E-0061
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
-**Running (exec_2, 2026-12-09 06:14 UTC):** 4 detached jobs on gs15 GPUs 2 and 5, code rev cc439855fb5d0440.
-| run id | GPU | pid | what | projected end (UTC) |
+**Running (exec_3 fix round, prereg r2, 2026-12-09 07:41 UTC):** 4 detached jobs on gs15 GPUs 2 and 5, code rev
+77098dfe6564201d (full code hash with __pycache__ 24c5c467f3de1ced46abd0648a9d3029325e364fed100953146dfe7bc9e86abf).
+r2 = GDN in_proj_a / in_proj_b (decay / beta gates) kept BF16 in every quantized weight set; W4 / W3 / W2 re-quantized.
+| run id | GPU | pid | what | ETA (UTC) |
 |---|---|---|---|---|
-| E-0061-gsm-a | 2 | 144380 | GSM8K 200, 10 cells: w16_kv16_s8ef (sanity cell, first), w16_kv16_bf16, w16_kv{4,3,2}, w4_kv{16,4,3,2}, rtn4_kv16 | ~08:30-09:00 |
-| E-0061-gsm-b | 5 | 144396 | GSM8K 200, 9 cells: w3_kv{16,4,3,2}, w2_kv{16,4,3,2}, rtn3_kv16 | ~08:15-08:45 |
-| E-0061-mkniah | 2 | 144412 | MK-NIAH 16K, 100 items (seed 61101), all 19 cells | ~07:25 (~40 s/item) |
-| E-0061-lookup-ppl | 5 | 144428 | lookup 8K, 100 items (seed 61001), all 19 cells; then WikiText 32K PPL, 8 windows, all 19 cells | ~07:25 |
-GSM8K pace: 133 ms/step at bs 200 on a free GPU (4096 steps/cell -> ~9-10 min); the GPUs are shared by 2 jobs each, so the
-range above is a projection. Estimated GPU time ~6 GPU-h (budget 16). Logs: results/logs/<run id>.log; rows: results/full/.
-**Next (PI or next call):** when all four end lines are in jobs.jsonl: `bash code/finalize.sh` (merges the two GSM8K row
-files, writes results/per_unit.jsonl, metrics.json, tables.md, outputs.jsonl, bytes.json, results/finalize.done, then
-score.py -> verdict.json). It exits non-zero without finalize.done if any cell is short of its registered units.
+| E-0061-gsm-a-r2 | 2 | 161621 | GSM8K 200, 10 cells: w16_kv16_s8ef (sanity cell, first), w16_kv16_bf16, w16_kv{4,3,2}, w4_kv{16,4,3,2}, rtn4_kv16 | ~09:00-09:30 |
+| E-0061-gsm-b-r2 | 5 | 161637 | GSM8K 200, 9 cells: w3_kv{16,4,3,2}, w2_kv{16,4,3,2}, rtn3_kv16 | ~09:00-09:30 |
+| E-0061-mkniah-r2 | 2 | 161653 | MK-NIAH 16K, 100 items (seed 61101), all 19 cells (~44 s/item) | ~08:55 |
+| E-0061-lookup-ppl-r2 | 5 | 161669 | lookup 8K, 100 items (seed 61001), all 19 cells (~35 s/item); then WikiText 32K PPL, 8 windows, 19 cells | ~08:45 + PPL ~15 min |
+ETAs from r1's measured pace (MK-NIAH / lookup ~60-66 min for 100 items while sharing the GPU with GSM8K; GSM8K ~9-10
+min/cell alone, slower when shared). All four started (first items logged 07:42; GPU 2 41 GB, GPU 5 44 GB at 07:42).
+Estimated ~6 GPU-h for the run, plus ~0.4 GPU-h r2 quantization and r1's ~6 GPU-h already spent (budget 16).
+**Next (PI or next call):** when the four -r2 end lines are in jobs.jsonl: `bash code/finalize.sh` (merges the GSM8K
+row files, writes results/per_unit.jsonl, metrics.json, tables.md, outputs.jsonl, bytes.json, results/finalize.done,
+deletes the r1 weights /SSD/actquant_rloop/E-0061/qweights/discarded_r1 (7.7 GB), then score.py -> verdict.json). It
+exits non-zero without finalize.done if any cell is short of its registered units.
 
 ## Milestones
 - [x] code written (code/: awqgptq61.py, e61.py, common59.py (copy), run61.py, gsm61.py, ppl61.py, sanity61.py,
@@ -24,10 +28,45 @@ score.py -> verdict.json). It exits non-zero without finalize.done if any cell i
 - [x] sanity test: BF16 reproduction of E-0059 passes (MK-NIAH 1.00 = 1.00, lookup 0.99 = 0.99); unit checks pass; GSM8K
       S8EF vs E-0054 0.290 pending (it is grid cell w16_kv16_s8ef, run first in E-0061-gsm-a; finalize reports it)
 - [x] smoke through the production scorer (2 items/task in w16_kv16_bf16, w4_kv4_s8ef, w2_kv2_s8ef; per_unit.jsonl written; score.py runs)
-- [x] full run launched (run ids above, jobs.jsonl)
+- [x] r1 full run launched (exec_2), stopped by the PI for r2 (end lines "abandoned"); partial outputs -> results/discarded_r1/
+- [x] r2 weights: AWQ + GPTQ W4 / W3 / W2 g128 on 150 linears (gates BF16): jobs E-0061-quant-w{4,3,2}-r2, rc 0
+- [x] r2 smoke (2 items x 4 tasks x 3 cells) through the production scorer: results/smoke/smoke.md
+- [x] r2 full run launched (run ids above)
 - [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
 
-## Step 1: quantized weights (results/qweights/w{4,3,2}_meta.json; files at /SSD/actquant_rloop/E-0061/qweights, 2.75 GB each)
+## Step 1 (r2): quantized weights, gates BF16 (results/qweights/w{4,3,2}_meta.json; files /SSD/actquant_rloop/E-0061/qweights/w{4,3,2}.safetensors, 2.74 GB each)
+- Same quantizer, calibration and settings as r1 (below), with GDN in_proj_a / in_proj_b excluded (code/awqgptq61.py
+  KEEP_BF16): no Hessian, no AWQ scale, no GPTQ; the sequential GPTQ of every later layer runs on outputs of layers whose
+  gates are BF16. AWQ group on GDN layers: input_layernorm -> {in_proj_qkv, in_proj_z} (inspected module linear_attn with
+  the BF16 gates inside). 150 quantized linears per width (r1: 186). Jobs E-0061-quant-w{4,3,2}-r2, rc 0; time W4 320 s,
+  W3 159 s, W2 320 s (W4 and W2 shared GPU 2). RTN reference sets also keep the gates BF16 (code/e61.py KEEP_BF16).
+- Resident bytes count the gates as BF16: decoder-linear params 1,371,537,408 (r1 1,372,717,056); the 1,179,648 gate params
+  (18 GDN layers x 2 x 16 heads x 2048) moved to the BF16 remainder. W4 linear bytes change by ~2 MB (of 1.75 GB).
+- **Reconstruction error with vs without the gates quantized** (code/compare_r1r2.py -> results/qweights/r1_vs_r2.md/.json;
+  per-linear tr(ΔW H ΔWᵀ)/tr(W H Wᵀ) on each run's own calibration inputs, mean over layers; r1 = gates W-bit, r2 = gates BF16):
+  | type | W4 r1 / r2 | W3 r1 / r2 | W2 r1 / r2 |
+  |---|---|---|---|
+  | GDN in_proj_a | 0.00149 / BF16 | 0.00717 / BF16 | 0.0527 / BF16 |
+  | GDN in_proj_b | 0.00168 / BF16 | 0.00779 / BF16 | 0.0403 / BF16 |
+  | GDN in_proj_qkv | 0.00169 / 0.00170 | 0.00813 / 0.00819 | 0.0551 / 0.0555 |
+  | GDN in_proj_z | 0.00111 / 0.00112 | 0.00534 / 0.00539 | 0.0342 / 0.0342 |
+  | GDN out_proj | 0.00715 / 0.00716 | 0.0315 / 0.0314 | 0.136 / 0.136 |
+  | attn q / k / v | 0.00096 / 0.00403 / 0.00419 vs 0.00096 / 0.00404 / 0.00419 | 0.00479 / 0.0189 / 0.0187 vs 0.00473 / 0.0188 / 0.0187 | 0.0371 / 0.109 / 0.106 vs 0.0384 / 0.111 / 0.106 |
+  | attn o_proj | 0.00694 / 0.00693 | 0.0320 / 0.0320 | 0.144 / 0.143 |
+  | mlp gate / up / down | 0.00206 / 0.00503 / 0.00599 vs 0.00206 / 0.00504 / 0.00599 | 0.00985 / 0.0238 / 0.0274 vs 0.00985 / 0.0237 / 0.0273 | 0.0682 / 0.143 / 0.128 vs 0.0674 / 0.142 / 0.127 |
+  Block-output relative MSE (quantized vs BF16 layer, same inputs), r1 / r2:
+  | stat | W4 | W3 | W2 |
+  |---|---|---|---|
+  | median | 0.00305 / 0.00304 | 0.0149 / 0.0148 | 0.101 / 0.102 |
+  | mean | 0.00376 / 0.00376 | 0.0178 / 0.0178 | 0.112 / 0.112 |
+  | max (= layer 0, GDN) | 0.0120 / 0.0120 | 0.0551 / 0.0550 | 0.343 / 0.343 |
+  | last layer | 0.00237 / 0.00238 | 0.0105 / 0.0106 | 0.0480 / 0.0474 |
+  The gate linears' own output errors in r1 were of the same order as in_proj_qkv at every width; removing them changes the
+  block-output MSE by < 1% relative at every width (the gates are 16-wide outputs; the block MSE is dominated by the other
+  linears). Downstream task effect: smoke PPL W2/KV2 windows 0-1 161.7 / 167.4 (r2) vs 150.6 / 158.0 (r1); W4/KV4
+  10.148 / 8.399 vs 10.148 / 8.402 (2 windows only; the full run gives the per-task picture).
+
+## Step 1 (r1, discarded): gates quantized (results/discarded_r1/qweights/w{4,3,2}_meta.json)
 - Quantizer: AWQ scale search (search_tf5 auto_scale formula: n_grid 20, s = mean|x|^ratio normalised, RTN fake quant of
   W·s, loss = MSE of the inspected module output; no clipping) followed by GPTQ (search_tf5 quant/gptq.py GPTQ_METHOD +
   Quantizer, asymmetric, group 128, percdamp 0.01, act_order False = project default) on W·diag(s) with H' = diag(1/s) H
@@ -54,7 +93,17 @@ score.py -> verdict.json). It exits non-zero without finalize.done if any cell i
 - Weight-space relative error (Frobenius, all linears): AWQ+GPTQ W3 0.278 vs RTN W3 0.227; RTN W2 0.532 (GPTQ trades weight
   error for output error).
 
-## Sanity and smoke (details: results/smoke/smoke.md, results/sanity/unit.json)
+## Sanity and smoke
+**r2 (exec_3, current; results/smoke/smoke.md):** smoke 2 items x 4 tasks x 3 cells (w16_kv16_bf16, w4_kv4_s8ef, w2_kv2_s8ef)
+on the r2 weights, all steps rc 0. MK-NIAH bf16 2/2, W4/KV4 2/2, W2/KV2 0/2 malformed; lookup bf16 2/2, W4/KV4 2/2, W2/KV2 0/2
+malformed; GSM8K 0/2 in all three (5 of 6 at the 4096 cap, 1 wrong_number); PPL bf16 9.749 / 8.080, W4/KV4 10.148 / 8.399,
+W2/KV2 161.7 / 167.4. score.py on the smoke: verdict "none", problem "no ```predictions block" (engineering prereg),
+lock_ok true (prereg r2 sha 72d8934b...). Known-answer contrast: PPL loss by hand +0.0394 / +2.9197 = finalize +0.039 /
++2.920; MK-NIAH W2/KV2 0/2 vs 2/2 -> -1.000. Code hash 24c5c467f3de1ced46abd0648a9d3029325e364fed100953146dfe7bc9e86abf
+(without __pycache__ 77098dfe6564201d...).
+Registered sanity is unchanged by r2 (BF16 cell, no quantized weights); results/sanity/ from exec_2.
+
+**r1 (exec_2; results/discarded_r1/smoke/, results/sanity/unit.json):**
 - Registered sanity: W16/KV16/BF16 on E-0059's seeds: MK-NIAH 16K 100/100 = 1.00 (E-0059 1.00), lookup 8K 99/100 = 0.99
   (E-0059 0.99; the miss is a wrong_record), tolerance 3 pp: pass. GSM8K S8EF vs 0.290 (Wilson 95% [0.231, 0.357]): pending
   in the full run (cell w16_kv16_s8ef).
@@ -74,6 +123,16 @@ score.py -> verdict.json). It exits non-zero without finalize.done if any cell i
   finalize; launched the 4 full jobs. Files: experiments/E-0061/{report.md, jobs.jsonl, code/*, results/qweights/*,
   results/sanity/*, results/smoke/*, results/seeds.json, results/logs/*}; outside the project root:
   /SSD/actquant_rloop/E-0061/qweights/w{4,3,2}.safetensors. No file outside E-0061 edited (search_tf5, E-0054/58/59 read only).
+
+- 2026-12-09 · exec_3 · fix round for prereg r2: gates in_proj_a / in_proj_b kept BF16 in awqgptq61.py and e61.py;
+  r1 outputs moved to results/discarded_r1/ (full/, smoke/, logs/, qweights/ metas) and the r1 weights to
+  /SSD/actquant_rloop/E-0061/qweights/discarded_r1/; re-quantized W4 / W3 / W2 (3 jobs); r1-vs-r2 reconstruction table;
+  PPL OOM fix (lazy weight sets, sliced CE); re-smoke; relaunched 4 full jobs (-r2). Files: experiments/E-0061/{report.md,
+  jobs.jsonl, code/awqgptq61.py, code/e61.py, code/ppl61.py, code/launch.sh, code/finalize.sh, code/smoke61.sh (new),
+  code/compare_r1r2.py (new), results/qweights/{w4,w3,w2}_meta.json, results/qweights/r1_vs_r2.{md,json},
+  results/smoke/*, results/logs/E-0061-*-r2.log, results/discarded_r1/*}; outside the project root:
+  /SSD/actquant_rloop/E-0061/qweights/w{4,3,2}.safetensors (new) and discarded_r1/ (moved r1 files). No kit file,
+  search_tf5 or other experiment edited.
 
 ## Breakdown and outputs
 Pending the full run (finalize writes tables.md: per task x cell accuracy / PPL with paired loss vs BF16, failure types,
@@ -98,12 +157,27 @@ depth deciles, bytes per regime, Pareto fronts, equal-memory neighbours; outputs
    seconds per item are the cell's answer phase plus its share of the prefill (rows carry sec_prefill_shared and n_cells_shared).
 5. Bytes: the S8EF error-feedback residual is a full-size fp32 buffer in the E-0054 implementation (4 bytes per state
    value, more than the BF16 state); bytes.json lists it separately and the totals are given with and without it.
+6. (r2) The two RTN g128 reference cells (rtn3 / rtn4) also keep in_proj_a / in_proj_b BF16, so they differ from the
+   AWQ+GPTQ cells only in the quantizer (prereg r2 names the BF16 gates for the quantized weights; it does not single out
+   the RTN cells). In a deployed fold of the AWQ scale into input_layernorm, the BF16 gate columns would be multiplied by
+   1/s in BF16; the simulation leaves them untouched (exact up to BF16 rounding).
 None of these changes what the (absent) win / kill rows compare.
 
 ## Problems / what a fix round needs
-- launch.sh's header comment says "5 detached jobs"; it launches 4 (GSM8K split in two + MK-NIAH + lookup-then-PPL), as listed above.
+- (r1, fixed in r2) E-0061-lookup-ppl died in ppl61.py with CUDA OOM (F.cross_entropy on 1024 x 248K fp32 logits while the
+  GSM8K bs-200 job held 75 GB of GPU 5 and the PPL process held all six weight sets): end line rc 1 at 1796800671, lookup
+  rows had completed. r2 ppl61.py holds one weight set at a time and computes CE in 256-row slices; values identical
+  (BF16 smoke PPL equals r1's to 4 decimals).
+- launch.sh header now says 4 jobs (was "5").
 
 ## Cleanup
+**exec_3:** deleted nothing of value: r1 outputs kept on purpose in results/discarded_r1/ (11 MB: the r1-vs-r2 table reads its
+w*_meta.json; partial rows of the stopped jobs, as the brief asks) and the r1 weights in
+/SSD/actquant_rloop/E-0061/qweights/discarded_r1/ (7.7 GB; deleted by code/finalize.sh after a successful finalize, as the
+brief asks). The smoke driver log moved into results/smoke/. r2 weights (7.7 GB) are read by the running jobs.
+No background process of mine besides the 4 registered jobs.
+
+**exec_2:**
 - Deleted: scratch quantization smoke (/tmp/claude-0/.../scratchpad/qw, 437 MB), GSM8K timing probe rows (212 KB), an
   inspection script, the synthetic known-answer folder.
 - Left on purpose: /SSD/actquant_rloop/E-0061/qweights (7.7 GB; the running jobs read it and the audit / next experiments

@@ -40,7 +40,8 @@ for c in want:
     k = wkey(CELLS[c])
     if k not in wkeys:
         wkeys.append(k)
-ws = WeightSets(model, wkeys)
+ws = WeightSets(model, wkeys, lazy=True)
+want = sorted(want, key=lambda c: wkeys.index(wkey(CELLS[c])))  # one weight set on the GPU at a time
 fname = os.path.join(a.out, "rows_ppl.jsonl")
 done = set()
 if os.path.exists(fname):
@@ -62,10 +63,11 @@ for c in want:
             for s in range(0, a.seq, a.chunk):
                 e = min(s + a.chunk, a.seq)
                 out = model(input_ids=w[None, s:e], past_key_values=cache, use_cache=True)
-                lg = out.logits[0].float()
+                lg = out.logits[0]
                 tgt_end = min(e + 1, a.seq)
                 k = tgt_end - (s + 1)
-                nll = F.cross_entropy(lg[:k], w[s + 1:tgt_end], reduction="sum").item()
+                nll = sum(F.cross_entropy(lg[q:min(q + 256, k)].float(), w[s + 1 + q:s + 1 + min(q + 256, k)],
+                                          reduction="sum").item() for q in range(0, k, 256))  # 256-row slices (r1 OOM)
                 tot += nll
                 cnt += k
                 per_chunk.append(round(nll / k, 5))
