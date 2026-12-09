@@ -259,6 +259,24 @@
   "resident_bits_per_state_value": 6.9296875,
   "state_bytes": 4087296.0
  },
+ "trace/4b_trace_fp": {
+  "mean_nll": 0.10776007175445557,
+  "n": 2,
+  "mean_top1_tgt": 0.99609375,
+  "resident_bits_per_state_value": null
+ },
+ "trace/4b_trace_gga4": {
+  "mean_nll": 0.12682867795228958,
+  "n": 2,
+  "mean_top1_tgt": 0.974609375,
+  "resident_bits_per_state_value": 4.746744632720947
+ },
+ "trace/4b_trace_stepquant4": {
+  "mean_nll": 0.14191784337162971,
+  "n": 2,
+  "mean_top1_tgt": 0.94921875,
+  "resident_bits_per_state_value": 4.542154788970947
+ },
  "acceptance": [
   {
    "baseline": "HybridQuant GSM8K fp",
@@ -397,6 +415,26 @@
    "interval": null,
    "reproduced": null,
    "note": "no published 2B value"
+  },
+  {
+   "baseline": "StateQuant gga4 trace NLL vs E-0049 GGA@4",
+   "model": "4b",
+   "published": null,
+   "ours": 0.12682867795228958,
+   "n": 2,
+   "interval": null,
+   "reproduced": null,
+   "note": "null"
+  },
+  {
+   "baseline": "StateQuant stepquant4 trace NLL vs E-0049 GGA@4",
+   "model": "4b",
+   "published": null,
+   "ours": 0.14191784337162971,
+   "n": 2,
+   "interval": null,
+   "reproduced": null,
+   "note": "null"
   }
  ]
 }

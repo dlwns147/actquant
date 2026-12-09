@@ -176,3 +176,9 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5  3348.2s] window matv2_1 0 2 0.03489565 last512 0.0421841
 [obj_tf5  3370.4s] window matv2_1 0 3 0.03567731 last512 0.02240785
 [obj_tf5  3392.5s] window matv2_1 0 4 0.02949598 last512 0.03197474
+[obj_tf5  3414.7s] window matv2_1 0 5 0.03570114 last512 0.0310981
+[obj_tf5  3436.8s] window matv2_1 0 6 0.03217407 last512 0.03206532
+[obj_tf5  3458.9s] window matv2_1 0 7 0.02605574 last512 0.02784334
+[obj_tf5  3481.5s] window matv2_1 0 8 0.03010962 last512 0.03477258
+[obj_tf5  3503.6s] window matv2_1 0 9 0.03117554 last512 0.04079443
+[obj_tf5  3525.8s] window matv2_1 0 10 0.031486 last512 0.02849989

@@ -44,3 +44,17 @@ The first 4B smoke (E-0054-smoke-4b) ended rc 14: STEPQuant's calibration ran it
 `calibrate` calls `finalize()` with the default device='cpu'); after 20+ min at 3300 % CPU and 0 % GPU it was killed
 (pid 42519). Fix in code/trace_nll.py only: `q.finalize = partial(q.finalize, device="cuda")` (the repo's fused fit on
 CUDA). Partial rows of the killed attempt: trace_killed_4b.jsonl.txt / .log (fp and gga4 on 2 items, not used).
+
+Rerun E-0054-smoke-trace-4b (rc 0): 2 items x first 256 generated tokens, mean NLL per item
+| arm | idx 0 | idx 1 | resident bits / state value | calibration |
+|---|---|---|---|---|
+| fp (unpatched, cached decode) | 0.12656 | 0.08896 | - | - |
+| gga4 (statequant `sq.gga(4)`) | 0.15802 | 0.09564 | 4.747 | 279 s (32 x 2048 WikiText-2 train, fwd + bwd) |
+| stepquant4 (statequant preset `stepquant4`) | 0.17301 | 0.11083 | 4.542 | 452 s (same 32 x 2048 tokens, fit on CUDA) |
+Parity with E-0049's fp arm on the same item: E-0049 idx 0 nll over tokens 0-255 = 0.12565 vs ours 0.12656.
+
+## Code hash
+`find code -type f | sort | xargs sha256sum | sha256sum` (inside experiments/E-0054):
+- at the passing smoke (all scorers final): 327d435de98c9e44c36cd31aa73282b6848091f740d5ea4dc997c4380e274035
+- at launch: 44d8077793e48a898c8f793281cad59f5017b3d99326a05906d17a3a28d91e9f (differs only in code/launch.sh: split
+  into gpu3 / gpu4 parts and an `if` for the trace line; no scorer file changed after the smoke)

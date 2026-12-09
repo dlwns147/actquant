@@ -1,27 +1,100 @@
 status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0054
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
+
+Full run launched 2026-12-09 ~00:06 UTC (after the smoke passed). 11 detached jobs on gs15 (container 163f1ef530de):
+
+| run id | GPU | pid | what |
+|---|---|---|---|
+| E-0054-gsm8k-4b-fp / -kv4 / -s8 / -s8ef | 3 | 55486 / 55500 / 55514 / 55531 | hybridquant run_gsm8k.py, 200 problems, published settings |
+| E-0054-niah-pace-4b | 3 | 55545 | NIAH 16K 50 prompts x {fp, KV2}, then PACE 32K PPL {none, pace48} |
+| E-0054-gsm8k-2b-fp / -kv4 / -s8 / -s8ef | 4 | 56630 / 56644 / 56658 / 56672 | same, Qwen3.5-2B |
+| E-0054-niah-pace-2b | 4 | 56686 | same, 2B |
+| E-0054-trace-4b | 4 | 56700 | trace NLL, 50 E-0049 items x {fp, gga4, stepquant4} |
+
+Expected wall time (from the smoke): 4B GSM8K about 25 batches x ~470 s = ~3.3 h (the long pole); 2B GSM8K ~1.7 h;
+trace ~3 h. GPU time is about 2 GPUs x ~3.5 h = ~7 GPU-h of the 16 budgeted (the GPUs are shared by the concurrent jobs).
+**Next call:** once every run id has a `done` line in jobs.jsonl: `bash experiments/E-0054/code/finalize.sh` (writes
+results/per_unit.jsonl, outputs.jsonl, metrics.json, acceptance.md, finalize.done), then
+`python scripts/score.py experiments/E-0054 --out experiments/E-0054/verdict.json`, then fill "Breakdown and outputs".
 
 ## Milestones
-- [x] code written: code/{env.sh,sanity.py,smoke.sh,pace_ppl.py,trace_nll.py,finalize.py,finalize.sh,launch.sh,port_hybridquant.patch,configs/*.yaml}; repos cloned to /SSD/actquant_rloop/E-0054/{hybridquant@5032cac,StateQuant@71d6db6}
-- [x] sanity test: identity quantizers equal BF16 exactly on 2B and 4B (max |logit diff| 0.0, prefill + 32 greedy decode steps); hybridquant hook coverage PASS (results/smoke/sanity_*.jsonl). BF16 GSM8K 4B within 0.05 of 0.600: full run only (smoke n=5)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written: code/{env.sh, job.sh, sanity.py, smoke.sh, pace_ppl.py, trace_nll.py, diag_ppl_ref.py, finalize.py,
+  finalize.sh, known_answer.py, launch.sh, port_hybridquant.patch, configs/*.yaml}. Repos cloned to
+  /SSD/actquant_rloop/E-0054/{hybridquant @5032cac, StateQuant @71d6db6}
+- [x] sanity test: the identity quantizers equal BF16 exactly on 2B and 4B (max |logit diff| 0.0 over prefill + 32
+  greedy decode steps; hybridquant 16/16 with hooks installed; statequant Identity with a no-buffer schedule).
+  hybridquant hook coverage PASS (every attention and GDN layer). The BF16 GSM8K 4B check (within 0.05 of 0.600) needs
+  the full run (smoke n=5: 0.80).
+- [x] smoke through the production scorers (5 units per arm; trace 2 items x 256 tokens): results/smoke/smoke.md,
+  per_unit.jsonl (112 rows), metrics.json, acceptance.md; `score.py --results results/smoke` rc 0, verdict "none",
+  only problem "no ```predictions block" (engineering prereg, no win/kill rows), lock_ok true. Known-answer contrast
+  PASS (results/smoke/known_answer.json). Code hash at the passing smoke 327d435de98c9e44…; at launch 44d80777…
+  (launch.sh only).
+- [x] full run launched (run ids above, jobs.jsonl)
+- [ ] done
+
+## Port to the transformers 5.26 stack (every change)
+- hybridquant: `scripts/run_niah.py` and `src/hybridquant/data.py`: `load_dataset("Salesforce/wikitext", …)` ->
+  `load_dataset("wikitext", …)` (the offline cache only has the `wikitext` id; same WikiText-2 raw data).
+  code/port_hybridquant.patch. Nothing else: its cache hooks (`DynamicLayer.update`,
+  `LinearAttentionLayer.update_recurrent_state`, `is_recurrent_states_initialized`) exist unchanged in 5.26.
+- StateQuant: no source change. In code/trace_nll.py the STEPQuant `finalize` is called with device="cuda" (statequant's
+  `calibrate` calls it with the CPU default, a >20 min CPU fit; the repo provides the CUDA fit).
+- Environment: no flash-linear-attention / causal-conv1d in the container, so both repos run on transformers' reference
+  PyTorch GDN path (the papers used fla kernels). Hub kernels off (offline). Models loaded from local paths
+  (4B: /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B, 2B: /SSD/huggingface/Qwen/Qwen3.5-2B), bf16, sdpa.
+
+## Smoke values (n = 5 per arm; not a result)
+| arm | 4B | 2B |
+|---|---|---|
+| GSM8K fp / kv4 / s8 / s8ef | 0.80 / 0.60 / 0.40 / 0.20 | 0.20 / 0.20 / 0.00 / 0.00 |
+| GSM8K 4096-token cap hits (of 5) | 4 / 2 / 3 / 4 | 4 / 5 / 5 / 5 |
+| NIAH 16K fp / KV2 | 5/5 / 5/5 | 5/5 / 3/5 |
+| 32K PPL none / PACE-4/8 (1 window) | 11.505 / 10.433 | 10.410 / 11.547 |
+| trace NLL fp / gga4 / stepquant4 (2 items, 256 tok) | 0.1078 / 0.1268 / 0.1419 | - |
+
+Facts to carry into the full-run reading:
+- 4B BF16 32K PPL on WikiText-103 test is 11.50 in this protocol, against the PACE paper's 7.687 for PACE-4/8; on the
+  smoke window PACE-4/8 has a lower PPL than BF16 on 4B (10.43 < 11.50) and a higher one on 2B. StateQuant ships no 32K
+  PPL script, so code/pace_ppl.py follows its examples/presets_loss.py prompt path (corpus WikiText-103 test, calibration
+  on the first 8 x 2048 tokens). The unpatched forward equals statequant Identity in 256- and 4096-token pieces exactly
+  (results/smoke/diag_ppl_ref.jsonl), so the chunked path is not the cause.
+- The published GSM8K BF16 accuracy of 0.600 comes with 97/200 cap hits at 4096 tokens (published rows).
+- statequant's DEFAULT Schedule is not an identity (int8 k/v decode buffer): Identity under it moves 4B logits by up to
+  28.6 and changes greedy tokens.
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
+- 2026-12-08/09 exec_1: cloned both repos to /SSD/actquant_rloop/E-0054, ported (one dataset id), wrote code/, sanity +
+  smoke (rerun of the trace part after the STEPQuant CPU-fit stall), known-answer contrast, launched the 11 registered
+  jobs on GPUs 3/4. Files changed: experiments/E-0054/{report.md, jobs.jsonl, code/*, results/smoke/*, results/logs/*};
+  outside the project root: /SSD/actquant_rloop/E-0054/hybridquant/{scripts/run_niah.py, src/hybridquant/data.py}
+  (port patch; clone only).
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+(after finalize: per model x arm x task x length; GSM8K failure types from outputs.jsonl `failure`
+(cap_hit_no_answer / no_answer / loop / wrong_answer), token counts and cap hits vs the published rows on the same
+problems; NIAH per depth; PPL per window; trace NLL per item and per token bin vs E-0049 GGA@4.)
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+- Trace NLL: E-0049 scored with one full-sequence forward and its own per-token write-back; here the same tokens go
+  through the cache one decode call per token under statequant's apply (the published method's path). FP parity on
+  item 0 over 256 tokens: ours 0.12656 vs E-0049 0.12565. Calibration of GGA as its docstring (32 x 2048 WikiText-2
+  train); STEPQuant uses the same 32 x 2048 tokens (the repo gives no STEPQuant calibration set). STEPQuant preset
+  `stepquant4` rounds every state write including prompt tokens; GGA rounds at the prompt end and every decoded token.
+- NIAH: only the 16K context and the fp / KV2 cells of the published config are run (the registered arm is KV2 16K).
+- PACE 32K PPL: protocol written here (no repo script), see above; does not change the arm.
+- GSM8K: batch 8 as published; 4 cells share one GPU (results do not depend on co-location; sampling RNG is seeded
+  per batch by the repo).
+- GPU type differs from the papers (RTX PRO 6000 Blackwell vs A100), and the GDN path is the PyTorch reference, not fla.
 
 ## Problems / what a fix round needs
-- (in progress) smoke E-0054-smoke-4b / -2b running on GPUs 3 / 4
+- None open. A smoke job (E-0054-smoke-4b) ended rc 14 by my kill of its stalled STEPQuant CPU fit; fixed and re-smoked
+  (E-0054-smoke-trace-4b rc 0).
+- GPU 4 was briefly taken by E-0055's smoke while my smoke ended; the 2B / trace jobs were launched after it was free
+  again (0 MiB).
 
 ## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
+- Deleted: scratchpad known-answer folder (/tmp/claude-0/…/scratchpad/ka54, < 1 MB). No other temporary files created.
+- Left on purpose: /SSD/actquant_rloop/E-0054 (58 MB, the two repo clones; the running jobs import them; delete after
+  finalize); results/smoke/trace_killed_4b.{jsonl.txt,log} (cited in smoke.md); all logs, smoke outputs and jobs.jsonl.

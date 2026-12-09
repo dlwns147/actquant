@@ -10,7 +10,7 @@ Updated: 2026-12-09 07:25 KST
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-008 answer.
 - Runs (23:25 UTC): GPU 0,1,6 E-0051 full (3 shards) -> finalize.sh (acceptance.json) -> audit. GPU 2 E-0044-full (~2.5 h)
   -> finalize, verdict = results/registered_verdict.json (calls/pi_scoring_note.md) -> audit. GPU 5 E-0038-full-tf5
-  (~2 h; distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> score -> audit. GPU 3,4 E-0054 exec_1 (Opus:
+  (~2 h; distinct picks -> HOLD, calls/pi_launch3_disposition.md) -> score -> audit. GPU 3,4 E-0054 RUNNING 11 jobs (~3.5 h; then finalize.sh + score.py, breakdown) (Opus:
   reproduce HybridQuant / GGA / PACE on 2B + 4B, engineering). E-0053 done (feasibility holds for pooled
   knapsack-vs-s0le at 5.762) -> E-0055 LOCKED (review_6 ok after 5 revisions) -> exec_1 Opus on GPU 7: code + fixtures + smoke + full scoring.
 - GPU 7 = E-0055; further hybrid work blocked until Q-008 (hybrid stack + baselines, proposal.md in scouts/261208-2245-hybrid-components) is

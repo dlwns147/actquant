@@ -102,3 +102,11 @@
 {"metric": "ppl32k_window_nll", "group": "4b_ppl32k_pace48", "unit": "wt103test_w0", "value": 2.3450060274056215, "by": {"model": "4b", "arm": "pace48", "task": "ppl", "length": "32768"}}
 {"metric": "ppl32k_window_nll", "group": "2b_ppl32k_none", "unit": "wt103test_w0", "value": 2.342738925357448, "by": {"model": "2b", "arm": "none", "task": "ppl", "length": "32768"}}
 {"metric": "ppl32k_window_nll", "group": "2b_ppl32k_pace48", "unit": "wt103test_w0", "value": 2.4463844328421125, "by": {"model": "2b", "arm": "pace48", "task": "ppl", "length": "32768"}}
+{"metric": "trace_nll", "group": "4b_trace_fp", "unit": "math500_0", "value": 0.12656009197235107, "by": {"model": "4b", "arm": "fp", "task": "math500_trace", "length": "256"}}
+{"metric": "trace_nll", "group": "4b_trace_fp", "unit": "math500_1", "value": 0.08896005153656006, "by": {"model": "4b", "arm": "fp", "task": "math500_trace", "length": "256"}}
+{"metric": "trace_nll", "group": "4b_trace_E0049_gga4", "unit": "math500_0", "value": 0.18196535110473633, "by": {"model": "4b", "arm": "E0049_gga4", "task": "math500_trace", "length": "2048"}}
+{"metric": "trace_nll", "group": "4b_trace_E0049_gga4", "unit": "math500_1", "value": 0.09982147812843323, "by": {"model": "4b", "arm": "E0049_gga4", "task": "math500_trace", "length": "2048"}}
+{"metric": "trace_nll", "group": "4b_trace_gga4", "unit": "math500_0", "value": 0.15801984071731567, "by": {"model": "4b", "arm": "gga4", "task": "math500_trace", "length": "256"}}
+{"metric": "trace_nll", "group": "4b_trace_gga4", "unit": "math500_1", "value": 0.09563751518726349, "by": {"model": "4b", "arm": "gga4", "task": "math500_trace", "length": "256"}}
+{"metric": "trace_nll", "group": "4b_trace_stepquant4", "unit": "math500_0", "value": 0.1730082780122757, "by": {"model": "4b", "arm": "stepquant4", "task": "math500_trace", "length": "256"}}
+{"metric": "trace_nll", "group": "4b_trace_stepquant4", "unit": "math500_1", "value": 0.11082740873098373, "by": {"model": "4b", "arm": "stepquant4", "task": "math500_trace", "length": "256"}}

@@ -5,3 +5,10 @@ PASS semantic + literal, only jointly -> WIN via J, f_S = f_L = 0: verdict WIN p
 PASS straddling interval -> HOLD: verdict HOLD passed=[] gap_raw=60 f_S=0.333[0.193,0.483] d_S=0.333[0.193,0.483] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=0.333[0.193,0.483] d_J=0.333[0.193,0.483]
 PASS raw net 19 -> HOLD (precondition): verdict HOLD passed=[] gap_raw=19 f_S=1.000[1.000,1.000] d_S=1.000[1.000,1.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=1.000[1.000,1.000]
 PASS review_5 overshoot -> d = 0, not WIN: verdict HOLD passed=[] gap_raw=58 f_S=1.000[1.000,1.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[1.000,1.000] d_J=0.000[0.000,0.000]
+PASS review_4 wrong-arm -> d ~ 0, not WIN: verdict HOLD passed=[] gap_raw=50 f_S=1.000[0.610,1.664] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[0.610,1.664] d_J=0.000[0.000,0.000]
+PASS review_4 partial semantic -> HOLD, not KILL: verdict HOLD passed=[] gap_raw=100 f_S=0.340[0.226,0.453] d_S=0.340[0.226,0.453] f_L=-0.340[-0.536,-0.200] d_L=0.000[0.000,0.000] f_J=0.000[-0.228,0.174] d_J=0.340[0.226,0.453]
+PASS review_3 new discordance -> f high, d ~ 0, not WIN: verdict HOLD passed=[] gap_raw=40 f_S=1.000[0.570,1.730] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=1.000[0.570,1.730] d_J=0.000[0.000,0.000]
+     (reported full-offset calibration f_vs_raw: full_S 1.000, full_L 0.000)
+PASS review_2 common bias -> f ~ 0, not WIN: verdict KILL passed=[] gap_raw=90 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=0.000[0.000,0.000] d_J=0.000[0.000,0.000]
+PASS refit SE exceeds margins -> wide interval, not WIN: verdict HOLD passed=[] gap_raw=60 f_S=0.650[-2.147,0.855] d_S=0.600[0.143,0.804] f_L=0.183[-2.140,0.283] d_L=0.367[0.149,0.545] f_J=-0.167[-3.522,-0.295] d_J=0.367[0.081,0.530]
+fixtures: 12/12 passed (B=10000)

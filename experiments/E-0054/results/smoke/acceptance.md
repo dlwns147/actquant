@@ -12,3 +12,5 @@
 | HybridQuant NIAH 16K KV2 | 2b | - | 0.6000 | 5 | - | None | no published 2B value |
 | PACE-4/8 32K PPL | 4b | 7.687 | 10.4333 | 1 | [7.533, 7.841] | False |  |
 | PACE-4/8 32K PPL | 2b | - | 11.5465 | 1 | - | None | no published 2B value |
+| StateQuant gga4 trace NLL vs E-0049 GGA@4 | 4b | - | 0.1268 | 2 | - | None | null |
+| StateQuant stepquant4 trace NLL vs E-0049 GGA@4 | 4b | - | 0.1419 | 2 | - | None | null |

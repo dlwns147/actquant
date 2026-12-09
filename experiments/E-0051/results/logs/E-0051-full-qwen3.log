@@ -48,3 +48,4 @@ QEFT CUDA kernel extension is not installed.
 [run51] knap7 json 41/200 2180s exact fake/packed 41.0/41.0
 [run51] knap7 json 61/200 2292s exact fake/packed 61.0/61.0
 [run51] knap7 json 81/200 2405s exact fake/packed 81.0/81.0
+[run51] knap7 json 101/200 2518s exact fake/packed 101.0/101.0
