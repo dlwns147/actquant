@@ -1,0 +1,3 @@
+# Areas (from process/frontier.md, 2026-12-09)
+- Goal 3 (per-benchmark score): row 1 MINCE (arXiv:2606.22826; subset evaluation, large per-benchmark error, e.g. IFEval 8.17), row 2 affine first-token margin model (arXiv:2608.06564; decision-flip prediction), and the open point "per-task rank agreement within a memory cap for joint W+KV configurations with locked selections before fresh HELMET / LongBench verdicts".
+- Goal 2 (dense search): rows 1-3 HqeKV / MultiAlloc / QEvict limits (KV-only with weights fixed; no common peak; workload reversal) and the open point "search over per-linear W, per-layer K/V bits and pruning that beats grid and the unchanged knapsack at matched total peak 16-128K".
