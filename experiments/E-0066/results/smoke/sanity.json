@@ -1,0 +1,60 @@
+{
+ "bf16": [
+  {
+   "idx": 51,
+   "len_short": 1024,
+   "len_long_trunc": 1024,
+   "n_diff_positions": 0,
+   "first_diff": null,
+   "ftype_short": "cap_open_think",
+   "ftype_trunc": "cap_open_think",
+   "ans_short": null,
+   "ans_trunc": null,
+   "pass": true
+  },
+  {
+   "idx": 156,
+   "len_short": 1024,
+   "len_long_trunc": 1024,
+   "n_diff_positions": 0,
+   "first_diff": null,
+   "ftype_short": "cap_open_think",
+   "ftype_trunc": "cap_open_think",
+   "ans_short": null,
+   "ans_trunc": null,
+   "pass": true
+  }
+ ],
+ "kv2": [
+  {
+   "idx": 51,
+   "len_short": 1024,
+   "len_long_trunc": 1024,
+   "n_diff_positions": 0,
+   "first_diff": null,
+   "ftype_short": "cap_open_think",
+   "ftype_trunc": "cap_open_think",
+   "ans_short": null,
+   "ans_trunc": null,
+   "pass": true
+  },
+  {
+   "idx": 156,
+   "len_short": 1024,
+   "len_long_trunc": 1024,
+   "n_diff_positions": 0,
+   "first_diff": null,
+   "ftype_short": "cap_open_think",
+   "ftype_trunc": "cap_open_think",
+   "ans_short": null,
+   "ans_trunc": null,
+   "pass": true
+  }
+ ],
+ "prompt_tails": {
+  "think": "|im_end|>\n<|im_start|>assistant\n<think>\n",
+  "nothink": "|im_start|>assistant\n<think>\n\n</think>\n\n"
+ },
+ "prompt_ok": true,
+ "pass": true
+}
