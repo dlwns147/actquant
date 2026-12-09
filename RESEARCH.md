@@ -42,4 +42,3 @@ Updated: 2026-12-09 13:00 KST
 - 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).
 - 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.
 - 12-08/09 · E-0048 done, audit pass but locked parity criteria not met (48/48); packed allowed only where E-0051 shows metric-level equivalence.
-- 12-08 · E-0047 hold (feasibility): C-0145 parked, C-0146 needs a faithful GGA (E-0049).
