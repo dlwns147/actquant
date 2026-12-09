@@ -1,0 +1,3 @@
+# Dispositions (PI 22:30)
+- K1 = PI-13 (role-based per-layer hybrid KV): Codex REJECT incremental (address signal lives in a recurrent block, gives no K/V split for attention readers; win rule can pass when KVTuner wins; G-0168 revive_if not met). Not adopted; "per-layer by measured damage" alone is KVTuner, not resent.
+- K2 = 5XG8 K1 (lossy state restores accumulate damage in KV over turns): Codex PARK strong, Claude REJECT incremental (near-lossless codecs already survive ~96 restores, ~0.3-0.7 points for an allocator; h trend anchored at zero by construction; share denominator includes the live window). Cautious verdict; not adopted.
