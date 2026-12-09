@@ -572,3 +572,5 @@ QEFT CUDA kernel extension is not installed.
 [e55] knapsack icl_clinic150 i=29 gold=111 argmax=111 gen=' 111\n\n' parsed=111 t=2.1+19.7s cf 2.1+19.7s gen 2.4s
 [e55] knapsack icl_clinic150 i=30 gold=76 argmax=76 gen=' 76\n\n' parsed=76 t=2.1+19.6s cf 2.1+19.7s gen 2.4s
 [e55] knapsack icl_clinic150 i=31 gold=140 argmax=140 gen=' 140\n\n' parsed=140 t=2.1+19.8s cf 2.2+19.9s gen 2.5s
+[e55] knapsack icl_clinic150 i=32 gold=99 argmax=99 gen=' 99\n\n' parsed=99 t=2.1+19.8s cf 2.1+19.9s gen 2.4s
+[e55] knapsack icl_clinic150 i=33 gold=35 argmax=35 gen=' 35\n\n' parsed=35 t=2.1+19.9s cf 2.1+19.9s gen 2.4s

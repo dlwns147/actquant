@@ -90,3 +90,4 @@
 - Review 3 issue 1: accepted — availability judged at both lengths independent of spend testability; parking for lack
   of events needs both lengths to close by availability; the equal-spend gate only governs the rescue comparison.
 - Revision 3: 2026-12-09 03:2x, the review 3 fix as the reviewer wrote it (before any data).
+- Reviewed: review_4, sha256 2057c2881fa6bcb1d5f24bfabd66ea0e67812956d84a09eb253256d37ea14e67
