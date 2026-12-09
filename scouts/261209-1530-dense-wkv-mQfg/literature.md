@@ -1,0 +1,136 @@
+# Literature map: KV cache quantization; mixed-precision allocation; weight quantization; KV cache eviction; long-context reasoning
+
+17 papers (newest 2026-12); showing 17. Ids listed here need not be searched again.
+
+- arXiv:2612.04275 (2026-12) Who Should Share a Scale? Correction-Aware Token Regrouping for Multimodal KV Cache Quantization
+  - result: Regrouping changes reconstruction and correction | evidence: Matched-bit benchmark comparisons
+  - assumption: Cached key tokens share block scales
+  - endpoint: Multimodal generation
+  - open: Reconstruction and corrected attention quality can disagree
+- arXiv:2611.11079 (2026-11) When Calibration Data Matter in Sub-4-Bit Language Model Quantization
+  - result: Task-informed calibration improved two-bit SignRound V2 by 1.83 points averaged across ten tasks and six models. Incorrect answer designations retained about 90% of the gain.
+  - assumption: Coverage of fragile task families in calibration can influence quantizer fitting.
+  - endpoint: Downstream task accuracy following weight quantization.
+  - open: A benchmark-free rule for choosing among fixed joint allocations.
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: At average 3-bit KV on Gemma-4-31B-it, CoMixKV averaged 68.35% across four benchmarks versus 67.76% for TurboQuant. The per-task comparison included a tie on AIME25 at 90.00% and a loss on GPQA, 84.85% versus 85.86%.
+  - assumption: Simultaneously resident agent caches. The controller pairs low- and high-precision layers of equal block size within an invocation. It charges packed codes, scales, offsets, native states, and observation storage. A chosen width applies to newly sealed blocks.
+  - endpoint: Task accuracy in percent and a physical-byte reservation checked each allocation round. Separately, Qwen3-32B used 32.08% less peak KV memory and ran 1.38× faster than FullKV.
+  - open: Recent-window attention error estimates future block sensitivity. The paper explicitly limits its error bound to the observed window. Agent task outcomes do not enter allocation.
+  - contradicts: The mean favors CoMixKV over TurboQuant in this setting. The task-wise reversal on GPQA limits any claim of per-task dominance.
+- arXiv:2611.07605 (2026-11) The Gating Mechanism of KV Cache Eviction
+  - result: At 8K and 75% KV compression, IndexMem++ scored 83.89 on Qwen3-4B and 90.14 on Qwen3-8B. Full KV scored 92.41 and 93.86. The entry budgets include protected regions and centroid slots.
+  - assumption: The retained entries and centroid slots share an attention softmax, allowing a query to assign mass to the summary of discarded entries.
+  - endpoint: Table 6, macro score over 13 RULER tasks on each dense model, with task-level retrieval scores.
+  - open: In a hybrid, native recurrent state may already carry a particular discarded fact. The dense-model comparison cannot measure that route.
+- arXiv:2610.18139 (2026-10) Revisiting Error Feedback for Model Quantization
+  - result: Causal error-feedback (sigma-delta) quantizers with feedback coefficients as design variables shape where weight-quantization noise lands (snippet only)
+  - assumption: Weight quantization
+  - endpoint: Not verified
+  - open: Not applied to recurrent state with decay-dependent transfer functions
+- arXiv:2608.28911 (2026-08) SemKV: Semantic Mixed-Precision KV Cache Quantization Guided by the Quality Cliff for Long-Context LLM Inference
+  - result: Reports 6.0× KV storage reduction with no statistically detectable quality difference from full KV over 900 evaluations and three seeds. Eight importance indicators were interchangeable above the measured cliff.
+  - assumption: Adjacent token precisions above the uniform-quantization cliff permit interpolation with little dependence on token ranking.
+  - endpoint: Long-context quality and KV storage for token-level mixed precision.
+  - open: Whether the same explanation holds when weight precision, layerwise cache precision and pruning vary jointly.
+- arXiv:2505.18610v2 (2026-07) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% higher reasoning benchmark performance at matched memory across experiments on 7B–70B models. The full method combines progressive quantization, block allocation and positional calibration.
+  - assumption: Short calibration contexts undersample low-frequency rotary channels, and errors can accumulate during long decoding.
+  - endpoint: Reasoning benchmark performance at a fixed cache memory budget.
+  - open: The full-method gain does not quantify the value of common-origin shifts for selecting a joint allocation.
+- arXiv:2606.09864 (2026-06) Alignment Collapse Under KV Cache Quantization: Diagnosis and Mitigation
+  - result: The November revision reports 15.2% lost refusals on Mistral-7B at 1.03× perplexity. A 20-prompt diagnostic predicted the mitigation direction on nine primary models and one held-out model.
+  - assumption: Calibration prompts expose the activation channels carrying the refusal decision.
+  - endpoint: Refusal behavior across 1,894 prompts and eleven instruction-tuned models, with recovery measured after mitigation.
+  - open: Whether a similarly identifiable decision subspace transfers across retrieval, classification, generation and reranking remains unresolved.
+- arXiv:2605.06675 (2026-04) RateQuant: Optimal Mixed-Precision KV Cache Quantization via Rate-Distortion Theory
+  - result: Tables 6–7. Qwen3-8B, KIVI, 2.5 average cache bits: uniform baseline 49.32 PPL, transferred TurboQuant distortion curve about 87.0, calibrated joint K/V model 73.12, separate calibrated K/V allocation 14.9. The final average split was 2.85 key bits and 2.15 value bits.
+  - assumption: A quantizer-specific exponential distortion curve and gradient-based head sensitivity support reverse waterfilling. Sensitivity calibration used 16 sequences of 512 tokens. Date follows the April 22 v1 submission record.
+  - endpoint: WikiText-2 perplexity at matched nominal cache bits. Sensitivity calibration took about 1.6 seconds on one H200.
+  - open: Calibration alone still lost to the uniform baseline in this ablation. I could not verify matched-total-byte downstream accuracy through 128K for the reported K/V split.
+  - contradicts: Table 7 reports 35.73 PPL for KVTuner and 38.41 for KVmix. Both are the authors' matched-bit reimplementations on KIVI. Table 33 also qualifies a universal key-heavy split: at 2.5 bits, QuaRot's fitted split was nearly even at 2.52/2.48.
+- arXiv:2512.19206 (2025-12) MixKVQ: Query-Aware Mixed-Precision KV Cache Quantization for Long-Context Reasoning
+  - result: Existing methods degrade sharply on complex reasoning at 2-bit; long outputs accumulate quantization error (snippet only)
+  - assumption: Error accumulation over sequence
+  - endpoint: Reasoning benchmarks
+  - open: No test of a systematic attention-mass bias
+  - contradicts: arXiv:2605.26266 (implicitly)
+- ACL:2025.emnlp-main.1732 (2025-11) Lookahead Q-Cache: Achieving More Consistent KV Cache Eviction via Pseudo Query
+  - result: On 30 GovReport examples, adding only one or two generated tokens to an eight-token observation window substantially raised recall of the KV positions used during generation. At a 128-entry budget on Mistral-7B, GovReport scored 22.06 with LAQ, 20.41 with PyramidKV, 19.05 with SnapKV, and 32.95 with FullKV. On TREC, the same methods scored 69.5, 66.0, 47.5, and 71.0.
+  - assumption: Figure 2 uses a 1,024-entry diagnostic budget. The downstream comparison uses 128 entries. The deployable method constructs pseudo queries to approximate future decoding queries. Preprint arXiv:2505.20334 predates the window, EMNLP publication falls inside it.
+  - endpoint: Recall of future-used KV positions, GovReport summary-score points, and TREC classification accuracy points. See Fig. 2 and Table 1.
+  - open: The 30,720 layer–head–example observations come from 30 documents. The figure does not count source facts in generated summaries. TREC scores give no class confusion or label-name transitions.
+  - contradicts: The GovReport observation-window control identifies information missed by the prompt-tail signal used by SnapKV. A substantial full-cache GovReport advantage remains.
+- arXiv:2505.20276 (2025-05) Does quantization affect models' performance on long-context tasks?
+  - result: Inputs of 64K+ tokens: 8-bit near baseline; 4-bit losses grow with length, ~23% at 128K retrieval; BNB-nf4 significant drop at 64K/128K; Llama-3.1-70B -32% under nf4 while 8B slightly gains; Qwen-2.5 more robust
+  - assumption: uniform weight quantization methods
+  - endpoint: long-context task accuracy by length
+  - open: RoPE rounding-accumulation explanation untested; per-layer sensitivity vs length
+- arXiv:2505.10938 (2025-05) Accurate KV Cache Quantization with Outlier Tokens Tracing
+  - result: outlier tokens distort shared ranges; excluded from quantization | evidence: benchmarks
+  - assumption: few tokens deviate from channel pattern
+  - endpoint: LLM KV cache quantization
+  - open: no allocation-ordering test
+- arXiv:2505.18610 (2025-05) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% better reasoning performance at matched memory and 2.73–5.18× throughput versus 16-bit inference for the complete method.
+  - assumption: Interpolating positions in short calibration sequences approximates the long-context key-channel distribution needed for quantization.
+  - endpoint: Reasoning benchmark performance and inference throughput on 7B–70B long-CoT models.
+  - open: The complete-method result does not isolate the ability of positional calibration to rank long-prefill exact-copy accuracy.
+- arXiv:2502.04420 (2025-02) KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference
+  - result: Reports nearly lossless mathematical reasoning at 3.25 average KV bits on Llama-3.1-8B-Instruct and 4.0 on Qwen2.5-7B-Instruct.
+  - assumption: Layerwise attention-output error and precision provide a useful frontier for pruning before offline search.
+  - endpoint: Layerwise relative attention-output error for pruning, downstream reasoning accuracy for selected whole-model configurations.
+  - open: Whether restoring an equal-byte pair discarded by local pruning improves exact answer identity at matched search cost.
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+- doi:10.1007/s10791-026-10580-5 () PRISM a diagnostic framework for parametric recall degradation in quantized large language models
+  - result: Reduced memory competition can inflate contextual obedience | evidence: Closed-book, conflict and novel-fact probes
+  - assumption: Closed-book queries measure retained factual recall
+  - endpoint: Weight quantization and contextual knowledge conflict
+  - open: The effect depends on model and quantizer
+
+## Searches already made
+
+- hybrid model full-attention layers KV cache quantization long context Qwen3-Next Nemotron-H 128K bit allocation 2026 -> No 128K KV bit allocation for Qwen3-Next or Nemotron-H attention layers
+- mixed-precision weight quantization hybrid Mamba transformer layer sensitivity long-context generation bias accumulation activation mean 2026 -> All hybrid weight-sensitivity metrics are short-window or teacher-forced; none tied to decode horizon
+- Qwen3.5 hybrid KV cache quantization packed sparse pages, fresh retrieval, answer opening, xKV, KV-COBRA -> The hybrid reruns cover short answers, tracking, summarization and code. The original KV-COBRA paper evaluates three Transformer backbones.
+- KV cache quantization wrong retrieved value distractor digit needle copy errors key value swapping exact match quantization -> Exact-span recovery, correct-prefix length, passkey hits, and unit loss are measured. Wrong-record swap rates remain unverified.
+- quantization large language models abstention unanswerable calibration selective prediction weight quantization classification label flips -> The strongest answerability study scores two alternatives. A literal generated abstention on Qasper is a different endpoint.
+- quantization reasoning models premature termination EOS token generation length weight quantization overthinking -> Reasoning-token inflation and failure to emit the end-of-thinking marker are separately measurable. Neither establishes the cause of a code restart.
+- KV cache quantization retrieval heads induction copying error needle wrong value 2026 -> wrong-record and splice errors are not characterised; sensitivity is measured as attention/output error
+- LLM joint weight KV mixed precision allocation context length KVTuner weight cache projections retrieval weight quantization hybrid W KV state jointly 2026 arxiv -> The direct hybrid comparator jointly changes the two inference memories. The KV-only allocation result does not adjudicate spending the same bytes on the weights that produce the keys.
+- hybrid language models recurrent layers prefill build keys upstream attention cache retrieval information routing Gated DeltaNet causal patching retrieval KV formation weight quantization -> Key assembly is already demonstrated, and joint state/KV compression is already tested. The outstanding prediction is whether preserving assembly beats preserving storage on exact record identity at the same total resident bytes.
+- long context weight quantization calibration sequence length retrieval 128K; mixed precision weight tile sensitivity long-context retrieval -> TileQuant gives equal-retention crossovers. The EMNLP study separates lengths and methods but does not localize the loss to layers.
+- KV cache quantization error grows with sequence length attention logit noise extreme value distractors retrieval margin theory -> No extreme-value / margin theory of quantization at length; bit-independence of the cliff unexplained
+- mixed-precision allocation calibrated at short context fails at long context layer-wise bit allocation context length dependence -> MixQuant shows allocation depends on context choice, not length; no recalibration-at-length study
+- KV cache quantization attention sink tokens outlier tokens full precision long context retrieval failure int8 int4 -> Sink preservation never tested as the cause of the length cliff
+- retrieval heads quantization long context weight quantization damages retrieval heads needle -> No weight-quantization effect on retrieval heads at length
+- frequency-aware KV cache quantization RoPE frequency band key channels long context 128K per-band error 2026 -> Band allocation by energy; no dependence on deployment length tested
+- LLM quantization precision allocation KV pair ranking flips weight quantization query key projection weight precision value bits interaction hard memory cap K4V2 K2V4 joint W KV retrieval -> Both identify quantizer details that affect the value of a bit. Neither verified result identifies a KVTuner-discarded pair that improves held-out record identity under the project’s joint cap.
+- quantization perplexity vs downstream accuracy mixed-precision allocation 2026 -> the Besov paper reports perplexity only
+- Gated DeltaNet hybrid weight quantization key projection in_proj_qkv sensitivity Qwen3.5 GPTQ 2026 -> No published measurement isolates the sensitivity of in_proj_qkv k rows or conv1d k channels from Q/V.
+- weight quantization error accumulation Gated DeltaNet key projection recurrence static vs dynamic error linear attention quantized weights state drift -> No static-versus-repeated comparison isolates key-projection weights. The flat 32K state error under W4A4 already separates static perturbation from repeated rounding.
+- KV cache quantization error grows with context length number of distractor keys softmax retrieval failure -> No study varies the distractor count while holding context length fixed, and none does so in a hybrid.
+- mixed precision quantization Qwen3.5 hybrid weight quantization benchmark task specific Fisher sensitivity HAWQ output margins quantization arxiv 2026 -> Strong weight-only and reasoning comparators exist. Their reported endpoints do not establish allocation rank agreement on wrong-record retrieval.
+- Qwen3.5 quantization Gated DeltaNet key erase write quantized perturbations stale overwritten key retrieval memory editing weight quantization Gated DeltaNet-2 tied keys update equation -> Separate learned gates help a newly trained architecture. This result gives no directional prediction for which operation fails when a pretrained shared key is rounded, so no second gap is proposed.
+- quantization Gated DeltaNet hybrid model post-training weight quantization 2026 -> The GDN-survives mechanism has no intervention isolating it; q/k/v are pooled; RULER is saturated; weight-quant sensitivity by benchmark is untested
+- weight quantization linear attention delta rule key projection associative recall degradation context length MQAR quantized -> No paper tests quantized delta-rule models on recall as a function of load
+- hybrid Gated DeltaNet Qwen3.5 weight quantization GDN projection full attention exact retrieval mixed precision cache upstream writer retrieval heads Wq Wk long context quantization weight cache swap -> Cross-key transplants identify the question-side computation. They do not measure whether naturally occurring quantization errors enter there or what an allocator should pay to protect it.
+- Qwen3.5 hybrid weight quantization recurrent projections retrieval quantization layer sensitivity linear attention weights cache RULER Qwen3.5 2026 retrieval quantized weights hybrid -> No equal-total-byte comparison of GDN address weights against KV storage on the same decoded lookups was verified.
+- weight quantization long-context retrieval degradation query key projection retrieval heads sensitivity -> no per-projection/per-head weight sensitivity for retrieval
+- Qwen3.5 quantization low bit early weight token identity encode retrieval binding GDN malformed answers Fisher lookup exact record GPTQ December 2026; Gated DeltaNet weight quantization retrieval source keys early layers Fisher wrong needle source key restoration -> No verified paper in the results tested Fisher-selected weight-error transfer on generated records.
+- quantization Gated DeltaNet hybrid model Qwen3-Next Qwen3.5 weight quantization 2026 -> no study of weight-precision allocation by circuit role in GDN hybrids; layer-wise mixed precision (protecting layer 0) left as future work
+- Qwen3.5 hybrid Gated DeltaNet weight quantization GPTQ sensitivity early layers out_proj 2026 -> no per-layer weight-sensitivity analysis for small GDN hybrids
+- KV cache quantization zero rounding small values deletes signal versus noise retrieval dithering stochastic rounding 2026 -> no test of dither / energy-matched noise vs deletion on attention-KV retrieval
+- weight quantization long-context retrieval failure W_q W_k attention logit margin needle -> no weight-vs-cache attribution of retrieval errors
+- hybrid Gated DeltaNet weight quantization reasoning length inflation Qwen3.5 GPTQ long generation 2026 -> No measurement of reasoning-length inflation from weight quantization in hybrids; one-time-error plateau only
+- KV cache quantization softmax bias correction key noise inflates attention Jensen LLM reasoning 2026 -> No LLM long-generation test of the Jensen correction; KVLinC uses trained adapters
+- 2-bit KV cache quantization long chain-of-thought reasoning length repetition collapse while retrieval preserved -> All attribute the reasoning loss to accumulated error; none tests a systematic attention-mass bias or reports the retrieval-vs-reasoning split
+- Qwen3.5 hybrid 3-bit weight quantization reasoning runaway thinking GSM8K cap linear attention layers sensitivity decode position -> No published account of W3 runaway thinking in hybrids or of its path
+- joint weight KV cache quantization learned rotation key query separate rotations SpinQuant OSTQuant KV cache downstream ablation incoherence attention query key; 2026 weight KV quantization low bit hybrid shared rotation keys before RoPE learned bases weight cache incompatible deployment length rotation -> CarrierKV gives a measurable positional term. Joint rotation results do not isolate a change in that term caused by weight quantization.
+- weight quantization key projection mean shift bias correction pre RoPE positional carrier quantized weights KV cache correct mean keys GPTQ bias correction Qwen hybrid -> The December paper supplies both a causal reconstruction control and a strong two-bit grouping comparator. Its reference is the native key produced by the same weights.
+- LLM quantization key projection weight quantization output bias correction mean activation GPTQ quantized weights Qwen3.5 hybrid reasoning retrieval calibrated W3 KV2 exact record 32k mean keys rotary positional carrier -> No retrieved result established a generated-record benefit from correcting the post-normalization mean key in a calibrated Qwen3.5 hybrid.
+- quantization reasoning LLM looping end thinking termination weight quantization mechanistic intervention stopping long reasoning mixed precision -> Failure to close thinking and protecting precision for termination already motivate a published allocator. E-0061 and E-0064 alone do not justify proposing that idea again.
