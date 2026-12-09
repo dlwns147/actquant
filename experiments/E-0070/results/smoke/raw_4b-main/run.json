@@ -1,0 +1,80 @@
+{
+ "model": "4b",
+ "mode": "main",
+ "arms": "main",
+ "S": 6400,
+ "D": 5376,
+ "TR": 1024,
+ "P": 4096,
+ "timing": [
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "prefill",
+   "steps": 0,
+   "sec": 3.4041178226470947
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "fp",
+   "steps": 6400,
+   "sec": 546.3688082695007
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "pert",
+   "steps": 6400,
+   "sec": 469.7466266155243
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "kvswap",
+   "steps": 5376,
+   "sec": 246.95271372795105
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "recip",
+   "steps": 5376,
+   "sec": 184.41165685653687
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "noop_fp",
+   "steps": 256,
+   "sec": 7.812412738800049
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "noop_pert",
+   "steps": 256,
+   "sec": 7.795886039733887
+  }
+ ],
+ "resumed_batches": [],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "max_mem_gb": 9.91084909439087,
+ "wq": "",
+ "wq_rel_err": null,
+ "batch": 2,
+ "docs": [
+  {
+   "doc": "devpg-111137",
+   "source": "dev_pile_gutenberg",
+   "pile_index": 111137,
+   "split": "dev"
+  },
+  {
+   "doc": "devpg-117493",
+   "source": "dev_pile_gutenberg",
+   "pile_index": 117493,
+   "split": "dev"
+  }
+ ]
+}

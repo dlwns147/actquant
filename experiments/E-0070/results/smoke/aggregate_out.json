@@ -1,0 +1,46 @@
+{
+ "claim": {
+  "verdict": "HOLD",
+  "reason": "a registered source is missing",
+  "win": 0,
+  "kill": 0
+ },
+ "sanity": {
+  "4b": {
+   "noop_fp": {
+    "docs": 2,
+    "steps": 256,
+    "identical": true,
+    "max_abs_diff": 0.0
+   },
+   "noop_pert": {
+    "docs": 2,
+    "steps": 256,
+    "identical": true,
+    "max_abs_diff": 0.0
+   },
+   "fp_equal_across_processes": true,
+   "step0_excess_pert_maxabs": 0.0,
+   "step0_excess_wpert_maxabs": 0.013929367065429688,
+   "splice_nan_before_TR": true
+  },
+  "2b": {
+   "noop_fp": {
+    "docs": 2,
+    "steps": 256,
+    "identical": true,
+    "max_abs_diff": 0.0
+   },
+   "noop_pert": {
+    "docs": 2,
+    "steps": 256,
+    "identical": true,
+    "max_abs_diff": 0.0
+   },
+   "fp_equal_across_processes": true,
+   "step0_excess_pert_maxabs": 0.0,
+   "step0_excess_wpert_maxabs": 0.06295585632324219,
+   "splice_nan_before_TR": true
+  }
+ }
+}

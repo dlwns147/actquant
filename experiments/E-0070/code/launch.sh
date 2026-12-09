@@ -7,7 +7,7 @@
 # Each job writes its launch line before starting, its submitted line (pid, host), and its own end line (code/job.sh).
 cd /SSD/actquant_rloop/work/rloop/experiments/E-0070
 source code/env.sh
-B4=${B4:-16}; B2=${B2:-32}
+B4=${B4:-16}; B2=${B2:-24}
 mkdir -p $RAW70/full
 bash code/job.sh E-0070-full-4b-main 3 python -u code/run70.py --model 4b --docs results/panel_ids.pt --D 5376 --batch $B4 --arms main --noop first --out $RAW70/full/4b-main
 bash code/job.sh E-0070-full-4b-w 3 python -u code/run70.py --model 4b --docs results/panel_ids.pt --D 5376 --batch $B4 --arms w --wq results/qweights/4b/w3_L1.safetensors --noop none --out $RAW70/full/4b-w

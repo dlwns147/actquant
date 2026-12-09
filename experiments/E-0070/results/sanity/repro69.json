@@ -1,0 +1,41 @@
+{
+ "pert": {
+  "e70": 0.023552630096673965,
+  "e69": 0.023552630096673965,
+  "se69": 0.002873571589589119,
+  "diff": 0.0,
+  "within_se": true,
+  "nll_bit_identical_to_e69": true
+ },
+ "kvswap": {
+  "e70": 0.007911997847259045,
+  "e69": 0.007911997847259045,
+  "se69": 0.0014310887781903148,
+  "diff": 0.0,
+  "within_se": true,
+  "nll_bit_identical_to_e69": true
+ },
+ "recip": {
+  "e70": 0.013059942051768303,
+  "e69": 0.013059942051768303,
+  "se69": 0.002209680387750268,
+  "diff": 0.0,
+  "within_se": true,
+  "nll_bit_identical_to_e69": true
+ },
+ "fp_bit_identical_to_e69": true,
+ "noop_fp": {
+  "docs": 32,
+  "steps": 256,
+  "identical": true,
+  "max_abs_diff": 0.0
+ },
+ "noop_pert": {
+  "docs": 32,
+  "steps": 256,
+  "identical": true,
+  "max_abs_diff": 0.0
+ },
+ "fp_vs_fp_max_abs": 0.0,
+ "pass": true
+}

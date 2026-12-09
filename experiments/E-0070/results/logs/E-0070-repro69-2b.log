@@ -15,3 +15,9 @@ batch 0 B=32 S=2048 prefill 3.8s
   noop_fp: 256 steps 22.4s mem 20.5G
   noop_pert: 256 steps 22.4s mem 20.5G
 batch 1 B=32 S=2048 prefill 17.8s
+  fp: 2048 steps 175.9s mem 20.5G
+  pert: 2048 steps 177.0s mem 20.5G
+  kvswap: 1024 steps 90.4s mem 20.5G
+  recip: 1024 steps 90.3s mem 20.5G
+DONE
+EXIT 0 1796834654
