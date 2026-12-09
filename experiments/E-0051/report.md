@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | done | failed | infeasible | blocked
 
 # Report E-0051
 
@@ -66,46 +66,102 @@ finalize.sh: finalize.py --cfgs_json results/inputs/cfgs.json --expect 'qwen3=al
 gov=16,wiki=32,json=200,niah=100; results/finalize.done only when every expected configuration has every expected item
 in both modes (exit 4 otherwise).
 
-## Breakdown and outputs (smoke only, 1 gov / 1 wiki / 2 json / 2 niah per configuration)
+## Breakdown and outputs (full run; results/breakdown.md, acceptance.json; audit_1 pass, verdict unscorable: engineering, no predictions rows)
+Result (PI, 12-09): all four acceptance criteria pass on both models, all 20 configurations. J (JSD gov 8K / wt2 2K):
+packed = fake on every one of 491,520 paired positions (rel 0%; but the J path is prefill + stride-128 SDPA over the
+dequantised packed cache: it does not exercise the single-token GEMV kernel, which changed top-1 in 1 of 20 sanity
+checks). Rankings by J identical (tau 1.0) on gov and wiki, both models. Exact match: |packed - fake| <= 1 pp per
+configuration, 0 flipped separated pairs (Llama json 38 / niah 9 separated; Qwen3 json 23, niah 0 of 28 eligible: NIAH
+ranking untested on Qwen3); 5 of 40 paired 95% intervals reach -3 / +3 pp (beyond the 1.5 pp point tolerance).
+Outputs: generated text diverges often while scores tie — json 472 / 2400 items (Llama) and 465 / 1600 (Qwen3) diverge,
+niah 4 / 1200 and 61 / 800; a different decode path changes the token sequence, rarely the extracted answer.
+Cost: generation time packed / fake 0.94 (Llama json) to 1.09 (Qwen3 json); peak memory 1-3.5 GiB lower (Qwen3 47.7 vs
+51.2 GiB at NIAH 32K). Packed may replace fake for J-based scoring and allocation ranking at these settings; for
+generation-based endpoints expect item-level churn (~20-30% of json outputs) with unchanged means.
+
 | model | configuration | metric (ctx) | n | fake | packed | packed - fake | rel / 95% CI (pp) | diverged items | s fake / packed | peak GiB f / p |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama | b2_g128_t1 | jsd_gov (8192) | 1 | 0.03687 | 0.03687 | +0.00000 | +0.00% | 0 | 1 / 1 | 32.0 / 31.2 |
-| llama | b2_g128_t1 | jsd_wt2 (2048) | 1 | 0.03678 | 0.03678 | +0.00000 | +0.00% | 0 | 0 / 0 | 30.6 / 30.4 |
-| llama | b2_g128_t1 | json_exact (16384) | 2 | 0.00000 | 0.00000 | +0.00000 | [+0.0, +0.0] | 0 | 5 / 5 | 33.7 / 32.0 |
-| llama | b2_g128_t1 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 1 | 6 / 6 | 37.6 / 34.1 |
-| llama | b3_g32_t1 | jsd_gov (8192) | 1 | 0.00874 | 0.00874 | +0.00000 | +0.00% | 0 | 1 / 1 | 32.0 / 31.3 |
-| llama | b3_g32_t1 | jsd_wt2 (2048) | 1 | 0.00699 | 0.00699 | +0.00000 | +0.00% | 0 | 0 / 0 | 30.6 / 30.4 |
-| llama | b3_g32_t1 | json_exact (16384) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 1 | 5 / 5 | 33.7 / 32.3 |
-| llama | b3_g32_t1 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 6 / 6 | 37.6 / 34.6 |
-| qwen3 | s0le6 | jsd_gov (8192) | 1 | 0.04237 | 0.04237 | +0.00000 | +0.00% | 0 | 1 / 1 | 45.6 / 44.7 |
-| qwen3 | s0le6 | jsd_wt2 (2048) | 1 | 0.06063 | 0.06063 | +0.00000 | +0.00% | 0 | 0 / 0 | 44.2 / 44.0 |
-| qwen3 | s0le6 | json_exact (16384) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 5 / 6 | 47.3 / 45.5 |
-| qwen3 | s0le6 | niah_exact (32768) | 2 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 7 / 7 | 51.2 / 47.6 |
+| llama | b2_g128_t0 | jsd_gov (8192) | 16 | 0.03060 | 0.03060 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 34.9 |
+| llama | b2_g128_t0 | jsd_wt2 (2048) | 32 | 0.03682 | 0.03682 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b2_g128_t0 | json_exact (16384) | 200 | 0.37000 | 0.37000 | +0.00000 | [-2.0, +2.0] | 76 | 468 / 420 | 33.7 / 32.0 |
+| llama | b2_g128_t0 | niah_exact (32768) | 100 | 0.97000 | 0.96000 | -0.01000 | [-3.0, +0.0] | 2 | 268 / 260 | 37.6 / 34.1 |
+| llama | b2_g128_t1 | jsd_gov (8192) | 16 | 0.03604 | 0.03604 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 34.9 |
+| llama | b2_g128_t1 | jsd_wt2 (2048) | 32 | 0.03853 | 0.03853 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b2_g128_t1 | json_exact (16384) | 200 | 0.30000 | 0.29500 | -0.00500 | [-1.5, +0.0] | 75 | 486 / 453 | 33.7 / 32.0 |
+| llama | b2_g128_t1 | niah_exact (32768) | 100 | 0.96000 | 0.96000 | +0.00000 | [+0.0, +0.0] | 1 | 284 / 277 | 37.6 / 34.1 |
+| llama | b2_g32_t0 | jsd_gov (8192) | 16 | 0.01096 | 0.01096 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 35.0 |
+| llama | b2_g32_t0 | jsd_wt2 (2048) | 32 | 0.01272 | 0.01272 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b2_g32_t0 | json_exact (16384) | 200 | 0.94000 | 0.94000 | +0.00000 | [+0.0, +0.0] | 14 | 468 / 424 | 33.7 / 32.1 |
+| llama | b2_g32_t0 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 1 | 269 / 261 | 37.6 / 34.3 |
+| llama | b2_g32_t1 | jsd_gov (8192) | 16 | 0.01671 | 0.01671 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 35.0 |
+| llama | b2_g32_t1 | jsd_wt2 (2048) | 32 | 0.01731 | 0.01731 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b2_g32_t1 | json_exact (16384) | 200 | 0.93000 | 0.93500 | +0.00500 | [+0.0, +1.5] | 24 | 487 / 458 | 33.7 / 32.1 |
+| llama | b2_g32_t1 | niah_exact (32768) | 100 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 0 | 283 / 276 | 37.6 / 34.3 |
+| llama | b3_g128_t0 | jsd_gov (8192) | 16 | 0.00380 | 0.00380 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 35.1 |
+| llama | b3_g128_t0 | jsd_wt2 (2048) | 32 | 0.00531 | 0.00531 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b3_g128_t0 | json_exact (16384) | 200 | 0.98000 | 0.99000 | +0.01000 | [+0.0, +2.5] | 35 | 465 / 445 | 33.7 / 32.2 |
+| llama | b3_g128_t0 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 268 / 263 | 37.6 / 34.5 |
+| llama | b3_g128_t1 | jsd_gov (8192) | 16 | 0.01079 | 0.01079 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 35.1 |
+| llama | b3_g128_t1 | jsd_wt2 (2048) | 32 | 0.01096 | 0.01096 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b3_g128_t1 | json_exact (16384) | 200 | 0.99500 | 0.99500 | +0.00000 | [+0.0, +0.0] | 39 | 484 / 478 | 33.7 / 32.2 |
+| llama | b3_g128_t1 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 284 / 279 | 37.6 / 34.4 |
+| llama | b3_g32_t0 | jsd_gov (8192) | 16 | 0.00174 | 0.00174 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 35.3 |
+| llama | b3_g32_t0 | jsd_wt2 (2048) | 32 | 0.00203 | 0.00203 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b3_g32_t0 | json_exact (16384) | 200 | 0.99500 | 0.99500 | +0.00000 | [+0.0, +0.0] | 36 | 467 / 438 | 33.7 / 32.3 |
+| llama | b3_g32_t0 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 268 / 263 | 37.6 / 34.6 |
+| llama | b3_g32_t1 | jsd_gov (8192) | 16 | 0.00853 | 0.00853 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 35.3 |
+| llama | b3_g32_t1 | jsd_wt2 (2048) | 32 | 0.00785 | 0.00785 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b3_g32_t1 | json_exact (16384) | 200 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 44 | 486 / 470 | 33.7 / 32.3 |
+| llama | b3_g32_t1 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 283 / 278 | 37.6 / 34.6 |
+| llama | b4_g128_t0 | jsd_gov (8192) | 16 | 0.00085 | 0.00085 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 35.3 |
+| llama | b4_g128_t0 | jsd_wt2 (2048) | 32 | 0.00114 | 0.00114 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b4_g128_t0 | json_exact (16384) | 200 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 37 | 464 / 425 | 33.7 / 32.3 |
+| llama | b4_g128_t0 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 268 / 260 | 37.6 / 34.6 |
+| llama | b4_g128_t1 | jsd_gov (8192) | 16 | 0.00786 | 0.00786 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 35.3 |
+| llama | b4_g128_t1 | jsd_wt2 (2048) | 32 | 0.00716 | 0.00716 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b4_g128_t1 | json_exact (16384) | 200 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 29 | 483 / 457 | 33.7 / 32.3 |
+| llama | b4_g128_t1 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 283 / 276 | 37.6 / 34.6 |
+| llama | b4_g32_t0 | jsd_gov (8192) | 16 | 0.00049 | 0.00049 | +0.00000 | +0.00% | 0 | 8 / 9 | 38.1 / 35.5 |
+| llama | b4_g32_t0 | jsd_wt2 (2048) | 32 | 0.00054 | 0.00054 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b4_g32_t0 | json_exact (16384) | 200 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 37 | 466 / 427 | 33.7 / 32.4 |
+| llama | b4_g32_t0 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 269 / 262 | 37.6 / 34.8 |
+| llama | b4_g32_t1 | jsd_gov (8192) | 16 | 0.00753 | 0.00753 | +0.00000 | +0.00% | 0 | 9 / 10 | 38.1 / 35.5 |
+| llama | b4_g32_t1 | jsd_wt2 (2048) | 32 | 0.00672 | 0.00672 | +0.00000 | +0.00% | 0 | 4 / 4 | 35.0 / 33.8 |
+| llama | b4_g32_t1 | json_exact (16384) | 200 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 26 | 485 / 463 | 33.7 / 32.4 |
+| llama | b4_g32_t1 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 0 | 284 / 278 | 37.6 / 34.8 |
+| qwen3 | band_5.155_01 | jsd_gov (8192) | 16 | 0.08538 | 0.08538 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.6 |
+| qwen3 | band_5.155_01 | jsd_wt2 (2048) | 32 | 0.10782 | 0.10782 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.155_01 | json_exact (16384) | 200 | 0.12500 | 0.13000 | +0.00500 | [+0.0, +1.5] | 103 | 545 / 603 | 47.4 / 45.6 |
+| qwen3 | band_5.155_01 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 7 | 378 / 360 | 51.2 / 47.7 |
+| qwen3 | band_5.155_02 | jsd_gov (8192) | 16 | 0.09096 | 0.09096 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.6 |
+| qwen3 | band_5.155_02 | jsd_wt2 (2048) | 32 | 0.11674 | 0.11674 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.155_02 | json_exact (16384) | 200 | 0.27000 | 0.27000 | +0.00000 | [+0.0, +0.0] | 62 | 546 / 601 | 47.3 / 45.6 |
+| qwen3 | band_5.155_02 | niah_exact (32768) | 100 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 6 | 379 / 361 | 51.2 / 47.7 |
+| qwen3 | band_5.155_03 | jsd_gov (8192) | 16 | 0.08989 | 0.08989 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.6 |
+| qwen3 | band_5.155_03 | jsd_wt2 (2048) | 32 | 0.11733 | 0.11733 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.155_03 | json_exact (16384) | 200 | 0.10500 | 0.10000 | -0.00500 | [-1.5, +0.0] | 104 | 544 / 595 | 47.3 / 45.6 |
+| qwen3 | band_5.155_03 | niah_exact (32768) | 100 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 7 | 377 / 358 | 51.2 / 47.6 |
+| qwen3 | band_5.762_00 | jsd_gov (8192) | 16 | 0.04974 | 0.04974 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.7 |
+| qwen3 | band_5.762_00 | jsd_wt2 (2048) | 32 | 0.05699 | 0.05699 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.762_00 | json_exact (16384) | 200 | 0.53500 | 0.54500 | +0.01000 | [+0.0, +2.5] | 57 | 541 / 592 | 47.3 / 45.6 |
+| qwen3 | band_5.762_00 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 15 | 376 / 357 | 51.2 / 47.8 |
+| qwen3 | band_5.762_01 | jsd_gov (8192) | 16 | 0.05242 | 0.05242 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.7 |
+| qwen3 | band_5.762_01 | jsd_wt2 (2048) | 32 | 0.06329 | 0.06329 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.762_01 | json_exact (16384) | 200 | 0.56000 | 0.56500 | +0.00500 | [+0.0, +1.5] | 67 | 542 / 594 | 47.3 / 45.6 |
+| qwen3 | band_5.762_01 | niah_exact (32768) | 100 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 10 | 376 / 357 | 51.2 / 47.7 |
+| qwen3 | band_5.762_02 | jsd_gov (8192) | 16 | 0.04699 | 0.04699 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.6 |
+| qwen3 | band_5.762_02 | jsd_wt2 (2048) | 32 | 0.05956 | 0.05956 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | band_5.762_02 | json_exact (16384) | 200 | 0.57000 | 0.58000 | +0.01000 | [-1.0, +3.0] | 49 | 541 / 591 | 47.3 / 45.6 |
+| qwen3 | band_5.762_02 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 6 | 375 / 356 | 51.2 / 47.7 |
+| qwen3 | knap7 | jsd_gov (8192) | 16 | 0.03922 | 0.03922 | +0.00000 | +0.00% | 0 | 10 / 11 | 51.9 / 48.5 |
+| qwen3 | knap7 | jsd_wt2 (2048) | 32 | 0.06929 | 0.06929 | +0.00000 | +0.00% | 0 | 5 / 5 | 49.3 / 48.1 |
+| qwen3 | knap7 | json_exact (16384) | 200 | 0.99000 | 0.99000 | +0.00000 | [+0.0, +0.0] | 10 | 538 / 584 | 47.3 / 45.5 |
+| qwen3 | knap7 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 5 | 373 / 353 | 51.2 / 47.5 |
+| qwen3 | s0le6 | jsd_gov (8192) | 16 | 0.03688 | 0.03688 | +0.00000 | +0.00% | 0 | 9 / 10 | 51.9 / 48.5 |
+| qwen3 | s0le6 | jsd_wt2 (2048) | 32 | 0.07279 | 0.07279 | +0.00000 | +0.00% | 0 | 4 / 5 | 49.3 / 48.1 |
+| qwen3 | s0le6 | json_exact (16384) | 200 | 0.97500 | 0.97500 | +0.00000 | [+0.0, +0.0] | 13 | 534 / 573 | 47.3 / 45.5 |
+| qwen3 | s0le6 | niah_exact (32768) | 100 | 1.00000 | 1.00000 | +0.00000 | [+0.0, +0.0] | 5 | 369 / 348 | 51.2 / 47.6 |
 
-J rows: mean JSD over all 512 positions, stride-128 chunk path (exec_9; E-0051-smoke7-*). FP16 reference logits: 0
-non-finite. J by 128-token chunk and top-1 agreement with FP16 per window: results/smoke/smoke.md exec_9 table (chunk
-means 0.0058-0.0669; top-1 = FP16 on 0.795-0.918 of positions; identical in both modes).
-
-Outputs counted (results/smoke/outputs.jsonl, 18 item pairs): J windows (smoke7, stride path): fake and packed top-1
-agree on all 512 tokens of all 6 windows (no first divergence), per-token JSD and log p(top-1) max abs difference 0.0.
-(exec_7's single-token path: top-1 differed on 6-10 of 512 tokens per window at near ties, JSD max abs diff 0.007-0.084.) Generation: 12 items, exact match identical in all 12 pairs; 2 pairs
-diverge in text (llama/b2_g128_t1 niah_001 at step 3, llama/b3_g32_t1 json_001 at step 34, after the value), 10 are
-token-identical. Failure type seen: wrong value, in both modes alike (llama/b2_g128_t1 json_000 and json_001: one
-wrong UUID group each). With the 16K-fitted prompts llama/b2_g128_t1 json is 0 / 2 in both modes (was 1 / 2 on the
-longer exec_5 prompts). Generation (packed GEMV decode): same time per item within 1 s and 0.2-3.6 GiB less peak memory; J (stride path):
-same time, 0.2-0.9 GiB less peak.
-
-Examples (quoted from outputs.jsonl):
-- Same correct value, identical tokens — qwen3/s0le6 json_000, answer `b3e9af49-6a53-5b02-a8e4-367b073957b7`: fake
-  and packed `b3e9af49-6a53-5b02-a8e4-367b073957b7".\nOkay, let me try` (exact 1, no divergence).
-- Same wrong value in both modes — llama/b2_g128_t1 json_000, answer `b3e9af49-6a53-5b02-a8e4-367b073957b7`: both
-  `b3e9af49-6a6b-5b02-a8e4-367b073957b7"\n\nHere is the Python code to extr…` (exact 0, token-identical).
-- Same correct value, continuation diverges — llama/b2_g128_t1 niah_001, answer 8259640: fake `8259640.\n\nWhat is the
-  name of the tower building…`, packed `8259640. However, this number is not mentioned in the provided text.` (both
-  exact 1); divergence at step 3, top-2 logits fake 16.375 / 16.375 (tie), packed 16.375 / 16.25.
-- Divergence after the value — llama/b3_g32_t1 json_001: both `b265e6ac-5765-8cb1-11b3-ea26807b60c4"…` (exact 1),
-  first divergence at step 34, top-2 logits fake 22.25 / 22.25 (tie), packed 22.375 / 22.25.
-No item where one mode is right and the other wrong occurred in the smoke.
 
 ## Deviations from the prereg
 - 3-bit packing: HQQ pack_3bit_32 layout along the head dim (D-038), 3.25 bits / code at D = 128 (not 3.0); same
