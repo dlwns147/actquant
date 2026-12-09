@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0058
 
@@ -63,26 +63,39 @@ E-0058-smoke2, code_rev 8ae1cb3fc368b10c, rc 0). The full run is **not launched*
   - No file outside the experiment was changed. search_tf5 is imported unchanged; E-0057's and E-0047's files were
     only read.
 
-## Breakdown and outputs
-Smoke only (n = 1 per length; no result). Every one of the 12 rows is correct. Signals at the first answer token:
+## Breakdown and outputs (full run; results/summary.md, registered_verdict.json; audit_1 pass, KILL)
+Result (PI, 12-09): registered KILL. 8K (the only equal-spend-testable length): b0 excess wrong records +5 / 200 [1, 10];
+too few events (5) for the discordance rule to say anything about producer rows vs stored K (auditor: event-limited).
+32K: +16 [8, 25], producer inventory too small for equal spend (saturated). Descriptive, 32K: of b0's 19 wrong records,
+k8 (stored K 2 -> 8 bit) rescues 15, attnQK 12, prodW / prodW_aff 11, and prodW adds 7 new wrong records vs k8's 1;
+margin b0 4.29 -> k8 5.10, prodW 4.22. Stored-K error drops 0.395 -> 0.291 under k8 while the key-error at attention
+layers stays 0.30: the rescue comes from the cache, not from better-formed keys. C-0149 parked (not refuted).
 
-| arm | 8K margin | 8K gold first log-p | 32K margin | 32K gold first log-p | mean key err at query (6 att layers), 8K / 32K | mean stored-K err, 8K / 32K |
-|---|---|---|---|---|---|---|
-| fp | 8.00 | −0.003 | 7.94 | −0.00 | 0 / 0 | 0 / 0 |
-| b0 | 5.50 | −0.020 | 3.12 | −0.14 | 0.289 / 0.301 | 0.400 / 0.411 |
-| k8 | 6.19 | −0.013 | 3.62 | −0.16 | 0.276 / 0.299 | 0.289 / 0.311 |
-| prodW | 4.12 | −0.08 | 1.50 | −0.79 | 0.300 / 0.315 | 0.397 / 0.409 |
-| attnQK | 6.88 | −0.01 | 1.62 | −0.88 | 0.273 / 0.305 | 0.386 / 0.392 |
-| prodW_aff | 5.06 | −0.03 | 1.50 (= prodW) | −0.79 | 0.299 / 0.315 | 0.399 / 0.409 |
+| cell | n | correct | wrong_record | malformed (splice) | stops cap/eos/nl | mean n_gen | mean margin | mean gold first lp | wrong by position f/m/l | wrong rank dist | mean key err q (att layers) | mean stored-K err | mean state err q |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fp@8k | 200 | 200 | 0 | 0 (0) | 0/200/0 | 4.0 | 8.85 | -0.01 | 0/0/0 | {} | 0.0000 | 0.0000 | 0.0000 |
+| b0@8k | 200 | 193 | 5 | 2 (1) | 0/200/0 | 4.0 | 5.20 | -0.23 | 2/0/3 | {'-1': 1, '+2-3': 2, '+>10': 1, '+1': 1} | 0.3060 | 0.3912 | 0.2630 |
+| prodW@8k | 200 | 192 | 8 | 0 (0) | 0/200/0 | 4.0 | 5.05 | -0.24 | 2/1/5 | {'-4-10': 2, '-1': 4, '+2-3': 1, '+1': 1} | 0.3033 | 0.3876 | 0.2498 |
+| attnQK@8k | 200 | 190 | 9 | 1 (1) | 0/200/0 | 4.0 | 5.00 | -0.30 | 3/2/4 | {'-2-3': 1, '-1': 4, '->10': 1, '+2-3': 1, '+1': 1, '+>10': 1} | 0.2860 | 0.3757 | 0.2586 |
+| k8@8k | 200 | 194 | 6 | 0 (0) | 0/200/0 | 4.0 | 5.81 | -0.17 | 3/1/2 | {'-2-3': 1, '-1': 3, '+1': 1, '+4-10': 1} | 0.2936 | 0.2784 | 0.2596 |
+| prodW_aff@8k | 200 | 189 | 9 | 2 (0) | 0/200/0 | 4.0 | 5.30 | -0.22 | 3/2/4 | {'-4-10': 2, '-2-3': 1, '-1': 2, '+2-3': 1, '+1': 2, '+>10': 1} | 0.3058 | 0.3904 | 0.2607 |
+| fp@32k | 200 | 197 | 3 | 0 (0) | 0/200/0 | 4.0 | 8.06 | -0.03 | 1/1/1 | {'+4-10': 1, '+1': 1, '-1': 1} | 0.0000 | 0.0000 | 0.0000 |
+| b0@32k | 200 | 181 | 19 | 0 (0) | 0/200/0 | 4.0 | 4.29 | -0.43 | 5/8/6 | {'->10': 2, '-1': 5, '+>10': 4, '+1': 5, '-2-3': 2, '-4-10': 1} | 0.3141 | 0.3953 | 0.2767 |
+| prodW@32k | 200 | 183 | 15 | 2 (1) | 0/200/0 | 4.0 | 4.22 | -0.45 | 5/6/4 | {'+>10': 4, '-1': 4, '+4-10': 2, '-2-3': 2, '-4-10': 1, '->10': 1, '+1': 1} | 0.3126 | 0.3939 | 0.2659 |
+| attnQK@32k | 200 | 188 | 12 | 0 (0) | 0/200/0 | 4.0 | 4.45 | -0.32 | 2/4/6 | {'-1': 5, '+2-3': 1, '-2-3': 2, '+>10': 2, '+1': 1, '-4-10': 1} | 0.2925 | 0.3789 | 0.2709 |
+| k8@32k | 200 | 195 | 5 | 0 (0) | 0/200/0 | 4.0 | 5.10 | -0.19 | 0/2/3 | {'-1': 3, '+>10': 1, '-2-3': 1} | 0.3016 | 0.2907 | 0.2712 |
+| prodW_aff@32k | 200 | 183 | 15 | 2 (1) | 0/200/0 | 4.0 | 4.22 | -0.45 | 5/6/4 | {'+>10': 4, '-1': 4, '+4-10': 2, '-2-3': 2, '-4-10': 1, '->10': 1, '+1': 1} | 0.3126 | 0.3939 | 0.2659 |
 
-- These are n = 1 readings and are no evidence either way.
-- What the run records per prompt and arm:
-  - the answer, generated ids and token count, stop token, failure type and splice subtype;
-  - the parsed record and its document-rank distance to the gold;
-  - margin, gold first-token log-prob and top-5;
-  - per attention layer, the relative key error at the query position and of the whole stored K (both vs fp);
-  - per GDN layer, the relative state error at the query position.
-- summary.md gives the breakdown by length × arm × failure type × position third × wrong-record rank distance.
+| length | n | net b0-fp | [250th, 9750th] | AVAIL | rescues aff/k8/prodW/attnQK | DISC (aff-only, k8-only) | testable | decision |
+|---|---|---|---|---|---|---|---|---|
+| 8k | 200 | 5 | [1, 10] | False | 2/3/3/2 | 1 (0, 1) | True | closes |
+| 32k | 200 | 16 | [8, 25] | False | 11/15/11/12 | 4 (0, 4) | False | saturated (equal-spend contrast infeasible: neither qualifies nor closes) |
+
+Verdict: KILL; parked for lack of events: False
+
+New errors (b0 correct -> arm wrong / malformed):
+- 8k: {"prodW_aff": {"newly_wrong": 6, "newly_malformed": 1, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 0}, "k8": {"newly_wrong": 3, "newly_malformed": 0, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 1}, "prodW": {"newly_wrong": 6, "newly_malformed": 0, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 0}, "attnQK": {"newly_wrong": 6, "newly_malformed": 1, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 0}}
+- 32k: {"prodW_aff": {"newly_wrong": 7, "newly_malformed": 2, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 2}, "k8": {"newly_wrong": 1, "newly_malformed": 0, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 0}, "prodW": {"newly_wrong": 7, "newly_malformed": 2, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 2}, "attnQK": {"newly_wrong": 5, "newly_malformed": 0, "b0_wrong_to_malformed": 0, "b0_wrong_to_other_wrong": 3}}
 
 ## Deviations from the prereg / implementation facts
 - Prefill is B=1 in 1,024-token calls in every arm. E-0057 used 64-token calls; the chunk size is not registered.
