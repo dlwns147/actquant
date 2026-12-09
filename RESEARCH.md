@@ -3,7 +3,7 @@
 Updated: 2026-12-09 13:00 KST
 
 ## Now
-- Method in use: kit 174f709 (methods.md backfill; Q-011 parks C-0139/0140); site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
+- Method in use: kit 174f709 (UPGRADE to 48b2d8a pending: apply after scout batch FHO8 ends — copy PROCESS/prompts/templates/hooks/scripts, rebuild CLAUDE.md, rows 85d6ccc..6dd884f) (methods.md backfill; Q-011 parks C-0139/0140); site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
