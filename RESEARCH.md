@@ -38,4 +38,3 @@ Updated: 2026-12-09 13:00 KST
 - 12-09 · E-0038 KILL (audit pass): dependency-guided and matched search lock the same config (dep6), 0 pp; C-0134 refuted.
 - 12-09 · E-0053 done (feasibility C-0147): pooled knapsack-vs-s0le +35 net at 5.762; no class pile-up beyond FP16's own.
 - 12-09 · E-0049 KILL (audit pass): at equal stored bytes pivoted GGA loses to uniform (+0.0070 NLL); no-pivot GGA wins (-0.0086).
-- 12-09 · CHARTER §1 main topic: hybrid W/KV (user); T-4 active. Kit -> 37609d5. E-0052 abandoned.
