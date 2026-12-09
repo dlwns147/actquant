@@ -1,0 +1,164 @@
+# Research Charter — actquant: search metrics / search methods for joint W + KV + pruning allocation
+
+> The only document a human must write. Every agent follows it with the highest priority.
+> Adapted 2026-12-02 from the PI's standing goal and the project record (`context/`). Changes are recorded in `process/CHANGELOG.md`.
+
+## 1. Goal
+Find, suggest and test novel solutions or methods, with a theoretical or mathematical approach, that beat grid search and knapsack search for mixed-precision allocation of a long-context LLM. Two kinds count:
+- efficient and effective **search methods**;
+- **search metrics**, excluding J variants.
+
+**Main research topic (user, 2026-12-09, verbatim: "일단 제일 관심있게 보는 건 hybrid model 의 W/KV quantization 임"): W / KV quantization of hybrid (linear-attention + full-attention) models** — thesis T-4 first; Transformer work continues behind it.
+
+The search space has at least three axes: per-linear weight bits, per-layer K/V cache bits and group sizes, and ThinK pruning. Success means better benchmark results than both baselines at equal memory.
+
+## 2. Mode
+solve
+
+## 3. Scope / Non-goals
+**In scope**
+- New search metrics (benchmark-free no longer required, §2a 2026-12-09: they must reflect each benchmark's own mechanism). Each must be derived from a theory of how quantization error reaches the decisions that benchmarks score.
+- New search or selection METHODS over the W / KV / pruning space.
+- Diagnostics on existing intact configurations that explain why a baseline wins, with tokens, logits and generated outputs as evidence.
+- Prospective selection trials, with picks locked before fresh verdict items are scored.
+
+**Out of scope (must not be proposed)**
+- Any J variant as a new metric. J = token-averaged JSD to FP16 on 16 gov_report documents. Excluded variants include other JSD / KL / CE forms, windows, corpora, lengths, token weightings, power and tail means.
+- Using the knapsack's configs or allocations in any way, including:
+  - seeding from them;
+  - hybrids and part swaps;
+  - configs matched to their allocation;
+  - priors derived from them;
+  - "why" ablations built from them.
+  The knapsack is an unchanged comparator only.
+- Benchmark (verdict) data in calibration, metric design or selection. Verdict items may only JUDGE or serve as a labelled diagnosis. (§2a 2026-12-09: task-format inputs of a benchmark may be used; the items that judge a locked pick stay held out.)
+- Additivity / decomposition / rate-distortion / Lagrangian analyses of the loss.
+- Racing, successive elimination or partial-document scoring of candidates.
+- Heuristic, easy or incremental ideas: hand-tuned constants, bins, margins, model-specific fixes.
+- (Proposal rule, PROCESS.md) Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the field believes or does. A method is not a tweak when its design follows from an established mechanism or a published failure and it is tested against the strongest existing method at matched cost.
+
+**Contributions:** both — new search METHODS and new search METRICS (§1), each derived from a stated mechanism and tested against knapsack and grid at matched memory; diagnostics count only when they state which metric or method their answer changes.
+
+## 2a. Directions the user added
+<!-- verbatim, dated; acted on via theses / scout areas / Queue (PROCESS.md step 1). Moved from process/directives.md 12-08 (kit fc5011e). -->
+- D-007 · 2026-11-20 · all · "One procedure, objective and set of global hyperparameters for every model and length (1K-1M); demonstrate on Qwen3-8B and Llama-3.1-8B at 16-128K before other models."
+- D-014 · 2026-12-04 · all · "NO pivot now (E-0022: 0 of 40 band-uniform draws reach the knapsack). The question is a search METHOD question, not a space question. A pivot stays a blocking human decision and is not to be raised again on this evidence alone. E-0022's raw outputs are the reusable pool."
+- D-024 · 2026-12-08 · all · "추가로 linear attention, hybrid 모델의 W/KV quantization 도 진행해"
+  - D-024 acted on: thesis T-4, scout batch 3 areas, E-0047 / E-0049.
+  - D-007 acted on: T-3 (length transfer) and the 16K-128K checks.
+
+- 2026-12-09 · Transformer · "tf쪽은 각 벤치마크 성능을 잘 반영하는 efficient effective score 를 찾는게 중요하지 않나? 탐색 방법은 그걸 기반으로 맞춰도 되고"
+  - acted on: on Transformers the search METRIC comes first (thesis T-1 leads; a score judged per benchmark: rank agreement with each task's results, and its cost per configuration); search methods are built on the chosen score afterwards.
+
+- 2026-12-09 · hybrid · "2b 로하고 hybrid 는 기준선을 knapsack grid 말고 관련 연구 부터 찾아서 제안, knapsack grid는 tf쪽 기준선임"
+  - acted on: hybrid development model = Qwen3.5-2B (verdicts on Qwen3.5-4B); hybrid baselines are the strongest published hybrid / SSM quantization and allocation methods, found by a literature search and proposed to the user; knapsack and grid stay the Transformer baselines only.
+
+- 2026-12-09 · Transformer · "benchmark free 여부는 크게 상관 없고 어쨋든 benchmark 마다의 특성 (데이터 같은 걸 말하는게 아니라 실제로 무었때문에 성능이 오르는지)를 반영할수 있기만 하면 됨"
+  - acted on: benchmark-free is no longer required. A score counts when it captures, per benchmark, the mechanism that actually moves that benchmark's score (what makes accuracy rise or fall: e.g. copy fidelity of records, class-decision shifts, abstention, length / termination), not when it fits benchmark data. Task-format inputs may be used; the fresh items that judge a locked pick stay held out (validity, not a scope rule). Score quality is read per benchmark.
+
+- 2026-12-09 · hybrid · "hybrid 는 일단 w kv state 각 quant 나 optimization 을 뭘쓸지부터 조사해야 하지 않나 최신 연구에서는 뭘쓰는지를 보고"
+  - acted on: before any hybrid allocation work, a survey of what the latest work uses per component (weight quantizer / KV quantizer of the attention layers / recurrent-state quantizer, plus their calibration or optimization: rotation, smoothing, GPTQ-style, learned scales, mixed precision) decides the per-component quantizers of our hybrid stack; reader scouts/261208-2245-hybrid-components.
+
+- 2026-12-09 · hybrid · "t-4 비트 분배를 어느정도로 생각하지? 이건 기존 연구들 확인해봐야 하는데 일단 내가 기존 transformer 쪽에서 하듯이 2 3 4 비트 로 고려하는데"
+  - acted on: the hybrid allocation menu starts from the Transformer one, {2, 3, 4} bits for weights and for the attention-layer KV; the recurrent-state menu is checked against the literature first (published state quantizers work at 4 / 6 / 8 bits, below 4 is untested) and proposed to the user (pending answer).
+
+- 2026-12-09 · hybrid · "state 저비튿 ㅗ더 찾아봐" (= state 저비트도 더 찾아봐)
+  - acted on: a literature reader on sub-4-bit (1-3 bit) recurrent-state quantization of linear-attention / SSM / hybrid models (what exists, at which bits, with which fixes, what breaks); its answer decides whether {2, 3} enters the state menu.
+
+## 2b. Weak for this project
+<!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
+- Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
+- A selector over the existing verdict-scored pool (its oracle already loses by 1.01 / 0.92, C-0003).
+- A verdict diagnostic with no search metric or method downstream (T14 / E-0027: floor and parser effects, no decision changed).
+- An accounting audit of past runs that cannot change a future allocation (C-0142: no past run applied the screen).
+- Coverage / diversity variants of the stage-2 proposal step without a model of why productive proposals cluster (E-0034, E-0041).
+- Repeats of graveyard items (`knowledge/graveyard.jsonl`, `context/LEDGER.md`) without a met `revive_if`.
+
+## 4. Baseline (S0 calibration target)
+- Baselines: knapsack (MCKP on per-layer FP16-referenced sensitivities) and grid, plus our J search pick `s0le`.
+  - Model: Qwen3-8B, 16K.
+  - Budgets: 4.548, 4.750, 4.953, 5.155, 5.357, 5.560, 5.762, 5.964, 6.166, 6.368 GiB.
+- Verdict:
+  - HELMET-200: json_kv, 4 KILT RAG, msmarco rerank, 4 ICL.
+  - LongBench-16K (8 tasks).
+  - Scored as an 8-family macro, but ALWAYS reported per task and per budget, with generated tokens and logits.
+- Measured values, knapsack minus s0le (enlarged verdict, paired 95 % CI):
+  - 4.548: −1.31 [−2.62, +0.04]
+  - 5.155: +0.87 [+0.11, +1.60]
+  - 5.357: −0.74 [−1.40, −0.07]
+  - 5.762: +1.06 [+0.38, +1.75]
+- Calibration is treated as passed. Every arm's verdict outputs are stored under `/home1/leesangjun/SJ/actquant/search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`, and logit passes under `search/save/logit/`. Re-measurement on L40S reproduced the stored gold log-probs (−6.06 vs −6.10).
+
+## 5. Resources & Constraints
+- Compute: SLURM.
+  - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
+  - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
+  - The queues are congested (hundreds pending), so expect hours of waiting.
+- GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once. Total GPU-hour budget for this charter: 1500 GPU-h (`budget.gpu_h_cap`).
+- Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
+- Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
+- Code and data: `/home1/leesangjun/SJ/actquant/search`.
+  - Probes: `tests/*.py`.
+  - Judges: `tests/analysis/*.py`.
+  - Archive: `save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520 configs with J).
+  - Verdict outputs: as in §4.
+  - Configs: `archs.csv` per arm directory.
+- Running a GPU job:
+  - Wrap the command in the docker job script: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/<probe>.py ..."`.
+  - Submit it with sbatch as in `process/site_notes.md` (job name `aqrl_*`, START / EXIT log stamps, a jobs.jsonl line per run). It runs inside the search directory in the container. (12-07: the engine and `python -m rloop job` are gone.)
+  - CPU analysis: `sbatch -p cpu-max10 -q nogpu --job-name=aqrl_<name> ... sbatch/actquant/cpu_job.sh python3 -u <script>`. Never heavy work on the login node. Every Slurm job of this project is named `aqrl_*`.
+  - Raw arrays and other result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
+- Every new probe gets a one-item smoke job (results/smoke/) before the full run, wrapped like every job. (12-04: E-0023's prose one-item line failed with rc 127.)
+- Smoke-test every new probe on ONE item before submitting. Two jobs were lost on 12-02 to an OOM and a missing no_grad.
+
+## 6. What I already know (tacit knowledge)
+Full record: `context/LEDGER.md` (every attempt with outcome), `context/PROJECT_recent.md` (12-01 / 12-02 entries) and `context/codex_rounds/` (R6-R18 sealed proposals and reviews). The essentials:
+- **About 100 metric attempts failed.**
+  - J was reweighted about 70 ways.
+  - About 30 other readings were tried: tangent, oracle probes, structural, attention-error, spectral S, trace TR, margin erosion, branch-intervention D, crossed-context M, retokenization, self-noise NL.
+  - Every fidelity-to-FP16 reading on prose ranks the knapsack BELOW s0le at 5.155 / 5.762. The knapsack wins there anyway.
+- **Feasibility.** On the five knapsack-independent arms with verdicts, even a benchmark oracle loses to the knapsack by 1.01 / 0.92 at 5.155 / 5.762. No selector over the existing pool can win there. Whether ANY admissible config beats the knapsack has never been tested: no metric-free uniform sample was ever verdict-scored.
+- **The panel is over-used.** The 40-config panel has judged about 30 metrics, so it is fit only to reject. Adoption needs a prospective trial.
+- **Failures are task-specific output events:**
+  - json_kv suffix copy errors;
+  - qasper bare "unanswerable" (knapsack 60 / 178);
+  - TREC valid-but-wrong labels at equal length;
+  - code restarts.
+- **At 4.548 the macro hides a trade:** knapsack json_kv +19, qasper −10, code −5.
+- **ICL at 5.762:** first-token top-1 is 1.000 for both arms, yet 38 vs 5 items are uniquely correct. The decision lies in answer IDENTITY.
+- **R17 interim (renaming test).** Errors under label renaming are almost all same-CLASS (decision errors), not same-name.
+  - On TREC coarse the knapsack beats FP16 itself (0.789 vs 0.680). On TREC fine and Banking77 it only matches FP16.
+- **Search traces.** 162 / 200 stage-2 batches improved no budget. The target-budget picks came late (rounds 149-174).
+- **Length.** Llama's lead grows 16K→64K. Qwen3 shows recall losses at 32K. Every historical 128K box pick overspent.
+
+## 7. Success criteria for this charter
+A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric and/or search method), applied identically to every model and length, whose locked picks beat BOTH knapsack and grid. The test:
+- fresh knapsack-independent candidate pools;
+- fresh verdict items;
+- simultaneous positive lower bounds at 5.155 and 5.762 on Qwen3;
+- no significant loss at any other budget.
+
+Results are reported per task with tokens and logits. A mechanism supported by an audited experiment, together with a PoC that passes its preregistered criterion, closes the charter's first phase.
+
+## 8. Direction-level kill criteria
+- 60 % of the GPU budget spent with zero supported hypotheses.
+- Or: a metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
+
+## 9. Human checkpoints
+- Blocking:
+  - direction KILL / pivot;
+  - changes to process gates or budgets;
+  - confirming a key positive result;
+  - any experiment above 64 GPU-h;
+  - benchmark runs on non-A100/H200 GPUs.
+- Non-blocking: everything else (`human_timeout_h` 0).
+
+## Changes
+- 2026-12-07 · moved from the rloop engine to the template kit (D-001): §3 gets the kit's proposal rule, Contributions and §2b (proposed, Q-002); §5 job submission via sbatch (site_notes.md) instead of `python -m rloop job`; engine-era charter kept at archive/engine/CHARTER_engine.md.
+- 2026-12-08 · §3 In scope: linear-attention and hybrid models (D-024, the user's words).
+- 2026-12-08 · §2a "Directions the user added" (kit fc5011e): D-007, D-014, D-024 moved here verbatim.
+- 2026-12-09 · §1: main research topic = hybrid-model W/KV quantization (user, verbatim; a research topic, not a directive).
+- 2026-12-09 · §2a: Transformer side = find an efficient, effective score that reflects each benchmark (user, verbatim); search method follows the score.
+- 2026-12-09 · §2a: hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B (user, verbatim).
+- 2026-12-09 · §2a, §3, §7: benchmark-free dropped; a score must reflect what drives each benchmark (user, verbatim); judging items stay held out.
+- 2026-12-09 · §2a: hybrid: survey per-component quantizers / optimization in recent work first (user, verbatim).

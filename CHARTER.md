@@ -62,6 +62,9 @@ solve
 - 2026-12-09 · hybrid · "t-4 비트 분배를 어느정도로 생각하지? 이건 기존 연구들 확인해봐야 하는데 일단 내가 기존 transformer 쪽에서 하듯이 2 3 4 비트 로 고려하는데"
   - acted on: the hybrid allocation menu starts from the Transformer one, {2, 3, 4} bits for weights and for the attention-layer KV; the recurrent-state menu is checked against the literature first (published state quantizers work at 4 / 6 / 8 bits, below 4 is untested) and proposed to the user (pending answer).
 
+- 2026-12-09 · hybrid · "state 저비튿 ㅗ더 찾아봐" (= state 저비트도 더 찾아봐)
+  - acted on: a literature reader on sub-4-bit (1-3 bit) recurrent-state quantization of linear-attention / SSM / hybrid models (what exists, at which bits, with which fixes, what breaks); its answer decides whether {2, 3} enters the state menu.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
