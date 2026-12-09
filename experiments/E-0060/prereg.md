@@ -12,6 +12,12 @@
 - Strongest comparator: n/a (engineering)
 - Estimand: per task x configuration, gs15 accuracy minus stored accuracy, and the per-item agreement rate (same correct / wrong)
 - Hypothesis: none (engineering)
+- Revision r1 (12-09, before any data; exec_1 blocked: login node unreachable, report.md): use only the stored outputs
+  reachable from gs15 — E-0022 p1/*.jsonl (A100; gen_ids, top-20 logits, input_sha256) for knap7 and band_5.762_00/01/02
+  on json_kv, kilt_hotpotqa, kilt_nq and icl_banking77 (100 items each), plus E-0053's a100/fp16_50 (FP16, 50 items) on
+  icl_banking77 / clinic150; s0le6 dropped (no stored outputs; E-0051's s0le6 is a different arch from A100 s0le_6).
+  Comparison adds token level: generated-id identity and top-20 logit agreement on the first answer token.
+  The full-pool decision for LongBench and TREC waits for the login node; this run decides the HELMET tasks it covers.
 - Code change: new (experiments/E-0060/code); reuse search_tf5's evaluation path read-only (the one E-0038 / E-0051 used)
 - Inputs: Qwen3-8B (/SSD/huggingface/Qwen/Qwen3-8B); configs FP16, knap7, s0le6 and 3 band draws at 5.762 (E-0051 cfgs.json);
   the stored per-item outputs of those configs
@@ -26,7 +32,7 @@
   (McNemar / Tango for binary, paired bootstrap for continuous, fixed seed 60001), item agreement, output identity rate
 - Sanity test: FP16 gold log-prob of 4 stored items reproduced within 0.1 nats; one stored item's prompt rebuilt byte-identical
 - Threshold basis: reuse needs every task x config difference inside its paired 95% interval around 0 and |diff| <= 2 pp
-- Budget: 10 GPU-h; executor $12
+- Budget: 3 GPU-h; executor $10
 - Where: local gs15 container 163f1ef530de, GPUs 0 and 1
 - Actions: all within -> the stored pool stays the T-1 ground truth (scores computed on gs15 are judged against it);
   any task out -> that task's pool is re-measured on gs15 before any score is judged on it (next engineering prereg, both models, D-007)

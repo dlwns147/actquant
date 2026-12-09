@@ -1,0 +1,685 @@
+{
+ "cfg_hash": {
+  "knap7": "77e4d3e6",
+  "s0le6": "653aef2e",
+  "band_5.762_00": "a5de34d8",
+  "band_5.762_01": "7332f14b",
+  "band_5.762_02": "6df3d1ec"
+ },
+ "sources": {
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_00.jsonl": {
+   "cfg": "band_5.155_00",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_01.jsonl": {
+   "cfg": "band_5.155_01",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_02.jsonl": {
+   "cfg": "band_5.155_02",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_03.jsonl": {
+   "cfg": "band_5.155_03",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_04.jsonl": {
+   "cfg": "band_5.155_04",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_05.jsonl": {
+   "cfg": "band_5.155_05",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_06.jsonl": {
+   "cfg": "band_5.155_06",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_07.jsonl": {
+   "cfg": "band_5.155_07",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_08.jsonl": {
+   "cfg": "band_5.155_08",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_09.jsonl": {
+   "cfg": "band_5.155_09",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_10.jsonl": {
+   "cfg": "band_5.155_10",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_11.jsonl": {
+   "cfg": "band_5.155_11",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_12.jsonl": {
+   "cfg": "band_5.155_12",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_13.jsonl": {
+   "cfg": "band_5.155_13",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_14.jsonl": {
+   "cfg": "band_5.155_14",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_15.jsonl": {
+   "cfg": "band_5.155_15",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_16.jsonl": {
+   "cfg": "band_5.155_16",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_17.jsonl": {
+   "cfg": "band_5.155_17",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_18.jsonl": {
+   "cfg": "band_5.155_18",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.155_19.jsonl": {
+   "cfg": "band_5.155_19",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_00.jsonl": {
+   "cfg": "band_5.762_00",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_01.jsonl": {
+   "cfg": "band_5.762_01",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_02.jsonl": {
+   "cfg": "band_5.762_02",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_03.jsonl": {
+   "cfg": "band_5.762_03",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_04.jsonl": {
+   "cfg": "band_5.762_04",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_05.jsonl": {
+   "cfg": "band_5.762_05",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_06.jsonl": {
+   "cfg": "band_5.762_06",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_07.jsonl": {
+   "cfg": "band_5.762_07",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_08.jsonl": {
+   "cfg": "band_5.762_08",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_09.jsonl": {
+   "cfg": "band_5.762_09",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_10.jsonl": {
+   "cfg": "band_5.762_10",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_11.jsonl": {
+   "cfg": "band_5.762_11",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_12.jsonl": {
+   "cfg": "band_5.762_12",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_13.jsonl": {
+   "cfg": "band_5.762_13",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_14.jsonl": {
+   "cfg": "band_5.762_14",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_15.jsonl": {
+   "cfg": "band_5.762_15",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_16.jsonl": {
+   "cfg": "band_5.762_16",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_17.jsonl": {
+   "cfg": "band_5.762_17",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_18.jsonl": {
+   "cfg": "band_5.762_18",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/band_5.762_19.jsonl": {
+   "cfg": "band_5.762_19",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/knap13.jsonl": {
+   "cfg": "knap13",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/NAS/SJ/actquant/rloop/experiments/E-0022/results/p1/knap7.jsonl": {
+   "cfg": "knap7",
+   "stack": "E-0022 A100-SXM4-80GB",
+   "tasks": {
+    "json_kv": 100,
+    "kilt_nq": 100,
+    "kilt_triviaqa": 100,
+    "kilt_hotpotqa": 100,
+    "icl_banking77": 100,
+    "icl_clinic150": 100
+   }
+  },
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_banking77.jsonl": {
+   "arm": "fp16_50",
+   "arch_sha8": "dd8734d0",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 50
+  },
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_clinic150.jsonl": {
+   "arm": "fp16_50",
+   "arch_sha8": "dd8734d0",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 50
+  },
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_trec_coarse.jsonl": {
+   "arm": "fp16_50",
+   "arch_sha8": "dd8734d0",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 50
+  },
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_trec_fine.jsonl": {
+   "arm": "fp16_50",
+   "arch_sha8": "dd8734d0",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 50
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_13/icl_banking77.jsonl": {
+   "arm": "knap_13",
+   "arch_sha8": "5b0ff2a2",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_13/icl_clinic150.jsonl": {
+   "arm": "knap_13",
+   "arch_sha8": "5b0ff2a2",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_13/icl_trec_coarse.jsonl": {
+   "arm": "knap_13",
+   "arch_sha8": "5b0ff2a2",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_13/icl_trec_fine.jsonl": {
+   "arm": "knap_13",
+   "arch_sha8": "5b0ff2a2",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_7/icl_banking77.jsonl": {
+   "arm": "knap_7",
+   "arch_sha8": "77e4d3e6",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_7/icl_clinic150.jsonl": {
+   "arm": "knap_7",
+   "arch_sha8": "77e4d3e6",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_7/icl_trec_coarse.jsonl": {
+   "arm": "knap_7",
+   "arch_sha8": "77e4d3e6",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/knap_7/icl_trec_fine.jsonl": {
+   "arm": "knap_7",
+   "arch_sha8": "77e4d3e6",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_3/icl_banking77.jsonl": {
+   "arm": "s0le_3",
+   "arch_sha8": "d084a012",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_3/icl_clinic150.jsonl": {
+   "arm": "s0le_3",
+   "arch_sha8": "d084a012",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_3/icl_trec_coarse.jsonl": {
+   "arm": "s0le_3",
+   "arch_sha8": "d084a012",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_3/icl_trec_fine.jsonl": {
+   "arm": "s0le_3",
+   "arch_sha8": "d084a012",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_6/icl_banking77.jsonl": {
+   "arm": "s0le_6",
+   "arch_sha8": "fcd7654c",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_6/icl_clinic150.jsonl": {
+   "arm": "s0le_6",
+   "arch_sha8": "fcd7654c",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_6/icl_trec_coarse.jsonl": {
+   "arm": "s0le_6",
+   "arch_sha8": "fcd7654c",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  },
+  "/SSD/actquant_rloop/E-0053/a100/s0le_6/icl_trec_fine.jsonl": {
+   "arm": "s0le_6",
+   "arch_sha8": "fcd7654c",
+   "stack": "HELMET-200 A100 (copied by E-0053)",
+   "n": 200
+  }
+ },
+ "coverage_task_to_cfgs": {
+  "icl_banking77": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ],
+  "icl_clinic150": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ],
+  "icl_trec_coarse": [
+   "knap7"
+  ],
+  "icl_trec_fine": [
+   "knap7"
+  ],
+  "json_kv": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ],
+  "kilt_hotpotqa": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ],
+  "kilt_nq": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ],
+  "kilt_triviaqa": [
+   "band_5.762_00",
+   "band_5.762_01",
+   "band_5.762_02",
+   "knap7"
+  ]
+ },
+ "fp16_stored": {
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_banking77.jsonl": 50,
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_clinic150.jsonl": 50,
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_trec_coarse.jsonl": 50,
+  "/SSD/actquant_rloop/E-0053/a100/fp16_50/icl_trec_fine.jsonl": 50
+ }
+}
