@@ -14,7 +14,7 @@ Updated: 2026-12-09 20:20
 - Runs (20:20):
   - GPU 0: E-0068 think-a1 (last job) -> finalize -> T-4 comparator table -> next T-4 allocation prereg.
   - GPU 3: E-0070 (C-0154, 4B decides; launch_3 ok, since 17:39, ~10 GPU-h) -> finalize -> score -> audit.
-  - GPUs 4,5: E-0073 (C-0156): arms-g4 OOM (log-softmax view leak) fixed and relaunched on GPU 4 (exec_2); comp-arms-g5 running.
+  - GPUs 4,5: E-0073 (C-0156): arms-g4b on GPU 4 + arms-g5b on GPU 5 (21:05; g5 died with the predicted OOM); finalize.sh runs at the end of arms-g4b (its g5 wait times out ~00:10) -> PI may run finalize.sh once both have EXIT.
   - GPUs 1,6,7: E-0074 (C-0157 fast vs slow head feasibility; ends ~23:00) -> exec_2.
   - GPU 2: E-0075 (C-0158) E-0075-pipe running since 20:00, ends ~00:15 (finalize.sh at its end) -> PI reads conditions.
 - Open claims under test: C-0154, C-0156, C-0157, C-0158 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155.

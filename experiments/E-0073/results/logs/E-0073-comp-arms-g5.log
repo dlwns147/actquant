@@ -134,3 +134,155 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {"bucket": 2, "opt": "st:3:ggapw", "wall_s": 112.25434184074402, "steps": 1844, "bs": 16, "s_per_step": 0.06087545652968764, "peak_GiB": 37.563271045684814, "lpte_c_mean": -0.5973107814788818, "nll_mean": 0.2854790687561035}
 {"bucket": 2, "opt": "kv:0:2", "wall_s": 60.42010235786438, "steps": 1844, "bs": 16, "s_per_step": 0.032765782189731224, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6678431630134583, "nll_mean": 0.285067617893219}
 {"bucket": 2, "opt": "kv:0:4", "wall_s": 60.43760633468628, "steps": 1844, "bs": 16, "s_per_step": 0.03277527458497087, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6802988052368164, "nll_mean": 0.28500550985336304}
+{"bucket": 2, "opt": "kv:1:2", "wall_s": 60.259297370910645, "steps": 1844, "bs": 16, "s_per_step": 0.032678577749951546, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6639538407325745, "nll_mean": 0.2857547700405121}
+{"bucket": 2, "opt": "kv:1:4", "wall_s": 60.34250044822693, "steps": 1844, "bs": 16, "s_per_step": 0.03272369872463499, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6691744923591614, "nll_mean": 0.2848927676677704}
+{"bucket": 2, "opt": "kv:2:2", "wall_s": 60.29990482330322, "steps": 1844, "bs": 16, "s_per_step": 0.03270059914495836, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6925373673439026, "nll_mean": 0.2865784466266632}
+{"bucket": 2, "opt": "kv:2:4", "wall_s": 60.70109176635742, "steps": 1844, "bs": 16, "s_per_step": 0.03291816256310055, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6691100597381592, "nll_mean": 0.2847052216529846}
+{"bucket": 2, "opt": "kv:3:2", "wall_s": 60.389118671417236, "steps": 1844, "bs": 16, "s_per_step": 0.03274897975673386, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6501996517181396, "nll_mean": 0.286615252494812}
+{"bucket": 2, "opt": "kv:3:4", "wall_s": 60.41082167625427, "steps": 1844, "bs": 16, "s_per_step": 0.03276074928213355, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6887603998184204, "nll_mean": 0.28482237458229065}
+{"bucket": 2, "opt": "kv:4:2", "wall_s": 60.39961004257202, "steps": 1844, "bs": 16, "s_per_step": 0.03275466922048374, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6842558979988098, "nll_mean": 0.2863003611564636}
+{"bucket": 2, "opt": "kv:4:4", "wall_s": 60.46599459648132, "steps": 1844, "bs": 16, "s_per_step": 0.0327906695208684, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6725459694862366, "nll_mean": 0.28451475501060486}
+{"bucket": 2, "opt": "kv:5:2", "wall_s": 60.40850019454956, "steps": 1844, "bs": 16, "s_per_step": 0.032759490344115814, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.7289856672286987, "nll_mean": 0.2858586609363556}
+{"bucket": 2, "opt": "kv:5:4", "wall_s": 60.41524910926819, "steps": 1844, "bs": 16, "s_per_step": 0.03276315027617581, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6754356622695923, "nll_mean": 0.2848127782344818}
+{"bucket": 2, "opt": "kv:6:2", "wall_s": 60.412286043167114, "steps": 1844, "bs": 16, "s_per_step": 0.03276154340735744, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6516873240470886, "nll_mean": 0.2869548797607422}
+{"bucket": 2, "opt": "kv:6:4", "wall_s": 60.41698908805847, "steps": 1844, "bs": 16, "s_per_step": 0.03276409386554147, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.699413001537323, "nll_mean": 0.28492099046707153}
+{"bucket": 2, "opt": "kv:7:2", "wall_s": 60.34244346618652, "steps": 1844, "bs": 16, "s_per_step": 0.03272366782331156, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.8161121010780334, "nll_mean": 0.2868400514125824}
+{"bucket": 2, "opt": "kv:7:4", "wall_s": 60.42591333389282, "steps": 1844, "bs": 16, "s_per_step": 0.032768933478249905, "peak_GiB": 37.0494441986084, "lpte_c_mean": -0.6707172393798828, "nll_mean": 0.2848880887031555}
+{"bucket": 2, "opt": "fpsf", "wall_s": 2.4764511585235596, "tokens": 28468, "bs": 1, "nll_mean": 0.28472402691841125}
+{"bucket": 2, "opt": "w:0:attn:3", "wall_s": 2.463742971420288, "tokens": 28468, "bs": 1, "nll_mean": 0.28704017400741577}
+{"bucket": 2, "opt": "w:0:attn:4", "wall_s": 2.4767627716064453, "tokens": 28468, "bs": 1, "nll_mean": 0.2851651608943939}
+{"bucket": 2, "opt": "w:0:gdn:3", "wall_s": 2.505175828933716, "tokens": 28468, "bs": 1, "nll_mean": 0.2888108193874359}
+{"bucket": 2, "opt": "w:0:gdn:4", "wall_s": 2.55073618888855, "tokens": 28468, "bs": 1, "nll_mean": 0.2856721580028534}
+{"bucket": 2, "opt": "w:0:mlp:3", "wall_s": 2.477144479751587, "tokens": 28468, "bs": 1, "nll_mean": 0.2933463752269745}
+{"bucket": 2, "opt": "w:0:mlp:4", "wall_s": 2.4768636226654053, "tokens": 28468, "bs": 1, "nll_mean": 0.2867104411125183}
+{"bucket": 2, "opt": "w:1:attn:3", "wall_s": 2.482909917831421, "tokens": 28468, "bs": 1, "nll_mean": 0.29239702224731445}
+{"bucket": 2, "opt": "w:1:attn:4", "wall_s": 2.5924789905548096, "tokens": 28468, "bs": 1, "nll_mean": 0.2866468131542206}
+{"bucket": 2, "opt": "w:1:gdn:3", "wall_s": 2.475739002227783, "tokens": 28468, "bs": 1, "nll_mean": 0.29344549775123596}
+{"bucket": 2, "opt": "w:1:gdn:4", "wall_s": 2.476186990737915, "tokens": 28468, "bs": 1, "nll_mean": 0.2865467369556427}
+{"bucket": 2, "opt": "w:1:mlp:3", "wall_s": 2.5552103519439697, "tokens": 28468, "bs": 1, "nll_mean": 0.30405062437057495}
+{"bucket": 2, "opt": "w:1:mlp:4", "wall_s": 2.4763572216033936, "tokens": 28468, "bs": 1, "nll_mean": 0.28725650906562805}
+{"bucket": 2, "opt": "w:2:attn:3", "wall_s": 2.4790101051330566, "tokens": 28468, "bs": 1, "nll_mean": 0.29190129041671753}
+{"bucket": 2, "opt": "w:2:attn:4", "wall_s": 2.476407527923584, "tokens": 28468, "bs": 1, "nll_mean": 0.285749226808548}
+{"bucket": 2, "opt": "w:2:gdn:3", "wall_s": 2.475945234298706, "tokens": 28468, "bs": 1, "nll_mean": 0.2947703003883362}
+{"bucket": 2, "opt": "w:2:gdn:4", "wall_s": 2.5094873905181885, "tokens": 28468, "bs": 1, "nll_mean": 0.28699493408203125}
+{"bucket": 2, "opt": "w:2:mlp:3", "wall_s": 2.4762558937072754, "tokens": 28468, "bs": 1, "nll_mean": 0.3048699200153351}
+{"bucket": 2, "opt": "w:2:mlp:4", "wall_s": 2.4763169288635254, "tokens": 28468, "bs": 1, "nll_mean": 0.2893865704536438}
+{"bucket": 2, "opt": "w:3:attn:3", "wall_s": 2.4759976863861084, "tokens": 28468, "bs": 1, "nll_mean": 0.2870923578739166}
+{"bucket": 2, "opt": "w:3:attn:4", "wall_s": 2.475623369216919, "tokens": 28468, "bs": 1, "nll_mean": 0.28533369302749634}
+{"bucket": 2, "opt": "w:3:gdn:3", "wall_s": 2.5510058403015137, "tokens": 28468, "bs": 1, "nll_mean": 0.28859850764274597}
+{"bucket": 2, "opt": "w:3:gdn:4", "wall_s": 2.537862539291382, "tokens": 28468, "bs": 1, "nll_mean": 0.28512802720069885}
+{"bucket": 2, "opt": "w:3:mlp:3", "wall_s": 2.476071357727051, "tokens": 28468, "bs": 1, "nll_mean": 0.29453396797180176}
+{"bucket": 2, "opt": "w:3:mlp:4", "wall_s": 2.5585033893585205, "tokens": 28468, "bs": 1, "nll_mean": 0.28680214285850525}
+done
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /SSD/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed May 20 08:09:57 2026).
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:05,  6.49it/s]Loading weights:   8%|▊         | 34/426 [00:00<00:02, 158.50it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:01, 205.29it/s]Loading weights:  21%|██        | 90/426 [00:00<00:01, 229.02it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:01, 239.34it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 241.46it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:01, 243.68it/s]Loading weights:  45%|████▌     | 193/426 [00:00<00:00, 247.60it/s]Loading weights:  52%|█████▏    | 220/426 [00:00<00:00, 253.01it/s]Loading weights:  58%|█████▊    | 246/426 [00:01<00:00, 255.10it/s]Loading weights:  64%|██████▍   | 272/426 [00:01<00:00, 250.85it/s]Loading weights:  70%|██████▉   | 298/426 [00:01<00:00, 249.26it/s]Loading weights:  76%|███████▌  | 324/426 [00:01<00:00, 241.29it/s]Loading weights:  82%|████████▏ | 350/426 [00:01<00:00, 244.24it/s]Loading weights:  88%|████████▊ | 375/426 [00:01<00:00, 244.77it/s]Loading weights:  94%|█████████▍| 400/426 [00:01<00:00, 242.75it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 244.47it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 234.64it/s]
+/SSD/actquant_rloop/work/rloop/experiments/E-0073/code/tf73.py:324: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  model.generate(**enc, past_key_values=cache, max_new_tokens=T, min_new_tokens=T, do_sample=False,
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"bucket": 0, "opt": "fp", "wall_s": 30.979259967803955, "steps": 931, "bs": 16, "s_per_step": 0.03327525238217396, "peak_GiB": 23.050814628601074, "lpte_c_mean": -0.4972057640552521, "nll_mean": 0.18736954033374786}
+{"bucket": 0, "opt": "gga-rtn", "wall_s": 62.982977867126465, "steps": 931, "bs": 16, "s_per_step": 0.06765088922355152, "peak_GiB": 23.2906494140625, "lpte_c_mean": -0.4887349009513855, "nll_mean": 0.20387393236160278}
+{"bucket": 0, "opt": "gga-weyl", "wall_s": 66.61193919181824, "steps": 931, "bs": 16, "s_per_step": 0.07154880686554053, "peak_GiB": 23.2701416015625, "lpte_c_mean": -0.6213042736053467, "nll_mean": 0.20135439932346344}
+{"bucket": 0, "opt": "ef8", "wall_s": 35.5459098815918, "steps": 931, "bs": 16, "s_per_step": 0.03818035433038861, "peak_GiB": 23.520556926727295, "lpte_c_mean": -0.49892669916152954, "nll_mean": 0.18794265389442444}
+{"bucket": 1, "opt": "fp", "wall_s": 38.49150562286377, "steps": 1207, "bs": 16, "s_per_step": 0.03189022835365681, "peak_GiB": 27.273045539855957, "lpte_c_mean": -0.37056592106819153, "nll_mean": 0.22935010492801666}
+{"bucket": 1, "opt": "gga-rtn", "wall_s": 82.59783220291138, "steps": 1207, "bs": 16, "s_per_step": 0.06843233819628117, "peak_GiB": 27.512880325317383, "lpte_c_mean": -0.31998559832572937, "nll_mean": 0.24657389521598816}
+{"bucket": 1, "opt": "gga-weyl", "wall_s": 86.21065187454224, "steps": 1207, "bs": 16, "s_per_step": 0.07142556079083864, "peak_GiB": 27.492372512817383, "lpte_c_mean": -0.4139053523540497, "nll_mean": 0.24504680931568146}
+{"bucket": 1, "opt": "ef8", "wall_s": 46.16584253311157, "steps": 1207, "bs": 16, "s_per_step": 0.03824841966289277, "peak_GiB": 27.742787837982178, "lpte_c_mean": -0.3836618959903717, "nll_mean": 0.2295531928539276}
+{"bucket": 2, "opt": "fp", "wall_s": 58.95913767814636, "steps": 1844, "bs": 16, "s_per_step": 0.03197350199465638, "peak_GiB": 37.00844383239746, "lpte_c_mean": -0.6948811411857605, "nll_mean": 0.2847062051296234}
+{"bucket": 2, "opt": "gga-rtn", "wall_s": 125.85543417930603, "steps": 1844, "bs": 16, "s_per_step": 0.06825132005385359, "peak_GiB": 37.24827861785889, "lpte_c_mean": -0.5877557992935181, "nll_mean": 0.3052854835987091}
+{"bucket": 2, "opt": "gga-weyl", "wall_s": 131.66676306724548, "steps": 1844, "bs": 16, "s_per_step": 0.07140279992800731, "peak_GiB": 37.22777080535889, "lpte_c_mean": -0.6406630277633667, "nll_mean": 0.3043808341026306}
+{"bucket": 2, "opt": "ef8", "wall_s": 70.53439140319824, "steps": 1844, "bs": 16, "s_per_step": 0.03825075455704894, "peak_GiB": 37.47818613052368, "lpte_c_mean": -0.6823698282241821, "nll_mean": 0.2848469018936157}
+{"bucket": 3, "opt": "fp", "wall_s": 110.81499409675598, "steps": 3432, "bs": 16, "s_per_step": 0.03228875119369347, "peak_GiB": 61.30723571777344, "lpte_c_mean": -1.3390847444534302, "nll_mean": 0.39129164814949036}
+{"bucket": 3, "opt": "gga-rtn", "wall_s": 234.23698139190674, "steps": 3432, "bs": 16, "s_per_step": 0.06825086870393553, "peak_GiB": 61.53426170349121, "lpte_c_mean": -1.0079247951507568, "nll_mean": 0.4196476936340332}
+{"bucket": 3, "opt": "gga-weyl", "wall_s": 245.67519617080688, "steps": 3432, "bs": 16, "s_per_step": 0.07158368186795072, "peak_GiB": 61.51375389099121, "lpte_c_mean": -1.2902295589447021, "nll_mean": 0.4198180139064789}
+{"bucket": 3, "opt": "ef8", "wall_s": 131.9586124420166, "steps": 3432, "bs": 16, "s_per_step": 0.03844947914977174, "peak_GiB": 61.764169216156006, "lpte_c_mean": -1.328991174697876, "nll_mean": 0.3919472396373749}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0073/code/tf73.py", line 377, in <module>
+    main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0073/code/tf73.py", line 324, in main
+    model.generate(**enc, past_key_values=cache, max_new_tokens=T, min_new_tokens=T, do_sample=False,
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3038, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3267, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 974, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 876, in forward
+    key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/cache_utils.py", line 1878, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/cache_utils.py", line 137, in update
+    self.values = torch.cat([self.values, value_states], dim=-2)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 152.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 157.62 MiB is free. Including non-PyTorch memory, this process has 94.81 GiB memory in use. Of the allocated memory 81.17 GiB is allocated by PyTorch, and 13.00 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

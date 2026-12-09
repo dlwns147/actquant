@@ -165,3 +165,4 @@ Smoke 0.13 GPU-h. Launched jobs are bounded by timeouts at 7.3 GPU-h; the estima
   - results/logs/.
   - The running jobs' output folders.
 - No caches, environments or model copies were created. The AWQ+GPTQ weights in /SSD/huggingface/actquant_E-0068 belong to E-0068 and were only read.
+- PI 21:05: E-0073-comp-arms-g5 died with the predicted OOM (no EXIT stamp, so arms-g4b's wait would stall up to 3 h); its buckets 4,5 relaunched now on idle GPU 5 as E-0073-arms-g5b (tf73b, same options, existing files skipped); arms-g4b's step 2 will then skip them.

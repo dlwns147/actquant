@@ -1,0 +1,124 @@
+{
+ "disputes": {
+  "full_vs_diag": {
+   "n": 346,
+   "share": 0.4505208333333333
+  },
+  "full_vs_tau": {
+   "n": 554,
+   "share": 0.7213541666666666
+  },
+  "diag_vs_tau": {
+   "n": 497,
+   "share": 0.6471354166666666
+  },
+  "full_vs_within": {
+   "n": 334,
+   "share": 0.4348958333333333
+  },
+  "within_vs_diag": {
+   "n": 136,
+   "share": 0.17708333333333334
+  },
+  "full_vs_gga44_locked": {
+   "n": 529,
+   "share": 0.6888020833333334
+  },
+  "diag_vs_gga44_locked": {
+   "n": 475,
+   "share": 0.6184895833333334
+  },
+  "tau_vs_gga44_locked": {
+   "n": 444,
+   "share": 0.578125
+  },
+  "diagfp_rtnweyl_vs_gga44_locked": {
+   "n": 221,
+   "share": 0.2877604166666667
+  }
+ },
+ "n_dispute_heads_full_diag": 346,
+ "n_exchanges_replayed": 30
+}
+{
+ "full": {
+  "nominal_bpv": 4.333211263020833,
+  "hist": {
+   "rtn2": 169,
+   "rtn4": 109,
+   "rtn6": 107,
+   "rtn8": 14,
+   "weyl2": 28,
+   "weyl4": 25,
+   "weyl6": 55,
+   "weyl8": 8,
+   "rtn2+pw": 172,
+   "rtn4+pw": 26,
+   "rtn6+pw": 2,
+   "weyl2+pw": 19,
+   "weyl4+pw": 1,
+   "weyl8+pw": 1,
+   "fp16": 32
+  }
+ },
+ "diag": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 228,
+   "rtn4": 113,
+   "rtn6": 169,
+   "rtn8": 34,
+   "rtn2+pw": 172,
+   "rtn4+pw": 20,
+   "fp16": 32
+  }
+ },
+ "within": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 222,
+   "rtn4": 121,
+   "rtn6": 167,
+   "rtn8": 33,
+   "weyl2": 1,
+   "rtn2+pw": 168,
+   "rtn4+pw": 19,
+   "weyl2+pw": 5,
+   "fp16": 32
+  }
+ },
+ "tau": {
+  "nominal_bpv": 4.332682291666667,
+  "hist": {
+   "rtn2": 340,
+   "rtn4": 103,
+   "rtn6": 100,
+   "rtn8": 81,
+   "rtn2+pw": 83,
+   "rtn4+pw": 7,
+   "rtn6+pw": 5,
+   "rtn8+pw": 17,
+   "fp16": 32
+  }
+ },
+ "diagfp_rtnweyl": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 323,
+   "rtn4": 166,
+   "rtn6": 235,
+   "rtn8": 12,
+   "fp16": 32
+  }
+ },
+ "gga44_locked": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 356,
+   "rtn4": 154,
+   "rtn6": 160,
+   "rtn8": 66,
+   "fp16": 32
+  }
+ }
+}
