@@ -59,6 +59,9 @@ solve
 - 2026-12-09 · hybrid · "hybrid 는 일단 w kv state 각 quant 나 optimization 을 뭘쓸지부터 조사해야 하지 않나 최신 연구에서는 뭘쓰는지를 보고"
   - acted on: before any hybrid allocation work, a survey of what the latest work uses per component (weight quantizer / KV quantizer of the attention layers / recurrent-state quantizer, plus their calibration or optimization: rotation, smoothing, GPTQ-style, learned scales, mixed precision) decides the per-component quantizers of our hybrid stack; reader scouts/261208-2245-hybrid-components.
 
+- 2026-12-09 · hybrid · "t-4 비트 분배를 어느정도로 생각하지? 이건 기존 연구들 확인해봐야 하는데 일단 내가 기존 transformer 쪽에서 하듯이 2 3 4 비트 로 고려하는데"
+  - acted on: the hybrid allocation menu starts from the Transformer one, {2, 3, 4} bits for weights and for the attention-layer KV; the recurrent-state menu is checked against the literature first (published state quantizers work at 4 / 6 / 8 bits, below 4 is untested) and proposed to the user (pending answer).
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
