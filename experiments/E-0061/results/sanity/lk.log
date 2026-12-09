@@ -1,0 +1,111 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 47/320 [00:00<00:00, 444.64it/s]Loading weights:  30%|██▉       | 95/320 [00:00<00:00, 457.03it/s]Loading weights:  45%|████▌     | 145/320 [00:00<00:00, 473.83it/s]Loading weights:  60%|██████    | 193/320 [00:00<00:00, 457.99it/s]Loading weights:  75%|███████▍  | 239/320 [00:00<00:00, 441.15it/s]Loading weights:  89%|████████▉ | 285/320 [00:00<00:00, 438.47it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 445.63it/s]
+06:01:42 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+06:01:42 cells ['w16_kv16_bf16'] weight sets ['bf16'] sha {}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+06:01:47 0 s59001-0 7715 2.2s {'w16_kv16_bf16': ('corr', ' fancy salmo', 9.88)}
+06:01:48 1 s59001-1 7873 1.6s {'w16_kv16_bf16': ('corr', ' clean bat.', 11.75)}
+06:01:50 2 s59001-2 7576 1.5s {'w16_kv16_bf16': ('corr', ' white owl.', 8.5)}
+06:01:52 3 s59001-3 7874 1.7s {'w16_kv16_bf16': ('corr', ' cheap chick', 6.38)}
+06:01:53 4 s59001-4 7577 1.5s {'w16_kv16_bf16': ('corr', ' polite came', 10.38)}
+06:01:55 5 s59001-5 7623 1.5s {'w16_kv16_bf16': ('corr', ' silver hare', 10.19)}
+06:01:56 6 s59001-6 7737 1.6s {'w16_kv16_bf16': ('corr', ' long rabbit', 5.25)}
+06:01:58 7 s59001-7 7578 1.4s {'w16_kv16_bf16': ('corr', ' sweet bat.', 10.06)}
+06:01:59 8 s59001-8 7688 1.5s {'w16_kv16_bf16': ('corr', ' square moth', 9.88)}
+06:02:02 9 s59001-9 7752 2.6s {'w16_kv16_bf16': ('corr', ' hidden pupp', 10.25)}
+06:02:04 10 s59001-10 7597 2.6s {'w16_kv16_bf16': ('corr', ' huge carp.', 9.31)}
+06:02:07 11 s59001-11 7655 2.4s {'w16_kv16_bf16': ('corr', ' thick eagle', 7.25)}
+06:02:09 12 s59001-12 7778 2.0s {'w16_kv16_bf16': ('corr', ' mighty ant.', 10.12)}
+06:02:10 13 s59001-13 7755 1.5s {'w16_kv16_bf16': ('corr', ' simple rat.', 2.62)}
+06:02:12 14 s59001-14 7587 1.5s {'w16_kv16_bf16': ('corr', ' violet whal', 7.81)}
+06:02:13 15 s59001-15 7590 1.4s {'w16_kv16_bf16': ('corr', ' big beetle.', 11.88)}
+06:02:15 16 s59001-16 7578 1.5s {'w16_kv16_bf16': ('corr', ' rich vole.', 7.12)}
+06:02:16 17 s59001-17 7640 1.5s {'w16_kv16_bf16': ('corr', ' kind puppy.', 8.5)}
+06:02:18 18 s59001-18 7549 1.4s {'w16_kv16_bf16': ('corr', ' long goat.', 9.81)}
+06:02:19 19 s59001-19 7641 1.5s {'w16_kv16_bf16': ('corr', ' purple bass', 8.0)}
+06:02:21 20 s59001-20 7725 1.5s {'w16_kv16_bf16': ('corr', ' poor wolf.', 8.69)}
+06:02:22 21 s59001-21 7732 1.5s {'w16_kv16_bf16': ('corr', ' copper eagl', 9.38)}
+06:02:24 22 s59001-22 7601 1.4s {'w16_kv16_bf16': ('corr', ' dusty seal.', 8.0)}
+06:02:25 23 s59001-23 7576 1.5s {'w16_kv16_bf16': ('corr', ' free duck.', 5.38)}
+06:02:27 24 s59001-24 7624 1.5s {'w16_kv16_bf16': ('corr', ' rapid flea.', 8.0)}
+06:02:28 25 s59001-25 7690 1.5s {'w16_kv16_bf16': ('corr', ' free carp.', 7.12)}
+06:02:30 26 s59001-26 7489 1.4s {'w16_kv16_bf16': ('corr', ' small mouse', 8.0)}
+06:02:31 27 s59001-27 7652 1.6s {'w16_kv16_bf16': ('corr', ' smooth bull', 10.88)}
+06:02:34 28 s59001-28 7759 2.7s {'w16_kv16_bf16': ('corr', ' rich ape.', 6.12)}
+06:02:36 29 s59001-29 7526 2.2s {'w16_kv16_bf16': ('corr', ' hollow kitt', 8.88)}
+06:02:38 30 s59001-30 7653 2.3s {'w16_kv16_bf16': ('wron', ' fiery mare.', -2.12)}
+06:02:40 31 s59001-31 7612 2.1s {'w16_kv16_bf16': ('corr', ' deep hare.', 9.06)}
+06:02:42 32 s59001-32 7581 1.5s {'w16_kv16_bf16': ('corr', ' pink carp.', 11.12)}
+06:02:43 33 s59001-33 7990 1.5s {'w16_kv16_bf16': ('corr', ' simple liza', 5.75)}
+06:02:45 34 s59001-34 7780 1.6s {'w16_kv16_bf16': ('corr', ' strong cat.', 7.88)}
+06:02:46 35 s59001-35 7634 1.5s {'w16_kv16_bf16': ('corr', ' silent eagl', 6.62)}
+06:02:48 36 s59001-36 7633 1.5s {'w16_kv16_bf16': ('corr', ' amber vole.', 6.75)}
+06:02:50 37 s59001-37 7709 1.6s {'w16_kv16_bf16': ('corr', ' strong calf', 10.31)}
+06:02:51 38 s59001-38 7764 1.5s {'w16_kv16_bf16': ('corr', ' square shar', 11.0)}
+06:02:53 39 s59001-39 7603 1.5s {'w16_kv16_bf16': ('corr', ' steady pig.', 4.62)}
+06:02:54 40 s59001-40 7636 1.5s {'w16_kv16_bf16': ('corr', ' clever bee.', 8.94)}
+06:02:56 41 s59001-41 7656 1.5s {'w16_kv16_bf16': ('corr', ' small owl.', 8.81)}
+06:02:57 42 s59001-42 7553 1.5s {'w16_kv16_bf16': ('corr', ' snowy flea.', 10.56)}
+06:02:59 43 s59001-43 7868 1.6s {'w16_kv16_bf16': ('corr', ' brown crow.', 9.06)}
+06:03:00 44 s59001-44 7617 1.5s {'w16_kv16_bf16': ('corr', ' clean ant.', 11.25)}
+06:03:02 45 s59001-45 7555 1.4s {'w16_kv16_bf16': ('corr', ' calm elepha', 9.25)}
+06:03:03 46 s59001-46 7575 1.7s {'w16_kv16_bf16': ('corr', ' crimson elk', 10.81)}
+06:03:06 47 s59001-47 7718 2.6s {'w16_kv16_bf16': ('corr', ' slow buffal', 8.38)}
+06:03:08 48 s59001-48 8034 2.3s {'w16_kv16_bf16': ('corr', ' narrow wolf', 9.62)}
+06:03:10 49 s59001-49 7565 1.5s {'w16_kv16_bf16': ('corr', ' dusty tuna.', 10.88)}
+06:03:11 50 s59001-50 7534 1.4s {'w16_kv16_bf16': ('corr', ' purple hors', 10.88)}
+06:03:13 51 s59001-51 7878 1.6s {'w16_kv16_bf16': ('corr', ' blue bat.', 6.0)}
+06:03:14 52 s59001-52 7660 1.4s {'w16_kv16_bf16': ('corr', ' secret spid', 9.12)}
+06:03:16 53 s59001-53 7618 1.5s {'w16_kv16_bf16': ('corr', ' safe fox.', 9.12)}
+06:03:17 54 s59001-54 7549 1.5s {'w16_kv16_bf16': ('corr', ' orange fox.', 9.38)}
+06:03:19 55 s59001-55 7821 1.6s {'w16_kv16_bf16': ('corr', ' heavy monke', 7.25)}
+06:03:20 56 s59001-56 7846 1.6s {'w16_kv16_bf16': ('corr', ' famous hawk', 12.19)}
+06:03:22 57 s59001-57 7708 1.5s {'w16_kv16_bf16': ('corr', ' cold goat.', 8.69)}
+06:03:24 58 s59001-58 7646 1.5s {'w16_kv16_bf16': ('corr', ' sweet beetl', 9.62)}
+06:03:25 59 s59001-59 7711 1.6s {'w16_kv16_bf16': ('corr', ' mighty ox.', 9.06)}
+06:03:27 60 s59001-60 7601 1.5s {'w16_kv16_bf16': ('corr', ' cloudy owl.', 12.75)}
+06:03:28 61 s59001-61 7828 1.7s {'w16_kv16_bf16': ('corr', ' free vole.', 9.75)}
+06:03:31 62 s59001-62 8042 2.8s {'w16_kv16_bf16': ('corr', ' round fox.', 9.25)}
+06:03:33 63 s59001-63 7578 2.2s {'w16_kv16_bf16': ('corr', ' big owl.', 1.12)}
+06:03:35 64 s59001-64 7549 2.2s {'w16_kv16_bf16': ('corr', ' fresh bee.', 10.56)}
+06:03:38 65 s59001-65 7618 2.1s {'w16_kv16_bf16': ('corr', ' clean monke', 10.81)}
+06:03:39 66 s59001-66 7954 1.7s {'w16_kv16_bf16': ('corr', ' sunny pony.', 10.5)}
+06:03:41 67 s59001-67 7717 1.5s {'w16_kv16_bf16': ('corr', ' clean worm.', 8.81)}
+06:03:42 68 s59001-68 7719 1.5s {'w16_kv16_bf16': ('corr', ' big bat.', 13.25)}
+06:03:44 69 s59001-69 7804 1.6s {'w16_kv16_bf16': ('corr', ' deep camel.', 9.75)}
+06:03:45 70 s59001-70 7615 1.5s {'w16_kv16_bf16': ('corr', ' crimson spi', 9.25)}
+06:03:47 71 s59001-71 7738 1.6s {'w16_kv16_bf16': ('corr', ' silver calf', 11.31)}
+06:03:49 72 s59001-72 7592 1.5s {'w16_kv16_bf16': ('corr', ' thick fly.', 10.69)}
+06:03:50 73 s59001-73 7614 1.5s {'w16_kv16_bf16': ('corr', ' ancient hor', 6.0)}
+06:03:52 74 s59001-74 7897 1.6s {'w16_kv16_bf16': ('corr', ' violet mous', 7.75)}
+06:03:53 75 s59001-75 7697 1.6s {'w16_kv16_bf16': ('corr', ' tall rabbit', 11.0)}
+06:03:55 76 s59001-76 7839 1.6s {'w16_kv16_bf16': ('corr', ' weak dolphi', 11.0)}
+06:03:56 77 s59001-77 7795 1.5s {'w16_kv16_bf16': ('corr', ' rapid leopa', 10.75)}
+06:03:58 78 s59001-78 7637 1.5s {'w16_kv16_bf16': ('corr', ' safe shark.', 10.81)}
+06:03:59 79 s59001-79 7547 1.5s {'w16_kv16_bf16': ('corr', ' grand turtl', 7.5)}
+06:04:02 80 s59001-80 7632 2.6s {'w16_kv16_bf16': ('corr', ' clean flea.', 6.75)}
+06:04:05 81 s59001-81 7908 2.8s {'w16_kv16_bf16': ('corr', ' ancient goo', 10.5)}
+06:04:07 82 s59001-82 7618 2.4s {'w16_kv16_bf16': ('corr', ' grand dog.', 10.81)}
+06:04:09 83 s59001-83 7458 1.9s {'w16_kv16_bf16': ('corr', ' fast goat.', 7.88)}
+06:04:10 84 s59001-84 7464 1.4s {'w16_kv16_bf16': ('corr', ' quiet hawk.', 2.0)}
+06:04:12 85 s59001-85 7541 1.4s {'w16_kv16_bf16': ('corr', ' green panda', 7.19)}
+06:04:13 86 s59001-86 7502 1.4s {'w16_kv16_bf16': ('corr', ' dry rabbit.', 8.5)}
+06:04:15 87 s59001-87 7646 1.5s {'w16_kv16_bf16': ('corr', ' thick kitte', 6.12)}
+06:04:16 88 s59001-88 7823 1.6s {'w16_kv16_bf16': ('corr', ' rainy lizar', 9.06)}
+06:04:18 89 s59001-89 7646 1.5s {'w16_kv16_bf16': ('corr', ' kind seal.', 9.94)}
+06:04:19 90 s59001-90 7812 1.5s {'w16_kv16_bf16': ('corr', ' cold ox.', 9.19)}
+06:04:21 91 s59001-91 7647 1.5s {'w16_kv16_bf16': ('corr', ' classic bat', 11.31)}
+06:04:22 92 s59001-92 7479 1.4s {'w16_kv16_bf16': ('corr', ' dirty leopa', 9.62)}
+06:04:24 93 s59001-93 7872 1.6s {'w16_kv16_bf16': ('corr', ' quiet monke', 12.12)}
+06:04:25 94 s59001-94 7734 1.5s {'w16_kv16_bf16': ('corr', ' soft squirr', 11.38)}
+06:04:27 95 s59001-95 7888 1.6s {'w16_kv16_bf16': ('corr', ' clean ant.', 10.31)}
+06:04:28 96 s59001-96 7645 1.5s {'w16_kv16_bf16': ('corr', ' big snake.', 9.94)}
+06:04:30 97 s59001-97 7654 1.5s {'w16_kv16_bf16': ('corr', ' old bat.', 9.12)}
+06:04:32 98 s59001-98 7570 1.8s {'w16_kv16_bf16': ('corr', ' orange buff', 11.88)}
+06:04:34 99 s59001-99 7543 2.6s {'w16_kv16_bf16': ('corr', ' snowy lion.', 13.56)}
+06:04:34 done 100

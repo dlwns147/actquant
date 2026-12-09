@@ -1,0 +1,62 @@
+{
+ "masked_allvalid_exact": true,
+ "masked_pad_exact": true,
+ "kivi_vs_hybridq": {
+  "4": {
+   "exact_snapshot": true,
+   "exact_after_3_steps": true,
+   "changed": true,
+   "n_quant": {
+    "3": 3968,
+    "7": 3968,
+    "11": 3968,
+    "15": 3968,
+    "19": 3968,
+    "23": 3968
+   }
+  },
+  "3": {
+   "exact_snapshot": true,
+   "exact_after_3_steps": true,
+   "changed": true,
+   "n_quant": {
+    "3": 3968,
+    "7": 3968,
+    "11": 3968,
+    "15": 3968,
+    "19": 3968,
+    "23": 3968
+   }
+  },
+  "2": {
+   "exact_snapshot": true,
+   "exact_after_3_steps": true,
+   "changed": true,
+   "n_quant": {
+    "3": 3968,
+    "7": 3968,
+    "11": 3968,
+    "15": 3968,
+    "19": 3968,
+    "23": 3968
+   }
+  }
+ },
+ "state_ef": {
+  "exact_snapshot": true,
+  "exact_after_3_steps": true,
+  "n_layers": 18,
+  "relerr_snapshot": 0.012423349544405937,
+  "state_dtype": "torch.float32"
+ },
+ "bf16_session_identity": true,
+ "weight_relerr": {
+  "awqgptq3": 0.27754629594295277,
+  "rtn3": 0.22685481191899182,
+  "rtn2": 0.5323477144173454
+ },
+ "weight_sha": {
+  "awqgptq3": "6cdabfb073f6b4bb"
+ },
+ "pass": true
+}

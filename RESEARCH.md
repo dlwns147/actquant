@@ -12,7 +12,7 @@ Updated: 2026-12-09 13:00 KST
   KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
   only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
   4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
-  2B, state S8EF fixed; r1: W via AWQ+GPTQ, RTN reference only) exec_2 -> report -> finalize.
+  2B, state S8EF fixed; W AWQ+GPTQ via adapter, error ~1/2 of RTN) 4 jobs running, ETA 08:30-09:00 -> finalize.sh.
 - GPU 3 E-0062 (T-1 ground truth: E-0022 pool, 44 configs x 6 HELMET tasks, re-measured on gs15; ~17 GPU-h, more GPUs
   join as E-0060 / E-0055 free) exec_1.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
