@@ -1,0 +1,13 @@
+{
+ "task": "kilt_nq",
+ "n": 100,
+ "missing_in_pool": 0,
+ "hash_equal": 100,
+ "cluster_order_equal_across_42_cfgs": true,
+ "stored_hash_equal_across_42_cfgs": true,
+ "mismatches": [],
+ "gen": 20,
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET",
+ "panel_sha256": "1f9f4e6dcce9e8dedfa3ea1817262847a57b758a72191a84d291719c369222a8",
+ "ok": true
+}

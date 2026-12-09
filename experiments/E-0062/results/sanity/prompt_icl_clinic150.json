@@ -1,0 +1,13 @@
+{
+ "task": "icl_clinic150",
+ "n": 100,
+ "missing_in_pool": 0,
+ "hash_equal": 100,
+ "cluster_order_equal_across_42_cfgs": true,
+ "stored_hash_equal_across_42_cfgs": true,
+ "mismatches": [],
+ "gen": 20,
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET",
+ "panel_sha256": "6d347da32878a584e71266ac870a4c4fa6156107a6f240997c750e5fe64e1664",
+ "ok": true
+}

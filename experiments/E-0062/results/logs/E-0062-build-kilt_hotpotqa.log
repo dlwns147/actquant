@@ -1,0 +1,3 @@
+START 1796797324 163f1ef530de GPUS=
+[build] {"task": "kilt_hotpotqa", "n": 100, "missing_in_pool": 0, "hash_equal": 100, "cluster_order_equal_across_42_cfgs": true, "stored_hash_equal_across_42_cfgs": true, "gen": 20, "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET", "panel_sha256": "fdb151cb6954fd7f7e9c3a6932eeab374ec8d559647e6c9864c060d8e065380d", "ok": true}
+EXIT 0 1796797334

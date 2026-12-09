@@ -1,0 +1,21 @@
+START 1796799733 163f1ef530de GPUS=4
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2502  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.69 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.63 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.71 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.69 examples/s]
+[e62] 600 items, 43 configurations; setup 9s; gpu NVIDIA RTX PRO 6000 Blackwell Server Edition
+[e62] fp16: claimed by another shard, skip
+12/09/2026 07:02:22 - WARNING - kernels._internals.hf_hub - Skipping publisher trust check for 'kernels-community/flash-attn2' because Hugging Face Hub is in offline mode.
+[load_model] attn_implementation='flash_attention_2' failed (ImportError: FlashAttention2 has been toggled on, but it cannot be used due to the following error: the package for FlashAttention2 d); trying next
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6261.96it/s]
+[load_model] flash_attention_2 unavailable; using attn_implementation='sdpa'
+groupsize : 128
+Clipping asymmetrically
+Quantization config: {'zero_point': True, 'q_group_size': 128}
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+12/09/2026 07:02:23 - WARNING - datasets.load - Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+12/09/2026 07:02:23 - WARNING - datasets.packaged_modules.cache.cache - Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+ * Split into 59 blocks
+Running AWQ...:   0%|          | 0/36 [00:00<?, ?it/s]

@@ -1,0 +1,13 @@
+{
+ "task": "kilt_triviaqa",
+ "n": 100,
+ "missing_in_pool": 0,
+ "hash_equal": 100,
+ "cluster_order_equal_across_42_cfgs": true,
+ "stored_hash_equal_across_42_cfgs": true,
+ "mismatches": [],
+ "gen": 20,
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET",
+ "panel_sha256": "e604c8fbb84f69c36ed0033a580096be3ff7d9e2baefa036e01662ec2b1a3dde",
+ "ok": true
+}

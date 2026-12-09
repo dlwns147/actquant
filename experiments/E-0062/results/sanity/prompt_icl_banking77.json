@@ -1,0 +1,13 @@
+{
+ "task": "icl_banking77",
+ "n": 100,
+ "missing_in_pool": 0,
+ "hash_equal": 100,
+ "cluster_order_equal_across_42_cfgs": true,
+ "stored_hash_equal_across_42_cfgs": true,
+ "mismatches": [],
+ "gen": 20,
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET",
+ "panel_sha256": "63d1da3fe4024a10e55b833a3e19a330776a863ed2ad05d1c8f45ad0a46e3819",
+ "ok": true
+}
