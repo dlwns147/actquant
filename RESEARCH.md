@@ -17,7 +17,7 @@ Updated: 2026-12-09 20:20
   - GPU 3: E-0070 (C-0154, 4B decides; launch_3 ok, since 17:39, ~10 GPU-h) -> finalize -> score -> audit.
   - GPUs 4,5: idle (E-0073 done: C-0156 parked — stop score fails, whole-trace dNLL ranks cap rates).
   - GPUs 1,6: E-0074 (C-0157; chains g1, g6 to ~23:00; g7 done) -> exec_2. GPU 7 idle.
-  - Idle 0,4,5,7: frontier-score V82r 0 adopted; frontier batch hybrid-codec (goal 1 rows 2-5) running -> gate.
+  - GPUs 0,4,5,7: E-0076 (user: W2 / W3 via AWQ asym+clip and AutoRound, 4B; exec_1) -> ready after non-thinking -> launch check. Today's frontier batches (V82r, JkqH) 0 adopted.
   - GPU 2: E-0075 (C-0158) E-0075-pipe running since 20:00, ends ~00:15 (finalize.sh at its end) -> PI reads conditions.
 - Open claims under test: C-0154, C-0156, C-0157, C-0158 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155.
 - Kit issues to send: process/kit_issues_pending.md.

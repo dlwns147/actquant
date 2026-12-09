@@ -10,3 +10,4 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"batch": 0, "B": 250, "wall_s": 817.4, "s_per_step": 0.7982, "ce_mean": 0.29639631509780884, "peak_GiB": 34.5}
 {"batch": 250, "B": 250, "wall_s": 818.1, "s_per_step": 0.7989, "ce_mean": 0.29630807042121887, "peak_GiB": 34.6}
 {"batch": 500, "B": 250, "wall_s": 816.9, "s_per_step": 0.7977, "ce_mean": 0.2964000105857849, "peak_GiB": 34.6}
+{"batch": 750, "B": 250, "wall_s": 816.3, "s_per_step": 0.7972, "ce_mean": 0.2965250015258789, "peak_GiB": 34.6}

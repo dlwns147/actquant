@@ -1,1 +1,6 @@
 basis; transform; compress; gradient: 106 papers, newest 2026-12, 40 searches -> scouts/261209-2205b-hybrid-codec-JkqH/literature.md
+searches +3, refs 5, papers 1 -> map 357 rows
+searches +2, refs 1, papers 1 -> map 357 rows
+searches +9, refs 11, papers 6 -> map 357 rows
+searches +2, refs 2, papers 1 -> map 357 rows
+ended 21:57: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-2205b-hybrid-codec-JkqH

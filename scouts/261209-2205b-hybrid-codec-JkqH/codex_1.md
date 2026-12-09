@@ -1,0 +1,38 @@
+```first_pass
+first_pass:
+  - question: "Can low-bit key-projection weights make a hybrid model erase an untouched fact when other facts are edited and restored? If so, can the predicted loss of that fact select when to spend a fixed memory budget on weights versus recurrent state?"
+    source: "Hybrid frontier rows 1 (joint KV/state quantization), 2–3 (GGA and PACE), and 6 (WarpQuant). Hu et al., arXiv:2612.13272, Appendix B.2, Table 17: restoring the state component lost to directional erasure improved the two-world target-logit contrast over a norm-matched rotated control in all 12 cells. Their frozen 1.3B model has no attention archive. Cheng et al., arXiv:2612.01267, find that global attention can match and copy a record whose source key was assembled by recurrent layers. Together these results make the timing of compression decisive: a hybrid may preserve a usable attention copy before later recurrent edits occur."
+    rival: "The joint KV/state study, arXiv:2611.38968, propagates state-rounding error through a given sequence of delta-rule transitions. GGA and PACE protect the state or its recent writes. A state-rounding explanation predicts rescue from more precise state storage. The attention-archive account predicts that restoring the original record’s attention KV can rescue retrieval even after intervening edits. The proposed weight mechanism predicts a different rescue: with source encoding held identical and state arithmetic exact, low-bit weights during later edits change the directions along which the model erases memory. Restoring only those erasure directions should recover the untouched answer."
+    test: "On Qwen3.5-2B, fork each run immediately after encoding a target record. Use paired 16K streams with the same final dictionary, target position, and token count. One edits and reverts unrelated records, the other makes neutral entries. Exchange the target value across twin prompts so a fixed answer cannot pass both. During the edit span, compute the reference and quantized normalized recurrent keys from the same incoming activations. Cross which key supplies the erasure projector kkᵀ and which supplies the new write kvᵀ, holding decay and write strength fixed within each intervention. Start with FP32 state. Include a norm-matched rotated correction and a separate restoration of the target’s attention KV. Score exact generated answers in both twin worlds, paired by dictionary, and retain the answer logits. The decisive result is an excess rollback loss from quantized erasure that the reference projector rescues more than either the write-only or sham correction. For selection, propagate the target-state difference through each intact candidate’s ordered edit projectors and score its surviving readout along the target query. Lock the allocation on development streams. Test on fresh Qwen3.5-4B streams against WarpQuant-calibrated weights paired with GGA+PW and PACE, at batch 1 and equal measured 16K peak including workspaces. Adopt the score only if the rescue translates into higher paired exact-answer accuracy at that cap. A state-only or source-KV rescue directs the bytes to that component. If the interventions separate internal signals but leave answers unchanged, discard the score."
+```
+
+```searches
+searches:
+  - query: "Gated DeltaNet state quantization rotation joint weights queries keys learned rotations basis recurrent state quantization biorthogonal balancing Gramian calibration Qwen hybrid"
+    where: "Web search and arXiv"
+    hits: ["arXiv:2612.02307 Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual", "arXiv:2609.38169 STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization"]
+    open: "Calibrated bases and state-lifetime allocation already exist. Neither result isolates a change in the erasure operator caused by quantized weights."
+  - query: "delta rule language model overwrite associative recall repeated keys updates stale values Gated DeltaNet key similarity quantization weights overwrite retrieval updated value benchmark delta rule associative recall repeated keys"
+    where: "Web search, then arXiv full text and Appendix B.2"
+    hits: ["arXiv:2612.13272 Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory", "arXiv:2611.38968 Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs"]
+    open: "Directional erasure already has a causal demonstration. The open question is whether weight quantization changes the erasure direction enough to lose a generated answer despite a hybrid’s attention archive."
+  - query: "\"Why Edits Erase Untouched Facts\" quantized key projection weights rollback hybrid KV revision quantization before:2026-12-10; \"delta-rule\" \"quantization\" revision retention key projector erasure low bit weights hybrid Qwen after:2026-12-08 before:2026-12-10"
+    where: "Web and arXiv, including the frontier refresh date of December 9"
+    hits: ["arXiv:2612.13272 Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory", "arXiv:2611.38968 Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs"]
+    open: "No verified result in this search compared erasure-only and write-only repairs from the same quantized key projection on intact hybrid answers at a common peak."
+refs:
+  - {id: "arXiv:2612.13272", title: "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory", url: "https://arxiv.org/html/2612.13272v1", checked: "2026-12-09"}
+  - {id: "arXiv:2612.01267", title: "How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?", url: "https://arxiv.org/abs/2612.01267", checked: "2026-12-09"}
+  - {id: "arXiv:2609.38169", title: "STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization", url: "https://arxiv.org/abs/2609.38169", checked: "2026-12-09"}
+  - {id: "arXiv:2611.38968", title: "Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs", url: "https://arxiv.org/html/2611.38968v1", checked: "2026-12-09"}
+  - {id: "arXiv:2612.02307", title: "Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual", url: "https://arxiv.org/abs/2612.02307", checked: "2026-12-09"}
+papers:
+  - id: "arXiv:2612.13272"
+    title: "Why Edits Erase Untouched Facts: Capacity Separation in Delta-Rule Memory"
+    date: "2026-12"
+    result: "In a frozen pure Gated DeltaNet, restoring the component lost to directional erasure beat a same-layer, equal-norm key-rotation sham in 12/12 intervention cells. The paired gain in two-world logit contrast ranged from +0.161 to +0.603. In a separate unmodified revision test, latest-value accuracy was 18.8% on each of two templates."
+    assumption: "The rollback restores the edited dictionary entries. The frozen-model intervention uses a 1.3B recurrent-only checkpoint, with six retrieval layers chosen on separate development streams."
+    endpoint: "Target-value logit contrast across twin streams that differ in one untouched fact, worst-world margin, and separate latest-value retrieval accuracy. The 12 surgical cells use 36 streams per cell and reuse streams within template."
+    open: "Whether compressed weights alter the edit projectors enough to cause an excess loss beyond full-precision revision interference, whether a hybrid’s attention archive masks that loss, and whether the distinction changes an equal-peak allocation."
+    contradicts: ""
+```
