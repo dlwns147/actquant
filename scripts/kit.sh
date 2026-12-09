@@ -59,9 +59,12 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
   echo "helper $o/$n started: pid $pid, ends by $(date -d "+${h} hours" +%m-%d\ %H:%M)"; }
 
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
-cx() { slot; $LOW codex --search exec -m gpt-6.2-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
+cx() { slot; $LOW codex exec -c web_search=\"live\" -m gpt-6.2-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; cxok "$2"; }
+# cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block: a sandbox or start failure
+# ("sandbox failed", "paste PROMPT.md") must never pass as an answer.
+cxok() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
 # cxl: a light Codex call (effort low, no web search) for mechanical checks (launch checks)
-cxl() { slot; $LOW codex exec -m gpt-6.2-astra -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
+cxl() { slot; $LOW codex exec -m gpt-6.2-astra -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; cxok "$2"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder." \
   --model opus --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
@@ -69,9 +72,9 @@ cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMP
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read stage2/PROMPT.md and follow it." --resume "$sid" --model opus --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
-cxr() { tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex --search exec resume \
+cxr() { tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
-  "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3"); }
+  "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3") && cxok "$2"; }
 
 # ex <E> <N> [model] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns

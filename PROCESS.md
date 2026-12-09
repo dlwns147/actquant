@@ -180,8 +180,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      named in the candidate: an observation, a contradicting paper or a different intervention; an idle lane alone
      never reopens it, nor a parked one (this holds for every batch, not only idle-lane ones: a scout area or PI
      candidate that is a rejected family with nothing new is not sent to the gate). Never more seeds or units of a test that ran, never a
-     candidate the gate did not pass. When a lane still cannot be filled, write in Now what blocks it and what (d)
-     produced. Waiting for a user answer never idles the lanes: only the work that answer decides waits.
+     candidate the gate did not pass. **A batch that adopts nothing is not a stop**: while a lane is idle, the next
+     (d) starts in the same wake, on different areas (new areas are never a rejected family and need no new
+     observation) or with a different source (field-level questions from the charter, recent papers of the last
+     weeks, our unexplained observations), and gates of several batches run in parallel; the PI never waits idle
+     on one gate. "Blocked on: no gated candidate" is not a state to wait in. When a lane still cannot be filled,
+     write in Now what blocks it and what (d) produced. Waiting for a user answer never idles the lanes: only the work that answer decides waits.
    - **processes**: `python3 scripts/slots.py status` in the check line; every `stray` line of the wake handled
      (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose is still open.
    - **cleanup**: `bash process/site_cleanup.sh` when the project has one (templates/site_cleanup.example.sh: our
