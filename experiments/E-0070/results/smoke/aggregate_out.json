@@ -5,6 +5,19 @@
   "win": 0,
   "kill": 0
  },
+ "revival_W5_10": {
+  "flag": 0,
+  "per_source": {
+   "pg19": {
+    "T_lo": null,
+    "carrier": null
+   },
+   "freelaw": {
+    "T_lo": null,
+    "carrier": null
+   }
+  }
+ },
  "sanity": {
   "4b": {
    "noop_fp": {

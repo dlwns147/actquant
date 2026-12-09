@@ -21,7 +21,7 @@ for m in ("4b", "2b"):
     assert s["fp_equal_across_processes"] is True, (m, s)
     assert s["step0_excess_pert_maxabs"] == 0.0, (m, s)
     assert set(mm["streams"]) == {"pert", "kvswap", "recip", "wpert", "wkvswap", "wrecip"}, mm["streams"]
-print("finalize checks pass; claim:", M["claim"]["verdict"])
+print("finalize checks pass; claim:", M["claim"]["verdict"], "revival_W5_10 flag:", M["revival_W5_10"]["flag"])
 PY
 echo "$RIDS" > results/finalize.done
 echo "$RAW70/full (per-step arrays of the full run; outside the project, ~size in report)" > results/raw_pointer.txt

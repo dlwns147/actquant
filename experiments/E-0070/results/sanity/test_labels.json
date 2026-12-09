@@ -247,5 +247,64 @@
   ],
   "pass_": true
  },
+ "unpriced_window_no_pricing": {
+  "expected": [
+   null,
+   "DOMINANT-KV",
+   null
+  ],
+  "got": [
+   null,
+   "DOMINANT-KV",
+   null
+  ],
+  "pass_": true
+ },
+ "revival_both_dominant_below_tau": {
+  "expected": 1,
+  "got": 1,
+  "pass_": true
+ },
+ "revival_one_mixed": {
+  "expected": 0,
+  "got": 0,
+  "pass_": true
+ },
+ "revival_one_negative_T": {
+  "expected": 0,
+  "got": 0,
+  "pass_": true
+ },
+ "revival_missing_source": {
+  "expected": 0,
+  "got": 0,
+  "pass_": true
+ },
+ "strip_fractions_T_lo_neg": {
+  "expected": [
+   false,
+   false,
+   true,
+   true
+  ],
+  "got": [
+   false,
+   false,
+   true,
+   true
+  ],
+  "pass_": true
+ },
+ "strip_fractions_T_lo_pos_keeps": {
+  "expected": [
+   true,
+   true
+  ],
+  "got": [
+   true,
+   true
+  ],
+  "pass_": true
+ },
  "all_pass": true
 }

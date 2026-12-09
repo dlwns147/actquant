@@ -1,0 +1,2897 @@
+{
+ "min_tokens_eligible": 10497,
+ "seed": 70070,
+ "cap_per_source": 200,
+ "counts": {
+  "pg19_frame": 150,
+  "pg19_excluded_e69_overlap": 0,
+  "pg19_eligible": 145,
+  "freelaw_frame": 5094,
+  "freelaw_excluded_e69": 33,
+  "freelaw_tokenized_after_char_prefilter": 1179,
+  "freelaw_eligible": 359,
+  "pg19_panel": 145,
+  "freelaw_panel": 200
+ },
+ "panel": [
+  "pg19-10146",
+  "pg19-10321",
+  "pg19-10356",
+  "pg19-10762",
+  "pg19-15562",
+  "pg19-22424",
+  "pg19-24553",
+  "pg19-2544",
+  "pg19-25646",
+  "pg19-25773",
+  "pg19-25830",
+  "pg19-26183",
+  "pg19-26239",
+  "pg19-26493",
+  "pg19-26618",
+  "pg19-27454",
+  "pg19-28444",
+  "pg19-28988",
+  "pg19-29594",
+  "pg19-29973",
+  "pg19-30312",
+  "pg19-30752",
+  "pg19-30754",
+  "pg19-30909",
+  "pg19-30981",
+  "pg19-31065",
+  "pg19-3129",
+  "pg19-3247",
+  "pg19-32761",
+  "pg19-3340",
+  "pg19-33426",
+  "pg19-33756",
+  "pg19-34467",
+  "pg19-35205",
+  "pg19-35246",
+  "pg19-3608",
+  "pg19-36256",
+  "pg19-37006",
+  "pg19-37328",
+  "pg19-37403",
+  "pg19-3754",
+  "pg19-37702",
+  "pg19-38106",
+  "pg19-3890",
+  "pg19-38929",
+  "pg19-38955",
+  "pg19-4047",
+  "pg19-40579",
+  "pg19-40700",
+  "pg19-4128",
+  "pg19-41603",
+  "pg19-41607",
+  "pg19-42081",
+  "pg19-42655",
+  "pg19-43536",
+  "pg19-43845",
+  "pg19-44099",
+  "pg19-44557",
+  "pg19-45313",
+  "pg19-45881",
+  "pg19-45888",
+  "pg19-46915",
+  "pg19-47068",
+  "pg19-47558",
+  "pg19-47581",
+  "pg19-47676",
+  "pg19-48693",
+  "pg19-49078",
+  "pg19-49529",
+  "pg19-49596",
+  "pg19-50287",
+  "pg19-51410",
+  "pg19-53345",
+  "pg19-5396",
+  "pg19-54537",
+  "pg19-54624",
+  "pg19-55339",
+  "pg19-55871",
+  "pg19-56410",
+  "pg19-5734",
+  "pg19-5770",
+  "pg19-57791",
+  "pg19-58473",
+  "pg19-58553",
+  "pg19-58598",
+  "pg19-5956",
+  "pg19-5962",
+  "pg19-6412",
+  "pg19-6941",
+  "pg19-7412",
+  "pg19-7987",
+  "pg19-8197",
+  "pg19-8559",
+  "pg19-860",
+  "pg19-9931",
+  "pg19-1022",
+  "pg19-11155",
+  "pg19-13089",
+  "pg19-16959",
+  "pg19-1925",
+  "pg19-2383",
+  "pg19-23956",
+  "pg19-24360",
+  "pg19-25066",
+  "pg19-27688",
+  "pg19-28213",
+  "pg19-28776",
+  "pg19-29981",
+  "pg19-32629",
+  "pg19-34016",
+  "pg19-34056",
+  "pg19-34100",
+  "pg19-356",
+  "pg19-35816",
+  "pg19-36402",
+  "pg19-37833",
+  "pg19-38214",
+  "pg19-38403",
+  "pg19-4024",
+  "pg19-41074",
+  "pg19-42067",
+  "pg19-42142",
+  "pg19-42306",
+  "pg19-43423",
+  "pg19-44896",
+  "pg19-44912",
+  "pg19-4533",
+  "pg19-48089",
+  "pg19-48461",
+  "pg19-48677",
+  "pg19-49091",
+  "pg19-50355",
+  "pg19-51859",
+  "pg19-5195",
+  "pg19-5321",
+  "pg19-53682",
+  "pg19-54098",
+  "pg19-555",
+  "pg19-55658",
+  "pg19-56719",
+  "pg19-57843",
+  "pg19-58093",
+  "pg19-6404",
+  "pg19-7510",
+  "pg19-8545",
+  "freelaw-7346",
+  "freelaw-8458",
+  "freelaw-9227",
+  "freelaw-10608",
+  "freelaw-12742",
+  "freelaw-13019",
+  "freelaw-13072",
+  "freelaw-13325",
+  "freelaw-13534",
+  "freelaw-13660",
+  "freelaw-14186",
+  "freelaw-15707",
+  "freelaw-16084",
+  "freelaw-16272",
+  "freelaw-18500",
+  "freelaw-20037",
+  "freelaw-21030",
+  "freelaw-21415",
+  "freelaw-22715",
+  "freelaw-23734",
+  "freelaw-23868",
+  "freelaw-23910",
+  "freelaw-24738",
+  "freelaw-24962",
+  "freelaw-24964",
+  "freelaw-25924",
+  "freelaw-26718",
+  "freelaw-30146",
+  "freelaw-30249",
+  "freelaw-30384",
+  "freelaw-30653",
+  "freelaw-31925",
+  "freelaw-32596",
+  "freelaw-34449",
+  "freelaw-34866",
+  "freelaw-36328",
+  "freelaw-36354",
+  "freelaw-37025",
+  "freelaw-37186",
+  "freelaw-37926",
+  "freelaw-38849",
+  "freelaw-43066",
+  "freelaw-44019",
+  "freelaw-44198",
+  "freelaw-44727",
+  "freelaw-45215",
+  "freelaw-45425",
+  "freelaw-46064",
+  "freelaw-47791",
+  "freelaw-47890",
+  "freelaw-48680",
+  "freelaw-49964",
+  "freelaw-50059",
+  "freelaw-50152",
+  "freelaw-50936",
+  "freelaw-55059",
+  "freelaw-55301",
+  "freelaw-55632",
+  "freelaw-55859",
+  "freelaw-58314",
+  "freelaw-58920",
+  "freelaw-60056",
+  "freelaw-60262",
+  "freelaw-63602",
+  "freelaw-64169",
+  "freelaw-64949",
+  "freelaw-65243",
+  "freelaw-65400",
+  "freelaw-66462",
+  "freelaw-67019",
+  "freelaw-73393",
+  "freelaw-73966",
+  "freelaw-74080",
+  "freelaw-76682",
+  "freelaw-77143",
+  "freelaw-78630",
+  "freelaw-79046",
+  "freelaw-79859",
+  "freelaw-79962",
+  "freelaw-80651",
+  "freelaw-83852",
+  "freelaw-84325",
+  "freelaw-90316",
+  "freelaw-90650",
+  "freelaw-90936",
+  "freelaw-92062",
+  "freelaw-92615",
+  "freelaw-93967",
+  "freelaw-94512",
+  "freelaw-94655",
+  "freelaw-95424",
+  "freelaw-96593",
+  "freelaw-98496",
+  "freelaw-100132",
+  "freelaw-100914",
+  "freelaw-101013",
+  "freelaw-101416",
+  "freelaw-103157",
+  "freelaw-103847",
+  "freelaw-106698",
+  "freelaw-107355",
+  "freelaw-111618",
+  "freelaw-111783",
+  "freelaw-112005",
+  "freelaw-113010",
+  "freelaw-115006",
+  "freelaw-115633",
+  "freelaw-117347",
+  "freelaw-117930",
+  "freelaw-118630",
+  "freelaw-119818",
+  "freelaw-120565",
+  "freelaw-121116",
+  "freelaw-121329",
+  "freelaw-121425",
+  "freelaw-122020",
+  "freelaw-122647",
+  "freelaw-123193",
+  "freelaw-123500",
+  "freelaw-124581",
+  "freelaw-126199",
+  "freelaw-127687",
+  "freelaw-128528",
+  "freelaw-133203",
+  "freelaw-133210",
+  "freelaw-135437",
+  "freelaw-137206",
+  "freelaw-137698",
+  "freelaw-138704",
+  "freelaw-138725",
+  "freelaw-142274",
+  "freelaw-144031",
+  "freelaw-145138",
+  "freelaw-145435",
+  "freelaw-145500",
+  "freelaw-147612",
+  "freelaw-148459",
+  "freelaw-149857",
+  "freelaw-150490",
+  "freelaw-151615",
+  "freelaw-152009",
+  "freelaw-152092",
+  "freelaw-152163",
+  "freelaw-153260",
+  "freelaw-153290",
+  "freelaw-153341",
+  "freelaw-154984",
+  "freelaw-156312",
+  "freelaw-157610",
+  "freelaw-157796",
+  "freelaw-159129",
+  "freelaw-160995",
+  "freelaw-162269",
+  "freelaw-164457",
+  "freelaw-164973",
+  "freelaw-166013",
+  "freelaw-169953",
+  "freelaw-171023",
+  "freelaw-171179",
+  "freelaw-172459",
+  "freelaw-173074",
+  "freelaw-178516",
+  "freelaw-179909",
+  "freelaw-180387",
+  "freelaw-182912",
+  "freelaw-182931",
+  "freelaw-183321",
+  "freelaw-183847",
+  "freelaw-183940",
+  "freelaw-185484",
+  "freelaw-185573",
+  "freelaw-186245",
+  "freelaw-187121",
+  "freelaw-187686",
+  "freelaw-187894",
+  "freelaw-190951",
+  "freelaw-191273",
+  "freelaw-191525",
+  "freelaw-194793",
+  "freelaw-195855",
+  "freelaw-199268",
+  "freelaw-199603",
+  "freelaw-200085",
+  "freelaw-200264",
+  "freelaw-201324",
+  "freelaw-201540",
+  "freelaw-202356",
+  "freelaw-202409",
+  "freelaw-202974",
+  "freelaw-204464",
+  "freelaw-205062",
+  "freelaw-205500",
+  "freelaw-205575",
+  "freelaw-206180",
+  "freelaw-207185",
+  "freelaw-207395",
+  "freelaw-208257",
+  "freelaw-209808",
+  "freelaw-211414",
+  "freelaw-212966"
+ ],
+ "panel_meta": [
+  {
+   "doc": "pg19-10146",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "10146",
+   "title": "Reminiscences of Pioneer Days in St. Paul by Frank Moore",
+   "n_chars": 249431
+  },
+  {
+   "doc": "pg19-10321",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "10321",
+   "title": "Dragon's blood by Henry Milner Rideout",
+   "n_chars": 318194
+  },
+  {
+   "doc": "pg19-10356",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "10356",
+   "title": "Travels in Morocco Volume 2 by James Richardson",
+   "n_chars": 309465
+  },
+  {
+   "doc": "pg19-10762",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "10762",
+   "title": "Impressions of Theophrastus Such by George Eliot",
+   "n_chars": 343094
+  },
+  {
+   "doc": "pg19-15562",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "15562",
+   "title": "The S. W. F. Club by Caroline E. Jacobs",
+   "n_chars": 216914
+  },
+  {
+   "doc": "pg19-22424",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "22424",
+   "title": "Frank Merriwell Down South by Burt L. Standish",
+   "n_chars": 432117
+  },
+  {
+   "doc": "pg19-24553",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "24553",
+   "title": "Critical Miscellanies (Vol. 2 of 3) by John Morley",
+   "n_chars": 128528
+  },
+  {
+   "doc": "pg19-2544",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "2544",
+   "title": "From Sand Hill to Pine by Bret Harte",
+   "n_chars": 345713
+  },
+  {
+   "doc": "pg19-25646",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "25646",
+   "title": "Child's Health Primer For Primary Classes by Jane Andrews",
+   "n_chars": 100250
+  },
+  {
+   "doc": "pg19-25773",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "25773",
+   "title": "On the Portraits of English Authors on Gardening by Samuel Felton",
+   "n_chars": 479112
+  },
+  {
+   "doc": "pg19-25830",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "25830",
+   "title": "Discourse of a Method for the Well Guiding of Reason by Rene Descartes",
+   "n_chars": 122029
+  },
+  {
+   "doc": "pg19-26183",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "26183",
+   "title": "Laurence Sterne in Germany by Harvey Waterman Thayer",
+   "n_chars": 458473
+  },
+  {
+   "doc": "pg19-26239",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "26239",
+   "title": "The Forester's Daughter by Hamlin Garland",
+   "n_chars": 346753
+  },
+  {
+   "doc": "pg19-26493",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "26493",
+   "title": "The Life of Gordon Volume II by Demetrius Charles Boulger",
+   "n_chars": 552943
+  },
+  {
+   "doc": "pg19-26618",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "26618",
+   "title": "Minnie's Pet Monkey by Madeline Leslie",
+   "n_chars": 57545
+  },
+  {
+   "doc": "pg19-27454",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "27454",
+   "title": "In Her Own Right by John Reed Scott",
+   "n_chars": 394038
+  },
+  {
+   "doc": "pg19-28444",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "28444",
+   "title": "Turn About Eleanor by Ethel M. Kelley",
+   "n_chars": 328864
+  },
+  {
+   "doc": "pg19-28988",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "28988",
+   "title": "Jennie Gerhardt by Theodore Dreiser",
+   "n_chars": 721857
+  },
+  {
+   "doc": "pg19-29594",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "29594",
+   "title": "Red White Blue Socks Part Second by Sarah L. Barrow",
+   "n_chars": 84345
+  },
+  {
+   "doc": "pg19-29973",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "29973",
+   "title": "The 'Patriotes' of '37 by Alfred D. Decelles",
+   "n_chars": 165781
+  },
+  {
+   "doc": "pg19-30312",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "30312",
+   "title": "Carmen Ariza by Charles Francis Stocking",
+   "n_chars": 2452950
+  },
+  {
+   "doc": "pg19-30752",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "30752",
+   "title": "Vestiges of the Mayas by Augustus Le Plongeon",
+   "n_chars": 168944
+  },
+  {
+   "doc": "pg19-30754",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "30754",
+   "title": "The Stones of Venice Volume I (of 3) by John Ruskin",
+   "n_chars": 901056
+  },
+  {
+   "doc": "pg19-30909",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "30909",
+   "title": "The Church: Her Books and Her Sacraments by E. E. Holmes",
+   "n_chars": 186350
+  },
+  {
+   "doc": "pg19-30981",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "30981",
+   "title": "The Real Latin Quarter by F. Berkeley Smith",
+   "n_chars": 150828
+  },
+  {
+   "doc": "pg19-31065",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "31065",
+   "title": "Try Again by Oliver Optic",
+   "n_chars": 269572
+  },
+  {
+   "doc": "pg19-3129",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3129",
+   "title": "The Story of Pocahantas by Charles Dudley Warner",
+   "n_chars": 80805
+  },
+  {
+   "doc": "pg19-3247",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3247",
+   "title": "The Patrol of the Sun Dance Trail by Ralph Connor",
+   "n_chars": 527977
+  },
+  {
+   "doc": "pg19-32761",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "32761",
+   "title": "Caxton's Book: A Collection of Essays Poems Tales and",
+   "n_chars": 496360
+  },
+  {
+   "doc": "pg19-3340",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3340",
+   "title": "The Wandering Jew Book 2 by Eugene Sue",
+   "n_chars": 385078
+  },
+  {
+   "doc": "pg19-33426",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "33426",
+   "title": "Reminiscences of the Great Mutiny 1857-59 by William Forbes-Mitchell",
+   "n_chars": 457444
+  },
+  {
+   "doc": "pg19-33756",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "33756",
+   "title": "Village Life in America 1852-1872 by Caroline Cowles Richards",
+   "n_chars": 316240
+  },
+  {
+   "doc": "pg19-34467",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "34467",
+   "title": "In Camp With A Tin Soldier by John Kendrick Bangs",
+   "n_chars": 203142
+  },
+  {
+   "doc": "pg19-35205",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "35205",
+   "title": "Who? by Elizabeth Kent",
+   "n_chars": 356126
+  },
+  {
+   "doc": "pg19-35246",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "35246",
+   "title": "Arne; A Sketch of Norwegian Country Life by Bj?tjerne Bj?on",
+   "n_chars": 223173
+  },
+  {
+   "doc": "pg19-3608",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3608",
+   "title": "The Ragged Trousered Philanthropists by Robert Tressell",
+   "n_chars": 1406800
+  },
+  {
+   "doc": "pg19-36256",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "36256",
+   "title": "The Inflexible Captive by Hannah More",
+   "n_chars": 97938
+  },
+  {
+   "doc": "pg19-37006",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "37006",
+   "title": "Fire Cloud by Samuel Fletcher",
+   "n_chars": 152841
+  },
+  {
+   "doc": "pg19-37328",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "37328",
+   "title": "Medical Life in the Navy by Gordon Stables",
+   "n_chars": 146121
+  },
+  {
+   "doc": "pg19-37403",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "37403",
+   "title": "Notes and Queries Number 85 June 14 1851 by Various",
+   "n_chars": 97920
+  },
+  {
+   "doc": "pg19-3754",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3754",
+   "title": "The Wonders Of Instinct by J. H. Fabre",
+   "n_chars": 498967
+  },
+  {
+   "doc": "pg19-37702",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "37702",
+   "title": "The Life Of Thomas Paine Vol. II. (of II) by Moncure Daniel Conway",
+   "n_chars": 877064
+  },
+  {
+   "doc": "pg19-38106",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "38106",
+   "title": "Ingersollia by Robert G. Ingersoll",
+   "n_chars": 383079
+  },
+  {
+   "doc": "pg19-3890",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "3890",
+   "title": "Memoirs of Marie Antoinette Queen Of France Vol. 7",
+   "n_chars": 161201
+  },
+  {
+   "doc": "pg19-38929",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "38929",
+   "title": "Quacks and Grafters by Unknown",
+   "n_chars": 169046
+  },
+  {
+   "doc": "pg19-38955",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "38955",
+   "title": "Prairie Farmer Vol. 56: No. 12 March 22 1884 by Various",
+   "n_chars": 276451
+  },
+  {
+   "doc": "pg19-4047",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "4047",
+   "title": "The Leavenworth Case by Anna Katharine Green",
+   "n_chars": 610921
+  },
+  {
+   "doc": "pg19-40579",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "40579",
+   "title": "Memoir of Hendrick Zwaardecroon commandeur of Jaffnapatam",
+   "n_chars": 350114
+  },
+  {
+   "doc": "pg19-40700",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "40700",
+   "title": "Dandy Dick by Arthur Pinero",
+   "n_chars": 141093
+  },
+  {
+   "doc": "pg19-4128",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "4128",
+   "title": "The Diary of Samuel Pepys June July & August 1661",
+   "n_chars": 94369
+  },
+  {
+   "doc": "pg19-41603",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "41603",
+   "title": "Toto's Merry Winter by Laura E. Richards",
+   "n_chars": 269086
+  },
+  {
+   "doc": "pg19-41607",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "41607",
+   "title": "Oom Paul's People by Howard C. Hillegas",
+   "n_chars": 332174
+  },
+  {
+   "doc": "pg19-42081",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "42081",
+   "title": "The Diary of John Evelyn Volume II (of 2) by John Evelyn",
+   "n_chars": 829453
+  },
+  {
+   "doc": "pg19-42655",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "42655",
+   "title": "The Civil War Through the Camera by Henry William Elson",
+   "n_chars": 866976
+  },
+  {
+   "doc": "pg19-43536",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "43536",
+   "title": "None so Deaf as Those Who Won't Hear by Herbert Pelham Curtis",
+   "n_chars": 54249
+  },
+  {
+   "doc": "pg19-43845",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "43845",
+   "title": "Punch or the London Charivari Vol.107 September 1 1894 by Various",
+   "n_chars": 55761
+  },
+  {
+   "doc": "pg19-44099",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "44099",
+   "title": "How to Solve Conundrums by Anonymous",
+   "n_chars": 142857
+  },
+  {
+   "doc": "pg19-44557",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "44557",
+   "title": "An Unsentimental Journey through Cornwall by Dinah Maria Craik",
+   "n_chars": 240241
+  },
+  {
+   "doc": "pg19-45313",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "45313",
+   "title": "A System of Practical Medicine By American Authors Vol. II by Various",
+   "n_chars": 4489294
+  },
+  {
+   "doc": "pg19-45881",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "45881",
+   "title": "Secret Inheritance Volume 2 of 3 by Benjamin Leopold Farjeon",
+   "n_chars": 213424
+  },
+  {
+   "doc": "pg19-45888",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "45888",
+   "title": "Scott's Lady of the Lake by Walter Scott",
+   "n_chars": 274306
+  },
+  {
+   "doc": "pg19-46915",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "46915",
+   "title": "A Treatise on Painting by Leonardo Da Vinci",
+   "n_chars": 418670
+  },
+  {
+   "doc": "pg19-47068",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "47068",
+   "title": "The Growth of the English Constitution by Edward A. Freeman",
+   "n_chars": 340489
+  },
+  {
+   "doc": "pg19-47558",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "47558",
+   "title": "Pen Pictures by B. F. Craig",
+   "n_chars": 144304
+  },
+  {
+   "doc": "pg19-47581",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "47581",
+   "title": "Birds and all Nature Vol. IV No. 3 September 1898 by Various",
+   "n_chars": 73462
+  },
+  {
+   "doc": "pg19-47676",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "47676",
+   "title": "The Amores or Amours by Ovid",
+   "n_chars": 305571
+  },
+  {
+   "doc": "pg19-48693",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "48693",
+   "title": "Notes on Railroad Accidents by Charles Francis Adams",
+   "n_chars": 403306
+  },
+  {
+   "doc": "pg19-49078",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "49078",
+   "title": "The Shire Horse in Peace and War by J. Albert Frost",
+   "n_chars": 143666
+  },
+  {
+   "doc": "pg19-49529",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "49529",
+   "title": "General Nelson's Scout by Byron A. Dunn",
+   "n_chars": 403623
+  },
+  {
+   "doc": "pg19-49596",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "49596",
+   "title": "The Sorrows of Belgium by Leonid Andreyev",
+   "n_chars": 93572
+  },
+  {
+   "doc": "pg19-50287",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "50287",
+   "title": "The Flying Machine Boys in the Wilds by Frank Walton",
+   "n_chars": 284685
+  },
+  {
+   "doc": "pg19-51410",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "51410",
+   "title": "Dr. Elsie Inglis by Lady Frances Balfour",
+   "n_chars": 339893
+  },
+  {
+   "doc": "pg19-53345",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "53345",
+   "title": "Dan The Newsboy by Horatio Alger Jr.",
+   "n_chars": 337579
+  },
+  {
+   "doc": "pg19-5396",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "5396",
+   "title": "The Crisis Complete by Winston Churchill",
+   "n_chars": 936784
+  },
+  {
+   "doc": "pg19-54537",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "54537",
+   "title": "Musical Instruments by Carl Engel",
+   "n_chars": 196284
+  },
+  {
+   "doc": "pg19-54624",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "54624",
+   "title": "The Irish Penny Journal Vol. 1 No. 28 January 9 1841 by Various",
+   "n_chars": 68846
+  },
+  {
+   "doc": "pg19-55339",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "55339",
+   "title": "The Lawton Girl by Harold Frederic",
+   "n_chars": 638997
+  },
+  {
+   "doc": "pg19-55871",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "55871",
+   "title": "A History of Architecture in all Countries Volume 1 3rd ed.",
+   "n_chars": 1417182
+  },
+  {
+   "doc": "pg19-56410",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "56410",
+   "title": "Ruby by Molly E. Jamieson",
+   "n_chars": 106442
+  },
+  {
+   "doc": "pg19-5734",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "5734",
+   "title": "Life in the Grey Nunnery at Montreal by Sarah J Richardson",
+   "n_chars": 571949
+  },
+  {
+   "doc": "pg19-5770",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "5770",
+   "title": "The Rover Boys in the Jungle by Arthur M. Winfield",
+   "n_chars": 240163
+  },
+  {
+   "doc": "pg19-57791",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "57791",
+   "title": "The Details of the Rocket System by William Congreve",
+   "n_chars": 99708
+  },
+  {
+   "doc": "pg19-58473",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "58473",
+   "title": "The Good Hope by Herman Heijermans Jr.",
+   "n_chars": 146064
+  },
+  {
+   "doc": "pg19-58553",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "58553",
+   "title": "An Astronomer's Wife by Angelo Hall",
+   "n_chars": 205870
+  },
+  {
+   "doc": "pg19-58598",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "58598",
+   "title": "Another Brownie Book by Palmer Cox",
+   "n_chars": 111637
+  },
+  {
+   "doc": "pg19-5956",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "5956",
+   "title": "Gallegher and Other Stories by Richard Harding Davis",
+   "n_chars": 256281
+  },
+  {
+   "doc": "pg19-5962",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "5962",
+   "title": "Oh Money! Money! by Eleanor Hodgman Porter",
+   "n_chars": 449706
+  },
+  {
+   "doc": "pg19-6412",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "6412",
+   "title": "Nature's Serial Story by E. P. Roe",
+   "n_chars": 856107
+  },
+  {
+   "doc": "pg19-6941",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "6941",
+   "title": "Old Mortality Complete by Sir Walter Scott",
+   "n_chars": 1045526
+  },
+  {
+   "doc": "pg19-7412",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "7412",
+   "title": "Coningsby by Benjamin Disraeli",
+   "n_chars": 938231
+  },
+  {
+   "doc": "pg19-7987",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "7987",
+   "title": "The Fair Maid of Perth by Sir Walter Scott",
+   "n_chars": 1029704
+  },
+  {
+   "doc": "pg19-8197",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "8197",
+   "title": "India's Love Lyrics by Laurence Hope",
+   "n_chars": 133602
+  },
+  {
+   "doc": "pg19-8559",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "8559",
+   "title": "Scientific American Supplement No. 360 November 25 1882 by Various",
+   "n_chars": 232236
+  },
+  {
+   "doc": "pg19-860",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "860",
+   "title": "Baby Mine by Margaret Mayo",
+   "n_chars": 273668
+  },
+  {
+   "doc": "pg19-9931",
+   "source": "pg19",
+   "pg19_split": "test",
+   "gutenberg_id": "9931",
+   "title": "K by Mary Roberts Rinehart",
+   "n_chars": 509660
+  },
+  {
+   "doc": "pg19-1022",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "1022",
+   "title": "Walking by Henry David Thoreau",
+   "n_chars": 67807
+  },
+  {
+   "doc": "pg19-11155",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "11155",
+   "title": "The Atlantic Monthly Vol. 7 No. 42 April 1861 by Various",
+   "n_chars": 493303
+  },
+  {
+   "doc": "pg19-13089",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "13089",
+   "title": "The Making of Arguments by J. H. Gardiner",
+   "n_chars": 566866
+  },
+  {
+   "doc": "pg19-16959",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "16959",
+   "title": "'Way Down East by Joseph R. Grismer",
+   "n_chars": 184789
+  },
+  {
+   "doc": "pg19-1925",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "1925",
+   "title": "Droll Stories Vol. 1 by Honore de Balzac",
+   "n_chars": 319701
+  },
+  {
+   "doc": "pg19-2383",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "2383",
+   "title": "Canterbury Tales and Other Poems by Geoffrey Chaucer",
+   "n_chars": 1665152
+  },
+  {
+   "doc": "pg19-23956",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "23956",
+   "title": "Anti-Slavery Opinions before the Year 1800 by Poole and Buchanan",
+   "n_chars": 168969
+  },
+  {
+   "doc": "pg19-24360",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "24360",
+   "title": "The Life of Napoleon Bonaparte Vol. I by William Milligan Sloane",
+   "n_chars": 841329
+  },
+  {
+   "doc": "pg19-25066",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "25066",
+   "title": "Blackwood's Edinburgh Magazine Vol. 56 No. 348 October 1844",
+   "n_chars": 544652
+  },
+  {
+   "doc": "pg19-27688",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "27688",
+   "title": "A Hundred Years by Post by J. Wilson Hyde",
+   "n_chars": 141131
+  },
+  {
+   "doc": "pg19-28213",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "28213",
+   "title": "Harper's Young People November 25 1879 by Various",
+   "n_chars": 49951
+  },
+  {
+   "doc": "pg19-28776",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "28776",
+   "title": "Stuyvesant by Jacob Abbott",
+   "n_chars": 189856
+  },
+  {
+   "doc": "pg19-29981",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "29981",
+   "title": "The Truth About Woman by C. Gasquoine Hartley",
+   "n_chars": 683763
+  },
+  {
+   "doc": "pg19-32629",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "32629",
+   "title": "Punch or the London Charivari Volume 93 July 9 1887 by Various",
+   "n_chars": 53313
+  },
+  {
+   "doc": "pg19-34016",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "34016",
+   "title": "Unc' Edinburg by Thomas Nelson Page",
+   "n_chars": 55789
+  },
+  {
+   "doc": "pg19-34056",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "34056",
+   "title": "Remarks on some fossil impressions in the sandstone rocks",
+   "n_chars": 60613
+  },
+  {
+   "doc": "pg19-34100",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "34100",
+   "title": "Lefty Locke Pitcher-Manager by Burt L. Standish",
+   "n_chars": 350262
+  },
+  {
+   "doc": "pg19-356",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "356",
+   "title": "Beyond the City by Arthur Conan Doyle",
+   "n_chars": 213274
+  },
+  {
+   "doc": "pg19-35816",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "35816",
+   "title": "The Philippine Agricultural Review by Various",
+   "n_chars": 152888
+  },
+  {
+   "doc": "pg19-36402",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "36402",
+   "title": "On Union with God by Albertus Magnus",
+   "n_chars": 77294
+  },
+  {
+   "doc": "pg19-37833",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "37833",
+   "title": "The Danes Sketched by Themselves. Vol. III (of 3) by Various",
+   "n_chars": 336815
+  },
+  {
+   "doc": "pg19-38214",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "38214",
+   "title": "Letters of Lord Acton by Lord Acton",
+   "n_chars": 554238
+  },
+  {
+   "doc": "pg19-38403",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "38403",
+   "title": "Scientific American Supplement No. 648 June 2 1888 by Various",
+   "n_chars": 262281
+  },
+  {
+   "doc": "pg19-4024",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "4024",
+   "title": "The Man of Destiny by George Bernard Shaw",
+   "n_chars": 91400
+  },
+  {
+   "doc": "pg19-41074",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "41074",
+   "title": "Ruins and Old Trees Associated with Memorable Events in",
+   "n_chars": 333755
+  },
+  {
+   "doc": "pg19-42067",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "42067",
+   "title": "The Golden Bough Third Edition Vol. 7 of 12 by James George Frazer",
+   "n_chars": 911712
+  },
+  {
+   "doc": "pg19-42142",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "42142",
+   "title": "A Young Inventor's Pluck by Arthur M. Winfield",
+   "n_chars": 227298
+  },
+  {
+   "doc": "pg19-42306",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "42306",
+   "title": "The Calendar and Other Verses by Irving Sidney Dix",
+   "n_chars": 43638
+  },
+  {
+   "doc": "pg19-43423",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "43423",
+   "title": "Old Mole by Gilbert Cannan",
+   "n_chars": 493562
+  },
+  {
+   "doc": "pg19-44896",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "44896",
+   "title": "The Autobiography of Parley Parker Pratt by Parley Parker Pratt",
+   "n_chars": 896500
+  },
+  {
+   "doc": "pg19-44912",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "44912",
+   "title": "Private Papers of William Wilberforce by William Wilberforce",
+   "n_chars": 364497
+  },
+  {
+   "doc": "pg19-4533",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "4533",
+   "title": "The Hermit And The Wild Woman by Edith Wharton",
+   "n_chars": 352096
+  },
+  {
+   "doc": "pg19-48089",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "48089",
+   "title": "The Fall of a Nation by Thomas Dixon",
+   "n_chars": 398911
+  },
+  {
+   "doc": "pg19-48461",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "48461",
+   "title": "Husks by Marion Harland",
+   "n_chars": 403447
+  },
+  {
+   "doc": "pg19-48677",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "48677",
+   "title": "A Year with the Birds by W. Warde Fowler",
+   "n_chars": 320497
+  },
+  {
+   "doc": "pg19-49091",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "49091",
+   "title": "The Man of Galilee by Atticus G. Haygood",
+   "n_chars": 179652
+  },
+  {
+   "doc": "pg19-50355",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "50355",
+   "title": "Titan of Chasms by C. A. Higgins John Wesley Powll",
+   "n_chars": 78767
+  },
+  {
+   "doc": "pg19-51859",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "51859",
+   "title": "Bruno by Jacob Abbott",
+   "n_chars": 221403
+  },
+  {
+   "doc": "pg19-5195",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "5195",
+   "title": "Cape Cod Stories by Joseph C. Lincoln",
+   "n_chars": 302531
+  },
+  {
+   "doc": "pg19-5321",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "5321",
+   "title": "Concerning the Spiritual in Art by Wassily Kandinsky",
+   "n_chars": 157275
+  },
+  {
+   "doc": "pg19-53682",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "53682",
+   "title": "Gallipoli by John Masefield",
+   "n_chars": 256007
+  },
+  {
+   "doc": "pg19-54098",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "54098",
+   "title": "The Light that Lies by George Barr McCutcheon",
+   "n_chars": 148832
+  },
+  {
+   "doc": "pg19-555",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "555",
+   "title": "The Unbearable Bassington by Saki",
+   "n_chars": 280902
+  },
+  {
+   "doc": "pg19-55658",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "55658",
+   "title": "The Horse In History by Basil Tozer",
+   "n_chars": 422985
+  },
+  {
+   "doc": "pg19-56719",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "56719",
+   "title": "Mimi's Marriage by Lidia Ivanovna Veselitskaya",
+   "n_chars": 256754
+  },
+  {
+   "doc": "pg19-57843",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "57843",
+   "title": "Harper's Round Table May 19 1896 by Various",
+   "n_chars": 149831
+  },
+  {
+   "doc": "pg19-58093",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "58093",
+   "title": "Round the Sofa Vol. 2 by Elizabeth C. Gaskell",
+   "n_chars": 399599
+  },
+  {
+   "doc": "pg19-6404",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "6404",
+   "title": "More Pages from a Journal by Mark Rutherford",
+   "n_chars": 334248
+  },
+  {
+   "doc": "pg19-7510",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "7510",
+   "title": "Keith of the Border by Randall Parrish",
+   "n_chars": 415763
+  },
+  {
+   "doc": "pg19-8545",
+   "source": "pg19",
+   "pg19_split": "validation",
+   "gutenberg_id": "8545",
+   "title": "Amiel's Journal by Henri Frederic Amiel",
+   "n_chars": 890696
+  },
+  {
+   "doc": "freelaw-7346",
+   "source": "freelaw",
+   "pile_index": 7346,
+   "n_chars": 61332
+  },
+  {
+   "doc": "freelaw-8458",
+   "source": "freelaw",
+   "pile_index": 8458,
+   "n_chars": 53478
+  },
+  {
+   "doc": "freelaw-9227",
+   "source": "freelaw",
+   "pile_index": 9227,
+   "n_chars": 51852
+  },
+  {
+   "doc": "freelaw-10608",
+   "source": "freelaw",
+   "pile_index": 10608,
+   "n_chars": 60539
+  },
+  {
+   "doc": "freelaw-12742",
+   "source": "freelaw",
+   "pile_index": 12742,
+   "n_chars": 46894
+  },
+  {
+   "doc": "freelaw-13019",
+   "source": "freelaw",
+   "pile_index": 13019,
+   "n_chars": 58624
+  },
+  {
+   "doc": "freelaw-13072",
+   "source": "freelaw",
+   "pile_index": 13072,
+   "n_chars": 89047
+  },
+  {
+   "doc": "freelaw-13325",
+   "source": "freelaw",
+   "pile_index": 13325,
+   "n_chars": 44029
+  },
+  {
+   "doc": "freelaw-13534",
+   "source": "freelaw",
+   "pile_index": 13534,
+   "n_chars": 46926
+  },
+  {
+   "doc": "freelaw-13660",
+   "source": "freelaw",
+   "pile_index": 13660,
+   "n_chars": 53203
+  },
+  {
+   "doc": "freelaw-14186",
+   "source": "freelaw",
+   "pile_index": 14186,
+   "n_chars": 41761
+  },
+  {
+   "doc": "freelaw-15707",
+   "source": "freelaw",
+   "pile_index": 15707,
+   "n_chars": 60038
+  },
+  {
+   "doc": "freelaw-16084",
+   "source": "freelaw",
+   "pile_index": 16084,
+   "n_chars": 62916
+  },
+  {
+   "doc": "freelaw-16272",
+   "source": "freelaw",
+   "pile_index": 16272,
+   "n_chars": 48658
+  },
+  {
+   "doc": "freelaw-18500",
+   "source": "freelaw",
+   "pile_index": 18500,
+   "n_chars": 85687
+  },
+  {
+   "doc": "freelaw-20037",
+   "source": "freelaw",
+   "pile_index": 20037,
+   "n_chars": 89939
+  },
+  {
+   "doc": "freelaw-21030",
+   "source": "freelaw",
+   "pile_index": 21030,
+   "n_chars": 49268
+  },
+  {
+   "doc": "freelaw-21415",
+   "source": "freelaw",
+   "pile_index": 21415,
+   "n_chars": 119165
+  },
+  {
+   "doc": "freelaw-22715",
+   "source": "freelaw",
+   "pile_index": 22715,
+   "n_chars": 47543
+  },
+  {
+   "doc": "freelaw-23734",
+   "source": "freelaw",
+   "pile_index": 23734,
+   "n_chars": 65969
+  },
+  {
+   "doc": "freelaw-23868",
+   "source": "freelaw",
+   "pile_index": 23868,
+   "n_chars": 57112
+  },
+  {
+   "doc": "freelaw-23910",
+   "source": "freelaw",
+   "pile_index": 23910,
+   "n_chars": 66941
+  },
+  {
+   "doc": "freelaw-24738",
+   "source": "freelaw",
+   "pile_index": 24738,
+   "n_chars": 144860
+  },
+  {
+   "doc": "freelaw-24962",
+   "source": "freelaw",
+   "pile_index": 24962,
+   "n_chars": 63501
+  },
+  {
+   "doc": "freelaw-24964",
+   "source": "freelaw",
+   "pile_index": 24964,
+   "n_chars": 126413
+  },
+  {
+   "doc": "freelaw-25924",
+   "source": "freelaw",
+   "pile_index": 25924,
+   "n_chars": 55433
+  },
+  {
+   "doc": "freelaw-26718",
+   "source": "freelaw",
+   "pile_index": 26718,
+   "n_chars": 95689
+  },
+  {
+   "doc": "freelaw-30146",
+   "source": "freelaw",
+   "pile_index": 30146,
+   "n_chars": 84417
+  },
+  {
+   "doc": "freelaw-30249",
+   "source": "freelaw",
+   "pile_index": 30249,
+   "n_chars": 51764
+  },
+  {
+   "doc": "freelaw-30384",
+   "source": "freelaw",
+   "pile_index": 30384,
+   "n_chars": 52488
+  },
+  {
+   "doc": "freelaw-30653",
+   "source": "freelaw",
+   "pile_index": 30653,
+   "n_chars": 50340
+  },
+  {
+   "doc": "freelaw-31925",
+   "source": "freelaw",
+   "pile_index": 31925,
+   "n_chars": 116414
+  },
+  {
+   "doc": "freelaw-32596",
+   "source": "freelaw",
+   "pile_index": 32596,
+   "n_chars": 63061
+  },
+  {
+   "doc": "freelaw-34449",
+   "source": "freelaw",
+   "pile_index": 34449,
+   "n_chars": 44103
+  },
+  {
+   "doc": "freelaw-34866",
+   "source": "freelaw",
+   "pile_index": 34866,
+   "n_chars": 80758
+  },
+  {
+   "doc": "freelaw-36328",
+   "source": "freelaw",
+   "pile_index": 36328,
+   "n_chars": 87171
+  },
+  {
+   "doc": "freelaw-36354",
+   "source": "freelaw",
+   "pile_index": 36354,
+   "n_chars": 202753
+  },
+  {
+   "doc": "freelaw-37025",
+   "source": "freelaw",
+   "pile_index": 37025,
+   "n_chars": 58643
+  },
+  {
+   "doc": "freelaw-37186",
+   "source": "freelaw",
+   "pile_index": 37186,
+   "n_chars": 69430
+  },
+  {
+   "doc": "freelaw-37926",
+   "source": "freelaw",
+   "pile_index": 37926,
+   "n_chars": 49757
+  },
+  {
+   "doc": "freelaw-38849",
+   "source": "freelaw",
+   "pile_index": 38849,
+   "n_chars": 86408
+  },
+  {
+   "doc": "freelaw-43066",
+   "source": "freelaw",
+   "pile_index": 43066,
+   "n_chars": 79971
+  },
+  {
+   "doc": "freelaw-44019",
+   "source": "freelaw",
+   "pile_index": 44019,
+   "n_chars": 69052
+  },
+  {
+   "doc": "freelaw-44198",
+   "source": "freelaw",
+   "pile_index": 44198,
+   "n_chars": 54270
+  },
+  {
+   "doc": "freelaw-44727",
+   "source": "freelaw",
+   "pile_index": 44727,
+   "n_chars": 47997
+  },
+  {
+   "doc": "freelaw-45215",
+   "source": "freelaw",
+   "pile_index": 45215,
+   "n_chars": 151364
+  },
+  {
+   "doc": "freelaw-45425",
+   "source": "freelaw",
+   "pile_index": 45425,
+   "n_chars": 50167
+  },
+  {
+   "doc": "freelaw-46064",
+   "source": "freelaw",
+   "pile_index": 46064,
+   "n_chars": 48859
+  },
+  {
+   "doc": "freelaw-47791",
+   "source": "freelaw",
+   "pile_index": 47791,
+   "n_chars": 63347
+  },
+  {
+   "doc": "freelaw-47890",
+   "source": "freelaw",
+   "pile_index": 47890,
+   "n_chars": 65017
+  },
+  {
+   "doc": "freelaw-48680",
+   "source": "freelaw",
+   "pile_index": 48680,
+   "n_chars": 44243
+  },
+  {
+   "doc": "freelaw-49964",
+   "source": "freelaw",
+   "pile_index": 49964,
+   "n_chars": 51534
+  },
+  {
+   "doc": "freelaw-50059",
+   "source": "freelaw",
+   "pile_index": 50059,
+   "n_chars": 43123
+  },
+  {
+   "doc": "freelaw-50152",
+   "source": "freelaw",
+   "pile_index": 50152,
+   "n_chars": 66004
+  },
+  {
+   "doc": "freelaw-50936",
+   "source": "freelaw",
+   "pile_index": 50936,
+   "n_chars": 68151
+  },
+  {
+   "doc": "freelaw-55059",
+   "source": "freelaw",
+   "pile_index": 55059,
+   "n_chars": 51805
+  },
+  {
+   "doc": "freelaw-55301",
+   "source": "freelaw",
+   "pile_index": 55301,
+   "n_chars": 61748
+  },
+  {
+   "doc": "freelaw-55632",
+   "source": "freelaw",
+   "pile_index": 55632,
+   "n_chars": 48109
+  },
+  {
+   "doc": "freelaw-55859",
+   "source": "freelaw",
+   "pile_index": 55859,
+   "n_chars": 65776
+  },
+  {
+   "doc": "freelaw-58314",
+   "source": "freelaw",
+   "pile_index": 58314,
+   "n_chars": 61367
+  },
+  {
+   "doc": "freelaw-58920",
+   "source": "freelaw",
+   "pile_index": 58920,
+   "n_chars": 43713
+  },
+  {
+   "doc": "freelaw-60056",
+   "source": "freelaw",
+   "pile_index": 60056,
+   "n_chars": 52111
+  },
+  {
+   "doc": "freelaw-60262",
+   "source": "freelaw",
+   "pile_index": 60262,
+   "n_chars": 49305
+  },
+  {
+   "doc": "freelaw-63602",
+   "source": "freelaw",
+   "pile_index": 63602,
+   "n_chars": 146564
+  },
+  {
+   "doc": "freelaw-64169",
+   "source": "freelaw",
+   "pile_index": 64169,
+   "n_chars": 68766
+  },
+  {
+   "doc": "freelaw-64949",
+   "source": "freelaw",
+   "pile_index": 64949,
+   "n_chars": 88950
+  },
+  {
+   "doc": "freelaw-65243",
+   "source": "freelaw",
+   "pile_index": 65243,
+   "n_chars": 86726
+  },
+  {
+   "doc": "freelaw-65400",
+   "source": "freelaw",
+   "pile_index": 65400,
+   "n_chars": 56194
+  },
+  {
+   "doc": "freelaw-66462",
+   "source": "freelaw",
+   "pile_index": 66462,
+   "n_chars": 136852
+  },
+  {
+   "doc": "freelaw-67019",
+   "source": "freelaw",
+   "pile_index": 67019,
+   "n_chars": 54825
+  },
+  {
+   "doc": "freelaw-73393",
+   "source": "freelaw",
+   "pile_index": 73393,
+   "n_chars": 58135
+  },
+  {
+   "doc": "freelaw-73966",
+   "source": "freelaw",
+   "pile_index": 73966,
+   "n_chars": 149981
+  },
+  {
+   "doc": "freelaw-74080",
+   "source": "freelaw",
+   "pile_index": 74080,
+   "n_chars": 70452
+  },
+  {
+   "doc": "freelaw-76682",
+   "source": "freelaw",
+   "pile_index": 76682,
+   "n_chars": 68439
+  },
+  {
+   "doc": "freelaw-77143",
+   "source": "freelaw",
+   "pile_index": 77143,
+   "n_chars": 48356
+  },
+  {
+   "doc": "freelaw-78630",
+   "source": "freelaw",
+   "pile_index": 78630,
+   "n_chars": 59717
+  },
+  {
+   "doc": "freelaw-79046",
+   "source": "freelaw",
+   "pile_index": 79046,
+   "n_chars": 61583
+  },
+  {
+   "doc": "freelaw-79859",
+   "source": "freelaw",
+   "pile_index": 79859,
+   "n_chars": 42975
+  },
+  {
+   "doc": "freelaw-79962",
+   "source": "freelaw",
+   "pile_index": 79962,
+   "n_chars": 44653
+  },
+  {
+   "doc": "freelaw-80651",
+   "source": "freelaw",
+   "pile_index": 80651,
+   "n_chars": 53565
+  },
+  {
+   "doc": "freelaw-83852",
+   "source": "freelaw",
+   "pile_index": 83852,
+   "n_chars": 52649
+  },
+  {
+   "doc": "freelaw-84325",
+   "source": "freelaw",
+   "pile_index": 84325,
+   "n_chars": 26356
+  },
+  {
+   "doc": "freelaw-90316",
+   "source": "freelaw",
+   "pile_index": 90316,
+   "n_chars": 284940
+  },
+  {
+   "doc": "freelaw-90650",
+   "source": "freelaw",
+   "pile_index": 90650,
+   "n_chars": 44129
+  },
+  {
+   "doc": "freelaw-90936",
+   "source": "freelaw",
+   "pile_index": 90936,
+   "n_chars": 44955
+  },
+  {
+   "doc": "freelaw-92062",
+   "source": "freelaw",
+   "pile_index": 92062,
+   "n_chars": 52406
+  },
+  {
+   "doc": "freelaw-92615",
+   "source": "freelaw",
+   "pile_index": 92615,
+   "n_chars": 52149
+  },
+  {
+   "doc": "freelaw-93967",
+   "source": "freelaw",
+   "pile_index": 93967,
+   "n_chars": 51981
+  },
+  {
+   "doc": "freelaw-94512",
+   "source": "freelaw",
+   "pile_index": 94512,
+   "n_chars": 81748
+  },
+  {
+   "doc": "freelaw-94655",
+   "source": "freelaw",
+   "pile_index": 94655,
+   "n_chars": 49701
+  },
+  {
+   "doc": "freelaw-95424",
+   "source": "freelaw",
+   "pile_index": 95424,
+   "n_chars": 64830
+  },
+  {
+   "doc": "freelaw-96593",
+   "source": "freelaw",
+   "pile_index": 96593,
+   "n_chars": 65742
+  },
+  {
+   "doc": "freelaw-98496",
+   "source": "freelaw",
+   "pile_index": 98496,
+   "n_chars": 46483
+  },
+  {
+   "doc": "freelaw-100132",
+   "source": "freelaw",
+   "pile_index": 100132,
+   "n_chars": 44877
+  },
+  {
+   "doc": "freelaw-100914",
+   "source": "freelaw",
+   "pile_index": 100914,
+   "n_chars": 253759
+  },
+  {
+   "doc": "freelaw-101013",
+   "source": "freelaw",
+   "pile_index": 101013,
+   "n_chars": 68589
+  },
+  {
+   "doc": "freelaw-101416",
+   "source": "freelaw",
+   "pile_index": 101416,
+   "n_chars": 49728
+  },
+  {
+   "doc": "freelaw-103157",
+   "source": "freelaw",
+   "pile_index": 103157,
+   "n_chars": 95816
+  },
+  {
+   "doc": "freelaw-103847",
+   "source": "freelaw",
+   "pile_index": 103847,
+   "n_chars": 92661
+  },
+  {
+   "doc": "freelaw-106698",
+   "source": "freelaw",
+   "pile_index": 106698,
+   "n_chars": 52657
+  },
+  {
+   "doc": "freelaw-107355",
+   "source": "freelaw",
+   "pile_index": 107355,
+   "n_chars": 111234
+  },
+  {
+   "doc": "freelaw-111618",
+   "source": "freelaw",
+   "pile_index": 111618,
+   "n_chars": 52209
+  },
+  {
+   "doc": "freelaw-111783",
+   "source": "freelaw",
+   "pile_index": 111783,
+   "n_chars": 171355
+  },
+  {
+   "doc": "freelaw-112005",
+   "source": "freelaw",
+   "pile_index": 112005,
+   "n_chars": 65333
+  },
+  {
+   "doc": "freelaw-113010",
+   "source": "freelaw",
+   "pile_index": 113010,
+   "n_chars": 51355
+  },
+  {
+   "doc": "freelaw-115006",
+   "source": "freelaw",
+   "pile_index": 115006,
+   "n_chars": 53912
+  },
+  {
+   "doc": "freelaw-115633",
+   "source": "freelaw",
+   "pile_index": 115633,
+   "n_chars": 53155
+  },
+  {
+   "doc": "freelaw-117347",
+   "source": "freelaw",
+   "pile_index": 117347,
+   "n_chars": 51072
+  },
+  {
+   "doc": "freelaw-117930",
+   "source": "freelaw",
+   "pile_index": 117930,
+   "n_chars": 59015
+  },
+  {
+   "doc": "freelaw-118630",
+   "source": "freelaw",
+   "pile_index": 118630,
+   "n_chars": 64402
+  },
+  {
+   "doc": "freelaw-119818",
+   "source": "freelaw",
+   "pile_index": 119818,
+   "n_chars": 189434
+  },
+  {
+   "doc": "freelaw-120565",
+   "source": "freelaw",
+   "pile_index": 120565,
+   "n_chars": 48813
+  },
+  {
+   "doc": "freelaw-121116",
+   "source": "freelaw",
+   "pile_index": 121116,
+   "n_chars": 47834
+  },
+  {
+   "doc": "freelaw-121329",
+   "source": "freelaw",
+   "pile_index": 121329,
+   "n_chars": 53420
+  },
+  {
+   "doc": "freelaw-121425",
+   "source": "freelaw",
+   "pile_index": 121425,
+   "n_chars": 72268
+  },
+  {
+   "doc": "freelaw-122020",
+   "source": "freelaw",
+   "pile_index": 122020,
+   "n_chars": 114458
+  },
+  {
+   "doc": "freelaw-122647",
+   "source": "freelaw",
+   "pile_index": 122647,
+   "n_chars": 63857
+  },
+  {
+   "doc": "freelaw-123193",
+   "source": "freelaw",
+   "pile_index": 123193,
+   "n_chars": 43228
+  },
+  {
+   "doc": "freelaw-123500",
+   "source": "freelaw",
+   "pile_index": 123500,
+   "n_chars": 171670
+  },
+  {
+   "doc": "freelaw-124581",
+   "source": "freelaw",
+   "pile_index": 124581,
+   "n_chars": 48277
+  },
+  {
+   "doc": "freelaw-126199",
+   "source": "freelaw",
+   "pile_index": 126199,
+   "n_chars": 85718
+  },
+  {
+   "doc": "freelaw-127687",
+   "source": "freelaw",
+   "pile_index": 127687,
+   "n_chars": 77750
+  },
+  {
+   "doc": "freelaw-128528",
+   "source": "freelaw",
+   "pile_index": 128528,
+   "n_chars": 56219
+  },
+  {
+   "doc": "freelaw-133203",
+   "source": "freelaw",
+   "pile_index": 133203,
+   "n_chars": 48114
+  },
+  {
+   "doc": "freelaw-133210",
+   "source": "freelaw",
+   "pile_index": 133210,
+   "n_chars": 43595
+  },
+  {
+   "doc": "freelaw-135437",
+   "source": "freelaw",
+   "pile_index": 135437,
+   "n_chars": 72797
+  },
+  {
+   "doc": "freelaw-137206",
+   "source": "freelaw",
+   "pile_index": 137206,
+   "n_chars": 44071
+  },
+  {
+   "doc": "freelaw-137698",
+   "source": "freelaw",
+   "pile_index": 137698,
+   "n_chars": 70302
+  },
+  {
+   "doc": "freelaw-138704",
+   "source": "freelaw",
+   "pile_index": 138704,
+   "n_chars": 49304
+  },
+  {
+   "doc": "freelaw-138725",
+   "source": "freelaw",
+   "pile_index": 138725,
+   "n_chars": 43285
+  },
+  {
+   "doc": "freelaw-142274",
+   "source": "freelaw",
+   "pile_index": 142274,
+   "n_chars": 56248
+  },
+  {
+   "doc": "freelaw-144031",
+   "source": "freelaw",
+   "pile_index": 144031,
+   "n_chars": 43685
+  },
+  {
+   "doc": "freelaw-145138",
+   "source": "freelaw",
+   "pile_index": 145138,
+   "n_chars": 99339
+  },
+  {
+   "doc": "freelaw-145435",
+   "source": "freelaw",
+   "pile_index": 145435,
+   "n_chars": 38715
+  },
+  {
+   "doc": "freelaw-145500",
+   "source": "freelaw",
+   "pile_index": 145500,
+   "n_chars": 41857
+  },
+  {
+   "doc": "freelaw-147612",
+   "source": "freelaw",
+   "pile_index": 147612,
+   "n_chars": 168864
+  },
+  {
+   "doc": "freelaw-148459",
+   "source": "freelaw",
+   "pile_index": 148459,
+   "n_chars": 44798
+  },
+  {
+   "doc": "freelaw-149857",
+   "source": "freelaw",
+   "pile_index": 149857,
+   "n_chars": 220665
+  },
+  {
+   "doc": "freelaw-150490",
+   "source": "freelaw",
+   "pile_index": 150490,
+   "n_chars": 44950
+  },
+  {
+   "doc": "freelaw-151615",
+   "source": "freelaw",
+   "pile_index": 151615,
+   "n_chars": 45043
+  },
+  {
+   "doc": "freelaw-152009",
+   "source": "freelaw",
+   "pile_index": 152009,
+   "n_chars": 46483
+  },
+  {
+   "doc": "freelaw-152092",
+   "source": "freelaw",
+   "pile_index": 152092,
+   "n_chars": 64829
+  },
+  {
+   "doc": "freelaw-152163",
+   "source": "freelaw",
+   "pile_index": 152163,
+   "n_chars": 47614
+  },
+  {
+   "doc": "freelaw-153260",
+   "source": "freelaw",
+   "pile_index": 153260,
+   "n_chars": 145347
+  },
+  {
+   "doc": "freelaw-153290",
+   "source": "freelaw",
+   "pile_index": 153290,
+   "n_chars": 73812
+  },
+  {
+   "doc": "freelaw-153341",
+   "source": "freelaw",
+   "pile_index": 153341,
+   "n_chars": 81376
+  },
+  {
+   "doc": "freelaw-154984",
+   "source": "freelaw",
+   "pile_index": 154984,
+   "n_chars": 160423
+  },
+  {
+   "doc": "freelaw-156312",
+   "source": "freelaw",
+   "pile_index": 156312,
+   "n_chars": 79585
+  },
+  {
+   "doc": "freelaw-157610",
+   "source": "freelaw",
+   "pile_index": 157610,
+   "n_chars": 52851
+  },
+  {
+   "doc": "freelaw-157796",
+   "source": "freelaw",
+   "pile_index": 157796,
+   "n_chars": 44481
+  },
+  {
+   "doc": "freelaw-159129",
+   "source": "freelaw",
+   "pile_index": 159129,
+   "n_chars": 73453
+  },
+  {
+   "doc": "freelaw-160995",
+   "source": "freelaw",
+   "pile_index": 160995,
+   "n_chars": 145657
+  },
+  {
+   "doc": "freelaw-162269",
+   "source": "freelaw",
+   "pile_index": 162269,
+   "n_chars": 71049
+  },
+  {
+   "doc": "freelaw-164457",
+   "source": "freelaw",
+   "pile_index": 164457,
+   "n_chars": 86496
+  },
+  {
+   "doc": "freelaw-164973",
+   "source": "freelaw",
+   "pile_index": 164973,
+   "n_chars": 53352
+  },
+  {
+   "doc": "freelaw-166013",
+   "source": "freelaw",
+   "pile_index": 166013,
+   "n_chars": 54592
+  },
+  {
+   "doc": "freelaw-169953",
+   "source": "freelaw",
+   "pile_index": 169953,
+   "n_chars": 44169
+  },
+  {
+   "doc": "freelaw-171023",
+   "source": "freelaw",
+   "pile_index": 171023,
+   "n_chars": 173098
+  },
+  {
+   "doc": "freelaw-171179",
+   "source": "freelaw",
+   "pile_index": 171179,
+   "n_chars": 44514
+  },
+  {
+   "doc": "freelaw-172459",
+   "source": "freelaw",
+   "pile_index": 172459,
+   "n_chars": 79156
+  },
+  {
+   "doc": "freelaw-173074",
+   "source": "freelaw",
+   "pile_index": 173074,
+   "n_chars": 54260
+  },
+  {
+   "doc": "freelaw-178516",
+   "source": "freelaw",
+   "pile_index": 178516,
+   "n_chars": 62539
+  },
+  {
+   "doc": "freelaw-179909",
+   "source": "freelaw",
+   "pile_index": 179909,
+   "n_chars": 44772
+  },
+  {
+   "doc": "freelaw-180387",
+   "source": "freelaw",
+   "pile_index": 180387,
+   "n_chars": 55727
+  },
+  {
+   "doc": "freelaw-182912",
+   "source": "freelaw",
+   "pile_index": 182912,
+   "n_chars": 115495
+  },
+  {
+   "doc": "freelaw-182931",
+   "source": "freelaw",
+   "pile_index": 182931,
+   "n_chars": 50226
+  },
+  {
+   "doc": "freelaw-183321",
+   "source": "freelaw",
+   "pile_index": 183321,
+   "n_chars": 55282
+  },
+  {
+   "doc": "freelaw-183847",
+   "source": "freelaw",
+   "pile_index": 183847,
+   "n_chars": 60139
+  },
+  {
+   "doc": "freelaw-183940",
+   "source": "freelaw",
+   "pile_index": 183940,
+   "n_chars": 50813
+  },
+  {
+   "doc": "freelaw-185484",
+   "source": "freelaw",
+   "pile_index": 185484,
+   "n_chars": 65930
+  },
+  {
+   "doc": "freelaw-185573",
+   "source": "freelaw",
+   "pile_index": 185573,
+   "n_chars": 68643
+  },
+  {
+   "doc": "freelaw-186245",
+   "source": "freelaw",
+   "pile_index": 186245,
+   "n_chars": 51355
+  },
+  {
+   "doc": "freelaw-187121",
+   "source": "freelaw",
+   "pile_index": 187121,
+   "n_chars": 54759
+  },
+  {
+   "doc": "freelaw-187686",
+   "source": "freelaw",
+   "pile_index": 187686,
+   "n_chars": 85170
+  },
+  {
+   "doc": "freelaw-187894",
+   "source": "freelaw",
+   "pile_index": 187894,
+   "n_chars": 43833
+  },
+  {
+   "doc": "freelaw-190951",
+   "source": "freelaw",
+   "pile_index": 190951,
+   "n_chars": 67725
+  },
+  {
+   "doc": "freelaw-191273",
+   "source": "freelaw",
+   "pile_index": 191273,
+   "n_chars": 59859
+  },
+  {
+   "doc": "freelaw-191525",
+   "source": "freelaw",
+   "pile_index": 191525,
+   "n_chars": 46082
+  },
+  {
+   "doc": "freelaw-194793",
+   "source": "freelaw",
+   "pile_index": 194793,
+   "n_chars": 77975
+  },
+  {
+   "doc": "freelaw-195855",
+   "source": "freelaw",
+   "pile_index": 195855,
+   "n_chars": 74972
+  },
+  {
+   "doc": "freelaw-199268",
+   "source": "freelaw",
+   "pile_index": 199268,
+   "n_chars": 116352
+  },
+  {
+   "doc": "freelaw-199603",
+   "source": "freelaw",
+   "pile_index": 199603,
+   "n_chars": 59815
+  },
+  {
+   "doc": "freelaw-200085",
+   "source": "freelaw",
+   "pile_index": 200085,
+   "n_chars": 64957
+  },
+  {
+   "doc": "freelaw-200264",
+   "source": "freelaw",
+   "pile_index": 200264,
+   "n_chars": 65361
+  },
+  {
+   "doc": "freelaw-201324",
+   "source": "freelaw",
+   "pile_index": 201324,
+   "n_chars": 51709
+  },
+  {
+   "doc": "freelaw-201540",
+   "source": "freelaw",
+   "pile_index": 201540,
+   "n_chars": 66157
+  },
+  {
+   "doc": "freelaw-202356",
+   "source": "freelaw",
+   "pile_index": 202356,
+   "n_chars": 48292
+  },
+  {
+   "doc": "freelaw-202409",
+   "source": "freelaw",
+   "pile_index": 202409,
+   "n_chars": 46251
+  },
+  {
+   "doc": "freelaw-202974",
+   "source": "freelaw",
+   "pile_index": 202974,
+   "n_chars": 52831
+  },
+  {
+   "doc": "freelaw-204464",
+   "source": "freelaw",
+   "pile_index": 204464,
+   "n_chars": 47108
+  },
+  {
+   "doc": "freelaw-205062",
+   "source": "freelaw",
+   "pile_index": 205062,
+   "n_chars": 54379
+  },
+  {
+   "doc": "freelaw-205500",
+   "source": "freelaw",
+   "pile_index": 205500,
+   "n_chars": 63582
+  },
+  {
+   "doc": "freelaw-205575",
+   "source": "freelaw",
+   "pile_index": 205575,
+   "n_chars": 72832
+  },
+  {
+   "doc": "freelaw-206180",
+   "source": "freelaw",
+   "pile_index": 206180,
+   "n_chars": 147265
+  },
+  {
+   "doc": "freelaw-207185",
+   "source": "freelaw",
+   "pile_index": 207185,
+   "n_chars": 52850
+  },
+  {
+   "doc": "freelaw-207395",
+   "source": "freelaw",
+   "pile_index": 207395,
+   "n_chars": 108655
+  },
+  {
+   "doc": "freelaw-208257",
+   "source": "freelaw",
+   "pile_index": 208257,
+   "n_chars": 47042
+  },
+  {
+   "doc": "freelaw-209808",
+   "source": "freelaw",
+   "pile_index": 209808,
+   "n_chars": 62791
+  },
+  {
+   "doc": "freelaw-211414",
+   "source": "freelaw",
+   "pile_index": 211414,
+   "n_chars": 121241
+  },
+  {
+   "doc": "freelaw-212966",
+   "source": "freelaw",
+   "pile_index": 212966,
+   "n_chars": 48312
+  }
+ ],
+ "eligible_not_drawn": {
+  "pg19": [],
+  "freelaw": [
+   "freelaw-9927",
+   "freelaw-12105",
+   "freelaw-12202",
+   "freelaw-14328",
+   "freelaw-17993",
+   "freelaw-20796",
+   "freelaw-21411",
+   "freelaw-23118",
+   "freelaw-25902",
+   "freelaw-28643",
+   "freelaw-28848",
+   "freelaw-34258",
+   "freelaw-35099",
+   "freelaw-35958",
+   "freelaw-36126",
+   "freelaw-36193",
+   "freelaw-39366",
+   "freelaw-40150",
+   "freelaw-40567",
+   "freelaw-42196",
+   "freelaw-43412",
+   "freelaw-43546",
+   "freelaw-46221",
+   "freelaw-46715",
+   "freelaw-47922",
+   "freelaw-48232",
+   "freelaw-49668",
+   "freelaw-52140",
+   "freelaw-53560",
+   "freelaw-56390",
+   "freelaw-57428",
+   "freelaw-57641",
+   "freelaw-59621",
+   "freelaw-60636",
+   "freelaw-60754",
+   "freelaw-61250",
+   "freelaw-65033",
+   "freelaw-65498",
+   "freelaw-65601",
+   "freelaw-65727",
+   "freelaw-68857",
+   "freelaw-70018",
+   "freelaw-72569",
+   "freelaw-72858",
+   "freelaw-76964",
+   "freelaw-77703",
+   "freelaw-79041",
+   "freelaw-79499",
+   "freelaw-81377",
+   "freelaw-81881",
+   "freelaw-82318",
+   "freelaw-82865",
+   "freelaw-85874",
+   "freelaw-85998",
+   "freelaw-86122",
+   "freelaw-86761",
+   "freelaw-87586",
+   "freelaw-91546",
+   "freelaw-94729",
+   "freelaw-96222",
+   "freelaw-96590",
+   "freelaw-100945",
+   "freelaw-104572",
+   "freelaw-106632",
+   "freelaw-109162",
+   "freelaw-109232",
+   "freelaw-111121",
+   "freelaw-111328",
+   "freelaw-111652",
+   "freelaw-113498",
+   "freelaw-116049",
+   "freelaw-116244",
+   "freelaw-116620",
+   "freelaw-117556",
+   "freelaw-118625",
+   "freelaw-118878",
+   "freelaw-119040",
+   "freelaw-119929",
+   "freelaw-120323",
+   "freelaw-121288",
+   "freelaw-123284",
+   "freelaw-124903",
+   "freelaw-125278",
+   "freelaw-126177",
+   "freelaw-126592",
+   "freelaw-128899",
+   "freelaw-129876",
+   "freelaw-130985",
+   "freelaw-131121",
+   "freelaw-131201",
+   "freelaw-132113",
+   "freelaw-132719",
+   "freelaw-132756",
+   "freelaw-133398",
+   "freelaw-134989",
+   "freelaw-136843",
+   "freelaw-138112",
+   "freelaw-139408",
+   "freelaw-139663",
+   "freelaw-140689",
+   "freelaw-143268",
+   "freelaw-144073",
+   "freelaw-144443",
+   "freelaw-146114",
+   "freelaw-148748",
+   "freelaw-149264",
+   "freelaw-151050",
+   "freelaw-151494",
+   "freelaw-155381",
+   "freelaw-156672",
+   "freelaw-157626",
+   "freelaw-157948",
+   "freelaw-158998",
+   "freelaw-159985",
+   "freelaw-160471",
+   "freelaw-161039",
+   "freelaw-164875",
+   "freelaw-165674",
+   "freelaw-165733",
+   "freelaw-165884",
+   "freelaw-170361",
+   "freelaw-170986",
+   "freelaw-173110",
+   "freelaw-175277",
+   "freelaw-176544",
+   "freelaw-176916",
+   "freelaw-177467",
+   "freelaw-177546",
+   "freelaw-177977",
+   "freelaw-179114",
+   "freelaw-180436",
+   "freelaw-180545",
+   "freelaw-180736",
+   "freelaw-181405",
+   "freelaw-182893",
+   "freelaw-184725",
+   "freelaw-191356",
+   "freelaw-192508",
+   "freelaw-194137",
+   "freelaw-194648",
+   "freelaw-195356",
+   "freelaw-195386",
+   "freelaw-196544",
+   "freelaw-197151",
+   "freelaw-198569",
+   "freelaw-198604",
+   "freelaw-200214",
+   "freelaw-200866",
+   "freelaw-202076",
+   "freelaw-202925",
+   "freelaw-203151",
+   "freelaw-203649",
+   "freelaw-204401",
+   "freelaw-205502",
+   "freelaw-206075",
+   "freelaw-207241",
+   "freelaw-208230",
+   "freelaw-213401",
+   "freelaw-213527"
+  ]
+ },
+ "dev": [
+  "devpg-111137",
+  "devpg-117493"
+ ],
+ "sources": {
+  "pg19": "deepmind/pg19 test+validation (text: emozilla/pg19 parquet mirror)",
+  "freelaw": "mit-han-lab/pile-val-backup validation, FreeLaw"
+ }
+}

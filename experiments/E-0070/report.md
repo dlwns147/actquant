@@ -2,12 +2,16 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
 
 # Report E-0070
 
-**Ready for the pre-launch check. Nothing from the full run has been launched.**
+**Ready for the pre-launch check (after fix round exec_2 for launch_1's 4 issues). Nothing from the full run has
+been launched.**
 - Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, inside experiments/E-0070):
-  `f0e4aede186acb77877d663ea71b6ffefde0b65d48472540c23483b128d89e51`. The smoke check ran on this hash.
-  run70.py is unchanged since the smoke GPU jobs.
-- To launch: `bash experiments/E-0070/code/launch.sh`. It starts 4 detached jobs on GPU 3:
-  E-0070-full-4b-main, E-0070-full-4b-w, E-0070-full-2b-main, E-0070-full-2b-w.
+  `e08db234e32393141a2a4d5671fa2bbefcb8d163525a3dc9cf2fed5d582f31ba`. The exec_2 re-smoke ran on this hash.
+  run70.py is byte-identical to the version that produced the smoke streams.
+- To launch: `bash experiments/E-0070/code/launch.sh`. It refuses to start if GPU 3 has ≥ 1 GiB in use. Otherwise it
+  starts two detached chains on GPU 3, each running its jobs **one after the other**:
+  - chain-4b: E-0070-full-4b-main, then E-0070-full-4b-w (batch 32);
+  - chain-2b: E-0070-full-2b-main, then E-0070-full-2b-w (batch 48).
+  At most one 4B and one 2B process run at once.
 - When all four have a `done` line, run `bash experiments/E-0070/code/finalize.sh`, then
   `python scripts/score.py experiments/E-0070 --out experiments/E-0070/verdict.json`.
 
@@ -35,6 +39,14 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
   - FreeLaw (pile-val): frame 5,094 opinions, 33 E-0069 documents excluded, 1,179 long enough to tokenize, 359 eligible.
     **200 drawn** (default_rng(70070)).
   - **Panel: 345 documents.** The 159 eligible FreeLaw documents not drawn are listed in panel.json.
+  - **Refrozen in exec_2** (launch_1 issue 2). The exec_1 inventory dropped every opinion shorter than 2 × L characters
+    before counting tokens. Now the tokenizer length test runs on all 5,061 in-frame opinions (5,094 minus E-0069's 33).
+    - **360 eligible** (exec_1: 359). The one added document is freelaw-39738; it was not drawn.
+    - Because n changed, the seed-70070 draw changed: 32 FreeLaw documents left the panel and 32 others entered it.
+      The other 168 FreeLaw documents and all 145 PG-19 books are unchanged, with identical token ids on all 313
+      shared documents.
+    - Still 145 + 200 = 345 documents; 160 eligible FreeLaw documents were not drawn.
+    - No verdict stream had run on either panel. The exec_1 draw is kept as results/panel_v1_exec1.json.
 - [x] **W3 layer-0 calibration**: E-0068's AWQ+GPTQ pipeline with `--bits 3 --layers 1`, on 2B and on 4B.
   - Jobs E-0070-w3cal-2b and E-0070-w3cal-4b-r2. The first 4B try hit an OOM while it shared GPU 3 with the clock jobs.
   - 4B layer 0 is bit-identical to layer 0 of E-0068's full W3 run.
@@ -48,6 +60,9 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
 - [x] **Smoke through the production scorer**: 2 dev documents per model at the full production horizon, all 10
   streams. score.py gives win and kill rows each with a value (0.0, 0.0), `problems: []` and lock_ok true
   (results/smoke/score_out.json).
+- [x] **exec_2 fix round** (launch_1 issues 1–4): memory probe and two-chain schedule, panel refrozen, aggregate
+  pricing / revival / fractions fixed, unit tests 29/29, known-answer 4/4, re-smoke through score.py (details below
+  and in results/smoke/smoke.md).
 - [ ] full run launched (by the PI after the pre-launch check)
 - [ ] done
 
@@ -63,15 +78,28 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
 - No-op splices run on the first batch of each 'main' job.
 - Per model there are two processes. 'main' runs fp, pert, kvswap and recip. 'w' runs fp, wpert, wkvswap and wrecip.
   The fp stream is recomputed in 'w', and aggregate / finalize require it to be bit-identical (it was in the smoke).
-- Batch: 4B 16, 2B 24 (env B4 / B2). Per-step arrays go to /SSD/huggingface/actquant_E-0070/full/<model>-<main|w>.
-  If a job is interrupted, relaunching the same command resumes from the batch files already written.
-- **Cost estimate.** Not measured at these batch sizes: the smoke ran batch 2 with four processes sharing GPU 3.
-  - Each document needs 47.1K document-steps per model.
-  - At E-0069's measured 0.73 ms per document-step for 2B (batch 32) and the prereg's ×2 for 4B, that is about
-    6.8 GPU-h for 4B and 3.4 GPU-h for 2B.
-  - **≈ 10 GPU-h, about 10 h of wall time on GPU 3** (the four jobs share it). The cap is 24 GPU-h.
-  - Memory projected from the smoke peaks (4B 10.1 GB at batch 2, of which ~8.5 GB is weights): about 20 GB per 4B
-    process and 12 GB per 2B process, so ~65 GB on GPU 3.
+- Batch: 4B 32, 2B 48 (fixed in launch.sh). Per-step arrays go to /SSD/huggingface/actquant_E-0070/full/<model>-<main|w>.
+  If a job is interrupted, rerunning its command with the same batch size and output folder resumes from the batch
+  files already written.
+- **Schedule and memory, measured (launch_1 issue 1).** E-0070-memprobe ran on GPU 3 alone with code/mem_probe.py
+  (results/memprobe/*.json; table in results/smoke/smoke.md).
+  - Method: run70's own prefill / splice / decode on real panel documents. It rebuilds the largest cache set one batch
+    holds (base + two T_r snapshots + the live cache at 10,496 rows) and decodes the last 40 steps.
+  - Process peaks (nvidia-smi, incl. CUDA context): **4B batch 32: 46,330 MiB; 2B batch 48: 31,360 MiB.** At every
+    batch size the peak is the 4,096-token prefill; the decode-time cache set stays below it.
+  - Each chain runs its two jobs in sequence, so the worst case is one 4B plus one 2B process: **77,690 of 97,887 MiB
+    (95.6 GiB), margin 19.7 GiB.**
+  - Chaining: each chain is one detached script that runs `WAIT=1 bash code/job.sh ...` twice. job.sh waits on its own
+    child; it never polls a pid. Each job still writes its own launch / submitted / end lines.
+  - Self-test with dummy jobs (scratch jobs file): stage 2 started at stage 1's end second, and the rc values 1 and 0
+    were recorded.
+- **Cost estimate** (from the probe's solo ms per doc-step: 4B 1.06 at the start of decoding and 1.48 at the end,
+  mean ≈ 1.27; 2B 0.46 / 0.57, mean ≈ 0.52).
+  - Each process decodes 23,552 steps per document (fp 6400 + perturbed 6400 + two splices 5376 each).
+  - The 4B chain is about 2 × 352 × 23,552 × 1.27 ms ≈ 5.8 h; 352 is 11 batches of 32.
+  - The 2B chain is about 2 × 384 × 23,552 × 0.52 ms ≈ 2.6 h; 384 is 8 batches of 48, the last one with 9 docs.
+  - Running both at once slows each by an amount not yet measured. **Expect ≈ 6–8 h of wall time on GPU 3, ≈ 6–8 GPU-h**
+    (cap 24).
 - finalize.sh checks that all 4 run ids are done, n = 345 per model, the no-op splices are identical, fp is identical
   across processes, the step-0 pert excess is 0, and all six streams are present. It then writes per_unit.jsonl,
   metrics.json and outputs.jsonl, plus finalize.done.
@@ -85,13 +113,17 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
   - F_rm = 1 − mean E_kvswap / T.
   - F_car = mean E_recip / T.
   - Intervals: paired bootstrap over documents within source, 10,000 resamples, default_rng(70001), percentile.
-- **Labels:**
-  - PRICE / NO-PRICE / UNRESOLVED with tau = 0.002.
-  - Carrier label DOMINANT-KV / RECURRENT / REDUNDANT / MIXED, only when T lo95 > 0. Otherwise R and mean E_recip are
-    reported in nats/token with intervals.
-  - NO-TAIL flag.
-- **Claim (4B, W20_40, pert):** WIN, KILL or HOLD, including the "priceable but not dominant" note. The W5_10 claim
-  table is kept as the revival record.
+- **Labels** (exec_2, launch_1 issues 3–4):
+  - PRICE / NO-PRICE / UNRESOLVED with tau = 0.002 and the NO-TAIL flag: **only at W20_40**. The other windows get
+    pricing = None and no_tail = None.
+  - Carrier label DOMINANT-KV / RECURRENT / REDUNDANT / MIXED, at every window, only when T lo95 > 0.
+  - When T lo95 ≤ 0, **F_rm and F_car are omitted** from the output. R (paired removal) and C (mean reciprocal excess)
+    are reported in nats/token with their intervals.
+- **Claim:** WIN, KILL or HOLD, including the "priceable but not dominant" note. Computed only at W20_40
+  (`claim_W20_40`); the 4B pert claim decides.
+- **Revival flag** (`revival_W5_10`): 1 iff both sources have T lo95 > 0 and DOMINANT-KV at W5_10. It is computed
+  directly from those intervals and labels, with no pricing floor. It is reported per model and family; the 4B pert
+  flag is `metrics.json: revival_W5_10`.
 - **Per-unit rows:**
   - `E_<window>` for every stream, with by {model, source}.
   - verdict_win_flag / verdict_kill_flag (group all, one line per 4B panel document, value = the claim's flag) for
@@ -153,11 +185,15 @@ None of these changes what the win / kill rows compare.
     Identical snapshots give identical continuations from then on.
 11. **Raw per-step arrays** of the full run are written outside the project (/SSD/huggingface/actquant_E-0070/full).
     results/raw_pointer.txt points to them.
+12. **Panel refrozen in exec_2** (see Milestones). The rule is unchanged: tokenizer eligibility, then the seed-70070
+    draw. The exec_1 inventory had applied a character pre-filter, which the prereg does not have. The draw was redone
+    before any verdict stream ran.
 
 ## Problems / what a fix round needs
-- The full-run cost and memory at batch 16 / 24 are projections, not measurements (see above).
-  - If a job OOMs: relaunch the same run id command with a smaller B4 / B2 only on a fresh output folder. Resume needs
-    the same batch size.
+- Memory at the production batch sizes is measured; the wall time of the two chains running together is an estimate
+  (see above).
+  - If a job OOMs (for example, if another user takes memory on GPU 3): rerun that job's command with a smaller batch
+    only on a fresh output folder. Resume needs the same batch size.
 - E-0070-w3cal-4b failed with an OOM while it shared GPU 3 with the clock runs. It was rerun as E-0070-w3cal-4b-r2
   (rc 0).
 - run70.py gained `--arms` while E-0070-repro69-2b was running. That job had already loaded the module, so it ran its
@@ -178,6 +214,20 @@ None of these changes what the win / kill rows compare.
     /SSD/huggingface/actquant_E-0070/qweights/{2b,4b}/w3_L1.safetensors (328 MB). results/qweights/*/w3_L1.safetensors
     are symlinks to them.
 
+- 2026-12-09 · exec_2 (fix round after launch_1, 4 issues):
+  - Measured memory and speed at production batch sizes on GPU 3 (E-0070-memprobe, rc 0, 77 s).
+  - Rewrote launch.sh as two sequential chains. Refroze the panel without the character pre-filter.
+  - Fixed aggregate.py: pricing and claim only at W20_40, the W5_10 revival flag, fractions omitted when T lo95 ≤ 0.
+  - Extended the unit tests (29/29) and the known-answer contrast (4/4, case C extended, case D added), then re-ran
+    the smoke scorer.
+  - Status ready, not launched. GPU use ≈ 0.02 GPU-h.
+  - Files: experiments/E-0070/{report.md, jobs.jsonl, code/{aggregate.py, panel.py, test_labels.py, known_answer.py,
+    job.sh, launch.sh, finalize.sh, mem_probe.py (new)}, results/{panel.json, panel_ids.pt, dev_ids.pt (rewritten,
+    same 2 documents), panel_v1_exec1.json (new), memprobe/ (new), sanity/test_labels.json, smoke/{smoke.md,
+    known_answer.json, metrics.json, per_unit.jsonl, outputs.jsonl, aggregate_out.json, score_out.json,
+    code_hash.txt}, logs/{E-0070-memprobe.log, E-0070-panel-v2.log}}}.
+  - No file outside experiments/E-0070 was changed.
+
 ## Cleanup
 - **Deleted:**
   - results/smoke/ka_raw_* (3 × 6.5 MB), ka_out_* (3 × 0.3 MB) and ka_clock.json: synthetic known-answer data. The
@@ -192,4 +242,7 @@ None of these changes what the win / kill rows compare.
   - panel_ids.pt (28 MB) and dev_ids.pt: the exact token ids that launch.sh uses.
   - The PG-19 downloads: the panel's source text.
   - Logs and jobs.jsonl.
-- **Processes:** none running. GPU 3 is back at 0 MiB.
+- exec_2 deleted:
+  - the exec_1 copy of panel_ids.pt (28 MB), whose draw is kept as results/panel_v1_exec1.json;
+  - the scratchpad known-answer raw data (28 MB) and the chain self-test files (20 KB).
+- **Processes:** none running. GPU 3 is back at 0 MiB (exec_2 end).

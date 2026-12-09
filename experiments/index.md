@@ -70,4 +70,4 @@
 - E-0068 · running · E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 protocol (measurement) · ESTIMAND MISSING
 - E-0069 · done · E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN state error travel … · ESTIMAND MISSING
 - E-0070 · ready · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
-- E-0071 · - · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING
+- E-0071 · abandoned · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING

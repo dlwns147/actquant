@@ -152,7 +152,7 @@
 - C-0150 · parked · T-4 · recovery fraction difference, spike-writer restore minus equal-byte output-Fisher restore, paired, MK-NIAH 16K
 - C-0151 · hypothesized · T-4 · 
 - C-0152 · parked · T-4 · 
-- C-0153 · hypothesized · T-4 · 
+- C-0153 · parked · T-4 · 
 - C-0154 · hypothesized · T-4 · 
 - C-0155 · hypothesized · T-4 · 
 - G-0001 · graveyard · The historical audit counts approximately 70 reweightings. In the Nov 25 Qwen3 screen, J .781, TV and flip .750, KL .688 and excess CE .625… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…

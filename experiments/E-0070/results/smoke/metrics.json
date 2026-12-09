@@ -174,9 +174,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -213,9 +213,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       }
      },
@@ -254,9 +254,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "DOMINANT-KV",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -293,9 +293,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "DOMINANT-KV",
-        "no_tail": false
+        "no_tail": null
        }
       }
      },
@@ -334,9 +334,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -373,9 +373,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       }
      }
@@ -484,22 +484,13 @@
         "lo": -1.926533877849579e-05,
         "hi": 0.0041089244186878204
        },
-       "F_rm": {
-        "value": -0.8759548664093018,
-        "lo": -24.946626663208008,
-        "hi": 0.004277288913726807
-       },
-       "F_car": {
-        "value": -0.35471311211586,
-        "lo": -17.734174728393555,
-        "hi": 0.2808305025100708
-       },
        "n_neg_pert": 2,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -523,22 +514,13 @@
         "lo": -1.926533877849579e-05,
         "hi": 0.0041089244186878204
        },
-       "F_rm": {
-        "value": -0.8759548664093018,
-        "lo": -24.946626663208008,
-        "hi": 0.004277288913726807
-       },
-       "F_car": {
-        "value": -0.35471311211586,
-        "lo": -17.734174728393555,
-        "hi": 0.2808305025100708
-       },
        "n_neg_pert": 2,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      },
      "W5_10": {
@@ -564,22 +546,13 @@
         "lo": -0.0018463070737197995,
         "hi": 0.0045177992433309555
        },
-       "F_rm": {
-        "value": -3.5734686851501465,
-        "lo": -3.5734686851501465,
-        "hi": 2.1245031356811523
-       },
-       "F_car": {
-        "value": 7.15104341506958,
-        "lo": -1.2166428565979004,
-        "hi": 7.15104341506958
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": null,
-        "no_tail": false
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -603,22 +576,13 @@
         "lo": -0.0018463070737197995,
         "hi": 0.0045177992433309555
        },
-       "F_rm": {
-        "value": -3.5734686851501465,
-        "lo": -3.5734686851501465,
-        "hi": 2.1245031356811523
-       },
-       "F_car": {
-        "value": 7.15104341506958,
-        "lo": -1.2166428565979004,
-        "hi": 7.15104341506958
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": null,
-        "no_tail": false
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      },
      "W10_20": {
@@ -644,22 +608,13 @@
         "lo": -0.004398099146783352,
         "hi": 0.0009570050751790404
        },
-       "F_rm": {
-        "value": 0.5404320955276489,
-        "lo": -0.695956826210022,
-        "hi": 0.8809925317764282
-       },
-       "F_car": {
-        "value": 0.02943001314997673,
-        "lo": -0.08885519206523895,
-        "hi": 0.06201140210032463
-       },
        "n_neg_pert": 2,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -683,77 +638,56 @@
         "lo": -0.004398099146783352,
         "hi": 0.0009570050751790404
        },
-       "F_rm": {
-        "value": 0.5404320955276489,
-        "lo": -0.695956826210022,
-        "hi": 0.8809925317764282
-       },
-       "F_car": {
-        "value": 0.02943001314997673,
-        "lo": -0.08885519206523895,
-        "hi": 0.06201140210032463
-       },
        "n_neg_pert": 2,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      }
     }
    },
-   "claim_by_window": {
+   "claim_W20_40": {
     "pert": {
-     "W20_40": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W2_5": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W5_10": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W10_20": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
+     "verdict": "HOLD",
+     "reason": "a registered source is missing",
+     "win": 0,
+     "kill": 0
+    },
+    "wpert": {
+     "verdict": "HOLD",
+     "reason": "a registered source is missing",
+     "win": 0,
+     "kill": 0
+    }
+   },
+   "revival_W5_10": {
+    "pert": {
+     "flag": 0,
+     "per_source": {
+      "pg19": {
+       "T_lo": null,
+       "carrier": null
+      },
+      "freelaw": {
+       "T_lo": null,
+       "carrier": null
+      }
      }
     },
     "wpert": {
-     "W20_40": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W2_5": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W5_10": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W10_20": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
+     "flag": 0,
+     "per_source": {
+      "pg19": {
+       "T_lo": null,
+       "carrier": null
+      },
+      "freelaw": {
+       "T_lo": null,
+       "carrier": null
+      }
      }
     }
    },
@@ -1054,9 +988,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -1093,9 +1027,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "UNRESOLVED",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       }
      },
@@ -1134,9 +1068,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -1173,9 +1107,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       }
      },
@@ -1214,9 +1148,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -1253,9 +1187,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "PRICE",
+        "pricing": null,
         "carrier": "MIXED",
-        "no_tail": false
+        "no_tail": null
        }
       }
      }
@@ -1284,22 +1218,13 @@
         "lo": -8.936470840126276e-05,
         "hi": 0.0002903492422774434
        },
-       "F_rm": {
-        "value": -0.24714064598083496,
-        "lo": -0.24714064598083496,
-        "hi": 1.5730804204940796
-       },
-       "F_car": {
-        "value": 1.1435376405715942,
-        "lo": -2.0982606410980225,
-        "hi": 1.1435376405715942
-       },
        "n_neg_pert": 1,
        "labels": {
         "pricing": "NO-PRICE",
         "carrier": null,
         "no_tail": true
-       }
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -1323,22 +1248,13 @@
         "lo": -8.936470840126276e-05,
         "hi": 0.0002903492422774434
        },
-       "F_rm": {
-        "value": -0.24714064598083496,
-        "lo": -0.24714064598083496,
-        "hi": 1.5730804204940796
-       },
-       "F_car": {
-        "value": 1.1435376405715942,
-        "lo": -2.0982606410980225,
-        "hi": 1.1435376405715942
-       },
        "n_neg_pert": 1,
        "labels": {
         "pricing": "NO-PRICE",
         "carrier": null,
         "no_tail": true
-       }
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      },
      "W2_5": {
@@ -1376,9 +1292,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": "RECURRENT",
-        "no_tail": false
+        "no_tail": null
        }
       },
       "all (pooled, reported only)": {
@@ -1415,9 +1331,9 @@
        },
        "n_neg_pert": 0,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": "RECURRENT",
-        "no_tail": false
+        "no_tail": null
        }
       }
      },
@@ -1444,22 +1360,13 @@
         "lo": -0.0008300812914967537,
         "hi": -3.3034069929271936e-05
        },
-       "F_rm": {
-        "value": 0.3661203980445862,
-        "lo": -0.04269683361053467,
-        "hi": 0.3661203980445862
-       },
-       "F_car": {
-        "value": 0.2812967300415039,
-        "lo": 0.2812967300415039,
-        "hi": 3.5649666786193848
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -1483,22 +1390,13 @@
         "lo": -0.0008300812914967537,
         "hi": -3.3034069929271936e-05
        },
-       "F_rm": {
-        "value": 0.3661203980445862,
-        "lo": -0.04269683361053467,
-        "hi": 0.3661203980445862
-       },
-       "F_car": {
-        "value": 0.2812967300415039,
-        "lo": 0.2812967300415039,
-        "hi": 3.5649666786193848
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      },
      "W10_20": {
@@ -1524,22 +1422,13 @@
         "lo": -0.0013236638624221087,
         "hi": -0.0011211656965315342
        },
-       "F_rm": {
-        "value": 1.5540764331817627,
-        "lo": -20.54399299621582,
-        "hi": 1.5540764331817627
-       },
-       "F_car": {
-        "value": 0.3800846040248871,
-        "lo": 0.3800846040248871,
-        "hi": 4.84501314163208
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       },
       "all (pooled, reported only)": {
        "n": 2,
@@ -1563,77 +1452,56 @@
         "lo": -0.0013236638624221087,
         "hi": -0.0011211656965315342
        },
-       "F_rm": {
-        "value": 1.5540764331817627,
-        "lo": -20.54399299621582,
-        "hi": 1.5540764331817627
-       },
-       "F_car": {
-        "value": 0.3800846040248871,
-        "lo": 0.3800846040248871,
-        "hi": 4.84501314163208
-       },
        "n_neg_pert": 1,
        "labels": {
-        "pricing": "NO-PRICE",
+        "pricing": null,
         "carrier": null,
-        "no_tail": true
-       }
+        "no_tail": null
+       },
+       "fractions_omitted": "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
       }
      }
     }
    },
-   "claim_by_window": {
+   "claim_W20_40": {
     "pert": {
-     "W20_40": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W2_5": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W5_10": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W10_20": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
+     "verdict": "HOLD",
+     "reason": "a registered source is missing",
+     "win": 0,
+     "kill": 0
+    },
+    "wpert": {
+     "verdict": "HOLD",
+     "reason": "a registered source is missing",
+     "win": 0,
+     "kill": 0
+    }
+   },
+   "revival_W5_10": {
+    "pert": {
+     "flag": 0,
+     "per_source": {
+      "pg19": {
+       "T_lo": null,
+       "carrier": null
+      },
+      "freelaw": {
+       "T_lo": null,
+       "carrier": null
+      }
      }
     },
     "wpert": {
-     "W20_40": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W2_5": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W5_10": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
-     },
-     "W10_20": {
-      "verdict": "HOLD",
-      "reason": "a registered source is missing",
-      "win": 0,
-      "kill": 0
+     "flag": 0,
+     "per_source": {
+      "pg19": {
+       "T_lo": null,
+       "carrier": null
+      },
+      "freelaw": {
+       "T_lo": null,
+       "carrier": null
+      }
      }
     }
    },
@@ -2136,10 +2004,17 @@
   "win": 0,
   "kill": 0
  },
- "revival_record_W5_10": {
-  "verdict": "HOLD",
-  "reason": "a registered source is missing",
-  "win": 0,
-  "kill": 0
+ "revival_W5_10": {
+  "flag": 0,
+  "per_source": {
+   "pg19": {
+    "T_lo": null,
+    "carrier": null
+   },
+   "freelaw": {
+    "T_lo": null,
+    "carrier": null
+   }
+  }
  }
 }
