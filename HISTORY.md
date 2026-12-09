@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 06:36 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 07:34 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 62 · closed 56 (abandoned 9, done 16, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 9, pass 1, win 1) · running jobs 9 · measured GPU-h 206.0 · claims 150 · graveyard 168 · open decisions 9
+Experiments 62 · closed 57 (abandoned 9, done 17, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 9, pass 1, win 1) · running jobs 7 · measured GPU-h 215.8 · claims 150 · graveyard 168 · open decisions 9
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T16:35 | [E-0060](experiments/E-0060/) | **done** | unscorabl… / unscorable | Anchor check (r1, local stored outputs): Qwen3-8B 5.762 knap7 + 3 band draws x {json_kv, kilt_nq, kilt_hotpotqa, icl_banking77} x 100 + FP16 ICL 50, A100 store… |
 | 2026-12-09T15:40 | [E-0054](experiments/E-0054/) | **done** | unscorabl… / unscorable | Hybrid baselines on our stack (audit_2 pass after audit_1 fail on labels). HybridQuant reproduces on Qwen3.5-4B: GSM8K fp 0.585 / kv4 0.580 / s8 0.380 / state-… |
 | 2026-12-09T14:55 | [E-0058](experiments/E-0058/) | **kill** | kill / kill | Feasibility, Qwen3.5-2B W4 RTN g128 + KIVI K2V4, 200 lookup prompts per length. 8K: excess wrong records +5 [1,10], event-limited (auditor), closes. 32K: +16 [… |
 | 2026-12-09T14:20 | [E-0059](experiments/E-0059/) | **done** |  /  | Feasibility of C-0150 (Qwen3.5-2B, W RTN g128, KV/state BF16, 100 items per arm, dev seeds). Base3 gap vs W8: MK-NIAH 16K 21 pp, lookup 8K 64 pp. Pre-attention… |
@@ -77,10 +78,9 @@ Experiments 62 · closed 56 (abandoned 9, done 16, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022… | per config x task, accuracy and per-item records on gs15; p… | new (experiments/E-0062/code); reuse read-only the search_tf5 evaluation path used by E-0038 / E-0051 and | – | ✓ | running | – | – | 6 (3 running) |
-| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark… | per task x cell, accuracy (or PPL) and its loss vs BF16, pl… | new (experiments/E-0061/code); reuse read-only and copy: experiments/E-0059/code (MK-NIAH 16K and lookup 8K | – | ✓ | running | – | – | 7 (4 running) |
-| [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs re… | per task x configuration, gs15 accuracy minus stored accura… | new (experiments/E-0060/code); reuse search_tf5's evaluation path read-only (the one E-0038 / E-0051 used) | – | ✓ | running | – | – | 3 |
-| [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization… | excess wrong-record rate (arm minus FP, paired by prompt) o… | new | ✓ | ✓ | running | – | – | 10 (1 running) |
+| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022… | per config x task, accuracy and per-item records on gs15; p… | new (experiments/E-0062/code); reuse read-only the search_tf5 evaluation path used by E-0038 / E-0051 and | – | ✓ | running | – | – | 15 (4 running) |
+| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark… | per task x cell, accuracy (or PPL) and its loss vs BF16, pl… | new (experiments/E-0061/code); reuse read-only and copy: experiments/E-0059/code (MK-NIAH 16K and lookup 8K | – | ✓ | running | – | – | 10 (2 running) |
+| [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization… | excess wrong-record rate (arm minus FP, paired by prompt) o… | new | ✓ | ✓ | running | – | – | 10 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 7 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -215,12 +215,12 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | – | – | – | 0.00 |
-| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | – | – | – | 0.30 |
-| [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | – | – | – | 0.01 |
+| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | – | – | – | 0.26 |
+| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | – | – | – | 2.53 |
+| [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | done | none | pass (unscorable) | 3.26 |
 | [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |
 | [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs stored K … | kill | hold | pass (kill) | 1.49 |
-| [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization WITH writ… | – | – | – | 1.85 |
+| [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization WITH writ… | – | – | – | 5.94 |
 | [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergenc… | hold | hold | pass (hold) | 2.34 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 11.01 |
 | [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | done | none | pass (unscorable) | 27.37 |

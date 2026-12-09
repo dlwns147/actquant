@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (07:35 UTC): E-0060 done (3 of 16 cells move > 2 pp across stacks; 2-10% items flip) -> audit_1 running;  GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
+- Runs (07:35 UTC):   GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
   GDN a/b gates BF16 = standard recipe) exec_3 requantize + relaunch -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
   r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4 (ETA ~11:00) -> finalize.sh. GPU 6 E-0057 32K -> finalize.sh -> audit.
   GPU 7 E-0055 s0le-r2 (relaunched 06:06; original hung on a zombie pid) -> finalize -> audit.
@@ -26,6 +26,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- 12-09 · E-0060 done (audit pass): A100 vs gs15 end-to-end, 3/16 cells > 2 pp, 2-10% items flip -> ground truth re-measured on gs15 (E-0062).
 - 12-09 · E-0054 done (audit_2 pass): HybridQuant reproduces on 4B; joint KV4/S8+EF 4B 0.615 / 2B 0.320; PACE not reproduced (+4.3%).
 - 12-09 · E-0058 KILL (audit pass): producer-weight vs stored-K contrast untestable on 2B (event-limited); K8 rescues 15/19 at 32K vs producer rows 11; C-0149 parked.
 - 12-09 · E-0059 done (feasibility C-0150): spike writers recover -0.10 / 0.16 vs output-Fisher 0.86 / 0.58 (layers 0-3) at +4.7% bytes; C-0150 stays parked.
