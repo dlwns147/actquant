@@ -44,7 +44,7 @@ Weights and KV BF16; only the GDN recurrent state is quantized (conv state BF16)
 
 ## Arms (bytes per state value measured, scales included; E-0063)
 - rtn8: 8.375 b · weyl8: 8.375 b (no extra bytes) · ef62: 8.375 b (6-bit + 2-bit residual; EF at matched bytes)
-- ef8: 24.375 b (8 + 16-bit residual) · pace48: 6.4375 b (formula bytes; reported, not a decision arm)
+- ef8: 24.375 b (8 + 16-bit residual) · pace48: 6.4375 b (formula bytes; an adoption decision arm, not a recovery-verdict arm)
 - fp: FP32 state reference. (weyl644 dropped: 37/40 dev items looped — a broken arm, not a comparator; recorded in E-0063.)
 
 ## Primary metric and rule (4B)
@@ -54,10 +54,12 @@ R = (acc_weyl8 − acc_rtn8) / (acc_ef8 − acc_rtn8), paired bootstrap over ite
 - WIN (recovery): R ≥ 0.8 AND lower 95% ≥ 0.5 AND weyl8 cap-hit rate ≤ ef8 cap-hit rate + 0.05.
 - KILL (no recovery): R ≤ 0.3 AND upper 95% < 0.5.
 The verdict is about Weyl-8's recovery of EF-8's gain only (review 1 issue 4): no conclusion about the cause (bias vs
-non-diagonal transitions) is drawn from it. ADOPTION as the T-4 8-bit state quantizer (review 1 issue 5) is a separate
-rule, needing WIN and also weyl8 − ef62 ≥ 0 (paired, lower 95% > −0.03) at the same 8.375 counted bits and
-weyl8 − pace48 > 0 (paired point estimate; its 95% interval reported), since pace48 is cheaper (6.4375 b); if
-PACE wins the paired comparison, PACE is kept at this cap. Confined to 8 bits (no lower-bit Weyl adopted from this test).
+non-diagonal transitions) is drawn from it. ADOPTION is not decided by E-0064 (reviews 1-4): no arm's resident bytes are verified in a packed live cache yet
+(PACE's 6.4375 b is a formula; every arm currently holds a dequantized float state between steps). E-0064 reports, for
+the record: weyl8 − ef62 and weyl8 − pace48 (paired, 95% intervals) on the same 300 ids (the 300-id check applies to
+rtn8, weyl8, ef8, ef62, pace48). On a WIN, a separate engineering experiment builds packed live caches for weyl8, ef62
+and pace48, counts live state tensors at batch 1 across decode steps, verifies reconstruction against the scored path,
+and only then chooses the T-4 state quantizer among verified arms by these paired results. Confined to 8 bits (no lower-bit Weyl adopted from this test).
 - otherwise HOLD. Precondition: acc_ef8 − acc_rtn8 ≥ 0.10 with lower 95% > 0 (else INCONCLUSIVE, no claim change).
 Secondary (reported, not deciding): weyl8 − ef62 at equal bytes (if weyl8 > ef62 with lower 95% > 0, EF is dominated at
 matched bytes regardless of R); pace48 vs weyl8; 2B: R and its interval; failure types (capped thinking-open, loops,
@@ -77,7 +79,7 @@ Dev hint (E-0063, 40 train items, not a result): rtn8 4, weyl8 18, ef8 19 correc
 ## Decision rule
 | outcome | claim | next |
 |---|---|---|
-| WIN | C-0151 supported (after audit) | adoption rule above decides the T-4 8-bit state quantizer; methods.md entry |
+| WIN | C-0151 supported (after audit) | engineering experiment: packed live caches for weyl8 / ef62 / pace48, then the T-4 8-bit state quantizer chosen among verified arms; methods.md entry |
 | KILL | C-0151 refuted -> graveyard | EF / PACE remains the state quantizer; a mechanism test (replayed update traces, transition operator varied) only if a new candidate passes the gate |
 | HOLD | stays hypothesized | report R by level; no adoption |
 
@@ -99,3 +101,10 @@ Max 8 GPU-h (measured 3.3 GPU-h for 6 arms x 300 on 4B; 2B less); wall-clock ≤
   a dev re-check of the EF-RTN gap under the registered scorer as a start condition; table-free Weyl phase mandatory
   (equal bytes is a verdict prerequisite); adoption needs a positive paired edge over the cheaper PACE.
 - Revision 2: 2026-12-09 10:00, before any verdict data.
+- Review 3 issues 1-2: accepted — adoption needs a packed-resident cache check (live tensors counted, next decode
+  identical) and Weyl's paired lower bound over PACE > 0; PACE covers the 300 ids as an adoption decision arm.
+- Revision 3: 2026-12-09 10:05, before any verdict data.
+- Review 4 issue 1: accepted in a simpler form — adoption is removed from E-0064 (no arm's resident bytes are verified,
+  including PACE's); E-0064 decides only C-0151 recovery and reports the paired comparisons; adoption goes to a
+  separate engineering experiment that verifies packed live caches for every candidate arm first.
+- Revision 4: 2026-12-09 10:10, before any verdict data.

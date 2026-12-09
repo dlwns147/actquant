@@ -1,4 +1,4 @@
-"""E-0063 state-rounding arms on Qwen3.5 GatedDeltaNet recurrent states (state only; W and KV stay BF16).
+"""E-0064 (copied from E-0063; change: Weyl phase from a counter hash, no table) state-rounding arms on Qwen3.5 GatedDeltaNet recurrent states (state only; W and KV stay BF16).
 
 Store point: transformers' LinearAttentionLayer.update_recurrent_state (the same hook E-0054 / HybridQuant uses: the
 prefill's final state and every decoded token's state are stored, the next step reads the stored state).
@@ -9,6 +9,10 @@ Grid: HybridQuant's asymmetric uniform grid, one (fp32 scale, integer zero) per 
   weyl8     8 bit, non-subtractive dither u = frac(phi_e + t * alpha) (Weyl low-discrepancy sequence over the store
             index t; phi_e = frac(e * (sqrt2 - 1)) for the element index e within [H, d_k, d_v]); q = floor(x/s + u).
             u is a function of (t, e) only: zero extra bytes. E[q*s] = x over uniform u (unbiased).
+            E-0064 (prereg code change iv): phase_mode="hash" (default) recomputes phi_e at every store from the
+            element counter e = (head * d_k + row) * d_v + col (layer and step enter only through t; E-0063's phase
+            did not depend on the layer, so neither does this) with the same float64 Weyl map; nothing persists
+            between stores. phase_mode="table" is E-0063's cached-table version, kept only for the identity check.
   ef8       error feedback: store Q8(S + r), r = fp16((S + r) - Q8(S + r))  (8-bit codes + 16-bit residual)
   ef62      error feedback with a 2-bit residual: store Q6(S + r), r = s * (c - 1.5) / 4,
             c = clamp(round(4 e / s + 1.5), 0, 3), e = (S + r) - Q6(S + r) (residual levels +-1/8, +-3/8 of the
@@ -76,15 +80,25 @@ def bitunpack(p, n, b):
 
 
 class StateArm:
-    def __init__(self, name, hi_heads=None, measure_at=64):
+    def __init__(self, name, hi_heads=None, measure_at=64, phase_mode="hash", log_codes=False):
         assert name in ARMS and name != "pace48", name
+        assert phase_mode in ("hash", "table"), phase_mode
         self.name, self.hi_heads, self.measure_at = name, hi_heads or {}, measure_at
+        self.phase_mode, self.log_codes, self.code_log = phase_mode, log_codes, []
         self.t, self.res, self.phase = {}, {}, {}
         self.measured = {}     # layer -> dict(bytes, values, bits_per_value, roundtrip_ok)
         self.calls = 0
 
     # ---- Weyl dither for one store
     def _u(self, layer, shape, device, t):
+        if self.phase_mode == "hash":
+            H, dk, dv = shape[1:]
+            h = torch.arange(H, device=device, dtype=torch.float64).view(H, 1, 1)
+            r = torch.arange(dk, device=device, dtype=torch.float64).view(1, dk, 1)
+            c = torch.arange(dv, device=device, dtype=torch.float64).view(1, 1, dv)
+            e = (h * dk + r) * dv + c                                  # element counter (exact in float64)
+            ph = torch.frac(e * ALPHA2).float()
+            return torch.frac(ph + math.fmod(t * ALPHA, 1.0)).expand(shape).reshape(-1, G)
         key = (shape[1:], device)
         if key not in self.phase:
             e = torch.arange(math.prod(shape[1:]), device=device, dtype=torch.float64)
@@ -138,6 +152,8 @@ class StateArm:
             pack = dict(mixed=(q, bits))
         else:
             raise ValueError(self.name)
+        if self.log_codes:
+            self.code_log.append((layer, t, q.to(torch.int16).cpu()))
         if t == self.measure_at and layer not in self.measured:
             self._measure(layer, shape, out, s, z, pack)
         return out.view(shape).to(S.dtype)
