@@ -15,3 +15,9 @@
 {"run_id": "E-0061-mkniah", "event": "submitted", "pid": 144412, "host": "163f1ef530de"}
 {"run_id": "E-0061-lookup-ppl", "exp": "E-0061", "event": "launch", "launched": "2026-12-09T06:13:52+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "results/logs/E-0061-lookup-ppl.log", "cmd": "python code/run61.py --task lookup8k --cells all --seed 61001 --n 100 --out results/full && python code/ppl61.py --cells all --windows 8 --out results/full", "code_rev": "cc439855fb5d0440", "status": "running"}
 {"run_id": "E-0061-lookup-ppl", "event": "submitted", "pid": 144428, "host": "163f1ef530de"}
+{"run_id": "E-0061-lookup-ppl", "event": "end", "status": "failed", "rc": 1, "start": 1796796832, "end": 1796800671}
+{"run_id": "E-0061-mkniah", "event": "end", "status": "done", "rc": 0, "start": 1796796832, "end": 1796800826}
+{"run_id": "E-0061-gsm-a", "status": "abandoned", "rc": null, "note": "stopped by the PI: r2 keeps GDN in_proj_a / in_proj_b in BF16 (standard recipe)"}
+{"run_id": "E-0061-gsm-b", "status": "abandoned", "rc": null, "note": "stopped by the PI: r2 keeps GDN in_proj_a / in_proj_b in BF16 (standard recipe)"}
+{"run_id": "E-0061-mkniah", "status": "abandoned", "rc": null, "note": "stopped by the PI: r2 keeps GDN in_proj_a / in_proj_b in BF16 (standard recipe)"}
+{"run_id": "E-0061-lookup-ppl", "status": "abandoned", "rc": null, "note": "stopped by the PI: r2 keeps GDN in_proj_a / in_proj_b in BF16 (standard recipe)"}

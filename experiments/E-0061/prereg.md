@@ -13,6 +13,11 @@
 - Hypothesis: none (engineering)
 - Revision r1 (12-09, before any data): weight quantizer RTN -> AWQ+GPTQ (user: "왜 rtn 쓰는 거임"; RTN is not what any
   published hybrid or our Transformer pipeline deploys); RTN kept as 2 reference cells.
+- Revision r2 (12-09, first full launch stopped and discarded): follow the standard released recipe for GDN hybrids
+  (Qwen AWQ checkpoints; scouts/261208-2245-hybrid-components/proposal.md): AWQ + GPTQ W-bit on attention q/k/v/o, MLP,
+  GDN in_proj_qkv, in_proj_z, out_proj; GDN in_proj_a, in_proj_b (decay / beta gates), conv1d, A_log, dt_bias, norms,
+  embeddings, LM head stay BF16 (user: "standard 한 quantization ... 그걸 기반으로"). Group 128 (AWQ / GPTQ default, as the
+  project's Transformer table); resident bytes count the BF16 gates.
 - Code change: new (experiments/E-0061/code); reuse read-only and copy: experiments/E-0059/code (MK-NIAH 16K and lookup 8K
   generators, locked answer rule, RTN g128 weight arms, byte accounting), experiments/E-0058/code (KIVI-style KV g32 residual 32
   on the 6 full-attention layers), experiments/E-0054/code (HybridQuant S8 + error feedback state, GSM8K first-200 harness,
