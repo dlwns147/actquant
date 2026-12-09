@@ -11,3 +11,11 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"batch": 250, "B": 250, "wall_s": 818.1, "s_per_step": 0.7989, "ce_mean": 0.29630807042121887, "peak_GiB": 34.6}
 {"batch": 500, "B": 250, "wall_s": 816.9, "s_per_step": 0.7977, "ce_mean": 0.2964000105857849, "peak_GiB": 34.6}
 {"batch": 750, "B": 250, "wall_s": 816.3, "s_per_step": 0.7972, "ce_mean": 0.2965250015258789, "peak_GiB": 34.6}
+{"batch": 1000, "B": 250, "wall_s": 816.4, "s_per_step": 0.7972, "ce_mean": 0.2967810034751892, "peak_GiB": 34.6}
+{"batch": 1250, "B": 250, "wall_s": 818.5, "s_per_step": 0.7993, "ce_mean": 0.29667067527770996, "peak_GiB": 34.6}
+{"batch": 1500, "B": 250, "wall_s": 818.1, "s_per_step": 0.799, "ce_mean": 0.2969631254673004, "peak_GiB": 34.6}
+{"batch": 1750, "B": 250, "wall_s": 815.6, "s_per_step": 0.7965, "ce_mean": 0.29706519842147827, "peak_GiB": 34.6}
+{"batch": 2000, "B": 250, "wall_s": 816.9, "s_per_step": 0.7977, "ce_mean": 0.29701271653175354, "peak_GiB": 34.6}
+{"batch": 2250, "B": 250, "wall_s": 818.4, "s_per_step": 0.7992, "ce_mean": 0.29700756072998047, "peak_GiB": 34.6}
+{"batch": 2500, "B": 50, "wall_s": 177.2, "s_per_step": 0.1731, "ce_mean": 0.2748102843761444, "peak_GiB": 34.6}
+DONE 8354.4

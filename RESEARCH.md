@@ -12,20 +12,20 @@ Updated: 2026-12-09 20:20
 - T-4 menu (user 19:55 / 20:00): W {2,3,4} (W2 via AWQ asym+clip or AutoRound), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- Runs (20:20):
-  - E-0068 DONE (comparator table). GPU 0 idle.
-  - GPU 3: E-0070 (C-0154, 4B decides; launch_3 ok, since 17:39, ~10 GPU-h) -> finalize -> score -> audit.
-  - GPUs 4,5: idle (E-0073 done: C-0156 parked — stop score fails, whole-trace dNLL ranks cap rates).
-  - GPUs 1,6: E-0074 (C-0157; chains g1, g6 to ~23:00; g7 done) -> exec_2. GPU 7 idle.
-  - GPUs 0,4,5,7: E-0076 (user: W2 / W3 via AWQ asym+clip and AutoRound, 4B; exec_1) -> ready after non-thinking -> launch check. Today's frontier batches (V82r, JkqH) 0 adopted.
-  - GPU 2: E-0075 (C-0158) E-0075-pipe running since 20:00, ends ~00:15 (finalize.sh at its end) -> PI reads conditions.
-- Open claims under test: C-0154, C-0156, C-0157, C-0158 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155.
+- Runs (23:25):
+  - GPU 3: E-0070 (C-0154): 4b-w last job -> finalize -> score -> audit.
+  - E-0074 done -> exec_2 finalize (C-0157 conditions). E-0075 done: C-0158 parked.
+  - E-0076 (user W2/W3): exec_2 fix -> launch check -> thinking 16K on GPUs 0,4,5 (w3-ar, w3-awqclip, w3-awqgptq).
+  - Idle 1,2,6,7: next candidates needed (frontier batch). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
+- Open claims under test: C-0154, C-0157 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 
 ## Queue
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
+- E-0075 (C-0158 parked): second-order error model predicts held-out loss no better than GGA diagonal.
 - E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.

@@ -1,4 +1,4 @@
-status: running        # full pipeline detached (E-0075-pipe, pid 382689, GPU 2); finalize.sh runs at its end
+status: done        # full pipeline detached (E-0075-pipe, pid 382689, GPU 2); finalize.sh runs at its end
 
 # Report E-0075 — feasibility check for C-0158 (second-order loss-weighted state-error model vs GGA's diagonal cost)
 
@@ -133,3 +133,10 @@ replayed (the shorter list is used).
   taken in the meantime.
 - Kept for the audit: results/smoke/ (score npz, replay npz, logs, smoke.md, per_unit.jsonl, metrics.json).
 - Kept because the running job writes to them: results/score, results/replay and results/logs.
+
+## Result (PI, 23:25; finalize ran in the pipe; results/metrics.json items.conditions)
+(a) disputes: 45% of heads, 69% of them change the locked pick -> met. (c) cross-time share of the predicted
+difference 0.87 -> met. (d) 16.6 GPU-h -> met. (b) held-out sign accuracy on disputed exchanges, full minus diagonal:
+-0.03 [-0.17, +0.23] (whole-trace loss), +0.10 [-0.10, +0.23] (stop-weighted); full minus tau rule -0.07 / +0.13 ->
+NOT met. -> C-0158 parks: the cross-time / bias terms change which heads the model would pay for, but do not predict
+held-out loss changes better than GGA's diagonal cost or a per-head tau rule.

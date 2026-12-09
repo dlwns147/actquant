@@ -15,3 +15,4 @@
 {"run_id": "E-0074-chain-g7", "event": "submitted", "pid": 380107, "host": "163f1ef530de"}
 {"run_id": "E-0074-chain-g7", "status": "done", "rc": 0, "start": 1796845980, "end": 1796851650}
 {"run_id": "E-0074-chain-g6", "status": "done", "rc": 0, "start": 1796845980, "end": 1796853197}
+{"run_id": "E-0074-chain-g1", "status": "done", "rc": 0, "start": 1796845980, "end": 1796857261}

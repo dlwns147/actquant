@@ -1,0 +1,109 @@
+START 1796856330 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 4915.93it/s]
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292535 > 262144). Running this sequence through the model will result in indexing errors
+ * Split into 497 blocks
+[38;20m2026-12-09 22:45:59 INFO base.py L1280: 'enable_torch_compile' is disabled. Enabling it can reduce tuning cost by about 20%.[0m
+[38;20m2026-12-09 22:45:59 INFO base.py L1424: `torch.compile` is disabled, as the user disabled it[0m
+[38;20m2026-12-09 22:45:59 INFO orchestrator.py L902: start to cache block inputs[0m
+[38;20m2026-12-09 22:46:02 INFO device.py L1814: 'peak_ram': 16.22GB[0m
+[38;20m2026-12-09 22:46:02 INFO orchestrator.py L938: caching done[0m
+  0%|          | 0/32 [00:00<?, ?it/s][38;20m2026-12-09 22:46:02 INFO composer.py L341: Starting algorithm stage 1/1: SignRoundQuantizer.[0m
+Quantizing model.layers.0:   0%|          | 0/32 [00:01<?, ?it/s][33;1m2026-12-09 22:46:04 WARNING hub_kernels.py L636: `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.[0m
+[33;1m2026-12-09 22:46:04 WARNING hub_kernels.py L636: `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.[0m
+[38;20m2026-12-09 22:46:52 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 2.348e-04 -> iter 198: 4.316e-05[0m
+[38;20m2026-12-09 22:46:54 INFO device.py L1814: 'peak_ram': 16.22GB, 'peak_vram': 13.35GB[0m
+Quantizing model.layers.0:   3%|▎         | 1/32 [00:51<26:42, 51.70s/it]Quantizing model.layers.1:   3%|▎         | 1/32 [00:51<26:42, 51.70s/it][38;20m2026-12-09 22:47:41 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 3.411e-04 -> iter 197: 1.282e-04[0m
+[38;20m2026-12-09 22:47:43 INFO device.py L1814: 'peak_ram': 16.45GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.1:   6%|▋         | 2/32 [01:41<25:15, 50.51s/it]Quantizing model.layers.2:   6%|▋         | 2/32 [01:41<25:15, 50.51s/it][38;20m2026-12-09 22:48:31 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 6.360e-04 -> iter 192: 2.866e-04[0m
+[38;20m2026-12-09 22:48:33 INFO device.py L1814: 'peak_ram': 16.68GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.2:   9%|▉         | 3/32 [02:31<24:13, 50.11s/it]Quantizing model.layers.3:   9%|▉         | 3/32 [02:31<24:13, 50.11s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 1.290e-03 -> iter 194: 5.489e-04[0m
+[38;20m2026-12-09 22:48:48 INFO device.py L1814: 'peak_ram': 16.92GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.3:  12%|█▎        | 4/32 [02:46<17:00, 36.44s/it]Quantizing model.layers.4:  12%|█▎        | 4/32 [02:46<17:00, 36.44s/it][38;20m2026-12-09 22:49:36 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 1.881e-03 -> iter 178: 9.202e-04[0m
+[38;20m2026-12-09 22:49:39 INFO device.py L1814: 'peak_ram': 17.15GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.4:  16%|█▌        | 5/32 [03:36<18:37, 41.38s/it]Quantizing model.layers.5:  16%|█▌        | 5/32 [03:36<18:37, 41.38s/it][38;20m2026-12-09 22:50:26 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 2.744e-03 -> iter 199: 1.284e-03[0m
+[38;20m2026-12-09 22:50:29 INFO device.py L1814: 'peak_ram': 17.38GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.5:  19%|█▉        | 6/32 [04:26<19:12, 44.32s/it]Quantizing model.layers.6:  19%|█▉        | 6/32 [04:26<19:12, 44.32s/it][38;20m2026-12-09 22:51:16 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 3.983e-03 -> iter 190: 1.797e-03[0m
+[38;20m2026-12-09 22:51:18 INFO device.py L1814: 'peak_ram': 17.61GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.6:  22%|██▏       | 7/32 [05:16<19:11, 46.07s/it]Quantizing model.layers.7:  22%|██▏       | 7/32 [05:16<19:11, 46.07s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 4.769e-03 -> iter 193: 2.123e-03[0m
+[38;20m2026-12-09 22:51:34 INFO device.py L1814: 'peak_ram': 17.82GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.7:  25%|██▌       | 8/32 [05:31<14:32, 36.36s/it]Quantizing model.layers.8:  25%|██▌       | 8/32 [05:31<14:32, 36.36s/it][38;20m2026-12-09 22:52:22 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 4.296e-03 -> iter 161: 2.267e-03[0m
+[38;20m2026-12-09 22:52:23 INFO device.py L1814: 'peak_ram': 18.06GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.8:  28%|██▊       | 9/32 [06:21<15:31, 40.52s/it]Quantizing model.layers.9:  28%|██▊       | 9/32 [06:21<15:31, 40.52s/it][38;20m2026-12-09 22:53:11 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 4.707e-03 -> iter 196: 2.475e-03[0m
+[38;20m2026-12-09 22:53:13 INFO device.py L1814: 'peak_ram': 18.29GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.9:  31%|███▏      | 10/32 [07:11<15:52, 43.29s/it]Quantizing model.layers.10:  31%|███▏      | 10/32 [07:11<15:52, 43.29s/it][38;20m2026-12-09 22:54:01 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 5.008e-03 -> iter 195: 2.748e-03[0m
+[38;20m2026-12-09 22:54:02 INFO device.py L1814: 'peak_ram': 18.52GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.10:  34%|███▍      | 11/32 [08:00<15:48, 45.17s/it]Quantizing model.layers.11:  34%|███▍      | 11/32 [08:00<15:48, 45.17s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 6.500e-03 -> iter 198: 2.996e-03[0m
+[38;20m2026-12-09 22:54:18 INFO device.py L1814: 'peak_ram': 18.73GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.11:  38%|███▊      | 12/32 [08:16<12:05, 36.25s/it]Quantizing model.layers.12:  38%|███▊      | 12/32 [08:16<12:05, 36.25s/it][38;20m2026-12-09 22:55:06 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 5.185e-03 -> iter 190: 2.931e-03[0m
+[38;20m2026-12-09 22:55:09 INFO device.py L1814: 'peak_ram': 18.97GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.12:  41%|████      | 13/32 [09:07<12:52, 40.66s/it]Quantizing model.layers.13:  41%|████      | 13/32 [09:07<12:52, 40.66s/it][38;20m2026-12-09 22:55:57 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 5.056e-03 -> iter 197: 3.111e-03[0m
+[38;20m2026-12-09 22:56:00 INFO device.py L1814: 'peak_ram': 19.2GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.13:  44%|████▍     | 14/32 [09:57<13:06, 43.68s/it]Quantizing model.layers.14:  44%|████▍     | 14/32 [09:57<13:06, 43.68s/it][38;20m2026-12-09 22:56:48 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 5.865e-03 -> iter 197: 3.459e-03[0m
+[38;20m2026-12-09 22:56:50 INFO device.py L1814: 'peak_ram': 19.43GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.14:  47%|████▋     | 15/32 [10:48<12:56, 45.66s/it]Quantizing model.layers.15:  47%|████▋     | 15/32 [10:48<12:56, 45.66s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 7.620e-03 -> iter 198: 3.948e-03[0m
+[38;20m2026-12-09 22:57:06 INFO device.py L1814: 'peak_ram': 19.64GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.15:  50%|█████     | 16/32 [11:04<09:48, 36.78s/it]Quantizing model.layers.16:  50%|█████     | 16/32 [11:04<09:48, 36.78s/it][38;20m2026-12-09 22:57:54 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 7.127e-03 -> iter 192: 4.193e-03[0m
+[38;20m2026-12-09 22:57:56 INFO device.py L1814: 'peak_ram': 19.87GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.16:  53%|█████▎    | 17/32 [11:53<10:10, 40.69s/it]Quantizing model.layers.17:  53%|█████▎    | 17/32 [11:53<10:10, 40.69s/it][38;20m2026-12-09 22:58:44 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 7.552e-03 -> iter 184: 4.375e-03[0m
+[38;20m2026-12-09 22:58:46 INFO device.py L1814: 'peak_ram': 20.1GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.17:  56%|█████▋    | 18/32 [12:43<10:08, 43.49s/it]Quantizing model.layers.18:  56%|█████▋    | 18/32 [12:43<10:08, 43.49s/it][38;20m2026-12-09 22:59:34 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 1.130e-02 -> iter 193: 5.792e-03[0m
+[38;20m2026-12-09 22:59:36 INFO device.py L1814: 'peak_ram': 20.33GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.18:  59%|█████▉    | 19/32 [13:33<09:49, 45.34s/it]Quantizing model.layers.19:  59%|█████▉    | 19/32 [13:33<09:49, 45.34s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 1.747e-02 -> iter 194: 8.293e-03[0m
+[38;20m2026-12-09 22:59:51 INFO device.py L1814: 'peak_ram': 20.55GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.19:  62%|██████▎   | 20/32 [13:49<07:17, 36.45s/it]Quantizing model.layers.20:  62%|██████▎   | 20/32 [13:49<07:17, 36.45s/it][38;20m2026-12-09 23:00:39 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 1.670e-02 -> iter 198: 9.523e-03[0m
+[38;20m2026-12-09 23:00:41 INFO device.py L1814: 'peak_ram': 20.78GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.20:  66%|██████▌   | 21/32 [14:39<07:24, 40.43s/it]Quantizing model.layers.21:  66%|██████▌   | 21/32 [14:39<07:24, 40.43s/it][38;20m2026-12-09 23:01:29 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 2.010e-02 -> iter 188: 1.194e-02[0m
+[38;20m2026-12-09 23:01:30 INFO device.py L1814: 'peak_ram': 21.01GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.21:  69%|██████▉   | 22/32 [15:28<07:11, 43.12s/it]Quantizing model.layers.22:  69%|██████▉   | 22/32 [15:28<07:11, 43.12s/it][38;20m2026-12-09 23:02:18 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 2.605e-02 -> iter 198: 1.525e-02[0m
+[38;20m2026-12-09 23:02:20 INFO device.py L1814: 'peak_ram': 21.24GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.22:  72%|███████▏  | 23/32 [16:17<06:45, 45.00s/it]Quantizing model.layers.23:  72%|███████▏  | 23/32 [16:17<06:45, 45.00s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 3.228e-02 -> iter 176: 1.873e-02[0m
+[38;20m2026-12-09 23:02:36 INFO device.py L1814: 'peak_ram': 21.46GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.23:  75%|███████▌  | 24/32 [16:33<04:50, 36.28s/it]Quantizing model.layers.24:  75%|███████▌  | 24/32 [16:33<04:50, 36.28s/it][38;20m2026-12-09 23:03:23 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 3.572e-02 -> iter 192: 2.295e-02[0m
+[38;20m2026-12-09 23:03:25 INFO device.py L1814: 'peak_ram': 21.69GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.24:  78%|███████▊  | 25/32 [17:23<04:42, 40.30s/it]Quantizing model.layers.25:  78%|███████▊  | 25/32 [17:23<04:42, 40.30s/it][38;20m2026-12-09 23:04:13 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 4.060e-02 -> iter 196: 2.622e-02[0m
+[38;20m2026-12-09 23:04:15 INFO device.py L1814: 'peak_ram': 21.92GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.25:  81%|████████▏ | 26/32 [18:12<04:18, 43.05s/it]Quantizing model.layers.26:  81%|████████▏ | 26/32 [18:12<04:18, 43.05s/it][38;20m2026-12-09 23:05:02 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 4.875e-02 -> iter 183: 3.186e-02[0m
+[38;20m2026-12-09 23:05:04 INFO device.py L1814: 'peak_ram': 22.15GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.26:  84%|████████▍ | 27/32 [19:02<03:44, 44.95s/it]Quantizing model.layers.27:  84%|████████▍ | 27/32 [19:02<03:44, 44.95s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 7.311e-02 -> iter 196: 4.165e-02[0m
+[38;20m2026-12-09 23:05:20 INFO device.py L1814: 'peak_ram': 22.37GB, 'peak_vram': 13.47GB[0m
+Quantizing model.layers.27:  88%|████████▊ | 28/32 [19:17<02:24, 36.11s/it]Quantizing model.layers.28:  88%|████████▊ | 28/32 [19:17<02:24, 36.11s/it][38;20m2026-12-09 23:06:07 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 8.063e-02 -> iter 194: 5.134e-02[0m
+[38;20m2026-12-09 23:06:09 INFO device.py L1814: 'peak_ram': 22.6GB, 'peak_vram': 13.49GB[0m
+Quantizing model.layers.28:  91%|█████████ | 29/32 [20:07<02:00, 40.11s/it]Quantizing model.layers.29:  91%|█████████ | 29/32 [20:07<02:00, 40.11s/it][38;20m2026-12-09 23:06:57 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 9.860e-02 -> iter 176: 6.417e-02[0m
+[38;20m2026-12-09 23:06:59 INFO device.py L1814: 'peak_ram': 22.83GB, 'peak_vram': 13.49GB[0m
+Quantizing model.layers.29:  94%|█████████▍| 30/32 [20:56<01:25, 42.89s/it]Quantizing model.layers.30:  94%|█████████▍| 30/32 [20:56<01:25, 42.89s/it][38;20m2026-12-09 23:07:46 INFO quantizer.py L934: Unquantized layers: ['linear_attn.in_proj_b', 'linear_attn.in_proj_a'][0m
+[38;20mquantized 6/8 layers in the block, loss iter 0: 1.354e-01 -> iter 182: 8.446e-02[0m
+[38;20m2026-12-09 23:07:48 INFO device.py L1814: 'peak_ram': 23.06GB, 'peak_vram': 13.49GB[0m
+Quantizing model.layers.30:  97%|█████████▋| 31/32 [21:46<00:44, 44.93s/it]Quantizing model.layers.31:  97%|█████████▋| 31/32 [21:46<00:44, 44.93s/it][38;20mquantized 7/7 layers in the block, loss iter 0: 2.912e-01 -> iter 195: 1.393e-01[0m
+[38;20m2026-12-09 23:08:04 INFO device.py L1814: 'peak_ram': 23.28GB, 'peak_vram': 13.49GB[0m
+Quantizing model.layers.31: 100%|██████████| 32/32 [22:01<00:00, 36.06s/it]Quantizing model.layers.31: 100%|██████████| 32/32 [22:01<00:00, 41.31s/it]
+[38;20m2026-12-09 23:08:04 INFO device.py L1814: 'peak_ram': 23.28GB, 'peak_vram': 13.49GB[0m
+[38;20m2026-12-09 23:08:04 INFO orchestrator.py L1050: quantization tuning time 1322.0038866996765[0m
+[38;20m2026-12-09 23:08:04 INFO orchestrator.py L1069: Summary: quantized 200/249 in the model, unquantized layers: lm_head, model.layers.[0-2,4-6,8-10,12-14,16-18,20-22,24-26,28-30].linear_attn.in_proj_a, model.layers.[0-2,4-6,8-10,12-14,16-18,20-22,24-26,28-30].linear_attn.in_proj_b[0m
+max suffix-masked positions per sequence 1
+saved /SSD/huggingface/actquant_E-0076/qweights/w2-ar-g32/w2.safetensors 200 1349s
+EXIT 0 1796857709

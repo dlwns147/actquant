@@ -73,5 +73,6 @@
 - E-0071 · abandoned · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING
 - E-0072 · done · E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias x scale-state feedback, zero-… · ESTIMAND MISSING
 - E-0073 · done · E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybrid allocation score) · ESTIMAND MISSING
-- E-0074 · running · E-0074 — feasibility check for C-0157 (fast- vs slow-time-constant head protection of low-bit GDN s… · ESTIMAND MISSING
-- E-0075 · running · E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error model vs GGA's diago… · ESTIMAND MISSING
+- E-0074 · verdict none (not closed) · E-0074 — feasibility check for C-0157 (fast- vs slow-time-constant head protection of low-bit GDN s… · ESTIMAND MISSING
+- E-0075 · done · E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error model vs GGA's diago… · ESTIMAND MISSING
+- E-0076 · ready · E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound on Qwen3.5-4B (meas… · ESTIMAND MISSING

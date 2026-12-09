@@ -1,0 +1,14 @@
+PASS | intact | rc 0 | per_unit 171 outputs 42 problems []
+PASS | missing_w4_think | rc 1 |  no w4 cell to pair w3-awqgptq think sample with no w4 cell to pair w3-awqclip think sample with no w4 cell to pair w3-ar think sample with no w4 cell to pair w2-awqclip think sample with no w4 cell to pair w2-ar think sample with
+PASS | missing_bf16_greedy | rc 1 | r w3-awqgptq nothink greedy with no bf16 cell to pair w3-awqclip nothink greedy with no bf16 cell to pair w3-ar nothink greedy with no bf16 cell to pair w2-awqclip nothink greedy with no bf16 cell to pair w2-ar nothink greedy with
+PASS | missing_w3awqgptq | rc 1 | dy.jsonl no w3-awqgptq cell to pair w3-awqclip nothink greedy with no w3-awqgptq cell to pair w3-ar nothink greedy with no w3-awqgptq cell to pair w2-awqclip nothink greedy with no w3-awqgptq cell to pair w2-ar nothink greedy with
+PASS | cap_1024_vs_2048 | rc 1 | FINALIZE REFUSED, nothing written: /tmp/claude-0/s/189073708684/scratchpad/st/cap_1024_vs_2048/raw/w3-ar_think_sample.jsonl: max_new is ['1024'], registered 2048
+PASS | wrong_split | rc 1 | FINALIZE REFUSED, nothing written: /tmp/claude-0/s/189073708684/scratchpad/st/wrong_split/raw/w3-ar_nothink_greedy.jsonl: split is ['test'], registered train
+PASS | one_row_short | rc 1 | FINALIZE REFUSED, nothing written: /tmp/claude-0/s/189073708684/scratchpad/st/one_row_short/raw/w3-ar_nothink_greedy.jsonl: 1 rows / 1 ids, not exactly the 2 registered train items
+PASS | no_sanity | rc 1 | w2-ar_nothink_sample.info.json: weight fingerprint is 9dc60a3416487577, registered None /tmp/claude-0/s/189073708684/scratchpad/st/no_sanity/raw/w2-ar_think_sample.info.json: weight fingerprint is 9dc60a3416487577, registered None
+PASS | sanity_lacks_type | rc 1 | FINALIZE REFUSED, nothing written: sanity w3-ar: 9 linear types, 200 linears (want 10, 200)
+PASS | other_weights_loaded | rc 1 | FINALIZE REFUSED, nothing written: /tmp/claude-0/s/189073708684/scratchpad/st/other_weights_loaded/raw/w3-ar_nothink_greedy.info.json: weight fingerprint is 0000000000000000, registered 284cbfe5c478ae11
+PASS | other_state_rule | rc 1 | en: /tmp/claude-0/s/189073708684/scratchpad/st/other_state_rule/raw/w3-awqgptq_nothink_greedy.info.json: arm_spec is {'w': 3, 'kv': 'kivi', 'kvb': 4, 'state': 's8ef'}, registered {'w': 3, 'kv': 'kivi', 'kvb': 4, 'state': 'pace48'}
+PASS | gate_empty | w3-awqgptq_nothink_greedy.jsonl; w3-awqgptq_nothink_sample.jsonl; w3-awqclip_nothink_greedy.jsonl; w3-awqclip_nothink_sample.jsonl; w3-ar_nothink_greedy.jsonl; w3-ar_nothink_sample.jsonl; w2-awqclip_n
+PASS | gate_missing_arm | w3-awqclip_nothink_greedy.jsonl; w3-awqclip_nothink_sample.jsonl; w2-ar-g32_nothink_greedy.jsonl; w2-ar-g32_nothink_sample.jsonl
+PASS | gate_missing_fallback | w2-awqclip-g32_nothink_greedy.jsonl; w2-awqclip-g32_nothink_sample.jsonl; w2-ar-g32_nothink_greedy.jsonl; w2-ar-g32_nothink_sample.jsonl
