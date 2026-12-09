@@ -40,4 +40,3 @@ Updated: 2026-12-09 13:00 KST
 - 12-09 · E-0049 KILL (audit pass): at equal stored bytes pivoted GGA loses to uniform (+0.0070 NLL); no-pivot GGA wins (-0.0086).
 - 12-09 · CHARTER §1 main topic: hybrid W/KV (user); T-4 active. Kit -> 37609d5. E-0052 abandoned.
 - 12-09 · E-0050 KILL (audit pass): DIR allocation loses to GGA at equal bytes (4-bit acc -14 pp [-18,-10]); C-0146 refuted (G-0165).
-- 12-09 · E-0049 win (feasibility): faithful GGA > uniform at equal bytes; C-0146 rival established.
