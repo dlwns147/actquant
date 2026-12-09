@@ -1,7 +1,10 @@
 """E-0064 completion scorer (prereg code change iii), on generated token ids before any display truncation.
-Stop event: the first token in STOP (<|im_end|> 248046 = the tokenizer's eos, <|endoftext|> 248044 = model-emitted pad /
-end of text); everything after it is generate()'s padding. The row is kept through the stop token.
-Correct only when: a stop token occurs within the first `cap` generated tokens, </think> (248069) occurs before it,
+Stop event (exec_2 fix 1): the first tokenizer EOS <|im_end|> 248046 ONLY (generation stops on it alone). The pad
+token <|endoftext|> 248044 is not a stop: if the model emits it, it is an ordinary body token (counted in n_pad_in_body);
+after the EOS, generate() pads with it. The row is kept through the EOS.
+Credit needs the EOS strictly BEFORE slot `cap` (0-based index <= cap - 2): an EOS landing in the last slot (index
+cap - 1, i.e. the 4,096th token) is a cap hit, typed cap_* like no stop at all.
+Correct only when: an EOS occurs before slot `cap`, </think> (248069) occurs before it,
 and the final answer parsed from the text AFTER the first </think> (hybridquant extract_answer: last \\boxed{}, else the
 last number of that text) equals the gold. Everything else is wrong, typed:
   cap_open_think   no stop within the cap, no </think>
@@ -15,13 +18,16 @@ from hybridquant.eval import extract_answer, normalize_answer
 THINK_END = 248069
 IM_END = 248046
 EOT = 248044
-STOP = (IM_END, EOT)
+STOP = (IM_END,)                     # exec_2 fix 1: EOS only
 
 
 def score_ids(ids, gold, cap, decode):
     """ids: list[int] of generated tokens (may include padding after the stop). decode(list[int]) -> str."""
     ids = list(ids)[:cap]
     stop_at = next((k for k, t in enumerate(ids) if t in STOP), None)
+    eos_last_slot = stop_at is not None and stop_at >= cap - 1
+    if eos_last_slot:                 # EOS in the cap slot: no credit, treated as cap exhaustion
+        stop_at = None
     kept = ids if stop_at is None else ids[: stop_at + 1]
     body = kept if stop_at is None else kept[:-1]
     think_at = next((k for k, t in enumerate(body) if t == THINK_END), None)
@@ -37,6 +43,7 @@ def score_ids(ids, gold, cap, decode):
     else:
         ftype = "correct" if normalize_answer(ans) == gold else "wrong_number"
     return {"ids": kept, "n_tokens": len(kept), "stopped": stopped, "stop_token": kept[-1] if stopped else None,
-            "think_closed": closed, "think_end_pos": think_at, "n_think_end": body.count(THINK_END),
+            "think_closed": closed, "eos_in_last_slot": eos_last_slot,
+            "n_pad_in_body": body.count(EOT), "think_end_pos": think_at, "n_think_end": body.count(THINK_END),
             "hit_cap": not stopped, "answer": ans, "correct": ftype == "correct", "ftype": ftype,
             "answer_any": extract_answer(decode(body))}

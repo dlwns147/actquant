@@ -1,5 +1,5 @@
 """E-0064 aggregate (prereg code change ii): raw rows -> per_unit.jsonl, outputs.jsonl, metrics.json, table.md.
-usage: python aggregate.py <results_dir> [--raw <dir with <model>_<arm>.jsonl>] [run ids ... -> finalize.done]
+usage: python aggregate.py <results_dir> [--full] [--raw <dir with <model>_<arm>.jsonl>] [run ids ... -> finalize.done (--full only)]
 
 Registered rule (4B decides; 2B reported with the same numbers, never deciding):
   acc = correct by scorer.score_ids (stop within the cap, </think> before it, answer after </think> == gold).
@@ -13,8 +13,11 @@ Registered rule (4B decides; 2B reported with the same numbers, never deciding):
   (results/smoke/sanity.json H_hash_equals_table, both models); otherwise the decision is INCONCLUSIVE.
   Adoption is NOT decided by E-0064 (prereg rev 4); weyl8 - ef62 and weyl8 - pace48 (paired, 95%) are reported only.
   fp (FP32 state) is the reference check: its accuracy and interval are reported next to E-0054's 4B fp.
-Resamples whose denominator acc_ef8 - acc_rtn8 is <= 0 leave R undefined; R's interval is taken over the defined
-resamples, and if more than 2.5% are undefined the interval is (-inf, +inf) (neither WIN nor KILL can be met).
+exec_2: point gates on integer counts; R's interval keeps every nonzero-denominator resample (negative ones included),
+zero-denominator resamples count as -inf for the lower and +inf for the upper percentile (see decide / _ci_R).
+--full (finalize.sh; exec_2 fix 5): before anything is written, every model {4B, 2B} x arm {rtn8, weyl8, ef8, ef62,
+pace48, fp} must have exactly one split-"test" row per verdict draw id (300) and nothing else; otherwise exit 2 with
+nothing written (no per_unit.jsonl, no flags, no finalize.done). Without --full, test-split rows are refused.
 Per-unit flags verdict_win_flag / verdict_kill_flag (group "all") carry the 4B decision on every 4B unit row.
 """
 import json, math, os, sys
@@ -31,44 +34,101 @@ def _ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
+BIG = 1e18   # stands in for +-inf inside np.percentile (|R| from integer counts is <= n = 300)
+
+
+def _ci_R(dn, dd):
+    """R interval from integer paired count differences per resample: dn = c_weyl8 - c_rtn8, dd = c_ef8 - c_rtn8.
+    Every draw with dd != 0 keeps its ratio dn / dd (negative denominators included; exec_2 fix 3).
+    Draws with dd == 0 (R undefined: the resampled EF gain is exactly zero) count against BOTH outcomes: they enter the
+    lower percentile as -inf and the upper percentile as +inf, so they can only widen the interval (an endpoint that
+    reaches such a draw is -inf / +inf). Their number is reported."""
+    nz = dd != 0
+    r = np.where(nz, dn / np.where(nz, dd, 1), 0.0)
+    lo = float(np.percentile(np.where(nz, r, -BIG), 2.5))
+    hi = float(np.percentile(np.where(nz, r, BIG), 97.5))
+    fix = lambda x: -math.inf if x <= -1e6 else (math.inf if x >= 1e6 else x)
+    return [fix(lo), fix(hi)], int((~nz).sum()), int((dd < 0).sum())
+
+
 def decide(acc, cap, phase_identity_ok=True):
-    """acc, cap: {arm: np.array over the same items (0/1)}; arms rtn8, weyl8, ef8 required, ef62 / pace48 optional."""
+    """acc, cap: {arm: np.array over the same items (0/1)}; arms rtn8, weyl8, ef8 required, ef62 / pace48 optional.
+    exec_2 fix 2: every point gate is decided on integer counts (no float subtraction):
+      gap >= 0.10            <=> 10 * (c_ef8 - c_rtn8) >= n
+      R >= 0.8 (den > 0)     <=> 5 * (c_weyl8 - c_rtn8) >= 4 * (c_ef8 - c_rtn8)
+      R <= 0.3 (den > 0)     <=> 10 * (c_weyl8 - c_rtn8) <= 3 * (c_ef8 - c_rtn8)
+      cap_w <= cap_e + 0.05  <=> 20 * (k_weyl8 - k_ef8) <= n
+    Bootstrap: per resample the integer counts of each arm (one shared index draw), paired count differences; gap
+    bounds from (c_ef8 - c_rtn8) / n; R from the integer differences (see _ci_R)."""
     n = len(acc["rtn8"])
     idx = np.random.default_rng(BSEED).integers(0, n, (NBOOT, n))
-    mb = {k: v[idx].mean(1) for k, v in acc.items()}
-    m = {k: float(v.mean()) for k, v in acc.items()}
-    num, den = m["weyl8"] - m["rtn8"], m["ef8"] - m["rtn8"]
-    numb, denb = mb["weyl8"] - mb["rtn8"], mb["ef8"] - mb["rtn8"]
-    R = num / den if den > 0 else float("nan")
-    ok = denb > 0
-    n_undef = int((~ok).sum())
-    if n_undef > 0.025 * NBOOT or not ok.any():
-        Rci = [-math.inf, math.inf]
-    else:
-        Rci = _ci(numb[ok] / denb[ok])
-    out = {"n": n, "acc": m, "cap_rate": {k: float(v.mean()) for k, v in cap.items()},
-           "gap_ef8_rtn8": {"diff": den, "ci95": _ci(denb)}, "gain_weyl8_rtn8": {"diff": num, "ci95": _ci(numb)},
-           "R": R, "R_ci95": Rci, "R_undefined_resamples": n_undef}
-    pre = den >= 0.10 and out["gap_ef8_rtn8"]["ci95"][0] > 0
-    capok = out["cap_rate"]["weyl8"] <= out["cap_rate"]["ef8"] + 0.05
+    c = {k: int(round(v.sum())) for k, v in acc.items()}
+    k_ = {k: int(round(v.sum())) for k, v in cap.items()}
+    cb = {k: np.rint(v).astype(np.int64)[idx].sum(1) for k, v in acc.items()}
+    m = {k: c[k] / n for k in acc}
+    dn, dd = c["weyl8"] - c["rtn8"], c["ef8"] - c["rtn8"]
+    dnb, ddb = cb["weyl8"] - cb["rtn8"], cb["ef8"] - cb["rtn8"]
+    R = dn / dd if dd != 0 else float("nan")
+    Rci, n_zero, n_neg = _ci_R(dnb, ddb)
+    gap_ci = [float(np.percentile(ddb, 2.5)) / n, float(np.percentile(ddb, 97.5)) / n]
+    out = {"n": n, "counts": c, "cap_counts": k_, "acc": m, "cap_rate": {k: v / n for k, v in k_.items()},
+           "gap_ef8_rtn8": {"diff": dd / n, "diff_count": dd, "ci95": gap_ci},
+           "gain_weyl8_rtn8": {"diff": dn / n, "diff_count": dn,
+                               "ci95": [float(np.percentile(dnb, 2.5)) / n, float(np.percentile(dnb, 97.5)) / n]},
+           "R": R, "R_ci95": Rci, "R_zero_denominator_resamples": n_zero, "R_negative_denominator_resamples": n_neg,
+           "R_zero_denominator_convention": "zero-denominator resamples count as -inf for the lower and +inf for the upper percentile"}
+    pre = 10 * dd >= n and gap_ci[0] > 0
+    capok = 20 * (k_["weyl8"] - k_["ef8"]) <= n
+    win_pt = dd > 0 and 5 * dn >= 4 * dd
+    kill_pt = dd > 0 and 10 * dn <= 3 * dd
     if not pre or not phase_identity_ok:
         dec = "INCONCLUSIVE"
-    elif R >= 0.8 and Rci[0] >= 0.5 and capok:
+    elif win_pt and Rci[0] >= 0.5 and capok:
         dec = "WIN"
-    elif R <= 0.3 and Rci[1] < 0.5:
+    elif kill_pt and Rci[1] < 0.5:
         dec = "KILL"
     else:
         dec = "HOLD"
-    out.update({"precondition_met": bool(pre), "cap_rule_met": bool(capok), "phase_identity_ok": bool(phase_identity_ok),
-                "decision": dec})
+    out.update({"precondition_met": bool(pre), "cap_rule_met": bool(capok), "R_point_win": bool(win_pt),
+                "R_point_kill": bool(kill_pt), "phase_identity_ok": bool(phase_identity_ok), "decision": dec})
     for rival in ("ef62", "pace48"):
         if rival in acc:
-            d = mb["weyl8"] - mb[rival]
-            out[f"weyl8_minus_{rival}"] = {"diff": m["weyl8"] - m[rival], "ci95": _ci(d)}
+            d = cb["weyl8"] - cb[rival]
+            out[f"weyl8_minus_{rival}"] = {"diff": (c["weyl8"] - c[rival]) / n, "diff_count": c["weyl8"] - c[rival],
+                                           "ci95": [float(np.percentile(d, 2.5)) / n, float(np.percentile(d, 97.5)) / n]}
     if "ef62" in acc:
         e = out["weyl8_minus_ef62"]
-        out["ef_dominated_at_matched_bytes"] = bool(e["diff"] > 0 and e["ci95"][0] > 0)
+        out["ef_dominated_at_matched_bytes"] = bool(e["diff_count"] > 0 and e["ci95"][0] > 0)
     return out
+
+
+def validate(rows, full):
+    """exec_2 fix 5. full: every expected model x arm present, every row split "test", exactly one row per draw id, ids
+    == the 300 draw ids, no unexpected raw file. Not full: no test-split row may be aggregated (smoke / synthetic only)."""
+    errs = []
+    if not full:
+        for (mdl, arm), v in rows.items():
+            if any(r["split"] == "test" for r in v):
+                errs.append(f"{mdl}/{arm}: test-split rows outside a --full finalization")
+        return errs
+    import items as I
+    want = I.ids_for("test")
+    if len(want) != 300 or len(set(want)) != 300:
+        return [f"draw ids: {len(want)} ({len(set(want))} unique), expected 300"]
+    want = set(want)
+    for mdl in MODELS:
+        for arm in DECISION_ARMS + ["fp"]:
+            v = rows.get((mdl, arm))
+            if v is None:
+                errs.append(f"{mdl}/{arm}: missing")
+                continue
+            got = [r["idx"] for r in v]
+            bad_split = sum(r["split"] != "test" for r in v)
+            dup = len(got) - len(set(got))
+            miss, extra = want - set(got), set(got) - want
+            if bad_split or dup or miss or extra or len(got) != 300:
+                errs.append(f"{mdl}/{arm}: rows {len(got)}, non-test {bad_split}, duplicates {dup}, missing {len(miss)}, extra {len(extra)}")
+    return errs
 
 
 def load_raw(raw):
@@ -85,6 +145,8 @@ def main():
     R = sys.argv[1]
     args = sys.argv[2:]
     raw = R
+    full = "--full" in args
+    args = [x for x in args if x != "--full"]
     if args[:1] == ["--raw"]:
         raw, args = args[1], args[2:]
     rows = load_raw(raw)
@@ -93,19 +155,10 @@ def main():
                                            for v in json.load(open(san))["H_hash_equals_table"].values())
     problems, pu, outs = [], [], []
     met = {"models": {}, "problems": problems}
-    split = {r["split"] for v in rows.values() for r in v}
-    if split == {"test"}:
-        import items as I
-        want = set(I.ids_for("test"))
-        assert len(want) == 300
-        for (mdl, arm), v in rows.items():
-            got = [r["idx"] for r in v]
-            if len(got) != len(set(got)) or set(got) != want:
-                problems.append(f"{mdl}/{arm}: ids != the 300 verdict draw ids ({len(set(got))} unique)")
-        for mdl in MODELS:
-            for arm in DECISION_ARMS + ["fp"]:
-                if (mdl, arm) not in rows:
-                    problems.append(f"{mdl}/{arm}: missing")
+    errs = validate(rows, full)
+    if errs:                          # exec_2 fix 5: nothing is written when validation fails
+        print("VALIDATION FAILED, nothing written:\n  " + "\n  ".join(errs))
+        return 2
     for mdl in MODELS:
         have = [a for a in ARMS if (mdl, a) in rows]
         if not have:
@@ -194,7 +247,7 @@ def main():
     print("\n".join(L))
     print(json.dumps({m: mm.get("rule") for m, mm in met["models"].items()}, indent=1))
     print("problems:", problems)
-    if args and not problems:
+    if full and args and not problems:
         open(os.path.join(R, "finalize.done"), "w").write("\n".join(args) + "\n")
     return 1 if problems else 0
 

@@ -8,8 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (10:17): E-0062 g0/g6 done, g1/g3/g4 on last configs (44 raw files) -> all end lines -> finalize.sh -> audit -> T-1. Idle 0/2/5/6/7: E-0064 READY (sanity, smoke, dev re-check ef8-rtn8 +0.35 pass) -> launch_1 false (5 code issues: EOS id, float gates, bootstrap, top-k ties, id coverage) -> exec_2 fix + re-smoke + dev re-check -> launch_2 -> `bash experiments/E-0064/code/launch.sh 2 5 7` (12 jobs, ~1.3 h). PI-3 line closed (CLhR rejected: phase split confounds termination).
- 
+- Runs (10:40): all 8 GPUs idle. E-0062 all jobs done -> finalize.sh running (bg) -> audit -> T-1 candidates from its per-task data. E-0064 exec_2 (pid 191596) fixing 5 launch_1 issues -> re-smoke -> launch_2 -> launch on 2/5/7. Memory analysis for the user: knowledge/hybrid_memory_model.md.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151): review_1 (6 acc, hw rejected: D-040), review_2 (3), review_3 (2) accepted + review_4 (adoption moved out) -> rev 4; review_5 ok -> LOCKED 09:56; exec_1 (opus, pid 178369) builds scorer/aggregate/loader + smoke on GPUs 2/5/7, stops at ready -> lock -> launch. PI-3r rejected (kstk; next form = prefill-vs-decode time split); T-1 batch NhL4: 0 adopted (K1 Claude incremental, K2 rejected); T-1 waits on E-0062 ground truth.

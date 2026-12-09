@@ -11,7 +11,14 @@
   "temperature": 1.0,
   "top_k": 20,
   "top_p": 0.95,
-  "seed": "64000 + item idx"
+  "min_p": 0.0,
+  "seed": "64000 + item idx",
+  "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"
+ },
+ "stop": {
+  "eos_token_id": 248046,
+  "pad_token_id": 248044,
+  "credit": "EOS before slot cap"
  },
  "measured": {
   "layers": 18,
@@ -27,15 +34,15 @@
  "batches": [
   {
    "n": 2,
-   "wall_s": 410.4589455127716,
+   "wall_s": 284.8423652648926,
    "gen_tokens": 8192,
    "steps": 4096,
-   "peak_mem_GiB": 3.6595563888549805
+   "peak_mem_GiB": 3.674828052520752
   }
  ],
  "gen_tokens": 8192,
- "wall_s": 410.4589455127716,
- "tok_per_s": 19.958147068194673,
+ "wall_s": 284.8423652648926,
+ "tok_per_s": 28.759766800776813,
  "acc": 0.0,
  "cap_rate": 1.0
 }

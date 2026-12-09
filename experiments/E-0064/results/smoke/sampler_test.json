@@ -1,0 +1,86 @@
+{
+ "A": {
+  "tie20_survives_topp": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 20,
+   "n_kept_mine": 20,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  },
+  "tie20_cut_by_topp": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 5,
+   "n_kept_mine": 5,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  },
+  "random_with_tie": {
+   "hf_processors": [
+    "TopKLogitsWarper",
+    "TopPLogitsWarper",
+    "MinPLogitsWarper"
+   ],
+   "n_kept_ref": 19,
+   "n_kept_mine": 19,
+   "same_kept_set": true,
+   "max_abs_prob_diff": 0.0
+  }
+ },
+ "B": {
+  "tie20_survives_topp": {
+   "n_kept_exec1": 18,
+   "max_abs_prob_diff_exec1_vs_ref": 0.018192335963249207
+  },
+  "tie20_cut_by_topp": {
+   "n_kept_exec1": 5,
+   "max_abs_prob_diff_exec1_vs_ref": 2.9802322387695312e-08
+  },
+  "random_with_tie": {
+   "n_kept_exec1": 17,
+   "max_abs_prob_diff_exec1_vs_ref": 0.01589854806661606
+  }
+ },
+ "C": {
+  "draws": 400000,
+  "max_z_inverse_cdf_vs_p": 1.653458364146206,
+  "zero_prob_tokens_drawn": 0,
+  "chi2_inverse_cdf_vs_multinomial": 13.29503724786284,
+  "df": 19,
+  "chi2_crit_0.999": 43.04803926917414
+ },
+ "D": {
+  "item_draws_identical_across_batches": true,
+  "draws": {
+   "51": [
+    1349,
+    2040,
+    377,
+    220,
+    769
+   ],
+   "156": [
+    1427,
+    1256,
+    170,
+    45,
+    1755
+   ],
+   "7": [
+    825,
+    496,
+    1039,
+    1058,
+    802
+   ]
+  }
+ },
+ "pass": true
+}

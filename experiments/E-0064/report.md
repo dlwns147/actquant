@@ -1,4 +1,4 @@
-status: ready          # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # exec_2 fix round in progress (smoke3 + devcheck2 running)
 
 # Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Build round, ready for the pre-launch check
 

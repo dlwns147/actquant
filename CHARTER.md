@@ -74,6 +74,8 @@ solve
 - 2026-12-09 · all · "AWQ 매번 새로 만들지 말고 table 방식을 쓰든지 하면 되잖아 그리고 linear attention, hybrid model 에 쓰는 standard 한 quantization 이 뭐냐니까? 그걸 기반으로 진행ㅎ냉냐니"
   - acted on: Transformer weights come from the precomputed AWQ table (E-0062 r1); the hybrid stack is built on the standard per-component quantizers of the literature / released checkpoints (proposal scouts/261208-2245-hybrid-components), and every hybrid prereg names which standard it follows.
 
+- 2026-12-09 · hybrid · "하이브리드 모델 양자화에서 W/KV/state 가 seqlen (16, 32, 64, 128K), batch 에 따라 메모리를 얼마나 먹는지 분석해봐"
+  - acted on: knowledge/hybrid_memory_model.md (Qwen3.5-2B, Qwen3.8-27B, Qwen3.6-35B-A3B; 16-128K x batch 1/4/16/64).
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).

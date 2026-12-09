@@ -1,19 +1,38 @@
-correct                  want correct          got correct          n=23 ans=18 OK
-correct_eot_stop         want correct          got correct          n=5 ans=18 OK
-boxed_in_thinking_only   want wrong_number     got wrong_number     n=20 ans=7 OK
-no_number                want no_number        got no_number        n=7 ans=None OK
-stop_open_think          want stop_open_think  got stop_open_think  n=11 ans=None OK
-cap_open_think           want cap_open_think   got cap_open_think   n=64 ans=None OK
-cap_after_think          want cap_after_think  got cap_after_think  n=64 ans=18 OK
-stop_after_cap           want cap_after_think  got cap_after_think  n=64 ans=18 OK
-stop_at_last_slot        want correct          got correct          n=64 ans=18 OK
+correct                  want correct          got correct          n=23 eos_last=0 ans=18 OK
+pad_only_no_stop         want cap_after_think  got cap_after_think  n=5 eos_last=0 ans=18 OK
+pad_then_eos             want correct          got correct          n=17 eos_last=0 ans=18 OK
+boxed_in_thinking_only   want wrong_number     got wrong_number     n=20 eos_last=0 ans=7 OK
+no_number                want no_number        got no_number        n=7 eos_last=0 ans=None OK
+stop_open_think          want stop_open_think  got stop_open_think  n=11 eos_last=0 ans=None OK
+cap_open_think           want cap_open_think   got cap_open_think   n=64 eos_last=0 ans=None OK
+cap_after_think          want cap_after_think  got cap_after_think  n=64 eos_last=0 ans=18 OK
+stop_after_cap           want cap_after_think  got cap_after_think  n=64 eos_last=0 ans=18 OK
+stop_at_last_slot        want cap_after_think  got cap_after_think  n=64 eos_last=1 ans=18 OK
+stop_one_before_last_slot want correct          got correct          n=63 eos_last=0 ans=18 OK
 ALL_PASS
-WIN                                                     R=0.933 ci=[0.876, 0.978] gap=0.300 cap w/e=0.420/0.400 w-ef62=+0.280 w-pace=-0.020 -> WIN OK
-WIN with pace48 above weyl8 (adoption not decided here) R=0.933 ci=[0.876, 0.978] gap=0.300 cap w/e=0.420/0.400 w-ef62=+0.280 w-pace=-0.070 -> WIN OK
-KILL                                                    R=0.056 ci=[0.012, 0.109] gap=0.300 cap w/e=0.683/0.400 w-ef62=+0.017 w-pace=-0.283 -> KILL OK
-HOLD (R = 0.5)                                          R=0.500 ci=[0.395, 0.602] gap=0.300 cap w/e=0.550/0.400 w-ef62=+0.150 w-pace=-0.150 -> HOLD OK
-HOLD (R = 0.7)                                          R=0.700 ci=[0.6, 0.791] gap=0.300 cap w/e=0.490/0.400 w-ef62=+0.210 w-pace=-0.090 -> HOLD OK
-INCONCLUSIVE (gap 0.033)                                R=-0.100 ci=[-0.429, 0.0] gap=0.033 cap w/e=0.703/0.667 w-ef62=-0.003 w-pace=-0.037 -> INCONCLUSIVE OK
-cap rule blocks WIN -> HOLD                             R=0.933 ci=[0.876, 0.978] gap=0.300 cap w/e=0.500/0.400 w-ef62=+0.280 w-pace=-0.020 -> HOLD OK
-phase identity failed -> INCONCLUSIVE                   R=0.933 ci=[0.876, 0.978] gap=0.300 cap w/e=0.420/0.400 w-ef62=+0.280 w-pace=-0.020 -> INCONCLUSIVE OK
+WIN                                                            R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> WIN OK
+WIN with pace48 above weyl8 (adoption not decided here)        R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> WIN OK
+KILL                                                           R=0.056 ci=[0.012, 0.109] gap=90/300 ci_lo=0.247 cap w/e=205/120 zero-den 0 neg-den 0 -> KILL OK
+HOLD (R = 0.5)                                                 R=0.500 ci=[0.395, 0.602] gap=90/300 ci_lo=0.247 cap w/e=165/120 zero-den 0 neg-den 0 -> HOLD OK
+HOLD (R = 0.7)                                                 R=0.700 ci=[0.6, 0.791] gap=90/300 ci_lo=0.247 cap w/e=147/120 zero-den 0 neg-den 0 -> HOLD OK
+INCONCLUSIVE (gap 0.033)                                       R=-0.100 ci=[-0.429, 0.0] gap=10/300 ci_lo=0.013 cap w/e=211/200 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+cap rule blocks WIN -> HOLD                                    R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=150/120 zero-den 0 neg-den 0 -> HOLD OK
+phase identity failed -> INCONCLUSIVE                          R=0.933 ci=[0.876, 0.978] gap=90/300 ci_lo=0.247 cap w/e=126/120 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+gap exactly 0.10 (EF 90, RTN 60 shared, Weyl = EF) -> WIN, R = 1 R=1.000 ci=[1.0, 1.0] gap=30/300 ci_lo=0.067 cap w/e=210/210 zero-den 0 neg-den 0 -> WIN OK
+gap 0.0967 (EF 89, RTN 60) -> INCONCLUSIVE                     R=1.000 ci=[1.0, 1.0] gap=29/300 ci_lo=0.067 cap w/e=211/211 zero-den 0 neg-den 0 -> INCONCLUSIVE OK
+R exactly 0.8, cap gap exactly 0.05 -> WIN                     R=0.800 ci=[0.72, 0.875] gap=100/300 ci_lo=0.280 cap w/e=125/110 zero-den 0 neg-den 0 -> WIN OK
+R exactly 0.8, cap gap 16/300 > 0.05 -> HOLD                   R=0.800 ci=[0.72, 0.875] gap=100/300 ci_lo=0.280 cap w/e=126/110 zero-den 0 neg-den 0 -> HOLD OK
+R 0.79 -> HOLD                                                 R=0.790 ci=[0.706, 0.867] gap=100/300 ci_lo=0.280 cap w/e=110/110 zero-den 0 neg-den 0 -> HOLD OK
+R exactly 0.3 -> KILL                                          R=0.300 ci=[0.211, 0.393] gap=100/300 ci_lo=0.280 cap w/e=180/110 zero-den 0 neg-den 0 -> KILL OK
+R 0.31 -> HOLD                                                 R=0.310 ci=[0.221, 0.402] gap=100/300 ci_lo=0.280 cap w/e=179/110 zero-den 0 neg-den 0 -> HOLD OK
+float: 90/300 - 60/300 = 0.09999999999999998 (>= 0.10: False); integer: 10*30 >= 300: True
+_ci_R negative tail kept: ci=[-2.0, 0.8] (expected lower -2.0; old denb>0 filter would give 0.5) zero 0 neg 700 OK
+_ci_R 2% zero-den: ci=[0.8, 0.8] OK; 3% zero-den: ci=[-inf, inf] OK
+--full complete                                      rc=0 written=['finalize.done', 'metrics.json', 'outputs.jsonl', 'per_unit.jsonl', 'table.md'] ['  "n": 300,', '  "counts": {', '   "rtn8": 150,'] OK
+--full 4B/weyl8 one id missing                       rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/weyl8: rows 299, non-test 0, duplicates 0, missing 1, extra 0'] OK
+--full 2B/fp missing file                            rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  2B/fp: missing'] OK
+--full 4B/rtn8 one row split train (mixed split)     rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/rtn8: rows 300, non-test 1, duplicates 0, missing 0, extra 0'] OK
+--full 4B/ef8 duplicate id replacing another         rc=2 written=[] ['VALIDATION FAILED, nothing written:', '  4B/ef8: rows 300, non-test 0, duplicates 1, missing 1, extra 0'] OK
+no --full with test rows rc=2 OK
+ALL_PASS
 ALL_PASS

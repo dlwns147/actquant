@@ -1,11 +1,11 @@
 """E-0064 production runner: one model x one arm over a list of GSM8K items, state-only rounding (W, KV BF16; conv state
 BF16; GDN recurrent state rounded at every store, ingestion + decode), thinking mode, 4096-token cap.
 
-Sampler (prereg rev 4): temperature 1.0, top_k 20, top_p 0.95 (HF order: temperature, top-k, top-p), one seed per item shared
-by every arm: item i draws from its own CPU torch.Generator seeded SEED_BASE + i, consuming exactly TOPK uniforms per
-decode step whatever the logits, and samples by Gumbel-max over the kept candidates. Its token is then forced through
-generate()'s greedy step (all other logits -inf). So two arms on the same item sample the same token at step k whenever
-their kept candidates and probabilities agree; a row's draws never depend on the other rows of its batch. Batches are
+Sampler (prereg rev 4; exec_2 fix 4): sampler.SeededSampler = the reference HF warpers (top_k 20 with ties at the 20th
+logit kept, top_p 0.95, min_p 0, temperature 1.0) called as generate() calls them, then one float64 uniform per step from
+item i's own CPU torch.Generator (seed SEED_BASE + i) mapped by the inverse CDF in token-id order. The token is forced
+through generate()'s greedy step (all other logits -inf). Two arms on the same item sample the same token at step k
+whenever their processed distributions agree closely enough; a row's draws never depend on the other rows of its batch. Batches are
 the fixed item order cut into blocks of --bs (identical for every arm).
 
 Scoring: scorer.score_ids on token ids through the stop event. Per item it records the generated ids (through the stop
@@ -16,15 +16,14 @@ token's probability), summarised per item; the full per-step margin / entropy tr
 import argparse, json, os, sys, time
 import numpy as np
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessor, LogitsProcessorList
+from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessorList
 from hybridquant.eval import repeat_ratio
 import arms as A
 import items as I
 import scorer as S
+from sampler import SeededSampler, SEED_BASE, TEMP, TOPK, TOPP, MINP
 
 PROMPT_SUFFIX = "\nPlease reason step by step, and put your final answer within \\boxed{}."
-SEED_BASE = 64000                    # prereg rev 4: seed = 64000 + item id
-TEMP, TOPK, TOPP = 1.0, 20, 0.95      # prereg rev 4: E-0063 run_dev.py sampler
 p = argparse.ArgumentParser()
 p.add_argument("--arm", required=True, choices=[a for a in A.ARMS if a != "weyl644"])
 p.add_argument("--model", required=True)
@@ -48,39 +47,10 @@ assert tok.pad_token_id == S.EOT and tok.eos_token_id == S.IM_END
 assert tok.convert_tokens_to_ids("</think>") == S.THINK_END
 
 
-class SeededSampler(LogitsProcessor):
-    def __init__(self, item_ids):
-        self.gens = [torch.Generator().manual_seed(SEED_BASE + i) for i in item_ids]
-        self.ent, self.ent_kept, self.top1, self.marg, self.p_tok, self.n_kept = [], [], [], [], [], []
-
-    def __call__(self, input_ids, scores):
-        s = scores.float()
-        B = s.shape[0]
-        lp_full = torch.log_softmax(s / TEMP, -1)
-        self.ent.append((-(lp_full.exp() * lp_full).sum(-1)).cpu())
-        tv, ti = torch.topk(s / TEMP, TOPK, -1)                       # descending
-        self.marg.append((tv[:, 0] - tv[:, 1]).mul(TEMP).cpu())     # raw-logit margin
-        pk = torch.softmax(tv, -1)
-        keep = (pk.cumsum(-1) - pk) < TOPP                           # HF top-p: keep until mass reaches top_p
-        keep[:, 0] = True
-        lk = torch.where(keep, torch.log_softmax(torch.where(keep, tv, torch.full_like(tv, -1e30)), -1),
-                         torch.full_like(tv, -float("inf")))
-        pkk = lk.exp()
-        self.ent_kept.append((-(pkk * torch.where(keep, lk, torch.zeros_like(lk))).sum(-1)).cpu())
-        self.top1.append(pkk[:, 0].cpu())
-        self.n_kept.append(keep.sum(-1).cpu())
-        u = torch.stack([torch.rand(TOPK, generator=g, dtype=torch.float64) for g in self.gens]).to(s.device)
-        gum = -torch.log(-torch.log(u.clamp_min(1e-300))).float()
-        j = torch.argmax(lk + gum, -1)
-        self.p_tok.append(pkk.gather(1, j[:, None])[:, 0].cpu())
-        chosen = ti.gather(1, j[:, None])
-        out = torch.full_like(scores, -float("inf"))
-        out.scatter_(1, chosen, 0.0)
-        return out
-
-
 info = {"arm": a.arm, "model": a.model, "model_tag": a.model_tag, "split": a.split, "ids": ids,
-        "sampler": {"temperature": TEMP, "top_k": TOPK, "top_p": TOPP, "seed": f"{SEED_BASE} + item idx"}}
+        "sampler": {"temperature": TEMP, "top_k": TOPK, "top_p": TOPP, "min_p": MINP, "seed": f"{SEED_BASE} + item idx",
+                    "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"},
+        "stop": {"eos_token_id": S.IM_END, "pad_token_id": S.EOT, "credit": "EOS before slot cap"}}
 arm = pace = None
 if a.arm == "pace48":
     from datasets import load_dataset
@@ -112,20 +82,22 @@ for b0 in range(0, len(probs), a.bs):
             ctx = A.patched(arm)
         with ctx:
             out = model.generate(**enc, past_key_values=cache, max_new_tokens=a.max_new_tokens, do_sample=False,
-                                 pad_token_id=S.EOT, eos_token_id=list(S.STOP),
+                                 pad_token_id=S.EOT, eos_token_id=S.IM_END,
                                  logits_processor=LogitsProcessorList([smp]))
     torch.cuda.synchronize(); wall = time.time() - t0
     new = out[:, enc["input_ids"].shape[1]:].tolist()
-    ent, entk, top1, marg, ptok = (torch.stack(x, 1) for x in (smp.ent, smp.ent_kept, smp.top1, smp.marg, smp.p_tok))
+    ent, entk, top1, marg, ptok, nk = (torch.stack(x, 1) for x in (smp.ent, smp.ent_kept, smp.top1, smp.marg, smp.p_tok, smp.n_kept))
     btok = 0
     for j, ((i, q, gold), gid) in enumerate(zip(batch, new)):
         r = S.score_ids(gid, gold, a.max_new_tokens, lambda x: tok.decode(x, skip_special_tokens=False))
         n = r["n_tokens"]; btok += n
-        e, ek, t1, m, pt = ent[j, :n], entk[j, :n], top1[j, :n], marg[j, :n], ptok[j, :n]
+        e, ek, t1, m, pt, kk = ent[j, :n], entk[j, :n], top1[j, :n], marg[j, :n], ptok[j, :n], nk[j, :n]
         traces[f"{i}_margin"] = m.numpy().astype(np.float16); traces[f"{i}_ent"] = e.numpy().astype(np.float16)
         row = {"model": a.model_tag, "arm": a.arm, "idx": i, "split": a.split, "gold": gold,
                **{k: r[k] for k in ("answer", "correct", "ftype", "n_tokens", "stopped", "stop_token", "think_closed",
-                                    "think_end_pos", "n_think_end", "hit_cap", "answer_any")},
+                                    "think_end_pos", "n_think_end", "hit_cap", "eos_in_last_slot", "n_pad_in_body",
+                                    "answer_any")},
+               "n_kept_mean": float(kk.float().mean()), "n_kept_max": int(kk.max()), "steps_kept_gt_topk": int((kk > TOPK).sum()),
                "repeat_ratio": repeat_ratio(r["ids"]), "ent_mean": float(e.mean()), "ent_last256": float(e[-256:].mean()),
                "ent_kept_mean": float(ek.mean()), "top1_mean": float(t1.mean()), "p_tok_mean": float(pt.mean()),
                "logp_tok_sum": float(torch.log(pt.double()).sum()), "margin_median": float(m.median()),
