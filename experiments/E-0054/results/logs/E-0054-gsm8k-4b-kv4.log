@@ -29,3 +29,6 @@ seed 0 Kint4g128_Vint4g128_Sfp: 200 to do, 0 done
   problems 128/200 (375s/batch)
   problems 136/200 (375s/batch)
   problems 144/200 (376s/batch)
+  problems 152/200 (376s/batch)
+  problems 160/200 (376s/batch)
+  problems 168/200 (374s/batch)

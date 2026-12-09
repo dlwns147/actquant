@@ -1,0 +1,159 @@
+{
+ "n_events": 5,
+ "verdict": "HOLD",
+ "levels": [],
+ "means": {
+  "r0": 0.0,
+  "qkS": 0.2,
+  "kG": 0.2,
+  "kcG": 0.2,
+  "kR": 0.0,
+  "qkR": 0.0,
+  "full_qk": 0.6
+ },
+ "tests": {
+  "qkS-kcG": {
+   "diff": 0.0,
+   "b": 0,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.4344824647701192,
+    0.4344824647701192
+   ]
+  },
+  "qkS-qkR": {
+   "diff": 0.2,
+   "b": 1,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.32137895772422986,
+    0.624465370224258
+   ]
+  },
+  "qkS-kG": {
+   "diff": 0.0,
+   "b": 0,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.4344824647701192,
+    0.4344824647701192
+   ]
+  },
+  "kG-kcG": {
+   "diff": 0.0,
+   "b": 0,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.4344824647701192,
+    0.4344824647701192
+   ]
+  },
+  "kG-kR": {
+   "diff": 0.2,
+   "b": 1,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.32137895772422986,
+    0.624465370224258
+   ]
+  },
+  "kcG-qkS": {
+   "diff": 0.0,
+   "b": 0,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.4344824647701192,
+    0.4344824647701192
+   ]
+  },
+  "kcG-kG": {
+   "diff": 0.0,
+   "b": 0,
+   "c": 0,
+   "n": 5,
+   "p": 1.0,
+   "dir_a_gt_b": false,
+   "dir_b_gt_a": false,
+   "ci": [
+    -0.4344824647701192,
+    0.4344824647701192
+   ]
+  }
+ },
+ "win_query": {
+  "qkS_minus_kcG": false,
+  "qkS_minus_qkR": false,
+  "qkS_above_045": false,
+  "dir_qkS_gt_kG": false
+ },
+ "win_kvgroup": {
+  "kG_minus_kcG": false,
+  "kG_minus_kR": false,
+  "kG_above_045": false
+ },
+ "kill_random": {
+  "ci_qkS_minus_qkR_upper_below_005": false,
+  "ci_kG_minus_kR_upper_below_005": false
+ },
+ "kill_cache": {
+  "dir_kcG_gt_qkS": false,
+  "dir_kcG_gt_kG": false
+ },
+ "stage_attribution": {
+  "qkS": {
+   "rescues": 1,
+   "counts": {
+    "non_crossing": 1
+   },
+   "frac_unique_P": 0.0,
+   "frac_unique_C": 0.0,
+   "advances": "none"
+  },
+  "kG": {
+   "rescues": 1,
+   "counts": {
+    "non_crossing": 1
+   },
+   "frac_unique_P": 0.0,
+   "frac_unique_C": 0.0,
+   "advances": "none"
+  },
+  "arms_point_to_different_stages": false
+ },
+ "rescue_patterns": {
+  "qkS,kcG": {
+   "neither": 4,
+   "both": 1
+  },
+  "qkS,kG": {
+   "neither": 4,
+   "both": 1
+  }
+ },
+ "r0_reproduces": 1.0,
+ "note": "WIN-query does not establish within-G query localization (prereg); heads matched on identity, not bytes"
+}

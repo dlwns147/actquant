@@ -1,0 +1,3 @@
+search methods for hard-capped mixed-precision allocation built on per-benchmark decision scores (thesis T-2 with T-1): multi-objective / per-task Pareto allocation, constrained combinatorial search with structured move sets (precision profiles, layer-group swaps under a byte cap), surrogate and active-learning search whose acquisition uses per-task decision terms, and why the MCKP knapsack's structure (cap proximity, profile rarity) beats unstructured search at equal evaluation cost: 0 papers, newest none, 0 searches -> scouts/261209-0221-Je6r/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...

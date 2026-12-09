@@ -16,3 +16,4 @@ count-based kill becomes hold. Evidence: E-0044 exec_7 report. Smallest fix: all
 ## claude -p executor processes stay alive after their result line (12-09)
 Four `ex` calls wrote their final "result" event and kept running (pid alive 20+ min), so watch.py woke them as
 stalled. Smallest fix: ex/cresult or watch.py treat a stream whose last event is type "result" as ended (and kill the pid).
+- score.py value for paired binary rows subtracts separately rounded means (0.55-0.40 = 0.15000000000000002 passes a strict > 0.15 row): sum within-pair differences first (E-0056 launch_1 issue 2).

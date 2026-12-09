@@ -7,7 +7,7 @@ E-0044 shared pieces: fresh 16K json_kv prompts (HELMET template, new UUIDs), va
 allocation loading, the evaluator build (t19_gap.py settings), a key-restore KIVIFakeCache and the single-token
 forward used by BOTH generation and replay (so r0 replays reproduce the generated tokens).
 Adapted from search/tests/rloop/t19_gap.py (no shared file edited).
-exec_8: fit_prompt (final prompt checked and trimmed with its query), replay_status (no overrun past gold).
+exec_8: fit_prompt (final prompt checked and trimmed with its query), replay_status (no overrun past gold; exec_2: removed, compare only through w).
 Revision 6 (12-09, D-040): ported to the transformers-5 stack (search_tf5, model/tf5 KIVI + ThinK fake-quant path of
 E-0045 / E-0048), run on gs15 (RTXPro6000) inside the actquant:tf5-gs15 image; attention = the 4.51.3 sdpa that
 model.tf5 registers under 'sdpa' (recorded per run via model.tf5.describe)."""
@@ -226,25 +226,48 @@ def detect_event(tokenizer, generated, prompt, hex_tokens):
 
 
 def replay_status(text, pre_len, w, vstart, answer, ended=False):
-    """Replay recovery status of the decoded text (prefix + replay tokens).
-    'bad'   = a value char differs from gold; or the value continues past the gold endpoint (a value char at index
-              vend; exec_8, launch_2.md issue 1); or nothing was emitted / the replay ended before reaching w;
-    'ok'    = the current token reaches w (len > w) and every value char emitted so far is correct (exec_9, launch_3.md
-              issue 1: this includes a token that completes the gold value exactly; no further greedy step is taken);
-    'short' = correct so far but before w (the caller continues greedily).
-    The overrun check only ever sees the current token's characters: the caller stops at the first non-'short' status,
-    and before it the text ended at or before w < vend, so any char at index vend was emitted by the current token."""
-    vend = vstart + len(answer)
-    for pos in range(pre_len, min(len(text), vend)):
+    """Replay recovery status of the decoded text (prefix + replay tokens). Prereg: recovery = agreement with gold
+    through the original wrong-character position w, INCLUSIVE; characters after w are never compared (exec_2 fix,
+    launch_1.md issue 1: the earlier check of chars after w inside the same token, incl. the exec_8 overrun check at
+    vend > w, is removed).
+    'bad'   = a value char at an index in [pre_len, w] differs from gold; or nothing was emitted / the replay ended
+              before reaching w;
+    'ok'    = the text reaches w (len > w) and every char in [pre_len, w] equals gold;
+    'short' = correct so far but before w (the caller continues greedily)."""
+    for pos in range(pre_len, min(len(text), w + 1)):
         if text[pos] != answer[pos - vstart]:
             return "bad"
-    if len(text) > vend and text[vend] in VALUE_CHARS:
-        return "bad"
     if len(text) > w:
         return "ok"
     if ended:
         return "bad"
     return "short" if len(text) > pre_len else "bad"         # nothing emitted (e.g. a special token) is not a copy step
+
+
+def replay_status_fixtures():
+    """Known cases (launch_1.md issue 1). Gold value 'abc' at vstart 0, w = 1 ('b'), pre_len = 1 (prefix 'a')."""
+    cases = [
+        (("abd", 1, 1, 0, "abc"), "ok"),       # token past w with a later mismatch -> ok
+        (("abcxyz", 1, 1, 0, "abc"), "ok"),    # token past the gold end -> ok (chars after w not compared)
+        (("ab", 1, 1, 0, "abc"), "ok"),        # reaches w exactly
+        (("ax", 1, 1, 0, "abc"), "bad"),       # mismatch at w
+        (("xb", 0, 1, 0, "abc"), "bad"),       # mismatch before w
+        (("a", 0, 1, 0, "abc"), "short"),      # short token, matches so far -> continue
+        (("ab", 0, 1, 0, "abc"), "ok"),        # ... then continued to w -> ok
+        (("abq", 0, 1, 0, "abc"), "ok"),       # ... or continued past w with a later mismatch -> ok
+        (("a", 1, 1, 0, "abc"), "bad"),        # nothing emitted
+        (("a", 0, 1, 0, "abc", True), "short_ended"),
+        (("Xab", 1, 2, 1, "abc"), "ok"),       # offset value start: w = 2 ('b'), prefix 'Xa'
+        (("Xac", 1, 2, 1, "abc"), "bad"),
+    ]
+    out = []
+    for args, exp in cases:
+        if exp == "short_ended":
+            got, exp = replay_status(*args[:5], ended=True), "bad"
+        else:
+            got = replay_status(*args)
+        out.append(dict(args=list(args), expected=exp, got=got, ok=got == exp))
+    return out
 
 
 def hex_vocab(tokenizer):

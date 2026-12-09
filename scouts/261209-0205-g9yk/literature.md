@@ -1,6 +1,6 @@
 # Literature map: context-length transfer of allocation sensitivity: how per-layer weight / KV / ThinK-pruning sensitivity and the per-benchmark mechanisms (copy heads, label mapping, abstention, termination) change from 16K to 64-128K, why rankings of compressed configurations reorder with length, and whether a score measured cheaply at short length (or on few positions) predicts long-length benchmark results (thesis T-3, with T-1's per-benchmark score)
 
-13 papers (newest 2026-11); showing 13. Ids listed here need not be searched again.
+14 papers (newest 2026-11); showing 14. Ids listed here need not be searched again.
 
 - arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
   - result: round-to-nearest state quantization lengthens AIME responses and raises budget exhaustion for Qwen-3.5 and Nemotron-H; stochastic rounding keeps mean length near FP32 state (search snippet only)
@@ -56,6 +56,12 @@
   - assumption: Answer correctness and question answerability admit separately measurable readouts.
   - endpoint: Item-level AUROC and selective-answering risk across five instruction-tuned models.
   - open: Whether native abstention or answer recovery determines the order of same-byte configurations on document QA.
+- arXiv:2601.07891 (2026-01) KVzap: Fast, Adaptive, and Faithful KV Cache Pruning
+  - result: At 16K, Qwen3-8B went from 92.99 to 92.78 RULER points with 72% of KV entries removed. Llama-3.1-8B went from 93.42 to 93.29 with 70% removed. On Llama, the linear surrogate performed better on RULER despite lower short-validation R² than the MLP, 0.743 vs 0.772.
+  - assumption: Training prompts are 750–1,250 tokens. Sampling 500 positions per prompt yields about 1.2 million training pairs per head. Threshold selection and local-window retention affect the deployed compressor.
+  - endpoint: Table 1 averages squared Pearson correlation with KVzip+ importance across heads. Table 2 reports generated task scores. Figure 2 compares the surrogate variants.
+  - open: The main RULER table reaches 16K. LongBench TREC disproportionately improves Expected Attention’s aggregate. The authors identify excess demonstrations as a possible explanation without isolating label mapping.
+  - contradicts: On Llama, better fit to the KVzip+ teacher ranks the two surrogates in the opposite order from RULER. On Qwen3-8B LCC, keeping a 128-token local window raises the reported score from 28.37 to 62.51, exposing a position dependence the hidden-state score missed.
 - ACL:2024.findings-emnlp.197 (2024-11) Characterizing LLM Abstention Behavior in Science QA with Context Perturbations
   - result: Six models on four QA datasets showed context-dependent abstention. In the authors’ Qasper error analysis, they attributed about 50% of GPT-3.5 failures on inspected answerable questions to unresolved anaphora when context was removed.
   - assumption: Perturbing supplied evidence changes what the model can establish from context; the effect depends on the question type.
@@ -92,3 +98,5 @@
 - site:aclanthology.org Characterizing LLM Abstention Behavior in Science QA with Context Wen -> The newer paper explains why an altered prompt can produce an apparent rescue. It leaves recoverability under a fixed document-QA prompt and fixed allocation open.
 - LLM over abstention correct answer forced answer document question answering false abstention in context SQuAD answerable would have answered correctly counterfactual evaluation refusal 2026 -> These stage-one sources separate answerability from answering. Neither supplies the item-level counterfactual needed for the allocation comparison.
 - quantized LLM abstention unanswerable rate long-context QA -> no measurement of the abstention prior shift caused by weight/KV quantization
+- in context learning label mapping function vector induction heads mislabeled demonstrations 2025 2026 counterfactual labels intervention -> Label-position interventions identify a causal readout on short prompts. Transfer to compressed many-shot TREC remains unverified.
+- quantization premature termination reasoning model EOS length quantization 2026 stop tokens 4 bit; long context abstention unanswerable 128K -> These papers distinguish premature halting, cap exhaustion, and correct abstention on absent evidence. None resolves false refusal on an answerable long document.

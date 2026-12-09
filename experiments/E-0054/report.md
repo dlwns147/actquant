@@ -64,12 +64,38 @@ Facts to carry into the full-run reading:
 - statequant's DEFAULT Schedule is not an identity (int8 k/v decode buffer): Identity under it moves 4B logits by up to
   28.6 and changes greedy tokens.
 
+## exec_2 (fix round, 2026-12-09)
+- Cause: `E-0054-niah-pace-4b` (GPU 3) finished NIAH (results/niah/4b.jsonl, 100/100 rows: fp acc 1.000, KV2 0.960)
+  and then hit `torch.OutOfMemoryError` in code/pace_ppl.py:41 (`model.lm_head(h[s:e])`, needed 3.79 GiB, 810 MiB
+  free). GPU 3 was shared with the four 4B GSM8K cells (pids 55496/55512/55525/55542, ~79 GB together). The job
+  itself held 16.3 GB. This is memory contention, not a code bug: the same script ran rc 0 on 2B, and the 4B rerun on a
+  free GPU ran rc 0. results/pace/4b.jsonl was empty (0 rows) before the rerun.
+- Fix (registered procedure unchanged): relaunched the same command on the free GPU 1 (0 MiB at launch) with
+  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (an allocator setting with no numeric effect). Script:
+  code/relaunch_niah_pace_4b_r2.sh. run_niah.py resumed from the existing file (0 to do, 50 done per cell), so NIAH
+  rows were not recomputed. code/pace_ppl.py is unchanged.
+- Run: `E-0054-niah-pace-4b-r2` (`supersedes: E-0054-niah-pace-4b`), pid 81049, host 163f1ef530de, GPU 1. It ended
+  **done, rc 0** (start 1796781955, end 1796782069). It wrote results/pace/4b.jsonl with 18 rows (8 windows + summary
+  for each of none and pace48). Summary NLL: none 2.23756 (PPL 9.370), pace48 2.16915 (PPL 8.751).
+- Code changes: added code/relaunch_niah_pace_4b_r2.sh. code/finalize.sh now requires `E-0054-niah-pace-4b-r2`
+  where it required `E-0054-niah-pace-4b`. New code hash: `6780c303dd292c93` (the r2 launch line shows
+  98e6d53f302445f3, which is the hash after the relaunch script was added and before the finalize.sh edit). No running
+  job uses either changed file. Running jobs on older code: 4B GSM8K cells (51851eef538a9e8e) and 2B GSM8K kv4/s8/s8ef
+  and trace-4b (44d8077793e48a89). Their routes (run_gsm8k.py, trace_nll.py, env.sh) are unchanged, so their results
+  stay valid.
+- Fact noted, not a change: the 4B jobs were launched with code rev 51851eef538a9e8e and the GPU 4 set with
+  44d8077793e48a89. exec_1 changed code between those two launch groups.
+
 ## Calls
 - 2026-12-08/09 exec_1: cloned both repos to /SSD/actquant_rloop/E-0054, ported (one dataset id), wrote code/, sanity +
   smoke (rerun of the trace part after the STEPQuant CPU-fit stall), known-answer contrast, launched the 11 registered
   jobs on GPUs 3/4. Files changed: experiments/E-0054/{report.md, jobs.jsonl, code/*, results/smoke/*, results/logs/*};
   outside the project root: /SSD/actquant_rloop/E-0054/hybridquant/{scripts/run_niah.py, src/hybridquant/data.py}
   (port patch; clone only).
+- 2026-12-09 exec_2: diagnosed the E-0054-niah-pace-4b OOM (shared GPU 3), relaunched it as E-0054-niah-pace-4b-r2
+  on GPU 1 (done, rc 0), and pointed finalize.sh at the r2 id. Files changed: experiments/E-0054/{report.md,
+  jobs.jsonl, code/relaunch_niah_pace_4b_r2.sh (new), code/finalize.sh, results/logs/E-0054-niah-pace-4b-r2.log,
+  results/pace/4b.jsonl}. Nothing outside E-0054.
 
 ## Breakdown and outputs
 (after finalize: per model x arm x task x length; GSM8K failure types from outputs.jsonl `failure`
@@ -89,12 +115,16 @@ problems; NIAH per depth; PPL per window; trace NLL per item and per token bin v
 - GPU type differs from the papers (RTX PRO 6000 Blackwell vs A100), and the GDN path is the PyTorch reference, not fla.
 
 ## Problems / what a fix round needs
-- None open. A smoke job (E-0054-smoke-4b) ended rc 14 by my kill of its stalled STEPQuant CPU fit; fixed and re-smoked
+- exec_2: E-0054-niah-pace-4b failed with an OOM on shared GPU 3. It is superseded by E-0054-niah-pace-4b-r2 (done);
+  see the exec_2 section. Still running: the GSM8K cells and trace-4b (not touched).
+- A smoke job (E-0054-smoke-4b) ended rc 14 by my kill of its stalled STEPQuant CPU fit; fixed and re-smoked
   (E-0054-smoke-trace-4b rc 0).
 - GPU 4 was briefly taken by E-0055's smoke while my smoke ended; the 2B / trace jobs were launched after it was free
   again (0 MiB).
 
 ## Cleanup
+- exec_2: no temporary files created; nothing deleted. The failed log results/logs/E-0054-niah-pace-4b.log is kept (it
+  is the evidence for the fix).
 - Deleted: scratchpad known-answer folder (/tmp/claude-0/…/scratchpad/ka54, < 1 MB). No other temporary files created.
 - Left on purpose: /SSD/actquant_rloop/E-0054 (58 MB, the two repo clones; the running jobs import them; delete after
   finalize); results/smoke/trace_killed_4b.{jsonl.txt,log} (cited in smoke.md); all logs, smoke outputs and jobs.jsonl.

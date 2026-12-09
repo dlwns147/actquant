@@ -35,3 +35,7 @@ seed 0 Kfp_Vfp_Sfp: 200 to do, 0 done
   problems 176/200 (285s/batch)
   problems 184/200 (283s/batch)
   problems 192/200 (283s/batch)
+  problems 200/200 (261s/batch)
+seed 0 Kfp_Vfp_Sfp                        acc=0.325 on 200 new problems
+done: /SSD/actquant_rloop/work/rloop/experiments/E-0054/results/gsm8k/2b_fp.jsonl
+EXIT 0 1796781988

@@ -1,0 +1,17 @@
+{
+ "n_events": 300,
+ "recovery": {
+  "r0": 0.0,
+  "qkS": 0.6,
+  "kG": 0.5,
+  "kcG": 0.3,
+  "kR": 0.2,
+  "qkR": 0.2,
+  "full_qk": 0.7
+ },
+ "verdict_registered": "WIN",
+ "levels": [
+  "WIN-KVgroup",
+  "WIN-query (adding W_q in G helps)"
+ ]
+}

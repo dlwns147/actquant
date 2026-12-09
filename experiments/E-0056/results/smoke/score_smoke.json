@@ -1,0 +1,695 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [
+  "recovery/qkR: all 5 units have the same value (0.0); check that the metric is per unit",
+  "recovery/qkR: all 5 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {
+  "recovery/qkS": 5,
+  "recovery/kcG": 5,
+  "recovery/qkR": 5,
+  "recovery/kG": 5
+ },
+ "units_required": 250,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": "kcG",
+   "direction": "above",
+   "threshold": 0.15,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "qkS": 5,
+    "kcG": 5
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     },
+     "5.762": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1,
+       "kcG": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4,
+       "kcG": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     },
+     "29": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": "qkR",
+   "direction": "above",
+   "threshold": 0.15,
+   "value": 0.2,
+   "status": "met",
+   "n": {
+    "qkS": 5,
+    "qkR": 5
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.6
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     },
+     "5.762": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 1.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1,
+       "qkR": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4,
+       "qkR": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     },
+     "29": {
+      "value": 0.3333333333333333,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.45,
+   "value": 0.2,
+   "status": "not met",
+   "n": {
+    "qkS": 5
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.6
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3
+      }
+     },
+     "5.762": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 1.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2
+      }
+     },
+     "29": {
+      "value": 0.3333333333333333,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "win",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": "kG",
+   "direction": "above",
+   "threshold": 0.0,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "qkS": 5,
+    "kG": 5
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kG": 3
+      }
+     },
+     "5.762": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kG": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kG": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kG": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1,
+       "kG": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4,
+       "kG": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kG": 2
+      }
+     },
+     "29": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kG": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": "qkR",
+   "direction": "below",
+   "threshold": -0.05,
+   "value": 0.2,
+   "status": "not met",
+   "n": {
+    "qkS": 5,
+    "qkR": 5
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.6
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     },
+     "5.762": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.5,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 1.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1,
+       "qkR": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4,
+       "qkR": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "qkR": 2
+      }
+     },
+     "29": {
+      "value": 0.3333333333333333,
+      "ci95": [
+       0.0,
+       1.0
+      ],
+      "n": {
+       "qkS": 3,
+       "qkR": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "recovery",
+   "group": "qkS",
+   "vs": "kcG",
+   "direction": "below",
+   "threshold": -0.08,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "qkS": 5,
+    "kcG": 5
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "budget": {
+     "5.155": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     },
+     "5.762": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     }
+    },
+    "allocation": {
+     "band_5.155_01": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     },
+     "band_5.762_00": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     }
+    },
+    "divergence_type": {
+     "near_miss": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "qkS": 1,
+       "kcG": 1
+      }
+     },
+     "other": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 4,
+       "kcG": 4
+      }
+     }
+    },
+    "layer": {
+     "22": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 2,
+       "kcG": 2
+      }
+     },
+     "29": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "qkS": 3,
+       "kcG": 3
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "c8d5958e78b68d391a1c711fa9c087715508652b99686e8a7ccdcf523a95e10c",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

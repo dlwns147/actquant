@@ -1,0 +1,63 @@
+{
+ "passed": true,
+ "code_hash": "645454149c11a6bf853186426bbd306d86a3380ac1704200274cec12a4042c35",
+ "smoke_code_hash": "645454149c11a6bf853186426bbd306d86a3380ac1704200274cec12a4042c35",
+ "checks": {
+  "fp16_sanity": {
+   "expected": 0,
+   "actual": 0,
+   "ok": true
+  },
+  "freshness": {
+   "expected": 0,
+   "hash_overlap": 0,
+   "key_overlap": 0,
+   "ok": true
+  },
+  "r0_reproduces": {
+   "expected": ">= 0.99",
+   "actual": 1.0,
+   "n": 5,
+   "ok": true
+  },
+  "qkS_all_equals_full_qk": {
+   "expected": "5/5 identical",
+   "actual": "5/5",
+   "max_abs_logit_diff": 0.0,
+   "ok": true
+  },
+  "scaled_basis": {
+   "expected": 0.0,
+   "actual": 0.0,
+   "ok": true
+  },
+  "known_answer": {
+   "ok": true
+  },
+  "replay_status_fixtures": {
+   "n": 12,
+   "failed": [],
+   "ok": true
+  },
+  "score_py": {
+   "problems": [],
+   "lock_ok": true,
+   "values": [
+    0.0,
+    0.2,
+    0.2,
+    0.0,
+    0.2,
+    0.0
+   ],
+   "ok": true
+  },
+  "tree": {
+   "smoke_hash": "645454149c11a6bf853186426bbd306d86a3380ac1704200274cec12a4042c35",
+   "code_hash": "645454149c11a6bf853186426bbd306d86a3380ac1704200274cec12a4042c35",
+   "ok": true
+  }
+ },
+ "full_qk_smoke": 0.6,
+ "r2_rebuild_smoke": 0.6
+}

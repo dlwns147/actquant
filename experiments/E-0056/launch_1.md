@@ -1,0 +1,7 @@
+```launch
+ok_to_launch: false
+code_sha256: 2a8cd528472f46029dff1550703cffa597d367d26f5f8fe9c8d1ec91b111ab99
+issues:
+- {where: "code/common.py:replay_status", registered: "Recovery requires agreement with gold through the original wrong-character position w, inclusive.", computed: "The function also checks characters after w in the same replay token. For example, if gold begins 'abc', w points to 'b', and the replay emits 'abd', it records a failure.", flip: "This changes a registered recovery from 1 to 0. If only one arm emits that token, its paired recovery difference changes by 1/n. The known-answer fixtures supply recovery flags directly and bypass this check.", fix: "Compare characters only through w and return 'ok' once the replay reaches and matches w. Continue decoding while the replay is short and still matches."}
+- {where: "scripts/score.py:value", registered: "The point-score win row requires qkS minus kcG to be strictly greater than 0.15.", computed: "With 165 qkS and 120 kcG recoveries on 300 paired events, the exact difference is 45/300 = 0.15. Subtracting the separately rounded arm means gives 0.55 - 0.40 = 0.15000000000000002, which passes.", flip: "At the boundary, the point scorer can change HOLD to promote when the other rows pass. The registered scorer correctly leaves this row unmet.", fix: "For paired binary rows, sum the within-event differences before dividing by the number of pairs, as stats56.paired does."}
+```
