@@ -1,0 +1,3 @@
+# Dispositions (PI 19:30)
+- K1 (state directions that earn storage through later attention reads; KV-read-restricted subspace selector vs unrestricted gradient): Codex PARK strong, Claude REJECT incremental (the rival's full future-loss gradient contains the KV path by construction; KV-carried effect ~0.015 nats at layer 0 only; depends on C-0154 / E-0070). Cautious verdict; not adopted. Revisit only if E-0070 shows a priceable KV-carried tail.
+- K2 (compressed reasoning fails to stop: lost reading of own conclusion vs local decision bias): Codex REJECT strong (the restore can supply the answer without the lost verification; KIVI's FP residual window may already hold the recent answer). Not adopted.
