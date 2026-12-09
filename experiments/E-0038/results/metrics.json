@@ -17,19 +17,19 @@
  "accuracy_pct": {
   "dependency_pick": {
    "json_kv": 99.09502262443439,
-   "kilt_nq": 42.98642533936652,
-   "kilt_triviaqa": 87.33031674208145,
-   "kilt_hotpotqa": 49.321266968325794,
-   "icl_banking77": 82.80542986425338,
-   "icl_clinic150": 85.97285067873304
+   "kilt_nq": 42.53393665158371,
+   "kilt_triviaqa": 86.87782805429865,
+   "kilt_hotpotqa": 47.963800904977376,
+   "icl_banking77": 84.16289592760181,
+   "icl_clinic150": 86.42533936651584
   },
   "matched_pick": {
    "json_kv": 99.09502262443439,
-   "kilt_nq": 42.98642533936652,
-   "kilt_triviaqa": 87.33031674208145,
-   "kilt_hotpotqa": 49.321266968325794,
-   "icl_banking77": 82.80542986425338,
-   "icl_clinic150": 85.97285067873304
+   "kilt_nq": 42.53393665158371,
+   "kilt_triviaqa": 86.87782805429865,
+   "kilt_hotpotqa": 47.963800904977376,
+   "icl_banking77": 84.16289592760181,
+   "icl_clinic150": 86.42533936651584
   }
  }
 }

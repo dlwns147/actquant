@@ -1,6 +1,10 @@
 {
  "verdict": "kill",
  "problems": [],
+ "notes": [
+  "macro_delta_lower_pp/dependency_vs_matched: all 6 units have the same value (0.0); check that the metric is per unit",
+  "macro_delta_upper_pp/dependency_vs_matched: all 6 units have the same value (0.0); check that the metric is per unit"
+ ],
  "units_short": {},
  "units_required": 0,
  "checks": [
@@ -14,7 +18,7 @@
    "value": 0.0,
    "status": "not met",
    "n": {
-    "dependency_vs_matched": 1326
+    "dependency_vs_matched": 6
    },
    "paired": false,
    "ci95": [
@@ -25,62 +29,44 @@
     "task": {
      "icl_banking77": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "icl_clinic150": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "json_kv": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_hotpotqa": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_nq": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_triviaqa": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      }
     },
@@ -92,7 +78,7 @@
        0.0
       ],
       "n": {
-       "dependency_vs_matched": 1326
+       "dependency_vs_matched": 6
       }
      }
     }
@@ -108,7 +94,7 @@
    "value": 0.0,
    "status": "met",
    "n": {
-    "dependency_vs_matched": 1326
+    "dependency_vs_matched": 6
    },
    "paired": false,
    "ci95": [
@@ -119,62 +105,44 @@
     "task": {
      "icl_banking77": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "icl_clinic150": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "json_kv": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_hotpotqa": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_nq": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      },
      "kilt_triviaqa": {
       "value": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ],
+      "ci95": null,
       "n": {
-       "dependency_vs_matched": 221
+       "dependency_vs_matched": 1
       }
      }
     },
@@ -186,7 +154,7 @@
        0.0
       ],
       "n": {
-       "dependency_vs_matched": 1326
+       "dependency_vs_matched": 6
       }
      }
     }

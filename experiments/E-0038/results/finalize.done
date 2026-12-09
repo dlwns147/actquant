@@ -1,15 +1,25 @@
-finalized 2026-12-07T18:00:38+09:00
-verdict outputs used:
-  icl_banking77  E-0038-20261204-185129_0c5106_cpu_job (engine, rc 0)
-  kilt_nq        E-0038-20261204-185129_64eb1a_cpu_job (engine, rc 0)
-  json_kv        E-0038-verdict-json_kv (supersedes E-0038-20261204-185129_de53b2_cpu_job)
-  kilt_triviaqa  E-0038-verdict-kilt_triviaqa (supersedes E-0038-20261204-185129_630ae8_cpu_job)
-  kilt_hotpotqa  E-0038-verdict-kilt_hotpotqa (supersedes E-0038-20261204-185129_421134_cpu_job)
-  icl_clinic150  E-0038-verdict-icl_clinic150 (supersedes E-0038-20261204-185129_d2dca2_cpu_job)
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_banking77/dependency_pick.jsonl
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_clinic150/dependency_pick.jsonl
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/json_kv/dependency_pick.jsonl
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_hotpotqa/dependency_pick.jsonl
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_nq/dependency_pick.jsonl
-    221 /home1/leesangjun/SJ/actquant/rloop/experiments/E-0038/results/verdict/kilt_triviaqa/dependency_pick.jsonl
+finalized 2026-12-09T01:02:23+00:00
+lock: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/lock_tf5/lock.json
+provenance: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/provenance.json
+{
+ "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/lock_tf5/lock.json",
+ "cfgs_sha256": "d2b1d8034a9355503324e6968e4c4aa5113f3ce41f113ee03809996fafae9228",
+ "identical_picks": true,
+ "arch_hash": {
+  "dependency_pick": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+  "matched_pick": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83"
+ },
+ "mode": "scored_gs15",
+ "verdict_dir": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5",
+ "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa",
+ "panel": "/SSD/actquant_rloop/E-0038/panel_rebuilt/panel_items.jsonl",
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET"
+}verdict outputs: /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5
+run ids: E-0038-full-tf5 (objective, lock, verdict on gs15)
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/icl_banking77/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/icl_clinic150/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/json_kv/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/kilt_hotpotqa/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/kilt_nq/dependency_pick.jsonl
+    221 /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5/kilt_triviaqa/dependency_pick.jsonl
    1326 total

@@ -238,3 +238,243 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 [e0013] 221 items, 1 configurations; setup 10s
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.20it/s]pseudo weight quantization...: 21it [00:00, 96.90it/s]pseudo weight quantization...: 31it [00:00, 96.06it/s]pseudo weight quantization...: 36it [00:00, 95.27it/s]
+[e0013] dependency_pick: mean score 0.9910 over 221 items; sample 2s, items 1064s
+[e0013] done
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2512  rotated 0.2482 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.14it/s]Loading weights:   1%|          | 2/399 [00:00<01:02,  6.39it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.24it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 85.72it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 105.61it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 109.35it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 111.97it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 131.32it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 126.31it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 137.63it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:01, 131.07it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 141.17it/s]Loading weights:  43%|████▎     | 173/399 [00:01<00:01, 135.50it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 139.91it/s]Loading weights:  52%|█████▏    | 206/399 [00:01<00:01, 134.76it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 140.84it/s]Loading weights:  60%|█████▉    | 239/399 [00:02<00:01, 135.78it/s]Loading weights:  64%|██████▍   | 256/399 [00:02<00:01, 139.26it/s]Loading weights:  68%|██████▊   | 270/399 [00:02<00:00, 132.78it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 136.79it/s]Loading weights:  76%|███████▌  | 304/399 [00:02<00:00, 137.61it/s]Loading weights:  81%|████████  | 322/399 [00:02<00:00, 143.36it/s]Loading weights:  84%|████████▍ | 337/399 [00:02<00:00, 136.48it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 143.82it/s]Loading weights:  93%|█████████▎| 371/399 [00:02<00:00, 138.15it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 143.69it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 126.81it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:04,  3.21it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 48.67it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 82.03it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 102.40it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 103.58it/s]Loading weights:  20%|██        | 80/399 [00:00<00:02, 121.49it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:02, 119.91it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 135.48it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:02, 131.79it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 131.78it/s]Loading weights:  41%|████      | 163/399 [00:01<00:01, 138.93it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 140.38it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 134.29it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 140.11it/s]Loading weights:  57%|█████▋    | 228/399 [00:01<00:01, 135.28it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 141.18it/s]Loading weights:  65%|██████▌   | 261/399 [00:02<00:01, 136.49it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 141.69it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 136.14it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 141.92it/s]Loading weights:  82%|████████▏ | 327/399 [00:02<00:00, 136.63it/s]Loading weights:  86%|████████▋ | 345/399 [00:02<00:00, 141.10it/s]Loading weights:  90%|█████████ | 360/399 [00:02<00:00, 135.27it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 134.62it/s]Loading weights:  99%|█████████▊| 394/399 [00:03<00:00, 141.07it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 126.68it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[e0013] 221 items, 1 configurations; setup 10s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.46it/s]pseudo weight quantization...: 21it [00:00, 96.81it/s]pseudo weight quantization...: 31it [00:00, 95.95it/s]pseudo weight quantization...: 36it [00:00, 95.17it/s]
+[e0013] dependency_pick: mean score 0.4253 over 221 items; sample 2s, items 273s
+[e0013] done
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2522  rotated 0.2502 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.31it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.48it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 54.18it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 94.88it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 100.52it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 104.61it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 127.64it/s]Loading weights:  24%|██▍       | 95/399 [00:00<00:02, 122.33it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 133.97it/s]Loading weights:  32%|███▏      | 128/399 [00:01<00:02, 126.47it/s]Loading weights:  37%|███▋      | 146/399 [00:01<00:01, 133.25it/s]Loading weights:  40%|████      | 160/399 [00:01<00:01, 126.69it/s]Loading weights:  44%|████▍     | 177/399 [00:01<00:01, 138.02it/s]Loading weights:  48%|████▊     | 192/399 [00:01<00:01, 130.43it/s]Loading weights:  52%|█████▏    | 206/399 [00:01<00:01, 131.06it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 136.55it/s]Loading weights:  60%|█████▉    | 238/399 [00:02<00:01, 128.29it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 136.97it/s]Loading weights:  68%|██████▊   | 271/399 [00:02<00:00, 128.84it/s]Loading weights:  72%|███████▏  | 289/399 [00:02<00:00, 142.11it/s]Loading weights:  76%|███████▌  | 304/399 [00:02<00:00, 127.69it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 137.39it/s]Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 129.90it/s]Loading weights:  89%|████████▊ | 354/399 [00:02<00:00, 136.95it/s]Loading weights:  92%|█████████▏| 368/399 [00:03<00:00, 129.01it/s]Loading weights:  96%|█████████▌| 382/399 [00:03<00:00, 130.61it/s]Loading weights: 100%|█████████▉| 398/399 [00:03<00:00, 138.35it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 123.04it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:53,  7.43it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.51it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:06, 55.03it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 98.08it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 103.20it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 106.50it/s]Loading weights:  20%|█▉        | 79/399 [00:00<00:02, 127.88it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 122.47it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 123.24it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 134.25it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 126.76it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 136.47it/s]Loading weights:  43%|████▎     | 172/399 [00:01<00:01, 128.40it/s]Loading weights:  47%|████▋     | 189/399 [00:01<00:01, 138.80it/s]Loading weights:  51%|█████     | 204/399 [00:01<00:01, 125.95it/s]Loading weights:  56%|█████▌    | 223/399 [00:01<00:01, 142.28it/s]Loading weights:  60%|█████▉    | 238/399 [00:02<00:01, 128.43it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 130.33it/s]Loading weights:  68%|██████▊   | 271/399 [00:02<00:00, 131.66it/s]Loading weights:  72%|███████▏  | 288/399 [00:02<00:00, 141.58it/s]Loading weights:  76%|███████▌  | 303/399 [00:02<00:00, 128.31it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 139.99it/s]Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 132.56it/s]Loading weights:  89%|████████▉ | 355/399 [00:02<00:00, 142.06it/s]Loading weights:  93%|█████████▎| 370/399 [00:03<00:00, 128.79it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 138.29it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 124.12it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[e0013] 221 items, 1 configurations; setup 10s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.46it/s]pseudo weight quantization...: 21it [00:00, 96.87it/s]pseudo weight quantization...: 31it [00:00, 95.95it/s]pseudo weight quantization...: 36it [00:00, 95.16it/s]
+[e0013] dependency_pick: mean score 0.8688 over 221 items; sample 2s, items 255s
+[e0013] done
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2505  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:53,  7.40it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.47it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 53.31it/s]Loading weights:   9%|▊         | 34/399 [00:00<00:03, 95.22it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 107.39it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 109.74it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 111.41it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 131.13it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 125.34it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 135.70it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 128.34it/s]Loading weights:  39%|███▉      | 157/399 [00:01<00:01, 135.20it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 129.02it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 140.20it/s]Loading weights:  52%|█████▏    | 206/399 [00:01<00:01, 134.99it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 141.17it/s]Loading weights:  60%|█████▉    | 239/399 [00:02<00:01, 136.13it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:00, 142.19it/s]Loading weights:  68%|██████▊   | 272/399 [00:02<00:00, 138.22it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 143.01it/s]Loading weights:  76%|███████▋  | 305/399 [00:02<00:00, 137.43it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 143.40it/s]Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 136.63it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 141.20it/s]Loading weights:  93%|█████████▎| 371/399 [00:02<00:00, 136.21it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 141.45it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 126.81it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.26it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.41it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.91it/s]Loading weights:   8%|▊         | 33/399 [00:00<00:04, 90.60it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 108.37it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 110.21it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 111.81it/s]Loading weights:  23%|██▎       | 90/399 [00:00<00:02, 131.76it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:02, 124.94it/s]Loading weights:  29%|██▉       | 117/399 [00:01<00:02, 125.28it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:01, 137.85it/s]Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 125.08it/s]Loading weights:  42%|████▏     | 166/399 [00:01<00:01, 136.45it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 129.16it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 130.03it/s]Loading weights:  53%|█████▎    | 211/399 [00:01<00:01, 137.85it/s]Loading weights:  57%|█████▋    | 226/399 [00:01<00:01, 124.84it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 137.33it/s]Loading weights:  65%|██████▌   | 261/399 [00:02<00:01, 132.18it/s]Loading weights:  69%|██████▉   | 277/399 [00:02<00:00, 139.29it/s]Loading weights:  73%|███████▎  | 292/399 [00:02<00:00, 126.05it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 137.75it/s]Loading weights:  82%|████████▏ | 327/399 [00:02<00:00, 132.54it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 139.29it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 125.91it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 138.31it/s]Loading weights:  98%|█████████▊| 393/399 [00:03<00:00, 133.84it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 123.37it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[e0013] 221 items, 1 configurations; setup 10s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.63it/s]pseudo weight quantization...: 21it [00:00, 97.13it/s]pseudo weight quantization...: 31it [00:00, 96.35it/s]pseudo weight quantization...: 36it [00:00, 95.52it/s]
+[e0013] dependency_pick: mean score 0.4796 over 221 items; sample 2s, items 259s
+[e0013] done
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2512  rotated 0.2524 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:01,  3.28it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 49.82it/s]Loading weights:   9%|▊         | 34/399 [00:00<00:04, 89.37it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 101.60it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 101.61it/s]Loading weights:  20%|█▉        | 78/399 [00:00<00:02, 120.54it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 124.11it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 120.15it/s]Loading weights:  31%|███       | 124/399 [00:01<00:02, 128.92it/s]Loading weights:  35%|███▍      | 138/399 [00:01<00:02, 123.92it/s]Loading weights:  39%|███▉      | 157/399 [00:01<00:01, 141.47it/s]Loading weights:  43%|████▎     | 172/399 [00:01<00:01, 127.32it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 135.16it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 128.90it/s]Loading weights:  54%|█████▍    | 217/399 [00:01<00:01, 130.56it/s]Loading weights:  59%|█████▊    | 234/399 [00:02<00:01, 141.13it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 127.60it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 136.88it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 131.63it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 139.45it/s]Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 133.75it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 138.67it/s]Loading weights:  87%|████████▋ | 348/399 [00:02<00:00, 130.10it/s]Loading weights:  92%|█████████▏| 367/399 [00:03<00:00, 138.56it/s]Loading weights:  95%|█████████▌| 381/399 [00:03<00:00, 131.32it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 123.87it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.35it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.46it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.98it/s]Loading weights:   8%|▊         | 31/399 [00:00<00:04, 84.98it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 105.64it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 109.55it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 111.90it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 131.51it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 126.94it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 138.22it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:01, 131.79it/s]Loading weights:  39%|███▉      | 157/399 [00:01<00:01, 139.11it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 132.19it/s]Loading weights:  47%|████▋     | 189/399 [00:01<00:01, 144.56it/s]Loading weights:  51%|█████     | 204/399 [00:01<00:01, 130.21it/s]Loading weights:  56%|█████▌    | 223/399 [00:01<00:01, 138.89it/s]Loading weights:  60%|█████▉    | 238/399 [00:02<00:01, 133.98it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 142.00it/s]Loading weights:  68%|██████▊   | 272/399 [00:02<00:00, 135.60it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 140.13it/s]Loading weights:  76%|███████▋  | 305/399 [00:02<00:00, 134.53it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 139.75it/s]Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 133.41it/s]Loading weights:  89%|████████▉ | 355/399 [00:02<00:00, 140.01it/s]Loading weights:  93%|█████████▎| 370/399 [00:02<00:00, 134.85it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 142.89it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 126.36it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.63 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.57 examples/s]
+[e0013] 221 items, 1 configurations; setup 11s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.75it/s]pseudo weight quantization...: 21it [00:00, 97.00it/s]pseudo weight quantization...: 31it [00:00, 96.20it/s]pseudo weight quantization...: 36it [00:00, 95.39it/s]
+[e0013] dependency_pick: mean score 0.8416 over 221 items; sample 2s, items 247s
+[e0013] done
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2549  rotated 0.2502 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:01,  3.28it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 50.96it/s]Loading weights:   9%|▊         | 34/399 [00:00<00:04, 86.75it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 101.60it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 102.46it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 124.96it/s]Loading weights:  24%|██▍       | 95/399 [00:00<00:02, 120.14it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 135.36it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:02, 130.27it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 136.78it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 131.81it/s]Loading weights:  45%|████▍     | 178/399 [00:01<00:01, 138.86it/s]Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 125.51it/s]Loading weights:  53%|█████▎    | 212/399 [00:01<00:01, 134.66it/s]Loading weights:  57%|█████▋    | 226/399 [00:01<00:01, 127.99it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 139.33it/s]Loading weights:  65%|██████▌   | 261/399 [00:02<00:01, 133.97it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 138.47it/s]Loading weights:  73%|███████▎  | 293/399 [00:02<00:00, 130.17it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 138.74it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 131.18it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 140.71it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 127.25it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 139.57it/s]Loading weights:  98%|█████████▊| 393/399 [00:03<00:00, 133.72it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 124.32it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:53,  7.47it/s]Loading weights:   1%|          | 2/399 [00:00<01:00,  6.56it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:07, 49.92it/s]Loading weights:   8%|▊         | 33/399 [00:00<00:03, 92.20it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 110.08it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 106.18it/s]Loading weights:  20%|█▉        | 79/399 [00:00<00:02, 127.09it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 121.99it/s]Loading weights:  27%|██▋       | 109/399 [00:01<00:02, 130.78it/s]Loading weights:  31%|███       | 124/399 [00:01<00:02, 132.52it/s]Loading weights:  35%|███▍      | 138/399 [00:01<00:01, 130.66it/s]Loading weights:  39%|███▉      | 156/399 [00:01<00:01, 144.41it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 129.15it/s]Loading weights:  47%|████▋     | 186/399 [00:01<00:01, 134.60it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 139.09it/s]Loading weights:  54%|█████▍    | 217/399 [00:01<00:01, 133.21it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 138.28it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 130.25it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 139.12it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 132.72it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 138.14it/s]Loading weights:  79%|███████▉  | 315/399 [00:02<00:00, 130.64it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 138.35it/s]Loading weights:  87%|████████▋ | 348/399 [00:02<00:00, 130.28it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 138.55it/s]Loading weights:  95%|█████████▌| 381/399 [00:03<00:00, 131.21it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 125.21it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.66 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.63 examples/s]
+[e0013] 221 items, 1 configurations; setup 11s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.27it/s]pseudo weight quantization...: 21it [00:00, 96.84it/s]pseudo weight quantization...: 31it [00:00, 96.08it/s]pseudo weight quantization...: 36it [00:00, 95.23it/s]
+[e0013] dependency_pick: mean score 0.8643 over 221 items; sample 2s, items 260s
+[e0013] done
+VERDICT_DONE /SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5
+ANALYZE n 1326 missing 0 macro 0.0 bounds 0.0 0.0 win False kill True
+json_kv {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 99.09502262443439, "gen_tokens_mean": 100.0, "hit_max": 221, "failure_types": {"correct": 219, "wrong_hit_max": 2}, "margin_mean": 11.506221719457013, "margin_mean_correct": 11.561643835616438, "margin_mean_wrong": 5.4375}, "matched_pick": {"acc_pct": 99.09502262443439, "gen_tokens_mean": 100.0, "hit_max": 221, "failure_types": {"correct": 219, "wrong_hit_max": 2}, "margin_mean": 11.506221719457013, "margin_mean_correct": 11.561643835616438, "margin_mean_wrong": 5.4375}, "n_output_differs": 0}
+kilt_nq {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 42.53393665158371, "gen_tokens_mean": 6.923076923076923, "hit_max": 24, "failure_types": {"wrong": 111, "wrong_hit_max": 16, "correct": 94}, "margin_mean": 3.5197963800904977, "margin_mean_correct": 4.3111702127659575, "margin_mean_wrong": 2.934055118110236}, "matched_pick": {"acc_pct": 42.53393665158371, "gen_tokens_mean": 6.923076923076923, "hit_max": 24, "failure_types": {"wrong": 111, "wrong_hit_max": 16, "correct": 94}, "margin_mean": 3.5197963800904977, "margin_mean_correct": 4.3111702127659575, "margin_mean_wrong": 2.934055118110236}, "n_output_differs": 0}
+kilt_triviaqa {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 86.87782805429865, "gen_tokens_mean": 4.135746606334842, "hit_max": 4, "failure_types": {"wrong": 28, "correct": 192, "wrong_hit_max": 1}, "margin_mean": 4.054864253393665, "margin_mean_correct": 4.336588541666667, "margin_mean_wrong": 2.189655172413793}, "matched_pick": {"acc_pct": 86.87782805429865, "gen_tokens_mean": 4.135746606334842, "hit_max": 4, "failure_types": {"wrong": 28, "correct": 192, "wrong_hit_max": 1}, "margin_mean": 4.054864253393665, "margin_mean_correct": 4.336588541666667, "margin_mean_wrong": 2.189655172413793}, "n_output_differs": 0}
+kilt_hotpotqa {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 47.963800904977376, "gen_tokens_mean": 4.963800904977376, "hit_max": 10, "failure_types": {"correct": 106, "wrong": 108, "wrong_hit_max": 7}, "margin_mean": 5.053450226244344, "margin_mean_correct": 6.122641509433962, "margin_mean_wrong": 4.067934782608695}, "matched_pick": {"acc_pct": 47.963800904977376, "gen_tokens_mean": 4.963800904977376, "hit_max": 10, "failure_types": {"correct": 106, "wrong": 108, "wrong_hit_max": 7}, "margin_mean": 5.053450226244344, "margin_mean_correct": 6.122641509433962, "margin_mean_wrong": 4.067934782608695}, "n_output_differs": 0}
+icl_banking77 {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 84.16289592760181, "gen_tokens_mean": 3.8823529411764706, "hit_max": 0, "failure_types": {"correct": 186, "wrong": 35}, "margin_mean": 12.6170814479638, "margin_mean_correct": 12.656586021505376, "margin_mean_wrong": 12.407142857142857}, "matched_pick": {"acc_pct": 84.16289592760181, "gen_tokens_mean": 3.8823529411764706, "hit_max": 0, "failure_types": {"correct": 186, "wrong": 35}, "margin_mean": 12.6170814479638, "margin_mean_correct": 12.656586021505376, "margin_mean_wrong": 12.407142857142857}, "n_output_differs": 0}
+icl_clinic150 {"n": 221, "delta_pp": 0.0, "delta_lower_pp": 0.0, "delta_upper_pp": 0.0, "dependency_pick": {"acc_pct": 86.42533936651584, "gen_tokens_mean": 4.276018099547511, "hit_max": 0, "failure_types": {"correct": 191, "wrong": 30}, "margin_mean": 16.237556561085974, "margin_mean_correct": 16.284685863874344, "margin_mean_wrong": 15.9375}, "matched_pick": {"acc_pct": 86.42533936651584, "gen_tokens_mean": 4.276018099547511, "hit_max": 0, "failure_types": {"correct": 191, "wrong": 30}, "margin_mean": 16.237556561085974, "margin_mean_correct": 16.284685863874344, "margin_mean_wrong": 15.9375}, "n_output_differs": 0}
+{
+ "verdict": "kill",
+ "problems": [],
+ "notes": [
+  "macro_delta_lower_pp/dependency_vs_matched: all 6 units have the same value (0.0); check that the metric is per unit",
+  "macro_delta_upper_pp/dependency_vs_matched: all 6 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "macro_delta_lower_pp",
+   "group": "dependency_vs_matched",
+   "vs": null,
+   "direction": "above",
+   "threshold": 2.0,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "dependency_vs_matched": 6
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "task": {
+     "icl_banking77": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "icl_clinic150": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "json_kv": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_hotpotqa": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_nq": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_triviaqa": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    },
+    "cap": {
+     "5.762": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "dependency_vs_matched": 6
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "macro_delta_upper_pp",
+   "group": "dependency_vs_matched",
+   "vs": null,
+   "direction": "below",
+   "threshold": 2.0,
+   "value": 0.0,
+   "status": "met",
+   "n": {
+    "dependency_vs_matched": 6
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "task": {
+     "icl_banking77": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "icl_clinic150": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "json_kv": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_hotpotqa": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_nq": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     },
+     "kilt_triviaqa": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "dependency_vs_matched": 1
+      }
+     }
+    },
+    "cap": {
+     "5.762": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "dependency_vs_matched": 6
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "753cc7f86c24cfe1278d9610bc6200fbf3d2ef71329d7cb4ee0e57cc4731d9dc",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
+EXIT 0 1796778143

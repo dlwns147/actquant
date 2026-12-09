@@ -74,3 +74,27 @@ QEFT CUDA kernel extension is not installed.
 [run51] band_5.155_01 json 41/200 4093s exact fake/packed 10.0/10.0
 [run51] band_5.155_01 json 61/200 4208s exact fake/packed 10.0/10.0
 [run51] band_5.155_01 json 81/200 4324s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 101/200 4439s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 121/200 4555s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 141/200 4670s exact fake/packed 10.0/10.0
+[run51] band_5.155_01 json 161/200 4786s exact fake/packed 18.0/19.0
+[run51] band_5.155_01 json 181/200 4901s exact fake/packed 21.0/22.0
+[run51] band_5.155_01 niah 1/100 5018s exact fake/packed 1.0/1.0
+[run51] band_5.155_01 niah 21/100 5167s exact fake/packed 21.0/21.0
+[run51] band_5.155_01 niah 41/100 5316s exact fake/packed 41.0/41.0
+[run51] band_5.155_01 niah 61/100 5465s exact fake/packed 61.0/61.0
+[run51] band_5.155_01 niah 81/100 5614s exact fake/packed 81.0/81.0
+[run51] band_5.155_01 done: {"build_s": 0.6829972267150879, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "band_5.155_01", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1875, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.1597790718078613, "j_fake": {"n": 48, "mean": 0.1003436812510093, "nan": 0}, "j_packed": {"n": 48, "mean": 0.1003436812510093, "nan": 0}, "j_s": 44.86201000213623, "json_fake": {"n": 200, "mean": 0.125, "nan": 0}, "json_packed": {"n": 200, "mean": 0.13, "nan": 0}, "json_s": 1155.1466221809387, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 744.069739818573, "seconds": 1945.9249858856201}
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.99it/s]pseudo weight quantization...: 22it [00:00, 101.07it/s]pseudo weight quantization...: 33it [00:00, 97.84it/s] pseudo weight quantization...: 36it [00:00, 98.25it/s]
+[run51] band_5.155_02 sanity {"cfg": "band_5.155_02", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] band_5.155_02 j gov 4/16 5765s
+[run51] band_5.155_02 j gov 8/16 5772s
+[run51] band_5.155_02 j gov 12/16 5780s
+[run51] band_5.155_02 j gov 16/16 5788s
+[run51] band_5.155_02 j wiki 8/32 5791s
+[run51] band_5.155_02 j wiki 16/32 5795s
+[run51] band_5.155_02 j wiki 24/32 5799s
+[run51] band_5.155_02 j wiki 32/32 5802s
+[run51] band_5.155_02 json 1/200 5808s exact fake/packed 1.0/1.0
+[run51] band_5.155_02 json 21/200 5924s exact fake/packed 10.0/10.0
+[run51] band_5.155_02 json 41/200 6039s exact fake/packed 16.0/16.0

@@ -77,3 +77,30 @@ QEFT CUDA kernel extension is not installed.
 [run51] b2_g128_t0 niah 1/100 4026s exact fake/packed 1.0/1.0
 [run51] b2_g128_t0 niah 21/100 4133s exact fake/packed 20.0/20.0
 [run51] b2_g128_t0 niah 41/100 4239s exact fake/packed 40.0/40.0
+[run51] b2_g128_t0 niah 61/100 4346s exact fake/packed 59.0/59.0
+[run51] b2_g128_t0 niah 81/100 4453s exact fake/packed 78.0/78.0
+[run51] b2_g128_t0 done: {"build_s": 0.0010983943939208984, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b2_g128_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.140625, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 0.9584484100341797, "j_fake": {"n": 48, "mean": 0.03474756555321316, "nan": 0}, "j_packed": {"n": 48, "mean": 0.03474756555321316, "nan": 0}, "j_s": 38.80459976196289, "json_fake": {"n": 200, "mean": 0.37, "nan": 0}, "json_packed": {"n": 200, "mean": 0.37, "nan": 0}, "json_s": 908.0614955425262, "niah_fake": {"n": 100, "mean": 0.97, "nan": 0}, "niah_packed": {"n": 100, "mean": 0.96, "nan": 0}, "niah_s": 534.1692934036255, "seconds": 1481.9981520175934}
+[run51] b2_g128_t1 sanity {"cfg": "b2_g128_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b2_g128_t1 j gov 4/16 4563s
+[run51] b2_g128_t1 j gov 8/16 4570s
+[run51] b2_g128_t1 j gov 12/16 4577s
+[run51] b2_g128_t1 j gov 16/16 4584s
+[run51] b2_g128_t1 j wiki 8/32 4587s
+[run51] b2_g128_t1 j wiki 16/32 4590s
+[run51] b2_g128_t1 j wiki 24/32 4594s
+[run51] b2_g128_t1 j wiki 32/32 4597s
+[run51] b2_g128_t1 json 1/200 4602s exact fake/packed 0.0/0.0
+[run51] b2_g128_t1 json 21/200 4697s exact fake/packed 5.0/5.0
+[run51] b2_g128_t1 json 41/200 4791s exact fake/packed 9.0/9.0
+[run51] b2_g128_t1 json 61/200 4886s exact fake/packed 16.0/16.0
+[run51] b2_g128_t1 json 81/200 4980s exact fake/packed 27.0/27.0
+[run51] b2_g128_t1 json 101/200 5075s exact fake/packed 31.0/31.0
+[run51] b2_g128_t1 json 121/200 5170s exact fake/packed 37.0/37.0
+[run51] b2_g128_t1 json 141/200 5264s exact fake/packed 44.0/43.0
+[run51] b2_g128_t1 json 161/200 5359s exact fake/packed 45.0/44.0
+[run51] b2_g128_t1 json 181/200 5453s exact fake/packed 51.0/50.0
+[run51] b2_g128_t1 niah 1/100 5549s exact fake/packed 1.0/1.0
+[run51] b2_g128_t1 niah 21/100 5664s exact fake/packed 21.0/21.0
+[run51] b2_g128_t1 niah 41/100 5777s exact fake/packed 39.0/39.0
+[run51] b2_g128_t1 niah 61/100 5890s exact fake/packed 59.0/59.0
+[run51] b2_g128_t1 niah 81/100 6004s exact fake/packed 78.0/78.0
