@@ -10,6 +10,10 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 - [ ] full run launched (run ids in jobs.jsonl)
 - [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
 
+## Against published work
+<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
+reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+
 ## Calls
 <!-- one line per executor call: date · what it did · files changed -->
 

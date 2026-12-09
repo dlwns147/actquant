@@ -126,16 +126,17 @@ goes to the other model); where the author is hidden or both wrote (scout lists)
 it and decide whether to retry (a new numbered attempt).
 
 ## The loop
-Exactly one background wait is armed at any time, and none lasts longer than an hour:
+Exactly one background wait is armed at any time, and none lasts longer than **30 minutes**:
 `python3 scripts/watch.py --until <next check HH:MM>` (run in the background). It reads the records (calls in
 `process/calls_running.txt`, open runs in jobs.jsonl, the optional `process/site_status.sh` probe of remote servers
 and our GPU lanes, templates/site_status.example.sh) and wakes you when a call ends, a run ends or leaves the queue
 without an end line, a call's streamed output (`ex`, `cx` logs; never a json receipt) or a run's log stops changing (stalled:
 20 / 30 min; runs of an experiment whose executor is alive are left to it), a lane of ours stays idle
-(20 min), or at the check time; kit.json `"watch"` changes the minutes. An end or stall that already holds when the
+(10 min), or at the check time; kit.json `"watch"` changes the minutes. An end or stall that already holds when the
 wait starts wakes at once, so nothing is slept through: handle it, or pass `--ok "<text>"` (a piece of the printed line) once its reason is in Now.
 Write in RESEARCH.md Now what the armed wait is. On every wake:
-1. Read the hook / RESEARCH.md Now. Look at what the wake is about. **Handle it in this wake**, never at a later
+1. Read the hook / RESEARCH.md Now. **Run the GPU checker on every wake** (`python3 scripts/watch.py --lanes`) and
+   put its idle / busy line in Now, whatever the wake is about; then look at what the wake is about. **Handle it in this wake**, never at a later
    check: a call that ended -> read it (below), act on its status; a stalled call or run -> confirm with one look at
    its last output lines, end it by its exact pid / job id, record it, and start the fix round or the retry; a run
    gone without an end line -> `python3 scripts/watch.py --reconcile`; an idle lane -> the idle order below.
@@ -215,6 +216,20 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      project ran 18 experiments on one method from step-by-step user requests, none gated, the strongest published
      method never run). When the user asks for a specific run the gate would reject, say so once in a decisions row
      (the gate's reason) and run it if the user keeps it; the row is the record.
+   - **Frontier first, then gaps.** Never pick a target or component first and then look for gaps in it. Before
+     choosing a batch's areas, `process/frontier.md` (templates/frontier.md) must be current: for each charter goal,
+     the methods that work best now on its metric at matched cost, with numbers, what limits each, and what no method
+     does yet. Refresh it (one Codex literature reader in frontier mode: packet = CHARTER.md + process/frontier.md when present +
+     templates/frontier.md, the PROMPT ending in "frontier"; `cx`; copy the body of its ```frontier block to
+     process/frontier.md; `literature.py add <answer> --batch <dir> --by codex` files its papers; `python3
+     scripts/frontier_check.py` must pass) when it is older than about two weeks, when the user asks for the latest work, or when
+     a scout, gate or the user names a method that beats a row. A batch's areas are chosen from frontier rows: write in `$B/areas.md` (before starting the batch) the goal, row (paper id) and open
+     point each area comes from, and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
+     against it. A PI candidate (`--add`) passes the same check and names its row. A user direction, an underserved
+     thesis or an observation the best account cannot explain extends the frontier survey to it (refresh with that
+     goal) rather than being dropped; milestone blockers keep their direct path to a prereg. A rejected family still
+     needs something new (above), whatever row it is filed under. scout_batch.sh exit 4 = refresh the frontier, then
+     choose areas; exit 3 = refresh the chosen area's literature slice.
    - **Run a batch only on a new input**: an experiment closed, `process/observations.md` changed, areas not
      scouted in the last three batches, or idle lanes with nothing ready (the check's (d)). Never on a timer, and
      idle GPUs never lower the bar. `roles.txt` names the new input; the same observations and areas as a batch that
@@ -236,7 +251,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      Rotate which model starts from which source, and the areas, every batch; `roles.txt` records it.
    ```
    B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
-   A="areas of this batch, from the charter's scope"   # rotate every batch; include the active thesis with the fewest adoptions in the last two batches
+   A="areas of this batch, from process/frontier.md (limits / open points of the best methods)"   # rotate every batch; include the active thesis with the fewest adoptions in the last two batches
    # $B/observations.md: process/observations.md newest first; lines of families the last two batches proposed or
    # adopted move to the end (a fresh contradiction of them stays on top); never drop a line
    source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.sh $B "$A"
@@ -264,7 +279,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      for the latest work, search through today. Scout candidates carry theirs in the searches block.
    ```
    touch knowledge/graveyard.jsonl knowledge/outcomes.jsonl; mkdir -p knowledge/literature
-   python scripts/packet.py $B/gate_codex CHARTER.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
+   python scripts/packet.py $B/gate_codex CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
      knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
    cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
@@ -276,7 +291,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
    flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
    ```
-   python scripts/packet.py $B/gate_claude CHARTER.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
+   python scripts/packet.py $B/gate_claude CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
      knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
@@ -323,7 +338,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (`mkdir "$D"` fails if the id is taken: take the next.) Fill every line of the prereg, including `Where`: the
    GPUs you assign (ssh GPUs never shared by two running experiments; SLURM allocates its own); write the same
    assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
-3. **Review** (Codex): `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/code CHARTER.md process/theses.md experiments/index.md`
+3. **Review** (Codex): first `python3 scripts/literature.py slice --areas "<comparator and rival paper ids / names>" --out
+   $D/related.md` (the literature rows the comparison rests on; reused by the audit), then
+   `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/related.md $D/code CHARTER.md process/frontier.md process/theses.md experiments/index.md`
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
    `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
    write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
@@ -394,8 +411,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    or revise as in step 4). For detached runs, you set report.md `status: done` with the score line.
 7. **Audit** (Codex, blind):
    ```
-   P=$D/calls/audit_N
-   python scripts/packet.py $P CHARTER.md $D/prereg.md $D/prereg.lock $D/code $D/results $D/jobs.jsonl scripts/score.py \
+   P=$D/calls/audit_N   # $D/related.md as in step 3 if the experiment had no review
+   python scripts/packet.py $P CHARTER.md process/frontier.md $D/related.md $D/prereg.md $D/prereg.lock $D/code $D/results $D/jobs.jsonl scripts/score.py \
      --exclude 'verdict*.json' --blind
    sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/audit_template.md
    cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"
@@ -411,7 +428,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible (`"audit": "fail: <why>"`)
    wherever it is cited.
 8. **Close** — checklist from the records. A scored experiment is closed only with a passing audit, a final
-   report.md status (done / failed / infeasible) and its "Breakdown and outputs" filled for every registered level;
+   report.md status (done / failed / infeasible), its "Breakdown and outputs" filled for every registered level and
+   "Against published work" filled from the audit's `published` lines (its scope carried into the claim and methods.md);
    until then RESEARCH.md and every summary call its verdict "not final (audit / breakdown pending)" (12-09: results
    were called final with the audit pending and the breakdown empty). Abandoned work is closed with its reason.
    - **processes**: no helper, loop or driver of E is left (watch.py ends `bg` helpers of E; end any other by pid);

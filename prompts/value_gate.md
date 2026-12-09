@@ -33,6 +33,10 @@ For each candidate, make the strongest case **against** it, then decide:
    parent's tested comparison already settles if this intervention beats the strongest existing method on the
    proposed units, endpoint and budget; cite that evidence for a MERGE, otherwise judge the new comparison on its
    contribution, falsifiability and nearest published method. A cosmetic tweak or a weak comparator still fails.
+   Judge it against `process/frontier.md`: the comparator is the best method there for the goal (or a newer one you find);
+   a candidate that does not beat, explain or remove a limit of the current best (for an understanding / theory /
+   measurement goal: could not change the strongest account's conclusion) is `peripheral` (class superficial),
+   however clean the question.
 2. Name the failure pattern if one fits: `knob` (threshold, trigger, prompt, pipeline step), `split` (a stratum /
    variant of an existing question), `remeasure`, `artifact-defense`, `association-as-mechanism`, `strawman-rival`,
    `peripheral`, `cannot-fail` (every outcome -> the same action, or a gate can absorb an adverse result),

@@ -12,7 +12,7 @@ for a in a0 a1 a2 a3 a4 a5 a6; do IDS="$IDS E-0068-think-$a E-0068-nothink-$a"; 
 IDS="$IDS E-0068-lc-mk16k E-0068-lc-lk16k E-0068-lc-mk64k E-0068-lc-lk64k"
 miss=""
 for r in $IDS; do
-  python3 -c 'import json,sys; r=sys.argv[1]; ok=any(d.get("run_id")==r and d.get("status")=="done" and "rc" in d for d in map(json.loads, open("jobs.jsonl"))); sys.exit(0 if ok else 1)' $r || miss="$miss $r"
+  python3 -c 'import json,sys; r=sys.argv[1]; L=[json.loads(x) for x in open("jobs.jsonl")]; ids={r}|{d["run_id"] for d in L if d.get("event")=="supersedes" and d.get("supersedes")==r}; ok=any(d.get("run_id") in ids and d.get("status")=="done" and "rc" in d for d in L); sys.exit(0 if ok else 1)' $r || miss="$miss $r"
 done
 [ -z "$miss" ] || { echo "not done:$miss"; exit 2; }
 python code/memory68.py --pace_info results/raw/gsm/a4_think_sample.info.json --out results/memory.json || exit 3

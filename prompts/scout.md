@@ -11,6 +11,14 @@ association read as a mechanism; a peripheral application. Propose only question
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
 failure and it is tested against the strongest existing method at matched cost.
 
+**Start from the frontier.** `process/frontier.md` lists, for each goal of the project, the methods that work best now and
+what limits them. A gap is worth proposing only where it moves that frontier: it beats the best method at matched
+cost, explains why it works or where it fails, removes one of its limits, or overturns its assumption (for an
+understanding / measurement goal: changes the conclusion of the strongest account; an observation of ours that the
+best account cannot explain moves the frontier). Check the
+frontier is still current for your gap (search for anything newer than its refresh date); a gap about a method or
+target the frontier has already passed is peripheral. Name the frontier row each gap stands against.
+
 ## Your source (the line at the end says which)
 - **literature**: `literature.md` is the project's map of recent papers in your areas (result, assumption,
   endpoint, what each leaves open, which papers it contradicts) and the searches already made. Do not repeat those

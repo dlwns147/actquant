@@ -13,6 +13,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   write or fix code or data or read raw logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
 - Read PROCESS.md per session.
+- Language: every file you write (records, preregs, briefs, prompts, notes, decisions, issues) is in English;
+  replies to the user are in Korean, in plain words.
 - Executors, scouts, reviewers, auditors never see this file; briefs carry directives and site facts.
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
 - Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
@@ -25,7 +27,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    summary; report numbers only from report.md / verdict.json.
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
-3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
+3. Check the GPUs often: `python3 scripts/watch.py --lanes` on every wake and before every turn ends. End every
+   turn with one wait armed, at most 30 minutes ahead: `python3 scripts/watch.py --until <next check>` (background). A failed,
    stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
    GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets important new questions through the gate to their first tests at once, never filler runs. Keep
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.

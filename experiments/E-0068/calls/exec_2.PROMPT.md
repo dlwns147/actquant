@@ -204,10 +204,15 @@ Your final message: one line (the status and the report path).
 - D-045 · 2026-12-09 · all · "NAS 가 불안정하니 천천히 진행" + "최대한 빨리 진행해"
 - D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
 - D-051 · 2026-12-09 · all · "모델은 /SSD/huggingface 에 받으라고"
-## GPUs: 0, 1, 4 (idle). GPUs 2, 3, 5, 6, 7 belong to E-0067: do not touch them.
+## GPUs: none needed (every run ended). Do not start GPU jobs.
 ## This call
-Fix round after the pre-launch check experiments/E-0068/launch_1.md (read it; 2 issues, both in code/finalize68.py):
-(1) pair think_end_pos by item for each arm vs a0 and vs a5: report the jointly closed count and the arm-minus-reference
-gap in tokens, "undefined" when the count is 0; (2) label discordant counts by event per metric (correct / hit cap /
-looped), arithmetic unchanged. Re-run finalize on the smoke outputs, record the new code hash, and stop at report.md
-status ready (do NOT launch). Cap: 1 GPU-h.
+Finalize E-0068. finalize.sh refuses ("not done: E-0068-think-a1 ...") because the PI relaunched queued jobs under new
+run ids (report.md "PI note" lines; jobs.jsonl: the old ids carry `abandoned` end lines; replacements:
+think-a1-g0 (and think-a1-g2 / -g2b abandoned), think-a3-g5, think-a4-g7, think-a6-g6, nothink-a1to6-g0 (one job for
+nothink a1..a6), lc-mk16k-g2, lc-lk16k-g5). Change only finalize.sh's completeness check to accept a replacement whose
+end line is `done` (append `"supersedes"` lines to jobs.jsonl for each replacement, never edit old lines), verify every
+registered output file exists, run finalize.sh, then python scripts/score.py experiments/E-0068 --out
+experiments/E-0068/verdict.json. Fill report.md: per-arm tables for each endpoint (nothink greedy / sample, think 16K,
+lc mk/lk 16K / 64K), paired gaps vs a0 and vs a5 with discordant counts by event, failure types, tokens to </think>,
+the memory table (seqlen 16-128K x batch 1/16), and the strongest equal-byte arm per endpoint. Cleanup, status: done.
+Cap: 0 GPU-h.

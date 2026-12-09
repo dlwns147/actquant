@@ -21,13 +21,16 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   (more seeds, runs, replication); never judge by the average alone (split by task, model, setting, constraint;
   read outputs, tokens, logits).
 - Models: top / medium at most by default; raise one call only with a reason. Codex never runs code.
+- Language: every file you write (records, preregs, briefs, prompts, notes, decisions, issues) is in English;
+  replies to the user are in Korean, in plain words.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
 1. Read the hook's "# Resume"; missing or only a preview -> run `bash hooks/session-start.sh .`. Files win over any
    summary; report numbers only from report.md / verdict.json.
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
-3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
+3. Check the GPUs often: `python3 scripts/watch.py --lanes` on every wake and before every turn ends. End every
+   turn with one wait armed, at most 30 minutes ahead: `python3 scripts/watch.py --until <next check>` (background). A failed,
    stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
    GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets important new questions through the gate to their first tests at once, never filler runs. Keep
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
@@ -52,6 +55,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: c0bcc00
+- Kit: f4260b3
 - Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->

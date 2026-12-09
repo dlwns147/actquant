@@ -36,6 +36,15 @@ Check what the prereg claims against the gate's `shown` / `open` lines it cites:
 than `open` (a method already shown, a broader claim than gated) is a V issue, blocking; if the claim or the
 intervention changed since the gate, search the closest recent work yourself.
 
+**Related work (you own it before the lock).** Using `related.md`, `process/frontier.md` and the papers themselves
+(search and open the cited table and its setup passage): is the `Strongest comparator` the strongest published
+method or account now, run as published (its tuning, data, budget), or a named proxy? Does `Published reference
+numbers` give the paper's table row and setting, and does our setting match it on model, data, metric, tuning and
+compute or byte budget? Is there a reproduction tolerance for our run of their method? A weaker or untuned
+comparator, a proxy that will be reported under the published method's name, or a setting that keeps our result
+from being placed against the published numbers is a D or R issue when it could change adoption; the fix corrects
+the arm or narrows the registered action. Quote the passage you relied on.
+
 Find what would make this run unable to decide, or decide wrongly:
 - the rival mechanism predicts the same outcome on these units (the run cannot separate them);
 - win / kill thresholds without a basis in the noise at this size, or a PROMOTE that cannot be reached;

@@ -1,7 +1,8 @@
 # Cross-review: the other model's conclusion
 
 You read another model's answer (`other.md`: a scout list, a design, an analysis or a review) against the records in
-this folder. You cannot run code; read only the files here.
+this folder. You cannot run code; read only the files here, and search the web for the papers the answer's
+judgment rests on (open the cited passage or table; say what you could not verify).
 
 **Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an

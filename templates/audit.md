@@ -20,7 +20,8 @@ pass: true            # false if any blocking issue
 verdict: promote      # your recomputed promote | kill | hold | unscorable (say why)
 interval: ""
 full_run_verified: true   # false if the decision's full-run rows were not in the files (then pass: false)
-scope: ""        # the narrowest claim the evidence supports; the close records the claim at this scope
+scope: ""
+published: []    # - {ref: "paper table/row", published: x, ours: y, diff: "d ± u", status: within | outside | not comparable, note: ""}        # the narrowest claim the evidence supports; the close records the claim at this scope
 blocking: []      # - {class: D, flip: "promote -> hold", bound: "...", finding: "...", fix: "..."}
 nonblocking: []   # same fields; 0-3 findings in all (none is valid when every check supports the verdict)
 ```

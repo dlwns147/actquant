@@ -28,8 +28,13 @@ them. A claim holds only where the breakdown supports it; say where it fails.
    Also: the sanity test and the smoke record in results/smoke/ (did the full run use the smoked code?); every
    deviation in code or results from the prereg that could change what the rows compare; figures under results/
    match the numbers.
-3. **Code**: read the scoring and the arm logic; find bugs that could move a number the win / kill rows use.
-4. Fill audit_template.md: per row value and interval, each gate as one pass / fail line under Validity,
+3. **Against published work**: from the prereg's `Published reference numbers`, `related.md` and the papers (search
+   them), identify the arm actually run (its configuration, not its label) and give, for each published reference:
+   published value, our value, difference with its uncertainty, and reproduction status (within tolerance / outside
+   / not comparable: name the setting that differs and the claim that stays open). A reproduction outside tolerance
+   or a proxy reported under the published method's name is a finding (class D or V).
+4. **Code**: read the scoring and the arm logic; find bugs that could move a number the win / kill rows use.
+5. Fill audit_template.md: per row value and interval, each gate as one pass / fail line under Validity,
    citations checked, and what you could not score or check (say so; never guess). Routine checks and record
    housekeeping (stamps, manifests, stdout retention, wording) are those lines, not findings.
 

@@ -121,3 +121,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-09 18:00 kit 174f709 -> 48b2d8a: copied PROCESS.md, prompts/, templates/, hooks/, scripts/ (kit.sh had no site lines); CLAUDE.md Kit + Goal line (Q-015 dense lane). Rows 85d6ccc..6dd884f applied.
 - 2026-12-09 19:15 kit 48b2d8a -> 939f7b0: copied scripts/kit.sh, PROCESS.md (row 5052e9a); our gates since 18:00 (FHO8, dAsX, pi-gaps) have fenced gate blocks, no re-run needed.
 - 2026-12-09 19:25 kit 939f7b0 -> c0bcc00: copied scripts/{kit.sh,literature.py}, PROCESS.md, prompts/ (row 6598085).
+- 2026-12-09 21:50 kit c0bcc00 -> f4260b3: copied PROCESS.md, prompts/, templates/; CLAUDE.md rebuilt (language rule, --lanes every wake); scripts/ (scout_batch.sh, frontier_check.py, watch.py) pending until batch 5XG8 ends; frontier reader started.
