@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 13:49 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 14:45 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 5 · measured GPU-h 272.3 · claims 153 · graveyard 169 · open decisions 10
+Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 22 · measured GPU-h 273.5 · claims 153 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -86,7 +86,7 @@ Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 33 (17 running) |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (5 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -229,7 +229,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 0.00 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 1.18 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 0.47 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |

@@ -79,3 +79,4 @@
 {"run_id": "E-0068-think-a6", "event": "submitted", "pid": 277459, "host": "163f1ef530de"}
 {"run_id": "E-0068-lc-lk64k", "exp": "E-0068", "event": "launch", "launched": "2026-12-09T14:12:33+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "mem_cap_gib": 30.0, "after_pid": 0, "log": "results/logs/E-0068-lc-lk64k.log", "cmd": "python code/lc68.py --gen lk --L 65536 --n 100 --out results/raw/lc", "code_rev": "45ae158c60efb266", "status": "running"}
 {"run_id": "E-0068-lc-lk64k", "event": "submitted", "pid": 277536, "host": "163f1ef530de"}
+{"run_id": "E-0068-nothink-a0", "event": "end", "status": "done", "rc": 0, "start": 1796825552, "end": 1796826545}

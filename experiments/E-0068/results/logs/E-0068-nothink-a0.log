@@ -8,3 +8,12 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"b0": 0, "n": 100, "wall_s": 150.43416714668274, "gen_tokens": 41374, "steps": 1024, "prompt_len": 153, "peak_mem_GiB": 17.601523399353027}
+{"b0": 100, "n": 100, "wall_s": 151.37692046165466, "gen_tokens": 38113, "steps": 1024, "prompt_len": 144, "peak_mem_GiB": 17.538963794708252}
+{"b0": 200, "n": 100, "wall_s": 153.1801311969757, "gen_tokens": 40024, "steps": 1024, "prompt_len": 166, "peak_mem_GiB": 17.691908359527588}
+{"arm": "a0", "desc": "BF16 W, BF16 KV, FP32 state", "arm_spec": {"w": 16, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "nothink", "decoder": "greedy", "max_new": 1024, "bs": 100, "split": "test", "weights": {"key": "bf16", "n_linears": 200}, "sampler": "greedy argmax", "mem_cap_gib": "30", "n": 300, "wall_s": 454.9912188053131, "acc": 0.8966666666666666, "cap_rate": 0.03333333333333333}
+{"b0": 0, "n": 100, "wall_s": 173.16434621810913, "gen_tokens": 42785, "steps": 1024, "prompt_len": 153, "peak_mem_GiB": 17.706766605377197}
+{"b0": 100, "n": 100, "wall_s": 174.49554991722107, "gen_tokens": 41973, "steps": 1024, "prompt_len": 144, "peak_mem_GiB": 17.679251670837402}
+{"b0": 200, "n": 100, "wall_s": 175.87479424476624, "gen_tokens": 41247, "steps": 1024, "prompt_len": 166, "peak_mem_GiB": 17.746506214141846}
+{"arm": "a0", "desc": "BF16 W, BF16 KV, FP32 state", "arm_spec": {"w": 16, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "nothink", "decoder": "sample", "max_new": 1024, "bs": 100, "split": "test", "weights": {"key": "bf16", "n_linears": 200}, "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "mem_cap_gib": "30", "n": 300, "wall_s": 523.5346903800964, "acc": 0.8866666666666667, "cap_rate": 0.043333333333333335}
+EXIT 0 1796826545
