@@ -68,6 +68,9 @@ solve
 - 2026-12-09 · hybrid · "state 저비트도 찾아봐 아니면 W / KV / state 의 메모리 사용량을 분석해봐 seqlen, batch size 등에 따라서"
   - acted on: analytic W / KV / state memory model of Qwen3.5-2B over seqlen and batch (scouts/261209-0520-lowbit-state-uOgL/memory_model.md); byte caps of hybrid experiments name their (batch, seqlen) regime.
 
+- 2026-12-09 · hybrid · "hybrid 모델 weight quant 는 뭐 좋은게 없나? 왜 rtn 쓰는 거임"
+  - acted on: hybrid weights use a calibrated quantizer (the project's AWQ + GPTQ path, as on Transformers; Hadamard-rotation + GPTQ as in Quamba2 / WarpQuant is the next comparator), RTN only as a reference row; E-0061 revised (r1) before data; E-0059's RTN-based findings are flagged as RTN-specific until re-checked.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
