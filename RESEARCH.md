@@ -11,11 +11,11 @@ Updated: 2026-12-09 13:00 KST
 - Runs (04:50 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149 feasibility) -> finalize ->
   audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
   KV4/S8+EF unrun; PACE preset != published config) -> exec_3 fix round on GPU 4 (relabel, PACE matched protocol) -> audit_2. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
-  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 1 / 4 / 5 FREE: batch ka85 (T-2
-  search methods, codex=literature) running -> gate.
+  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 4 E-0054 exec_3. GPU 1 / 5 FREE: ka85 adopted 0 -> next: E-0057 8K
+  done (32K pending) / E-0058 results feed the next batch.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150).
+- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal
