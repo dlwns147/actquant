@@ -1,0 +1,4 @@
+run_ids: E-0058-full
+raw: results/raw/rows_L32768.jsonl results/raw/rows_L8192.jsonl
+exchange_sha256: 06e6e3e01294f747cb8fbae891a0ac0ada731e5eec46c213f7f62ce41492c1cf
+date: 2026-12-09T05:48:02+00:00

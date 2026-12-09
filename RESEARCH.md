@@ -8,8 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-009 answer.
-- Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149 feasibility) -> finalize ->
-  audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
+- Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. E-0058 finalized: KILL (32K: k8 rescues 15 vs prodW 11 of b0's wrong records; producer weights do not beat stored K); audit_1 running. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
   KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
   only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
   4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 / 2 / 5 FREE: batches ie6c (T-1 TF scores) + new T-4 batch (E-0059 Fisher input) (yvoF) -> gates.
