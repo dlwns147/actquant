@@ -89,6 +89,9 @@ solve
 - 2026-12-09 · hybrid · "weight KV는 2~4를 일단 고려해봐 state 는아직 잘몰라서 얼마나 할지 모르겠는데"
   - acted on (PI 19:55): T-4 allocation menu = W {2,3,4} b (AWQ/GPTQ; note E-0061: 2B W2 g128 gave malformed outputs, so W2 needs a stronger quantizer or is a boundary arm), KV {2,3,4} b (KIVI); state width left open and decided by evidence: current menu {GGA@44 4.75 b, GGA@44+PW-S8 5.78 b, PACE48 6.44 b, 8 b} (E-0067: zero-byte Weyl fails below 8 b, buffered ~6 b reaches fp at 8K dev), with C-0155 (E-0072, 6 b anchored + Weyl) and the state-model candidates deciding the lower end.
 
+- 2026-12-09 · hybrid · "2비트의 경우는 AWQ asym clipping 을 쓰는걸 고려해도됨 아니면 autoround 같은 학습형 도 고려해도 되기는 함  일단"
+  - acted on (PI 20:00): W2 arms use AWQ asymmetric + clipping search (and AutoRound, a learned rounding, as the alternative) instead of plain AWQ+GPTQ g128, which gave malformed outputs on 2B (E-0061).
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
