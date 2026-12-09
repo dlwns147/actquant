@@ -1,0 +1,42 @@
+{
+ "writers": [
+  "2.linear_attn.out_proj",
+  "6.linear_attn.out_proj",
+  "10.linear_attn.out_proj",
+  "14.mlp.down_proj",
+  "18.mlp.down_proj",
+  "22.linear_attn.out_proj"
+ ],
+ "summary": {
+  "3": {
+   "red_out_proj": 0.4188191033899784,
+   "red_down_proj": -0.15299949422478676,
+   "writer": "2.linear_attn.out_proj"
+  },
+  "7": {
+   "red_out_proj": 0.5209230855107307,
+   "red_down_proj": 0.030974585562944412,
+   "writer": "6.linear_attn.out_proj"
+  },
+  "11": {
+   "red_out_proj": 0.11780849657952785,
+   "red_down_proj": 0.06340863183140755,
+   "writer": "10.linear_attn.out_proj"
+  },
+  "15": {
+   "red_out_proj": 0.0081854946911335,
+   "red_down_proj": 0.6934690494090319,
+   "writer": "14.mlp.down_proj"
+  },
+  "19": {
+   "red_out_proj": 0.28213395923376083,
+   "red_down_proj": 0.3000476807355881,
+   "writer": "18.mlp.down_proj"
+  },
+  "23": {
+   "red_out_proj": 0.08869027346372604,
+   "red_down_proj": 0.04899286851286888,
+   "writer": "22.linear_attn.out_proj"
+  }
+ }
+}

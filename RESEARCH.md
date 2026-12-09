@@ -12,8 +12,7 @@ Updated: 2026-12-09 13:00 KST
   audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
   KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
   only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
-  4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
-  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 4 E-0054 joint jobs. GPU 1 / 5 FREE: batch ie6c (T-1 Transformer per-benchmark scores) -> gate: ka85 adopted 0 -> next: E-0057 8K
+  4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 / 2 / 5 FREE: batches ie6c (T-1 TF scores) + new T-4 batch (E-0059 Fisher input) -> gates: ka85 adopted 0 -> next: E-0057 8K
   done (32K pending) / E-0058 results feed the next batch.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
@@ -29,6 +28,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- 12-09 · E-0059 done (feasibility C-0150): spike writers recover -0.10 / 0.16 vs output-Fisher 0.86 / 0.58 (layers 0-3) at +4.7% bytes; C-0150 stays parked.
 - 12-09 · E-0051 PASS (audit pass): packed = fake on J (chunked path) and rankings for 20 configs; outputs churn 20-30% on json at equal accuracy.
 - 12-09 · E-0056 HOLD (audit pass): 16 retrieval heads localize copy recovery (0.49 vs random 0.22) but weights tie cache (0.485 vs 0.471); C-0148 refuted.
 - 12-09 · E-0044 KILL (audit_2 pass): targeted key-subspace restores recover <=26% of copy divergences; W_q/W_k restore > key-cache restore; C-0144 refuted.

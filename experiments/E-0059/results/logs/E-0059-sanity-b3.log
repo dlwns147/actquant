@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:36,  8.79it/s]Loading weights:  20%|██        | 65/320 [00:00<00:00, 346.58it/s]Loading weights:  37%|███▋      | 119/320 [00:00<00:00, 424.73it/s]Loading weights:  54%|█████▍    | 172/320 [00:00<00:00, 450.55it/s]Loading weights:  71%|███████   | 226/320 [00:00<00:00, 474.39it/s]Loading weights:  87%|████████▋ | 278/320 [00:00<00:00, 476.27it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 440.34it/s]
+05:02:01 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+05:02:10 {'pid': 'mk59101-0', 'max_abs_d_restoreall': 0.0, 'max_abs_d_base3': 11.671875}
+05:02:17 {'pid': 'mk59101-1', 'max_abs_d_restoreall': 0.0, 'max_abs_d_base3': 10.921875}
+05:02:22 {'pid': 's59001-0', 'max_abs_d_restoreall': 0.0, 'max_abs_d_base3': 13.125}
+05:02:28 {'pid': 's59001-1', 'max_abs_d_restoreall': 0.0, 'max_abs_d_base3': 11.375}
+05:02:28 {"restore_all": {"max": 0.0, "pass": true}, "bytes": {"base_bytes": 557666304.0, "extra": {"spike": 26214400.0, "fisher": 26214400.0, "rand": 26214400.0}, "arms59_extra": {"spike": 26214400.0, "fisher": 26214400.0, "rand": 26214400.0}, "max_diff": 0.0, "group_bytes": 80.0, "pass_": true, "ref_bytes": 1415614464.0, "bf16_bytes": 2745434112.0}, "weight_relerr": {"8": 0.006445966891067516, "3": 0.22685481191899182}}

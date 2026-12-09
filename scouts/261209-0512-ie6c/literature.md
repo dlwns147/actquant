@@ -1,0 +1,112 @@
+# Literature map: per-benchmark search scores for mixed-precision W + KV + pruning allocation of long-context Transformers (Qwen3-8B, Llama-3.1-8B; thesis T-1): what quantity actually drives each benchmark family's accuracy under quantization (retrieval / copy, multi-hop QA, summarization, in-context learning / classification, code) and how to measure it cheaply per configuration without running the benchmark — task-mechanism probes, answer-span vs context-span error, attention-pattern fidelity on task-relevant tokens, decision-boundary statistics, generation-trajectory divergence (outputs change on 20-30% of items while accuracy stays equal); excluding J / JSD reweightings and margin-shift variants (graveyard)
+
+18 papers (newest 2026-12); showing 18. Ids listed here need not be searched again.
+
+- rStation:kv_cache_pareto_frontier/4 (2026-12) Per-step sparse page reads over a low-bit KV cache on a hybrid model: quality-neutral on fresh data, and when they buy throughput
+  - result: Packed K4V4 with 20% of pages read per step differed from dense K4V4 by +0.78 points [0.00,+2.34] on 128 fresh retrieval items and −0.10 [−0.56,+0.34] on 240 fresh LongBench summarization/code items. At 16K it reached 1.19× dense K4V4 throughput at maximum admission.
+  - assumption: Qwen3.5-4B, one SM120 RTX 5090-class GPU, 64-token pages, page 0 and recent BF16 tail retained.
+  - endpoint: Paired generated-answer score differences and tok/s. §§4–5.
+  - open: Mixed 2/4-bit storage missed the three-point noninferiority margin on fresh SQuAD. At 10% reads TREC lost 10–15 points.
+  - contradicts: In this unpacking kernel, two-bit attention was about 30% slower per layer than four-bit. The comparison does not establish a general two-bit compute penalty.
+- arXiv:2612.01782 (2026-12) AlignKV: Exact Evidence Recovery via Future-Use Distillation and Block-Aligned KV Selection
+  - result: At B=512 on Llama-3.1-8B-Instruct, AlignKV recovered 116/128 Flag payloads, versus 19/128 with matched heuristic scoring, 26/128 with ChunkKV, 108/128 with reimplemented LookaheadKV, and 122/128 with FullKV. LookaheadKV led AlignKV on RULER-Test, 85.34 to 84.89.
+  - assumption: The matched ablation holds head allocation and structured block selection fixed. AlignKV learns from full-cache future attention. The LookaheadKV reimplementation skipped training sequences longer than 8,192 tokens.
+  - endpoint: Whole payloads recovered exactly, character accuracy, and benchmark score points. See Table 1 and §§4.2–4.3.
+  - open: Removing five prompt-NLL features reduced Flag recovery to 55/128. Those five features alone recovered 105/128 but scored only 45.97 on a separate RULER diagnostic split. In LongBench, 280/3,750 rows overlapped the training pool. Excluding them changed 47.70 to 47.71.
+  - contradicts: The observed AlignKV–LookaheadKV ordering reverses between Flag and RULER-Test. LongBench also showed no detectable aggregate difference from the three prespecified compressed comparators.
+- arXiv:2611.32873 (2026-11) MXFP4 for LLM Inference: Complementary Post-Training Quantization Techniques and Their Interactions
+  - result: Six LLMs, three formats (MXFP6, MXFP4, NVFP4). MXFP4 gains a lot from rotation and error-correcting PTQ; NVFP4 gains less. Midmax (calibration-free power-of-two scale choice) helps most MXFP4 configs. MXFP6 activations with MXFP4 weights match the in-house BF16 baseline on Llama-3.1-8B. A per-tensor macroscale does not help MXFP4. The abstract gives no numbers.
+  - assumption: Finer scales absorb within-block variation, so rotation matters less for NVFP4
+  - endpoint: Average zero-shot accuracy, 6 LLMs
+  - open: No long-context or retrieval endpoint; no test of whether rotation harm is positional (carrier) rather than format-driven
+  - contradicts: arXiv:2611.26857 (puts rotation harm in RoPE carrier energy, not format)
+- arXiv:2611.09709 (2026-11) RidgeFill: Training-Free Late-Layer Cache Fill for Faster Prefill
+  - result: Cache-splice tests implicated keys on Llama-3.1-8B, and values and recurrent state on Qwen3.5-9B. On Qwen3.8-27B, 16K–120K prefill sped up 1.25–1.31×.
+  - assumption: Late prompt-layer inputs are approximated by fitted maps, changing how multiple cache components are constructed.
+  - endpoint: Retrieval in the approximated region, distant-context token loss and time to first token.
+  - open: Which component carries the error when only the upstream recurrent checkpoint is rounded?
+- arXiv:2610.09827 (2026-10) Dual-QK: Sharp Queries and Flat Keys for Prunable 2-bit KV Caches
+  - result: On Ministral-3-14B, OSCAR beat Dual-QK 85.75% to 83.17% at 16K. Dual-QK led 77.83% to 73.13% at 64K and 71.13% to 65.63% at 128K. On Qwen3-8B, Dual-QK led at all three lengths: 91.88/68.38/57.00% against 73.96/43.04/10.75%.
+  - assumption: Fixed per-layer/head transforms, dynamic 40% query-channel sparsity. Calibration uses 128 × 2,048 WikiText tokens, with separate 8K and 32K inputs to select whitening strength. Dual-QK and OSCAR use 2.34 and 2.28 stored bits per KV element.
+  - endpoint: Table 2, mean accuracy over eight needle subtasks and three data draws. Appendix Tables 12–13 separately compare against prompt-derived ThinK masks.
+  - open: The length sweep applies dynamic query-channel selection. ThinK permanently removes prompt-selected key channels. The appendix gives LongBench means within 0.53 points of KIVI-2 + ThinK, but I found no equivalent length sweep for the ThinK masks.
+  - contradicts: OSCAR’s strong unpruned INT2 results do not guarantee robustness after channel pruning. On the project’s Qwen3-8B and Llama-3.1-8B models, the reported ordering persists. The actual 16K-to-128K reversal is on Ministral.
+- arXiv:2610.03027 (2026-10) Tailoring the Quantization Space for 1-Bit KV Cache Compression
+  - result: On Llama-3.1-8B, TaSQ scored 92.00% at 16K and 93.17% at 64K. NSNQuant scored 86.83% and 82.17%. NovaKV fell from 64.00% to 1.83%, crossing below CQ, which fell from 12.67% to 6.33%.
+  - assumption: TaSQ, NovaKV, and CQ share 64 calibration windows of 2,048 tokens. NSNQuant uses a calibration-free global codebook. Effective K/V rates differ slightly: TaSQ 1.266/1.250, NovaKV 1.375/1.250, CQ 1.250/1.250 bits.
+  - endpoint: Table 3, needle-retrieval accuracy, 200 examples and three seeds per setting. Figure 4c separately reports output length and generation-cap hits on reasoning workloads.
+  - open: Short windows suffice to fit this quantizer. The study does not report a short score predicting the crossover. I could not verify that the same mechanism caused NovaKV’s retrieval loss and reasoning cap hits.
+  - contradicts: NovaKV’s lead over CQ at 16K reverses at 64K despite its higher key rate. TaSQ also outperforms the strongest listed long-context rival, NSNQuant, under this protocol.
+- arXiv:2610.25431 (2026-10) MOSAIC: Multi-Objective Search for Allocating Inference Cache Across LLM Decoder Layers
+  - result: MOSAIC beat uniform allocation in 146/154 reported task–method–budget settings. Against EvolKV it scored higher in 5/6 comparisons using one quarter as many evaluations and 18% fewer GPU-hours per budget.
+  - assumption: The archive is ranked by task score and mean retained tokens per layer. An MLP learns to recognize the nondominated configurations. Differential evolution proposes the configuration with the highest predicted probability of membership. The fixed-budget decoder rounds and redistributes slots to reach the requested total.
+  - endpoint: RULER string-match accuracy, QA F1, summarization ROUGE-L, and code edit similarity. Each LongBench search uses a category mean. The resource unit is retained KV token slots per layer.
+  - open: Stage 2 selects the winning profile on full test data. The reported RULER and LongBench comparisons reuse examples for selection and scoring. The study varies eviction budgets at fixed precision.
+  - contradicts: Directly improves on EvolKV in five reported comparisons, with a particularly important qualification: the fourfold reduction in evaluation count corresponds to an 18% GPU-hour reduction.
+- arXiv:2609.24298 (2026-09) KV-COBRA: KV Cache Compression via Co-Optimized Bit-Rank Allocation
+  - result: Across three dense 7–8B backbones, the attention-KL variant attained the best within-budget WikiText-2 perplexity in 7 of 9 model/budget blocks. In the 4K RULER split sweep, starving keys at one bit per dimension cost 15–30 points.
+  - assumption: Offline SVD bases, rotations and head budgets transfer from 32 WikiText-2 calibration samples. K and V can receive different rank and bit budgets.
+  - endpoint: Bits/dimension, WikiText-2 perplexity, LongBench F1 and RULER-4K accuracy. Tables 4–5 and A11. Timings at 32K–128K measure an attention primitive.
+  - open: The original paper used Llama-3.1-8B, Mistral-7B-v0.3 and Qwen2.5-7B-Instruct. Qwen3.5-4B evidence comes from the independent rStation adapter and rerun.
+  - contradicts: The V-heavy split favored by perplexity reverses on exact retrieval. At two bits for V, Llama and Mistral perplexity exceeded 150 in the reported joint sweep, including comparator KQ-SVD.
+- arXiv:2609.32663 (2026-09) Distance-KV: Exploiting Relative Distance for Efficient Long-Context Inference
+  - result: On Llama-3.1-8B at 128K, the layer/head/distance pattern averaged 63.7 on RULER. A head-only pattern lost 19.2 points and a distance-only pattern lost 51.0 at matched physical retention. Against external compressors, the eight-group mean advantage reached 5.7 points on Llama and 9.3 on Qwen2.5-7B.
+  - assumption: One model-specific offline pattern, frozen across evaluations. Shared-query-head decisions are unioned into physical KV retention in GQA. External baseline configurations have different physical footprints.
+  - endpoint: Table 3 averages 13 tasks for the controlled ablation. Figure 4 averages eight task groups for the external comparison. Appendix C reports individual tasks.
+  - open: The ablation identifies joint dependence on head and distance. It does not identify which layers change weight-bit sensitivity. On Llama Qasper, MoA scored 44.50 and Distance-KV 44.09, with no decomposition into refusals and wrong answers.
+  - contradicts: The matched-retention ablation challenges a head-only allocation of the kind motivated by DuoAttention. It preserves the earlier finding that retrieval heads matter while showing that their useful distance ranges matter too.
+- ACL:2026.findings-acl.1314 (2026-07) Quantize What Counts: More for Keys, Less for Values
+  - result: On Llama-3.1-8B, one-shot GSM8K accuracy was 75.2% for K4V2 and 54.7% for K2V4. With key-only rotation, CoQA F1 was 77.93 and 78.10 respectively.
+  - assumption: The larger key norms and quantization-error advantage derived under the paper’s assumptions motivate prioritizing keys for downstream accuracy.
+  - endpoint: GSM8K answer accuracy and CoQA F1 for whole-model cache configurations. The two reported comparisons use different quantization setups.
+  - open: Whether the small QA reversal is reproducible and attributable to preserving the selected record’s content.
+- arXiv:2606.24033 (2026-06) Block-GTQ: RoPE-Block Rate Allocation for KV-Cache Quantization
+  - result: per-RoPE-block key bits by label-free query-key energy with rate penalties; logit MAE -32-80% vs uniform TQ-MSE on 367 layers; Llama-3.1-8B K2V2 NIAH 70.6→97.4, LongBench-EN 33.7→44.9; R1-Distill-Qwen-7B K3V2 AIME 49.6/38.8 vs fp16 54.2/37.9
+  - assumption: separable blockwise logit-error proxy; energy fixed at calibration
+  - endpoint: logit MAE, NIAH, LongBench-EN, AIME, PPL at 128K
+  - open: whether the optimal allocation depends on deployment length; codecs other than TQ-MSE
+  - contradicts: arXiv:2407.21018 (implied: importance set by model statistics, not by the query)
+- arXiv:2607.05399 (2026-05) Benchmarking KV-Cache Optimizations across Task Quality and System Performance for Long-Context Serving
+  - result: On Llama-3.1-8B-Instruct, CaM led KIVI4 on HotpotQA, 59.80 to 55.99, and on Qasper, 47.32 to 45.42. Their order reversed on MultiNews, 17.56 to 26.95. Full-cache MultiNews scored 27.15 and SnapKV scored 23.04.
+  - assumption: LongBench-style evaluation on Llama and Mistral. Methods were run at their specified settings and realized compression varied by workload. The arXiv submission page dates v1 to May 3 despite the July identifier.
+  - endpoint: QA benchmark points and MultiNews ROUGE points. GovReport was used for system measurements. See Tables 1–2 and 4.
+  - open: Table 2 does not decompose Qasper by answerability or MultiNews by source-fact coverage. TurboQuant summarization was run only once, using a third-party compatible implementation.
+  - contradicts: CaM and KIVI4 reverse order across QA and summarization in the same evaluation. Different realized memory costs prevent an equal-byte interpretation.
+- arXiv:2604.01094 (2026-04) Temporal Dependencies in In-Context Learning: The Role of Induction Heads
+  - result: On Llama-3.1-8B-Instruct, ablating 50 high-induction heads reduced conditional probability of the next recalled item being the original successor from 0.98 to 0.28. Ablating 50 random heads gave 0.90. Differences became apparent from about 10 ablated heads.
+  - assumption: Ordered recall is scored explicitly. A separate diagnostic uses 500 shuffled tokens followed by a repeated cue, so the correct successor and its logit are known.
+  - endpoint: Conditional recall probability at lag +1 on the prompted task. The short diagnostic reads one next-token distribution per input. The published lag curves average 5,000 permutations.
+  - open: Mistral and Gemma did not reliably learn the prompted serial-recall task. The endpoint does not establish exact match of a multi-token JSON value or class identity in semantic ICL.
+  - contradicts: Beats matched random-head ablation for ordered recall. The cited abstractive-ICL literature finds that broader few-shot behavior can emerge with substantially reduced copying, so the findings apply to different tasks.
+- arXiv:2601.07891 (2026-01) KVzap: Fast, Adaptive, and Faithful KV Cache Pruning
+  - result: TREC drove much of Expected Attention's apparent aggregate advantage across 21 LongBench subsets. On Llama-3.1-8B, the linear surrogate also beat the MLP on RULER despite a weaker fit to its teacher.
+  - assumption: Removing excessive examples could explain why pruning helps TREC.
+  - endpoint: Generated task scores and pruning-surrogate fit.
+  - open: The TREC analysis leaves direct competition and cross-demonstration encoding entangled.
+  - contradicts: On Llama, better fit to the KVzip+ teacher ranks the two surrogates in the opposite order from RULER. On Qwen3-8B LCC, keeping a 128-token local window raises the reported score from 28.37 to 62.51, exposing a position dependence the hidden-state score missed.
+- 2025.emnlp-main.1584 (2025-11) LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: At 60% pruning, Figure 1 reports 81.57 accuracy for static norm selection, 80.56 for dynamic ThinK and 84.38 for the original Llama-3.1-8B-Instruct.
+  - assumption: Some key channels retain their relative importance across inputs and context lengths.
+  - endpoint: Long-context task accuracy at fixed pruning ratio.
+  - open: Whether channels on which masks disagree mediate answer errors under joint weight and KV quantization.
+- ACL:2025.emnlp-main.479 (2025-11) Does quantization affect models’ performance on long-context tasks?
+  - result: All five quantization methods performed similarly to BF16 on 8K RULER. At 64K and 128K the BNB-nf4 loss became significant. Averaged over the two long lengths on Llama-3.1-8B, GPTQ-int4 lost 21.2 accuracy points and BNB-nf4 lost 30.7.
+  - assumption: Whole-model methods across five Llama/Qwen checkpoints. Qwen2.5 uses YaRN above 32K. RULER items are constructed with a Llama tokenizer, so actual Qwen token counts differ.
+  - endpoint: Accuracy difference from BF16, Figure 4 and detailed RULER analysis. OneRuler separately defines a no-answer condition with no target and four distractor needles, at 8K, 64K, and 128K.
+  - open: The suggested RoPE explanation was not isolated by intervention. I could not verify length-resolved false-refusal rates on answerable items. Missing-needle accuracy alone cannot give that rate.
+  - contradicts: The near-tie at 8K conceals substantial method separation at longer lengths. The study extends Kurtic et al.’s aggregated quantization comparison. It does not establish disagreement on identical conditions.
+- arXiv:2502.04420 (2025-02) KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference
+  - result: Reports nearly lossless mathematical reasoning at 3.25 average KV bits on Llama-3.1-8B-Instruct and 4.0 on Qwen2.5-7B-Instruct.
+  - assumption: Layerwise attention-output error and precision provide a useful frontier for pruning before offline search.
+  - endpoint: Layerwise relative attention-output error for pruning, downstream reasoning accuracy for selected whole-model configurations.
+  - open: Whether restoring an equal-byte pair discarded by local pruning improves exact answer identity at matched search cost.
+- arXiv:2308.14508 (2023-08) LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding
+  - result: Coverage includes summarization and code completion | evidence: Benchmark construction and model evaluation
+  - assumption: Distinct tasks evaluate distinct capabilities
+  - endpoint: Multitask long-context evaluation
+  - open: Dropping tasks removes capabilities from evaluation
+
+## Searches already made
+
+- KV cache compression failure modes retrieval exact copying summarization benchmark attention pruning evaluation -> Paired failure diagnostics are available. Per-configuration rankings against each task and factual coverage of generated summaries remain unverified.
+- KV cache compression summarization coverage source facts GovReport response query recall eviction -> The verified endpoints are recall of cache positions and reference-summary overlap. Neither counts omitted source facts.

@@ -1,0 +1,115 @@
+START 1796792560 163f1ef530de GPUS=0
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:48,  6.57it/s]Loading weights:  20%|██        | 65/320 [00:00<00:00, 312.89it/s]Loading weights:  38%|███▊      | 120/320 [00:00<00:00, 402.64it/s]Loading weights:  54%|█████▍    | 173/320 [00:00<00:00, 440.43it/s]Loading weights:  70%|███████   | 225/320 [00:00<00:00, 460.66it/s]Loading weights:  86%|████████▌ | 274/320 [00:00<00:00, 466.50it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 415.85it/s]
+05:02:47 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+05:02:47 arm spike base 3 bytes 583880704.0 restored rows 12288
+05:02:47 arm fisher base 3 bytes 583880704.0 restored rows 11601
+05:02:47 arm rand base 3 bytes 583880704.0 restored rows 12288
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+05:03:02 0 mk59101-0 16320 8.6s {'spike': ('corre', '3213883.', 1.0), 'fisher': ('corre', '3213883.', 2.0), 'rand': ('corre', '3213883.', 2.38)}
+05:03:10 1 mk59101-1 16206 8.0s {'spike': ('corre', '8316321.', 3.5), 'fisher': ('corre', '8316321.', 0.75), 'rand': ('corre', '8316321.', 2.5)}
+05:03:17 2 mk59101-2 16278 7.8s {'spike': ('wrong', '3915278.', -0.87), 'fisher': ('corre', '9742980.', 0.5), 'rand': ('wrong', '5344681.', -1.75)}
+05:03:25 3 mk59101-3 16210 7.6s {'spike': ('corre', '2603031.', 0.75), 'fisher': ('corre', '2603031.', 2.5), 'rand': ('corre', '2603031.', 2.75)}
+05:03:33 4 mk59101-4 16157 7.6s {'spike': ('wrong', '8966346.', -3.88), 'fisher': ('corre', '4544339.', 1.25), 'rand': ('wrong', '1253556.', -0.62)}
+05:03:40 5 mk59101-5 16333 7.6s {'spike': ('corre', '3020467.', 4.25), 'fisher': ('corre', '3020467.', 3.5), 'rand': ('corre', '3020467.', 1.87)}
+05:03:48 6 mk59101-6 16187 7.6s {'spike': ('corre', '1539743.', 0.62), 'fisher': ('corre', '1539743.', 4.12), 'rand': ('corre', '1539743.', 3.0)}
+05:03:56 7 mk59101-7 16174 7.7s {'spike': ('corre', '2542390.', 2.75), 'fisher': ('corre', '2542390.', 3.12), 'rand': ('corre', '2542390.', 3.0)}
+05:04:03 8 mk59101-8 16204 7.6s {'spike': ('corre', '8579311.', 5.12), 'fisher': ('corre', '8579311.', 4.75), 'rand': ('corre', '8579311.', 4.0)}
+05:04:11 9 mk59101-9 16147 7.7s {'spike': ('corre', '5021064.', 2.25), 'fisher': ('corre', '5021064.', 3.25), 'rand': ('corre', '5021064.', 2.5)}
+05:04:19 10 mk59101-10 16262 7.7s {'spike': ('corre', '9254858.', 2.62), 'fisher': ('corre', '9254858.', 3.12), 'rand': ('corre', '9254858.', 3.5)}
+05:04:26 11 mk59101-11 16194 7.7s {'spike': ('corre', '1018077.', 1.88), 'fisher': ('corre', '1018077.', 1.12), 'rand': ('corre', '1018077.', 1.12)}
+05:04:34 12 mk59101-12 16190 7.8s {'spike': ('corre', '1046557.', 3.88), 'fisher': ('corre', '1046557.', 1.25), 'rand': ('corre', '1046557.', 1.12)}
+05:04:42 13 mk59101-13 16357 7.8s {'spike': ('wrong', '8568889.', -2.5), 'fisher': ('corre', '9211101.', 1.0), 'rand': ('wrong', '8568889.', -1.88)}
+05:04:49 14 mk59101-14 16226 7.6s {'spike': ('corre', '8298850.', 3.25), 'fisher': ('corre', '8298850.', 5.0), 'rand': ('corre', '8298850.', 2.75)}
+05:04:57 15 mk59101-15 16178 7.6s {'spike': ('corre', '7264046.', 0.38), 'fisher': ('wrong', '6912740.', -0.63), 'rand': ('corre', '7264046.', 0.12)}
+05:05:05 16 mk59101-16 16230 7.7s {'spike': ('corre', '1994911.', 0.5), 'fisher': ('corre', '1994911.', 0.0), 'rand': ('wrong', '7932261.', -0.12)}
+05:05:12 17 mk59101-17 16183 7.6s {'spike': ('corre', '6471453.', 0.38), 'fisher': ('corre', '6471453.', 2.62), 'rand': ('corre', '6471453.', 0.38)}
+05:05:20 18 mk59101-18 16152 7.6s {'spike': ('corre', '3351464.', 2.75), 'fisher': ('corre', '3351464.', 4.25), 'rand': ('corre', '3351464.', 3.25)}
+05:05:28 19 mk59101-19 16246 7.7s {'spike': ('corre', '9569853.', 1.62), 'fisher': ('corre', '9569853.', 1.0), 'rand': ('corre', '9569853.', 1.38)}
+05:05:36 20 mk59101-20 16215 7.8s {'spike': ('corre', '9696429.', 2.88), 'fisher': ('corre', '9696429.', 4.0), 'rand': ('corre', '9696429.', 3.5)}
+05:05:43 21 mk59101-21 16213 7.8s {'spike': ('corre', '4060053.', 1.88), 'fisher': ('corre', '4060053.', 1.5), 'rand': ('corre', '4060053.', 1.5)}
+05:05:51 22 mk59101-22 16240 7.9s {'spike': ('wrong', '8311242.', -0.62), 'fisher': ('corre', '7568208.', 2.12), 'rand': ('corre', '7568208.', 2.12)}
+05:05:59 23 mk59101-23 16238 7.8s {'spike': ('wrong', '3592600.', -2.12), 'fisher': ('corre', '4285853.', 0.75), 'rand': ('wrong', '7132380.', -1.25)}
+05:06:07 24 mk59101-24 16191 7.6s {'spike': ('corre', '9757353.', 3.62), 'fisher': ('corre', '9757353.', 3.12), 'rand': ('corre', '9757353.', 1.38)}
+05:06:14 25 mk59101-25 16265 7.6s {'spike': ('corre', '8042464.', 4.62), 'fisher': ('corre', '8042464.', 2.38), 'rand': ('corre', '8042464.', 2.5)}
+05:06:22 26 mk59101-26 16129 7.7s {'spike': ('corre', '1083299.', 3.5), 'fisher': ('corre', '1083299.', 3.88), 'rand': ('corre', '1083299.', 3.0)}
+05:06:30 27 mk59101-27 16224 7.7s {'spike': ('corre', '5678411.', 3.25), 'fisher': ('corre', '5678411.', 5.62), 'rand': ('corre', '5678411.', 4.12)}
+05:06:37 28 mk59101-28 16305 7.8s {'spike': ('corre', '5064918.', 4.12), 'fisher': ('corre', '5064918.', 3.12), 'rand': ('corre', '5064918.', 3.25)}
+05:06:45 29 mk59101-29 16145 7.6s {'spike': ('corre', '3835458.', 4.0), 'fisher': ('corre', '3835458.', 2.0), 'rand': ('corre', '3835458.', 3.0)}
+05:06:53 30 mk59101-30 16230 7.7s {'spike': ('corre', '4163731.', 0.0), 'fisher': ('corre', '4163731.', 2.75), 'rand': ('corre', '4163731.', 1.38)}
+05:07:00 31 mk59101-31 16209 7.8s {'spike': ('corre', '1187991.', 2.25), 'fisher': ('corre', '1187991.', 2.88), 'rand': ('corre', '1187991.', 1.5)}
+05:07:08 32 mk59101-32 16205 7.9s {'spike': ('corre', '8212342.', 4.25), 'fisher': ('corre', '8212342.', 1.25), 'rand': ('corre', '8212342.', 2.88)}
+05:07:16 33 mk59101-33 16287 7.9s {'spike': ('corre', '6139411.', 0.5), 'fisher': ('corre', '6139411.', 1.75), 'rand': ('corre', '6139411.', 2.88)}
+05:07:24 34 mk59101-34 16200 7.6s {'spike': ('corre', '4777013.', 0.25), 'fisher': ('corre', '4777013.', 1.75), 'rand': ('corre', '4777013.', 0.12)}
+05:07:31 35 mk59101-35 16237 7.6s {'spike': ('corre', '9106040.', 0.25), 'fisher': ('corre', '9106040.', 2.25), 'rand': ('corre', '9106040.', 1.25)}
+05:07:39 36 mk59101-36 16173 7.7s {'spike': ('malfo', '9924506.', -0.5), 'fisher': ('corre', '4924506.', 3.38), 'rand': ('corre', '4924506.', 3.12)}
+05:07:47 37 mk59101-37 16269 7.8s {'spike': ('corre', '1594055.', 0.38), 'fisher': ('corre', '1594055.', 2.12), 'rand': ('corre', '1594055.', 0.38)}
+05:07:54 38 mk59101-38 16201 7.5s {'spike': ('corre', '5627937.', 1.87), 'fisher': ('corre', '5627937.', 1.88), 'rand': ('corre', '5627937.', 1.87)}
+05:08:02 39 mk59101-39 16290 7.7s {'spike': ('corre', '1172991.', 0.75), 'fisher': ('corre', '1172991.', 3.12), 'rand': ('corre', '1172991.', 2.5)}
+05:08:10 40 mk59101-40 16223 7.8s {'spike': ('corre', '5322394.', 4.88), 'fisher': ('corre', '5322394.', 4.0), 'rand': ('corre', '5322394.', 2.62)}
+05:08:18 41 mk59101-41 16249 7.8s {'spike': ('corre', '1246398.', 2.12), 'fisher': ('corre', '1246398.', 2.75), 'rand': ('corre', '1246398.', 2.25)}
+05:08:25 42 mk59101-42 16272 7.8s {'spike': ('corre', '8601777.', 3.5), 'fisher': ('corre', '8601777.', 4.38), 'rand': ('corre', '8601777.', 4.5)}
+05:08:33 43 mk59101-43 16376 7.8s {'spike': ('corre', '8258297.', 3.5), 'fisher': ('corre', '8258297.', 3.38), 'rand': ('corre', '8258297.', 4.12)}
+05:08:41 44 mk59101-44 16330 7.9s {'spike': ('corre', '5663776.', 1.88), 'fisher': ('corre', '5663776.', 2.12), 'rand': ('corre', '5663776.', 0.88)}
+05:08:49 45 mk59101-45 16255 7.7s {'spike': ('wrong', '5857036.', -0.38), 'fisher': ('corre', '2804395.', 0.12), 'rand': ('wrong', '1592724.', 0.0)}
+05:08:57 46 mk59101-46 16451 7.8s {'spike': ('wrong', '8336090.', -0.5), 'fisher': ('corre', '4656490.', 0.5), 'rand': ('corre', '4656490.', 1.0)}
+05:09:04 47 mk59101-47 16239 7.6s {'spike': ('corre', '6624231.', 2.25), 'fisher': ('corre', '6624231.', 2.62), 'rand': ('corre', '6624231.', 2.25)}
+05:09:12 48 mk59101-48 16218 7.8s {'spike': ('corre', '2649820.', 1.12), 'fisher': ('corre', '2649820.', 0.12), 'rand': ('wrong', '8368487.', -1.25)}
+05:09:19 49 mk59101-49 16195 7.1s {'spike': ('wrong', '4062214.', -3.0), 'fisher': ('corre', '2633191.', 0.12), 'rand': ('wrong', '3556557.', -2.25)}
+05:09:25 50 mk59101-50 16252 6.1s {'spike': ('corre', '2563643.', 2.25), 'fisher': ('corre', '2563643.', 4.25), 'rand': ('corre', '2563643.', 2.75)}
+05:09:31 51 mk59101-51 16246 6.1s {'spike': ('corre', '8904187.', 1.0), 'fisher': ('corre', '8904187.', 2.75), 'rand': ('corre', '8904187.', 0.25)}
+05:09:37 52 mk59101-52 16280 6.1s {'spike': ('corre', '6503134.', 2.62), 'fisher': ('corre', '6503134.', 3.38), 'rand': ('corre', '6503134.', 2.62)}
+05:09:44 53 mk59101-53 16274 6.1s {'spike': ('corre', '6347817.', 1.0), 'fisher': ('corre', '6347817.', 1.75), 'rand': ('corre', '6347817.', 1.38)}
+05:09:50 54 mk59101-54 16201 6.1s {'spike': ('corre', '3385956.', 2.75), 'fisher': ('corre', '3385956.', 1.25), 'rand': ('corre', '3385956.', 3.25)}
+05:09:56 55 mk59101-55 16288 6.1s {'spike': ('wrong', '5912769.', -0.12), 'fisher': ('corre', '3478501.', 3.75), 'rand': ('corre', '3478501.', 0.88)}
+05:10:02 56 mk59101-56 16331 6.1s {'spike': ('wrong', '7389218.', -1.5), 'fisher': ('wrong', '3002747.', -1.38), 'rand': ('corre', '1386121.', 0.12)}
+05:10:08 57 mk59101-57 16283 6.1s {'spike': ('corre', '9098614.', 1.5), 'fisher': ('corre', '9098614.', 2.38), 'rand': ('corre', '9098614.', 2.25)}
+05:10:14 58 mk59101-58 16343 6.2s {'spike': ('corre', '5691967.', 2.88), 'fisher': ('corre', '5691967.', 2.5), 'rand': ('corre', '5691967.', 3.5)}
+05:10:20 59 mk59101-59 16218 6.1s {'spike': ('corre', '1658680.', 3.5), 'fisher': ('corre', '1658680.', 2.38), 'rand': ('corre', '1658680.', 3.0)}
+05:10:26 60 mk59101-60 16233 6.1s {'spike': ('corre', '3399640.', 3.88), 'fisher': ('corre', '3399640.', 5.62), 'rand': ('corre', '3399640.', 4.25)}
+05:10:33 61 mk59101-61 16201 6.2s {'spike': ('corre', '4174767.', 3.62), 'fisher': ('corre', '4174767.', 2.75), 'rand': ('corre', '4174767.', 0.62)}
+05:10:39 62 mk59101-62 16336 6.1s {'spike': ('wrong', '5375334.', -1.12), 'fisher': ('corre', '6986014.', 2.0), 'rand': ('wrong', '5375334.', 0.0)}
+05:10:45 63 mk59101-63 16349 6.1s {'spike': ('corre', '4992990.', 1.25), 'fisher': ('corre', '4992990.', 0.5), 'rand': ('corre', '4992990.', 0.5)}
+05:10:51 64 mk59101-64 16246 6.1s {'spike': ('wrong', '8421114.', -1.0), 'fisher': ('corre', '6525245.', 3.62), 'rand': ('corre', '6525245.', 1.87)}
+05:10:57 65 mk59101-65 16175 6.1s {'spike': ('corre', '6380181.', 0.38), 'fisher': ('corre', '6380181.', 4.38), 'rand': ('corre', '6380181.', 2.88)}
+05:11:03 66 mk59101-66 16262 6.1s {'spike': ('wrong', '6306855.', -0.12), 'fisher': ('corre', '4790831.', 1.38), 'rand': ('corre', '4790831.', 0.62)}
+05:11:09 67 mk59101-67 16347 6.0s {'spike': ('corre', '8716528.', 0.75), 'fisher': ('corre', '8716528.', 2.0), 'rand': ('corre', '8716528.', 2.12)}
+05:11:15 68 mk59101-68 16374 6.1s {'spike': ('corre', '8295994.', 1.5), 'fisher': ('corre', '8295994.', 2.88), 'rand': ('wrong', '3411886.', -0.37)}
+05:11:21 69 mk59101-69 16301 6.2s {'spike': ('wrong', '5194655.', 0.0), 'fisher': ('corre', '9829267.', 1.5), 'rand': ('wrong', '5194655.', -1.75)}
+05:11:28 70 mk59101-70 16228 6.1s {'spike': ('corre', '2183002.', 0.38), 'fisher': ('corre', '2183002.', 1.75), 'rand': ('corre', '2183002.', 1.0)}
+05:11:34 71 mk59101-71 16233 6.2s {'spike': ('corre', '6355144.', 3.5), 'fisher': ('corre', '6355144.', 4.0), 'rand': ('corre', '6355144.', 3.25)}
+05:11:40 72 mk59101-72 16181 6.1s {'spike': ('wrong', '3496718.', -1.25), 'fisher': ('corre', '7249737.', 0.62), 'rand': ('corre', '7249737.', 0.25)}
+05:11:46 73 mk59101-73 16160 6.1s {'spike': ('corre', '6648258.', 1.38), 'fisher': ('corre', '6648258.', 2.25), 'rand': ('corre', '6648258.', 1.88)}
+05:11:52 74 mk59101-74 16138 6.1s {'spike': ('corre', '8702901.', 2.88), 'fisher': ('corre', '8702901.', 3.0), 'rand': ('corre', '8702901.', 2.5)}
+05:11:58 75 mk59101-75 16230 6.1s {'spike': ('corre', '8888342.', 0.88), 'fisher': ('malfo', '888342.', 1.12), 'rand': ('corre', '8888342.', 1.75)}
+05:12:04 76 mk59101-76 16289 6.2s {'spike': ('corre', '6398638.', 1.62), 'fisher': ('corre', '6398638.', 4.5), 'rand': ('corre', '6398638.', 2.25)}
+05:12:11 77 mk59101-77 16150 6.2s {'spike': ('corre', '7785432.', 1.12), 'fisher': ('corre', '7785432.', 2.25), 'rand': ('corre', '7785432.', 1.38)}
+05:12:17 78 mk59101-78 16187 6.2s {'spike': ('malfo', '1530166.', -0.62), 'fisher': ('corre', '5810166.', 1.12), 'rand': ('corre', '5810166.', 0.75)}
+05:12:23 79 mk59101-79 16188 6.3s {'spike': ('corre', '4376493.', 2.5), 'fisher': ('corre', '4376493.', 2.0), 'rand': ('corre', '4376493.', 1.5)}
+05:12:29 80 mk59101-80 16333 6.2s {'spike': ('wrong', '5051195.', -0.62), 'fisher': ('corre', '3843396.', 3.12), 'rand': ('corre', '3843396.', 2.88)}
+05:12:36 81 mk59101-81 16701 6.4s {'spike': ('corre', '4205541.', 1.5), 'fisher': ('corre', '4205541.', 2.62), 'rand': ('corre', '4205541.', 1.12)}
+05:12:42 82 mk59101-82 16198 6.2s {'spike': ('wrong', '5333807.', -0.38), 'fisher': ('corre', '4745326.', 0.0), 'rand': ('corre', '4745326.', 0.62)}
+05:12:48 83 mk59101-83 16289 6.3s {'spike': ('corre', '8210804.', 3.88), 'fisher': ('corre', '8210804.', 4.25), 'rand': ('corre', '8210804.', 3.62)}
+05:12:55 84 mk59101-84 16399 6.3s {'spike': ('corre', '1879233.', 3.5), 'fisher': ('corre', '1879233.', 3.75), 'rand': ('corre', '1879233.', 4.25)}
+05:13:01 85 mk59101-85 16308 6.2s {'spike': ('corre', '7315376.', 3.12), 'fisher': ('corre', '7315376.', 1.5), 'rand': ('corre', '7315376.', 2.88)}
+05:13:07 86 mk59101-86 16162 6.2s {'spike': ('corre', '5288948.', 2.25), 'fisher': ('corre', '5288948.', 4.38), 'rand': ('corre', '5288948.', 2.88)}
+05:13:13 87 mk59101-87 16152 6.2s {'spike': ('corre', '3755892.', 1.0), 'fisher': ('corre', '3755892.', 3.5), 'rand': ('corre', '3755892.', 0.5)}
+05:13:19 88 mk59101-88 16248 6.2s {'spike': ('corre', '2673696.', 0.88), 'fisher': ('corre', '2673696.', 2.5), 'rand': ('corre', '2673696.', 2.0)}
+05:13:26 89 mk59101-89 16248 6.2s {'spike': ('corre', '5947675.', 5.0), 'fisher': ('corre', '5947675.', 3.5), 'rand': ('corre', '5947675.', 2.88)}
+05:13:32 90 mk59101-90 16243 6.3s {'spike': ('corre', '8531239.', 2.0), 'fisher': ('corre', '8531239.', 1.75), 'rand': ('corre', '8531239.', 1.75)}
+05:13:38 91 mk59101-91 16207 6.3s {'spike': ('corre', '8372196.', 4.0), 'fisher': ('corre', '8372196.', 3.62), 'rand': ('corre', '8372196.', 3.75)}
+05:13:44 92 mk59101-92 16271 6.2s {'spike': ('wrong', '7423687.', -1.25), 'fisher': ('corre', '1078029.', 0.5), 'rand': ('corre', '1078029.', 0.12)}
+05:13:51 93 mk59101-93 16165 6.2s {'spike': ('corre', '1831152.', 2.75), 'fisher': ('corre', '1831152.', 4.38), 'rand': ('corre', '1831152.', 3.38)}
+05:13:57 94 mk59101-94 16313 6.2s {'spike': ('corre', '1055519.', 2.0), 'fisher': ('corre', '1055519.', 2.88), 'rand': ('wrong', '5380663.', -0.25)}
+05:14:03 95 mk59101-95 16168 6.2s {'spike': ('wrong', '8978649.', -2.38), 'fisher': ('corre', '2339589.', 2.38), 'rand': ('corre', '2339589.', 1.0)}
+05:14:09 96 mk59101-96 16304 6.2s {'spike': ('corre', '2172925.', 0.5), 'fisher': ('corre', '2172925.', 1.5), 'rand': ('wrong', '8229313.', -0.38)}
+05:14:15 97 mk59101-97 16204 6.2s {'spike': ('wrong', '8206222.', -0.38), 'fisher': ('corre', '5905719.', 2.88), 'rand': ('corre', '5905719.', 1.12)}
+05:14:22 98 mk59101-98 16218 6.3s {'spike': ('wrong', '3558153.', -0.88), 'fisher': ('corre', '2872319.', 1.12), 'rand': ('wrong', '3558153.', -0.38)}
+05:14:28 99 mk59101-99 16481 6.3s {'spike': ('corre', '4311713.', 2.5), 'fisher': ('corre', '4311713.', 3.5), 'rand': ('corre', '4311713.', 2.62)}
+05:14:28 done 100
+EXIT 0 1796793270

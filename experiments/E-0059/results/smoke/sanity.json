@@ -1,0 +1,51 @@
+{
+ "restore_all": {
+  "rows": [
+   {
+    "pid": "mk59101-0",
+    "max_abs_d_restoreall": 0.0,
+    "max_abs_d_base3": 11.671875
+   },
+   {
+    "pid": "mk59101-1",
+    "max_abs_d_restoreall": 0.0,
+    "max_abs_d_base3": 10.921875
+   },
+   {
+    "pid": "s59001-0",
+    "max_abs_d_restoreall": 0.0,
+    "max_abs_d_base3": 13.125
+   },
+   {
+    "pid": "s59001-1",
+    "max_abs_d_restoreall": 0.0,
+    "max_abs_d_base3": 11.375
+   }
+  ],
+  "max": 0.0,
+  "tol": 0.001,
+  "pass_": true
+ },
+ "bytes": {
+  "base_bytes": 557666304.0,
+  "extra": {
+   "spike": 26214400.0,
+   "fisher": 26214400.0,
+   "rand": 26214400.0
+  },
+  "arms59_extra": {
+   "spike": 26214400.0,
+   "fisher": 26214400.0,
+   "rand": 26214400.0
+  },
+  "max_diff": 0.0,
+  "group_bytes": 80.0,
+  "pass_": true,
+  "ref_bytes": 1415614464.0,
+  "bf16_bytes": 2745434112.0
+ },
+ "weight_relerr": {
+  "8": 0.006445966891067516,
+  "3": 0.22685481191899182
+ }
+}

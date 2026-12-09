@@ -1,0 +1,41 @@
+START 1796792145 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:36,  8.77it/s]Loading weights:  18%|█▊        | 58/320 [00:00<00:00, 320.64it/s]Loading weights:  32%|███▎      | 104/320 [00:00<00:00, 380.45it/s]Loading weights:  48%|████▊     | 153/320 [00:00<00:00, 414.37it/s]Loading weights:  64%|██████▍   | 205/320 [00:00<00:00, 447.70it/s]Loading weights:  80%|████████  | 257/320 [00:00<00:00, 469.27it/s]Loading weights:  96%|█████████▌| 307/320 [00:00<00:00, 473.91it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 425.72it/s]
+04:55:51 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+04:56:05 0 mk59201-0 16363 nll 1.513 12.6s peak 10.5G
+04:56:17 1 mk59201-1 16278 nll 4.089 12.2s peak 10.5G
+04:56:29 2 mk59201-2 16339 nll 2.660 11.9s peak 10.5G
+04:56:41 3 mk59201-3 16200 nll 0.414 12.0s peak 10.5G
+04:56:54 4 mk59201-4 16319 nll 1.021 12.2s peak 10.5G
+04:57:06 5 mk59201-5 16398 nll 1.302 12.0s peak 10.5G
+04:57:18 6 mk59201-6 16549 nll 0.378 12.1s peak 10.5G
+04:57:31 7 mk59201-7 16327 nll 2.049 13.0s peak 10.5G
+04:57:52 8 mk59201-8 16375 nll 1.023 20.8s peak 10.5G
+04:58:12 9 mk59201-9 16220 nll 0.509 20.4s peak 10.5G
+04:58:33 10 mk59201-10 16248 nll 0.564 20.5s peak 10.5G
+04:58:53 11 mk59201-11 16211 nll 1.340 20.4s peak 10.5G
+04:59:15 12 mk59201-12 16439 nll 0.317 21.0s peak 10.5G
+04:59:35 13 mk59201-13 16344 nll 1.261 20.7s peak 10.5G
+04:59:56 14 mk59201-14 16324 nll 2.720 20.7s peak 10.5G
+05:00:17 15 mk59201-15 16323 nll 0.781 20.8s peak 10.5G
+05:00:22 16 s59002-0 7846 nll 2.101 4.7s peak 10.5G
+05:00:27 17 s59002-1 7816 nll 3.344 5.1s peak 10.5G
+05:00:32 18 s59002-2 7518 nll 3.918 4.7s peak 10.5G
+05:00:37 19 s59002-3 7918 nll 4.411 5.1s peak 10.5G
+05:00:42 20 s59002-4 8021 nll 1.577 5.3s peak 10.5G
+05:00:47 21 s59002-5 7910 nll 1.633 5.1s peak 10.5G
+05:00:52 22 s59002-6 7757 nll 10.688 4.6s peak 10.5G
+05:00:57 23 s59002-7 7818 nll 1.232 5.1s peak 10.5G
+05:01:02 24 s59002-8 7931 nll 5.191 5.1s peak 10.5G
+05:01:07 25 s59002-9 7841 nll 4.302 5.1s peak 10.5G
+05:01:12 26 s59002-10 7823 nll 1.435 5.1s peak 10.5G
+05:01:17 27 s59002-11 7724 nll 4.877 5.0s peak 10.5G
+05:01:22 28 s59002-12 7653 nll 1.268 4.6s peak 10.5G
+05:01:27 29 s59002-13 7532 nll 6.508 4.7s peak 10.5G
+05:01:32 30 s59002-14 7758 nll 1.773 5.0s peak 10.5G
+05:01:37 31 s59002-15 7678 nll 8.271 4.9s peak 10.5G
+05:01:37 done 351 s peak 10.5 GB
+EXIT 0 1796792498

@@ -1,0 +1,115 @@
+START 1796792238 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:32,  9.82it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:00, 306.31it/s]Loading weights:  32%|███▎      | 104/320 [00:00<00:00, 398.19it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 427.02it/s]Loading weights:  62%|██████▎   | 200/320 [00:00<00:00, 443.86it/s]Loading weights:  78%|███████▊  | 249/320 [00:00<00:00, 456.87it/s]Loading weights:  92%|█████████▏| 295/320 [00:00<00:00, 447.30it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 415.51it/s]
+04:57:25 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+04:57:25 arm bf16 base 16 bytes 2745434112.0 restored rows 0
+04:57:25 arm ref base 8 bytes 1415614464.0 restored rows 0
+04:57:25 arm base3 base 3 bytes 557666304.0 restored rows 0
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+04:57:34 0 s59001-0 7715 6.1s {'bf16': ('corre', ' fancy salmon.', 9.88), 'ref': ('corre', ' fancy salmon.', 9.94), 'base3': ('malfo', ' 11.', -2.38)}
+04:57:40 1 s59001-1 7873 5.9s {'bf16': ('corre', ' clean bat.', 11.75), 'ref': ('corre', ' clean bat.', 12.0), 'base3': ('corre', ' **clean bat**.', 2.5)}
+04:57:45 2 s59001-2 7576 5.4s {'bf16': ('corre', ' white owl.', 8.5), 'ref': ('corre', ' white owl.', 9.0), 'base3': ('corre', ' white owl.', 3.88)}
+04:57:51 3 s59001-3 7874 6.0s {'bf16': ('corre', ' cheap chicken.', 6.38), 'ref': ('corre', ' cheap chicken.', 6.38), 'base3': ('corre', ' **cheap chicken', 1.38)}
+04:57:58 4 s59001-4 7577 6.5s {'bf16': ('corre', ' polite camel.', 10.38), 'ref': ('corre', ' polite camel.', 10.5), 'base3': ('malfo', ' not clear from ', -6.81)}
+04:58:03 5 s59001-5 7623 5.4s {'bf16': ('corre', ' silver hare.', 10.19), 'ref': ('corre', ' silver hare.', 10.25), 'base3': ('corre', ' silver hare.', 1.63)}
+04:58:09 6 s59001-6 7737 6.0s {'bf16': ('corre', ' long rabbit.', 5.25), 'ref': ('corre', ' long rabbit.', 5.5), 'base3': ('malfo', ' not a value tha', -0.06)}
+04:58:14 7 s59001-7 7578 4.9s {'bf16': ('corre', ' sweet bat.', 10.06), 'ref': ('corre', ' sweet bat.', 10.12), 'base3': ('malfo', ' **warm**.', -3.88)}
+04:58:20 8 s59001-8 7688 5.4s {'bf16': ('corre', ' square moth.', 9.88), 'ref': ('corre', ' square moth.', 10.31), 'base3': ('malfo', ' **square**.', 2.0)}
+04:58:25 9 s59001-9 7752 5.4s {'bf16': ('corre', ' hidden puppy.', 10.25), 'ref': ('corre', ' hidden puppy.', 10.38), 'base3': ('malfo', ' **copper**.', -4.37)}
+04:58:31 10 s59001-10 7597 5.6s {'bf16': ('corre', ' huge carp.', 9.31), 'ref': ('corre', ' huge carp.', 9.38), 'base3': ('malfo', ' a large fish.', -0.38)}
+04:58:36 11 s59001-11 7655 5.6s {'bf16': ('corre', ' thick eagle.', 7.25), 'ref': ('corre', ' thick eagle.', 7.38), 'base3': ('malfo', ' **small**.', 0.12)}
+04:58:42 12 s59001-12 7778 5.4s {'bf16': ('corre', ' mighty ant.', 10.12), 'ref': ('corre', ' mighty ant.', 10.06), 'base3': ('malfo', ' **ice**.**', -8.0)}
+04:58:47 13 s59001-13 7755 5.5s {'bf16': ('corre', ' simple rat.', 2.62), 'ref': ('corre', ' simple rat.', 2.75), 'base3': ('malfo', ' **yellow cat**.', -2.44)}
+04:58:53 14 s59001-14 7587 5.5s {'bf16': ('corre', ' violet whale.', 7.81), 'ref': ('corre', ' violet whale.', 7.94), 'base3': ('corre', ' **violet whale*', 0.81)}
+04:58:58 15 s59001-15 7590 4.9s {'bf16': ('corre', ' big beetle.', 11.88), 'ref': ('corre', ' big beetle.', 12.38), 'base3': ('corre', ' big beetle.', 3.25)}
+04:59:03 16 s59001-16 7578 5.5s {'bf16': ('corre', ' rich vole.', 7.12), 'ref': ('corre', ' rich vole.', 7.0), 'base3': ('corre', ' **rich vole**.', 4.31)}
+04:59:09 17 s59001-17 7640 5.4s {'bf16': ('corre', ' kind puppy.', 8.5), 'ref': ('corre', ' kind puppy.', 8.75), 'base3': ('corre', ' kind puppy.', 6.75)}
+04:59:14 18 s59001-18 7549 5.1s {'bf16': ('corre', ' long goat.', 9.81), 'ref': ('corre', ' long goat.', 9.94), 'base3': ('corre', ' long goat.', 3.5)}
+04:59:19 19 s59001-19 7641 5.3s {'bf16': ('corre', ' purple bass.', 8.0), 'ref': ('corre', ' purple bass.', 8.12), 'base3': ('malfo', ' not provided in', -1.5)}
+04:59:25 20 s59001-20 7725 5.6s {'bf16': ('corre', ' poor wolf.', 8.69), 'ref': ('corre', ' poor wolf.', 9.12), 'base3': ('wrong', ' **warm frog**.', -1.44)}
+04:59:30 21 s59001-21 7732 5.6s {'bf16': ('corre', ' copper eagle.', 9.38), 'ref': ('corre', ' copper eagle.', 9.56), 'base3': ('corre', ' **copper eagle*', 2.5)}
+04:59:36 22 s59001-22 7601 5.2s {'bf16': ('corre', ' dusty seal.', 8.0), 'ref': ('corre', ' dusty seal.', 8.31), 'base3': ('corre', ' **dusty seal**.', -3.88)}
+04:59:41 23 s59001-23 7576 5.2s {'bf16': ('corre', ' free duck.', 5.38), 'ref': ('corre', ' free duck.', 5.62), 'base3': ('corre', ' free duck.', 5.25)}
+04:59:46 24 s59001-24 7624 5.4s {'bf16': ('corre', ' rapid flea.', 8.0), 'ref': ('corre', ' rapid flea.', 8.0), 'base3': ('corre', ' rapid flea.', 2.44)}
+04:59:52 25 s59001-25 7690 5.4s {'bf16': ('corre', ' free carp.', 7.12), 'ref': ('corre', ' free carp.', 7.62), 'base3': ('corre', ' **free carp**.', 2.0)}
+04:59:57 26 s59001-26 7489 5.1s {'bf16': ('corre', ' small mouse.', 8.0), 'ref': ('corre', ' small mouse.', 7.69), 'base3': ('malfo', ' a human.', -0.19)}
+05:00:02 27 s59001-27 7652 5.2s {'bf16': ('corre', ' smooth bull.', 10.88), 'ref': ('corre', ' smooth bull.', 10.88), 'base3': ('malfo', ' **smoothing**.', 0.94)}
+05:00:08 28 s59001-28 7759 5.8s {'bf16': ('corre', ' rich ape.', 6.12), 'ref': ('corre', ' rich ape.', 6.0), 'base3': ('malfo', ' **red**.', -1.5)}
+05:00:13 29 s59001-29 7526 5.2s {'bf16': ('corre', ' hollow kitten.', 8.88), 'ref': ('corre', ' hollow kitten.', 9.0), 'base3': ('wrong', ' **simple lizard', -6.87)}
+05:00:19 30 s59001-30 7653 5.7s {'bf16': ('wrong', ' fiery mare.', -2.12), 'ref': ('wrong', ' fiery mare.', -1.12), 'base3': ('malfo', ' **grand**.', -4.56)}
+05:00:24 31 s59001-31 7612 5.4s {'bf16': ('corre', ' deep hare.', 9.06), 'ref': ('corre', ' deep hare.', 8.94), 'base3': ('corre', ' deep hare.', 4.44)}
+05:00:29 32 s59001-32 7581 5.4s {'bf16': ('corre', ' pink carp.', 11.12), 'ref': ('corre', ' pink carp.', 11.44), 'base3': ('wrong', ' **copper horse*', -2.69)}
+05:00:35 33 s59001-33 7990 5.3s {'bf16': ('corre', ' simple lizard.', 5.75), 'ref': ('corre', ' simple lizard.', 5.62), 'base3': ('corre', ' simple lizard.', 2.25)}
+05:00:40 34 s59001-34 7780 5.7s {'bf16': ('corre', ' strong cat.', 7.88), 'ref': ('corre', ' strong cat.', 7.62), 'base3': ('wrong', ' **gray flea**.', -0.87)}
+05:00:46 35 s59001-35 7634 5.5s {'bf16': ('corre', ' silent eagle.', 6.62), 'ref': ('corre', ' silent eagle.', 6.5), 'base3': ('wrong', ' **silver owl**.', -4.44)}
+05:00:52 36 s59001-36 7633 6.4s {'bf16': ('corre', ' amber vole.', 6.75), 'ref': ('corre', ' amber vole.', 6.5), 'base3': ('malfo', ' not explicitly ', 0.75)}
+05:00:58 37 s59001-37 7709 5.7s {'bf16': ('corre', ' strong calf.', 10.31), 'ref': ('corre', ' strong calf.', 10.56), 'base3': ('malfo', ' **64**.', 0.25)}
+05:01:04 38 s59001-38 7764 5.5s {'bf16': ('corre', ' square shark.', 11.0), 'ref': ('corre', ' square shark.', 11.0), 'base3': ('corre', ' **square shark*', 3.25)}
+05:01:09 39 s59001-39 7603 5.3s {'bf16': ('corre', ' steady pig.', 4.62), 'ref': ('corre', ' steady pig.', 4.75), 'base3': ('malfo', ' **copper**.', -2.75)}
+05:01:14 40 s59001-40 7636 5.4s {'bf16': ('corre', ' clever bee.', 8.94), 'ref': ('corre', ' clever bee.', 8.75), 'base3': ('wrong', ' **purple pigeon', -3.06)}
+05:01:20 41 s59001-41 7656 5.5s {'bf16': ('corre', ' small owl.', 8.81), 'ref': ('corre', ' small owl.', 9.25), 'base3': ('malfo', ' water.', -0.81)}
+05:01:25 42 s59001-42 7553 5.5s {'bf16': ('corre', ' snowy flea.', 10.56), 'ref': ('corre', ' snowy flea.', 10.62), 'base3': ('malfo', ' **grape**.', -2.25)}
+05:01:31 43 s59001-43 7868 5.6s {'bf16': ('corre', ' brown crow.', 9.06), 'ref': ('corre', ' brown crow.', 9.38), 'base3': ('malfo', ' **copper**.', -0.38)}
+05:01:36 44 s59001-44 7617 5.4s {'bf16': ('corre', ' clean ant.', 11.25), 'ref': ('corre', ' clean ant.', 11.31), 'base3': ('corre', ' clean ant.', 3.69)}
+05:01:41 45 s59001-45 7555 4.5s {'bf16': ('corre', ' calm elephant.', 9.25), 'ref': ('corre', ' calm elephant.', 9.31), 'base3': ('malfo', ' not the value o', 0.81)}
+05:01:45 46 s59001-46 7575 4.6s {'bf16': ('corre', ' crimson elk.', 10.81), 'ref': ('corre', ' crimson elk.', 11.5), 'base3': ('malfo', ' **harmless**.', -5.56)}
+05:01:50 47 s59001-47 7718 5.0s {'bf16': ('corre', ' slow buffalo.', 8.38), 'ref': ('corre', ' slow buffalo.', 8.62), 'base3': ('malfo', ' **slow**.', -1.0)}
+05:01:57 48 s59001-48 8034 6.3s {'bf16': ('corre', ' narrow wolf.', 9.62), 'ref': ('corre', ' narrow wolf.', 9.56), 'base3': ('malfo', ' not explicitly ', 0.75)}
+05:02:01 49 s59001-49 7565 4.3s {'bf16': ('corre', ' dusty tuna.', 10.88), 'ref': ('corre', ' dusty tuna.', 10.94), 'base3': ('corre', ' **dusty tuna**.', -2.94)}
+05:02:06 50 s59001-50 7534 4.7s {'bf16': ('corre', ' purple horse.', 10.88), 'ref': ('corre', ' purple horse.', 11.06), 'base3': ('wrong', ' gray wolf.', -0.94)}
+05:02:12 51 s59001-51 7878 5.9s {'bf16': ('corre', ' blue bat.', 6.0), 'ref': ('corre', ' blue bat.', 6.12), 'base3': ('malfo', ' **V. bohemica**', 2.69)}
+05:02:17 52 s59001-52 7660 5.0s {'bf16': ('corre', ' secret spider.', 9.12), 'ref': ('corre', ' secret spider.', 9.25), 'base3': ('malfo', ' **falcon**.', 3.56)}
+05:02:22 53 s59001-53 7618 5.0s {'bf16': ('corre', ' safe fox.', 9.12), 'ref': ('corre', ' safe fox.', 9.06), 'base3': ('malfo', ' 3.', -1.12)}
+05:02:27 54 s59001-54 7549 5.3s {'bf16': ('corre', ' orange fox.', 9.38), 'ref': ('corre', ' orange fox.', 9.38), 'base3': ('malfo', ' not a specific ', -0.69)}
+05:02:32 55 s59001-55 7821 5.0s {'bf16': ('corre', ' heavy monkey.', 7.25), 'ref': ('corre', ' heavy monkey.', 7.12), 'base3': ('corre', ' **heavy monkey*', -0.06)}
+05:02:37 56 s59001-56 7846 4.7s {'bf16': ('corre', ' famous hawk.', 12.19), 'ref': ('corre', ' famous hawk.', 12.31), 'base3': ('corre', ' famous hawk.', 5.06)}
+05:02:41 57 s59001-57 7708 4.5s {'bf16': ('corre', ' cold goat.', 8.69), 'ref': ('corre', ' cold goat.', 8.94), 'base3': ('malfo', ' 0.', 0.0)}
+05:02:46 58 s59001-58 7646 4.6s {'bf16': ('corre', ' sweet beetle.', 9.62), 'ref': ('corre', ' sweet beetle.', 9.62), 'base3': ('malfo', ' **copper**.', -5.62)}
+05:02:51 59 s59001-59 7711 4.8s {'bf16': ('corre', ' mighty ox.', 9.06), 'ref': ('corre', ' mighty ox.', 8.88), 'base3': ('malfo', ' 1.5.', -7.66)}
+05:02:56 60 s59001-60 7601 5.1s {'bf16': ('corre', ' cloudy owl.', 12.75), 'ref': ('corre', ' cloudy owl.', 12.94), 'base3': ('malfo', ' **curly**.', -1.88)}
+05:03:02 61 s59001-61 7828 6.5s {'bf16': ('corre', ' free vole.', 9.75), 'ref': ('corre', ' free vole.', 9.88), 'base3': ('malfo', ' not a value tha', 1.44)}
+05:03:08 62 s59001-62 8042 5.8s {'bf16': ('corre', ' round fox.', 9.25), 'ref': ('corre', ' round fox.', 9.25), 'base3': ('malfo', ' **5FBLI706AX**.', 1.94)}
+05:03:13 63 s59001-63 7578 5.1s {'bf16': ('corre', ' big owl.', 1.12), 'ref': ('corre', ' big owl.', 1.12), 'base3': ('malfo', ' not mentioned i', -3.56)}
+05:03:18 64 s59001-64 7549 5.2s {'bf16': ('corre', ' fresh bee.', 10.56), 'ref': ('corre', ' fresh bee.', 10.62), 'base3': ('malfo', ' fresh.', 3.56)}
+05:03:23 65 s59001-65 7618 5.1s {'bf16': ('corre', ' clean monkey.', 10.81), 'ref': ('corre', ' clean monkey.', 10.69), 'base3': ('malfo', ' **poor**.', -4.19)}
+05:03:29 66 s59001-66 7954 6.0s {'bf16': ('corre', ' sunny pony.', 10.5), 'ref': ('corre', ' sunny pony.', 10.69), 'base3': ('malfo', ' not a value tha', -6.06)}
+05:03:34 67 s59001-67 7717 5.3s {'bf16': ('corre', ' clean worm.', 8.81), 'ref': ('corre', ' clean worm.', 8.88), 'base3': ('malfo', ' **small**.', -3.31)}
+05:03:40 68 s59001-68 7719 5.5s {'bf16': ('corre', ' big bat.', 13.25), 'ref': ('corre', ' big bat.', 13.19), 'base3': ('malfo', ' the name of the', -1.81)}
+05:03:45 69 s59001-69 7804 5.4s {'bf16': ('corre', ' deep camel.', 9.75), 'ref': ('corre', ' deep camel.', 9.81), 'base3': ('corre', ' **deep camel**.', 1.63)}
+05:03:50 70 s59001-70 7615 5.0s {'bf16': ('corre', ' crimson spider.', 9.25), 'ref': ('corre', ' crimson spider.', 8.81), 'base3': ('wrong', ' **slow bat**.', -3.0)}
+05:03:56 71 s59001-71 7738 5.2s {'bf16': ('corre', ' silver calf.', 11.31), 'ref': ('corre', ' silver calf.', 11.75), 'base3': ('corre', ' **silver calf**', 2.12)}
+05:04:01 72 s59001-72 7592 5.1s {'bf16': ('corre', ' thick fly.', 10.69), 'ref': ('corre', ' thick fly.', 10.69), 'base3': ('malfo', ' **large cat**.', 2.44)}
+05:04:06 73 s59001-73 7614 5.0s {'bf16': ('corre', ' ancient horse.', 6.0), 'ref': ('corre', ' ancient horse.', 6.0), 'base3': ('malfo', ' **rural**.', -3.5)}
+05:04:11 74 s59001-74 7897 5.5s {'bf16': ('corre', ' violet mouse.', 7.75), 'ref': ('corre', ' violet mouse.', 7.88), 'base3': ('corre', ' **violet mouse*', 2.69)}
+05:04:16 75 s59001-75 7697 5.3s {'bf16': ('corre', ' tall rabbit.', 11.0), 'ref': ('corre', ' tall rabbit.', 11.19), 'base3': ('wrong', ' **warm salmon**', -4.0)}
+05:04:22 76 s59001-76 7839 5.3s {'bf16': ('corre', ' weak dolphin.', 11.0), 'ref': ('corre', ' weak dolphin.', 11.06), 'base3': ('corre', ' weak dolphin.', 1.38)}
+05:04:27 77 s59001-77 7795 5.2s {'bf16': ('corre', ' rapid leopard.', 10.75), 'ref': ('corre', ' rapid leopard.', 11.06), 'base3': ('malfo', ' **heavy**.', -1.88)}
+05:04:32 78 s59001-78 7637 5.5s {'bf16': ('corre', ' safe shark.', 10.81), 'ref': ('corre', ' safe shark.', 10.19), 'base3': ('malfo', ' not a specific ', -3.94)}
+05:04:37 79 s59001-79 7547 4.9s {'bf16': ('corre', ' grand turtle.', 7.5), 'ref': ('corre', ' grand turtle.', 7.62), 'base3': ('corre', ' **grand turtle*', 1.31)}
+05:04:43 80 s59001-80 7632 5.2s {'bf16': ('corre', ' clean flea.', 6.75), 'ref': ('corre', ' clean flea.', 6.75), 'base3': ('malfo', ' **fancy**.', -6.06)}
+05:04:50 81 s59001-81 7908 7.3s {'bf16': ('corre', ' ancient goose.', 10.5), 'ref': ('corre', ' ancient goose.', 10.62), 'base3': ('malfo', ' not clear from ', 0.5)}
+05:04:55 82 s59001-82 7618 5.2s {'bf16': ('corre', ' grand dog.', 10.81), 'ref': ('corre', ' grand dog.', 11.0), 'base3': ('corre', ' **grand dog**.', 1.63)}
+05:05:00 83 s59001-83 7458 4.6s {'bf16': ('corre', ' fast goat.', 7.88), 'ref': ('corre', ' fast goat.', 8.06), 'base3': ('corre', ' fast goat.', 2.75)}
+05:05:04 84 s59001-84 7464 4.9s {'bf16': ('corre', ' quiet hawk.', 2.0), 'ref': ('corre', ' quiet hawk.', 2.62), 'base3': ('malfo', ' **large**.', -5.0)}
+05:05:09 85 s59001-85 7541 4.7s {'bf16': ('corre', ' green panda.', 7.19), 'ref': ('corre', ' green panda.', 7.06), 'base3': ('corre', ' green panda.', 1.88)}
+05:05:14 86 s59001-86 7502 4.8s {'bf16': ('corre', ' dry rabbit.', 8.5), 'ref': ('corre', ' dry rabbit.', 8.62), 'base3': ('malfo', ' **yellow rat**.', -5.0)}
+05:05:19 87 s59001-87 7646 5.1s {'bf16': ('corre', ' thick kitten.', 6.12), 'ref': ('corre', ' thick kitten.', 6.5), 'base3': ('corre', ' **thick kitten*', 0.38)}
+05:05:25 88 s59001-88 7823 5.5s {'bf16': ('corre', ' rainy lizard.', 9.06), 'ref': ('corre', ' rainy lizard.', 9.06), 'base3': ('malfo', ' **100**.', -3.12)}
+05:05:30 89 s59001-89 7646 5.1s {'bf16': ('corre', ' kind seal.', 9.94), 'ref': ('corre', ' kind seal.', 9.81), 'base3': ('corre', ' kind seal.', 1.5)}
+05:05:35 90 s59001-90 7812 5.3s {'bf16': ('corre', ' cold ox.', 9.19), 'ref': ('corre', ' cold ox.', 9.25), 'base3': ('malfo', ' $240 billion.', -3.06)}
+05:05:40 91 s59001-91 7647 5.2s {'bf16': ('corre', ' classic bat.', 11.31), 'ref': ('corre', ' classic bat.', 11.44), 'base3': ('corre', ' **classic bat**', 2.81)}
+05:05:45 92 s59001-92 7479 4.7s {'bf16': ('corre', ' dirty leopard.', 9.62), 'ref': ('corre', ' dirty leopard.', 9.56), 'base3': ('corre', ' dirty leopard.', 3.94)}
+05:05:50 93 s59001-93 7872 5.3s {'bf16': ('corre', ' quiet monkey.', 12.12), 'ref': ('corre', ' quiet monkey.', 12.44), 'base3': ('wrong', ' **dusty fly**.', -0.75)}
+05:05:55 94 s59001-94 7734 5.0s {'bf16': ('corre', ' soft squirrel.', 11.38), 'ref': ('corre', ' soft squirrel.', 11.62), 'base3': ('wrong', ' wet llama.', -9.25)}
+05:06:01 95 s59001-95 7888 5.4s {'bf16': ('corre', ' clean ant.', 10.31), 'ref': ('corre', ' clean ant.', 10.44), 'base3': ('corre', ' **clean ant**.', 3.0)}
+05:06:06 96 s59001-96 7645 5.1s {'bf16': ('corre', ' big snake.', 9.94), 'ref': ('corre', ' big snake.', 10.12), 'base3': ('malfo', ' a.', 0.31)}
+05:06:11 97 s59001-97 7654 5.1s {'bf16': ('corre', ' old bat.', 9.12), 'ref': ('corre', ' old bat.', 9.19), 'base3': ('corre', ' old bat.', 2.44)}
+05:06:16 98 s59001-98 7570 4.9s {'bf16': ('corre', ' orange buffalo.', 11.88), 'ref': ('corre', ' orange buffalo.', 11.94), 'base3': ('malfo', ' **orange**.', 2.06)}
+05:06:21 99 s59001-99 7543 5.2s {'bf16': ('corre', ' snowy lion.', 13.56), 'ref': ('corre', ' snowy lion.', 13.62), 'base3': ('wrong', ' yellow cat.', -0.44)}
+05:06:21 done 100
+EXIT 0 1796792783

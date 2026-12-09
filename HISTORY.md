@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 04:49 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 05:17 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 59 · closed 53 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 8, pass 1, win 1) · running jobs 5 · measured GPU-h 190.2 · claims 150 · graveyard 168 · open decisions 8
+Experiments 59 · closed 54 (abandoned 9, done 15, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 8, pass 1, win 1) · running jobs 6 · measured GPU-h 192.9 · claims 150 · graveyard 168 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T14:20 | [E-0059](experiments/E-0059/) | **done** |  /  | Feasibility of C-0150 (Qwen3.5-2B, W RTN g128, KV/state BF16, 100 items per arm, dev seeds). Base3 gap vs W8: MK-NIAH 16K 21 pp, lookup 8K 64 pp. Pre-attention… |
 | 2026-12-09T12:50 | [E-0051](experiments/E-0051/) | **pass** | unscorabl… / unscorable | Packed (E-0048 kernel + HQQ-style 3-bit) vs fake quant, Qwen3-8B 8 allocations + Llama-3.1-8B 12 KIVI settings (2/3/4 bit x g32/g128 x ThinK): J identical on a… |
 | 2026-12-09T12:45 | [E-0056](experiments/E-0056/) | **hold** | hold / hold | Qwen3-8B 16K json_kv, 10 E-0022 allocations x 100 fresh prompts: 297 copy divergences. Restoring W_q/W_k of 16 FP16-selected retrieval heads (qkS) 0.485 vs sam… |
 | 2026-12-09T10:30 | [E-0044](experiments/E-0044/) | **kill** | kill / kill | Qwen3-8B 16K json_kv, 10 allocations x 100 prompts at 5.155/5.762: 301 eligible first-divergence events (299 excl. smoke-reused prompts); byte-matched targeted… |
@@ -74,18 +75,16 @@ Experiments 59 · closed 53 (abandoned 9, done 14, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher we… | feasibility only — counts and attainable precision, no resu… | new (experiments/E-0059/code); reuse the E-0047 hybrid stack in /SSD/actquant_rloop/work/search_tf5 (weight RTN | – | ✓ | – | – | – | 0 |
-| [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs… | (1) excess wrong-record count of the quantized base over FP… | new | ✓ | ✓ | running | – | – | 6 (1 running) |
+| [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs… | (1) excess wrong-record count of the quantized base over FP… | new | ✓ | ✓ | running | – | – | 6 |
 | [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization… | excess wrong-record rate (arm minus FP, paired by prompt) o… | new | ✓ | ✓ | running | – | – | 10 (1 running) |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 6 (3 running) |
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | done | none | ? | 15 |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B … | per baseline, our reproduced value minus the published valu… | new | – | ✓ | running | none | fail (unscorable) | 21 (2 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
-| C-0150 | hypothesis | parked | moderate | Hybrid retrieval under weight rounding is bought by the pre-attention spike writers |
 | C-0149 | hypothesis | hypothesized | moderate | Hybrid wrong records come from GDN key producers, not stored K |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
@@ -182,7 +181,9 @@ Graveyard entries with a revive condition (check whether it is now met): G-0145 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261209-0448-ka85 (codex=literature claude=observations | areas: search methods for byte-capped mixed-precision allocation (thesis T-2), for hybrid GDN + attention models (W / KV / recurrent-state jointly, Qwen3.5-2B) and for Transformers: published allocators (sensitivity / KL-lens search, HAWQ-style ILP and MCKP, evolutionary and NSGA-II search, Bayesian optimization, LLM-MQ, AMQ, SliM-LLM, mixed-precision KV allocators such as KVTuner and MixKVQ), what structure of the objective makes knapsack-type separable search exact or fail (interactions between components, per-benchmark non-additivity), and how to search when the objective is a per-benchmark score rather than one loss | new input: kyJB adopted 1 (C-0150); T-2 search methods not scouted in the last three batches; E-0051 / E-0054 closing) | – | – | – | – | 0 |
+| 261209-0517-yvoF (codex=literature claude=observations | areas: early-layer weight sensitivity and answer-aware weight allocation in hybrid GDN + attention models (Qwen3.5-2B; thesis T-4 with T-1): why answer-token output Fisher concentrates retrieval-relevant weight precision in the first layers (layer-0 GDN out_proj, MLP down_proj of layers 0-2), malformed-answer vs wrong-record failure modes under low-bit weights, Fisher / Hessian / OBS-style allocators (HAWQ, GPTQ-aware mixed precision, SqueezeLLM sensitivity, salient-channel methods) on hybrids, and joint W + KV + state allocation against published hybrid quantizers (HybridQuant, PACE, GGA, Quamba, MambaQuant) | new input: E-0059 closed (output Fisher on layers 0-3 recovers 0.86 / 0.58 of the W3 retrieval gap at +4.7% bytes; spike writers do not), observations changed) | – | – | – | – | 0 |
+| 261209-0512-ie6c (claude=literature codex=observations | areas: per-benchmark search scores for mixed-precision W + KV + pruning allocation of long-context Transformers (Qwen3-8B, Llama-3.1-8B; thesis T-1): what quantity actually drives each benchmark family's accuracy under quantization (retrieval / copy, multi-hop QA, summarization, in-context learning / classification, code) and how to measure it cheaply per configuration without running the benchmark — task-mechanism probes, answer-span vs context-span error, attention-pattern fidelity on task-relevant tokens, decision-boundary statistics, generation-trajectory divergence (outputs change on 20-30% of items while accuracy stays equal); excluding J / JSD reweightings and margin-shift variants (graveyard) | new input: E-0051 closed (output churn 20-30% at equal accuracy), E-0056 / E-0044 closed; T-1 not scouted in the last three batches (jBs9, kyJB, ka85)) | [0 gaps](scouts/261209-0512-ie6c/codex.md) (bridge 1) | – | – | – | 0 |
+| 261209-0448-ka85 (codex=literature claude=observations | areas: search methods for byte-capped mixed-precision allocation (thesis T-2), for hybrid GDN + attention models (W / KV / recurrent-state jointly, Qwen3.5-2B) and for Transformers: published allocators (sensitivity / KL-lens search, HAWQ-style ILP and MCKP, evolutionary and NSGA-II search, Bayesian optimization, LLM-MQ, AMQ, SliM-LLM, mixed-precision KV allocators such as KVTuner and MixKVQ), what structure of the objective makes knapsack-type separable search exact or fail (interactions between components, per-benchmark non-additivity), and how to search when the objective is a per-benchmark score rather than one loss | new input: kyJB adopted 1 (C-0150); T-2 search methods not scouted in the last three batches; E-0051 / E-0054 closing) | [0 gaps](scouts/261209-0448-ka85/codex.md) (bridge 1) | [2 gaps](scouts/261209-0448-ka85/claude.md) (bridge 2) | [claude](scouts/261209-0448-ka85/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0448-ka85/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 1, moderate 1, incremental 1; split 1 | 0 |
 | 261209-0358-kyJB (claude=literature codex=observations | areas: weight-precision allocation in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B) under a byte cap, judged per benchmark (thesis T-4 with T-1): which layer types (GDN in_proj q/k/v, gates, out_proj, conv1d, attention projections, MLP) set accuracy on retrieval vs reasoning vs long-context QA, cheap per-benchmark sensitivity scores for hybrid weights (output-level margins, Fisher / Hessian traces, activation-outlier statistics) and whether they rank allocations the way the benchmarks do, against published hybrid / Mamba weight quantizers (Quamba, QuaRot-style rotation on SSMs, MambaQuant, hybrid PTQ) | new input: jBs9 adopted 0 (length areas spent), E-0051 closed; hybrid weight-allocation scores not scouted in the last three batches) | [0 gaps](scouts/261209-0358-kyJB/codex.md) (bridge 1) | [2 gaps](scouts/261209-0358-kyJB/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261209-0358-kyJB/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261209-0358-kyJB/gate_codex.md): 1 / 0 / 1 / 1 | claude: moderate 1, incremental 1; codex: strong 1, moderate 1, incremental 1; split 1 | C-0150 |
 | 261209-0345-jBs9 (codex=literature claude=observations | areas: context-length dependence of W / KV / recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B) and in Transformers (thesis T-3 with T-4): error accumulation in linear-attention / delta-rule state over 8K-128K, decay- and gate-aware state precision, chunk-boundary state requantization, how the error of attention-layer KV and of the state trade off as length grows, and whether an allocation chosen at one length transfers to another | new input: E-0056 closed (HOLD), E-0051 complete (packed = fake on all 20 configs), areas T-3 not in the last three batches) | [0 gaps](scouts/261209-0345-jBs9/codex.md) | [3 gaps](scouts/261209-0345-jBs9/claude.md) (bridge 1, lit-lit 2) | [claude](scouts/261209-0345-jBs9/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0345-jBs9/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, moderate 1; split 1 | 0 |
 | 261209-0337-pi-Tw6v (pi=own candidate | areas: T-1 copy-fidelity score from E-0056 | new input: E-0056 finalized (HOLD, audit pending)) | – | – | [claude](scouts/261209-0337-pi-Tw6v/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0337-pi-Tw6v/gate_codex.md): 0 / 0 / 1 / 0<br>[codex_r0](scouts/261209-0337-pi-Tw6v/gate_codex_r0.md): 0 / 0 / 0 / 1 | claude: incremental 1; codex: moderate 1; codex_r0: moderate 1 | 0 |
@@ -203,7 +204,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0145 
 | 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
 | 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 79 gate verdicts, 4 PASS, 13 candidates the two gates split on, 28 adopted.
+Last 30 batches: 83 gate verdicts, 4 PASS, 14 candidates the two gates split on, 28 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -211,12 +212,12 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | – | – | – | 0.00 |
-| [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs stored K … | – | – | – | 0.09 |
+| [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |
+| [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs stored K … | – | – | – | 1.49 |
 | [E-0057](experiments/E-0057/) | E-0057 — Feasibility: wrong-record retrieval under state quantization WITH writ… | – | – | – | 1.85 |
 | [E-0056](experiments/E-0056/) | E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergenc… | hold | hold | pass (hold) | 2.34 |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's ICL advanta… | – | – | – | 0.68 |
-| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | none | ? | 24.45 |
+| [E-0054](experiments/E-0054/) | E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineeri… | – | none | fail (unscorable) | 24.93 |
 | [E-0053](experiments/E-0053/) | E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibrati… | done | – | – | 0.26 |
 | [E-0052](experiments/E-0052/) | E-0052 — Engineering: one persistent gs15 container (D-039) | abandoned | – | – | 0.00 |
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (… | pass | none | pass (unscorable) | 9.85 |

@@ -1,0 +1,115 @@
+START 1796792560 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 51/320 [00:00<00:00, 508.79it/s]Loading weights:  32%|███▏      | 102/320 [00:00<00:00, 489.67it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 491.89it/s]Loading weights:  63%|██████▎   | 202/320 [00:00<00:00, 493.12it/s]Loading weights:  79%|███████▉  | 253/320 [00:00<00:00, 493.07it/s]Loading weights:  95%|█████████▍| 303/320 [00:00<00:00, 491.42it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 484.63it/s]
+05:02:46 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+05:02:46 arm spike base 3 bytes 583880704.0 restored rows 12288
+05:02:46 arm fisher base 3 bytes 583880704.0 restored rows 11601
+05:02:46 arm rand base 3 bytes 583880704.0 restored rows 12288
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+05:02:56 0 s59001-0 7715 6.8s {'spike': ('wrong', ' wet robin.', -2.12), 'fisher': ('malfo', ' not explicitly ', -2.19), 'rand': ('malfo', ' not explicitly ', -2.75)}
+05:03:02 1 s59001-1 7873 5.4s {'spike': ('corre', ' clean bat.', 3.44), 'fisher': ('corre', ' clean bat.', 3.88), 'rand': ('corre', ' clean bat.', 3.0)}
+05:03:07 2 s59001-2 7576 4.9s {'spike': ('corre', ' white owl.', 5.19), 'fisher': ('corre', ' white owl.', 4.75), 'rand': ('corre', ' white owl.', 2.25)}
+05:03:12 3 s59001-3 7874 5.9s {'spike': ('corre', ' cheap chicken.', 1.5), 'fisher': ('malfo', ' the name of the', 1.06), 'rand': ('malfo', ' the value of re', -1.31)}
+05:03:17 4 s59001-4 7577 4.9s {'spike': ('wrong', ' yellow horse.', -4.69), 'fisher': ('wrong', ' yellow horse.', -3.12), 'rand': ('malfo', ' not explicitly ', -4.94)}
+05:03:22 5 s59001-5 7623 4.9s {'spike': ('corre', ' silver hare.', 4.12), 'fisher': ('corre', ' silver hare.', 4.62), 'rand': ('corre', ' silver hare.', 2.19)}
+05:03:28 6 s59001-6 7737 5.3s {'spike': ('corre', ' long rabbit.', 0.62), 'fisher': ('corre', ' long rabbit.', 3.62), 'rand': ('corre', ' long rabbit.', 2.62)}
+05:03:32 7 s59001-7 7578 4.7s {'spike': ('corre', ' sweet bat.', 1.44), 'fisher': ('corre', ' sweet bat.', 3.69), 'rand': ('wrong', ' thick tick.', -2.5)}
+05:03:37 8 s59001-8 7688 4.8s {'spike': ('malfo', ' 1.', 0.62), 'fisher': ('corre', ' square moth.', 6.56), 'rand': ('corre', ' square moth.', 4.62)}
+05:03:42 9 s59001-9 7752 5.1s {'spike': ('malfo', ' a large, grey, ', -3.19), 'fisher': ('malfo', ' not mentioned i', -1.12), 'rand': ('malfo', ' not provided in', -6.5)}
+05:03:47 10 s59001-10 7597 5.2s {'spike': ('malfo', ' a.', -2.69), 'fisher': ('malfo', ' the old mouse.', 1.38), 'rand': ('corre', ' huge carp.', 3.38)}
+05:03:53 11 s59001-11 7655 5.3s {'spike': ('corre', ' thick eagle.', 4.44), 'fisher': ('corre', ' thick eagle.', 4.25), 'rand': ('corre', ' thick eagle.', 4.12)}
+05:03:59 12 s59001-12 7778 6.4s {'spike': ('wrong', ' hot camel.', -3.69), 'fisher': ('corre', ' mighty ant.', 3.06), 'rand': ('malfo', ' not explicitly ', -1.62)}
+05:04:06 13 s59001-13 7755 6.4s {'spike': ('wrong', ' common seal.', -3.06), 'fisher': ('malfo', ' not explicitly ', 0.88), 'rand': ('malfo', ' not explicitly ', -1.62)}
+05:04:12 14 s59001-14 7587 6.6s {'spike': ('wrong', ' strong owl.', -2.5), 'fisher': ('malfo', ' not explicitly ', -0.12), 'rand': ('malfo', ' not explicitly ', -1.38)}
+05:04:17 15 s59001-15 7590 4.8s {'spike': ('corre', ' big beetle.', 2.94), 'fisher': ('corre', ' big beetle.', 5.12), 'rand': ('malfo', ' not explicitly ', 2.0)}
+05:04:22 16 s59001-16 7578 5.1s {'spike': ('malfo', ' rich.', 3.5), 'fisher': ('corre', ' rich vole.', 2.25), 'rand': ('corre', ' rich vole.', 2.44)}
+05:04:27 17 s59001-17 7640 5.1s {'spike': ('corre', ' kind puppy.', 6.81), 'fisher': ('corre', ' kind puppy.', 4.38), 'rand': ('corre', ' kind puppy.', 6.25)}
+05:04:32 18 s59001-18 7549 4.9s {'spike': ('corre', ' long goat.', 1.12), 'fisher': ('corre', ' long goat.', 4.12), 'rand': ('corre', ' long goat.', 4.81)}
+05:04:37 19 s59001-19 7641 5.0s {'spike': ('malfo', ' 3.', -1.0), 'fisher': ('corre', ' purple bass.', 4.62), 'rand': ('malfo', ' not explicitly ', 3.06)}
+05:04:42 20 s59001-20 7725 5.4s {'spike': ('malfo', ' 3.', -1.87), 'fisher': ('malfo', ' not explicitly ', 0.88), 'rand': ('malfo', ' the value of re', -2.81)}
+05:04:48 21 s59001-21 7732 5.3s {'spike': ('corre', ' **copper eagle*', 2.94), 'fisher': ('corre', ' copper eagle.', 4.62), 'rand': ('malfo', ' not explicitly ', -2.0)}
+05:04:52 22 s59001-22 7601 4.7s {'spike': ('wrong', ' heavy tiger.', -2.94), 'fisher': ('corre', ' dusty seal.', 4.94), 'rand': ('malfo', ' not explicitly ', 0.75)}
+05:04:57 23 s59001-23 7576 4.9s {'spike': ('corre', ' free duck.', 3.69), 'fisher': ('corre', ' free duck.', 2.62), 'rand': ('corre', ' free duck.', 2.5)}
+05:05:02 24 s59001-24 7624 5.0s {'spike': ('corre', ' rapid flea.', 2.12), 'fisher': ('corre', ' rapid flea.', 4.81), 'rand': ('corre', ' rapid flea.', 2.94)}
+05:05:07 25 s59001-25 7690 4.9s {'spike': ('corre', ' free carp.', 5.06), 'fisher': ('corre', ' free carp.', 5.88), 'rand': ('corre', ' free carp.', 3.44)}
+05:05:12 26 s59001-26 7489 4.7s {'spike': ('corre', ' small mouse.', 0.81), 'fisher': ('wrong', ' empty cod.', -0.87), 'rand': ('malfo', ' not explicitly ', -0.12)}
+05:05:17 27 s59001-27 7652 5.1s {'spike': ('corre', ' smooth bull.', 2.69), 'fisher': ('corre', ' smooth bull.', 4.69), 'rand': ('malfo', ' the value of th', -0.06)}
+05:05:23 28 s59001-28 7759 5.5s {'spike': ('malfo', ' a large.', -1.81), 'fisher': ('malfo', ' not explicitly ', 1.81), 'rand': ('malfo', ' the lettering o', -2.5)}
+05:05:29 29 s59001-29 7526 6.3s {'spike': ('wrong', ' simple lizard.', -6.88), 'fisher': ('malfo', ' the value of re', 1.19), 'rand': ('malfo', ' not explicitly ', -2.75)}
+05:05:34 30 s59001-30 7653 5.4s {'spike': ('wrong', ' yellow lobster.', -3.69), 'fisher': ('wrong', ' green spider.', -4.31), 'rand': ('malfo', ' the value of re', -5.69)}
+05:05:39 31 s59001-31 7612 5.1s {'spike': ('wrong', ' simple dolphin.', -0.31), 'fisher': ('corre', ' deep hare.', 1.94), 'rand': ('malfo', ' not explicitly ', -0.38)}
+05:05:44 32 s59001-32 7581 4.9s {'spike': ('wrong', ' copper horse.', -3.94), 'fisher': ('corre', ' pink carp.', 4.0), 'rand': ('corre', ' **pink carp**.', -1.44)}
+05:05:49 33 s59001-33 7990 4.8s {'spike': ('corre', ' simple lizard.', 4.06), 'fisher': ('corre', ' simple lizard.', 5.12), 'rand': ('corre', ' simple lizard.', 2.31)}
+05:05:54 34 s59001-34 7780 5.2s {'spike': ('wrong', ' gray flea.', -1.25), 'fisher': ('malfo', ' the church.', 1.06), 'rand': ('corre', ' strong cat.', 2.56)}
+05:06:00 35 s59001-35 7634 5.4s {'spike': ('malfo', ' copper.', -4.25), 'fisher': ('malfo', ' the value of re', 0.81), 'rand': ('malfo', ' the value of th', -1.69)}
+05:06:05 36 s59001-36 7633 4.9s {'spike': ('corre', ' amber vole.', 0.56), 'fisher': ('corre', ' amber vole.', 3.62), 'rand': ('corre', ' amber vole.', 1.94)}
+05:06:11 37 s59001-37 7709 6.2s {'spike': ('malfo', ' 1.', -2.19), 'fisher': ('corre', ' strong calf.', 5.56), 'rand': ('malfo', ' not explicitly ', 2.5)}
+05:06:16 38 s59001-38 7764 5.3s {'spike': ('corre', ' square shark.', 3.06), 'fisher': ('wrong', ' weak jelly.', -0.12), 'rand': ('corre', ' square shark.', 5.5)}
+05:06:21 39 s59001-39 7603 5.1s {'spike': ('wrong', ' warm fly.', -2.25), 'fisher': ('corre', ' steady pig.', 1.38), 'rand': ('malfo', ' not explicitly ', -0.88)}
+05:06:26 40 s59001-40 7636 4.4s {'spike': ('wrong', ' brown pig.', -3.94), 'fisher': ('corre', ' clever bee.', 4.5), 'rand': ('corre', ' **clever bee**.', 1.69)}
+05:06:30 41 s59001-41 7656 4.5s {'spike': ('malfo', ' blue.', -0.94), 'fisher': ('corre', ' small owl.', 5.81), 'rand': ('corre', ' small owl.', 6.88)}
+05:06:36 42 s59001-42 7553 5.8s {'spike': ('malfo', ' **army**.', -2.12), 'fisher': ('corre', ' snowy flea.', 3.94), 'rand': ('malfo', ' not explicitly ', -4.81)}
+05:06:42 43 s59001-43 7868 6.0s {'spike': ('malfo', ' a.', -0.06), 'fisher': ('wrong', ' weak buffalo.', -2.69), 'rand': ('malfo', ' not explicitly ', -1.13)}
+05:06:46 44 s59001-44 7617 4.4s {'spike': ('corre', ' clean ant.', 3.0), 'fisher': ('corre', ' clean ant.', 5.19), 'rand': ('corre', ' clean ant.', 3.69)}
+05:06:51 45 s59001-45 7555 4.1s {'spike': ('corre', ' calm elephant.', 1.62), 'fisher': ('corre', ' calm elephant.', 2.81), 'rand': ('corre', ' calm elephant.', 2.5)}
+05:06:55 46 s59001-46 7575 4.8s {'spike': ('wrong', ' white owl.', -6.62), 'fisher': ('malfo', ' not explicitly ', -1.62), 'rand': ('malfo', ' the value of re', -6.56)}
+05:07:02 47 s59001-47 7718 6.4s {'spike': ('malfo', ' flat.', -1.88), 'fisher': ('malfo', ' not explicitly ', 1.12), 'rand': ('malfo', ' not explicitly ', -0.19)}
+05:07:07 48 s59001-48 8034 5.7s {'spike': ('corre', ' narrow wolf.', 0.25), 'fisher': ('corre', ' narrow wolf.', 2.44), 'rand': ('malfo', ' not explicitly ', 1.5)}
+05:07:12 49 s59001-49 7565 4.2s {'spike': ('corre', ' dusty tuna.', 0.44), 'fisher': ('corre', ' dusty tuna.', 3.19), 'rand': ('malfo', ' warm.', -1.56)}
+05:07:16 50 s59001-50 7534 4.3s {'spike': ('wrong', ' gray wolf.', -3.12), 'fisher': ('corre', ' purple horse.', 0.88), 'rand': ('corre', ' purple horse.', 3.5)}
+05:07:21 51 s59001-51 7878 4.8s {'spike': ('corre', ' blue bat.', 1.31), 'fisher': ('corre', ' blue bat.', 5.12), 'rand': ('malfo', ' heavy.', -0.62)}
+05:07:25 52 s59001-52 7660 4.2s {'spike': ('malfo', ' spider.', 3.88), 'fisher': ('corre', ' secret spider.', 3.0), 'rand': ('malfo', ' not mentioned i', -0.31)}
+05:07:30 53 s59001-53 7618 5.0s {'spike': ('malfo', ' 3.', -1.38), 'fisher': ('corre', ' safe fox.', 3.12), 'rand': ('malfo', ' not explicitly ', 1.5)}
+05:07:37 54 s59001-54 7549 6.9s {'spike': ('corre', ' orange fox.', 0.62), 'fisher': ('malfo', ' not explicitly ', -3.25), 'rand': ('malfo', ' not explicitly ', 0.06)}
+05:07:42 55 s59001-55 7821 5.1s {'spike': ('corre', ' heavy monkey.', 0.5), 'fisher': ('malfo', ' the conflict is', -1.31), 'rand': ('malfo', ' the conflict kn', 0.31)}
+05:07:47 56 s59001-56 7846 5.4s {'spike': ('corre', ' famous hawk.', 5.69), 'fisher': ('corre', ' famous hawk.', 6.25), 'rand': ('malfo', ' not explicitly ', 0.88)}
+05:07:52 57 s59001-57 7708 4.8s {'spike': ('malfo', ' 5.', 0.0), 'fisher': ('malfo', ' the value of re', 0.31), 'rand': ('malfo', ' not explicitly ', 2.63)}
+05:07:57 58 s59001-58 7646 4.7s {'spike': ('malfo', ' **cold**.', -1.94), 'fisher': ('corre', ' sweet beetle.', 3.25), 'rand': ('malfo', ' not explicitly ', 2.0)}
+05:08:02 59 s59001-59 7711 4.7s {'spike': ('malfo', ' 1.', -6.34), 'fisher': ('malfo', ' **little by lit', -0.06), 'rand': ('wrong', ' weak camel.', -3.62)}
+05:08:06 60 s59001-60 7601 4.6s {'spike': ('malfo', ' happy.', -1.12), 'fisher': ('corre', ' **cloudy owl**.', 0.0), 'rand': ('malfo', ' the value of th', -1.56)}
+05:08:12 61 s59001-61 7828 6.1s {'spike': ('malfo', ' not specified i', 1.13), 'fisher': ('corre', ' free vole.', 4.75), 'rand': ('malfo', ' not explicitly ', 1.44)}
+05:08:17 62 s59001-62 8042 5.0s {'spike': ('corre', ' round fox.', 3.38), 'fisher': ('corre', ' round fox.', 5.5), 'rand': ('corre', ' round fox.', 5.12)}
+05:08:22 63 s59001-63 7578 4.6s {'spike': ('malfo', ' grey horse.', -2.56), 'fisher': ('wrong', ' silver cow.', -1.12), 'rand': ('malfo', ' not explicitly ', 0.19)}
+05:08:26 64 s59001-64 7549 4.6s {'spike': ('corre', ' fresh bee.', 3.87), 'fisher': ('corre', ' fresh bee.', 4.56), 'rand': ('corre', ' fresh bee.', 3.94)}
+05:08:31 65 s59001-65 7618 4.4s {'spike': ('malfo', ' **monk**.', -0.94), 'fisher': ('corre', ' **clean monkey*', 1.56), 'rand': ('wrong', ' poor stag.', -1.56)}
+05:08:37 66 s59001-66 7954 6.1s {'spike': ('wrong', ' brown elk.', -5.56), 'fisher': ('malfo', ' the value of re', -2.12), 'rand': ('malfo', ' not explicitly ', -4.75)}
+05:08:42 67 s59001-67 7717 4.6s {'spike': ('malfo', ' small.', -2.19), 'fisher': ('malfo', ' not explicitly ', -0.81), 'rand': ('malfo', ' clear.', 0.44)}
+05:08:47 68 s59001-68 7719 5.9s {'spike': ('malfo', ' human.', -0.5), 'fisher': ('corre', ' big bat.', 2.0), 'rand': ('malfo', ' not explicitly ', 1.19)}
+05:08:52 69 s59001-69 7804 4.8s {'spike': ('corre', ' deep camel.', 2.25), 'fisher': ('corre', ' deep camel.', 4.81), 'rand': ('corre', ' deep camel.', 1.62)}
+05:08:57 70 s59001-70 7615 4.5s {'spike': ('wrong', ' yellow fly.', -2.44), 'fisher': ('corre', ' **crimson spide', 0.69), 'rand': ('malfo', ' not explicitly ', -5.38)}
+05:09:03 71 s59001-71 7738 5.8s {'spike': ('corre', ' silver calf.', 2.88), 'fisher': ('corre', ' silver calf.', 1.25), 'rand': ('malfo', ' not explicitly ', -1.56)}
+05:09:07 72 s59001-72 7592 4.5s {'spike': ('corre', ' thick fly.', 2.0), 'fisher': ('corre', ' thick fly.', 5.19), 'rand': ('corre', ' thick fly.', 5.38)}
+05:09:12 73 s59001-73 7614 5.0s {'spike': ('malfo', ' not explicitly ', -3.75), 'fisher': ('corre', ' ancient horse.', 2.88), 'rand': ('malfo', ' not explicitly ', -2.5)}
+05:09:17 74 s59001-74 7897 4.7s {'spike': ('corre', ' violet mouse.', 4.31), 'fisher': ('corre', ' violet mouse.', 4.31), 'rand': ('corre', ' violet mouse.', 4.5)}
+05:09:21 75 s59001-75 7697 4.7s {'spike': ('wrong', ' warm salmon.', -5.12), 'fisher': ('corre', ' tall rabbit.', 5.56), 'rand': ('corre', ' tall rabbit.', 3.0)}
+05:09:26 76 s59001-76 7839 4.7s {'spike': ('corre', ' weak dolphin.', 4.25), 'fisher': ('corre', ' weak dolphin.', 6.0), 'rand': ('corre', ' weak dolphin.', 4.62)}
+05:09:31 77 s59001-77 7795 4.7s {'spike': ('malfo', ' heavy.', -3.69), 'fisher': ('corre', ' rapid leopard.', 2.81), 'rand': ('malfo', ' the value of th', 0.06)}
+05:09:35 78 s59001-78 7637 4.4s {'spike': ('malfo', ' the word **larg', -5.25), 'fisher': ('wrong', ' long jelly.', -1.25), 'rand': ('wrong', ' long jelly.', -2.81)}
+05:09:40 79 s59001-79 7547 4.3s {'spike': ('corre', ' grand turtle.', 3.75), 'fisher': ('corre', ' grand turtle.', 5.81), 'rand': ('corre', ' grand turtle.', 4.56)}
+05:09:44 80 s59001-80 7632 4.4s {'spike': ('wrong', ' brown lizard.', -5.75), 'fisher': ('corre', ' clean flea.', 3.44), 'rand': ('wrong', ' **famous tiger*', -4.38)}
+05:09:50 81 s59001-81 7908 6.3s {'spike': ('corre', ' ancient goose.', 2.62), 'fisher': ('corre', ' ancient goose.', 3.44), 'rand': ('malfo', ' not explicitly ', 2.31)}
+05:09:55 82 s59001-82 7618 4.5s {'spike': ('wrong', ' **small flea**.', 1.31), 'fisher': ('corre', ' grand dog.', 3.69), 'rand': ('corre', ' grand dog.', 2.31)}
+05:09:59 83 s59001-83 7458 4.4s {'spike': ('corre', ' fast goat.', 3.12), 'fisher': ('corre', ' fast goat.', 3.75), 'rand': ('malfo', ' not explicitly ', 1.62)}
+05:10:04 84 s59001-84 7464 4.3s {'spike': ('malfo', ' round.', -5.75), 'fisher': ('malfo', ' not explicitly ', -0.12), 'rand': ('wrong', ' heavy fox.', -5.75)}
+05:10:08 85 s59001-85 7541 4.1s {'spike': ('corre', ' green panda.', 2.94), 'fisher': ('corre', ' green panda.', 5.5), 'rand': ('corre', ' green panda.', 3.12)}
+05:10:12 86 s59001-86 7502 4.7s {'spike': ('malfo', ' yellow rat.', -4.19), 'fisher': ('corre', ' dry rabbit.', 3.25), 'rand': ('malfo', ' not explicitly ', 1.0)}
+05:10:17 87 s59001-87 7646 4.4s {'spike': ('corre', ' thick kitten.', 2.75), 'fisher': ('corre', ' thick kitten.', 5.0), 'rand': ('corre', ' thick kitten.', 4.31)}
+05:10:22 88 s59001-88 7823 5.2s {'spike': ('malfo', ' grey.', -3.12), 'fisher': ('malfo', ' not explicitly ', 1.19), 'rand': ('malfo', ' not explicitly ', -0.5)}
+05:10:27 89 s59001-89 7646 4.5s {'spike': ('corre', ' kind seal.', 1.88), 'fisher': ('corre', ' kind seal.', 2.56), 'rand': ('corre', ' kind seal.', 1.62)}
+05:10:32 90 s59001-90 7812 5.6s {'spike': ('malfo', ' $240 billion.', 1.38), 'fisher': ('corre', ' cold ox.', 5.44), 'rand': ('malfo', ' not explicitly ', 2.5)}
+05:10:38 91 s59001-91 7647 5.6s {'spike': ('corre', ' classic bat.', 0.81), 'fisher': ('corre', ' classic bat.', 4.88), 'rand': ('malfo', ' not explicitly ', 5.06)}
+05:10:43 92 s59001-92 7479 5.1s {'spike': ('corre', ' dirty leopard.', 2.38), 'fisher': ('corre', ' dirty leopard.', 2.19), 'rand': ('malfo', ' not explicitly ', -1.12)}
+05:10:48 93 s59001-93 7872 4.9s {'spike': ('wrong', ' big puppy.', -3.44), 'fisher': ('corre', ' quiet monkey.', 5.94), 'rand': ('malfo', ' the value of re', -0.94)}
+05:10:52 94 s59001-94 7734 4.5s {'spike': ('wrong', ' warm dog.', -7.0), 'fisher': ('corre', ' soft squirrel.', 4.5), 'rand': ('malfo', ' not explicitly ', -1.69)}
+05:10:57 95 s59001-95 7888 4.7s {'spike': ('malfo', ' clean.', 4.5), 'fisher': ('corre', ' clean ant.', 2.44), 'rand': ('corre', ' clean ant.', 3.38)}
+05:11:01 96 s59001-96 7645 4.5s {'spike': ('corre', ' big snake.', 0.25), 'fisher': ('corre', ' big snake.', 4.44), 'rand': ('corre', ' big snake.', 3.19)}
+05:11:06 97 s59001-97 7654 4.5s {'spike': ('corre', ' old bat.', 0.94), 'fisher': ('corre', ' old bat.', 3.44), 'rand': ('corre', ' old bat.', 0.12)}
+05:11:10 98 s59001-98 7570 4.2s {'spike': ('malfo', ' orange.', 2.25), 'fisher': ('corre', ' orange buffalo.', 3.06), 'rand': ('malfo', ' not mentioned i', 2.12)}
+05:11:16 99 s59001-99 7543 5.6s {'spike': ('corre', ' snowy lion.', 1.19), 'fisher': ('corre', ' snowy lion.', 3.62), 'rand': ('malfo', ' not explicitly ', 1.0)}
+05:11:16 done 100
+EXIT 0 1796793077

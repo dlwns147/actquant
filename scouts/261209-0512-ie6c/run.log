@@ -1,0 +1,7 @@
+per-benchmark search scores for mixed-precision W + KV + pruning allocation of long-context Transformers (Qwen3-8B, Llama-3.1-8B; thesis T-1): what quantity actually drives each benchmark family's accuracy under quantization (retrieval / copy, multi-hop QA, summarization, in-context learning / classification, code) and how to measure it cheaply per configuration without running the benchmark — task-mechanism probes, answer-span vs context-span error, attention-pattern fidelity on task-relevant tokens, decision-boundary statistics, generation-trajectory divergence (outputs change on 20-30% of items while accuracy stays equal); excluding J / JSD reweightings and margin-shift variants (graveyard): 18 papers, newest 2026-12, 2 searches -> scouts/261209-0512-ie6c/literature.md
+CHARTER.md
+CHARTER.md
+scouts/261209-0512-ie6c/observations.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)

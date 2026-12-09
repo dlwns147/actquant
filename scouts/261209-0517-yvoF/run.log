@@ -1,0 +1,6 @@
+early-layer weight sensitivity and answer-aware weight allocation in hybrid GDN + attention models (Qwen3.5-2B; thesis T-4 with T-1): why answer-token output Fisher concentrates retrieval-relevant weight precision in the first layers (layer-0 GDN out_proj, MLP down_proj of layers 0-2), malformed-answer vs wrong-record failure modes under low-bit weights, Fisher / Hessian / OBS-style allocators (HAWQ, GPTQ-aware mixed precision, SqueezeLLM sensitivity, salient-channel methods) on hybrids, and joint W + KV + state allocation against published hybrid quantizers (HybridQuant, PACE, GGA, Quamba, MambaQuant): 19 papers, newest 2026-12, 26 searches -> scouts/261209-0517-yvoF/literature.md
+CHARTER.md
+CHARTER.md
+scouts/261209-0517-yvoF/observations.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
