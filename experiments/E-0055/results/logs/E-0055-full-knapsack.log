@@ -255,3 +255,14 @@ QEFT CUDA kernel extension is not installed.
 [e55] knapsack icl_trec_fine i=71 gold=45 argmax=45 gen=' 45\n\n' parsed=45 t=2.1+6.6s cf 2.1+6.4s gen 2.3s
 [e55] knapsack icl_trec_fine i=72 gold=29 argmax=26 gen=' 26\n\n' parsed=26 t=2.0+6.4s cf 2.0+6.3s gen 2.2s
 [e55] knapsack icl_trec_fine i=74 gold=8 argmax=38 gen=' 38\n\n' parsed=38 t=2.0+6.4s cf 2.1+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=75 gold=17 argmax=17 gen=' 25\n\n' parsed=25 t=2.0+6.3s cf 2.0+6.2s gen 2.2s
+[e55] knapsack icl_trec_fine i=77 gold=25 argmax=25 gen=' 25\n\n' parsed=25 t=2.0+6.4s cf 2.1+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=79 gold=10 argmax=10 gen=' 10\n\n' parsed=10 t=2.0+6.3s cf 2.0+6.3s gen 2.3s
+[e55] knapsack icl_trec_fine i=80 gold=49 argmax=27 gen=' 27\n\n' parsed=27 t=2.1+6.4s cf 2.0+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=81 gold=21 argmax=21 gen=' 21\n\n' parsed=21 t=2.0+6.4s cf 2.1+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=83 gold=13 argmax=13 gen=' 13\n\n' parsed=13 t=2.1+6.4s cf 2.1+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=84 gold=44 argmax=44 gen=' 44\n\n' parsed=44 t=2.1+6.4s cf 2.1+6.4s gen 2.3s
+[e55] knapsack icl_trec_fine i=85 gold=15 argmax=31 gen=' 31\n\n' parsed=31 t=2.2+6.3s cf 2.0+6.3s gen 2.2s
+[e55] knapsack icl_trec_fine i=87 gold=10 argmax=39 gen=' 39\n\n' parsed=39 t=2.1+6.4s cf 2.1+6.3s gen 2.3s
+[e55] knapsack icl_trec_fine i=88 gold=16 argmax=25 gen=' 25\n\n' parsed=25 t=2.1+6.4s cf 2.1+6.3s gen 2.3s
+[e55] knapsack icl_trec_fine i=89 gold=43 argmax=19 gen=' 19\n\n' parsed=19 t=2.1+6.3s cf 2.1+6.3s gen 2.3s

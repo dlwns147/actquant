@@ -133,7 +133,7 @@
 - C-0131 · observed ·  · 
 - C-0132 · observed ·  · 
 - C-0133 · observed ·  · 
-- C-0134 · hypothesized ·  · 
+- C-0134 · refuted ·  · 
 - C-0135 · killed ·  · 
 - C-0136 · parked ·  · 
 - C-0137 · open ·  · 
@@ -312,3 +312,4 @@
 - G-0163 · graveyard · engine KILL verdict of E-0039: kill condition met: macro_delta_upper_pp compound_vs_repaired = 0 (< 2.0: met) · revive_if: the analysis shows the kill row misread the result
 - G-0164 · graveyard · E-0047: 6/200 wrong records at 4-bit state (5 in excess of FP); address arm 0.005 vs control 0.010 · revive_if: >= 10% excess wrong-record rate in some state-bit / length / record-count regim…
 - G-0165 · graveyard · E-0050 (audit pass): DIR4 vs GGA4 greedy acc -0.14 [-0.18,-0.10], trace NLL worse on 300/300 items; GGA's gradient weighting stays · revive_if: a direction-preserving allocation that matches GGA's byte budget AND its per-he…
+- G-0166 · graveyard · dependency-guided placement locks the same configuration as the matched permutation search (dep6); no benchmark difference (0 pp, 1,326 clu… · revive_if: a dependency score that changes the locked pick (different arch hash) at a cap …

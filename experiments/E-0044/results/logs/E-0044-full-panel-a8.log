@@ -17,3 +17,33 @@ QEFT CUDA kernel extension is not installed.
 [panel] alloc 8 item 35 phase A 8s
 [panel] alloc 8 item 39 phase A 10s
 [panel] alloc 8 item 42 phase A 10s
+[panel] alloc 8 item 43 phase A 7s
+[panel] alloc 8 item 45 phase A 8s
+[panel] alloc 8 item 46 phase A 10s
+[panel] alloc 8 item 53 phase A 8s
+[panel] alloc 8 item 60 phase A 9s
+[panel] alloc 8 item 63 phase A 11s
+[panel] alloc 8 item 64 phase A 7s
+[panel] alloc 8 item 65 phase A 9s
+[panel] alloc 8 item 66 phase A 7s
+[panel] alloc 8 item 68 phase A 8s
+[panel] alloc 8 item 69 phase A 9s
+[panel] alloc 8 item 70 phase A 10s
+[panel] alloc 8 item 71 phase A 9s
+[panel] alloc 8 item 73 phase A 10s
+[panel] alloc 8 item 75 phase A 9s
+[panel] alloc 8 item 80 phase A 8s
+[panel] alloc 8 item 84 phase A 9s
+[panel] alloc 8 item 90 phase A 10s
+[panel] alloc 8 item 93 phase A 8s
+[panel] alloc 8 item 94 phase A 9s
+[panel] alloc 8 item 99 phase A 7s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 82.30it/s]pseudo weight quantization...: 18it [00:00, 80.78it/s]pseudo weight quantization...: 27it [00:00, 78.96it/s]pseudo weight quantization...: 35it [00:00, 77.31it/s]pseudo weight quantization...: 36it [00:00, 78.21it/s]
+[panel] alloc 8 item 0 done 10.9s
+[panel] alloc 8 item 4 done 11.9s
+[panel] alloc 8 item 11 done 12.5s
+[panel] alloc 8 item 14 done 12.9s
+[panel] alloc 8 item 16 done 11.7s
+[panel] alloc 8 item 26 done 11.0s
+[panel] alloc 8 item 31 done 11.7s
+[panel] alloc 8 item 35 done 11.5s

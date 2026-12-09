@@ -37,7 +37,7 @@
 - E-0035 · hold · Preregistration — E-0035: Skipped-position calibration transfer · ESTIMAND MISSING
 - E-0036 · hold · Preregistration — Final-mask noise deletion as an allocation choice (C-0123) · ESTIMAND MISSING
 - E-0037 · kill · Preregistration — Transferred query moments versus the same document's full-prompt mask (C-0124) · ESTIMAND MISSING
-- E-0038 · verdict kill (not closed) · Preregistration — Dependency-guided placements versus matched placements · ESTIMAND MISSING
+- E-0038 · kill · Preregistration — Dependency-guided placements versus matched placements · ESTIMAND MISSING
 - E-0039 · kill · Preregistration — Compound exchanges versus greedy cap-fill · ESTIMAND MISSING
 - E-0040 · hold · Preregistration — Batch gain at deployment caps · ESTIMAND MISSING
 - E-0041 · hold · Preregistration — One-edit repair from the next larger cap · ESTIMAND MISSING

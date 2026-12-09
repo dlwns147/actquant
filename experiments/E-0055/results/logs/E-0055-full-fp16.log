@@ -261,3 +261,14 @@ QEFT CUDA kernel extension is not installed.
 [e55] fp16 icl_trec_fine i=80 gold=49 argmax=27 gen=' 27\n\n' parsed=27 t=1.9+6.3s cf 1.9+6.3s gen 2.2s
 [e55] fp16 icl_trec_fine i=81 gold=21 argmax=25 gen=' 25\n\n' parsed=25 t=1.9+6.3s cf 2.0+6.3s gen 2.1s
 [e55] fp16 icl_trec_fine i=83 gold=13 argmax=13 gen=' 13\n\n' parsed=13 t=1.9+6.4s cf 1.9+6.4s gen 2.2s
+[e55] fp16 icl_trec_fine i=84 gold=44 argmax=44 gen=' 44\n\n' parsed=44 t=2.0+6.3s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=85 gold=15 argmax=31 gen=' 31\n\n' parsed=31 t=1.9+6.3s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=87 gold=10 argmax=39 gen=' 39\n\n' parsed=39 t=1.9+6.3s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=88 gold=16 argmax=17 gen=' 17\n\n' parsed=17 t=1.9+6.4s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=89 gold=43 argmax=19 gen=' 19\n\n' parsed=19 t=1.9+6.3s cf 1.9+6.2s gen 2.2s
+[e55] fp16 icl_trec_fine i=91 gold=49 argmax=24 gen=' 31\n\n' parsed=31 t=1.9+6.4s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=92 gold=49 argmax=49 gen=' 49\n\n' parsed=49 t=1.9+6.3s cf 1.9+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=94 gold=36 argmax=36 gen=' 36\n\n' parsed=36 t=1.9+6.4s cf 2.0+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=95 gold=33 argmax=33 gen=' 33\n\n' parsed=33 t=1.9+6.3s cf 1.9+6.2s gen 2.2s
+[e55] fp16 icl_trec_fine i=96 gold=45 argmax=45 gen=' 45\n\n' parsed=45 t=2.0+6.4s cf 2.0+6.3s gen 2.2s
+[e55] fp16 icl_trec_fine i=97 gold=45 argmax=45 gen=' 45\n\n' parsed=45 t=2.0+6.2s cf 2.0+6.3s gen 2.2s

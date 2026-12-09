@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 01:05 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 01:09 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 6, win 1) · running jobs 16 · measured GPU-h 151.4 · claims 147 · graveyard 165 · open decisions 8
+Experiments 55 · closed 50 (abandoned 9, done 14, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 7, infeasible 6, kill 7, win 1) · running jobs 16 · measured GPU-h 151.4 · claims 147 · graveyard 166 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T10:10 | [E-0038](experiments/E-0038/) | **kill** | kill / kill | Qwen3-8B 5.762 GiB, gs15 tf5 re-measure: the dependency-guided and the matched (permuted-dependency) searches both locked dep6 (complete-window JSD 0.03328); a… |
 | 2026-12-09T08:30 | [E-0053](experiments/E-0053/) | **done** |  /  | Feasibility of C-0147 (no predictions). Holds for the pooled 4-task ICL knapsack-vs-s0le contrast at 5.762 (net +35 unique items, R17); vs FP16 only +21 pooled… |
 | 2026-12-09T08:25 | [E-0049](experiments/E-0049/) | **kill** | kill / kill | Qwen3.5-4B recurrent state, 200 MATH-500 thinking traces, teacher-forced: at exactly equal stored bytes (4.25 bits/value incl. scales + 32 FP16 pivots) GGA - u… |
 | 2026-12-09T07:20 | [E-0052](experiments/E-0052/) | **abandoned** |  /  | engineering (aqrl_main tooling) superseded by D-041: the PI runs inside a gs15 container with local GPUs and no docker; all runs ended abandoned |
@@ -75,7 +76,6 @@ Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance
 | [E-0051](experiments/E-0051/) | E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation… |  | new (experiments/E-0051/code; search_tf5 unchanged). | – | ✓ | running | – | – | 25 (3 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings… | (1) eligible first-divergence events per allocation and bud… | new | ✓ | ✓ | running | – | – | 12 (1 running) |
-| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placeme… |  | new | – | ✓ | – | kill | ? | 72 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -155,15 +155,15 @@ Experiments 55 · closed 49 (abandoned 9, done 14, done (engineering; acceptance
 | C-0012 | hypothesis | parked | incremental | R16-H1 answer-name preference: s0le's extra ICL errors follow the label STRING rather than the class. Predict… |
 | C-0011 | question | open | not gated | Does a knapsack-independent candidate pool contain a feasible config that beats both knapsack and grid at 5.1… |
 
-Graveyard entries with a revive condition (check whether it is now met): G-0142 (never (PI rule: knapsack is a baseline only)); G-0143 (never (PI rule: knapsack is a baseline only)); G-0144 (never (PI rule: knapsack is a baseline only)); G-0145 (never (PI rule: knapsack is a baseline only)); G-0146 (A verdict-scored uniform sample of feasible configurations exists that can vali…); G-0147 (A self-consistency measure that is scored on the parsed answer span, is provabl…); G-0148 (Stored HELMET source identifiers reveal substantial question merges missed by t…); G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…)
+Graveyard entries with a revive condition (check whether it is now met): G-0143 (never (PI rule: knapsack is a baseline only)); G-0144 (never (PI rule: knapsack is a baseline only)); G-0145 (never (PI rule: knapsack is a baseline only)); G-0146 (A verdict-scored uniform sample of feasible configurations exists that can vali…); G-0147 (A self-consistency measure that is scored on the parsed answer span, is provabl…); G-0148 (Stored HELMET source identifiers reveal substantial question merges missed by t…); G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…); G-0166 (a dependency score that changes the locked pick (different arch hash) at a cap …)
 
 ## Claims
 
 **supported** (2): C-0073 Grid comparator exceeds memory cap; C-0142 Current search has no per-head value screen
 
-**refuted** (2): C-0031 Repeated queries narrow archived intervals; C-0146 Update-direction score for state-bit allocation
+**refuted** (3): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0146 Update-direction score for state-bit allocation
 
-**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0134 Dependency-guided placement at fixed precision counts; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0144 High-frequency positional key pairs carry the copy pointer; C-0147 Quantization as accidental contextual calibration on class-decision t…
+**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0144 High-frequency positional key pairs carry the copy pointer; C-0147 Quantization as accidental contextual calibration on class-decision t…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -215,7 +215,7 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 | [E-0041](experiments/E-0041/) | Preregistration — One-edit repair from the next larger cap | hold | hold | pass | 0.05 |
 | [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | pass | 0.04 |
 | [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | pass | 0.05 |
-| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | – | kill | ? | 11.58 |
+| [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | kill | kill | pass (kill) | 11.58 |
 | [E-0037](experiments/E-0037/) | Preregistration — Transferred query moments versus the same document's full-pro… | kill | kill | pass | 0.72 |
 | [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | pass | 2.41 |
 | [E-0035](experiments/E-0035/) | Preregistration — E-0035: Skipped-position calibration transfer | hold | kill | fail (hold) | 9.00 |
@@ -256,6 +256,7 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 
 ## Graveyard (newest first)
 
+- G-0166  — dependency-guided placement locks the same configuration as the matched permutation search (dep6); no benchmark differe…
 - G-0165 update-direction (lost / reversed update count) score for recurrent-state bit allocation — E-0050 (audit pass): DIR4 vs GGA4 greedy acc -0.14 [-0.18,-0.10], trace NLL worse on 300/300 items; GGA's gradient weig…
 - G-0164 recurrent 'address' blocks of a GDN hybrid cause wrong-record retrieval under state quantization — E-0047: 6/200 wrong records at 4-bit state (5 in excess of FP); address arm 0.005 vs control 0.010
 - G-0163 For Qwen3-8B at 16,384 tokens and a 5.762 GiB hard cap, proposing compound exchanges that fund a on… — engine KILL verdict of E-0039: kill condition met: macro_delta_upper_pp compound_vs_repaired = 0 (< 2.0: met)
@@ -305,4 +306,3 @@ Adopted claims by gate class: moderate 4, incremental 15, superficial 6
 - G-0119 Benchmark-aware selection BAS — Stage 0 canceled after ~10 minutes. Earlier non-verdict visibility and calibration-transfer tests had answered the prer…
 - G-0118 Rate-distortion-guided search RDG — Calibration R²=.992 for ln J and .99998 for memory. There were already 10–43 configs per budget near the predicted spli…
 - G-0117 Stop when J improvement reaches document-noise floor — At .02 ln J floor, required round 169 Qwen3 and 158 Llama, 85%/80% of cost // Closed as claimed saving. Does not author…
-- G-0116 Proxy dominance and dominance within J ties — All five proxies got 10/10 decisive cases right, as did J on those cases. Without J, only six significant tied cases de…
