@@ -37,25 +37,42 @@
     "wrecip"
    ],
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "max_mem_gb": 10.06709909439087,
+   "max_mem_gb": 10.067098617553711,
    "batch": 2,
    "sanity": {
     "noop_fp": {
      "docs": 2,
+     "window": [
+      1024,
+      1280
+     ],
      "steps": 256,
+     "nonfinite_noop": 0,
+     "nonfinite_ref": 0,
      "identical": true,
+     "argmax_identical": true,
      "max_abs_diff": 0.0
     },
     "noop_pert": {
      "docs": 2,
+     "window": [
+      1024,
+      1280
+     ],
      "steps": 256,
+     "nonfinite_noop": 0,
+     "nonfinite_ref": 0,
      "identical": true,
+     "argmax_identical": true,
      "max_abs_diff": 0.0
     },
     "fp_equal_across_processes": true,
     "step0_excess_pert_maxabs": 0.0,
     "step0_excess_wpert_maxabs": 0.013929367065429688,
-    "splice_nan_before_TR": true
+    "splice_nan_before_TR": true,
+    "final_step_nll_nan": true,
+    "fp_finite_before_final_step": true,
+    "gate_pass": true
    },
    "stats": {
     "pert": {
@@ -803,18 +820,18 @@
    },
    "cost": {
     "ms_per_doc_step": {
-     "fp": 42.685063146054745,
-     "pert": 36.698955204337835,
-     "kvswap": 22.96807233332878,
-     "recip": 17.151381776091597,
-     "noop_fp": 15.258618630468845,
-     "noop_pert": 15.226339921355247,
-     "fp(dup)": 42.74079266935587,
-     "wpert": 36.680294405668974,
-     "wkvswap": 22.939881731179497,
-     "wrecip": 17.161680718085595
+     "fp": 34.15687154978514,
+     "pert": 34.18043974786997,
+     "kvswap": 22.966950599636352,
+     "recip": 17.15542112166683,
+     "noop_fp": 15.219179913401604,
+     "noop_pert": 15.279084909707308,
+     "fp(dup)": 34.14020501077175,
+     "wpert": 34.151323679834604,
+     "wkvswap": 22.986368520096654,
+     "wrecip": 17.153573155935323
     },
-    "total_sec": 2917.694370508194
+    "total_sec": 2633.2028386592865
    }
   },
   "2b": {
@@ -851,25 +868,42 @@
     "wrecip"
    ],
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "max_mem_gb": 4.650481700897217,
+   "max_mem_gb": 4.650481224060059,
    "batch": 2,
    "sanity": {
     "noop_fp": {
      "docs": 2,
+     "window": [
+      1024,
+      1280
+     ],
      "steps": 256,
+     "nonfinite_noop": 0,
+     "nonfinite_ref": 0,
      "identical": true,
+     "argmax_identical": true,
      "max_abs_diff": 0.0
     },
     "noop_pert": {
      "docs": 2,
+     "window": [
+      1024,
+      1280
+     ],
      "steps": 256,
+     "nonfinite_noop": 0,
+     "nonfinite_ref": 0,
      "identical": true,
+     "argmax_identical": true,
      "max_abs_diff": 0.0
     },
     "fp_equal_across_processes": true,
     "step0_excess_pert_maxabs": 0.0,
     "step0_excess_wpert_maxabs": 0.06295585632324219,
-    "splice_nan_before_TR": true
+    "splice_nan_before_TR": true,
+    "final_step_nll_nan": true,
+    "fp_finite_before_final_step": true,
+    "gate_pass": true
    },
    "stats": {
     "pert": {
@@ -1617,18 +1651,18 @@
    },
    "cost": {
     "ms_per_doc_step": {
-     "fp": 26.396068669855595,
-     "pert": 26.439683064818382,
-     "kvswap": 21.718176525263562,
-     "recip": 20.93973731444705,
-     "noop_fp": 15.64642321318388,
-     "noop_pert": 15.646246261894703,
-     "fp(dup)": 26.174046751111746,
-     "wpert": 26.216297652572393,
-     "wkvswap": 21.787920567606175,
-     "wrecip": 21.023267613989965
+     "fp": 20.99732579663396,
+     "pert": 21.040340419858694,
+     "kvswap": 21.06943770888306,
+     "recip": 21.05774643964001,
+     "noop_fp": 15.81092132255435,
+     "noop_pert": 15.655280090868473,
+     "fp(dup)": 21.031235177069902,
+     "wpert": 21.020556967705488,
+     "wkvswap": 21.0748105975134,
+     "wrecip": 21.066742660921243
     },
-    "total_sec": 2284.3560729026794
+    "total_sec": 2000.710868358612
    }
   }
  },

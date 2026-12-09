@@ -39,3 +39,7 @@
 {"run_id": "E-0070-smoke3-2b-main", "event": "submitted", "pid": 341665, "host": "163f1ef530de"}
 {"run_id": "E-0070-smoke3-2b-w", "exp": "E-0070", "event": "launch", "launched": "2026-12-09T17:13:09", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0070/results/logs/E-0070-smoke3-2b-w.log", "cmd": "python -u code/run70.py --model 2b --docs results/dev_ids.pt --D 5376 --batch 2 --arms w --wq results/qweights/2b/w3_L1.safetensors --noop none --out results/smoke/raw_2b-w", "code_rev": "1a7cdeeb4338d813", "status": "running"}
 {"run_id": "E-0070-smoke3-2b-w", "event": "submitted", "pid": 341679, "host": "163f1ef530de"}
+{"run_id": "E-0070-smoke3-2b-w", "status": "done", "rc": 0, "start": 1796836389, "end": 1796837391}
+{"run_id": "E-0070-smoke3-2b-main", "status": "done", "rc": 0, "start": 1796836389, "end": 1796837407}
+{"run_id": "E-0070-smoke3-4b-w", "status": "done", "rc": 0, "start": 1796836389, "end": 1796837708}
+{"run_id": "E-0070-smoke3-4b-main", "status": "done", "rc": 0, "start": 1796836389, "end": 1796837724}

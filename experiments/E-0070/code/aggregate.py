@@ -23,7 +23,8 @@ Registered (prereg 'Primary metric and rule'):
 Sanity gate (launch_2 issue 2; runs BEFORE anything is written): for every model, the no-op splices noop_fp and
   noop_pert must exist and, for EVERY tested document, have finite NLLs identical (bit for bit) to the reference stream
   over the FULL no-op window [T_r, T_r + noop_steps) (noop_steps from run.json); the reference must be finite there too;
-  fp must be identical across the main / w processes (when two are given); the step-0 excess of pert / wpert must be 0;
+  fp must be identical across the main / w processes (when two are given); the step-0 excess of pert must be 0 (wpert's
+  is reported only: its W3 linears act at step 0);
   every window mean must be over finite steps only. With --expect_n / --expect_streams also the document count and the
   stream set. If any check fails: per_unit.jsonl / metrics.json / outputs.jsonl are NOT written (stale copies in --out
   are removed at the start), <out>/sanity_failed.json lists the failures, exit code 2.
@@ -233,7 +234,7 @@ def main():
             if s in ex:
                 v = ex[s][:, 0]
                 san[f"step0_excess_{s}_maxabs"] = float(np.abs(v).max()) if np.isfinite(v).all() else None
-                if san[f"step0_excess_{s}_maxabs"] != 0.0:
+                if s == "pert" and san[f"step0_excess_{s}_maxabs"] != 0.0:     # wpert: W3 acts at step 0 (reported)
                     fails.append(f"{m}: step-0 excess of {s} not 0 ({san[f'step0_excess_{s}_maxabs']})")
         san["splice_nan_before_TR"] = bool(np.isnan(D["kvswap.nll"][:, :TR]).all())
         san["final_step_nll_nan"] = bool(np.isnan(fp[:, S - 1]).all())     # the target-less final step

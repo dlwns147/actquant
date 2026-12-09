@@ -22,38 +22,72 @@
   "4b": {
    "noop_fp": {
     "docs": 2,
+    "window": [
+     1024,
+     1280
+    ],
     "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
     "identical": true,
+    "argmax_identical": true,
     "max_abs_diff": 0.0
    },
    "noop_pert": {
     "docs": 2,
+    "window": [
+     1024,
+     1280
+    ],
     "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
     "identical": true,
+    "argmax_identical": true,
     "max_abs_diff": 0.0
    },
    "fp_equal_across_processes": true,
    "step0_excess_pert_maxabs": 0.0,
    "step0_excess_wpert_maxabs": 0.013929367065429688,
-   "splice_nan_before_TR": true
+   "splice_nan_before_TR": true,
+   "final_step_nll_nan": true,
+   "fp_finite_before_final_step": true,
+   "gate_pass": true
   },
   "2b": {
    "noop_fp": {
     "docs": 2,
+    "window": [
+     1024,
+     1280
+    ],
     "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
     "identical": true,
+    "argmax_identical": true,
     "max_abs_diff": 0.0
    },
    "noop_pert": {
     "docs": 2,
+    "window": [
+     1024,
+     1280
+    ],
     "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
     "identical": true,
+    "argmax_identical": true,
     "max_abs_diff": 0.0
    },
    "fp_equal_across_processes": true,
    "step0_excess_pert_maxabs": 0.0,
    "step0_excess_wpert_maxabs": 0.06295585632324219,
-   "splice_nan_before_TR": true
+   "splice_nan_before_TR": true,
+   "final_step_nll_nan": true,
+   "fp_finite_before_final_step": true,
+   "gate_pass": true
   }
  }
 }

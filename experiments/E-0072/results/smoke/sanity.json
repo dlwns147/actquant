@@ -1,0 +1,86 @@
+[
+ {
+  "check": "1 rtn6 == E-0064 quant",
+  "expected": 0,
+  "actual": 0,
+  "tolerance": 0,
+  "pass": true
+ },
+ {
+  "check": "1 rtn7 == E-0064 quant",
+  "expected": 0,
+  "actual": 0,
+  "tolerance": 0,
+  "pass": true
+ },
+ {
+  "check": "2 weyl6 float64 vs E-0064 fp32 phase (diff frac)",
+  "expected": "<1e-4",
+  "actual": 7.004737854003907e-05,
+  "tolerance": 0.0001,
+  "pass": true
+ },
+ {
+  "check": "3 mean |bias| weyl6 < rtn6/4",
+  "expected": "< 2.600e-03",
+  "actual": 0.0005409261211752892,
+  "tolerance": 0.0025997457560151815,
+  "pass": true
+ },
+ {
+  "check": "4 bytes rtn6",
+  "expected": 6.375,
+  "actual": 6.375,
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ {
+  "check": "4 bytes weyl6",
+  "expected": 6.37506103515625,
+  "actual": 6.37506103515625,
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ {
+  "check": "4 bytes rtn7",
+  "expected": 7.375,
+  "actual": 7.375,
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ {
+  "check": "4 bytes rtn6a",
+  "expected": 6.0,
+  "actual": 6.0,
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ {
+  "check": "5a anchored rtn6a clip on own range",
+  "expected": 0,
+  "actual": 0.0,
+  "tolerance": 0,
+  "pass": true
+ },
+ {
+  "check": "4 bytes weyl6a",
+  "expected": 6.00006103515625,
+  "actual": 6.00006103515625,
+  "tolerance": 1e-09,
+  "pass": true
+ },
+ {
+  "check": "5b anchored clip count (7 planted)",
+  "expected": 7,
+  "actual": 7.0,
+  "tolerance": 0,
+  "pass": true
+ },
+ {
+  "check": "6 known-answer diff A-B",
+  "expected": 0.3,
+  "actual": 0.3,
+  "tolerance": 1e-12,
+  "pass": true
+ }
+]

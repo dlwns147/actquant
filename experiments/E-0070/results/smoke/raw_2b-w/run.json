@@ -1,0 +1,72 @@
+{
+ "model": "2b",
+ "mode": "main",
+ "arms": "w",
+ "S": 6400,
+ "D": 5376,
+ "TR": 1024,
+ "P": 4096,
+ "timing": [
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "prefill",
+   "steps": 0,
+   "sec": 1.0739502906799316
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "fp",
+   "steps": 6400,
+   "sec": 269.19981026649475
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "wpert",
+   "steps": 6400,
+   "sec": 269.06312918663025
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "wkvswap",
+   "steps": 5376,
+   "sec": 226.5963635444641
+  },
+  {
+   "batch": 0,
+   "B": 2,
+   "stream": "wrecip",
+   "steps": 5376,
+   "sec": 226.50961709022522
+  }
+ ],
+ "resumed_batches": [],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "max_mem_gb": 4.650481224060059,
+ "wq": "results/qweights/2b/w3_L1.safetensors",
+ "wq_rel_err": {
+  "linear_attn.in_proj_qkv": 0.27066197991371155,
+  "linear_attn.in_proj_z": 0.26783567667007446,
+  "linear_attn.out_proj": 0.2902243137359619
+ },
+ "batch": 2,
+ "noop": "none",
+ "noop_steps": 256,
+ "docs": [
+  {
+   "doc": "devpg-111137",
+   "source": "dev_pile_gutenberg",
+   "pile_index": 111137,
+   "split": "dev"
+  },
+  {
+   "doc": "devpg-117493",
+   "source": "dev_pile_gutenberg",
+   "pile_index": 117493,
+   "split": "dev"
+  }
+ ]
+}

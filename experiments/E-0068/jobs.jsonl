@@ -115,3 +115,6 @@
 {"run_id": "E-0068-nothink-a1to6-g0", "event": "submitted", "pid": 314375, "host": "163f1ef530de"}
 {"run_id": "E-0068-think-a1-g0", "exp": "E-0068", "event": "launch", "launched": "2026-12-09T16:36:30+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "mem_cap_gib": 56.0, "after_pid": 0, "log": "results/logs/E-0068-think-a1-g0.log", "cmd": "python code/gsm68.py --arm a1 --runs think:sample:16384 --bs 50 --out results/raw/gsm", "code_rev": "45ae158c60efb266", "status": "running"}
 {"run_id": "E-0068-think-a1-g0", "event": "submitted", "pid": 314391, "host": "163f1ef530de"}
+{"run_id": "E-0068-lc-lk64k", "event": "end", "status": "done", "rc": 0, "start": 1796825553, "end": 1796837122}
+{"run_id": "E-0068-think-a4-g7", "event": "end", "status": "done", "rc": 0, "start": 1796828506, "end": 1796837204}
+{"run_id": "E-0068-lc-mk64k", "event": "end", "status": "done", "rc": 0, "start": 1796825553, "end": 1796837550}
