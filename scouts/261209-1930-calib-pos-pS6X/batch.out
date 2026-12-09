@@ -1,1 +1,6 @@
 calibration; rope; position; loop; sink: 76 papers, newest 2026-12, 40 searches -> scouts/261209-1930-calib-pos-pS6X/literature.md
+searches +2, refs 3, papers 3 -> map 324 rows
+searches +2, refs 3, papers 3 -> map 326 rows
+searches +6, refs 11, papers 8 -> map 328 rows
+searches +4, refs 4, papers 3 -> map 329 rows
+ended 19:27: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1930-calib-pos-pS6X

@@ -1,0 +1,27 @@
+```gaps
+gaps: []
+```
+
+**I withdraw the first-pass sink-value question.** Its proposed test cannot distinguish a corrupted sink value from a correct value that happens to offset an error elsewhere. At fixed attention mass \(p\), zeroing the value changes the head output by \(-p\,v_{\rm quant}\). The change attributable to value corruption is \(p(v_{\rm FP}-v_{\rm quant})\). Those interventions coincide only if the intact value is zero. Fu et al. found nearly identical *average accuracy* after selective zeroing, 70.38 versus 70.36 intact. That leaves open whether individual answers changed in opposite directions. [Fu et al., Appendix A, Table 3](https://openreview.net/pdf/3dd7688d27a1c577e7f15799613069aa7d37ea4b.pdf#page=13)
+
+Stage two also changes the endpoint. In E-0022, 70.3% of failed `json_kv` outputs start with the correct characters and diverge later. A one-token lookup removes that failure mode by construction. On 297 actual copy divergences in E-0056, restoring retrieval-head Q/K weights rescued 48.5%, and restoring those heads’ cached keys rescued 47.1%. SealKV independently found on Qwen3-8B that **key quantization alone** concentrates attention-output error at the prefix. Together these results give a concrete rival for the proposed rescue. I could not verify an item-level result in which substituting the intact sink value at fixed mass changes which equal-memory allocation wins on completed records. That missing link matters because the proposed calibration penalty would rank allocations by how much an intervention helps them. A readily repaired allocation can still have higher native accuracy than one the intervention barely helps. [Stage-two observations](stage2/observations.md) · [SealKV, Figure 4](https://arxiv.org/html/2612.02036v1#S3.F4)
+
+```searches
+searches:
+  - query: "IntactKV pivot token value only key only ablation KV quantization sink value error attention sink Qwen retrieval causal value restoration first token K only V only high sink heads"
+    where: "arXiv, ACL Anthology, OpenReview"
+    hits: ["arXiv:2403.01241 IntactKV: Improving Large Language Model Quantization by Keeping Pivot Tokens Intact", "arXiv:2602.01203 Attention Sink Forges Native MoE in Attention Layers: Sink-Aware Training to Address Head Collapse"]
+    open: "Restoring an intact prefix and zeroing values in an intact model answer different questions. Neither result identifies sink-value corruption on a quantized copy divergence."
+  - query: "after:2026-08-01 quantization attention sink first token value error quantized KV sink ablation key only value only exact retrieval long context input sink prefix mixed precision"
+    where: "arXiv"
+    hits: ["arXiv:2612.02036 SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference", "arXiv:2609.08574 Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?"]
+    open: "Prefix error concentration and position-resolved recall have both been measured. Neither establishes that suppressing a sink value selects a better joint allocation at fixed memory."
+refs:
+  - {id: "arXiv:2612.02036", title: "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference", url: "https://arxiv.org/html/2612.02036v1", checked: "2026-12-09"}
+  - {id: "arXiv:2403.01241", title: "IntactKV: Improving Large Language Model Quantization by Keeping Pivot Tokens Intact", url: "https://arxiv.org/abs/2403.01241", checked: "2026-12-09"}
+  - {id: "arXiv:2609.08574", title: "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?", url: "https://arxiv.org/abs/2609.08574", checked: "2026-12-09"}
+papers:
+  - {id: "arXiv:2612.02036", title: "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference", date: "2026-12", result: "On Qwen3-8B and AIME-25, the first four positions occupied 0.4% of the cache and accounted for 37% of attention-output error under two-bit key quantization. The first 16 accounted for 38%.", assumption: "Protecting the prefix preserves positions whose key errors receive disproportionate attention weight.", endpoint: "Share of attention-output error by prefix length under key quantization, Figure 4.", open: "Does prefix value error independently change generated record identity at fixed attention mass?", contradicts: ""}
+  - {id: "arXiv:2403.01241", title: "IntactKV: Improving Large Language Model Quantization by Keeping Pivot Tokens Intact", date: "2024-03", result: "On INT3-g128 AWQ Vicuna-v1.3-13B, adding an intact pivot cache raised mean zero-shot commonsense QA accuracy by 0.46 percentage points.", assumption: "A shared prefix permits reuse of full-precision pivot keys and values across requests.", endpoint: "Average task accuracy and attention-output error after restoring prefix K and V together.", open: "Which component of the restored prefix changes an individual answer?", contradicts: ""}
+  - {id: "arXiv:2609.08574", title: "Do New Attention Mechanisms Actually Fix Attention Sinks at Million-Token Context?", date: "2026-09", result: "Across four small model variants, first-token attention, activation magnitude, and position bias could vary independently.", assumption: "Controlled variants permit separate measurement of the training objective and attention architecture.", endpoint: "Sink mass, activation magnitude, position-resolved recall, and recency gap.", open: "How does quantizing an already-trained model change the causal effect of a sink value on a particular retrieval decision?", contradicts: ""}
+```
