@@ -38,15 +38,23 @@ T_s = mean over docs of E_pert; F_rm,s = 1 - mean(E_kvswap) / mean(E_pert); F_ca
 Paired bootstrap over documents within source (10,000 resamples, seed 70001, percentile 2.5 / 97.5), ratios per resample.
 Floor tau = 0.002 nats/token: an explicit decision cost fixed before any verdict data (a tail below it is not worth a
 term in the state-bit score at this horizon); not derived from an earlier result. Applies only to [20h, 40h).
-Per source:
-- CARRIER-KV: T lo95 > tau AND F_rm lo95 >= 0.5 AND F_car lo95 >= 0.3 AND the KV-removable damage
-  R_s = mean(E_pert) - mean(E_kvswap) has lo95 > tau (repairing historical KV saves more than the decision cost).
-- NO-TAIL (decay-lifetime at this horizon): T hi95 < tau.
-- CARRIER-RECURRENT: T lo95 > tau AND F_rm hi95 < 0.25 AND F_car hi95 < 0.25.
-- REDUNDANT: T lo95 > tau AND F_rm hi95 < 0.25 AND F_car lo95 >= 0.3 (historical KV sufficient but not necessary).
+Per source, two separate labels.
+Pricing label (decides the action), from the KV-removable damage R_s = mean(E_pert) - mean(E_kvswap):
+- PRICE: T lo95 > tau AND R lo95 > tau (the tail itself is worth pricing, and repairing historical KV saves more than
+  the decision cost).
+- NO-PRICE: T hi95 < tau OR R hi95 < tau.
 - otherwise UNRESOLVED.
-Claim verdict (4B): WIN = CARRIER-KV on both sources; KILL = NO-TAIL on both, or CARRIER-RECURRENT on both; anything
-else (including discordant sources, which are registered as such) = HOLD, scoped per source.
+Carrier label (mechanism, reported with the claim; assigned only when T lo95 > 0, else the paired removal
+mean(E_pert) - mean(E_kvswap) and reciprocal mean(E_recip) are reported in nats/token with intervals, no fractions):
+- DOMINANT-KV: F_rm lo95 >= 0.5 AND F_car lo95 >= 0.3.
+- RECURRENT: F_rm hi95 < 0.25 AND F_car hi95 < 0.25.
+- REDUNDANT: F_rm hi95 < 0.25 AND F_car lo95 >= 0.3.
+- otherwise MIXED. (T is reported; NO-TAIL = T hi95 < tau.)
+Claim verdict (4B; registered form "a priceable KV-mediated tail at 20-40 layer-0 half-lives"):
+WIN = PRICE on both sources AND DOMINANT-KV on both; KILL = NO-PRICE on both (the long-horizon pricing rationale is
+retired; removal / carriage estimates kept as mechanism evidence); otherwise HOLD, scoped per source. Action on HOLD with
+PRICE on both sources (e.g. RECURRENT or MIXED carrier): the KV term still goes to the matched-cost method test, labelled
+"priceable but not dominant".
 F_rm and F_car are reported separately and never summed (CHARTER §3).
 Secondary (reported): windows [2h,5h), [5h,10h), [10h,20h); the 2B level under the same rule; the wpert arm.
 
@@ -64,8 +72,8 @@ Secondary (reported): windows [2h,5h), [5h,10h), [10h,20h); the 2B level under t
 | outcome (4B) | claim | next |
 |---|---|---|
 | WIN | C-0154 supported (after audit) | method prereg: a KV-exposure term in the T-4 state-bit score vs GGA, PACE and fixed early-layer protection at matched bytes, fresh 4B GSM8K thinking 16K (Q-014) |
-| KILL | C-0154 refuted IN ITS REGISTERED FORM: "a priceable (> tau) KV-mediated tail at 20-40 layer-0 half-lives on 4B" -> graveyard (revive_if: the earlier-window carrier result below, or another model / horizon). A NO-TAIL kill retires only the long-horizon pricing rationale: it says nothing about what carried the damage earlier | decay- or recurrence-based pricing stands for the long horizon; the earlier windows' F_rm / F_car (secondary, [2h,20h)) are recorded in the outcome as the carrier evidence for a separate short-horizon claim if they meet CARRIER-KV |
-| HOLD | stays hypothesized | report per source / window; REDUNDANT keeps both paths as candidates |
+| KILL | C-0154 refuted IN ITS REGISTERED FORM (NO-PRICE on both sources) -> graveyard (revive_if: in the prespecified earlier window [5h, 10h), T lo95 > 0 AND DOMINANT-KV on both sources — a carriage finding, no pricing floor — or another model / horizon). It retires only the long-horizon pricing rationale: it says nothing about what carried the damage earlier | decay- or recurrence-based pricing stands for the long horizon; the [5h, 10h) window's carrier label (same rule) is recorded in the outcome and is the revival condition |
+| HOLD | stays hypothesized | report per source / window; PRICE on both -> KV term to the method test ("priceable but not dominant"); REDUNDANT keeps both paths as candidates |
 
 ## Sanity
 No-op splice identical NLL; E-0069's 64 dev documents reproduce its [256, 1024) numbers within SE; fp-vs-fp NLL difference 0.
@@ -74,6 +82,9 @@ No-op splice identical NLL; E-0069's 64 dev documents reproduce its [256, 1024) 
 4B: up to 400 docs, ~2x the 2B per-step cost (to be measured in the smoke) ~ 12 GPU-h; 2B secondary ~ 5 GPU-h; wpert ~ 3 GPU-h. Total <= 24 GPU-h.
 
 ## Review log
+- rev 7 (review_6, 1 blocking): PRICE also needs T lo95 > tau; NO-PRICE = T hi95 < tau or R hi95 < tau.
+- rev 6 (review_5, 2 blocking): carrier labels only when T lo95 > 0 (else nats/token effects); revival defined as DOMINANT-KV with T lo95 > 0 on both sources in [5h, 10h).
+- rev 5 (review_4, 2 blocking): the action is decided by the pricing label R vs tau alone (PRICE / NO-PRICE); the carrier label (DOMINANT-KV / RECURRENT / REDUNDANT / MIXED) is mechanism only; KILL = NO-PRICE on both.
 - rev 4 (review_3, 1 blocking): CARRIER-KV also needs the absolute KV-removable damage R lo95 > tau.
 - rev 3 (review_2, 2 blocking): tau is an explicit decision cost (no derived premise); KILL scoped to the registered long-horizon form, earlier-window carrier evidence recorded for a separate claim.
 - rev 2 (review_1, 5 blocking): book-level units and frozen panel; tau floor justified and used for both carrier and kill; per-source rule with REDUNDANT outcome; recurrent kill needs low removal AND low reciprocal carriage; 4B decides, decode horizon max(5376, 40h+256).
