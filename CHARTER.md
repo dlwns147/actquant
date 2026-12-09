@@ -65,6 +65,9 @@ solve
 - 2026-12-09 · hybrid · "state 저비튿 ㅗ더 찾아봐" (= state 저비트도 더 찾아봐)
   - acted on: a literature reader on sub-4-bit (1-3 bit) recurrent-state quantization of linear-attention / SSM / hybrid models (what exists, at which bits, with which fixes, what breaks); its answer decides whether {2, 3} enters the state menu.
 
+- 2026-12-09 · hybrid · "state 저비트도 찾아봐 아니면 W / KV / state 의 메모리 사용량을 분석해봐 seqlen, batch size 등에 따라서"
+  - acted on: analytic W / KV / state memory model of Qwen3.5-2B over seqlen and batch (scouts/261209-0520-lowbit-state-uOgL/memory_model.md); byte caps of hybrid experiments name their (batch, seqlen) regime.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
