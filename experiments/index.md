@@ -60,7 +60,7 @@
 - E-0058 · kill · E-0058 — Feasibility: wrong records from GDN key-producing weights vs stored K on Qwen3.5-2B (C-014… · (1) excess wrong-record count of the quantized base over FP (paired, of 200 prompts) per length; (2) number
 - E-0059 · done · E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight restore for hybrid retrie… · feasibility only — counts and attainable precision, no result on the question
 - E-0060 · done · E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on the gs15 tf5 stack?… · per task x configuration, gs15 accuracy minus stored accuracy, and the per-item agreement rate (same correct / wrong)
-- E-0061 · verdict none (not closed) · E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fixed (T-4 x T-1 groun… · per task x cell, accuracy (or PPL) and its loss vs BF16, plus resident bytes of W, KV, state per regime
+- E-0061 · done · E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fixed (T-4 x T-1 groun… · per task x cell, accuracy (or PPL) and its loss vs BF16, plus resident bytes of W, KV, state per regime
 - E-0062 · running · E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B pool re-measured per… · per config x task, accuracy and per-item records on gs15; per config the incumbent J (JSD gov 8K / wikitext 2K)
 - E-0063 · done · E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error feedback for GDN intege… · ESTIMAND MISSING
 - E-0064 · - · Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback for GatedDeltaNet inte… · ESTIMAND MISSING

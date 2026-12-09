@@ -8,9 +8,8 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (07:35 UTC):   GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
-  GDN a/b gates BF16 = standard recipe) all jobs done 09:40; finalized (no predictions block: descriptive); audit_1 (codex) + exec_6 write-up running -> close (W3 AWQ+GPTQ breaks GSM8K 0.01-0.07; W4/KV3 ~ref; KV2 GSM8K -0.21; BF16 GSM8K cap 78/200). GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
-  r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh. 
+- Runs (10:00 UTC): E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15, awq_table) on GPUs
+  0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh -> audit -> T-1 scores judged on it.
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
@@ -27,6 +26,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0061 done (audit pass, descriptive): 2B standard W4/KV3 ~ref; W3 and KV2 keep retrieval, collapse GSM8K; AWQ+GPTQ >> RTN.
 - E-0055 HOLD (audit pass): knapsack ICL edge (+41 q, TREC) not a constant label shift (corrections remove 5-12%); C-0147 parked.
 - 12-09 · E-0057 KILL (audit pass): <= 4-bit state writeback -> 96-100% malformed answers, not wrong records; C-0145 refuted (G-0169).
 - 12-09 · E-0060 done (audit pass): A100 vs gs15 end-to-end, 3/16 cells > 2 pp, 2-10% items flip -> ground truth re-measured on gs15 (E-0062).
