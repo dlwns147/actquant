@@ -15,3 +15,6 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 571.6717038154602, "gen_tokens": 153688, "steps": 4096, "peak_mem_GiB": 6.77236795425415}
 {"n": 40, "wall_s": 581.2796094417572, "gen_tokens": 162439, "steps": 4096, "peak_mem_GiB": 6.782020092010498}
 {"n": 40, "wall_s": 564.3796851634979, "gen_tokens": 158519, "steps": 4096, "peak_mem_GiB": 6.789383888244629}
+{"n": 20, "wall_s": 496.5467450618744, "gen_tokens": 81128, "steps": 4096, "peak_mem_GiB": 6.208850383758545}
+{"arm": "weyl8", "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "model_tag": "2B", "split": "test", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx", "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"}, "stop": {"eos_token_id": 248046, "pad_token_id": 248044, "credit": "EOS before slot cap"}, "measured": {"layers": 18, "bytes_total_all_layers": 197591040, "values_total": 188743680, "bits_per_value": 8.375, "bytes_per_seq": 4939776.0, "roundtrip_ok_all": true, "basis": "packed tensors nbytes (measured at store 64, first batch)"}, "n": 300, "bs": 40, "gen_tokens": 1193214, "wall_s": 4487.865655660629, "tok_per_s": 265.87560581163495, "acc": 0.05, "cap_rate": 0.95}
+EXIT 0 1796818403
