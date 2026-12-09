@@ -5,7 +5,8 @@
 # It registers itself in process/calls_running.txt (watch.py wakes when it ends) and writes $B/batch.done at the end.
 # The PI decides before it: the batch dir, the areas (rotated; read with the scope), and $B/observations.md
 # (process/observations.md reordered as PROCESS.md says; without it the file is copied as it is and the batch says so).
-# It stops (exit 3, nothing spent) when the literature slice of the areas has no paper: refresh the area with a
+# It stops (exit 4, nothing spent) when process/frontier.md is missing, unfilled or older than 14 days
+# (scripts/frontier_check.py): refresh the frontier first. It stops (exit 3) when the literature slice of the areas has no paper: refresh the area with a
 # literature reader first (PROCESS.md "Inputs"), or name other areas.
 set -u
 B=${1:?batch dir}; A=${2:?areas}
@@ -13,9 +14,11 @@ cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from
 source scripts/kit.sh
 mkdir -p "$B"
 track "batch/$(basename "$B")" "$B/batch.done" $$
+f=$(python3 scripts/frontier_check.py 2>&1) || { echo "STOP (frontier first): $f" | tee "$B/batch.done"; exit 4; }
 last=$(ls -d scouts/*/roles.txt 2>/dev/null | grep -v "^$B/" | sort | tail -1)
 grep -q 'codex=literature' "${last:-/dev/null}" && { L=claude; O=codex; } || { L=codex; O=claude; }
 echo "$L=literature $O=observations | areas: $A" > "$B/roles.txt"
+[ -s "$B/areas.md" ] && cat "$B/areas.md" >> "$B/roles.txt" || echo "WARN: no $B/areas.md (frontier row behind each area)" >> "$B/roles.txt"
 s=$(python3 scripts/literature.py slice --areas "$A" --out "$B/literature.md") || exit 1
 echo "$s"
 n=$(echo "$s" | sed -n 's/.*: \([0-9]*\) papers.*/\1/p')
@@ -28,8 +31,8 @@ if [ ! -s "$B/observations.md" ]; then
   cp process/observations.md "$B/observations.md"
   echo "WARN: observations.md copied unordered (the PI did not prepare $B/observations.md)" >> "$B/roles.txt"
 fi
-python3 scripts/packet.py "$B/pk_$L" CHARTER.md >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
-python3 scripts/packet.py "$B/pk_$O" CHARTER.md "$B/observations.md" >/dev/null
+python3 scripts/packet.py "$B/pk_$L" CHARTER.md process/frontier.md >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
+python3 scripts/packet.py "$B/pk_$O" CHARTER.md process/frontier.md "$B/observations.md" >/dev/null
 for m in $L $O; do cp prompts/scout.md "$B/pk_$m/PROMPT.md"; done
 echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
 echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"

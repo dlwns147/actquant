@@ -1,1 +1,6 @@
 serving; throughput; prefix; memory: 83 papers, newest 2026-12, 40 searches -> scouts/261209-2140-serving-5XG8/literature.md
+searches +5, refs 8, papers 6 -> map 339 rows
+searches +2, refs 1, papers 1 -> map 339 rows
+searches +6, refs 9, papers 9 -> map 342 rows
+searches +2, refs 3, papers 3 -> map 343 rows
+ended 21:40: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-2140-serving-5XG8

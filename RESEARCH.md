@@ -3,7 +3,7 @@
 Updated: 2026-12-09 20:20
 
 ## Now
-- Method: kit f4260b3 (frontier-first: process/frontier.md before any scout batch — reader running, scripts/ copy after batch 5XG8 ends; dry batch is not a stop; next batch prepared while a gate runs; PARK names its missing fact;
+- Method: kit f4260b3 (frontier-first: process/frontier.md before any scout batch — reader running, scripts copied; dry batch is not a stop; next batch prepared while a gate runs; PARK names its missing fact;
   launch recheck after any fix). Site gs15-nas container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015); T-1 per-benchmark score; hybrid baselines =

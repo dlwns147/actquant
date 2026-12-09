@@ -25,7 +25,7 @@ Helpers started with `bg` (scripts/kit.sh, process/helpers.txt) are ended here w
 An end or stall that already holds when the wait starts wakes at once: handle it (read the result and remove the
 call's line from calls_running.txt, write the run's end line, end a stalled process) or pass --ok with a substring of
 the condition once its reason is written in RESEARCH.md Now. Defaults: kit.json "watch": {"stall_min": 20,
-"job_stall_min": 30, "idle_min": 20}. --now prints the current conditions and exits.
+"job_stall_min": 30, "idle_min": 10}. --now prints the current conditions and exits.
 """
 import argparse
 import datetime as dt
@@ -39,7 +39,7 @@ import sys
 import time
 from pathlib import Path
 
-CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 20}
+CFG = {"stall_min": 20, "job_stall_min": 30, "idle_min": 10}
 
 
 def jsonl(p):

@@ -1,1 +1,4 @@
 waiting for a slot: 6/6 calls of this project
+slot free, starting
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
