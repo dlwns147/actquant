@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (14:00): GPUs 2,3,5,6,7 -> E-0067 RUNNING (C-0153 feasibility; 5 detached chains since 13:37, ETA ~17:00; codecs + tests pass, GGA@44 4.747 b vs paper 4.753) -> exec_2: finalize + decision conditions. GPUs 0,1,4 -> E-0068 exec_1 (T-4 comparator ladder, to ready -> launch check). PI-5 rejected. T-1 dry x3 -> Q-013.
+- Runs (14:10): GPUs 2,3,5,6,7 -> E-0067 RUNNING (C-0153 feasibility; ETA ~17:00) -> exec_2 finalize. GPUs 0,1,4 -> E-0068 ready (code eba507e4; 18 jobs; est ~29 GPU-h > 24 cap: accept, wall ~8 h) -> Codex launch_1 running -> launch.sh. PI-5 rejected. T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.

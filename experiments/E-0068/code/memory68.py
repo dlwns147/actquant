@@ -65,8 +65,10 @@ def param_counts(index_json):
             if k != "__metadata__":
                 shapes[k] = v["shape"]
     text = {k: s for k, s in shapes.items() if "visual" not in k and "mtp" not in k}
-    lin = {k: s for k, s in text.items() if ".layers." in k and k.endswith("_proj.weight") and len(s) == 2
-           and not k.endswith(("in_proj_a.weight", "in_proj_b.weight"))}
+    names = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "in_proj_z",
+             "out_proj")
+    lin = {k: s for k, s in text.items() if ".layers." in k and k.endswith(tuple(n + ".weight" for n in names))
+           and len(s) == 2}
     n_all = sum(_prod(s) for s in text.values())
     n_lin = sum(_prod(s) for s in lin.values())
     return dict(n_lin=n_lin, n_other=n_all - n_lin, n_lin_tensors=len(lin), lin_groups_ok=all(s[1] % W_G == 0 for s in lin.values()))

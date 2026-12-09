@@ -1,0 +1,29 @@
+START 1796824738 163f1ef530de GPUS=4 MEM_GIB=0
+PASS items: 300 fresh test ids | expected 300 unique, 0 overlap | actual 300 unique, 0 overlap | tol 0
+PASS paired gap known answer (arm 3/4 vs ref 1/4) | expected diff +0.5, arm-only 2, ref-only 0, n 4 | actual diff +0.500, arm-only 2, ref-only 0, n 4 | tol 1e-12
+PASS KIVI fq 4-bit ramp exact | expected 0.0 | actual 0.0 | tol 1e-06
+FAIL KIVI fq 2-bit ramp max err = step/2 = 2.5 | expected 2.5 | actual 2.0 | tol 1e-05
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:52,  8.08it/s]Loading weights:   9%|▉         | 39/426 [00:00<00:01, 205.63it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:01, 232.87it/s]Loading weights:  23%|██▎       | 96/426 [00:00<00:01, 258.04it/s]Loading weights:  30%|██▉       | 126/426 [00:00<00:01, 271.29it/s]Loading weights:  36%|███▌      | 154/426 [00:00<00:01, 268.72it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:00, 277.98it/s]Loading weights:  52%|█████▏    | 221/426 [00:00<00:00, 296.46it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 295.24it/s]Loading weights:  66%|██████▌   | 281/426 [00:01<00:00, 277.46it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 278.63it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 291.26it/s]Loading weights:  88%|████████▊ | 374/426 [00:01<00:00, 274.57it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 297.62it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 272.15it/s]
+PASS weights relerr W3 > W4 > 0 | expected W3 > W4 > 0 | actual {'awqgptq4': 0.12372, 'awqgptq3': 0.2646} | tol 0
+FAIL awqgptq4: distinct values per g128 group (sampled linears) | expected <= 16 | actual 112 | tol 0
+FAIL awqgptq3: distinct values per g128 group (sampled linears) | expected <= 8 | actual 88 | tol 0
+FAIL GDN gates not in the quantized set | expected 0 gate names in WeightSets | actual 0 | tol 0
+PASS memory68 linear count = WeightSets linears | expected 200 tensors, 3565158400 values | actual 200 tensors, 3565158400 values | tol 0
+/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/sanity68.py:91: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  model.generate(**enc, past_key_values=cache, max_new_tokens=8, do_sample=False)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+PASS HybridQuant hook coverage (a1) | expected PASS (8 attn KV, 24 GDN state) | actual hook coverage: PASS /   kv:    calls=64 seen=[3, 7, 11, 15, 19, 23, 27, 31] expected=[3, 7, 11, 15, 19, 23, 27, 31] -> ok /   state: calls=192 seen=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30] expected=[0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30] -> ok | tol 0
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+PASS a0 session = identity | expected bit-identical cache | actual True | tol 0
+PASS a5 session: state untouched, KIVI only on complete groups before the last 32 | expected state same, tail same, head changed | actual state True, tail True, head changed True (T 2048, quantized 2016) | tol 0
+PASS packed W4 g128 bytes = formula | expected 12533760.0 | actual 12533760 | tol 1
+PASS packed W3 g128 bytes = formula | expected 9584640.0 | actual 9584640 | tol 1
+PASS packed KIVI KV4 bytes (one layer, T 2048) = formula | expected 2711552.0 | actual 2711552 | tol 1
+PASS packed KIVI KV2 bytes (one layer, T 2048) = formula | expected 1679360.0 | actual 1679360 | tol 1
+PASS packed S8 g128 state bytes (codes + fp32 scale + int16 zero) = formula | expected 548864.0 | actual 548864 | tol 1
+SOME FAIL 13 / 17
+EXIT 0 1796824755

@@ -1,0 +1,1007 @@
+{
+ "params": {
+  "n_lin": 3565158400,
+  "n_other": 640592896,
+  "n_lin_tensors": 200,
+  "lin_groups_ok": true
+ },
+ "pace_resident_bits": 6.4375,
+ "per_arm": {
+  "a0": {
+   "state_bytes": 50331648.0,
+   "state_bits_per_value": 32.0,
+   "kv_bytes_per_token": 32768.0,
+   "weights_bytes": 8411502592.0
+  },
+  "a1": {
+   "state_bytes": 63504384.0,
+   "state_bits_per_value": 40.375,
+   "kv_bytes_per_token": 8704.0,
+   "weights_bytes": 8411502592.0
+  },
+  "a2": {
+   "state_bytes": 63504384.0,
+   "state_bits_per_value": 40.375,
+   "kv_bytes_per_token": 10245.5,
+   "weights_bytes": 3175176192.0
+  },
+  "a3": {
+   "state_bytes": 63504384.0,
+   "state_bits_per_value": 40.375,
+   "kv_bytes_per_token": 6150.5,
+   "weights_bytes": 3175176192.0
+  },
+  "a4": {
+   "state_bytes": 10125312.0,
+   "state_bits_per_value": 6.4375,
+   "kv_bytes_per_token": 10245.5,
+   "weights_bytes": 3175176192.0
+  },
+  "a5": {
+   "state_bytes": 50331648.0,
+   "state_bits_per_value": 32.0,
+   "kv_bytes_per_token": 10245.5,
+   "weights_bytes": 3175176192.0
+  },
+  "a6": {
+   "state_bytes": 63504384.0,
+   "state_bits_per_value": 40.375,
+   "kv_bytes_per_token": 10245.5,
+   "weights_bytes": 2729531392.0
+  }
+ },
+ "rows": [
+  {
+   "arm": "a0",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 536870912,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 8999884800.0,
+   "total_GiB": 8.381795883178711,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 8589934592,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 17825617920.0,
+   "total_GiB": 16.60140037536621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 1073741824,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 9536755712.0,
+   "total_GiB": 8.881795883178711,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 17179869184,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 26415552512.0,
+   "total_GiB": 24.60140037536621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 2147483648,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 10610497536.0,
+   "total_GiB": 9.881795883178711,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 34359738368,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 43595421696.0,
+   "total_GiB": 40.60140037536621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 4294967296,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 12757981184.0,
+   "total_GiB": 11.881795883178711,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a0",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 68719476736,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 77955160064.0,
+   "total_GiB": 72.60140037536621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "bf16",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 142606336.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 8618792960.0,
+   "total_GiB": 8.026876449584961,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 2281701376.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 11728148480.0,
+   "total_GiB": 10.922689437866211,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 285212672.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 8761399296.0,
+   "total_GiB": 8.159688949584961,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 4563402752.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 14009849856.0,
+   "total_GiB": 13.047689437866211,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 570425344.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 9046611968.0,
+   "total_GiB": 8.425313949584961,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 9126805504.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 18573252608.0,
+   "total_GiB": 17.29768943786621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 1140850688.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 9617037312.0,
+   "total_GiB": 8.956563949584961,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a1",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 7130316800.0,
+   "weights_other": 1281185792,
+   "kv": 18253611008.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 27700058112.0,
+   "total_GiB": 25.79768943786621,
+   "basis": {
+    "weights": "bf16",
+    "kv": "formula",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 168493056.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3408353280.0,
+   "total_GiB": 3.174276351928711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 2695888896.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 6906009600.0,
+   "total_GiB": 6.431722640991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 336265216.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3576125440.0,
+   "total_GiB": 3.330526351928711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 5380243456.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 9590364160.0,
+   "total_GiB": 8.931722640991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 671809536.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3911669760.0,
+   "total_GiB": 3.643026351928711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 10748952576.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 14959073280.0,
+   "total_GiB": 13.931722640991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 1342898176.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 4582758400.0,
+   "total_GiB": 4.268026351928711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a2",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 21486370816.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 25696491520.0,
+   "total_GiB": 23.93172264099121,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 101515264.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3341375488.0,
+   "total_GiB": 3.111898422241211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 1624244224.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 5834364928.0,
+   "total_GiB": 5.433675765991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 202178560.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3442038784.0,
+   "total_GiB": 3.205648422241211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 3234856960.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 7444977664.0,
+   "total_GiB": 6.933675765991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 403505152.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3643365376.0,
+   "total_GiB": 3.393148422241211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 6456082432.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 10666203136.0,
+   "total_GiB": 9.933675765991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 806158336.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 4046018560.0,
+   "total_GiB": 3.768148422241211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a3",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 12898533376.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 17108654080.0,
+   "total_GiB": 15.933675765991211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 168493056.0,
+   "state": 10125312.0,
+   "conv": 1179648,
+   "total": 3354974208.0,
+   "total_GiB": 3.124563217163086,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 2695888896.0,
+   "state": 162004992.0,
+   "conv": 18874368,
+   "total": 6051944448.0,
+   "total_GiB": 5.636312484741211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 336265216.0,
+   "state": 10125312.0,
+   "conv": 1179648,
+   "total": 3522746368.0,
+   "total_GiB": 3.280813217163086,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 5380243456.0,
+   "state": 162004992.0,
+   "conv": 18874368,
+   "total": 8736299008.0,
+   "total_GiB": 8.136312484741211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 671809536.0,
+   "state": 10125312.0,
+   "conv": 1179648,
+   "total": 3858290688.0,
+   "total_GiB": 3.593313217163086,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 10748952576.0,
+   "state": 162004992.0,
+   "conv": 18874368,
+   "total": 14105008128.0,
+   "total_GiB": 13.136312484741211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 1342898176.0,
+   "state": 10125312.0,
+   "conv": 1179648,
+   "total": 4529379328.0,
+   "total_GiB": 4.218313217163086,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a4",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 21486370816.0,
+   "state": 162004992.0,
+   "conv": 18874368,
+   "total": 24842426368.0,
+   "total_GiB": 23.13631248474121,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "statequant.report formula"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 168493056.0,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 3395180544.0,
+   "total_GiB": 3.162008285522461,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 2695888896.0,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 6695245824.0,
+   "total_GiB": 6.235433578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 336265216.0,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 3562952704.0,
+   "total_GiB": 3.318258285522461,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 5380243456.0,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 9379600384.0,
+   "total_GiB": 8.735433578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 671809536.0,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 3898497024.0,
+   "total_GiB": 3.630758285522461,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 10748952576.0,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 14748309504.0,
+   "total_GiB": 13.735433578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 1342898176.0,
+   "state": 50331648.0,
+   "conv": 1179648,
+   "total": 4569585664.0,
+   "total_GiB": 4.255758285522461,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a5",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 1893990400.0,
+   "weights_other": 1281185792,
+   "kv": 21486370816.0,
+   "state": 805306368.0,
+   "conv": 18874368,
+   "total": 25485727744.0,
+   "total_GiB": 23.73543357849121,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "fp32"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 16384,
+   "batch": 1,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 168493056.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 2962708480.0,
+   "total_GiB": 2.759237289428711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 16384,
+   "batch": 16,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 2695888896.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 6460364800.0,
+   "total_GiB": 6.016683578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 32768,
+   "batch": 1,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 336265216.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3130480640.0,
+   "total_GiB": 2.915487289428711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 32768,
+   "batch": 16,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 5380243456.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 9144719360.0,
+   "total_GiB": 8.516683578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 65536,
+   "batch": 1,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 671809536.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 3466024960.0,
+   "total_GiB": 3.227987289428711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 65536,
+   "batch": 16,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 10748952576.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 14513428480.0,
+   "total_GiB": 13.516683578491211,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 131072,
+   "batch": 1,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 1342898176.0,
+   "state": 63504384.0,
+   "conv": 1179648,
+   "total": 4137113600.0,
+   "total_GiB": 3.852987289428711,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  },
+  {
+   "arm": "a6",
+   "seqlen": 131072,
+   "batch": 16,
+   "weights_linear": 1448345600.0,
+   "weights_other": 1281185792,
+   "kv": 21486370816.0,
+   "state": 1016070144.0,
+   "conv": 18874368,
+   "total": 25250846720.0,
+   "total_GiB": 23.51668357849121,
+   "basis": {
+    "weights": "formula (format packed-checked)",
+    "kv": "formula (format packed-checked)",
+    "state": "formula (S8 packed-checked) + fp32 EF residual"
+   }
+  }
+ ]
+}

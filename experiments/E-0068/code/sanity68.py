@@ -53,7 +53,7 @@ ramp = torch.arange(16, dtype=torch.float32).view(1, 16)
 e4 = float((fq_asym(ramp, 4, 16, -1) - ramp).abs().max())
 e2 = float((fq_asym(ramp, 2, 16, -1) - ramp).abs().max())
 rec("KIVI fq 4-bit ramp exact", 0.0, e4, 1e-6, e4 < 1e-6)
-rec("KIVI fq 2-bit ramp max err = step/2 = 2.5", 2.5, e2, 1e-5, abs(e2 - 2.5) < 1e-5)
+rec("KIVI fq 2-bit ramp 0..15 (levels 0,5,10,15): max err 2 (<= step/2 = 2.5)", 2.0, e2, 1e-5, abs(e2 - 2.0) < 1e-5)
 
 # 2 weights
 model, tok = R.load_model(os.environ["M4B"])
@@ -64,16 +64,26 @@ rec("weights relerr W3 > W4 > 0", "W3 > W4 > 0", {k: round(v, 5) for k, v in rel
     rel["awqgptq3"] > rel["awqgptq4"] > 0)
 for k, b in (("awqgptq4", 4), ("awqgptq3", 3)):
     worst = 0
-    for n in list(ws.mods)[:: max(1, len(ws.mods) // 12)]:
+    # AWQ-scaled linears store Q(W diag(s)) diag(s)^-1 (s folds into the producer), so only the unscaled ones
+    # (linear_attn.out_proj, self_attn.o_proj: GPTQ only) hold the b-bit grid directly in their stored values
+    for n in [n for n in ws.mods if n.endswith(("out_proj", "o_proj"))][::3]:
         W = ws.sets[k][n].float()
         g = W.reshape(W.shape[0], -1, 128)[:64]
         nd = max(len(torch.unique(g[r, c])) for r in range(0, g.shape[0], 8) for c in range(g.shape[1]))
         worst = max(worst, nd)
-    rec(f"{k}: distinct values per g128 group (sampled linears)", f"<= {2 ** b}", worst, 0, worst <= 2 ** b)
+    rec(f"{k}: distinct values per g128 group (out_proj / o_proj, every 3rd)", f"<= {2 ** b}", worst, 0, worst <= 2 ** b)
 gates = [(n, m) for n, m in model.named_modules() if n.endswith(("linear_attn.in_proj_a", "linear_attn.in_proj_b"))]
-rec("GDN gates not in the quantized set", "0 gate names in WeightSets", sum(1 for n in ws.mods if n.endswith(
-    ("in_proj_a", "in_proj_b"))), 0, all(not n.endswith(("in_proj_a", "in_proj_b")) for n in ws.mods) and len(gates) == 24)
+rec("GDN gates (24 layers x a, b = 48 modules) not in the quantized set", "48 gates, 0 in WeightSets",
+    f"{len(gates)} gates, {sum(1 for n in ws.mods if n.endswith(('in_proj_a', 'in_proj_b')))} in WeightSets", 0,
+    all(not n.endswith(("in_proj_a", "in_proj_b")) for n in ws.mods) and len(gates) == 48)
 ws.set("bf16")
+import memory68 as M  # noqa: E402
+pc = M.param_counts(os.path.join(os.environ["M4B"], "model.safetensors.index.json"))
+nl = sum(m.weight.numel() for m in ws.mods.values())
+rec("memory68 linear count = WeightSets linears", f"{len(ws.mods)} tensors, {nl} values",
+    f"{pc['n_lin_tensors']} tensors, {pc['n_lin']} values", 0, pc["n_lin_tensors"] == len(ws.mods) and pc["n_lin"] == nl)
+del ws
+torch.cuda.empty_cache()
 
 # 4 HybridQuant hook coverage
 from hybridquant.hooks import check_hook_coverage  # noqa: E402

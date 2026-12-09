@@ -1,0 +1,213 @@
+{"metric": "gsm_nothink_greedy_correct", "group": "a0", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a0"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a0", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a0"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a0", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a0"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a0", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a0"}}
+{"metric": "gsm_think_sample_correct", "group": "a0", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_cap", "group": "a0", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_loop", "group": "a0", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_closed", "group": "a0", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_tokens", "group": "a0", "unit": "51", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "gsm_think_sample_correct", "group": "a0", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_cap", "group": "a0", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_loop", "group": "a0", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_closed", "group": "a0", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "think_tokens", "group": "a0", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a0"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a1", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a1"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a1", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a1"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a1", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a1"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a1", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a1"}}
+{"metric": "gsm_think_sample_correct", "group": "a1", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_cap", "group": "a1", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_loop", "group": "a1", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_closed", "group": "a1", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_tokens", "group": "a1", "unit": "51", "value": 1498, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_end_pos", "group": "a1", "unit": "51", "value": 1081, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "gsm_think_sample_correct", "group": "a1", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_cap", "group": "a1", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_loop", "group": "a1", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_closed", "group": "a1", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "think_tokens", "group": "a1", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a1"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a2", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a2"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a2", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a2"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a2", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a2"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a2", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a2"}}
+{"metric": "gsm_think_sample_correct", "group": "a2", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_cap", "group": "a2", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_loop", "group": "a2", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_closed", "group": "a2", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_tokens", "group": "a2", "unit": "51", "value": 1855, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_end_pos", "group": "a2", "unit": "51", "value": 1481, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "gsm_think_sample_correct", "group": "a2", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_cap", "group": "a2", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_loop", "group": "a2", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_closed", "group": "a2", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "think_tokens", "group": "a2", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a2"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a3", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a3"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a3", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a3"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a3", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a3"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a3", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a3"}}
+{"metric": "gsm_think_sample_correct", "group": "a3", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_cap", "group": "a3", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_loop", "group": "a3", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_closed", "group": "a3", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_tokens", "group": "a3", "unit": "51", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "gsm_think_sample_correct", "group": "a3", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_cap", "group": "a3", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_loop", "group": "a3", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_closed", "group": "a3", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "think_tokens", "group": "a3", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a3"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a4", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a4"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a4", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a4"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a4", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a4"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a4", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a4"}}
+{"metric": "gsm_think_sample_correct", "group": "a4", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_cap", "group": "a4", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_loop", "group": "a4", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_closed", "group": "a4", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_tokens", "group": "a4", "unit": "51", "value": 1484, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_end_pos", "group": "a4", "unit": "51", "value": 1098, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "gsm_think_sample_correct", "group": "a4", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_cap", "group": "a4", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_loop", "group": "a4", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_closed", "group": "a4", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "think_tokens", "group": "a4", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a4"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a5", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a5"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a5", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a5"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a5", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a5"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a5", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a5"}}
+{"metric": "gsm_think_sample_correct", "group": "a5", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_cap", "group": "a5", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_loop", "group": "a5", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_closed", "group": "a5", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_tokens", "group": "a5", "unit": "51", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "gsm_think_sample_correct", "group": "a5", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_cap", "group": "a5", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_loop", "group": "a5", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_closed", "group": "a5", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "think_tokens", "group": "a5", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a5"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a6", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a6"}}
+{"metric": "gsm_nothink_greedy_correct", "group": "a6", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_greedy", "arm": "a6"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a6", "unit": "51", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a6"}}
+{"metric": "gsm_nothink_sample_correct", "group": "a6", "unit": "156", "value": 1, "by": {"endpoint": "gsm_nothink_sample", "arm": "a6"}}
+{"metric": "gsm_think_sample_correct", "group": "a6", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_cap", "group": "a6", "unit": "51", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_loop", "group": "a6", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_closed", "group": "a6", "unit": "51", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_tokens", "group": "a6", "unit": "51", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "gsm_think_sample_correct", "group": "a6", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_cap", "group": "a6", "unit": "156", "value": 1, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_loop", "group": "a6", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_closed", "group": "a6", "unit": "156", "value": 0, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "think_tokens", "group": "a6", "unit": "156", "value": 2048, "by": {"endpoint": "gsm_think_sample", "arm": "a6"}}
+{"metric": "lc_correct", "group": "a0", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "mk68916-0", "value": 10.875, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a0", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "mk68916-1", "value": 9.125, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a1", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "mk68916-0", "value": 10.25, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a1", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "mk68916-1", "value": 7.625, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a2", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "mk68916-0", "value": 10.125, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a2", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "mk68916-1", "value": 9.0, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a3", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "mk68916-0", "value": 10.125, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a3", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "mk68916-1", "value": 8.75, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a4", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "mk68916-0", "value": 9.875, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a4", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "mk68916-1", "value": 9.875, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a5", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "mk68916-0", "value": 10.125, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a5", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "mk68916-1", "value": 9.375, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a6", "unit": "mk68916-0", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "mk68916-0", "value": 8.25, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a6", "unit": "mk68916-1", "value": 1, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "mk68916-1", "value": 8.0, "by": {"endpoint": "lc", "task": "mk16k", "gen": "mk", "L": 16384, "decile": 4, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a0", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "s68816-0", "value": 7.125, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a0", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "s68816-1", "value": 6.25, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a1", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "s68816-0", "value": 7.75, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a1", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "s68816-1", "value": 6.1875, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a2", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "s68816-0", "value": 5.8125, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a2", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "s68816-1", "value": 6.125, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a3", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "s68816-0", "value": 7.8125, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a3", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "s68816-1", "value": 5.0, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a4", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "s68816-0", "value": 4.6875, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a4", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "s68816-1", "value": 6.625, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a5", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "s68816-0", "value": 5.8125, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a5", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "s68816-1", "value": 5.875, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a6", "unit": "s68816-0", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "s68816-0", "value": 6.375, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a6", "unit": "s68816-1", "value": 1, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "s68816-1", "value": 5.9375, "by": {"endpoint": "lc", "task": "lk16k", "gen": "lk", "L": 16384, "decile": 7, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a0", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "mk68964-0", "value": 10.75, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a0", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "mk68964-1", "value": 8.5, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a1", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "mk68964-0", "value": 9.25, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a1", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "mk68964-1", "value": 8.75, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a2", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "mk68964-0", "value": 10.0, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a2", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "mk68964-1", "value": 7.25, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a3", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "mk68964-0", "value": 9.125, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a3", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "mk68964-1", "value": 5.875, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a4", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "mk68964-0", "value": 11.375, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a4", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "mk68964-1", "value": 6.75, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a5", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "mk68964-0", "value": 10.75, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a5", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "mk68964-1", "value": 7.25, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a6", "unit": "mk68964-0", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "mk68964-0", "value": 9.0, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 3, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a6", "unit": "mk68964-1", "value": 1, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "mk68964-1", "value": 5.75, "by": {"endpoint": "lc", "task": "mk64k", "gen": "mk", "L": 65536, "decile": 8, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a0", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "s68864-0", "value": 6.1875, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a0", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a0"}}
+{"metric": "lc_margin", "group": "a0", "unit": "s68864-1", "value": 9.25, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a0"}}
+{"metric": "lc_correct", "group": "a1", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "s68864-0", "value": 5.9375, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a1", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a1"}}
+{"metric": "lc_margin", "group": "a1", "unit": "s68864-1", "value": 9.6875, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a1"}}
+{"metric": "lc_correct", "group": "a2", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "s68864-0", "value": 9.375, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a2", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a2"}}
+{"metric": "lc_margin", "group": "a2", "unit": "s68864-1", "value": 9.625, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a2"}}
+{"metric": "lc_correct", "group": "a3", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "s68864-0", "value": 5.9375, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a3", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a3"}}
+{"metric": "lc_margin", "group": "a3", "unit": "s68864-1", "value": 8.75, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a3"}}
+{"metric": "lc_correct", "group": "a4", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "s68864-0", "value": 7.1875, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a4", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a4"}}
+{"metric": "lc_margin", "group": "a4", "unit": "s68864-1", "value": 8.1875, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a4"}}
+{"metric": "lc_correct", "group": "a5", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "s68864-0", "value": 8.75, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a5", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a5"}}
+{"metric": "lc_margin", "group": "a5", "unit": "s68864-1", "value": 8.9375, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a5"}}
+{"metric": "lc_correct", "group": "a6", "unit": "s68864-0", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "s68864-0", "value": 3.999999761581421, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 4, "arm": "a6"}}
+{"metric": "lc_correct", "group": "a6", "unit": "s68864-1", "value": 1, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a6"}}
+{"metric": "lc_margin", "group": "a6", "unit": "s68864-1", "value": 9.0, "by": {"endpoint": "lc", "task": "lk64k", "gen": "lk", "L": 65536, "decile": 8, "arm": "a6"}}
