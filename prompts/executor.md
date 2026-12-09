@@ -14,6 +14,9 @@ failure types, real examples) and the model's signals (logits, margins, probabil
 them. A claim holds only where the breakdown supports it; say where it fails.
 
 ## Rules
+**Probe call** (the call id is `pN`; there is no lock and no full run): measure only the fact the brief names, on
+development units, with the least code; write `results/probes/pN.md` (the fact, the number, how it was measured);
+never run evaluation units or report a result on the question. End with `status: probed`.
 0. **First**, if `experiments/{E}/report.md` does not exist, copy `templates/report.md` there (`status: running`);
    if it exists (a later call), continue it. Update it at every milestone. A turn or budget limit can end you at any point; the report on disk is all the PI gets.
 1. **Never edit `prereg.md` or `prereg.lock`** (the lock is the prereg's sha256). If the prereg cannot run as written,
@@ -46,7 +49,9 @@ them. A claim holds only where the breakdown supports it; say where it fails.
    | sort | xargs sha256sum | sha256sum`, run inside `experiments/{E}`) in `results/smoke/smoke.md` (the auditor
    reads it) and in report.md. Add a **known-answer contrast** to smoke.md: one case where the arms' values differ
    by a known amount, and the registered difference computed from it (its sign and size as the prereg's formula
-   predicts). No full run before this passes on the current code; change
+   predicts). Run the review's decision cases (the prereg's round-1 counterexample cases) through the same
+   finalize.sh and score.py that authorize the full-run action, including a missing or partial arm where it changes
+   the action; record expected and actual decisions in smoke.md. No full run before this passes on the current code; change
    the code afterwards and you smoke again. If the smoke job waits in a
    queue for more than a few minutes or will not finish within ~20 minutes, do not wait: set report.md
    `status: smoke_pending` with its run id and end. A smoke that is running and will end sooner: wait for it in the

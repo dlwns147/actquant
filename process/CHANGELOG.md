@@ -118,3 +118,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-09 · kit 325f19f -> 37609d5 (site_cleanup example: ${USER:-$(id -un)}); process/site_cleanup.sh patched the same way
 - 2026-12-09 · kit 37609d5 -> a8cadaa (watch.py zombie = ended, --lanes GPU checker; PROCESS idle lanes: propose many, ready buffer of preregs)
 - 2026-12-09 08:45 kit a8cadaa -> 174f709: PROCESS.md, value_gate.md, templates (methods, milestones), scripts candidates.py + scout_batch.sh; CLAUDE.md rebuilt; process/methods.md backfilled (C-0073, C-0142); Q-011 parks C-0139/C-0140; no milestones.md (no deliverable agreed with the user).
+- 2026-12-09 18:00 kit 174f709 -> 48b2d8a: copied PROCESS.md, prompts/, templates/, hooks/, scripts/ (kit.sh had no site lines); CLAUDE.md Kit + Goal line (Q-015 dense lane). Rows 85d6ccc..6dd884f applied.

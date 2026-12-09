@@ -6,6 +6,9 @@ _KD="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
 CLAUDE="${CLAUDE:-$(python3 "$_KD/sites.py" get Claude binary 2>/dev/null)}"
 CLAUDE="${CLAUDE:-$(grep -m1 'Claude binary:' CLAUDE.md 2>/dev/null | sed -E 's/.*Claude binary: *//; s/[ `]//g')}"
 HOST_TAG="@$(hostname -s 2>/dev/null || hostname)"   # pids are per machine: lines carry pid@host (watch.py checks only ours)
+# process/kit_site.sh (optional, the project's own, never copied from the kit): site-only shell lines (e.g. a PATH
+# entry for a Codex wrapper), so kit.sh can be copied whole on upgrades.
+[ -f "$_KD/../process/kit_site.sh" ] && . "$_KD/../process/kit_site.sh"
 
 # cresult <receipt> <out.md>: exit 1 when a Claude call failed or answered nothing; else write its answer.
 # Reads a --output-format json receipt or a stream-json log (its last "result" event).
@@ -56,7 +59,9 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
   echo "helper $o/$n started: pid $pid, ends by $(date -d "+${h} hours" +%m-%d\ %H:%M)"; }
 
 # Read-only calls (scout, gate, review, audit, cross-review): cx (Codex) / cl (Claude) <packet> <out.md> <log|receipt>
-cx() { slot; $LOW codex exec -m gpt-6.2-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
+cx() { slot; $LOW codex --search exec -m gpt-6.2-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
+# cxl: a light Codex call (effort low, no web search) for mechanical checks (launch checks)
+cxl() { slot; $LOW codex exec -m gpt-6.2-astra -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder." \
   --model opus --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
@@ -64,7 +69,7 @@ cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMP
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
   FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read stage2/PROMPT.md and follow it." --resume "$sid" --model opus --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
-cxr() { tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume \
+cxr() { tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex --search exec resume \
   -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3"); }
 

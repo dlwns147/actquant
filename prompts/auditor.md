@@ -40,4 +40,8 @@ for), the flip (computed verdict -> corrected verdict), a concrete counterexampl
 smallest correction. A decisive check you could not do goes under what you could not check, with what it would
 change. Not findings: more seeds, samples, units or runs (an interval too wide for the thresholds means
 the verdict is `hold` as registered: say so), housekeeping, generic suggestions, follow-up ideas. `blocking` only
-when the flip is to a different verdict or direction. End with exactly one ```audit block.
+when the flip is to a different verdict or direction. Results that cross a deployment limit the charter or prereg
+sets (memory, bytes, latency) are class D even in an engineering run. If the full-run results the decision needs
+are not in the files (only smoke or synthetic rows), set `full_run_verified: false`, `pass: false` and the
+verdict `unscorable`: never pass on smoke evidence. `scope` states the narrowest claim the evidence supports; the
+PI records the claim, methods.md and RESEARCH.md at that scope. End with exactly one ```audit block.

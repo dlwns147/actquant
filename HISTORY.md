@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 17:52 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 17:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 72 · closed 67 (abandoned 9, done 24, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 10 · measured GPU-h 298.9 · claims 155 · graveyard 169 · open decisions 10
+Experiments 72 · closed 67 (abandoned 9, done 24, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 302.6 · claims 155 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -91,7 +91,7 @@ Experiments 72 · closed 67 (abandoned 9, done 24, done (engineering; acceptance
 | [E-0072](experiments/E-0072/) | E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias… |  |  | – | ✓ | running | – | – | 5 (2 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | running | – | – | 17 (2 running) |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 42 (6 running) |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 42 (5 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -196,7 +196,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261209-1755-hybrid-joint-FHO8 (claude=literature codex=observations | areas: hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics) | – | – | – | – | 0 |
+| 261209-1755-hybrid-joint-FHO8 (claude=literature codex=observations | areas: hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics) | [1 gaps](scouts/261209-1755-hybrid-joint-FHO8/codex.md) (bridge 1) | [2 gaps](scouts/261209-1755-hybrid-joint-FHO8/claude.md) (bridge 1, lit-lit 1) | – | – | 0 |
 | 261209-1610-pi-lenpred-iaPk | – | – | [claude](scouts/261209-1610-pi-lenpred-iaPk/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1610-pi-lenpred-iaPk/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: strong 1; split 1 | 0 |
 | 261209-1545-pi-pmkvq-Wlq | – | – | [claude](scouts/261209-1545-pi-pmkvq-Wlq/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1545-pi-pmkvq-Wlq/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: moderate 1; split 1 | 0 |
 | 261209-1532-dense-only-CuA3 (codex=literature claude=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; search metrics; long-context evaluation) | [0 gaps](scouts/261209-1532-dense-only-CuA3/codex.md) | [1 gaps](scouts/261209-1532-dense-only-CuA3/claude.md) (bridge 1) | [claude](scouts/261209-1532-dense-only-CuA3/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1532-dense-only-CuA3/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, incremental 1; split 1 | 0 |
@@ -239,7 +239,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-… | – | – | – | 0.00 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 3.13 |
 | [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | done | none | – | 0.46 |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 14.15 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 17.87 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | done | none | – | 9.26 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |

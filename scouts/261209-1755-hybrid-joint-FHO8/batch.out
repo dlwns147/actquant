@@ -1,1 +1,6 @@
 hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics: 12 papers, newest 2026-12, 40 searches -> scouts/261209-1755-hybrid-joint-FHO8/literature.md
+searches +3, refs 5, papers 5 -> map 304 rows
+searches +3, refs 3, papers 3 -> map 304 rows
+searches +7, refs 12, papers 9 -> map 304 rows
+searches +3, refs 2, papers 1 -> map 304 rows
+ended 17:58: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1755-hybrid-joint-FHO8

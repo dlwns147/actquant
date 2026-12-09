@@ -4,7 +4,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 
 ## Project
 <!-- project:scope -->
-- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant, T-4 first; Transformer: per-benchmark score T-1) and §7
+- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant T-4; dense W+KV joint allocation in parallel, Q-015; Transformer: per-benchmark score T-1) and §7
   success criterion; user-added directions in CHARTER §2a.
 - Every-turn directives: D-047 keep GPUs busy with real questions; D-049 GPU/result checks <= 30 min; D-050 Korean
   replies; D-052 never wait for the user; D-035 hourly push -> process/directives.md (authoritative)
@@ -52,6 +52,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 174f709
+- Kit: 48b2d8a
 - Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->

@@ -164,7 +164,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      preregs together cover our lanes, start no new batch; when they fall short, start **one larger batch** (several
      fresh areas, the gate on all its candidates at once) rather than several small ones: every batch pays its
      packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
-     batches in five days).
+     batches in five days). Before a batch, write in Now the count it is paced by (adopted-untested questions +
+     locked preregs vs our lanes); a batch started while that count covers the lanes is the waste this rule stops.
    - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state, and filling it never
      means filler. "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through
      the process** (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the
@@ -175,7 +176,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      check of a question both gates rated strong / moderate and that was parked or held for a design defect, once a
      redesign fixes the recorded defect; (d) **propose many**: a scout batch on areas not scouted in the last three
      batches plus the PI's own new candidates, several per idle lane, through the gate to their cheapest first test
-     on those lanes. Repeat (d) while lanes stay idle. Never more seeds or units of a test that ran, never a
+     on those lanes. A family the gate rejected (the same parent or mechanism) goes back only with something new
+     named in the candidate: an observation, a contradicting paper or a different intervention; an idle lane alone
+     never reopens it, nor a parked one (this holds for every batch, not only idle-lane ones: a scout area or PI
+     candidate that is a rejected family with nothing new is not sent to the gate). Never more seeds or units of a test that ran, never a
      candidate the gate did not pass. When a lane still cannot be filled, write in Now what blocks it and what (d)
      produced. Waiting for a user answer never idles the lanes: only the work that answer decides waits.
    - **processes**: `python3 scripts/slots.py status` in the check line; every `stray` line of the wake handled
@@ -249,9 +253,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **Value gate** (fresh calls, blind to each other: Codex on **every** candidate, Claude as below): both lists, and any
      idea-board claim or graveyard entry you want to take up. `python3 scripts/candidates.py $B [--add pi.md]` writes
      `$B/candidates.md` (each candidate as `## K<n>` with its gaps fields, random order, no scout name or rank) and the
-     K -> source map `$B/keys.md`, outside the packet; `--add` takes the PI's own `## <source>` sections.
+     K -> source map `$B/keys.md`, outside the packet; `--add` takes the PI's own `## <source>` sections. A PI or methods.md candidate carries its own novelty
+     evidence (a dated search on the component and the operation under other names, the closest paper's method
+     passage, our graveyard by mechanism): reuse a dated search that covers it, or search first; when the user asks
+     for the latest work, search through today. Scout candidates carry theirs in the searches block.
    ```
-   python scripts/packet.py $B/gate_codex CHARTER.md process/theses.md knowledge/claims_index.md experiments/index.md
+   python scripts/packet.py $B/gate_codex CHARTER.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
+     knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
    cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
    ```
@@ -262,7 +270,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
    flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
    ```
-   python scripts/packet.py $B/gate_claude CHARTER.md process/theses.md knowledge/claims_index.md experiments/index.md
+   python scripts/packet.py $B/gate_claude CHARTER.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
+     knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
    ```
@@ -270,7 +279,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      they split (one strong / moderate, the other incremental / superficial), read both reasons and decide; write
      which reason wins in dispositions.md. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
      MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running); a
-     MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check (an
+     MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check, assigned only when the gate's
+     `missing` names the one fact, its cheapest measurement and the two different decisions its values would trigger
+     (quote them in dispositions.md; a PARK without them, or whose answer the PI can already name, is not run) (an
      executor call that counts eligible units and measures attainable precision on development data, no result on
      the question), then a prereg if it holds. A feasibility check with win / kill predictions is reviewed and audited
      like any experiment; a later prereg that rests on an unchecked feasibility number lists it under `Premises` and
@@ -279,7 +290,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      redesign or resource it needs; the question stays open, the claim is not parked for it. incremental / superficial -> not adopted
      (if you think the class used feasibility or a wrong record, override with a decision row, as below). Overriding a verdict needs a decisions.jsonl row
      (what the gate said, why you disagree) so the user sees it. Write `$B/dispositions.md`: K, source, both gates' verdict
-     and class, your decision.
+     and class, your decision, and for every candidate that advances the gates' `shown` and `open` lines (the claim
+     carries them; `open` is the prereg's contribution; papers the gates read go in with `literature.py add`). A
+     gate's "published" / "already shown" is never dropped from the disposition. 12-09: a gate found the paper and
+     said "the method is published"; the disposition left it out and the prereg went four review rounds first.
    - an adopted method -> kind `solution` with the finding it uses in `parents`; it does not stop at the record: a
      PASS gets its prereg (step 2: the strongest existing method as comparator at matched cost, win / kill rows)
      into the ready buffer now; a PARK gets its feasibility check assigned now, and a pass queues the comparison.
@@ -303,7 +317,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    GPUs you assign (ssh GPUs never shared by two running experiments; SLURM allocates its own); write the same
    assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
 3. **Review** (Codex): `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/code CHARTER.md process/theses.md experiments/index.md`
-   (+ any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
+   (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
    `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
    write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
    accepted | rejected — why`). A review with no issues is a valid pass. **Any change to the arms, baselines,
@@ -314,6 +328,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    blocked, so judge each issue by its flip and bound, not by the count. An issue without a flip and a bound,
    or one asking for more seeds, samples or units, is rejected without a fix (size counts only when the registered
    precision cannot separate win and kill, and then the design changes, not the size).
+   **Probe** (a review question that needs a fact only running code can give, not argument): when a review issue
+   or your own doubt turns on a measurable fact (eligible units, whether a needed tier / combination exists and how
+   many, a stored dtype, time or memory per unit, a quantity that may be empty or constant), do not argue it over
+   rounds: start a cheap probe call, `ex $E pN sonnet 3` (brief in `calls/exec_pN.PROMPT.md`: the executor prompt, built as in step 5, plus the one fact and how to measure it,
+   development units only). It writes `results/probes/pN.md`; the next review round gets it in its packet. 12-09:
+   a design passed six rounds before the build showed its equal-byte tier had no trade, and four more rounds followed.
    **Cross-review** (when you want the other model's read of a scout list, a design or an analysis): packet with the
    answer as `other.md` and the records it relies on, `cp prompts/cross_review.md <packet>/PROMPT.md`, `cx`; same
    disposition rule.
@@ -349,7 +369,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - `smoke_pending`: when the smoke job's end line is there, `exec_2` with "continue after the smoke".
    - `ready` (smoke passed, `code/launch.sh` written): **pre-launch check** (Codex, read-only) —
      `python scripts/packet.py $D/calls/launch_N $D/prereg.md $D/code $D/results/smoke scripts/score.py`,
-     `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, `cx` to `$D/launch_N.md`. It traces
+     `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, `cxl` (light: effort low, no search) to `$D/launch_N.md`; after a
+     fix round, only when the code hash changed, with the previous `launch_N.md` in the packet: the check covers what changed. It traces
      each registered quantity, sign and operand order through the code to the smoke rows (12-09: a reversed sign
      passed five design reviews and cost a second full run). `ok_to_launch: true` for the hash in smoke.md -> you
      run `bash $D/code/launch.sh` (registered jobs whose code passed its smoke) and set `status: running`; false ->
@@ -371,7 +392,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/audit_template.md
    cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"
    ```
-   Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or audits; `--blind` also blanks
+   Audit what a decision rests on: an experiment with win / kill rows, or a number a later prereg, a claim or a
+   deployment choice will cite. A run with neither (a build, a probe, a feasibility count nobody cites yet) gets
+   `"audit": "not run: nothing rests on it"`, and its audit is run when something first cites it. A re-audit after
+   a fix gets the previous audit in the packet and checks its findings and what the fix changed, not everything again.
+   Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or audits (a re-audit gets only its own previous audit); `--blind` also blanks
    verdict values printed inside logs and nested results (check its `redacted` counts). A failed audit: fix
    (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible (`"audit": "fail: <why>"`)
    wherever it is cited.
@@ -399,7 +424,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      on every route) -> a decisions row quoting the condition and the evidence, for the user (12-09: a direction
      kept running on sideways questions after its own retire condition was met);
    - RESEARCH.md: Now no longer lists E, its GPUs or its answered decisions (decisions.jsonl rows closed by id);
-     Recent gets one line; `process/observations.md` gets what E measured (number, interval and the levels where it
+     Recent gets one line, with the audit's `scope` (never broader); `process/observations.md` gets what E measured (number, interval and the levels where it
      differs, audit status, failed tests, without our explanation) unless a claim now explains it; then `python scripts/history.py`.
    - **what method does it enable**: for every claim this close makes supported (or an audited finding the charter
      calls a mechanism), write in `process/methods.md` (templates/methods.md) one entry: the finding id, its evidence
@@ -407,7 +432,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      the strongest existing method at the charter's matched cost) or the specific reason none follows (outside the
      scope -> a decisions row for the user). Each design goes to the next value gate as a candidate
      (`candidates.py $B --add`); the scouts stay blind to it. A design attempt per finding is required; an
-     experiment per finding is not.
+     experiment per finding is not. The entry is written at this close by the PI, a few lines; "none: <reason>" is a
+     complete entry; no separate design calls or campaigns over old findings. An old "none" is reopened only when its
+     recorded reason changes.
    A hold or a kill is not followed by the same test at a larger size or with more seeds; any follow-up is a new
    candidate for the value gate, with the unresolved decision it settles.
    Abandoning an experiment: same checklist with outcome `abandoned`, the reason, null verdicts, and the resources

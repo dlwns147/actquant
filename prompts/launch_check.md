@@ -9,7 +9,9 @@ function computes it, the operand order (ours minus baseline or the reverse), th
 expects, the units and arms it aggregates over, the split it reads. Check the known-answer contrast in smoke.md: arm
 values that differ, and the computed difference has the sign and size the formula predicts. Check that the launch
 commands (`code/launch.sh`) run exactly the registered arms, units and seeds, and that the scorer the smoke used is
-the one score.py reads.
+the one score.py reads. For each reproduction or equal-budget arm, match the source configuration to the loaded
+configuration and one emitted smoke row, including what sets the comparison (resident dtype, persistent buffers,
+bytes against the budget); an unmatched arm is a local variant and must be named so.
 
 Report only discrepancies that would change a verdict or make it unreadable (wrong sign or operand order, a quantity
 other than the registered one, missing arms or units, a different scorer, a smoke that cannot show the formula's

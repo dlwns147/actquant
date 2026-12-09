@@ -27,6 +27,15 @@ A later round (`review_N`, N > 1, with `prereg.prev.md` in the folder): review w
 and what it changes downstream; re-derive every formula, sign and threshold the change introduced (including those a
 reviewer proposed) — a fix can be wrong.
 
+In round 1, give all your counterexamples at once as cases (input -> registered outcome -> what it should be),
+covering overlap of outcomes, disagreement between seeds / arms, missing data and the margin boundary where they
+apply; later rounds check only predicates and actions that changed, not the agreement of prose and rows that
+round 1 already settled.
+
+Check what the prereg claims against the gate's `shown` / `open` lines it cites: a prereg claiming more
+than `open` (a method already shown, a broader claim than gated) is a V issue, blocking; if the claim or the
+intervention changed since the gate, search the closest recent work yourself.
+
 Find what would make this run unable to decide, or decide wrongly:
 - the rival mechanism predicts the same outcome on these units (the run cannot separate them);
 - win / kill thresholds without a basis in the noise at this size, or a PROMOTE that cannot be reached;
@@ -58,7 +67,9 @@ narrower claim than adopted, or no outcome moves the thesis; R: relevance — th
 gap and the charter name), the flip (which registered outcome or action becomes
 which), a concrete counterexample or numerical bound that makes the flip plausible here, and the smallest fix. A fix
 that turns a decisive outcome into HOLD must say why the decisive call would be wrong: prefer fixes that keep the
-test able to fail. An issue without a flip and a bound is not an issue; never a housekeeping note.
+test able to fail. An issue without a flip and a bound is not an issue; never a housekeeping note. When an issue turns on a fact only
+running code can settle (a count, whether a needed combination exists, a dtype, a cost), add `probe: "<the fact
+and how to measure it>"` to it: the PI measures it with a cheap call before the next round instead of arguing it.
 End with exactly one block:
 ```review
 ok_to_lock: true        # false if any blocking issue must be fixed first
