@@ -40,3 +40,5 @@ batch 5 B=48 S=6400 prefill 11.0s
   kvswap: 5376 steps 279.4s mem 28.9G
   recip: 5376 steps 279.6s mem 28.9G
 batch 6 B=48 S=6400 prefill 10.9s
+  fp: 6400 steps 324.8s mem 28.9G
+  pert: 6400 steps 325.8s mem 28.9G

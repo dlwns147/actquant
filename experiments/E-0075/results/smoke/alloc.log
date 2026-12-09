@@ -1,0 +1,127 @@
+{
+ "disputes": {
+  "full_vs_diag": {
+   "n": 541,
+   "share": 0.7044270833333334
+  },
+  "full_vs_tau": {
+   "n": 634,
+   "share": 0.8255208333333334
+  },
+  "diag_vs_tau": {
+   "n": 491,
+   "share": 0.6393229166666666
+  },
+  "full_vs_within": {
+   "n": 528,
+   "share": 0.6875
+  },
+  "within_vs_diag": {
+   "n": 207,
+   "share": 0.26953125
+  },
+  "full_vs_gga44_locked": {
+   "n": 642,
+   "share": 0.8359375
+  },
+  "diag_vs_gga44_locked": {
+   "n": 541,
+   "share": 0.7044270833333334
+  },
+  "tau_vs_gga44_locked": {
+   "n": 482,
+   "share": 0.6276041666666666
+  },
+  "diagfp_rtnweyl_vs_gga44_locked": {
+   "n": 368,
+   "share": 0.4791666666666667
+  }
+ },
+ "n_dispute_heads_full_diag": 541,
+ "n_exchanges_replayed": 3
+}
+{
+ "full": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 93,
+   "rtn4": 99,
+   "rtn6": 62,
+   "rtn8": 3,
+   "weyl2": 46,
+   "weyl4": 63,
+   "weyl6": 50,
+   "rtn2+pw": 149,
+   "rtn4+pw": 50,
+   "rtn6+pw": 10,
+   "rtn8+pw": 1,
+   "weyl2+pw": 74,
+   "weyl4+pw": 33,
+   "weyl6+pw": 3,
+   "fp16": 32
+  }
+ },
+ "diag": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 127,
+   "rtn4": 208,
+   "rtn6": 142,
+   "rtn8": 3,
+   "rtn2+pw": 219,
+   "rtn4+pw": 35,
+   "rtn6+pw": 2,
+   "fp16": 32
+  }
+ },
+ "within": {
+  "nominal_bpv": 4.333048502604167,
+  "hist": {
+   "rtn2": 134,
+   "rtn4": 164,
+   "rtn6": 146,
+   "rtn8": 5,
+   "weyl2": 2,
+   "weyl4": 2,
+   "weyl6": 2,
+   "rtn2+pw": 211,
+   "rtn4+pw": 48,
+   "rtn6+pw": 1,
+   "weyl2+pw": 21,
+   "fp16": 32
+  }
+ },
+ "tau": {
+  "nominal_bpv": 4.333211263020833,
+  "hist": {
+   "rtn2": 258,
+   "rtn4": 153,
+   "rtn6": 107,
+   "rtn8": 61,
+   "rtn2+pw": 133,
+   "rtn4+pw": 12,
+   "rtn6+pw": 7,
+   "rtn8+pw": 5,
+   "fp16": 32
+  }
+ },
+ "diagfp_rtnweyl": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 245,
+   "rtn4": 310,
+   "rtn6": 181,
+   "fp16": 32
+  }
+ },
+ "gga44_locked": {
+  "nominal_bpv": 4.333333333333333,
+  "hist": {
+   "rtn2": 356,
+   "rtn4": 154,
+   "rtn6": 160,
+   "rtn8": 66,
+   "fp16": 32
+  }
+ }
+}

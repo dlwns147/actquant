@@ -1,0 +1,38 @@
+{
+ "arm": "U",
+ "decode": "greedy",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "ids": [
+  416,
+  3702
+ ],
+ "cap": 1024,
+ "bytes_formula": {
+  "bytes": 9086976.0,
+  "bits_per_value": 5.77734375,
+  "heads": 768
+ },
+ "bytes_measured": {
+  "layers": 24,
+  "bits_per_value_state": 5.77734375,
+  "roundtrip_ok_all": true,
+  "basis": "old-state codes + fp16 factors (+ pivots) packed at store 64 (first batch); PW queue bytes are formula"
+ },
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 49.64320755004883,
+   "gen_tokens": 2048,
+   "steps": 1024,
+   "peak_mem_GiB": 8.04301118850708
+  }
+ ],
+ "gen_tokens": 2048,
+ "wall_s": 49.64320755004883,
+ "acc": 0.0,
+ "cap_rate": 1.0,
+ "cap_open_think_rate": 1.0,
+ "tok_per_s": 41.25438506235252
+}

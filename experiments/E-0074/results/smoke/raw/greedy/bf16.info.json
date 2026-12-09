@@ -1,0 +1,27 @@
+{
+ "arm": "bf16",
+ "decode": "greedy",
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "ids": [
+  416,
+  3702
+ ],
+ "cap": 1024,
+ "n": 2,
+ "bs": 2,
+ "batches": [
+  {
+   "n": 2,
+   "wall_s": 33.74740791320801,
+   "gen_tokens": 2048,
+   "steps": 1024,
+   "peak_mem_GiB": 8.03463363647461
+  }
+ ],
+ "gen_tokens": 2048,
+ "wall_s": 33.74740791320801,
+ "acc": 0.0,
+ "cap_rate": 1.0,
+ "cap_open_think_rate": 1.0,
+ "tok_per_s": 60.68614233327405
+}
