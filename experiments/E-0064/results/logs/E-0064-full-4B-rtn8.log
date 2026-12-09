@@ -11,3 +11,5 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 845.0392456054688, "gen_tokens": 151796, "steps": 4096, "peak_mem_GiB": 15.548789024353027}
 {"n": 40, "wall_s": 850.7133011817932, "gen_tokens": 144066, "steps": 4096, "peak_mem_GiB": 15.5109281539917}
 {"n": 40, "wall_s": 845.1152205467224, "gen_tokens": 143375, "steps": 4096, "peak_mem_GiB": 15.526814460754395}
+{"n": 40, "wall_s": 851.2499363422394, "gen_tokens": 153172, "steps": 4096, "peak_mem_GiB": 15.552496433258057}
+{"n": 40, "wall_s": 822.9756743907928, "gen_tokens": 152829, "steps": 4096, "peak_mem_GiB": 15.534162044525146}

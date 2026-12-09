@@ -15,3 +15,6 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 404.6324577331543, "gen_tokens": 145650, "steps": 4096, "peak_mem_GiB": 6.77236795425415}
 {"n": 40, "wall_s": 406.7932593822479, "gen_tokens": 154581, "steps": 4096, "peak_mem_GiB": 6.782020092010498}
 {"n": 40, "wall_s": 406.03373861312866, "gen_tokens": 146107, "steps": 4096, "peak_mem_GiB": 6.789383888244629}
+{"n": 20, "wall_s": 334.83830428123474, "gen_tokens": 68569, "steps": 4096, "peak_mem_GiB": 6.208850383758545}
+{"arm": "fp", "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "model_tag": "2B", "split": "test", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx", "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"}, "stop": {"eos_token_id": 248046, "pad_token_id": 248044, "credit": "EOS before slot cap"}, "n": 300, "bs": 40, "gen_tokens": 1118202, "wall_s": 3166.659291267395, "tok_per_s": 353.1172434886296, "acc": 0.16666666666666666, "cap_rate": 0.83}
+EXIT 0 1796817088

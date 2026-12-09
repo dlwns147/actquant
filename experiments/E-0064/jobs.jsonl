@@ -142,3 +142,7 @@
 {"run_id": "E-0064-full-4B-fp", "event": "submitted", "pid": 209235, "host": "163f1ef530de"}
 {"run_id": "E-0064-full-2B-fp", "exp": "E-0064", "event": "launch", "launched": "2026-12-09T10:58:24", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPRO6000", "log": "experiments/E-0064/results/logs/E-0064-full-2B-fp.log", "cmd": "cd experiments/E-0064/code && python run_eval.py --arm fp --model $M2B --model_tag 2B --split test --bs 40 --out /SSD/actquant_rloop/work/rloop/experiments/E-0064/results/full/raw/2B_fp.jsonl", "code_rev": "8da834d2da42268f", "status": "running"}
 {"run_id": "E-0064-full-2B-fp", "event": "submitted", "pid": 209320, "host": "163f1ef530de"}
+{"run_id": "E-0064-full-2B-fp", "status": "done", "rc": 0, "start": 1796813904, "end": 1796817088}
+{"run_id": "E-0064-full-2B-pace48", "status": "done", "rc": 0, "start": 1796813904, "end": 1796817456}
+{"run_id": "E-0064-full-4B-fp", "status": "done", "rc": 0, "start": 1796813904, "end": 1796818218}
+{"run_id": "E-0064-full-2B-ef8", "status": "done", "rc": 0, "start": 1796813904, "end": 1796818309}

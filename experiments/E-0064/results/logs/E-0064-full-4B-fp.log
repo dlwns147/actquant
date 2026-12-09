@@ -12,3 +12,9 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 647.7651710510254, "gen_tokens": 120217, "steps": 4096, "peak_mem_GiB": 15.5109281539917}
 {"n": 40, "wall_s": 651.0807330608368, "gen_tokens": 118693, "steps": 4096, "peak_mem_GiB": 15.526814460754395}
 {"n": 40, "wall_s": 650.3844816684723, "gen_tokens": 118851, "steps": 4096, "peak_mem_GiB": 15.552496433258057}
+{"n": 40, "wall_s": 629.862640619278, "gen_tokens": 128406, "steps": 4096, "peak_mem_GiB": 15.534162044525146}
+{"n": 40, "wall_s": 451.3432447910309, "gen_tokens": 129796, "steps": 4096, "peak_mem_GiB": 15.55983591079712}
+{"n": 40, "wall_s": 370.49678921699524, "gen_tokens": 121212, "steps": 4096, "peak_mem_GiB": 15.57940673828125}
+{"n": 20, "wall_s": 248.90057468414307, "gen_tokens": 51022, "steps": 4096, "peak_mem_GiB": 14.998873233795166}
+{"arm": "fp", "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B", "model_tag": "4B", "split": "test", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx", "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"}, "stop": {"eos_token_id": 248046, "pad_token_id": 248044, "credit": "EOS before slot cap"}, "n": 300, "bs": 40, "gen_tokens": 917804, "wall_s": 4295.158328056335, "tok_per_s": 213.6833918332712, "acc": 0.47, "cap_rate": 0.53}
+EXIT 0 1796818218

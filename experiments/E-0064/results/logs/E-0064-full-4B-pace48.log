@@ -14,3 +14,6 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {"n": 40, "wall_s": 783.6495795249939, "gen_tokens": 134578, "steps": 4096, "peak_mem_GiB": 15.549532890319824}
 {"n": 40, "wall_s": 782.1286194324493, "gen_tokens": 126777, "steps": 4096, "peak_mem_GiB": 15.511672019958496}
 {"n": 40, "wall_s": 785.5723552703857, "gen_tokens": 124428, "steps": 4096, "peak_mem_GiB": 15.527558326721191}
+{"n": 40, "wall_s": 785.2648465633392, "gen_tokens": 125008, "steps": 4096, "peak_mem_GiB": 15.553240299224854}
+{"n": 40, "wall_s": 544.8039989471436, "gen_tokens": 137354, "steps": 4096, "peak_mem_GiB": 15.534905910491943}
+{"n": 40, "wall_s": 434.8607270717621, "gen_tokens": 117162, "steps": 4096, "peak_mem_GiB": 15.560579776763916}

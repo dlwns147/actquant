@@ -65,4 +65,4 @@
 - E-0063 · done · E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error feedback for GDN intege… · ESTIMAND MISSING
 - E-0064 · running · Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback for GatedDeltaNet inte… · ESTIMAND MISSING
 - E-0065 · done · E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated error, hybrid reasoni… · ESTIMAND MISSING
-- E-0066 · - · E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; blocker of T-4 reasoni… · ESTIMAND MISSING
+- E-0066 · running · E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; blocker of T-4 reasoni… · ESTIMAND MISSING

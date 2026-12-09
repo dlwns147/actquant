@@ -13,3 +13,8 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"n": 40, "wall_s": 554.0375373363495, "gen_tokens": 144098, "steps": 4096, "peak_mem_GiB": 7.121160507202148}
 {"n": 40, "wall_s": 566.723459482193, "gen_tokens": 146858, "steps": 4096, "peak_mem_GiB": 7.1308207511901855}
 {"n": 40, "wall_s": 550.8339195251465, "gen_tokens": 154360, "steps": 4096, "peak_mem_GiB": 7.12393045425415}
+{"n": 40, "wall_s": 565.272919178009, "gen_tokens": 151836, "steps": 4096, "peak_mem_GiB": 7.133582592010498}
+{"n": 40, "wall_s": 549.6606283187866, "gen_tokens": 150956, "steps": 4096, "peak_mem_GiB": 7.140946388244629}
+{"n": 20, "wall_s": 483.63170194625854, "gen_tokens": 70911, "steps": 4096, "peak_mem_GiB": 6.560412883758545}
+{"arm": "ef8", "model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "model_tag": "2B", "split": "test", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx", "draw": "HF reference warpers + 1 uniform/step inverse CDF (token-id order)"}, "stop": {"eos_token_id": 248046, "pad_token_id": 248044, "credit": "EOS before slot cap"}, "measured": {"layers": 18, "bytes_total_all_layers": 575078400, "values_total": 188743680, "bits_per_value": 24.375, "bytes_per_seq": 14376960.0, "roundtrip_ok_all": true, "basis": "packed tensors nbytes (measured at store 64, first batch)"}, "n": 300, "bs": 40, "gen_tokens": 1125810, "wall_s": 4387.9668073654175, "tok_per_s": 256.5675743285644, "acc": 0.16666666666666666, "cap_rate": 0.8333333333333334}
+EXIT 0 1796818309

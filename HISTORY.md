@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 11:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 12:11 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 66 · closed 63 (abandoned 9, done 21, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 12 · measured GPU-h 244.2 · claims 152 · graveyard 169 · open decisions 9
+Experiments 66 · closed 63 (abandoned 9, done 21, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 15 · measured GPU-h 248.8 · claims 152 · graveyard 169 · open decisions 9
 
 ## Decisions (newest first)
 
@@ -84,8 +84,8 @@ Experiments 66 · closed 63 (abandoned 9, done 21, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasi… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | running | – | – | 52 (12 running) |
+| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasi… |  |  | – | ✓ | running | – | – | 16 (7 running) |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | running | – | – | 52 (8 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -226,9 +226,9 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | – | – | – | 0.00 |
+| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | – | – | – | 0.23 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 4.22 |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 8.52 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
 | [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |
 | [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | done | none | pass (unscorable) | 8.57 |
