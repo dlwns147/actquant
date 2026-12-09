@@ -101,3 +101,5 @@
 {"run_id": "E-0068-think-a1-g2", "event": "end", "status": "abandoned", "rc": null, "note": "PI: killed after 2 min (GPU 2 also holds E-0067 chain-g2 HE+ step, 46 GB: OOM risk); relaunched as E-0068-think-a1-g2b after chain-g2 ends"}
 {"run_id": "E-0068-think-a1-g2b", "exp": "E-0068", "event": "launch", "launched": "2026-12-09T15:19:34+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "mem_cap_gib": 56.0, "after_pid": 269128, "log": "results/logs/E-0068-think-a1-g2b.log", "cmd": "python code/gsm68.py --arm a1 --runs think:sample:16384 --bs 50 --out results/raw/gsm", "code_rev": "45ae158c60efb266", "status": "running"}
 {"run_id": "E-0068-think-a1-g2b", "event": "submitted", "pid": 290887, "host": "163f1ef530de"}
+{"run_id": "E-0068-lc-mk16k-g2", "event": "end", "status": "done", "rc": 0, "start": 1796829486, "end": 1796832708}
+{"run_id": "E-0068-lc-lk16k-g5", "event": "end", "status": "done", "rc": 0, "start": 1796829486, "end": 1796832739}
