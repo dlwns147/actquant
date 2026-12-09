@@ -1,0 +1,492 @@
+{
+ "gsm8k/4b_fp": {
+  "acc": 0.585,
+  "n": 200,
+  "mean_tokens": 3086.09,
+  "cap_hits": 112,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.08524092348917861,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 50331648,
+   "total_bytes": 184549376,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 200,
+   "ours": 0.585,
+   "published": 0.6,
+   "ours_only_correct": 25,
+   "published_only_correct": 28,
+   "published_mean_tokens": 2912.445,
+   "published_cap_hits": 97
+  }
+ },
+ "gsm8k/4b_kv4": {
+  "acc": 0.58,
+  "n": 200,
+  "mean_tokens": 3147.5,
+  "cap_hits": 114,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.08755123302950418,
+  "bytes_at_T4096": {
+   "kv_bytes": 35651584.0,
+   "state_bytes": 50331648,
+   "total_bytes": 85983232.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 200,
+   "ours": 0.58,
+   "published": 0.595,
+   "ours_only_correct": 27,
+   "published_only_correct": 30,
+   "published_mean_tokens": 3120.84,
+   "published_cap_hits": 111
+  }
+ },
+ "gsm8k/4b_s8": {
+  "acc": 0.38,
+  "n": 200,
+  "mean_tokens": 3745.59,
+  "cap_hits": 164,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.1341937042786242,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 12976128.0,
+   "total_bytes": 147193856.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 200,
+   "ours": 0.38,
+   "published": 0.345,
+   "ours_only_correct": 35,
+   "published_only_correct": 28,
+   "published_mean_tokens": 3676.64,
+   "published_cap_hits": 164
+  }
+ },
+ "gsm8k/4b_s8ef": {
+  "acc": 0.61,
+  "n": 200,
+  "mean_tokens": 2988.985,
+  "cap_hits": 103,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.08537674903318852,
+  "bytes_at_T4096": {
+   "kv_bytes": 134217728,
+   "state_bytes": 63307776.0,
+   "total_bytes": 197525504.0,
+   "T": 4096
+  },
+  "paired_vs_published_rows": {
+   "n": 200,
+   "ours": 0.61,
+   "published": 0.6,
+   "ours_only_correct": 29,
+   "published_only_correct": 27,
+   "published_mean_tokens": 3067.445,
+   "published_cap_hits": 100
+  }
+ },
+ "gsm8k/2b_fp": {
+  "acc": 0.325,
+  "n": 200,
+  "mean_tokens": 3777.93,
+  "cap_hits": 172,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.11254756511794974,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 18874368,
+   "total_bytes": 69206016,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_kv4": {
+  "acc": 0.27,
+  "n": 200,
+  "mean_tokens": 3791.955,
+  "cap_hits": 171,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.10904668235768337,
+  "bytes_at_T4096": {
+   "kv_bytes": 13369344.0,
+   "state_bytes": 18874368,
+   "total_bytes": 32243712.0,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_s8": {
+  "acc": 0.115,
+  "n": 200,
+  "mean_tokens": 4037.635,
+  "cap_hits": 195,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.15915951874439102,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 4866048.0,
+   "total_bytes": 55197696.0,
+   "T": 4096
+  }
+ },
+ "gsm8k/2b_s8ef": {
+  "acc": 0.29,
+  "n": 200,
+  "mean_tokens": 3803.84,
+  "cap_hits": 174,
+  "no_answer": 0,
+  "mean_repeat_ratio": 0.11172636532175172,
+  "bytes_at_T4096": {
+   "kv_bytes": 50331648,
+   "state_bytes": 23740416.0,
+   "total_bytes": 74072064.0,
+   "T": 4096
+  }
+ },
+ "niah16k/4b_niah_fp": {
+  "acc": 1.0,
+  "n": 50,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 536870912,
+   "state_bytes": 50331648,
+   "total_bytes": 587202560,
+   "T": 16384
+  },
+  "paired_vs_published_rows": {
+   "n": 50,
+   "same_needle_code": 50,
+   "ours": 1.0,
+   "published": 1.0
+  }
+ },
+ "niah16k/4b_niah_kv2": {
+  "acc": 0.96,
+  "n": 50,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 0.9,
+   "0.5": 0.9,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 75497472.0,
+   "state_bytes": 50331648,
+   "total_bytes": 125829120.0,
+   "T": 16384
+  },
+  "paired_vs_published_rows": {
+   "n": 50,
+   "same_needle_code": 50,
+   "ours": 0.96,
+   "published": 0.92
+  }
+ },
+ "niah16k/2b_niah_fp": {
+  "acc": 1.0,
+  "n": 50,
+  "by_depth": {
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.5": 1.0,
+   "0.7": 1.0,
+   "0.9": 1.0
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 201326592,
+   "state_bytes": 18874368,
+   "total_bytes": 220200960,
+   "T": 16384
+  }
+ },
+ "niah16k/2b_niah_kv2": {
+  "acc": 0.66,
+  "n": 50,
+  "by_depth": {
+   "0.1": 0.5,
+   "0.3": 0.6,
+   "0.5": 0.9,
+   "0.7": 0.7,
+   "0.9": 0.6
+  },
+  "bytes_at_T16384": {
+   "kv_bytes": 28311552.0,
+   "state_bytes": 18874368,
+   "total_bytes": 47185920.0,
+   "T": 16384
+  }
+ },
+ "ppl32k/4b_ppl32k_none": {
+  "ppl": 9.370400546174237,
+  "windows": 8,
+  "per_window_ppl": [
+   11.504571118030933,
+   8.092880117744649,
+   10.471478464690938,
+   8.900916376266,
+   7.911362182727211,
+   11.94305615076351,
+   9.218155834119267,
+   7.863903814744073
+  ]
+ },
+ "ppl32k/4b_ppl32k_pace48": {
+  "ppl": 8.750873544593796,
+  "windows": 8,
+  "per_window_ppl": [
+   10.433335613305122,
+   7.446756837055264,
+   9.683860069179032,
+   8.005639337126821,
+   7.577132566933985,
+   10.969972170065907,
+   8.913349521986063,
+   7.7059296443209115
+  ],
+  "resident_bits_per_state_value": 6.8046875,
+  "state_bytes": 10702848.0
+ },
+ "ppl32k/2b_ppl32k_none": {
+  "ppl": 10.13159894316541,
+  "windows": 8,
+  "per_window_ppl": [
+   10.409708968893478,
+   8.364928748111074,
+   10.806667831419354,
+   9.210697438258286,
+   9.315974260055649,
+   13.765372579816722,
+   10.932042163772975,
+   9.13737015659316
+  ]
+ },
+ "ppl32k/2b_ppl32k_pace48": {
+  "ppl": 10.67339602201623,
+  "windows": 8,
+  "per_window_ppl": [
+   11.546523925530904,
+   8.80915811173322,
+   11.374977119201768,
+   9.534825829931577,
+   9.711173056340042,
+   14.103287969322633,
+   11.400336422677363,
+   9.778276048459782
+  ],
+  "resident_bits_per_state_value": 6.9296875,
+  "state_bytes": 4087296.0
+ },
+ "trace/4b_trace_fp": {
+  "mean_nll": 0.13520944498479368,
+  "n": 50,
+  "mean_top1_tgt": 0.9969460499286652,
+  "resident_bits_per_state_value": null,
+  "minus_E0049_fp": {
+   "mean": -9.446874260902404e-05,
+   "n": 50,
+   "ci95": [
+    -0.00018794868886470794,
+    -6.981059908866944e-06
+   ]
+  }
+ },
+ "trace/4b_trace_gga4": {
+  "mean_nll": 0.1659526214003563,
+  "n": 50,
+  "mean_top1_tgt": 0.9608143210411072,
+  "resident_bits_per_state_value": 4.746744632720947,
+  "minus_E0049_gga4": {
+   "mean": 0.006819818913936615,
+   "n": 50,
+   "ci95": [
+    0.005912159267812967,
+    0.007834928222000598
+   ]
+  }
+ },
+ "trace/4b_trace_stepquant4": {
+  "mean_nll": 0.18804683834314345,
+  "n": 50,
+  "mean_top1_tgt": 0.9458468866348266,
+  "resident_bits_per_state_value": 4.542154788970947,
+  "minus_E0049_gga4": {
+   "mean": 0.028914035856723787,
+   "n": 50,
+   "ci95": [
+    0.026327948927879333,
+    0.031485175214707846
+   ]
+  }
+ },
+ "acceptance": [
+  {
+   "baseline": "HybridQuant GSM8K fp",
+   "model": "4b",
+   "published": 0.6,
+   "ours": 0.585,
+   "n": 200,
+   "interval": [
+    0.5321036083433,
+    0.6678963916567
+   ],
+   "reproduced": true,
+   "note": ""
+  },
+  {
+   "baseline": "HybridQuant GSM8K kv4",
+   "model": "4b",
+   "published": 0.595,
+   "ours": 0.58,
+   "n": 200,
+   "interval": [
+    0.5269658335834119,
+    0.6630341664165881
+   ],
+   "reproduced": true,
+   "note": ""
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8",
+   "model": "4b",
+   "published": 0.345,
+   "ours": 0.38,
+   "n": 200,
+   "interval": [
+    0.279117317905234,
+    0.41088268209476597
+   ],
+   "reproduced": true,
+   "note": ""
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8ef",
+   "model": "4b",
+   "published": 0.6,
+   "ours": 0.61,
+   "n": 200,
+   "interval": [
+    0.5321036083433,
+    0.6678963916567
+   ],
+   "reproduced": true,
+   "note": ""
+  },
+  {
+   "baseline": "HybridQuant GSM8K fp",
+   "model": "2b",
+   "published": null,
+   "ours": 0.325,
+   "n": 200,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K kv4",
+   "model": "2b",
+   "published": null,
+   "ours": 0.27,
+   "n": 200,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8",
+   "model": "2b",
+   "published": null,
+   "ours": 0.115,
+   "n": 200,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant GSM8K s8ef",
+   "model": "2b",
+   "published": null,
+   "ours": 0.29,
+   "n": 200,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "HybridQuant NIAH 16K KV2",
+   "model": "4b",
+   "published": 0.92,
+   "ours": 0.96,
+   "n": 50,
+   "interval": [
+    0.8448013617144566,
+    0.9951986382855434
+   ],
+   "reproduced": true,
+   "note": ""
+  },
+  {
+   "baseline": "HybridQuant NIAH 16K KV2",
+   "model": "2b",
+   "published": null,
+   "ours": 0.66,
+   "n": 50,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "PACE-4/8 32K PPL",
+   "model": "4b",
+   "published": 7.687,
+   "ours": 8.750873544593796,
+   "n": 8,
+   "interval": [
+    7.53326,
+    7.84074
+   ],
+   "reproduced": false,
+   "note": ""
+  },
+  {
+   "baseline": "PACE-4/8 32K PPL",
+   "model": "2b",
+   "published": null,
+   "ours": 10.67339602201623,
+   "n": 8,
+   "interval": null,
+   "reproduced": null,
+   "note": "no published 2B value"
+  },
+  {
+   "baseline": "StateQuant gga4 trace NLL vs E-0049 GGA@4",
+   "model": "4b",
+   "published": null,
+   "ours": 0.1659526214003563,
+   "n": 50,
+   "interval": null,
+   "reproduced": null,
+   "note": "{\"mean\": 0.006819818913936615, \"n\": 50, \"ci95\": [0.005912159267812967, 0.007834928222000598]}"
+  },
+  {
+   "baseline": "StateQuant stepquant4 trace NLL vs E-0049 GGA@4",
+   "model": "4b",
+   "published": null,
+   "ours": 0.18804683834314345,
+   "n": 50,
+   "interval": null,
+   "reproduced": null,
+   "note": "{\"mean\": 0.028914035856723787, \"n\": 50, \"ci95\": [0.026327948927879333, 0.031485175214707846]}"
+  }
+ ]
+}

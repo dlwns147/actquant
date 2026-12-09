@@ -8,14 +8,14 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-008 answer.
-- Runs (03:50 UTC): GPU 1 / 6 E-0057 (C-0145 revival:
-  ingestion state writeback, Qwen3.5-2B; 8K ~1.3 h, 32K ~4.1 h from 03:25) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149
-  feasibility: GDN key producers vs stored K; launched 03:43; only 8K spend-testable) -> finalize -> audit. GPU 4 E-0054
-  trace-4b (last job) -> finalize + score.py + breakdown. GPU 7 E-0055 (3 jobs, ETA ~08:00; s0le waits by design) -> finalize -> audit.
-  GPU 0 / 2 / 5 FREE: jBs9 adopted 0; batch kyJB (T-4 x T-1 hybrid weight allocation scores, claude=literature) running -> gate (pi-Tw6v not adopted: a head-local score must beat the output-level copy margin).
+- Runs (04:50 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149 feasibility) -> finalize ->
+  audit. GPU 7 E-0055 (ETA ~08:00; s0le waits by design) -> finalize -> audit. E-0054 finalized (HybridQuant reproduces on
+  4B; PACE PPL does not: 8.75 vs 7.69); audit_1 running -> close. GPU 0 / 2 E-0059 exec_1 (C-0150 feasibility: pre-attention
+  spike writers vs output-Fisher restore, Qwen3.5-2B) -> launch check / report. GPU 1 / 4 / 5 FREE: batch ka85 (T-2
+  search methods, codex=literature) running -> gate.
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0.
+- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150).
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal

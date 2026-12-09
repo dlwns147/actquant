@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0054
 
@@ -97,10 +97,30 @@ Facts to carry into the full-run reading:
   jobs.jsonl, code/relaunch_niah_pace_4b_r2.sh (new), code/finalize.sh, results/logs/E-0054-niah-pace-4b-r2.log,
   results/pace/4b.jsonl}. Nothing outside E-0054.
 
-## Breakdown and outputs
-(after finalize: per model x arm x task x length; GSM8K failure types from outputs.jsonl `failure`
-(cap_hit_no_answer / no_answer / loop / wrong_answer), token counts and cap hits vs the published rows on the same
-problems; NIAH per depth; PPL per window; trace NLL per item and per token bin vs E-0049 GGA@4.)
+## Breakdown and outputs (full run; results/acceptance.md, metrics.json; audit pending)
+Result (PI, 12-09): HybridQuant reproduces on Qwen3.5-4B — GSM8K fp 0.585 / kv4 0.580 / s8 0.380 / s8ef 0.610 (n 200,
+all inside the published intervals), NIAH 16K KV2 0.96 vs 0.92 (n 50). PACE-4/8 32K PPL does NOT reproduce on 4B
+(8.751 vs published 7.687, +13.8%, outside [7.533, 7.841]); its published numbers are not used and our port is the
+comparator only with this gap stated. StateQuant arms (GGA@4, STEPQuant@4) on 4B trace NLL vs E-0049 GGA@4: +0.0068
+[0.0059, 0.0078] and +0.0289 [0.0263, 0.0315]. 2B (no published values, new): GSM8K fp 0.325, kv4 0.270 (-5.5 pp),
+s8 0.115 (state rounding without EF collapses), s8ef 0.290; NIAH 16K KV2 0.66 (4B 0.96): 2B is far more KV-fragile.
+
+| baseline | model | published | ours | n | accept interval | reproduced | note |
+|---|---|---|---|---|---|---|---|
+| HybridQuant GSM8K fp | 4b | 0.6 | 0.5850 | 200 | [0.532, 0.668] | True |  |
+| HybridQuant GSM8K kv4 | 4b | 0.595 | 0.5800 | 200 | [0.527, 0.663] | True |  |
+| HybridQuant GSM8K s8 | 4b | 0.345 | 0.3800 | 200 | [0.279, 0.411] | True |  |
+| HybridQuant GSM8K s8ef | 4b | 0.6 | 0.6100 | 200 | [0.532, 0.668] | True |  |
+| HybridQuant GSM8K fp | 2b | - | 0.3250 | 200 | - | None | no published 2B value |
+| HybridQuant GSM8K kv4 | 2b | - | 0.2700 | 200 | - | None | no published 2B value |
+| HybridQuant GSM8K s8 | 2b | - | 0.1150 | 200 | - | None | no published 2B value |
+| HybridQuant GSM8K s8ef | 2b | - | 0.2900 | 200 | - | None | no published 2B value |
+| HybridQuant NIAH 16K KV2 | 4b | 0.92 | 0.9600 | 50 | [0.845, 0.995] | True |  |
+| HybridQuant NIAH 16K KV2 | 2b | - | 0.6600 | 50 | - | None | no published 2B value |
+| PACE-4/8 32K PPL | 4b | 7.687 | 8.7509 | 8 | [7.533, 7.841] | False |  |
+| PACE-4/8 32K PPL | 2b | - | 10.6734 | 8 | - | None | no published 2B value |
+| StateQuant gga4 trace NLL vs E-0049 GGA@4 | 4b | - | 0.1660 | 50 | - | None | {"mean": 0.006819818913936615, "n": 50, "ci95": [0.005912159267812967, 0.007834928222000598]} |
+| StateQuant stepquant4 trace NLL vs E-0049 GGA@4 | 4b | - | 0.1880 | 50 | - | None | {"mean": 0.028914035856723787, "n": 50, "ci95": [0.026327948927879333, 0.031485175214707846]} |
 
 ## Deviations from the prereg
 - Trace NLL: E-0049 scored with one full-sequence forward and its own per-token write-back; here the same tokens go

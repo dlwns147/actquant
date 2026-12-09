@@ -42,3 +42,4 @@
 {"run_id": "E-0054-gsm8k-4b-kv4", "status": "done", "rc": 0, "start": 1796774749, "end": 1796784240}
 {"run_id": "E-0054-gsm8k-4b-s8", "status": "done", "rc": 0, "start": 1796774749, "end": 1796784540}
 {"run_id": "E-0054-gsm8k-4b-s8ef", "status": "done", "rc": 0, "start": 1796774749, "end": 1796784625}
+{"run_id": "E-0054-trace-4b", "status": "done", "rc": 0, "start": 1796774765, "end": 1796789816}
