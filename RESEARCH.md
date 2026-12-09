@@ -8,11 +8,12 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). Reply owed: Q-008 answer.
-- Runs (04:00 UTC): GPU 0 E-0051 qwen3 shard (llama-a/b done) -> finalize.sh -> audit. GPU 1 / 6 E-0057 (C-0145 revival:
+- Runs (03:50 UTC): E-0051 finalize complete (acceptance: packed = fake on all 8 Qwen3 + 12 Llama cfgs, ranks tau 1.0); audit_1
+  running -> close (not final until audit). GPU 1 / 6 E-0057 (C-0145 revival:
   ingestion state writeback, Qwen3.5-2B; 8K ~1.3 h, 32K ~4.1 h from 03:25) -> finalize.sh -> audit. GPU 3 E-0058 (C-0149
   feasibility: GDN key producers vs stored K; launched 03:43; only 8K spend-testable) -> finalize -> audit. GPU 4 E-0054
   trace-4b (last job) -> finalize + score.py + breakdown. GPU 7 E-0055 (3 jobs, ETA ~08:00; s0le waits by design) -> finalize -> audit.
-  GPU 2 / 5 FREE: next (d) batch or PI candidate needed (pi-Tw6v not adopted: a head-local score must beat the output-level copy margin).
+  GPU 0 / 2 / 5 FREE: scout batch jBs9 (T-3 x T-4 length dependence, codex=literature) running -> gate (pi-Tw6v not adopted: a head-local score must beat the output-level copy margin).
 - Hybrid stack / baselines decision Q-008 still with the user (proposal: scouts/261208-2245-hybrid-components).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0.
