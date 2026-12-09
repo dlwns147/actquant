@@ -132,3 +132,7 @@ unchanged in content) and score.py on results/smoke (lock_ok true, no problems).
 items -> gap undefined; item 51 cap row now reads "hit cap, arm-only 0, ref-only 1". New code hash: `45ae158c60efb2663f0d44d3b2766d1c7bbef82f7d80c3bb68e3ab73c955e1cc`.
 Changed files: code/finalize68.py, results/smoke/{tables.md,metrics.json,per_unit.jsonl,outputs.jsonl,examples.md}
 (regenerated), report.md. No launch; no GPU used; nothing deleted.
+
+## PI note (15:03)
+E-0068-think-a4 (queued behind a3 on GPU 1, never started) was ended as `abandoned` and relaunched unchanged on the
+idle GPU 7 as E-0068-think-a4-g7 (same command, same code; pid 285802). Outputs land in the same results/raw/gsm.

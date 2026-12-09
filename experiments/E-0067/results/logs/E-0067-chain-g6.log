@@ -21,3 +21,9 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
   "err_ck_mean": [float(np.nanmean(st["err"][:, c].numpy())) for c in range(len(CK))]}), flush=True)
 {"batch": 0, "arm": "fp", "T": 2048, "wall_s": 71.0, "kl_mean": 0.0, "first_div_median": -1.0, "err_ck_mean": [NaN, NaN, NaN, NaN]}
 {"batch": 0, "arm": "gga+pw-rtn", "T": 2048, "wall_s": 275.0, "kl_mean": 0.009182200767099857, "first_div_median": 63.0, "err_ck_mean": [0.17676833271980286, 0.2238752394914627, 0.2572842538356781, NaN]}
+{"batch": 0, "arm": "gga+pw-weyl", "T": 2048, "wall_s": 282.5, "kl_mean": 0.01526327058672905, "first_div_median": 47.0, "err_ck_mean": [0.22314795851707458, 0.2880139648914337, 0.34187939763069153, NaN]}
+{"batch": 20, "arm": "fp", "T": 2048, "wall_s": 70.1, "kl_mean": 0.0, "first_div_median": -1.0, "err_ck_mean": [NaN, NaN, NaN, NaN]}
+{"batch": 20, "arm": "gga+pw-rtn", "T": 2048, "wall_s": 275.2, "kl_mean": 0.007315167225897312, "first_div_median": 99.0, "err_ck_mean": [0.17622819542884827, 0.2280297726392746, 0.24785666167736053, NaN]}
+{"batch": 20, "arm": "gga+pw-weyl", "T": 2048, "wall_s": 282.1, "kl_mean": 0.011628096923232079, "first_div_median": 57.0, "err_ck_mean": [0.22273574769496918, 0.2958804965019226, 0.3215877413749695, NaN]}
+{"batch": 40, "arm": "fp", "T": 2048, "wall_s": 70.5, "kl_mean": 0.0, "first_div_median": -1.0, "err_ck_mean": [NaN, NaN, NaN, NaN]}
+{"batch": 40, "arm": "gga+pw-rtn", "T": 2048, "wall_s": 276.0, "kl_mean": 0.00738708907738328, "first_div_median": 69.0, "err_ck_mean": [0.1698831021785736, 0.2292306125164032, 0.23983268439769745, NaN]}
