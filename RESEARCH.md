@@ -13,6 +13,8 @@ Updated: 2026-12-09 13:00 KST
   only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
   4B / 2B running on GPU 4 (~08:15) -> finalize.sh -> audit_2. GPU 4 E-0054 joint jobs. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
   2B, state S8EF fixed; r1: W via AWQ+GPTQ, RTN reference only) exec_2 -> report -> finalize.
+- GPU 3 E-0062 (T-1 ground truth: E-0022 pool, 44 configs x 6 HELMET tasks, re-measured on gs15; ~17 GPU-h, more GPUs
+  join as E-0060 / E-0055 free) exec_1.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010).
