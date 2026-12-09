@@ -53,7 +53,7 @@
 - E-0051 · pass · E-0051 — Engineering: packed (E-0048) vs fake quant on the evaluation metrics (D-036) · ESTIMAND MISSING
 - E-0052 · abandoned · E-0052 — Engineering: one persistent gs15 container (D-039) · ESTIMAND MISSING
 - E-0053 · done · E-0053 — Feasibility of C-0147 (quantization as accidental contextual calibration) · feasibility only — counts and attainable precision, no result on the question
-- E-0054 · verdict none (not closed) · E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineering) · per baseline, our reproduced value minus the published value on the published endpoint, plus measured resident bytes pe…
+- E-0054 · done · E-0054 — Reproduce the published hybrid baselines on Qwen3.5-2B / 4B (engineering) · per baseline, our reproduced value minus the published value on the published endpoint, plus measured resident bytes pe…
 - E-0055 · running · E-0055 — Does per-item contextual calibration remove the knapsack's ICL advantage? (C-0147, decisiv… · fraction f of the pooled knapsack-minus-s0le accuracy gap (4 HELMET ICL tasks, 5.762 GiB, Qwen3-8B 16K, constrained lab…
 - E-0056 · hold · E-0056 — Head-local W_q/W_k restore vs head-matched key cache on copy divergences (C-0148) · paired difference in first-divergence recovery, W_q+W_k FP16 restore of the 16 heads chosen by the CAPPED
 - E-0057 · running · E-0057 — Feasibility: wrong-record retrieval under state quantization WITH writeback during ingesti… · excess wrong-record rate (arm minus FP, paired by prompt) of 3-bit state writeback during ingestion at 32K
@@ -61,3 +61,4 @@
 - E-0059 · done · E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight restore for hybrid retrie… · feasibility only — counts and attainable precision, no result on the question
 - E-0060 · running · E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on the gs15 tf5 stack?… · per task x configuration, gs15 accuracy minus stored accuracy, and the per-item agreement rate (same correct / wrong)
 - E-0061 · running · E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fixed (T-4 x T-1 groun… · per task x cell, accuracy (or PPL) and its loss vs BF16, plus resident bytes of W, KV, state per regime
+- E-0062 · running · E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B pool re-measured per… · per config x task, accuracy and per-item records on gs15; per config the incumbent J (JSD gov 8K / wikitext 2K)

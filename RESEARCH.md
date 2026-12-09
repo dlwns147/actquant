@@ -8,10 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit.  GPU 7 E-0055 fp16 + knapsack done; s0le relaunched 06:06 as E-0055-full-s0le-r2 (the original hung on a zombie pid) -> finalize -> audit. E-0054 audit_1 FAIL (labels: s8ef = state-only arm, joint
-  KV4/S8+EF unrun; PACE preset != published config) exec_3 done: relabelled; PACE BF16 control matches
-  only with no-separator text (7.717 vs 7.713), PACE-4/8 int8-buffer 8.016 (+4.3%, not reproduced); joint KV4/S8+EF GSM8K
-  4B 0.615 / 2B 0.320 (new); finalized, audit_2 running. GPU 4 free -> E-0062 shard once its smoke passes. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
+- Runs (05:20 UTC): GPU 6 E-0057 32K (8K done) -> finalize.sh -> audit.  GPU 7 E-0055 fp16 + knapsack done; s0le relaunched 06:06 as E-0055-full-s0le-r2 (the original hung on a zombie pid) -> finalize -> audit. GPU 4 free -> E-0062 shard once its smoke passes. GPU 0 / 1 E-0060 (TF anchor check: stored engine outputs vs gs15) and GPU 2 / 5 E-0061 (hybrid W{2,3,4} x KV{2,3,4} grid,
   2B, state S8EF fixed; W AWQ+GPTQ via adapter, error ~1/2 of RTN) 4 jobs running, ETA 08:30-09:00 -> finalize.sh.
 - GPU 3 E-0062 (T-1 ground truth: E-0022 pool, 44 configs x 6 HELMET tasks, re-measured on gs15; ~17 GPU-h, more GPUs
   join as E-0060 / E-0055 free) exec_1.
@@ -29,6 +26,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- 12-09 · E-0054 done (audit_2 pass): HybridQuant reproduces on 4B; joint KV4/S8+EF 4B 0.615 / 2B 0.320; PACE not reproduced (+4.3%).
 - 12-09 · E-0058 KILL (audit pass): producer-weight vs stored-K contrast untestable on 2B (event-limited); K8 rescues 15/19 at 32K vs producer rows 11; C-0149 parked.
 - 12-09 · E-0059 done (feasibility C-0150): spike writers recover -0.10 / 0.16 vs output-Fisher 0.86 / 0.58 (layers 0-3) at +4.7% bytes; C-0150 stays parked.
 - 12-09 · E-0051 PASS (audit pass): packed = fake on J (chunked path) and rankings for 20 configs; outputs churn 20-30% on json at equal accuracy.
