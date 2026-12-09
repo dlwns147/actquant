@@ -86,6 +86,9 @@ solve
 - 2026-12-09 · hybrid · "그럼 stage quant 의 경우는 수학적인 모델링이 가능할거 같은데" (= recurrent-state quantization)
   - acted on (PI 19:40): PI-12 to the value gate — an analytic error-propagation model of quantized GDN state (rounding bias / erasure + correlated rounding transported through the delta-rule transitions + KV write-through) used as the per-head allocation and codec-choice metric, tested against GGA and PACE.
 
+- 2026-12-09 · hybrid · "weight KV는 2~4를 일단 고려해봐 state 는아직 잘몰라서 얼마나 할지 모르겠는데"
+  - acted on (PI 19:55): T-4 allocation menu = W {2,3,4} b (AWQ/GPTQ; note E-0061: 2B W2 g128 gave malformed outputs, so W2 needs a stronger quantizer or is a boundary arm), KV {2,3,4} b (KIVI); state width left open and decided by evidence: current menu {GGA@44 4.75 b, GGA@44+PW-S8 5.78 b, PACE48 6.44 b, 8 b} (E-0067: zero-byte Weyl fails below 8 b, buffered ~6 b reaches fp at 8K dev), with C-0155 (E-0072, 6 b anchored + Weyl) and the state-model candidates deciding the lower end.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
