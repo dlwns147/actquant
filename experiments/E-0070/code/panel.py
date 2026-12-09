@@ -6,7 +6,8 @@ Frame:
   FreeLaw opinions of pile-val (mit-han-lab/pile-val-backup validation, pile_set_name 'FreeLaw');
   minus E-0069's documents (its 64 units and also its 2 smoke dev documents; matched by pile index, and for PG-19 by a
   text-prefix check of E-0069's pile-val Gutenberg documents against each book).
-Eligible: >= min_tokens_eligible Qwen3.5 tokens (results/clock.json: 4096 + 1024 + D_max + 1). One window per document:
+Eligible: >= min_tokens_eligible Qwen3.5 tokens, tested by the tokenizer on every in-frame document (no character
+pre-filter; exec_2 / launch_1 issue 2) (results/clock.json: 4096 + 1024 + D_max + 1). One window per document:
 its first min_tokens_eligible tokens.
 Draw: numpy default_rng(70070); per source in the order (pg19, freelaw): all eligible ids if <= 200, else
 rng.choice(n, 200, replace=False) (sorted by inventory order).
@@ -85,18 +86,16 @@ def main(clock_json, out):
     fl = [i for i, m in enumerate(metas) if m["pile_set_name"] == "FreeLaw"]
     counts["freelaw_frame"] = len(fl)
     counts["freelaw_excluded_e69"] = sum(i in e69_idx for i in fl)
-    pref = 0
+    tokd = 0
     for i in fl:
         if i in e69_idx:
             continue
         t = pv[i]["text"]
-        if len(t) < 2 * L:               # prefilter: < 2 characters per token is not reached by English legal text
-            continue
-        pref += 1
+        tokd += 1                        # launch_1 issue 2: every in-frame opinion gets the tokenizer length test
         ids = ntok(t, L)
         if ids is not None:
             inv["freelaw"].append((dict(doc=f"freelaw-{i}", source="freelaw", pile_index=i, n_chars=len(t)), ids))
-    counts["freelaw_tokenized_after_char_prefilter"] = pref
+    counts["freelaw_tokenized"] = tokd
     counts["freelaw_eligible"] = len(inv["freelaw"])
     rng = np.random.default_rng(SEED)
     panel = []

@@ -24,6 +24,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0067 feasibility (C-0153): conditions met at 8K; dev leans to recency rival (Weyl -.05, PW +.15 in short-tau heads); ~6 b buffered codecs reach FP.
 - E-0066 done: thinking caps never get BF16 <=10% capped; non-thinking 1K is the protocol (Q-014), but KV2/S8 gaps vanish there and grow with generation length -> state/KV claims also read at 4B think 16K.
 - E-0064 HOLD (audit pass): Weyl-8 recovers 80% of EF-8 on 4B but caps more; GDN state quant changes termination (unfinished thinking), not arithmetic; matched-byte EF < RTN; PACE48 ~ Weyl-8.
 - E-0065 feasibility: KV2 Jensen bias = group-constant offset (7-15% of perturbation), corrections ~0 -> C-0152 parked; 2B GSM8K@4K cap-dominated.

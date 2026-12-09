@@ -66,7 +66,8 @@
 - E-0064 · hold · Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback for GatedDeltaNet inte… · ESTIMAND MISSING
 - E-0065 · done · E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated error, hybrid reasoni… · ESTIMAND MISSING
 - E-0066 · done · E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; blocker of T-4 reasoni… · ESTIMAND MISSING
-- E-0067 · running · E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN state codecs, ~4-5 b) · ESTIMAND MISSING
+- E-0067 · done · E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN state codecs, ~4-5 b) · ESTIMAND MISSING
 - E-0068 · running · E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 protocol (measurement) · ESTIMAND MISSING
 - E-0069 · done · E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN state error travel … · ESTIMAND MISSING
-- E-0070 · - · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
+- E-0070 · ready · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
+- E-0071 · - · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING

@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 16:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 17:05 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 70 · closed 66 (abandoned 9, done 23, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 16 · measured GPU-h 281.3 · claims 155 · graveyard 169 · open decisions 10
+Experiments 71 · closed 67 (abandoned 9, done 24, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 288.6 · claims 155 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T17:10 | [E-0067](experiments/E-0067/) | **done** | none /  | Feasibility (4B, GSM8K train dev 100): all 3 conditions met at 8K (fp cap .23; gga+pw-rtn - gga-rtn +.15 (19/4); fp - gga-weyl +.17; 300x6 arms 16 GPU-h at 8K,… |
 | 2026-12-09T16:15 | [E-0069](experiments/E-0069/) | **done** | none /  | Feasibility (2B, 64 dev docs): layer-0 4-bit state released at 1024 leaves a tail (+0.0153 nats lo95 +0.008 at 5.8-7.7 effective half-lives); swapping only the… |
 | 2026-12-09T13:50 | [E-0066](experiments/E-0066/) | **done** | none /  | Protocol check: no thinking cap gets BF16 caps <= 10% (2B .33 at 32K; 4B .12 at 32K, .18 at 16K). Non-thinking 1K: 2B .79 greedy / .61 sampled, 4B .93 / .87. K… |
 | 2026-12-09T13:20 | [E-0064](experiments/E-0064/) | **hold** | hold / hold | 4B (decides): R=0.80 [0.63,1.01] Weyl-8 recovers EF-8's gain over RTN-8 but caps more (0.580 vs 0.513+0.05) -> HOLD; parser item 1001 credited -> R=0.79. 2B: R… |
@@ -87,9 +88,9 @@ Experiments 70 · closed 66 (abandoned 9, done 23, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | – | – | – | 0 |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 40 (15 running) |
-| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (1 running) |
+| [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | – | – | – | – | – | 0 |
+| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | ready | – | – | 11 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 42 (9 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -233,10 +234,11 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 0.00 |
+| [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-… | – | – | – | 0.00 |
+| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 1.83 |
 | [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | done | none | – | 0.46 |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 2.98 |
-| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 6.02 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 5.19 |
+| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | done | none | – | 9.26 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
 | [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | hold | hold | pass (hold) | 20.48 |

@@ -1,8 +1,77 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0067 — feasibility check for C-0153 (GGA@44 ± PW-S8, RTN vs Weyl rounding; GSM8K TRAIN dev only)
 
-**State at the end of exec_1.** Codecs, unit tests, GGA calibration and the smoke are done. The full dev run (items 2-4 + the HE+ sanity check) is **running detached** in 5 chains on GPUs 2, 3, 5, 6, 7. It will not finish inside this call (estimate below). The next call runs `bash experiments/E-0067/code/finalize.sh` once all five chain end lines are in jobs.jsonl. That call then fills in the numbers and the three decision conditions, and sets `status: done`.
+**State (exec_2).** All 5 chains ended rc 0; `finalize.sh` ran ok (results/{per_unit.jsonl, metrics.json, table.md, analysis.log, finalize.done}; verdict.json = "none" because the prereg has no predictions block, lock_ok true). Facts only; no interpretation.
+
+## Results (GSM8K TRAIN dev, n = 100 items, Qwen3.5-4B, one sample per item; 4K = the 8K run truncated at 4,096 and rescored)
+| cap | arm | acc | cap rate | mean tokens | failure types |
+|---|---|---|---|---|---|
+| 8K | fp | 0.77 | 0.23 | 4278 | cap_open_think 22, cap_after_think 1 |
+| 8K | gga-rtn | 0.65 | 0.35 | 5401 | cap_open_think 35 |
+| 8K | gga-weyl | 0.60 | 0.40 | 5135 | cap_open_think 39, cap_after_think 1 |
+| 8K | gga+pw-rtn | 0.80 | 0.19 | 3969 | cap_open_think 19, wrong_number 1 |
+| 8K | gga+pw-weyl | 0.70 | 0.29 | 4734 | cap_open_think 28, cap_after_think 1, wrong_number 1 |
+| 8K | pace48 | 0.77 | 0.22 | 4581 | cap_open_think 21, wrong_number 1, cap_after_think 1 |
+| 4K | fp | 0.54 | 0.46 | 2877 | cap_open_think 44, cap_after_think 2 |
+| 4K | gga-rtn | 0.34 | 0.66 | 3340 | cap_open_think 65, cap_after_think 1 |
+| 4K | gga-weyl | 0.41 | 0.59 | 3161 | cap_open_think 57, cap_after_think 2 |
+| 4K | gga+pw-rtn | 0.58 | 0.42 | 2835 | cap_open_think 38, cap_after_think 4 |
+| 4K | gga+pw-weyl | 0.46 | 0.54 | 3125 | cap_open_think 52, cap_after_think 2 |
+| 4K | pace48 | 0.45 | 0.55 | 3065 | cap_open_think 51, cap_after_think 4 |
+
+Almost every failure is a thinking trace still open at the cap; wrong final numbers are 0-1 per arm. So the accuracy differences below are mostly differences in how many items finish thinking inside the cap (mean tokens follow the same order). Median margin (mean over items) at 8K: fp 6.52, gga-rtn 5.44, gga-weyl 5.51, gga+pw-rtn 6.73, gga+pw-weyl 5.94, pace48 6.37 (results/metrics.json per_arm).
+
+### Paired discordances (only-first-arm-correct / only-second-arm-correct; SE at n=100; z projected to 300 items)
+| cap | pair | diff | only hi / only lo | SE(100) | z at 300 |
+|---|---|---|---|---|---|
+| 8K | gga+pw-rtn - gga-rtn | +0.15 | 19 / 4 | 0.046 | 5.67 |
+| 8K | gga-weyl - gga-rtn | -0.05 | 10 / 15 | 0.050 | -1.73 |
+| 8K | gga+pw-weyl - gga-weyl | +0.10 | 21 / 11 | 0.056 | 3.10 |
+| 8K | fp - gga-weyl | +0.17 | 19 / 2 | 0.043 | 6.88 |
+| 4K | gga+pw-rtn - gga-rtn | +0.24 | 29 / 5 | 0.053 | 7.78 |
+| 4K | gga-weyl - gga-rtn | +0.07 | 17 / 10 | 0.052 | 2.34 |
+| 4K | gga+pw-weyl - gga-weyl | +0.05 | 18 / 13 | 0.056 | 1.55 |
+| 4K | fp - gga-weyl | +0.13 | 23 / 10 | 0.056 | 4.00 |
+Extra pairs (metrics.json): 8K gga+pw-weyl - gga+pw-rtn -0.10 (4 / 14); 4K -0.12 (10 / 22). 8K pace48 - gga-weyl +0.17; 4K +0.04.
+Where the breakdown does not support a claim: the Weyl-vs-RTN sign differs between caps without PW (4K +0.07, 8K -0.05, both within about 2 SE) and in the PW arms Weyl is below RTN at both caps. These are single-sample, 100-item numbers.
+
+### Recency signature measurability (item 3; probe on the first 60 dev items, first 2,048 fp-forced positions)
+- First argmax divergence from fp (median position, IQR): gga-rtn 39.5 (26-69), gga-weyl 35 (26-55), gga+pw-rtn 69 (34-127), gga+pw-weyl 56.5 (36-102), pace48 64.5 (32-128). No arm is "never".
+- Mean KL(fp||arm) by position bin 0-128 / 128-512 / 512-1024 / 1024-2048: gga-rtn .0085/.0186/.0235/.0276; gga-weyl .0108/.0173/.0225/.0277; gga+pw-rtn .0023/.0058/.0078/.0102; gga+pw-weyl .0036/.0085/.0116/.0176; pace48 .0043/.0058/.0092/.0123. KL grows with position in every arm.
+- PW gain (KL of no-PW minus KL of PW), absolute by bin, rtn: .0061/.0128/.0156/.0157; weyl: .0072/.0088/.0108/.0091. Relative gain by bin, rtn: .72/.69/.67/.63; weyl: .67/.51/.48/.37.
+- Early-minus-late relative gain: PW over RTN +0.090 (SE at 300 = 0.0049); PW over Weyl +0.295 (SE at 300 = 0.0076). The early share of the absolute gain (bin 0-128 holds 6.25% of the positions): rtn 12.2%, weyl 20.1%. So an early concentration in relative terms is measurable at 300 items; in absolute terms the gain rises with position in the RTN pair.
+- Per-head state error (mean relative Frobenius error at step 64 / 256 / 1024): gga-rtn .343/.392/.429; gga-weyl .438/.502/.518; gga+pw-rtn .174/.227/.248; gga+pw-weyl .220/.292/.323; pace48 .150/.173/.219. Step 2048 is NaN (too few items reach it).
+- Head time constant: tau quantiles over the 768 heads (0, .25, .5, .75, 1) = 0.17 / 1.37 / 28.4 / 2070 / 40537 tokens. Spearman over heads of log(err_noPW / err_PW) vs log tau: PW over RTN -0.892 / -0.894 / -0.912; PW over Weyl -0.888 / -0.891 / -0.913 (steps 64 / 256 / 1024); bootstrap SE at 300 about 0.001. The PW error reduction is larger in short-tau heads, and this is distinguishable from uniform with the 60-item probe. Mean log error ratio, PW over RTN: 0.74 / 0.65 / 0.64; over Weyl 0.78 / 0.66 / 0.61.
+- Caveat: the SEs resample items (60) and treat positions and heads as given; gga-weyl vs gga-rtn gain by bin is -0.0023/.0013/.0011/.0003 (not a PW effect).
+
+### Throughput and projected GPU-h (one lockstep batch bs 100, 8,192 steps, RTX PRO 6000, sdpa)
+| arm | wall s | s/step | tok/s | peak GiB | GPU-h per 300 items at 8K |
+|---|---|---|---|---|---|
+| fp | 875 | 0.107 | 489 | 39.9 | 0.73 |
+| gga-rtn | 2941 | 0.359 | 184 | 40.4 | 2.45 |
+| gga-weyl | 3077 | 0.376 | 167 | 40.2 | 2.56 |
+| gga+pw-rtn | 5605 | 0.684 | 71 | 46.0 | 4.67 |
+| gga+pw-weyl | 5745 | 0.701 | 82 | 45.9 | 4.79 |
+| pace48 | 1073 | 0.131 | 427 | 39.9 | 0.89 |
+- 300 x 6 arms at 8K = 16.1 GPU-h (dev walls x 3 batches). At 16K, if s/step stays constant and the step count doubles: about 32 GPU-h (extrapolated, not measured; attention cost per step grows with length, so this is a lower bound). 4K upper bound: 8.0 GPU-h. All at bs 100 on one GPU; the T-4 protocol (4B thinking 16K, Q-014) fits 64 GPU-h under that extrapolation.
+
+### HE+ sanity (published endpoint; n = 163, cap 4,096, 1 sample, own EvalPlus-equivalent grader)
+| arm | pass | cap rate | mean tokens | published (Table 1, 4B) |
+|---|---|---|---|---|
+| fp | 0.479 | 0.442 | 2504 | 86.89 (FP32) |
+| gga-rtn | 0.466 | 0.485 | 2623 | 78.66 (GGA@44) |
+| gga+pw-rtn | 0.540 | 0.399 | 2398 | 81.10 (GGA@44+PW-S8) |
+Not reproduced in absolute level: all three are far below the published values, and 44-48% of the outputs hit the 4,096 cap (the paper's cap is 100K). Differences (n=163, unpaired SE about 0.04): PW - GGA +0.074 here vs +2.44 pts published; fp - GGA +0.013 here vs +8.2 pts published. Ordering fp > gga-rtn is as published only by 1 point; PW > GGA is as published in sign. Per-item pairing and the grader's failure types are in results/heplus/grade.log.
+
+## Decision conditions (results/metrics.json "conditions")
+- (a) gga+pw-rtn - gga-rtn >= 0.15 where fp caps on <= 25%: **8K: fp cap 0.23, diff +0.15 (19 / 4): met, exactly at the threshold**. 4K: fp cap 0.46, diff +0.24, not eligible. Met at 8K only.
+- (b) fp - gga-weyl >= 3 paired SE projected to 300: **met at both caps** (8K +0.17, z 6.88; 4K +0.13, z 4.00).
+- (c) 300 x 6 arms <= 64 GPU-h: **met** (16.1 GPU-h at 8K, 8.0 at 4K; about 32 extrapolated for 16K).
+- All three at the same cap: **8K yes, 4K no** (because (a) is not eligible at 4K).
+
+## GPU-h used
+Five chains: 1.10 + 1.39 + 1.47 + 1.60 + 3.24 = **8.80 GPU-h** (jobs.jsonl start/end). With calibration and smoke (about 0.6 GPU-h, exec_1 estimate) about 9.4 GPU-h, under the 10 GPU-h cap. This call used 0 GPU-h. The PW arms' bs-100 peak was 46 GiB.
 
 Code hash: **a8d841a3607b9d5af8f980f2dd43b11aa05dd82fdea0682b0a20ae945601355b**. prereg.lock matches (score.py lock_ok true).
 
@@ -25,7 +94,7 @@ Code hash: **a8d841a3607b9d5af8f980f2dd43b11aa05dd82fdea0682b0a20ae945601355b**.
   - score.py: lock_ok true. The verdict is "none" because the prereg has no predictions block (a feasibility check, as registered).
   - The known-answer contrast is exact (+0.18 / +0.10 / +0.30).
 - [x] **Full dev run launched** (jobs.jsonl): E-0067-chain-g2 (pid 269128), -g3 (269207), -g5 (269287), -g6 (269367), -g7 (269449). All started at 1796823851. GPU memory is 19-24 GB each.
-- [ ] done: finalize.sh → results/{per_unit.jsonl, metrics.json, table.md, analysis.log}, verdict.json; then this report's numbers.
+- [x] done (exec_2): finalize.sh → results/{per_unit.jsonl, metrics.json, table.md, analysis.log}, verdict.json; then this report's numbers.
 
 ### What the chains run (code/launch.sh)
 | chain | GPU | steps |
@@ -89,9 +158,10 @@ Code hash: **a8d841a3607b9d5af8f980f2dd43b11aa05dd82fdea0682b0a20ae945601355b**.
 - (b) fp − gga-weyl ≥ 3 paired SE projected to 300 items.
 - (c) 300 × 6 arms ≤ 64 GPU-h, from the measured dev walls × 3.
 
-Not yet evaluated: no dev data had finished at the end of this call.
+Evaluated in the Decision conditions section above.
 
 ## Calls
+- 2026-12-09 exec_2: ran finalize.sh (HE+ grading, probe merge, analysis, score.py); read the metrics and wrote this report. Files changed: report.md, results/{per_unit.jsonl, metrics.json, table.md, analysis.log, score.out, finalize.done, heplus/*.graded.jsonl, heplus/grade.log, tf/all/*}, verdict.json. Deleted code/__pycache__.
 - 2026-12-09 exec_1:
   - Read the prereg, both papers (arXiv HTML) and StateQuant's GGA / PW code.
   - Wrote the codec wrapper, tests, calibration, runner, probe, HE+ grader, analysis, launch and finalize.
@@ -104,7 +174,7 @@ Not yet evaluated: no dev data had finished at the end of this call.
   - Nothing outside E-0067 was changed. prereg.md and prereg.lock were not touched.
 
 ## Breakdown and outputs
-Pending (finalize). Smoke only: every row of all 6 arms capped at 1,024 on 2 items. Probe smoke (T 300, 2 items):
+The tables above replace the smoke numbers. Smoke only (exec_1): every row of all 6 arms capped at 1,024 on 2 items. Probe smoke (T 300, 2 items):
 - Mean KL to fp: gga-rtn 0.0149, gga-weyl 0.0106, gga+pw-rtn 0.0049, gga+pw-weyl 0.0051, pace48 0.0043.
 - First argmax divergence (median position): 99.5, 20, 70.5, 125, 28.
 
@@ -118,6 +188,7 @@ Pending (finalize). Smoke only: every row of all 6 arms capped at 1,024 on 2 ite
 None known. Risk: the bs-100 peak memory at 8K for the PW arms is unmeasured; the smoke at bs 50 / 384 steps was 15 GiB. If a chain fails, its log is results/logs/E-0067-chain-gN.log.
 
 ## Cleanup
+- exec_2: deleted code/__pycache__. The 5 chain jobs have ended (no process left). Left on purpose: results/raw/*.traces.npz, results/tf/{A,B,all} (inputs to analysis.py and the audit; tf/all duplicates A and B, which finalize.sh recreates), results/heplus/*.
 - Deleted: the arXiv HTML text copies in the session scratchpad (only this call read them).
 - Left on purpose:
   - results/smoke/* (cited by smoke.md and the audit).

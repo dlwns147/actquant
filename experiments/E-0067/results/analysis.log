@@ -1,0 +1,97 @@
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:111: RuntimeWarning: Mean of empty slice
+  rec["head"][x] = {f"ck{c}": float(np.nanmean(e[:, j])) for j, c in enumerate(z["CK"])}
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:115: RuntimeWarning: Mean of empty slice
+  return np.stack([np.nanmean(np.where(v[:, s:e], kl[:, s:e], np.nan), 1) for s, e in BINS], 1)   # [n, nb]
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:140: RuntimeWarning: Mean of empty slice
+  r = np.log(np.nanmean(el[idx], 0) / np.nanmean(eh[idx], 0))   # [CK, L, H] log error ratio (>0: hi better)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:576: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:3015: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:2888: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+/usr/local/lib/python3.12/dist-packages/numpy/lib/_function_base_impl.py:2888: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+/SSD/actquant_rloop/work/rloop/experiments/E-0067/code/analysis.py:153: RuntimeWarning: Mean of empty slice
+  "mean_log_ratio_by_ck": np.nanmean(np.log(np.nanmean(el, 0) / np.nanmean(eh, 0)), (1, 2)).tolist()}
+| cap | arm | acc | cap rate | mean tokens | failure types |
+|---|---|---|---|---|---|
+| 8K | fp | 0.770 | 0.230 | 4278 | {'cap_open_think': 22, 'correct': 77, 'cap_after_think': 1} |
+| 8K | gga-rtn | 0.650 | 0.350 | 5401 | {'correct': 65, 'cap_open_think': 35} |
+| 8K | gga-weyl | 0.600 | 0.400 | 5135 | {'cap_open_think': 39, 'correct': 60, 'cap_after_think': 1} |
+| 8K | gga+pw-rtn | 0.800 | 0.190 | 3969 | {'cap_open_think': 19, 'correct': 80, 'wrong_number': 1} |
+| 8K | gga+pw-weyl | 0.700 | 0.290 | 4734 | {'cap_open_think': 28, 'correct': 70, 'cap_after_think': 1, 'wrong_number': 1} |
+| 8K | pace48 | 0.770 | 0.220 | 4581 | {'cap_open_think': 21, 'correct': 77, 'wrong_number': 1, 'cap_after_think': 1} |
+| 4K | fp | 0.540 | 0.460 | 2877 | {'cap_open_think': 44, 'correct': 54, 'cap_after_think': 2} |
+| 4K | gga-rtn | 0.340 | 0.660 | 3340 | {'cap_open_think': 65, 'correct': 34, 'cap_after_think': 1} |
+| 4K | gga-weyl | 0.410 | 0.590 | 3161 | {'cap_open_think': 57, 'correct': 41, 'cap_after_think': 2} |
+| 4K | gga+pw-rtn | 0.580 | 0.420 | 2835 | {'cap_open_think': 38, 'correct': 58, 'cap_after_think': 4} |
+| 4K | gga+pw-weyl | 0.460 | 0.540 | 3125 | {'cap_open_think': 52, 'correct': 46, 'cap_after_think': 2} |
+| 4K | pace48 | 0.450 | 0.550 | 3065 | {'cap_open_think': 51, 'correct': 45, 'cap_after_think': 4} |
+
+| cap | pair | diff | only hi / only lo | SE(100) | z at 300 |
+|---|---|---|---|---|---|
+| 8K | gga+pw-rtn - gga-rtn | +0.150 | 19 / 4 | 0.046 | 5.67 |
+| 8K | gga-weyl - gga-rtn | -0.050 | 10 / 15 | 0.050 | -1.73 |
+| 8K | gga+pw-weyl - gga-weyl | +0.100 | 21 / 11 | 0.056 | 3.10 |
+| 8K | fp - gga-weyl | +0.170 | 19 / 2 | 0.043 | 6.88 |
+| 8K | gga+pw-weyl - gga+pw-rtn | -0.100 | 4 / 14 | 0.041 | -4.18 |
+| 8K | pace48 - gga-weyl | +0.170 | 21 / 4 | 0.047 | 6.23 |
+| 8K | fp - gga+pw-weyl | +0.070 | 13 / 6 | 0.043 | 2.80 |
+| 4K | gga+pw-rtn - gga-rtn | +0.240 | 29 / 5 | 0.053 | 7.78 |
+| 4K | gga-weyl - gga-rtn | +0.070 | 17 / 10 | 0.052 | 2.34 |
+| 4K | gga+pw-weyl - gga-weyl | +0.050 | 18 / 13 | 0.056 | 1.55 |
+| 4K | fp - gga-weyl | +0.130 | 23 / 10 | 0.056 | 4.00 |
+| 4K | gga+pw-weyl - gga+pw-rtn | -0.120 | 10 / 22 | 0.056 | -3.74 |
+| 4K | pace48 - gga-weyl | +0.040 | 15 / 11 | 0.051 | 1.36 |
+| 4K | fp - gga+pw-weyl | +0.080 | 17 / 9 | 0.051 | 2.74 |
+{
+ "a": {
+  "by_cap": {
+   "8K": {
+    "fp_cap_rate": 0.23,
+    "pw_minus_rtn": 0.15,
+    "met": true
+   },
+   "4K": {
+    "fp_cap_rate": 0.46,
+    "pw_minus_rtn": 0.24,
+    "met": false
+   }
+  },
+  "met": true
+ },
+ "b": {
+  "by_cap": {
+   "8K": {
+    "fp_minus_weyl": 0.17,
+    "se_at_300": 0.02469340620012374,
+    "z_at_300": 6.884428929012966,
+    "met": true
+   },
+   "4K": {
+    "fp_minus_weyl": 0.13,
+    "se_at_300": 0.03246858103164895,
+    "z_at_300": 4.003870691893856,
+    "met": true
+   }
+  },
+  "met": true
+ },
+ "c": {
+  "8K": {
+   "gpu_h_300x6": 16.09619284927845,
+   "met": true
+  },
+  "4K": {
+   "gpu_h_300x6": 8.048096424639224,
+   "met": true
+  }
+ },
+ "all_met_at_same_cap": {
+  "8K": true,
+  "4K": false
+ }
+}

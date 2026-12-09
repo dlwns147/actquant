@@ -1,0 +1,3 @@
+{"file": "fp.jsonl", "n": 164, "pass": 78, "rate": 0.47560975609756095, "cap_rate": 0.4451219512195122, "why": {"no_code": 73, "ok": 78, "wrong": 11, "err": 2}}
+{"file": "gga-rtn.jsonl", "n": 164, "pass": 76, "rate": 0.4634146341463415, "cap_rate": 0.4878048780487805, "why": {"no_code": 80, "ok": 76, "err": 1, "wrong": 7}}
+{"file": "gga+pw-rtn.jsonl", "n": 164, "pass": 88, "rate": 0.5365853658536586, "cap_rate": 0.4024390243902439, "why": {"no_code": 66, "ok": 88, "err": 1, "wrong": 9}}

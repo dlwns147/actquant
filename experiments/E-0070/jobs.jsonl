@@ -28,3 +28,6 @@
 {"run_id": "E-0070-smoke-2b-main", "status": "done", "rc": 0, "start": 1796833932, "end": 1796835094}
 {"run_id": "E-0070-smoke-4b-w", "status": "done", "rc": 0, "start": 1796833932, "end": 1796835394}
 {"run_id": "E-0070-smoke-4b-main", "status": "done", "rc": 0, "start": 1796833932, "end": 1796835409}
+{"run_id": "E-0070-memprobe", "exp": "E-0070", "event": "launch", "launched": "2026-12-09T17:02:52", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0070/results/logs/E-0070-memprobe.log", "cmd": "python -u code/mem_probe.py --model 4b --batches 16,32,48 --out results/memprobe/4b.json && python -u code/mem_probe.py --model 2b --batches 24,48,64 --out results/memprobe/2b.json", "code_rev": "17ce9a248dd3e15b", "status": "running"}
+{"run_id": "E-0070-memprobe", "event": "submitted", "pid": 335680, "host": "163f1ef530de"}
+{"run_id": "E-0070-memprobe", "status": "done", "rc": 0, "start": 1796835772, "end": 1796835849}

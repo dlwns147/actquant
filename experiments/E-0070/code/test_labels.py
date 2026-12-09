@@ -51,6 +51,25 @@ def main(out):
         got = (c["verdict"], c["win"], c["kill"], c.get("note"))
         res["claim_" + name] = dict(expected=exp, got=got, pass_=got == exp)
         ok &= got == exp
+    # exec_2 (launch_1 issues 3, 4): pricing only at W20_40; revival flag at W5_10; fractions omitted when T lo <= 0
+    extra = []
+    lab = A.labels(st((.0001, .0015), (.0001, .0012), (.6, .9), (.4, .7)), priced=False)
+    extra.append(("unpriced_window_no_pricing", (lab["pricing"], lab["carrier"], lab["no_tail"]), (None, "DOMINANT-KV", None)))
+    Tpos, Tneg = dict(lo=.0001, hi=.0015), dict(lo=-.0002, hi=.001)
+    dk = A.labels(st((.0001, .0015), (.0001, .0012), (.6, .9), (.4, .7)), priced=False)
+    mx = A.labels(st((.0001, .0015), (.0001, .0012), (.2, .9), (.4, .7)), priced=False)
+    ng = A.labels(st((-.0002, .001), (-.001, .001), (-3, 3), (-3, 3)), priced=False)
+    extra.append(("revival_both_dominant_below_tau", A.revival(dict(pg19=dk, freelaw=dk), dict(pg19=Tpos, freelaw=Tpos))["flag"], 1))
+    extra.append(("revival_one_mixed", A.revival(dict(pg19=dk, freelaw=mx), dict(pg19=Tpos, freelaw=Tpos))["flag"], 0))
+    extra.append(("revival_one_negative_T", A.revival(dict(pg19=dk, freelaw=ng), dict(pg19=Tpos, freelaw=Tneg))["flag"], 0))
+    extra.append(("revival_missing_source", A.revival(dict(pg19=dk), dict(pg19=Tpos))["flag"], 0))
+    s1 = A.strip_fractions(dict(T=dict(lo=-.001, hi=.001), R=dict(lo=0, hi=1), C=dict(lo=0, hi=1), F_rm={}, F_car={}))
+    extra.append(("strip_fractions_T_lo_neg", ("F_rm" in s1, "F_car" in s1, "R" in s1, "C" in s1), (False, False, True, True)))
+    s2 = A.strip_fractions(dict(T=dict(lo=.001, hi=.002), R={}, C={}, F_rm={}, F_car={}))
+    extra.append(("strip_fractions_T_lo_pos_keeps", ("F_rm" in s2, "F_car" in s2), (True, True)))
+    for name, got, exp in extra:
+        res[name] = dict(expected=exp, got=got, pass_=got == exp)
+        ok &= got == exp
     res["all_pass"] = bool(ok)
     json.dump(res, open(out, "w"), indent=1)
     for k, v in res.items():

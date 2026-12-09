@@ -10,12 +10,16 @@ Registered (prereg 'Primary metric and rule'):
   F_car = mean E_recip / mean E_pert. Paired bootstrap over documents within source: 10,000 resamples,
   numpy default_rng(70001) (a fresh generator for every model / family / window / source), percentile 2.5 / 97.5,
   ratios per resample.
-  Pricing: PRICE = T lo > tau and R lo > tau; NO-PRICE = T hi < tau or R hi < tau; else UNRESOLVED. tau = 0.002.
-  Carrier (only when T lo > 0): DOMINANT-KV = F_rm lo >= .5 and F_car lo >= .3; RECURRENT = F_rm hi < .25 and
-  F_car hi < .25; REDUNDANT = F_rm hi < .25 and F_car lo >= .3; else MIXED. T lo <= 0: no carrier label, the paired
-  removal R and the reciprocal mean E_recip are reported in nats/token with intervals.
+  Pricing (ONLY at W20_40, where tau applies): PRICE = T lo > tau and R lo > tau; NO-PRICE = T hi < tau or R hi < tau;
+  else UNRESOLVED. tau = 0.002. NO-TAIL = T hi < tau, also only at W20_40. Other windows: pricing / no_tail None.
+  Carrier (every window, only when T lo > 0): DOMINANT-KV = F_rm lo >= .5 and F_car lo >= .3; RECURRENT = F_rm hi < .25
+  and F_car hi < .25; REDUNDANT = F_rm hi < .25 and F_car lo >= .3; else MIXED. T lo <= 0: no carrier label and the
+  fractions F_rm / F_car are omitted; the paired removal R and the reciprocal mean E_recip (C) are reported in
+  nats/token with intervals.
   Claim (4B, W20_40, family pert): WIN = PRICE and DOMINANT-KV on both sources; KILL = NO-PRICE on both; else HOLD.
-  The same rule is reported (never deciding) for every other window, the 2B level and the wpert family.
+  The same claim rule is reported (never deciding) at W20_40 for the 2B level and the wpert family.
+  Revival flag (W5_10, from the KILL row of the decision table): 1 iff on BOTH sources T lo > 0 and carrier DOMINANT-KV
+  (no pricing floor). Computed directly from the two sources' W5_10 T intervals and carrier labels.
 Per-unit decision flags (score.py rows): verdict_win_flag / verdict_kill_flag, group 'all', one line per 4B panel
 document, value = the claim's flag (1 / 0), by {model, source}.
 """
@@ -84,17 +88,21 @@ def boot_stats(ep, ek, er, seed=BSEED):
     return out
 
 
-def labels(st):
-    T, R, Fr, Fc = st["T"], st["R"], st["F_rm"], st["F_car"]
+def labels(st, priced=True):
+    """priced: the window is W20_40 (tau and the pricing label apply); otherwise pricing / no_tail are None."""
+    T, R = st["T"], st["R"]
     if T["lo"] is None:
-        return dict(pricing="UNRESOLVED", carrier=None, no_tail=None)
-    if T["lo"] > TAU and R["lo"] > TAU:
+        return dict(pricing="UNRESOLVED" if priced else None, carrier=None, no_tail=None)
+    if not priced:
+        pricing = None
+    elif T["lo"] > TAU and R["lo"] > TAU:
         pricing = "PRICE"
     elif T["hi"] < TAU or R["hi"] < TAU:
         pricing = "NO-PRICE"
     else:
         pricing = "UNRESOLVED"
     if T["lo"] > 0:
+        Fr, Fc = st["F_rm"], st["F_car"]
         if Fr["lo"] >= .5 and Fc["lo"] >= .3:
             carrier = "DOMINANT-KV"
         elif Fr["hi"] < .25 and Fc["hi"] < .25:
@@ -104,12 +112,30 @@ def labels(st):
         else:
             carrier = "MIXED"
     else:
-        carrier = None             # report R and E_recip in nats (st['R'], st['C'])
-    return dict(pricing=pricing, carrier=carrier, no_tail=bool(T["hi"] < TAU))
+        carrier = None             # report R and E_recip in nats (st['R'], st['C']); fractions omitted (strip_fractions)
+    return dict(pricing=pricing, carrier=carrier, no_tail=bool(T["hi"] < TAU) if priced else None)
+
+
+def strip_fractions(st):
+    """prereg rev 6: when T lo <= 0 (or no interval), the fractions are not reported; R and the reciprocal excess C are
+    the reported estimands (nats/token, with intervals)."""
+    if st["T"]["lo"] is None or st["T"]["lo"] <= 0:
+        st.pop("F_rm", None)
+        st.pop("F_car", None)
+        st["fractions_omitted"] = "T lo95 <= 0: R (paired removal) and C (mean reciprocal excess) in nats/token"
+    return st
+
+
+def revival(lab, T):
+    """W5_10 revival flag: T lo95 > 0 AND DOMINANT-KV on both registered sources. lab {source: labels}, T {source: T}."""
+    srcs = ("pg19", "freelaw")
+    per = {s: dict(T_lo=T[s]["lo"] if s in T else None, carrier=lab[s]["carrier"] if s in lab else None) for s in srcs}
+    flag = all(per[s]["T_lo"] is not None and per[s]["T_lo"] > 0 and per[s]["carrier"] == "DOMINANT-KV" for s in srcs)
+    return dict(flag=int(flag), per_source=per)
 
 
 def claim(lab):
-    """lab {source: labels} for the two registered sources."""
+    """lab {source: labels} for the two registered sources, at W20_40 (the only priced window)."""
     srcs = ("pg19", "freelaw")
     if not all(s in lab for s in srcs):
         return dict(verdict="HOLD", reason="a registered source is missing", win=0, kill=0)
@@ -189,14 +215,15 @@ def main():
                 for s in sorted(set(src)):
                     sel = src == s
                     st = boot_stats(E[sp][w][sel], E[sk][w][sel], E[sr][w][sel])
-                    st["labels"] = labels(st)
-                    tab.setdefault(fam, {}).setdefault(w, {})[s] = st
+                    st["labels"] = labels(st, priced=(w == "W20_40"))
+                    tab.setdefault(fam, {}).setdefault(w, {})[s] = strip_fractions(st)
                 st = boot_stats(E[sp][w], E[sk][w], E[sr][w])
-                st["labels"] = labels(st)
-                tab[fam][w]["all (pooled, reported only)"] = st
+                st["labels"] = labels(st, priced=(w == "W20_40"))
+                tab[fam][w]["all (pooled, reported only)"] = strip_fractions(st)
         MM["stats"] = tab
-        MM["claim_by_window"] = {fam: {w: claim({s: tab[fam][w][s]["labels"] for s in tab[fam][w]}) for w in W}
-                                 for fam in tab}
+        MM["claim_W20_40"] = {fam: claim({s: tab[fam]["W20_40"][s]["labels"] for s in tab[fam]["W20_40"]}) for fam in tab}
+        MM["revival_W5_10"] = {fam: revival({s: tab[fam]["W5_10"][s]["labels"] for s in tab[fam]["W5_10"]},
+                                            {s: tab[fam]["W5_10"][s]["T"] for s in tab[fam]["W5_10"]}) for fam in tab}
         # failure types in W20_40 (token counts) and per-window flip rates / margins
         a0, b0 = W["W20_40"]
         ft = {}
@@ -228,7 +255,7 @@ def main():
                     per_unit.append(dict(metric=f"E_{w}", group=s, unit=f"{m}:{d}", value=float(E[s][w][j]),
                                          by=dict(model=m, source=str(src[j]))))
         if m == "4b":
-            c = M["models"]["4b"]["claim_by_window"]["pert"]["W20_40"]
+            c = M["models"]["4b"]["claim_W20_40"]["pert"]
             for flag in ("win", "kill"):
                 for j, d in enumerate(docs):
                     per_unit.append(dict(metric=f"verdict_{flag}_flag", group="all", unit=f"{m}:{d}", value=float(c[flag]),
@@ -269,8 +296,8 @@ def main():
                         argmax_fp=tok.decode([int(D["fp.argmax"][j, st])]), argmax_x=tok.decode([int(D[f"{s}.argmax"][j, st])])))
     M["examples"] = examples
     if "4b" in M["models"]:
-        M["claim"] = M["models"]["4b"]["claim_by_window"]["pert"]["W20_40"]
-        M["revival_record_W5_10"] = M["models"]["4b"]["claim_by_window"]["pert"]["W5_10"]
+        M["claim"] = M["models"]["4b"]["claim_W20_40"]["pert"]
+        M["revival_W5_10"] = M["models"]["4b"]["revival_W5_10"]["pert"]
     with open(os.path.join(a.out, "per_unit.jsonl"), "w") as f:
         for r in per_unit:
             f.write(json.dumps(r) + "\n")
@@ -278,7 +305,7 @@ def main():
         for r in outputs:
             f.write(json.dumps(r) + "\n")
     json.dump(M, open(os.path.join(a.out, "metrics.json"), "w"), indent=1, default=float)
-    print(json.dumps(dict(claim=M.get("claim"), sanity={m: mm["sanity"] for m, mm in M["models"].items()}), indent=1))
+    print(json.dumps(dict(claim=M.get("claim"), revival_W5_10=M.get("revival_W5_10"), sanity={m: mm["sanity"] for m, mm in M["models"].items()}), indent=1))
 
 
 if __name__ == "__main__":

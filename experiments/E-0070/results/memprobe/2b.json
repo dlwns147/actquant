@@ -1,0 +1,43 @@
+{
+ "model": "2b",
+ "S": 6400,
+ "P": 4096,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "weights_alloc_gb": 3.5051937103271484,
+ "smi_idle_gpu_mib": 4253,
+ "runs": [
+  {
+   "B": 24,
+   "prefill_sec": 3.1841816902160645,
+   "peak_prefill_alloc_gb": 16.223392009735107,
+   "peak_alloc_gb": 16.223392009735107,
+   "peak_reserved_gb": 16.78515625,
+   "smi_proc_mib": 17840,
+   "smi_gpu_mib": 17849,
+   "ms_per_step_early": 25.622987747192383,
+   "ms_per_step_late": 22.277265787124634
+  },
+  {
+   "B": 48,
+   "prefill_sec": 5.0257298946380615,
+   "peak_prefill_alloc_gb": 28.93361234664917,
+   "peak_alloc_gb": 28.93361234664917,
+   "peak_reserved_gb": 29.98828125,
+   "smi_proc_mib": 31360,
+   "smi_gpu_mib": 31369,
+   "ms_per_step_early": 22.172880172729492,
+   "ms_per_step_late": 27.41457223892212
+  },
+  {
+   "B": 64,
+   "prefill_sec": 6.7363057136535645,
+   "peak_prefill_alloc_gb": 37.407092571258545,
+   "peak_alloc_gb": 37.407092571258545,
+   "peak_reserved_gb": 38.896484375,
+   "smi_proc_mib": 40482,
+   "smi_gpu_mib": 40491,
+   "ms_per_step_early": 25.19354820251465,
+   "ms_per_step_late": 35.074204206466675
+  }
+ ]
+}
