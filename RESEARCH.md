@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (13:27): GPUs 0,1,4 -> E-0066 4B jobs RUNNING -> decisions row fixes the T-4 reasoning protocol -> T-4 allocation prereg. GPUs 2,3,5,6,7 -> E-0067 feasibility for C-0153 (QkQ0 K2 adopted: Weyl vs PW-S8/PACE buffers at GGA@44, 4B; exec_1 opus cap 10 GPU-h) -> prereg only if PW-RTN dev gap >= .15, FP-Weyl >= 3 SE, <= 64 GPU-h. T-1 dry x3 -> Q-013.
+- Runs (13:37): GPU 0 -> E-0066 last job (4B bf16 sample) -> finalize -> decisions row fixes the T-4 reasoning protocol -> T-4 allocation prereg. GPUs 2,3,5,6,7 reserved for E-0067 (C-0153 feasibility, exec_1 coding). GPUs 1,4 idle: no gated question; scout batch hybrid-budget-mzpn (T-4 joint W/KV/state allocation vs seqlen/batch) running to fill them. T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.
