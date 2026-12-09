@@ -1,0 +1,1 @@
+codex=literature claude=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; search metrics; long-context evaluation

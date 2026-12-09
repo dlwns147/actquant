@@ -1,1 +1,6 @@
 KV cache quantization; KV cache eviction; KV channel pruning; hybrid models; long-context reasoning: 14 papers, newest 2026-12, 40 searches -> scouts/261209-1525-hybrid-kv-transfer-Mgu1/literature.md
+searches +3, refs 5, papers 5 -> map 292 rows
+searches +2, refs 1, papers 1 -> map 292 rows
+searches +7, refs 15, papers 11 -> map 293 rows
+searches +4, refs 4, papers 2 -> map 293 rows
+ended 15:27: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1525-hybrid-kv-transfer-Mgu1

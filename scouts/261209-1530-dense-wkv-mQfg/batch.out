@@ -1,1 +1,6 @@
 KV cache quantization; mixed-precision allocation; weight quantization; KV cache eviction; long-context reasoning: 17 papers, newest 2026-12, 40 searches -> scouts/261209-1530-dense-wkv-mQfg/literature.md
+searches +12, refs 12, papers 11 -> map 294 rows
+searches +3, refs 3, papers 3 -> map 295 rows
+searches +8, refs 11, papers 9 -> map 295 rows
+searches +2, refs 2, papers 1 -> map 295 rows
+ended 15:30: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1530-dense-wkv-mQfg
