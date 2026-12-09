@@ -1,0 +1,4 @@
+# Dispositions (PI 11:13)
+- K2 (Jensen softmax bias of KV2 keys vs accumulated error, reasoning collapse): Codex PARK strong, Claude PASS strong -> ADOPT as C-0152; more cautious verdict PARK -> feasibility E-0065 first (Codex: greedy BF16-state gap and paired discordances unknown; correction moves mass between scale groups / residual window; Claude: measure across-token bias variation per head under the registered KV2 quantizer first; lock Taylor and exact corrections, no alpha tuning).
+- K3 (ingestion fault into later attention keys): Codex PASS strong, Claude REJECT incremental (G-0169 revive_if not met: 4-bit writeback outputs 96-100% malformed). Split -> Claude reason wins (graveyard condition). Not adopted.
+- K1 (W write-path runaway thinking): Codex REJECT strong (restores change past and current computation together). Not adopted.

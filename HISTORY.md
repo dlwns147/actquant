@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 10:43 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 11:11 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 64 · closed 62 (abandoned 9, done 20, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 0 · measured GPU-h 243.2 · claims 151 · graveyard 169 · open decisions 9
+Experiments 65 · closed 62 (abandoned 9, done 20, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 12 · measured GPU-h 243.2 · claims 152 · graveyard 169 · open decisions 9
 
 ## Decisions (newest first)
 
@@ -83,7 +83,8 @@ Experiments 64 · closed 62 (abandoned 9, done 20, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | ready | – | – | 40 |
+| [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs acc… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | running | – | – | 52 (12 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -171,7 +172,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 **refuted** (6): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
-**hypothesized** (9): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN
+**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -185,6 +186,9 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1059-hybrid-reason-THsu (claude=literature codex=observations | areas: Mamba; SSM; reasoning; long generation; bit allocation) | [0 gaps](scouts/261209-1059-hybrid-reason-THsu/codex.md) (bridge 1) | [2 gaps](scouts/261209-1059-hybrid-reason-THsu/claude.md) (bridge 2) | [claude](scouts/261209-1059-hybrid-reason-THsu/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1059-hybrid-reason-THsu/gate_codex.md): 1 / 0 / 1 / 1 | claude: strong 1, incremental 1; codex: strong 3; split 1 | 0 |
+| 261209-1047-t1-mech-aGro (codex=literature claude=observations | areas: retrieval head; copy; induction; long context; HELMET) | [0 gaps](scouts/261209-1047-t1-mech-aGro/codex.md) (lit-open 1) | [1 gaps](scouts/261209-1047-t1-mech-aGro/claude.md) (bridge 1) | [claude](scouts/261209-1047-t1-mech-aGro/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1047-t1-mech-aGro/gate_codex.md): 1 / 0 / 0 / 1 | claude: incremental 1; codex: strong 1, incremental 1; split 1 | 0 |
+| 261209-1043-pi-t1-QPLL | – | – | [claude](scouts/261209-1043-pi-t1-QPLL/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1043-pi-t1-QPLL/gate_codex.md): 0 / 0 / 0 / 1 | claude: incremental 1; codex: incremental 1; split 0 | 0 |
 | 261209-1017-pi-hybrid-CLhR | – | – | [codex](scouts/261209-1017-pi-hybrid-CLhR/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0949-pi-hybrid-kstk | – | – | [codex](scouts/261209-0949-pi-hybrid-kstk/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0946-pi-hybrid-0vRt | – | – | [codex](scouts/261209-0946-pi-hybrid-0vRt/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
@@ -212,10 +216,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261208-1019-avJo (codex=literature claude=observations | areas: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet) | [0 gaps](scouts/261208-1019-avJo/codex.md) | [2 gaps](scouts/261208-1019-avJo/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261208-1019-avJo/gate_claude.md): 0 / 0 / 2 / 0<br>[codex](scouts/261208-1019-avJo/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 2; codex: strong 2; split 0 | C-0145, C-0146 |
 | 261208-1013-lit-hybrid | – | – | – | – | 0 |
 | 261207-1654-vyme (claude=literature codex=observations | areas: KV cache; pruning; rotation; long-context; position) | [0 gaps](scouts/261207-1654-vyme/codex.md) (bridge 1) | [1 gaps](scouts/261207-1654-vyme/claude.md) (bridge 1) | [claude](scouts/261207-1654-vyme/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261207-1654-vyme/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | C-0144 |
-| 261207-1640-ideaboard (idea-board gate (no scouts): untested engine-era hypotheses) | – | – | [claude](scouts/261207-1640-ideaboard/gate_claude.md): 0 / 0 / 0 / 5<br>[codex](scouts/261207-1640-ideaboard/gate_codex.md): 0 / 4 / 1 / 16 | claude: incremental 3, superficial 2; codex: strong 1, moderate 2, incremental 13, superficial 5; split 3 | C-0012, C-0023, C-0025, C-0026, C-0027, C-0028, C-0029, C-0030, C-0032, C-0033, C-0034, C-0037, C-0040, C-0043, C-0054, C-0055, C-0056, C-0071, C-0103, C-0120, C-0123 |
-| 261207-1639-rY7f (codex=literature claude=observations | areas: search methods for mixed-precision weight + KV-cache + pruning allocation under hard memory caps; benchmark-free metrics of how quantization error reaches downstream decisions in long-context LLMs) | [0 gaps](scouts/261207-1639-rY7f/codex.md) (bridge 1) | [1 gaps](scouts/261207-1639-rY7f/claude.md) (bridge 1) | [claude](scouts/261207-1639-rY7f/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261207-1639-rY7f/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 2; codex: strong 1, moderate 1; split 2 | 0 |
 
-Last 30 batches: 104 gate verdicts, 5 PASS, 18 candidates the two gates split on, 28 adopted.
+Last 30 batches: 84 gate verdicts, 8 PASS, 15 candidates the two gates split on, 7 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -223,6 +225,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | – | – | – | 0.00 |
 | [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 4.22 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
 | [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |

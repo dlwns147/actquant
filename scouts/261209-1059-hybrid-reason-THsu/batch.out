@@ -1,1 +1,6 @@
 Mamba; SSM; reasoning; long generation; bit allocation: 47 papers, newest 2026-12, 40 searches -> scouts/261209-1059-hybrid-reason-THsu/literature.md
+searches +6, refs 12, papers 12 -> map 285 rows
+searches +3, refs 5, papers 5 -> map 285 rows
+searches +5, refs 8, papers 5 -> map 286 rows
+searches +4, refs 5, papers 3 -> map 287 rows
+ended 11:06: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1059-hybrid-reason-THsu

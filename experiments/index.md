@@ -63,4 +63,5 @@
 - E-0061 · done · E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fixed (T-4 x T-1 groun… · per task x cell, accuracy (or PPL) and its loss vs BF16, plus resident bytes of W, KV, state per regime
 - E-0062 · done · E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B pool re-measured per… · per config x task, accuracy and per-item records on gs15; per config the incumbent J (JSD gov 8K / wikitext 2K)
 - E-0063 · done · E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error feedback for GDN intege… · ESTIMAND MISSING
-- E-0064 · ready · Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback for GatedDeltaNet inte… · ESTIMAND MISSING
+- E-0064 · running · Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback for GatedDeltaNet inte… · ESTIMAND MISSING
+- E-0065 · - · E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated error, hybrid reasoni… · ESTIMAND MISSING
