@@ -11,6 +11,11 @@
 - Strongest comparator: n/a (engineering)
 - Estimand: per config x task, accuracy and per-item records on gs15; per config the incumbent J (JSD gov 8K / wikitext 2K)
 - Hypothesis: none (engineering)
+- Revision r1 (12-09, after 2 configs of the first launch, which are discarded): weights come from the project's AWQ table
+  (search_tf5 save/awq_table: per-layer AWQ-scaled weights precomputed per bit width, assembled per config — the path the
+  knapsack / search and E-0038 / E-0051 use), not a fresh AWQ calibration per config (user: "AWQ 매번 새로 만들지 말고 table
+  방식"). This differs from E-0022's A100 path (fresh --w_method awq), so the gs15-vs-A100 side-by-side now mixes stack and
+  AWQ path; it is reported as such and E-0060 keeps the stack-only anchor.
 - Code change: new (experiments/E-0062/code); reuse read-only the search_tf5 evaluation path used by E-0038 / E-0051 and
   E-0022's item builder (P1 item ids and input_sha256)
 - Inputs: Qwen3-8B (/SSD/huggingface/Qwen/Qwen3-8B); E-0022 results/cfgs (40 band draws + knapsack, both budgets) + FP16
@@ -25,7 +30,7 @@
 - Sanity test: 4 prompts rebuilt with input_sha256 equal to E-0022's; FP16 gold log-prob on 4 items matches E-0022's
   stored value within 0.1 nats (or the difference is reported)
 - Threshold basis: n/a (engineering)
-- Budget: measured E-0051 rate ~2.3 s per 16K item per GPU -> 44 configs x 600 items ~ 17 GPU-h + J ~1 GPU-h; cap 20 GPU-h;
+- Budget: measured 1.8 s per item -> 43 configs x 600 items ~ 13 GPU-h + J ~1 GPU-h; cap 16 GPU-h;
   executor $12
 - Where: local gs15 container 163f1ef530de, GPU 3 now; launch.sh takes a GPU list and config shards so more GPUs can join
   (the PI adds shards on GPUs freed by E-0060 / E-0055)
