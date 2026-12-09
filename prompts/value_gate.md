@@ -21,8 +21,11 @@ hard on what could change the verdict or the value of the research.
 For each candidate, make the strongest case **against** it, then decide:
 1. Find the nearest published result (cite the passage) and the nearest internal claim / experiment / graveyard
    entry. Reconstruct what each already predicts here. If either already answers the question, or the candidate is
-   a subset, stratum, variant or descendant of an internal question with no new mechanism -> MERGE (name the parent)
-   or REJECT.
+   a subset, stratum or variant of an internal question with no new mechanism -> MERGE (name the parent) or REJECT.
+   A **method derived from an internal finding** (it names the finding) is not a duplicate of it: ask whether the
+   parent's tested comparison already settles if this intervention beats the strongest existing method on the
+   proposed units, endpoint and budget; cite that evidence for a MERGE, otherwise judge the new comparison on its
+   contribution, falsifiability and nearest published method. A cosmetic tweak or a weak comparator still fails.
 2. Name the failure pattern if one fits: `knob` (threshold, trigger, prompt, pipeline step), `split` (a stratum /
    variant of an existing question), `remeasure`, `artifact-defense`, `association-as-mechanism`, `strawman-rival`,
    `peripheral`, `cannot-fail` (every outcome -> the same action, or a gate can absorb an adverse result),

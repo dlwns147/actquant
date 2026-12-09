@@ -10,3 +10,22 @@ QEFT CUDA kernel extension is not installed.
 [e62] 600 items, 43 configurations; setup 12s; gpu NVIDIA RTX PRO 6000 Blackwell Server Edition
 [e62] fp16: claimed by another shard, skip
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 91.59it/s]pseudo weight quantization...: 20it [00:00, 95.71it/s]pseudo weight quantization...: 30it [00:00, 94.97it/s]pseudo weight quantization...: 36it [00:00, 94.04it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:56,  3.42it/s]Loading weights:   1%|          | 4/399 [00:00<00:36, 10.88it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:05, 66.70it/s]Loading weights:  11%|█         | 43/399 [00:00<00:03, 93.96it/s]Loading weights:  17%|█▋        | 67/399 [00:00<00:02, 134.11it/s]Loading weights:  21%|██        | 84/399 [00:00<00:02, 143.46it/s]Loading weights:  26%|██▌       | 104/399 [00:00<00:01, 150.11it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 164.48it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 172.31it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 180.79it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 185.47it/s]Loading weights:  53%|█████▎    | 210/399 [00:01<00:01, 185.85it/s]Loading weights:  58%|█████▊    | 230/399 [00:01<00:00, 180.66it/s]Loading weights:  63%|██████▎   | 252/399 [00:01<00:00, 181.59it/s]Loading weights:  69%|██████▊   | 274/399 [00:01<00:00, 184.08it/s]Loading weights:  74%|███████▍  | 296/399 [00:02<00:00, 183.21it/s]Loading weights:  80%|███████▉  | 318/399 [00:02<00:00, 184.83it/s]Loading weights:  85%|████████▌ | 340/399 [00:02<00:00, 188.86it/s]Loading weights:  90%|████████▉ | 359/399 [00:02<00:00, 187.04it/s]Loading weights:  95%|█████████▍| 378/399 [00:02<00:00, 179.32it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 157.21it/s]
+[e62] knap7: 600 rows, mean 0.7217; sample 2s, 600 new items 1076s (1.79 s/item), bad_hash 0, J {'J_gov': 0.039216720731928945, 'J_wiki': 0.06929325871169567, 'error': None}
+[e62] knap13: claimed by another shard, skip
+[e62] band_5.155_00: claimed by another shard, skip
+[e62] band_5.762_00: claimed by another shard, skip
+[e62] band_5.155_01: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 103.53it/s]pseudo weight quantization...: 22it [00:00, 100.58it/s]pseudo weight quantization...: 33it [00:00, 97.31it/s] pseudo weight quantization...: 36it [00:00, 97.71it/s]
+[e62] band_5.762_01: 600 rows, mean 0.6700; sample 1s, 600 new items 1100s (1.83 s/item), bad_hash 0, J {'J_gov': 0.052419285755604506, 'J_wiki': 0.06328790704719722, 'error': None}
+[e62] band_5.155_02: claimed by another shard, skip
+[e62] band_5.762_02: claimed by another shard, skip
+[e62] band_5.155_03: claimed by another shard, skip
+[e62] band_5.762_03: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.23it/s]pseudo weight quantization...: 22it [00:00, 101.05it/s]pseudo weight quantization...: 33it [00:00, 97.60it/s] pseudo weight quantization...: 36it [00:00, 98.04it/s]
+[e62] band_5.155_04: 600 rows, mean 0.5233; sample 1s, 600 new items 1112s (1.85 s/item), bad_hash 0, J {'J_gov': 0.08711076667532325, 'J_wiki': 0.11930282204411924, 'error': None}
+[e62] band_5.762_04: claimed by another shard, skip
+[e62] band_5.155_05: claimed by another shard, skip
+[e62] band_5.762_05: claimed by another shard, skip
+[e62] band_5.155_06: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.12it/s]pseudo weight quantization...: 22it [00:00, 101.02it/s]pseudo weight quantization...: 33it [00:00, 97.69it/s] pseudo weight quantization...: 36it [00:00, 98.09it/s]

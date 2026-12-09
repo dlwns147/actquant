@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Assemble a scout batch's candidates for the value gate (no decisions: the PI adopts).
+
+  python scripts/candidates.py <batch>                 candidates.md + keys.md from the scouts' gaps blocks
+  python scripts/candidates.py <batch> --add FILE      also take the PI's own sections (`## <source>` + fields)
+  python scripts/candidates.py <batch> --claude        candidates_claude.md: what the Claude gate must see
+
+Assemble: every entry of the ```gaps block in <batch>/codex.md and <batch>/claude.md (the stage-2 answers; a seat
+without one is skipped and named), plus --add sections (idea-board claims, graveyard entries), in random order as
+`## K<n>` without source or rank; keys.md maps K -> source outside the packet. Refuses to overwrite candidates.md
+(a gate may already have read it) unless --force.
+--claude: from the ```gate block of <batch>/gate_codex.md, the K sections Codex rated strong / moderate with a verdict
+other than REJECT, and every MERGE, ids unchanged (PROCESS.md "Value gate"). Prints the ids; none -> no Claude call.
+"""
+from __future__ import annotations
+
+import argparse
+import random
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+
+def block(text: str, name: str):
+    m = list(re.finditer(rf"```{name}\s*\n(.*?)```", text, re.S))
+    if not m:
+        return None
+    try:
+        return yaml.safe_load(m[-1].group(1))
+    except yaml.YAMLError as e:
+        raise SystemExit(f"bad ```{name} block: {e}")
+
+
+def fields(d: dict) -> str:
+    out = []
+    for k, v in d.items():
+        v = " ".join(str(v).split()) if not isinstance(v, (list, dict)) else yaml.safe_dump(v, default_flow_style=True).strip()
+        out.append(f"- {k}: {v}")
+    return "\n".join(out)
+
+
+def assemble(b: Path, add: list[str], force: bool, seed: int | None) -> int:
+    if (b / "candidates.md").exists() and not force:
+        raise SystemExit(f"{b}/candidates.md exists (a gate may have read it); --force to rebuild")
+    items, skipped = [], []
+    for seat in ("codex", "claude"):
+        f = b / f"{seat}.md"
+        y = block(f.read_text(errors="ignore"), "gaps") if f.exists() else None
+        if y is None:
+            skipped.append(seat)
+            continue
+        for i, g in enumerate((y or {}).get("gaps") or [], 1):
+            items.append((f"{seat} #{i}", fields(g) if isinstance(g, dict) else str(g)))
+    for a in add:
+        for sec in re.split(r"(?m)^## ", Path(a).read_text())[1:]:
+            head, _, body = sec.partition("\n")
+            items.append((head.strip(), body.strip()))
+    random.Random(seed).shuffle(items)
+    cand = [f"# Candidates (batch {b.name}; order random; source hidden)\n"]
+    keys = [f"# Keys (batch {b.name}; never in a packet)\n"]
+    for k, (src, body) in enumerate(items, 1):
+        cand.append(f"## K{k}\n{body}\n")
+        keys.append(f"K{k} = {src}")
+    (b / "candidates.md").write_text("\n".join(cand))
+    (b / "keys.md").write_text("\n".join(keys) + "\n")
+    print(f"{len(items)} candidates -> {b}/candidates.md, keys.md" + (f"; no gaps block: {', '.join(skipped)}" if skipped else ""))
+    return 0
+
+
+def claude_subset(b: Path) -> int:
+    g = block((b / "gate_codex.md").read_text(errors="ignore"), "gate")
+    if not g or not g.get("gate"):
+        raise SystemExit(f"no ```gate block in {b}/gate_codex.md")
+    ids = [r["id"] for r in g["gate"] if str(r.get("verdict", "")).upper() == "MERGE"
+           or (str(r.get("class", "")).lower() in ("strong", "moderate") and str(r.get("verdict", "")).upper() != "REJECT")]
+    secs = {m.group(1): m.group(0) for m in re.finditer(r"(?ms)^## (K\d+)\n.*?(?=^## K\d+\n|\Z)",
+                                                          (b / "candidates.md").read_text())}
+    missing = [i for i in ids if i not in secs]
+    if missing:
+        raise SystemExit(f"gate names ids not in candidates.md: {missing}")
+    if not ids:
+        print("none: no Claude gate call")
+        return 0
+    (b / "candidates_claude.md").write_text(f"# Candidates (batch {b.name}; order random; source hidden)\n\n"
+                                            + "\n".join(secs[i].rstrip() + "\n" for i in ids))
+    print(f"{len(ids)} for the Claude gate: {' '.join(ids)} -> {b}/candidates_claude.md")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("batch")
+    ap.add_argument("--add", action="append", default=[])
+    ap.add_argument("--claude", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--seed", type=int)
+    a = ap.parse_args(argv)
+    b = Path(a.batch)
+    return claude_subset(b) if a.claude else assemble(b, a.add, a.force, a.seed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

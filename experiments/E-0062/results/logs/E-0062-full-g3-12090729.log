@@ -9,3 +9,22 @@ QEFT CUDA kernel extension is not installed.
 Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.62 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  3.59 examples/s]
 [e62] 600 items, 43 configurations; setup 12s; gpu NVIDIA RTX PRO 6000 Blackwell Server Edition
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1232.11it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:29,  4.42it/s]Loading weights:   1%|          | 4/399 [00:00<00:28, 13.81it/s]Loading weights:   6%|▌         | 23/399 [00:00<00:05, 73.60it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:03, 101.87it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 129.92it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 135.46it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:02, 147.50it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 155.19it/s]Loading weights:  34%|███▍      | 136/399 [00:01<00:01, 166.29it/s]Loading weights:  38%|███▊      | 153/399 [00:01<00:01, 165.65it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 162.35it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 164.43it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 163.52it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 164.64it/s]Loading weights:  61%|██████    | 243/399 [00:01<00:00, 166.31it/s]Loading weights:  65%|██████▌   | 260/399 [00:01<00:00, 163.52it/s]Loading weights:  69%|██████▉   | 277/399 [00:01<00:00, 159.44it/s]Loading weights:  74%|███████▍  | 296/399 [00:02<00:00, 165.12it/s]Loading weights:  78%|███████▊  | 313/399 [00:02<00:00, 163.73it/s]Loading weights:  83%|████████▎ | 330/399 [00:02<00:00, 165.20it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 164.63it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 170.69it/s]Loading weights:  96%|█████████▋| 385/399 [00:02<00:00, 170.95it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 149.54it/s]
+[e62] fp16: 600 rows, mean 0.7817; sample 2s, 600 new items 1045s (1.74 s/item), bad_hash 0, J {'J_gov': 0.00014722644118592143, 'J_wiki': 0.00021938725467407494, 'error': None}
+[e62] knap7: claimed by another shard, skip
+[e62] knap13: claimed by another shard, skip
+[e62] band_5.155_00: claimed by another shard, skip
+[e62] band_5.762_00: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 102.78it/s]pseudo weight quantization...: 22it [00:00, 99.89it/s] pseudo weight quantization...: 32it [00:00, 97.04it/s]pseudo weight quantization...: 36it [00:00, 97.04it/s]
+[e62] band_5.155_01: 600 rows, mean 0.4850; sample 1s, 600 new items 1128s (1.88 s/item), bad_hash 0, J {'J_gov': 0.08538246946409345, 'J_wiki': 0.1078242864459753, 'error': None}
+[e62] band_5.762_01: claimed by another shard, skip
+[e62] band_5.155_02: claimed by another shard, skip
+[e62] band_5.762_02: claimed by another shard, skip
+[e62] band_5.155_03: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.14it/s]pseudo weight quantization...: 22it [00:00, 100.92it/s]pseudo weight quantization...: 33it [00:00, 97.62it/s] pseudo weight quantization...: 36it [00:00, 98.00it/s]
+[e62] band_5.762_03: 600 rows, mean 0.6617; sample 1s, 600 new items 1085s (1.81 s/item), bad_hash 0, J {'J_gov': 0.054711576318368316, 'J_wiki': 0.06043695716653019, 'error': None}
+[e62] band_5.155_04: claimed by another shard, skip
+[e62] band_5.762_04: claimed by another shard, skip
+[e62] band_5.155_05: claimed by another shard, skip
+[e62] band_5.762_05: claimed by another shard, skip
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.02it/s]pseudo weight quantization...: 22it [00:00, 101.02it/s]pseudo weight quantization...: 33it [00:00, 97.73it/s] pseudo weight quantization...: 36it [00:00, 98.09it/s]

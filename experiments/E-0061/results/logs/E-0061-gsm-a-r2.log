@@ -11,3 +11,15 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+07:57:44 cell w16_kv16_s8ef batch 0: 200 problems 983s steps 4096 acc 0.33 mean tok 3763
+07:57:45 cell w16_kv16_s8ef acc 0.33 on 200
+07:57:45 cell w16_kv16_bf16 todo 200
+08:07:16 cell w16_kv16_bf16 batch 0: 200 problems 570s steps 4096 acc 0.365 mean tok 3735
+08:07:16 cell w16_kv16_bf16 acc 0.365 on 200
+08:07:16 cell w16_kv4_s8ef todo 200
+08:22:26 cell w16_kv4_s8ef batch 0: 200 problems 909s steps 4096 acc 0.315 mean tok 3711
+08:22:26 cell w16_kv4_s8ef acc 0.315 on 200
+08:22:26 cell w16_kv3_s8ef todo 200
+08:31:41 cell w16_kv3_s8ef batch 0: 200 problems 554s steps 4096 acc 0.31 mean tok 3848
+08:31:41 cell w16_kv3_s8ef acc 0.31 on 200
+08:31:41 cell w16_kv2_s8ef todo 200

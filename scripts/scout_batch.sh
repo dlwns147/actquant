@@ -1,0 +1,50 @@
+#!/bin/bash
+# scout_batch.sh <batch dir> "<areas>": the PROCESS.md step-1 scout batch as one background job (no decisions).
+# Start it from the project root with
+#   source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.sh $B "$A"
+# It registers itself in process/calls_running.txt (watch.py wakes when it ends) and writes $B/batch.done at the end.
+# The PI decides before it: the batch dir, the areas (rotated; read with the scope), and $B/observations.md
+# (process/observations.md reordered as PROCESS.md says; without it the file is copied as it is and the batch says so).
+# It stops (exit 3, nothing spent) when the literature slice of the areas has no paper: refresh the area with a
+# literature reader first (PROCESS.md "Inputs"), or name other areas.
+set -u
+B=${1:?batch dir}; A=${2:?areas}
+cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }
+source scripts/kit.sh
+mkdir -p "$B"
+track "batch/$(basename "$B")" "$B/batch.done" $$
+last=$(ls -d scouts/*/roles.txt 2>/dev/null | grep -v "^$B/" | sort | tail -1)
+grep -q 'codex=literature' "${last:-/dev/null}" && { L=claude; O=codex; } || { L=codex; O=claude; }
+echo "$L=literature $O=observations | areas: $A" > "$B/roles.txt"
+s=$(python3 scripts/literature.py slice --areas "$A" --out "$B/literature.md") || exit 1
+echo "$s"
+n=$(echo "$s" | sed -n 's/.*: \([0-9]*\) papers.*/\1/p')
+if [ "${n:-0}" = 0 ]; then
+  echo "STOP: the literature slice of '$A' has 0 papers -> refresh it with a literature reader or name other areas" | tee "$B/batch.done"
+  exit 3
+fi
+[ "${n:-0}" -lt 10 ] && echo "WARN: only $n papers in the slice (< 10): consider a literature reader first" >> "$B/roles.txt"
+if [ ! -s "$B/observations.md" ]; then
+  cp process/observations.md "$B/observations.md"
+  echo "WARN: observations.md copied unordered (the PI did not prepare $B/observations.md)" >> "$B/roles.txt"
+fi
+python3 scripts/packet.py "$B/pk_$L" CHARTER.md >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
+python3 scripts/packet.py "$B/pk_$O" CHARTER.md "$B/observations.md" >/dev/null
+for m in $L $O; do cp prompts/scout.md "$B/pk_$m/PROMPT.md"; done
+echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
+echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"
+for m in $L $O; do echo "These areas bind: a gap outside them is discarded unread." >> "$B/pk_$m/PROMPT.md"; done
+stage2() { mkdir -p "$B/pk_$1/stage2"; cp prompts/scout_stage2.md "$B/pk_$1/stage2/PROMPT.md"; cp "$2" "$B/pk_$1/stage2/"; }
+nogap() { printf '```gaps\ngaps: []\n```\nfirst pass empty: no stage 2\n' > "$B/$1.md"; }
+other() { [ "$L" = "$1" ] && echo process/observations.md || echo "$B/literature.md"; }
+( cx "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" && if grep -q 'question:' "$B/codex_1.md"; then
+    stage2 codex "$(other codex)" && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl"
+  else nogap codex; fi ) & P1=$!
+( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" && if grep -q 'question:' "$B/claude_1.md"; then
+    stage2 claude "$(other claude)" && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json"
+  else nogap claude; fi ) & P2=$!
+wait $P1 || touch "$B/codex.FAILED"; wait $P2 || touch "$B/claude.FAILED"
+[ -s "$B/codex.md" ] || touch "$B/codex.FAILED"; [ -s "$B/claude.md" ] || touch "$B/claude.FAILED"
+for m in codex claude; do for f in "$B/${m}_1.md" "$B/$m.md"; do
+  [ -s "$f" ] && python3 scripts/literature.py add "$f" --batch "$B" --by $m; done; done
+echo "ended $(date +%H:%M): codex $([ -e "$B/codex.FAILED" ] && echo FAILED || echo ok), claude $([ -e "$B/claude.FAILED" ] && echo FAILED || echo ok); next: python3 scripts/candidates.py $B" | tee "$B/batch.done"

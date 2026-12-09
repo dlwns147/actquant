@@ -19,7 +19,7 @@ the first one also match, e.g. a container's id). Only machine facts here; resea
 - Project root: /shared/user/proj
 - Claude binary: auto
 - Compute: local GPUs 4-7 (CUDA_VISIBLE_DEVICES); no Slurm here
-- Container: docker run -e IS_SANDBOX=1 ... (create line; exec into it with -e IS_SANDBOX=1 when it lacks it)
+- Container: docker run --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 ... (create line; exec into it with -e IS_SANDBOX=1 when it lacks it)
 - Assets: /ssd/user/proj-assets
 - Template clone: /shared/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## server-b-ctr"

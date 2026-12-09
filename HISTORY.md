@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 07:38 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 08:36 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 62 · closed 58 (abandoned 9, done 17, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 215.9 · claims 150 · graveyard 169 · open decisions 9
+Experiments 62 · closed 58 (abandoned 9, done 17, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 8, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 216.6 · claims 150 · graveyard 169 · open decisions 9
 
 ## Decisions (newest first)
 
@@ -80,7 +80,7 @@ Experiments 62 · closed 58 (abandoned 9, done 17, done (engineering; acceptance
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022… | per config x task, accuracy and per-item records on gs15; p… | new (experiments/E-0062/code); reuse read-only the search_tf5 evaluation path used by E-0038 / E-0051 and | – | ✓ | running | – | – | 16 (5 running) |
-| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark… | per task x cell, accuracy (or PPL) and its loss vs BF16, pl… | new (experiments/E-0061/code); reuse read-only and copy: experiments/E-0059/code (MK-NIAH 16K and lookup 8K | – | ✓ | running | – | – | 10 |
+| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark… | per task x cell, accuracy (or PPL) and its loss vs BF16, pl… | new (experiments/E-0061/code); reuse read-only and copy: experiments/E-0059/code (MK-NIAH 16K and lookup 8K | – | ✓ | running | – | – | 14 (3 running) |
 | [E-0055](experiments/E-0055/) | E-0055 — Does per-item contextual calibration remove the knapsack's I… | fraction f of the pooled knapsack-minus-s0le accuracy gap (… | new (extends experiments/E-0053/code/labelset_smoke.py; Opus executor) | ✓ | ✓ | running | – | – | 7 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -216,7 +216,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
 | [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | – | – | – | 0.26 |
-| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | – | – | – | 2.71 |
+| [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | – | – | – | 3.37 |
 | [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | done | none | pass (unscorable) | 3.26 |
 | [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |
 | [E-0058](experiments/E-0058/) | E-0058 — Feasibility: wrong records from GDN key-producing weights vs stored K … | kill | hold | pass (kill) | 1.49 |

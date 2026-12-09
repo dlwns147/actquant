@@ -1,5 +1,5 @@
 # {Project} — PI instructions
-<!-- Rebuilt from templates/CLAUDE.md at every kit update (UPGRADING.md); project: fields carried forward. <= 3.5 KB:
+<!-- Rebuilt from templates/CLAUDE.md at every kit update (UPGRADING.md); project: fields carried forward. <= 4.5 KB:
 it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 
 ## Project
@@ -27,7 +27,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
 3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
    stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
-   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets new proposals and their first tests at once. Keep
+   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets important new questions through the gate to their first tests at once, never filler runs. Keep
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting

@@ -1,8 +1,13 @@
 # actquant (rloop) — PI instructions
+<!-- Rebuilt from templates/CLAUDE.md at every kit update (UPGRADING.md); project: fields carried forward. <= 4.5 KB:
+it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 
 ## Project
 <!-- project:scope -->
-- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant) and §7. Directives -> process/directives.md
+- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant, T-4 first; Transformer: per-benchmark score T-1) and §7
+  success criterion; user-added directions in CHARTER §2a.
+- Every-turn directives: D-047 keep GPUs busy with real questions; D-049 GPU/result checks <= 30 min; D-050 Korean
+  replies; D-052 never wait for the user; D-035 hourly push -> process/directives.md (authoritative)
 <!-- /project:scope -->
 
 ## You are the PI
@@ -24,7 +29,7 @@
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
 3. End every turn with one wait armed: `python3 scripts/watch.py --until <next check>` (background). A failed,
    stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
-   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets new proposals and their first tests at once. Keep
+   GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets important new questions through the gate to their first tests at once, never filler runs. Keep
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting
@@ -47,6 +52,6 @@
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: a8cadaa
+- Kit: 174f709
 - Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->

@@ -48,11 +48,13 @@ hook, so everything they need (directives in their scope, site notes, GPUs) goes
 | File | Who writes, when | Size |
 |---|---|---|
 | `CHARTER.md` | the user; the PI copies research the user asks for later ("also consider X", a new goal or criterion) verbatim and dated into "Directions the user added" at once, with a Changes line | |
-| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 3.5 KB |
+| `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
 | `RESEARCH.md` | PI, rewritten after every decision: **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): id, date, scope, the user's words verbatim; your reading of them as a separate `PI reading:` line (a reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row); superseded ones under Retired | active <= 3 KB |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe; templates/sites.md); the hook prints this machine's block | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
+| `process/methods.md` | PI, at every close that supports a claim: the method it enables or why none (step 8) | |
+| `process/milestones.md` | optional, user-set: milestones and blockers ("Project track") | |
 | `process/site_notes.md` | PI: site rules every brief carries (servers, GPUs, containers, asset folder, cleanup), one `## <site>` section per site | |
 | `process/CHANGELOG.md` | PI: every change of a project rule or of the kit version (date, what, why, superseded directive) | |
 | `decisions.jsonl` | PI: questions for the user and deferred decisions (templates/decisions.example.jsonl); rows are updated by id, closed rows stay | |
@@ -158,9 +160,18 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      process/site_status.sh before anything else; "no idle lane" is never assumed without this output.
    - **ready buffer**: keep several preregs written ahead (about one per lane of ours) and run their reviews in
      parallel, never one after another, so a lane that frees takes a locked experiment at once instead of waiting
-     for a write-review round.
-   - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state. Start, in this order,
-     (a) a locked experiment ready to run; (b) the PoC or feasibility check of an adopted question; (c) a feasibility
+     for a write-review round. Scouting is paced by this buffer: when adopted-but-untested questions and locked
+     preregs together cover our lanes, start no new batch; when they fall short, start **one larger batch** (several
+     fresh areas, the gate on all its candidates at once) rather than several small ones: every batch pays its
+     packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
+     batches in five days).
+   - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state, and filling it never
+     means filler. "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through
+     the process** (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the
+     lane (sweeps, extra settings, re-measurements, tooling or measurement fixes with no claim behind them, tests the
+     gate would rate incremental). Before starting a run on an idle lane, name in Now the claim or thesis it moves;
+     a run that moves none is not started. Start, in this order,
+     (a) a locked experiment ready to run, then the next step of an unlocked milestone (its blocker's prereg, an integration, the milestone evaluation; "Project track"); (b) the comparison or feasibility check of an adopted method (`solution`) and the PoC or feasibility check of an adopted question; (c) a feasibility
      check of a question both gates rated strong / moderate and that was parked or held for a design defect, once a
      redesign fixes the recorded defect; (d) **propose many**: a scout batch on areas not scouted in the last three
      batches plus the PI's own new candidates, several per idle lane, through the gate to their cheapest first test
@@ -217,29 +228,15 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    ```
    B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
    A="areas of this batch, from the charter's scope"   # rotate every batch; include the active thesis with the fewest adoptions in the last two batches
-   last=$(ls -d scouts/*/roles.txt 2>/dev/null | sort | tail -1); grep -q 'codex=literature' "${last:-/dev/null}" \
-     && { L=claude; O=codex; } || { L=codex; O=claude; }
-   echo "$L=literature $O=observations | areas: $A" > $B/roles.txt
-   python scripts/literature.py slice --areas "$A" --out $B/literature.md
-   python scripts/packet.py $B/pk_$L CHARTER.md; cp $B/literature.md $B/pk_$L/
    # $B/observations.md: process/observations.md newest first; lines of families the last two batches proposed or
    # adopted move to the end (a fresh contradiction of them stays on top); never drop a line
-   python scripts/packet.py $B/pk_$O CHARTER.md $B/observations.md
-   for m in $L $O; do cp prompts/scout.md $B/pk_$m/PROMPT.md; done
-   echo "Your source: literature. Your areas: $A" >> $B/pk_$L/PROMPT.md
-   echo "Your source: observations. Search the literature in: $A" >> $B/pk_$O/PROMPT.md
-   stage2() { mkdir $B/pk_$1/stage2; cp prompts/scout_stage2.md $B/pk_$1/stage2/PROMPT.md; cp $2 $B/pk_$1/stage2/; }
-   nogap() { printf '```gaps\ngaps: []\n```\nfirst pass empty: no stage 2\n' > $B/$1.md; }
-   ( cx "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" && if grep -q 'question:' $B/codex_1.md; then \
-       stage2 codex $([ $L = codex ] && echo process/observations.md || echo $B/literature.md) \
-       && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl"; else nogap codex; fi ) & P1=$!
-   ( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" && if grep -q 'question:' $B/claude_1.md; then \
-       stage2 claude $([ $L = claude ] && echo process/observations.md || echo $B/literature.md) \
-       && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json"; else nogap claude; fi ) & P2=$!
-   wait $P1 || touch $B/codex.FAILED; wait $P2 || touch $B/claude.FAILED; [ -s $B/codex.md ] || touch $B/codex.FAILED
-   for m in codex claude; do for f in $B/${m}_1.md $B/$m.md; do [ -s $f ] && python scripts/literature.py add $f --batch $B --by $m; done; done
+   source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.sh $B "$A"
    ```
-   (run it as a background Bash; a failed role is retried as a new attempt file). No quota: a scout may return
+   scripts/scout_batch.sh does the rest and decides nothing: it rotates the seats from the last roles.txt, writes the
+   literature slice (stops, nothing spent, when the slice has 0 papers; warns under 10), builds both packets, runs
+   both scouts in two stages, files their searches with `literature.py add`, registers itself for watch.py and
+   writes `$B/batch.done`.
+   A failed role (`$B/<seat>.FAILED`) is retried as a new attempt file. No quota: a scout may return
    `gaps: []`; an empty first pass ends that seat without a stage 2.
    **Dry batches.** Zero adoptions in three batches in a row: do not raise effort or rerun the same scouts. Read the
    gates' reasons and act on the reason: descendants of one parent -> new areas; rival predictions that coincide ->
@@ -250,8 +247,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    quote like "not much GPU" is not a number: ask once). A strong question whose decisive test exceeds the cap is a
    decision row with its cost, never closed as infeasible.
    - **Value gate** (fresh calls, blind to each other: Codex on **every** candidate, Claude as below): both lists, and any
-     idea-board claim or graveyard entry you want to take up. Write `$B/candidates.md`: each candidate as `## K<n>` with its gaps fields, in
-     random order, without the scout's name or rank (keep the K -> source map in `$B/keys.md`, outside the packet).
+     idea-board claim or graveyard entry you want to take up. `python3 scripts/candidates.py $B [--add pi.md]` writes
+     `$B/candidates.md` (each candidate as `## K<n>` with its gaps fields, random order, no scout name or rank) and the
+     K -> source map `$B/keys.md`, outside the packet; `--add` takes the PI's own `## <source>` sections.
    ```
    python scripts/packet.py $B/gate_codex CHARTER.md process/theses.md knowledge/claims_index.md experiments/index.md
    cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
@@ -259,8 +257,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    ```
    Then the Claude gate, blind to Codex's answer, on the candidates Codex rated strong or moderate with a verdict
    other than REJECT (adoption needs both) and on every candidate Codex called MERGE (a MERGE is a factual claim about
-   a parent; a second reader checks what the parent tested and whether it is open): copy those `## K<n>` sections, ids
-   unchanged, into `$B/candidates_claude.md`; none -> no Claude call. A REJECT (any class) is not sent: the cautious
+   a parent; a second reader checks what the parent tested and whether it is open): `python3 scripts/candidates.py $B --claude`
+   copies those `## K<n>` sections, ids unchanged, into `$B/candidates_claude.md`; none -> no Claude call. A REJECT (any class) is not sent: the cautious
    verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
    flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
    ```
@@ -282,6 +280,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      (if you think the class used feasibility or a wrong record, override with a decision row, as below). Overriding a verdict needs a decisions.jsonl row
      (what the gate said, why you disagree) so the user sees it. Write `$B/dispositions.md`: K, source, both gates' verdict
      and class, your decision.
+   - an adopted method -> kind `solution` with the finding it uses in `parents`; it does not stop at the record: a
+     PASS gets its prereg (step 2: the strongest existing method as comparator at matched cost, win / kill rows)
+     into the ready buffer now; a PARK gets its feasibility check assigned now, and a pass queues the comparison.
+     It stays in RESEARCH.md Queue until it is tested, killed or a decisions row parks it.
    - every adopted candidate -> claims.jsonl (next free `C-` id, kind hypothesis, status hypothesized, `thesis`,
      `root_question`, `value_class` and `gate` = the batch, its estimand, falsifier, source `scouts/<batch>`). A
      `reuse:` of a claim updates that claim by id (keep its evidence and parents); one of a graveyard entry G gets a
@@ -399,10 +401,35 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - RESEARCH.md: Now no longer lists E, its GPUs or its answered decisions (decisions.jsonl rows closed by id);
      Recent gets one line; `process/observations.md` gets what E measured (number, interval and the levels where it
      differs, audit status, failed tests, without our explanation) unless a claim now explains it; then `python scripts/history.py`.
+   - **what method does it enable**: for every claim this close makes supported (or an audited finding the charter
+     calls a mechanism), write in `process/methods.md` (templates/methods.md) one entry: the finding id, its evidence
+     and limits, and either a method design (the intervention, how it uses the finding, where it should win and fail,
+     the strongest existing method at the charter's matched cost) or the specific reason none follows (outside the
+     scope -> a decisions row for the user). Each design goes to the next value gate as a candidate
+     (`candidates.py $B --add`); the scouts stay blind to it. A design attempt per finding is required; an
+     experiment per finding is not.
    A hold or a kill is not followed by the same test at a larger size or with more seeds; any follow-up is a new
    candidate for the value gate, with the unresolved decision it settles.
    Abandoning an experiment: same checklist with outcome `abandoned`, the reason, null verdicts, and the resources
    it held released in Now.
+
+## Project track (advancing the project, not only finding gaps)
+When the charter has a project to finish (a method to deliver, a system to improve), `process/milestones.md`
+(templates/milestones.md) lists the milestones (goal, acceptance, incumbent, depends_on, status) and their blockers
+(the milestone, the stuck question, its evidence, the decision it blocks); the user sets or approves them (a
+decisions row). Without the file the loop only looks for gaps. Gap scouting runs alongside, never instead.
+- **Blockers first.** A blocker of an unlocked milestone (every depends_on done) is worked on without a scout batch
+  or value gate: the user already put it there. The PI writes its prereg (step 2) at once, with alternatives that
+  answer it; the review asks whether every outcome changes the milestone decision (one that changes none is
+  rewritten, not run). Methods from findings (step 8) that bear on a blocker are tried on it first.
+- **From a win to a milestone.** A supported method is integrated into the project's codebase (a commit, its
+  regression tests passing, the diff reviewed by Codex against the experiment), then evaluated with one locked
+  prereg over the milestone's full matrix: arms = the method, the incumbent, the baselines and ablations; the
+  grid of settings the acceptance names; the acceptance as its win / kill rows. The milestone is done only when
+  that evaluation's audit passes and the acceptance holds: milestones.md records the commit, the experiment and the
+  evaluation, a decisions row tells the user, and the milestones that depended on it unlock.
+- An attempt that fails returns the blocker with what it ruled out; the blocker stays open until a test settles
+  the decision or the user changes the milestone. RESEARCH.md Now names each unlocked milestone and its next step.
 
 ## Moving to another site (machine, container, or a session elsewhere)
 The research (history, ideas, context, memory, decisions) is in the committed files; the move carries only them and
@@ -426,6 +453,11 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   results over as Now says, then `--ok` it.
 - Containers the project creates (for a session or for runs) get `-e IS_SANDBOX=1`, so the Claude CLI accepts
   bypassPermissions as root there; a container made without it gets it per call (`docker exec -e IS_SANDBOX=1 ...`).
+  They also get `--init --security-opt seccomp=unconfined --security-opt apparmor=unconfined`: `--init` reaps ended
+  processes (no zombie calls or runs), and the two security options let Codex build its read-only sandbox (bwrap
+  needs user namespaces). A container made without them runs Codex only through a wrapper that drops `--sandbox`;
+  read-only is then a prompt instruction, not enforced: record that in sites.md and recreate the container when
+  convenient.
   Write the create line in that site's block.
 - watch.py judges only this machine's pids and Slurm jobs (`pid@host` lines, jobs' `host`); another machine's, and
   Slurm when it is not reachable here, wake as `away` lines. Codex / Claude session ids (`cxr`, `clr`) do not resume
