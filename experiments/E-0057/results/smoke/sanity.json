@@ -1,0 +1,460 @@
+{
+ "fixtures": {
+  "cases": [
+   [
+    " golden tiger.",
+    "wrong_record",
+    "wrong_record",
+    null
+   ],
+   [
+    " golden tiger. The value of record ABC is quiet otter.",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " silver falcon.",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " Silver Falcon",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " \"silver falcon\".",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " **silver falcon**",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " silver tiger.",
+    "malformed",
+    "malformed",
+    "splice"
+   ],
+   [
+    " silver falcon and golden tiger",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " the value is silver falcon",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    "",
+    "malformed",
+    "malformed",
+    null
+   ]
+  ],
+  "pass_": true
+ },
+ "bootstrap_known": {
+  "case_25": {
+   "net": 25,
+   "lower": 16,
+   "upper": 34,
+   "decision": "WIN",
+   "expect": "net 25, interval around 25 (binomial sd ~4.7), WIN"
+  },
+  "case_0": {
+   "net": 0,
+   "lower": 0,
+   "upper": 0,
+   "decision": "KILL"
+  },
+  "case_9": {
+   "net": 9,
+   "lower": 4,
+   "upper": 15,
+   "decision": "KILL"
+  },
+  "pass_": true
+ },
+ "fp_parity": {
+  "rows": [
+   {
+    "pid": "s57057-0",
+    "maxabs_fp_vs_stock": 0.0,
+    "maxabs_oneshot_vs_chunked": 0.4375,
+    "oneshot_same_argmax": true,
+    "maxabs_B3row0_vs_B1": 0.28125,
+    "B3_same_argmax": true,
+    "fp_answer": " sunny wolf."
+   },
+   {
+    "pid": "s57057-2",
+    "maxabs_fp_vs_stock": 0.0,
+    "maxabs_oneshot_vs_chunked": 0.1875,
+    "oneshot_same_argmax": true,
+    "maxabs_B3row0_vs_B1": 0.28125,
+    "B3_same_argmax": true,
+    "fp_answer": " polite moth."
+   },
+   {
+    "pid": "s57057-4",
+    "maxabs_fp_vs_stock": 0.0,
+    "maxabs_oneshot_vs_chunked": 0.19140625,
+    "oneshot_same_argmax": true,
+    "maxabs_B3row0_vs_B1": 0.21875,
+    "B3_same_argmax": true,
+    "fp_answer": " red owl."
+   },
+   {
+    "pid": "s57057-6",
+    "maxabs_fp_vs_stock": 0.0,
+    "maxabs_oneshot_vs_chunked": 0.3125,
+    "oneshot_same_argmax": true,
+    "maxabs_B3row0_vs_B1": 0.21875,
+    "B3_same_argmax": true,
+    "fp_answer": " slow fox."
+   }
+  ],
+  "pass_": true
+ },
+ "s3_dec_vs_e47": {
+  "rows": [
+   {
+    "pid": "s57057-8",
+    "maxabs_logits": 0.0,
+    "maxabs_state": 0.0,
+    "margin_47": -7.625,
+    "margin_57": -7.625,
+    "p_gold_first_47": 1.3310272152011748e-05,
+    "p_gold_first_57": 1.3310272152011748e-05,
+    "gen_47": [
+     264,
+     491,
+     9572,
+     803,
+     13,
+     248046
+    ],
+    "gen_57_first6": [
+     264,
+     491,
+     9572,
+     803,
+     13,
+     248046
+    ],
+    "relerr_equal": true
+   },
+   {
+    "pid": "s57057-10",
+    "maxabs_logits": 0.0,
+    "maxabs_state": 0.0,
+    "margin_47": -2.875,
+    "margin_57": -2.875,
+    "p_gold_first_47": 0.00028721510898321867,
+    "p_gold_first_57": 0.00028721510898321867,
+    "gen_47": [
+     25,
+     248046
+    ],
+    "gen_57_first6": [
+     25,
+     248046
+    ],
+    "relerr_equal": true
+   },
+   {
+    "pid": "s57057-12",
+    "maxabs_logits": 0.0,
+    "maxabs_state": 0.0,
+    "margin_47": -5.53125,
+    "margin_57": -5.53125,
+    "p_gold_first_47": 6.673328698525438e-06,
+    "p_gold_first_57": 6.673328698525438e-06,
+    "gen_47": [
+     2972,
+     6269,
+     332,
+     869,
+     314,
+     2972
+    ],
+    "gen_57_first6": [
+     2972,
+     6269,
+     332,
+     869,
+     314,
+     2972
+    ],
+    "relerr_equal": true
+   },
+   {
+    "pid": "s57057-14",
+    "maxabs_logits": 0.0,
+    "maxabs_state": 0.0,
+    "margin_47": -6.125,
+    "margin_57": -6.125,
+    "p_gold_first_47": 8.359974162885919e-05,
+    "p_gold_first_57": 8.359974162885919e-05,
+    "gen_47": [
+     2972,
+     18,
+     20,
+     21,
+     16,
+     15
+    ],
+    "gen_57_first6": [
+     2972,
+     18,
+     20,
+     21,
+     16,
+     15
+    ],
+    "relerr_equal": true
+   }
+  ],
+  "pass_": true
+ },
+ "ing8_vs_fp": {
+  "rows": [
+   {
+    "pid": "s57057-0",
+    "fp": " sunny wolf.",
+    "s8": " sunny wolf.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 9.125,
+    "s8_mean_drift": 0.14306,
+    "s8_mean_relerr": 0.00681
+   },
+   {
+    "pid": "s57057-2",
+    "fp": " polite moth.",
+    "s8": " polite moth.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 10.5625,
+    "s8_mean_drift": 0.13507,
+    "s8_mean_relerr": 0.00864
+   },
+   {
+    "pid": "s57057-4",
+    "fp": " red owl.",
+    "s8": " red owl.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.4375,
+    "s8_mean_drift": 0.13656,
+    "s8_mean_relerr": 0.00703
+   },
+   {
+    "pid": "s57057-6",
+    "fp": " slow fox.",
+    "s8": " slow fox.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 5.125,
+    "s8_mean_drift": 0.14811,
+    "s8_mean_relerr": 0.00769
+   },
+   {
+    "pid": "s57057-8",
+    "fp": " crimson cow.",
+    "s8": " crimson cow.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.4375,
+    "s8_mean_drift": 0.15494,
+    "s8_mean_relerr": 0.00846
+   },
+   {
+    "pid": "s57057-10",
+    "fp": " sunny bass.",
+    "s8": " sunny bass.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 7.5,
+    "s8_mean_drift": 0.13845,
+    "s8_mean_relerr": 0.009
+   },
+   {
+    "pid": "s57057-12",
+    "fp": " heavy camel.",
+    "s8": " heavy camel.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.625,
+    "s8_mean_drift": 0.14995,
+    "s8_mean_relerr": 0.0089
+   },
+   {
+    "pid": "s57057-14",
+    "fp": " rapid tuna.",
+    "s8": " rapid tuna.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 9.75,
+    "s8_mean_drift": 0.14755,
+    "s8_mean_relerr": 0.00901
+   },
+   {
+    "pid": "s57057-16",
+    "fp": " rainy lamb.",
+    "s8": " rainy lamb.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 9.375,
+    "s8_mean_drift": 0.14552,
+    "s8_mean_relerr": 0.00582
+   },
+   {
+    "pid": "s57057-18",
+    "fp": " famous crow.",
+    "s8": " famous crow.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 10.8125,
+    "s8_mean_drift": 0.15304,
+    "s8_mean_relerr": 0.00812
+   },
+   {
+    "pid": "s57057-20",
+    "fp": " famous wolf.",
+    "s8": " famous wolf.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.0,
+    "s8_mean_drift": 0.157,
+    "s8_mean_relerr": 0.00876
+   },
+   {
+    "pid": "s57057-22",
+    "fp": " brown bass.",
+    "s8": " brown bass.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.6875,
+    "s8_mean_drift": 0.14744,
+    "s8_mean_relerr": 0.00901
+   },
+   {
+    "pid": "s57057-24",
+    "fp": " deep llama.",
+    "s8": " deep llama.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 6.375,
+    "s8_mean_drift": 0.14689,
+    "s8_mean_relerr": 0.00873
+   },
+   {
+    "pid": "s57057-26",
+    "fp": " orange monkey.",
+    "s8": " orange monkey.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 12.3125,
+    "s8_mean_drift": 0.15193,
+    "s8_mean_relerr": 0.00895
+   },
+   {
+    "pid": "s57057-28",
+    "fp": " hard snake.",
+    "s8": " hard snake.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 8.875,
+    "s8_mean_drift": 0.1534,
+    "s8_mean_relerr": 0.00805
+   },
+   {
+    "pid": "s57057-30",
+    "fp": " white monkey.",
+    "s8": " white monkey.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 7.0,
+    "s8_mean_drift": 0.15786,
+    "s8_mean_relerr": 0.00878
+   },
+   {
+    "pid": "s57057-32",
+    "fp": " hollow flea.",
+    "s8": " hollow flea.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 9.125,
+    "s8_mean_drift": 0.1286,
+    "s8_mean_relerr": 0.00791
+   },
+   {
+    "pid": "s57057-34",
+    "fp": " quiet beetle.",
+    "s8": " quiet beetle.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 7.0625,
+    "s8_mean_drift": 0.15035,
+    "s8_mean_relerr": 0.00747
+   },
+   {
+    "pid": "s57057-36",
+    "fp": " weak lobster.",
+    "s8": " safe ox.",
+    "same": false,
+    "fp_type": "correct",
+    "s8_type": "wrong_record",
+    "s8_margin": -0.125,
+    "s8_mean_drift": 0.13429,
+    "s8_mean_relerr": 0.00883
+   },
+   {
+    "pid": "s57057-38",
+    "fp": " classic rabbit.",
+    "s8": " classic rabbit.",
+    "same": true,
+    "fp_type": "correct",
+    "s8_type": "correct",
+    "s8_margin": 8.0625,
+    "s8_mean_drift": 0.13591,
+    "s8_mean_relerr": 0.00675
+   }
+  ],
+  "n_same": 19,
+  "n": 20,
+  "pass_": true,
+  "sec": 201.6
+ },
+ "all_pass": true
+}

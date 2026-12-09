@@ -1,0 +1,108 @@
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2507  rotated 0.249 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:02, 161.60it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:01, 183.55it/s]Loading weights:  14%|█▍        | 56/399 [00:00<00:01, 183.86it/s]Loading weights:  19%|█▉        | 75/399 [00:00<00:01, 178.60it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:01, 171.89it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 177.24it/s]Loading weights:  33%|███▎      | 132/399 [00:00<00:01, 174.52it/s]Loading weights:  38%|███▊      | 150/399 [00:00<00:01, 171.94it/s]Loading weights:  43%|████▎     | 170/399 [00:00<00:01, 169.32it/s]Loading weights:  48%|████▊     | 192/399 [00:01<00:01, 174.15it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 183.52it/s]Loading weights:  58%|█████▊    | 232/399 [00:01<00:00, 182.63it/s]Loading weights:  63%|██████▎   | 252/399 [00:01<00:00, 174.90it/s]Loading weights:  68%|██████▊   | 270/399 [00:01<00:00, 176.20it/s]Loading weights:  73%|███████▎  | 290/399 [00:01<00:00, 181.63it/s]Loading weights:  77%|███████▋  | 309/399 [00:01<00:00, 178.95it/s]Loading weights:  82%|████████▏ | 329/399 [00:01<00:00, 173.84it/s]Loading weights:  88%|████████▊ | 351/399 [00:01<00:00, 177.14it/s]Loading weights:  93%|█████████▎| 373/399 [00:02<00:00, 182.68it/s]Loading weights:  98%|█████████▊| 392/399 [00:02<00:00, 182.96it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 180.29it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 7it [00:00, 66.67it/s]pseudo weight quantization...: 15it [00:00, 71.40it/s]pseudo weight quantization...: 23it [00:00, 70.73it/s]pseudo weight quantization...: 31it [00:00, 70.72it/s]pseudo weight quantization...: 36it [00:00, 70.30it/s]
+[gen] alloc 7 item 0 divergence elig=True 3.01s '1622caf3-dfa6-44e7-b43c-6239b55b7ad0\n\nKey'
+[gen] alloc 7 item 1 wrong_record elig=False 2.81s '7ac6c7ab-937f-4c11-b7a4-c54c5c7bc56d\n\nKey'
+[gen] alloc 7 item 2 correct elig=False 2.7s 'bd2f80f6-bd3d-427f-9807-ed2daec580ef\n\nKey'
+[gen] alloc 7 item 3 correct elig=False 2.89s '708ba17f-027e-47a1-bc65-79b62a6bc80d\n\nKey'
+[gen] alloc 7 item 4 correct elig=False 2.88s '2d31451d-890d-4e1d-a91a-0cc27df81a66\n\nKey'
+[gen] alloc 7 item 5 wrong_record elig=False 2.88s '7780578a-27a5-47a2-a132-be0614975918\n\nKey'
+[gen] alloc 7 item 6 correct elig=False 2.88s '10b69727-36e4-41ac-b8f2-fc4d31b846e6\n\nKey'
+[gen] alloc 7 item 7 correct elig=False 2.94s '205d3447-7b44-45e3-b420-6422940cb1d1\n\nKey'
+[gen] alloc 7 item 8 correct elig=False 2.77s '99e083b7-caed-4ee5-ab5e-21f144910a51\n\nKey'
+[gen] alloc 7 item 9 correct elig=False 2.82s '038f7175-d73f-40df-b3b6-44ed585fd414\n\nKey'
+[gen] alloc 7 item 10 other_value elig=False 2.99s '9325555f-909f-45d7-9c4f-555555555555\n\nKey'
+[gen] alloc 7 item 11 divergence elig=True 2.81s '5a053e59-5ed1-4bcb-fc94-f9ee45555555\n\nKey'
+[gen] alloc 7 item 12 correct elig=False 2.85s 'b93cfb7b-1b6c-4b63-8856-c310a6a5f5da\n\nKey'
+[gen] alloc 7 item 13 divergence elig=True 2.74s '78bfbaea-3817-4bf0-b50a-3c2f0a092ac\n\nKey'
+[gen] alloc 7 item 14 divergence elig=True 2.9s 'bbcd7c5e-43b8-43e8-98d6-5f5340d6c555\n\nKey'
+[gen] alloc 7 item 15 wrong_record elig=False 2.89s 'be9b1c79-5f52-4314-a561-29e9c8a23e07\n\nKey'
+[gen] alloc 7 item 16 correct elig=False 2.86s 'e39eaecf-2022-44a4-986c-46d10c6e2ce5\n\nKey'
+[gen] alloc 7 item 17 divergence elig=True 2.82s 'fa810f71-352e-4de8-8dae-420a045e8d6e\n\nKey'
+[gen] alloc 7 item 18 divergence elig=True 2.94s '799a9ab1-d975-47f7-84d8-825c5953d26f\n\nKey'
+[gen] alloc 7 item 19 correct elig=False 2.78s '59b1ebf7-83d8-4b8a-bcbd-c8e74fa8114e\n\nKey'
+[gen] alloc 7 item 20 correct elig=False 2.95s '52d552e0-3c9c-4302-8a1f-b3a97fe58c72\n\nKey'
+[gen] alloc 7 item 21 correct elig=False 2.81s '20c91b77-c1d2-4be3-bf5b-78d7ea8f48ca\n\nKey'
+[gen] alloc 7 item 22 divergence elig=True 2.89s 'a1e18e0a-359e-49ef-6a59-6a59f43f5cf9\n\nKey'
+[gen] alloc 7 item 23 correct elig=False 2.81s '2c3d5cbd-0a27-43c4-9615-f2fd52073ef8\n\nKey'
+[gen] alloc 7 item 24 correct elig=False 2.87s '403b0ba8-c34e-41df-b75f-6f32e636b011\n\nKey'
+[gen] alloc 7 item 25 correct elig=False 2.83s '355e6c12-ee32-4a01-ba05-bbba55129abf\n\nKey'
+[gen] alloc 7 item 26 correct elig=False 2.79s 'b6721baa-efdc-4054-a4c7-7c78e09ad155\n\nKey'
+[gen] alloc 7 item 27 correct elig=False 2.87s 'f33a53fc-4b06-4d4b-81b6-c37453fb398b\n\nKey'
+[gen] alloc 7 item 28 correct elig=False 2.82s '1a0fcaac-3ff1-4f2e-b392-b651136f2918\n\nKey'
+[gen] alloc 7 item 29 correct elig=False 2.73s '1c5aa7d2-4db5-42c1-acd1-e9cbc214d07d\n\nKey'
+[gen] alloc 7 item 30 correct elig=False 2.86s 'c5a5c112-b15e-497a-a86c-3ad002197489\n\nKey'
+[gen] alloc 7 item 31 correct elig=False 2.94s '22067da6-0f56-4e79-9810-4159fe0e8d05\n\nKey'
+[gen] alloc 7 item 32 wrong_record elig=False 2.85s '934ca4d6-0373-4520-9133-13dca61cffe7\n\nKey'
+[gen] alloc 7 item 33 divergence elig=True 2.93s '1f67e120-a69d-4b68-b532-67899c0f8c45\n\nKey'
+[gen] alloc 7 item 34 divergence elig=True 2.83s '03dec9bb-8486-4dc5-b3c2-82688958d1f2\n\nKey'
+[gen] alloc 7 item 35 correct elig=False 2.67s '8cfdd40d-ad24-47ae-a7d2-f4dff8a15310\n\nKey'
+[gen] alloc 7 item 36 divergence elig=True 2.94s '883c4774-327f-4952-8661-e383f058be8f\n\nKey'
+[gen] alloc 7 item 37 correct elig=False 2.91s '6bc5f525-5503-49a5-b04e-7236e07ee1a0\n\nKey'
+[gen] alloc 7 item 38 correct elig=False 2.78s '647ed548-3c8c-4f7c-bab3-d2ce94eb1743\n\nKey'
+[gen] alloc 7 item 39 correct elig=False 2.87s '12f1ba61-2ca2-4421-91c3-2a8dffa64997\n\nKey'
+[gen] alloc 7 item 40 correct elig=False 2.75s '1e529252-dddf-4aae-a951-c21a9bf3832a\n\nKey'
+[gen] alloc 7 item 41 correct elig=False 2.9s 'e4091a47-9e42-4a78-b983-2ff50e6f164b\n\nKey'
+[gen] alloc 7 item 42 correct elig=False 2.83s '4509957e-6160-4ed6-a98e-c8ef9ac79e68\n\nKey'
+[gen] alloc 7 item 43 divergence elig=True 2.79s '77b9fd79-b840-4fa1-abe7-34dc07e95596\n\nKey'
+[gen] alloc 7 item 44 divergence elig=True 2.89s '572f539b-f8ec-412a-b713-2b9a6d85552e\n\nKey'
+[gen] alloc 7 item 45 correct elig=False 2.74s 'ca0e3da7-5ce9-42ec-9491-f0a13e6ea378\n\nKey'
+[gen] alloc 7 item 46 divergence elig=True 2.87s '8c9987d0-2ef8-4878-82fa-c8d7ba53050e\n\nKey'
+[gen] alloc 7 item 47 correct elig=False 2.74s 'abffde70-388c-4bdd-b5a9-496803549570\n\nKey'
+[gen] alloc 7 item 48 divergence elig=True 2.94s '06f8f064-1a69-4873-8821-2508fadd10c5\n\nKey'
+[gen] alloc 7 item 49 correct elig=False 2.82s 'f6a1d05d-beb5-46aa-869b-a957a1655342\n\nKey'
+[gen] alloc 7 item 50 other_value elig=False 3.03s '95555555-4545-4545-4545-454545454545\n\nKey'
+[gen] alloc 7 item 51 correct elig=False 2.98s 'a4a30885-502a-4c89-948a-257e77601066\n\nKey'
+[gen] alloc 7 item 52 divergence elig=True 2.91s '12195193-6b41-4332-8614-6dcdacd2b919\n\nKey'
+[gen] alloc 7 item 53 divergence elig=True 2.79s 'f57abd94-2c33-4e49-b826-5c3acff82a74\n\nKey'
+[gen] alloc 7 item 54 correct elig=False 2.71s 'faa3d17a-dd86-4340-b1d3-f12cfcc08234\n\nKey'
+[gen] alloc 7 item 55 correct elig=False 2.78s 'de324d26-c197-4591-9fc0-8ecb8128bea2\n\nKey'
+[gen] alloc 7 item 56 divergence elig=True 2.98s '94a1903a-80d5-4fcb-8549-269555555555\n\nKey'
+[gen] alloc 7 item 57 correct elig=False 2.98s '800341b8-403a-4419-a2f9-17416c1a3960\n\nKey'
+[gen] alloc 7 item 58 correct elig=False 2.83s 'df7b0c5a-2928-4b3b-9c15-f35ad7c7da16\n\nKey'
+[gen] alloc 7 item 59 wrong_record elig=False 2.79s '899cf6fe-bb68-46fd-890e-d86d457ad58a\n\nKey'
+[gen] alloc 7 item 60 divergence elig=True 2.93s '486a8df5-4300-4f00-97d0-0a5c571a69cd\n\nKey'
+[gen] alloc 7 item 61 other_value elig=False 3.02s '5d05555f-459f-459f-859f-555f459f859f\n\nKey'
+[gen] alloc 7 item 62 divergence elig=True 2.94s 'c1a12c6b-4c4b-492b-b47b-822589999999\n\nKey'
+[gen] alloc 7 item 63 correct elig=False 2.82s '889f6bcd-888e-4442-a7c1-91b6228f4ccd\n\nKey'
+[gen] alloc 7 item 64 correct elig=False 2.83s 'a89f7ba9-3b3f-484a-80d2-efaa9690ee99\n\nKey'
+[gen] alloc 7 item 65 correct elig=False 2.82s '573ab1ed-0ed8-43f7-bc8c-688476cf308b\n\nKey'
+[gen] alloc 7 item 66 divergence elig=True 2.86s '4cfd66b2-cd76-4cfa-8838-346c6e1bd866\n\nKey'
+[gen] alloc 7 item 67 correct elig=False 2.93s '70b55830-2a33-4f37-817f-18ef2e4e5af0\n\nKey'
+[gen] alloc 7 item 68 divergence elig=True 2.82s 'fae04044-dfcb-4c56-b64c-305d696d89c4\n\nKey'
+[gen] alloc 7 item 69 correct elig=False 2.79s 'ec12ad1a-1acf-465d-9634-3c56f82ec426\n\nKey'
+[gen] alloc 7 item 70 divergence elig=True 2.78s 'e8faf960-01bf-4b2e-b1a1-f846916c1b91\n\nKey'
+[gen] alloc 7 item 71 other_value elig=False 3.01s '98555555-4555-4555-5555-555555555555\n\nKey'
+[gen] alloc 7 item 72 divergence elig=True 2.95s '9bd2c6ff-4d8c-4d8c-9c6c-555555555555\n\nKey'
+[gen] alloc 7 item 73 other_value elig=False 3.03s '75555555-4567-4567-8888-888888888888\n\nKey'
+[gen] alloc 7 item 74 other_value elig=False 3.01s '744a554f-459f-45a5-859f-455555555555\n\nKey'
+[gen] alloc 7 item 75 correct elig=False 2.73s 'b30342ad-dab6-49df-aa4a-06f8b8b960ba\n\nKey'
+[gen] alloc 7 item 76 correct elig=False 2.87s '5ee257cb-f4d0-4192-87b4-8eb48d2e82c3\n\nKey'
+[gen] alloc 7 item 77 correct elig=False 2.94s 'b81a63cc-60f1-439b-852c-8b0295b316d1\n\nKey'
+[gen] alloc 7 item 78 correct elig=False 2.78s '3888e34e-ddd4-449f-aecc-8032c39bab78\n\nKey'
+[gen] alloc 7 item 79 other_value elig=False 2.98s '9d77559f-4864-48f6-8051-56493198ba6d\n\nKey'
+[gen] alloc 7 item 80 correct elig=False 2.78s '5aac3ab9-cfb9-4a25-b48a-88e5c49c06c7\n\nKey'
+[gen] alloc 7 item 81 divergence elig=True 2.9s '264ea887-b319-42fa-863f-855555555555\n\nKey'
+[gen] alloc 7 item 82 correct elig=False 2.78s 'f2931418-7d79-4051-ba92-aab0bc0cd013\n\nKey'
+[gen] alloc 7 item 83 correct elig=False 2.81s 'a1708144-d5ac-41b8-8b61-6f22dd5f3fa2\n\nKey'
+[gen] alloc 7 item 84 divergence elig=True 2.74s 'd941ae4d-c7c5-4e5a-ac2e-51982bbda0a8\n\nKey'
+[gen] alloc 7 item 85 other_value elig=False 2.94s 'fca6559f-559f-4d6f-859f-555555555555\n\nKey'
+[gen] alloc 7 item 86 correct elig=False 2.91s '0c9bfb20-7a94-4cfb-9329-39cc7c68e77b\n\nKey'
+[gen] alloc 7 item 87 other_value elig=False 3.03s '5c455555-456f-456f-956f-956f956f956f\n\nKey'
+[gen] alloc 7 item 88 divergence elig=True 2.98s '9c2932d5-5b78-46f7-9679-9cd255555555\n\nKey'
+[gen] alloc 7 item 89 divergence elig=True 2.87s 'e8c4b2ca-4a9b-4de5-bd8f-855555555555\n\nKey'
+[gen] alloc 7 item 90 correct elig=False 2.9s '4bf9772f-8988-4e51-9184-b5a828f05fc5\n\nKey'
+[gen] alloc 7 item 91 correct elig=False 2.86s '17771bef-9389-43e7-b3a8-392677f99ab5\n\nKey'
+[gen] alloc 7 item 92 wrong_record elig=False 2.87s '7f543c32-4622-44e2-a228-92ae3b61bbed\n\nKey'
+[gen] alloc 7 item 93 correct elig=False 2.98s '19f0b201-438a-44e8-b404-699d23613824\n\nKey'
+[gen] alloc 7 item 94 divergence elig=True 2.91s '3e440509-efc4-4a84-8ea0-4f8c1df34c89\n\nKey'
+[gen] alloc 7 item 95 correct elig=False 2.9s '3a4ce818-56ff-4dcb-8c7f-9e05b7141a4d\n\nKey'
+[gen] alloc 7 item 96 other_value elig=False 2.99s 'b8f9559f-559f-459f-959f-555555555555\n\nKey'
+[gen] alloc 7 item 97 correct elig=False 2.98s '9d692a5a-29ae-4631-97c6-70a068e278b6\n\nKey'
+[gen] alloc 7 item 98 correct elig=False 2.86s 'aa6221bf-4471-4826-9eb2-10c157e31a33\n\nKey'
+[gen] alloc 7 item 99 wrong_record elig=False 2.71s '5c0a87da-d6cb-40bf-a665-d436e4e1cdbc\n\nKey'
+[gen] alloc 7 done 299s

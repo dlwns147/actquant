@@ -1,0 +1,6 @@
+{"run_id": "E-0057-sanity", "exp": "E-0057", "event": "launch", "launched": "2026-12-09T02:52:03+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "experiments/E-0057/results/logs/E-0057-sanity.log", "cmd": "python -u experiments/E-0057/code/sanity.py", "code_rev": "8dc6baacf5e921a7", "status": "running"}
+{"run_id": "E-0057-sanity", "event": "submitted", "pid": 96122, "host": "163f1ef530de"}
+{"run_id": "E-0057-smoke", "exp": "E-0057", "event": "launch", "launched": "2026-12-09T02:52:03+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "experiments/E-0057/results/logs/E-0057-smoke.log", "cmd": "python -u experiments/E-0057/code/run57.py --length 8192 --n 1 --out experiments/E-0057/results/smoke/raw && python -u experiments/E-0057/code/run57.py --length 32768 --n 1 --out experiments/E-0057/results/smoke/raw", "code_rev": "8dc6baacf5e921a7", "status": "running"}
+{"run_id": "E-0057-smoke", "event": "submitted", "pid": 96138, "host": "163f1ef530de"}
+{"run_id": "E-0057-smoke", "event": "end", "status": "done", "rc": 0, "start": 1796784723, "end": 1796784850}
+{"run_id": "E-0057-sanity", "event": "end", "status": "done", "rc": 0, "start": 1796784723, "end": 1796785053}

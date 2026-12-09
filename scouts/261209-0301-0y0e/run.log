@@ -1,0 +1,3 @@
+weight vs KV-cache vs recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B / 4B): which weights form the attention keys and the recurrent state's keys (GDN in_proj q/k, attention W_q / W_k, conv1d, gates) and whether their weight rounding or the stored cache / state causes retrieval and reasoning errors, at matched resident bytes against published hybrid quantizers (HybridQuant, GGA, PACE, STEPQuant) (thesis T-4): 15 papers, newest 2026-12, 19 searches -> scouts/261209-0301-0y0e/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...

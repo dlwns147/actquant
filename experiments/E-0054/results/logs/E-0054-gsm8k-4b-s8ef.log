@@ -34,3 +34,8 @@ seed 0 Kfp_Vfp_Sint8g128ef: 200 to do, 0 done
   problems 168/200 (408s/batch)
   problems 176/200 (408s/batch)
   problems 184/200 (344s/batch)
+  problems 192/200 (207s/batch)
+  problems 200/200 (170s/batch)
+seed 0 Kfp_Vfp_Sint8g128ef                acc=0.610 on 200 new problems
+done: /SSD/actquant_rloop/work/rloop/experiments/E-0054/results/gsm8k/4b_s8ef.jsonl
+EXIT 0 1796784625

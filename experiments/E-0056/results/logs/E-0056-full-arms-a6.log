@@ -23,3 +23,16 @@ QEFT CUDA kernel extension is not installed.
 [arms] alloc 6 item 27 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.5s
 [arms] alloc 6 item 32 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.1s
 [arms] alloc 6 item 37 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 16.9s
+[arms] alloc 6 item 42 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 15.2s
+[arms] alloc 6 item 49 r0=0 qkS=1 kG=0 kcG=1 kR=1 qkR=1 full_qk=1 r0rep=True 12.7s
+[arms] alloc 6 item 51 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 13.7s
+[arms] alloc 6 item 52 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 12.1s
+[arms] alloc 6 item 53 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 13.7s
+[arms] alloc 6 item 56 r0=0 qkS=0 kG=0 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 17.9s
+[arms] alloc 6 item 57 r0=0 qkS=1 kG=1 kcG=1 kR=1 qkR=0 full_qk=1 r0rep=True 18.2s
+[arms] alloc 6 item 73 r0=0 qkS=1 kG=1 kcG=0 kR=0 qkR=0 full_qk=1 r0rep=True 14.0s
+[arms] alloc 6 item 74 r0=0 qkS=0 kG=0 kcG=1 kR=0 qkR=1 full_qk=1 r0rep=True 18.2s
+[arms] alloc 6 item 80 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 15.8s
+[arms] alloc 6 item 88 r0=0 qkS=0 kG=0 kcG=0 kR=0 qkR=0 full_qk=0 r0rep=True 13.5s
+[arms] alloc 6 item 94 r0=0 qkS=1 kG=1 kcG=1 kR=0 qkR=0 full_qk=1 r0rep=True 14.7s
+[arms] alloc 6 done 428s

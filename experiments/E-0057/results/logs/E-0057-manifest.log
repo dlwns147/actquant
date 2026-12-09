@@ -1,0 +1,37 @@
+{
+ "n": 400,
+ "per_length": {
+  "8192": 200,
+  "32768": 200
+ },
+ "n_ctx_range": {
+  "8192": [
+   7416,
+   8049
+  ],
+  "32768": [
+   31941,
+   32629
+  ]
+ },
+ "positions": {
+  "8192": {
+   "first": 67,
+   "middle": 66,
+   "last": 67
+  },
+  "32768": {
+   "first": 72,
+   "middle": 65,
+   "last": 63
+  }
+ },
+ "n_adj_single_token": 115,
+ "n_ani_single_token": 79,
+ "distinct_text_sha": 400,
+ "distinct_ids_sha": 400,
+ "e47_prompts": 264,
+ "text_hash_overlap_with_e47": 0,
+ "record_key_overlap_with_e47": 0,
+ "manifest_sha256": "c4f07b44f3e41981ac0fa9892ce91f6adb80f5e501b7283c995c26fedb0c67ef"
+}

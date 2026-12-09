@@ -97,3 +97,12 @@ QEFT CUDA kernel extension is not installed.
 [gen] alloc 1 item 89 other_value elig=False 2.96s '0c55559c-455c-4234-9019-5d33d86489ef\n\nOkay'
 [gen] alloc 1 item 90 divergence elig=True 3.0s '7f5a96d5-7b2e-41f2-8759-6c5529555555\n\nOkay'
 [gen] alloc 1 item 91 other_value elig=False 3.98s '1c66250a-bf8d-4541-94b2-94b2-94b2-94b2-94b2-94b2-9'
+[gen] alloc 1 item 92 divergence elig=True 3.17s '52a6ac82-6d4f-45c9-8d08-3370-944464446444\n\nThe'
+[gen] alloc 1 item 93 other_value elig=False 3.02s '9c5c459c-455c-447c-97c5-455c459c455c\n\nThe'
+[gen] alloc 1 item 94 other_value elig=False 2.97s '5c47263a-16c0-4d81-b013-7c5555555555\n\nThe'
+[gen] alloc 1 item 95 other_value elig=False 3.01s '080a988b-372c-4941-8122-965c55855585\n\nOkay'
+[gen] alloc 1 item 96 divergence elig=True 2.94s '435ceff0-136e-44f4-9505-540555555555\n\nThe'
+[gen] alloc 1 item 97 divergence elig=True 2.94s '8b9d88a5-597f-423e-bc31-1fdd5f011e14\n\nThe'
+[gen] alloc 1 item 98 correct elig=False 2.82s '1f140ab0-5a97-43bf-adc8-368a562a6bd8\n\nThe'
+[gen] alloc 1 item 99 correct elig=False 2.88s 'fc297403-9167-4314-8788-d6d470111937\n\nKey'
+[gen] alloc 1 done 303s
