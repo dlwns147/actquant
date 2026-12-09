@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-09 12:11 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 13:18 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 66 · closed 63 (abandoned 9, done 21, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 9, infeasible 6, kill 10, pass 1, win 1) · running jobs 15 · measured GPU-h 248.8 · claims 152 · graveyard 169 · open decisions 9
+Experiments 66 · closed 64 (abandoned 9, done 21, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 4 · measured GPU-h 264.7 · claims 152 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-09T13:20 | [E-0064](experiments/E-0064/) | **hold** | hold / hold | 4B (decides): R=0.80 [0.63,1.01] Weyl-8 recovers EF-8's gain over RTN-8 but caps more (0.580 vs 0.513+0.05) -> HOLD; parser item 1001 credited -> R=0.79. 2B: R… |
 | 2026-12-09T11:40 | [E-0065](experiments/E-0065/) | **done** | none /  | Feasibility for C-0152 (Qwen3.5-2B, KV only, GSM8K-train dev 100, 4096 cap): (a) FP-KV2 gap +0.12 greedy/sampled (lower bounds 0.04); (b) KIVI K groups share D… |
 | 2026-12-09T10:50 | [E-0062](experiments/E-0062/) | **done** | none / unscorable | T-1 ground truth on gs15 (Qwen3-8B, E-0022 pool: 42 configs + fp16, 6 HELMET tasks x 100 items, AWQ table). Reproduces A100 rankings (Kendall 0.80-0.95 per tas… |
 | 2026-12-09T10:00 | [E-0061](experiments/E-0061/) | **done** | none / unscorable | Engineering matrix, Qwen3.5-2B, standard W (AWQ+GPTQ g128; GDN a/b gates, conv1d, norms, embed, head BF16) x attention KV {16,4,3,2} x state S8EF. MK-NIAH 16K … |
@@ -84,8 +85,7 @@ Experiments 66 · closed 63 (abandoned 9, done 21, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasi… |  |  | – | ✓ | running | – | – | 16 (7 running) |
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error f… |  | small, on E-0063's validated arms (arms.py RTN-8 / Weyl-8 / EF-8 / EF-6+2 / PACE-4/8; packed tensors, | ✓ | ✓ | running | – | – | 52 (8 running) |
+| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasi… |  |  | – | ✓ | running | – | – | 16 (4 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -187,6 +187,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1315-hybrid-alloc-QkQ0 (codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation) | [0 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/codex.md) | [2 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/claude.md) (lit-lit 2) | – | – | 0 |
 | 261209-1059-hybrid-reason-THsu (claude=literature codex=observations | areas: Mamba; SSM; reasoning; long generation; bit allocation) | [0 gaps](scouts/261209-1059-hybrid-reason-THsu/codex.md) (bridge 1) | [2 gaps](scouts/261209-1059-hybrid-reason-THsu/claude.md) (bridge 2) | [claude](scouts/261209-1059-hybrid-reason-THsu/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1059-hybrid-reason-THsu/gate_codex.md): 1 / 0 / 1 / 1 | claude: strong 1, incremental 1; codex: strong 3; split 1 | 0 |
 | 261209-1047-t1-mech-aGro (codex=literature claude=observations | areas: retrieval head; copy; induction; long context; HELMET) | [0 gaps](scouts/261209-1047-t1-mech-aGro/codex.md) (lit-open 1) | [1 gaps](scouts/261209-1047-t1-mech-aGro/claude.md) (bridge 1) | [claude](scouts/261209-1047-t1-mech-aGro/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1047-t1-mech-aGro/gate_codex.md): 1 / 0 / 0 / 1 | claude: incremental 1; codex: strong 1, incremental 1; split 1 | 0 |
 | 261209-1043-pi-t1-QPLL | – | – | [claude](scouts/261209-1043-pi-t1-QPLL/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1043-pi-t1-QPLL/gate_codex.md): 0 / 0 / 0 / 1 | claude: incremental 1; codex: incremental 1; split 0 | 0 |
@@ -216,9 +217,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261208-2127-prGv (codex=literature claude=observations | areas: search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length) | new input: E-0050 scored (observations changed); areas not in the last three batches; idle GPUs (user 12-09: propose and test gap ideas)) | [0 gaps](scouts/261208-2127-prGv/codex.md) | [3 gaps](scouts/261208-2127-prGv/claude.md) (bridge 3) | [claude](scouts/261208-2127-prGv/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261208-2127-prGv/gate_codex.md): 0 / 0 / 2 / 1 | claude: moderate 1, incremental 1; codex: strong 2, incremental 1; split 1 | C-0147 |
 | 261208-1019-avJo (codex=literature claude=observations | areas: linear attention; hybrid; state space; Mamba; recurrent state; DeltaNet) | [0 gaps](scouts/261208-1019-avJo/codex.md) | [2 gaps](scouts/261208-1019-avJo/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261208-1019-avJo/gate_claude.md): 0 / 0 / 2 / 0<br>[codex](scouts/261208-1019-avJo/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 2; codex: strong 2; split 0 | C-0145, C-0146 |
 | 261208-1013-lit-hybrid | – | – | – | – | 0 |
-| 261207-1654-vyme (claude=literature codex=observations | areas: KV cache; pruning; rotation; long-context; position) | [0 gaps](scouts/261207-1654-vyme/codex.md) (bridge 1) | [1 gaps](scouts/261207-1654-vyme/claude.md) (bridge 1) | [claude](scouts/261207-1654-vyme/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261207-1654-vyme/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | C-0144 |
 
-Last 30 batches: 84 gate verdicts, 8 PASS, 15 candidates the two gates split on, 7 adopted.
+Last 30 batches: 80 gate verdicts, 8 PASS, 14 candidates the two gates split on, 6 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -226,9 +226,9 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | – | – | – | 0.23 |
+| [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | – | – | – | 4.24 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
-| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | – | – | – | 8.52 |
+| [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | hold | hold | pass (hold) | 20.48 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
 | [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |
 | [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | done | none | pass (unscorable) | 8.57 |

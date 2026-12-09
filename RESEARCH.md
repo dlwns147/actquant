@@ -8,10 +8,10 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (13:15): GPUs 0,1,3,4 -> E-0066 RUNNING (ETA ~13:30; silent logs = expected 'stalled') -> decisions row fixes the T-4 reasoning protocol -> T-4 allocation prereg (related-work baselines). GPUs 2,5,6,7 idle: no gated question ready; scout batch scouts/261209-1315-hybrid-alloc-QkQ0 (T-4 state/KV/W allocation) running to fill them. T-1 dry x3 -> Q-013 (T-4 first).
+- Runs (13:25): GPUs 0,1,4 -> E-0066 4B jobs RUNNING (2B done) -> finalize -> decisions row fixes the T-4 reasoning protocol -> T-4 allocation prereg. GPUs 2,3,5,6,7 idle: scout QkQ0 gave 2 T-4 candidates (K1 GDN vs Mamba-2 state fragility, K2 Weyl vs PW-S8/PACE buffers at 4 b); Codex gate running -> Claude gate -> prereg on adoption. T-1 dry x3 -> Q-013.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- E-0064 (C-0151) SCORED 13:10, not final (audit_1 Codex blind running + Q-012 parser list): 4B R=0.80 [0.63,1.01] but weyl8 cap 0.580 > ef8 0.513+0.05 -> HOLD; 2B R=0.13 (KILL-level, secondary, cap-dominated FP 0.167/83% capped). pace48 (6.44 b) = weyl8 on 4B, > on 2B; ef62 (EF at matched bytes) < rtn8 both. Next: audit -> close (C-0151 stays hypothesized on HOLD).
+- E-0064 (C-0151) CLOSED 13:20 HOLD (audit_1 pass): 4B R=0.80 [0.63,1.01], cap rule fails; 2B R=0.13 under cap-dominated protocol. Errors = unfinished thinking at cap. ef62<rtn8; pace48~weyl8 at fewer bytes. C-0151 stays hypothesized.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010), FwXU 1 (C-0151), lus3 0, 0vRt 0, kstk 0, NhL4 0.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
@@ -24,6 +24,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0064 HOLD (audit pass): Weyl-8 recovers 80% of EF-8 on 4B but caps more; GDN state quant changes termination (unfinished thinking), not arithmetic; matched-byte EF < RTN; PACE48 ~ Weyl-8.
 - E-0065 feasibility: KV2 Jensen bias = group-constant offset (7-15% of perturbation), corrections ~0 -> C-0152 parked; 2B GSM8K@4K cap-dominated.
 - E-0062 done (audit pass): within-cap J rho -0.25..0.39 per task (pooled 0.6-0.8 is the cap effect); memory bytes > J in 10/12; only 10-37% of within-cap pairs separable at 100 items.
 - E-0061 done (audit pass, descriptive): 2B standard W4/KV3 ~ref; W3 and KV2 keep retrieval, collapse GSM8K; AWQ+GPTQ >> RTN.

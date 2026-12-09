@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0064: Weyl-8 vs EF-8 recovery on GDN integer states (C-0151). Fix round exec_5: ready for the pre-launch check
 
@@ -159,3 +159,22 @@ Details, tests and the branch table: results/smoke/smoke.md (top section). Summa
 Real-output branch counts (115 closed-think completions, 2,955 numeric tokens; E-0063 dev 6 arms, E-0064 smoke + dev re-check): final token currency 6, percent 3, LaTeX frac 1, sign 1, fraction / leading point / scientific / undefined 0; anywhere in the span currency 588, LaTeX 38, percent 35, sign 11, fraction 4, others 0. Old vs new scorer disagree on 0 of 115 completions. Rescore: smoke unchanged, dev rtn8 6, ef8 23 (0 changed rows); dev gate +0.425 [0.25, 0.60] pass. score.py on the smoke: problems [], hold, lock_ok true. Nothing launched; no job ran (no GPU needed).
 - 2026-12-09 exec_5 (fix round after launch_4.md): scorer.py (currency sign, None-valued tokens, exact equality); test_numbers.py (+25 cases, one expectation flipped), test_scorer.py (+4); new code/branch_count.py and code/scorer_exec4.py (frozen exec_4 scorer, used only by branch_count.py for the old/new comparison); rescored results/smoke/raw and results/dev_recheck (no generation); reran dev_check.py, aggregate.py, score.py. Changed: code/{scorer,test_numbers,test_scorer}.py, code/{branch_count,scorer_exec4}.py (new), results/smoke/{smoke.md,tests_*_exec5.log,rescore_exec5.json,branch_count_exec5.json,score.out,score.json,aggregate.log,per_unit.jsonl,outputs.jsonl,metrics.json,table.md,raw/*}, results/dev_recheck/{*.jsonl,*.info.json,dev_check.json,rescore_exec5.json,*.exec3.jsonl}, report.md. Nothing outside E-0064.
 - Cleanup (exec_5): deleted results/smoke/raw/*.exec3.jsonl (old smoke rows, identical scores). No processes, no temp files, no __pycache__ left.
+
+## Score (PI, 13:20): HOLD (computed hold; audit_1 pass, auditor hold)
+4B (decides): R = 0.802 [0.631, 1.011] (Weyl recovers 73 of EF-8's 91 extra correct over RTN-8); recovery thresholds met,
+cap rule NOT met (weyl8 cap 0.580 vs ef8 0.513 + 0.05: 20 excess caps vs 15 allowed) -> HOLD. Parser sensitivity
+(audit_1): item 1001 "2:00 pm" (gold 2) scored wrong for 4B EF-8; crediting it gives R = 0.7935, decision unchanged.
+2B (secondary): R = 0.125 [-0.098, 0.333] (KILL-level) but FP itself caps on 83% at 4,096 (protocol blocker, E-0066).
+
+## Breakdown and outputs
+| model | rtn8 | weyl8 | ef8 (24.4 b) | ef62 (8.4 b) | pace48 (formula 6.4-6.7 b) | fp |
+|---|---|---|---|---|---|---|
+| 4B acc / cap | .177 / .82 | .420 / .58 | .480 / .51 | .107 / .89 | .427 / .57 | .470 / .53 |
+| 2B acc / cap | .033 / .97 | .050 / .95 | .167 / .83 | .010 / .99 | .110 / .89 | .167 / .83 |
+- Failure type: almost every wrong answer is cap_open_think (thinking not finished at 4,096); wrong_number <= 2 per arm.
+  The arms differ in whether the model terminates, not in final arithmetic.
+- Signals: entropy and top-2 margin separate correct from wrong in every arm (4B margin ~8.5 vs ~4); RTN-8 / EF-6+2
+  raise repeat ratio (0.13 vs 0.08-0.09 at 4B), i.e. looping-like continuation.
+- EF at matched bytes (ef62) is below RTN-8 on both models: EF's benefit needs the 16-bit residual (24 b total).
+- PACE48 equals Weyl-8 on 4B (-0.007 [-0.07, 0.06]) and beats it on 2B (+0.06 [0.02, 0.10]) at fewer formula bytes.
+- No arm's resident bytes are verified in a packed live cache (PACE formula; all arms hold a dequantized float state).

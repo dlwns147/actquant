@@ -1,1 +1,6 @@
 recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation: 21 papers, newest 2026-12, 40 searches -> scouts/261209-1315-hybrid-alloc-QkQ0/literature.md
+searches +3, refs 2, papers 2 -> map 287 rows
+searches +2, refs 1, papers 1 -> map 288 rows
+searches +5, refs 7, papers 7 -> map 288 rows
+searches +2, refs 4, papers 4 -> map 288 rows
+ended 13:17: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1315-hybrid-alloc-QkQ0

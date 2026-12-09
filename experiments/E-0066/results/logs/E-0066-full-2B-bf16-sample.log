@@ -21,3 +21,6 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 {"b0": 0, "n": 50, "wall_s": 2845.025647878647, "gen_tokens": 956786, "steps": 32768, "prompt_len": 130, "peak_mem_GiB": 24.957674026489258}
+{"b0": 50, "n": 50, "wall_s": 2629.534898042679, "gen_tokens": 907669, "steps": 32768, "prompt_len": 126, "peak_mem_GiB": 24.955185890197754}
+{"model": "/SSD/huggingface/Qwen/Qwen3.5-2B", "model_tag": "2B", "cell": "bf16", "mode": "think", "decoder": "sample", "max_new": 32768, "bs": 50, "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "prompt_tail_example": " put your final answer within \\boxed{}.<|im_end|>\n<|im_start|>assistant\n<think>\n", "n": 100, "wall_s": 5474.560545921326, "acc_at_max_new": 0.67, "cap_rate_at_max_new": 0.33}
+EXIT 0 1796821964
