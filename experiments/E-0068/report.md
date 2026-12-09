@@ -136,3 +136,4 @@ Changed files: code/finalize68.py, results/smoke/{tables.md,metrics.json,per_uni
 ## PI note (15:03)
 E-0068-think-a4 (queued behind a3 on GPU 1, never started) was ended as `abandoned` and relaunched unchanged on the
 idle GPU 7 as E-0068-think-a4-g7 (same command, same code; pid 285802). Outputs land in the same results/raw/gsm.
+- PI 15:20: queued (never started) jobs moved to idle GPUs: think-a3 -> GPU 5 (-g5), think-a6 -> GPU 6 (-g6), lc-mk16k -> GPU 2 (-g2), lc-lk16k -> GPU 5 (-g5). think-a1 moved to GPU 2 then killed after ~2 min (E-0067 chain-g2 started its 46 GB HE+ step there: OOM risk; empty output, resumable) and requeued as think-a1-g2b after chain-g2's pid. Old ids carry `abandoned` end lines.

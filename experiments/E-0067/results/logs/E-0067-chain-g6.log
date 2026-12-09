@@ -27,3 +27,6 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"batch": 20, "arm": "gga+pw-weyl", "T": 2048, "wall_s": 282.1, "kl_mean": 0.011628096923232079, "first_div_median": 57.0, "err_ck_mean": [0.22273574769496918, 0.2958804965019226, 0.3215877413749695, NaN]}
 {"batch": 40, "arm": "fp", "T": 2048, "wall_s": 70.5, "kl_mean": 0.0, "first_div_median": -1.0, "err_ck_mean": [NaN, NaN, NaN, NaN]}
 {"batch": 40, "arm": "gga+pw-rtn", "T": 2048, "wall_s": 276.0, "kl_mean": 0.00738708907738328, "first_div_median": 69.0, "err_ck_mean": [0.1698831021785736, 0.2292306125164032, 0.23983268439769745, NaN]}
+{"batch": 40, "arm": "gga+pw-weyl", "T": 2048, "wall_s": 283.3, "kl_mean": 0.011531827971339226, "first_div_median": 55.0, "err_ck_mean": [0.2150789201259613, 0.29281026124954224, 0.30650007724761963, NaN]}
+done {'fp': 211.6706473827362, 'gga+pw-rtn': 826.1617081165314, 'gga+pw-weyl': 847.9698264598846}
+EXIT 0 1796828837
