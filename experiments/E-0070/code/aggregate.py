@@ -1,0 +1,285 @@
+"""E-0070 aggregate: raw streams -> per-document window excess, T / R / F_rm / F_car per source and window with the
+registered paired bootstrap, pricing and carrier labels, claim verdict; per_unit.jsonl, metrics.json, outputs.jsonl.
+
+usage: python code/aggregate.py --raw 4b=<dir> [--raw 2b=<dir>] --clock results/clock.json --out <dir>
+                                [--docs <ids .pt for examples>] [--sources pg19,freelaw]
+Registered (prereg 'Primary metric and rule'):
+  E_x (per doc) = mean over post-release steps W of nll_x - nll_fp; W in units of the model's clock h:
+  W20_40 = [20h, 40h) primary; W2_5, W5_10, W10_20 secondary (bounds round(k h), relative to T_r).
+  Per source s: T = mean E_pert; R = mean E_pert - mean E_kvswap; F_rm = 1 - mean E_kvswap / mean E_pert;
+  F_car = mean E_recip / mean E_pert. Paired bootstrap over documents within source: 10,000 resamples,
+  numpy default_rng(70001) (a fresh generator for every model / family / window / source), percentile 2.5 / 97.5,
+  ratios per resample.
+  Pricing: PRICE = T lo > tau and R lo > tau; NO-PRICE = T hi < tau or R hi < tau; else UNRESOLVED. tau = 0.002.
+  Carrier (only when T lo > 0): DOMINANT-KV = F_rm lo >= .5 and F_car lo >= .3; RECURRENT = F_rm hi < .25 and
+  F_car hi < .25; REDUNDANT = F_rm hi < .25 and F_car lo >= .3; else MIXED. T lo <= 0: no carrier label, the paired
+  removal R and the reciprocal mean E_recip are reported in nats/token with intervals.
+  Claim (4B, W20_40, family pert): WIN = PRICE and DOMINANT-KV on both sources; KILL = NO-PRICE on both; else HOLD.
+  The same rule is reported (never deciding) for every other window, the 2B level and the wpert family.
+Per-unit decision flags (score.py rows): verdict_win_flag / verdict_kill_flag, group 'all', one line per 4B panel
+document, value = the claim's flag (1 / 0), by {model, source}.
+"""
+import argparse
+import glob
+import json
+import math
+import os
+
+import numpy as np
+
+TAU = 0.002
+TR = 1024
+NBOOT, BSEED = 10000, 70001
+FAMILIES = {"pert": ("pert", "kvswap", "recip"), "wpert": ("wpert", "wkvswap", "wrecip")}
+WINDOWS = ("W20_40", "W2_5", "W5_10", "W10_20")
+
+
+def load1(raw):
+    fs = sorted(glob.glob(os.path.join(raw, "batch*.npz")), key=lambda f: int(f.split("batch")[-1][:-4]))
+    zs = [np.load(f) for f in fs]
+    keys = set().union(*[set(z.files) for z in zs])
+    out = {}
+    for k in keys:
+        out[k] = np.concatenate([z[k] for z in zs if k in z.files])    # noop_*: first batch only (its leading rows)
+    out["docs"] = np.concatenate([z["docs"] for z in zs])
+    return out, json.load(open(os.path.join(raw, "run.json")))
+
+
+def load(raws):
+    """raws = 'dirA+dirB' (the main and w processes of one model): merged; their fp streams must be identical."""
+    parts = [load1(r) for r in raws.split("+")]
+    D, run = dict(parts[0][0]), dict(parts[0][1])
+    run["timing"] = list(run["timing"])
+    D["_fp_equal_across_processes"] = None
+    for d2, r2 in parts[1:]:
+        assert list(d2["docs"]) == list(D["docs"]) and r2["S"] == run["S"], "processes ran different documents / horizons"
+        D["_fp_equal_across_processes"] = bool(np.array_equal(d2["fp.nll"], D["fp.nll"], equal_nan=True)
+                                               and np.array_equal(d2["fp.argmax"], D["fp.argmax"]))
+        for k, v in d2.items():
+            if k not in D:
+                D[k] = v
+        run["timing"] += [dict(t, stream=t["stream"] + ("" if t["stream"] != "fp" else "(dup)")) for t in r2["timing"]]
+        run["max_mem_gb"] = max(run["max_mem_gb"], r2["max_mem_gb"])
+    return D, run
+
+
+def boot_stats(ep, ek, er, seed=BSEED):
+    """ep, ek, er [n] per-doc E of the perturbed stream, its kvswap and its recip (paired)."""
+    n = len(ep)
+    pt = dict(T=ep.mean(), K=ek.mean(), C=er.mean())
+    pt.update(R=pt["T"] - pt["K"], F_rm=1 - pt["K"] / pt["T"], F_car=pt["C"] / pt["T"])
+    out = dict(n=int(n))
+    if n < 2:
+        for k, v in pt.items():
+            out[k] = dict(value=float(v), lo=None, hi=None)
+        return out
+    rng = np.random.default_rng(seed)
+    i = rng.integers(0, n, (NBOOT, n))
+    T, K, C = ep[i].mean(1), ek[i].mean(1), er[i].mean(1)
+    bs = dict(T=T, K=K, C=C, R=T - K, F_rm=1 - K / T, F_car=C / T)
+    for k, v in pt.items():
+        lo, hi = np.quantile(bs[k], [.025, .975])
+        out[k] = dict(value=float(v), lo=float(lo), hi=float(hi))
+    out["n_neg_pert"] = int((ep < 0).sum())
+    return out
+
+
+def labels(st):
+    T, R, Fr, Fc = st["T"], st["R"], st["F_rm"], st["F_car"]
+    if T["lo"] is None:
+        return dict(pricing="UNRESOLVED", carrier=None, no_tail=None)
+    if T["lo"] > TAU and R["lo"] > TAU:
+        pricing = "PRICE"
+    elif T["hi"] < TAU or R["hi"] < TAU:
+        pricing = "NO-PRICE"
+    else:
+        pricing = "UNRESOLVED"
+    if T["lo"] > 0:
+        if Fr["lo"] >= .5 and Fc["lo"] >= .3:
+            carrier = "DOMINANT-KV"
+        elif Fr["hi"] < .25 and Fc["hi"] < .25:
+            carrier = "RECURRENT"
+        elif Fr["hi"] < .25 and Fc["lo"] >= .3:
+            carrier = "REDUNDANT"
+        else:
+            carrier = "MIXED"
+    else:
+        carrier = None             # report R and E_recip in nats (st['R'], st['C'])
+    return dict(pricing=pricing, carrier=carrier, no_tail=bool(T["hi"] < TAU))
+
+
+def claim(lab):
+    """lab {source: labels} for the two registered sources."""
+    srcs = ("pg19", "freelaw")
+    if not all(s in lab for s in srcs):
+        return dict(verdict="HOLD", reason="a registered source is missing", win=0, kill=0)
+    win = all(lab[s]["pricing"] == "PRICE" and lab[s]["carrier"] == "DOMINANT-KV" for s in srcs)
+    kill = all(lab[s]["pricing"] == "NO-PRICE" for s in srcs)
+    v = "WIN" if win else "KILL" if kill else "HOLD"
+    note = None
+    if v == "HOLD" and all(lab[s]["pricing"] == "PRICE" for s in srcs):
+        note = "priceable but not dominant"
+    return dict(verdict=v, win=int(win), kill=int(kill), note=note,
+                per_source={s: lab[s] for s in srcs})
+
+
+def win_bounds(h, k1, k2):
+    return int(round(k1 * h)), int(round(k2 * h))
+
+
+def wmean(x, a, b):
+    return np.nanmean(x[:, TR + a:TR + b], 1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", action="append", required=True, help="<model>=<raw dir>")
+    ap.add_argument("--clock", required=True)
+    ap.add_argument("--panel", default="", help="panel.json (source of every doc); default: from run.json meta")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--docs", default="", help="ids .pt for quoted examples (optional)")
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    clock = json.load(open(a.clock))
+    KS = {"W20_40": (20, 40), "W2_5": (2, 5), "W5_10": (5, 10), "W10_20": (10, 20)}
+    M = dict(tau=TAU, nboot=NBOOT, boot_seed=BSEED, models={})
+    per_unit, outputs = [], []
+    examples = {}
+    for spec in a.raw:
+        m, raw = spec.split("=", 1)
+        D, run = load(raw)
+        h = clock[m]["h"]
+        docs = [str(x) for x in D["docs"]]
+        meta = {x["doc"]: x for x in run["docs"]}
+        src = np.array([meta[d]["source"] for d in docs])
+        S = run["S"]
+        W = {k: win_bounds(h, *v) for k, v in KS.items()}
+        for k, (lo, hi) in W.items():
+            assert TR + hi <= S, f"{m}: window {k} {lo, hi} past the decode horizon S={S}"
+        fp = D["fp.nll"]
+        streams = [s for s in ("pert", "kvswap", "recip", "wpert", "wkvswap", "wrecip") if f"{s}.nll" in D]
+        ex = {s: D[f"{s}.nll"] - fp for s in streams}
+        flips = {s: (D[f"{s}.argmax"] != D["fp.argmax"]).astype(float) for s in streams}
+        MM = dict(h=h, S=S, windows=W, n_docs=len(docs), sources={s: int((src == s).sum()) for s in sorted(set(src))},
+                  streams=streams, gpu=run["gpu"], max_mem_gb=run["max_mem_gb"], batch=run.get("batch"))
+        # sanity
+        san = {}
+        for nm, ref in (("noop_fp", "fp"), ("noop_pert", "pert")):
+            if f"{nm}.nll" in D:
+                k = len(D[f"{nm}.nll"])
+                x, y = D[f"{nm}.nll"][:, TR:], D[f"{ref}.nll"][:k, TR:]
+                ok = np.isfinite(x)
+                san[nm] = dict(docs=k, steps=int(ok[0].sum()), identical=bool(np.array_equal(x[ok], y[ok])),
+                               max_abs_diff=float(np.abs(x[ok] - y[ok]).max()))
+        san["fp_equal_across_processes"] = D["_fp_equal_across_processes"]
+        san["step0_excess_pert_maxabs"] = float(np.abs(ex["pert"][:, 0]).max())
+        if "wpert" in ex:
+            san["step0_excess_wpert_maxabs"] = float(np.abs(ex["wpert"][:, 0]).max())
+        san["splice_nan_before_TR"] = bool(np.isnan(D["kvswap.nll"][:, :TR]).all())
+        MM["sanity"] = san
+        # per-doc window excess
+        E = {s: {w: wmean(ex[s], *W[w]) for w in W} for s in streams}
+        Epre = {s: np.nanmean(ex[s][:, :TR], 1) for s in streams if s in ("pert", "wpert")}
+        # stats + labels
+        tab = {}
+        for fam, (sp, sk, sr) in FAMILIES.items():
+            if sp not in E:
+                continue
+            for w in W:
+                for s in sorted(set(src)):
+                    sel = src == s
+                    st = boot_stats(E[sp][w][sel], E[sk][w][sel], E[sr][w][sel])
+                    st["labels"] = labels(st)
+                    tab.setdefault(fam, {}).setdefault(w, {})[s] = st
+                st = boot_stats(E[sp][w], E[sk][w], E[sr][w])
+                st["labels"] = labels(st)
+                tab[fam][w]["all (pooled, reported only)"] = st
+        MM["stats"] = tab
+        MM["claim_by_window"] = {fam: {w: claim({s: tab[fam][w][s]["labels"] for s in tab[fam][w]}) for w in W}
+                                 for fam in tab}
+        # failure types in W20_40 (token counts) and per-window flip rates / margins
+        a0, b0 = W["W20_40"]
+        ft = {}
+        for s in streams:
+            e = ex[s][:, TR + a0:TR + b0]
+            fl = flips[s][:, TR + a0:TR + b0]
+            mg = D[f"{s}.margin"][:, TR + a0:TR + b0].astype(float)
+            mfp = D["fp.margin"][:, TR + a0:TR + b0].astype(float)
+            ft[s] = dict(tokens=int(e.size), excess_gt_1=int((e > 1).sum()), excess_lt_m1=int((e < -1).sum()),
+                         excess_gt_01=int((e > .1).sum()), excess_lt_m01=int((e < -.1).sum()),
+                         argmax_flips=int(fl.sum()), flip_rate=float(fl.mean()),
+                         flips_where_fp_margin_lt1=int((fl * (mfp < 1)).sum()),
+                         mean_margin=float(np.nanmean(mg)), mean_margin_fp=float(np.nanmean(mfp)),
+                         per_source={x: dict(flip_rate=float(fl[src == x].mean()), excess_gt_1=int((e[src == x] > 1).sum()))
+                                     for x in sorted(set(src))})
+        MM["failure_types_W20_40"] = ft
+        tm = run["timing"]
+        per = {}
+        for t in tm:
+            if t["steps"]:
+                per.setdefault(t["stream"], []).append(t["sec"] / (t["B"] * t["steps"]) * 1e3)
+        MM["cost"] = dict(ms_per_doc_step={k: float(np.mean(v)) for k, v in per.items()},
+                          total_sec=float(sum(t["sec"] for t in tm)))
+        M["models"][m] = MM
+        # per_unit lines
+        for s in streams:
+            for w in W:
+                for j, d in enumerate(docs):
+                    per_unit.append(dict(metric=f"E_{w}", group=s, unit=f"{m}:{d}", value=float(E[s][w][j]),
+                                         by=dict(model=m, source=str(src[j]))))
+        if m == "4b":
+            c = M["models"]["4b"]["claim_by_window"]["pert"]["W20_40"]
+            for flag in ("win", "kill"):
+                for j, d in enumerate(docs):
+                    per_unit.append(dict(metric=f"verdict_{flag}_flag", group="all", unit=f"{m}:{d}", value=float(c[flag]),
+                                         by=dict(model=m, source=str(src[j]))))
+        # outputs.jsonl
+        for j, d in enumerate(docs):
+            for s in ["fp"] + streams:
+                nll = D[f"{s}.nll"][j]
+                r = dict(model=m, doc=d, source=str(src[j]), stream=s, n_tokens=int(np.isfinite(nll).sum()),
+                         nll_mean_pre=float(np.nanmean(nll[:TR])) if np.isfinite(nll[:TR]).any() else None,
+                         nll_mean_post=float(np.nanmean(nll[TR:])),
+                         margin_mean_W20_40=float(np.nanmean(D[f"{s}.margin"][j, TR + a0:TR + b0].astype(float))),
+                         arrays=f"{raw} ({s}.nll/.margin/.argmax, row {j})")
+                if s != "fp":
+                    r.update({f"E_{w}": float(E[s][w][j]) for w in W})
+                    r.update(excess_pre=float(Epre[s][j]) if s in Epre else None,
+                             flips_W20_40=int(flips[s][j, TR + a0:TR + b0].sum()),
+                             worst_step_W20_40=int(TR + a0 + np.nanargmax(ex[s][j, TR + a0:TR + b0])),
+                             worst_excess_W20_40=float(np.nanmax(ex[s][j, TR + a0:TR + b0])))
+                outputs.append(r)
+        # examples: per stream, doc with the largest / smallest E_W20_40, its worst token in the window
+        if a.docs:
+            import torch
+            from transformers import AutoTokenizer
+            tok = AutoTokenizer.from_pretrained(os.environ["M4B"])
+            dd = torch.load(a.docs)
+            row = {x["doc"]: i for i, x in enumerate(dd["meta"])}
+            P = 4096
+            for s in streams:
+                for kind, j in (("largest", int(np.nanargmax(E[s]["W20_40"]))), ("smallest", int(np.nanargmin(E[s]["W20_40"])))):
+                    st = int(TR + a0 + np.nanargmax(ex[s][j, TR + a0:TR + b0]))
+                    ids = dd["ids"][row[docs[j]]]
+                    examples.setdefault(m, []).append(dict(
+                        stream=s, kind=kind, doc=docs[j], E_W20_40=float(E[s]["W20_40"][j]), step=st,
+                        context=tok.decode(ids[P + st - 15:P + st + 1]), target=tok.decode(ids[P + st + 1:P + st + 2]),
+                        nll_fp=float(fp[j, st]), nll_x=float(D[f"{s}.nll"][j, st]),
+                        margin_fp=float(D["fp.margin"][j, st]), margin_x=float(D[f"{s}.margin"][j, st]),
+                        argmax_fp=tok.decode([int(D["fp.argmax"][j, st])]), argmax_x=tok.decode([int(D[f"{s}.argmax"][j, st])])))
+    M["examples"] = examples
+    if "4b" in M["models"]:
+        M["claim"] = M["models"]["4b"]["claim_by_window"]["pert"]["W20_40"]
+        M["revival_record_W5_10"] = M["models"]["4b"]["claim_by_window"]["pert"]["W5_10"]
+    with open(os.path.join(a.out, "per_unit.jsonl"), "w") as f:
+        for r in per_unit:
+            f.write(json.dumps(r) + "\n")
+    with open(os.path.join(a.out, "outputs.jsonl"), "w") as f:
+        for r in outputs:
+            f.write(json.dumps(r) + "\n")
+    json.dump(M, open(os.path.join(a.out, "metrics.json"), "w"), indent=1, default=float)
+    print(json.dumps(dict(claim=M.get("claim"), sanity={m: mm["sanity"] for m, mm in M["models"].items()}), indent=1))
+
+
+if __name__ == "__main__":
+    main()

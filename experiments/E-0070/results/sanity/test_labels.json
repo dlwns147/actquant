@@ -1,0 +1,251 @@
+{
+ "price_dominant": {
+  "expected": [
+   "PRICE",
+   "DOMINANT-KV",
+   false
+  ],
+  "got": [
+   "PRICE",
+   "DOMINANT-KV",
+   false
+  ],
+  "pass_": true
+ },
+ "price_recurrent": {
+  "expected": [
+   "PRICE",
+   "RECURRENT",
+   false
+  ],
+  "got": [
+   "PRICE",
+   "RECURRENT",
+   false
+  ],
+  "pass_": true
+ },
+ "price_redundant": {
+  "expected": [
+   "PRICE",
+   "REDUNDANT",
+   false
+  ],
+  "got": [
+   "PRICE",
+   "REDUNDANT",
+   false
+  ],
+  "pass_": true
+ },
+ "price_mixed": {
+  "expected": [
+   "PRICE",
+   "MIXED",
+   false
+  ],
+  "got": [
+   "PRICE",
+   "MIXED",
+   false
+  ],
+  "pass_": true
+ },
+ "noprice_T_hi_below": {
+  "expected": [
+   "NO-PRICE",
+   "MIXED",
+   true
+  ],
+  "got": [
+   "NO-PRICE",
+   "MIXED",
+   true
+  ],
+  "pass_": true
+ },
+ "noprice_R_hi_below": {
+  "expected": [
+   "NO-PRICE",
+   "MIXED",
+   false
+  ],
+  "got": [
+   "NO-PRICE",
+   "MIXED",
+   false
+  ],
+  "pass_": true
+ },
+ "unresolved_T_straddles": {
+  "expected": [
+   "UNRESOLVED",
+   "DOMINANT-KV",
+   false
+  ],
+  "got": [
+   "UNRESOLVED",
+   "DOMINANT-KV",
+   false
+  ],
+  "pass_": true
+ },
+ "unresolved_R_straddles": {
+  "expected": [
+   "UNRESOLVED",
+   "DOMINANT-KV",
+   false
+  ],
+  "got": [
+   "UNRESOLVED",
+   "DOMINANT-KV",
+   false
+  ],
+  "pass_": true
+ },
+ "negative_T": {
+  "expected": [
+   "NO-PRICE",
+   null,
+   true
+  ],
+  "got": [
+   "NO-PRICE",
+   null,
+   true
+  ],
+  "pass_": true
+ },
+ "T_lo_zero_exact": {
+  "expected": [
+   "UNRESOLVED",
+   null,
+   false
+  ],
+  "got": [
+   "UNRESOLVED",
+   null,
+   false
+  ],
+  "pass_": true
+ },
+ "boundary_Frm_lo_eq_.5": {
+  "expected": [
+   "PRICE",
+   "DOMINANT-KV",
+   false
+  ],
+  "got": [
+   "PRICE",
+   "DOMINANT-KV",
+   false
+  ],
+  "pass_": true
+ },
+ "claim_WIN": {
+  "expected": [
+   "WIN",
+   1,
+   0,
+   null
+  ],
+  "got": [
+   "WIN",
+   1,
+   0,
+   null
+  ],
+  "pass_": true
+ },
+ "claim_KILL": {
+  "expected": [
+   "KILL",
+   0,
+   1,
+   null
+  ],
+  "got": [
+   "KILL",
+   0,
+   1,
+   null
+  ],
+  "pass_": true
+ },
+ "claim_KILL_negative_T": {
+  "expected": [
+   "KILL",
+   0,
+   1,
+   null
+  ],
+  "got": [
+   "KILL",
+   0,
+   1,
+   null
+  ],
+  "pass_": true
+ },
+ "claim_HOLD_one_source": {
+  "expected": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "got": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "pass_": true
+ },
+ "claim_HOLD_price_not_dominant": {
+  "expected": [
+   "HOLD",
+   0,
+   0,
+   "priceable but not dominant"
+  ],
+  "got": [
+   "HOLD",
+   0,
+   0,
+   "priceable but not dominant"
+  ],
+  "pass_": true
+ },
+ "claim_HOLD_unresolved": {
+  "expected": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "got": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "pass_": true
+ },
+ "claim_HOLD_missing_source": {
+  "expected": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "got": [
+   "HOLD",
+   0,
+   0,
+   null
+  ],
+  "pass_": true
+ },
+ "all_pass": true
+}

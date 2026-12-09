@@ -1,0 +1,179 @@
+{
+ "2b": {
+  "h": 124.0,
+  "D": 5376,
+  "S_total": 6400,
+  "n_docs": 32,
+  "docs": [
+   "pg19-53",
+   "pg19-8270",
+   "pg19-11988",
+   "pg19-14113",
+   "pg19-21148",
+   "pg19-21161",
+   "pg19-22811",
+   "pg19-22985",
+   "pg19-30713",
+   "pg19-32885",
+   "pg19-33053",
+   "pg19-33608",
+   "pg19-37789",
+   "pg19-45228",
+   "pg19-51449",
+   "pg19-60946",
+   "freelaw-48",
+   "freelaw-54",
+   "freelaw-113",
+   "freelaw-380",
+   "freelaw-442",
+   "freelaw-639",
+   "freelaw-686",
+   "freelaw-990",
+   "freelaw-1187",
+   "freelaw-1206",
+   "freelaw-1353",
+   "freelaw-2156",
+   "freelaw-2283",
+   "freelaw-2462",
+   "freelaw-2592",
+   "freelaw-2601"
+  ],
+  "clock_steps": 2048,
+  "per_head_median": [
+   1.0,
+   773.0,
+   216.0,
+   1.0,
+   5.0,
+   312.0,
+   597.0,
+   92.0,
+   966.0,
+   63.0,
+   238.5,
+   1.0,
+   123.0,
+   1.0,
+   1038.0,
+   125.0
+  ],
+  "n_censored_heads": 0,
+  "per_doc_head_censored_frac": 0.0,
+  "windows": {
+   "W20_40": [
+    2480,
+    4960
+   ],
+   "W2_5": [
+    248,
+    620
+   ],
+   "W5_10": [
+    620,
+    1240
+   ],
+   "W10_20": [
+    1240,
+    2480
+   ]
+  }
+ },
+ "4b": {
+  "h": 59.5,
+  "D": 5376,
+  "S_total": 6400,
+  "n_docs": 32,
+  "docs": [
+   "pg19-53",
+   "pg19-8270",
+   "pg19-11988",
+   "pg19-14113",
+   "pg19-21148",
+   "pg19-21161",
+   "pg19-22811",
+   "pg19-22985",
+   "pg19-30713",
+   "pg19-32885",
+   "pg19-33053",
+   "pg19-33608",
+   "pg19-37789",
+   "pg19-45228",
+   "pg19-51449",
+   "pg19-60946",
+   "freelaw-48",
+   "freelaw-54",
+   "freelaw-113",
+   "freelaw-380",
+   "freelaw-442",
+   "freelaw-639",
+   "freelaw-686",
+   "freelaw-990",
+   "freelaw-1187",
+   "freelaw-1206",
+   "freelaw-1353",
+   "freelaw-2156",
+   "freelaw-2283",
+   "freelaw-2462",
+   "freelaw-2592",
+   "freelaw-2601"
+  ],
+  "clock_steps": 2048,
+  "per_head_median": [
+   21.5,
+   1.0,
+   65.0,
+   96.0,
+   1.0,
+   792.5,
+   3.0,
+   9.0,
+   70.0,
+   113.0,
+   907.5,
+   943.0,
+   1.0,
+   1.0,
+   38.0,
+   31.0,
+   137.0,
+   152.5,
+   906.5,
+   1037.5,
+   1.0,
+   1.0,
+   286.0,
+   263.5,
+   2.0,
+   2.0,
+   190.5,
+   136.5,
+   54.0,
+   315.5,
+   1.0,
+   1.0
+  ],
+  "n_censored_heads": 0,
+  "per_doc_head_censored_frac": 0.0,
+  "windows": {
+   "W20_40": [
+    1190,
+    2380
+   ],
+   "W2_5": [
+    119,
+    298
+   ],
+   "W5_10": [
+    298,
+    595
+   ],
+   "W10_20": [
+    595,
+    1190
+   ]
+  }
+ },
+ "D_max": 5376,
+ "min_tokens_eligible": 10497,
+ "note": "eligibility uses the larger D of the two models so that one frozen panel serves both; +1 token for the last teacher-forced target"
+}

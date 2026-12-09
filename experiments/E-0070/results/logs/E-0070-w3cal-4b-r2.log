@@ -1,0 +1,31 @@
+START 1796833777 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:59,  7.18it/s]Loading weights:   8%|▊         | 34/426 [00:00<00:02, 164.54it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:01, 215.26it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:01, 238.89it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:01, 236.88it/s]Loading weights:  36%|███▌      | 153/426 [00:00<00:01, 263.18it/s]Loading weights:  47%|████▋     | 200/426 [00:00<00:00, 315.98it/s]Loading weights:  55%|█████▌    | 235/426 [00:00<00:00, 323.94it/s]Loading weights:  63%|██████▎   | 268/426 [00:01<00:00, 288.73it/s]Loading weights:  70%|██████▉   | 298/426 [00:01<00:00, 286.26it/s]Loading weights:  77%|███████▋  | 328/426 [00:01<00:00, 279.60it/s]Loading weights:  84%|████████▍ | 357/426 [00:01<00:00, 274.80it/s]Loading weights:  90%|█████████ | 385/426 [00:01<00:00, 253.85it/s]Loading weights:  97%|█████████▋| 413/426 [00:01<00:00, 256.65it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 258.13it/s]
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292535 > 262144). Running this sequence through the model will result in indexing errors
+ * Split into 497 blocks
+16:30:05 calib (128, 2048) tokens 262144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+16:30:06 kwargs keys {0: ['attention_mask', 'cache', 'position_embeddings', 'position_ids'], 3: ['attention_mask', 'cache', 'position_embeddings', 'position_ids']}
+gptq groupsize : 128
+time 0.82
+error 41.465171813964844
+gptq groupsize : 128
+time 0.46
+error 214561.28125
+gptq groupsize : 128
+time 0.45
+error 121905.765625
+gptq groupsize : 128
+time 0.45
+error 10144.6015625
+gptq groupsize : 128
+time 0.45
+error 8703.79296875
+gptq groupsize : 128
+time 1.66
+error 26.92245864868164
+16:30:17 layer 0 gdn 10.1s block_rel_mse 0.0111 {'out_proj': (None, 0.00258, 0.01429), 'in_proj_qkv': (0.1, 0.00522, 0.01388), 'in_proj_z': (0.1, 0.0084, 0.0224), 'gate_proj': (0.45, 0.01827, 0.03331), 'up_proj': (0.45, 0.02325, 0.04184), 'down_proj': (0.45, 0.02197, 0.0355)}
+16:30:17 saved results/qweights/4b/w3_L1.safetensors 6 linears 34.9s
+EXIT 0 1796833818

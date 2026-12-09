@@ -1,0 +1,31 @@
+START 1796833612 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:48,  6.52it/s]Loading weights:  14%|█▍        | 46/320 [00:00<00:01, 217.74it/s]Loading weights:  27%|██▋       | 87/320 [00:00<00:00, 285.76it/s]Loading weights:  39%|███▉      | 125/320 [00:00<00:00, 316.01it/s]Loading weights:  52%|█████▏    | 167/320 [00:00<00:00, 346.68it/s]Loading weights:  64%|██████▍   | 204/320 [00:00<00:00, 350.37it/s]Loading weights:  78%|███████▊  | 248/320 [00:00<00:00, 374.08it/s]Loading weights:  90%|█████████ | 288/320 [00:00<00:00, 380.42it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 330.03it/s]
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292535 > 262144). Running this sequence through the model will result in indexing errors
+ * Split into 497 blocks
+16:27:21 calib (128, 2048) tokens 262144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+16:27:23 kwargs keys {0: ['attention_mask', 'cache', 'position_embeddings', 'position_ids'], 3: ['attention_mask', 'cache', 'position_embeddings', 'position_ids']}
+gptq groupsize : 128
+time 18.77
+error 177.11692810058594
+gptq groupsize : 128
+time 18.61
+error 167361.03125
+gptq groupsize : 128
+time 10.44
+error 49165.73046875
+gptq groupsize : 128
+time 9.53
+error 18783.4453125
+gptq groupsize : 128
+time 9.53
+error 11823.8359375
+gptq groupsize : 128
+time 24.85
+error 57.47467041015625
+16:29:07 layer 0 gdn 103.7s block_rel_mse 0.05496 {'out_proj': (None, 0.01804, 0.06872), 'in_proj_qkv': (0.05, 0.00548, 0.01273), 'in_proj_z': (0.05, 0.0101, 0.02353), 'gate_proj': (0.35, 0.01586, 0.0292), 'up_proj': (0.35, 0.02538, 0.0497), 'down_proj': (0.3, 0.02424, 0.03811)}
+16:29:07 saved results/qweights/2b/w3_L1.safetensors 6 linears 129.0s
+EXIT 0 1796833749

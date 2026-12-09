@@ -1,0 +1,162 @@
+{
+ "A_WIN": {
+  "expected_verdict": "WIN",
+  "verdict": "WIN",
+  "expected": {
+   "pg19": {
+    "T": 0.01,
+    "R": 0.007,
+    "F_rm": 0.7,
+    "F_car": 0.7
+   },
+   "freelaw": {
+    "T": 0.01,
+    "R": 0.007,
+    "F_rm": 0.7,
+    "F_car": 0.7
+   }
+  },
+  "actual": {
+   "pg19": {
+    "T": 0.009999996051192284,
+    "R": 0.006999996956437826,
+    "F_rm": 0.6999999284744263,
+    "F_car": 0.7000004649162292,
+    "labels": {
+     "pricing": "PRICE",
+     "carrier": "DOMINANT-KV",
+     "no_tail": false
+    }
+   },
+   "freelaw": {
+    "T": 0.01000000536441803,
+    "R": 0.0070000095292925835,
+    "F_rm": 0.700000524520874,
+    "F_car": 0.6999992728233337,
+    "labels": {
+     "pricing": "PRICE",
+     "carrier": "DOMINANT-KV",
+     "no_tail": false
+    }
+   }
+  },
+  "flags": {
+   "verdict_win_flag": [
+    1.0
+   ],
+   "verdict_kill_flag": [
+    0.0
+   ]
+  },
+  "values_ok": true,
+  "flags_ok": true,
+  "pass_": true
+ },
+ "B_KILL": {
+  "expected_verdict": "KILL",
+  "verdict": "KILL",
+  "expected": {
+   "pg19": {
+    "T": 0.001,
+    "R": 0.0005,
+    "F_rm": 0.5,
+    "F_car": 0.5
+   },
+   "freelaw": {
+    "T": 0.001,
+    "R": 0.0005,
+    "F_rm": 0.5,
+    "F_car": 0.5
+   }
+  },
+  "actual": {
+   "pg19": {
+    "T": 0.000999998301267624,
+    "R": 0.0005000032833777368,
+    "F_rm": 0.5000041723251343,
+    "F_car": 0.5000063180923462,
+    "labels": {
+     "pricing": "NO-PRICE",
+     "carrier": "MIXED",
+     "no_tail": true
+    }
+   },
+   "freelaw": {
+    "T": 0.0009999952744692564,
+    "R": 0.0004999946104362607,
+    "F_rm": 0.49999696016311646,
+    "F_car": 0.5000025629997253,
+    "labels": {
+     "pricing": "NO-PRICE",
+     "carrier": "MIXED",
+     "no_tail": true
+    }
+   }
+  },
+  "flags": {
+   "verdict_win_flag": [
+    0.0
+   ],
+   "verdict_kill_flag": [
+    1.0
+   ]
+  },
+  "values_ok": true,
+  "flags_ok": true,
+  "pass_": true
+ },
+ "C_HOLD_negT": {
+  "expected_verdict": "HOLD",
+  "verdict": "HOLD",
+  "expected": {
+   "pg19": {
+    "T": 0.01,
+    "R": 0.007,
+    "F_rm": 0.7,
+    "F_car": 0.7
+   },
+   "freelaw": {
+    "T": -0.001,
+    "R": -0.0005,
+    "F_rm": 0.5,
+    "F_car": -0.5
+   }
+  },
+  "actual": {
+   "pg19": {
+    "T": 0.010000000707805157,
+    "R": 0.00699999462813139,
+    "F_rm": 0.6999994516372681,
+    "F_car": 0.7000004053115845,
+    "labels": {
+     "pricing": "PRICE",
+     "carrier": "DOMINANT-KV",
+     "no_tail": false
+    }
+   },
+   "freelaw": {
+    "T": -0.0010000027250498533,
+    "R": -0.0005000021774321795,
+    "F_rm": 0.5000008344650269,
+    "F_car": -0.5000013113021851,
+    "labels": {
+     "pricing": "NO-PRICE",
+     "carrier": null,
+     "no_tail": true
+    }
+   }
+  },
+  "flags": {
+   "verdict_win_flag": [
+    0.0
+   ],
+   "verdict_kill_flag": [
+    0.0
+   ]
+  },
+  "values_ok": true,
+  "flags_ok": true,
+  "pass_": true
+ },
+ "all_pass": true
+}

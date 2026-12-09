@@ -13,3 +13,6 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"b0": 100, "n": 50, "wall_s": 1231.8810029029846, "gen_tokens": 282516, "steps": 16384, "prompt_len": 134, "peak_mem_GiB": 37.150386810302734}
 {"b0": 150, "n": 50, "wall_s": 1231.2183864116669, "gen_tokens": 316828, "steps": 16384, "prompt_len": 142, "peak_mem_GiB": 37.16337585449219}
 {"b0": 200, "n": 50, "wall_s": 1231.9286189079285, "gen_tokens": 298538, "steps": 16384, "prompt_len": 147, "peak_mem_GiB": 37.171494007110596}
+{"b0": 250, "n": 50, "wall_s": 1232.3187308311462, "gen_tokens": 344185, "steps": 16384, "prompt_len": 164, "peak_mem_GiB": 37.19909429550171}
+{"arm": "a0", "desc": "BF16 W, BF16 KV, FP32 state", "arm_spec": {"w": 16, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 50, "split": "test", "weights": {"key": "bf16", "n_linears": 200}, "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "mem_cap_gib": "56", "n": 300, "wall_s": 7928.290644645691, "acc": 0.8266666666666667, "cap_rate": 0.14333333333333334}
+EXIT 0 1796833503

@@ -1,0 +1,713 @@
+{
+ "tau": 0.002,
+ "nboot": 10000,
+ "boot_seed": 70001,
+ "models": {
+  "4b": {
+   "h": 59.5,
+   "S": 6400,
+   "windows": {
+    "W20_40": [
+     1190,
+     2380
+    ],
+    "W2_5": [
+     119,
+     298
+    ],
+    "W5_10": [
+     298,
+     595
+    ],
+    "W10_20": [
+     595,
+     1190
+    ]
+   },
+   "n_docs": 80,
+   "sources": {
+    "freelaw": 40,
+    "pg19": 40
+   },
+   "streams": [
+    "pert",
+    "kvswap",
+    "recip"
+   ],
+   "gpu": "none",
+   "max_mem_gb": 0,
+   "batch": null,
+   "sanity": {
+    "step0_excess_pert_maxabs": 0.0,
+    "splice_nan_before_TR": true
+   },
+   "stats": {
+    "pert": {
+     "W20_40": {
+      "freelaw": {
+       "n": 40,
+       "T": {
+        "value": 0.0009999952744692564,
+        "lo": 0.0008706214255653321,
+        "hi": 0.0011249630071688444
+       },
+       "K": {
+        "value": 0.0005000006640329957,
+        "lo": 0.00042130259244004263,
+        "hi": 0.0005778203019872307
+       },
+       "C": {
+        "value": 0.0005000001983717084,
+        "lo": 0.0004153703644988127,
+        "hi": 0.0005854840608662925
+       },
+       "R": {
+        "value": 0.0004999946104362607,
+        "lo": 0.00035419172927504406,
+        "hi": 0.000645537147647701
+       },
+       "F_rm": {
+        "value": 0.49999696016311646,
+        "lo": 0.3922539234161377,
+        "hi": 0.591555118560791
+       },
+       "F_car": {
+        "value": 0.5000025629997253,
+        "lo": 0.402315554022789,
+        "hi": 0.6205987602472305
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": "MIXED",
+        "no_tail": true
+       }
+      },
+      "pg19": {
+       "n": 40,
+       "T": {
+        "value": 0.000999998301267624,
+        "lo": 0.0008813668900984339,
+        "hi": 0.001118830149061978
+       },
+       "K": {
+        "value": 0.0004999950178898871,
+        "lo": 0.0004345598863437772,
+        "hi": 0.000564868884976022
+       },
+       "C": {
+        "value": 0.0005000054952688515,
+        "lo": 0.0004401779384352267,
+        "hi": 0.000559745088685304
+       },
+       "R": {
+        "value": 0.0005000032833777368,
+        "lo": 0.00035432135773589836,
+        "hi": 0.0006455287060816772
+       },
+       "F_rm": {
+        "value": 0.5000041723251343,
+        "lo": 0.3943071782588959,
+        "hi": 0.5896402552723885
+       },
+       "F_car": {
+        "value": 0.5000063180923462,
+        "lo": 0.42243940085172654,
+        "hi": 0.5908588796854018
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": "MIXED",
+        "no_tail": true
+       }
+      },
+      "all (pooled, reported only)": {
+       "n": 80,
+       "T": {
+        "value": 0.0009999966714531183,
+        "lo": 0.000913156486058142,
+        "hi": 0.001086147312889807
+       },
+       "K": {
+        "value": 0.0004999978700652719,
+        "lo": 0.0004490806211833842,
+        "hi": 0.0005514773292816244
+       },
+       "C": {
+        "value": 0.0005000028759241104,
+        "lo": 0.0004477547023270745,
+        "hi": 0.0005515500204637646
+       },
+       "R": {
+        "value": 0.0004999988013878465,
+        "lo": 0.0003969422876252793,
+        "hi": 0.0006024931019055656
+       },
+       "F_rm": {
+        "value": 0.5000004768371582,
+        "lo": 0.42573014497756956,
+        "hi": 0.5632698327302933
+       },
+       "F_car": {
+        "value": 0.5000045299530029,
+        "lo": 0.4364345483481884,
+        "hi": 0.5698242738842964
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": "MIXED",
+        "no_tail": true
+       }
+      }
+     },
+     "W2_5": {
+      "freelaw": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "pg19": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "all (pooled, reported only)": {
+       "n": 80,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     },
+     "W5_10": {
+      "freelaw": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "pg19": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "all (pooled, reported only)": {
+       "n": 80,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     },
+     "W10_20": {
+      "freelaw": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "pg19": {
+       "n": 40,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      },
+      "all (pooled, reported only)": {
+       "n": 80,
+       "T": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "K": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "C": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "R": {
+        "value": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+       },
+       "F_rm": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "F_car": {
+        "value": NaN,
+        "lo": NaN,
+        "hi": NaN
+       },
+       "n_neg_pert": 0,
+       "labels": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     }
+    }
+   },
+   "claim_by_window": {
+    "pert": {
+     "W20_40": {
+      "verdict": "KILL",
+      "win": 0,
+      "kill": 1,
+      "note": null,
+      "per_source": {
+       "pg19": {
+        "pricing": "NO-PRICE",
+        "carrier": "MIXED",
+        "no_tail": true
+       },
+       "freelaw": {
+        "pricing": "NO-PRICE",
+        "carrier": "MIXED",
+        "no_tail": true
+       }
+      }
+     },
+     "W2_5": {
+      "verdict": "KILL",
+      "win": 0,
+      "kill": 1,
+      "note": null,
+      "per_source": {
+       "pg19": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       },
+       "freelaw": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     },
+     "W5_10": {
+      "verdict": "KILL",
+      "win": 0,
+      "kill": 1,
+      "note": null,
+      "per_source": {
+       "pg19": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       },
+       "freelaw": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     },
+     "W10_20": {
+      "verdict": "KILL",
+      "win": 0,
+      "kill": 1,
+      "note": null,
+      "per_source": {
+       "pg19": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       },
+       "freelaw": {
+        "pricing": "NO-PRICE",
+        "carrier": null,
+        "no_tail": true
+       }
+      }
+     }
+    }
+   },
+   "failure_types_W20_40": {
+    "pert": {
+     "tokens": 95200,
+     "excess_gt_1": 0,
+     "excess_lt_m1": 0,
+     "excess_gt_01": 0,
+     "excess_lt_m01": 0,
+     "argmax_flips": 0,
+     "flip_rate": 0.0,
+     "flips_where_fp_margin_lt1": 0,
+     "mean_margin": 1.0,
+     "mean_margin_fp": 1.0,
+     "per_source": {
+      "freelaw": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      },
+      "pg19": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      }
+     }
+    },
+    "kvswap": {
+     "tokens": 95200,
+     "excess_gt_1": 0,
+     "excess_lt_m1": 0,
+     "excess_gt_01": 0,
+     "excess_lt_m01": 0,
+     "argmax_flips": 0,
+     "flip_rate": 0.0,
+     "flips_where_fp_margin_lt1": 0,
+     "mean_margin": 1.0,
+     "mean_margin_fp": 1.0,
+     "per_source": {
+      "freelaw": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      },
+      "pg19": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      }
+     }
+    },
+    "recip": {
+     "tokens": 95200,
+     "excess_gt_1": 0,
+     "excess_lt_m1": 0,
+     "excess_gt_01": 0,
+     "excess_lt_m01": 0,
+     "argmax_flips": 0,
+     "flip_rate": 0.0,
+     "flips_where_fp_margin_lt1": 0,
+     "mean_margin": 1.0,
+     "mean_margin_fp": 1.0,
+     "per_source": {
+      "freelaw": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      },
+      "pg19": {
+       "flip_rate": 0.0,
+       "excess_gt_1": 0
+      }
+     }
+    }
+   },
+   "cost": {
+    "ms_per_doc_step": {
+     "fp": 0.001953125
+    },
+    "total_sec": 1.0
+   }
+  }
+ },
+ "examples": {},
+ "claim": {
+  "verdict": "KILL",
+  "win": 0,
+  "kill": 1,
+  "note": null,
+  "per_source": {
+   "pg19": {
+    "pricing": "NO-PRICE",
+    "carrier": "MIXED",
+    "no_tail": true
+   },
+   "freelaw": {
+    "pricing": "NO-PRICE",
+    "carrier": "MIXED",
+    "no_tail": true
+   }
+  }
+ },
+ "revival_record_W5_10": {
+  "verdict": "KILL",
+  "win": 0,
+  "kill": 1,
+  "note": null,
+  "per_source": {
+   "pg19": {
+    "pricing": "NO-PRICE",
+    "carrier": null,
+    "no_tail": true
+   },
+   "freelaw": {
+    "pricing": "NO-PRICE",
+    "carrier": null,
+    "no_tail": true
+   }
+  }
+ }
+}

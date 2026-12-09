@@ -1,0 +1,84 @@
+{
+ "bits": 3,
+ "group": 128,
+ "model": "/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B",
+ "quantizer": "AWQ scale search (n_grid 20, no clip) + GPTQ (asym, g128, percdamp 0.01, act_order False, static_groups False), sequential",
+ "calib": "pileval (mit-han-lab/pile-val-backup validation, shuffle seed 42, lines <= 512 tokens, concatenated, cut into blocks)",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "calib_tokens": 262144,
+ "awq_nsamples": 32,
+ "awq_tokens": 65536,
+ "keep_bf16": [
+  "linear_attn.in_proj_a",
+  "linear_attn.in_proj_b"
+ ],
+ "prereg_rev": "r2",
+ "layers": {
+  "0": {
+   "kind": "gdn",
+   "sec": 10.1,
+   "block_rel_mse": 0.011104081757366657,
+   "linears": {
+    "linear_attn.out_proj": {
+     "awq_ratio": null,
+     "rel_out_err": 0.0025812650565057993,
+     "rel_out_err_rtn": 0.01429037656635046,
+     "shape": [
+      2560,
+      4096
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.005220124498009682,
+     "rel_out_err_rtn": 0.013878929428756237,
+     "shape": [
+      8192,
+      2560
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.00839746743440628,
+     "rel_out_err_rtn": 0.02240280993282795,
+     "shape": [
+      4096,
+      2560
+     ]
+    },
+    "mlp.gate_proj": {
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.01827123388648033,
+     "rel_out_err_rtn": 0.03331367298960686,
+     "shape": [
+      9216,
+      2560
+     ]
+    },
+    "mlp.up_proj": {
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.023254485800862312,
+     "rel_out_err_rtn": 0.041844602674245834,
+     "shape": [
+      9216,
+      2560
+     ]
+    },
+    "mlp.down_proj": {
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.02196863479912281,
+     "rel_out_err_rtn": 0.03549524024128914,
+     "shape": [
+      2560,
+      9216
+     ]
+    }
+   }
+  }
+ },
+ "sec_total": 34.9,
+ "path": "results/qweights/4b/w3_L1.safetensors",
+ "n_linears": 6,
+ "bytes_file": 225444528
+}

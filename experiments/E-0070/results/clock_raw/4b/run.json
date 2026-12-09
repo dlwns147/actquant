@@ -1,0 +1,256 @@
+{
+ "model": "4b",
+ "mode": "clock",
+ "S": 2048,
+ "D": 0,
+ "TR": 1024,
+ "P": 4096,
+ "timing": [
+  {
+   "batch": 0,
+   "B": 32,
+   "stream": "prefill",
+   "steps": 0,
+   "sec": 18.26550579071045
+  },
+  {
+   "batch": 0,
+   "B": 32,
+   "stream": "fp",
+   "steps": 2048,
+   "sec": 116.79076385498047
+  }
+ ],
+ "resumed_batches": [],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "max_mem_gb": 40.945101261138916,
+ "wq": "",
+ "wq_rel_err": null,
+ "batch": 32,
+ "docs": [
+  {
+   "doc": "pg19-53",
+   "source": "pg19",
+   "pile_index": 53,
+   "n_tokens_full": 95088,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-8270",
+   "source": "pg19",
+   "pile_index": 8270,
+   "n_tokens_full": 160460,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-11988",
+   "source": "pg19",
+   "pile_index": 11988,
+   "n_tokens_full": 51000,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-14113",
+   "source": "pg19",
+   "pile_index": 14113,
+   "n_tokens_full": 91364,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-21148",
+   "source": "pg19",
+   "pile_index": 21148,
+   "n_tokens_full": 114498,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-21161",
+   "source": "pg19",
+   "pile_index": 21161,
+   "n_tokens_full": 113860,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-22811",
+   "source": "pg19",
+   "pile_index": 22811,
+   "n_tokens_full": 59974,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-22985",
+   "source": "pg19",
+   "pile_index": 22985,
+   "n_tokens_full": 89508,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-30713",
+   "source": "pg19",
+   "pile_index": 30713,
+   "n_tokens_full": 166392,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-32885",
+   "source": "pg19",
+   "pile_index": 32885,
+   "n_tokens_full": 102776,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-33053",
+   "source": "pg19",
+   "pile_index": 33053,
+   "n_tokens_full": 254468,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-33608",
+   "source": "pg19",
+   "pile_index": 33608,
+   "n_tokens_full": 231385,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-37789",
+   "source": "pg19",
+   "pile_index": 37789,
+   "n_tokens_full": 21124,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-45228",
+   "source": "pg19",
+   "pile_index": 45228,
+   "n_tokens_full": 67306,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-51449",
+   "source": "pg19",
+   "pile_index": 51449,
+   "n_tokens_full": 45528,
+   "split": "unit"
+  },
+  {
+   "doc": "pg19-60946",
+   "source": "pg19",
+   "pile_index": 60946,
+   "n_tokens_full": 121935,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-48",
+   "source": "freelaw",
+   "pile_index": 48,
+   "n_tokens_full": 6437,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-54",
+   "source": "freelaw",
+   "pile_index": 54,
+   "n_tokens_full": 11973,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-113",
+   "source": "freelaw",
+   "pile_index": 113,
+   "n_tokens_full": 9574,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-380",
+   "source": "freelaw",
+   "pile_index": 380,
+   "n_tokens_full": 6368,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-442",
+   "source": "freelaw",
+   "pile_index": 442,
+   "n_tokens_full": 8514,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-639",
+   "source": "freelaw",
+   "pile_index": 639,
+   "n_tokens_full": 7933,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-686",
+   "source": "freelaw",
+   "pile_index": 686,
+   "n_tokens_full": 9267,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-990",
+   "source": "freelaw",
+   "pile_index": 990,
+   "n_tokens_full": 7830,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-1187",
+   "source": "freelaw",
+   "pile_index": 1187,
+   "n_tokens_full": 11128,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-1206",
+   "source": "freelaw",
+   "pile_index": 1206,
+   "n_tokens_full": 7594,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-1353",
+   "source": "freelaw",
+   "pile_index": 1353,
+   "n_tokens_full": 17836,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-2156",
+   "source": "freelaw",
+   "pile_index": 2156,
+   "n_tokens_full": 18259,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-2283",
+   "source": "freelaw",
+   "pile_index": 2283,
+   "n_tokens_full": 9359,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-2462",
+   "source": "freelaw",
+   "pile_index": 2462,
+   "n_tokens_full": 10234,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-2592",
+   "source": "freelaw",
+   "pile_index": 2592,
+   "n_tokens_full": 13640,
+   "split": "unit"
+  },
+  {
+   "doc": "freelaw-2601",
+   "source": "freelaw",
+   "pile_index": 2601,
+   "n_tokens_full": 39898,
+   "split": "unit"
+  }
+ ]
+}
