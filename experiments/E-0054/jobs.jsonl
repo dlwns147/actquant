@@ -38,3 +38,5 @@
 {"run_id": "E-0054-gsm8k-2b-kv4", "status": "done", "rc": 0, "start": 1796774765, "end": 1796782153}
 {"run_id": "E-0054-gsm8k-2b-s8", "status": "done", "rc": 0, "start": 1796774765, "end": 1796782311}
 {"run_id": "E-0054-gsm8k-2b-s8ef", "status": "done", "rc": 0, "start": 1796774765, "end": 1796782376}
+{"run_id": "E-0054-gsm8k-4b-fp", "status": "done", "rc": 0, "start": 1796774749, "end": 1796784069}
+{"run_id": "E-0054-gsm8k-4b-kv4", "status": "done", "rc": 0, "start": 1796774749, "end": 1796784240}

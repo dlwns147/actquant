@@ -158,3 +158,22 @@ QEFT CUDA kernel extension is not installed.
 [run51] band_5.762_00 json 161/200 10594s exact fake/packed 80.0/82.0
 [run51] band_5.762_00 json 181/200 10708s exact fake/packed 92.0/94.0
 [run51] band_5.762_00 niah 1/100 10823s exact fake/packed 1.0/1.0
+[run51] band_5.762_00 niah 21/100 10971s exact fake/packed 21.0/21.0
+[run51] band_5.762_00 niah 41/100 11118s exact fake/packed 41.0/41.0
+[run51] band_5.762_00 niah 61/100 11266s exact fake/packed 61.0/61.0
+[run51] band_5.762_00 niah 81/100 11413s exact fake/packed 81.0/81.0
+[run51] band_5.762_00 done: {"build_s": 0.7704775333404541, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "band_5.762_00", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.1328125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.2184243202209473, "j_fake": {"n": 48, "mean": 0.05457169205571214, "nan": 0}, "j_packed": {"n": 48, "mean": 0.05457169205571214, "nan": 0}, "j_s": 44.504685401916504, "json_fake": {"n": 200, "mean": 0.535, "nan": 0}, "json_packed": {"n": 200, "mean": 0.545, "nan": 0}, "json_s": 1138.6943740844727, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 737.4319343566895, "seconds": 1922.625037908554}
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.37it/s]pseudo weight quantization...: 22it [00:00, 101.17it/s]pseudo weight quantization...: 33it [00:00, 97.81it/s] pseudo weight quantization...: 36it [00:00, 98.26it/s]
+[run51] band_5.762_01 sanity {"cfg": "band_5.762_01", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] band_5.762_01 j gov 4/16 11563s
+[run51] band_5.762_01 j gov 8/16 11571s
+[run51] band_5.762_01 j gov 12/16 11578s
+[run51] band_5.762_01 j gov 16/16 11586s
+[run51] band_5.762_01 j wiki 8/32 11589s
+[run51] band_5.762_01 j wiki 16/32 11593s
+[run51] band_5.762_01 j wiki 24/32 11597s
+[run51] band_5.762_01 j wiki 32/32 11600s
+[run51] band_5.762_01 json 1/200 11606s exact fake/packed 1.0/1.0
+[run51] band_5.762_01 json 21/200 11720s exact fake/packed 14.0/14.0
+[run51] band_5.762_01 json 41/200 11834s exact fake/packed 26.0/26.0
+[run51] band_5.762_01 json 61/200 11948s exact fake/packed 36.0/36.0
