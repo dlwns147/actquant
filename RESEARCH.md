@@ -3,7 +3,7 @@
 Updated: 2026-12-09 13:00 KST
 
 ## Now
-- Method in use: kit 939f7b0 (5052e9a: live search via -c web_search; failed Codex calls fail loudly; a dry batch is not a stop — next batch same wake while a lane idles) + 48b2d8a (12-09 18:00: gate novelty check with live search; PARK must name one missing fact + its cheapest measurement; review probes; light launch checks only on code change; audits only where a decision rests; buffer count in Now before a scout batch) (methods.md backfill; Q-011 parks C-0139/0140); site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
+- Method in use: kit c0bcc00 (6598085: next batch prepared while a gate runs; preregs quote the gate shown / open; launch recheck after any fix; buffer = distinct first tests per idle lane; 5052e9a: live search via -c web_search; failed Codex calls fail loudly; a dry batch is not a stop — next batch same wake while a lane idles) + 48b2d8a (12-09 18:00: gate novelty check with live search; PARK must name one missing fact + its cheapest measurement; review probes; light launch checks only on code change; audits only where a decision rests; buffer count in Now before a scout batch) (methods.md backfill; Q-011 parks C-0139/0140); site gs15-nas (container 163f1ef530de, Cursor session; /SSD/actquant -> /SSD/actquant_rloop/work
   symlink = same checkout). Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1 RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh.
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in

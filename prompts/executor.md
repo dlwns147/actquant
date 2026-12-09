@@ -14,9 +14,9 @@ failure types, real examples) and the model's signals (logits, margins, probabil
 them. A claim holds only where the breakdown supports it; say where it fails.
 
 ## Rules
-**Probe call** (the call id is `pN`; there is no lock and no full run): measure only the fact the brief names, on
-development units, with the least code; write `results/probes/pN.md` (the fact, the number, how it was measured);
-never run evaluation units or report a result on the question. End with `status: probed`.
+**Probe call** (the call id is `pN`; there is no lock and no full run): rules 0 and 7 and the prereg's budget do not
+apply; use the brief's development units, resources and cap. Measure only the fact the brief names, with the least code; write `results/probes/pN.md` (the fact, the number, how it was measured);
+never run evaluation units or report a result on the question. End `pN.md` with `status: probed` (or `failed` and why).
 0. **First**, if `experiments/{E}/report.md` does not exist, copy `templates/report.md` there (`status: running`);
    if it exists (a later call), continue it. Update it at every milestone. A turn or budget limit can end you at any point; the report on disk is all the PI gets.
 1. **Never edit `prereg.md` or `prereg.lock`** (the lock is the prereg's sha256). If the prereg cannot run as written,

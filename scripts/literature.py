@@ -65,6 +65,14 @@ def month(r: dict) -> str:
 
 
 def add(a) -> None:
+    import fcntl
+    LIT.mkdir(parents=True, exist_ok=True)
+    with open(LIT / ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        _add(a)
+
+
+def _add(a) -> None:
     text = Path(a.answer).read_text(encoding="utf-8", errors="replace")
     data = block(text)
     if not any(data.get(k) for k in ("searches", "refs", "papers")):

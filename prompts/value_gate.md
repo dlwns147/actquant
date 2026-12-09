@@ -57,9 +57,10 @@ Give two separate judgments:
   two different decisions its possible values would trigger; if every value leads to the same decision, or the
   answer is already known (a near-duplicate, a known remedy), it is REJECT, not PARK.
 Most candidates in a typical batch are incremental or superficial; say so. The PI decides and records any override.
-End with exactly one block:
+End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
+format (searches / refs / papers) so they are filed:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "..."}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "..."}
 ```
 `class`: strong | moderate | incremental | superficial.
