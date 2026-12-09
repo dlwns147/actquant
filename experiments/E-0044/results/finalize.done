@@ -1,0 +1,3 @@
+finalized 2026-12-09T01:15:05+00:00
+E-0044-full (gen a0-a9, select, panel a0-a9; code/full.sh)
+E-0044-smoke7-tf5 (results/heads: FP16 (torch.float16) head identification, global top-N ta, FP16 sanity; tf5 on gs15)

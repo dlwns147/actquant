@@ -22,3 +22,7 @@ seed 0 Kfp_Vfp_Sint8g128: 200 to do, 0 done
   problems 72/200 (307s/batch)
   problems 80/200 (305s/batch)
   problems 88/200 (305s/batch)
+  problems 96/200 (306s/batch)
+  problems 104/200 (306s/batch)
+  problems 112/200 (306s/batch)
+  problems 120/200 (305s/batch)

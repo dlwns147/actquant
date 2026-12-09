@@ -47,3 +47,27 @@ QEFT CUDA kernel extension is not installed.
 [panel] alloc 8 item 26 done 11.0s
 [panel] alloc 8 item 31 done 11.7s
 [panel] alloc 8 item 35 done 11.5s
+[panel] alloc 8 item 39 done 15.1s
+[panel] alloc 8 item 42 done 14.7s
+[panel] alloc 8 item 43 done 11.0s
+[panel] alloc 8 item 45 done 11.5s
+[panel] alloc 8 item 46 done 14.3s
+[panel] alloc 8 item 53 done 12.2s
+[panel] alloc 8 item 60 done 13.7s
+[panel] alloc 8 item 63 done 15.9s
+[panel] alloc 8 item 64 done 11.2s
+[panel] alloc 8 item 65 done 13.1s
+[panel] alloc 8 item 66 done 10.8s
+[panel] alloc 8 item 68 done 11.4s
+[panel] alloc 8 item 69 done 14.2s
+[panel] alloc 8 item 70 done 14.5s
+[panel] alloc 8 item 71 done 13.1s
+[panel] alloc 8 item 73 done 15.3s
+[panel] alloc 8 item 75 done 13.3s
+[panel] alloc 8 item 80 done 11.9s
+[panel] alloc 8 item 84 done 12.9s
+[panel] alloc 8 item 90 done 14.7s
+[panel] alloc 8 item 93 done 12.6s
+[panel] alloc 8 item 94 done 13.7s
+[panel] alloc 8 item 99 done 10.3s
+[panel] alloc 8 done 408s

@@ -1,0 +1,10 @@
+cp: cannot stat 'scouts/261209-0121-Gw3u/literature.md': No such file or directory
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+searches +5, refs 12, papers 12 -> map 186 rows
+efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1): 25 papers, newest 2026-12, 16 searches -> scouts/261209-0121-Gw3u/literature.md
+cp: cannot create regular file 'scouts/261209-0121-Gw3u/pk_codex/': Not a directory
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+scripts/kit.sh: line 61: cd: /SSD/actquant_rloop/work/rloop/scouts/261209-0121-Gw3u/pk_claude: No such file or directory
+Error: No such file or directory (os error 2)
+BATCH_DONE

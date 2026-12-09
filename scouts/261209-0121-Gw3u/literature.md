@@ -1,0 +1,166 @@
+# Literature map: efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1)
+
+25 papers (newest 2026-12); showing 25. Ids listed here need not be searched again.
+
+- arXiv:2612.07603 (2026-12) Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving
+  - result: Running-state compression cost up to 11 reasoning-accuracy points. FP32 running states with INT8 resting checkpoints supported up to 2.2× the throughput of the best exact SGLang configuration.
+  - assumption: A restored checkpoint contributes one rounding event, whereas a low-precision running state is rounded at each step.
+  - endpoint: Problem-level reasoning accuracy and serving throughput.
+  - open: Where the effects of earlier writebacks persist once both arms resume FP32 recurrence.
+  - contradicts: The apparent conflict with STEPQuant concerns which copy gets compressed. StateTier tests its released code on Qwen3.5-9B, but STEPQuant's headline results use different checkpoints. The paper supplies a direct within-model control for repeated versus one-time rounding.
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: At a 3-bit average cache target on Gemma-4-31B-it, CoMixKV scored 68.35% across four benchmarks versus 67.76% for TurboQuant, a 0.59-point gain. On Qwen3-32B the authors report 32.08% lower peak cache memory and 1.38× speed relative to FullKV.
+  - assumption: Several agent caches reside in memory simultaneously. Recent Q/K/V observations score future blocks. Paired low/high-width exchanges preserve the byte envelope, including scales, offsets, and native-precision recent states.
+  - endpoint: Mean task accuracy in percent. The memory and speed measurements use a different backbone and comparator.
+  - open: Section 4 states that the error bound holds for the observed window. Earlier sealed blocks keep their original width. Transfer of the score to future blocks is an assumption. The reproducibility statement promises code upon acceptance.
+  - contradicts: Beats TurboQuant in the named Gemma comparison. This comparison does not isolate how much of the gain comes from coordinating agents versus adapting layer widths.
+- arXiv:2611.14246 (2026-11) SinkState: On-the-Fly SVD of Recurrent States for Efficient Hybrid LLM Serving
+  - result: Section 5, Figures 8 and 10. Across four Mamba-2/GDN hybrids, adaptive low rank reduces peak recurrent-state memory 1.6–2.6× and averages 1.25× decode speedup. Across 24 task/model pairs the score change ranges from −1.6 to +2.6 points. On four 16K RULER needle subsets, the largest reported drop is 0.1%.
+  - assumption: Active state admits a low-rank approximation with a variable rank. Buffered updates and asynchronous CPU consolidation maintain it.
+  - endpoint: Peak recurrent-state memory, throughput and downstream score differences versus native Mamba-SSM/FLA.
+  - open: A matched budget including host-side consolidation, weights and attention KV was unverified. The 32K reasoning test refers to generated tokens, while the retrieval test uses 16K input contexts.
+  - contradicts: Provides a low-rank alternative to dense state quantization. I found no equal-byte comparison against PACE or GGA establishing a conflicting quality ranking.
+- OpenReview:34VlQmtqkM (2026-10) Compress Locally, Predict Globally: Composable Margin Statistics for Estimating Compressed LLM Accuracy
+  - result: In exhaustive MMLU quantization and pruning spaces, predicted accuracy had MAE 0.61–3.83 percentage points. Over five K2-Horizon-7B quantization spaces, mean MAE was 1.10 points, versus 1.55 for additive and 1.42 for multiplicative composition of block accuracies. The predictor selected the best measured allocation in the complete Gemma-31B quantization space.
+  - assumption: Fixed competing answers, labeled reference examples, dense-model answer scores, and separably measured block effects whose margin changes can be composed in a Gaussian model.
+  - endpoint: Accuracy MAE in percentage points and best-allocation recovery. Setup requires evaluations with one block compressed at a time. Subsequent candidate scoring uses cached statistics and requires zero assembled-candidate forward passes.
+  - open: No verified per-task rank coefficient for joint W/KV/pruning, exact-copy suffixes or free generation. The composition assumption also places the method outside the charter’s admissible metric designs.
+  - contradicts: Outperforms both scalar accuracy-composition baselines in the five-space comparison. MAE alone does not establish ordering of neighboring candidates.
+- arXiv:2609.38166 (2026-09) LeapQuant: Efficient Linear Attention with Accurate Recurrent State Quantization
+  - result: Near-lossless 8-bit state from per-window quantization, high-precision outlier 'compensator tokens' and residual smoothing; 2.05-3.70x kernel and 1.47x end-to-end speedups
+  - assumption: error builds with the number of quantization events; outliers dominate
+  - endpoint: task accuracy vs FP32 on Qwen, Kimi and GLM hybrids
+  - open: 4-bit; byte accounting for the compensator tokens
+  - contradicts: arXiv:2610.15139 (outlier-aware methods lose)
+- arXiv:2609.33051 (2026-09) SketchSSM: Write to the Full State, Read from a Compact Sketch
+  - result: At mean sketch rank eight, state-access traffic fell about 10× while mean accuracy matched FP32 over four decode benchmarks. At batch 512, the Mamba-2, GDN and KDA kernels were 3.24×, 3.43× and 3.69× faster than ReplaySSM.
+  - assumption: Full FP32 updates survive. A BF16 read sketch and coefficient map use an offline, per-head PCA basis calibrated on WikiText-2.
+  - endpoint: State-access traffic, decode benchmark scores and B300 kernel time. §5 and systems appendix.
+  - open: The full matrix remains resident. Kernel gains depend on large batch, and the KDA ReplaySSM baseline was implemented by the authors.
+  - contradicts: Directly improves on ReplaySSM read traffic under the stated kernel conditions. It does not demonstrate 10× resident-state compression.
+- arXiv:2607.04244 (2026-07) Quantize the Target, Quantize the Drafter: Efficient Inference with Qwen3.5-4B
+  - result: Table 3. At the same Qwen3.5-4B AWQ weight grid, distillation changes MMLU-Pro from 0.6557 to 0.6610, IFEval from 0.8046 to 0.8285, and GPQA-Diamond from 0.6536 to 0.6626. The BF16 scores are 0.6804, 0.8249 and 0.6798.
+  - assumption: W4A16 deployment. The student trains against the original teacher while the symmetric per-group AWQ scales remain frozen. Updated weights are packed back onto the same grid.
+  - endpoint: Benchmark score fractions at fixed weight representation. Table 2 separately reports target-only speedups of 2.26× at 64/128 input/output tokens and 1.98× at 8,192/256.
+  - open: The reported competition speedup includes speculative decoding. The paper's local timing uses RTX 5000 Ada. Neither timing isolates the accuracy value of moving bytes into weights from KV or state.
+  - contradicts: The original AWQ checkpoint misses the IFEval quality gate and its fixed-grid distilled version passes. This is a controlled weight-optimization comparison against AWQ initialization.
+- arXiv:2607.09739 (2026-07) Coresets Before Score Sets: Evaluation-Unsupervised Prompt Subset Selection for LLM Benchmarks
+  - result: Across subset budgets of 70–200 prompts, facility-location selection on text embeddings achieved mean method rank 1.1, versus 1.8 for the strongest rival, covariance-kernel determinantal point selection, and 2.4 for clustering. Evaluation covered 18 frontier models, 35 benchmarks and 61,498 prompts.
+  - assumption: Semantic coverage in a frozen prompt embedding space captures redundant evaluation information. Subset construction uses no candidate-model outcomes.
+  - endpoint: The 1.1 figure ranks subset-selection algorithms by score-reconstruction error across budgets. It is not a Spearman or Kendall coefficient for model rankings. Target-model cost is 70–200 selected prompt evaluations plus amortized embedding and selection cost.
+  - open: Benchmarks are pooled across five capability categories. Semantic similarity alone does not identify which items change under compression. The reference response matrix had 4.29% missing entries, which the authors imputed.
+  - contradicts: Beats response-based clustering and embedding-based diversity baselines on this pooled reconstruction objective. A head-to-head against ZipBench on matched LongBench items was unverified.
+- arXiv:2606.15007 (2026-06) Nemotron 3 Ultra: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning
+  - result: On a fixed intermediate Nemotron 3 Ultra checkpoint, AA-LCR increased from 62.25 to 64.69 when the mixed recipe moved from 4.85 to 5.03 effective bits/element. At 5.25, 5.43, and 7.19 BPE it scored 64.19, 64.94, and 65.00. The deployed recipe uses NVFP4 routed experts, FP8 Mamba mixer linears, BF16 attention linears, FP8 KV, and FP16 SSM state with stochastic rounding.
+  - assumption: The authors selected the operating point by scoring recipes on a seven-benchmark suite. Increasing BPE changes which operators or experts receive protection. Table 12 gives the deployed recipe and Table 13 the intermediate-checkpoint sweep.
+  - endpoint: AA-LCR judge-correct pass@1 averaged over 16 runs, versus effective model bits/element. Figure 14 separately shows FP32 Mamba cache exceeding FP8 KV size through 64K at batch one.
+  - open: Weight BPE excludes sequence-dependent cache cost. Operator assignments covary in the sweep, and AA-LCR participates in selection. The eight-bit Mamba-cache experiment in §4.5 uses Nemotron 3 Super.
+  - contradicts: The 5.03-to-7.19 BPE increase added only 0.31 observed AA-LCR points. The report attributes differences in this range to run variation. It supplies no same-byte trial against Minima's all-W4A4 recipe on Ultra.
+- arXiv:2605.25773 (2026-05) Efficient Benchmarking Is Just Feature Selection and Multiple Regression
+  - result: With 30 or 50 source models and 10% binary-score subsets, mRMR plus polynomial kernel ridge led on error and rank correlation in Figure 2. In the continuous-score comparison, regression on AnchorPoints won at 10% and 15%. On ARC-Challenge, Figure 5 reports training RMSE of 0.006 versus 0.020 for gp-IRT and 0.081 for original AnchorPoints.
+  - assumption: Item-level scores from source models span the performance range of future models. Feature selection and score prediction are fitted separately.
+  - endpoint: Held-out Spearman ρ, Kendall τ and score error. The quoted ARC-Challenge values are training RMSE. Figure 1 uses 5% of items with 30 source models for binary scores or 15 for pass@k. Exact held-out rank coefficients were unverified.
+  - open: Very small source-model pools weaken mRMR. Predictions regress toward the middle at the floor and ceiling. The study does not establish resolution among near-tied compression variants.
+  - contradicts: Original gp-IRT and weighted-mean AnchorPoints are beaten in reported settings, but AnchorPoints with a refitted predictor wins a continuous-score comparison. Item selection alone does not explain the improvement.
+- OpenReview:yjr2jX41qO (2026-04) Channel-Aware Mixed-Precision Quantization for Efficient Long-Context Inference
+  - result: Table 5. On Llama-3.1, the 2-bit base scored 75.40 on RULER using 15.78% of vanilla KV size. Outlier handling alone reached 81.13 at the same size. Adding retrieval-channel protection reached 82.16 at 19.45% of vanilla KV size. Vanilla scored 84.47.
+  - assumption: Retrieval-sensitive and outlier channels can be identified and treated separately. The implementation uses custom Triton kernels. Date is the ICLR proceedings month.
+  - endpoint: RULER score and relative cache size. Figure 5 separately measures the maximum context that fits at batch size one.
+  - open: On Llama-3.1 GSM8K, ChanMix scored 73.54 versus 74.75 for KIVI. The authors flag possible long-prefill issues in the KIVI implementation used for the systems comparison.
+  - contradicts: The same-size outlier ablation shows a gain without increasing average cache storage. The full retrieval-channel comparison spends more bytes, limiting what it establishes about allocation alone.
+- arXiv:2604.12374 (2026-04) Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning
+  - result: Tables 8–9. The BF16/FP8/NVFP4 deployment variants score 91.64/91.43/91.60 on 1M-token RULER. On an early checkpoint at W8A8, changing FP16 state writeback from ordinary to stochastic rounding reduces mean LiveCodeBench completion length from 30,536 to 22,159 tokens. Pass@1 changes from 73.13% to 72.63%.
+  - assumption: 120B-total/12B-active Mamba-attention MoE. The low-precision deployment combines selected low-bit GEMMs, FP8 KV and FP16 recurrent storage. State arithmetic runs in FP32.
+  - endpoint: RULER score, averaged pass@1 and generated completion tokens. Section 4.3 also tests INT16 state with one FP32 scale per 128 values, adding 0.25 bits/value.
+  - open: Final-checkpoint RULER and early-checkpoint rounding ablations are different experiments. The report gives no matched-total-byte sweep across its weight, KV and state formats.
+  - contradicts: Ordinary FP16 state storage increases verbosity by up to 40% in this experiment. Stochastic rounding largely recovers completion length at the same state width. This qualifies attempts to generalize Falcon-H1's short-NLL robustness result to long Mamba generation.
+- arXiv:2604.01094 (2026-04) Temporal Dependencies in In-Context Learning: The Role of Induction Heads
+  - result: On Llama-3.1-8B-Instruct, ablating 50 high-induction heads reduced conditional probability of the next recalled item being the original successor from 0.98 to 0.28. Ablating 50 random heads gave 0.90. Differences became apparent from about 10 ablated heads.
+  - assumption: Ordered recall is scored explicitly. A separate diagnostic uses 500 shuffled tokens followed by a repeated cue, so the correct successor and its logit are known.
+  - endpoint: Conditional recall probability at lag +1 on the prompted task. The short diagnostic reads one next-token distribution per input. The published lag curves average 5,000 permutations.
+  - open: Mistral and Gemma did not reliably learn the prompted serial-recall task. The endpoint does not establish exact match of a multi-token JSON value or class identity in semantic ICL.
+  - contradicts: Beats matched random-head ablation for ordered recall. The cited abstractive-ICL literature finds that broader few-shot behavior can emerge with substantially reduced copying, so the findings apply to different tasks.
+- arXiv:2602.22268 (2026-02) AutoQRA: Joint Optimization of Mixed-Precision Quantization and Low-rank Adapters for Efficient LLM Fine-Tuning
+  - result: Table 1. On Qwen2.5-7B, the ≤4-bit AutoQRA run reached 71.35% mean accuracy at 3.71 average weight bits and 11.95 GB. AMQ+LoRA reached 70.71% at 14.90 GB. FP16 LoRA reached 71.33% at 20.20 GB.
+  - assumption: Layer weight bits and LoRA ranks are co-selected during fine-tuning. Multi-fidelity evolutionary search precedes local trust-region Bayesian optimization. The released implementation specifies a Matérn-5/2 Gaussian process and expected improvement.
+  - endpoint: Post-fine-tuning task-average accuracy and reported memory footprint in GB.
+  - open: These runs have different realized memory footprints. The measurements include adaptation through training, and the main comparison combines evolutionary and Bayesian stages.
+  - contradicts: Outperforms the sequential AMQ+LoRA and AMQ+AdaLoRA pipelines on this backbone. It supplies no head-to-head between Bayesian and evolutionary search for inference-only KV allocation.
+- 2025.emnlp-main.1584 (2025-11) LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: At 60% pruning, Figure 1 reports 81.57 accuracy for static norm selection, 80.56 for dynamic ThinK and 84.38 for the original Llama-3.1-8B-Instruct.
+  - assumption: Some key channels retain their relative importance across inputs and context lengths.
+  - endpoint: Long-context task accuracy at fixed pruning ratio.
+  - open: Whether channels on which masks disagree mediate answer errors under joint weight and KV quantization.
+- arXiv:2510.26692 (2025-10) Kimi Linear: An Expressive, Efficient Attention Architecture
+  - result: In the matched 1.4T-training-token comparison at 128K context, Kimi Linear scored 84.3 on RULER versus 81.3 for full MLA and 80.5 for GDN-H. On MRCR the scores were 29.6, 22.6 and 23.9. Kimi Linear trailed MLA on LongBench v2, 35.0 versus 36.1, and FRAMES, 58.8 versus 60.5.
+  - assumption: The models share the controlled training-token budget. Kimi Linear combines Kimi Delta Attention with occasional full-attention layers. The RoPE variant is a separate architectural control.
+  - endpoint: 128K benchmark scores by task. Figure 1 and Table 5. These numbers belong to the controlled comparison, separate from the later 5.7T-token checkpoint.
+  - open: Whole-model rankings vary across tasks. Neither recurrent-state bit width nor an individual full-attention reader is manipulated in Table 5.
+  - contradicts: The matched MLA rival loses on RULER and MRCR but wins on two other tasks. A general full-attention advantage, or a general hybrid advantage, would each misstate these results.
+- arXiv:2508.02215 (2025-08) LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: static learned channel mask; up to 70% K-cache and 16-18% V-cache reduction, 1.45x decode speedup; with KIVI the compression ratio goes 5.3x -> 9.7x
+  - assumption: channel importance is static; pruning and quantization compose
+  - endpoint: long-context benchmarks, memory, speed
+  - open: prune ratio not coupled to bit width
+  - contradicts: arXiv:2407.21018 (query dependence)
+- doi:10.18653/v1/2025.findings-acl.551 (2025-07) Q-Mamba: Towards more efficient Mamba models via post-training quantization
+  - result: On Mamba2-2.7B, W8A8H4, meaning 8-bit weights, 8-bit activations and a 4-bit state cache, reduced reported memory consumption by 50% with a 2.13% average zero-shot accuracy degradation in the authors' units.
+  - assumption: Separate scales along state and channel dimensions mitigate outliers. Blockwise selectivity reconstruction calibrates the quantized recurrence using a parallel-scan simulation.
+  - endpoint: Model-level memory consumption and mean zero-shot accuracy. ACL Findings paper, abstract and Mamba2-2.7B W8A8H4 experiment.
+  - open: The aggregate result combines three compressed tensors. It does not isolate 4-bit recurrent write-back over a long generation. I could not verify an equal-resident-byte hybrid retrieval result from this paper.
+  - contradicts: STEPQuant Table H16 reports a substantial improvement over a Q-Mamba state-only adaptation on WikiText-2. That later test uses a different endpoint and does not invalidate the original joint W8A8H4 result.
+- ACL:2025.findings-acl.551 (2025-07) Q-Mamba: Towards more efficient Mamba models via post-training quantization
+  - result: On Mamba2-2.7B with eight-bit weights and activations and four-bit state, Table 2 gives 56.52% mean accuracy versus 55.30% for the quantized baseline and 58.63% for full precision. The abstract reports a 50% reduction in memory consumption.
+  - assumption: Separate state- and channel-dimension scales handle outliers. Block-wise reconstruction preserves selective behavior. This is a pure Mamba-2 model.
+  - endpoint: Six-task zero-shot mean accuracy in Table 2. The printed cells imply a 2.11-point loss at 2.7B. The abstract says 2.13%, which instead matches the 1.3B table-row difference.
+  - open: The six-task average includes no long-context retrieval or long reasoning decode. The paper cannot establish a full-attention KV allocation because this model has no such layers.
+  - contradicts: Later STEPQuant and PACE controls expose weaknesses when DSQ is transferred to GDN. PACE explicitly omits reconstruction training. Those controls do not overturn the original Mamba-2 table.
+- arXiv:2502.04420 (2025-02) KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference
+  - result: layer-wise K/V precision pairs found by offline multi-objective search; nearly lossless 3.25-bit on Llama-3.1-8B (math), 4.0-bit on Qwen2.5-7B; +21.25% throughput vs KIVI-KV8; keys matter more than values
+  - assumption: attention-pattern-driven output error is the sensitivity to minimise
+  - endpoint: math reasoning accuracy; throughput
+  - open: long-context retrieval and copy-error modes; task-specific decision failures
+- OpenReview:6rnonj5BAZ (2024-11) Inducing Induction in Llama via Linear Probe Interventions
+  - result: On random sequences, the previous-token intervention increased copying accuracy above the altered-input baseline by a reported 34% for Llama-2-7b and 26% for Llama-3-8b.
+  - assumption: Probe-identified previous-token information can be transplanted into a candidate source representation.
+  - endpoint: Identity of the next copied token, with 100 examples per intervention cell.
+  - open: Compression-specific redirection of a complete suffix after a correct opening.
+- arXiv:2309.10400 (2023-09) PoSE: Efficient Context Window Extension of LLMs via Positional Skip-wise Training
+  - result: The authors extended LLaMA to a 128K context using 2K-token training examples.
+  - assumption: Distinct offsets on chunks expose the model to long relative distances within short training examples.
+  - endpoint: Long-context performance after context-extension training.
+  - open: Whether any positional perturbation selects a better deployed compression allocation.
+- arXiv:2209.11895 (2022-09) In-context Learning and Induction Heads
+  - result: Induction supports repeated-pattern continuation | evidence: Interventions in small attention-only models and correlations in larger models
+  - assumption: Attention can retrieve the continuation of an earlier occurrence
+  - endpoint: Repeated token continuations
+  - open: Compression and exact suffix provenance remain untested
+- doi:10.18653/v1/2025.findings-emnlp.515 () FIER: Fine-Grained and Efficient KV Cache Retrieval for Long-context LLM Inference
+  - result: margin-based quantization objective | evidence: method paper
+  - assumption: top-k ranking matters under key quantization
+  - endpoint: KV cache retrieval
+  - open: attention ranking, not output decisions
+- doi:10.18653/2025.emnlp-main.1584 () LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: Learned channel mask with KIVI | evidence: Method paper
+  - assumption: Offline learned mask
+  - endpoint: Static key channel pruning
+  - open: No transfer-versus-full-prompt test
+
+## Searches already made
+
+- language model long context copying shared prefix multiple candidate strings suffix blending induction heads competing continuation copying distractor exact value retrieval quantization -> No matched-memory suffix-splice comparison surfaced.
+- language model contextual copying chimeric answers shared value prefix distractor interference induction heads associative recall LLM exact copying -> Factual entrainment is a precedent for the archived provenance diagnostic.
+- induction heads competing continuations duplicate key associative recall copying prefix ambiguity language models Olsson repeated subsequences arxiv -> The mechanism motivates a diagnostic without establishing a compressed allocation effect.
+- quantization near-duplicate keys shared prefix attention logit gap induction head -> no metric on the position-argmax margin against competitor keys
+- long context transformer copying wrong source switching donor suffix distractor copying source context tracing token copying source intervention repeated substring attention induction heads multi token copies -> The authors causally induced copying in uncompressed Llama. A positive donor effect in a compressed model alone would therefore be insufficient. The study leaves open whether compression amplifies the effect after successful localization.
+- retrieval heads quantization sensitivity long-context KV cache copy heads induction heads bit allocation 2026 -> A retrieval cliff that does not depend on bit width (int8 = int4) is unexplained.
+- KV cache quantization copy errors induction heads previous-token heads high-frequency RoPE dimensions pruning breaks copying 2026 -> No paper links KV compression of high-frequency RoPE pairs to copy or pointer failures
+- arxiv retrieval copy suffix wrong record multi-token retrieval attention heads copying previous answer prefix induction heads copy past key value record autoregressive retrieval error attention knockout -> Token-copy measurements admit an attention-based explanation for E-0029. The returned evidence did not trace a quantization-induced switch to a specific donor record, so I did not use it to assign a cause.
+- PoSE efficient context window extension positional skip training paper 128k -> PoSE measures context extension after training. It gives no predicted gain for choosing among eight allocations whose observed headroom is one answer in 128.
+- LLM copy multiple token retrieval retracing original question each generation token induction heads retrieval heads copy past first token pointer causal long context arxiv -> Prefix-conditioned copying already has causal support. In line 19, a suffix unique to another record identifies the donor. It does not identify the token at which the model first selected that donor or which compressed component caused the switch.
+- PoSE efficient context window extension skipping positional indices relative distances long context paper 2k 128k -> PoSE changes relative distances across chunks during training. It leaves selection by a common origin shift untested.
+- KV cache quantization retrieval heads induction copy errors long context degradation grows with context length 2026 -> Cliff moved by quantization is not explained; int8 = int4, so not a resolution account; no per-layer analysis
+- retrieval copying wrong suffix KV cache prefix matching induction heads record switch shared prefix key value retrieval repeated substrings language models mechanism -> No directly relevant result verified when the suffix donor becomes the selected record.
+- KV cache quantization retrieval heads induction copying error needle wrong value 2026 -> wrong-record and splice errors are not characterised; sensitivity is measured as attention/output error
+- induction head copying pointer jump error verbatim copy mistakes mechanism -> no account of mid-value pointer jumps between records
+- induction heads copy serial recall ablation; in-context learning label mapping function-vector heads -> Causal head ablations identify separate effects on ordered recall and rule-correct labels. Their ranking of compressed configurations is unverified.

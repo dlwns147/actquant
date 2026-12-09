@@ -19,3 +19,7 @@ START 1796771777 163f1ef530de GPUS=2
 [full] panel a5 done 1796777548 gpu 2
 [full] panel a6 done 1796777990 gpu 2
 [full] panel a7 done 1796778235 gpu 2
+[full] panel a8 done 1796778646 gpu 2
+[full] panel a9 done 1796778904 gpu 2
+finalize ok
+EXIT 0 1796778905

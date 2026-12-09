@@ -1,2 +1,12 @@
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+searches +6, refs 14, papers 14 -> map 177 rows
+joint bit allocation across weights, attention-layer KV cache and recurrent state in hybrid Gated-DeltaNet / SSM models at matched resident bytes (including quantizer side storage: scales, pivots, residual buffers); where a byte buys the most accuracy in a hybrid and how that depends on context length (thesis T-4): 1 papers, newest 2026-09, 0 searches -> scouts/261209-0105-3Ra8/literature.md
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+searches +4, refs 5, papers 5 -> map 177 rows
+searches +2, refs 2, papers 2 -> map 177 rows
+searches +5, refs 9, papers 9 -> map 177 rows
+searches +2, refs 2, papers 1 -> map 177 rows
+BATCH_DONE

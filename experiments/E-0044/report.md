@@ -1,4 +1,4 @@
-status: running     # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0044
 
@@ -171,6 +171,23 @@ smoke5 ran on local GPU 5; the call was killed by the container recreation befor
   a mod n_lanes, gen.py resumes partial shards; per-step logs `results/logs/E-0044-full-<step>[-a<a>].log`.
 
 ## Breakdown and outputs
+**Full run (E-0044-full, GPU 2, 1,000 prompts, rc 0; PI from results/breakdown.json; verdict KILL, audit_2 pass).**
+Registered rows: eligible 301 (299 excluding 5 smoke-reused prompts), d 0.197 [0.153, 0.243], targeted union recovery
+0.217 [0.172, 0.264] < 0.5 -> kill. Arms: r1 = full FP16 key cache, r2 = FP16 W_q/W_k, r3 = both; ta/tb = byte-matched targeted restores.
+| level | eligible/panel | d | union | r1 | r2 | r3 | r0 margin |
+|---|---|---|---|---|---|---|---|
+| budget 5.155 | 184/183 | 0.191 | 0.208 | 0.519 | 0.601 | 0.639 | 3.25 |
+| budget 5.762 | 117/117 | 0.205 | 0.231 | 0.564 | 0.667 | 0.667 | 4.34 |
+| type splice | 72 | 0.125 | 0.139 | 0.486 | 0.639 | 0.681 | 4.49 |
+| type near_miss | 44 | 0.250 | 0.250 | 0.636 | 0.659 | 0.659 | 2.72 |
+| type other | 184 | 0.212 | 0.239 | 0.533 | 0.614 | 0.636 | 3.58 |
+| allocations (10) | 17-45 each | 0.00-0.35 | 0.06-0.35 | 0.35-0.68 | 0.40-0.81 | 0.45-0.81 | 2.3-6.6 |
+| K-err layer 13/15/17/18/19/30 (n>=31) | 31-76 | 0.11-0.35 | 0.16-0.35 | 0.43-0.68 | 0.48-0.81 | 0.50-0.81 | |
+Reading: no level reaches union 0.5 (max 0.355, allocation band_5.762_01). The q/k-weight restore (r2) recovers more than
+the full key-cache restore (r1) at every budget and type, most on splices (0.64 vs 0.49): weight error in key formation,
+not stored-key error, carries most of the copy-divergence signal (the registered rival). Splices are the least recoverable by
+targeted key subspaces (union 0.14).
+
 exec_9 smoke10: identical to smoke9 (item 2 splice: r0 `9`, r1 `8`, r2 `9`, r3 `8`, all bad; item 4 near_miss: r0 `f` bad, r1 `4` ok, r2 `6` bad, r3 `4` ok; disagree/union 0/0 and 1/1; n_cont 0 everywhere).
 Full run not started. exec_8 smoke9 = smoke8's 2 events with identical tokens, logits and outcomes (table below); every
 arm's replay is one token (n_cont 0): item 2 r0-r3 `bad` (wrong hex char), item 4 r1/r3 `ok`, r0/r2 `bad`. The new
