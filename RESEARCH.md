@@ -16,8 +16,8 @@ Updated: 2026-12-09 20:20
   - GPU 3: E-0070 (C-0154): 4b-w last job -> finalize -> score -> audit.
   - E-0074 done: C-0157 parked (dev says protect SLOW heads). E-0075 done: C-0158 parked.
   - E-0076 (user W2/W3): thinking 16K RUNNING on GPUs 0,4,5 (w3-awqgptq, w3-awqclip, w3-ar; since 23:57, ~2.5 h) -> finalize; W2 dropped from the menu (all <= .18).
-  - Idle 1,2,6,7: next candidates needed (frontier batch). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
-- Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
+  - GPUs 1,2,6,7: E-0078 (C-0159 feasibility: progressive KV on hard math; exec_1). C-0159 adopted (Q-017). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
+- Open claims under test: C-0154, C-0159 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 
 ## Queue

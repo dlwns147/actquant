@@ -56,3 +56,4 @@ FP16 on prose, "grid" = memory-corrected grid). Single greedy run per configurat
 - (12-09 21:55) E-0073: across 8 state codecs on 4B, teacher-forced whole-trace dNLL ranks the cap (non-termination) rate (rho .77-.93); the stop-position logit drop does not (wrong sign) — reasoning failure is accumulated drift.
 - (12-09 23:25) E-0075: an analytic second-order error model (GGA gradients + cross-time covariance + bias) changes the head allocation but not its predictive accuracy on held-out loss — GGA's diagonal cost is as good.
 - (12-09 23:50) E-0074: in low-bit GDN state, protecting SLOW (long time-constant) heads beats protecting fast heads on 4B reasoning (.16 greedy), matching the retention rule; a weight-only time constant ranks heads like the empirical one (rho .95), so the rule needs no calibration.
+- (12-10 00:35) E-0077: on 4B thinking problems still open at 8K, KV4 beats KV2 by 0.27 (only 0.14 overall): KV2's loss is concentrated in the long runs.
