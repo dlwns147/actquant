@@ -1,0 +1,714 @@
+{
+ "n": 2,
+ "per_arm": {
+  "kv4|all": {
+   "n": 2,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_after_think": 1,
+    "cap_open_think": 1
+   },
+   "margin": 7.0,
+   "ent": 0.31936994940042496
+  },
+  "kv2|all": {
+   "n": 2,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 2
+   },
+   "margin": 7.0,
+   "ent": 0.3188865855336189
+  },
+  "prog|all": {
+   "n": 2,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 2
+   },
+   "margin": 6.1875,
+   "ent": 0.3646162897348404
+  },
+  "kv4|Level 2": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_after_think": 1
+   },
+   "margin": 9.75,
+   "ent": 0.18596906960010529
+  },
+  "kv2|Level 2": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 9.0,
+   "ent": 0.22265200316905975
+  },
+  "prog|Level 2": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 8.125,
+   "ent": 0.2723774015903473
+  },
+  "kv4|Level 5": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 4.25,
+   "ent": 0.45277082920074463
+  },
+  "kv2|Level 5": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 5.0,
+   "ent": 0.4151211678981781
+  },
+  "prog|Level 5": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 4.25,
+   "ent": 0.4568551778793335
+  },
+  "kv4|algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_after_think": 1
+   },
+   "margin": 9.75,
+   "ent": 0.18596906960010529
+  },
+  "kv2|algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 9.0,
+   "ent": 0.22265200316905975
+  },
+  "prog|algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 8.125,
+   "ent": 0.2723774015903473
+  },
+  "kv4|intermediate_algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 4.25,
+   "ent": 0.45277082920074463
+  },
+  "kv2|intermediate_algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 5.0,
+   "ent": 0.4151211678981781
+  },
+  "prog|intermediate_algebra": {
+   "n": 1,
+   "acc": 0.0,
+   "cap": 1.0,
+   "loop": 0.0,
+   "tokens": 1536.0,
+   "med": 1536.0,
+   "unfinished": 1.0,
+   "ftypes": {
+    "cap_open_think": 1
+   },
+   "margin": 4.25,
+   "ent": 0.4568551778793335
+  }
+ },
+ "paired": {
+  "kv4-kv2|all": {
+   "n": 2,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": 0.0
+  },
+  "prog-kv2|all": {
+   "n": 2,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": 0.0
+  },
+  "kv4-prog|all": {
+   "n": 2,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": 0.0
+  },
+  "kv4-kv2|Level 2": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "prog-kv2|Level 2": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-prog|Level 2": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-kv2|Level 5": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "prog-kv2|Level 5": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-prog|Level 5": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-kv2|algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "prog-kv2|algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-prog|algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-kv2|intermediate_algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "prog-kv2|intermediate_algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  },
+  "kv4-prog|intermediate_algebra": {
+   "n": 1,
+   "acc_x": 0.0,
+   "acc_y": 0.0,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "x_only": 0,
+   "y_only": 0,
+   "sd": null
+  }
+ },
+ "prefix_identity": {
+  "identical": 2,
+  "n": 2,
+  "differ": []
+ },
+ "survivors": {
+  "300|all": {
+   "label": "registered",
+   "n": 2,
+   "rate": 1.0,
+   "proj450": 450.0,
+   "ceiling": {
+    "n": 2,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": 0.0
+   },
+   "gain": {
+    "n": 2,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": 0.0
+   },
+   "ids": [
+    416,
+    3702
+   ]
+  },
+  "300|Level 2": {
+   "label": "registered",
+   "n": 1,
+   "rate": 1.0,
+   "proj450": 450.0,
+   "ceiling": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "gain": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "ids": [
+    416
+   ]
+  },
+  "300|Level 5": {
+   "label": "registered",
+   "n": 1,
+   "rate": 1.0,
+   "proj450": 450.0,
+   "ceiling": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "gain": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "ids": [
+    3702
+   ]
+  },
+  "300|algebra": {
+   "label": "registered",
+   "n": 1,
+   "rate": 1.0,
+   "proj450": 450.0,
+   "ceiling": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "gain": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "ids": [
+    416
+   ]
+  },
+  "300|intermediate_algebra": {
+   "label": "registered",
+   "n": 1,
+   "rate": 1.0,
+   "proj450": 450.0,
+   "ceiling": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "gain": {
+    "n": 1,
+    "acc_x": 0.0,
+    "acc_y": 0.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "x_only": 0,
+    "y_only": 0,
+    "sd": null
+   },
+   "ids": [
+    3702
+   ]
+  }
+ },
+ "each_arm_unfinished": {
+  "kv4": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "kv2": {
+   "n": 2,
+   "acc": 0.0
+  },
+  "prog": {
+   "n": 2,
+   "acc": 0.0
+  }
+ },
+ "memory": {
+  "checks": [
+   {
+    "arm": "kv4",
+    "at": "at_Ts",
+    "T": 436,
+    "bits": 4,
+    "packed": 5636096,
+    "formula": 5636096.0,
+    "codes": 3145728,
+    "scales": 786432,
+    "fp_window": 1703936
+   },
+   {
+    "arm": "kv4",
+    "at": "at_cap",
+    "T": 1671,
+    "bits": 4,
+    "packed": 17989632,
+    "formula": 17989632.0,
+    "codes": 13369344,
+    "scales": 3342336,
+    "fp_window": 1277952
+   },
+   {
+    "arm": "kv2",
+    "at": "at_Ts",
+    "T": 436,
+    "bits": 2,
+    "packed": 4063232,
+    "formula": 4063232.0,
+    "codes": 1572864,
+    "scales": 786432,
+    "fp_window": 1703936
+   },
+   {
+    "arm": "kv2",
+    "at": "at_cap",
+    "T": 1671,
+    "bits": 2,
+    "packed": 11304960,
+    "formula": 11304960.0,
+    "codes": 6684672,
+    "scales": 3342336,
+    "fp_window": 1277952
+   },
+   {
+    "arm": "prog",
+    "at": "at_Ts",
+    "T": 436,
+    "bits": 4,
+    "packed": 5636096,
+    "formula": 5636096.0,
+    "codes": 3145728,
+    "scales": 786432,
+    "fp_window": 1703936
+   },
+   {
+    "arm": "prog",
+    "at": "after_shrink",
+    "T": 436,
+    "bits": 2,
+    "packed": 4063232,
+    "formula": 4063232.0,
+    "codes": 1572864,
+    "scales": 786432,
+    "fp_window": 1703936
+   },
+   {
+    "arm": "prog",
+    "at": "at_cap",
+    "T": 1671,
+    "bits": 2,
+    "packed": 11304960,
+    "formula": 11304960.0,
+    "codes": 6684672,
+    "scales": 3342336,
+    "fp_window": 1277952
+   }
+  ],
+  "prompt_mean": 96,
+  "kv4_at_8K": 5046272.0,
+  "kv2_at_8K": 3604480.0,
+  "kv2_at_16K": 102105088.0,
+  "kv4_at_16K": 169476096.0,
+  "Ts_equal_peak": 9796,
+  "prog_whole_run_peak": 102105088.0
+ },
+ "gpu_h_generation": 0.054672842290666365,
+ "precision": {
+  "proxy": "paired sd of prog - kv2 on joint survivors",
+  "sd": 0.0,
+  "eligible_450": 450.0,
+  "half_width": 0.0,
+  "eligible_needed_for_0p027": 0.0,
+  "cost_450x4_gpu_h": 16.40185268719991
+ },
+ "decision": {
+  "ceiling": 0.0,
+  "ceiling_lt_0p08": true,
+  "proj_eligible": 450.0,
+  "proj_lt_120": false,
+  "outcome": "graveyard"
+ }
+}

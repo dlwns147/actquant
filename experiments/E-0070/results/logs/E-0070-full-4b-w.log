@@ -11,3 +11,6 @@ batch 0 B=32 S=6400 prefill 9.1s
   fp: 6400 steps 259.8s mem 41.1G
   wpert: 6400 steps 259.8s mem 41.1G
   wkvswap: 5376 steps 224.0s mem 41.1G
+  wrecip: 5376 steps 224.1s mem 41.1G
+batch 1 B=32 S=6400 prefill 8.6s
+  fp: 6400 steps 259.8s mem 41.1G
