@@ -45,3 +45,5 @@
 {"run_id": "E-0061-ppl-r3", "exp": "E-0061", "event": "launch", "launched": "2026-12-09T08:58:42+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "stack": "tf5", "attn": "sdpa", "log": "results/logs/E-0061-ppl-r3.log", "cmd": "python code/ppl61.py --cells all --windows 8 --out results/full", "code_rev": "bdddc246baaf94df", "status": "running"}
 {"run_id": "E-0061-ppl-r3", "event": "submitted", "pid": 167202, "host": "163f1ef530de"}
 {"run_id": "E-0061-ppl-r3", "event": "note", "supersedes": "E-0061-lookup-ppl-r2", "scope": "PPL part only; lookup8k rows stay from r2"}
+{"run_id": "E-0061-mkniah-r3", "event": "end", "status": "done", "rc": 0, "start": 1796805470, "end": 1796807013}
+{"run_id": "E-0061-ppl-r3", "event": "end", "status": "done", "rc": 0, "start": 1796806722, "end": 1796807028}

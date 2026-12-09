@@ -9,13 +9,13 @@ Updated: 2026-12-09 13:00 KST
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
 - Runs (07:35 UTC):   GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
-  GDN a/b gates BF16 = standard recipe) gsm-a/b r2 running; lookup-ppl-r2 OOM 08:45 in PPL phase (lookup rows done) -> exec_5 (pid 167069) relaunches PPL as ppl-r3 on GPU 7; mkniah-r2 OOM 08:20 (GPU 2 shared with gsm-a bs200) -> exec_4 done: mkniah-r3 resumed at item 63 on GPU 7 (pid 165544, peak 16.8 GiB, ETA ~09:05); all 4 end lines -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
+  GDN a/b gates BF16 = standard recipe) mkniah-r3 + ppl-r3 done (GPU 7); gsm-a/b r2 (GPU 2/5) ETA 09:30/09:40 -> finalize.sh (merges, scores) -> audit. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
   r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh. 
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Scout batch FwXU (hybrid allocation; started 09:01, scout_batch.sh pid 167641) -> candidates.py, gates.
-- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010).
+- GPU 7: E-0063 feasibility (C-0151 Weyl-dither vs EF state rounding, Qwen3.5-4B; exec_1 opus pid 169845, cap 6 GPU-h) -> report -> prereg if gap>=0.10 & fits 64 GPU-h.
+- Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010), FwXU 1 (C-0151).
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal

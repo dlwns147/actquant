@@ -1,2 +1,4 @@
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+2026-12-09T09:02:54.667266Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out

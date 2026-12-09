@@ -3,19 +3,13 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 # Report E-0061
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
-**Running (exec_3 fix round, prereg r2, 2026-12-09 07:41 UTC):** 4 detached jobs on gs15 GPUs 2 and 5, code rev
-77098dfe6564201d (full code hash with __pycache__ 24c5c467f3de1ced46abd0648a9d3029325e364fed100953146dfe7bc9e86abf).
-r2 = GDN in_proj_a / in_proj_b (decay / beta gates) kept BF16 in every quantized weight set; W4 / W3 / W2 re-quantized.
-| run id | GPU | pid | what | ETA (UTC) |
-|---|---|---|---|---|
-| E-0061-gsm-a-r2 | 2 | 161621 | GSM8K 200, 10 cells: w16_kv16_s8ef (sanity cell, first), w16_kv16_bf16, w16_kv{4,3,2}, w4_kv{16,4,3,2}, rtn4_kv16 | ~09:00-09:30 |
-| E-0061-gsm-b-r2 | 5 | 161637 | GSM8K 200, 9 cells: w3_kv{16,4,3,2}, w2_kv{16,4,3,2}, rtn3_kv16 | ~09:00-09:30 |
-| E-0061-mkniah-r2 | 2 | 161653 | MK-NIAH 16K, 100 items (seed 61101), all 19 cells (~44 s/item) | ~08:55 |
-| E-0061-lookup-ppl-r2 | 5 | 161669 | lookup 8K, 100 items (seed 61001), all 19 cells (~35 s/item); then WikiText 32K PPL, 8 windows, 19 cells | ~08:45 + PPL ~15 min |
-ETAs from r1's measured pace (MK-NIAH / lookup ~60-66 min for 100 items while sharing the GPU with GSM8K; GSM8K ~9-10
-min/cell alone, slower when shared). All four started (first items logged 07:42; GPU 2 41 GB, GPU 5 44 GB at 07:42).
-Estimated ~6 GPU-h for the run, plus ~0.4 GPU-h r2 quantization and r1's ~6 GPU-h already spent (budget 16).
-**Next (PI or next call):** when the four -r2 end lines are in jobs.jsonl: `bash code/finalize.sh` (merges the GSM8K
+**Running (exec_5, 2026-12-09 09:05 UTC).** Done: E-0061-mkniah-r3 (rc 0, 100 items x 19 cells), E-0061-ppl-r3 (GPU 7, rc 0, 152 = 19 cells x 8 windows, peak 8.7 GiB), lookup 8K rows from E-0061-lookup-ppl-r2 (1900 = 100 items x 19 cells; that run's PPL part failed by OOM and is superseded by ppl-r3). Still running:
+| run id | GPU | pid | what | progress at 09:05 | ETA (UTC) |
+|---|---|---|---|---|---|
+| E-0061-gsm-a-r2 | 2 | 161621 | GSM8K 200, 10 cells | 1400 / 2000 rows | ~09:30 |
+| E-0061-gsm-b-r2 | 5 | 161637 | GSM8K 200, 9 cells | 1000 / 1800 rows | ~09:40 |
+Registered jobs now: gsm-a-r2, gsm-b-r2, mkniah-r3 (supersedes mkniah-r2), lookup-ppl-r2 (lookup rows), ppl-r3 (ppl rows); quant w4/w3/w2-r2 done.
+**Next (PI or next call):** when the gsm-a-r2 and gsm-b-r2 end lines are in jobs.jsonl: `bash code/finalize.sh` (merges the GSM8K
 row files, writes results/per_unit.jsonl, metrics.json, tables.md, outputs.jsonl, bytes.json, results/finalize.done,
 deletes the r1 weights /SSD/actquant_rloop/E-0061/qweights/discarded_r1 (7.7 GB), then score.py -> verdict.json). It
 exits non-zero without finalize.done if any cell is short of its registered units.
@@ -119,6 +113,7 @@ Registered sanity is unchanged by r2 (BF16 cell, no quantized weights); results/
 - Code hash: cc439855fb5d04406b322430b2c4b44ed4f04798616afb019bc47d4c9e478ef4
 
 ## Calls
+- 2026-12-09 exec_5 (fix round): E-0061-lookup-ppl-r2 (GPU 5) failed rc 1 (OOM in the WikiText PPL phase; co-tenant gsm-b-r2 held 87.7 GiB). Checked results/full/rows_lookup8k.jsonl: 1900 rows = 100 r2 items (pids s61001-*) x 19 cells, complete, not redone. ppl61.py already skips finished (cell, window) rows (71 of 152 were on disk, from r2), so it needed no change. Launched E-0061-ppl-r3 on GPU 7 (`python code/ppl61.py --cells all --windows 8 --out results/full`; jobs.jsonl launch / submitted / note `supersedes E-0061-lookup-ppl-r2` for the PPL part only; the r2 end line stays failed). r3 ran 09:00-09:03 UTC, rc 0, 81 new windows, rows_ppl.jsonl now 152 = 19 cells x 8 windows. Measured peak of the r3 process: 8.7 GiB (nvidia-smi, sampled every 5 s). code/finalize.sh: the run-id line now lists E-0061-lookup-ppl-r2 (lookup8k rows) and E-0061-ppl-r3 (ppl rows); finalize61.py reads results/full/rows_*.jsonl and needed no change. Files changed: code/launch.sh (comment only), code/finalize.sh, jobs.jsonl, report.md; new results/full/rows_ppl.jsonl, results/logs/E-0061-ppl-r3.log.
 - 2026-12-09 exec_4 (fix round): E-0061-mkniah-r2 died by OOM on GPU 2 (co-tenant gsm-a, ~78 GiB peak). run61.py was already resumable on (pid, cell); results/full/rows_mkniah16k.jsonl holds only r2 rows (seed 61101, 57 items x 19 cells = 1083 rows, no duplicates, whole items only). Added to code/run61.py an optional hard cap `E61_MEM_GIB` (set_per_process_memory_fraction) and a per-item `peak_gib` log field; added E-0061-mkniah-r3 to the run ids in code/finalize.sh. Launched E-0061-mkniah-r3 (pid 165544, GPU 7, most free memory: 34 GB used by E-0055 only, E61_MEM_GIB=40), same seed/n/cells; it resumed at item 57 of 100. Measured peak 16.8 GiB allocated. ~35-40 s/item, 43 items left: ETA ~09:05 UTC. Files changed: code/run61.py, code/finalize.sh, results/full/rows_mkniah16k.jsonl (appended by the job), jobs.jsonl, results/logs/E-0061-mkniah-r3.log, report.md. Code hash changed (rev b8bfc3de527ebc23); the r2 smoke covered the earlier code, the change only adds the cap and a log field.
 - 2026-12-09 · exec_2 · wrote the AWQ+GPTQ adapter and produced W4/W3/W2 weights (3 jobs), the runners, sanity, smoke,
   finalize; launched the 4 full jobs. Files: experiments/E-0061/{report.md, jobs.jsonl, code/*, results/qweights/*,
@@ -172,6 +167,8 @@ None of these changes what the (absent) win / kill rows compare.
 - launch.sh header now says 4 jobs (was "5").
 
 ## Cleanup
+**exec_5:** deleted the 5-second nvidia-smi sampling file for r3's peak (/SSD/actquant_rloop/E-0061/ppl_mem.txt, <1 MB). Left on purpose: r2 weights (read by the running GSM8K jobs), all logs and rows. No background process of mine remains (ppl-r3 and mkniah-r3 have ended).
+
 **exec_3:** deleted nothing of value: r1 outputs kept on purpose in results/discarded_r1/ (11 MB: the r1-vs-r2 table reads its
 w*_meta.json; partial rows of the stopped jobs, as the brief asks) and the r1 weights in
 /SSD/actquant_rloop/E-0061/qweights/discarded_r1/ (7.7 GB; deleted by code/finalize.sh after a successful finalize, as the

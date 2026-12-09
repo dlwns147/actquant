@@ -1,1 +1,6 @@
 hybrid; linear attention; state quantization; mixed precision; KV cache: 83 papers, newest 2026-12, 40 searches -> scouts/261209-0900-hybrid-alloc-FwXU/literature.md
+searches +4, refs 8, papers 2 -> map 262 rows
+searches +2, refs 4, papers 2 -> map 262 rows
+searches +5, refs 8, papers 8 -> map 262 rows
+searches +2, refs 2, papers 1 -> map 262 rows
+ended 09:07: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-0900-hybrid-alloc-FwXU

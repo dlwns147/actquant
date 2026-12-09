@@ -1,0 +1,29 @@
+```gaps
+gaps: []
+```
+
+**Withdraw the first-pass question about spending the next byte on recurrent state to recover an answer lost from KV.** The proposed allocation test had a causal ambiguity. Higher state precision could improve exact-match accuracy simply by restoring the model’s ability to emit a well-formed answer. In audited E-0057, 96–100% of Qwen3.5-2B replies were malformed under low-bit recurrent writeback during ingestion. KV2 alone left 193 of 200 replies correct and added five wrong-record answers. In audited E-0058, raising stored keys from 2 to 8 bits rescued 15 of 19 wrong records at 32K and introduced one. These observations distinguish two failure modes. E-0058 used W4 RTN and did not match the bytes of the repairs, so it cannot establish which allocation wins. [E-0057](/SSD/actquant_rloop/work/rloop/scouts/261209-0900-hybrid-alloc-FwXU/pk_codex/stage2/observations.md:44) · [E-0058](/SSD/actquant_rloop/work/rloop/scouts/261209-0900-hybrid-alloc-FwXU/pk_codex/stage2/observations.md:40)
+
+The closest published intervention already measures **which memory supplies the generated value**. On Qwen3.5-4B, every crossed-dictionary answer contained the KV donor’s value in both swap directions, while its language followed the recurrent donor. The strongest evidence for the alternative mechanism has a narrower scope than my first pass allowed. In *The Key Handoff*, the detailed Nemotron-H intervention localized a word-task effect to recurrent layers **after** the final attention layer. Replacing location words with room numbers eliminated that effect. Both target Qwen checkpoints end in full attention. An earlier recurrent read remains possible, but I found no evidence that predicts when it would recover a missing arbitrary value often enough to reverse the byte allocation. [Crossed-cache results, Appendix E, Table 4](https://arxiv.org/html/2609.04434v1) · [Key Handoff, Appendix F.2](https://arxiv.org/html/2609.32942v1) · [Qwen3.5-2B configuration](https://huggingface.co/Qwen/Qwen3.5-2B/raw/main/config.json) · [Qwen3.5-4B configuration](https://huggingface.co/Qwen/Qwen3.5-4B/raw/main/config.json)
+
+**Unverified:** I found no direct equal-total-byte comparison on fresh Qwen3.5 two-hop items showing that extra state precision recovers answer identity after KV quantization. The crossed-dictionary study used intact donor caches. The project observations supply no such comparison either. That leaves the allocation ordering open, without a supported prediction for the proposed reversal.
+
+```searches
+searches:
+  - query: "before:2026-12-10 Qwen3.5 2B 4B recurrent state supplies answer identity attention cache removed donor swap wrong record 32K exact retrieval quantized KV recurrent state rescue value calibration"
+    where: "Web search and primary arXiv full text, especially arXiv:2609.04434 Appendix E and arXiv:2609.32942 Appendix F.2"
+    hits: ["arXiv:2609.04434 What Attention Recalls and Recurrence Controls in Hybrid Language Models", "arXiv:2609.32942 The Key Handoff: Retrieval in Hybrid Language Models", "arXiv:2612.08134 Locating Visual Information in Hybrid Linear-Attention Vision-Language Models: Training-Free Interventions on the KV Cache, Recurrent State and Convolution Cache"]
+    open: "The text studies establish donor identity on dictionary lookup and a late recurrent read on a word task. Neither measures an equal-byte allocation reversal under KV quantization. The visual study has a different endpoint."
+  - query: "text_config.layer_types and final decoder layer"
+    where: "Official Qwen3.5-2B and Qwen3.5-4B Hugging Face checkpoint configurations"
+    hits: ["Qwen/Qwen3.5-2B config.json", "Qwen/Qwen3.5-4B config.json"]
+    open: "Both end in full attention. The configurations alone cannot establish what an earlier recurrent layer reads."
+refs:
+  - {id: "arXiv:2609.04434", title: "What Attention Recalls and Recurrence Controls in Hybrid Language Models", url: "https://arxiv.org/html/2609.04434v1", checked: "2026-12-09"}
+  - {id: "arXiv:2609.32942", title: "The Key Handoff: Retrieval in Hybrid Language Models", url: "https://arxiv.org/html/2609.32942v1", checked: "2026-12-09"}
+  - {id: "Qwen/Qwen3.5-2B", title: "config.json", url: "https://huggingface.co/Qwen/Qwen3.5-2B/raw/main/config.json", checked: "2026-12-09"}
+  - {id: "Qwen/Qwen3.5-4B", title: "config.json", url: "https://huggingface.co/Qwen/Qwen3.5-4B/raw/main/config.json", checked: "2026-12-09"}
+papers:
+  - {id: "arXiv:2609.04434", title: "What Attention Recalls and Recurrence Controls in Hybrid Language Models", date: "2026-09", result: "Appendix E Table 4 reports 1.00 joint success in both swap directions on Qwen3.5-4B and 9B. The output contained the KV donor’s dictionary value and used the recurrent donor’s language.", assumption: "Two donors disagree on value and language. Both supply intact caches and receive the same query.", endpoint: "Generated value substring and identified output language per crossed dictionary item, 100 items per direction per seed.", open: "The experiment does not price either memory or degrade KV precision.", contradicts: ""}
+  - {id: "arXiv:2609.32942", title: "The Key Handoff: Retrieval in Hybrid Language Models", date: "2026-09", result: "Appendix F.2 Table 26 reports a 0.126-logit shifted lookup effect on the fresh Nemotron-H word template. Clamping all five post-attention Mamba outputs reduced it to 0.004 logits. The numeric twin showed no surviving effect.", assumption: "The tested layers follow the final attention layer, and the donor intervention separates the entity key from fact position.", endpoint: "Paired answer-logit contrast per donor–recipient story pair.", open: "The intervention does not establish recovery of a generated arbitrary identifier on a checkpoint ending in full attention.", contradicts: ""}
+```
