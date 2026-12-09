@@ -1,0 +1,16 @@
+correct                  want correct          got correct          n=23 eos_last=0 ans=18 OK
+pad_only_no_stop         want cap_after_think  got cap_after_think  n=5 eos_last=0 ans=18 OK
+pad_then_eos             want correct          got correct          n=17 eos_last=0 ans=18 OK
+boxed_in_thinking_only   want wrong_number     got wrong_number     n=20 eos_last=0 ans=7 OK
+boxed17_then_final18     want correct          got correct          n=50 eos_last=0 ans=18 OK
+boxed18_then_later36     want wrong_number     got wrong_number     n=33 eos_last=0 ans=36 OK
+plain_last_number        want correct          got correct          n=18 eos_last=0 ans=18 OK
+comma_number             want wrong_number     got wrong_number     n=14 eos_last=0 ans=1,018 OK
+no_number                want no_number        got no_number        n=7 eos_last=0 ans=None OK
+stop_open_think          want stop_open_think  got stop_open_think  n=11 eos_last=0 ans=None OK
+cap_open_think           want cap_open_think   got cap_open_think   n=64 eos_last=0 ans=None OK
+cap_after_think          want cap_after_think  got cap_after_think  n=64 eos_last=0 ans=18 OK
+stop_after_cap           want cap_after_think  got cap_after_think  n=64 eos_last=0 ans=18 OK
+stop_at_last_slot        want cap_after_think  got cap_after_think  n=64 eos_last=1 ans=18 OK
+stop_one_before_last_slot want correct          got correct          n=63 eos_last=0 ans=18 OK
+ALL_PASS

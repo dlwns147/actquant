@@ -14,6 +14,11 @@ cases = {
     "pad_only_no_stop": (t("x") + [S.THINK_END] + t("18") + [S.EOT], "cap_after_think"),
     "pad_then_eos": (t("x") + [S.THINK_END] + t("18") + [S.EOT] + t(" \\boxed{18}") + [S.IM_END], "correct"),
     "boxed_in_thinking_only": (t("\\boxed{18}") + [S.THINK_END] + t("answer 7") + [S.IM_END], "wrong_number"),
+    # exec_3: registered convention = last number after </think>, boxed or not
+    "boxed17_then_final18": (t("x") + [S.THINK_END] + t("\\boxed{17}. Correction: the final answer is 18.") + [S.IM_END], "correct"),
+    "boxed18_then_later36": (t("x") + [S.THINK_END] + t("\\boxed{18} which is half of 36") + [S.IM_END], "wrong_number"),
+    "plain_last_number": (t("x") + [S.THINK_END] + t("5 apples, so 18") + [S.IM_END], "correct"),
+    "comma_number": (t("x") + [S.THINK_END] + t("total 1,018") + [S.IM_END], "wrong_number"),
     "no_number": (t("a") + [S.THINK_END] + t("none") + [S.IM_END], "no_number"),
     "stop_open_think": (t("\\boxed{18}") + [S.IM_END], "stop_open_think"),
     "cap_open_think": (t("y" * 70), "cap_open_think"),

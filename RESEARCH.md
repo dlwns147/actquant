@@ -8,7 +8,7 @@ Updated: 2026-12-09 13:00 KST
 - User 12-09: CHARTER §1 main topic = hybrid W/KV (T-4 first); Transformer = a score reflecting what drives each benchmark
   (T-1, benchmark-free dropped); hybrid baselines = related work (not knapsack / grid); dev model Qwen3.5-2B in
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
-- Runs (10:40): all 8 GPUs idle. E-0062 finalized (43 cfgs, complete) -> audit_1 + exec_3 write-up (per-task J ranking) -> T-1 candidates from its per-task data. E-0064 exec_2 done (5 fixes; dev re-check rtn8 6 / ef8 20 of 40) -> launch_2 false (boxed-priority parse vs registered last number) -> exec_3 rescore -> launch_3 -> launch on 2/5/7. Memory analysis for the user: knowledge/hybrid_memory_model.md.
+- Runs (10:45): all 8 GPUs idle; E-0062 closed. E-0064 exec_2 done (5 fixes; dev re-check rtn8 6 / ef8 20 of 40) -> launch_2 false (boxed-priority parse vs registered last number) -> exec_3 rescore -> launch_3 -> launch on 2/5/7. PI-T1a (held-out teacher-forced gold-answer lp as within-cap score) at Codex gate (QPLL) -> GPUs 0,1,3,4,6.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
 - E-0064 (C-0151): review_1 (6 acc, hw rejected: D-040), review_2 (3), review_3 (2) accepted + review_4 (adoption moved out) -> rev 4; review_5 ok -> LOCKED 09:56; exec_1 (opus, pid 178369) builds scorer/aggregate/loader + smoke on GPUs 2/5/7, stops at ready -> lock -> launch. PI-3r rejected (kstk; next form = prefill-vs-decode time split); T-1 batch NhL4: 0 adopted (K1 Claude incremental, K2 rejected); T-1 waits on E-0062 ground truth.
