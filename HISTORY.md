@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 18:50 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 18:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 72 · closed 67 (abandoned 9, done 24, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 7 · measured GPU-h 309.0 · claims 155 · graveyard 169 · open decisions 10
+Experiments 73 · closed 67 (abandoned 9, done 24, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 313.7 · claims 156 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -88,16 +88,18 @@ Experiments 72 · closed 67 (abandoned 9, done 24, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0073](experiments/E-0073/) | E-0073 — feasibility check for C-0156 (stopping-decision sensitivity … |  |  | – | ✓ | – | – | – | 0 |
 | [E-0072](experiments/E-0072/) | E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias… |  |  | – | ✓ | running | – | – | 5 (2 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | running | – | – | 17 (2 running) |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 42 (3 running) |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 42 (2 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0156 | hypothesis | hypothesized | not gated | Stopping-decision sensitivity prices hybrid W/KV/state components better than whole-sequence gradients |
 | C-0155 | hypothesis | hypothesized | not gated | GDN state failure below 8 b = rounding bias x scale-state feedback; zero-byte fix of both at 6 b |
 | C-0154 | hypothesis | hypothesized | not gated | Hybrid upstream state error lives as long as the attention KV it corrupts |
 | C-0153 | hypothesis | parked | not gated | Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5 b on GDN |
@@ -182,7 +184,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 **refuted** (6): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
-**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…
+**hypothesized** (12): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -196,6 +198,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1900-pi-gaps-2qZR | – | – | [claude](scouts/261209-1900-pi-gaps-2qZR/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1900-pi-gaps-2qZR/gate_codex.md): 0 / 0 / 1 / 2 | claude: moderate 1; codex: strong 1, incremental 2; split 0 | 0 |
 | 261209-1810-t1-score-dAsX (codex=literature claude=observations | areas: rotation; outlier; flips; proxy; evaluation) | [0 gaps](scouts/261209-1810-t1-score-dAsX/codex.md) (bridge 1) | [2 gaps](scouts/261209-1810-t1-score-dAsX/claude.md) (bridge 2) | [claude](scouts/261209-1810-t1-score-dAsX/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1810-t1-score-dAsX/gate_codex.md): 0 / 0 / 1 / 2 | claude: moderate 1; codex: strong 2, incremental 1; split 0 | 0 |
 | 261209-1755-hybrid-joint-FHO8 (claude=literature codex=observations | areas: hybrid models; recurrent state quantization; mixed-precision allocation; KV cache quantization; search metrics) | [1 gaps](scouts/261209-1755-hybrid-joint-FHO8/codex.md) (bridge 1) | [2 gaps](scouts/261209-1755-hybrid-joint-FHO8/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261209-1755-hybrid-joint-FHO8/gate_claude.md): 0 / 1 / 0 / 1<br>[codex](scouts/261209-1755-hybrid-joint-FHO8/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261209-1610-pi-lenpred-iaPk | – | – | [claude](scouts/261209-1610-pi-lenpred-iaPk/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1610-pi-lenpred-iaPk/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: strong 1; split 1 | 0 |
@@ -225,9 +228,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261209-0301-0y0e (claude=literature codex=observations | areas: weight vs KV-cache vs recurrent-state precision in hybrid Gated-DeltaNet + attention models (Qwen3.5-2B / 4B): which weights form the attention keys and the recurrent state's keys (GDN in_proj q/k, attention W_q / W_k, conv1d, gates) and whether their weight rounding or the stored cache / state causes retrieval and reasoning errors, at matched resident bytes against published hybrid quantizers (HybridQuant, GGA, PACE, STEPQuant) (thesis T-4) | new input: E-0044 closed (Qwen3-8B copy divergences: FP16 W_q/W_k restore 0.63 vs full key cache 0.54), C-0148 / E-0056 running, E-0054 reproductions of HybridQuant / GGA / PACE on 2B / 4B nearly done) | [0 gaps](scouts/261209-0301-0y0e/codex.md) (bridge 1) | [1 gaps](scouts/261209-0301-0y0e/claude.md) (bridge 1) | [claude](scouts/261209-0301-0y0e/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-0301-0y0e/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1; codex: strong 2; split 0 | C-0149 |
 | 261209-0221-Je6r (codex=literature claude=observations | areas: search methods for hard-capped mixed-precision allocation built on per-benchmark decision scores (thesis T-2 with T-1): multi-objective / per-task Pareto allocation, constrained combinatorial search with structured move sets (precision profiles, layer-group swaps under a byte cap), surrogate and active-learning search whose acquisition uses per-task decision terms, and why the MCKP knapsack's structure (cap proximity, profile rarity) beats unstructured search at equal evaluation cost | new input: E-0044 closed, C-0148 adopted (E-0056), batches 3Ra8 / g9yk adopted 0) | [0 gaps](scouts/261209-0221-Je6r/codex.md) | [1 gaps](scouts/261209-0221-Je6r/claude.md) (bridge 1) | [codex](scouts/261209-0221-Je6r/gate_codex.md): 0 / 0 / 0 / 1 | codex: moderate 1 | 0 |
 | 261209-0205-g9yk (claude=literature codex=observations | areas: context-length transfer of allocation sensitivity: how per-layer weight / KV / ThinK-pruning sensitivity and the per-benchmark mechanisms (copy heads, label mapping, abstention, termination) change from 16K to 64-128K, why rankings of compressed configurations reorder with length, and whether a score measured cheaply at short length (or on few positions) predicts long-length benchmark results (thesis T-3, with T-1's per-benchmark score) | new input: E-0044 closed (copy divergences: W_q/W_k restore 0.63 > key cache 0.54; targeted key subspaces <= 0.26), E-0038 closed, C-0148 adopted) | [0 gaps](scouts/261209-0205-g9yk/codex.md) (bridge 1) | [2 gaps](scouts/261209-0205-g9yk/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261209-0205-g9yk/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0205-g9yk/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 3; split 1 | 0 |
-| 261209-0121-Gw3u (codex=literature claude=observations | areas: efficient, benchmark-faithful scoring of compressed long-context configurations: which internal capability drives each benchmark's score (retrieval / copy heads, induction, in-context label mapping, abstention and termination decisions) and cheap signals that measure that capability per configuration (task-format probes, item selection / IRT / anchor points as in tinyBenchmarks and metabench, logit- and margin-based predictors of downstream accuracy), judged by per-benchmark rank agreement and cost (thesis T-1) | new input: E-0044 finalized (kill: union recovery upper95 0.26 < 0.5; disagreement d 0.197), E-0038 closed (dependency search picks the same config), E-0053 (HELMET permutes labels per item)) | [0 gaps](scouts/261209-0121-Gw3u/codex.md) (bridge 1) | [2 gaps](scouts/261209-0121-Gw3u/claude.md) (bridge 2) | [claude](scouts/261209-0121-Gw3u/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-0121-Gw3u/gate_codex.md): 1 / 0 / 1 / 1 | claude: moderate 1, incremental 1; codex: strong 2, moderate 1; split 1 | C-0148 |
 
-Last 30 batches: 90 gate verdicts, 9 PASS, 18 candidates the two gates split on, 3 adopted.
+Last 30 batches: 89 gate verdicts, 7 PASS, 17 candidates the two gates split on, 2 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -235,11 +237,12 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0073](experiments/E-0073/) | E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybri… | – | – | – | 0.00 |
 | [E-0072](experiments/E-0072/) | E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias x scale-s… | – | – | – | 0.06 |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-… | – | – | – | 0.00 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 3.13 |
 | [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | done | none | – | 0.46 |
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 24.27 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 28.96 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | done | none | – | 9.26 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |

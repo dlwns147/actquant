@@ -72,3 +72,4 @@
 - E-0070 · running · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
 - E-0071 · abandoned · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING
 - E-0072 · running · E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias x scale-state feedback, zero-… · ESTIMAND MISSING
+- E-0073 · - · E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybrid allocation score) · ESTIMAND MISSING
