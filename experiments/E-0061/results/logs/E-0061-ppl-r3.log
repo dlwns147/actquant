@@ -1,0 +1,29 @@
+START 1796806722 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:50,  6.31it/s]Loading weights:  16%|█▌        | 50/320 [00:00<00:01, 233.98it/s]Loading weights:  31%|███       | 99/320 [00:00<00:00, 326.98it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 392.18it/s]Loading weights:  63%|██████▎   | 201/320 [00:00<00:00, 424.66it/s]Loading weights:  79%|███████▉  | 253/320 [00:00<00:00, 449.60it/s]Loading weights:  95%|█████████▌| 305/320 [00:00<00:00, 466.04it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 391.59it/s]
+08:58:49 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+08:58:50 tokens 297053 windows 8 cells ['w16_kv16_bf16', 'w16_kv16_s8ef', 'w16_kv4_s8ef', 'w16_kv3_s8ef', 'w16_kv2_s8ef', 'w4_kv16_s8ef', 'w4_kv4_s8ef', 'w4_kv3_s8ef', 'w4_kv2_s8ef', 'w3_kv16_s8ef', 'w3_kv4_s8ef', 'w3_kv3_s8ef', 'w3_kv2_s8ef', 'w2_kv16_s8ef', 'w2_kv4_s8ef', 'w2_kv3_s8ef', 'w2_kv2_s8ef', 'rtn3_kv16_s8ef', 'rtn4_kv16_s8ef']
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+08:58:55 w4_kv2_s8ef 7 9.5255 4.7s
+08:59:00 w3_kv16_s8ef 0 12.3974 3.9s
+08:59:04 w3_kv16_s8ef 1 10.4329 3.8s
+08:59:08 w3_kv16_s8ef 2 12.7305 3.9s
+08:59:11 w3_kv16_s8ef 3 10.6321 3.7s
+08:59:15 w3_kv16_s8ef 4 11.075 3.6s
+08:59:19 w3_kv16_s8ef 5 17.3154 3.6s
+08:59:23 w3_kv16_s8ef 6 13.1818 4.0s
+08:59:27 w3_kv16_s8ef 7 11.278 4.0s
+08:59:30 w3_kv4_s8ef 0 12.3985 3.7s
+08:59:34 w3_kv4_s8ef 1 10.4332 3.8s
+08:59:38 w3_kv4_s8ef 2 12.7329 3.7s
+08:59:42 w3_kv4_s8ef 3 10.6564 3.9s
+08:59:46 w3_kv4_s8ef 4 11.0698 3.6s
+08:59:49 w3_kv4_s8ef 5 17.3436 3.9s
+08:59:53 w3_kv4_s8ef 6 13.1702 3.6s
+08:59:57 w3_kv4_s8ef 7 11.2829 3.6s
+09:00:00 w3_kv3_s8ef 0 12.4358 3.7s

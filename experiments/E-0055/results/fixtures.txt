@@ -13,4 +13,3 @@ PASS review_3 new discordance -> f high, d ~ 0, not WIN: verdict HOLD passed=[] 
 PASS review_2 common bias -> f ~ 0, not WIN: verdict KILL passed=[] gap_raw=90 f_S=0.000[0.000,0.000] d_S=0.000[0.000,0.000] f_L=0.000[0.000,0.000] d_L=0.000[0.000,0.000] f_J=0.000[0.000,0.000] d_J=0.000[0.000,0.000]
 PASS refit SE exceeds margins -> wide interval, not WIN: verdict HOLD passed=[] gap_raw=60 f_S=0.650[-2.147,0.855] d_S=0.600[0.143,0.804] f_L=0.183[-2.140,0.283] d_L=0.367[0.149,0.545] f_J=-0.167[-3.522,-0.295] d_J=0.367[0.081,0.530]
 fixtures: 13/13 passed (B=10000)
-FIXEXIT 0

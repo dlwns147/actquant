@@ -12,3 +12,5 @@ bash $L E-0061-gsm-a-r2 2 "python code/gsm61.py --cells $A --n 200 --bs 200 --ou
 bash $L E-0061-gsm-b-r2 5 "python code/gsm61.py --cells $B --n 200 --bs 200 --out results/full/gsm_b"
 bash $L E-0061-mkniah-r2 2 "python code/run61.py --task mkniah16k --cells all --seed 61101 --n 100 --out results/full"
 bash $L E-0061-lookup-ppl-r2 5 "python code/run61.py --task lookup8k --cells all --seed 61001 --n 100 --out results/full && python code/ppl61.py --cells all --windows 8 --out results/full"
+# r3 (fix round, exec_5): r2 lookup phase finished (1900 rows = 100 items x 19 cells); its PPL phase OOMed. PPL is resumable (skips finished (cell, window)):
+#   bash $L E-0061-ppl-r3 7 "python code/ppl61.py --cells all --windows 8 --out results/full"   # supersedes E-0061-lookup-ppl-r2 for the PPL part

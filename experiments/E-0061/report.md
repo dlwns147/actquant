@@ -119,6 +119,7 @@ Registered sanity is unchanged by r2 (BF16 cell, no quantized weights); results/
 - Code hash: cc439855fb5d04406b322430b2c4b44ed4f04798616afb019bc47d4c9e478ef4
 
 ## Calls
+- 2026-12-09 exec_4 (fix round): E-0061-mkniah-r2 died by OOM on GPU 2 (co-tenant gsm-a, ~78 GiB peak). run61.py was already resumable on (pid, cell); results/full/rows_mkniah16k.jsonl holds only r2 rows (seed 61101, 57 items x 19 cells = 1083 rows, no duplicates, whole items only). Added to code/run61.py an optional hard cap `E61_MEM_GIB` (set_per_process_memory_fraction) and a per-item `peak_gib` log field; added E-0061-mkniah-r3 to the run ids in code/finalize.sh. Launched E-0061-mkniah-r3 (pid 165544, GPU 7, most free memory: 34 GB used by E-0055 only, E61_MEM_GIB=40), same seed/n/cells; it resumed at item 57 of 100. Measured peak 16.8 GiB allocated. ~35-40 s/item, 43 items left: ETA ~09:05 UTC. Files changed: code/run61.py, code/finalize.sh, results/full/rows_mkniah16k.jsonl (appended by the job), jobs.jsonl, results/logs/E-0061-mkniah-r3.log, report.md. Code hash changed (rev b8bfc3de527ebc23); the r2 smoke covered the earlier code, the change only adds the cap and a log field.
 - 2026-12-09 · exec_2 · wrote the AWQ+GPTQ adapter and produced W4/W3/W2 weights (3 jobs), the runners, sanity, smoke,
   finalize; launched the 4 full jobs. Files: experiments/E-0061/{report.md, jobs.jsonl, code/*, results/qweights/*,
   results/sanity/*, results/smoke/*, results/seeds.json, results/logs/*}; outside the project root:

@@ -104,3 +104,120 @@ START 1796802072 163f1ef530de GPUS=5
 08:35:56 92 s61001-92 7740 34.3s {'w16_kv16_bf16': ('corr', ' wet moth.', 10.0), 'w16_kv16_s8ef': ('corr', ' wet moth.', 9.75), 'w16_kv4_s8ef': ('corr', ' wet moth.', 10.06), 'w16_kv3_s8ef': ('corr', ' wet moth.', 9.19), 'w16_kv2_s8ef': ('corr', ' wet moth.', 4.62), 'w4_kv16_s8ef': ('corr', ' wet moth.', 9.06), 'w4_kv4_s8ef': ('corr', ' wet moth.', 9.75), 'w4_kv3_s8ef': ('corr', ' wet moth.', 8.88), 'w4_kv2_s8ef': ('corr', ' wet moth.', 8.0), 'w3_kv16_s8ef': ('corr', ' wet moth.', 2.0), 'w3_kv4_s8ef': ('corr', ' wet moth.', 2.88), 'w3_kv3_s8ef': ('corr', ' wet moth.', 2.31), 'w3_kv2_s8ef': ('malf', ' noble.', -1.81), 'w2_kv16_s8ef': ('malf', ' 10000000000', -4.62), 'w2_kv4_s8ef': ('malf', ' 10000000000', -4.19), 'w2_kv3_s8ef': ('malf', ' 10000000000', -4.38), 'w2_kv2_s8ef': ('malf', ' the value o', -4.25), 'rtn3_kv16_s8ef': ('corr', ' wet moth.', 1.62), 'rtn4_kv16_s8ef': ('corr', ' wet moth.', 9.19)}
 08:36:30 93 s61001-93 7767 34.2s {'w16_kv16_bf16': ('corr', ' gray shark.', 8.81), 'w16_kv16_s8ef': ('corr', ' gray shark.', 8.94), 'w16_kv4_s8ef': ('corr', ' gray shark.', 9.44), 'w16_kv3_s8ef': ('corr', ' gray shark.', 7.75), 'w16_kv2_s8ef': ('corr', ' gray shark.', 7.44), 'w4_kv16_s8ef': ('corr', ' gray shark.', 8.0), 'w4_kv4_s8ef': ('corr', ' gray shark.', 8.19), 'w4_kv3_s8ef': ('corr', ' gray shark.', 8.31), 'w4_kv2_s8ef': ('corr', ' gray shark.', 5.75), 'w3_kv16_s8ef': ('corr', ' gray shark.', 3.0), 'w3_kv4_s8ef': ('corr', ' gray shark.', 3.62), 'w3_kv3_s8ef': ('corr', ' gray shark.', 1.69), 'w3_kv2_s8ef': ('wron', ' "tall dove"', -2.69), 'w2_kv16_s8ef': ('malf', ' the value o', -8.59), 'w2_kv4_s8ef': ('malf', ' the value o', -8.19), 'w2_kv3_s8ef': ('malf', ' 7TDE80 is 7', -8.02), 'w2_kv2_s8ef': ('malf', ' the value o', -9.47), 'rtn3_kv16_s8ef': ('corr', ' gray shark.', 3.12), 'rtn4_kv16_s8ef': ('corr', ' gray shark.', 9.75)}
 08:37:06 94 s61001-94 7598 35.7s {'w16_kv16_bf16': ('corr', ' silent pupp', 8.69), 'w16_kv16_s8ef': ('corr', ' silent pupp', 8.44), 'w16_kv4_s8ef': ('corr', ' silent pupp', 8.38), 'w16_kv3_s8ef': ('corr', ' silent pupp', 7.69), 'w16_kv2_s8ef': ('corr', ' silent pupp', 6.62), 'w4_kv16_s8ef': ('corr', ' silent pupp', 7.0), 'w4_kv4_s8ef': ('corr', ' silent pupp', 6.81), 'w4_kv3_s8ef': ('corr', ' silent pupp', 6.88), 'w4_kv2_s8ef': ('corr', ' silent pupp', 3.62), 'w3_kv16_s8ef': ('corr', ' silent pupp', 1.38), 'w3_kv4_s8ef': ('corr', ' silent pupp', 2.06), 'w3_kv3_s8ef': ('corr', ' silent pupp', 1.44), 'w3_kv2_s8ef': ('malf', ' **narrow**.', 4.06), 'w2_kv16_s8ef': ('malf', ' 150 and 100', -0.75), 'w2_kv4_s8ef': ('malf', ' 150 and 100', -1.12), 'w2_kv3_s8ef': ('malf', ' 100% of the', -2.0), 'w2_kv2_s8ef': ('malf', ' 125P4 is 12', -2.56), 'rtn3_kv16_s8ef': ('malf', ' a **cold** ', -3.56), 'rtn4_kv16_s8ef': ('corr', ' silent pupp', 5.5)}
+08:37:42 95 s61001-95 7750 36.3s {'w16_kv16_bf16': ('corr', ' hot hawk.', 11.12), 'w16_kv16_s8ef': ('corr', ' hot hawk.', 11.44), 'w16_kv4_s8ef': ('corr', ' hot hawk.', 11.31), 'w16_kv3_s8ef': ('corr', ' hot hawk.', 11.06), 'w16_kv2_s8ef': ('corr', ' hot hawk.', 3.69), 'w4_kv16_s8ef': ('corr', ' hot hawk.', 10.38), 'w4_kv4_s8ef': ('corr', ' hot hawk.', 9.94), 'w4_kv3_s8ef': ('corr', ' hot hawk.', 9.56), 'w4_kv2_s8ef': ('corr', ' hot hawk.', 4.44), 'w3_kv16_s8ef': ('corr', ' hot hawk.', 4.44), 'w3_kv4_s8ef': ('corr', ' hot hawk.', 3.69), 'w3_kv3_s8ef': ('corr', ' hot hawk.', 3.06), 'w3_kv2_s8ef': ('corr', ' hot hawk.', 1.19), 'w2_kv16_s8ef': ('malf', ' 250. The va', -3.75), 'w2_kv4_s8ef': ('malf', ' the value o', -4.19), 'w2_kv3_s8ef': ('malf', ' 100% of the', -4.19), 'w2_kv2_s8ef': ('malf', ' the value o', -2.25), 'rtn3_kv16_s8ef': ('corr', ' hot hawk.', 2.81), 'rtn4_kv16_s8ef': ('corr', ' hot hawk.', 1.19)}
+08:38:18 96 s61001-96 7733 35.3s {'w16_kv16_bf16': ('corr', ' black bat.', 7.81), 'w16_kv16_s8ef': ('corr', ' black bat.', 7.62), 'w16_kv4_s8ef': ('corr', ' black bat.', 7.56), 'w16_kv3_s8ef': ('corr', ' black bat.', 6.0), 'w16_kv2_s8ef': ('corr', ' black bat.', 4.88), 'w4_kv16_s8ef': ('corr', ' black bat.', 9.12), 'w4_kv4_s8ef': ('corr', ' black bat.', 9.06), 'w4_kv3_s8ef': ('corr', ' black bat.', 9.38), 'w4_kv2_s8ef': ('corr', ' black bat.', 1.75), 'w3_kv16_s8ef': ('corr', ' black bat.', 4.12), 'w3_kv4_s8ef': ('corr', ' black bat.', 3.81), 'w3_kv3_s8ef': ('corr', ' black bat.', 2.62), 'w3_kv2_s8ef': ('corr', ' black bat.', 3.44), 'w2_kv16_s8ef': ('malf', ' 10000000000', -1.25), 'w2_kv4_s8ef': ('malf', ' 10000000000', -1.06), 'w2_kv3_s8ef': ('malf', ' 1000000. Th', -0.88), 'w2_kv2_s8ef': ('malf', ' the value o', -0.38), 'rtn3_kv16_s8ef': ('corr', ' **black bat', 3.88), 'rtn4_kv16_s8ef': ('corr', ' black bat.', 4.75)}
+08:38:52 97 s61001-97 7628 34.1s {'w16_kv16_bf16': ('corr', ' thin bass.', 8.69), 'w16_kv16_s8ef': ('corr', ' thin bass.', 8.5), 'w16_kv4_s8ef': ('corr', ' thin bass.', 8.25), 'w16_kv3_s8ef': ('corr', ' thin bass.', 8.75), 'w16_kv2_s8ef': ('corr', ' thin bass.', 3.0), 'w4_kv16_s8ef': ('corr', ' thin bass.', 8.81), 'w4_kv4_s8ef': ('corr', ' thin bass.', 8.88), 'w4_kv3_s8ef': ('corr', ' thin bass.', 7.06), 'w4_kv2_s8ef': ('corr', ' thin bass.', 9.06), 'w3_kv16_s8ef': ('corr', ' thin bass.', 5.62), 'w3_kv4_s8ef': ('corr', ' thin bass.', 5.06), 'w3_kv3_s8ef': ('corr', ' thin bass.', 3.94), 'w3_kv2_s8ef': ('wron', ' **humble sa', 0.94), 'w2_kv16_s8ef': ('malf', ' 10000000000', -5.56), 'w2_kv4_s8ef': ('malf', ' 10000000000', -6.16), 'w2_kv3_s8ef': ('malf', ' 100% of the', -7.45), 'w2_kv2_s8ef': ('malf', ' 4.4.4444444', -5.78), 'rtn3_kv16_s8ef': ('wron', ' **orange do', -1.62), 'rtn4_kv16_s8ef': ('corr', ' thin bass.', 6.94)}
+08:39:24 98 s61001-98 7687 32.0s {'w16_kv16_bf16': ('corr', ' rainy spide', 7.94), 'w16_kv16_s8ef': ('corr', ' rainy spide', 7.81), 'w16_kv4_s8ef': ('corr', ' rainy spide', 8.12), 'w16_kv3_s8ef': ('corr', ' rainy spide', 6.69), 'w16_kv2_s8ef': ('corr', ' rainy spide', 6.75), 'w4_kv16_s8ef': ('corr', ' rainy spide', 6.88), 'w4_kv4_s8ef': ('corr', ' rainy spide', 6.19), 'w4_kv3_s8ef': ('corr', ' rainy spide', 4.62), 'w4_kv2_s8ef': ('corr', ' rainy spide', 6.0), 'w3_kv16_s8ef': ('wron', ' snowy bear.', -0.31), 'w3_kv4_s8ef': ('wron', ' snowy bear.', -0.56), 'w3_kv3_s8ef': ('wron', ' wet vole.', -2.56), 'w3_kv2_s8ef': ('corr', ' **rainy spi', 0.5), 'w2_kv16_s8ef': ('malf', ' rare.', -11.19), 'w2_kv4_s8ef': ('malf', ' rare.', -11.02), 'w2_kv3_s8ef': ('malf', ' a value of ', -9.5), 'w2_kv2_s8ef': ('malf', ' a very well', -8.28), 'rtn3_kv16_s8ef': ('corr', ' **rainy spi', 1.69), 'rtn4_kv16_s8ef': ('corr', ' rainy spide', 2.69)}
+08:39:59 99 s61001-99 7635 35.2s {'w16_kv16_bf16': ('corr', ' slow worm.', 6.25), 'w16_kv16_s8ef': ('corr', ' slow worm.', 6.12), 'w16_kv4_s8ef': ('corr', ' slow worm.', 6.25), 'w16_kv3_s8ef': ('corr', ' slow worm.', 5.19), 'w16_kv2_s8ef': ('corr', ' slow worm.', 9.0), 'w4_kv16_s8ef': ('corr', ' slow worm.', 5.0), 'w4_kv4_s8ef': ('corr', ' slow worm.', 5.38), 'w4_kv3_s8ef': ('corr', ' slow worm.', 4.88), 'w4_kv2_s8ef': ('corr', ' slow worm.', 7.25), 'w3_kv16_s8ef': ('corr', ' slow worm.', 2.56), 'w3_kv4_s8ef': ('corr', ' slow worm.', 2.62), 'w3_kv3_s8ef': ('corr', ' slow worm.', 2.81), 'w3_kv2_s8ef': ('corr', ' slow worm.', 2.06), 'w2_kv16_s8ef': ('malf', ' the same as', -2.06), 'w2_kv4_s8ef': ('malf', ' the same as', -2.75), 'w2_kv3_s8ef': ('malf', ' the value o', -3.06), 'w2_kv2_s8ef': ('malf', ' the value o', -1.62), 'rtn3_kv16_s8ef': ('corr', ' slow worm.', 0.81), 'rtn4_kv16_s8ef': ('corr', ' slow worm.', 4.25)}
+08:39:59 done 100
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 46/320 [00:00<00:00, 458.41it/s]Loading weights:  30%|██▉       | 95/320 [00:00<00:00, 466.92it/s]Loading weights:  46%|████▌     | 146/320 [00:00<00:00, 478.29it/s]Loading weights:  61%|██████    | 194/320 [00:00<00:00, 469.43it/s]Loading weights:  75%|███████▌  | 241/320 [00:00<00:00, 459.43it/s]Loading weights:  91%|█████████ | 291/320 [00:00<00:00, 469.16it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 463.63it/s]
+08:40:07 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+08:40:09 tokens 297053 windows 8 cells ['w16_kv16_bf16', 'w16_kv16_s8ef', 'w16_kv4_s8ef', 'w16_kv3_s8ef', 'w16_kv2_s8ef', 'w4_kv16_s8ef', 'w4_kv4_s8ef', 'w4_kv3_s8ef', 'w4_kv2_s8ef', 'w3_kv16_s8ef', 'w3_kv4_s8ef', 'w3_kv3_s8ef', 'w3_kv2_s8ef', 'w2_kv16_s8ef', 'w2_kv4_s8ef', 'w2_kv3_s8ef', 'w2_kv2_s8ef', 'rtn3_kv16_s8ef', 'rtn4_kv16_s8ef']
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+08:40:13 w16_kv16_bf16 0 9.7494 4.9s
+08:40:18 w16_kv16_bf16 1 8.0803 4.3s
+08:40:22 w16_kv16_bf16 2 10.0763 4.4s
+08:40:27 w16_kv16_bf16 3 8.3269 4.4s
+08:40:31 w16_kv16_bf16 4 8.7084 4.2s
+08:40:35 w16_kv16_bf16 5 13.1588 4.4s
+08:40:40 w16_kv16_bf16 6 10.2653 4.4s
+08:40:44 w16_kv16_bf16 7 8.8874 4.4s
+08:40:49 w16_kv16_s8ef 0 9.7558 4.6s
+08:40:53 w16_kv16_s8ef 1 8.0873 4.3s
+08:40:57 w16_kv16_s8ef 2 10.0803 4.5s
+08:41:02 w16_kv16_s8ef 3 8.3359 4.5s
+08:41:06 w16_kv16_s8ef 4 8.7274 4.5s
+08:41:11 w16_kv16_s8ef 5 13.2017 4.5s
+08:41:15 w16_kv16_s8ef 6 10.2746 4.3s
+08:41:20 w16_kv16_s8ef 7 8.8938 4.5s
+08:41:24 w16_kv4_s8ef 0 9.7573 4.5s
+08:41:29 w16_kv4_s8ef 1 8.0933 4.5s
+08:41:33 w16_kv4_s8ef 2 10.0862 4.5s
+08:41:38 w16_kv4_s8ef 3 8.3463 4.4s
+08:41:42 w16_kv4_s8ef 4 8.7356 4.5s
+08:41:47 w16_kv4_s8ef 5 13.1905 4.5s
+08:41:51 w16_kv4_s8ef 6 10.2903 4.5s
+08:41:56 w16_kv4_s8ef 7 8.8897 4.3s
+08:42:00 w16_kv3_s8ef 0 9.786 4.5s
+08:42:05 w16_kv3_s8ef 1 8.0992 4.5s
+08:42:09 w16_kv3_s8ef 2 10.0995 4.5s
+08:42:14 w16_kv3_s8ef 3 8.3432 4.5s
+08:42:18 w16_kv3_s8ef 4 8.7452 4.4s
+08:42:23 w16_kv3_s8ef 5 13.1924 4.5s
+08:42:27 w16_kv3_s8ef 6 10.3061 4.5s
+08:42:32 w16_kv3_s8ef 7 8.9304 4.5s
+08:42:36 w16_kv2_s8ef 0 10.1802 4.4s
+08:42:41 w16_kv2_s8ef 1 8.381 4.6s
+08:42:45 w16_kv2_s8ef 2 10.5363 4.6s
+08:42:50 w16_kv2_s8ef 3 8.6595 4.6s
+08:42:54 w16_kv2_s8ef 4 9.0912 4.6s
+08:42:59 w16_kv2_s8ef 5 13.6942 4.4s
+08:43:03 w16_kv2_s8ef 6 10.6036 4.5s
+08:43:08 w16_kv2_s8ef 7 9.2397 4.5s
+08:43:13 w4_kv16_s8ef 0 10.1419 4.5s
+08:43:18 w4_kv16_s8ef 1 8.3955 4.4s
+08:43:22 w4_kv16_s8ef 2 10.5252 4.5s
+08:43:27 w4_kv16_s8ef 3 8.6704 4.5s
+08:43:31 w4_kv16_s8ef 4 9.0172 4.3s
+08:43:36 w4_kv16_s8ef 5 13.4873 4.5s
+08:43:40 w4_kv16_s8ef 6 10.6988 4.5s
+08:43:45 w4_kv16_s8ef 7 9.1827 4.5s
+08:43:49 w4_kv4_s8ef 0 10.1481 4.4s
+08:43:54 w4_kv4_s8ef 1 8.399 4.5s
+08:43:58 w4_kv4_s8ef 2 10.5309 4.5s
+08:44:03 w4_kv4_s8ef 3 8.6766 4.5s
+08:44:07 w4_kv4_s8ef 4 9.0362 4.4s
+08:44:11 w4_kv4_s8ef 5 13.4987 4.5s
+08:44:16 w4_kv4_s8ef 6 10.69 4.5s
+08:44:20 w4_kv4_s8ef 7 9.188 4.5s
+08:44:25 w4_kv3_s8ef 0 10.1969 4.4s
+08:44:29 w4_kv3_s8ef 1 8.4178 4.5s
+08:44:34 w4_kv3_s8ef 2 10.5542 4.5s
+08:44:38 w4_kv3_s8ef 3 8.6833 4.5s
+08:44:43 w4_kv3_s8ef 4 9.0392 4.4s
+08:44:47 w4_kv3_s8ef 5 13.5293 4.5s
+08:44:52 w4_kv3_s8ef 6 10.7256 4.5s
+08:44:56 w4_kv3_s8ef 7 9.232 4.5s
+08:45:01 w4_kv2_s8ef 0 10.685 4.2s
+08:45:05 w4_kv2_s8ef 1 8.7227 4.5s
+08:45:10 w4_kv2_s8ef 2 10.9893 4.5s
+08:45:14 w4_kv2_s8ef 3 8.9913 4.4s
+08:45:19 w4_kv2_s8ef 4 9.4855 4.5s
+08:45:23 w4_kv2_s8ef 5 14.0544 4.5s
+08:45:28 w4_kv2_s8ef 6 11.0664 4.5s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0061/code/ppl61.py", line 65, in <module>
+    out = model(input_ids=w[None, s:e], past_key_values=cache, use_cache=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1797, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 486.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 478.25 MiB is free. Process 161648 has 87.68 GiB memory in use. Including non-PyTorch memory, this process has 6.81 GiB memory in use. Of the allocated memory 6.10 GiB is allocated by PyTorch, and 75.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT 1 1796805930

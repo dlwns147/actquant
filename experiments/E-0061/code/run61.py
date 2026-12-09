@@ -44,6 +44,9 @@ stops = stop_ids(tok)
 paras = wiki_paragraphs("train")
 P = (make_mk(tok, paras, n=a.start + a.n, seed=a.seed) if a.task == "mkniah16k"
      else make_lk(tok, paras, n=a.start + a.n, seed=a.seed))[a.start:a.start + a.n]
+if os.environ.get("E61_MEM_GIB"):  # hard cap on this process's allocator (r3: never grow into a co-tenant)
+    torch.cuda.set_per_process_memory_fraction(float(os.environ["E61_MEM_GIB"]) * 2**30 /
+                                               torch.cuda.get_device_properties(0).total_memory)
 fname = os.path.join(a.out, f"rows_{a.task}.jsonl")
 done = set()
 if os.path.exists(fname):
@@ -84,6 +87,6 @@ for k, pr in enumerate(P):
         del cache0
         torch.cuda.empty_cache()
     write_jsonl(fname, out)
-    log(k, pr["pid"], pr["n_ctx"], f"{time.time() - t0:.1f}s",
+    log(k, pr["pid"], pr["n_ctx"], f"{time.time() - t0:.1f}s", f"peak_gib={torch.cuda.max_memory_allocated() / 2**30:.1f}",
         {r["cell"]: (r["ftype"][:4], r["answer"][:12], round(r["margin"], 2)) for r in out})
 log("done", len(P))
