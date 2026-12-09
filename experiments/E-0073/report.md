@@ -2,6 +2,36 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 
 # Report E-0073: feasibility check for C-0156 (stopping-decision sensitivity S_stop as a hybrid allocation score)
 
+**State at the end of exec_2 (2026-12-09, fix round).**
+- **E-0073-arms-g4 died with a CUDA OOM** (pid 367381; its log has no EXIT stamp, and reconcile wrote `unknown`).
+  - It completed buckets 0-3 for all 5 options (fp, gga+pw-rtn, gga+pw-weyl, pace48, rtn8): 20 npz in results/tf_arms_g4, all kept.
+  - It died in bucket 4 (T = 5,454 steps, bs 16), option fp, in the KV `torch.cat`.
+- **Cause: a memory leak in tf73.py `Force`.** `lt = lp[:, TE]` is a view, so `self.lpte.append(lt)` kept every step's full fp32 log-softmax alive (16 × 248,320 × 4 B = 15.2 MiB per step).
+  - Predicted peak: 9 GiB + 15.2 MiB × T.
+  - Bucket 3 (T 3,432): predicted 60, measured 61.3 GiB.
+  - Bucket 4 (T 5,454): predicted about 90 GiB, so it OOMs on a 95 GiB card.
+  - Bucket 5 (T 8,076) would need about 129 GiB.
+- **Fix: code/tf73b.py.** It is tf73.py with two changes: `self.lpte.append(lt.clone())`, and an optional allocator cap `E73_MEM_GIB` (set to 88).
+  - tf73.py is unchanged, because the running GPU-5 job still loads it.
+  - Measured with tf73b (E-0073-peak-g4, GPU 4, foreground, fp only, results/peak_check): the **peak on the longest bucket (5, T 8,076, bs 16) is 12.96 GiB**, and bucket 0 is 9.29 GiB. Batch size and chunking are unchanged.
+  - **Numerics unchanged:** tf73b's fp bucket 0 is bit-identical to arms-g4's fp.b0.npz (nll, lpte, mte, a_kl, top3_ids, top3_lp, valid; max difference 0.0).
+- **The same OOM will hit E-0073-comp-arms-g5.** Its second phase runs tf73.py over the tf_arms_g5 arms (gga-rtn, gga-weyl, ef8) for buckets 0-5, so it will die at bucket 4. Its comp phase (buckets 0-2, T ≤ 1,844) and arms buckets 0-3 fit.
+- **Relaunched as E-0073-arms-g4b** (pid 385021, GPU 4, `"supersedes": "E-0073-arms-g4"`, code/launch_fix.sh):
+  1. tf73b buckets 4,5 with arms-g4's options → results/tf_arms_g4. Estimate about 1.4 h (s/step .032+.129+.133+.041+.037 × 13,530 steps); timeout 2.0 h.
+  2. Waits (at most 3 h) until the E-0073-comp-arms-g5 log has its EXIT stamp, then runs tf73b buckets 4,5 with fp, gga-rtn, gga-weyl, ef8 → results/tf_arms_g5. Files that already exist are skipped. Estimate about 1.2 h; timeout 1.6 h.
+  - Started and checked: bucket 4 fp done in 170 s, peak 11.58 GiB (it previously OOMed here); no traceback. gga+pw-rtn bucket 4 is running.
+  3. Then `code/finalize.sh` as registered. It writes finalize.done only when all files are present: arms_g4 30, arms_g5 24, comp 162.
+  - GPU-h: 0.1 (peak check) + at most 3.6 (timeouts); the estimate is about 2.6.
+  - finalize.done's text names "E-0073-arms-g4 E-0073-comp-arms-g5", because finalize.sh is unchanged: the GPU-5 job still runs it. **The files actually come from arms-g4 (buckets 0-3), comp-arms-g5 (comp + tf_arms_g5 buckets 0-3) and arms-g4b (buckets 4-5 of both arm folders).**
+- **The three decision conditions are not yet evaluated.** Next call:
+  - check jobs.jsonl for the end lines of E-0073-comp-arms-g5 (expected: failed at tf_arms_g5 bucket 4) and E-0073-arms-g4b;
+  - check that results/finalize.done exists, and run `bash code/finalize.sh` if needed;
+  - run `python scripts/score.py experiments/E-0073 --out experiments/E-0073/verdict.json`;
+  - copy results/conditions.md into this report and set status done.
+
+Code hash after exec_2 (inside experiments/E-0073): **267dd94de34fa6b7e5aa7fd2c0af754aadc0e4344481f3d2a9f65763ee3026bc**. The new files are code/tf73b.py and code/launch_fix.sh. tf73b is not re-smoked through the whole pipeline: its only change is the clone and the cap, and its fp output is bit-identical to tf73's on bucket 0.
+
+### exec_1 state (superseded above)
 **State at the end of exec_1 (2026-12-09).** The code is written, and the smoke and known-answer checks passed.
 - Two detached jobs are running on gs15 GPUs 4 and 5, as the brief allows: **E-0073-arms-g4** (pid 367381) and **E-0073-comp-arms-g5** (pid 367399).
 - Both started at 1796843749. They should end in about 2.2-2.5 h, and they cannot pass 7.3 GPU-h because every step runs under `timeout`.
@@ -38,6 +68,7 @@ Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, inside expe
     - S_stop − S_ord: predicted 0.4687, measured 0.4688.
     - The toy knapsack finds the known optimum.
 - [x] **Full run launched**: E-0073-arms-g4 and E-0073-comp-arms-g5 (jobs.jsonl).
+- [x] **Fix round (exec_2)**: OOM cause found, fix bit-identical, E-0073-arms-g4b launched (see top).
 - [ ] done: needs finalize.sh, the conditions copied into this report, and verdict.json.
 
 ## What runs (code/launch.sh)
@@ -99,12 +130,20 @@ Pending (next call): S per arm and per component-option, broken down by bucket (
 - No E-0066 traces were added: 78 closing traces are enough for the 64-trace split-half.
 
 ## Problems / what a fix round needs
+- exec_2: E-0073-arms-g4 OOM (leak in Force, see top), fixed in tf73b.py. E-0073-comp-arms-g5 will fail at tf_arms_g5 bucket 4 for the same reason; arms-g4b step 2 covers that.
 - None so far. If a job times out, its completed buckets are still analysed (the loop runs bucket by bucket, options inside each bucket). analysis.log reports the file counts, and finalize.done is then absent.
 
 ## GPU-h
 Smoke 0.13 GPU-h. Launched jobs are bounded by timeouts at 7.3 GPU-h; the estimate is about 4.7 GPU-h.
 
 ## Calls
+- 2026-12-09 exec_2:
+  - Fix round. Diagnosed the arms-g4 OOM, measured the peak with the fix (E-0073-peak-g4), checked that the numerics are bit-identical, and launched E-0073-arms-g4b.
+  - Files changed (all inside E-0073):
+    - code/tf73b.py, code/launch_fix.sh (new)
+    - jobs.jsonl, report.md
+    - results/peak_check/, results/logs/E-0073-peak-g4.log, results/logs/E-0073-arms-g4b.log
+  - Nothing outside E-0073 was changed.
 - 2026-12-09 exec_1:
   - Built the code, ran the smoke (E-0073-smoke), the sanity checks and the known-answer check, and launched E-0073-arms-g4 and E-0073-comp-arms-g5.
   - Files changed (all inside experiments/E-0073):
@@ -115,6 +154,11 @@ Smoke 0.13 GPU-h. Launched jobs are bounded by timeouts at 7.3 GPU-h; the estima
   - Nothing outside E-0073 was changed.
 
 ## Cleanup
+- exec_2:
+  - Deleted: a scratch folder I created (empty).
+  - Kept: results/peak_check (720 KB: the peak measurement and the bit-identity evidence) and results/logs/E-0073-peak-g4.log.
+  - E-0073-arms-g4's partial outputs (20 npz) are kept and reused.
+- exec_1:
 - Deleted: nothing (this call created no temporary files outside E-0073; a foreground wait helper ended by itself).
 - Kept on purpose:
   - results/smoke/ (460 KB: smoke.md, the known-answer log, metrics, per_unit, outputs, tf/*.npz cited by smoke.md).

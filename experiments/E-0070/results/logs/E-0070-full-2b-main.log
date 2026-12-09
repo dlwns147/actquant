@@ -46,3 +46,8 @@ batch 6 B=48 S=6400 prefill 10.9s
   recip: 5376 steps 279.1s mem 28.9G
 batch 7 B=9 S=6400 prefill 2.1s
   fp: 6400 steps 160.6s mem 28.9G
+  pert: 6400 steps 161.0s mem 28.9G
+  kvswap: 5376 steps 136.4s mem 28.9G
+  recip: 5376 steps 136.2s mem 28.9G
+DONE
+EXIT 0 1796847123

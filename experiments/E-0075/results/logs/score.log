@@ -10,3 +10,12 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
 {"idx": 206, "P": 91, "N": 1024, "fb_s": 0.4, "wall_s": 72.4, "D_vs_xsum_relmax": 2.1508823115197296e-06, "readout_relerr_max": 0.0016898622680243047, "loss": 348.6811828613281, "peak_GiB": 23.8}
 {"idx": 434, "P": 75, "N": 1024, "fb_s": 0.4, "wall_s": 72.3, "D_vs_xsum_relmax": 1.76288740216303e-06, "readout_relerr_max": 0.0016790893063920384, "loss": 311.14404296875, "peak_GiB": 23.8}
 {"idx": 510, "P": 69, "N": 1024, "fb_s": 0.4, "wall_s": 72.5, "D_vs_xsum_relmax": 3.24860172283016e-06, "readout_relerr_max": 0.001692088593876119, "loss": 285.7044677734375, "peak_GiB": 23.8}
+{"idx": 1319, "P": 100, "N": 1024, "fb_s": 0.4, "wall_s": 72.8, "D_vs_xsum_relmax": 3.0330856356966917e-06, "readout_relerr_max": 0.0016987990511217945, "loss": 105.31558227539062, "peak_GiB": 23.8}
+{"idx": 1340, "P": 100, "N": 1024, "fb_s": 0.4, "wall_s": 72.4, "D_vs_xsum_relmax": 2.3745806309713345e-06, "readout_relerr_max": 0.0017033432675593425, "loss": 181.30734252929688, "peak_GiB": 23.8}
+{"idx": 1582, "P": 80, "N": 1024, "fb_s": 0.4, "wall_s": 72.1, "D_vs_xsum_relmax": 2.0435252197264185e-06, "readout_relerr_max": 0.0017161586814303225, "loss": 228.54953002929688, "peak_GiB": 23.8}
+{"idx": 1583, "P": 76, "N": 1024, "fb_s": 0.4, "wall_s": 72.5, "D_vs_xsum_relmax": 2.198297516228465e-06, "readout_relerr_max": 0.0017001002700980743, "loss": 492.58990478515625, "peak_GiB": 23.8}
+{"idx": 1828, "P": 90, "N": 1024, "fb_s": 0.4, "wall_s": 73.0, "D_vs_xsum_relmax": 1.6772950110024336e-06, "readout_relerr_max": 0.001698578773659804, "loss": 351.8592834472656, "peak_GiB": 23.8}
+{"idx": 1924, "P": 78, "N": 1024, "fb_s": 0.4, "wall_s": 72.5, "D_vs_xsum_relmax": 2.2168362199747006e-06, "readout_relerr_max": 0.0017128834670216645, "loss": 571.5533447265625, "peak_GiB": 23.8}
+{"idx": 2247, "P": 98, "N": 1024, "fb_s": 0.4, "wall_s": 72.5, "D_vs_xsum_relmax": 3.0141480690799805e-06, "readout_relerr_max": 0.0016940088196131906, "loss": 401.23089599609375, "peak_GiB": 23.8}
+{"idx": 2510, "P": 95, "N": 1024, "fb_s": 0.4, "wall_s": 72.4, "D_vs_xsum_relmax": 3.5227315169858393e-06, "readout_relerr_max": 0.0016998508243722843, "loss": 278.19537353515625, "peak_GiB": 23.8}
+{"idx": 3600, "P": 85, "N": 1024, "fb_s": 0.4, "wall_s": 72.6, "D_vs_xsum_relmax": 2.3776449042268923e-06, "readout_relerr_max": 0.0016931310751460383, "loss": 215.30752563476562, "peak_GiB": 23.8}
