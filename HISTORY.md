@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-09 14:45 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-09 15:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 22 · measured GPU-h 273.5 · claims 153 · graveyard 169 · open decisions 10
+Experiments 69 · closed 65 (abandoned 9, done 22, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 18 · measured GPU-h 279.1 · claims 154 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -86,14 +86,16 @@ Experiments 68 · closed 65 (abandoned 9, done 22, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 33 (17 running) |
-| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (5 running) |
+| [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q… |  |  | – | ✓ | running | – | – | 40 (17 running) |
+| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffe… |  |  | – | ✓ | running | – | – | 18 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0154 | hypothesis | hypothesized | not gated | Hybrid upstream state error lives as long as the attention KV it corrupts |
 | C-0153 | hypothesis | hypothesized | not gated | Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5 b on GDN |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
@@ -176,7 +178,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 **refuted** (6): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
-**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…
+**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -190,6 +192,9 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261209-1532-dense-only-CuA3 (codex=literature claude=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; search metrics; long-context evaluation) | [0 gaps](scouts/261209-1532-dense-only-CuA3/codex.md) | – | – | – | 0 |
+| 261209-1530-dense-wkv-mQfg (claude=literature codex=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; KV cache eviction; long-context reasoning) | [2 gaps](scouts/261209-1530-dense-wkv-mQfg/codex.md) (bridge 2) | [1 gaps](scouts/261209-1530-dense-wkv-mQfg/claude.md) (bridge 1) | [codex](scouts/261209-1530-dense-wkv-mQfg/gate_codex.md): 1 / 0 / 2 / 0 | codex: strong 2, moderate 1 | 0 |
+| 261209-1525-hybrid-kv-transfer-Mgu1 (codex=literature claude=observations | areas: KV cache quantization; KV cache eviction; KV channel pruning; hybrid models; long-context reasoning) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/codex.md) (bridge 1) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/claude.md) (bridge 1) | [claude](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | 0 |
 | 261209-1400-pi-closedloop-JIAn | – | – | [codex](scouts/261209-1400-pi-closedloop-JIAn/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-1336-hybrid-budget-mzpn (claude=literature codex=observations | areas: mixed-precision allocation; hybrid models; KV cache quantization; weight quantization; memory budget) | [0 gaps](scouts/261209-1336-hybrid-budget-mzpn/codex.md) | [1 gaps](scouts/261209-1336-hybrid-budget-mzpn/claude.md) (lit-lit 1) | [claude](scouts/261209-1336-hybrid-budget-mzpn/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1336-hybrid-budget-mzpn/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: strong 1; split 1 | 0 |
 | 261209-1315-hybrid-alloc-QkQ0 (codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation) | [0 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/codex.md) | [2 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/claude.md) (lit-lit 2) | [claude](scouts/261209-1315-hybrid-alloc-QkQ0/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1315-hybrid-alloc-QkQ0/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1; codex: strong 2; split 0 | 0 |
@@ -217,11 +222,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261208-2306-leV0 (codex=literature claude=observations | areas: benchmark-specific mechanisms by which weight / KV quantization and KV pruning change long-context benchmark scores (retrieval copy errors and record swaps, in-context classification label shifts and calibration, abstention / unanswerable rates, generation length and termination, summarization coverage) and task-aware sensitivity or proxy scores for mixed-precision search that predict each benchmark's ranking of compressed configurations (thesis T-1) | new input: user criterion 12-09 (CHARTER 2a: benchmark-free dropped; a score must reflect what drives each benchmark); idle GPUs 0-5) | [0 gaps](scouts/261208-2306-leV0/codex.md) | [2 gaps](scouts/261208-2306-leV0/claude.md) (bridge 2) | [codex](scouts/261208-2306-leV0/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
 | 261208-2245-hybrid-components (codex=literature reader (per-component hybrid quantizers, user 12-09) | areas: quantization of hybrid / linear-attention / SSM language models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear, MiniMax): weight quantizers, KV-cache quantizers for the attention layers, recurrent / conv state quantizers, and the calibration or optimization each uses | new input: user asked to survey W/KV/state quantizers first) | – | – | – | – | 0 |
 | 261208-2229-hybrid-baselines (codex=literature reader (hybrid baselines, user 12-09) | areas: hybrid and linear-attention / SSM models (Gated DeltaNet, Mamba-2, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba, Falcon-H1, Kimi-Linear): post-training quantization of weights, KV cache of the attention layers, and recurrent state; mixed-precision bit allocation across these | new input: user asked for related-work baselines for hybrid models) | – | – | – | – | 0 |
-| 261208-2225-0xwv (claude=literature codex=observations | areas: weight quantization; mixed precision; NVFP4; MXFP4; outlier; rotation) | [0 gaps](scouts/261208-2225-0xwv/codex.md) | [2 gaps](scouts/261208-2225-0xwv/claude.md) (bridge 1, lit-lit 1) | [codex](scouts/261208-2225-0xwv/gate_codex.md): 0 / 0 / 0 / 2 | codex: incremental 2 | 0 |
-| 261208-2204-3t3O (claude=literature codex=observations | areas: hybrid and linear-attention models (Gated DeltaNet, Mamba-2 / SSM, Qwen3.5, Qwen3-Next, Nemotron-H, Jamba): weight, KV-cache and recurrent-state quantization and bit allocation; state error propagation over long decode; KV precision of the few full-attention layers at long context (thesis T-4) | new input: CHARTER §1 main research topic (user 12-09: hybrid W/KV quantization); E-0050 scored; hybrid areas not scouted in the last three batches) | [0 gaps](scouts/261208-2204-3t3O/codex.md) (bridge 1) | [2 gaps](scouts/261208-2204-3t3O/claude.md) (bridge 2) | [claude](scouts/261208-2204-3t3O/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261208-2204-3t3O/gate_codex.md): 0 / 0 / 1 / 2 | claude: incremental 1; codex: strong 2, incremental 1; split 1 | 0 |
-| 261208-2127-prGv (codex=literature claude=observations | areas: search algorithms for mixed-precision allocation (Bayesian optimization, integer / Lagrangian programming, evolutionary, bandit, zeroth-order); rate-distortion and Hessian / Fisher sensitivity for joint weight + KV allocation; context-length dependence of per-layer KV bits and ThinK channel pruning (thesis T-3: axis couplings and length) | new input: E-0050 scored (observations changed); areas not in the last three batches; idle GPUs (user 12-09: propose and test gap ideas)) | [0 gaps](scouts/261208-2127-prGv/codex.md) | [3 gaps](scouts/261208-2127-prGv/claude.md) (bridge 3) | [claude](scouts/261208-2127-prGv/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261208-2127-prGv/gate_codex.md): 0 / 0 / 2 / 1 | claude: moderate 1, incremental 1; codex: strong 2, incremental 1; split 1 | C-0147 |
 
-Last 30 batches: 82 gate verdicts, 8 PASS, 15 candidates the two gates split on, 4 adopted.
+Last 30 batches: 78 gate verdicts, 9 PASS, 14 candidates the two gates split on, 3 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -229,8 +231,9 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | – | – | – | 0.00 |
 | [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | – | – | – | 1.18 |
-| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 0.47 |
+| [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | – | – | – | 6.02 |
 | [E-0066](experiments/E-0066/) | E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; bl… | done | – | – | 11.37 |
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
 | [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | hold | hold | pass (hold) | 20.48 |

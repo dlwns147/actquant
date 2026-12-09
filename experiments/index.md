@@ -68,3 +68,4 @@
 - E-0066 · done · E-0066 — reasoning-evaluation protocol for hybrid quantization (feasibility; blocker of T-4 reasoni… · ESTIMAND MISSING
 - E-0067 · running · E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN state codecs, ~4-5 b) · ESTIMAND MISSING
 - E-0068 · running · E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 protocol (measurement) · ESTIMAND MISSING
+- E-0069 · - · E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN state error travel … · ESTIMAND MISSING
