@@ -1,0 +1,6 @@
+{"run_id": "E-0068-prep-awqgptq-w4", "exp": "E-0068", "event": "launch", "launched": "2026-12-09T13:52:34+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "mem_cap_gib": 0.0, "after_pid": 0, "log": "results/logs/E-0068-prep-awqgptq-w4.log", "cmd": "python code/awqgptq61.py --bits 4 --model $M4B --outdir $QW --meta results/qweights/w4_meta.json", "code_rev": "bc633d6efa2574cd", "status": "running"}
+{"run_id": "E-0068-prep-awqgptq-w4", "event": "submitted", "pid": 271612, "host": "163f1ef530de"}
+{"run_id": "E-0068-prep-awqgptq-w3", "exp": "E-0068", "event": "launch", "launched": "2026-12-09T13:52:34+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "mem_cap_gib": 0.0, "after_pid": 0, "log": "results/logs/E-0068-prep-awqgptq-w3.log", "cmd": "python code/awqgptq61.py --bits 3 --model $M4B --outdir $QW --meta results/qweights/w3_meta.json", "code_rev": "bc633d6efa2574cd", "status": "running"}
+{"run_id": "E-0068-prep-awqgptq-w3", "event": "submitted", "pid": 271628, "host": "163f1ef530de"}
+{"run_id": "E-0068-prep-awqgptq-w4", "event": "end", "status": "done", "rc": 0, "start": 1796824354, "end": 1796824702}
+{"run_id": "E-0068-prep-awqgptq-w3", "event": "end", "status": "done", "rc": 0, "start": 1796824354, "end": 1796824706}

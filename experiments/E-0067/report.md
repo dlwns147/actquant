@@ -46,6 +46,8 @@ Code hash: **a8d841a3607b9d5af8f980f2dd43b11aa05dd82fdea0682b0a20ae945601355b**.
   - gga-rtn / gga-weyl about 0.6-0.8 h each.
   - gga+pw-rtn / gga+pw-weyl about 1.1-1.6 h each.
 - probe A about 0.8 h, probe B about 1.4 h. HE+ about 0.1 / 0.4 / 0.8 h.
+- Observed at the end of this call: after about 22 min of wall time, none of the 6 dev runs had finished its single bs-100 batch, fp included. fp's estimate was about 12 min, so bs 100 is slower per step than assumed. GPU memory: 24-27 GB on GPUs 2, 3, 5, 6 and 44 GB on GPU 7 (fp).
+  - **If the measured walls exceed the estimate, the 10 GPU-h cap may be passed.** The next call should check the walls in results/raw/*.info.json. If needed, drop or shorten probe B or the HE+ steps; the cut must be written up in the report.
 - **Total ≈ 7-9 GPU-h. With 0.6 GPU-h of smoke and calibration, that is within the 10 GPU-h cap.** Wall time is about 3-3.5 h; the critical path is g6 (gga-weyl, then probe B).
 
 ## Implementation choices (the papers underspecify these; each chosen as stated)
