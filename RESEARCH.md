@@ -15,7 +15,7 @@ Updated: 2026-12-09 20:20
 - Runs (20:20):
   - E-0068 DONE (comparator table). GPU 0 idle.
   - GPU 3: E-0070 (C-0154, 4B decides; launch_3 ok, since 17:39, ~10 GPU-h) -> finalize -> score -> audit.
-  - GPUs 4,5: E-0073 (C-0156): arms-g4b on GPU 4 + arms-g5b on GPU 5 (21:05; g5 died with the predicted OOM); finalize.sh runs at the end of arms-g4b (its g5 wait times out ~00:10) -> PI may run finalize.sh once both have EXIT.
+  - GPUs 4,5: idle (E-0073 done: C-0156 parked — stop score fails, whole-trace dNLL ranks cap rates).
   - GPUs 1,6: E-0074 (C-0157; chains g1, g6 to ~23:00; g7 done) -> exec_2. GPU 7 idle.
   - Idle 0,4,7: frontier.md done; PI-13 (role-based per-layer hybrid KV) + lossy-restore candidate in Codex gate (hybridkv-VvPz); batch frontier-score (T-1 + dense rows) running.
   - GPU 2: E-0075 (C-0158) E-0075-pipe running since 20:00, ends ~00:15 (finalize.sh at its end) -> PI reads conditions.
@@ -26,6 +26,7 @@ Updated: 2026-12-09 20:20
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.
 - E-0069 feasibility (C-0154): a released layer-0 4-bit state error leaves a tail; KV-only swap removes .66, reciprocal

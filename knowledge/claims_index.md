@@ -155,7 +155,7 @@
 - C-0153 · parked · T-4 · 
 - C-0154 · hypothesized · T-4 · 
 - C-0155 · parked · T-4 · 
-- C-0156 · hypothesized · T-4 · 
+- C-0156 · parked · T-4 · 
 - C-0157 · hypothesized · T-4 · 
 - C-0158 · hypothesized · T-4 · 
 - G-0001 · graveyard · The historical audit counts approximately 70 reweightings. In the Nov 25 Qwen3 screen, J .781, TV and flip .750, KL .688 and excess CE .625… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…

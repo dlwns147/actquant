@@ -14,3 +14,7 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"bucket": 4, "opt": "ef8", "wall_s": 211.9068911075592, "steps": 5454, "bs": 16, "s_per_step": 0.038853482051257646, "peak_GiB": 11.974703788757324, "lpte_c_mean": -1.2927862405776978, "nll_mean": 0.4348737895488739}
 {"bucket": 5, "opt": "fp", "wall_s": 255.80653524398804, "steps": 8076, "bs": 16, "s_per_step": 0.03167490530510005, "peak_GiB": 12.955173015594482, "lpte_c_mean": -0.9780158996582031, "nll_mean": 0.4718950390815735}
 {"bucket": 5, "opt": "gga-rtn", "wall_s": 552.8297510147095, "steps": 8076, "bs": 16, "s_per_step": 0.06845341146789369, "peak_GiB": 13.039865016937256, "lpte_c_mean": -0.7902482151985168, "nll_mean": 0.5094269514083862}
+{"bucket": 5, "opt": "gga-weyl", "wall_s": 580.7272779941559, "steps": 8076, "bs": 16, "s_per_step": 0.07190778578431846, "peak_GiB": 13.019357204437256, "lpte_c_mean": -0.9596834778785706, "nll_mean": 0.50773686170578}
+{"bucket": 5, "opt": "ef8", "wall_s": 324.32015681266785, "steps": 8076, "bs": 16, "s_per_step": 0.040158513721231776, "peak_GiB": 13.33202314376831, "lpte_c_mean": -0.9538341760635376, "nll_mean": 0.47292616963386536}
+done
+EXIT 0 1796852900

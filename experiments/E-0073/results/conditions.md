@@ -4,29 +4,37 @@
 
 | arm | n traces | S_stop dlogp | S_stop dmargin | S_stop KL | S_ord dNLL | S_ord KL | whole-trace dNLL |
 |---|---|---|---|---|---|---|---|
-| ef8 | 52 | -0.0019 | 0.0168 | 0.0014 | 0.0019 | 0.00071 | 0.00025 |
-| gga+pw-rtn | 65 | -0.2639 | -0.6231 | 0.0586 | -0.0009 | 0.01048 | 0.00696 |
-| gga+pw-weyl | 65 | -0.0786 | -0.1865 | 0.0353 | 0.0292 | 0.01940 | 0.01169 |
-| gga-rtn | 52 | -0.1243 | -0.2524 | 0.0479 | 0.0174 | 0.02670 | 0.01980 |
-| gga-weyl | 52 | 0.0161 | 0.1346 | 0.0417 | 0.0173 | 0.02302 | 0.01799 |
-| pace48 | 65 | -0.1273 | -0.3038 | 0.0216 | 0.0243 | 0.01147 | 0.00829 |
-| rtn8 | 65 | 0.0573 | 0.0596 | 0.0876 | 0.0440 | 0.05844 | 0.04412 |
+| ef8 | 78 | -0.0068 | -0.0048 | 0.0012 | 0.0030 | 0.00084 | 0.00047 |
+| gga+pw-rtn | 78 | -0.2400 | -0.6266 | 0.0650 | 0.0012 | 0.01148 | 0.00797 |
+| gga+pw-weyl | 78 | 0.0168 | -0.0753 | 0.0569 | 0.0290 | 0.02231 | 0.01440 |
+| gga-rtn | 78 | -0.1725 | -0.3590 | 0.0639 | 0.0421 | 0.03231 | 0.02400 |
+| gga-weyl | 78 | -0.0067 | 0.0657 | 0.0378 | 0.0080 | 0.02517 | 0.02226 |
+| pace48 | 78 | -0.1259 | -0.2965 | 0.0223 | 0.0206 | 0.01217 | 0.00938 |
+| rtn8 | 78 | 0.1701 | 0.2196 | 0.0953 | 0.0699 | 0.06709 | 0.05113 |
 
 ## Item 2: Spearman across arms with the dev cap rate (fp included at S = 0; no test, n arms small)
 
 | cap set | arms | rho S_stop dlogp | rho S_stop dmargin | rho S_stop KL | rho S_ord dNLL | rho whole dNLL | partial(S_stop, cap \| whole) | partial(whole, cap \| S_stop) |
 |---|---|---|---|---|---|---|---|---|
-| 8K_100ids | 6 | 0.771 | 0.771 | 0.029 | 0.314 | 0.771 | 0.990 | 0.990 |
+| 8K_100ids | 6 | 0.371 | 0.600 | -0.086 | 0.429 | 0.771 | 0.690 | 0.868 |
 |  | caps: gga+pw-rtn 0.190, gga+pw-weyl 0.290, pace48 0.220, gga-rtn 0.350, gga-weyl 0.400, fp 0.230 |||||||| 
-| 4K_100ids | 6 | 0.314 | 0.314 | 0.086 | 0.486 | 0.886 | 0.302 | 0.885 |
+| 4K_100ids | 6 | -0.029 | 0.200 | -0.029 | 0.714 | 0.886 | 0.102 | 0.887 |
 |  | caps: gga+pw-rtn 0.420, gga+pw-weyl 0.540, pace48 0.550, gga-rtn 0.660, gga-weyl 0.590, fp 0.460 |||||||| 
-| 4K_40ids | 8 | 0.429 | 0.333 | 0.595 | 0.738 | 0.929 | 0.459 | 0.931 |
+| 4K_40ids | 8 | 0.405 | 0.357 | 0.571 | 0.833 | 0.929 | 0.510 | 0.937 |
 |  | caps: gga+pw-rtn 0.450, gga+pw-weyl 0.550, pace48 0.525, rtn8 0.850, ef8 0.425, gga-rtn 0.700, gga-weyl 0.600, fp 0.475 |||||||| 
 
 ## Split-half reliability (Spearman-Brown of the across-option Pearson r between two random halves of the traces, 500 splits)
 
 | set | metric | n traces | options | SB mean | SB 5th pct |
 |---|---|---|---|---|---|
+| item 2 arms | s_stop_dlogp | 64 | 7 | 0.925 | 0.833 |
+| item 2 arms | s_stop_dlogp | 78 | 7 | 0.937 | 0.854 |
+| item 2 arms | s_stop_dmargin | 64 | 7 | 0.951 | 0.881 |
+| item 2 arms | s_stop_dmargin | 78 | 7 | 0.960 | 0.910 |
+| item 2 arms | whole_dnll | 64 | 7 | 0.999 | 0.998 |
+| item 2 arms | whole_dnll | 78 | 7 | 0.999 | 0.998 |
+| item 2 arms | s_ord_dnll | 64 | 7 | 0.742 | 0.394 |
+| item 2 arms | s_ord_dnll | 78 | 7 | 0.768 | 0.516 |
 | item 3 all options | s_stop_dlogp | 39 | 52 | 0.897 | 0.818 |
 | item 3 all options | s_ord_dnll | 39 | 52 | 0.440 | 0.154 |
 | item 3 all options | s_stop_kl | 39 | 52 | 0.931 | 0.864 |
@@ -136,13 +144,13 @@
 ## Decision conditions
 
 - (a) picks differ at the registered cap (S_stop dlogp vs S_ord dNLL costs): **True** (19 components: {'w:3:mlp': ['W3', 'W4'], 'w:3:attn': ['W4', 'W3'], 'w:2:mlp': ['W3', 'W4'], 'w:2:gdn': ['W3', 'W4'], 'w:1:mlp': ['W4', 'W3'], 'w:1:gdn': ['W3', 'W4'], 'w:1:attn': ['W4', 'W3'], 'w:0:mlp': ['W3', 'W4'], 'w:0:gdn': ['bf16', 'W4'], 'w:0:attn': ['W3', 'W4'], 'st:3': ['GGA+PW', 'fp32'], 'st:2': ['GGA+PW', 'fp32'], 'st:1': ['GGA+PW', 'fp32'], 'st:0': ['PACE48', 'fp32'], 'kv:4': ['KIVI4', 'bf16'], 'kv:3': ['KIVI2', 'KIVI4'], 'kv:2': ['KIVI4', 'bf16'], 'kv:1': ['KIVI4', 'bf16'], 'kv:0': ['KIVI2', 'KIVI4']})
-- (b1) S_stop split-half SB >= 0.8: item 2 arms [] -> **False**; item 3 options (39 traces) 0.8971494229220357 -> **True**
-- (b2) S_stop orders arm cap rates at least as well as whole-trace dNLL (8K, 100 ids): rho_stop 0.7714285714285715 vs rho_whole 0.7714285714285715 -> **True**; other cap sets: 8K_100ids 0.771 vs 0.771; 4K_100ids 0.314 vs 0.886; 4K_40ids 0.429 vs 0.929
+- (b1) S_stop split-half SB >= 0.8: item 2 arms [(64, 0.925), (78, 0.937)] -> **True**; item 3 options (39 traces) 0.8971494229220357 -> **True**
+- (b2) S_stop orders arm cap rates at least as well as whole-trace dNLL (8K, 100 ids): rho_stop 0.3714285714285715 vs rho_whole 0.7714285714285715 -> **False**; other cap sets: 8K_100ids 0.371 vs 0.771; 4K_100ids -0.029 vs 0.886; 4K_40ids 0.405 vs 0.929
 - (c) projected GPU-h, 300 items x 16K x 3 picks: **10.2 GPU-h** (<= 40: **True**); s_stop_dlogp pick factor 5.009 -> 7.32 GPU-h; s_ord_dnll pick factor 0.939 -> 1.37 GPU-h; BF16 1.46 GPU-h. Lower bound (constant s/step at 16K).
 
-All three: not all met (a True, b1 False, b2 True, c True).
+All three: not all met (a True, b1 True, b2 False, c True).
 
 ## Item 4: cost of the score
 
 - Item 3: one forced pass per trace per component-option: 28 decode-path options x 3 buckets (bs 16, 13 closing + 3 donor traces each; 3,982 forced steps per option) and 24 weight options x 48 single forwards. Walls (s): fp 131.75545978546143; fp 132, fpsf 6, kv_0_2 130, kv_0_4 130, kv_1_2 130, kv_1_4 130, kv_2_2 130, kv_2_4 131, kv_3_2 130, kv_3_4 130, kv_4_2 130, kv_4_4 130, kv_5_2 130, kv_5_4 130, kv_6_2 130, kv_6_4 130, kv_7_2 130, kv_7_4 130, st_0_ggapw 242, st_0_pace48 149, st_0_rtn8 136, st_1_ggapw 241, st_1_pace48 149, st_1_rtn8 136, st_2_ggapw 242, st_2_pace48 149, st_2_rtn8 136, st_3_ggapw 242, st_3_pace48 149, st_3_rtn8 136, w_0_attn_3 6, w_0_attn_4 6, w_0_gdn_3 6, w_0_gdn_4 6, w_0_mlp_3 6, w_0_mlp_4 6, w_1_attn_3 6, w_1_attn_4 6, w_1_gdn_3 6, w_1_gdn_4 6, w_1_mlp_3 6, w_1_mlp_4 6, w_2_attn_3 6, w_2_attn_4 6, w_2_gdn_3 6, w_2_gdn_4 6, w_2_mlp_3 6, w_2_mlp_4 6, w_3_attn_3 6, w_3_attn_4 6, w_3_gdn_3 6, w_3_gdn_4 6, w_3_mlp_3 6, w_3_mlp_4 6
-- Item 2 walls (s, 6 buckets, 20,944 forced steps per arm): ef8 284, fp 900, gga+pw-rtn 1651, gga+pw-weyl 1699, gga-rtn 506, gga-weyl 530, pace48 528, rtn8 476
+- Item 2 walls (s, 6 buckets, 20,944 forced steps per arm): ef8 820, fp 1328, gga+pw-rtn 2684, gga+pw-weyl 2761, gga-rtn 1426, gga-weyl 1498, pace48 858, rtn8 787

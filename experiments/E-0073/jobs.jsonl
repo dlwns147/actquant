@@ -15,3 +15,5 @@
 {"run_id": "E-0073-arms-g5b", "event": "submitted", "pid": 389623, "host": "163f1ef530de"}
 {"run_id": "E-0073-comp-arms-g5", "exp": "E-0073", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "E-0073-comp-arms-g5", "event": "end", "status": "failed", "rc": null, "by": "PI check", "from": "log: torch.OutOfMemoryError in bucket 4 (tf73.py log-softmax leak); pid is a zombie (PID 1 never reaps); remainder relaunched as E-0073-arms-g5b"}
+{"run_id": "E-0073-arms-g5b", "status": "done", "rc": 0, "start": 1796850035, "end": 1796852900}
+{"run_id": "E-0073-arms-g4b", "event": "end", "status": "done", "rc": 0, "by": "PI", "note": "step 1 (buckets 4,5) complete at 21:2x; ended while waiting (step 2 covered by arms-g5b); finalize run by the PI"}

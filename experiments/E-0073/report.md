@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0073: feasibility check for C-0156 (stopping-decision sensitivity S_stop as a hybrid allocation score)
 
@@ -166,3 +166,14 @@ Smoke 0.13 GPU-h. Launched jobs are bounded by timeouts at 7.3 GPU-h; the estima
   - The running jobs' output folders.
 - No caches, environments or model copies were created. The AWQ+GPTQ weights in /SSD/huggingface/actquant_E-0068 belong to E-0068 and were only read.
 - PI 21:05: E-0073-comp-arms-g5 died with the predicted OOM (no EXIT stamp, so arms-g4b's wait would stall up to 3 h); its buckets 4,5 relaunched now on idle GPU 5 as E-0073-arms-g5b (tf73b, same options, existing files skipped); arms-g4b's step 2 will then skip them.
+
+## Result (PI, 21:55; finalize ok; results/conditions.md)
+- (a) picks differ at the cap: True (19 of 28 components). (b1) S_stop split-half 0.90-0.94: True. (c) 10.2 GPU-h: True.
+- (b2) S_stop orders arm cap rates as well as whole-trace dNLL: **False** — rho with the dev cap rate 0.37 (8K, 6 arms) /
+  -0.03 (4K) / 0.41 (8 arms) vs whole-trace dNLL 0.77 / 0.89 / 0.93; partial (whole | S_stop) 0.87-0.94.
+- Teacher-forced at BF16's closing position, several lossy options raise log p(</think>) (S_stop dlogp < 0: GGA+PW -0.24,
+  GGA-RTN -0.17, PACE48 -0.13) although their cap rates are equal or higher: the stop-position score has the wrong sign;
+  its knapsack pick would buy W3 and KV2. Accumulated drift over the whole trace, not a late stop decision, tracks
+  termination.
+-> C-0156 parks (condition b2 fails): whole-trace NLL change, not stop-position sensitivity, predicts which state codecs
+leave the trace unfinished.
