@@ -1,3 +1,8 @@
 benchmark sensitivity; rotation quantization; outlier smoothing; layer importance; evaluation proxies: 0 papers, newest none, 1 searches -> scouts/261209-1810-t1-score-dAsX/literature.md
 STOP: the literature slice of 'benchmark sensitivity; rotation quantization; outlier smoothing; layer importance; evaluation proxies' has 0 papers -> refresh it with a literature reader or name other areas
 rotation; outlier; flips; proxy; evaluation: 68 papers, newest 2026-12, 40 searches -> scouts/261209-1810-t1-score-dAsX/literature.md
+searches +4, refs 5, papers 5 -> map 309 rows
+searches +2, refs 1, papers 1 -> map 310 rows
+searches +7, refs 10, papers 9 -> map 313 rows
+searches +2, refs 3, papers 2 -> map 314 rows
+ended 18:12: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261209-1810-t1-score-dAsX
