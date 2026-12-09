@@ -8,11 +8,12 @@ Updated: 2026-12-09 20:20
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015); T-1 per-benchmark score; hybrid baselines =
   related work; Korean replies; checks <= 30 min; never wait for the user.
+- E-0068 comparator (4B): W4+KV4+any state codec ~fp; KV2 -.14 think; W3 collapses (saves only 0.4 of 24 GiB at 128Kx16, KV2 saves 8) -> lever = per-layer KV bits.
 - T-4 menu (user 19:55 / 20:00): W {2,3,4} (W2 via AWQ asym+clip or AutoRound), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Runs (20:20):
-  - E-0068: all runs done -> exec_2 (finalize fix for superseded run ids) -> comparator table -> T-4 allocation prereg. GPU 0 idle.
+  - E-0068 DONE (comparator table). GPU 0 idle.
   - GPU 3: E-0070 (C-0154, 4B decides; launch_3 ok, since 17:39, ~10 GPU-h) -> finalize -> score -> audit.
   - GPUs 4,5: E-0073 (C-0156): arms-g4b on GPU 4 + arms-g5b on GPU 5 (21:05; g5 died with the predicted OOM); finalize.sh runs at the end of arms-g4b (its g5 wait times out ~00:10) -> PI may run finalize.sh once both have EXIT.
   - GPUs 1,6: E-0074 (C-0157; chains g1, g6 to ~23:00; g7 done) -> exec_2. GPU 7 idle.
