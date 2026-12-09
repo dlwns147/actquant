@@ -1,0 +1,244 @@
+{
+ "fixtures": {
+  "cases": [
+   [
+    " golden tiger.",
+    "wrong_record",
+    "wrong_record",
+    null
+   ],
+   [
+    " golden tiger. The value of record ABC is quiet otter.",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " silver falcon.",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " Silver Falcon",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " Golden Tiger.",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " silver  falcon",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " \"silver falcon\".",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " **silver falcon**",
+    "correct",
+    "correct",
+    null
+   ],
+   [
+    " silver tiger.",
+    "malformed",
+    "malformed",
+    "splice"
+   ],
+   [
+    " silver falcon and golden tiger",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    " the value is silver falcon",
+    "malformed",
+    "malformed",
+    null
+   ],
+   [
+    "",
+    "malformed",
+    "malformed",
+    null
+   ]
+  ],
+  "pass_": true
+ },
+ "bootstrap_known": {
+  "case_25": {
+   "net": 25,
+   "lower": 16,
+   "upper": 35
+  },
+  "case_0": [
+   0,
+   0,
+   0
+  ],
+  "case_9": [
+   9,
+   4,
+   15
+  ],
+  "decision_cases": {
+   "qualify": true,
+   "disc19_open": true,
+   "disc9_close": true,
+   "avail_close": true,
+   "saturated_neither": true,
+   "verdict_win": true,
+   "verdict_kill": true,
+   "verdict_infeasible": true
+  },
+  "pass_": true
+ },
+ "fixtures_scored_text": {
+  "cases": [
+   [
+    "gold + <|im_end|>",
+    [
+     14527,
+     24674,
+     435,
+     248046
+    ],
+    " silver falcon",
+    "correct",
+    "correct"
+   ],
+   [
+    "gold + newline token",
+    [
+     14527,
+     24674,
+     435,
+     198
+    ],
+    " silver falcon",
+    "correct",
+    "correct"
+   ],
+   [
+    "distractor + <|im_end|>",
+    [
+     20117,
+     49993,
+     13,
+     248046
+    ],
+    " golden tiger.",
+    "wrong_record",
+    "wrong_record"
+   ],
+   [
+    "non-stop special token inside the answer",
+    [
+     14527,
+     248053,
+     24674,
+     435,
+     248046
+    ],
+    " silver<|vision_start|> falcon",
+    "malformed",
+    "malformed"
+   ],
+   [
+    "non-stop special token inside a distractor",
+    [
+     20117,
+     248053,
+     49993
+    ],
+    " golden<|vision_start|> tiger",
+    "malformed",
+    "malformed"
+   ]
+  ],
+  "pass_": true
+ },
+ "structure": {
+  "n_linears": 186,
+  "quantize_weights_count": 186,
+  "w4_equals_hybridq_quantize_weights": true,
+  "b0_changed_rows": 0,
+  "prodW_changed_rows": 73728,
+  "prodW_inventory": 73728,
+  "prodW_only_producer_rows": true,
+  "attnQK_changed_modules": [
+   "11.self_attn.k_proj",
+   "11.self_attn.q_proj",
+   "15.self_attn.k_proj",
+   "15.self_attn.q_proj",
+   "19.self_attn.k_proj",
+   "19.self_attn.q_proj",
+   "23.self_attn.k_proj",
+   "23.self_attn.q_proj",
+   "3.self_attn.k_proj",
+   "3.self_attn.q_proj",
+   "7.self_attn.k_proj",
+   "7.self_attn.q_proj"
+  ],
+  "attnQK_ok": true,
+  "prodW_aff8k_changed_rows": 6250,
+  "prodW_aff8k_locked_rows": 6250,
+  "prodW_aff8k_rows_equal_in_w4": 0,
+  "prodW_aff_subset_ok": true,
+  "pass_": true
+ },
+ "fp_parity": {
+  "rows": [
+   {
+    "pid": "s58058-0",
+    "maxabs_fp_vs_stock": 0.0,
+    "self_key_err": 0.0
+   },
+   {
+    "pid": "s58058-2",
+    "maxabs_fp_vs_stock": 0.0,
+    "self_key_err": 0.0
+   },
+   {
+    "pid": "s58058-4",
+    "maxabs_fp_vs_stock": 0.0,
+    "self_key_err": 0.0
+   },
+   {
+    "pid": "s58058-6",
+    "maxabs_fp_vs_stock": 0.0,
+    "self_key_err": 0.0
+   }
+  ],
+  "pass_": true
+ },
+ "allrows_restore": {
+  "rows": [
+   {
+    "pid": "s58058-0",
+    "maxabs_allrows_vs_w16": 0.0,
+    "maxabs_b0_vs_w16": 7.21875,
+    "identical": true
+   },
+   {
+    "pid": "s58058-2",
+    "maxabs_allrows_vs_w16": 0.0,
+    "maxabs_b0_vs_w16": 7.3125,
+    "identical": true
+   }
+  ],
+  "pass_": true
+ },
+ "all_pass": true
+}

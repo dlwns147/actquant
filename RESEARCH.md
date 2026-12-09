@@ -15,7 +15,7 @@ Updated: 2026-12-09 07:25 KST
   answered, or a new gated candidate. Batches today: prGv 1 adopted (C-0147), 3t3O 0, leV0 0.
 - Next new input for a batch: E-0049 closed (pivot bytes, no-pivot GGA wins) -> hybrid allocation batch once Q-008 fixes
   the stack. Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- E-0056 (C-0148, T-1: copy failures via retrieval heads' W_q/W_k vs their key cache; locked after review_6): LAUNCHED 02:25, GPU 2 (b5155) + GPU 5 (b5762), ~65 min -> finalize.sh (registered_verdict.json = verdict of record; score.py rounding issue noted, calls/pi_launch2_disposition.md) -> audit. Batches: 3Ra8 0, Gw3u 1, g9yk 0; Je6r 0. GPU 1/6: E-0057 (feasibility, C-0145 revival via ingestion state writeback, Qwen3.5-2B) LAUNCHED 03:25 (launch_3 ok, hash 9f3782ac): 8K GPU 1 (~1.3 h), 32K GPU 6 (~4.1 h) -> finalize.sh -> registered_verdict.json -> audit. 03:05 hourly: kit a8cadaa current; /SSD 96% (162 GB); E-0054 all jobs done except trace-4b (GPU 4) -> then finalize + score.py + breakdown; GPU 3: batch 0y0e adopted C-0149 (T-4: hybrid wrong records from GDN key producers vs stored K) -> E-0058 feasibility (GPU 3) LOCKED 03:26 (review_4) -> exec_1 (Opus) to ready -> launch_check -> launch. Armed wait: watch.py --until 03:35. Open: Q-001-3, Q-007, Q-008.
+- E-0056 closed (HOLD, audit pass). GPU 2/5 free: PI candidate pi-Tw6v not adopted (Claude: must beat the output-level copy margin). E-0058 LAUNCHED 03:43 GPU 3 (launch_1 ok; 32K then 8K; only 8K spend-testable). Batches: 3Ra8 0, Gw3u 1, g9yk 0; Je6r 0. GPU 1/6: E-0057 (feasibility, C-0145 revival via ingestion state writeback, Qwen3.5-2B) LAUNCHED 03:25 (launch_3 ok, hash 9f3782ac): 8K GPU 1 (~1.3 h), 32K GPU 6 (~4.1 h) -> finalize.sh -> registered_verdict.json -> audit. 03:05 hourly: kit a8cadaa current; /SSD 96% (162 GB); E-0054 all jobs done except trace-4b (GPU 4) -> then finalize + score.py + breakdown; GPU 3: batch 0y0e adopted C-0149 (T-4: hybrid wrong records from GDN key producers vs stored K) -> E-0058 feasibility (GPU 3) LOCKED 03:26 -> exec_1 ready (hash 8ae1cb3f; 26 s per prompt pair; only 8K testable, 32K saturated) -> launch_1 running. Armed wait: watch.py --until 03:35. Open: Q-001-3, Q-007, Q-008.
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
 - Theses: T-1 what a search metric must measure per benchmark; T-2 why a structured allocation beats search at equal
@@ -29,6 +29,7 @@ Updated: 2026-12-09 07:25 KST
 - E-0044 feasibility for C-0144 (T-1): smoke pending on Slurm (old stack).
 
 ## Recent
+- 12-09 · E-0056 HOLD (audit pass): 16 retrieval heads localize copy recovery (0.49 vs random 0.22) but weights tie cache (0.485 vs 0.471); C-0148 refuted.
 - 12-09 · E-0044 KILL (audit_2 pass): targeted key-subspace restores recover <=26% of copy divergences; W_q/W_k restore > key-cache restore; C-0144 refuted.
 - 12-09 · E-0038 KILL (audit pass): dependency-guided and matched search lock the same config (dep6), 0 pp; C-0134 refuted.
 - 12-09 · E-0053 done (feasibility C-0147): pooled knapsack-vs-s0le +35 net at 5.762; no class pile-up beyond FP16's own.

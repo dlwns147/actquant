@@ -1,0 +1,15 @@
+START 1796786987 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:35,  8.89it/s]Loading weights:  19%|█▉        | 61/320 [00:00<00:00, 327.14it/s]Loading weights:  36%|███▌      | 114/320 [00:00<00:00, 414.16it/s]Loading weights:  51%|█████▏    | 164/320 [00:00<00:00, 436.07it/s]Loading weights:  68%|██████▊   | 217/320 [00:00<00:00, 463.54it/s]Loading weights:  85%|████████▌ | 273/320 [00:00<00:00, 487.39it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 436.15it/s]
+03:29:53 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0058/code/exchange.py", line 30, in <module>
+    cfg = model.config.text_config
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 667, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/heterogeneity/configuration_utils.py", line 312, in __getattribute__
+    return super().__getattribute__(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Qwen3_5TextConfig' object has no attribute 'text_config'. Did you mean: 'get_text_config'?
+EXIT 1 1796786994

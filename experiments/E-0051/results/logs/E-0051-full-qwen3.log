@@ -208,3 +208,12 @@ QEFT CUDA kernel extension is not installed.
 [run51] band_5.762_02 json 121/200 14212s exact fake/packed 82.0/83.0
 [run51] band_5.762_02 json 141/200 14326s exact fake/packed 95.0/96.0
 [run51] band_5.762_02 json 161/200 14439s exact fake/packed 104.0/106.0
+[run51] band_5.762_02 json 181/200 14553s exact fake/packed 105.0/107.0
+[run51] band_5.762_02 niah 1/100 14668s exact fake/packed 1.0/1.0
+[run51] band_5.762_02 niah 21/100 14815s exact fake/packed 21.0/21.0
+[run51] band_5.762_02 niah 41/100 14962s exact fake/packed 41.0/41.0
+[run51] band_5.762_02 niah 61/100 15109s exact fake/packed 61.0/61.0
+[run51] band_5.762_02 niah 81/100 15257s exact fake/packed 81.0/81.0
+[run51] band_5.762_02 done: {"build_s": 0.7468607425689697, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "band_5.762_02", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.149651050567627, "j_fake": {"n": 48, "mean": 0.055369783037652574, "nan": 0}, "j_packed": {"n": 48, "mean": 0.055369783037652574, "nan": 0}, "j_s": 44.48432397842407, "json_fake": {"n": 200, "mean": 0.57, "nan": 0}, "json_packed": {"n": 200, "mean": 0.58, "nan": 0}, "json_s": 1136.2996487617493, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 735.3733162879944, "seconds": 1918.0600264072418}
+[run51] DONE errors=0 15397s
+EXIT 0 1796787630

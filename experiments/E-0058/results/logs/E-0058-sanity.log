@@ -1,0 +1,18 @@
+START 1796787134 163f1ef530de GPUS=3
+03:32:15 fixtures True
+03:32:15 bootstrap {'case_25': {'net': 25, 'lower': 16, 'upper': 35}, 'case_0': [0, 0, 0], 'case_9': [9, 4, 15], 'decision_cases': {'qualify': True, 'disc19_open': True, 'disc9_close': True, 'avail_close': True, 'saturated_neither': True, 'verdict_win': True, 'verdict_kill': True, 'verdict_infeasible': True}, 'pass_': True}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:36,  8.83it/s]Loading weights:  16%|█▋        | 52/320 [00:00<00:00, 283.77it/s]Loading weights:  31%|███▏      | 100/320 [00:00<00:00, 367.95it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 412.58it/s]Loading weights:  64%|██████▍   | 205/320 [00:00<00:00, 449.60it/s]Loading weights:  80%|████████  | 257/320 [00:00<00:00, 467.90it/s]Loading weights:  96%|█████████▌| 307/320 [00:00<00:00, 472.41it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 421.18it/s]
+03:32:20 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+03:32:20 scored_text fixtures True
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+03:32:52 structure {'n_linears': 186, 'quantize_weights_count': 186, 'w4_equals_hybridq_quantize_weights': True, 'b0_changed_rows': 0, 'prodW_changed_rows': 73728, 'prodW_inventory': 73728, 'prodW_only_producer_rows': True, 'attnQK_changed_modules': ['11.self_attn.k_proj', '11.self_attn.q_proj', '15.self_attn.k_proj', '15.self_attn.q_proj', '19.self_attn.k_proj', '19.self_attn.q_proj', '23.self_attn.k_proj', '23.self_attn.q_proj', '3.self_attn.k_proj', '3.self_attn.q_proj', '7.self_attn.k_proj', '7.self_attn.q_proj'], 'attnQK_ok': True, 'prodW_aff8k_changed_rows': 6250, 'prodW_aff8k_locked_rows': 6250, 'prodW_aff8k_rows_equal_in_w4': 0, 'prodW_aff_subset_ok': True, 'pass_': True}
+03:32:58 fp parity {'rows': [{'pid': 's58058-0', 'maxabs_fp_vs_stock': 0.0, 'self_key_err': 0.0}, {'pid': 's58058-2', 'maxabs_fp_vs_stock': 0.0, 'self_key_err': 0.0}, {'pid': 's58058-4', 'maxabs_fp_vs_stock': 0.0, 'self_key_err': 0.0}, {'pid': 's58058-6', 'maxabs_fp_vs_stock': 0.0, 'self_key_err': 0.0}], 'pass_': True}
+03:33:07 all-row restore [{'pid': 's58058-0', 'maxabs_allrows_vs_w16': 0.0, 'maxabs_b0_vs_w16': 7.21875, 'identical': True}, {'pid': 's58058-2', 'maxabs_allrows_vs_w16': 0.0, 'maxabs_b0_vs_w16': 7.3125, 'identical': True}]
+03:33:07 sanity all_pass True
+EXIT 0 1796787188

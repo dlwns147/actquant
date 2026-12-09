@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0056
 
@@ -70,20 +70,27 @@ rate ~0.3 events/prompt): per allocation ≈ 5 min gen + ≈ 8 min arms → ≈ 
   results/logs/E-0056-smoke3.log}. Nothing outside experiments/E-0056 changed; score.py not touched.
 
 ## Breakdown and outputs
-(exec_2: smoke3 reproduces every number below; same 5 events, same arm outcomes, same statuses.)
-Smoke only (5 events; no conclusions). score.py per-level (qkS − kcG): budget 5.155 0.0 (n 3), 5.762 0.0 (n 2);
-allocation band_5.155_01 0.0, band_5.762_00 0.0; divergence type other 0.0 (n 4), near_miss 0.0 (n 1); layer 22 0.0
-(n 2), 29 0.0 (n 3). Recovery: r0 0/5, qkS 1/5, kG 1/5, kcG 1/5, kR 0/5, qkR 0/5, full_qk 3/5. Statuses: every
-non-recovery is `bad` (wrong value char). Rescue patterns (qkS, kcG): both 1, neither 4.
-Examples (quoted, with signals):
-- alloc 5 item 7 (near_miss; generated `…-806e-876326e81e10`, gold `…-80e6-876326e81e10`): r0 emits '6' (lp −0.028;
-  gold 'e' lp −4.53; event margin read +1.01); qkS emits 'e' (lp −0.0013, top-2 margin 6.91; m_read +1.38); kcG 'e'
-  (lp −0.014; m_read +0.90); full_qk 'e' (lp −0.0007). All three restores win.
-- alloc 0 item 3 (other; gold `…039886a58b6b`, generated `…039886b6b66b`): r0 'b' (lp −1.33; gold 'a' −2.87); qkS 'b'
-  (gold lp −5.79, worse; m_read +1.39); kcG '6' (gold −2.11); full_qk 'a' (lp −0.0001, margin 9.67). Loss for qkS / kcG,
-  win for full_qk.
-- alloc 0 item 5 (other; output `9f7e443d-2d8c-457d-909c-555555555555`): every arm emits '2' (gold lp −23 to −27);
-  full_qk fails too.
+**Full run (E-0056-full-b5155 GPU 2, E-0056-full-b5762 GPU 5, rc 0; PI from results/breakdown.json; registered
+verdict HOLD, audit_1 pass).** 297 events (n per arm 297), r0 reproduces 1.000.
+| level | n | qkS | kcG | kG | kR | qkR | full_qk |
+|---|---|---|---|---|---|---|---|
+| all | 297 | 0.485 | 0.471 | 0.401 | 0.199 | 0.215 | 0.643 |
+| budget 5.155 | 172 | 0.442 | 0.436 | 0.384 | 0.215 | 0.209 | 0.628 |
+| budget 5.762 | 125 | 0.544 | 0.520 | 0.424 | 0.176 | 0.224 | 0.664 |
+| splice | 48 | 0.354 | 0.292 | 0.271 | 0.125 | 0.167 | 0.625 |
+| near_miss | 60 | 0.600 | 0.650 | 0.550 | 0.300 | 0.317 | 0.717 |
+| other | 189 | 0.481 | 0.460 | 0.386 | 0.185 | 0.196 | 0.624 |
+| layer 22 (n 100) | 100 | 0.33 | 0.35 | 0.32 | 0.12 | 0.12 | 0.39 |
+| layer 29 (n 94) | 94 | 0.52 | 0.55 | 0.45 | 0.23 | 0.26 | 0.75 |
+| layer 13 / 23 / 28 | 44 / 13 / 19 | 0.52 / 0.62 / 0.84 | 0.50 / 0.08 / 0.63 | 0.32 / 0.62 / 0.63 | | | |
+| allocations (10) | 18-45 | 0.33-0.63 | 0.11-0.61 | 0.22-0.54 | 0.08-0.33 | 0.12-0.38 | 0.44-0.78 |
+Tests: qkS-kcG +0.013 (33 vs 29, p 0.70, Tango [-0.04, +0.07]); qkS-qkR +0.269 (94 vs 14); qkS-kG +0.084 (35 vs 10);
+kG-kcG -0.071 (25 vs 46, p 0.017); kG-kR +0.202. Stage attribution: none (qkS 144 rescues: 101 non-crossing, 20
+unique-P, 1 unique-C, 14 both). Reading: the 16 selected groups carry most of the localizable copy signal (qkS 0.485 of
+full_qk 0.643; random groups 0.2), but weight and cache restores of those groups tie overall; which one wins flips by
+allocation and layer (layer 23: weights 0.62 vs cache 0.08; band_5.762_02: cache 0.61 vs weights 0.50); splices favour
+weights (0.35 vs 0.29), near-misses favour cache (0.65 vs 0.60). Most rescues do not cross the frozen mean-head margin,
+so the margin readout does not track recovery.
 
 ## Deviations from the prereg
 - full_qk implemented in the same AWQ-scaled basis (whole-matrix FP16 copy), not by E-0044's r2 rebuild (see

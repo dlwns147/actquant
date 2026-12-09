@@ -1,0 +1,16 @@
+{
+ "checks": {
+  "net32": true,
+  "net8": true,
+  "resc_k8": true,
+  "resc_aff": true,
+  "disc": true,
+  "aff_only": true,
+  "k8_only": true,
+  "k8_newly_wrong": true,
+  "status8": true,
+  "status32": true,
+  "verdict": true
+ },
+ "pass_": true
+}

@@ -1,0 +1,5 @@
+START 1796787000 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:36,  8.76it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:00, 292.20it/s]Loading weights:  31%|███▏      | 100/320 [00:00<00:00, 368.20it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 421.67it/s]Loading weights:  64%|██████▍   | 204/320 [00:00<00:00, 451.94it/s]Loading weights:  79%|███████▉  | 254/320 [00:00<00:00, 464.78it/s]Loading weights:  96%|█████████▌| 306/320 [00:00<00:00, 476.70it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 422.36it/s]
+03:30:07 loaded /SSD/huggingface/Qwen/Qwen3.5-2B Qwen3_5ForCausalLM attn sdpa
+03:30:07 exchange 06e6e3e01294f747cb8fbae891a0ac0ada731e5eec46c213f7f62ce41492c1cf {"8k": {"k8_increment_bytes": 18800640, "prodW_rows_affordable": 6250, "prodW_aff_realized_increment_bytes": 18800000, "testable": true, "saturated": false}, "32k": {"k8_increment_bytes": 603389952, "prodW_rows_affordable": 73728, "prodW_aff_realized_increment_bytes": 221773824, "testable": false, "saturated": true}}
+EXIT 0 1796787009

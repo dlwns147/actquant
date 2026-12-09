@@ -1,0 +1,4 @@
+finalized 2026-12-09T03:37:07+00:00
+E-0056-full-b5155 (gen + arms allocations 0-4, GPU 2)
+E-0056-full-b5762 (gen + arms allocations 5-9, GPU 5)
+E-0056-heads2 (results/heads: FP16 head scores, S/G/R draws, FP16 sanity; sha ea64604be76cb5297266b5b33cbb6302199965631e031268fe8d77ec6dae71ea)

@@ -1,0 +1,123 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [],
+ "units_short": {
+  "wrong_record_32k/b0": 1,
+  "wrong_record_32k/fp": 1
+ },
+ "units_required": 200,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "wrong_record_32k",
+   "group": "b0",
+   "vs": "fp",
+   "direction": "above",
+   "threshold": 0.0975,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "b0": 1,
+    "fp": 1
+   },
+   "paired": true,
+   "ci95": null,
+   "by": {
+    "length": {
+     "32k": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "b0": 1,
+       "fp": 1
+      }
+     },
+     "8k": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "b0": 0,
+       "fp": 0
+      }
+     }
+    },
+    "position": {
+     "first": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "b0": 1,
+       "fp": 1
+      }
+     },
+     "middle": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "b0": 0,
+       "fp": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "wrong_record_32k",
+   "group": "b0",
+   "vs": "fp",
+   "direction": "below",
+   "threshold": 0.0475,
+   "value": 0.0,
+   "status": "met",
+   "n": {
+    "b0": 1,
+    "fp": 1
+   },
+   "paired": true,
+   "ci95": null,
+   "by": {
+    "length": {
+     "32k": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "b0": 1,
+       "fp": 1
+      }
+     },
+     "8k": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "b0": 0,
+       "fp": 0
+      }
+     }
+    },
+    "position": {
+     "first": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "b0": 1,
+       "fp": 1
+      }
+     },
+     "middle": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "b0": 0,
+       "fp": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "85d51bb8cc777e5d508297468511bf7ea02338fbe6dbe5e4b338545858c2285a",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

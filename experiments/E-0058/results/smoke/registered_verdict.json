@@ -1,0 +1,265 @@
+{
+ "verdict": "KILL",
+ "per_length": {
+  "8k": {
+   "n": 1,
+   "wrong_b0": 0,
+   "wrong_fp": 0,
+   "net_b0_minus_fp": 0,
+   "lower_250th": 0,
+   "upper_9750th": 0,
+   "rate_diff": 0.0,
+   "n_b0_wrong": 0,
+   "rescues": {
+    "prodW_aff": 0,
+    "k8": 0,
+    "prodW": 0,
+    "attnQK": 0
+   },
+   "rescued_pids": {
+    "prodW_aff": [],
+    "k8": [],
+    "prodW": [],
+    "attnQK": []
+   },
+   "DISC": 0,
+   "prodW_aff_only": [],
+   "k8_only": [],
+   "both": [],
+   "new_errors": {
+    "prodW_aff": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "k8": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "prodW": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "attnQK": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    }
+   },
+   "new_error_pids": {
+    "prodW_aff": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "k8": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "prodW": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "attnQK": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    }
+   },
+   "arm_net_vs_fp": {
+    "prodW_aff": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "k8": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "prodW": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "attnQK": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    }
+   },
+   "testable": true,
+   "saturated": false,
+   "k8_increment_bytes": 18800640,
+   "prodW_aff_realized_increment_bytes": 18800000,
+   "prodW_rows_affordable": 6250,
+   "decision": {
+    "AVAIL": false,
+    "avail_closure": true,
+    "qualifies": false,
+    "closes": true,
+    "status": "closes",
+    "close_reason": [
+     "availability (net<=9, upper<=19)",
+     "DISC<=9"
+    ]
+   }
+  },
+  "32k": {
+   "n": 1,
+   "wrong_b0": 0,
+   "wrong_fp": 0,
+   "net_b0_minus_fp": 0,
+   "lower_250th": 0,
+   "upper_9750th": 0,
+   "rate_diff": 0.0,
+   "n_b0_wrong": 0,
+   "rescues": {
+    "prodW_aff": 0,
+    "k8": 0,
+    "prodW": 0,
+    "attnQK": 0
+   },
+   "rescued_pids": {
+    "prodW_aff": [],
+    "k8": [],
+    "prodW": [],
+    "attnQK": []
+   },
+   "DISC": 0,
+   "prodW_aff_only": [],
+   "k8_only": [],
+   "both": [],
+   "new_errors": {
+    "prodW_aff": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "k8": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "prodW": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    },
+    "attnQK": {
+     "newly_wrong": 0,
+     "newly_malformed": 0,
+     "b0_wrong_to_malformed": 0,
+     "b0_wrong_to_other_wrong": 0
+    }
+   },
+   "new_error_pids": {
+    "prodW_aff": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "k8": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "prodW": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    },
+    "attnQK": {
+     "newly_wrong": [],
+     "newly_malformed": [],
+     "b0_wrong_to_malformed": [],
+     "b0_wrong_to_other_wrong": []
+    }
+   },
+   "arm_net_vs_fp": {
+    "prodW_aff": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "k8": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "prodW": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    },
+    "attnQK": {
+     "n": 1,
+     "net_vs_fp": 0,
+     "lower_250th": 0,
+     "upper_9750th": 0,
+     "note": "descriptive"
+    }
+   },
+   "testable": false,
+   "saturated": true,
+   "k8_increment_bytes": 603389952,
+   "prodW_aff_realized_increment_bytes": 221773824,
+   "prodW_rows_affordable": 73728,
+   "decision": {
+    "AVAIL": false,
+    "avail_closure": true,
+    "qualifies": false,
+    "closes": false,
+    "status": "saturated (equal-spend contrast infeasible: neither qualifies nor closes)"
+   }
+  }
+ },
+ "n_per_cell": {
+  "fp@8k": 1,
+  "b0@8k": 1,
+  "prodW@8k": 1,
+  "attnQK@8k": 1,
+  "k8@8k": 1,
+  "prodW_aff@8k": 1,
+  "fp@32k": 1,
+  "b0@32k": 1,
+  "prodW@32k": 1,
+  "attnQK@32k": 1,
+  "k8@32k": 1,
+  "prodW_aff@32k": 1
+ },
+ "parked_for_lack_of_events": true,
+ "rule": "rescue = b0 wrong_record -> arm correct; DISC = rescued by exactly one of prodW_aff / k8; AVAIL: net(b0-fp)>=20 & lower>=11; qualify: testable & AVAIL & DISC>=20; close: testable & ((net<=9 & upper<=19) | DISC<=9); WIN any testable qualifies; KILL all testable close; else HOLD; no testable -> INFEASIBLE; bootstrap default_rng(58001), 10,000 draws, sorted[249] / sorted[9749], manifest order"
+}

@@ -8,3 +8,7 @@ START 1796783075 163f1ef530de GPUS=2
 [full] arms a2 done 1796785637
 [full] gen a3 done 1796785944
 [full] arms a3 done 1796786609
+[full] gen a4 done 1796786908
+[full] arms a4 done 1796787192
+[full] budget 5.155 complete
+EXIT 0 1796787192
