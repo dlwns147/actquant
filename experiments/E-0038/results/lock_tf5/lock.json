@@ -1,0 +1,96 @@
+{
+ "dependency": {
+  "arch_hash": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+  "name": "dep6",
+  "jsd": 0.03327975112439684,
+  "candidates": [
+   [
+    "incumbent",
+    0.03529821257199694
+   ],
+   [
+    "dep0",
+    0.03539172556646286
+   ],
+   [
+    "dep1",
+    0.03557963362162771
+   ],
+   [
+    "dep2",
+    0.03345460496846761
+   ],
+   [
+    "dep3",
+    0.03581895956913287
+   ],
+   [
+    "dep4",
+    0.03563762617696221
+   ],
+   [
+    "dep5",
+    0.035955295308361265
+   ],
+   [
+    "dep6",
+    0.03327975112439684
+   ],
+   [
+    "dep7",
+    0.035508442741703686
+   ]
+  ]
+ },
+ "matched": {
+  "arch_hash": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+  "name": "dep6",
+  "jsd": 0.03327975112439684,
+  "candidates": [
+   [
+    "incumbent",
+    0.03529821257199694
+   ],
+   [
+    "dep0",
+    0.03539172556646286
+   ],
+   [
+    "matv2_1",
+    0.0358917722954731
+   ],
+   [
+    "dep2",
+    0.03345460496846761
+   ],
+   [
+    "dep3",
+    0.03581895956913287
+   ],
+   [
+    "dep4",
+    0.03563762617696221
+   ],
+   [
+    "matv2_5",
+    0.035622285891574165
+   ],
+   [
+    "dep6",
+    0.03327975112439684
+   ],
+   [
+    "matv2_7",
+    0.03537986820196065
+   ]
+  ]
+ },
+ "hold": false,
+ "identical_picks": true,
+ "rank": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/rank_v2 (canonical endpoint before permutation, full old/new option signature in stratum, seed 118)",
+ "objective_records": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/obj_tf5/objective.jsonl",
+ "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa (L40S records not used)",
+ "supersedes": "results/lock/lock.json (12-04, L40S) and the planned results/lock_v2 (never written)",
+ "t_locked": "2026-12-09T00:21:05",
+ "verdict_labels_read_before_lock": false
+}

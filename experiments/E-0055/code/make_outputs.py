@@ -37,6 +37,10 @@ for r in rows:
         prod_tab[(r['task'], AN[x], int(cons), int(prod))] += 1
     put('verdict_win_flag', 'all', u, float(V['verdict_win_flag']), dict(base, arm='all', calib='verdict'))
     put('verdict_kill_flag', 'all', u, float(V['verdict_kill_flag']), dict(base, arm='all', calib='verdict'))
+    # the prereg rows read `vs: none`; scripts/score.py takes "none" as a rival group name, so a zero "none" group on the
+    # same units makes the paired difference equal the flag itself (no other effect)
+    put('verdict_win_flag', 'none', u, 0.0, dict(base, arm='none', calib='verdict'))
+    put('verdict_kill_flag', 'none', u, 0.0, dict(base, arm='none', calib='verdict'))
 pu.close()
 # production attribution (reported): production signed discordant items (knapsack-only minus s0le-only, parsed generations)
 pd = [r for r in rows if r['K']['prod'] != r['S']['prod']]

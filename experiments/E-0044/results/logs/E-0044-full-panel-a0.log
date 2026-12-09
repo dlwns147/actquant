@@ -11,3 +11,89 @@ QEFT CUDA kernel extension is not installed.
 [panel] alloc 0 item 4 phase A 9s
 [panel] alloc 0 item 7 phase A 10s
 [panel] alloc 0 item 10 phase A 7s
+[panel] alloc 0 item 18 phase A 9s
+[panel] alloc 0 item 21 phase A 7s
+[panel] alloc 0 item 22 phase A 9s
+[panel] alloc 0 item 23 phase A 9s
+[panel] alloc 0 item 25 phase A 10s
+[panel] alloc 0 item 32 phase A 10s
+[panel] alloc 0 item 33 phase A 9s
+[panel] alloc 0 item 35 phase A 11s
+[panel] alloc 0 item 36 phase A 8s
+[panel] alloc 0 item 37 phase A 9s
+[panel] alloc 0 item 39 phase A 8s
+[panel] alloc 0 item 40 phase A 8s
+[panel] alloc 0 item 41 phase A 7s
+[panel] alloc 0 item 45 phase A 8s
+[panel] alloc 0 item 48 phase A 9s
+[panel] alloc 0 item 49 phase A 9s
+[panel] alloc 0 item 51 phase A 9s
+[panel] alloc 0 item 53 phase A 7s
+[panel] alloc 0 item 54 phase A 9s
+[panel] alloc 0 item 55 phase A 11s
+[panel] alloc 0 item 60 phase A 8s
+[panel] alloc 0 item 61 phase A 8s
+[panel] alloc 0 item 62 phase A 8s
+[panel] alloc 0 item 68 phase A 9s
+[panel] alloc 0 item 69 phase A 8s
+[panel] alloc 0 item 71 phase A 8s
+[panel] alloc 0 item 73 phase A 8s
+[panel] alloc 0 item 74 phase A 9s
+[panel] alloc 0 item 78 phase A 9s
+[panel] alloc 0 item 80 phase A 8s
+[panel] alloc 0 item 81 phase A 8s
+[panel] alloc 0 item 85 phase A 8s
+[panel] alloc 0 item 87 phase A 7s
+[panel] alloc 0 item 88 phase A 8s
+[panel] alloc 0 item 91 phase A 7s
+[panel] alloc 0 item 93 phase A 7s
+[panel] alloc 0 item 95 phase A 9s
+[panel] alloc 0 item 96 phase A 7s
+[panel] alloc 0 item 97 phase A 7s
+[panel] alloc 0 item 99 phase A 8s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 82.62it/s]pseudo weight quantization...: 18it [00:00, 81.15it/s]pseudo weight quantization...: 27it [00:00, 79.31it/s]pseudo weight quantization...: 35it [00:00, 77.60it/s]pseudo weight quantization...: 36it [00:00, 78.51it/s]
+[panel] alloc 0 item 2 done 13.6s
+[panel] alloc 0 item 4 done 12.9s
+[panel] alloc 0 item 7 done 14.4s
+[panel] alloc 0 item 10 done 11.2s
+[panel] alloc 0 item 18 done 14.0s
+[panel] alloc 0 item 21 done 10.8s
+[panel] alloc 0 item 22 done 12.9s
+[panel] alloc 0 item 23 done 13.2s
+[panel] alloc 0 item 25 done 14.5s
+[panel] alloc 0 item 32 done 14.9s
+[panel] alloc 0 item 33 done 13.8s
+[panel] alloc 0 item 35 done 16.3s
+[panel] alloc 0 item 36 done 12.0s
+[panel] alloc 0 item 37 done 13.3s
+[panel] alloc 0 item 39 done 12.4s
+[panel] alloc 0 item 40 done 12.2s
+[panel] alloc 0 item 41 done 10.5s
+[panel] alloc 0 item 45 done 11.7s
+[panel] alloc 0 item 48 done 13.1s
+[panel] alloc 0 item 49 done 14.0s
+[panel] alloc 0 item 51 done 13.4s
+[panel] alloc 0 item 53 done 10.5s
+[panel] alloc 0 item 54 done 12.9s
+[panel] alloc 0 item 55 done 15.9s
+[panel] alloc 0 item 60 done 11.5s
+[panel] alloc 0 item 61 done 11.3s
+[panel] alloc 0 item 62 done 11.9s
+[panel] alloc 0 item 68 done 13.8s
+[panel] alloc 0 item 69 done 11.5s
+[panel] alloc 0 item 71 done 12.3s
+[panel] alloc 0 item 73 done 12.4s
+[panel] alloc 0 item 74 done 13.1s
+[panel] alloc 0 item 78 done 13.3s
+[panel] alloc 0 item 80 done 12.6s
+[panel] alloc 0 item 81 done 12.6s
+[panel] alloc 0 item 85 done 12.6s
+[panel] alloc 0 item 87 done 10.4s
+[panel] alloc 0 item 88 done 12.2s
+[panel] alloc 0 item 91 done 10.2s
+[panel] alloc 0 item 93 done 11.0s
+[panel] alloc 0 item 95 done 13.8s
+[panel] alloc 0 item 96 done 10.7s
+[panel] alloc 0 item 97 done 11.0s
+[panel] alloc 0 item 99 done 11.6s
+[panel] alloc 0 done 567s

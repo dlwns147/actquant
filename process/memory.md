@@ -17,3 +17,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09) preference: replies to the user in Korean (D-050).
 - (12-09) preference: models are downloaded to /SSD/huggingface/<org>/<name> (D-051), not to project folders.
 - (12-09) lesson: never pkill -f with a pattern that also appears in the current shell's command line (it kills that shell and its background calls); kill by exact pid.
+- (12-09) lesson: an executor brief must stop at 'ready' (never 'launch'); the Codex pre-launch check comes before any full run (E-0055 launched unchecked; checked after the fact).

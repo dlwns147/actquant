@@ -50,3 +50,25 @@ QEFT CUDA kernel extension is not installed.
 [run51] b3_g128_t1 json 161/200 2338s exact fake/packed 161.0/161.0
 [run51] b3_g128_t1 json 181/200 2434s exact fake/packed 180.0/180.0
 [run51] b3_g128_t1 niah 1/100 2532s exact fake/packed 1.0/1.0
+[run51] b3_g128_t1 niah 21/100 2645s exact fake/packed 21.0/21.0
+[run51] b3_g128_t1 niah 41/100 2758s exact fake/packed 41.0/41.0
+[run51] b3_g128_t1 niah 61/100 2872s exact fake/packed 61.0/61.0
+[run51] b3_g128_t1 niah 81/100 2987s exact fake/packed 81.0/81.0
+[run51] b3_g128_t1 done: {"build_s": 0.0011386871337890625, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b3_g128_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.0684359073638916, "j_fake": {"n": 48, "mean": 0.010902494502564272, "nan": 0}, "j_packed": {"n": 48, "mean": 0.010902494502564272, "nan": 0}, "j_s": 40.78743505477905, "json_fake": {"n": 200, "mean": 0.995, "nan": 0}, "json_packed": {"n": 200, "mean": 0.995, "nan": 0}, "json_s": 969.0332841873169, "niah_fake": {"n": 100, "mean": 1.0, "nan": 0}, "niah_packed": {"n": 100, "mean": 1.0, "nan": 0}, "niah_s": 569.0605866909027, "seconds": 1579.953941822052}
+[run51] b4_g32_t0 sanity {"cfg": "b4_g32_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b4_g32_t0 j gov 4/16 3103s
+[run51] b4_g32_t0 j gov 8/16 3110s
+[run51] b4_g32_t0 j gov 12/16 3117s
+[run51] b4_g32_t0 j gov 16/16 3123s
+[run51] b4_g32_t0 j wiki 8/32 3126s
+[run51] b4_g32_t0 j wiki 16/32 3130s
+[run51] b4_g32_t0 j wiki 24/32 3133s
+[run51] b4_g32_t0 j wiki 32/32 3136s
+[run51] b4_g32_t0 json 1/200 3141s exact fake/packed 1.0/1.0
+[run51] b4_g32_t0 json 21/200 3231s exact fake/packed 21.0/21.0
+[run51] b4_g32_t0 json 41/200 3323s exact fake/packed 41.0/41.0
+[run51] b4_g32_t0 json 61/200 3414s exact fake/packed 61.0/61.0
+[run51] b4_g32_t0 json 81/200 3505s exact fake/packed 81.0/81.0
+[run51] b4_g32_t0 json 101/200 3596s exact fake/packed 100.0/100.0
+[run51] b4_g32_t0 json 121/200 3687s exact fake/packed 120.0/120.0
+[run51] b4_g32_t0 json 141/200 3777s exact fake/packed 140.0/140.0

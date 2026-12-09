@@ -1,26 +1,80 @@
 status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0055
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written: code/score_items.py (GPU scoring job, extends E-0053 labelset_smoke.py), code/verdict.py (registered
+  rule), code/test_fixtures.py (registered fixtures), code/smoke_check.py (sanity a/b + known-answer contrast),
+  code/make_outputs.py (per_unit / metrics / outputs / breakdown), code/job.sh, code/launch.sh, code/finalize.sh;
+  copied for reference: code/labelset_smoke.py, code/class_map.py (E-0053).
+- [x] sanity test: (a) constrained raw argmax = E-0053 smoke predictions 36/36 (12/12 per arm; scores bit-identical);
+  (b) +50 on one label in real and content-free scores: calibrated prediction unchanged (diff 8.9e-16), raw moves 2 -> 0. PASS.
+- [x] fixtures: 12/12 PASS at B = 10,000 (results/fixtures.txt).
+- [x] smoke through the production scorer: 32 questions per arm (5 first + E-0053's 3 per task), verdict.py -> per_unit.jsonl
+  (992 lines) -> `scripts/score.py --results results/smoke`: both rows show a value (0.0, not met), problems [], lock_ok true.
+  Known-answer contrast PASS (planted semantic shift: gap 15 = direct count, f_S = d_S = 1; real-only shift: f_S = 0).
+  Details: results/smoke/smoke.md.
+- [x] full run launched 2026-12-09 00:21 UTC: E-0055-full-fp16 (pid 60009), E-0055-full-knapsack (pid 60026), both on
+  GPU 7 concurrently; E-0055-full-s0le (pid 60173, GPU 7) waits for the fp16 process to end, then runs. GPU 4 was in use
+  at launch (45.9 GB), so launch.sh took its 1-GPU plan. host 163f1ef530de. Logs results/logs/E-0055-full-*.log; raw
+  scores results/raw/shards/{fp16,knapsack,s0le}.jsonl (resumable: a relaunch of the same job.sh line skips done items).
+- [ ] done: when all three jobs wrote EXIT 0, run `bash code/finalize.sh` (merges shards, checks 175/152/200/200 per arm,
+  fixtures at B 10,000, verdict.py B 10,000 seed 55 (~10 min CPU), make_outputs.py, results/finalize.done, score.py ->
+  verdict.json).
+
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `ed0d34a2167711d2aa12b7f7a1b9762411aeac24640cb7ab292b6df6d01257c8`
+(the jobs' code_rev b59c1fdd114c is the same code plus a stray code/__pycache__ file, deleted; finalize.sh got
+`export PYTHONDONTWRITEBYTECODE=1` after the launch. code/score_items.py, the only file the GPU jobs run, sha256 c0a17d2e..., is
+unchanged since the smoke).
+
+Expected cost / time: E-0053 measured ~2.3 GPU-h per arm for the label scoring; generation adds ~2 s per item (~0.4 h per
+arm). fp16 + knapsack share GPU 7 (each ~2x slower: smoke 935 s vs 556 s alone), then s0le alone: ETA ~08:00 UTC
+2026-12-09; ~7.5 GPU-h + smoke 0.42 GPU-h, within the 10 GPU-h budget.
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
+- 2026-12-09 exec_1: wrote the code above, smoke (3 GPU jobs, CPU checks, score.py), launched the full scoring (3 jobs).
+  Files changed (all inside experiments/E-0055): report.md, jobs.jsonl, code/* (10 files), results/fixtures.txt,
+  results/smoke/* (raw/, smoke.md, smoke_check.txt, verdict.log, registered_verdict.json, item_table.jsonl,
+  per_unit.jsonl, metrics.json, outputs.jsonl, breakdown.json, score_smoke.json), results/logs/E-0055-{smoke,full}-*.log.
+  Nothing outside the experiment folder.
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+Full-run breakdown: pending (finalize.sh). Smoke only (32 questions per arm, not a result):
+constrained accuracy raw: fp16 0.500, knapsack 0.875, s0le 0.594; production (parsed greedy generation): fp16 0.500,
+knapsack 0.906, s0le 0.594. Raw K-only / S-only per task: trec_coarse 4/0, trec_fine 3/0, banking77 1/0, clinic150 1/0
+(the E-0053 items were chosen as discordant). Transferred corrections on the smoke: knapsack S 0.875, L 0.812, J 0.812;
+s0le S / L / J 0.594 (unchanged). Per-item contextual calibration: knapsack 0.750, s0le 0.625, fp16 0.562.
+Generated outputs: every smoke generation is " <digits>\n\n" (3-5 tokens; the first token is " " with log-prob ~0,
+the runner-up >= 13.7 nats below); 0 parse failures in 96 rows; production prediction = constrained argmax on 7/10 of the
+smoke production-discordant questions.
+Examples (outputs.jsonl, real label scores):
+- fp16 trec_coarse i=1 (win): gold 5, pred 5, margin +4.25 (top3 5 -0.03, 0 -4.28, 4 -4.41), gen " 5".
+- fp16 trec_coarse i=0 (loss): gold 3, pred 2, margin -0.25 (2 -0.59, 3 -0.84), gen " 2".
+- knapsack trec_coarse i=0 (win, where fp16 and s0le lose): gold 3, pred 3, margin +1.13 (3 -0.32, 2 -1.45); pred_S 3.
+- knapsack trec_fine i=2 (loss): gold 45, pred 49, margin -0.75 (49 -1.14, 27 -1.46, 45 -1.89), gen " 49"; pred_S 49.
+- s0le trec_coarse i=1 (win): gold 5, margin +4.38, gen " 5".
+- s0le trec_coarse i=0 (loss): gold 3, pred 2, margin -0.50 (2 -0.49, 3 -0.99), gen " 2"; pred_S 2.
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+- Label set: "the item's full label set" is implemented as str(0..n_labels-1) (HELMET maps classes to a permutation of
+  these integers). It equals E-0053's set (labels found in the context) on all 96 smoke rows (ctx_labels_full is recorded
+  per item for the full run). Does not change what the rows compare.
+- Score rows `vs: none`: scripts/score.py reads "none" as a rival group name. per_unit.jsonl carries a zero-valued group
+  "none" on the same units, so the paired difference equals the flag. The flag (from results/registered_verdict.json,
+  the verdict of record) is repeated on every question (score.py notes "all units have the same value"). Does not
+  change the comparison.
+- Batch Calibration (reported arm f) is implemented on log-scores: subtract the held-out task mean of the arm's centred
+  real label scores, in literal (batch_L) and semantic (batch_S) coordinates. Full-offset calibration (reported arm d) is
+  the arm's own held-out mean centred content-free score, also in both coordinates. Reported only, not verdict rows.
+- The demonstration-dependent reading is recorded when the verdict is not WIN and per-item calibration's pooled
+  f_vs_raw >= 0.3 (point estimate; the prereg gives no number for this reading).
+- Fixture "review_4 partial semantic (J restores none)": since J contains the semantic term, the fixture adds a spurious
+  literal content-free term on s0le so J's net effect is 0 (f_J 0.00) while f_S = 0.34 straddles; verdict HOLD, not KILL.
 
 ## Problems / what a fix round needs
+- None open. GPU 4 was busy at launch, so all three arms run on GPU 7 (s0le after fp16); this only lengthens wall time.
 
 ## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
+- Deleted: code/__pycache__ (verdict.cpython-312.pyc, ~30 KB).
+- Left on purpose: results/smoke/* (cited by smoke.md / the audit), results/raw/shards (being written by the running jobs).
+- No files created outside experiments/E-0055; no helpers or background processes besides the three registered jobs.

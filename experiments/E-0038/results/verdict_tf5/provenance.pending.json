@@ -1,0 +1,14 @@
+{
+ "lock": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/lock_tf5/lock.json",
+ "cfgs_sha256": "d2b1d8034a9355503324e6968e4c4aa5113f3ce41f113ee03809996fafae9228",
+ "identical_picks": true,
+ "arch_hash": {
+  "dependency_pick": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83",
+  "matched_pick": "007a87fd0173b52241d788a02a4a1dadaec04d1db271986c51d9799483e1df83"
+ },
+ "mode": "scored_gs15",
+ "verdict_dir": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/verdict_tf5",
+ "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa",
+ "panel": "/SSD/actquant_rloop/E-0038/panel_rebuilt/panel_items.jsonl",
+ "helmet_dir": "/SSD/actquant_rloop/E-0038/HELMET"
+}

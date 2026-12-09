@@ -182,3 +182,59 @@ QEFT CUDA kernel extension is not installed.
 [obj_tf5  3481.5s] window matv2_1 0 8 0.03010962 last512 0.03477258
 [obj_tf5  3503.6s] window matv2_1 0 9 0.03117554 last512 0.04079443
 [obj_tf5  3525.8s] window matv2_1 0 10 0.031486 last512 0.02849989
+[obj_tf5  3547.9s] window matv2_1 0 11 0.03274904 last512 0.02918911
+[obj_tf5  3570.1s] window matv2_1 0 12 0.03154067 last512 0.0305191
+[obj_tf5  3592.2s] window matv2_1 0 13 0.03353539 last512 0.03323296
+[obj_tf5  3614.4s] window matv2_1 0 14 0.02639231 last512 0.01773049
+[obj_tf5  3636.5s] window matv2_1 0 15 0.03178834 last512 0.02982301
+[obj_tf5  3636.7s] objective matv2_1 0 0.03589177 last512 0.03453463 agree 0.8612 355
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.40it/s]pseudo weight quantization...: 22it [00:00, 101.68it/s]pseudo weight quantization...: 33it [00:00, 98.32it/s] pseudo weight quantization...: 36it [00:00, 98.72it/s]
+[obj_tf5  3659.6s] window matv2_5 0 0 0.02822397 last512 0.00716376
+[obj_tf5  3681.7s] window matv2_5 0 1 0.09513848 last512 0.10340461
+[obj_tf5  3703.8s] window matv2_5 0 2 0.03474944 last512 0.04480756
+[obj_tf5  3726.0s] window matv2_5 0 3 0.03551089 last512 0.01975138
+[obj_tf5  3748.1s] window matv2_5 0 4 0.02949298 last512 0.03107163
+[obj_tf5  3770.3s] window matv2_5 0 5 0.03627262 last512 0.03112224
+[obj_tf5  3792.4s] window matv2_5 0 6 0.03272527 last512 0.03254229
+[obj_tf5  3814.5s] window matv2_5 0 7 0.02607773 last512 0.0302159
+[obj_tf5  3836.7s] window matv2_5 0 8 0.03093821 last512 0.03630381
+[obj_tf5  3858.8s] window matv2_5 0 9 0.03173691 last512 0.04173031
+[obj_tf5  3880.9s] window matv2_5 0 10 0.03203553 last512 0.027691
+[obj_tf5  3903.1s] window matv2_5 0 11 0.03301086 last512 0.03099604
+[obj_tf5  3925.2s] window matv2_5 0 12 0.03188031 last512 0.03372624
+[obj_tf5  3947.4s] window matv2_5 0 13 0.03375601 last512 0.03113992
+[obj_tf5  3969.5s] window matv2_5 0 14 0.02664798 last512 0.01696027
+[obj_tf5  3991.6s] window matv2_5 0 15 0.03175939 last512 0.03179204
+[obj_tf5  3991.8s] objective matv2_5 0 0.03562229 last512 0.03440119 agree 0.8607 354
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 11it [00:00, 104.50it/s]pseudo weight quantization...: 22it [00:00, 101.64it/s]pseudo weight quantization...: 33it [00:00, 98.16it/s] pseudo weight quantization...: 36it [00:00, 98.58it/s]
+[obj_tf5  4014.8s] window matv2_7 0 0 0.02756017 last512 0.00485799
+[obj_tf5  4036.9s] window matv2_7 0 1 0.10319218 last512 0.11165807
+[obj_tf5  4059.1s] window matv2_7 0 2 0.03367122 last512 0.04246939
+[obj_tf5  4081.3s] window matv2_7 0 3 0.03511643 last512 0.02099253
+[obj_tf5  4103.4s] window matv2_7 0 4 0.02878137 last512 0.0288654
+[obj_tf5  4125.5s] window matv2_7 0 5 0.03536672 last512 0.02987506
+[obj_tf5  4147.6s] window matv2_7 0 6 0.03178316 last512 0.03044574
+[obj_tf5  4169.7s] window matv2_7 0 7 0.02556993 last512 0.02901681
+[obj_tf5  4191.8s] window matv2_7 0 8 0.02959679 last512 0.0369835
+[obj_tf5  4213.9s] window matv2_7 0 9 0.03076685 last512 0.03974477
+[obj_tf5  4236.1s] window matv2_7 0 10 0.03142865 last512 0.02730496
+[obj_tf5  4258.2s] window matv2_7 0 11 0.0325102 last512 0.02791492
+[obj_tf5  4280.3s] window matv2_7 0 12 0.03097479 last512 0.03126788
+[obj_tf5  4302.4s] window matv2_7 0 13 0.03283039 last512 0.03216694
+[obj_tf5  4324.6s] window matv2_7 0 14 0.02587226 last512 0.01579406
+[obj_tf5  4346.7s] window matv2_7 0 15 0.03105678 last512 0.02946183
+[obj_tf5  4346.9s] objective matv2_7 0 0.03537987 last512 0.03367624 agree 0.8622 354
+[obj_tf5  4346.9s] done
+LOCK_TF5 {"dependency": ["dep6", 0.03327975112439684], "matched": ["dep6", 0.03327975112439684], "hold": false, "identical_picks": true, "rank": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/rank_v2 (canonical endpoint before permutation, full old/new option signature in stratum, seed 118)", "objective_records": "/SSD/actquant_rloop/work/rloop/experiments/E-0038/results/obj_tf5/objective.jsonl", "platform": "gs15 RTX PRO 6000, tf5 stack, sdpa (L40S records not used)", "supersedes": "results/lock/lock.json (12-04, L40S) and the planned results/lock_v2 (never written)", "t_locked": "2026-12-09T00:21:05", "verdict_labels_read_before_lock": false}
+PANEL_REBUILT 1326 bytes 111227723 restored-prefix lines 599 verdict hashes checked True
+VERDICT_MODE scored_gs15
+QEFT CUDA kernel extension is not installed.
+[score2_helmet] HELMET_DIR=/SSD/actquant_rloop/E-0038/HELMET; evaluator loaders empty (not used by e0013_score2)
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2479  rotated 0.2483 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:01,  3.29it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 49.77it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 71.07it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 101.19it/s]Loading weights:  15%|█▍        | 58/399 [00:00<00:03, 107.64it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:02, 112.41it/s]Loading weights:  21%|██        | 84/399 [00:00<00:02, 115.72it/s]Loading weights:  26%|██▌       | 102/399 [00:01<00:02, 134.49it/s]Loading weights:  29%|██▉       | 117/399 [00:01<00:02, 122.38it/s]Loading weights:  34%|███▍      | 136/399 [00:01<00:01, 133.23it/s]Loading weights:  38%|███▊      | 150/399 [00:01<00:01, 129.08it/s]Loading weights:  42%|████▏     | 168/399 [00:01<00:01, 135.38it/s]Loading weights:  46%|████▌     | 182/399 [00:01<00:01, 126.79it/s]Loading weights:  50%|████▉     | 199/399 [00:01<00:01, 137.72it/s]Loading weights:  54%|█████▎    | 214/399 [00:01<00:01, 131.70it/s]Loading weights:  57%|█████▋    | 228/399 [00:01<00:01, 132.53it/s]Loading weights:  61%|██████▏   | 245/399 [00:02<00:01, 135.59it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 128.48it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 139.89it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 133.57it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 138.55it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 130.79it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 140.52it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 127.00it/s]Loading weights:  94%|█████████▍| 377/399 [00:03<00:00, 136.12it/s]Loading weights:  98%|█████████▊| 391/399 [00:03<00:00, 129.38it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 123.33it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:53,  7.39it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.44it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:06, 54.96it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 99.58it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 105.72it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 107.81it/s]Loading weights:  20%|█▉        | 79/399 [00:00<00:02, 129.21it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 123.65it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 124.71it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 136.00it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 128.60it/s]Loading weights:  39%|███▉      | 157/399 [00:01<00:01, 137.01it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 129.62it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 140.05it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 132.79it/s]Loading weights:  54%|█████▍    | 217/399 [00:01<00:01, 134.06it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 139.48it/s]Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 134.09it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 140.29it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 134.97it/s]Loading weights:  75%|███████▌  | 300/399 [00:02<00:00, 138.26it/s]Loading weights:  79%|███████▊  | 314/399 [00:02<00:00, 131.76it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 141.81it/s]Loading weights:  87%|████████▋ | 349/399 [00:02<00:00, 135.00it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 139.85it/s]Loading weights:  96%|█████████▌| 382/399 [00:03<00:00, 135.08it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 125.99it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+[e0013] 221 items, 1 configurations; setup 10s
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 10it [00:00, 92.20it/s]pseudo weight quantization...: 21it [00:00, 96.90it/s]pseudo weight quantization...: 31it [00:00, 96.06it/s]pseudo weight quantization...: 36it [00:00, 95.27it/s]

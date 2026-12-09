@@ -1,0 +1,358 @@
+{
+ "verdict": "HOLD",
+ "passed": [],
+ "reason": "precondition: raw pooled net gap 9 < 20",
+ "point": {
+  "gap_raw": 9.0,
+  "gap": {
+   "S": 9.0,
+   "L": 7.0,
+   "J": 7.0
+  },
+  "net_after": {
+   "S": 9.0,
+   "L": 8.0,
+   "J": 8.0
+  },
+  "f": {
+   "S": 0.0,
+   "L": 0.2222222222222222,
+   "J": 0.2222222222222222
+  },
+  "d": {
+   "S": 0.0,
+   "L": 0.11111111111111116,
+   "J": 0.11111111111111116
+  },
+  "tied": {
+   "S": {
+    "K_gain": 0.0,
+    "K_loss": 0.0,
+    "S_gain": 0.0,
+    "S_loss": 0.0
+   },
+   "L": {
+    "K_gain": 0.0,
+    "K_loss": 0.0,
+    "S_gain": 0.0,
+    "S_loss": 0.0
+   },
+   "J": {
+    "K_gain": 0.0,
+    "K_loss": 0.0,
+    "S_gain": 0.0,
+    "S_loss": 0.0
+   }
+  }
+ },
+ "lower": {
+  "f": {
+   "S": -0.18181818181818188,
+   "L": -0.5,
+   "J": -0.33333333333333326
+  },
+  "d": {
+   "S": 0.0,
+   "L": 0.0,
+   "J": 0.0
+  }
+ },
+ "upper": {
+  "f": {
+   "S": 0.4,
+   "L": 0.6428571428571428,
+   "J": 1.0
+  },
+  "d": {
+   "S": 0.30000000000000004,
+   "L": 0.4285714285714286,
+   "J": 0.7142857142857143
+  }
+ },
+ "B": 10000,
+ "seed": 55,
+ "quantiles": [
+  0.8333333333333334,
+  99.16666666666667
+ ],
+ "boot_gap_raw": [
+  4.0,
+  15.0
+ ],
+ "boot_frac_gap_nonpos": 0.0,
+ "verdict_win_flag": 0,
+ "verdict_kill_flag": 0,
+ "reported": {
+  "raw": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.625,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 1.0,
+     "icl_trec_fine": 0.625,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 1.0
+    },
+    "S": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.875
+    }
+   },
+   "gap": 9,
+   "f_vs_raw": 0.0
+  },
+  "full_S": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 1.0,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 1.0
+    },
+    "S": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 0.875
+    }
+   },
+   "gap": 7,
+   "f_vs_raw": 0.2222222222222222
+  },
+  "full_L": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.625,
+     "icl_trec_fine": 0.375,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 1.0,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 0.875
+    },
+    "S": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.875
+    }
+   },
+   "gap": 7,
+   "f_vs_raw": 0.2222222222222222
+  },
+  "per_item": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.625,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 0.75,
+     "icl_trec_fine": 0.625,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.875
+    },
+    "S": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 1.0
+    }
+   },
+   "gap": 4,
+   "f_vs_raw": 0.5555555555555556
+  },
+  "batch_S": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.375,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 0.875,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 0.875
+    },
+    "S": {
+     "icl_trec_coarse": 0.5,
+     "icl_trec_fine": 0.25,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.875
+    }
+   },
+   "gap": 6,
+   "f_vs_raw": 0.33333333333333337
+  },
+  "batch_L": {
+   "acc": {
+    "F": {
+     "icl_trec_coarse": 0.625,
+     "icl_trec_fine": 0.5,
+     "icl_banking77": 0.625,
+     "icl_clinic150": 0.625
+    },
+    "K": {
+     "icl_trec_coarse": 0.75,
+     "icl_trec_fine": 0.625,
+     "icl_banking77": 0.875,
+     "icl_clinic150": 0.875
+    },
+    "S": {
+     "icl_trec_coarse": 0.625,
+     "icl_trec_fine": 0.125,
+     "icl_banking77": 0.75,
+     "icl_clinic150": 0.875
+    }
+   },
+   "gap": 6,
+   "f_vs_raw": 0.33333333333333337
+  }
+ },
+ "cf_kl_to_uniform": {
+  "F": {
+   "icl_trec_coarse": 0.17440157621084607,
+   "icl_trec_fine": 0.985353457838301,
+   "icl_banking77": 1.2521618759512536,
+   "icl_clinic150": 1.774764719212559
+  },
+  "K": {
+   "icl_trec_coarse": 0.3203774585956879,
+   "icl_trec_fine": 1.4128513296723477,
+   "icl_banking77": 2.198879588746691,
+   "icl_clinic150": 2.451901876006872
+  },
+  "S": {
+   "icl_trec_coarse": 0.2875726923608338,
+   "icl_trec_fine": 1.1614965677768474,
+   "icl_banking77": 2.1169611172687204,
+   "icl_clinic150": 2.2299319141439238
+  }
+ },
+ "cf_kl_ordering_knapsack_closest": false,
+ "demonstration_dependent": true,
+ "n_items": {
+  "icl_trec_coarse": 8,
+  "icl_trec_fine": 8,
+  "icl_banking77": 8,
+  "icl_clinic150": 8
+ },
+ "n_items_total": 32,
+ "per_task": {
+  "icl_trec_coarse": {
+   "n": 8,
+   "K_only": 4,
+   "S_only": 0,
+   "acc_raw": {
+    "F": 0.5,
+    "K": 1.0,
+    "S": 0.5
+   },
+   "acc_cor": {
+    "S": {
+     "K": 1.0,
+     "S": 0.5
+    },
+    "L": {
+     "K": 1.0,
+     "S": 0.5
+    },
+    "J": {
+     "K": 1.0,
+     "S": 0.5
+    }
+   }
+  },
+  "icl_trec_fine": {
+   "n": 8,
+   "K_only": 3,
+   "S_only": 0,
+   "acc_raw": {
+    "F": 0.25,
+    "K": 0.625,
+    "S": 0.25
+   },
+   "acc_cor": {
+    "S": {
+     "K": 0.625,
+     "S": 0.25
+    },
+    "L": {
+     "K": 0.375,
+     "S": 0.25
+    },
+    "J": {
+     "K": 0.375,
+     "S": 0.25
+    }
+   }
+  },
+  "icl_banking77": {
+   "n": 8,
+   "K_only": 1,
+   "S_only": 0,
+   "acc_raw": {
+    "F": 0.625,
+    "K": 0.875,
+    "S": 0.75
+   },
+   "acc_cor": {
+    "S": {
+     "K": 0.875,
+     "S": 0.75
+    },
+    "L": {
+     "K": 0.875,
+     "S": 0.75
+    },
+    "J": {
+     "K": 0.875,
+     "S": 0.75
+    }
+   }
+  },
+  "icl_clinic150": {
+   "n": 8,
+   "K_only": 1,
+   "S_only": 0,
+   "acc_raw": {
+    "F": 0.625,
+    "K": 1.0,
+    "S": 0.875
+   },
+   "acc_cor": {
+    "S": {
+     "K": 1.0,
+     "S": 0.875
+    },
+    "L": {
+     "K": 1.0,
+     "S": 0.875
+    },
+    "J": {
+     "K": 1.0,
+     "S": 0.875
+    }
+   }
+  }
+ }
+}

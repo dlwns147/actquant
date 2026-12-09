@@ -5,6 +5,7 @@
 #   item_table.jsonl, code/make_outputs.py -> per_unit.jsonl, metrics.json, outputs.jsonl, breakdown.json,
 #   results/finalize.done (run ids used), scripts/score.py -> verdict.json.
 set -e
+export PYTHONDONTWRITEBYTECODE=1
 E=/SSD/actquant_rloop/work/rloop/experiments/E-0055; R=$E/results; S=$R/raw/shards
 cd $E
 python3 - <<'EOF'

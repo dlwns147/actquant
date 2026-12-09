@@ -1,0 +1,1038 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [
+  "verdict_win_flag/all: all 32 units have the same value (0.0); check that the metric is per unit",
+  "verdict_win_flag/none: all 32 units have the same value (0.0); check that the metric is per unit",
+  "verdict_kill_flag/all: all 32 units have the same value (0.0); check that the metric is per unit",
+  "verdict_kill_flag/none: all 32 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {
+  "verdict_win_flag/all": 32,
+  "verdict_win_flag/none": 32,
+  "verdict_kill_flag/all": 32,
+  "verdict_kill_flag/none": 32
+ },
+ "units_required": 727,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "verdict_win_flag",
+   "group": "all",
+   "vs": "none",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 32,
+    "none": 32
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "task": {
+     "icl_banking77": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_clinic150": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_trec_coarse": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_trec_fine": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     }
+    },
+    "class": {
+     "icl_banking77:26": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:30": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:35": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:40": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:42": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:56": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:59": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:63": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:123": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:129": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:144": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:147": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:150": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:44": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:61": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:81": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:0": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:1": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:2": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:3": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2,
+       "none": 2
+      }
+     },
+     "icl_trec_coarse:4": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:5": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2,
+       "none": 2
+      }
+     },
+     "icl_trec_fine:1": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:13": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:18": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:21": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:27": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:29": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:39": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:46": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     }
+    },
+    "q_in_demos": {
+     "false": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    },
+    "arm": {
+     "all": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "fp16": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "knapsack": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "none": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "s0le": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    },
+    "calib": {
+     "J": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "batch_L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "batch_S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "full_L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "full_S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "per_item": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "production": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "raw": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "verdict": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "verdict_kill_flag",
+   "group": "all",
+   "vs": "none",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 32,
+    "none": 32
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "task": {
+     "icl_banking77": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_clinic150": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_trec_coarse": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     },
+     "icl_trec_fine": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 8,
+       "none": 8
+      }
+     }
+    },
+    "class": {
+     "icl_banking77:26": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:30": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:35": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:40": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:42": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:56": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:59": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_banking77:63": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:123": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:129": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:144": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:147": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:150": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:44": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:61": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_clinic150:81": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:0": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:1": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:2": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:3": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2,
+       "none": 2
+      }
+     },
+     "icl_trec_coarse:4": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_coarse:5": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 2,
+       "none": 2
+      }
+     },
+     "icl_trec_fine:1": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:13": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:18": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:21": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:27": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:29": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:39": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     },
+     "icl_trec_fine:46": {
+      "value": 0.0,
+      "ci95": null,
+      "n": {
+       "all": 1,
+       "none": 1
+      }
+     }
+    },
+    "q_in_demos": {
+     "false": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    },
+    "arm": {
+     "all": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "fp16": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "knapsack": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "none": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "s0le": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    },
+    "calib": {
+     "J": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "batch_L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "batch_S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "full_L": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "full_S": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "per_item": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "production": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "raw": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     },
+     "verdict": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 32,
+       "none": 32
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "ac31babc20b4a9b7473c504895d4ea7b0b721f77cab4813dd68d2b5568d0f1cb",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

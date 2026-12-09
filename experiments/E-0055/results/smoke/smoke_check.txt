@@ -1,0 +1,10 @@
+## (a) argmax vs E-0053 smoke
+  fp16: argmax equal 12/12 (expected 12/12, exact); E-0053 label set == full label set on 12/12; max |score diff| real+cf 0.00e+00 -> PASS
+  knapsack: argmax equal 12/12 (expected 12/12, exact); E-0053 label set == full label set on 12/12; max |score diff| real+cf 0.00e+00 -> PASS
+  s0le: argmax equal 12/12 (expected 12/12, exact); E-0053 label set == full label set on 12/12; max |score diff| real+cf 0.00e+00 -> PASS
+## (b) known answer: +50 on one label, real AND content-free
+  item fp16 icl_trec_coarse i=0: label 0 +50; raw argmax 2 -> 0 (expected 0); calibrated argmax 2 -> 2; max |calibrated diff| 8.9e-16 (tol 1e-9) -> PASS
+## known-answer contrast on the smoke items (registered gap / f / d)
+  semantic shift +30.0 on class 0 of s0le (real+cf): expected gap_raw 15 (direct count), f_S 1, d_S 1; got gap_raw 15, f_S 1.000, d_S 1.000, f_L 0.000, f_J 1.000 -> PASS
+  same shift in REAL only (prompt-specific, cf unchanged): expected gap_raw 15, f_S 0; got gap_raw 15, f_S 0.000, d_S 0.000 -> PASS
+ALL PASS

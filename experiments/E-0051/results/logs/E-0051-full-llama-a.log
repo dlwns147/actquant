@@ -50,3 +50,25 @@ QEFT CUDA kernel extension is not installed.
 [run51] b2_g32_t1 json 161/200 2322s exact fake/packed 151.0/152.0
 [run51] b2_g32_t1 json 181/200 2417s exact fake/packed 167.0/168.0
 [run51] b2_g32_t1 niah 1/100 2513s exact fake/packed 1.0/1.0
+[run51] b2_g32_t1 niah 21/100 2626s exact fake/packed 21.0/21.0
+[run51] b2_g32_t1 niah 41/100 2739s exact fake/packed 41.0/41.0
+[run51] b2_g32_t1 niah 61/100 2853s exact fake/packed 61.0/61.0
+[run51] b2_g32_t1 niah 81/100 2966s exact fake/packed 80.0/80.0
+[run51] b2_g32_t1 done: {"build_s": 0.0010714530944824219, "attn_implementation": "sdpa", "errors": [], "sanity": {"cfg": "b2_g32_t1", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.125, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}, "sanity_s": 1.070413589477539, "j_fake": {"n": 48, "mean": 0.01710820853865395, "nan": 0}, "j_packed": {"n": 48, "mean": 0.01710820853865395, "nan": 0}, "j_s": 40.861313819885254, "json_fake": {"n": 200, "mean": 0.93, "nan": 0}, "json_packed": {"n": 200, "mean": 0.935, "nan": 0}, "json_s": 952.9085159301758, "niah_fake": {"n": 100, "mean": 0.99, "nan": 0}, "niah_packed": {"n": 100, "mean": 0.99, "nan": 0}, "niah_s": 565.1324877738953, "seconds": 1559.9764256477356}
+[run51] b2_g128_t0 sanity {"cfg": "b2_g128_t0", "worst": {"k_rel": 0.0, "v_rel": 0.0}, "nonfinite": [], "n_nonfinite": 0, "kmask_all_equal": true, "vmask_all_equal": true, "prefill_logit_maxabs": 0.0, "decode1_logit_maxabs": 0.140625, "decode1_top1_same": true, "k_frac_equal_min": 1.0, "v_frac_equal_min": 1.0}
+[run51] b2_g128_t0 j gov 4/16 3081s
+[run51] b2_g128_t0 j gov 8/16 3087s
+[run51] b2_g128_t0 j gov 12/16 3094s
+[run51] b2_g128_t0 j gov 16/16 3100s
+[run51] b2_g128_t0 j wiki 8/32 3103s
+[run51] b2_g128_t0 j wiki 16/32 3107s
+[run51] b2_g128_t0 j wiki 24/32 3110s
+[run51] b2_g128_t0 j wiki 32/32 3113s
+[run51] b2_g128_t0 json 1/200 3117s exact fake/packed 0.0/0.0
+[run51] b2_g128_t0 json 21/200 3208s exact fake/packed 5.0/6.0
+[run51] b2_g128_t0 json 41/200 3299s exact fake/packed 10.0/10.0
+[run51] b2_g128_t0 json 61/200 3389s exact fake/packed 17.0/17.0
+[run51] b2_g128_t0 json 81/200 3480s exact fake/packed 32.0/31.0
+[run51] b2_g128_t0 json 101/200 3571s exact fake/packed 39.0/38.0
+[run51] b2_g128_t0 json 121/200 3662s exact fake/packed 48.0/47.0
+[run51] b2_g128_t0 json 141/200 3752s exact fake/packed 57.0/56.0
