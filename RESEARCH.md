@@ -14,7 +14,7 @@ Updated: 2026-12-09 13:00 KST
  
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
-- Idle 2/5/7 (09:46): E-0063 feasibility (C-0151; exec_1 pid 169845) coding, may take 2/5; PI-1r rejected (wording-only); (d): PI-3 (writer-vs-compute W3 split) + PI-4 (length-calibrated allocation) at Codex gate (0vRt); T-1 scout batch NhL4 running.
+- E-0063 done (feasibility met; dev weyl8 18 / ef8 19 / rtn8 4 of 40) -> E-0064 prereg (C-0151, 300 fresh GSM8K, 4B decides + 2B) review_1 running -> lock -> exec on GPUs 2/5/7 (idle until then). PI-3/PI-4 at Codex gate (0vRt); T-1 scout batch NhL4 running.
 - Today's batches: prGv 1 (C-0147), 3t3O 0, leV0 0, 3Ra8 0, Gw3u 1 (C-0148), g9yk 0, Je6r 0, 0y0e 1 (C-0149), pi-Tw6v 0, jBs9 0, kyJB 1 (C-0150), ka85 0, ie6c 0, yvoF 0 (dry x3: Q-010), FwXU 1 (C-0151).
 - Goal: a frozen search metric (per-benchmark mechanism) / method for W + KV + ThinK-pruning allocation whose locked picks beat
   knapsack AND grid at equal memory on fresh items (CHARTER §1, §7). Budget 1500 GPU-h (112.5 measured), 64 / exp.
