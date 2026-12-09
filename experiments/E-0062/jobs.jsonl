@@ -43,3 +43,5 @@
 {"run_id": "E-0062-full-g6-12090734", "event": "submitted", "pid": 160023, "host": "163f1ef530de"}
 {"run_id": "E-0062-full-g0-12090732", "status": "done", "rc": 0, "start": 1796801565, "end": 1796810796}
 {"run_id": "E-0062-full-g6-12090734", "status": "done", "rc": 0, "start": 1796801667, "end": 1796810800}
+{"run_id": "E-0062-full-g4-12090729", "status": "done", "rc": 0, "start": 1796801399, "end": 1796811576}
+{"run_id": "E-0062-full-g3-12090729", "status": "done", "rc": 0, "start": 1796801399, "end": 1796811604}
