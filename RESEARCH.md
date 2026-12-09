@@ -10,7 +10,7 @@ Updated: 2026-12-09 13:00 KST
   /SSD/huggingface (D-051); replies in Korean (D-050); GPU / result checks <= 30 min (D-049). 
 - Runs (07:35 UTC):   GPU 2 / 5 E-0061 r2 (hybrid 2B W{16,4,3,2} x KV{16,4,3,2}, state S8EF, W AWQ+GPTQ g128 with
   GDN a/b gates BF16 = standard recipe) exec_3 requantize + relaunch -> finalize.sh. GPU 3 E-0062 (T-1 ground truth: E-0022 pool 44 configs x 6 HELMET tasks on gs15,
-  r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh. E-0057 finalized: KILL every state cell (<= 4-bit ingestion writeback turns 96-100% of answers malformed, not wrong records); audit_1 running.
+  r1: awq_table; knap7 now matches A100 text 12/12) running on GPUs 0, 1, 3, 4, 6 (ETA ~10:30) -> finalize.sh. 
   GPU 7 E-0055 s0le-r2 (relaunched 06:06; original hung on a zombie pid) -> finalize -> audit.
 - D-052: never wait for the user; Q-009 / Q-010 closed by the PI (decisions.jsonl).
   Kit issues to send when issue.py works: process/kit_issues_pending.md.
@@ -26,6 +26,7 @@ Updated: 2026-12-09 13:00 KST
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- 12-09 · E-0057 KILL (audit pass): <= 4-bit state writeback -> 96-100% malformed answers, not wrong records; C-0145 refuted (G-0169).
 - 12-09 · E-0060 done (audit pass): A100 vs gs15 end-to-end, 3/16 cells > 2 pp, 2-10% items flip -> ground truth re-measured on gs15 (E-0062).
 - 12-09 · E-0054 done (audit_2 pass): HybridQuant reproduces on 4B; joint KV4/S8+EF 4B 0.615 / 2B 0.320; PACE not reproduced (+4.3%).
 - 12-09 · E-0058 KILL (audit pass): producer-weight vs stored-K contrast untestable on 2B (event-limited); K8 rescues 15/19 at 32K vs producer rows 11; C-0149 parked.

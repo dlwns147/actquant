@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done           # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0057
 
@@ -76,28 +76,42 @@ code. Both pass, so the experiment is ready for the pre-launch check. The full r
   - first-answer-token signals: record margin, gold first-token log-prob, top-5 ids and log-probs
   - per-layer rounding error at the last rounding, and per-layer accumulated state drift vs the FP state at the end of prefill
 
-## Breakdown and outputs
-Only the smoke exists so far: 1 prompt per length, so these are no result. They show the outputs being recorded.
-Tables are in results/smoke/summary.md. Examples, quoted from results/smoke/outputs.jsonl:
-- **fp** at 8K, s57057-0, gold "sunny wolf": `" sunny wolf."`. Stopped on <|im_end|>; margin 9.0; gold first-token log-prob −0.00.
-- **kv2** at 32K, s57057-1, gold "fresh bee": `" fresh bee."`. Margin 5.81 (fp 9.5); gold first-token log-prob −0.03.
-- **s3_dec** at 8K, s57057-0: `' "proud owl".'` is wrong_record (rank distance −2 or −3). Margin −1.38; gold log-prob −6.54;
-  state rounding error at the snapshot, median over layers, 0.36.
-- **s3_dec** at 32K, s57057-1: `" **GULI 207ZD ( **ZDZDZDZ  **value** **0O7O7O7"` is malformed. 32 tokens, newline stop; margin −2.88.
-- Ingestion arms, exec_2 smoke at B=1:
-  - **s3_ing** at 32K, s57057-1: `" the natural history of the two form of our central form ..."` is malformed. It hit the
-    64-token cap. Margin −0.72; median per-layer drift vs the FP state 1.42; mean 165.
-  - **s3_ing** at 8K: `" **"` is malformed (2 tokens, EOS). Margin −6.72; median drift 1.18.
-  - **s4_ing** at 8K, s57057-0: `" the value of record Z9TECP08 , which is the value of record"` is malformed (cap). Margin −4.25; median drift 0.96.
-  - **s4_ing** at 32K: `" 0070000…"` is malformed (46 tokens). Margin −2.12; median drift 1.03.
-  - **s2_ing** at 8K: 21 tokens of backslashes and symbols, malformed. Median drift 2.09; mean 2.6e3.
-  - **s2_ing** at 32K: `"2 "` is malformed. Median drift 2.84; mean 2.6e13, so the state grows without bound in some layers.
-  - exec_1's B=3 texts differed, but every one of them was malformed too.
+## Breakdown and outputs (full run; results/summary.md, registered_verdict.json; audit_1 pass, KILL)
+Result (PI, 12-09): KILL in every state cell (8K and 32K). Ingestion writeback at <= 4 bits does not produce state-induced
+wrong records: it destroys the answer — 96-100% malformed (cap hits, early EOS, garbage), correct 0-1 / 200; 2-bit and
+3-bit at 32K diverge (drift 760 to inf; 2 prompts NaN, auditor). Decode-only writeback s3_dec also 193-195 malformed.
+KV2 comparator: 193 correct, wrong records 6-7 (+5 net), the only cell with the C-0145 failure type. Ingestion increment
+s3_ing - s3_dec @32K net -7 [-12, -2] (more malformed, fewer wrong). C-0145 stays closed (G-0164 revival failed).
 
-Two smoke observations to recheck in the full run (facts, n = 1):
-- The 4-, 3- and 2-bit ingestion arms all gave malformed text.
-- Accumulated state drift was ≈ 1 or more at 4 bits and below.
-- At 8 bits (sanity, 20 prompts) drift was 0.13–0.16 and answers were preserved on 19/20. This held at both B=3 (exec_1) and B=1 (exec_2).
+| cell | n | correct | wrong_record | malformed (splice) | stops cap/eos/nl | mean n_gen | mean margin | mean gold first lp | wrong by position f/m/l | wrong rank dist | mean drift (all rec layers) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fp@8k | 200 | 199 | 1 | 0 (0) | 0/200/0 | 4.0 | 8.87 | -0.01 | 0/0/1 | {'-1': 1} | 0.000 |
+| s4_ing@8k | 200 | 1 | 7 | 192 (0) | 70/51/79 | 29.5 | -5.02 | -9.65 | 2/1/4 | {'->10': 3, '+>10': 1, '-2-3': 2, '+4-10': 1} | 0.945 |
+| s3_ing@8k | 200 | 0 | 0 | 200 (0) | 60/60/80 | 30.3 | -5.46 | -12.27 | 0/0/0 | {} | 1.930 |
+| s2_ing@8k | 200 | 0 | 0 | 200 (0) | 56/11/133 | 31.0 | -5.25 | -15.29 | 0/0/0 | {} | 12329.748 |
+| s3_dec@8k | 200 | 1 | 4 | 195 (0) | 46/28/126 | 25.4 | -5.91 | -11.07 | 3/0/1 | {'-2-3': 1, '->10': 2, '-1': 1} | 0.361 |
+| kv2@8k | 200 | 193 | 6 | 1 (0) | 0/200/0 | 4.0 | 5.78 | -0.18 | 1/2/3 | {'+4-10': 2, '+2-3': 1, '-1': 2, '+1': 1} | 0.000 |
+| fp@32k | 200 | 198 | 2 | 0 (0) | 0/200/0 | 4.0 | 7.79 | -0.07 | 1/1/0 | {'-2-3': 1, '+2-3': 1} | 0.000 |
+| s4_ing@32k | 200 | 0 | 2 | 198 (0) | 88/45/67 | 37.3 | -5.36 | -10.77 | 0/1/1 | {'->10': 1, '+2-3': 1} | 1.139 |
+| s3_ing@32k | 200 | 0 | 0 | 200 (0) | 82/16/102 | 36.7 | -5.35 | -13.38 | 0/0/0 | {} | 759.937 |
+| s2_ing@32k | 200 | 0 | 0 | 200 (0) | 65/14/121 | 35.3 | nan | nan | 0/0/0 | {} | inf |
+| s3_dec@32k | 200 | 0 | 7 | 193 (0) | 31/84/85 | 19.6 | -5.82 | -10.75 | 5/1/1 | {'->10': 4, '-2-3': 1, '+>10': 1, '-4-10': 1} | 0.376 |
+| kv2@32k | 200 | 193 | 7 | 0 (0) | 0/200/0 | 4.0 | 4.82 | -0.28 | 2/4/1 | {'-1': 3, '+1': 1, '+>10': 1, '-2-3': 1, '->10': 1} | 0.000 |
+
+| cell | n | net | lower (250th) | upper (9,750th) | decision |
+|---|---|---|---|---|---|
+| s4_ing@8k | 200 | 6 | 1 | 12 | KILL (close this cell) |
+| s3_ing@8k | 200 | -1 | -3 | 0 | KILL (close this cell) |
+| s2_ing@8k | 200 | -1 | -3 | 0 | KILL (close this cell) |
+| s3_dec@8k | 200 | 3 | -1 | 8 | KILL (close this cell) |
+| kv2@8k | 200 | 5 | 1 | 10 | KILL (comparator only) |
+| s4_ing@32k | 200 | 0 | -4 | 4 | KILL (close this cell) |
+| s3_ing@32k | 200 | -2 | -5 | 0 | KILL (close this cell) |
+| s2_ing@32k | 200 | -2 | -5 | 0 | KILL (close this cell) |
+| s3_dec@32k | 200 | 5 | 0 | 11 | KILL (close this cell) |
+| kv2@32k | 200 | 5 | 0 | 10 | KILL (comparator only) |
+
+Ingestion increment s3_ing - s3_dec @32k: net -7 / 200, [-12, -2]
 
 ## Deviations from the prereg
 1. **Prefill batch size** (exec_1's B=3 deviation was removed in exec_2).
