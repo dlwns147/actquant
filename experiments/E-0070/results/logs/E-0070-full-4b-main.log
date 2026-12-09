@@ -26,3 +26,4 @@ batch 2 B=32 S=6400 prefill 17.9s
   recip: 5376 steps 481.9s mem 40.9G
 batch 3 B=32 S=6400 prefill 17.9s
   fp: 6400 steps 561.1s mem 40.9G
+  pert: 6400 steps 560.6s mem 40.9G
