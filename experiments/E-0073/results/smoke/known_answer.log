@@ -1,0 +1,6 @@
+bias 1.0: traces 2; per-trace predicted dlogp [0.9335, 0.0039] measured [0.9336, 0.0039]
+  max |measured - predicted| = 0.0001 (tolerance 0.02: fp16 storage of log p)
+  margin drop: [np.float64(1.0), np.float64(1.0)] (expected exactly 1.0)
+  S_stop - S_ord: predicted 0.4687 (S_ord ~ 0), measured 0.4688 (S_ord 0.00000)
+knapsack toy: {'c': 'mid', 'b': 'lo', 'a': 'hi'} 1.5 expected {'a': 'hi', 'b': 'lo', 'c': 'mid'} 1.5
+KNOWN_ANSWER PASS

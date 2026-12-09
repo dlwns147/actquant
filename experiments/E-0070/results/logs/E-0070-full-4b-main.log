@@ -20,3 +20,9 @@ batch 1 B=32 S=6400 prefill 18.2s
   kvswap: 5376 steps 483.3s mem 40.9G
   recip: 5376 steps 484.9s mem 40.9G
 batch 2 B=32 S=6400 prefill 17.9s
+  fp: 6400 steps 561.3s mem 40.9G
+  pert: 6400 steps 560.9s mem 40.9G
+  kvswap: 5376 steps 483.9s mem 40.9G
+  recip: 5376 steps 481.9s mem 40.9G
+batch 3 B=32 S=6400 prefill 17.9s
+  fp: 6400 steps 561.1s mem 40.9G

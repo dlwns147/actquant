@@ -1,0 +1,14 @@
+{
+ "method": "HeadMix(PACE-4/8)",
+ "schedule": "Schedule(prefill=256, decode=8, buffer_bits=8, buffer='kv', buffer_in_prefill=True, prompt_end=False)",
+ "layers": 24,
+ "heads": 32,
+ "d_k": 128,
+ "d_v": 128,
+ "payload_bits_per_value": 5.65625,
+ "buffer_bits_per_value": 0.78125,
+ "resident_bits_per_value": 6.4375,
+ "peak_bits_per_value": 6.4375,
+ "state_MiB_per_seq": 9.65625,
+ "bf16_state_MiB_per_seq": 24.0
+}
