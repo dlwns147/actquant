@@ -134,3 +134,12 @@ Review 1: issues 1-4 accepted as above.
   fix n as registered (<= 15 GPU-h total).
 - Batch: as large as the 96 GB card allows on the packed engine (results are batch-invariant, so batch is a speed
   choice only).
+- Review 6 issue 1 (accepted; resolved by data): E-0093 step 6 PASSED (results/s6: mixed per-layer K / V incl. 3-bit,
+  bitwise B 1 / 8 / 24 / 128, 3-bit roundtrip exact), so the knapsack / grid picks run as frozen on engine93x; no
+  fallback search. Before timing, the runner logs each pick's selected per-layer K / V widths and the widths actually
+  dispatched in prefill and decode; a mismatch marks the pick unavailable (uniform arms kept).
+- Review 6 issue 2 (accepted): orderings are reported per LongProc cell. Comparison with MATH orderings only for arm
+  pairs whose weight recipe, KV codec, state format and layer allocation match across runs: dense E-0089 used engine85
+  with the same codec (KIVI + Hadamard K / V) and the same weight table, so dense pairs match if the picks are identical
+  (checked by config hash); hybrid E-0090 rows (no rotation, AWQ-only baseline weights) are context only.
+- Reviewed: review_6 (fixes applied as specified; locked), sha256 f194533fbcdf4d779563130dab427bb5f44678ec034e7f652a6835478dc19297
