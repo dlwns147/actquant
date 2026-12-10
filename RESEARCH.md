@@ -13,7 +13,7 @@ Updated: 2026-12-09 20:20
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Runs (23:25):
-  - E-0070 (C-0154) SCORED HOLD, not final (audit_1 running): 4B PRICE on both sources, KV carrier dominant on PG-19, mixed on FreeLaw. GPU 3 idle.
+  - E-0070 CLOSED HOLD (audit pass; C-0154 stays hypothesized) -> GPU 3: E-0082 (can a KV-exposure term change a state allocation?; exec_1).
   - E-0074 done: C-0157 parked (dev says protect SLOW heads). E-0075 done: C-0158 parked.
   - E-0076 done (W4 only, audit pass; W3-clip misses by 5 answers). GPUs 0,4,5: E-0081 (user: W4 with AWQ asym clipping; exec_1). PI-16 rejected.
   - E-0078 done (progressive KV +.108 over KV2 at equal peak, exploratory) -> PI-14 rejected (progressive = published PM-KVQ; now the T-4 comparator). GPUs 1,2,6: E-0080 (T-4 blocker: measured peak with packed caches; exec_1). PI-15 rejected. E-0068 audit pass (memory = projection). GPU 7: E-0079 (C-0160 priced facts) RUNNING to ~03:30 -> read results/tables.md "Decision rule". C-0159 adopted (Q-017). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
@@ -24,6 +24,7 @@ Updated: 2026-12-09 20:20
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0070 HOLD (audit pass): released layer-0 state error persists through historical KV on 4B (PRICE both sources; dominant on PG-19 only).
 - E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
 - E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
 - E-0075 (C-0158 parked): second-order error model predicts held-out loss no better than GGA diagonal.

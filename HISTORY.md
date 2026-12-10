@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 02:04 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 02:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 80 · closed 75 (abandoned 9, done 32, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 361.5 · claims 160 · graveyard 169 · open decisions 10
+Experiments 82 · closed 76 (abandoned 9, done 32, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 365.7 · claims 160 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T02:26 | [E-0070](experiments/E-0070/) | **hold** | hold / hold | 4B, 345 documents: after a 4-bit layer-0 GDN state error is released, a tail persists at 20-40 half-lives on both sources, and repairing only the historical at… |
 | 2026-12-10T02:06 | [E-0076](experiments/E-0076/) | **done** | none / unscorable | Audit of the W2 / W3 menu (supersedes the 02:02 line). W4 alone meets the registered point-estimate rule on these 300 items; W3 AWQ-clip misses by 5 thinking a… |
 | 2026-12-10T02:02 | [E-0076](experiments/E-0076/) | **done** | none /  | W2 / W3 on 4B with KV4 + PACE48 (user direction). Use rule: no arm within .05 of W4 -> menu W4 only. Thinking 16K: W4 .807, W3 AWQ-clip .740 (-.067 [-.107,-.02… |
 | 2026-12-10T01:08 | [E-0068](experiments/E-0068/) | **done** | none / unscorable | Audit of the T-4 comparator table (supersedes the 12-09 'audit not run' line). Verified: KV2 vs KV4 at fixed W4 + S8EF, 4B thinking 16K: -11.3 pp [-16.6, -6.1]… |
@@ -98,10 +99,11 @@ Experiments 80 · closed 75 (abandoned 9, done 32, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes wi… |  |  | – | ✓ | running | – | – | 7 (6 running) |
+| [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-015… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? … |  |  | – | ✓ | running | – | – | 6 (3 running) |
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes wi… |  |  | – | ✓ | running | – | – | 7 (4 running) |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-… |  |  | – | ✓ | running | – | – | 4 (2 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
-| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | running | – | – | 19 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
@@ -211,7 +213,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261210-0205-pi-wstate-VXYg | – | – | [codex](scouts/261210-0205-pi-wstate-VXYg/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261210-0205-pi-wstate-VXYg | – | – | [claude](scouts/261210-0205-pi-wstate-VXYg/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261210-0205-pi-wstate-VXYg/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
 | 261210-0110-pi-build-z99u | – | – | [codex](scouts/261210-0110-pi-build-z99u/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0105-complete-J7U0 (codex=literature claude=observations | areas: helmet; longbench; ruler; task-conditioned; think
 # Areas (from process/frontier.md, 2026-12-09)
@@ -259,7 +261,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261209-1059-hybrid-reason-THsu (claude=literature codex=observations | areas: Mamba; SSM; reasoning; long generation; bit allocation) | [0 gaps](scouts/261209-1059-hybrid-reason-THsu/codex.md) (bridge 1) | [2 gaps](scouts/261209-1059-hybrid-reason-THsu/claude.md) (bridge 2) | [claude](scouts/261209-1059-hybrid-reason-THsu/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1059-hybrid-reason-THsu/gate_codex.md): 1 / 0 / 1 / 1 | claude: strong 1, incremental 1; codex: strong 3; split 1 | 0 |
 | 261209-1047-t1-mech-aGro (codex=literature claude=observations | areas: retrieval head; copy; induction; long context; HELMET) | [0 gaps](scouts/261209-1047-t1-mech-aGro/codex.md) (lit-open 1) | [1 gaps](scouts/261209-1047-t1-mech-aGro/claude.md) (bridge 1) | [claude](scouts/261209-1047-t1-mech-aGro/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1047-t1-mech-aGro/gate_codex.md): 1 / 0 / 0 / 1 | claude: incremental 1; codex: strong 1, incremental 1; split 1 | 0 |
 
-Last 30 batches: 55 gate verdicts, 6 PASS, 10 candidates the two gates split on, 0 adopted.
+Last 30 batches: 56 gate verdicts, 6 PASS, 10 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -267,7 +269,9 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | – | – | – | 0.10 |
+| [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method f… | – | – | – | 0.00 |
+| [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measureme… | – | – | – | 0.17 |
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | – | – | – | 1.24 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.57 |
 | [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |
 | [E-0077](experiments/E-0077/) | E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV … | done | – | – | 0.00 |
@@ -277,7 +281,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0073](experiments/E-0073/) | E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybri… | done | – | – | 1.01 |
 | [E-0072](experiments/E-0072/) | E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias x scale-s… | done | none | – | 4.34 |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-… | – | – | – | 0.00 |
-| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | – | – | – | 13.90 |
+| [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error travel throu… | hold | hold | pass (hold) | 16.84 |
 | [E-0069](experiments/E-0069/) | E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN… | done | none | – | 0.46 |
 | [E-0068](experiments/E-0068/) | E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 proto… | done | none | pass (unscorable) | 36.52 |
 | [E-0067](experiments/E-0067/) | E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN st… | done | none | – | 9.26 |

@@ -65,3 +65,12 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 5.326, 'reserved': 5.707} {'tok_s': 4750.6109, 'unexplained_peak': 0.0016, 'sec': 26.7284}
 {'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 4.855} {}
 {'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'shrink'} {'peak': 4.745, 'before': 4.479, 'after': 3.964} {'sec': 0.1135}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 5.578, 'reserved': 5.889} {'tok_s': 1915.3106, 'unexplained_peak': 0.0016, 'sec': 64.1567}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 4.818} {'tok_s': 29.0652, 'ms_step': 137.6216, 'unexplained_rest': 0.0019, 'unexplained_peak': 0.0024}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 4.764, 'before': 4.691, 'after': 4.741} {}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 4.867} {'tok_s': 26.6297, 'ms_step': 150.2085, 'unexplained_rest': 0.0018, 'unexplained_peak': 0.0024}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 4.674} {'tok_s': 19.018, 'ms_step': 210.3267, 'unexplained_rest': 0.0019, 'unexplained_peak': 0.0034}
+{'kv': 'prog', 'batch': 4, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 5.061} {}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 6.576, 'reserved': 7.07} {'tok_s': 2748.2904, 'unexplained_peak': 0.0013, 'sec': 93.894}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 6.198} {}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'shrink'} {'peak': 5.995, 'before': 5.729, 'after': 4.714} {'sec': 0.2201}

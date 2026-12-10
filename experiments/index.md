@@ -69,7 +69,7 @@
 - E-0067 · done · E-0067 — feasibility check for C-0153 (zero-byte Weyl dither vs buffered GDN state codecs, ~4-5 b) · ESTIMAND MISSING
 - E-0068 · done · E-0068 — T-4 related-work comparator ladder on Qwen3.5-4B under the Q-014 protocol (measurement) · ESTIMAND MISSING
 - E-0069 · done · E-0069 — feasibility check for C-0154 (does post-release damage of an early GDN state error travel … · ESTIMAND MISSING
-- E-0070 · running · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
+- E-0070 · hold · E-0070 — Does the post-release damage of a layer-0 GDN state error travel through historical attent… · ESTIMAND MISSING
 - E-0071 · abandoned · E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or recency? (C-0153) · ESTIMAND MISSING
 - E-0072 · done · E-0072 — feasibility check for C-0155 (6-bit GDN state: rounding bias x scale-state feedback, zero-… · ESTIMAND MISSING
 - E-0073 · done · E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybrid allocation score) · ESTIMAND MISSING
@@ -80,3 +80,5 @@
 - E-0078 · done · E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on hard math (feasibil… · ESTIMAND MISSING
 - E-0079 · running · E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in a hybrid) · ESTIMAND MISSING
 - E-0080 · running · E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed live caches (enginee… · ESTIMAND MISSING
+- E-0081 · running · E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measurement) · ESTIMAND MISSING
+- E-0082 · - · E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method follow-up, feasibilit… · ESTIMAND MISSING

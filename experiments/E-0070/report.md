@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0070
 
@@ -306,3 +306,13 @@ None of these changes what the win / kill rows compare.
   - Scratchpad copies of the v2 panel_ids / dev_ids (29 MB) and the known-answer synthetic data (~50 MB).
   - Kept: the old smoke logs (results/logs/E-0070-smoke-*.log), cited by the exec_1 smoke section.
 - **Processes:** none running. GPU 3 is back at 0 MiB (exec_3 end).
+
+## Score and breakdown (PI, 2026-12-10 02:26 UTC): HOLD (computed hold; audit_1 pass, auditor hold)
+4B decides, window 20-40 layer-0 half-lives, nats/token [95%]:
+| source | tail T | KV-removable R | F_rm | F_car | pricing | carrier |
+|---|---|---|---|---|---|---|
+| PG-19 (145) | .0069 [.0058, .0081] | .0056 [.0045, .0066] | .80 [.74, .86] | .68 [.61, .74] | PRICE | DOMINANT-KV |
+| FreeLaw (200) | .0060 [.0043, .0075] | .0041 [.0021, .0056] | .68 [.46, .80] | .52 [.33, .64] | PRICE | MIXED (dominance unresolved) |
+2B (secondary): PRICE and DOMINANT-KV on both. W3 weight arm on layer 0: no tail on 4B. At 5-10 half-lives both 4B sources
+are DOMINANT-KV. Output signal: 4.3% argmax flips in the window, 98% of them where the FP margin is < 1.
+Against published work (audit): no published number is comparable (different endpoint).
