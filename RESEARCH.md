@@ -17,7 +17,7 @@ Updated: 2026-12-09 20:20
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - GPU 3: E-0087 hybrid (to ~11:40); E-0087 dense on GPU 0 since 06:25 (to ~11:00). Then stage 1 decision.
-  - 09:05: GPUs 1,2,4,5,6,7 idle. E-0085 done (audit before stage 2 cites it). E-0088 cancelled (Q-021). E-0083 full-c FAILED (rc 1) -> executor fix round later (long-context, waits per Q-019). NEXT: write stage-2 dense prereg on MATH (dense MATH already USE: fp16 84, cap 7% at 16K) and start it on idle lanes; hybrid stage 2 after E-0087.
+  - 09:15: E-0089 = stage-2 DENSE table (MATH 200 think 16K, budgets B_hi/B_mid/B_lo, uniform/knapsack/grid/KVTuner-style/weight-first). review_1 running; exec_1 running: phase A (fp16, W4+KV2) launches now on GPUs 1,2,4,5; phase B picks launch on 6,7 after lock. E-0083 full-c FAILED (waits, Q-019). E-0085 audit before stage-3 citation.
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
   discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at

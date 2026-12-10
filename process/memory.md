@@ -31,3 +31,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-09 18:12) lesson: literature.py slice matches area terms as substrings of map rows; multi-word areas ('benchmark sensitivity') hit nothing — use single stems (rotation, outlier, flips, proxy, evaluation).
 - (12-09 19:40) lesson: arm the watcher only with the Bash tool's run_in_background (never '&' / disown in a foreground command: the wake then never reaches the PI).
 - (2026-12-10 02:45) lesson: never search from / (D-011; it walks /NAS): the PI's own find ran 36 min, and the E-0082 executor did the same. Search only the project root; site paths are in process/sites.md.
+- (12-10 09:10) lesson: do not hold idle lanes for focus purity or for a long review loop on a minor check (E-0088: 4 review rounds, then cancelled; 3-6 GPUs idle ~2 h). Start the arms that cannot change (references, uniform) at once while the rest of the prereg is reviewed.
