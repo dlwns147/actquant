@@ -12,3 +12,4 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 {"b0": 0, "n": 50, "wall_s": 1449.2984976768494, "gen_tokens": 449534, "steps": 16384, "prompt_len": 151, "peak_mem_GiB": 37.178738594055176}
+{"b0": 50, "n": 50, "wall_s": 1448.757323026657, "gen_tokens": 392723, "steps": 16384, "prompt_len": 149, "peak_mem_GiB": 37.17549180984497}

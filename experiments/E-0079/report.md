@@ -1,4 +1,4 @@
-status: running        # E-0079-A and E-0079-B2 (both GPU 7, detached). No decision-rule number exists yet.
+status: done        # E-0079-A and E-0079-B2 (both GPU 7, detached). No decision-rule number exists yet.
 
 # Report E-0079
 Next step for the PI: when `results/logs/E-0079-B2.log` ends with `EXIT 0` (estimate 03:30 container time, 12-10), read
@@ -58,3 +58,10 @@ None known.
 
 ## Cleanup
 Deleted: the analysis dry-run folder in the scratchpad (synthetic arrays), code/__pycache__. Left: all of code/, results/.
+
+## Result (PI, 2026-12-10 03:15 UTC): decision rule NOT met (1 of 5) -> C-0160 to the graveyard, no override
+KV2 excess at 8K .0122 [.0094, .0151] < .020; picks differ but the incremental pick is not better on split B; neither
+projection separates. Reading clean full-precision rows at 2 b costs .0121, i.e. nearly all of the full KV2 excess;
+KV2-written rows stored at 4 b cost .0022. So on fixed text the damage is the 2-bit read, not an inherited history.
+Uniform KV3 costs .0015 [.0007, .0022] at 8K, an eighth of KV2; layers 27 and 31 carry most of the KV2 excess.
+Population: 32 long GSM8K traces, 24 of them wrong or unfinished.

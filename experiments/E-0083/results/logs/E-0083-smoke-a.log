@@ -38,3 +38,6 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 03:03:11 json_kv_128k 1 whole pre 48.69 dec 2.12 [('KV16', 1.0, 33, ' 30063865-b37b-4248-a9f2-e42ed9ac7c5c'), ('KV4', 1.0, 33, ' 30063865-b37b-4248-a9f2-e42ed9ac7c5c'), ('KV2', 1.0, 33, ' 30063865-b37b-4248-a9f2-e42ed9ac7c5c')]
 03:03:12 cell vt:128 n 2 len 129354 cap 60
 03:03:58 vt_128k 0 whole pre 42.86 dec 3.13 [('KV16', 1.0, 17, ' NNGZR ZGQTU UOIUV IKCXX DXXCV'), ('KV4', 1.0, 60, ' NNGZR ZGQTU UOIUV IKCXX DXXCV\n\n**Breakd'), ('KV2', 1.0, 17, ' NNGZR ZGQTU UOIUV IKCXX DXXCV')]
+03:04:44 vt_128k 1 whole pre 42.84 dec 3.16 [('KV16', 1.0, 60, ' VVISL BPYIK UPGVI HKJAS ZZSIC\n\n**Step-b'), ('KV4', 1.0, 60, ' VVISL BPYIK UPGVI HKJAS ZZSIC\n\n**Step-b'), ('KV2', 1.0, 60, ' VVISL, BPYIK, UPGVI, HKJAS, ZZSIC.\n\n**S')]
+03:04:44 done
+EXIT 0 1796871886

@@ -9,3 +9,4 @@
 {"run_id": "E-0079-B2", "exp": "E-0079", "where": "local:gpu7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0079/results/logs/E-0079-B2.log", "cmd": "bash code/after_A.sh", "code_rev": "64a0ecba8e35dd01", "status": "running"}
 {"run_id": "E-0079-B2", "event": "submitted", "pid": 423557, "host": "163f1ef530de"}
 {"run_id": "E-0079-A", "status": "done", "rc": 0, "start": 1796863224, "end": 1796869740}
+{"run_id": "E-0079-B2", "status": "done", "rc": 0, "start": 1796864366, "end": 1796871938}

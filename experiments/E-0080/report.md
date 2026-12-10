@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0080
 
@@ -99,3 +99,10 @@ Per cell in results/tables.md after finalize. No generated-text scoring in this 
 ## Cleanup
 - Deleted: nothing. Left: w4packed.safetensors and results/raw (jobs use them); results/smoke/raw and its logs (a delete in this call was
   refused by the permission mode); ~/.cache/e80_packed (kernel build the jobs use); scratchpad test outputs.
+
+## Result (PI, 2026-12-10 03:15 UTC; results/tables.md)
+Use rule: measured KV4 -> KV2 saving at 128K x 16 = 7.99 GiB of 8.00 projected (streaming prefill) -> the KV-lever
+reading STANDS, only for a runtime that quantizes the prompt chunk by chunk; with E-0068's whole-prompt protocol the
+saving at the peak is zero. Overall peaks at 128K x 16: KV16 71.3, KV4 27.3, KV2 19.3 GiB with FP32 state; PACE48 is
+2.0-2.4 GiB lower than FP32 state, more than its own bytes (GDN workspace), at about 35% lower throughput. In this
+long-input regime the progressive arm equals KV2 (the cache is full from the start).

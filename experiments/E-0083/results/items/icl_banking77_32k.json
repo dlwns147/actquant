@@ -1,0 +1,302 @@
+[
+{
+"id": "icl_banking77|train|e97c0a528725",
+"key": "Can you please tell me why I was charged an extra fee on my transfer?",
+"sha": "ab054f55e375e453",
+"n": 29160
+},
+{
+"id": "icl_banking77|train|694e495bcb3e",
+"key": "I have tried sending a standard transfer five times and it hasn't gone through. What is the problem?",
+"sha": "39d1b2023b0c5c88",
+"n": 29112
+},
+{
+"id": "icl_banking77|train|f5252a8252d0",
+"key": "I am having trouble doing a transfer. A \"Decline \" message appears after making the transfer.",
+"sha": "20b31083f8871c33",
+"n": 29351
+},
+{
+"id": "icl_banking77|train|bb3de010104b",
+"key": "I made a purchase this morning, and it is showing as pending.",
+"sha": "03b2eb70a0a829a3",
+"n": 29443
+},
+{
+"id": "icl_banking77|train|9ea6cfa983b2",
+"key": "I have lost my phone, what steps can I take to prevent someone using my account?",
+"sha": "9378f0e0d5ff8ef3",
+"n": 28497
+},
+{
+"id": "icl_banking77|train|a71aafaf7dfa",
+"key": "I am still waiting for a money transfer to appear.",
+"sha": "58f65fd0a5fe3e23",
+"n": 29145
+},
+{
+"id": "icl_banking77|train|d57cdfbaf4c6",
+"key": "Can you help me with proving my identity?",
+"sha": "51be7880d53ecf2a",
+"n": 28783
+},
+{
+"id": "icl_banking77|train|6cdf828e328e",
+"key": "I am wondering about a transfer from a different country that doesn't show up yet?",
+"sha": "dee695de27866293",
+"n": 28915
+},
+{
+"id": "icl_banking77|train|2c176ba13dfa",
+"key": "I wish to be able to top up with cash.",
+"sha": "2567476617353b1f",
+"n": 29344
+},
+{
+"id": "icl_banking77|train|6b3a69c847d0",
+"key": "Your company is lame. Shut down all my account services right now.",
+"sha": "f0f80f5a4483fd53",
+"n": 29562
+},
+{
+"id": "icl_banking77|train|0353673b6c6b",
+"key": "Can I link my card I previously received?",
+"sha": "197ccd5cd3a88aee",
+"n": 29374
+},
+{
+"id": "icl_banking77|train|c433f9df1581",
+"key": "I think something went wrong, I didn't get the right amount.",
+"sha": "6f4669df59543a1e",
+"n": 28892
+},
+{
+"id": "icl_banking77|train|58488cb64b4e",
+"key": "I wanted to know what discounts were offered for current exchanges as it is something that occurs frequently.",
+"sha": "9b3adf1aa131740d",
+"n": 28901
+},
+{
+"id": "icl_banking77|train|e215e28d1f00",
+"key": "My card activation attempt failed.",
+"sha": "b06d3da6a3ca9421",
+"n": 28834
+},
+{
+"id": "icl_banking77|train|0180dd603412",
+"key": "I tried to withdraw cash, but got declined!",
+"sha": "a0a6a4ba8193afab",
+"n": 29516
+},
+{
+"id": "icl_banking77|train|0b4347e24bb2",
+"key": "Can I cancel a transfer I made",
+"sha": "bbb4ad99ac20c4c8",
+"n": 28848
+},
+{
+"id": "icl_banking77|train|e6ebe8c0f6f9",
+"key": "Am I charged if I make a top-up?",
+"sha": "da600095585144d3",
+"n": 29538
+},
+{
+"id": "icl_banking77|train|0266d1618d4f",
+"key": "Are extra cards free?",
+"sha": "002cd0cd0ca6fd21",
+"n": 29066
+},
+{
+"id": "icl_banking77|train|2aec37ecbd7e",
+"key": "What is going on with my cash deposit. I'm looking at my account balance and it is not there. It has been almost a week. Someone better get back to me asap.",
+"sha": "cec1fc944c018d56",
+"n": 28912
+},
+{
+"id": "icl_banking77|train|cfb78e350ec9",
+"key": "Where do I go for a refund?",
+"sha": "7d1bb80a8634e280",
+"n": 28996
+},
+{
+"id": "icl_banking77|train|6927f64f2eb2",
+"key": "Is there a reason my top-up has not gone through?",
+"sha": "a3c4c71b66e1f5f1",
+"n": 28626
+},
+{
+"id": "icl_banking77|train|dd13f241a611",
+"key": "Where do I go to change my PIN?",
+"sha": "19ae8df9e7f902ff",
+"n": 29590
+},
+{
+"id": "icl_banking77|train|425cd60e3a3b",
+"key": "The correct exchange rate wasn't given to me for an item I purchased.",
+"sha": "3913fea90aafe36a",
+"n": 29165
+},
+{
+"id": "icl_banking77|train|b7a90ba26c70",
+"key": "Why wasn't my payment accepted by the app",
+"sha": "36991accb27bf6bb",
+"n": 29192
+},
+{
+"id": "icl_banking77|train|6ffe2f6436d5",
+"key": "What steps can I take if someone else is using my card?",
+"sha": "a821d46d0360b3cd",
+"n": 29664
+},
+{
+"id": "icl_banking77|train|00ac6b55e6a8",
+"key": "My virtual car is not working.",
+"sha": "295e349666fac5dc",
+"n": 28770
+},
+{
+"id": "icl_banking77|train|2b84a05f941f",
+"key": "A strange card payment, I do not recognize it.",
+"sha": "565f51b8b5133cd4",
+"n": 28809
+},
+{
+"id": "icl_banking77|train|0926456b2c1f",
+"key": "The wrong exchange rate applied to my cash withdrawal.",
+"sha": "3c1dc3966141c67f",
+"n": 29039
+},
+{
+"id": "icl_banking77|train|9d41858c4565",
+"key": "Do you issue cards for someone living in the US?",
+"sha": "99d76751918ee1ab",
+"n": 29019
+},
+{
+"id": "icl_banking77|train|79e296fa8f92",
+"key": "I'm not sure how disposable virtual cards work. Please help.",
+"sha": "5d8ff115a57e904c",
+"n": 28924
+},
+{
+"id": "icl_banking77|train|f94eb56cfba8",
+"key": "Why are you charging for cash withdrawals? I went to withdraw some money earlier today after getting my groceries, and it appears there is a fee that wasn't there before",
+"sha": "33f4ea02941c6af3",
+"n": 29031
+},
+{
+"id": "icl_banking77|train|5d71c6e39798",
+"key": "There seems to be an additional charge of \u00a31 on my statement, what is the reason for this?",
+"sha": "e2ada30701f5c265",
+"n": 29047
+},
+{
+"id": "icl_banking77|train|2c2518a48616",
+"key": "Why has my top-up not worked?",
+"sha": "84ca42bd690b976b",
+"n": 29100
+},
+{
+"id": "icl_banking77|train|0cfa198de34b",
+"key": "Change of location, need to change details",
+"sha": "889fd57e52e57419",
+"n": 29377
+},
+{
+"id": "icl_banking77|train|404d57e236a2",
+"key": "Help me use American Express to add money to the account.",
+"sha": "9ec0bb31f50ad8d7",
+"n": 29251
+},
+{
+"id": "icl_banking77|train|7e880d1b8836",
+"key": "How to exchange my currency",
+"sha": "a74dc4bf5df3fd33",
+"n": 28965
+},
+{
+"id": "icl_banking77|train|fa43d425854a",
+"key": "Can I withdraw money from another bank and transfer it into my empty account?",
+"sha": "10e8c4d980e1f374",
+"n": 29030
+},
+{
+"id": "icl_banking77|train|e8d1625f2191",
+"key": "Weird Direct Debit payment",
+"sha": "3fb0ef04c7c9fa21",
+"n": 29748
+},
+{
+"id": "icl_banking77|train|6721498f985b",
+"key": "How did you guys get your exchange rate?",
+"sha": "4dbaaf3a1cfd07cd",
+"n": 28924
+},
+{
+"id": "icl_banking77|train|eda41875c736",
+"key": "My first choice would be Mastercard.",
+"sha": "2f7cb862d31004a4",
+"n": 28697
+},
+{
+"id": "icl_banking77|train|ff5ba22be571",
+"key": "There is a transaction showing up several times.",
+"sha": "8e8c7d5cc10f536e",
+"n": 28716
+},
+{
+"id": "icl_banking77|train|e9eb8403d9e8",
+"key": "Can I get a new card?",
+"sha": "606d2ebee9c3cdb4",
+"n": 29058
+},
+{
+"id": "icl_banking77|train|adc2465b1f06",
+"key": "I made a card payment but it didn't work. Why not?",
+"sha": "0f8334e939d03905",
+"n": 29161
+},
+{
+"id": "icl_banking77|train|900651ffb87b",
+"key": "I seem to have lost my card.",
+"sha": "ce4ee0d107b83477",
+"n": 28944
+},
+{
+"id": "icl_banking77|train|69bb0ca7a3f7",
+"key": "How many top-ups can be approved?",
+"sha": "caaf6f0ce37710d4",
+"n": 29268
+},
+{
+"id": "icl_banking77|train|7cd5224add70",
+"key": "How do I know what my PIN is?",
+"sha": "32f9b82b44a4cef2",
+"n": 29372
+},
+{
+"id": "icl_banking77|train|d6be3a20089f",
+"key": "show me how to top up",
+"sha": "024a2d17e53bfa23",
+"n": 29471
+},
+{
+"id": "icl_banking77|train|ddae38b5f5f5",
+"key": "How do I go about ordering a new bank card?",
+"sha": "44d95542b3fa53a1",
+"n": 29141
+},
+{
+"id": "icl_banking77|train|5919560fbe79",
+"key": "I keep checking to see if I've received a refund that I requested from a seller, but I'm not seeing the refund. I need you to help me get the refund.",
+"sha": "125ae33a06bd80ba",
+"n": 29136
+},
+{
+"id": "icl_banking77|train|1fd91ba76272",
+"key": "Explain pending transactions.",
+"sha": "1d26a9d9808ca809",
+"n": 28994
+}
+]
