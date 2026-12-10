@@ -108,6 +108,8 @@ solve
   - acted on: Q-019. One question (which W + KV allocation is most accurate on long reasoning at equal peak memory), one benchmark set chosen first (E-0087), then one baseline table, then one method contest. Scope: raises long reasoning; long-context and state-mechanism work waits.
 - 2026-12-10 · all · "저비용 longcontext 태스크가 뭐가 잇지?" + "일단 16K 이상을 고려중임"
   - scope: long-context work (input length) is considered at >= 16K tokens; cheap tasks first (RULER vt / json_kv / multi-key NIAH / cwe, BABILong, LongProc short-output tiers). Runs after the Q-019 stage-2 tables unless the user says otherwise.
+- 2026-12-10 · all · "긴 입력 하나 긴 출력 하나 태스크씩 돌리면 될거 같은데 그럼 비용이 얼마나 되는지 확인할 수 있나? 뭐 16K/2K 랑 8K/8K 정도?"
+  - acted on: E-0091 revision 5 = two cells (html_to_tsv 16K/2K, countdown ~6.5K/8K).
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->

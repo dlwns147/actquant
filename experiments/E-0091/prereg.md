@@ -92,3 +92,23 @@ Review 1: issues 1-4 accepted as above.
   arms; (2) [24K, 40,960) both models, all arms; (3) native descriptive tiers. A cell not reached is "not run".
 - The 2 hybrid documents whose k=all gold exceeds 8,192 tokens are outside the matched bin and are not used.
 - The k=8 / k=64 request sentence is code/p1.py `req` (locked with this text).
+
+## Revision 5 (user 2026-12-10 10:10: "긴 입력 하나 긴 출력 하나 태스크씩 돌리면 될거 같은데 ... 16K/2K 랑 8K/8K 정도?") —
+## this section REPLACES Design, Report, Use and the earlier revisions' within-task contrast
+- Two cells, descriptive only (no causal claim about output length: task, scorer and items differ between cells):
+  A. long input / medium output: LongProc html_to_tsv, 2k tier, formatted prompt in [16K, 24K) for each model's
+     tokenizer, all eligible items (Qwen3-8B 52, Qwen3.5-4B per p1-style count), official row-F1 scorer.
+  B. medium input / long output: LongProc countdown, 8k tier (prompt ~6.5K, required output ~8K), all items of that
+     tier, official scorer.
+- Arms as in Design (dense: fp16, W4+KV4, W4+KV2, knapsack 5.155, grid 5.155; hybrid: fp, W4+KV4, W4+KV2), non-thinking,
+  greedy, output budget per cell identical across arms (1.5 x longest gold output in the cell, capped at the tier's
+  native limit). Official scorer on every returned prediction incl. truncated; finishing within budget a separate
+  endpoint; stop reason, length, missing / extra entries kept. Batched decoding.
+- Cost: the first 8 items of each cell x arm run first and are timed; the full cells follow if the projection is
+  <= 15 GPU-h total, else n per cell is cut (same n for all arms of a cell) from that timing, before any accuracy of
+  the rest is seen.
+- Report per model x cell x arm: score, finish rate, output tokens, failure types, examples; paired FP - arm with 95%
+  bootstrap intervals (cell A resampled by website, cell B by item); arm ordering per cell next to E-0089's MATH
+  ordering (dense) and E-0090's (hybrid). Development items.
+- Use: shows which configs lose under long input vs under long output; sizes the long-context stage. The registered
+  within-task design (revisions 1-4) is set aside, not run.
