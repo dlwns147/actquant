@@ -33,13 +33,15 @@ if [ ! -s "$B/observations.md" ]; then
 fi
 python3 scripts/packet.py "$B/pk_$L" CHARTER.md process/frontier.md >/dev/null && cp "$B/literature.md" "$B/pk_$L/"
 python3 scripts/packet.py "$B/pk_$O" CHARTER.md process/frontier.md "$B/observations.md" >/dev/null
+# a goal-scoped batch: the PI's $B/frontier.md (that goal's rows, rivals, disagreements) replaces the full frontier
+[ -s "$B/frontier.md" ] && for m in $L $O; do cp "$B/frontier.md" "$B/pk_$m/process/frontier.md"; done
 for m in $L $O; do cp prompts/scout.md "$B/pk_$m/PROMPT.md"; done
 echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
 echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"
 for m in $L $O; do echo "These areas bind: a gap outside them is discarded unread." >> "$B/pk_$m/PROMPT.md"; done
 stage2() { mkdir -p "$B/pk_$1/stage2"; cp prompts/scout_stage2.md "$B/pk_$1/stage2/PROMPT.md"; cp "$2" "$B/pk_$1/stage2/"; }
 nogap() { printf '```gaps\ngaps: []\n```\nfirst pass empty: no stage 2\n' > "$B/$1.md"; }
-other() { [ "$L" = "$1" ] && echo process/observations.md || echo "$B/literature.md"; }
+other() { [ "$L" = "$1" ] && echo "$B/observations.md" || echo "$B/literature.md"; }   # the batch's scoped copies
 ( cx "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" && if grep -q 'question:' "$B/codex_1.md"; then
     stage2 codex "$(other codex)" && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl"
   else nogap codex; fi ) & P1=$!

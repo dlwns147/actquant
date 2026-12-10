@@ -34,8 +34,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting
-- A user instruction is recorded at once: research (goal, direction, topic, criterion) -> CHARTER.md "Directions
-  the user added" verbatim; how to work -> `process/directives.md`.
+- A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md
+  section 1 (organized, not appended) with the words verbatim in process/goal_sources.md; how to work -> `process/directives.md`.
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.

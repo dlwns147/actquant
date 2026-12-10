@@ -1,0 +1,22 @@
+START 1796926439 163f1ef530de GPUS=7
+lane E-0094-x5score7: GPU 7 at 2026-12-10T18:13:59+00:00
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2466  rotated 0.2517 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.25it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.44it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 53.99it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 94.51it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 100.36it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 103.95it/s]Loading weights:  20%|█▉        | 78/399 [00:00<00:02, 123.16it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 125.69it/s]Loading weights:  26%|██▋       | 105/399 [00:01<00:02, 117.82it/s]Loading weights:  31%|███       | 123/399 [00:01<00:02, 134.72it/s]Loading weights:  34%|███▍      | 137/399 [00:01<00:02, 127.03it/s]Loading weights:  38%|███▊      | 151/399 [00:01<00:01, 129.03it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 135.32it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 126.06it/s]Loading weights:  50%|█████     | 200/399 [00:01<00:01, 137.10it/s]Loading weights:  54%|█████▎    | 214/399 [00:01<00:01, 128.80it/s]Loading weights:  57%|█████▋    | 228/399 [00:02<00:01, 130.18it/s]Loading weights:  61%|██████    | 244/399 [00:02<00:01, 138.33it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 125.44it/s]Loading weights:  69%|██████▉   | 277/399 [00:02<00:00, 139.47it/s]Loading weights:  73%|███████▎  | 292/399 [00:02<00:00, 125.96it/s]Loading weights:  78%|███████▊  | 310/399 [00:02<00:00, 139.51it/s]Loading weights:  81%|████████▏ | 325/399 [00:02<00:00, 126.75it/s]Loading weights:  86%|████████▌ | 342/399 [00:02<00:00, 137.04it/s]Loading weights:  89%|████████▉ | 357/399 [00:02<00:00, 130.21it/s]Loading weights:  93%|█████████▎| 371/399 [00:03<00:00, 131.33it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 137.00it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 122.33it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1243.32it/s]
+[score] layers 0:36 traces 48 rule fake93k3 (sim94b)
+[score] fp16 pass 25s  peak 36.4 GiB
+[score] layer 0 done or claimed by another worker, advancing
+[score] layer 1 done or claimed by another worker, advancing
+[score] layer 2 done or claimed by another worker, advancing
+[score] layer 3 done or claimed by another worker, advancing
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1224.84it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1221.74it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1223.69it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1242.78it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1244.16it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1238.01it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1245.14it/s]

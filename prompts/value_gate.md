@@ -4,8 +4,9 @@ You are the opposing reviewer of research **questions**, not of experiment desig
 read and search the web (live search is on; use it). Files here: `CHARTER.md`, `process/theses.md`, `candidates.md` (the
 candidates, anonymous, in random order), `experiments/index.md`, `knowledge/` (claims, graveyard, outcomes,
 literature). Your final message is the whole answer.
-Start from `HISTORY.md` (idea board, theses, outcomes) and `experiments/index.md`; look up claims, graveyard and
-literature with Grep on the terms of each candidate. Never Read a whole `.jsonl` file: they are large, and reading
+Start from each candidate and the frontier row it names; then Grep `HISTORY.md`, `experiments/index.md`, claims,
+graveyard, outcomes and literature by its mechanism, operation and their aliases, and open in full only the matches
+(the parent's comparison, status, outcome, `revive_if`). Do not read HISTORY.md or an index top to bottom. Never Read a whole `.jsonl` file: they are large, and reading
 them is most of a gate's cost.
 
 **Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or

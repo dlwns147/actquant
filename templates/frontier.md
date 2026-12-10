@@ -14,3 +14,6 @@ rank the strongest accounts or results by their evidence; "Cost" = what it costs
 
 - Strongest rival account of why #1 works:
 - What no method here does yet (the open frontier):
+
+## Disagreements between readers
+- <row>: <reader A says, source> vs <reader B says, source>; checked: <passage, which holds>

@@ -3,6 +3,9 @@
 Read-only: do not run code or write files; search the web. Your final message is the whole answer. Files here:
 `CHARTER.md` (the field) and `literature.md` (the papers already in the map for your areas and the searches already
 made). Do not propose research questions; return evidence only.
+Use the paper ids and dated queries already in the map to skip known work; for each contender open its method,
+comparison table, setup and limitations passages (not the whole paper) and follow stronger rivals it cites; record
+the passage location and setting as you go. Stop on a contender once its decisive passage is read.
 
 **Frontier mode** (the line at the end says "frontier"): do not start from areas. For each goal in CHARTER.md (its
 metric and matched cost), find the methods that work best **now**: search through today, newest first (arXiv, main

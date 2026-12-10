@@ -49,6 +49,11 @@ comparator, a proxy that will be reported under the published method's name, or 
 from being placed against the published numbers is a D or R issue when it could change adoption; the fix corrects
 the arm or narrows the registered action. Quote the passage you relied on.
 
+Check the `Sample size` and `Test` lines first: if the smallest detectable difference is not below the win-kill
+gap, that is the one blocking issue and its fix is a redesign; say so in round 1. A later round whose packet lacks
+the result of a probe or measurement you asked for: return that as the only issue, unreviewed otherwise. A change
+that adds conditional fallback branches instead of fixing the design is a D issue whose fix is a redesign.
+
 Find what would make this run unable to decide, or decide wrongly:
 - the rival mechanism predicts the same outcome on these units (the run cannot separate them);
 - win / kill thresholds without a basis in the noise at this size, or a PROMOTE that cannot be reached;
@@ -57,7 +62,7 @@ Find what would make this run unable to decide, or decide wrongly:
 - the same estimand as an earlier experiment (experiments/index.md);
 - both outcomes leading to the same action, or neither outcome moving the thesis the prereg names;
 - relevance (class R): the arms, models, formats, data and settings are not the ones the cited gap's papers and
-  CHARTER.md (including "Directions the user added") name — a convenient substitute that changes what the result
+  CHARTER.md (section 1, the user's goal and areas) name — a convenient substitute that changes what the result
   means for that setting (a different format, model family, scale or data regime than the one the question is
   about) is blocking unless the prereg argues why the result transfers;
 - the design shrank the question: the PoC tests a narrower or easier claim than the adopted one (a stratum, a proxy,

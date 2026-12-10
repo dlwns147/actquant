@@ -36,10 +36,13 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-astra / medium | a review packet | `experiments/E/review_N.md` |
-| Executor | `claude -p`, a fresh call per brief | `Code change: new` -> Opus / medium, else Sonnet / medium; $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
+| Executor | `claude -p`, a fresh call per brief | Sonnet / medium by default; Opus / medium only for the hard new code named in step 5; $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
-Nothing runs at top model / high effort by default; raise one call only, with the reason in its brief. Codex never runs
+**Effort cap: medium.** Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a
+user-requested survey, a one-off review or cross-review, a script that calls `codex exec` or `claude -p`); mechanical
+calls (launch checks, decision reviews) run at low. Never high / xhigh / max. The PI session too: `effortLevel:
+"medium"` in `.claude/settings.json` (templates/claude_settings.json). Codex never runs
 code or experiments. Claude calls start with `--setting-sources user`: they never load the project's CLAUDE.md or its
 hook, so everything they need (directives in their scope, site notes, GPUs) goes into their brief.
 
@@ -47,7 +50,8 @@ hook, so everything they need (directives in their scope, site notes, GPUs) goes
 
 | File | Who writes, when | Size |
 |---|---|---|
-| `CHARTER.md` | the user; the PI copies research the user asks for later ("also consider X", a new goal or criterion) verbatim and dated into "Directions the user added" at once, with a Changes line | |
+| `CHARTER.md` | the user; the PI folds research the user asks for later ("also consider X", a new goal, area, priority or criterion) into section 1 at once (organized: main goal / areas / how work is chosen / rules), the words verbatim and dated in `process/goal_sources.md`, with a Changes line | |
+| `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited; CHARTER section 1 cites the ids | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
 | `RESEARCH.md` | PI, rewritten after every decision: **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): id, date, scope, the user's words verbatim; your reading of them as a separate `PI reading:` line (a reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row); superseded ones under Retired | active <= 3 KB |
@@ -140,6 +144,9 @@ Now names for it changes (12-10 cost audit: the PI session is ~41% of Claude spe
 tokens of context, so a turn that decides nothing is pure cost).
 Packets: a fact goes into a packet once (never the same facts through HISTORY.md, an index and a PI summary);
 a call reads each file once and greps large records (the call helpers' prompt says so).
+A continuing session's ordinary wake reads only Now, the WAKE lines and the result section of each changed id (a
+report's verdict lines, a call's answer block); the full Resume is for a session start, a compaction or missing
+state. Look at files with `head` / `grep` on the lines needed, never `cat` of a whole file or log.
 Write in RESEARCH.md Now what the armed wait is. On every wake:
 1. Read the hook / RESEARCH.md Now. **Run the GPU checker on every wake** (`python3 scripts/watch.py --lanes`) and
    put its idle / busy line in Now, whatever the wake is about; then look at what the wake is about. **Handle it in this wake**, never at a later
@@ -217,13 +224,17 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      them (opening or retiring a thesis: a decisions.jsonl row for the user, not blocking). A thesis still
      `proposed` may get feasibility work; a decisive prereg under it is locked only after the user's activation
      (cite the decision row in the prereg).
-   - **A direction the user added** (CHARTER.md "Directions the user added") is recorded at once and taken up at
+   - **A direction the user added** (CHARTER.md section 1; verbatim in process/goal_sources.md) is recorded at once and taken up at
      once, never parked. Quote it and record its scope: adds an area, raises a priority, asks for a bounded sequence
      (its end event), or suspends a named goal. "First", "also" or "one more comparison" keep every other active goal;
      only an explicit "only X" / "stop Y" suspends one, and a bounded sequence restores the previous portfolio when it
      ends (12-09: "why are these three areas thin" was turned into "every batch from these three", and a "parallel"
      track got no run for 12 h). Then: a field-level question -> a thesis (the user asked for it; the row records it); a topic
-     or area -> the next batch's areas and a RESEARCH.md Queue item; a new goal or criterion -> what it changes
+     or area -> the next batch's areas and a RESEARCH.md Queue item; a literature survey the user asks for -> every
+     reader's PROMPT ends with the literature_reader.md searches-block instruction, `literature.py add` files each
+     answer, the merged result (papers, equations, numbers, gaps, disagreements) goes to `knowledge/surveys/<date>-<topic>.md`
+     with a link from its process/goal_sources.md entry, and the frontier rows it changes are updated (12-10: a user-requested
+     12-paper survey stayed only in its scout folder, so later scouts and gates could not find it); a new goal or criterion -> what it changes
      (theses, baselines, what counts). The experiments it leads to pass the ordinary rules before launch — the
      value gate for a new question, the prereg's `Parent` and `Strongest comparator` for a follow-up (12-09: one
      project ran 18 experiments on one method from step-by-step user requests, none gated, the strongest published
@@ -232,10 +243,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **Frontier first, then gaps.** Never pick a target or component first and then look for gaps in it. Before
      choosing a batch's areas, `process/frontier.md` (templates/frontier.md) must be current: for each charter goal,
      the methods that work best now on its metric at matched cost, with numbers, what limits each, and what no method
-     does yet. Refresh it (one Codex literature reader in frontier mode: packet = CHARTER.md + process/frontier.md when present +
-     templates/frontier.md, the PROMPT ending in "frontier"; `cx`; copy the body of its ```frontier block to
-     process/frontier.md; `literature.py add <answer> --batch <dir> --by codex` files its papers; `python3
-     scripts/frontier_check.py` must pass) when it is older than about two weeks, when the user asks for the latest work, or when
+     does yet. Refresh it (two independent literature readers in frontier mode, Codex and Claude, each blind to the other: one
+     packet = CHARTER.md + process/frontier.md when present + templates/frontier.md, the PROMPT ending in "frontier";
+     `cx <dir> <dir>/codex.md <dir>/codex.jsonl` and `cl <dir> <dir>/claude.md <dir>/claude.json` in parallel; the PI
+     merges the two ```frontier blocks into process/frontier.md — a row either reader supports with a cited number
+     stays; where they disagree on a rank-1 method, a number or a limit, the row lists both with their sources under
+     "Disagreements" and the PI checks the cited passage before choosing areas from it; `literature.py add <answer>
+     --batch <dir> --by codex|claude` files each reader's papers; `python3 scripts/frontier_check.py` must pass) when it is older than about two weeks, when the user asks for the latest work, or when
      a scout, gate or the user names a method that beats a row. A batch's areas are chosen from frontier rows: write in `$B/areas.md` (before starting the batch) the goal, row (paper id) and open
      point each area comes from, and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
      against it. A row counts as covered only by a candidate whose first test could change that row's ranking or
@@ -371,6 +385,19 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    blocked, so judge each issue by its flip and bound, not by the count. An issue without a flip and a bound,
    or one asking for more seeds, samples or units, is rejected without a fix (size counts only when the registered
    precision cannot separate win and kill, and then the design changes, not the size).
+   **Sample size first.** Before review 1 the prereg's `Sample size` line states, from the records or a probe, the
+   noise of the registered estimand at `Units per arm` (paired SD of the difference, or the binomial SD) and the
+   smallest difference the run can detect with the registered test; it must be smaller than the gap between the win
+   and kill thresholds. If it is not, change the design (a paired or more direct estimand, more units the budget
+   allows, a narrower claim) before review — not over rounds. Use a standard test from the menu in
+   templates/prereg.md rather than a custom one (12-10: a non-inferiority claim on 100 items went six rounds, each
+   statistical fix opening the next gap).
+   **Requested measurements come back as results.** When a review asks for a probe or a measurement, the next round
+   starts only with its result in the packet (`results/probes/pN.md`); never resubmit with the measurement promised
+   or argued.
+   **Redesign, not fallback branches.** When a review breaks a design, change the design; do not add conditional
+   fallback branches (`if X fails, then ...`) to keep it alive — each one is a new rule the next round must check
+   (12-10: rounds 3-6 of one prereg each reviewed fallbacks added in the round before).
    **Probe** (a review question that needs a fact only running code can give, not argument): when a review issue
    or your own doubt turns on a measurable fact (eligible units, whether a needed tier / combination exists and how
    many, a stored dtype, time or memory per unit, a quantity that may be empty or constant), do not argue it over
@@ -392,8 +419,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      revision when the registered procedure itself must change (a sandbox comparison, 12-06: the PI that fixed code
      itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as
      `blocked` and it went through a revision and a review).
-   - Model: `Code change: new` -> Opus / medium; `small` -> Sonnet / medium with a smaller cap; a fix round of a
-     few lines -> Sonnet.
+   - Model (the PI decides per call by this level, and writes `Executor: sonnet | opus — why` in the brief):
+     **Sonnet** / medium for run-and-report calls (submit, wait, score, report), probes, fix rounds, `small` code
+     and new code whose correctness a smoke or known-answer test checks; **Opus** / medium only for new code that
+     such a test cannot check — a new algorithm or estimator, numerics, concurrency, or a change to a shared helper
+     other experiments read. `ex` defaults to sonnet; pass `opus` explicitly.
    The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
    name the files to read or change (prereg lines, code paths, the helper that failed), and for a fix round quote
    the previous report's status line and the failing step, so the call starts where the last one stopped:
@@ -412,7 +442,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - `smoke_pending`: when the smoke job's end line is there, `exec_2` with "continue after the smoke".
    - `ready` (smoke passed, `code/launch.sh` written): **pre-launch check** (Codex, read-only) —
      `python scripts/packet.py $D/calls/launch_N $D/prereg.md $D/code $D/results/smoke scripts/score.py`,
-     `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, `cxl` (light: effort low, no search) to `$D/launch_N.md`; after a
+     `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, (the packet carries
+     `results/smoke/manifest.md`, the executor's map of where each registered quantity is computed; the checker
+     verifies it and still opens the files), `cxl` (light: effort low, no search) to `$D/launch_N.md`; after a
      failed check, again once the fix (code, smoke, configuration or prereg) is in, with the previous `launch_N.md`
      in the packet: the check covers what changed; an unchanged passing check is not repeated. It traces
      each registered quantity, sign and operand order through the code to the smoke rows (12-09: a reversed sign
@@ -502,7 +534,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    write `process/decisions_calls/<id>/decision.md`: the decision, 2-4 options (one of them the best option on
    another goal or topic), each with the decision it would change, readiness and cost, and the Portfolio lines;
    **not** the PI's choice. Copy CHARTER.md, process/frontier.md, RESEARCH.md, process/directives.md there,
-   `cp prompts/decision_review.md <dir>/PROMPT.md`, `cx <dir> <dir>/review.md <dir>/review.jsonl`. Then compare
+   `cp prompts/decision_review.md <dir>/PROMPT.md`, `cxl <dir> <dir>/review.md <dir>/review.jsonl` (effort low, no search: the records are in the packet). Then compare
    with the PI's choice: same first -> go; different -> a decisions.jsonl row with both reasons, the PI decides; a
    `violations` line is fixed or overridden with the quoted basis. A free lane waits for the review at most 15 min:
    past that the PI starts its choice and reads the review before the next decision. Once a week (a Now line),

@@ -4,7 +4,8 @@ You check, read-only, before the full run is launched. Files here: `prereg.md` (
 (smoke outputs, per_unit.jsonl, smoke.md with the sanity test and a known-answer contrast), `scripts/score.py`. You
 cannot run code.
 
-For every win / kill row and the estimand, trace the registered quantity through the code to the smoke rows: which
+Start from `results/smoke/manifest.md` (where each quantity is computed): verify every entry rather than trust it,
+and treat a missing or wrong entry as a discrepancy. For every win / kill row and the estimand, trace the registered quantity through the code to the smoke rows: which
 function computes it, the operand order (ours minus baseline or the reverse), the sign and direction the prereg
 expects, the units and arms it aggregates over, the split it reads. Check the known-answer contrast in smoke.md: arm
 values that differ, and the computed difference has the sign and size the formula predicts. Check that the launch

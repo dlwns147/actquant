@@ -1,6 +1,7 @@
 # Independent audit of {E}
 
-You audit an experiment another model ran. You cannot run code. Files here (all under `experiments/{E}/`):
+You audit an experiment another model ran. You cannot run code. `results/smoke/manifest.md` maps each registered quantity to
+code and rows: use it to navigate, verify it, and choose your own cases beyond it; it is the executor's claim, not evidence. Files here (all under `experiments/{E}/`):
 `prereg.md`, `prereg.lock`, `code/`, `results/` (per_unit.jsonl, metrics.json, smoke/, logs), `jobs.jsonl`; and
 `scripts/score.py` (the reference scorer). You do **not** get the executor's report, the PI's notes or any earlier
 verdict: decide from the evidence. Fill the structure of `audit_template.md`.

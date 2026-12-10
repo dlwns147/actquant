@@ -66,7 +66,8 @@ if ch is not None:
             sec[cur].append(ln)
     goal = next((v for k, v in sec.items() if "goal" in k), [])
     dirs = next((v for k, v in sec.items() if "directions the user added" in k), [])
-    out += ["", "## CHARTER.md — goal", cap("\n".join(goal).strip(), 600, "CHARTER.md")]
+    out += ["", "## CHARTER.md — goal (section 1: main goal, areas, how work is chosen, rules)",
+            cap("\n".join(goal).strip(), 1800, "CHARTER.md")]
     if dirs:
         out += ["", "## CHARTER.md — directions the user added (act on them: PROCESS.md, Theses)",
                 cap("\n".join(dirs).strip(), 1200, "CHARTER.md")]

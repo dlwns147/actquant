@@ -43,7 +43,11 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
    (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
    leaves only the log stamps; the PI adds its line at the check.
-7. **Smoke first.** Run the sanity test (record expected value, actual value and tolerance in `results/smoke/smoke.md`), then 1-2
+7. **Smoke first** (one foreground command runs the sanity case, the production-scored units and the decision cases
+   and saves every output; on failure report the first failed step, expected vs actual, exit code and evidence path).
+   Write `results/smoke/manifest.md`: for each registered quantity and win / kill row, the file:line of the function
+   that computes it, the scorer, units, split and the smoke rows that carry it; the launch commands and the loaded
+   configuration files. The launch check and the audit start from it. Run the sanity test (record expected value, actual value and tolerance in `results/smoke/smoke.md`), then 1-2
    units through the production scorer, writing to `results/smoke/` (never mixed with the full run's files). It must
    write `results/smoke/per_unit.jsonl` (one line
    per unit and arm: {"metric", "group", "unit", "value"}, plus "split" when the prereg splits units, plus

@@ -77,10 +77,10 @@ cxr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json
   -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3") && cxok "$2"; }
 
-# ex <E> <N> [model] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
+# ex <E> <N> [model=sonnet] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
-ex() { local D=experiments/$1 M=${3:-opus} C=${4:-10} pid
+ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} pid
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"

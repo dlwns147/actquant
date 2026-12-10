@@ -4,19 +4,24 @@
 > Change it whenever you want; record the change in one line at the bottom.
 
 ## 1. Goal
-<!-- the question this project answers / what it must achieve, 1-3 sentences -->
+<!-- Organized, not a list of messages: when the user adds or changes research direction (a goal, an area, a
+priority, a criterion), the PI folds it into the right subsection below at once, rewriting it so the whole section
+reads as one current goal, and appends the user's words verbatim with the date to process/goal_sources.md
+(templates/goal_sources.md), citing its id here, e.g. "(G-7)". Scouts, gates and reviews read this section. -->
+### 1.1 Main goal
+<!-- the question this project answers / what it must achieve, 1-3 sentences, with the success criterion -->
+### 1.2 Areas
+<!-- the sub-goals / areas in scope, each one line with its priority and the user's source id -->
+### 1.3 How work is chosen
+<!-- priorities between areas, what runs in parallel, what is suspended (only by the user's explicit words) -->
+### 1.4 Rules the user set for the research
+<!-- e.g. "differences must show on benchmark accuracy", "no RTN baselines"; process rules go to process/directives.md -->
 
 ## 2. Scope
 - In scope:
 - Contributions: <!-- explanations / methods / both. Explanation-only scopes run dry when candidate and rival
   predictions keep coinciding; methods derived from established mechanisms are a common way out -->
 - Out of scope (never propose): easy, heuristic, incremental or superficial ideas (PROCESS.md proposal rule);
-
-## 2a. Directions the user added
-<!-- Research the user asked for after the charter was written ("also consider X", "study Y", a new goal or success
-criterion), the user's words verbatim with the date; the PI copies them here at once (PROCESS.md, Records). Scouts,
-the value gate and reviews read this section like the rest of the charter. Remove or rewrite a line only when the
-user changes it. -->
 
 ## 2b. Weak for this project
 <!-- Patterns that look like research here but are not (the value gate and the scouts read this). Add one whenever

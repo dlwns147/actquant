@@ -14,7 +14,9 @@ Reads everything from the records, so nothing has to be typed in by hand:
     run finished but has no end line yet, "stall <what>" = something stuck; any other line wakes when it appears.
 
 Wakes (prints `WAKE <time> <what>` lines and exits 0) when:
-  - a call ends, or a run leaves the queue / its process is gone without an end line         -> handle it now;
+  - a call ends, or a run leaves the queue / its process is gone without an end line         -> handle it now
+    (a run that ended cleanly while other runs of its experiment still run gets its end line written and does not
+    wake: the wake comes on the last end, a failed or unknown end, and is listed as "recorded without waking");
   - a call's streamed output (*.jsonl: `ex` stream-json, `cx --json` logs; a plain json receipt is written only at the
     end and is never judged) or a running job's log has not changed for stall_min / job_stall_min -> stalled;
   - runs of an experiment whose executor call is still alive are left to that executor (its stream shows if it is stuck);
@@ -267,6 +269,15 @@ def snapshot(cfg) -> dict:
     for x in (x for _, _, x in runs):
         if str(x.get("pid", "")).isdigit() and ours(x.get("host")) and not str(x.get("where", "")).startswith("ssh"):
             known.add(int(x["pid"]))
+    for f in glob.glob("experiments/*/jobs.jsonl"):          # every run not ended owns its pid, whatever its status
+        last = {}                                             # word or whether an executor still owns the experiment
+        for x in jsonl(f):
+            if x.get("run_id"):
+                last[x["run_id"]] = {**last.get(x["run_id"], {}), **x}
+        for x in last.values():
+            if (x.get("event") != "end" and x.get("status") not in ("done", "failed", "unknown", "killed", "abandoned")
+                    and str(x.get("pid", "")).isdigit() and ours(x.get("host"))):
+                known.add(int(x["pid"]))
     for pid, m in strays(known).items():
         c[f"stray:{pid}"] = f"unregistered process {pid} ({m}) -> start helpers with `bg` (kit.sh) or end it"
     try:
@@ -421,6 +432,36 @@ def lanes() -> int:
     return 0
 
 
+def settle_ends(msgs: dict) -> dict:
+    """Ends that need no PI turn: a local / Slurm run that ended cleanly while other runs of its experiment still run.
+    Their end lines are written now (reconcile), so the record is complete; the PI wakes on the experiment's last end,
+    on any failed or unknown end, and on everything else. Returns msgs without the settled ones."""
+    ends = {k: m for k, m in msgs.items() if k.startswith("end:job ")}
+    if not ends:
+        return msgs
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        reconcile()
+    still = {(e, r) for e, r, _, _ in open_runs({o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")})}
+    out = dict(msgs)
+    for k in ends:
+        rid = k[len("end:job "):]
+        exp = next((e for e, r, _, _ in open_runs() if r == rid), None)
+        if exp is None:
+            for f in glob.glob("experiments/*/jobs.jsonl"):
+                last = [x for x in jsonl(f) if x.get("run_id") == rid]
+                if last:
+                    exp, status = f.split("/")[1], last[-1].get("status")
+                    if status == "done" and any(e == exp for e, _ in still):
+                        out.pop(k)
+                        SETTLED.append(f"{exp} {rid} done (end line written; other runs of {exp} still running)")
+                    break
+    return out
+
+
+SETTLED = []
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=3600)
@@ -449,6 +490,7 @@ def main(argv=None) -> int:
     if a.now:
         print("\n".join(f"- {v}" for v in base.values()) or "- nothing pending")
         return 0
+    base = settle_ends(base)
     first = {k: (k.startswith(("end:", "stall:", "away:")) and not ok(k, base[k])) for k in base}
     now = [base[k] for k, v in first.items() if v]
     if now:
@@ -457,7 +499,7 @@ def main(argv=None) -> int:
     seen_idle = {}
     while time.time() < deadline:
         time.sleep(max(1, min(a.poll, deadline - time.time())))
-        cur = snapshot(cfg)
+        cur = settle_ends(snapshot(cfg))
         wake = []
         for k, m in cur.items():
             if ok(k, m):
@@ -470,10 +512,13 @@ def main(argv=None) -> int:
                 wake.append(m)
         seen_idle = {k: t for k, t in seen_idle.items() if k in cur}
         if wake:
-            print("\n".join(f"WAKE {stamp()} {m}" for m in wake))
+            pend = [v for k, v in cur.items() if k.startswith(("end:", "stall:", "away:")) and v not in wake and not ok(k, v)]
+            print("\n".join(f"WAKE {stamp()} {m}" for m in wake + pend))
+            print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
             return 0
     pend = snapshot(cfg)
     print(f"WAKE {stamp()} hourly check")
+    print("\n".join(f"- recorded without waking: {s}" for s in SETTLED))
     print("\n".join(f"- ended: {m}" for m in REAPED))
     print("\n".join(f"- still: {v}" for v in pend.values()) or "- nothing pending")
     return 0

@@ -151,3 +151,36 @@ DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 a
 [e95] step 20500 active 24 queue 88 maxlen 9587 tok 492000 597 tok/s
 [e95] step 21000 active 24 queue 84 maxlen 9694 tok 504000 596 tok/s
 [e95] step 21500 active 24 queue 83 maxlen 10194 tok 516000 596 tok/s
+[e95] step 22000 active 24 queue 77 maxlen 10694 tok 528000 595 tok/s
+[e95] step 22500 active 24 queue 73 maxlen 11194 tok 540000 594 tok/s
+[e95] step 23000 active 24 queue 66 maxlen 11694 tok 552000 594 tok/s
+[e95] step 23500 active 24 queue 62 maxlen 7049 tok 564000 593 tok/s
+[e95] step 24000 active 24 queue 60 maxlen 7549 tok 576000 593 tok/s
+[e95] step 24500 active 24 queue 54 maxlen 8049 tok 588000 592 tok/s
+[e95] step 25000 active 24 queue 47 maxlen 8549 tok 600000 593 tok/s
+[e95] step 25500 active 24 queue 43 maxlen 9049 tok 612000 593 tok/s
+[e95] step 26000 active 24 queue 41 maxlen 9549 tok 624000 592 tok/s
+[e95] step 26500 active 24 queue 35 maxlen 10049 tok 636000 592 tok/s
+[e95] step 27000 active 24 queue 32 maxlen 6537 tok 648000 592 tok/s
+[e95] step 27500 active 24 queue 28 maxlen 5743 tok 660000 593 tok/s
+[e95] step 28000 active 24 queue 20 maxlen 6243 tok 672000 593 tok/s
+[e95] step 28500 active 24 queue 19 maxlen 6743 tok 684000 593 tok/s
+[e95] step 29000 active 24 queue 15 maxlen 7243 tok 696000 593 tok/s
+[e95] step 29500 active 24 queue 11 maxlen 5044 tok 708000 594 tok/s
+[e95] step 30000 active 24 queue 7 maxlen 5544 tok 720000 594 tok/s
+[e95] step 30500 active 24 queue 1 maxlen 6044 tok 732000 594 tok/s
+[e95] step 31000 active 19 queue 0 maxlen 4788 tok 742772 594 tok/s
+[e95] step 31500 active 13 queue 0 maxlen 5288 tok 750173 592 tok/s
+[e95] step 32000 active 12 queue 0 maxlen 5788 tok 756550 590 tok/s
+[e95] step 32500 active 11 queue 0 maxlen 6288 tok 762109 588 tok/s
+[e95] step 33000 active 7 queue 0 maxlen 6788 tok 766455 585 tok/s
+[e95] step 33500 active 5 queue 0 maxlen 5734 tok 769311 582 tok/s
+[e95] step 34000 active 5 queue 0 maxlen 6234 tok 771811 579 tok/s
+[e95] step 34500 active 4 queue 0 maxlen 6325 tok 773860 575 tok/s
+[e95] step 35000 active 3 queue 0 maxlen 6825 tok 775613 572 tok/s
+[e95] step 35500 active 2 queue 0 maxlen 7325 tok 776615 568 tok/s
+[e95] step 36000 active 2 queue 0 maxlen 7825 tok 777615 565 tok/s
+[e95] step 36500 active 2 queue 0 maxlen 8325 tok 778615 561 tok/s
+[e95] step 37000 active 1 queue 0 maxlen 8825 tok 779337 557 tok/s
+{"arm": "awqclipstd", "model_key": "q3_17b", "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 24, "split": "test", "n": 300, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "run_stats": {"steps": 37077, "tokens": 779414, "wall_s": 1400.2535290718079}, "peak_gib": 46.5798978805542, "acc": 0.8733333333333333, "cap_rate": 0.0, "gen_tokens": 779714, "setup_s": 1529.2959113121033}
+EXIT 0 1796927018

@@ -9,7 +9,7 @@ own choice is not in this packet on purpose: judge the options yourself.
 For each option say which open decision of the charter or which frontier row its outcome would change, how much,
 and at what cost; whether it is a follow-up on an object that already had two, a re-ask of a rejected family, or the
 only route to a goal that has had no first test. Check the PROCESS.md Portfolio rule and the recorded scope of each
-user direction (directives.md, CHARTER "Directions the user added"): a choice that would break either is a
+user direction (directives.md, CHARTER section 1, process/goal_sources.md): a choice that would break either is a
 `violation`, with the line it breaks. Name a missing option when a stronger one is visible in the records (a goal with
 no first test, a frontier row nobody holds, a parked claim whose `revive_if` is now met). Never prefer an option for
 being cheap or ready alone; never rank seeds, larger runs or renamed arms as new.

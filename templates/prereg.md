@@ -14,7 +14,7 @@
 - Estimand: the one quantity this run estimates (used to find duplicates)
 - Hypothesis: what we expect and why
 - Rival mechanism: the competing explanation and the opposite prediction it makes on the same units
-- Code change: new            # none | small | new  (none -> the PI submits; small -> Sonnet executor; new -> Opus executor)
+- Code change: new            # none | small | new  (none -> the PI submits; else Sonnet executor, Opus only for new code a known-answer test cannot check; PROCESS step 5)
 - Inputs: every existing file the run reads (checked to exist)
 - Units: what one independent unit is (item, seed); split if some units fit and others evaluate
 - Units per arm: 200          # the scored units each predicted arm must have (independent units, never 1 aggregate row)
@@ -24,6 +24,11 @@
 - Breakdown: the factors every result is also read by (task, model, setting, constraint, ...): per_unit `by` fields
 - Recorded: per unit, what is kept beyond the score (generated outputs, token counts, logits / margins / probabilities)
 - Sanity test: a known-answer check and its tolerance
+- Sample size: noise of the estimand at this many units (paired SD of the difference or binomial SD, source) and
+  the smallest detectable difference under the registered test; must be below the win-kill gap, else redesign
+- Test: one from the menu — paired difference: paired bootstrap 95% CI (10k resamples) or exact sign / McNemar
+  test; independent arms: unpaired bootstrap CI; non-inferiority: one-sided 95% lower bound of the paired difference
+  vs the margin; several comparisons: Holm. A custom test says why none of these fits
 - Threshold basis: where the win / kill margins come from (noise at this size, the smallest difference that matters)
 - Budget: GPU-hours cap; executor $ cap
 - Where: SLURM partition / ssh host and the GPUs the PI assigned (CUDA_VISIBLE_DEVICES)

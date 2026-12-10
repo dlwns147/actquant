@@ -2,7 +2,7 @@
 
 > Every instruction the user gives about HOW to work (process, reporting, resources, rules for calls), recorded
 > before acting on it. Research content (a goal, a direction or topic to consider, a success criterion) goes to
-> CHARTER.md "Directions the user added" instead, where scouts and gates read it. Active ones first; a new one that replaces an old
+> CHARTER.md section 1 instead (folded in; verbatim words in process/goal_sources.md), where scouts and gates read it. Active ones first; a new one that replaces an old
 > one says so and the old one moves to Retired. Scope: PI (the session), exec (executor briefs), audit, all.
 
 ## Active
