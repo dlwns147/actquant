@@ -48,3 +48,10 @@
 {"run_id": "E-0094-x5score1", "exp": "E-0094", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x5score1.log", "cmd": "bash code/lane94f.sh E-0094-x5score1 score 1", "code_rev": "00bf681eb45e0f96", "status": "running", "note": "PI: extra scorer lane on idle GPU (joins claims)"}
 {"run_id": "E-0094-x5score5", "exp": "E-0094", "event": "launch", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x5score5.log", "cmd": "bash code/lane94f.sh E-0094-x5score5 score 5", "code_rev": "00bf681eb45e0f96", "status": "running", "note": "PI: extra scorer lane on idle GPU (joins claims)"}
 {"run_id": "E-0094-x4tiermarg", "status": "done", "rc": 0, "start": 1796923996, "end": 1796932311}
+{"run_id": "E-0094-x5score3", "event": "end", "status": "done", "rc": 0, "start": 1796925028, "end": 1796933645}
+{"run_id": "E-0094-x4score6", "status": "done", "rc": 0, "start": 1796924063, "end": 1796933700}
+{"run_id": "E-0094-x5score5", "event": "end", "status": "done", "rc": 0, "start": 1796932232, "end": 1796933755}
+{"run_id": "E-0094-x5score4", "event": "end", "status": "done", "rc": 0, "start": 1796925028, "end": 1796933763}
+{"run_id": "E-0094-x5score1", "event": "end", "status": "done", "rc": 0, "start": 1796930178, "end": 1796933918}
+{"run_id": "E-0094-x5score7", "event": "end", "status": "done", "rc": 0, "start": 1796926439, "end": 1796933958}
+{"run_id": "E-0094-x4score2", "status": "done", "rc": 0, "start": 1796923996, "end": 1796934009}

@@ -205,8 +205,8 @@ Your final message: one line (the status and the report path).
 - D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
 - D-051 · 2026-12-09 · all · "모델은 /SSD/huggingface 에 받으라고"
 Executor: sonnet — runs existing, smoked scripts (picks94, j94 arch mode, budget gate); no new method code.
-## GPUs: empty GPUs only (check `nvidia-smi --query-compute-apps`; mkdir lock); E-0091 hybrid lanes h11-* may take
-2 / 3 / 4 / 7 first. Never co-locate. PID 1 never reaps. Never search from / or on /NAS.
+## GPUs: 0, 1, 2, 3, 4 are yours (all 8 were empty at 20:26 UTC; 5, 6, 7 go to E-0091; check `nvidia-smi --query-compute-apps`; mkdir lock).
+Never co-locate. PID 1 never reaps. Never search from / or on /NAS.
 ## This call
 E-0094 exec_5. Read report.md "exec_4" (its §5 lists the next steps) and decisions Q-035, Q-036.
 1. Confirm results/scores 36 .done and results/jmarg 36 .done; scorer lanes ended (jobs.jsonl end lines).

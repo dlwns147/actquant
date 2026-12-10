@@ -1,0 +1,20 @@
+START 1796934298 163f1ef530de GPUS=4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 31/426 [00:00<00:01, 309.85it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:01, 287.28it/s]Loading weights:  21%|██▏       | 91/426 [00:00<00:01, 283.39it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:01, 258.41it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 264.01it/s]Loading weights:  42%|████▏     | 177/426 [00:00<00:00, 266.79it/s]Loading weights:  48%|████▊     | 204/426 [00:00<00:00, 266.48it/s]Loading weights:  55%|█████▍    | 234/426 [00:00<00:00, 274.44it/s]Loading weights:  62%|██████▏   | 262/426 [00:00<00:00, 263.51it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 270.99it/s]Loading weights:  75%|███████▌  | 320/426 [00:01<00:00, 267.54it/s]Loading weights:  81%|████████▏ | 347/426 [00:01<00:00, 267.15it/s]Loading weights:  88%|████████▊ | 376/426 [00:01<00:00, 264.34it/s]Loading weights:  96%|█████████▌| 409/426 [00:01<00:00, 279.56it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 269.55it/s]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91hq.py", line 25, in <module>
+    sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=False); wck = sw.check(); sw.set('packed'); del ws
+                                                                    ^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 200, in check
+    d = int((p.dense().view(torch.int16) != s.fake[n].weight.data.view(torch.int16)).sum()); nv += d; bad += d > 0
+                                            ~~~~~~^^^
+KeyError: 'model.layers.0.linear_attn.in_proj_qkv'
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 279.06it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 276.06it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 284.77it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 265.90it/s]Loading weights:  34%|███▍      | 146/426 [00:00<00:01, 266.78it/s]Loading weights:  41%|████      | 173/426 [00:00<00:00, 253.69it/s]Loading weights:  47%|████▋     | 200/426 [00:00<00:00, 255.30it/s]Loading weights:  54%|█████▍    | 231/426 [00:00<00:00, 265.36it/s]Loading weights:  61%|██████    | 258/426 [00:00<00:00, 251.89it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 271.70it/s]Loading weights:  75%|███████▌  | 320/426 [00:01<00:00, 268.64it/s]Loading weights:  81%|████████▏ | 347/426 [00:01<00:00, 268.40it/s]Loading weights:  88%|████████▊ | 377/426 [00:01<00:00, 267.07it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 272.09it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 266.31it/s]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91hq.py", line 25, in <module>
+    sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=False); wck = sw.check(); sw.set('packed'); del ws
+                                                                    ^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 200, in check
+    d = int((p.dense().view(torch.int16) != s.fake[n].weight.data.view(torch.int16)).sum()); nv += d; bad += d > 0
+                                            ~~~~~~^^^
+KeyError: 'model.layers.0.linear_attn.in_proj_qkv'
+EXIT 1 1796934321
