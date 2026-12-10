@@ -22,10 +22,7 @@ Updated: 2026-12-09 20:20
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 = stage-2 HYBRID table (MATH 200, 32K; uniform KV4/3/2 + layer-wise / mixed / progressive / knapsack at tiers KV3 and KV2.5). LOCKED. Phase A (fp/kv4/kv3/kv2 x 200) on GPUs 0,3,7 since 09:37, ends ~16:30-17:30 (~18 GPU-h). Phase B: 8 picks, n=150 (cost rule), exec_2 launches them on GPUs 1,2,4,5,6 after E-0089 ends (~11:30).
   - E-0089 phase A: fp16 93.0, W4+KV2 89.5 (-3.5 [-7,-0.5]); phase B (W4+KV4/3, knap_lo, grid_lo) on GPUs 1,2,4,5,6 to ~11:30 -> finalize. Q-022: P1-P4 not built; next dense table at batch 24. 09:15: E-0089 = stage-2 DENSE table (MATH 200 think 16K, budgets B_hi/B_mid/B_lo, uniform/knapsack/grid/KVTuner-style/weight-first). LOCKED 09:17 (review_3 pass). exec_1: phase A (fp16, W4+KV2) running on GPUs 1,2,4,5 since 09:17; phase B (tier enumeration, picks) launches on 6,7 then freed lanes. E-0083 full-c FAILED (waits, Q-019). E-0085 audit before stage-3 citation.
-- Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
-  E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
-  discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at
-  least half of freed lanes); long input + long output (raises); AWQ clipping (bounded: E-0081, E-0086).
+- Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 - Open claims under test: none. Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 
@@ -38,8 +35,3 @@ Updated: 2026-12-09 20:20
 - E-0084 (4B dev, think 16K): KV4 .803, KV3 .840, KV2.5 mix .763, KV2 .690 -> KV3 is a free step; stage 2 must include KV3.
 - E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
-- E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
-- E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
-  4.75-6.4 b reaches fp — head allocation > average width.
-- Gates today: ~30 candidates, adopted C-0151, C-0153..C-0158 (+ merges); PM-KVQ / length-prediction / dense
-  dynamic-KV lines rejected (progressive ties a perfect predictor; static separable).
