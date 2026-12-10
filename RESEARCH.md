@@ -3,8 +3,8 @@
 Updated: 2026-12-10 11:35
 
 ## Now
-- Method: kit d64872c (frontier-first; PARK names its missing fact;
-  launch recheck after any fix). Site gs15-nas container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
+- Method: kit 78d8888 (effort medium; executor sonnet default).
+  Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015; Q-018: at least half of freed lanes go to dense; PI-17 and PI-17r rejected, no dense run yet). Primary eval = long input + long output (user 12-10); T-1 per-benchmark score; hybrid baselines =
   related work; Korean replies; checks <= 30 min; never wait for the user.

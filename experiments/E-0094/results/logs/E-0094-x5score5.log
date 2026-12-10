@@ -34,3 +34,4 @@ QEFT CUDA kernel extension is not installed.
 [score] layer 22 done or claimed by another worker, advancing
 [score] layer 23 done or claimed by another worker, advancing
 [score] layer 24 done or claimed by another worker, advancing
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1166.47it/s]
