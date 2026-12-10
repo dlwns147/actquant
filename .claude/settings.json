@@ -11,5 +11,8 @@
         ]
       }
     ]
+  },
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   }
 }

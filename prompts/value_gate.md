@@ -49,7 +49,10 @@ For each candidate, make the strongest case **against** it, then decide:
 Judge the question, not the prose: a polished contribution sentence earns nothing by itself.
 
 Give two separate judgments:
-- `class` = the value of the question if answered: strong | moderate | incremental | superficial. Judge it as of
+- `class` = the value of the question if answered: strong | moderate | incremental | superficial. Value is what the
+  answer changes — a method, allocation or deployment choice, or the conclusion of the strongest account on a charter
+  understanding goal — not the weight of the topic: name that decision; a cause question whose every answer leaves the
+  method unchanged is at most moderate unless the charter makes that understanding a goal. Judge it as of
   now from the question alone: never lower it for feasibility, sizing or an unfinished design (those go to
   `verdict`).
 - `verdict` = what to do with it: PASS (ready to test), MERGE (the question is real but belongs to a named parent:
@@ -63,6 +66,9 @@ Give two separate judgments:
 A REJECT names its reason concretely: on novelty, quote the passage (or internal parent contrast) that settles this
 intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
 rule. A REJECT without one of these is not a reason the PI can act on.
+A design that tries to attribute a cause through one outcome score usually lets the rival satisfy WIN too: say so, and
+say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
+cheap measurement that first shows the candidate causes can be separated on these units.
 Most candidates in a typical batch are incremental or superficial; say so. The PI decides and records any override.
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
 format (searches / refs / papers) so they are filed:

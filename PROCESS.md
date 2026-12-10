@@ -488,7 +488,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and Now records its
    blocker. After two follow-ups on one object (design turns at the gate count too), the next discretionary GPU start
    goes to another topic — the question is not dropped: a candidate the gate rates strong or moderate whose REJECT
-   names a concrete design flaw keeps being revised in parallel (fix exactly the named flaw, then back to the gate) and
+   names a concrete design flaw keeps being revised in parallel (fix exactly the named flaw, then back to the gate; after a second REJECT for the same kind
+   of flaw — a rival that also satisfies WIN — no third verbal revision: run the cheap probe the gate names, or recast it
+   as a matched-cost method comparison with the cause as a secondary read, then gate that) and
    takes the next start after the outside test; the limit stops re-explaining one weak pattern, never a strong question
    with a fixable design. A registered decisive step, a validity repair or a run the user asked for is finished first, with
    its basis quoted. Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a
@@ -568,7 +570,9 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
 - Read short outputs only: report.md, review_N.md, audit_N.md, verdict.json, scout lists. Never tail logs or read code;
   send that to an executor (fix round) or the auditor.
 - The PI cannot run `/compact`; the session compacts itself when the context is full (measured 12-07: 11 of 11
-  compactions automatic, at 0.2-1M tokens). So the records are current before every turn ends, and Now carries what
+  compactions automatic, at 0.2-1M tokens). .claude/settings.json sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000`
+  (user 12-10: compact at ~400k instead of up to 1M; 12-10 audit: the PI re-read 220-306k tokens a turn, ~41% of
+  Claude spend); it takes effect when the session next starts, and only for a session opened at the project root. So the records are current before every turn ends, and Now carries what
   a summary loses: the method in use (one line), what just finished, any reply owed to the user, the next action.
   The user may open a fresh session daily.
 - After a compaction the hook brings back Now, the newest active directives (first line each), open runs and open
