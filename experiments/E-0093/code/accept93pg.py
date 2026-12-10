@@ -21,7 +21,7 @@ from engine93sp3 import unpackc, wpk
 from transformers import AutoTokenizer
 ap = argparse.ArgumentParser(); ap.add_argument('--S', type=int, default=384); ap.add_argument('--Sa', default='0,100')
 ap.add_argument('--M', type=int, default=300); ap.add_argument('--ntok', type=int, default=1024); ap.add_argument('--Bs', default='1,8,24')
-ap.add_argument('--ntest', type=int, default=8); ap.add_argument('--nog', type=int, default=2); ap.add_argument('--out', required=True); a = ap.parse_args()
+ap.add_argument('--ntest', type=int, default=8); ap.add_argument('--nog', type=int, default=2); ap.add_argument('--tests', default=''); ap.add_argument('--out', required=True); a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True); t00 = time.time(); R, SINK = X.R, X.SINK
 tok = AutoTokenizer.from_pretrained('/SSD/huggingface/Qwen/Qwen3-8B')
 SUF = '\nPlease reason step by step, and put your final answer within \\boxed{}.'
@@ -41,6 +41,7 @@ for lo, hi in ((0, 80), (81, 110), (111, 128)):
     short.append(next(x for x in SG if lo <= len(x['ids']) <= hi and x not in short))
 longs = [build(37 * j, T) for j, T in enumerate((300, 600, 1200, 2200, 3000))]
 tests = [dict(x, test=j, idx=100000 + j, cap=a.ntok) for j, x in enumerate(short + longs)][:a.ntest]
+if a.tests: tests = [dict(x, test=j, idx=100000 + j, cap=a.ntok) for j, x in enumerate(short + longs) if j in set(map(int, a.tests.split(',')))]   # step 15 fix: prompts > 128 tokens so K groups exist before and after the switch
 rng0 = np.random.default_rng(931)
 rest = [dict(SG[int(rng0.integers(0, len(SG)))], idx=200000 + i) if i % 2 == 0 else dict(build(int(rng0.integers(0, len(PROB))), int(rng0.integers(130, 1500))), idx=200000 + i)
         for i in range(160)]

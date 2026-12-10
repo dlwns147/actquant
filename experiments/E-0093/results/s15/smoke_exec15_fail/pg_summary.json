@@ -1,0 +1,180 @@
+{
+ "p": 1792,
+ "L": 200,
+ "S": 64,
+ "Sa": "0,50",
+ "M": 120,
+ "ntok": 200,
+ "test_prompt_lens": [
+  70,
+  86
+ ],
+ "known_answer_static_vs_sw": [
+  {
+   "test": 0,
+   "n": 200,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  },
+  {
+   "test": 1,
+   "n": 200,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  },
+  {
+   "test": 1,
+   "n": 200,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  }
+ ],
+ "storage": {
+  "0": {
+   "S": 0,
+   "M": 120,
+   "n": 72,
+   "k_exact_min": null,
+   "v_exact_min": 1.0,
+   "k_maxabs": null,
+   "v_maxabs": 0.0,
+   "k_exact_requant_min": null,
+   "v_exact_requant_min": null,
+   "k_exact_after_min": null,
+   "v_exact_after_min": 1.0,
+   "n_switched": 2
+  },
+  "50": {
+   "S": 50,
+   "M": 120,
+   "n": 72,
+   "k_exact_min": null,
+   "v_exact_min": 1.0,
+   "k_maxabs": null,
+   "v_maxabs": 0.0,
+   "k_exact_requant_min": null,
+   "v_exact_requant_min": null,
+   "k_exact_after_min": null,
+   "v_exact_after_min": 1.0,
+   "n_switched": 2
+  }
+ },
+ "cmp": {
+  "B1_vs_B8": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "n": 200,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 1,
+     "n": 200,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  },
+  "B1_graph_vs_B1_nograph": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "n": 200,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  }
+ },
+ "switches": {
+  "1": [
+   [
+    0,
+    134
+   ],
+   [
+    0,
+    150
+   ]
+  ],
+  "8": [
+   [
+    0,
+    134
+   ],
+   [
+    1,
+    150
+   ]
+  ]
+ },
+ "packed_vs_fake": [
+  {
+   "test": 0,
+   "prompt_len": 70,
+   "max_gap": 2.09375,
+   "median_gap": 0.375,
+   "pre_switch_max_median": [
+    0.5703125,
+    0.3046875
+   ],
+   "post_switch_max_median": [
+    2.09375,
+    0.375
+   ],
+   "argmax_agree_pre": 1.0,
+   "argmax_agree_post": 1.0,
+   "n_disagree": 0,
+   "fake_margin_at_disagree": [],
+   "packed_margin_at_disagree": [],
+   "nan_steps": 0,
+   "fake_switch": [
+    [
+     0,
+     134
+    ]
+   ]
+  },
+  {
+   "test": 1,
+   "prompt_len": 86,
+   "max_gap": 2.86328125,
+   "median_gap": 0.39453125,
+   "pre_switch_max_median": [
+    0.5625,
+    0.3125
+   ],
+   "post_switch_max_median": [
+    2.86328125,
+    0.5
+   ],
+   "argmax_agree_pre": 1.0,
+   "argmax_agree_post": 1.0,
+   "n_disagree": 0,
+   "fake_margin_at_disagree": [],
+   "packed_margin_at_disagree": [],
+   "nan_steps": 0,
+   "fake_switch": [
+    [
+     0,
+     150
+    ]
+   ]
+  }
+ ],
+ "disagree_examples": [],
+ "fake_text": {
+  "0": "<think>\nOkay, so I need to find the value of (a - 1)(b - 1) where a and b are the solutions to the quadratic equation x\u00b2 - 5x + 9 = 0. Hmm, let me think about how to approach this. \n\nFirst, I remember that for a quadratic equation of the form x\u00b2 + px + q = 0, the sum of the roots is -p and the product is q. Wait, actually, let me recall the exact formulas. If the equation is ax\u00b2 + bx + c = 0, then the sum of the roots is -b/a and the product is c/a. In this case, the equation is x\u00b2 - 5x + 9 = 0, so the coefficients are a = 1, b = -5, c = 9. Therefore, the sum of the roots, which are a and b, should be -(-5)/1 = 5",
+  "1": "<think>\nOkay, so Mr. Madoff invested $1000 in a fund that compounds annually at a constant interest rate. After three years, his investment grew to $1225. I need to find the annual interest rate as a percentage, rounded to the nearest integer. Alright, let me think about how to approach this.\n\nFirst, I remember that compound interest is calculated using the formula:\n\nA = P(1 + r/n)^(nt)\n\nWhere:\n- A is the amount of money accumulated after n years, including interest.\n- P is the principal amount (the initial amount of money).\n- r is the annual interest rate (decimal).\n- n is the number of times that interest is compounded per year.\n- t is the time the money is invested for in years.\n\nIn this problem, it says the interest is compounded annually, so n = 1. The time t is 3 years, the principal P is $1000, and the"
+ },
+ "fake_text_after_switch": {
+  "0": " for a quadratic equation of the form x\u00b2 + px + q = 0, the sum of the roots is -p and the product is q. Wait, actually, let me recall the exact formulas. If the equation is ax\u00b2 + bx + c = 0, then the sum of the roots is -b/a and the product is c/a. In this case, the equation is x\u00b2 - 5x + 9 = 0, so the coefficients are a = 1, b = -5, c = 9. Therefore, the sum of the roots, which are a and b, should be -(-5)/1 = 5",
+  "1": " about how to approach this.\n\nFirst, I remember that compound interest is calculated using the formula:\n\nA = P(1 + r/n)^(nt)\n\nWhere:\n- A is the amount of money accumulated after n years, including interest.\n- P is the principal amount (the initial amount of money).\n- r is the annual interest rate (decimal).\n- n is the number of times that interest is compounded per year.\n- t is the time the money is invested for in years.\n\nIn this problem, it says the interest is compounded annually, so n = 1. The time t is 3 years, the principal P is $1000, and the"
+ }
+}

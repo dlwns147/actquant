@@ -91,3 +91,4 @@
 {"run_id": "E-0091-h11-kv3", "event": "gpu", "gpu_ids": [6], "where": "local:gpu6", "host": "163f1ef530de", "code_rev": "3d52c8a26583592b", "t": 1796934673}
 {"run_id": "E-0091-h11-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796934673, "end": 1796936923}
 {"run_id": "E-0091-h11-kv3", "event": "end", "status": "done", "rc": 0, "start": 1796934673, "end": 1796937464}
+{"run_id": "E-0091-h11-kv2p", "event": "end", "status": "done", "rc": 0, "start": 1796934673, "end": 1796939116}

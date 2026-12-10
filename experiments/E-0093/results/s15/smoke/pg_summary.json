@@ -1,32 +1,32 @@
 {
  "p": 1792,
- "L": 200,
- "S": 64,
- "Sa": "0,50",
- "M": 120,
- "ntok": 200,
+ "L": 260,
+ "S": 100,
+ "Sa": "0,100",
+ "M": 240,
+ "ntok": 260,
  "test_prompt_lens": [
-  70,
-  86
+  348,
+  929
  ],
  "known_answer_static_vs_sw": [
   {
-   "test": 0,
-   "n": 200,
+   "test": 3,
+   "n": 260,
    "bitwise": true,
    "first_diff": null,
    "switches": []
   },
   {
-   "test": 1,
-   "n": 200,
+   "test": 4,
+   "n": 260,
    "bitwise": true,
    "first_diff": null,
    "switches": []
   },
   {
-   "test": 1,
-   "n": 200,
+   "test": 4,
+   "n": 260,
    "bitwise": true,
    "first_diff": null,
    "switches": []
@@ -35,29 +35,29 @@
  "storage": {
   "0": {
    "S": 0,
-   "M": 120,
+   "M": 240,
    "n": 72,
-   "k_exact_min": null,
+   "k_exact_min": 1.0,
    "v_exact_min": 1.0,
-   "k_maxabs": null,
+   "k_maxabs": 0.0,
    "v_maxabs": 0.0,
-   "k_exact_requant_min": null,
-   "v_exact_requant_min": null,
-   "k_exact_after_min": null,
+   "k_exact_requant_min": 1.0,
+   "v_exact_requant_min": 1.0,
+   "k_exact_after_min": 1.0,
    "v_exact_after_min": 1.0,
    "n_switched": 2
   },
-  "50": {
-   "S": 50,
-   "M": 120,
+  "100": {
+   "S": 100,
+   "M": 240,
    "n": 72,
-   "k_exact_min": null,
+   "k_exact_min": 1.0,
    "v_exact_min": 1.0,
-   "k_maxabs": null,
+   "k_maxabs": 0.0,
    "v_maxabs": 0.0,
-   "k_exact_requant_min": null,
-   "v_exact_requant_min": null,
-   "k_exact_after_min": null,
+   "k_exact_requant_min": 1.0,
+   "v_exact_requant_min": 1.0,
+   "k_exact_after_min": 1.0,
    "v_exact_after_min": 1.0,
    "n_switched": 2
   }
@@ -67,14 +67,14 @@
    "all_bitwise": true,
    "per_prompt": [
     {
-     "test": 0,
-     "n": 200,
+     "test": 3,
+     "n": 260,
      "n_diff_steps": 0,
      "first_diff_step": null
     },
     {
-     "test": 1,
-     "n": 200,
+     "test": 4,
+     "n": 260,
      "n_diff_steps": 0,
      "first_diff_step": null
     }
@@ -84,8 +84,8 @@
    "all_bitwise": true,
    "per_prompt": [
     {
-     "test": 0,
-     "n": 200,
+     "test": 3,
+     "n": 260,
      "n_diff_steps": 0,
      "first_diff_step": null
     }
@@ -96,85 +96,132 @@
   "1": [
    [
     0,
-    134
+    448
    ],
    [
     0,
-    150
+    1029
    ]
   ],
   "8": [
    [
     0,
-    134
+    448
    ],
    [
     1,
-    150
+    1029
    ]
   ]
  },
  "packed_vs_fake": [
   {
-   "test": 0,
-   "prompt_len": 70,
-   "max_gap": 2.09375,
-   "median_gap": 0.375,
+   "test": 3,
+   "prompt_len": 348,
+   "max_gap": 16.03125,
+   "median_gap": 0.828125,
    "pre_switch_max_median": [
-    0.5703125,
-    0.3046875
-   ],
-   "post_switch_max_median": [
-    2.09375,
+    2.25,
     0.375
    ],
-   "argmax_agree_pre": 1.0,
+   "post_switch_max_median": [
+    16.03125,
+    1.125
+   ],
+   "argmax_agree_pre": 0.9900990099009901,
    "argmax_agree_post": 1.0,
-   "n_disagree": 0,
-   "fake_margin_at_disagree": [],
-   "packed_margin_at_disagree": [],
+   "n_disagree": 1,
+   "fake_margin_at_disagree": [
+    0.0
+   ],
+   "packed_margin_at_disagree": [
+    0.25
+   ],
    "nan_steps": 0,
    "fake_switch": [
     [
      0,
-     134
+     448
     ]
    ]
   },
   {
-   "test": 1,
-   "prompt_len": 86,
-   "max_gap": 2.86328125,
-   "median_gap": 0.39453125,
+   "test": 4,
+   "prompt_len": 929,
+   "max_gap": 5.8125,
+   "median_gap": 0.78125,
    "pre_switch_max_median": [
-    0.5625,
+    1.9375,
     0.3125
    ],
    "post_switch_max_median": [
-    2.86328125,
+    5.8125,
+    1.03125
+   ],
+   "argmax_agree_pre": 0.9900990099009901,
+   "argmax_agree_post": 0.9748427672955975,
+   "n_disagree": 5,
+   "fake_margin_at_disagree": [
+    0.25,
+    0.0,
+    0.0,
+    0.0,
     0.5
    ],
-   "argmax_agree_pre": 1.0,
-   "argmax_agree_post": 1.0,
-   "n_disagree": 0,
-   "fake_margin_at_disagree": [],
-   "packed_margin_at_disagree": [],
+   "packed_margin_at_disagree": [
+    0.0,
+    0.25,
+    0.25,
+    0.75,
+    0.5
+   ],
    "nan_steps": 0,
    "fake_switch": [
     [
      0,
-     150
+     1029
     ]
    ]
   }
  ],
- "disagree_examples": [],
+ "disagree_examples": [
+  {
+   "test": 3,
+   "step": 4,
+   "after_switch": false,
+   "ctx": "<think>\nOkay,",
+   "fake_tok": " let",
+   "packed_tok": " so",
+   "fake_margin": 0.0,
+   "packed_margin": 0.25
+  },
+  {
+   "test": 4,
+   "step": 19,
+   "after_switch": false,
+   "ctx": " to solve problem 10. Let me read it again",
+   "fake_tok": ".",
+   "packed_tok": " carefully",
+   "fake_margin": 0.25,
+   "packed_margin": 0.0
+  },
+  {
+   "test": 4,
+   "step": 133,
+   "after_switch": true,
+   "ctx": "15, then 10, etc.), but the",
+   "fake_tok": " actual",
+   "packed_tok": " problem",
+   "fake_margin": 0.0,
+   "packed_margin": 0.25
+  }
+ ],
  "fake_text": {
-  "0": "<think>\nOkay, so I need to find the value of (a - 1)(b - 1) where a and b are the solutions to the quadratic equation x\u00b2 - 5x + 9 = 0. Hmm, let me think about how to approach this. \n\nFirst, I remember that for a quadratic equation of the form x\u00b2 + px + q = 0, the sum of the roots is -p and the product is q. Wait, actually, let me recall the exact formulas. If the equation is ax\u00b2 + bx + c = 0, then the sum of the roots is -b/a and the product is c/a. In this case, the equation is x\u00b2 - 5x + 9 = 0, so the coefficients are a = 1, b = -5, c = 9. Therefore, the sum of the roots, which are a and b, should be -(-5)/1 = 5",
-  "1": "<think>\nOkay, so Mr. Madoff invested $1000 in a fund that compounds annually at a constant interest rate. After three years, his investment grew to $1225. I need to find the annual interest rate as a percentage, rounded to the nearest integer. Alright, let me think about how to approach this.\n\nFirst, I remember that compound interest is calculated using the formula:\n\nA = P(1 + r/n)^(nt)\n\nWhere:\n- A is the amount of money accumulated after n years, including interest.\n- P is the principal amount (the initial amount of money).\n- r is the annual interest rate (decimal).\n- n is the number of times that interest is compounded per year.\n- t is the time the money is invested for in years.\n\nIn this problem, it says the interest is compounded annually, so n = 1. The time t is 3 years, the principal P is $1000, and the"
+  "3": "<think>\nOkay, so I need to solve problem 5. Let me read it again to make sure I understand.\n\nThe equation given is y = -4.9t\u00b2 - 3.5t + 2.4, where y is the height in meters and t is the time in seconds. The question is asking when the ball will hit the ground. That means I need to find the time t when the height y is 0, right? Because when the ball hits the ground, its height is zero.\n\nSo, I need to solve the equation -4.9t\u00b2 - 3.5t + 2.4 = 0. Let me write that down:\n\n-4.9t\u00b2 - 3.5t + 2.4 = 0\n\nHmm, quadratic equation. To solve for t, I can use the quadratic formula. But first, maybe I should rearrange the equation to make it look more standard. Let me multiply both sides by -1 to make the coefficient of t\u00b2 positive. That might make it easier to handle.\n\nMultiplying by -1:\n\n4.9t\u00b2 + 3.5t - 2.4 = 0\n\nOkay, so now the equation is 4.9t",
+  "4": "<think>\nOkay, so I need to solve problem 10. Let me read it again. \n\nProblem 10: The dartboard below has a radius of 6 inches. Each of the concentric circles has a radius two inches less than the next larger circle. If nine darts land randomly on the target, how many darts would we expect to land in a non-shaded region?\n\nFirst, let me visualize the dartboard. The Asymptote code shows a circle with radius 20 units (since the first circle is drawn with radius 20, then 15, then 10, etc.), but the actual problem says the radius is 6 inches. Wait, maybe the Asymptote code is just for illustration, and the actual problem has a radius of 6 inches. Let me check the problem statement again. \n\nYes, the dartboard has a radius of 6 inches. Each concentric circle has a radius two inches less than the next larger circle. So starting from the outermost circle, each subsequent circle is 2 inches smaller. Let me figure out how many concentric circles there are. \n\nThe radius is 6 inches. If each circle is 2 inches less than the next, then starting from the"
  },
  "fake_text_after_switch": {
-  "0": " for a quadratic equation of the form x\u00b2 + px + q = 0, the sum of the roots is -p and the product is q. Wait, actually, let me recall the exact formulas. If the equation is ax\u00b2 + bx + c = 0, then the sum of the roots is -b/a and the product is c/a. In this case, the equation is x\u00b2 - 5x + 9 = 0, so the coefficients are a = 1, b = -5, c = 9. Therefore, the sum of the roots, which are a and b, should be -(-5)/1 = 5",
-  "1": " about how to approach this.\n\nFirst, I remember that compound interest is calculated using the formula:\n\nA = P(1 + r/n)^(nt)\n\nWhere:\n- A is the amount of money accumulated after n years, including interest.\n- P is the principal amount (the initial amount of money).\n- r is the annual interest rate (decimal).\n- n is the number of times that interest is compounded per year.\n- t is the time the money is invested for in years.\n\nIn this problem, it says the interest is compounded annually, so n = 1. The time t is 3 years, the principal P is $1000, and the"
+  "3": " ground, its height is zero.\n\nSo, I need to solve the equation -4.9t\u00b2 - 3.5t + 2.4 = 0. Let me write that down:\n\n-4.9t\u00b2 - 3.5t + 2.4 = 0\n\nHmm, quadratic equation. To solve for t, I can use the quadratic formula. But first, maybe I should rearrange the equation to make it look more standard. Let me multiply both sides by -1 to make the coefficient of t\u00b2 positive. That might make it easier to handle.\n\nMultiplying by -1:\n\n4.9t\u00b2 + 3.5t - 2.4 = 0\n\nOkay, so now the equation is 4.9t",
+  "4": " with radius 20 units (since the first circle is drawn with radius 20, then 15, then 10, etc.), but the actual problem says the radius is 6 inches. Wait, maybe the Asymptote code is just for illustration, and the actual problem has a radius of 6 inches. Let me check the problem statement again. \n\nYes, the dartboard has a radius of 6 inches. Each concentric circle has a radius two inches less than the next larger circle. So starting from the outermost circle, each subsequent circle is 2 inches smaller. Let me figure out how many concentric circles there are. \n\nThe radius is 6 inches. If each circle is 2 inches less than the next, then starting from the"
  }
 }

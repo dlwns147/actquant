@@ -1,0 +1,75 @@
+START 1796938294 163f1ef530de GPUS=6
+[acc] test prompt lengths [70, 86, 118, 348, 929, 1350, 2287, 3070] p 3072 L 1024 S 384
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2515  rotated 0.251 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:01,  6.50it/s]Loading weights:   1%|          | 2/399 [00:00<01:07,  5.89it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 50.02it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 84.71it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 106.61it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 107.98it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 129.80it/s]Loading weights:  24%|██▍       | 95/399 [00:00<00:02, 126.32it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 139.09it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:01, 135.18it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 142.83it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 137.92it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 141.62it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 136.49it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 142.44it/s]Loading weights:  57%|█████▋    | 228/399 [00:01<00:01, 137.24it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 143.49it/s]Loading weights:  65%|██████▌   | 261/399 [00:02<00:00, 138.95it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 145.54it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 140.50it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 149.43it/s]Loading weights:  82%|████████▏ | 328/399 [00:02<00:00, 144.81it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 143.33it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 127.04it/s]Loading weights:  94%|█████████▍| 376/399 [00:02<00:00, 140.39it/s]Loading weights:  98%|█████████▊| 391/399 [00:03<00:00, 126.57it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 127.24it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 73.00it/s]pseudo weight quantization...: 17it [00:00, 78.67it/s]pseudo weight quantization...: 25it [00:00, 78.29it/s]pseudo weight quantization...: 33it [00:00, 77.92it/s]pseudo weight quantization...: 36it [00:00, 77.51it/s]
+[acc] ref(fake93pg) test 0 len 70 switch [(0, 454)] 90s
+[acc] ref(fake93pg) test 1 len 86 switch [(0, 470)] 167s
+[acc] ref(fake93pg) test 2 len 118 switch [(0, 502)] 245s
+[acc] ref(fake93pg) test 3 len 348 switch [(0, 732)] 324s
+[acc] ref(fake93pg) test 4 len 929 switch [(0, 1313)] 404s
+[acc] ref(fake93pg) test 5 len 1350 switch [(0, 1734)] 483s
+[acc] ref(fake93pg) test 6 len 2287 switch [(0, 2671)] 562s
+[acc] ref(fake93pg) test 7 len 3070 switch [(0, 3454)] 643s
+[e93x] step 500 active 1 queue 0 maxlen 569 tok 500 57 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1069 tok 1000 58 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 18s
+[e93x] step 500 active 1 queue 0 maxlen 569 tok 500 51 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1069 tok 1000 51 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 20s
+[e93x] step 500 active 1 queue 0 maxlen 585 tok 500 58 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1085 tok 1000 59 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 17s
+[e93x] step 500 active 1 queue 0 maxlen 585 tok 500 51 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1085 tok 1000 51 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 20s
+[e93x] step 500 active 1 queue 0 maxlen 617 tok 500 58 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1117 tok 1000 59 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 17s
+[e93x] step 500 active 1 queue 0 maxlen 617 tok 500 50 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1117 tok 1000 51 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 20s
+[e93x] step 500 active 1 queue 0 maxlen 3569 tok 500 54 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 4069 tok 1000 57 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 18s
+[e93x] step 500 active 1 queue 0 maxlen 3569 tok 500 48 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 4069 tok 1000 50 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s
+[acc] known answer (pg s>=L vs sw w4kv4) [{"test": 0, "n": 1024, "bitwise": true, "first_diff": null, "switches": []}, {"test": 1, "n": 1024, "bitwise": true, "first_diff": null, "switches": []}, {"test": 2, "n": 1024, "bitwise": true, "first_diff": null, "switches": []}, {"test": 7, "n": 1024, "bitwise": true, "first_diff": null, "switches": []}]
+[acc] storage S=0 test 0 done 814s
+[acc] storage S=0 test 1 done 831s
+[acc] storage S=0 test 2 done 850s
+[acc] storage S=0 test 3 done 869s
+[acc] storage S=0 test 4 done 889s
+[acc] storage S=0 test 5 done 908s
+[acc] storage S=0 test 6 done 928s
+[acc] storage S=0 test 7 done 948s
+[acc] storage {"S": 0, "M": 400, "n": 288, "k_exact_min": 1.0, "v_exact_min": 0.9999999403953552, "k_maxabs": 0.0, "v_maxabs": 0.0, "k_exact_requant_min": 1.0, "v_exact_requant_min": 1.0, "k_exact_after_min": 1.0, "v_exact_after_min": 1.0, "n_switched": 8}
+[acc] storage S=200 test 0 done 962s
+[acc] storage S=200 test 1 done 976s
+[acc] storage S=200 test 2 done 990s
+[acc] storage S=200 test 3 done 1003s
+[acc] storage S=200 test 4 done 1018s
+[acc] storage S=200 test 5 done 1032s
+[acc] storage S=200 test 6 done 1047s
+[acc] storage S=200 test 7 done 1061s
+[acc] storage {"S": 200, "M": 400, "n": 288, "k_exact_min": 1.0, "v_exact_min": 0.9999999403953552, "k_maxabs": 0.0, "v_maxabs": 0.0, "k_exact_requant_min": 1.0, "v_exact_requant_min": 1.0, "k_exact_after_min": 1.0, "v_exact_after_min": 1.0, "n_switched": 8}
+[e93x] step 500 active 1 queue 0 maxlen 569 tok 500 48 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1069 tok 1000 49 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s
+[e93x] step 500 active 1 queue 0 maxlen 585 tok 500 49 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1085 tok 1000 49 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s
+[e93x] step 500 active 1 queue 0 maxlen 617 tok 500 48 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1117 tok 1000 49 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s
+[e93x] step 500 active 1 queue 0 maxlen 847 tok 500 48 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1347 tok 1000 49 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s
+[e93x] step 500 active 1 queue 0 maxlen 1428 tok 500 48 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1928 tok 1000 49 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 21s

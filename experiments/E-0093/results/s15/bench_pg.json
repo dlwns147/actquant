@@ -1,0 +1,142 @@
+{
+ "B": 24,
+ "p": 832,
+ "L": 16384,
+ "s": 12416,
+ "weights": {
+  "packed_linears": 3635675136,
+  "fake_linears_kept": 0,
+  "other_params": 2489936384,
+  "total": 6125611520,
+  "allocated_after_build": 6159217664
+ },
+ "kv_bytes": {
+  "arena_bytes": 12513705984,
+  "arena_per_row": 521404416.0,
+  "raw_per_row": 38928384.0,
+  "raw_rows": 32,
+  "T4": 13312,
+  "T2": 17280,
+  "Wrow": [
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864,
+   3620864
+  ]
+ },
+ "formula_kv_per_row": {
+  "kv4_per_token": 39168.0,
+  "kv2_per_token": 20736.0,
+  "kv4_ps": 518897664.0,
+  "kv2_pL": 356990976.0,
+  "max": 518897664.0
+ },
+ "allocated_after_alloc": 19949467648,
+ "switch": {
+  "rows": 24,
+  "nlen": 13248,
+  "step_with_switch_s": 2.291792154312134,
+  "per_row_s": 0.09549133976300557
+ },
+ "peak_alloc": 20587555328,
+ "peak_reserved": 21653094400,
+ "memory": {
+  "weights": 6159217664,
+  "arena": 12513705984,
+  "formula_kv": 12453543936.0,
+  "arena_over_formula": 1.0048309178743962,
+  "fixed_alloc_non_arena": 1276544000,
+  "raw_sink_ring": 1245708288.0,
+  "peak_over_W_plus_formula": 1.1060989105453325,
+  "peak_over_W_plus_formula_plus_fixed": 1.0351067926675128,
+  "transient_above_alloc": 638087680,
+  "static_kv4_pL": 16183590912.0,
+  "static_kv2_pL": 8567783424.0
+ },
+ "runs": [
+  {
+   "tag": "kv4_ctx_p",
+   "ctx_end": 872,
+   "phases": [
+    0
+   ],
+   "sec_per_step": 0.022096849977970123,
+   "tok_per_s": 1086.1276618127588
+  },
+  {
+   "tag": "kv4_ctx_p+s-48",
+   "ctx_end": 13240,
+   "phases": [
+    0
+   ],
+   "sec_per_step": 0.04230603575706482,
+   "tok_per_s": 567.2949396113571,
+   "gpu_ms_per_step": {
+    "other": 9.5,
+    "gemm": 6.9,
+    "attn": 23.79
+   }
+  },
+  {
+   "tag": "kv2_ctx_p+L-48",
+   "ctx_end": 17207,
+   "phases": [
+    1
+   ],
+   "sec_per_step": 0.047804564237594604,
+   "tok_per_s": 502.0441119537672,
+   "gpu_ms_per_step": {
+    "other": 9.49,
+    "gemm": 6.89,
+    "attn": 28.24
+   }
+  },
+  {
+   "tag": "mixed_half_kv2_16K_half_kv4",
+   "ctx_end": 17167,
+   "phases": [
+    0,
+    1
+   ],
+   "sec_per_step": 0.05172143131494522,
+   "tok_per_s": 464.0242814213275,
+   "gpu_ms_per_step": {
+    "other": 9.52,
+    "gemm": 6.9,
+    "attn": 26.05
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "p": 3072,
+ "L": 1024,
+ "S": 384,
+ "Sa": "0,200",
+ "M": 400,
+ "ntok": 1024,
+ "test_prompt_lens": [
+  70,
+  86,
+  118,
+  348,
+  929,
+  1350,
+  2287,
+  3070
+ ],
+ "known_answer_static_vs_sw": [
+  {
+   "test": 0,
+   "n": 1024,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  },
+  {
+   "test": 1,
+   "n": 1024,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  },
+  {
+   "test": 2,
+   "n": 1024,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  },
+  {
+   "test": 7,
+   "n": 1024,
+   "bitwise": true,
+   "first_diff": null,
+   "switches": []
+  }
+ ],
+ "storage": {
+  "0": {
+   "S": 0,
+   "M": 400,
+   "n": 288,
+   "k_exact_min": 1.0,
+   "v_exact_min": 0.9999999403953552,
+   "k_maxabs": 0.0,
+   "v_maxabs": 0.0,
+   "k_exact_requant_min": 1.0,
+   "v_exact_requant_min": 1.0,
+   "k_exact_after_min": 1.0,
+   "v_exact_after_min": 1.0,
+   "n_switched": 8
+  },
+  "200": {
+   "S": 200,
+   "M": 400,
+   "n": 288,
+   "k_exact_min": 1.0,
+   "v_exact_min": 0.9999999403953552,
+   "k_maxabs": 0.0,
+   "v_maxabs": 0.0,
+   "k_exact_requant_min": 1.0,
+   "v_exact_requant_min": 1.0,
+   "k_exact_after_min": 1.0,
+   "v_exact_after_min": 1.0,
+   "n_switched": 8
+  }
+ }
+}

@@ -146,3 +146,11 @@
 {"run_id": "E-0093-s15lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T21:03:06+00:00", "where": "local:gpu(first empty GPU, chosen by the lane; see log)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "dynamic", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15lane.log", "cmd": "bash code/lane93pg.sh", "code_rev": "a416322f9fb906772b13202741383ab4c0fd84fbbca0f4225ae3e70043da5ae0", "status": "running"}
 {"run_id": "E-0093-s15lane", "event": "submitted", "pid": 693240, "host": "163f1ef530de"}
 {"run_id": "E-0093-s15lane", "status": "failed", "rc": 3, "start": 1796936586, "end": 1796937333}
+{"run_id": "E-0093-s15smoke2", "exp": "E-0093", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15smoke2.log", "cmd": "bash code/lane93pg2.sh 6 smoke", "code_rev": "8a73b13ccc61ddf28e171a738aa485a3d55e7c1d64e6fcd49a0bbe196229c9d6", "status": "running"}
+{"run_id": "E-0093-s15smoke2", "event": "submitted", "pid": 694747, "host": "163f1ef530de"}
+{"run_id": "E-0093-s15smoke2", "status": "done", "rc": 0, "start": 1796938065, "end": 1796938264}
+{"run_id": "E-0093-s15accept", "exp": "E-0093", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15accept.log", "cmd": "bash code/lane93pg2.sh 6 accept", "code_rev": "8a73b13ccc61ddf28e171a738aa485a3d55e7c1d64e6fcd49a0bbe196229c9d6", "status": "running"}
+{"run_id": "E-0093-s15accept", "event": "submitted", "pid": 695329, "host": "163f1ef530de"}
+{"run_id": "E-0093-s15bench", "exp": "E-0093", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": [7], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15bench.log", "cmd": "bash code/lane93pg2.sh 7 bench", "code_rev": "8a73b13ccc61ddf28e171a738aa485a3d55e7c1d64e6fcd49a0bbe196229c9d6", "status": "running"}
+{"run_id": "E-0093-s15bench", "event": "submitted", "pid": 695334, "host": "163f1ef530de"}
+{"run_id": "E-0093-s15bench", "status": "done", "rc": 0, "start": 1796938294, "end": 1796938387}

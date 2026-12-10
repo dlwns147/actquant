@@ -1,6 +1,95 @@
-status: smoke_pending   # call exec_15 (step 15, Q-038): engine93pg (progressive KV4 -> KV2 for E-0094 arm 6) + fake93pg built; kernel unit test passes on CPU (Triton interpreter, bitwise). All 8 GPUs were taken (E-0094 lanes 0-4, E-0091 5-7), so nothing has run on a GPU yet. Lane E-0093-s15lane (pid 693240) waits for an empty GPU in a sleep-300 loop, then runs: smoke (gated) -> acceptance (a) / (b) -> bench (c) / (d). See "Step 15".
+status: running   # call exec_16 (step 15 fix): the smoke failure was the check's coverage (prompts too short to complete a K group; fk = 128), not the engine. With the check fixed, the smoke PASSES: K and V storage exact at s 0 / 100, both re-quantized and after-switch. Bench (c) / (d) done on GPU 7. Full acceptance: (k) bitwise 4 / 4 and (a) exact (K and V max |diff| 0 at s 0 / 200, 8 prompts) are done; (b) / (g) are still running as E-0093-s15accept (GPU 6, pid 695329). (c): arena / formula 1.0048, but total peak / (W + formula) 1.106. (d): pg 567 / 502 tok/s vs sw 612 / 594. See "Step 15 fix".
 
 # Report E-0093
+
+## Step 15 fix (call exec_16): K coverage of check (a); full acceptance on GPUs 6 / 7 — status: running (acceptance pending; smoke, (c) and (d) done)
+
+### Cause of the exec_15 smoke FAIL: the check's coverage, not the engine
+- SINK = 8 and kg = 128 give fk = 128. K positions [0, 128) are the bf16 K sink, so the first packed K group is [128, 256). It exists only once N ≥ 256.
+- The exec_15 smoke used prompts of 70 / 86 tokens with M 120, so N = 190 / 206 and ke = 128 = fk. Check (a) had no K group to compare, and every K field was None (`results/s15/smoke_exec15_fail/pg_storage_per.json`: k_n missing on all 72 rows of each s). V was compared and matched exactly.
+- Engine: **unchanged** (`engine93pg.py`, `fake93pg.py` untouched).
+
+### Changes (all in `code/`)
+- `accept93pg.py`: new `--tests i,j` selects test prompts by index. Without the flag the run is the same as before.
+- `check93pg.py`: an (a) row now fails unless all four coverage fields are non-None: K re-quantized, K after switch, V re-quantized, V after switch. A run without K groups can no longer pass.
+- `lane93pg2.sh` (new): lane on a given GPU (6 / 7) with lock `results/logs/gpu<G>.lock`, in modes smoke / accept / bench. The commands are those of `lane93pg.sh`.
+- Code hash: `8a73b13ccc61ddf28e171a738aa485a3d55e7c1d64e6fcd49a0bbe196229c9d6`. Smoke, accept and bench all run this hash.
+
+### Smoke (E-0093-s15smoke2, GPU 6, 195 s, rc 0): PASS. Details in `results/s15/smoke/smoke.md`
+- **Setup:** tests 3 / 4 (348 / 929 tokens), M 240, s ∈ {0, 100}, B 1 / 8, ntok 260, switch S 100 for (b) / (g).
+- **(a) storage:** all 36 layers × 2 prompts × 2 s. K max |diff| 0 and V max |diff| 0. Exact fraction 1.0 on each of four regions: K re-quantized, K after switch, V re-quantized, V after switch.
+
+| test | n | s | switch at | K re-quantized | K after switch |
+|---|---|---|---|---|---|
+| 3 | 348 | 0 | 348 | [128, 256) (prefill) | [256, 512) |
+| 3 | 348 | 100 | 448 | [128, 384) (prefill) | [384, 512) |
+| 4 | 929 | 0 | 929 | [128, 896) (prefill) | [896, 1152) |
+| 4 | 929 | 100 | 1029 | [128, 896) (prefill) + [896, 1024) (quantized in decode at KV4, then re-quantized) | [1024, 1152) |
+
+- **(k) known answer:** pg with s ≥ L vs engine93sw w4kv4, B 1, forced. Bitwise on 3 / 3 runs (predicted difference 0, observed 0).
+- **(b):** B 1 vs B 8 bitwise; B 1 graph vs no-graph bitwise. No NaN steps.
+- **(g) packed vs fake93pg logits, max / median |diff|:**
+
+| test | before switch | after switch | argmax agreement before / after |
+|---|---|---|---|
+| 3 | 2.25 / 0.375 | 16.03 / 1.125 | 0.990 / 1.000 |
+| 4 | 1.94 / 0.31 | 5.81 / 1.03 | 0.990 / 0.975 |
+
+### (c) peak memory vs formula, (d) speed (E-0093-s15bench, GPU 7, rc 0, `results/s15/bench_pg.json`, `bench_sw_*.json`)
+Setup: B 24, p 832, L 16,384, s 12,416. T4 = 13,312 and T2 = 17,280.
+
+- **Memory:**
+
+| quantity | bytes | ratio |
+|---|---|---|
+| weights (allocated after build) | 6.159 G | |
+| arena (packed KV, both phases) | 12.514 G | arena / formula B·max(KV4(p+s), KV2(p+L)) = **1.0048** |
+| formula KV (B × 518.9 MB) | 12.454 G | |
+| fixed non-arena (sink / ring 32 rows, masks; as every engine93 engine) | 1.277 G | |
+| peak allocated (alloc → KV4 at p+s → switch of 24 rows → KV2 at p+L) | 20.588 G | peak / (W + formula) = **1.106**; peak / (W + formula + fixed) = **1.035** |
+| transient above post-alloc | 0.638 G | |
+| static KV4 at p+L / static KV2 at p+L, for reference | 16.18 G / 8.57 G | |
+
+- The 1 % criterion holds for the arena (0.48 %). It does not hold for the total peak: +10.6 % over W + formula, or +3.5 % with the fixed raw buffers counted. The remainder is the 0.64 GB transient (activations, workspace, graph pool, switch temporaries).
+
+- **Speed, B 24, tok/s (GPU ms per step: other / gemm / attn):**
+
+| state | engine93pg | engine93sw |
+|---|---|---|
+| all rows KV4, ctx 13,240 (pg) / 13,376 (sw w4kv4) | 567 (9.50 / 6.90 / 23.79) | 612 (7.10 / 6.72 / 23.50) |
+| all rows KV2, ctx 17,207 (pg) / 16,384 (sw w4kv2) | 502 (9.49 / 6.89 / 28.24) | 594 (7.14 / 6.76 / 25.21) |
+| half KV2 at 16K, half KV4, ctx 17,167 | 464 (9.52 / 6.90 / 26.05) | — |
+| sw w4kv4 at 16,384, for reference | — | 542 (6.86 / 6.55 / 27.93) |
+
+- Compared with sw, "other" is higher by about 2.4 ms per step in every state. The pg contexts are not the same as the sw contexts (17,207 vs 16,384).
+- The switch step (all 24 rows re-quantize 13,248 positions) takes 2.29 s, which is 0.095 s per row.
+
+### Full acceptance (E-0093-s15accept, GPU 6, pid 695329, log `results/logs/E-0093-s15accept.log`): running
+- **Done so far (from the log, at about 1,000 s):**
+  - **(k) known answer:** pg with s ≥ L vs sw w4kv4, B 1, 1,024 forced tokens. Bitwise on 4 / 4 prompts (0, 1, 2, 7).
+  - **(a) storage, M 400, 8 prompts × 36 layers = 288 rows per s, all 8 switched:**
+    - s = 0 and s = 200: K max |diff| 0 and V max |diff| 0.
+    - Exact fraction min 1.0 on K re-quantized, K after switch, V re-quantized and V after switch.
+    - v_exact_min prints as 0.99999994. This is float32 rounding of the mean, since V max |diff| is 0.
+  - **(a) passes.**
+- **Pending at hand-over:**
+  - (b) B 1 vs 8 vs 24 bitwise, and graph vs no-graph;
+  - (g) packed vs fake logits.
+- The next call reads `python code/check93pg.py results/s15` once the log ends with EXIT, fills in (b) / (g) and the examples, and sets the status.
+- Command: `accept93pg.py --ntest 8 --ntok 1024 --M 400 --S 384 --Sa 0,200 --Bs 1,8,24 --nog 2`, then `check93pg.py results/s15`. Prompts 3-7 are > 128 tokens, so K is covered. The new coverage rule applies.
+- Outputs: `results/s15/pg_summary.json`, `pg_storage_per.json`, `pg_steps.json`. `python code/check93pg.py results/s15` prints the table.
+
+### Calls
+- 2026-12-10 · exec_16 (step 15 fix):
+  - Diagnosed the K-None failure (coverage).
+  - Edited `code/accept93pg.py` (`--tests`) and `code/check93pg.py` (coverage rule); added `code/lane93pg2.sh`.
+  - Moved the failed exec_15 smoke to `results/s15/smoke_exec15_fail/`.
+  - Ran smoke2 (pass) and bench on GPU 7; launched the acceptance on GPU 6.
+  - Wrote `results/s15/smoke/*`, `results/s15/bench_*.json`, jobs.jsonl lines and this section. Nothing outside E-0093 was changed.
+
+### Cleanup
+- Left on purpose: Triton caches `/SSD/actquant_rloop/E-0093/triton16_6` (used by the running acceptance) and `triton16_7`, plus `triton15` from exec_15. The next call deletes all three after the acceptance ends.
+- Left on purpose: `results/s15/smoke_exec15_fail/` (the evidence for the failure).
 
 ## Step 15 (call exec_15, PI decision Q-038): engine93pg — progressive KV (E-0089 arm 6) in the packed engine — status: smoke_pending
 New files only, all in `code/`: `engine93pg.py` (subclass of engine93sw), `fake93pg.py` (subclass of fake93k3), `unit93pg.py`, `accept93pg.py`, `check93pg.py`, `bench93pg.py`, `lane93pg.sh`. No existing engine and nothing outside E-0093 was edited.
