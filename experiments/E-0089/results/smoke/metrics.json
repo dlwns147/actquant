@@ -1,0 +1,76 @@
+{
+ "metrics": {
+  "B_hi/fp16": {
+   "budget": "B_hi",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 3,
+   "acc": 1.0,
+   "cap_rate": 0.0,
+   "tokens_mean": 5591.666666666667,
+   "tokens_median": 5670.0,
+   "acc_finished_all": 1.0,
+   "n_finished_all": 3,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 3
+   },
+   "per_level": {
+    "Level 2": 1.0,
+    "Level 3": 1.0,
+    "Level 4": 1.0
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "intermediate_algebra": 1.0,
+    "precalculus": 1.0
+   },
+   "lower_than_uniform": null
+  },
+  "B_hi/w4kv2": {
+   "budget": "B_hi",
+   "rule": "uniform",
+   "memory_bytes": 6547314688,
+   "slack_bytes": 0,
+   "n": 3,
+   "acc": 1.0,
+   "cap_rate": 0.0,
+   "tokens_mean": 4355.333333333333,
+   "tokens_median": 4587.0,
+   "acc_finished_all": 1.0,
+   "n_finished_all": 3,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 3,
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "sd": 0.0,
+    "n_for_5pt": 0
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 3
+   },
+   "per_level": {
+    "Level 2": 1.0,
+    "Level 3": 1.0,
+    "Level 4": 1.0
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "intermediate_algebra": 1.0,
+    "precalculus": 1.0
+   },
+   "lower_than_uniform": null
+  }
+ },
+ "short": []
+}

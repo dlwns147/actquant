@@ -1,0 +1,12 @@
+{
+ "fp16": {
+  "budget": "shared",
+  "rule": "fp16"
+ },
+ "w4kv2": {
+  "budget": "B_hi",
+  "rule": "uniform",
+  "memory_bytes": 6547314688,
+  "slack_bytes": 0
+ }
+}

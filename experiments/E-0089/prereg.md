@@ -73,3 +73,4 @@ Review 1: issue 1 accepted (payload-controlled, said so); 2 accepted (tiers with
 no reproduction of PM-KVQ's calibration); 5 accepted (per search / tier rules, Bonferroni, capped = 0).
 Review 2: issues 1-4 accepted (W4+KV2 in every family it fits; per-comparison diagnosis with ties; arm 5 literal rule,
 distinct only at T_lo; arm 6 prompt reservation, latest admissible switch, reuse / infeasible rules).
+- Reviewed: review_3, sha256 08d6ea497c03823e9e654f7a1be5f6e525ccd898d9a689cf03ca0708ab312e27
