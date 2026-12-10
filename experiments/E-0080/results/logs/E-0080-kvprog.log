@@ -74,3 +74,37 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 6.576, 'reserved': 7.07} {'tok_s': 2748.2904, 'unexplained_peak': 0.0013, 'sec': 93.894}
 {'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 6.198} {}
 {'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'shrink'} {'peak': 5.995, 'before': 5.729, 'after': 4.714} {'sec': 0.2201}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill'} {'peak': 7.078, 'reserved': 7.49} {'tok_s': 1022.1802, 'unexplained_peak': 0.0012, 'sec': 248.4415}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'decode'} {'peak': 6.318} {'tok_s': 30.9678, 'ms_step': 129.1663, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.0019}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 6.264, 'before': 6.191, 'after': 6.241} {}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 's8ef', 'phase': 'decode'} {'peak': 6.367} {'tok_s': 25.0075, 'ms_step': 159.9522, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.0018}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'decode'} {'peak': 6.174} {'tok_s': 18.5154, 'ms_step': 216.0367, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.0026}
+{'kv': 'prog', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill'} {'peak': 6.845} {}
+{'kv': 'prog', 'batch': 4, 'phase': 'complete'} {} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 8.571, 'reserved': 9.223} {'tok_s': 10155.0915, 'unexplained_peak': 0.001, 'sec': 11.2936}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 6.687} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'shrink'} {'peak': 6.247, 'before': 5.185, 'after': 4.624} {'sec': 0.2904}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 8.831, 'reserved': 9.604} {'tok_s': 5821.4534, 'unexplained_peak': 0.001, 'sec': 16.8865}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 5.419} {'tok_s': 136.3268, 'ms_step': 117.365, 'unexplained_rest': 0.0016, 'unexplained_peak': 0.0039}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 5.574, 'before': 5.283, 'after': 5.48} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 5.692} {'tok_s': 130.9471, 'ms_step': 122.1867, 'unexplained_rest': 0.0016, 'unexplained_peak': 0.0037}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 4.876} {'tok_s': 94.8359, 'ms_step': 168.7125, 'unexplained_rest': 0.0019, 'unexplained_peak': 0.0076}
+{'kv': 'prog', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 6.404} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 9.821, 'reserved': 10.602} {'tok_s': 7539.5611, 'unexplained_peak': 0.0009, 'sec': 32.5961}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 7.937} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'shrink'} {'peak': 7.497, 'before': 6.435, 'after': 5.374} {'sec': 0.3663}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill'} {'peak': 10.331, 'reserved': 11.01} {'tok_s': 3587.877, 'unexplained_peak': 0.0008, 'sec': 63.9308}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'decode'} {'peak': 6.919} {'tok_s': 135.3919, 'ms_step': 118.1755, 'unexplained_rest': 0.0013, 'unexplained_peak': 0.003}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 7.074, 'before': 6.783, 'after': 6.98} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'decode'} {'peak': 7.192} {'tok_s': 127.6816, 'ms_step': 125.3117, 'unexplained_rest': 0.0012, 'unexplained_peak': 0.0029}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'decode'} {'peak': 6.376} {'tok_s': 90.8035, 'ms_step': 176.2046, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.0058}
+{'kv': 'prog', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill'} {'peak': 7.904} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 12.321, 'reserved': 12.977} {'tok_s': 4912.6324, 'unexplained_peak': 0.0007, 'sec': 103.3873}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 10.437} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'shrink'} {'peak': 9.997, 'before': 8.935, 'after': 6.874} {'sec': 0.7166}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 13.331, 'reserved': 14.076} {'tok_s': 1929.3984, 'unexplained_peak': 0.0007, 'sec': 254.753}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 9.988} {'tok_s': 132.2919, 'ms_step': 120.9447, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 10.074, 'before': 9.783, 'after': 9.98} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 10.192} {'tok_s': 112.401, 'ms_step': 142.3475, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 9.413} {'tok_s': 80.7632, 'ms_step': 198.1101, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.004}
+{'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 10.904} {}

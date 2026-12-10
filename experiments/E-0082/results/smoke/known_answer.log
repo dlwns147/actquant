@@ -1,0 +1,5 @@
+/SSD/actquant_rloop/work/rloop/experiments/E-0082/code/analyze.py:32: RuntimeWarning: Mean of empty slice
+  M["item4"][a] = dict(nll=float(N[a].mean()), excess=ci((N[a] - N["fp"]).mean(1)), flips=float(fl.mean()), flips_low=float((B["margin"] < 1)[fl].mean()), margin=float(np.median(A[a]["margin"])))
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+known answer PASS {'T10': (0.1, 0.1), 'R10': (0.06, 0.06), 'rest10': (0.04, 0.04), 'lam1_gga': (-0.02, -0.0204), 'lam10_gga': (0.01, 0.00993), 'lam1_layer0': (-0.01, -0.01047)} {'lam1': True, 'lam10': False}

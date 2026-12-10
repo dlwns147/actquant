@@ -63,3 +63,15 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 5.692} {'tok_s': 133.2585, 'ms_step': 120.0674, 'unexplained_rest': 0.0016, 'unexplained_peak': 0.0037}
 {'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 4.876} {'tok_s': 96.2857, 'ms_step': 166.1721, 'unexplained_rest': 0.0019, 'unexplained_peak': 0.0076}
 {'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 6.404} {}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill'} {'peak': 10.331, 'reserved': 10.965} {'tok_s': 3571.1261, 'unexplained_peak': 0.0008, 'sec': 64.2307}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'decode'} {'peak': 6.919} {'tok_s': 140.0083, 'ms_step': 114.2789, 'unexplained_rest': 0.0013, 'unexplained_peak': 0.003}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 7.074, 'before': 6.783, 'after': 6.98} {}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'decode'} {'peak': 7.192} {'tok_s': 129.0239, 'ms_step': 124.008, 'unexplained_rest': 0.0012, 'unexplained_peak': 0.0029}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'decode'} {'peak': 6.376} {'tok_s': 92.1888, 'ms_step': 173.5568, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.0058}
+{'kv': '2', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill'} {'peak': 7.904} {}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 13.331, 'reserved': 14.475} {'tok_s': 1950.1111, 'unexplained_peak': 0.0007, 'sec': 252.0472}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 9.988} {'tok_s': 137.8168, 'ms_step': 116.0961, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 10.074, 'before': 9.783, 'after': 9.98} {}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 10.192} {'tok_s': 116.173, 'ms_step': 137.7256, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 9.413} {'tok_s': 85.0302, 'ms_step': 188.1685, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.004}
+{'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 10.904} {}
