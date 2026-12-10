@@ -1,0 +1,5 @@
+# Dispositions (batch 261210-1526-kvdyn2-ef0u)
+- K1 (claude scout; correlated-rounding vs error-energy account of KV2 long-generation failure): Codex gate REJECT, class strong, pattern strawman-rival. Not adopted (reason stands: Gaussian / dither can win by fewer rank reversals at equal RMS without any recurrence effect; the Gaussian control has no 2-bit form; the half-gap bar admits a codec worse than progressive, E-0078).
+  - shown: "Equal tensor-RMS noise approximately reproduces teacher-forced KV4 loss. E-0065's two Jensen corrections recovered -.01 and +.01 accuracy on 2B. E-0078's progressive allocation recovered .108 of a .133 hard-MATH gap at the static-KV2 per-sequence peak. None tested subtractive KV dither."
+  - open: "Does packed subtractive dither beat progressive precision and the strongest fitting two-bit codec at matched peak on hybrid long reasoning? Does recurrence of rounding error itself increase repeat probability after single-step damage to competing rows is held fixed?"
+- K2 = PI-15 (pi15.md): PI reformulation from that open line; sent to both gates (gate2_codex, gate2_claude, blind). Pending.

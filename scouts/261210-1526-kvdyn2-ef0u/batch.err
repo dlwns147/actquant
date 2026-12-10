@@ -1,2 +1,5 @@
 WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
 Reading additional input from stdin...
+WARNING: failed to clean up stale arg0 temp dirs: Cross-device link (os error 18)
+waiting for a slot: load 62 >= 32
+slot free, starting
