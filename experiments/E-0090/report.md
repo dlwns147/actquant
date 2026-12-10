@@ -1,4 +1,4 @@
-status: running        # phase A running (GPUs 0,3,7); phase B launched 2026-12-10 10:02 UTC on GPUs 1,2,4 (waiting for E-0089's lane ends), n = 150
+status: partial (phase B stopped, Q-028)        # phase A (fp, kv4, kv3, kv2 x 200) finalized; phase B stopped by the PI (D-058), no comparison
 
 # Report E-0090
 
@@ -66,6 +66,42 @@ still in its wait loop (no unit had started; cancelled end lines in jobs.jsonl);
   not launched. Files changed: only under experiments/E-0090/ (code/*, results/{items,picks,smoke,logs}/*, jobs.jsonl, report.md);
   raw rows outside the project root at /SSD/actquant_rloop/E-0090/{raw,raw_smoke}.
 - 2026-12-10 exec_2 (fix round) · fixed n = 150 for phase B (arithmetic above); stopped the stale 5-lane launch (pids 511123/142/161/180/199 and their sleeps); launch_b.sh edited (GPUS=(1 2 4), run ids E-0090-B2-g*); launched 3 lanes. Files changed: code/launch_b.sh, jobs.jsonl, report.md, results/logs/E-0090-B-g{1,2,4,5,6}.log (stale, wrote only wait output), results/logs/E-0090-B2-g*.log.
+
+
+## Finalize (exec_3, phase A only, Q-028 / Q-033; 0 GPU-h)
+- Phase A: lanes E-0090-A-g0 / g3 / g7 ended rc 0 (jobs.jsonl); all 4 arms x 200 items present. finalize.sh had exited rc 4 only because the
+  stopped phase-B arms are short; results/tables.md, examples.md, metrics.json, outputs.jsonl, per_unit.jsonl (common 150) and per_unit_A200.jsonl
+  (phase A, 200) are from that run. `finalize.done` NOT written (phase B incomplete). New script code/phaseA_report.py -> results/phaseA_tables.md
+  (phase A on 200: arm table, paired differences with bootstrap 95% and sign test, failure split by level and by output-length bin, per subject, 3 examples per arm).
+- verdict.json: NOT written. The prereg is a measurement with no win / kill rule, and its Use rule needs the phase-B arms. No blind audit packet.
+- Phase B arms, stopped (D-058, Q-028), partial n = 50 of 150 (first shard only), NO comparison made on them:
+  mix25 (acc 76.0 on 50), mix3 (78.0), prog3 (74.0), sens3 (82.0). Their rows in results/tables.md are partial and not evidence; the Use-rule tables there (tier T_3, T_2.5) are void.
+- Phase A, 200 items, cap 32K, capped = 0 (no-rotation hybrid KV, payload KiB/token by formula, not a measured peak):
+
+| arm | acc | finish | cap 32K | tokens mean / median | KV KiB/token | acc vs fp [95% CI] (only-arm / only-fp) |
+|---|---|---|---|---|---|---|
+| fp | 87.0 | 90.5 | 9.5% | 12522 / 9190 | 32.0 | - |
+| kv4 | 65.5 | 67.0 | 32.0% | 18800 / 17267 | 10.02 | -21.5 [-28.0, -15.0] 5/48 |
+| kv3 | 62.5 | 65.0 | 35.0% | 19046 / 18518 | 8.03 | -24.5 [-31.0, -18.0] 3/52 |
+| kv2 | 48.5 | 50.0 | 49.5% | 21668 / 32391 | 6.03 | -38.5 [-45.5, -31.5] 3/80 |
+
+  kv3 vs kv4 -3.0 [-9.0, +2.5] 14/20 p=0.39 (not distinguishable); kv2 vs kv4 -17.0 [-23.5, -10.5]; kv2 vs kv3 -14.0 [-20.0, -8.5].
+- Where it holds / fails (breakdown, results/phaseA_tables.md): the loss is almost all non-finishing, not wrong answers. Accuracy given finish is 96-98% in every arm
+  (post-treatment, labelled); wrong boxed answers 7 / 3 / 5 / 3 (fp / kv4 / kv3 / kv2); no-answer rows 19 / 66 / 70 / 100. Per level, cap 32K: L3 4 / 18 / 24 / 31%, L4 11 / 24 / 31 / 43%,
+  L5 13 / 49 / 47 / 70% (fp / kv4 / kv3 / kv2); L5 accuracy 85 / 49 / 53 / 30. By output-length bin, rows that finish are right at 88-100% in every arm and every bin up to 32K
+  (so within a finished output there is no visible quality drop); the arms differ in how many rows reach the cap (19 / 64 / 70 / 99 of 200). Subjects: intermediate_algebra
+  71 / 42 / 37 / 8, precalculus 71 / 47 / 47 / 35, geometry 90 / 75 / 50 / 40 (n 17-38 each, wide intervals); prealgebra 91 / 89 / 89 / 83 (n 35). The kv3 < kv4 order is not
+  supported in aggregate (p 0.39); it holds in geometry (50 vs 75, n 20) and not in number_theory (59 vs 50, n 22).
+- Failure types in the examples: capped rows end in loops of one token or phrase ("Wait." x many, "pc,pc,...", "。 。 。"), seen in kv4 / kv3 too, with median margin 4.5-7.5 (fp finished rows 4.75-8.1):
+  the signal margins do not separate a looping row from a finishing row. Real examples are in results/phaseA_tables.md (3 per arm). NB: in that file the bracket tag for the fp rows
+  reads "arm wrong/capped, fp correct"; for fp it means fp correct and all three quantized arms wrong (first two), or fp wrong and a quantized arm right (third).
+- Caveat: no rotation (Hadamard) in these arms; this is the reference the PI named in Q-033, not a KIVI+Hadamard result.
+
+## Calls (exec_3)
+- 2026-12-10 exec_3 (phase A finalize) · read finalize outputs, wrote code/phaseA_report.py and results/phaseA_tables.md, updated report.md. Files changed: code/phaseA_report.py (new), results/phaseA_tables.md (new), report.md. Deleted results/.finlock (empty lock file).
+
+## Cleanup (exec_3)
+- Deleted: results/.finlock (0 B). Left on purpose: /SSD/actquant_rloop/E-0090/raw (431 MB, rows behind the tables and the examples; phase-B partial shards included), raw_smoke (1.3 MB, cited in smoke.md), all logs. No background processes of this experiment are running.
 
 ## Breakdown and outputs
 Phase A is running; finalize.sh (run by each lane at its end, also runnable by hand on partial rows) writes results/tables.md (per arm:

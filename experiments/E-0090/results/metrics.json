@@ -120,7 +120,7 @@
    "cap32": 0.5533333333333333,
    "tokens_mean": 23017.773333333334,
    "tokens_median": 32768.0,
-   "sec_per_item": 79.8133798011144,
+   "sec_per_item": 106.60674076080322,
    "types": {
     "correct": 64,
     "cap_open_think": 76,
@@ -955,7 +955,6 @@
  },
  "prompt_reservation": 1414,
  "short": [
-  "kv2: 150 of 200 (all rows)",
   "mix25: 50 of 150 (all rows)",
   "mix3: 50 of 150 (all rows)",
   "prog3: 50 of 150 (all rows)",

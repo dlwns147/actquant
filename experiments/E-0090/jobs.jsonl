@@ -57,3 +57,4 @@
 {"run_id": "E-0090-B2-g4", "event": "end", "status": "cancelled", "rc": null, "end": 1796906396, "note": "PI stop (user D-058: KV = KIVI 2/3/4 + Hadamard for dense and hybrid; these phase-B picks run un-rotated hybrid KV on the slow fake path). Finished units kept as a no-rotation reference; GPUs 1, 2, 4 go to the engine validation lanes."}
 {"run_id": "E-0090-A-g3", "event": "end", "status": "done", "rc": 0, "start": 1796895419, "end": 1796915376}
 {"run_id": "E-0090-A-g7", "event": "end", "status": "done", "rc": 0, "start": 1796895419, "end": 1796915599}
+{"run_id": "E-0090-A-g0", "event": "end", "status": "done", "rc": 0, "start": 1796895419, "end": 1796918892}
