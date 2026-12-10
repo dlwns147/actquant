@@ -1,0 +1,71 @@
+{
+ "inputs": {
+  "rate": 464.4,
+  "tok": 8000,
+  "calib_h": 0.22218382908238304,
+  "score_h": 12.805,
+  "reprice_h": 3.1,
+  "out": "results/gate/gate_exec5_464.4.json"
+ },
+ "rows": [
+  {
+   "branch": "i",
+   "tiers": [
+    "T1",
+    "T24a",
+    "T24c"
+   ],
+   "n": 500,
+   "evaluations": 18,
+   "eval_h": 43.06632213608958,
+   "total_registered": 56.093505965171964,
+   "total_with_reprice": 59.193505965171965,
+   "fits_registered": false,
+   "fits_with_reprice": false
+  },
+  {
+   "branch": "ii",
+   "tiers": [
+    "T1",
+    "T24a",
+    "T24c"
+   ],
+   "n": 300,
+   "evaluations": 18,
+   "eval_h": 25.839793281653748,
+   "total_registered": 38.86697711073613,
+   "total_with_reprice": 41.96697711073613,
+   "fits_registered": true,
+   "fits_with_reprice": false
+  },
+  {
+   "branch": "iii",
+   "tiers": [
+    "T24a",
+    "T1"
+   ],
+   "n": 300,
+   "evaluations": 12,
+   "eval_h": 17.22652885443583,
+   "total_registered": 30.253712683518213,
+   "total_with_reprice": 33.35371268351821,
+   "fits_registered": true,
+   "fits_with_reprice": true
+  },
+  {
+   "branch": "iv",
+   "tiers": [
+    "T24a"
+   ],
+   "n": 300,
+   "evaluations": 7,
+   "eval_h": 10.048808498420902,
+   "total_registered": 23.075992327503286,
+   "total_with_reprice": 26.175992327503288,
+   "fits_registered": true,
+   "fits_with_reprice": true
+  }
+ ],
+ "first_branch_fitting_with_reprice": "iii",
+ "first_branch_fitting_registered": "ii"
+}

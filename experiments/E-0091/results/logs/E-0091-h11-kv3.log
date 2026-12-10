@@ -44,3 +44,17 @@ layout / peak (first attempt per B): B=1 A peak 12.46 GiB layout_codec 8.60 GiB;
 [e91h-kv3] cell A B=20 n=20 323s peak 17.1 GiB layout 11.3 GiB err=None
 [e93h] calls 500 89s
 [e93h] calls 1000 128s
+[e93h] calls 1500 166s
+[e93h] calls 2000 205s
+[e93h] calls 2500 244s
+[e93h] calls 3000 282s
+[e93h] calls 3500 320s
+[e93h] calls 4000 359s
+[e93h] calls 4500 397s
+[e93h] calls 5000 436s
+[e93h] calls 5500 475s
+[e93h] calls 6000 513s
+[e93h] calls 6500 552s
+[e93h] calls 7000 590s
+[e93h] calls 7500 628s
+[e93h] calls 8000 667s

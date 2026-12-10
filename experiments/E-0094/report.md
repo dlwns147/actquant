@@ -1,6 +1,78 @@
-status: running     # exec_4: Q-035 ranking guard PASS (4 / 4 pairs, all on trace 23). The production scorer runs on GPU 2 (E-0094-x4score2), with a second worker waiting for GPU 6 / 0 (x4score6). Tier probe done; arm 2 / 3 J marginals run on GPU 6 (x4tiermarg). Picks, gate and MATH-500: next call (exec_4 §5).
+status: running     # exec_5: scores 36/36, jmarg 36/36, picks written (results/picks). Gate passes at branch (iii) (T24a + T1, n 300) at the measured sp3 rate; MATH-500 NOT launched: no E-0094 sp3 runner exists and arm 6 is unbuilt (exec_5 §4). PI decides.
 
 # Report E-0094
+
+## exec_5 (2026-12-10 ~18:00-19:00 UTC): picks written, gate computed, MATH-500 not launched
+GPU-h this call: about 0.35 (grid J, GPU 0, E-0094-x5grid, 56 pairs). prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
+
+### 1. Step 1: lanes
+- results/scores: 36 `.done`; results/jmarg: 36 `.done`. All scorer lanes ended rc 0 (x4score2, x4score6, x5score1/3/4/5/7 end lines in jobs.jsonl; x4tiermarg rc 0).
+- Measured time (sum of the per-layer seconds in the `.done` files): **scorer 12.81 GPU-h** (exec_2/4 estimates were 10 and 4.5; the layer-0 rate
+  did not hold, because several workers shared the GPUs' time), **j94 marginals 2.55 GPU-h**.
+
+### 2. Step 2: overhead per Q-036 (code/picks94.py `overheads`, edited)
+- Probe rows (6: 3 configs x B 1 / 24) give non_weight = 24.35 GB (cheapest, W4+KV2; kvlayout 20,736 B/token) and 44.89 GB (W4+KV4; 39,168 B/token), equal at B 1 and 24.
+- **Q-036's form (slope fixed at 32 x L x kvlayout bytes/token, L = 17,216) does not fit**: its per-config c would be 12.04 GiB (KV2) and 21.71 GiB (KV4),
+  a 9.7 GiB spread, so there is no single c. The engine's slope is not 32 x 17,216 but 64 x 17,408 = 2 x 32 x Tmax (1,114,112 B per kvlayout byte/token; the factor 2 is
+  not explained here; the probe measures max_memory_allocated, so it may include a transient copy while the buffers are built).
+- **What I used (deviation, decision needed if you disagree): free-slope fit** non_weight = c + 1,114,112 x kvlayout bytes/token over the 6 rows:
+  **c = 1,250,426,880 B = 1.165 GiB**, residual max 3.8e-6 B (2 distinct x values, so the fit is exact). Memory = W formula + const + c + B x 17,216 x kvlayout bytes/token, logical B (1 or 24).
+- Tiers under this formula (GiB; cap = 1.01 x tier, D-056): T1 6.173 (cap 6.235), T24a 18.456 (18.640), T24c 14.101 (14.242). Frozen p1 values were 5.387 / 18.49 / 14.13, so T1 moved by +0.79 GiB; T24a, T24c by -0.03.
+- Per pick, the engine padded peak is `base (30.4 GB dense bf16 W) + c + slope x kvlayout bytes/token`, from the fit, NOT measured per pick (table in section 3).
+
+### 3. Step 3: picks (results/picks/: `<tier>_<arm>.json`, `picks.json`, `table.md`, `grid_pairs.json`, `grid_J.json`)
+- Arm 3 grid: 56 distinct (W point, KV point) pairs over the 3 tiers, J measured by `j94 --mode arch` on GPU 0 (E-0094-x5grid, rc 0, about 20 s each). Per tier the lowest J that fits.
+- Arm 6 (progressive KV) is not built: no picks for T24a / T24c arm 6.
+- T1 knap / grid for E-0091: `results/picks/T1_knap.json`, `T1_grid.json` (same arch format as the other picks).
+- All 15 picks fit their cap (over tier between -1.00 % and +0.99 %). T24a grid is the one pick below the tier (-1.00 %), because the grid's feasible pairs are a discrete set.
+
+| tier | arm | formula GiB | vs tier % | engine padded peak GiB (fit) | W 2/3/4 of 252 | J (grid) / objective (knap) |
+|---|---|---|---|---|---|---|
+| T1 | uniform | 6.2338 | +0.99 | 89.17 | 252/0/0 (W2, K8 p16, V8 p48) | rule |
+| T1 | knap | 6.2195 | +0.75 | 47.10 | 54/122/76 | 0.0271 |
+| T1 | grid | 6.2194 | +0.75 | 48.42 | 56/126/70 | J 0.0471 |
+| T1 | knap_long | 6.2196 | +0.76 | 48.44 | 73/114/65 | 0.0973 |
+| T1 | knap_short | 6.2192 | +0.75 | 47.21 | 64/124/64 | 0.1341 |
+| T24a | uniform | 18.6217 | +0.90 | 61.08 | 0/0/252 (W4, K3 p16, V3 g32 p16) | rule |
+| T24a | knap | 18.6139 | +0.86 | 61.13 | 0/14/238 | 0.000133 |
+| T24a | grid | 18.2706 | -1.00 | 60.21 | 0/14/238 | J 0.00796 |
+| T24a | knap_long | 18.6222 | +0.90 | 61.82 | 17/48/187 | 0.0146 |
+| T24a | knap_short | 18.6222 | +0.90 | 61.66 | 15/41/196 | 0.0258 |
+| T24c | uniform | 14.2339 | +0.95 | 53.61 | 252/0/0 (W2, K3 p48, V2 g32) | rule |
+| T24c | knap | 14.2258 | +0.89 | 49.32 | 0/15/237 | 0.00183 |
+| T24c | grid | 14.2338 | +0.95 | 49.49 | 1/24/227 | J 0.0121 |
+| T24c | knap_long | 14.2262 | +0.89 | 50.02 | 19/49/184 | 0.0260 |
+| T24c | knap_short | 14.2222 | +0.86 | 49.82 | 16/41/195 | 0.0376 |
+
+(The K / V bit, group and prune mix of every pick is in `results/picks/table.md`.)
+- Facts from the table: at T24a and T24c the knap picks (arm 2) are 0 / 14-15 W3 and the rest W4 or W3, with no W2 at all; the two score arms (4, 5) spend 15-19 linears on W2 and 41-49 on W3.
+  At T1 every learned arm mixes W2 / W3 / W4 (54-73 W2). The uniform picks differ strongly (W2 with 8-bit K / V at T1). All peaks fit one 96 GB GPU (the largest, T1 uniform, 89.2 GiB).
+- The engine padded peak is 47-62 GiB for every non-uniform pick at both batch sizes, because the engine allocates 32 rows at any B (exec_4 §4).
+- Score-arm objective values (arms 4 / 5) are mean dNLL sums over the 36-layer scorer; they are not comparable with arm 2's J sums (different units).
+
+### 4. Step 4: budget gate (`code/gate94.py`, results/gate/gate_exec5_<rate>.json), measured inputs
+Inputs: calibration 0.22 GPU-h, scoring 12.81 (measured), re-pricing 3.1 (marginals 2.55 + grid 0.31 + layers 0-1 / ref about 0.2, an estimate), 8,000 tokens per item, 18 distinct evaluations in (i)/(ii) (arm 6 counted although unbuilt).
+
+| branch | rate 396.9 (sp3, measured) total / +reprice | rate 436.6 (sw +10 %) | rate 464.4 (sw +17 %) |
+|---|---|---|---|
+| (i) 3 tiers n 500 | 63.4 / 66.5 | 58.8 / 61.9 | 56.1 / 59.2 |
+| (ii) 3 tiers n 300 | 43.3 / 46.4 | 40.5 / 43.6 | 38.9 / 42.0 |
+| (iii) T24a + T1 n 300 | **33.2** / 36.3 | 31.4 / 34.5 | 30.3 / 33.4 |
+| (iv) T24a n 300 | 24.8 / 27.9 | 23.7 / 26.8 | 23.1 / 26.2 |
+
+- **Gate: passes at (iii) (T24a + T1, n 300, 12 evaluations, 20.2 GPU-h of generation, total 33.2 / 36.3 with re-pricing), at the measured sp3 rate.** (ii) fails (43.3) except at the sw +17 % upper
+  figure and only without the re-pricing term. So the registered rule picks (iii), which is also the first branch that fits with re-pricing at every rate.
+- Engine: engine93sp3 for the gate (396.9 tok/s measured at B 24, ctx 16K, knap5.155 picks, E-0093 s12). engine93sw (+10-17 %, packed W GEMM) is only measured on E-0093's configs;
+  its kernel serves b 2 / 3 / 4 but is untested on these picks (pruned K / V mixes), so I did not rely on it. It would not change the branch.
+- **Not launched.** (1) No MATH-500 runner for engine93sp3 exists for E-0094: run89 is on engine85 (old), run91k is E-0091's non-thinking runner on E-0091's items. A thinking-16K MATH-500 runner (per-item seeds as run89, resume by item id, B 24 for every arm, items 300 of 500, arm to pick file) has to be written and smoked, and per rule 8 a new runner is checked before launch.
+  (2) Arm 6 does not exist, yet the prereg's rival list for T24a freezes it. (3) The 30 GPU-h cap of this call is fine for (iii) (20.2 h).
+  What would unblock: PI approves branch (iii) and the picks, a runner call writes `run94.py` from run91k.py + run89.py (smoke on 2 items per arm), and PI decides about arm 6 (build, or drop at T24a with the prereg's "unmeasured rival" clause).
+
+### Calls / files (this call)
+- New: `code/lane94k.sh`, `code/summ94.py`. Edited: `code/picks94.py` (`overheads`: free-slope KV-independent c; `fit` written into picks.json).
+- Outputs: `results/picks/`, `results/gate/gate_exec5_{396.9,436.6,464.4}.json`, `results/logs/E-0094-x5grid.log`, `jobs.jsonl`.
+- Cleanup: deleted the picks94 self-test output in the session scratchpad. No process or GPU lock is left.
+
 
 ## exec_4 (2026-12-10 17:28-17:45 UTC): Q-035 guard PASS; scorer, tier probe and J marginals launched
 GPU-h this call, until it ended: about 0.4 (GPU 2 and GPU 6 from 17:33). Running lanes add about 4.5 (scorer) + 2.5-3 (marginals) GPU-h after
@@ -378,6 +450,7 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
    (E-0093 step 10 acceptance).
 
 ## Calls
+- 2026-12-10 · exec_5 (E-0094): picks + gate; see the exec_5 section (files listed there). No MATH-500 launch.
 - 2026-12-10 · exec_p1 (E-0094): see the p1 sections below.
 - 2026-12-10 · exec_1 (E-0094): wrote `code/{sim94,calib94,check94,score94,cputest94}.py` and `code/lane94c.sh`; ran
   cputest94 on CPU (PASS); launched lanes E-0094-s12main (main) and E-0094-s2score1 (score); files:
