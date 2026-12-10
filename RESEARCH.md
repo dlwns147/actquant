@@ -36,7 +36,6 @@ Updated: 2026-12-09 20:20
 - E-0084 (4B dev, think 16K): KV4 .803, KV3 .840, KV2.5 mix .763, KV2 .690 -> KV3 is a free step; stage 2 must include KV3.
 - E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
-- E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
 - E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.
