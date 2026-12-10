@@ -8,3 +8,7 @@
 [acc] B=1 wall 3s calls 376
 [acc] B=8 wall 1s calls 47
 [acc] B=24 wall 2s calls 65
+[acc] B=40 wall 3s calls 132
+/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93h.py:92: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(input_ids=x, attention_mask=torch.ones_like(x), past_key_values=cache, max_new_tokens=n2, do_sample=False, output_logits=True,
+[acc] summary {8: (True, [None, None, None, None, None, None, None, None]), 24: (True, [None, None, None, None, None, None, None, None]), 40: (True, [None, None, None, None, None, None, None, None])} nan {1: 0, 8: 0, 24: 0, 40: 0} vs_hf max 0.0078

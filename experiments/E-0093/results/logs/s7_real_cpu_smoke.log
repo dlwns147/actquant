@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 5448.51it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc] B=1 wall 43s calls 16
+[acc] B=8 wall 15s calls 2
+/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93h.py:96: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(input_ids=x, attention_mask=torch.ones_like(x), past_key_values=cache, max_new_tokens=n2, do_sample=False, output_logits=True,
+[acc] summary {8: (True, [None, None, None, None, None, None, None, None])} nan {1: 0, 8: 0} vs_hf max 0.2969

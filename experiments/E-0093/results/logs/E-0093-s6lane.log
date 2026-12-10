@@ -31,3 +31,10 @@ QEFT CUDA kernel extension is not installed.
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.59it/s]pseudo weight quantization...: 19it [00:00, 95.23it/s]pseudo weight quantization...: 29it [00:00, 93.24it/s]pseudo weight quantization...: 36it [00:00, 92.79it/s]
 [acc] cfg mixA k_bits [4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4] v_bits [2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2]
 [acc] fake test 0 len 33 done 64s
+[acc] fake test 1 len 51 done 113s
+[acc] fake test 2 len 60 done 160s
+[acc] fake test 3 len 69 done 207s
+[acc] fake test 4 len 80 done 255s
+[acc] fake test 5 len 94 done 304s
+[acc] fake test 6 len 136 done 354s
+[acc] fake test 7 len 499 done 402s

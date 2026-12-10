@@ -1,6 +1,59 @@
-status: running        # call 3 (step 6): engine93x written (mixed per-layer K/V bits, 3-bit packed, fp-mode fix); CPU tests U1 + (d) PASS; GPU tests (kernel U2/U3, acceptance, cost) queued in detached lane E-0093-s6lane (no empty GPU during the call). Call-2 lane E-0093-lane still waiting.
+status: running        # call 4 (step 7): batch-invariant hybrid engine code/hyb93b.py written; CPU bitwise B 1 vs 8/24/40 PASS (tiny model, both arms) + real-model CPU smoke; GPU acceptance (Qwen3.5-4B, 1,024 tokens) + speed vs hybrid90 at B 50 queued in detached lane E-0093-s7lane (no empty GPU). Lanes E-0093-lane / -s6lane from calls 2-3 still running.
 
 # Report E-0093
+
+## Step 7 (call 4, user 12-10: batch > 1 must lose no accuracy): batch-invariant hybrid engine
+**New file `code/hyb93b.py`** (engine) + `code/run93h.py` (E-0090 arm runner). hybrid90.py, e61, statequant and search_tf5 are not edited: the engine drives the HF Qwen3.5 model from outside.
+
+**Design (hybrid equivalent of call 2's (c))**
+- **Fixed row count.** Every decode call runs the HF model on exactly MF = 32 slot rows. Empty slots are dummy rows. B > 32 runs as independent 32-slot slices, each with its own cache. So every GEMM, RMSNorm, gated norm, conv1d update, recurrent gated-delta step, lm_head and the sampler always sees one shape (32 rows; the sampler runs on 1 row). All of these ops are row-local.
+- **Recurrent layers (Gated DeltaNet + conv1d).** The recurrent state and the conv state are held per slot row, as 32-row tensors in the HF linear-attention cache layers. The decode step is the model's own per-row kernel on the fixed 32-row shape, so the reduction order is fixed and the state update does not depend on B.
+  - Prefill: each item alone at batch 1 through the normal HF path (sdpa). Its states are then copied into its slot.
+- **8 full-attention layers.** K / V go in slot buffers (32, nkv, Tmax, D) at the row's own positions; there is no padding. The 1-token decode attention is call 2's own-length Triton split-KV kernel (`attn_decode`, taken verbatim from engine93.py). It is reached by rerouting the `sdpa` entry of ALL_ATTENTION_FUNCTIONS only while the engine decodes.
+  - On CPU an fp32 per-row reference is used instead.
+- **KIVI (e61 rule: 32-token groups, last 32 tokens BF16).** Fake-quantized per row in own positions at shape (1, h, n, d) after every forward call, the Sess93 rule with pads = 0.
+- **PACE48.** The counter per row equals the row's own token count: `statequant.set_positions(model, lens)` runs before every decode call. PACE runs inside arms68's ArmRuntime 'a4' context, as in hybrid90.
+- **Continuous batching.** A finished row's slot is refilled with the next item (prefill at batch 1).
+- **Not done: packed KV for the hybrid.** Only BF16 and fake KV exist here. engine93's packed kernel assumes the dense KIVI layout (128-token groups, rotation); the hybrid's e61 layout (32-token groups) has no packed kernel yet.
+
+**Results so far**
+
+| test | where | arm | B compared with B = 1 | steps | result |
+|---|---|---|---|---|---|
+| tiny random-weight 4-layer Qwen3.5 (hidden 256, 3 GDN + 1 full-attention), 8 prompts of 5 / 21 / 33 / 40 / 64 / 70 / 97 / 130 tokens | CPU (fp32 reference attention) | kv2p (KIVI2 + PACE48, calibrated on random tokens) | 8 / 24 / 40 (fillers with random short caps, refilled; B = 40 = two slices) | 48 | **bitwise identical logits, 8/8 prompts, every step**; 0 NaN |
+| same | CPU | bf16 | 8 / 24 / 40 | 48 | **bitwise 8/8**; 0 NaN |
+| Qwen3.5-4B real weights (BF16), 8 prompts of 38–190 tokens (from the first 40 E-0090 items) | CPU | bf16 | 8 | 3 | bitwise 8/8 (API smoke for the real model) |
+
+- Quantization is active: kv2p and bf16 logits differ from step 0 for all 8 tiny prompts. Step 0 is already affected because PACE rounds at the prompt end and int8-buffers in prefill.
+- Engine B = 1 vs HF `generate` at batch 1 (BF16, prompt 1, real model, CPU): step 0 is identical (same prefill). Max |logit gap| over the vocab is 0.22 / 0.30 at decode steps 1 / 2; the argmax agrees at 3/3. These are different arithmetic paths (32-row GEMMs and fp32 attention vs 1-row GEMMs and sdpa), not a batching effect.
+- Files: `results/s7/{tiny_cpu_kv2p,tiny_cpu_bf16,real_cpu_smoke_bf16}.json`, logs `results/logs/s7_*.log`.
+
+**GPU acceptance and speed: queued, not run.** No GPU was empty during this call (all 8 had processes). Detached lane **E-0093-s7lane** (pid 547963, `code/lane93h.sh`):
+- **GPU choice.** It waits for an empty GPU: no compute process and < 1 GiB used, at two checks 300 s apart. It never takes the GPU of E-0093-lane or E-0093-s6lane (s6lane holds GPU 5). It takes none of 0 / 3 / 7 before E-0093-lane has its GPU, so the earlier lanes keep priority.
+- **Steps:**
+  1. Tiny model on GPU (Triton kernel path), both arms, 64 steps.
+  2. **Acceptance on Qwen3.5-4B:** `accept93h.py --arm kv2p` (W4 AWQ + KIVI2 + PACE48 calibrated as hybrid90) and `--arm bf16`.
+     - 8 E-0090 prompts at length quantiles 0 / .14 / … / 1 of the first 200 items.
+     - B = 1 / 8 / 24 / 40, fillers refilled. Greedy, 1,024 tokens, no stop.
+     - Per step: sha1 of the fp32 logits row, argmax, top-2 margin, NaN flag. PASS = bitwise at every step.
+  3. **Speed:** `bench93h.py`, kv2 arm, B = 50 E-0090 items, greedy, 2,048 new tokens each.
+     - hybrid90-style HF `generate` (left-padded batch, Sess93 KIVI + own_positions PACE) vs the engine (two 32-slot slices, buffers allocated for max_prompt + 32,768).
+     - Records tokens/s (prefill included), the engine's median / p90 decode-call ms and peak GiB.
+- **Outputs:** `results/s7/{tiny_cuda_*,acc_kv2p,acc_bf16,bench93h}.json`. Estimate ≈ 1 GPU-h (cap 4).
+- **Not yet run anywhere: `run93h.py`** (the sampler and the output format). It only passed `py_compile`. Its first GPU use should be `--smoke --cap 256`.
+
+**How to run an E-0090 arm with it** (uniform arms fp / kv4 / kv3 / kv2; spec / prog arms not ported):
+```
+source /SSD/actquant_rloop/work/rloop/experiments/E-0093/code/env_hybrid.sh
+python -u $E93/code/run93h.py --arm kv2 --shard k --bs 50 --out <dir>      # first: --smoke --cap 256
+```
+- **Same as hybrid90:** items, chat template, weights, KIVI rule, PACE48, cap 32,768, the E-0064 per-item seeded sampler (T 1.0, top-k 20, top-p .95, one float64 draw per item per token) and the output row fields.
+- **Different from hybrid90:**
+  - Continuous batching: `--bs` rows are resident and a freed slot takes the next item.
+  - Batch-1 prefill.
+  - The sampler runs per row.
+- **Consequence:** a row's tokens do not depend on `--bs` or on its neighbours. They are not bitwise equal to hybrid90's tokens, which are batch-dependent.
+- **Memory:** 2 slices × 32 slots × (prompt + 32K) × 8 layers × 4 KV heads × 256 × 2 (K, V) × 2 B ≈ 68 GiB of KV buffers at `--bs` 50, plus the model. This allocation fits a 96 GB GPU only when the GPU is otherwise empty. With `--bs` ≤ 32 there is one slice (≈ 34 GiB).
 
 ## Step 6 (call 3, user D-055 / D-038): packed engine for mixed-bit allocation searches
 New file `code/engine93x.py`. It is a copy of engine93; engine93.py is untouched because E-0093-lane uses it.
@@ -196,6 +249,7 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 · call 4 (exec_4, step 7): wrote `code/hyb93b.py`, `code/accept93h.py`, `code/bench93h.py`, `code/run93h.py`, `code/lane93h.sh`; ran the CPU tests (`results/s7/*.json`, `results/logs/s7_*.log`); launched the detached lane E-0093-s7lane (jobs.jsonl launch / submitted / note lines). Nothing outside experiments/E-0093 changed. GPU-h used in this call: 0 (lane estimate ≈ 1). Code hash `88cdae9453478f0521e19c115acfbfc01638369749cdcd4dd20ca6cd851e5df3` (the lane's launch line says 31a15c82…; accept93h.py got a CPU-only branch and run93h.py was added before the lane reached python, recorded in a jobs.jsonl note line).
 - 2026-12-10 · call 3 (exec_3, step 6).
   - Wrote `code/engine93x.py`, `code/unit93x.py`, `code/dfix93x.py`, `code/accept93x.py`, `code/accept93x_cfgs.py`, `code/accept93d.py`, `code/bench93x.py` and `code/lane93x.sh`.
   - Ran U1 and (d) on CPU: `results/unit/unit93x_cpu.json`, `results/unit/dfix93x.json`, logs `results/logs/{unit93x_cpu,dfix93x_cpu}.log`.
@@ -244,6 +298,7 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - Dense: GPU check of the NaN-tail risk (above).
 
 ## Cleanup
+- Call 4: deleted `code/__pycache__` (py_compile output, < 100 KB). The first CPU tiny run (full 2560-hidden tiny model, too slow) was killed by its pid; its log was overwritten by the rerun. Kept: results/s7 JSONs and logs (cited). Left running on purpose: E-0093-s7lane (waits for an empty GPU), E-0093-lane, E-0093-s6lane.
 - Call 3: deleted nothing. No temporary files were made: runs used PYTHONDONTWRITEBYTECODE, and the interpreter run wrote no cache. Kept the CPU test logs and JSONs (cited above). Left running on purpose: lane E-0093-s6lane (pid 538128). It holds no GPU until one is empty, and it writes `results/s6/`.
 - Call 2: deleted nothing. Kept:
   - `/SSD/actquant_rloop/E-0093/triton` (Triton cache; running jobs use it, small);

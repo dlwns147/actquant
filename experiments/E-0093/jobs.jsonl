@@ -23,3 +23,6 @@
 {"run_id": "E-0093-s6lane", "event": "gpu", "gpu_ids": "5", "where": "local:gpu5", "t": 1796903451}
 {"run_id": "E-0093-p3speed", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T11:51:09+00:00", "where": "local:gpu(auto-empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "auto", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-p3speed.log", "cmd": "bash code/p3.sh", "code_rev": "2b27547c8b16cc98", "status": "running"}
 {"run_id": "E-0093-p3speed", "event": "submitted", "pid": 546396, "host": "163f1ef530de"}
+{"run_id": "E-0093-s7lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T11:55:28+00:00", "where": "local:gpu-any-empty", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s7lane.log", "cmd": "bash $E93/code/lane93h.sh", "code_rev": "31a15c82ffdb96d4", "status": "running"}
+{"run_id": "E-0093-s7lane", "event": "submitted", "pid": 547963, "host": "163f1ef530de"}
+{"run_id": "E-0093-s7lane", "event": "note", "t": 1796903867, "note": "code edited before the lane reached python (accept93h CPU-only branch + E93H_NITEMS default 200; run93h.py added); code hash now 88cdae9453478f05"}

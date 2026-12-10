@@ -29,12 +29,16 @@ if a.tiny:
     pace = A.pace48_int8buf(model, torch.randint(10, 2048, (2, 256 if os.environ.get('E93H_SMALL') else 1024), generator=g).to(DEV))[0] if quant else None
 else:
     import mathscore as M
-    model, tok = R.load_model(os.environ['M4B'])
+    if DEV == 'cpu':      # CPU smoke only (load_model is cuda-bound)
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(os.environ['M4B']); model = AutoModelForCausalLM.from_pretrained(os.environ['M4B'], dtype=torch.bfloat16, attn_implementation='sdpa').eval()
+    else:
+        model, tok = R.load_model(os.environ['M4B'])
     R.set_weights(model, 'awqgptq4' if quant else 'bf16')
     pace = R.calibrate_pace(model, tok)[0] if quant else None
     its = json.load(open(os.environ['E90'] + '/results/items/items.json'))
     enc = lambda x: tok.apply_chat_template([{'role': 'user', 'content': x['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True)
-    allp = [tok(enc(x))['input_ids'] for x in its[:200]]
+    allp = [tok(enc(x))['input_ids'] for x in its[:int(os.environ.get('E93H_NITEMS', 200))]]
     order = sorted(range(len(allp)), key=lambda i: len(allp[i])); pick = [order[int(q * (len(order) - 1))] for q in (0, .14, .28, .42, .57, .71, .85, 1)]
     tests = [allp[i] for i in pick]; lens = [len(x) for x in tests]
     fill = [allp[i] for i in range(len(allp)) if i not in pick]
