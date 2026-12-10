@@ -18,3 +18,4 @@
 {"run_id": "E-0080-parity", "event": "end", "status": "done", "rc": 0, "start": 1796866778, "end": 1796870603}
 {"run_id": "E-0080-kv2", "event": "end", "status": "done", "rc": 0, "start": 1796866780, "end": 1796870894}
 {"run_id": "E-0080-wdense", "event": "end", "status": "done", "rc": 0, "start": 1796866780, "end": 1796871174}
+{"run_id": "E-0080-kvprog", "event": "end", "status": "done", "rc": 0, "start": 1796866780, "end": 1796871644}

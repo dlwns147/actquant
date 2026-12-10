@@ -16,3 +16,17 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 02:58:39 kilt_hotpotqa_32k 0 whole pre 11.08 dec 0.21 [('KV16', 1.0, 3, ' Atlantic Ocean'), ('KV4', 1.0, 3, ' Atlantic Ocean'), ('KV2', 1.0, 3, ' Atlantic Ocean')]
 02:58:51 kilt_hotpotqa_32k 1 whole pre 11.53 dec 0.48 [('KV16', 1.0, 8, " He's Just Not That Into You"), ('KV4', 1.0, 8, " He's Just Not That Into You"), ('KV2', 1.0, 8, " He's Just Not That Into You")]
 02:58:51 cell icl_banking77:32 n 2 len 29248 cap 20
+02:59:01 icl_banking77_32k 0 whole pre 10.07 dec 0.22 [('KV16', 1.0, 4, ' 26'), ('KV4', 1.0, 4, ' 26'), ('KV2', 1.0, 4, ' 26')]
+02:59:11 icl_banking77_32k 1 whole pre 9.77 dec 0.22 [('KV16', 1.0, 3, ' 7'), ('KV4', 1.0, 3, ' 7'), ('KV2', 1.0, 3, ' 7')]
+02:59:12 cell icl_clinic150:32 n 2 len 28714 cap 20
+02:59:21 icl_clinic150_32k 0 whole pre 9.42 dec 0.23 [('KV16', 1.0, 4, ' 10'), ('KV4', 1.0, 4, ' 10'), ('KV2', 1.0, 4, ' 10')]
+02:59:31 icl_clinic150_32k 1 whole pre 9.52 dec 0.3 [('KV16', 1.0, 5, ' 103'), ('KV4', 1.0, 5, ' 103'), ('KV2', 1.0, 5, ' 103')]
+02:59:37 cell mrcr:32:stream n 2 len 33546 cap 328
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+03:00:03 mrcr_32k 0 whole pre 11.51 dec 15.07 [('KV16', 0.11, 314, 'niKoYaiOIS🎉 Exciting News for All Aspiri'), ('KV4', 0.11, 314, 'niKoYaiOIS🎉 Exciting News for All Aspiri'), ('KV2', 0.11, 314, 'niKoYaiOIS🎉 Exciting News for All Aspiri')]
+03:00:33 mrcr_32k 0 stream pre 15.43 dec 14.24 [('KV4', 0.11, 314, 'niKoYaiOIS🎉 Exciting News for All Aspiri'), ('KV2', 0.11, 314, 'niKoYaiOIS🎉 Exciting News for All Aspiri')]
+03:00:50 mrcr_32k 1 whole pre 11.68 dec 4.93 [('KV16', 0.06, 81, "A23KXcb7u0I'm found in the way you dress"), ('KV4', 0.06, 81, "A23KXcb7u0I'm found in the way you dress"), ('KV2', 0.07, 106, "A23KXcb7u0I'm a silent statement, a voic")]
+03:01:10 mrcr_32k 1 stream pre 16.15 dec 3.77 [('KV4', 0.06, 81, "A23KXcb7u0I'm found in the way you dress"), ('KV2', 0.06, 81, "A23KXcb7u0I'm found in the way you dress")]
+03:01:10 done
+EXIT 0 1796871671

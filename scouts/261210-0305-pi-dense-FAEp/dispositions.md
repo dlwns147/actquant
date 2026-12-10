@@ -1,0 +1,2 @@
+# Dispositions (PI 2026-12-10 03:02 UTC)
+- PI-17 (dense allocation order, short answers vs long generation): Codex REJECT moderate (association-as-mechanism: HELMET vs MATH confounds task with output length; the win rule does not require a reversal or a displaced winner; G-0141 / C-0096). Redesigned as PI-17r: same problems in both regimes, and the estimand is the held-out regret of the short-regime pick.

@@ -13,3 +13,22 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 02:58:15 mk3_32k 0 whole pre 11.2 dec 1.73 [('KV16', 1.0, 34, ':\n\n**cfa5d5fe-c9a0-449f-8c34-a3e7fb1ffe3'), ('KV4', 1.0, 34, ':\n\n**cfa5d5fe-c9a0-449f-8c34-a3e7fb1ffe3'), ('KV2', 1.0, 34, ':\n\n**cfa5d5fe-c9a0-449f-8c34-a3e7fb1ffe3')]
 02:58:31 mk3_32k 0 stream pre 14.65 dec 1.57 [('KV4', 1.0, 34, ':\n\n**cfa5d5fe-c9a0-449f-8c34-a3e7fb1ffe3'), ('KV2', 1.0, 34, ':\n\n**cfa5d5fe-c9a0-449f-8c34-a3e7fb1ffe3')]
 02:58:44 mk3_32k 1 whole pre 11.11 dec 1.74 [('KV16', 1.0, 34, ':\n\n**d6ce76e9-a3ef-4661-b82b-d6609cdaaa4'), ('KV4', 1.0, 34, ':\n\n**d6ce76e9-a3ef-4661-b82b-d6609cdaaa4'), ('KV2', 1.0, 34, ':\n\n**d6ce76e9-a3ef-4661-b82b-d6609cdaaa4')]
+02:59:00 mk3_32k 1 stream pre 14.83 dec 1.63 [('KV4', 1.0, 34, ':\n\n**d6ce76e9-a3ef-4661-b82b-d6609cdaaa4'), ('KV2', 1.0, 34, ':\n\n**d6ce76e9-a3ef-4661-b82b-d6609cdaaa4')]
+02:59:00 cell vt:32 n 2 len 32449 cap 60
+02:59:12 vt_32k 0 whole pre 10.88 dec 0.79 [('KV16', 1.0, 16, ' GRQQI ICSLM RCOMU XQOTO GBNRM'), ('KV4', 1.0, 16, ' GRQQI ICSLM RCOMU XQOTO GBNRM'), ('KV2', 1.0, 16, ' GRQQI ICSLM RCOMU XQOTO GBNRM')]
+02:59:26 vt_32k 1 whole pre 10.9 dec 2.94 [('KV16', 1.0, 60, ' BLMTT FZUBD KJYAG ADFHI SAWTA\n\n**Step-b'), ('KV4', 1.0, 60, ' BLMTT FZUBD KJYAG ADFHI SAWTA\n\n**Step-b'), ('KV2', 1.0, 17, ' BLMTT FZUBD KJYAG ADFHI SAWTA')]
+02:59:26 cell fwe:32 n 2 len 32134 cap 50
+02:59:36 fwe_32k 0 whole pre 9.18 dec 0.9 [('KV16', 1.0, 21, '\n\n1. yehhjh\n2. pcwxbx\n3. snmlby'), ('KV4', 1.0, 21, '\n\n1. yehhjh\n2. pcwxbx\n3. snmlby'), ('KV2', 1.0, 21, '\n\n1. yehhjh\n2. pcwxbx\n3. snmlby')]
+02:59:48 fwe_32k 1 whole pre 10.64 dec 1.14 [('KV16', 1.0, 22, '\n1. lgnrrg\n2. qyduub\n3. nnaadq'), ('KV4', 1.0, 17, ' lgnrrg, qyduub, and nnaadq.'), ('KV2', 1.0, 22, '\n1. lgnrrg\n2. qyduub\n3. nnaadq')]
+02:59:49 cell cwe:32 n 2 len 32464 cap 120
+03:00:03 cwe_32k 0 whole pre 12.35 dec 2.4 [('KV16', 1.0, 44, '1. shopper 2. witness 3. restructure 4. '), ('KV4', 1.0, 44, '1. shopper 2. witness 3. restructure 4. '), ('KV2', 1.0, 44, '1. restructure 2. shipper 3. amazon 4. s')]
+03:00:17 cwe_32k 1 whole pre 11.25 dec 2.24 [('KV16', 1.0, 43, '1. goodnight 2. tragedy 3. romance 4. mo'), ('KV4', 1.0, 43, '1. goodnight 2. tragedy 3. romance 4. mo'), ('KV2', 1.0, 43, '1. goodnight 2. profile 3. layer 4. mean')]
+03:00:18 cell mv:32 n 2 len 30058 cap 128
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+03:00:31 mv_32k 0 whole pre 10.8 dec 2.66 [('KV16', 1.0, 50, ':\n\n*   **4828759**\n*   **8698732**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4828759**\n*   **8698732**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4828759**\n*   **8698732**\n*   *')]
+03:00:44 mv_32k 1 whole pre 10.96 dec 2.45 [('KV16', 1.0, 50, ':\n\n*   **4051516**\n*   **1431202**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4051516**\n*   **1431202**\n*   *'), ('KV2', 1.0, 46, ':\n\n*   4051516\n*   1431202\n*   4820755\n*')]
+03:00:45 cell json_kv:32:stream n 2 len 32119 cap 100
+03:00:58 json_kv_32k 0 whole pre 11.62 dec 2.02 [('KV16', 1.0, 36, ' e36a2112-5539-4c56-9e45-d510b44d258a'), ('KV4', 1.0, 36, ' e36a2112-5539-4c56-9e45-d510b44d258a'), ('KV2', 1.0, 36, ' e36a2112-5539-4c56-9e45-d510b44d258a')]
+03:01:14 json_kv_32k 0 stream pre 14.3 dec 1.57 [('KV4', 1.0, 36, ' e36a2112-5539-4c56-9e45-d510b44d258a'), ('KV2', 1.0, 36, ' e36a2112-5539-4c56-9e45-d510b44d258a')]
+03:01:23 json_kv_32k 1 whole pre 7.79 dec 1.4 [('KV16', 1.0, 31, ' dd72fcbf-2be7-446e-bb06-af78f02e7fb2'), ('KV4', 1.0, 31, ' dd72fcbf-2be7-446e-bb06-af78f02e7fb2'), ('KV2', 1.0, 31, ' dd72fcbf-2be7-446e-bb06-af78f02e7fb2')]
