@@ -1,0 +1,25 @@
+{'req': 'A', 'layer': 0, 'bits': (2, 32), 'tensor': 'K', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.8620424270629883, 'quant_err_rms': 0.7636204361915588}
+{'req': 'A', 'layer': 0, 'bits': (2, 32), 'tensor': 'V', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.8019740581512451, 'quant_err_rms': 0.3527589440345764}
+{'req': 'A', 'layer': 1, 'bits': (3, 64), 'tensor': 'K', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.810405969619751, 'quant_err_rms': 0.36443665623664856}
+{'req': 'A', 'layer': 1, 'bits': (3, 64), 'tensor': 'V', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7980594038963318, 'quant_err_rms': 0.17251300811767578}
+{'req': 'A', 'layer': 2, 'bits': (4, 128), 'tensor': 'K', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.710834264755249, 'quant_err_rms': 0.17802980542182922}
+{'req': 'A', 'layer': 2, 'bits': (4, 128), 'tensor': 'V', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7909807562828064, 'quant_err_rms': 0.09029413759708405}
+{'req': 'A', 'layer': 3, 'bits': (16, 128), 'tensor': 'K', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.47565847635269165, 'quant_err_rms': 0.013913560658693314}
+{'req': 'A', 'layer': 3, 'bits': (2, 128), 'tensor': 'V', 'n': 700, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.8026660084724426, 'quant_err_rms': 0.44901230931282043}
+{'req': 'B', 'layer': 0, 'bits': (2, 32), 'tensor': 'K', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.9024362564086914, 'quant_err_rms': 0.7856249213218689}
+{'req': 'B', 'layer': 0, 'bits': (2, 32), 'tensor': 'V', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7390820980072021, 'quant_err_rms': 0.33882665634155273}
+{'req': 'B', 'layer': 1, 'bits': (3, 64), 'tensor': 'K', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.8357784152030945, 'quant_err_rms': 0.36943596601486206}
+{'req': 'B', 'layer': 1, 'bits': (3, 64), 'tensor': 'V', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.735227644443512, 'quant_err_rms': 0.1662444919347763}
+{'req': 'B', 'layer': 2, 'bits': (4, 128), 'tensor': 'K', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7070367932319641, 'quant_err_rms': 0.17768056690692902}
+{'req': 'B', 'layer': 2, 'bits': (4, 128), 'tensor': 'V', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7291370630264282, 'quant_err_rms': 0.08660739660263062}
+{'req': 'B', 'layer': 3, 'bits': (16, 128), 'tensor': 'K', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.4787042737007141, 'quant_err_rms': 0.0137327304109931}
+{'req': 'B', 'layer': 3, 'bits': (2, 128), 'tensor': 'V', 'n': 528, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7396887540817261, 'quant_err_rms': 0.4311652183532715}
+{'req': 'C', 'layer': 0, 'bits': (2, 32), 'tensor': 'K', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.7290823459625244, 'quant_err_rms': 0.7067558765411377}
+{'req': 'C', 'layer': 0, 'bits': (2, 32), 'tensor': 'V', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.5516137480735779, 'quant_err_rms': 0.2941262125968933}
+{'req': 'C', 'layer': 1, 'bits': (3, 64), 'tensor': 'K', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.6196977496147156, 'quant_err_rms': 0.3162487745285034}
+{'req': 'C', 'layer': 1, 'bits': (3, 64), 'tensor': 'V', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.5488953590393066, 'quant_err_rms': 0.1428057998418808}
+{'req': 'C', 'layer': 2, 'bits': (4, 128), 'tensor': 'K', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.4070920944213867, 'quant_err_rms': 0.13606779277324677}
+{'req': 'C', 'layer': 2, 'bits': (4, 128), 'tensor': 'V', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.5440189838409424, 'quant_err_rms': 0.07470495253801346}
+{'req': 'C', 'layer': 3, 'bits': (16, 128), 'tensor': 'K', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.2770331799983978, 'quant_err_rms': 0.010384577326476574}
+{'req': 'C', 'layer': 3, 'bits': (2, 128), 'tensor': 'V', 'n': 305, 'max_abs': 0.0, 'frac_diff': 0.0, 'ref_changed': 0.55214524269104, 'quant_err_rms': 0.3711925148963928}
+steps 401 stats {'steps': 0, 'v_tok': 0, 'k_blk': 0, 'prefill_tok': 433} ALL_EXACT True

@@ -1,0 +1,45 @@
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2534  rotated 0.2527 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.18it/s]Loading weights:   1%|          | 2/399 [00:00<01:02,  6.40it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 51.31it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 73.42it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 102.41it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 110.73it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:02, 110.56it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 111.06it/s]Loading weights:  25%|██▌       | 100/399 [00:01<00:02, 127.07it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 127.37it/s]Loading weights:  32%|███▏      | 127/399 [00:01<00:02, 124.45it/s]Loading weights:  36%|███▋      | 145/399 [00:01<00:01, 139.91it/s]Loading weights:  40%|████      | 160/399 [00:01<00:01, 125.35it/s]Loading weights:  44%|████▍     | 176/399 [00:01<00:01, 133.58it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 133.64it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 125.75it/s]Loading weights:  55%|█████▌    | 221/399 [00:01<00:01, 134.41it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 133.32it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 129.17it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 141.12it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 133.22it/s]Loading weights:  75%|███████▍  | 298/399 [00:02<00:00, 137.42it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 134.79it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 126.80it/s]Loading weights:  86%|████████▌ | 342/399 [00:02<00:00, 135.40it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 132.62it/s]Loading weights:  93%|█████████▎| 370/399 [00:03<00:00, 125.09it/s]Loading weights:  97%|█████████▋| 388/399 [00:03<00:00, 139.37it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 121.42it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 2it [00:00, 18.45it/s]pseudo weight quantization...: 5it [00:00, 19.68it/s]pseudo weight quantization...: 8it [00:00, 19.59it/s]pseudo weight quantization...: 11it [00:00, 20.30it/s]pseudo weight quantization...: 14it [00:00, 20.80it/s]pseudo weight quantization...: 17it [00:00, 20.80it/s]pseudo weight quantization...: 20it [00:00, 20.83it/s]pseudo weight quantization...: 23it [00:01, 20.40it/s]pseudo weight quantization...: 26it [00:01, 21.63it/s]pseudo weight quantization...: 29it [00:01, 21.47it/s]pseudo weight quantization...: 32it [00:01, 21.07it/s]pseudo weight quantization...: 35it [00:01, 20.55it/s]pseudo weight quantization...: 36it [00:01, 20.54it/s]
+missing [] 0
+{
+ "arm": "w4 (E-0085 arch_of w4kv2, weights only)",
+ "awq_table": true,
+ "max_abs_change": {
+  "lm_head": 0.0,
+  "embed_tokens": 0.0,
+  "input_layernorm": 16.4375,
+  "down_proj": 24.2890625,
+  "gate_proj": 6.322265625,
+  "up_proj": 20.50390625,
+  "post_attention_layernorm": 10.875,
+  "k_norm": 0.0,
+  "k_proj": 3.90625,
+  "o_proj": 0.22265625,
+  "q_norm": 0.0,
+  "q_proj": 4.583984375,
+  "v_proj": 1.6845703125,
+  "norm": 0.0
+ },
+ "n_changed": {
+  "lm_head": 0,
+  "embed_tokens": 0,
+  "input_layernorm": 36,
+  "down_proj": 36,
+  "gate_proj": 36,
+  "up_proj": 36,
+  "post_attention_layernorm": 36,
+  "k_norm": 0,
+  "k_proj": 36,
+  "o_proj": 36,
+  "q_norm": 0,
+  "q_proj": 36,
+  "v_proj": 36,
+  "norm": 0
+ },
+ "sec": 69.21719551086426
+}

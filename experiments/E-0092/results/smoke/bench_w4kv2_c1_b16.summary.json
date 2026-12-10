@@ -1,0 +1,41 @@
+{
+ "arm": "w4kv2",
+ "hook_on": true,
+ "n": 16,
+ "max_tokens": 1024,
+ "gen_tokens": 16384,
+ "sec": 48.7488317489624,
+ "tok_per_s": 336.09010538696094,
+ "load_sec": 26.609081029891968,
+ "hook_stats": {
+  "steps": 1024,
+  "v_tok": 15361,
+  "k_blk": 128,
+  "prefill_tok": 1169
+ },
+ "hook_expected": {
+  "prefill_tok": 1169,
+  "v_tok": 15361,
+  "k_blk": 128
+ },
+ "hook_counts_match": true,
+ "peak_torch_gib": 18.758575916290283,
+ "finish": [
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length",
+  "length"
+ ]
+}

@@ -67,3 +67,6 @@ scatter kernel would remove most of it (not done).
 ## Problems / what a fix round needs
 
 ## Cleanup
+
+## PI (Q-024, 10:40)
+status: cancelled — superseded by D-055 (dense uses the packed KIVI kernel). exec_1 stopped during the build.
