@@ -26,3 +26,12 @@ batch-invariant kernels.
    (fp16 and W4+KV2 dense) must be bitwise identical, and greedy 1,024-token continuations identical; throughput cost
    of the mode vs off is reported. If it holds, batched evaluation moves to this path and the HF-engine padding
    question (1) matters only for already-run results.
+
+## Added (user D-054: solve it in our engine)
+5. Fixes in our engine, each verified: (a) packed attention `pv_out` split count chosen from T only (it now depends on
+   B: blocks_per_kv = 4 x SMs // (B x nkv)); (b) pad-free quantization (per-sequence prefill then batched decode, or
+   group boundaries per sequence with pads excluded); (c) batch-invariant GEMM / RMSNorm / softmax / reductions
+   (batch_invariant_ops-style overrides or fixed-tile kernels). Acceptance: for dense Qwen3-8B, fp16 and W4+KV2 (fake
+   path and KIVI-packed path), logits of 8 mixed-length prompts at batch 1 vs batch 8 vs batch 24 bitwise identical at
+   every step of a 1,024-token greedy continuation; throughput cost vs the current engine reported. Hybrid after dense.
+   Files used by running jobs are never edited in place: fixed copies live in experiments/E-0093/code.

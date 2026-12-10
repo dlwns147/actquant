@@ -108,6 +108,8 @@
 ## Retired
 - D-053 · 2026-12-10 · all · "일단 입력이 많은거랑 출력이 많은거 둘다 고려해야 할거 같은데 출력이 많은 거는 빠르게 할 방법이 없나?" + "생성을 줄이는 건 좀 아닌거같은데"
   - meaning: evaluation must keep real free-running generation (no teacher-forced / truncated proxy as the evaluation); speed comes from the engine (vLLM fake-quant path, packed kernels, batching). Both long input and long output are in scope.
+- D-054 · 2026-12-10 · all · "아니 말했잖아 dense 쪽은 vllm 을 못쓴다고 우리 단계에서 이걸 해결 못하냐고" + "일단 진행해봐"
+  - meaning: make our own HF / KIVI-packed engine batch-invariant (fixed split in packed attention, pad-free quantization, batch-invariant GEMM / norm / softmax), verified bitwise batch 1 vs N; dense evaluation then runs batched in our engine.
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)
