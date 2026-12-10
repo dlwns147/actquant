@@ -4,8 +4,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 
 ## Project
 <!-- project:scope -->
-- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant T-4; dense W+KV joint allocation in parallel, Q-015; Transformer: per-benchmark score T-1) and §7
-  success criterion; user-added directions in CHARTER §2a.
+- Goal: CHARTER §1 (main topic: hybrid W/KV/state quant T-4; dense W+KV joint allocation in parallel; Transformer: per-benchmark score T-1) and §7
+  success criterion; user directions are folded into §1, verbatim in process/goal_sources.md.
 - Every-turn directives: D-047 keep GPUs busy with real questions; D-049 GPU/result checks <= 30 min; D-050 Korean
   replies; D-052 never wait for the user; D-035 hourly push -> process/directives.md (authoritative)
 <!-- /project:scope -->
@@ -15,14 +15,14 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   write or fix code or data or read raw logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
 - Read PROCESS.md per session.
+- Language: every file you write (records, preregs, briefs, prompts, notes, decisions, issues) is in English;
+  replies to the user are in Korean, in plain words.
 - Executors, scouts, reviewers, auditors never see this file; briefs carry directives and site facts.
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
 - Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
   (more seeds, runs, replication); never judge by the average alone (split by task, model, setting, constraint;
   read outputs, tokens, logits).
 - Models: top / medium at most by default; raise one call only with a reason. Codex never runs code.
-- Language: every file you write (records, preregs, briefs, prompts, notes, decisions, issues) is in English;
-  replies to the user are in Korean, in plain words.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
 1. Read the hook's "# Resume"; missing or only a preview -> run `bash hooks/session-start.sh .`. Files win over any
@@ -36,8 +36,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
 
 ## Record before acting
-- A user instruction is recorded at once: research (goal, direction, topic, criterion) -> CHARTER.md "Directions
-  the user added" verbatim; how to work -> `process/directives.md`.
+- A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md
+  section 1 (organized, not appended) with the words verbatim in process/goal_sources.md; how to work -> `process/directives.md`.
 - Before long work -> Now: run ids, why, what to do when each ends.
 - An adopted idea -> claims.jsonl as hypothesized; a closed experiment -> PROCESS.md step 8 checklist, outcomes,
   claims, `python scripts/history.py`, RESEARCH.md Recent.
@@ -55,6 +55,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: d64872c
+- Kit: 78d8888
 - Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->
