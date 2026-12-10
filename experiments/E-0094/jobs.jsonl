@@ -85,3 +85,5 @@
 {"run_id": "E-0094-x7smoke8", "status": "done", "rc": 0, "start": 1796940520, "end": 1796940550}
 {"run_id": "E-0094-x7prog", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7prog.log", "cmd": "bash code/lane94p.sh 6 run 11776", "code_rev": "exec_7 run94pg.py", "status": "running"}
 {"run_id": "E-0094-x7prog", "event": "submitted", "pid": 703880, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m3", "status": "done", "rc": 0, "start": 1796936101, "end": 1796941384}
+{"run_id": "E-0094-x7prog", "status": "done", "rc": 0, "start": 1796940561, "end": 1796942632}

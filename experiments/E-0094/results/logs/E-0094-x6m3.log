@@ -354,3 +354,33 @@ QEFT CUDA kernel extension is not installed.
 [e93x] step 88500 active 19 queue 0 maxlen 13939 tok 2118877 768 tok/s
 [e93x] step 89000 active 17 queue 0 maxlen 14439 tok 2127664 767 tok/s
 [e93x] step 89500 active 17 queue 0 maxlen 14939 tok 2136164 766 tok/s
+[e93x] step 90000 active 17 queue 0 maxlen 15439 tok 2144664 764 tok/s
+[e93x] step 90500 active 15 queue 0 maxlen 15939 tok 2152673 763 tok/s
+[e93x] step 91000 active 14 queue 0 maxlen 15694 tok 2160049 761 tok/s
+[e93x] step 91500 active 12 queue 0 maxlen 16194 tok 2166541 759 tok/s
+[e93x] step 92000 active 11 queue 0 maxlen 15252 tok 2172431 757 tok/s
+[e93x] step 92500 active 11 queue 0 maxlen 15752 tok 2177931 756 tok/s
+[e93x] step 93000 active 11 queue 0 maxlen 16252 tok 2183431 754 tok/s
+[e93x] step 93500 active 8 queue 0 maxlen 14147 tok 2188140 751 tok/s
+[e93x] step 94000 active 8 queue 0 maxlen 14647 tok 2192140 749 tok/s
+[e93x] step 94500 active 6 queue 0 maxlen 15147 tok 2195643 747 tok/s
+[e93x] step 95000 active 5 queue 0 maxlen 15647 tok 2198425 745 tok/s
+[e93x] step 95500 active 5 queue 0 maxlen 16147 tok 2200925 743 tok/s
+[e93x] step 96000 active 5 queue 0 maxlen 16647 tok 2203425 741 tok/s
+[e93x] step 96500 active 3 queue 0 maxlen 16173 tok 2205429 739 tok/s
+[e93x] step 97000 active 2 queue 0 maxlen 12753 tok 2206729 737 tok/s
+[e93x] step 97500 active 2 queue 0 maxlen 13253 tok 2207729 735 tok/s
+[e93x] step 98000 active 2 queue 0 maxlen 13753 tok 2208729 732 tok/s
+[e93x] step 98500 active 2 queue 0 maxlen 14253 tok 2209729 730 tok/s
+[e93x] step 99000 active 2 queue 0 maxlen 14753 tok 2210729 728 tok/s
+[e93x] step 99500 active 2 queue 0 maxlen 15253 tok 2211729 726 tok/s
+[e93x] step 100000 active 2 queue 0 maxlen 15753 tok 2212729 724 tok/s
+[e93x] step 100500 active 2 queue 0 maxlen 16253 tok 2213729 722 tok/s
+[e93x] step 101000 active 1 queue 0 maxlen 14253 tok 2214481 720 tok/s
+[e93x] step 101500 active 1 queue 0 maxlen 14753 tok 2214981 718 tok/s
+[e93x] step 102000 active 1 queue 0 maxlen 15253 tok 2215481 716 tok/s
+[e93x] step 102500 active 1 queue 0 maxlen 15753 tok 2215981 714 tok/s
+[e93x] step 103000 active 1 queue 0 maxlen 16253 tok 2216481 712 tok/s
+[e93x] endpoint: 103193 steps 2216674 tokens 3118s
+[e94] T1_knap finished 300 items 3129s
+EXIT 0 1796941384
