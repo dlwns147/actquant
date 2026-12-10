@@ -28,3 +28,22 @@ picks.
 
 Code hash (`find code -type f | sort | xargs sha256sum | sha256sum` in experiments/E-0094):
 d904629a68a9f1a1a63a90171d3415b0bc75f60279ec5496c3b637152cb6565e
+
+## exec_2 (2026-12-10 16:35-17:10 UTC): exactness check on the engine93sp3 fake rule (sim94b vs fake93k3) — registered criterion FAILED; cause located
+Code hash (code/, no __pycache__): 0641bda6cfd8ef89f0bcf8764f391caaf3d6824ecb20cf144697d74ed5e9f2e2 (lane runs used 4faaedfad71ec01e…; only diag94b.py added since).
+- Smoke (M = 300, `check_b_smoke/check.json`): runs end to end; 16 / 24 pass; fp16 sim vs itself exactly 0; deferred masks taken on the two short-prompt rows.
+- Registered check (M = 4096, 4 traces: n = 340, 277 (> 128) and 48, 125 (< 128, masks deferred), 6 components, `check_b/check.json`,
+  per-token arrays `check_b/check_tokens.npz`):
+  | check | expected | actual | tol | ok |
+  |---|---|---|---|---|
+  | fp16 sim vs itself | 0 exactly | 0 exactly, bitwise (4 / 4) | 0 | yes |
+  | decode fp: fake93k3 (nothing selected) vs engine93x fp | (same) | max abs 0.0 | 0 | yes |
+  | calib lp vs engine93x fp decode | (same) | max abs 0.0 | 0 | yes |
+  | abs(dNLL_parallel - dNLL_decode), all 24 | <= 0.001 | 13 / 24 pass, max 0.00202 | 0.001 | **no** |
+  | same at m = 400 / 1024 / 2048 (prefixes) | <= 0.001 | 4 / 11 / 9 pass, max 0.00503 / 0.00314 / 0.00291 | 0.001 | no |
+- Diagnosis (`code/diag94b.py` -> `check_b/diag.{md,json}`): gap = (lp_fp_sim - lp_fp_dec) - (lp_q_sim - lp_q_dec).
+  The fp16 term (sim fp vs decode fp) is -0.00027 / -0.00085 / -0.00135 / -0.00148 nats/token on the 4 traces; the quantized term
+  |mean(lp_q_sim - lp_q_dec)| is <= 0.00097 in 24 / 24 rows (W rows included). The registered gap per row equals the trace's fp16
+  term within the quantized term; it is negative in 23 / 24 rows, for W components (no cache rule) as for K / V.
+- Known-answer contrast (identity check of the decomposition): trace 38, K L22 b3 g128 p16: fp term -0.00148, quantized term
+  +0.00034 -> predicted registered gap -0.00182; measured -0.00181 (rounding).

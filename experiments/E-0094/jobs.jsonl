@@ -6,3 +6,12 @@
 {"run_id": "E-0094-s12main", "event": "submitted", "pid": 603515, "host": "163f1ef530de"}
 {"run_id": "E-0094-s2score1", "exp": "E-0094", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "TBD (see event gpu)", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-s2score1.log", "cmd": "bash code/lane94c.sh E-0094-s2score1 score", "code_rev": "662a3470d8f9ca9d", "status": "running"}
 {"run_id": "E-0094-s2score1", "event": "submitted", "pid": 603516, "host": "163f1ef530de"}
+{"run_id": "E-0094-s12main", "event": "gpu", "gpu_ids": "4", "where": "local:gpu4", "t": 1796916021}
+{"run_id": "E-0094-s12main", "status": "failed", "rc": 2, "start": 1796913311, "end": 1796917331}
+{"run_id": "E-0094-s2score1", "status": "failed", "rc": 3, "start": 1796913311, "end": 1796917512}
+{"run_id": "E-0094-x2main", "exp": "E-0094", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x2main.log", "cmd": "bash code/lane94d.sh E-0094-x2main main 0", "code_rev": "4faaedfad71ec01e", "status": "running"}
+{"run_id": "E-0094-x2main", "event": "submitted", "pid": 642630, "host": "163f1ef530de"}
+{"run_id": "E-0094-x2score", "exp": "E-0094", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x2score.log", "cmd": "bash code/lane94d.sh E-0094-x2score score 2", "code_rev": "4faaedfad71ec01e", "status": "running"}
+{"run_id": "E-0094-x2score", "event": "submitted", "pid": 642631, "host": "163f1ef530de"}
+{"run_id": "E-0094-x2main", "status": "failed", "rc": 2, "start": 1796920653, "end": 1796922041}
+{"run_id": "E-0094-x2score", "status": "failed", "rc": 3, "start": 1796920653, "end": 1796922093}
