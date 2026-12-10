@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 01:09 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 01:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 80 · closed 74 (abandoned 9, done 31, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 354.1 · claims 160 · graveyard 169 · open decisions 10
+Experiments 80 · closed 75 (abandoned 9, done 32, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 361.5 · claims 160 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T02:02 | [E-0076](experiments/E-0076/) | **done** | none /  | W2 / W3 on 4B with KV4 + PACE48 (user direction). Use rule: no arm within .05 of W4 -> menu W4 only. Thinking 16K: W4 .807, W3 AWQ-clip .740 (-.067 [-.107,-.02… |
 | 2026-12-10T01:08 | [E-0068](experiments/E-0068/) | **done** | none / unscorable | Audit of the T-4 comparator table (supersedes the 12-09 'audit not run' line). Verified: KV2 vs KV4 at fixed W4 + S8EF, 4B thinking 16K: -11.3 pp [-16.6, -6.1]… |
 | 2026-12-10T00:50 | [E-0078](experiments/E-0078/) | **done** | none /  (override) | Feasibility, exploratory (run after Q-017 overrode a gate stop on seen data). 4B W4 + PACE48, 120 hard MATH, one seed: progressive KV4->KV2 at 8K .433 vs stati… |
 | 2026-12-10T00:35 | [E-0077](experiments/E-0077/) | **done** | none /  | Priced-PARK fact (E-0068 stored 4B thinking-16K outputs): on GSM8K problems unfinished at 8K in both arms, KV4 minus KV2 accuracy = +0.274 [0.161, 0.403] (n=62… |
@@ -96,9 +97,8 @@ Experiments 80 · closed 74 (abandoned 9, done 31, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes wi… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes wi… |  |  | – | ✓ | running | – | – | 7 (6 running) |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-… |  |  | – | ✓ | running | – | – | 4 (2 running) |
-| [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and… |  |  | – | ✓ | running | – | – | 28 (3 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | running | – | – | 19 (1 running) |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
@@ -210,6 +210,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261210-0205-pi-wstate-VXYg | – | – | – | – | 0 |
 | 261210-0110-pi-build-z99u | – | – | [codex](scouts/261210-0110-pi-build-z99u/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0105-complete-J7U0 (codex=literature claude=observations | areas: helmet; longbench; ruler; task-conditioned; think
 # Areas (from process/frontier.md, 2026-12-09)
@@ -256,9 +257,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261209-1315-hybrid-alloc-QkQ0 (codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation) | [0 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/codex.md) | [2 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/claude.md) (lit-lit 2) | [claude](scouts/261209-1315-hybrid-alloc-QkQ0/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1315-hybrid-alloc-QkQ0/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1; codex: strong 2; split 0 | 0 |
 | 261209-1059-hybrid-reason-THsu (claude=literature codex=observations | areas: Mamba; SSM; reasoning; long generation; bit allocation) | [0 gaps](scouts/261209-1059-hybrid-reason-THsu/codex.md) (bridge 1) | [2 gaps](scouts/261209-1059-hybrid-reason-THsu/claude.md) (bridge 2) | [claude](scouts/261209-1059-hybrid-reason-THsu/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1059-hybrid-reason-THsu/gate_codex.md): 1 / 0 / 1 / 1 | claude: strong 1, incremental 1; codex: strong 3; split 1 | 0 |
 | 261209-1047-t1-mech-aGro (codex=literature claude=observations | areas: retrieval head; copy; induction; long context; HELMET) | [0 gaps](scouts/261209-1047-t1-mech-aGro/codex.md) (lit-open 1) | [1 gaps](scouts/261209-1047-t1-mech-aGro/claude.md) (bridge 1) | [claude](scouts/261209-1047-t1-mech-aGro/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1047-t1-mech-aGro/gate_codex.md): 1 / 0 / 0 / 1 | claude: incremental 1; codex: strong 1, incremental 1; split 1 | 0 |
-| 261209-1043-pi-t1-QPLL | – | – | [claude](scouts/261209-1043-pi-t1-QPLL/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1043-pi-t1-QPLL/gate_codex.md): 0 / 0 / 0 / 1 | claude: incremental 1; codex: incremental 1; split 0 | 0 |
 
-Last 30 batches: 57 gate verdicts, 6 PASS, 10 candidates the two gates split on, 0 adopted.
+Last 30 batches: 55 gate verdicts, 6 PASS, 10 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -266,11 +266,11 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | – | – | – | 0.00 |
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | – | – | – | 0.10 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.57 |
 | [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |
 | [E-0077](experiments/E-0077/) | E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV … | done | – | – | 0.00 |
-| [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound… | – | – | – | 3.15 |
+| [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound… | done | – | ? | 10.39 |
 | [E-0075](experiments/E-0075/) | E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error … | done | none | – | 3.32 |
 | [E-0074](experiments/E-0074/) | E-0074 — feasibility check for C-0157 (fast- vs slow-time-constant head protect… | done | none | – | 6.83 |
 | [E-0073](experiments/E-0073/) | E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybri… | done | – | – | 1.01 |

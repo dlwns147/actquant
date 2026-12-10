@@ -1,0 +1,72 @@
+{"metric": "peak_prefill_GiB", "group": "2_fp32", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "2_fp32", "unit": "8192x16", "value": 4.669066429138184, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "2_fp32", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "2_fp32", "unit": "8192x16", "value": 1.800879782784166, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "2_fp32", "unit": "8192x16", "value": 1.0404867549091825, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "2_fp32", "unit": "8192x16", "value": 145.19377106644862, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "2_fp32", "unit": "8192x16", "value": 0.004481453287372155, "by": {"kv": "2", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "2_s8ef", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "2_s8ef", "unit": "8192x16", "value": 4.941791534423828, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "2_s8ef", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "2_s8ef", "unit": "8192x16", "value": 1.72540636790676, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "2_s8ef", "unit": "8192x16", "value": 1.055109657740792, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "2_s8ef", "unit": "8192x16", "value": 115.53949299885576, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "2_s8ef", "unit": "8192x16", "value": 0.004234133097696496, "by": {"kv": "2", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "2_pace48", "unit": "8192x16", "value": 5.65424919128418, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "2_pace48", "unit": "8192x16", "value": 4.126455307006836, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "2_pace48", "unit": "8192x16", "value": 5.65424919128418, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "2_pace48", "unit": "8192x16", "value": 1.4541828565205726, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "2_pace48", "unit": "8192x16", "value": 1.0612585973213589, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "2_pace48", "unit": "8192x16", "value": 98.23574342632048, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "2_pace48", "unit": "8192x16", "value": 0.009033857754924886, "by": {"kv": "2", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "4_fp32", "unit": "8192x16", "value": 8.571478366851807, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "4_fp32", "unit": "8192x16", "value": 5.167113304138184, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "4_fp32", "unit": "8192x16", "value": 8.571478366851807, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "4_fp32", "unit": "8192x16", "value": 1.719304496168992, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "4_fp32", "unit": "8192x16", "value": 1.0364421113603435, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "4_fp32", "unit": "8192x16", "value": 115.2822048265741, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "4_fp32", "unit": "8192x16", "value": 0.0036715041806083338, "by": {"kv": "4", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "4_s8ef", "unit": "8192x16", "value": 8.571478366851807, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "4_s8ef", "unit": "8192x16", "value": 5.441791534423828, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "4_s8ef", "unit": "8192x16", "value": 8.571478366851807, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "4_s8ef", "unit": "8192x16", "value": 1.6541754471852954, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "4_s8ef", "unit": "8192x16", "value": 1.0501896592023823, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "4_s8ef", "unit": "8192x16", "value": 131.25317530269575, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "4_s8ef", "unit": "8192x16", "value": 0.003486182441538331, "by": {"kv": "4", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "4_pace48", "unit": "8192x16", "value": 6.20771598815918, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "4_pace48", "unit": "8192x16", "value": 4.628408432006836, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "4_pace48", "unit": "8192x16", "value": 6.20771598815918, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "4_pace48", "unit": "8192x16", "value": 1.4152470918919107, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "4_pace48", "unit": "8192x16", "value": 1.0551935020835408, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "4_pace48", "unit": "8192x16", "value": 95.87242583027114, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "4_pace48", "unit": "8192x16", "value": 0.007632145216760439, "by": {"kv": "4", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "prog_fp32", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "prog_fp32", "unit": "8192x16", "value": 4.669066429138184, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "prog_fp32", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "prog_fp32", "unit": "8192x16", "value": 1.800879782784166, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "prog_fp32", "unit": "8192x16", "value": 1.0404867549091825, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "prog_fp32", "unit": "8192x16", "value": 136.95935658102033, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "prog_fp32", "unit": "8192x16", "value": 0.004481453287372155, "by": {"kv": "prog", "state": "fp32", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "prog_s8ef", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "prog_s8ef", "unit": "8192x16", "value": 4.941791534423828, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "prog_s8ef", "unit": "8192x16", "value": 8.081243991851807, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "prog_s8ef", "unit": "8192x16", "value": 1.72540636790676, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "prog_s8ef", "unit": "8192x16", "value": 1.055109657740792, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "prog_s8ef", "unit": "8192x16", "value": 131.98181827820895, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "prog_s8ef", "unit": "8192x16", "value": 0.004234133097696496, "by": {"kv": "prog", "state": "s8ef", "ctx": 8192, "batch": 16}}
+{"metric": "peak_prefill_GiB", "group": "prog_pace48", "unit": "8192x16", "value": 5.65424919128418, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_decode_GiB", "group": "prog_pace48", "unit": "8192x16", "value": 4.126455307006836, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "peak_overall_GiB", "group": "prog_pace48", "unit": "8192x16", "value": 6.06170129776001, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_overall", "group": "prog_pace48", "unit": "8192x16", "value": 1.5589730502396042, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "ratio_decode", "group": "prog_pace48", "unit": "8192x16", "value": 1.0612585973213589, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "decode_tok_s", "group": "prog_pace48", "unit": "8192x16", "value": 95.90532046711957, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "unexplained_frac", "group": "prog_pace48", "unit": "8192x16", "value": 0.009033857754924886, "by": {"kv": "prog", "state": "pace48", "ctx": 8192, "batch": 16}}
+{"metric": "argmax_agree", "group": "prog_fp32", "unit": "parity", "value": 1.0, "by": {"kv": "prog", "state": "fp32"}}
+{"metric": "storage_bit_identical", "group": "prog_fp32", "unit": "parity", "value": 1.0, "by": {"kv": "prog", "state": "fp32"}}
+{"metric": "max_logit_diff", "group": "prog_fp32", "unit": "parity", "value": 0.875, "by": {"kv": "prog", "state": "fp32"}}
+{"metric": "argmax_agree", "group": "prog_s8ef", "unit": "parity", "value": 0.996874988079071, "by": {"kv": "prog", "state": "s8ef"}}
+{"metric": "storage_bit_identical", "group": "prog_s8ef", "unit": "parity", "value": 1.0, "by": {"kv": "prog", "state": "s8ef"}}
+{"metric": "max_logit_diff", "group": "prog_s8ef", "unit": "parity", "value": 1.8427734375, "by": {"kv": "prog", "state": "s8ef"}}
+{"metric": "argmax_agree", "group": "prog_pace48", "unit": "parity", "value": 0.9906250238418579, "by": {"kv": "prog", "state": "pace48"}}
+{"metric": "storage_bit_identical", "group": "prog_pace48", "unit": "parity", "value": 1.0, "by": {"kv": "prog", "state": "pace48"}}
+{"metric": "max_logit_diff", "group": "prog_pace48", "unit": "parity", "value": 5.875, "by": {"kv": "prog", "state": "pace48"}}

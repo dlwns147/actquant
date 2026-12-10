@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0076
 
@@ -133,3 +133,13 @@ None in arms, items, seeds or thresholds. Choices the prereg leaves open:
 - Kept: /SSD/actquant_rloop/venvs/e76ar (no job uses it now; it is what reruns ar76.py, removable at close); results/interim/ (cited above); results/smoke/.
 - exec_2 deleted: exec_1's smoke rows and sanity_awq.json (replaced; copies remain in calls/launch_1/) and its scratch test folder. No process of this experiment is running.
 - PI 23:58: W2 weight sets (w2-ar, w2-ar-g32, w2-awqclip, w2-awqclip-g32) deleted after their non-thinking results and sanity76 entries were recorded (disk 98%; regenerable by code/quant76).
+
+## Result (PI, 2026-12-10 02:02 UTC; results/tables.md; audit_1 pending)
+Use rule (within .05 of W4 on non-thinking greedy AND thinking 16K): NO W3 or W2 arm stays on the menu -> W4 only.
+- Thinking 16K (W4 .807): W3 AWQ-clip .740 (-.067 [-.107, -.027]), W3 AutoRound .463 (-.343 [-.400, -.290]), W3 AWQ+GPTQ
+  .237 (-.570 [-.627, -.517]). Failures are open thinking at the cap.
+- The quantizer ranking reverses with generation length: non-thinking greedy AutoRound .840 > clip .823 > GPTQ .750;
+  thinking clip .740 > AutoRound .463 > GPTQ .237.
+- Post hoc, across experiments (not registered): the same W3 AWQ+GPTQ weights score .403 with S8EF (E-0068 a6) and .237
+  with PACE48 here, paired -.167 [-.233, -.103] (27 / 77), while at W4 the two state codecs tie (.803 / .807). PACE's
+  masks were calibrated on the W4 model.

@@ -1,0 +1,8 @@
+w3-awqgptq 0.750 passes
+w3-awqclip 0.823 passes
+w3-ar 0.840 passes
+w2-awqclip 0.000 fails
+w2-ar 0.133 fails
+w2-awqclip-g32 0.183 fails
+w2-ar-g32 0.167 fails
+per_unit 28591 outputs 6900 problems []

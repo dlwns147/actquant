@@ -75,8 +75,8 @@
 - E-0073 · done · E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybrid allocation score) · ESTIMAND MISSING
 - E-0074 · done · E-0074 — feasibility check for C-0157 (fast- vs slow-time-constant head protection of low-bit GDN s… · ESTIMAND MISSING
 - E-0075 · done · E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error model vs GGA's diago… · ESTIMAND MISSING
-- E-0076 · running · E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound on Qwen3.5-4B (meas… · ESTIMAND MISSING
+- E-0076 · done · E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound on Qwen3.5-4B (meas… · ESTIMAND MISSING
 - E-0077 · done · E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV schedule (from store… · ESTIMAND MISSING
 - E-0078 · done · E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on hard math (feasibil… · ESTIMAND MISSING
 - E-0079 · running · E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in a hybrid) · ESTIMAND MISSING
-- E-0080 · - · E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed live caches (enginee… · ESTIMAND MISSING
+- E-0080 · running · E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed live caches (enginee… · ESTIMAND MISSING

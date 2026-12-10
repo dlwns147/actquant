@@ -1,0 +1,77 @@
+START 1796866778 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:46,  9.18it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 194.43it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:01, 215.56it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 227.56it/s]Loading weights:  26%|██▋       | 112/426 [00:00<00:01, 227.52it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 239.80it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:01, 249.35it/s]Loading weights:  46%|████▌     | 196/426 [00:00<00:00, 250.40it/s]Loading weights:  53%|█████▎    | 224/426 [00:00<00:00, 253.22it/s]Loading weights:  59%|█████▉    | 252/426 [00:01<00:00, 259.09it/s]Loading weights:  65%|██████▌   | 278/426 [00:01<00:00, 253.63it/s]Loading weights:  72%|███████▏  | 306/426 [00:01<00:00, 259.33it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 252.89it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 260.72it/s]Loading weights:  92%|█████████▏| 393/426 [00:01<00:00, 274.47it/s]Loading weights:  99%|█████████▉| 421/426 [00:01<00:00, 248.94it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 243.53it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 3.421, 'reserved': 3.502} {'tok_s': 4642.2062, 'unexplained_peak': 0.0025, 'sec': 3.3088}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 3.323} {'tok_s': 9.0719, 'ms_step': 110.2302, 'unexplained_rest': 0.0027, 'unexplained_peak': 0.0028}
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 3.218, 'before': 3.2, 'after': 3.212} {}
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 3.336} {'tok_s': 8.6584, 'ms_step': 115.4941, 'unexplained_rest': 0.0027, 'unexplained_peak': 0.0028}
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 3.288} {'tok_s': 6.3627, 'ms_step': 157.1654, 'unexplained_rest': 0.0028, 'unexplained_peak': 0.0032}
+{'kv': '4', 'batch': 1, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 3.347} {}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill'} {'peak': 3.593, 'reserved': 3.672} {'tok_s': 2826.822, 'unexplained_peak': 0.0024, 'sec': 5.0714}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 'fp32', 'phase': 'decode'} {'peak': 3.48} {'tok_s': 8.9953, 'ms_step': 111.1695, 'unexplained_rest': 0.0026, 'unexplained_peak': 0.0027}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 3.374, 'before': 3.356, 'after': 3.368} {}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 's8ef', 'phase': 'decode'} {'peak': 3.492} {'tok_s': 8.5822, 'ms_step': 116.5204, 'unexplained_rest': 0.0026, 'unexplained_peak': 0.0027}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 'pace48', 'phase': 'decode'} {'peak': 3.444} {'tok_s': 6.1893, 'ms_step': 161.5694, 'unexplained_rest': 0.0026, 'unexplained_peak': 0.0031}
+{'kv': '4', 'batch': 1, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill'} {'peak': 3.566} {}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 4.031, 'reserved': 4.219} {'tok_s': 1711.4034, 'unexplained_peak': 0.0022, 'sec': 17.9502}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 3.792} {'tok_s': 8.7858, 'ms_step': 113.8194, 'unexplained_rest': 0.0024, 'unexplained_peak': 0.0025}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 3.687, 'before': 3.668, 'after': 3.681} {}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 3.805} {'tok_s': 8.1144, 'ms_step': 123.2377, 'unexplained_rest': 0.0024, 'unexplained_peak': 0.0025}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 3.757} {'tok_s': 5.8158, 'ms_step': 171.9453, 'unexplained_rest': 0.0024, 'unexplained_peak': 0.0028}
+{'kv': '4', 'batch': 1, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 4.003} {}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill'} {'peak': 4.965, 'reserved': 5.25} {'tok_s': 970.4687, 'unexplained_peak': 0.0018, 'sec': 65.4199}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 'fp32', 'phase': 'decode'} {'peak': 4.417} {'tok_s': 8.4972, 'ms_step': 117.686, 'unexplained_rest': 0.002, 'unexplained_peak': 0.0021}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 4.312, 'before': 4.293, 'after': 4.306} {}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 's8ef', 'phase': 'decode'} {'peak': 4.43} {'tok_s': 7.0261, 'ms_step': 142.3271, 'unexplained_rest': 0.002, 'unexplained_peak': 0.0021}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 'pace48', 'phase': 'decode'} {'peak': 4.382} {'tok_s': 5.2183, 'ms_step': 191.6329, 'unexplained_rest': 0.0021, 'unexplained_peak': 0.0024}
+{'kv': '4', 'batch': 1, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill'} {'peak': 4.933} {}
+{'kv': '4', 'batch': 1, 'phase': 'complete'} {} {}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 4.701, 'reserved': 5.01} {'tok_s': 7164.7323, 'unexplained_peak': 0.0019, 'sec': 8.5753}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 3.942} {'tok_s': 36.1153, 'ms_step': 110.7564, 'unexplained_rest': 0.0023, 'unexplained_peak': 0.0029}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 3.889, 'before': 3.816, 'after': 3.866} {}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 3.992} {'tok_s': 34.3976, 'ms_step': 116.2871, 'unexplained_rest': 0.0023, 'unexplained_peak': 0.0028}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 3.799} {'tok_s': 25.1307, 'ms_step': 159.1679, 'unexplained_rest': 0.0024, 'unexplained_peak': 0.0041}
+{'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 4.11} {}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill'} {'peak': 5.326, 'reserved': 5.609} {'tok_s': 3497.2107, 'unexplained_peak': 0.0016, 'sec': 16.3971}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 'fp32', 'phase': 'decode'} {'peak': 4.567} {'tok_s': 35.918, 'ms_step': 111.3649, 'unexplained_rest': 0.002, 'unexplained_peak': 0.0025}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 4.514, 'before': 4.441, 'after': 4.491} {}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 's8ef', 'phase': 'decode'} {'peak': 4.617} {'tok_s': 34.2441, 'ms_step': 116.8083, 'unexplained_rest': 0.0019, 'unexplained_peak': 0.0024}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 'pace48', 'phase': 'decode'} {'peak': 4.424} {'tok_s': 24.5954, 'ms_step': 162.6321, 'unexplained_rest': 0.002, 'unexplained_peak': 0.0035}
+{'kv': '4', 'batch': 4, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill'} {'peak': 4.735} {}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 6.576, 'reserved': 6.957} {'tok_s': 1934.8275, 'unexplained_peak': 0.0013, 'sec': 63.5095}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 5.817} {'tok_s': 32.5165, 'ms_step': 123.0146, 'unexplained_rest': 0.0015, 'unexplained_peak': 0.0019}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 5.764, 'before': 5.691, 'after': 5.741} {}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 5.867} {'tok_s': 30.7534, 'ms_step': 130.067, 'unexplained_rest': 0.0015, 'unexplained_peak': 0.0019}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 5.674} {'tok_s': 22.8904, 'ms_step': 174.7456, 'unexplained_rest': 0.0016, 'unexplained_peak': 0.0027}
+{'kv': '4', 'batch': 4, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 6.074} {}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill'} {'peak': 9.076, 'reserved': 9.578} {'tok_s': 1037.3168, 'unexplained_peak': 0.001, 'sec': 244.8163}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 'fp32', 'phase': 'decode'} {'peak': 8.317} {'tok_s': 28.5688, 'ms_step': 140.0131, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0014}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 8.264, 'before': 8.191, 'after': 8.241} {}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 's8ef', 'phase': 'decode'} {'peak': 8.367} {'tok_s': 22.68, 'ms_step': 176.3665, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0013}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'decode'} {'peak': 8.174} {'tok_s': 19.4524, 'ms_step': 205.6297, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0019}
+{'kv': '4', 'batch': 4, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill'} {'peak': 8.859} {}
+{'kv': '4', 'batch': 4, 'phase': 'complete'} {} {}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 9.821, 'reserved': 10.414} {'tok_s': 7502.78, 'unexplained_peak': 0.0009, 'sec': 32.7559}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 6.417} {'tok_s': 145.0894, 'ms_step': 110.2768, 'unexplained_rest': 0.0014, 'unexplained_peak': 0.003}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 6.574, 'before': 6.283, 'after': 6.48} {}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 6.692} {'tok_s': 135.6344, 'ms_step': 117.9642, 'unexplained_rest': 0.0013, 'unexplained_peak': 0.0028}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 5.878} {'tok_s': 97.9935, 'ms_step': 163.2761, 'unexplained_rest': 0.0015, 'unexplained_peak': 0.006}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 7.458} {}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'prefill'} {'peak': 12.321, 'reserved': 13.055} {'tok_s': 3593.182, 'unexplained_peak': 0.0007, 'sec': 63.8365}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 'fp32', 'phase': 'decode'} {'peak': 8.917} {'tok_s': 143.7578, 'ms_step': 111.2983, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0021}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 9.074, 'before': 8.783, 'after': 8.98} {}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 's8ef', 'phase': 'decode'} {'peak': 9.192} {'tok_s': 129.5344, 'ms_step': 123.5193, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0021}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'decode'} {'peak': 8.378} {'tok_s': 93.5034, 'ms_step': 171.1167, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0042}
+{'kv': '4', 'batch': 16, 'ctx': 32768, 'state': 'pace48', 'phase': 'prefill'} {'peak': 9.958} {}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'prefill'} {'peak': 17.321, 'reserved': 18.354} {'tok_s': 1957.0384, 'unexplained_peak': 0.0005, 'sec': 251.155}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 'fp32', 'phase': 'decode'} {'peak': 13.986} {'tok_s': 141.3972, 'ms_step': 113.1564, 'unexplained_rest': 0.0006, 'unexplained_peak': 0.0014}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 14.074, 'before': 13.783, 'after': 13.98} {}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 14.192} {'tok_s': 115.2365, 'ms_step': 138.8449, 'unexplained_rest': 0.0006, 'unexplained_peak': 0.0013}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 13.415} {'tok_s': 85.6914, 'ms_step': 186.7164, 'unexplained_rest': 0.0007, 'unexplained_peak': 0.0026}
+{'kv': '4', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 14.958} {}

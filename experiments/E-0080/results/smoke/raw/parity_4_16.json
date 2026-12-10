@@ -1,0 +1,1080 @@
+{
+ "prompt_len": 129,
+ "train_idx": [
+  97,
+  583,
+  1230,
+  1462,
+  1588,
+  2239,
+  2272,
+  2340
+ ],
+ "w4_values_differing": 0,
+ "steps": 40,
+ "arms": {
+  "kv4_fp32": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.03125,
+    "max_logit_diff": 1.171875,
+    "median_max_logit_diff": 0.1875,
+    "p99": 0.5565624237060547,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.78125,
+     0.4000244140625,
+     1.171875,
+     0.375,
+     1.125,
+     0.5625,
+     0.5,
+     0.3515625
+    ],
+    "flips": []
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 1.40625,
+    "median_max_logit_diff": 0.189453125,
+    "p99": 0.6198434829711914,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     1.21875,
+     0.345703125,
+     1.40625,
+     0.4033203125,
+     1.125,
+     0.640625,
+     0.39404296875,
+     0.4453125
+    ],
+    "flips": []
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 0.875,
+    "median_max_logit_diff": 0.19921875,
+    "p99": 0.44382810592651367,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.46875,
+     0.375,
+     0.875,
+     0.40625,
+     0.40625,
+     0.4609375,
+     0.421875,
+     0.4453125
+    ],
+    "flips": []
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.7329246997833252,
+    "f32": 1.7784340381622314,
+    "packed_deq": 5.052423715591431,
+    "packed": 5.141204118728638
+   }
+  },
+  "kv4_s8ef": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02812499925494194,
+    "max_logit_diff": 0.90625,
+    "median_max_logit_diff": 0.2265625,
+    "p99": 0.7530076503753662,
+    "argmax_agree": 0.996874988079071,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     26,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.5,
+     0.375,
+     0.765625,
+     0.40625,
+     0.5,
+     0.90625,
+     0.69921875,
+     0.78125
+    ],
+    "flips": [
+     {
+      "prompt": 3,
+      "step": 26,
+      "ref_tok": 38663,
+      "got_tok": 38663,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.1875
+     }
+    ]
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 2.046875,
+    "median_max_logit_diff": 0.25,
+    "p99": 0.9699215888977051,
+    "argmax_agree": 0.996874988079071,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     26,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.5625,
+     0.505859375,
+     2.046875,
+     0.59375,
+     0.53125,
+     1.09765625,
+     0.46875,
+     1.375
+    ],
+    "flips": [
+     {
+      "prompt": 3,
+      "step": 26,
+      "ref_tok": 38663,
+      "got_tok": 1192,
+      "ref_margin": 0.125,
+      "ref_gap_to_got": 0.125,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.1875
+     }
+    ]
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 1.546875,
+    "median_max_logit_diff": 0.25,
+    "p99": 0.7962493896484375,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.84375,
+     0.4375,
+     1.546875,
+     0.53125,
+     0.59375,
+     1.46875,
+     0.4609375,
+     1.4375
+    ],
+    "flips": []
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.68113112449646,
+    "f32": 1.7930881977081299,
+    "packed_deq": 5.213027000427246,
+    "packed": 5.13552188873291
+   }
+  },
+  "kv4_pace48": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 5.4609375,
+    "median_max_logit_diff": 0.5,
+    "p99": 1.669687271118164,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     5.4609375,
+     1.3125,
+     2.15625,
+     1.0625,
+     1.5625,
+     1.6875,
+     1.3125,
+     3.5625
+    ],
+    "flips": []
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 6.1796875,
+    "median_max_logit_diff": 0.5390625,
+    "p99": 2.49605393409729,
+    "argmax_agree": 0.9906250238418579,
+    "first_flip_step": [
+     null,
+     28,
+     19,
+     19,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     6.1796875,
+     2.0,
+     2.24609375,
+     1.25,
+     2.5546875,
+     1.6875,
+     1.4609375,
+     2.625
+    ],
+    "flips": [
+     {
+      "prompt": 2,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.591796875
+     },
+     {
+      "prompt": 3,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.677734375
+     },
+     {
+      "prompt": 1,
+      "step": 28,
+      "ref_tok": 21235,
+      "got_tok": 21235,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.5
+     }
+    ]
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 5.875,
+    "median_max_logit_diff": 0.53125,
+    "p99": 1.889277696609497,
+    "argmax_agree": 0.9906250238418579,
+    "first_flip_step": [
+     null,
+     28,
+     19,
+     19,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     2.875,
+     1.28125,
+     1.90728759765625,
+     1.625,
+     1.15625,
+     1.75,
+     1.6875,
+     5.875
+    ],
+    "flips": [
+     {
+      "prompt": 2,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.6484375
+     },
+     {
+      "prompt": 3,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.578125
+     },
+     {
+      "prompt": 1,
+      "step": 28,
+      "ref_tok": 21235,
+      "got_tok": 21235,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.53125
+     }
+    ]
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    28,
+    19,
+    19,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.8463969230651855,
+    "f32": 1.840918779373169,
+    "packed_deq": 6.612480640411377,
+    "packed": 6.561232805252075
+   }
+  },
+  "kv16_fp32": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.05937499925494194,
+    "max_logit_diff": 0.40625,
+    "median_max_logit_diff": 0.15625,
+    "p99": 0.375,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.375,
+     0.25,
+     0.328125,
+     0.375,
+     0.25,
+     0.3515625,
+     0.375,
+     0.40625
+    ],
+    "flips": []
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 0.78125,
+    "median_max_logit_diff": 0.203125,
+    "p99": 0.5759372711181641,
+    "argmax_agree": 0.996874988079071,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     5,
+     null
+    ],
+    "per_prompt_max": [
+     0.6015625,
+     0.4375,
+     0.6875,
+     0.421875,
+     0.5,
+     0.78125,
+     0.375,
+     0.5
+    ],
+    "flips": [
+     {
+      "prompt": 6,
+      "step": 5,
+      "ref_tok": 421,
+      "got_tok": 310,
+      "ref_margin": 0.125,
+      "ref_gap_to_got": 0.125,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.34375
+     }
+    ]
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 0.90625,
+    "median_max_logit_diff": 0.19921875,
+    "p99": 0.5253124237060547,
+    "argmax_agree": 0.996874988079071,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     5,
+     null
+    ],
+    "per_prompt_max": [
+     0.90625,
+     0.40625,
+     0.640625,
+     0.375,
+     0.5,
+     0.53125,
+     0.34375,
+     0.453125
+    ],
+    "flips": [
+     {
+      "prompt": 6,
+      "step": 5,
+      "ref_tok": 421,
+      "got_tok": 310,
+      "ref_margin": 0.125,
+      "ref_gap_to_got": 0.125,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.34375
+     }
+    ]
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.5030219554901123,
+    "f32": 1.4994852542877197,
+    "packed_deq": 4.82013463973999,
+    "packed": 4.885817527770996
+   }
+  },
+  "kv16_s8ef": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.08749999850988388,
+    "max_logit_diff": 2.25,
+    "median_max_logit_diff": 0.1875,
+    "p99": 0.6222264766693115,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     2.25,
+     0.375,
+     0.62890625,
+     0.3828125,
+     0.6875,
+     0.59375,
+     0.46875,
+     1.359375
+    ],
+    "flips": []
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 3.0625,
+    "median_max_logit_diff": 0.25,
+    "p99": 1.0268745422363281,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     3.0625,
+     0.375,
+     0.46875,
+     0.40625,
+     1.28125,
+     1.09375,
+     0.53125,
+     1.0625
+    ],
+    "flips": []
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 1.59375,
+    "median_max_logit_diff": 0.25,
+    "p99": 0.8093210458755493,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.9521484375,
+     0.4375,
+     0.83056640625,
+     0.625,
+     1.59375,
+     0.71875,
+     0.65625,
+     0.5
+    ],
+    "flips": []
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.6473720073699951,
+    "f32": 1.674583911895752,
+    "packed_deq": 4.97101354598999,
+    "packed": 4.946781158447266
+   }
+  },
+  "kv16_pace48": {
+   "storage_vs_f32": {
+    "pair": "packed_deq vs f32",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 1.0,
+    "max_logit_diff": 0.0,
+    "median_max_logit_diff": 0.0,
+    "p99": 0.0,
+    "argmax_agree": 1.0,
+    "first_flip_step": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "flips": []
+   },
+   "kernel": {
+    "pair": "packed vs packed_deq",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.09062500298023224,
+    "max_logit_diff": 2.78125,
+    "median_max_logit_diff": 0.390625,
+    "p99": 1.575937271118164,
+    "argmax_agree": 0.9937499761581421,
+    "first_flip_step": [
+     null,
+     28,
+     null,
+     26,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     2.3125,
+     0.625,
+     0.5625,
+     2.640625,
+     0.63671875,
+     2.78125,
+     0.75,
+     0.9375
+    ],
+    "flips": [
+     {
+      "prompt": 3,
+      "step": 26,
+      "ref_tok": 4212,
+      "got_tok": 4212,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.36328125
+     },
+     {
+      "prompt": 1,
+      "step": 28,
+      "ref_tok": 21235,
+      "got_tok": 14095,
+      "ref_margin": 0.125,
+      "ref_gap_to_got": 0.125,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.21875
+     }
+    ]
+   },
+   "attention_arith": {
+    "pair": "f32 vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 4.8359375,
+    "median_max_logit_diff": 0.5234375,
+    "p99": 1.46875,
+    "argmax_agree": 0.9937499761581421,
+    "first_flip_step": [
+     null,
+     null,
+     19,
+     26,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     1.5,
+     0.9375,
+     1.1875,
+     1.34375,
+     1.46875,
+     1.158203125,
+     0.875,
+     4.8359375
+    ],
+    "flips": [
+     {
+      "prompt": 2,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.75
+     },
+     {
+      "prompt": 3,
+      "step": 26,
+      "ref_tok": 4212,
+      "got_tok": 1192,
+      "ref_margin": 0.25,
+      "ref_gap_to_got": 0.25,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.5625
+     }
+    ]
+   },
+   "registered": {
+    "pair": "packed vs sdpa",
+    "steps": 40,
+    "prompts": 8,
+    "bit_identical_steps": 0.02500000037252903,
+    "max_logit_diff": 4.78125,
+    "median_max_logit_diff": 0.53125,
+    "p99": 1.638437271118164,
+    "argmax_agree": 0.9937499761581421,
+    "first_flip_step": [
+     null,
+     28,
+     19,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "per_prompt_max": [
+     1.5625,
+     1.09375,
+     1.1875,
+     2.59375,
+     1.3125,
+     2.40625,
+     0.84375,
+     4.78125
+    ],
+    "flips": [
+     {
+      "prompt": 2,
+      "step": 19,
+      "ref_tok": 21397,
+      "got_tok": 21397,
+      "ref_margin": 0.0,
+      "ref_gap_to_got": 0.0,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.55078125
+     },
+     {
+      "prompt": 1,
+      "step": 28,
+      "ref_tok": 21235,
+      "got_tok": 14095,
+      "ref_margin": 0.125,
+      "ref_gap_to_got": 0.125,
+      "got_gap_to_ref": 0.0,
+      "max_logit_diff": 0.25
+     }
+    ]
+   },
+   "final_cache_f32_vs_packed_deq": {
+    "k_diff": 0,
+    "v_diff": 0,
+    "state_diff": 0,
+    "kv_values": 22020096,
+    "state_values": 100663296
+   },
+   "free_first_divergence": [
+    null,
+    28,
+    19,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sec": {
+    "sdpa": 1.7774837017059326,
+    "f32": 1.858342170715332,
+    "packed_deq": 6.571893215179443,
+    "packed": 6.685570240020752
+   }
+  }
+ }
+}

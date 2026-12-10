@@ -12,3 +12,13 @@ A kv4 01:04:58
 CHECK {'kv2rows_at_2b_eq_kv2': True, 'read_noround_eq_fp_2048': True, 'read_noround_eq_fp_7680': True}
 A cleanstate 0 01:08:33
 A cleanstate 1024 01:09:33
+A cleanstate 2048 01:10:33
+A cleanstate 3072 01:11:33
+A cleanstate 4096 01:12:33
+A cleanstate 5120 01:13:33
+A cleanstate 6144 01:14:33
+A cleanstate 7168 01:15:32
+layer 3 01:25:30
+layer 7 01:34:31
+layer 11 01:43:30
+layer 15 01:52:35

@@ -79,3 +79,6 @@
 {"run_id": "E-0076-think-w3-ar", "exp": "E-0076", "event": "launch", "launched": "2026-12-09T23:22:56+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "experiments/E-0076/results/logs/E-0076-think-w3-ar.log", "cmd": "python code/gsm76.py --arm w3-ar --runs think:sample:16384 --bs 50 --out results/raw/gsm", "code_rev": "ca5592f573d9fe0d", "status": "running"}
 {"run_id": "E-0076-think-w3-awqclip", "event": "submitted", "pid": 410407, "host": "163f1ef530de"}
 {"run_id": "E-0076-think-w3-ar", "event": "submitted", "pid": 410410, "host": "163f1ef530de"}
+{"run_id": "E-0076-think-w3-ar", "event": "end", "status": "done", "rc": 0, "start": 1796858576, "end": 1796867263}
+{"run_id": "E-0076-think-w3-awqgptq", "event": "end", "status": "done", "rc": 0, "start": 1796858576, "end": 1796867275}
+{"run_id": "E-0076-think-w3-awqclip", "event": "end", "status": "done", "rc": 0, "start": 1796858576, "end": 1796867278}
