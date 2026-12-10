@@ -16,9 +16,9 @@ Updated: 2026-12-09 20:20
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0086 done (Q-020: recipe AWQ-only; audit_1 running). GPU 0: E-0087 DENSE running (06:27). GPU 2 held (focus Q-019): at E-0085 end (~07:15) read dense W4(clip) think gap to fp16; if > .05 brief a dense awq-only W4 MATH-think check on GPU 2 (stage-2 base), else GPU 2 waits for stage 2.
+  - E-0086 done (Q-020: recipe AWQ-only; audit_1 running). GPU 0: E-0087 DENSE running (06:27). 
   - GPU 3: E-0087 hybrid (to ~11:40); E-0087 dense on GPU 0 since 06:25 (to ~11:00). Then stage 1 decision.
-  - GPUs 4,5 free (E-0084 done). GPUs 6,7: E-0085 dense ladder (~07:15) -> read, then write stage-2 prereg (benchmarks from E-0087).
+  - GPUs 2,4,5: E-0088 (dense W4 recipe: awq-only / awq-gptq on E-0085's 100 MATH think-16K; stage-2 base) prereg in review_1 -> fix, lock, `ex E-0088 1 opus 9` (brief written), launch check, launch. GPUs 6,7: E-0085 dense ladder (~07:15) -> read, then write stage-2 prereg (benchmarks from E-0087).
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
   discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at
