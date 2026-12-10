@@ -24,13 +24,8 @@ MF = int(os.environ.get('E93_MF', 32))
 CH, BN = 512, 32
 DEV_TRITON = torch.cuda.is_available() and os.environ.get('E93H_NOTRITON') != '1'
 
-if DEV_TRITON:    # engine93's kernels, verbatim (exec of the kernel section; engine93 itself imports the dense stack)
-    import triton, triton.language as tl
-    _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine93.py')).read()
-    _a = _src.index('@triton.jit'); _b = _src.index('def attn_decode_packed')
-    _ns = dict(torch=torch, triton=triton, tl=tl, CH=CH, BN=BN, __name__='engine93_kernels')
-    exec(compile(_src[_a:_b], 'engine93.py[kernels]', 'exec'), _ns)
-    attn_decode = _ns['attn_decode']
+if DEV_TRITON:    # engine93's kernels, verbatim, from code/k93.py (call 5: exec of the section fails, Triton needs a real file)
+    from k93 import attn_decode
 
 
 def attn_ref(q, lens, K, V, scale):

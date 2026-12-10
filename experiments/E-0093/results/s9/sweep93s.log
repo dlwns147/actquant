@@ -1,0 +1,48 @@
+{'kb': 2, 'bn': 16, 'nw': 2, 'ns': 1, 'ms': 12.355814361572266, 'regs': 250, 'spills': 0}
+{'kb': 2, 'bn': 16, 'nw': 2, 'ns': 2, 'ms': 8.306121826171875, 'regs': 228, 'spills': 0}
+{'kb': 2, 'bn': 16, 'nw': 4, 'ns': 1, 'ms': 3.3078334808349608, 'regs': 168, 'spills': 0}
+{'kb': 2, 'bn': 16, 'nw': 4, 'ns': 2, 'ms': 6.635641479492188, 'regs': 128, 'spills': 0}
+{'kb': 2, 'bn': 16, 'nw': 8, 'ns': 1, 'ms': 3.8908832550048826, 'regs': 164, 'spills': 0}
+{'kb': 2, 'bn': 16, 'nw': 8, 'ns': 2, 'ms': 5.903263854980469, 'regs': 135, 'spills': 0}
+{'kb': 2, 'bn': 32, 'nw': 2, 'ns': 1, 'ms': 12.73901138305664, 'regs': 255, 'spills': 6}
+{'kb': 2, 'bn': 32, 'nw': 2, 'ns': 2, 'ms': 10.293254089355468, 'regs': 255, 'spills': 0}
+{'kb': 2, 'bn': 32, 'nw': 4, 'ns': 1, 'ms': 10.913420867919921, 'regs': 168, 'spills': 0}
+{'kb': 2, 'bn': 32, 'nw': 4, 'ns': 2, 'ms': 8.619462585449218, 'regs': 233, 'spills': 0}
+{'kb': 2, 'bn': 32, 'nw': 8, 'ns': 1, 'ms': 3.401353454589844, 'regs': 200, 'spills': 0}
+{'kb': 2, 'bn': 32, 'nw': 8, 'ns': 2, 'ms': 6.952210998535156, 'regs': 181, 'spills': 0}
+{'kb': 2, 'bn': 64, 'nw': 2, 'ns': 1, 'ms': 11.953561401367187, 'regs': 255, 'spills': 346}
+{'kb': 2, 'bn': 64, 'nw': 2, 'ns': 2, 'ms': 8.995513916015625, 'regs': 255, 'spills': 200}
+{'kb': 2, 'bn': 64, 'nw': 4, 'ns': 1, 'ms': 11.322486114501952, 'regs': 254, 'spills': 0}
+{'kb': 2, 'bn': 64, 'nw': 4, 'ns': 2, 'ms': 10.37040023803711, 'regs': 255, 'spills': 0}
+{'kb': 2, 'bn': 64, 'nw': 8, 'ns': 1, 'ms': 2.8759552001953126, 'regs': 255, 'spills': 0}
+{'kb': 2, 'bn': 64, 'nw': 8, 'ns': 2, 'ms': 9.070687866210937, 'regs': 223, 'spills': 0}
+{'kb': 2, 'bn': 128, 'nw': 2, 'ns': 1, 'ms': 12.96165771484375, 'regs': 255, 'spills': 694}
+{'kb': 2, 'bn': 128, 'nw': 2, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}
+{'kb': 2, 'bn': 128, 'nw': 4, 'ns': 1, 'ms': 10.288211059570312, 'regs': 255, 'spills': 324}
+{'kb': 2, 'bn': 128, 'nw': 4, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}
+{'kb': 2, 'bn': 128, 'nw': 8, 'ns': 1, 'ms': 2.9282815933227537, 'regs': 255, 'spills': 16}
+{'kb': 2, 'bn': 128, 'nw': 8, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}
+{'kb': 4, 'bn': 16, 'nw': 2, 'ns': 1, 'ms': 12.38790054321289, 'regs': 253, 'spills': 0}
+{'kb': 4, 'bn': 16, 'nw': 2, 'ns': 2, 'ms': 8.105709075927734, 'regs': 223, 'spills': 0}
+{'kb': 4, 'bn': 16, 'nw': 4, 'ns': 1, 'ms': 3.5795806884765624, 'regs': 169, 'spills': 0}
+{'kb': 4, 'bn': 16, 'nw': 4, 'ns': 2, 'ms': 6.555840301513672, 'regs': 128, 'spills': 0}
+{'kb': 4, 'bn': 16, 'nw': 8, 'ns': 1, 'ms': 4.231478500366211, 'regs': 163, 'spills': 0}
+{'kb': 4, 'bn': 16, 'nw': 8, 'ns': 2, 'ms': 6.02039680480957, 'regs': 165, 'spills': 0}
+{'kb': 4, 'bn': 32, 'nw': 2, 'ns': 1, 'ms': 12.731635284423827, 'regs': 255, 'spills': 6}
+{'kb': 4, 'bn': 32, 'nw': 2, 'ns': 2, 'ms': 10.132415771484375, 'regs': 255, 'spills': 0}
+{'kb': 4, 'bn': 32, 'nw': 4, 'ns': 1, 'ms': 10.947779083251953, 'regs': 167, 'spills': 0}
+{'kb': 4, 'bn': 32, 'nw': 4, 'ns': 2, 'ms': 8.827216339111327, 'regs': 229, 'spills': 0}
+{'kb': 4, 'bn': 32, 'nw': 8, 'ns': 1, 'ms': 3.7512222290039063, 'regs': 217, 'spills': 0}
+{'kb': 4, 'bn': 32, 'nw': 8, 'ns': 2, 'ms': 7.049574279785157, 'regs': 181, 'spills': 0}
+{'kb': 4, 'bn': 64, 'nw': 2, 'ns': 1, 'ms': 11.796527862548828, 'regs': 255, 'spills': 348}
+{'kb': 4, 'bn': 64, 'nw': 2, 'ns': 2, 'ms': 9.555487823486327, 'regs': 255, 'spills': 190}
+{'kb': 4, 'bn': 64, 'nw': 4, 'ns': 1, 'ms': 11.931996917724609, 'regs': 255, 'spills': 0}
+{'kb': 4, 'bn': 64, 'nw': 4, 'ns': 2, 'ms': 10.86148452758789, 'regs': 255, 'spills': 0}
+{'kb': 4, 'bn': 64, 'nw': 8, 'ns': 1, 'ms': 3.2476993560791017, 'regs': 255, 'spills': 0}
+{'kb': 4, 'bn': 64, 'nw': 8, 'ns': 2, 'ms': 9.454662322998047, 'regs': 223, 'spills': 0}
+{'kb': 4, 'bn': 128, 'nw': 2, 'ns': 1, 'ms': 13.368649291992188, 'regs': 255, 'spills': 616}
+{'kb': 4, 'bn': 128, 'nw': 2, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}
+{'kb': 4, 'bn': 128, 'nw': 4, 'ns': 1, 'ms': 10.759318542480468, 'regs': 255, 'spills': 328}
+{'kb': 4, 'bn': 128, 'nw': 4, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}
+{'kb': 4, 'bn': 128, 'nw': 8, 'ns': 1, 'ms': 3.2268959045410157, 'regs': 255, 'spills': 16}
+{'kb': 4, 'bn': 128, 'nw': 8, 'ns': 2, 'error': 'out of resource: shared memory, Required: 167936, Hardware limit: 101376. Reducing block sizes or `n'}

@@ -8,20 +8,8 @@ source $E93/code/env_hybrid.sh
 busy() { nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q "$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i $1)" && return 0
          [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $1)" -ge 1024 ]; }
 lg() { grep "\"run_id\": \"$1\", \"event\": \"gpu\"" $J | tail -1 | sed 's/.*"gpu_ids": "\([0-9]\)".*/\1/'; }
-G=
-while [ -z "$G" ]; do
-  L=$(lg E-0093-lane); S=$(lg E-0093-s6lane)
-  for g in 1 2 4 5 6 0 3 7; do
-    [ "$g" = "$L" ] || [ "$g" = "$S" ] && continue
-    [ -z "$L" ] && case $g in 0|3|7) continue;; esac
-    [ -z "$S" ] && continue
-    busy $g && continue
-    sleep 300; busy $g && continue
-    [ "$g" = "$(lg E-0093-lane)" ] || [ "$g" = "$(lg E-0093-s6lane)" ] && continue
-    G=$g; break
-  done
-  [ -n "$G" ] || sleep 300
-done
+G=${G_ASSIGNED:-}   # call 6: GPU 1 assigned to this lane by the PI (no scan)
+[ -n "$G" ] || { echo "G_ASSIGNED unset"; exit 3; }
 export CUDA_VISIBLE_DEVICES=$G CUBLAS_WORKSPACE_CONFIG=:4096:8; mkdir -p $O
 echo "lane93h: GPU $G free at $(date -Is)"
 echo "{\"run_id\": \"E-0093-s7lane\", \"event\": \"gpu\", \"gpu_ids\": \"$G\", \"where\": \"local:gpu$G\", \"t\": $(date +%s)}" >> $J

@@ -34,3 +34,22 @@
 {"run_id": "E-0093-s6lane", "event": "end", "status": "done", "rc": 0, "start": 1796901645, "end": 1796907758}
 {"run_id": "E-0093-s8lane", "event": "gpu", "gpu_ids": "2", "where": "local:gpu2", "t": 1796907759}
 {"run_id": "E-0093-s8lane", "event": "end", "status": "failed", "rc": 2, "start": 1796907458, "end": 1796907764}
+{"run_id": "E-0093-s8lane2", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T13:13:00+00:00", "where": "local:gpu-any-empty", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s8lane2.log", "cmd": "RID=E-0093-s8lane2 bash $E93/code/lane93hp.sh", "code_rev": "7feef7f2f8fbe993", "status": "running", "note": "relaunch of E-0093-s8lane (failed rc 2: Triton @jit from exec in hyb93b; kernels moved to code/k93.py)"}
+{"run_id": "E-0093-s8lane2", "event": "submitted", "pid": 578054, "host": "163f1ef530de"}
+{"run_id": "E-0093-s7lane2", "exp": "E-0093", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s7lane2.log", "cmd": "G_ASSIGNED=1 bash code/lane93h.sh", "code_rev": "call6", "status": "running"}
+{"run_id": "E-0093-s7lane2", "event": "submitted", "pid": 578598, "host": "163f1ef530de"}
+{"run_id": "E-0093-s7lane", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796908406}
+{"run_id": "E-0093-s7lane2", "status": "failed", "rc": 1, "note": "Triton OutOfResources shared memory at D=256 (num_stages default); killed by pid, relaunched as s7lane3 with num_stages=1"}
+{"run_id": "E-0093-s7lane3", "exp": "E-0093", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s7lane3.log", "cmd": "G_ASSIGNED=1 bash code/lane93h.sh", "status": "running"}
+{"run_id": "E-0093-s7lane3", "event": "submitted", "pid": 580518, "host": "163f1ef530de"}
+{"run_id": "E-0093-s7lane", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796908532}
+{"run_id": "E-0093-s9kunit", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "results/s9/kunit93s.log", "cmd": "python code/kunit93s.py", "code_rev": "exec7", "status": "running", "foreground": true}
+{"run_id": "E-0093-s8lane2", "event": "gpu", "gpu_ids": "2", "where": "local:gpu2", "t": 1796908680}
+{"run_id": "E-0093-s9laneA", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s9laneA.log", "cmd": "CFGS=mixA BENCH=e93s:w4kv2,e93s:w4kv4,e93s:mixB,e85:w4kv2 bash code/lane93s.sh", "code_rev": "959b8f5dea02", "status": "running"}
+{"run_id": "E-0093-s9laneA", "event": "submitted", "pid": 586477, "host": "163f1ef530de"}
+{"run_id": "E-0093-s9laneB", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s9laneB.log", "cmd": "CFGS=mixB bash code/lane93s.sh", "code_rev": "959b8f5dea02", "status": "running"}
+{"run_id": "E-0093-s9laneB", "event": "submitted", "pid": 586480, "host": "163f1ef530de"}
+{"run_id": "E-0093-s9laneB", "status": "failed", "rc": 1, "start": 1796908970, "end": 1796909010}
+{"run_id": "E-0093-s9laneB", "event": "note", "text": "killed by executor (pid 586493) 40 s after start: GPU 6 already held by E-0095 awqclip95 pid 585868 (20 GB); never co-locate. mixB rerun as E-0093-s9laneB2 on GPU 5 after s9laneA."}
+{"run_id": "E-0093-s9laneB2", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s9laneB2.log", "cmd": "wait for pid 586477 (s9laneA) to exit; CFGS=mixB bash code/lane93s.sh", "code_rev": "959b8f5dea02", "status": "running"}
+{"run_id": "E-0093-s9laneB2", "event": "submitted", "pid": 587030, "host": "163f1ef530de"}

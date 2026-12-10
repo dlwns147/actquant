@@ -1,0 +1,59 @@
+[
+ {
+  "engine": "e93s",
+  "cfg": "w4kv2",
+  "B": 24,
+  "ctx": 1024,
+  "Tmax": 16640,
+  "sec_per_step": 0.024658143520355225,
+  "tok_per_s": 973.3092834092749,
+  "prefill_copy_s": 0.3688204288482666,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.0,
+    "gemm": 13.96,
+    "attn": 2.63
+   },
+   "wall_ms_per_step": 24.658143520355225
+  },
+  "peak_gib": 33.78631782531738
+ },
+ {
+  "engine": "e93s0",
+  "cfg": "w4kv2",
+  "B": 24,
+  "ctx": 1024,
+  "Tmax": 16640,
+  "sec_per_step": 0.14311784505844116,
+  "tok_per_s": 167.6939726852355,
+  "prefill_copy_s": 0.30043554306030273,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.24,
+    "gemm": 13.96,
+    "attn": 2.64
+   },
+   "wall_ms_per_step": 143.11784505844116
+  },
+  "peak_gib": 30.84230661392212
+ },
+ {
+  "engine": "e93x",
+  "cfg": "w4kv2",
+  "B": 24,
+  "ctx": 1024,
+  "Tmax": 16640,
+  "sec_per_step": 0.08640933036804199,
+  "tok_per_s": 277.74778369161237,
+  "prefill_copy_s": 0.30345726013183594,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 5.41,
+    "gemm": 14.34,
+    "attn": 17.15
+   },
+   "wall_ms_per_step": 86.40933036804199
+  },
+  "peak_gib": 24.29748249053955
+ }
+]

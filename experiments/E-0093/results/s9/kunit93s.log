@@ -1,0 +1,12 @@
+[k93s] 2 2 6.079673767089844e-06 1.7148173583336757e-06 {'kb': 2, 'vb': 2, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}
+[k93s] {'kernel': 'old', 'kb': 2, 'vb': 2, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 8.23101577758789, 'GBps': 36.68926122366133, 'ms_36_layers': 296.316567993164}
+[k93s] {'kernel': 'new', 'kb': 2, 'vb': 2, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 0.777561616897583, 'GBps': 388.3806523332758, 'ms_36_layers': 27.992218208312988}
+[k93s] 3 3 7.569789886474609e-06 2.279583441122668e-06 {'kb': 3, 'vb': 3, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}
+[k93s] {'kernel': 'old', 'kb': 3, 'vb': 3, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 8.000883483886719, 'GBps': 54.51993106492489, 'ms_36_layers': 288.0318054199219}
+[k93s] {'kernel': 'new', 'kb': 3, 'vb': 3, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 1.2433792114257813, 'GBps': 350.8242795050444, 'ms_36_layers': 44.761651611328126}
+[k93s] 4 4 5.0067901611328125e-06 1.3819363857692224e-06 {'kb': 4, 'vb': 4, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}
+[k93s] {'kernel': 'old', 'kb': 4, 'vb': 4, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 8.591912078857423, 'GBps': 66.3909661510243, 'ms_36_layers': 309.30883483886726}
+[k93s] {'kernel': 'new', 'kb': 4, 'vb': 4, 'ctx': 16384, 'rows': 32, 'ms_per_layer': 0.934500789642334, 'GBps': 610.4064868883863, 'ms_36_layers': 33.64202842712402}
+[k93s] 8 2 2.574920654296875e-05 6.828598543506814e-06 {'kb': 8, 'vb': 2, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}
+[k93s] 2 8 9.5367431640625e-06 1.1910530020031729e-06 {'kb': 2, 'vb': 8, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}
+[k93s] 4 3 7.450580596923828e-06 2.561417659308063e-06 {'kb': 4, 'vb': 3, 'alone_vs_batch_bitwise': True, 'other_rows_changed_bitwise': True}

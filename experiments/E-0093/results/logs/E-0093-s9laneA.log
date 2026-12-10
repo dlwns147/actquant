@@ -1,0 +1,15 @@
+START 1796908970 163f1ef530de GPUS=5
+[acc] test prompt lengths [33, 51, 60, 69, 80, 94, 136, 499]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2522  rotated 0.2485 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:46,  8.60it/s]Loading weights:   1%|          | 2/399 [00:00<00:58,  6.73it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 51.52it/s]Loading weights:   7%|▋         | 29/399 [00:00<00:04, 77.11it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 112.03it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 106.95it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 133.72it/s]Loading weights:  26%|██▌       | 104/399 [00:00<00:01, 152.72it/s]Loading weights:  32%|███▏      | 127/399 [00:01<00:01, 170.31it/s]Loading weights:  37%|███▋      | 146/399 [00:01<00:01, 165.01it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 177.88it/s]Loading weights:  47%|████▋     | 189/399 [00:01<00:01, 180.50it/s]Loading weights:  52%|█████▏    | 208/399 [00:01<00:01, 171.80it/s]Loading weights:  59%|█████▊    | 234/399 [00:01<00:00, 186.89it/s]Loading weights:  63%|██████▎   | 253/399 [00:01<00:00, 184.35it/s]Loading weights:  68%|██████▊   | 272/399 [00:01<00:00, 169.00it/s]Loading weights:  73%|███████▎  | 291/399 [00:02<00:00, 171.91it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 180.36it/s]Loading weights:  83%|████████▎ | 331/399 [00:02<00:00, 177.18it/s]Loading weights:  87%|████████▋ | 349/399 [00:02<00:00, 168.27it/s]Loading weights:  92%|█████████▏| 368/399 [00:02<00:00, 165.74it/s]Loading weights:  98%|█████████▊| 390/399 [00:02<00:00, 171.30it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 154.08it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 89.13it/s]pseudo weight quantization...: 20it [00:00, 95.66it/s]pseudo weight quantization...: 30it [00:00, 93.64it/s]pseudo weight quantization...: 36it [00:00, 93.23it/s]
+[acc] cfg mixA k_bits [4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4] v_bits [2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2]
+[acc] ref(e93x packed) test 0 len 33 done 83s
+[acc] ref(e93x packed) test 1 len 51 done 154s
+[acc] ref(e93x packed) test 2 len 60 done 225s
+[acc] ref(e93x packed) test 3 len 69 done 300s
+[acc] ref(e93x packed) test 4 len 80 done 375s

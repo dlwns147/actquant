@@ -1,0 +1,66 @@
+START 1796908532 163f1ef530de GPUS=1
+lane93h: GPU 1 free at 2026-12-10T13:15:32+00:00
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 248044. This may result in unexpected behavior.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 4s
+[acc] B=1 wall 4s calls 504
+[acc] B=8 wall 1s calls 63
+[acc] B=24 wall 2s calls 80
+[acc] B=40 wall 3s calls 172
+/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93h.py:96: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(input_ids=x, attention_mask=torch.ones_like(x), past_key_values=cache, max_new_tokens=n2, do_sample=False, output_logits=True,
+[acc] summary {8: (True, [None, None, None, None, None, None, None, None]), 24: (True, [None, None, None, None, None, None, None, None]), 40: (True, [None, None, None, None, None, None, None, None])} nan {1: 0, 8: 0, 24: 0, 40: 0} vs_hf max 0.0158
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 248044. This may result in unexpected behavior.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 4s
+[acc] B=1 wall 4s calls 504
+[acc] B=8 wall 0s calls 63
+[acc] B=24 wall 1s calls 80
+[acc] B=40 wall 3s calls 172
+/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93h.py:96: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(input_ids=x, attention_mask=torch.ones_like(x), past_key_values=cache, max_new_tokens=n2, do_sample=False, output_logits=True,
+[acc] summary {8: (True, [None, None, None, None, None, None, None, None]), 24: (True, [None, None, None, None, None, None, None, None]), 40: (True, [None, None, None, None, None, None, None, None])} nan {1: 0, 8: 0, 24: 0, 40: 0} vs_hf max 0.0186
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:01, 330.44it/s]Loading weights:  16%|█▌        | 69/426 [00:00<00:01, 279.05it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:01, 268.60it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 286.66it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:01, 263.67it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 260.24it/s]Loading weights:  51%|█████     | 217/426 [00:00<00:00, 272.04it/s]Loading weights:  58%|█████▊    | 245/426 [00:00<00:00, 273.94it/s]Loading weights:  64%|██████▍   | 273/426 [00:00<00:00, 272.16it/s]Loading weights:  71%|███████   | 301/426 [00:01<00:00, 268.39it/s]Loading weights:  77%|███████▋  | 330/426 [00:01<00:00, 271.51it/s]Loading weights:  84%|████████▍ | 359/426 [00:01<00:00, 261.83it/s]Loading weights:  92%|█████████▏| 392/426 [00:01<00:00, 272.22it/s]Loading weights:  99%|█████████▊| 420/426 [00:01<00:00, 263.04it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 270.97it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 36s
+[e93h] calls 1000 71s
+[e93h] calls 1500 105s
+[e93h] calls 2000 141s
+[e93h] calls 2500 177s
+[e93h] calls 3000 214s
+[e93h] calls 3500 251s
+[e93h] calls 4000 288s
+[e93h] calls 4500 324s
+[e93h] calls 5000 361s
+[e93h] calls 5500 398s
+[e93h] calls 6000 435s
+[e93h] calls 6500 472s
+[e93h] calls 7000 509s
+[e93h] calls 7500 547s
+[e93h] calls 8000 584s
+[acc] B=1 wall 597s calls 8184
+[e93h] calls 500 119s

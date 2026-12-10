@@ -2,6 +2,15 @@ status: running        # call 5 (step 8): engine93hp (packed W4 + packed Hadamar
 
 # Report E-0093
 
+## Call 6 (fix round for call 4's lane E-0093-s7lane; GPU 1)
+- **Cause of the s7lane failure**: `hyb93b.py` exec'd engine93's kernel text; Triton refuses `@jit` from a string.
+- **Fix** (the first part was already on disk from exec_5): kernels live in the real file `code/k93.py` (engine93.py's section, copied; engine93.py untouched), `hyb93b.py` does `from k93 import attn_decode`.
+  **New in this call**: `code/k93.py` line 105 launches `_attn_bf16` with `num_stages=1`. Without it the real Qwen3.5-4B (head_dim 256) failed in the first rerun (E-0093-s7lane2) with `OutOfResources: shared memory, required 147456, limit 101376`. The tiny model (smaller D) did not show it. `num_stages` only changes the software pipeline, not the maths or the reduction order (chunks / BN loop unchanged). A 3-row D=256 kernel call on GPU 1 then ran without NaN.
+  **`code/lane93h.sh`**: the GPU scan is replaced by `G=${G_ASSIGNED}` (here 1). exec_5 should keep using `k93.py` as it is now (it has `num_stages=1`).
+- Jobs: E-0093-s7lane2 (killed by pid after the OutOfResources; its accept runs died in seconds, bench was killed), **E-0093-s7lane3** (pid 580518, GPU 1, log `results/logs/E-0093-s7lane3.log`, jobs.jsonl lines written; it appends its own end line).
+- **Results so far**: tiny model on CUDA with the Triton path, both arms (`results/s7/tiny_cuda_kv2p.json`, `tiny_cuda_bf16.json`): bitwise equal to B=1 at B = 8 / 24 / 40 for all 8 test prompts (first_diff None), 0 NaN steps, max |logit| gap vs HF generate 0.0158 (kv2p) / 0.0186 (bf16). Real-model acceptance, kv2p arm: B=1 finished (8,184 calls, 597 s); B=8 running at ~4 calls/s, B 24 / 40 follow. **No real-model acceptance result and no speed result yet.**
+- **Open / for the PI**: the lane runs kv2p accept, bf16 accept, then bench93h (`timeout 3600` each). At ~4 calls/s for 32-row steps B=24 / 40 may take well over an hour per arm; if kv2p hits its 3,600 s timeout the lane records rc 1 and goes on. Outputs will appear in `results/s7/acc_kv2p.json`, `acc_bf16.json`, `bench93h.json`; status is in the jobs.jsonl end line for E-0093-s7lane3. GPU-h so far ~0.25 (cap 2).
+
 ## Step 8 (call 5, user 12-10 "is there no hybrid kernel?", D-058): engine93hp = hyb93b decode + E-0080 packed storage / kernels + Hadamard KV
 
 ### What was built (`code/hyb93hp.py`, nothing outside E-0093 changed; E-0080 files are read, not edited)
@@ -26,10 +35,12 @@ status: running        # call 5 (step 8): engine93hp (packed W4 + packed Hadamar
 ### CPU tests (tiny random 4-layer Qwen3.5, real layer types, small dims; `results/s8/tiny_cpu_<arm>.json`, logs alongside)
 | check | kv2p (KV2 + PACE48) | kv4 (KV4, fp32 state) |
 |---|---|---|
-| storage: `unpack(quant_pack(x))` vs `fq_masked` (K) / `fq_asym` (V), rotated K / V of a 130-token prefill, values differing | 0 / 0 (128 tokens) | KV4_STORAGE |
-| packed vs rotated fake, B = 1, 48 greedy tokens × 8 prompts: first divergence / max logit gap / argmax agreement | none in 8 / 8; max gap 0.0078–0.0156; step-0 gap 0.0 (same prefill); agreement 1.0 | KV4_CMP |
-| packed bitwise B = 1 vs B = 8 / 24 (refilled fillers) | PASS / PASS | KV4_BIT |
-| NaN steps | 0 | KV4_NAN |
+| storage: `unpack(quant_pack(x))` vs `fq_masked` (K) / `fq_asym` (V), rotated K / V of a 130-token prefill, values differing | 0 / 0 (128 tokens) | 0 / 0 (128 tokens) |
+| packed vs rotated fake, B = 1, 48 greedy tokens × 8 prompts: first divergence / max logit gap / argmax agreement | none in 8 / 8; max gap 0.0078–0.0156; step-0 gap 0.0 (same prefill); agreement 1.0 | none in 8 / 8; max gap 0.0078 (32 tokens; rerun shorter, see below); agreement 1.0 |
+| packed bitwise B = 1 vs B = 8 / 24 (refilled fillers) | PASS / PASS | PASS / not run (B = 24 dropped in the shorter rerun) |
+| NaN steps | 0 | 0 |
+
+kv2p: 48 tokens, B 1 / 8 / 24. kv4: the 48-token run was stopped by this call's background time limit after its reference leg, so it was rerun with 32 tokens at B 1 / 8. Tiny-model wall times (CPU): 185–336 s per B = 1 leg.
 
 ### GPU (detached lane E-0093-s8lane, `code/lane93hp.sh`, one GPU, cap 4 GPU-h)
 The lane waits until E-0093-s6lane and E-0093-s7lane hold their GPUs (or have ended), then for an empty GPU (two checks 300 s apart). It runs:
@@ -338,6 +349,8 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
   3. B = 1.
   Option 1 keeps B = 50.
 - Dense: GPU check of the NaN-tail risk (above).
+
+- 2026-12-10 · call 6 (exec_6): fixed the Triton launch for head_dim 256 (`code/k93.py` num_stages=1), made `code/lane93h.sh` take its GPU from G_ASSIGNED, killed s7lane2 by pid, launched E-0093-s7lane3 on GPU 1; edited jobs.jsonl (append only), report.md.
 
 ## Cleanup
 - Call 5: CLEANUP5

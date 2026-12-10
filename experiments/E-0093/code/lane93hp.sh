@@ -25,7 +25,7 @@ while [ -z "$G" ]; do
 done
 export CUDA_VISIBLE_DEVICES=$G CUBLAS_WORKSPACE_CONFIG=:4096:8; mkdir -p $O
 echo "lane93hp: GPU $G free at $(date -Is)"
-echo "{\"run_id\": \"E-0093-s8lane\", \"event\": \"gpu\", \"gpu_ids\": \"$G\", \"where\": \"local:gpu$G\", \"t\": $(date +%s)}" >> $J
+echo "{\"run_id\": \"${RID:-E-0093-s8lane}\", \"event\": \"gpu\", \"gpu_ids\": \"$G\", \"where\": \"local:gpu$G\", \"t\": $(date +%s)}" >> $J
 cd $E93; rc=0
 for arm in kv2p kv4; do
   timeout 900 python -u code/accept93hp.py --tiny --device cuda --arm $arm --n 64 --out $O/tiny_cuda_$arm.json || { echo "lane93hp: tiny $arm FAILED"; exit 2; }
