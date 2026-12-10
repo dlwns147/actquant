@@ -112,6 +112,8 @@ solve
   - acted on: E-0091 revision 5 = two cells (html_to_tsv 16K/2K, countdown ~6.5K/8K).
 - 2026-12-10 · all · "긴출력은 다양하게 출력량도 고려해서 적당히 골라봐,  긴입력 태스크는 약간 출력있으면 좋겠는데"
   - acted on: E-0091 p3 (CPU lengths, results/probes/p3_tasks.md) -> proposal 12-10 11:30: long input = LongProc html_to_tsv 2k (116 items >= 16K, gold ~1.6K), LongBench v2 16-64K subset with thinking, LooGLE summarization (345 >= 16K, ~250 out); long output (rule-scored, spread) = LongProc path_traversal 2k (~1.4K), travel_planning 8k (~5.2K), countdown 8k (~7.7K), tom_tracking 8k (~8.2K), LiveCodeBench v6 + ZebraLogic large grids + AIME (reasoning, ~10K+, lengths to measure on GPU). Judge-scored sets (HELMET summ, LongWriter, HelloBench) left out (GPT-4o cost).
+- 2026-12-10 · all · "긴입력도 seqlen을 늘려서 메모리를 늘리는게 아니라 배치를 늘려서 메모리를 늘릴수도 있는거 아녀 그럼"
+  - acted on: memory regime = B x (P + G) for long-input tasks too; long-input allocation tiers are set at a batch (e.g. 16-32K inputs at B = 8-24, KV-dominated), separately from the input length that sets how hard the task is. Applies to the long-input stage-3 prereg (after E-0094).
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
