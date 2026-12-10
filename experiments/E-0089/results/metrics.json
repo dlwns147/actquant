@@ -1,0 +1,434 @@
+{
+ "metrics": {
+  "T_hi/fp16": {
+   "tier": "T_hi",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 200,
+   "acc": 0.93,
+   "cap_rate": 0.025,
+   "tokens_mean": 5935.945,
+   "tokens_median": 4883.5,
+   "acc_finished_all": 0.9619565217391305,
+   "n_finished_all": 184,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 186,
+    "wrong_answer": 9,
+    "cap_open_think": 5
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9344262295081968,
+    "Level 5": 0.927536231884058
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 1.0,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.95,
+    "prealgebra": 1.0,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_hi/w4kv4": {
+   "tier": "T_hi",
+   "rule": "uniform (arm 1; = arms 4, 5 at T_hi)",
+   "memory_bytes": 6846797824,
+   "slack_bytes": 0,
+   "n": 200,
+   "acc": 0.91,
+   "cap_rate": 0.04,
+   "tokens_mean": 5993.165,
+   "tokens_median": 4712.5,
+   "acc_finished_all": 0.9510869565217391,
+   "n_finished_all": 184,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.02,
+    "lo": -0.055,
+    "hi": 0.015,
+    "wins": 5,
+    "losses": 9,
+    "sd": 0.2644801481089244,
+    "n_for_5pt": 220
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 182,
+    "wrong_answer": 10,
+    "cap_open_think": 8
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9180327868852459,
+    "Level 5": 0.8840579710144928
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9090909090909091,
+    "geometry": 0.8571428571428571,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 1.0,
+    "prealgebra": 0.9428571428571428,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_hi/w4kv2": {
+   "tier": "T_hi",
+   "rule": "reference W4+KV2 (family member)",
+   "memory_bytes": 6547314688,
+   "slack_bytes": 299483136,
+   "n": 200,
+   "acc": 0.895,
+   "cap_rate": 0.035,
+   "tokens_mean": 6230.44,
+   "tokens_median": 4761.5,
+   "acc_finished_all": 0.9347826086956522,
+   "n_finished_all": 184,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.035,
+    "lo": -0.07,
+    "hi": -0.005,
+    "wins": 2,
+    "losses": 9,
+    "sd": 0.2324762915452956,
+    "n_for_5pt": 170
+   },
+   "vs_uniform": {
+    "n": 200,
+    "diff": -0.015,
+    "lo": -0.055,
+    "hi": 0.025,
+    "wins": 7,
+    "losses": 10,
+    "sd": 0.29189211196112447,
+    "n_for_5pt": 268
+   },
+   "loss_vs_uniform": {
+    "lost": 10,
+    "by_type": {
+     "wrong_answer": 5,
+     "cap_after_think": 1,
+     "cap_open_think": 4
+    }
+   },
+   "types": {
+    "correct": 179,
+    "wrong_answer": 14,
+    "cap_after_think": 1,
+    "cap_open_think": 6
+   },
+   "per_level": {
+    "Level 3": 0.9142857142857143,
+    "Level 4": 0.9016393442622951,
+    "Level 5": 0.8695652173913043
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9545454545454546,
+    "geometry": 0.8571428571428571,
+    "intermediate_algebra": 0.7428571428571429,
+    "number_theory": 1.0,
+    "prealgebra": 1.0,
+    "precalculus": 0.6521739130434783
+   },
+   "lower_than_uniform": {
+    "K 2b": 36,
+    "V 2b": 36
+   }
+  },
+  "T_mid/fp16": {
+   "tier": "T_mid",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 200,
+   "acc": 0.93,
+   "cap_rate": 0.025,
+   "tokens_mean": 5935.945,
+   "tokens_median": 4883.5,
+   "acc_finished_all": 0.9572192513368984,
+   "n_finished_all": 187,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 186,
+    "wrong_answer": 9,
+    "cap_open_think": 5
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9344262295081968,
+    "Level 5": 0.927536231884058
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 1.0,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.95,
+    "prealgebra": 1.0,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_mid/w4kv3": {
+   "tier": "T_mid",
+   "rule": "uniform (arm 1; = arm 5 at T_mid)",
+   "memory_bytes": 6697056256,
+   "slack_bytes": 0,
+   "n": 200,
+   "acc": 0.9,
+   "cap_rate": 0.035,
+   "tokens_mean": 6147.595,
+   "tokens_median": 5221.0,
+   "acc_finished_all": 0.9411764705882353,
+   "n_finished_all": 187,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.03,
+    "lo": -0.06,
+    "hi": -0.005,
+    "wins": 1,
+    "losses": 7,
+    "sd": 0.19823340387548286,
+    "n_for_5pt": 124
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 180,
+    "wrong_answer": 13,
+    "cap_open_think": 6,
+    "cap_after_think": 1
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.8852459016393442,
+    "Level 5": 0.8840579710144928
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9090909090909091,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.7142857142857143,
+    "number_theory": 1.0,
+    "prealgebra": 0.9714285714285714,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_mid/w4kv2": {
+   "tier": "T_mid",
+   "rule": "reference W4+KV2 (family member)",
+   "memory_bytes": 6547314688,
+   "slack_bytes": 149741568,
+   "n": 200,
+   "acc": 0.895,
+   "cap_rate": 0.035,
+   "tokens_mean": 6230.44,
+   "tokens_median": 4761.5,
+   "acc_finished_all": 0.93048128342246,
+   "n_finished_all": 187,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.035,
+    "lo": -0.07,
+    "hi": -0.005,
+    "wins": 2,
+    "losses": 9,
+    "sd": 0.2324762915452956,
+    "n_for_5pt": 170
+   },
+   "vs_uniform": {
+    "n": 200,
+    "diff": -0.005,
+    "lo": -0.04,
+    "hi": 0.03,
+    "wins": 6,
+    "losses": 7,
+    "sd": 0.25554159649201624,
+    "n_for_5pt": 205
+   },
+   "loss_vs_uniform": {
+    "lost": 7,
+    "by_type": {
+     "wrong_answer": 4,
+     "cap_open_think": 3
+    }
+   },
+   "types": {
+    "correct": 179,
+    "wrong_answer": 14,
+    "cap_after_think": 1,
+    "cap_open_think": 6
+   },
+   "per_level": {
+    "Level 3": 0.9142857142857143,
+    "Level 4": 0.9016393442622951,
+    "Level 5": 0.8695652173913043
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9545454545454546,
+    "geometry": 0.8571428571428571,
+    "intermediate_algebra": 0.7428571428571429,
+    "number_theory": 1.0,
+    "prealgebra": 1.0,
+    "precalculus": 0.6521739130434783
+   },
+   "lower_than_uniform": {
+    "K 2b": 36,
+    "V 2b": 36
+   }
+  },
+  "T_lo/fp16": {
+   "tier": "T_lo",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 200,
+   "acc": 0.93,
+   "cap_rate": 0.025,
+   "tokens_mean": 5935.945,
+   "tokens_median": 4883.5,
+   "acc_finished_all": 0.9675324675324676,
+   "n_finished_all": 154,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 186,
+    "wrong_answer": 9,
+    "cap_open_think": 5
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9344262295081968,
+    "Level 5": 0.927536231884058
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 1.0,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.95,
+    "prealgebra": 1.0,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_lo/knap_lo": {
+   "tier": "T_lo",
+   "rule": "knapsack",
+   "memory_bytes": 5535126336,
+   "slack_bytes": 12766,
+   "n": 200,
+   "acc": 0.825,
+   "cap_rate": 0.125,
+   "tokens_mean": 7216.075,
+   "tokens_median": 5330.0,
+   "acc_finished_all": 0.9415584415584416,
+   "n_finished_all": 154,
+   "loops": 8,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.105,
+    "lo": -0.16,
+    "hi": -0.05,
+    "wins": 6,
+    "losses": 27,
+    "sd": 0.39338116848496063,
+    "n_for_5pt": 486
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 165,
+    "wrong_answer": 10,
+    "cap_open_think": 24,
+    "cap_after_think": 1
+   },
+   "per_level": {
+    "Level 3": 0.9,
+    "Level 4": 0.8852459016393442,
+    "Level 5": 0.6956521739130435
+   },
+   "per_subject": {
+    "algebra": 0.9545454545454546,
+    "counting_and_probability": 0.8181818181818182,
+    "geometry": 0.6666666666666666,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.7,
+    "prealgebra": 0.9142857142857143,
+    "precalculus": 0.6956521739130435
+   },
+   "lower_than_uniform": null
+  },
+  "T_lo/grid_lo": {
+   "tier": "T_lo",
+   "rule": "grid",
+   "memory_bytes": 5533326336,
+   "slack_bytes": 1812766,
+   "n": 200,
+   "acc": 0.785,
+   "cap_rate": 0.15,
+   "tokens_mean": 7673.79,
+   "tokens_median": 6393.0,
+   "acc_finished_all": 0.9415584415584416,
+   "n_finished_all": 154,
+   "loops": 11,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.145,
+    "lo": -0.2,
+    "hi": -0.09,
+    "wins": 3,
+    "losses": 32,
+    "sd": 0.3933811684849606,
+    "n_for_5pt": 486
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 157,
+    "wrong_answer": 13,
+    "cap_open_think": 29,
+    "cap_after_think": 1
+   },
+   "per_level": {
+    "Level 3": 0.8285714285714286,
+    "Level 4": 0.7868852459016393,
+    "Level 5": 0.7391304347826086
+   },
+   "per_subject": {
+    "algebra": 0.9318181818181818,
+    "counting_and_probability": 0.7272727272727273,
+    "geometry": 0.7619047619047619,
+    "intermediate_algebra": 0.6857142857142857,
+    "number_theory": 0.8,
+    "prealgebra": 0.8571428571428571,
+    "precalculus": 0.6086956521739131
+   },
+   "lower_than_uniform": null
+  }
+ },
+ "short": []
+}

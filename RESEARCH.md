@@ -12,7 +12,7 @@ Updated: 2026-12-09 20:20
 - T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- Long-context (user 12-10): E-0091 LOCKED rev 5 = two cells (html_to_tsv 16-24K/2K; countdown ~6.5K/8K), dense 5 arms + hybrid 3; exec_2 waits for GPUs 5,6 (E-0089 end ~11:30), timing pilot then n.
+- Long-context (user 12-10): E-0091 LOCKED rev 5 = two cells (html_to_tsv 16-24K/2K; countdown ~6.5K/8K), dense 5 arms + hybrid 3; exec_2 on GPUs 5,6: timing pilot then n.
 - E-0093 (user): batch>1 changes values? step A code reading (padding in KIVI groups / state) running; if a bug, E-0085/89/90 fix + rerun. D-054: make our engine batch-invariant -> E-0093 exec_2 (brief written) starts when exec_1 (step A) ends.
 - D-055 (user): dense ALWAYS uses the KIVI packed kernel from now on -> E-0093 next round builds the batched packed dense engine (varlen, per-layer bits, batch-invariant).
 - D-053 (user): keep real generation, make it fast. E-0092 (vLLM) cancelled by D-055 (Q-024).
@@ -21,8 +21,8 @@ Updated: 2026-12-09 20:20
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0090 = stage-2 HYBRID table (MATH 200, 32K; uniform KV4/3/2 + layer-wise / mixed / progressive / knapsack at tiers KV3 and KV2.5). LOCKED. Phase A (fp/kv4/kv3/kv2 x 200) on GPUs 0,3,7 since 09:37, ends ~16:30-17:30 (~18 GPU-h). Phase B: 8 picks, n=150 (cost rule), exec_2 launches them on GPUs 1,2,4,5,6 after E-0089 ends (~11:30).
-  - E-0089 phase A: fp16 93.0, W4+KV2 89.5 (-3.5 [-7,-0.5]); phase B (W4+KV4/3, knap_lo, grid_lo) on GPUs 1,2,4,5,6 to ~11:30 -> finalize. Q-022: P1-P4 not built; next dense table at batch 24. 09:15: E-0089 = stage-2 DENSE table (MATH 200 think 16K, budgets B_hi/B_mid/B_lo, uniform/knapsack/grid/KVTuner-style/weight-first). LOCKED 09:17 (review_3 pass). exec_1: phase A (fp16, W4+KV2) running on GPUs 1,2,4,5 since 09:17; phase B (tier enumeration, picks) launches on 6,7 then freed lanes. E-0083 full-c FAILED (waits, Q-019). E-0085 audit before stage-3 citation.
+  - E-0090 = stage-2 HYBRID table (MATH 200, 32K; uniform KV4/3/2 + layer-wise / mixed / progressive / knapsack at tiers KV3 and KV2.5). LOCKED. Phase A (fp/kv4/kv3/kv2 x 200) on GPUs 0,3,7 since 09:37, ends ~16:30-17:30 (~18 GPU-h). Phase B: 8 picks, n=150 (cost rule), B2 lanes on GPUs 1,2,4 running since 11:07.
+  - E-0089 DONE 11:15 (dense, 200 MATH, 16K): fp16 93.0; W4KV4 91.0, W4KV3 90.0, W4KV2 89.5; @5.155 GiB knap 82.5 / grid 78.5, loss = unfinished thinking (finished-in-all 94 vs 97). audit_1 (Codex) running -> stage-3 cites it.
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 - Open claims under test: none. Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.

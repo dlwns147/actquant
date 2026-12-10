@@ -43,3 +43,6 @@
 {"run_id": "E-0089-A-w4kv2-s1", "event": "end", "status": "done", "rc": 0, "start": 1796894210, "end": 1796896393}
 {"run_id": "E-0089-B-g4", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796898213}
 {"run_id": "E-0089-B-g5", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796898314}
+{"run_id": "E-0089-B-g6", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796900473}
+{"run_id": "E-0089-B-g2", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796900583}
+{"run_id": "E-0089-B-g1", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796900799}
