@@ -116,6 +116,8 @@
   - acted on: equal-memory comparisons allow a small tolerance (fixed per prereg: a pick within +1% of its tier counts as at the tier; the overshoot is reported). E-0094 tiers use it; E-0089 knap/grid low-tier picks (+0.18% / +0.16%) are within it, so their low-tier numbers stand (Q-025 revised).
 - D-057 · 2026-12-10 · all · "일단 KIVI 2 3 4 가 그럼 dense 및 hybrid kv 캐시 방법으로 쓰는 거지 그럼"
   - meaning: the KV codec stays KIVI at 2 / 3 / 4 bits for dense and hybrid (after a discussion of newer methods: rotation is hardware-costly; NVFP4 + offline scale folding is the later robustness check). Dense packed (3-bit pending E-0093 s6); hybrid fake until a hybrid packed path exists.
+- D-058 · 2026-12-10 · all · "그럼 KV 는 KIVI 2 3 4 + hardmard 로 설정하자"
+  - meaning: KV codec for dense AND hybrid = KIVI at 2 / 3 / 4 bits on a Hadamard-rotated head_dim basis (K and V; V folded into W_v / W_o, K and Q rotated after RoPE; packed storage keeps rotated K / V). Dense engines already do this; hybrid must add it (E-0093 step 8). Hybrid results without rotation (E-0084, E-0087, E-0090) are a no-rotation reference, not the final setting.
 - D-057 · 2026-12-10 · PI · "huggingface/Qwen/Qwen2.5-72B-Instruct huggingface/models/Tongyi-DeepResearch-30B-A3B huggingface/models (이건 확인해보고) 지워도 됨"
   - acted on: both deleted 12-10 (~193G freed, /SSD 97% -> 91%); huggingface/models held only Tongyi, removed. Note: search_tf5 key-token evaluator default was Qwen2.5-72B-Instruct; existing key_token/ outputs are kept, a new key-token run needs another evaluator or a re-download.
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)

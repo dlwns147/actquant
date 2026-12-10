@@ -214,11 +214,15 @@ KIVI KV for the 8 full-attention layers, packed state incl. PACE48, streaming pr
 fake path; measured peaks 71.3 / 27.3 / 19.3 GiB for KV16 / 4 / 2 at 128K x 16). Read experiments/E-0080/report.md and
 experiments/E-0093/report.md (call 4: engine93h = batch-invariant hybrid, fake KV only). Never edit E-0080 files or
 files running jobs use; work in experiments/E-0093/code.
+User D-058 (12-10): the KV codec for dense AND hybrid is KIVI 2 / 3 / 4 bits + Hadamard rotation of K and V in the
+head_dim basis, exactly as the dense engines do (search_tf5/model/kv_rotation.py semantics; deployed form: V rotation
+folded into W_v / W_o, K and Q rotated after RoPE once per token, packed storage keeps rotated K / V, residual window
+stored rotated). E-0080 and engine93h have no rotation: add it.
 Build engine93hp: engine93h's batch-invariant decode (fixed row count MF, own-length attention, per-row GDN state, per-
-row KIVI groups / PACE counter) with E-0080's packed storage and kernels for W4, KV {2, 3, 4} and state (fp32 / PACE48),
+row KIVI groups / PACE counter) with E-0080's packed storage and kernels for W4, Hadamard-rotated KV {2, 3, 4} and state (fp32 / PACE48),
 variable lengths, per-layer KV bits, and a static decode step suitable for CUDA graph capture (capture it if it works;
 say so). Acceptance on GPU: Qwen3.5-4B, W4 + KV2 + PACE48 and W4 + KV4, 8 mixed-length prompts, B = 1 / 8 / 24 (refill
-fillers), greedy 1,024 tokens: bitwise identical logits across B; packed vs engine93h fake: max logit gap, argmax
+fillers), greedy 1,024 tokens: bitwise identical logits across B; packed vs engine93h fake with the same rotation: max logit gap, argmax
 agreement, first divergence. Then speed (tokens/s) and measured peak at B = 50 with 32K caps vs hybrid90 (E-0090's
 path) and vs engine93h, with and without CUDA graphs. report.md section "Step 8": what passed, numbers, how to run an
 E-0090 arm with it. Cap: 4 GPU-h.
