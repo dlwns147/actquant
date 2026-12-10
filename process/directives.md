@@ -106,6 +106,8 @@
   - PI reading: do not hold work for the user's answer. Open questions (Q-xxx) are decided by the PI with the best-supported default, recorded with the reason, and the work proceeds; the user can overrule later. Only blocking human decisions named in CHARTER (pivots, caps) still wait.
 
 ## Retired
+- D-053 · 2026-12-10 · all · "일단 입력이 많은거랑 출력이 많은거 둘다 고려해야 할거 같은데 출력이 많은 거는 빠르게 할 방법이 없나?" + "생성을 줄이는 건 좀 아닌거같은데"
+  - meaning: evaluation must keep real free-running generation (no teacher-forced / truncated proxy as the evaluation); speed comes from the engine (vLLM fake-quant path, packed kernels, batching). Both long input and long output are in scope.
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)

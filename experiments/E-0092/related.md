@@ -1,0 +1,92 @@
+# Literature map: vLLM; KIVI; KV cache quantization kernel; PagedAttention
+
+13 papers (newest 2026-12); showing 13. Ids listed here need not be searched again.
+
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: HybridGDN-FLA reduces state storage from 48.0 to 12.4 MiB, with 98.78% and 98.80% macro next-token agreement on Qwen3.5-4B and 9B. Separate probes show recurrent construction of source keys and damage from truncating weak modes.
+  - assumption: Fixed-token agreement evaluates fidelity across domains. Associative-recall interventions identify the source-key pathway.
+  - endpoint: Agreement per fixed-input token, associative recall, and stored state/KV payload.
+  - open: No verified equal-peak comparison of basis-selection rules on correct, completed reasoning answers.
+  - contradicts: At nearly equal payload, the paper's KIVI comparator reaches 90.55%/92.05% at 22.4 MiB with 2-bit KV. This is a hybrid comparison with the same recurrent codec, not a refutation of KIVI's original Transformer results.
+- arXiv:2611.29663 (2026-11) Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers...
+  - result: Exact serving features flip 1.47-1.78% of graded outcomes, against a scheduling floor of 1.72%. An FP8 KV cache flips 3.36% (2.80-3.96), and 3.91% under batch-invariant kernels, where the floor is 0. All configurations stay within 1 accuracy point.
+  - assumption: One 4B model, vLLM, 3,380 requests over 5 benchmarks
+  - endpoint: Flip rate of graded outcomes against reorder and restart floors
+  - open: No long context; does not say which items flip or whether FP8 KV and FP8 weights flip the same items
+- arXiv:2610.13778 (2026-10) ReplaySSM: Cache SSM Inputs, Not State
+  - result: checkpoint plus recent-input buffer instead of per-step state rewrites; 1.20-1.47x decode at batch 256 over tuned vLLM on four hybrids; separate output and update checkpoint precisions lower KL and accuracy loss; appendix (snippet): RTN FP8/NVFP4 GDN state goes non-finite by 128K/64K, SR stays finite
+  - assumption: replaying inputs avoids requantizing at every step
+  - endpoint: throughput, output KL, downstream accuracy (Mamba-2, GDN)
+  - open: no matched-byte comparison with GGA+PW or PACE; no allocation
+  - contradicts: arXiv:2609.38166 (SR helps little)
+- arXiv:2608.01631 (2026-08) Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression
+  - result: Qwen3-8B AIME24-26: full KV 67.4% and KIVI-2bit 67.4%, against 50.0% for SnapKV at 256 tokens
+  - assumption: Full-KV model wrote every replayed trace
+  - endpoint: Final accuracy and judged chain consistency on fixed traces
+  - open: No comparison of compressed-written with full-written traces
+  - contradicts: Tension with cache-accumulation accounts (PM-KVQ, KVarN)
+- arXiv:2606.03458 (2026-06) KVarN: Variance-Normalized KV-Cache Quantization Mitigates Error Accumulation in Reasoning Tasks
+  - result: At 2.3 bits/element, Qwen3-4B AIME24: FP16 61.1, KIVI 55.5, KVarN 60.0. Line retrieval at 600 lines, Llama-3.1-8B: 92, 83, 89.
+  - assumption: Block-wise pseudo-decode measures accumulation
+  - endpoint: Reasoning accuracy and line retrieval
+  - open: Stored-error, per-step and text-divergence effects not separated
+  - contradicts: arXiv:2605.17757 on cause
+- arXiv:2607.05399 (2026-05) Benchmarking KV-Cache Optimizations across Task Quality and System Performance for Long-Context Serving
+  - result: On Llama-3.1-8B-Instruct, CaM led KIVI4 on HotpotQA, 59.80 to 55.99, and on Qasper, 47.32 to 45.42. Their order reversed on MultiNews, 17.56 to 26.95. Full-cache MultiNews scored 27.15 and SnapKV scored 23.04.
+  - assumption: LongBench-style evaluation on Llama and Mistral. Methods were run at their specified settings and realized compression varied by workload. The arXiv submission page dates v1 to May 3 despite the July identifier.
+  - endpoint: QA benchmark points and MultiNews ROUGE points. GovReport was used for system measurements. See Tables 1–2 and 4.
+  - open: Table 2 does not decompose Qasper by answerability or MultiNews by source-fact coverage. TurboQuant summarization was run only once, using a third-party compatible implementation.
+  - contradicts: CaM and KIVI4 reverse order across QA and summarization in the same evaluation. Different realized memory costs prevent an equal-byte interpretation.
+- OpenReview:yjr2jX41qO (2026-04) Channel-Aware Mixed-Precision Quantization for Efficient Long-Context Inference
+  - result: Table 5. On Llama-3.1, the 2-bit base scored 75.40 on RULER using 15.78% of vanilla KV size. Outlier handling alone reached 81.13 at the same size. Adding retrieval-channel protection reached 82.16 at 19.45% of vanilla KV size. Vanilla scored 84.47.
+  - assumption: Retrieval-sensitive and outlier channels can be identified and treated separately. The implementation uses custom Triton kernels. Date is the ICLR proceedings month.
+  - endpoint: RULER score and relative cache size. Figure 5 separately measures the maximum context that fits at batch size one.
+  - open: On Llama-3.1 GSM8K, ChanMix scored 73.54 versus 74.75 for KIVI. The authors flag possible long-prefill issues in the KIVI implementation used for the systems comparison.
+  - contradicts: The same-size outlier ablation shows a gain without increasing average cache storage. The full retrieval-channel comparison spends more bytes, limiting what it establishes about allocation alone.
+- arXiv:2605.06675 (2026-04) RateQuant
+  - result: per-quantizer D(b)=α·β^-b fitted in 1.6 s; reverse waterfilling across heads; Qwen3-8B at 2.5 bits: KIVI PPL 49.3 to 14.9; a mismatched distortion model can do worse than uniform
+  - assumption: additive, exponential distortion; KV only
+  - endpoint: PPL
+  - open: task endpoints; weights; non-smooth cliffs
+  - contradicts: arXiv:2608.28911
+- arXiv:2508.02215 (2025-08) LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: static learned masks, 70% K pruning: Llama-3.1-8B RULER avg 86.8 vs 87.1 full and 41.1 ThinK; LongBench 52.2 vs 52.4 and 49.4; with KIVI-2 compression goes 5.3x to 9.7x
+  - assumption: channel importance is a static model property
+  - endpoint: RULER 4-128K, LongBench, GSM-Infinite on Llama-3.1-8B and Qwen2.5-7B; fetched summary
+  - open: weights stay unquantized; projection-row removal not reported as weight saving; high-frequency exceptions unexplained
+  - contradicts: arXiv:2407.21018
+- arXiv:2505.18610 (2025-05) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: 70B AIME-2024 pass@1 64.79% versus KIVI 51.88%.
+  - assumption: Progressive KV shrinkage and positional calibration, batch 12 or 16.
+  - endpoint: Pass@1 at a 2-bit target KV budget.
+  - open: Allocation and calibration both affect the gain.
+- arXiv:2407.21018 (2024-07) ThinK: Thinner Key Cache by Query-Driven Pruning
+  - result: ThinK combined with KIVI reported a 2.8-fold peak-memory reduction while retaining nearly the same quality.
+  - assumption: Queries identify key channels that can be removed with little attention-weight loss.
+  - endpoint: Long-sequence task quality and peak memory on LLaMA and Mistral models.
+  - open: Whether early compression changes subsequent cache contents even with the selected channels held fixed.
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+- doi:10.18653/2025.emnlp-main.1584 () LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: Learned channel mask with KIVI | evidence: Method paper
+  - assumption: Offline learned mask
+  - endpoint: Static key channel pruning
+  - open: No transfer-versus-full-prompt test
+
+## Searches already made
+
+- quantized long context benchmarking multi-hop variable tracking RULER kv cache quantization single retrieval rank reversal KIVI KVTuner RULER -> The claimed table was excluded from the synthesis.
+- KIVI Tuning-Free Asymmetric 2bit Quantization KV Cache KVQuant RULER arxiv multi hop loss -> The search supplied no matched joint-allocation evidence-depth comparison.
+- KV cache quantization attention error covariance cross token cancellation shared dither quantization attention weights correlated error KIVI KVQuant; 2610.11245 residual correlation; 2608.14191 white noise -> Residual correlation is already recognized as consequential. Independence across copies and its effect on joint-allocation ranking remain empirical questions.
+- text-only LLM key cache quantization token axis block boundary outlier neighbor next retrieval same group accuracy group size matched memory KIVI KVQuant sliding scale interference -> Outlier handling is direct precedent for the local mechanism.
+- "group size" "mixed precision" KV cache quantization long context calibration allocation group size search text KVTuner KIVI ranking -> The located search studies do not test whether an irrelevant span sharing a scale with fixed evidence reverses allocation ordering.
+- KV cache channel pruning combined with quantization interaction key cache ThinK KIVI joint -> Published work treats channel pruning and KV quantization as stackable; no bit-dependent interaction model found.
+- KV cache quantization sequential residual cache window length attention sink KIVI Reno KV latency fixed memory value quantization arxiv; KV cache quantization residual window policy boundary equal budget exact match quantization timing KIVI progressive window scale timing paper; arXiv:2402.02750 -> A residual-window sweep alone has direct prior work and supplies no distinct gap for this thread.
+- PoSE position skipping long context KIVI key outliers rotation MXFP4 NVFP4 long context quantization attention outlier RULER -> The NVFP4/MXFP4 comparison changes block size and scale representation together. It supplies no quantitative prediction for the exposure ratio after the key relocation in line 13.
+- Qwen3.5 joint state KV bilateral Ruiz KIVI short convolution cache quantization -> Direct KV codec comparison on 4B/9B. The convolution intervention tests clearing the cache, leaving its precision unresolved.
+- Q-Mamba post-training quantization states weights; KIVI residual cache; split prefill hybrid exact retrieval -> Citation controls. Q-Mamba uses pure Mamba, original KIVI uses Transformers, and split-prefill removes whole memories.
+- quantized key cache attention logit bias exp(q^2 sigma^2/2) correction LLM KIVI recent window attention shift -> HeadQ corrects residual score error with stored side codes, not the expected-softmax bias; withdrawn
+- ThinK KV cache channel pruning quantization query aware document transfer KIVI RoPE PoSE -> E-0028, E-0036, E-0037 and E-0065: query-dependent reads, document-specific masks and deployment storage are distinct claims. ReadKV explicitly separates read bytes from retained bytes.
