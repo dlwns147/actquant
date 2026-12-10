@@ -51,3 +51,22 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e90] fp s1 step 28000 2862s unfinished 12
 [e90] fp s1 step 30000 3179s unfinished 11
 [e90] fp s1 step 32000 3512s unfinished 10
+[e90] {'arm': 'fp', 'shard': 1, 'wall_s': 3644.242706298828, 'steps': 32768, 'peak_gib': 65.81007623672485}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:01, 357.33it/s]Loading weights:  17%|█▋        | 73/426 [00:00<00:01, 215.08it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:01, 224.51it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 261.91it/s]Loading weights:  38%|███▊      | 163/426 [00:00<00:01, 252.78it/s]Loading weights:  47%|████▋     | 199/426 [00:00<00:00, 279.11it/s]Loading weights:  55%|█████▌    | 236/426 [00:00<00:00, 291.95it/s]Loading weights:  65%|██████▌   | 277/426 [00:00<00:00, 317.47it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 317.50it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 314.95it/s]Loading weights:  88%|████████▊ | 376/426 [00:01<00:00, 267.44it/s]Loading weights:  95%|█████████▌| 405/426 [00:01<00:00, 258.12it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 276.13it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/hybrid90.py:89: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(**enc, past_key_values=cache, max_new_tokens=a.cap, do_sample=False, pad_token_id=M.EOT, eos_token_id=M.IM_END, logits_processor=LogitsProcessorList(pr + [beat, rec]))
+[e90] kv2 s1 step 0 6s unfinished 50
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e90] kv2 s1 step 2000 144s unfinished 50
+[e90] kv2 s1 step 4000 293s unfinished 47
+[e90] kv2 s1 step 6000 455s unfinished 42
+[e90] kv2 s1 step 8000 634s unfinished 41
+[e90] kv2 s1 step 10000 828s unfinished 40
+[e90] kv2 s1 step 12000 1034s unfinished 38
+[e90] kv2 s1 step 14000 1256s unfinished 36
