@@ -315,3 +315,4 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 04:39:37 mk3_32k 49 whole pre 16.51 dec 2.93 [('KV16', 1.0, 39, ':\n\n**95b8c679-b25b-4983-8270-9a35e7bb21a'), ('KV4', 1.0, 37, ':\n\n95b8c679-b25b-4983-8270-9a35e7bb21a5'), ('KV2', 1.0, 37, ':\n\n95b8c679-b25b-4983-8270-9a35e7bb21a5')]
 04:40:04 mk3_32k 49 stream pre 24.02 dec 2.53 [('KV4', 1.0, 39, ':\n\n**95b8c679-b25b-4983-8270-9a35e7bb21a'), ('KV2', 1.0, 37, ':\n\n95b8c679-b25b-4983-8270-9a35e7bb21a5')]
 04:40:16 cell json_kv:128 n 50 len 130213 cap 100
+04:41:58 json_kv_128k 0 whole pre 97.0 dec 4.57 [('KV16', 1.0, 32, ' ffa2c039-7982-4dea-bddc-3e2b037388b1'), ('KV4', 1.0, 32, ' ffa2c039-7982-4dea-bddc-3e2b037388b1'), ('KV2', 1.0, 32, ' ffa2c039-7982-4dea-bddc-3e2b037388b1')]

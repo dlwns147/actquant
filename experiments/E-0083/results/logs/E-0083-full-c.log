@@ -118,3 +118,5 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 04:36:18 icl_clinic150_128k 4 whole pre 82.7 dec 0.64 [('KV16', 1.0, 4, ' 44'), ('KV4', 1.0, 4, ' 44'), ('KV2', 1.0, 4, ' 44')]
 04:37:41 icl_clinic150_128k 5 whole pre 82.06 dec 0.7 [('KV16', 1.0, 4, ' 87'), ('KV4', 1.0, 4, ' 87'), ('KV2', 1.0, 4, ' 87')]
 04:39:03 icl_clinic150_128k 6 whole pre 81.04 dec 0.82 [('KV16', 1.0, 4, ' 45'), ('KV4', 1.0, 4, ' 45'), ('KV2', 0.0, 4, ' 94')]
+04:40:20 icl_clinic150_128k 7 whole pre 76.55 dec 0.75 [('KV16', 0.0, 4, ' 27'), ('KV4', 0.0, 4, ' 27'), ('KV2', 1.0, 4, ' 13')]
+04:41:44 icl_clinic150_128k 8 whole pre 82.81 dec 0.92 [('KV16', 1.0, 5, ' 149'), ('KV4', 1.0, 5, ' 149'), ('KV2', 1.0, 5, ' 149')]

@@ -485,6 +485,17 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    its basis quoted. Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a
    lower bar for the outside test (12-10 review: one project put 23 of 34 experiments on one track after the user
    asked for two in parallel; another spent three gate rounds explaining one unregistered pattern).
+   **Decision review** (Codex reviews what the PI chooses next; the PI still decides): at four points only — choosing
+   a batch's areas, choosing the next start for a free lane when more than one qualified option exists, continuing a
+   line after a HOLD / KILL or past the Portfolio follow-up limit, and recording the scope of a user direction —
+   write `process/decisions_calls/<id>/decision.md`: the decision, 2-4 options (one of them the best option on
+   another goal or topic), each with the decision it would change, readiness and cost, and the Portfolio lines;
+   **not** the PI's choice. Copy CHARTER.md, process/frontier.md, RESEARCH.md, process/directives.md there,
+   `cp prompts/decision_review.md <dir>/PROMPT.md`, `cx <dir> <dir>/review.md <dir>/review.jsonl`. Then compare
+   with the PI's choice: same first -> go; different -> a decisions.jsonl row with both reasons, the PI decides; a
+   `violations` line is fixed or overridden with the quoted basis. A free lane waits for the review at most 15 min:
+   past that the PI starts its choice and reads the review before the next decision. Once a week (a Now line),
+   count the disagreements and which side later results supported.
    A hold or a kill is not followed by the same test at a larger size or with more seeds; any follow-up is a new
    candidate for the value gate, with the unresolved decision it settles.
    Abandoning an experiment: same checklist with outcome `abandoned`, the reason, null verdicts, and the resources
