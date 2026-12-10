@@ -80,3 +80,21 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [acc8] EngineR B=1 wall 629s calls 8184
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
+[e93h] calls 500 83s
+[e93h] calls 1000 165s
+[e93h] calls 1500 267s
+[e93h] calls 2000 384s
+[e93h] calls 2500 467s
+[e93h] calls 3000 547s
+[e93h] calls 3500 628s
+[e93h] calls 4000 713s
+[e93h] calls 4500 797s
+[e93h] calls 5000 880s
+[e93h] calls 5500 964s
+[e93h] calls 6000 1048s
+[e93h] calls 6500 1131s
+[e93h] calls 7000 1219s
+[e93h] calls 7500 1306s
+[e93h] calls 8000 1395s
+[acc8] EnginePK B=1 wall 1427s calls 8184
+[acc8] pk vs ref [(2, 6.1719), (26, 8.5625), (5, 6.4863), (187, 12.5781), (77, 13.9062), (35, 7.7344), (56, 11.8594), (1, 5.4375)]

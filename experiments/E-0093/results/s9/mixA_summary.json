@@ -1,0 +1,604 @@
+{
+ "cfg": "mixA",
+ "k_bits": [
+  4,
+  2,
+  8,
+  4,
+  2,
+  4,
+  4,
+  2,
+  8,
+  4,
+  2,
+  4,
+  4,
+  2,
+  8,
+  4,
+  2,
+  4,
+  4,
+  2,
+  8,
+  4,
+  2,
+  4,
+  4,
+  2,
+  8,
+  4,
+  2,
+  4,
+  4,
+  2,
+  8,
+  4,
+  2,
+  4
+ ],
+ "v_bits": [
+  2,
+  4,
+  2,
+  8,
+  4,
+  2,
+  2,
+  4,
+  2,
+  8,
+  4,
+  2,
+  2,
+  4,
+  2,
+  8,
+  4,
+  2,
+  2,
+  4,
+  2,
+  8,
+  4,
+  2,
+  2,
+  4,
+  2,
+  8,
+  4,
+  2,
+  2,
+  4,
+  2,
+  8,
+  4,
+  2
+ ],
+ "ntok": 1024,
+ "wall_s": {
+  "1": 198.37233066558838,
+  "8": 25.205403804779053,
+  "24": 47.637127161026,
+  "128": 86.52016758918762
+ },
+ "cmp": {
+  "B1_vs_B8": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "prompt_len": 33,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 1,
+     "prompt_len": 51,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 2,
+     "prompt_len": 60,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 3,
+     "prompt_len": 69,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 4,
+     "prompt_len": 80,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 5,
+     "prompt_len": 94,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 6,
+     "prompt_len": 136,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 7,
+     "prompt_len": 499,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  },
+  "B1_vs_B24": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "prompt_len": 33,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 1,
+     "prompt_len": 51,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 2,
+     "prompt_len": 60,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 3,
+     "prompt_len": 69,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 4,
+     "prompt_len": 80,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 5,
+     "prompt_len": 94,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 6,
+     "prompt_len": 136,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 7,
+     "prompt_len": 499,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  },
+  "B1_vs_B128": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "prompt_len": 33,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 1,
+     "prompt_len": 51,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 2,
+     "prompt_len": 60,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 3,
+     "prompt_len": 69,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 4,
+     "prompt_len": 80,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 5,
+     "prompt_len": 94,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 6,
+     "prompt_len": 136,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 7,
+     "prompt_len": 499,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  }
+ },
+ "packed_vs_fake": [
+  {
+   "test": 0,
+   "prompt_len": 33,
+   "max_logit_gap": 6.15625,
+   "median_logit_gap": 0.5625,
+   "argmax_agree": 0.9873046875,
+   "n_disagree": 13,
+   "disagree_steps": [
+    88,
+    228,
+    283,
+    331,
+    541,
+    576,
+    620,
+    623,
+    632,
+    683,
+    717,
+    795,
+    809
+   ],
+   "fake_margin_at_disagree": [
+    0.0,
+    0.25,
+    0.75,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 1,
+   "prompt_len": 51,
+   "max_logit_gap": 18.28125,
+   "median_logit_gap": 0.625,
+   "argmax_agree": 0.990234375,
+   "n_disagree": 10,
+   "disagree_steps": [
+    19,
+    35,
+    191,
+    199,
+    345,
+    411,
+    485,
+    626,
+    786,
+    810
+   ],
+   "fake_margin_at_disagree": [
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.25
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 2,
+   "prompt_len": 60,
+   "max_logit_gap": 6.5625,
+   "median_logit_gap": 0.65625,
+   "argmax_agree": 0.98828125,
+   "n_disagree": 12,
+   "disagree_steps": [
+    126,
+    161,
+    353,
+    589,
+    698,
+    706,
+    920,
+    941,
+    966,
+    994,
+    1006,
+    1019
+   ],
+   "fake_margin_at_disagree": [
+    0.0,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 3,
+   "prompt_len": 69,
+   "max_logit_gap": 6.40625,
+   "median_logit_gap": 0.75,
+   "argmax_agree": 0.994140625,
+   "n_disagree": 6,
+   "disagree_steps": [
+    165,
+    450,
+    505,
+    720,
+    740,
+    974
+   ],
+   "fake_margin_at_disagree": [
+    0.25,
+    0.5,
+    0.25,
+    0.75,
+    0.25,
+    0.0
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 4,
+   "prompt_len": 80,
+   "max_logit_gap": 8.25,
+   "median_logit_gap": 0.5,
+   "argmax_agree": 0.98046875,
+   "n_disagree": 20,
+   "disagree_steps": [
+    121,
+    163,
+    200,
+    249,
+    269,
+    349,
+    355,
+    366,
+    446,
+    508,
+    522,
+    555,
+    600,
+    614,
+    653,
+    843,
+    844,
+    845,
+    924,
+    977
+   ],
+   "fake_margin_at_disagree": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 5,
+   "prompt_len": 94,
+   "max_logit_gap": 20.7265625,
+   "median_logit_gap": 0.5625,
+   "argmax_agree": 0.982421875,
+   "n_disagree": 18,
+   "disagree_steps": [
+    91,
+    284,
+    352,
+    361,
+    409,
+    542,
+    674,
+    688,
+    700,
+    706,
+    709,
+    785,
+    843,
+    864,
+    951,
+    1001,
+    1005,
+    1006
+   ],
+   "fake_margin_at_disagree": [
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.25,
+    0.0,
+    0.0,
+    0.75,
+    0.0,
+    0.25,
+    0.0,
+    0.0,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 6,
+   "prompt_len": 136,
+   "max_logit_gap": 22.5625,
+   "median_logit_gap": 0.75,
+   "argmax_agree": 0.9775390625,
+   "n_disagree": 23,
+   "disagree_steps": [
+    133,
+    136,
+    146,
+    221,
+    232,
+    238,
+    239,
+    312,
+    491,
+    681,
+    718,
+    720,
+    772,
+    779,
+    787,
+    809,
+    960,
+    977,
+    979,
+    998
+   ],
+   "fake_margin_at_disagree": [
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.375,
+    0.0
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  },
+  {
+   "test": 7,
+   "prompt_len": 499,
+   "max_logit_gap": 13.625,
+   "median_logit_gap": 0.875,
+   "argmax_agree": 0.9755859375,
+   "n_disagree": 25,
+   "disagree_steps": [
+    45,
+    80,
+    81,
+    110,
+    125,
+    194,
+    271,
+    326,
+    388,
+    407,
+    441,
+    445,
+    504,
+    532,
+    543,
+    655,
+    692,
+    719,
+    753,
+    757
+   ],
+   "fake_margin_at_disagree": [
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.5,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.25
+   ],
+   "packed_nan_steps": 0,
+   "fake_nan_steps": 0
+  }
+ ],
+ "fake_text": {
+  "0": "<think>\nOkay, so I need to compute the value of tan 30 degrees. Hmm, let me think. I remember that tangent is one of the trigonometric functions, right? It's defined as the ratio of the opposite side to the adjacent side in a right-angled triangle. But I'm not entirely sure how to apply that here. Maybe I should recall some special angles and their trigonometric values?\n\nWait, 30 degrees is one of those special angles. I think there's a specific value for tan 30\u00b0 that's commonly known. But I need to remember or derive it. Let me try to recall. I remember that for a 30-60-90 triangle, the sides are in the ratio 1 : \u221a3 : 2. Let me visualize that. If the hypotenuse is 2, then the side opposite the 30\u00b0 angle is 1, and the side adjacent to the 3",
+  "1": "<think>\nOkay, so I need to find the fiftieth term of an arithmetic sequence where the second term is 2 and the ninth term is 30. Let me recall what an arithmetic sequence is. It's a sequence where each term increases by a constant difference. So, if I denote the first term as $ a $ and the common difference as $ d $, then the $ n $-th term can be written as $ a + (n - 1)d $.\n\nAlright, so the second term is when $ n = 2 $, which would be $ a + (2 - 1)d = a + d $. According to the problem, this equals 2. So, equation one is:\n\n$ a + d = 2 $.\n\nSimilarly, the ninth term is when $ n = 9 $, so that's $ a + (9 - 1)d = a + 8d $. And this equals 30. So,",
+  "2": "<think>\nOkay, so I need to find the probability that when I roll two 6-sided dice\u2014one red and one green\u2014the red die shows a 2 and the green die shows a 5. Hmm, let me think about how to approach this.\n\nFirst, I remember that when dealing with probabilities involving multiple independent events, like rolling two dice, I can often find the probability of each individual event and then multiply them together if they are independent. Are these dice independent? Well, yes, because the outcome of the red die doesn't affect the outcome of the green die. So that should work.\n\nLet me recall the basics. Each die has 6 sides, numbered 1 through 6. When you roll a single die, the probability of getting any specific number is 1/6, right? Because there's one favorable outcome out of six possible outcomes.\n\nSo, for the red die, the probability that it shows a 2 is 1/6. Similarly, for"
+ }
+}

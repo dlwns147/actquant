@@ -64,3 +64,47 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e93h] calls 8000 584s
 [acc] B=1 wall 597s calls 8184
 [e93h] calls 500 119s
+[e93h] calls 1000 234s
+[acc] B=8 wall 239s calls 1023
+[e93h] calls 500 127s
+[e93h] calls 1000 308s
+[acc] B=24 wall 329s calls 1189
+[e93h] calls 500 90s
+[e93h] calls 1000 178s
+[e93h] calls 1500 265s
+[e93h] calls 2000 348s
+[acc] B=40 wall 367s calls 2224
+/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93h.py:96: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(input_ids=x, attention_mask=torch.ones_like(x), past_key_values=cache, max_new_tokens=n2, do_sample=False, output_logits=True,
+[acc] summary {8: (True, [None, None, None, None, None, None, None, None]), 24: (True, [None, None, None, None, None, None, None, None]), 40: (True, [None, None, None, None, None, None, None, None])} nan {1: 0, 8: 0, 24: 0, 40: 0} vs_hf max 0.9375
+lane93h: accept kv2p rc 0 2026-12-10T13:42:03+00:00
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:01, 255.52it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:01, 219.05it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 280.33it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 261.01it/s]Loading weights:  34%|███▍      | 145/426 [00:00<00:01, 262.08it/s]Loading weights:  40%|████      | 172/426 [00:00<00:01, 247.46it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 253.46it/s]Loading weights:  55%|█████▍    | 233/426 [00:00<00:00, 266.71it/s]Loading weights:  61%|██████    | 260/426 [00:01<00:00, 250.59it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 263.86it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 245.93it/s]Loading weights:  83%|████████▎ | 354/426 [00:01<00:00, 271.94it/s]Loading weights:  90%|████████▉ | 382/426 [00:01<00:00, 268.50it/s]Loading weights:  96%|█████████▌| 410/426 [00:01<00:00, 267.38it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 257.29it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 29s
+[e93h] calls 1000 58s
+[e93h] calls 1500 87s
+[e93h] calls 2000 117s
+[e93h] calls 2500 146s
+[e93h] calls 3000 175s
+[e93h] calls 3500 205s
+[e93h] calls 4000 234s
+[e93h] calls 4500 263s
+[e93h] calls 5000 292s
+[e93h] calls 5500 322s
+[e93h] calls 6000 351s
+[e93h] calls 6500 380s
+[e93h] calls 7000 414s
+[e93h] calls 7500 443s
+[e93h] calls 8000 472s
+[acc] B=1 wall 483s calls 8184
+[e93h] calls 500 88s
+[e93h] calls 1000 174s
+[acc] B=8 wall 179s calls 1023
+[e93h] calls 500 106s

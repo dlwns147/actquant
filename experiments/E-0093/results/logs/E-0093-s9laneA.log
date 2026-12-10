@@ -13,3 +13,89 @@ QEFT CUDA kernel extension is not installed.
 [acc] ref(e93x packed) test 2 len 60 done 225s
 [acc] ref(e93x packed) test 3 len 69 done 300s
 [acc] ref(e93x packed) test 4 len 80 done 375s
+[acc] ref(e93x packed) test 5 len 94 done 448s
+[acc] ref(e93x packed) test 6 len 136 done 521s
+[acc] ref(e93x packed) test 7 len 499 done 595s
+[e93x] step 500 active 1 queue 0 maxlen 532 tok 500 33 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1032 tok 1000 37 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 28s
+[e93x] step 500 active 1 queue 0 maxlen 550 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1050 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 559 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1059 tok 1000 43 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 568 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1068 tok 1000 43 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 579 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1079 tok 1000 43 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 593 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1093 tok 1000 43 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 635 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1135 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 998 tok 500 41 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1498 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 25s
+[acc] mixA packed B=1 198s 8192 tokens
+[e93x] step 500 active 8 queue 0 maxlen 998 tok 4000 315 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1498 tok 8000 328 tok/s
+[e93x] endpoint: 1023 steps 8184 tokens 25s
+[acc] mixA packed B=8 25s 8192 tokens
+[e93x] step 500 active 24 queue 13 maxlen 716 tok 12000 797 tok/s
+[e93x] step 1000 active 17 queue 0 maxlen 1068 tok 22876 804 tok/s
+[e93x] step 1500 active 4 queue 0 maxlen 1214 tok 27483 683 tok/s
+[e93x] endpoint: 1807 steps 28026 tokens 47s
+[acc] mixA packed B=24 48s 28074 tokens
+[e93x] step 500 active 83 queue 0 maxlen 806 tok 56969 969 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1306 tok 76311 950 tok/s
+[e93x] endpoint: 1215 steps 76741 tokens 85s
+[acc] mixA packed B=128 87s 76893 tokens
+[acc] mixA {"B1_vs_B8": true, "B1_vs_B24": true, "B1_vs_B128": true} [[6.15625, 0.9873046875], [18.28125, 0.990234375], [6.5625, 0.98828125], [6.40625, 0.994140625], [8.25, 0.98046875], [20.7265625, 0.982421875], [22.5625, 0.9775390625], [13.625, 0.9755859375]]
+[acc] done 1130s
+lane93s: accept mixA rc 0 2026-12-10T13:41:45+00:00
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.252  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:01,  6.48it/s]Loading weights:   1%|          | 2/399 [00:00<01:06,  5.97it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 46.78it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 94.59it/s]Loading weights:  13%|█▎        | 50/399 [00:00<00:03, 97.95it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 142.23it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:02, 142.78it/s]Loading weights:  27%|██▋       | 108/399 [00:01<00:02, 134.93it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 138.05it/s]Loading weights:  35%|███▌      | 140/399 [00:01<00:01, 129.86it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 142.81it/s]Loading weights:  43%|████▎     | 173/399 [00:01<00:01, 129.13it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 139.24it/s]Loading weights:  52%|█████▏    | 206/399 [00:01<00:01, 141.49it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:01, 146.92it/s]Loading weights:  60%|█████▉    | 239/399 [00:01<00:01, 139.68it/s]Loading weights:  64%|██████▍   | 256/399 [00:02<00:00, 143.07it/s]Loading weights:  68%|██████▊   | 271/399 [00:02<00:00, 137.59it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 149.18it/s]Loading weights:  77%|███████▋  | 306/399 [00:02<00:00, 138.03it/s]Loading weights:  81%|████████  | 322/399 [00:02<00:00, 135.22it/s]Loading weights:  84%|████████▍ | 336/399 [00:02<00:00, 122.74it/s]Loading weights:  89%|████████▉ | 357/399 [00:02<00:00, 137.09it/s]Loading weights:  93%|█████████▎| 371/399 [00:02<00:00, 134.57it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 131.04it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 78.41it/s]pseudo weight quantization...: 19it [00:00, 91.86it/s]pseudo weight quantization...: 29it [00:00, 92.20it/s]pseudo weight quantization...: 36it [00:00, 91.06it/s]
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 24, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.024076178669929504, "tok_per_s": 996.8359318572158, "prefill_copy_s": 0.4174330234527588, "prof": {"gpu_ms_per_step": {"other": 6.0, "gemm": 13.95, "attn": 2.63}, "wall_ms_per_step": 24.076178669929504}, "peak_gib": 33.78631782531738}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 24, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.03242424875497818, "tok_per_s": 740.1867713686108, "prefill_copy_s": 1.2391846179962158, "prof": {"gpu_ms_per_step": {"other": 5.63, "gemm": 13.76, "attn": 10.74}, "wall_ms_per_step": 32.42424875497818}, "peak_gib": 33.81756782531738}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 24, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.042394593358039856, "tok_per_s": 566.1099234355212, "prefill_copy_s": 2.457858085632324, "prof": {"gpu_ms_per_step": {"other": 5.62, "gemm": 13.7, "attn": 20.57}, "wall_ms_per_step": 42.394593358039856}, "peak_gib": 33.84881782531738}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 64, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.05103606730699539, "tok_per_s": 1254.0151186615367, "prefill_copy_s": 0.41114330291748047, "prof": {"gpu_ms_per_step": {"other": 12.35, "gemm": 27.5, "attn": 4.7}, "wall_ms_per_step": 51.03606730699539}, "peak_gib": 45.95097827911377}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 64, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.07122604548931122, "tok_per_s": 898.5477090624718, "prefill_copy_s": 1.3797047138214111, "prof": {"gpu_ms_per_step": {"other": 12.36, "gemm": 27.54, "attn": 26.49}, "wall_ms_per_step": 71.22604548931122}, "peak_gib": 46.01347827911377}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 64, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.09602773189544678, "tok_per_s": 666.4741396754223, "prefill_copy_s": 2.5574920177459717, "prof": {"gpu_ms_per_step": {"other": 12.34, "gemm": 27.5, "attn": 52.26}, "wall_ms_per_step": 96.02773189544678}, "peak_gib": 46.07597827911377}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 128, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.09852150827646255, "tok_per_s": 1299.2086929974462, "prefill_copy_s": 0.5959422588348389, "prof": {"gpu_ms_per_step": {"other": 24.23, "gemm": 55.22, "attn": 8.0}, "wall_ms_per_step": 98.52150827646255}, "peak_gib": 70.25339031219482}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 128, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.14460895210504532, "tok_per_s": 885.1457543722437, "prefill_copy_s": 1.5483360290527344, "prof": {"gpu_ms_per_step": {"other": 23.63, "gemm": 54.97, "attn": 51.84}, "wall_ms_per_step": 144.60895210504532}, "peak_gib": 70.37839031219482}
+[bench] {"engine": "e93s", "cfg": "w4kv2", "B": 128, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.19200295954942703, "tok_per_s": 666.6563906117767, "prefill_copy_s": 2.769453763961792, "prof": {"gpu_ms_per_step": {"other": 23.63, "gemm": 54.89, "attn": 103.24}, "wall_ms_per_step": 192.00295954942703}, "peak_gib": 70.50339031219482}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 24, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.025444142520427704, "tok_per_s": 943.2426335739834, "prefill_copy_s": 0.3210742473602295, "prof": {"gpu_ms_per_step": {"other": 5.77, "gemm": 13.77, "attn": 2.76}, "wall_ms_per_step": 25.444142520427704}, "peak_gib": 48.36444282531738}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 24, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.0344327837228775, "tok_per_s": 697.0101573302117, "prefill_copy_s": 1.2631521224975586, "prof": {"gpu_ms_per_step": {"other": 5.62, "gemm": 13.59, "attn": 12.87}, "wall_ms_per_step": 34.4327837228775}, "peak_gib": 48.39569282531738}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 24, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.04655928909778595, "tok_per_s": 515.4717880162239, "prefill_copy_s": 2.5038697719573975, "prof": {"gpu_ms_per_step": {"other": 5.62, "gemm": 13.59, "attn": 24.76}, "wall_ms_per_step": 46.55928909778595}, "peak_gib": 48.42694282531738}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 64, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.05208554118871689, "tok_per_s": 1228.7479123642877, "prefill_copy_s": 0.4144735336303711, "prof": {"gpu_ms_per_step": {"other": 12.65, "gemm": 27.65, "attn": 5.18}, "wall_ms_per_step": 52.08554118871689}, "peak_gib": 69.81035327911377}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 64, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.07678592950105667, "tok_per_s": 833.486035994645, "prefill_copy_s": 1.3683950901031494, "prof": {"gpu_ms_per_step": {"other": 12.32, "gemm": 27.29, "attn": 32.29}, "wall_ms_per_step": 76.78592950105667}, "peak_gib": 69.87285327911377}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 64, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.1077924519777298, "tok_per_s": 593.7335947532075, "prefill_copy_s": 2.5580081939697266, "prof": {"gpu_ms_per_step": {"other": 12.31, "gemm": 27.3, "attn": 64.04}, "wall_ms_per_step": 107.7924519777298}, "peak_gib": 69.93535327911377}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 128, "ctx": 1024, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 128, "ctx": 8192, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "w4kv4", "B": 128, "ctx": 16384, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.029530666768550873, "tok_per_s": 812.7144635135418, "prefill_copy_s": 0.3017549514770508, "prof": {"gpu_ms_per_step": {"other": 6.03, "gemm": 14.16, "attn": 6.12}, "wall_ms_per_step": 29.530666768550873}, "peak_gib": 48.35565376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.059869907796382904, "tok_per_s": 400.86916588587064, "prefill_copy_s": 1.2904410362243652, "prof": {"gpu_ms_per_step": {"other": 5.78, "gemm": 13.91, "attn": 37.81}, "wall_ms_per_step": 59.869907796382904}, "peak_gib": 48.35565376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.09683728218078613, "tok_per_s": 247.83843019462535, "prefill_copy_s": 2.531517267227173, "prof": {"gpu_ms_per_step": {"other": 5.65, "gemm": 13.82, "attn": 74.18}, "wall_ms_per_step": 96.83728218078613}, "peak_gib": 48.35565376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.057393841445446014, "tok_per_s": 1115.1022198232413, "prefill_copy_s": 0.4859042167663574, "prof": {"gpu_ms_per_step": {"other": 12.67, "gemm": 28.03, "attn": 12.0}, "wall_ms_per_step": 57.393841445446014}, "peak_gib": 69.48320484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.1419985070824623, "tok_per_s": 450.70896388251106, "prefill_copy_s": 1.3986473083496094, "prof": {"gpu_ms_per_step": {"other": 12.45, "gemm": 27.79, "attn": 96.85}, "wall_ms_per_step": 141.9985070824623}, "peak_gib": 69.48320484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.2396821677684784, "tok_per_s": 267.0202818835524, "prefill_copy_s": 2.646329879760742, "prof": {"gpu_ms_per_step": {"other": 12.44, "gemm": 27.77, "attn": 194.5}, "wall_ms_per_step": 239.6821677684784}, "peak_gib": 69.48320484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 1024, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 8192, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 16384, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 24, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.05141875892877579, "tok_per_s": 466.7557230084901, "prefill_copy_s": 0.0945732593536377, "prof": {"gpu_ms_per_step": {"other": 5.06, "gemm": 18.08}, "wall_ms_per_step": 51.41875892877579}, "peak_gib": 71.37753009796143}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 24, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.05901920050382614, "tok_per_s": 406.64732485564775, "prefill_copy_s": 0.5747923851013184, "prof": {"gpu_ms_per_step": {"other": 4.77, "gemm": 47.33}, "wall_ms_per_step": 59.01920050382614}, "peak_gib": 73.07636737823486}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 24, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.09219232946634293, "tok_per_s": 260.32534527464986, "prefill_copy_s": 1.2306218147277832, "prof": {"gpu_ms_per_step": {"other": 4.78, "gemm": 81.23}, "wall_ms_per_step": 92.19232946634293}, "peak_gib": 75.01789569854736}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 64, "ctx": 1024, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 64, "ctx": 8192, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e85", "cfg": "w4kv2", "B": 64, "ctx": 16384, "Tmax": 16640, "error": "OOM"}
+lane93s: bench rc 0
+EXIT 0 1796910359

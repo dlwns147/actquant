@@ -144,7 +144,7 @@ def attn_decode_s(q, qr, lens, P, l, nch, ws=None, nkv=8, G=4, num_warps=None, n
         ws = dict(PM=torch.empty(A * nkv, nch, 4, device=q.device), PL=torch.empty(A * nkv, nch, 4, device=q.device),
                   PA=torch.empty(A * nkv, nch, 4, 2, D, device=q.device), OUT=torch.empty(A, nkv * G, 2, D, device=q.device))
     kb, kg, vb, vg = P['kb'][l], P['kg'][l], P['vb'][l], P['vg'][l]
-    num_warps = num_warps or NW; num_stages = num_stages or NS; bn = bn or (128 if 3 in (P['kb'][l], P['vb'][l]) else BN)
+    num_warps = num_warps or NW; num_stages = num_stages or NS; bn = bn or (128 if 3 in (P['kb'][l], P['vb'][l]) and P['kb'][l] != 8 else BN)   # sweep93s_pairs: K8 at BN 128 spills (11 ms)
     globals()["LAST"] = _attn_s[(A * nkv, nch)](q, qr, lens, P['Kq'][l], P['Ks'][l], P['Km'][l], P['Vq'][l], P['Vs'][l], P['Vm'][l], P['Ksk'][l], P['Krg'][l],
                             P['Vsk'][l], P['Vrg'][l], ws['PM'], ws['PL'], ws['PA'], nkv, TMAX, nch, P['fk'][l], D ** -0.5,
                             KB=kb, KG=kg, VB=vb, VG=vg, WPK=wpw(kb), WPV=wpw(vb), CH=CH, BN=bn, G=G, D=D, RK=R, RV=2 * R, SV=SINK, RES=R,
@@ -187,7 +187,10 @@ class Engine(X.Engine):
             iv = ln.clamp_max(15); Pl['Vsk'][rows, :, iv] = torch.where((ln < SINK)[:, None, None], v[:, 0], Pl['Vsk'][rows, :, iv])
             qf = q[:, :, 0].float(); qr = (qf.reshape(MF * 32, 128) @ s.Hf).view(MF, 32, 128)
             sl = {key: [None] * l + [Pl[key][r0:]] for key in Pl}
-            O = attn_decode_s(q[:, :, 0].contiguous(), qr, ln32, dict(P, **sl), l, s.NCH, ws=s.ws)
+            if getattr(s, 'oldk', False):                     # attribution test only: engine93x's kernel inside the same body
+                O = torch.stack(X.attn_decode_packed(q[:, :, 0], qr, ln32, dict(P, **sl), l, s.NCH), 2)
+            else:
+                O = attn_decode_s(q[:, :, 0].contiguous(), qr, ln32, dict(P, **sl), l, s.NCH, ws=s.ws)
             o = O[:, :, 0] + (O[:, :, 1].reshape(MF * 32, 128) @ s.Hf.T).view(MF, 32, 128)
             o = o.to(torch.bfloat16)
             x = x + at.o_proj(o.reshape(MF, 1, 4096)); x = x + lay.mlp(lay.post_attention_layernorm(x))
