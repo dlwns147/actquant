@@ -4,3 +4,5 @@
 {"run_id": "E-0090-smoke-A-kv4", "event": "submitted", "pid": 494188, "host": "163f1ef530de"}
 {"run_id": "E-0090-smoke-A-kv3kv2", "exp": "E-0090", "event": "launch", "launched": "2026-12-10T09:32:44+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0090/results/logs/E-0090-smoke-A-kv3kv2.log", "cmd": "rc=0; for x in kv3 kv2; do python -u $E90/code/hybrid90.py --arm $x --smoke --cap 2048 --out /SSD/actquant_rloop/E-0090/raw_smoke || rc=1; done; (exit $rc)", "code_rev": "2e62734361a78d8b", "status": "running"}
 {"run_id": "E-0090-smoke-A-kv3kv2", "event": "submitted", "pid": 494205, "host": "163f1ef530de"}
+{"run_id": "E-0090-smoke-A-fp", "event": "end", "status": "done", "rc": 0, "start": 1796895164, "end": 1796895246}
+{"run_id": "E-0090-smoke-A-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796895164, "end": 1796895270}

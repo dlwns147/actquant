@@ -1,0 +1,12 @@
+Sess90 K3/V3 == Sess61 K3 / V3: True (mean |K err| 0.1087); quantized tokens 160
+Sess90 K4/V2 == Sess61 K4 / V2: True (mean |K err| 0.0508); quantized tokens 160
+Sess90 K2/V4 == Sess61 K2 / V4: True (mean |K err| 0.2558); quantized tokens 160
+prog switch at call 0 == KV4 then KV2 re-quantization of stored values: True {'call': 0, 'T': 200}
+geometry {'kv_heads': 4, 'head_dim': 256, 'att': [3, 7, 11, 15, 19, 23, 27, 31]}
+KV4 payload at S=1056: 11534336 B, hand 11534336 B
+KV3 payload at S=1056: 9437184 B, hand 9437184 B
+KV2 payload at S=1056: 7340032 B, hand 7340032 B
+bf16 34603008 34603008
+prog s=512 7340032.0 7340032.0
+contrast {'n': 5, 'diff': 0.4, 'lo': 0.0, 'hi': 0.8, 'alpha': 0.05, 'a_only': 2, 'b_only': 0, 'sign_p': 0.5}
+ALL OK

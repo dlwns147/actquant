@@ -68,3 +68,4 @@ Review 1: issues 1-6 accepted as above (issue 2: original map, T_2.5 only).
 - Review 2 issue 2: accepted — at each tier the comparison family is ALL unordered pairs of distinct eligible
   configurations at or under it (phase A included, after deduplication); the same family sets the Bonferroni divisor
   and hurdle membership. Review 2 issue 1: accepted — union costed once, common n instead of dropping a tier.
+- Reviewed: review_3, sha256 589725faaaf2f82d2af09a227537d4ef1ccea664eb185e466db94d39020349ef
