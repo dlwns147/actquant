@@ -1,0 +1,17 @@
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2487  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:57,  6.96it/s]Loading weights:   1%|          | 2/399 [00:00<01:10,  5.63it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:06, 61.35it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:02, 117.68it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:02, 135.32it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:01, 159.11it/s]Loading weights:  29%|██▉       | 117/399 [00:00<00:01, 175.94it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 201.58it/s]Loading weights:  42%|████▏     | 166/399 [00:01<00:01, 203.36it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 204.06it/s]Loading weights:  52%|█████▏    | 209/399 [00:01<00:00, 195.23it/s]Loading weights:  57%|█████▋    | 229/399 [00:01<00:00, 184.18it/s]Loading weights:  62%|██████▏   | 248/399 [00:01<00:00, 179.56it/s]Loading weights:  67%|██████▋   | 269/399 [00:01<00:00, 170.35it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 181.91it/s]Loading weights:  78%|███████▊  | 312/399 [00:01<00:00, 171.54it/s]Loading weights:  84%|████████▍ | 335/399 [00:02<00:00, 185.22it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 191.25it/s]Loading weights:  95%|█████████▍| 378/399 [00:02<00:00, 185.50it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 166.67it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 4it [00:00, 39.04it/s]pseudo weight quantization...: 15it [00:00, 77.14it/s]pseudo weight quantization...: 25it [00:00, 84.07it/s]pseudo weight quantization...: 35it [00:00, 87.83it/s]pseudo weight quantization...: 36it [00:00, 82.50it/s]
+[e91] dense knap5.155 smoke ready 12s memory_bytes 5535126336 weights+other 15.3 GiB items 4
+[e91] fit_B per_row 344 MiB unit 32 rows_fit 74 -> B 32 (padded alloc 32)
+[e91] cell A B=32 Tmax=16092 alloc_total 26.0 GiB
+[e93x] endpoint: 159 steps 318 tokens 47s
+[e91] dense knap5.155 smoke cell A n=2 B=32 47s
+[e91] fit_B per_row 172 MiB unit 32 rows_fit 149 -> B 32 (padded alloc 32)
+[e91] cell B B=32 Tmax=6711 alloc_total 20.8 GiB
+[e93x] endpoint: 39 steps 77 tokens 3s
+[e91] dense knap5.155 smoke cell B n=2 B=32 4s
+[e91] dense knap5.155 smoke finished 63s

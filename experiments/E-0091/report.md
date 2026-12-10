@@ -1,4 +1,4 @@
-status: partial
+status: running
 
 # Report E-0091 (revision 6: engines only; the r5 sections below are history, their runs were discarded)
 
@@ -120,6 +120,28 @@ Pending (not run; wait for engines / picks): dense knap5.155, grid5.155; all hyb
 - **w4kv2 cell B win/arm better** `B|152` fp16 0.000 (capped, 9216 tok, first margin 4.62) vs w4kv2 1.000 (correct_trace, 3293 tok, first margin 6.5)
   - fp16 tail: `'ceeds the maximum intermediate result, drop this branch.  \n     |- Try 1404 / 10 = 140.4. 140.4 is a decimal, drop this branch.  \n    |- Try 39 / 36 = 1.08. 1.0'`
   - w4kv2 tail: `' back the solution:\nFinal step: 3 + 12 = 15\nThe step before: 13 - 10 = 3\nThe first step: 39 / 3 = 13\n\n<Solution>\n39 / 3 = 13\n13 - 10 = 3\n3 + 12 = 15\n</Solution>'`
+
+
+## Hybrid FP arm (exec_8, 2026-12-10; Q-033; full tables, failure types, examples: results/hybrid_fp/hybrid_fp.md; code/run91hf.py, code/hybrid_fp_rows.py)
+**Launch facts.** Qwen3.5-4B, BF16 weights, BF16 KV, FP32 GDN state, no quantization, greedy, non-thinking. Engine: `E-0093/code/hyb93b.py` `Engine(model, kvb=None, pace_on=False)` (E-0093 step 7, BF16 mode; read-only). `engine93hp.py` / `engine93h.py` do not exist as files; `hyb93hp.EnginePK` (packed W4 / KIVI) has no KV16, and hyb93b is the batch-invariant engine whose BF16 mode is the FP reference, so it is the one used. Items: r5_hybrid.json cells A (html_to_tsv 2k, prompt 16.2-23.5K) and B (countdown 8k, prompt ~6.75K), the n per cell from plan6.json (timing 8 + n_rest: A 20, B 80 = 100 items; the same n rule as the dense rows), caps A 3072 / B 9216. Two detached lanes split by `order % 2` (both cells in each): `E-0091-h10-fp-g0` (GPU 0, part 0/2), `E-0091-h10-fp-g2` (GPU 2, part 1/2), `code/lane10.sh`; both ended rc 0 (A 129 / 135 s, B 542 / 574 s, 676 / 713 s total; ~0.4 GPU-h of the 6 GPU-h cap). Raw rows `/SSD/actquant_rloop/E-0091/raw10/hybrid/fp.jsonl` (100 rows, 15 MB).
+Batch sizing: from measured model memory (7.8 GiB) + KV bytes per slot at Tmax, capped by items per lane: B = 10 (A, Tmax 26.6-27.1K) and 32 (B, Tmax 16.4K); no OOM, no halving needed. Measured peak (max_memory_allocated): cell A 41.1 / 41.6 GiB, cell B 27.1 GiB (88 GiB cap per process).
+**Smoke** (`code/smoke10.sh`, run `E-0091-r10-smoke-g0`, raw10_smoke): 4 smoke items (2 per cell), cap 64, B=1 vs B=2 (the lane cap on a 2-item cell): generated tokens and margins identical for all 4 items (4/4). Only B=1 vs B=2 was tested (items per cell), larger B rests on E-0093's batch-invariance acceptance (fixed 32-slot decode shape).
+**Results** (official scorers, every returned prediction; pilot = 8 timing items per cell, main = rest):
+| cell | n | score | capped | mean / median gen tok |
+|---|---|---|---|---|
+| A html_to_tsv 2k (row F1) | 20 (pilot 8: 0.436; main 12: 0.407) | 0.418 | 0.100 | 1940 / 1934 |
+| B countdown 8k (accuracy) | 80 (pilot 8: 0.625; main 72: 0.514) | 0.525 | 0.500 | 6500 / 8836 |
+Breakdown: cell B: 40 items finish (score 1.000, 3751 mean tokens; 39 correct with trace, 1 without) and 40 hit the 9216 cap (score 0.050 = 2 solved at the cap; 15 of the capped are repeating loops, 23 other capped, 2 capped_solved). Cell A by prompt length: 16-18K 0.019 (n 5), 18-20K 0.096 (n 1), 20-22K 0.649 (n 7), 22-24K 0.519 (n 7); failure types: wrong_rows 15, parse_fail 2 (score 0), capped 2, missing_rows 1; the worst item (W233_2k_1_filtered, score 0.000) wrote 1441 tokens of rows from a different table region with mean margin 13.2. Signals per row (first margin, mean margin, entropy) are in results/hybrid_fp/outputs.jsonl. W4 hybrid arms were NOT run (wait for E-0093 step 13). No finalize / verdict written.
+Code hash after this call: f90e49a35d938f4b (`find code -type f | sort | xargs sha256sum | sha256sum`, in E-0091).
+
+## Dense knap / grid rows (exec_7, 2026-12-10) -- RUNNING, no results yet
+- **Launched** (jobs.jsonl): `E-0091-k9-knap` (GPU 5, pid 637908) = knap5.155 ("knap7") and `E-0091-k9-grid` (GPU 6, pid 637927) = grid5.155 ("grid344"), both `code/lane9.sh <arm>` -> `code/run91k.py` (run91d.py on **engine93sp3**: `SP3.Engine`, picks via `engine85.arch_of`, `SP.set_arch_kv`; pruning, deferred mask, block Hadamard, 3-bit planes, KIVI groups per pick; no `fake` fallback needed). Same 104 items per arm (A 24, B 80) and cell caps, seed-91092 order, greedy, as the uniform rows. Rows -> `/SSD/actquant_rloop/E-0091/raw9/dense/<arm>.jsonl` (resumable by item id; B from fit_B with halving-retry on OOM, 88 GiB cap). Timeout 12600 s per lane (<= 3.5 GPU-h each, cap 8 GPU-h). The lanes record per cell in `raw9/dense/timing.jsonl`: peak GiB, `kv_bytes_per_token_measured` (eng.kv_packed_bytes) and `kv_bytes_per_token_kvlayout` (E-0093 kvlayout sp3), raw_per_row, Tmax, B, sec. Per item row: answer text, n_tokens, hit_cap, first_margin, stop (same fields as the uniform rows).
+- **Smoke** (`results/smoke/smoke9.md`, raw9_smoke): knap5.155, 4 items, cap 160: rc 0, finite margins, measured kv bytes per token 19596.0 = kvlayout sp3 19596.0. Started with GPU 5 and 6 empty (nvidia-smi, lock dirs `/SSD/actquant_rloop/E-0091/gpu{5,6}.lock`); GPU 4 (E-0093 s12lane3) not touched. First cell-A batch: B = 32 (fit_B: 545 / 574 MiB per row, Tmax 26816).
+- **Not done in this call (lanes still running; nothing re-invokes me):** the table rows, failure split, examples and paired FP-minus-arm / arm-minus-uniform differences. `STOP` file not present at launch.
+- **T_lo budget:** not found in prereg / plan6 by name; the arms' `memory_bytes` (FR.memory, 5.535e9 knap, 5.533e9 grid) are in timing.jsonl next to the kv bytes. PI to name the T_lo figure to compare.
+- **Next call:** when both `E-0091-k9-*` end lines exist in jobs.jsonl (logs results/logs/E-0091-k9-*.log): check 104 ids per arm in raw9/dense; rerun `bash code/lane9.sh <arm>` (resumable) if rc != 0; run finalize5 over raw6 + raw9 rows as for dense_rows.py (extend ARMS with knap5.155, grid5.155, read raw9 for those two), then write the table, failure split, 3 examples per arm and the paired differences into this section. Remove `/SSD/actquant_rloop/E-0091/gpu{5,6}.lock` after the lanes end.
+- Call line: 2026-12-10 exec_7: wrote code/run91k.py, code/lane9.sh, results/smoke/smoke9.md, results/logs/E-0091-k-smoke.log, launched 2 lanes; edited jobs.jsonl, report.md. Nothing outside E-0091 changed (E-0093 read only).
+- Cleanup: deleted nothing; kept raw9_smoke (cited) and the two GPU lock dirs (lanes running).
 
 ## Prepared, NOT launched
 - **knap5.155 / grid5.155:** `code/launch_knap.sh` (+ `lane6k.sh`) refuses until `code/guard_s6.py` prints PASS. The guard needs E-0093 `results/s6/PASS` (a file nobody has written yet) AND the numeric reading of s6 (unit93x_cuda pass; mixA / mixB B 1 vs 8 / 24 / 128 bitwise; no NaN). The numeric part passes today; the marker file does not exist, so the guard blocks.
@@ -328,3 +350,6 @@ Pending (not run; wait for engines / picks): dense knap5.155, grid5.155; all hyb
 - Diagnosed the r7-g4 rc 1 (w4kv4 OOM, later resumed by r8); checked the three dense uniform arms for missing / partial units (none); ran finalize5 on raw6 into results/dense_rows/ (3 x 104 rows); wrote code/dense_rows.py and results/dense_rows/dense_rows.md; added the "Dense uniform rows" section; status partial. No GPU used.
 - Files changed: report.md; new code/dense_rows.py, results/dense_rows.out, results/dense_rows/{per_unit.jsonl, outputs.jsonl, metrics.json, tables.md, dense_rows.md}. results/finalize.done and verdict.json NOT written (knap / grid / hybrid pending). Nothing outside E-0091.
 - Cleanup: nothing created to delete (no __pycache__ besides the existing); left raw6 and raw*_smoke (cited / in use).
+
+## Call 2026-12-10 (exec_8, hybrid FP arm)
+- Smoke (B 1 vs 2 identical), then two lanes on GPUs 0 and 2 for the hybrid FP arm; section "Hybrid FP arm" above. Files changed in E-0091: report.md, jobs.jsonl, new code/{run91hf.py, lane10.sh, smoke10.sh, hybrid_fp_rows.py}, results/hybrid_fp/{per_item.jsonl, outputs.jsonl, hybrid_fp.md}, results/logs/E-0091-{r10-smoke-g0,h10-fp-g0,h10-fp-g2}.log. Outside: /SSD/actquant_rloop/E-0091/{raw10, raw10_smoke}. Nothing else changed. Cleanup: GPU lock dirs gpu0.lock / gpu2.lock removed; no processes left; raw10 (15 MB) and raw10_smoke (64 KB) kept (cited).

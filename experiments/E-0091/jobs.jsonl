@@ -49,3 +49,17 @@
 {"run_id": "E-0091-r8-g5", "event": "submitted", "pid": 607288, "host": "163f1ef530de"}
 {"run_id": "E-0091-r7-g4", "event": "end", "status": "failed", "rc": 1, "start": 1796912263, "end": 1796915632}
 {"run_id": "E-0091-r8-g5", "event": "end", "status": "done", "rc": 0, "start": 1796914290, "end": 1796915954}
+{"run_id": "E-0091-k9-knap", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T16:13:29+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-k9-knap.log", "cmd": "bash $E91/code/lane9.sh knap5.155", "code_rev": "06202ff82b0ffade", "status": "running"}
+{"run_id": "E-0091-k9-knap", "event": "submitted", "pid": 637908, "host": "163f1ef530de"}
+{"run_id": "E-0091-k9-grid", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T16:13:29+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-k9-grid.log", "cmd": "bash $E91/code/lane9.sh grid5.155", "code_rev": "06202ff82b0ffade", "status": "running"}
+{"run_id": "E-0091-k9-grid", "event": "submitted", "pid": 637927, "host": "163f1ef530de"}
+{"run_id": "E-0091-r10-smoke-g0", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T16:17:14+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-r10-smoke-g0.log", "cmd": "rc=0; for b in 1 4; do timeout 1500 python -u $E91/code/run91hf.py --out /SSD/actquant_rloop/E-0091/raw10_smoke --sel smoke --cap_override 64 --B $b --tag _B$b --mem_gib 88 || rc=1; done; (exit $rc)", "code_rev": "75e70a08a83c8c9e", "status": "running"}
+{"run_id": "E-0091-r10-smoke-g0", "event": "submitted", "pid": 639412, "host": "163f1ef530de"}
+{"run_id": "E-0091-r10-smoke-g0", "event": "end", "status": "done", "rc": 0, "start": 1796919434, "end": 1796919474}
+{"run_id": "E-0091-h10-fp-g0", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T16:18:14+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-h10-fp-g0.log", "cmd": "bash $E91/code/lane10.sh 0", "code_rev": "7c35be57e2b3854d", "status": "running"}
+{"run_id": "E-0091-h10-fp-g0", "event": "submitted", "pid": 639948, "host": "163f1ef530de"}
+{"run_id": "E-0091-h10-fp-g2", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T16:18:14+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-h10-fp-g2.log", "cmd": "bash $E91/code/lane10.sh 1", "code_rev": "7c35be57e2b3854d", "status": "running"}
+{"run_id": "E-0091-h10-fp-g2", "event": "submitted", "pid": 639967, "host": "163f1ef530de"}
+{"run_id": "E-0091-k9-knap", "event": "end", "status": "done", "rc": 0, "start": 1796919209, "end": 1796919840}
+{"run_id": "E-0091-h10-fp-g0", "event": "end", "status": "done", "rc": 0, "start": 1796919494, "end": 1796920176}
+{"run_id": "E-0091-h10-fp-g2", "event": "end", "status": "done", "rc": 0, "start": 1796919494, "end": 1796920213}

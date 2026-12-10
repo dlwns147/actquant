@@ -1,0 +1,43 @@
+START 1796919209 163f1ef530de GPUS=5
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2489  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:10,  3.06it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 49.69it/s]Loading weights:   9%|▉         | 36/399 [00:00<00:04, 87.55it/s]Loading weights:  15%|█▍        | 58/399 [00:00<00:02, 125.62it/s]Loading weights:  19%|█▉        | 75/399 [00:00<00:02, 138.19it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:02, 143.66it/s]Loading weights:  29%|██▉       | 115/399 [00:00<00:01, 160.78it/s]Loading weights:  34%|███▍      | 137/399 [00:01<00:01, 167.68it/s]Loading weights:  40%|███▉      | 159/399 [00:01<00:01, 172.88it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 170.69it/s]Loading weights:  50%|█████     | 200/399 [00:01<00:01, 174.94it/s]Loading weights:  56%|█████▌    | 222/399 [00:01<00:01, 169.84it/s]Loading weights:  62%|██████▏   | 246/399 [00:01<00:00, 185.44it/s]Loading weights:  66%|██████▋   | 265/399 [00:01<00:00, 176.60it/s]Loading weights:  72%|███████▏  | 288/399 [00:01<00:00, 178.37it/s]Loading weights:  77%|███████▋  | 308/399 [00:02<00:00, 180.42it/s]Loading weights:  82%|████████▏ | 327/399 [00:02<00:00, 180.54it/s]Loading weights:  87%|████████▋ | 346/399 [00:02<00:00, 174.79it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 181.59it/s]Loading weights:  97%|█████████▋| 386/399 [00:02<00:00, 174.20it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 155.91it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 85.55it/s]pseudo weight quantization...: 20it [00:00, 94.16it/s]pseudo weight quantization...: 30it [00:00, 92.80it/s]pseudo weight quantization...: 36it [00:00, 92.16it/s]
+[e91] dense knap5.155 all ready 12s memory_bytes 5535126336 weights+other 15.3 GiB items 104
+[e91] fit_B per_row 545 MiB unit 32 rows_fit 47 -> B 32 (padded alloc 32)
+[e91] cell A B=32 Tmax=26816 alloc_total 32.3 GiB
+[e93x] step 500 active 20 queue 0 maxlen 24243 tok 11013 93 tok/s
+[e93x] step 1000 active 16 queue 0 maxlen 24743 tok 19917 132 tok/s
+[e93x] step 1500 active 16 queue 0 maxlen 25243 tok 27917 153 tok/s
+[e93x] step 2000 active 13 queue 0 maxlen 25743 tok 35609 167 tok/s
+[e93x] step 2500 active 10 queue 0 maxlen 26090 tok 40920 171 tok/s
+[e93x] step 3000 active 9 queue 0 maxlen 26590 tok 45449 172 tok/s
+[e93x] endpoint: 3071 steps 46088 tokens 267s
+[e91] dense knap5.155 all cell A n=24 B=32 267s
+[e91] fit_B per_row 334 MiB unit 32 rows_fit 76 -> B 64 (padded alloc 64)
+[e91] cell B B=64 Tmax=15767 alloc_total 36.3 GiB
+[e93x] step 500 active 3 queue 0 maxlen 7050 tok 4399 44 tok/s
+[e93x] step 1000 active 3 queue 0 maxlen 7550 tok 5899 52 tok/s
+[e93x] step 1500 active 3 queue 0 maxlen 8050 tok 7399 59 tok/s
+[e93x] step 2000 active 3 queue 0 maxlen 8550 tok 8899 64 tok/s
+[e93x] step 2500 active 3 queue 0 maxlen 9050 tok 10399 68 tok/s
+[e93x] step 3000 active 3 queue 0 maxlen 9550 tok 11899 71 tok/s
+[e93x] step 3500 active 3 queue 0 maxlen 10050 tok 13399 74 tok/s
+[e93x] step 4000 active 3 queue 0 maxlen 10550 tok 14899 76 tok/s
+[e93x] step 4500 active 3 queue 0 maxlen 11050 tok 16399 78 tok/s
+[e93x] step 5000 active 3 queue 0 maxlen 11550 tok 17899 80 tok/s
+[e93x] step 5500 active 3 queue 0 maxlen 12050 tok 19399 82 tok/s
+[e93x] step 6000 active 3 queue 0 maxlen 12550 tok 20899 83 tok/s
+[e93x] step 6500 active 3 queue 0 maxlen 13050 tok 22399 84 tok/s
+[e93x] step 7000 active 3 queue 0 maxlen 13550 tok 23899 85 tok/s
+[e93x] step 7500 active 3 queue 0 maxlen 14050 tok 25399 86 tok/s
+[e93x] step 8000 active 3 queue 0 maxlen 14550 tok 26899 87 tok/s
+[e93x] step 8500 active 3 queue 0 maxlen 15050 tok 28399 88 tok/s
+[e93x] step 9000 active 3 queue 0 maxlen 15550 tok 29899 88 tok/s
+[e93x] endpoint: 9215 steps 30544 tokens 344s
+[e91] dense knap5.155 all cell B n=80 B=64 345s
+[e91] dense knap5.155 all finished 627s
+EXIT 0 1796919840
