@@ -40,9 +40,5 @@ Updated: 2026-12-09 20:20
 - E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.
-- E-0067 feasibility (C-0153 parked, Q-016): Weyl fails at 4.75 b; GGA+PW / PACE48 ~ fp at 8K; PW gain in short-tau heads.
-- E-0066 done: non-thinking 1K protocol (Q-014); KV2 / S8 gaps ~0 on short answers, grow with generation length.
-- E-0062 done (audit pass): within-cap J rho -0.25..0.39; bytes > J in 10/12; 10-37% of within-cap pairs separable.
-- E-0061 done (audit pass): 2B W4/KV3 ~ref; W3 / KV2 keep retrieval, collapse GSM8K; W2 malformed; AWQ+GPTQ >> RTN.
 - Gates today: ~30 candidates, adopted C-0151, C-0153..C-0158 (+ merges); PM-KVQ / length-prediction / dense
   dynamic-KV lines rejected (progressive ties a perfect predictor; static separable).
