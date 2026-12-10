@@ -28,3 +28,5 @@ Found the latest cached dataset configuration 'main' at /SSD/huggingface/dataset
 {"b0": 0, "n": 50, "wall_s": 1830.7126801013947, "gen_tokens": 305653, "steps": 16384, "prompt_len": 151, "peak_mem_GiB": 39.52174472808838, "state_relerr_prefill_mean": 0.011980974697507918}
 {"b0": 50, "n": 50, "wall_s": 1839.9087843894958, "gen_tokens": 407620, "steps": 16384, "prompt_len": 149, "peak_mem_GiB": 39.518497943878174, "state_relerr_prefill_mean": 0.011988026982483765}
 {"b0": 100, "n": 50, "wall_s": 1851.4750590324402, "gen_tokens": 318013, "steps": 16384, "prompt_len": 134, "peak_mem_GiB": 39.49414348602295, "state_relerr_prefill_mean": 0.011985826034409305}
+{"b0": 150, "n": 50, "wall_s": 1839.6358177661896, "gen_tokens": 433591, "steps": 16384, "prompt_len": 142, "peak_mem_GiB": 39.5071325302124, "state_relerr_prefill_mean": 0.011989900182622174}
+{"b0": 200, "n": 50, "wall_s": 1830.344892024994, "gen_tokens": 317170, "steps": 16384, "prompt_len": 147, "peak_mem_GiB": 39.51525115966797, "state_relerr_prefill_mean": 0.011990247565942505}
