@@ -76,3 +76,5 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e90] fp s2 step 22000 1900s unfinished 10
 [e90] fp s2 step 24000 2163s unfinished 9
 [e90] fp s2 step 26000 2441s unfinished 8
+[e90] fp s2 step 28000 2734s unfinished 8
+[e90] fp s2 step 30000 3044s unfinished 5

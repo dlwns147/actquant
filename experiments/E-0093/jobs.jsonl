@@ -27,3 +27,5 @@
 {"run_id": "E-0093-s7lane", "event": "submitted", "pid": 547963, "host": "163f1ef530de"}
 {"run_id": "E-0093-s7lane", "event": "note", "t": 1796903867, "note": "code edited before the lane reached python (accept93h CPU-only branch + E93H_NITEMS default 200; run93h.py added); code hash now 88cdae9453478f05"}
 {"run_id": "E-0093-p3speed", "event": "end", "status": "done", "rc": 0, "start": 1796903469, "end": 1796905980}
+{"run_id": "E-0093-s7lane", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796906735}
+{"run_id": "E-0093-s7lane", "event": "end", "status": "failed", "rc": 2, "start": 1796903728, "end": 1796906739}
