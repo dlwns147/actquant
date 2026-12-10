@@ -1,0 +1,49 @@
+START 1796895658 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:58,  7.30it/s]Loading weights:   8%|▊         | 33/426 [00:00<00:02, 166.56it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:01, 206.85it/s]Loading weights:  20%|██        | 86/426 [00:00<00:01, 222.51it/s]Loading weights:  26%|██▌       | 110/426 [00:00<00:01, 223.86it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 223.95it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:01, 229.99it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 241.37it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 243.35it/s]Loading weights:  56%|█████▋    | 240/426 [00:01<00:00, 250.50it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 250.86it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 255.67it/s]Loading weights:  75%|███████▌  | 320/426 [00:01<00:00, 258.60it/s]Loading weights:  81%|████████▏ | 347/426 [00:01<00:00, 260.23it/s]Loading weights:  88%|████████▊ | 376/426 [00:01<00:00, 268.67it/s]Loading weights:  95%|█████████▍| 403/426 [00:01<00:00, 265.00it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 238.28it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1353381 > 262144). Running this sequence through the model will result in indexing errors
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[c90] fp reference 21s
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[c90] base all-KV4 J 0.01721 42s
+[c90] L3 k 3b J 0.01711 dJ -0.00010 54s
+[c90] L3 k 2b J 0.01730 dJ +0.00009 66s
+[c90] L3 v 3b J 0.01722 dJ +0.00001 77s
+[c90] L3 v 2b J 0.01724 dJ +0.00003 89s
+[c90] L7 k 3b J 0.01724 dJ +0.00003 101s
+[c90] L7 k 2b J 0.01731 dJ +0.00010 113s
+[c90] L7 v 3b J 0.01731 dJ +0.00009 125s
+[c90] L7 v 2b J 0.01761 dJ +0.00040 136s
+[c90] L11 k 3b J 0.01724 dJ +0.00003 147s
+[c90] L11 k 2b J 0.01745 dJ +0.00024 159s
+[c90] L11 v 3b J 0.01728 dJ +0.00007 171s
+[c90] L11 v 2b J 0.01754 dJ +0.00033 183s
+[c90] L15 k 3b J 0.01724 dJ +0.00003 194s
+[c90] L15 k 2b J 0.01747 dJ +0.00026 206s
+[c90] L15 v 3b J 0.01725 dJ +0.00004 218s
+[c90] L15 v 2b J 0.01736 dJ +0.00015 229s
+[c90] L19 k 3b J 0.01723 dJ +0.00002 241s
+[c90] L19 k 2b J 0.01742 dJ +0.00021 253s
+[c90] L19 v 3b J 0.01724 dJ +0.00003 265s
+[c90] L19 v 2b J 0.01741 dJ +0.00020 276s
+[c90] L23 k 3b J 0.01720 dJ -0.00001 288s
+[c90] L23 k 2b J 0.01732 dJ +0.00010 299s
+[c90] L23 v 3b J 0.01720 dJ -0.00001 311s
+[c90] L23 v 2b J 0.01726 dJ +0.00005 323s
+[c90] L27 k 3b J 0.01727 dJ +0.00006 335s
+[c90] L27 k 2b J 0.01754 dJ +0.00033 346s
+[c90] L27 v 3b J 0.01729 dJ +0.00008 358s
+[c90] L27 v 2b J 0.01809 dJ +0.00088 370s
+[c90] L31 k 3b J 0.01723 dJ +0.00001 382s
+[c90] L31 k 2b J 0.01737 dJ +0.00016 394s
+[c90] L31 v 3b J 0.01729 dJ +0.00008 405s
+[c90] L31 v 2b J 0.01893 dJ +0.00171 417s
+[c90] uniform KV3 J 0.01797
+[c90] uniform KV2 J 0.02332
+[c90] done 440.14529395103455
+EXIT 0 1796896105

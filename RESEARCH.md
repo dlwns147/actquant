@@ -19,7 +19,7 @@ Updated: 2026-12-09 20:20
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0090 = stage-2 HYBRID table (MATH 200, 32K; uniform KV4/3/2 + layer-wise / mixed / progressive / knapsack at tiers KV3 and KV2.5). LOCKED 09:34 (review_3 pass); exec_1 phase A on GPUs 0,3,7 (smoke), phase B after picks costed.
+  - E-0090 = stage-2 HYBRID table (MATH 200, 32K; uniform KV4/3/2 + layer-wise / mixed / progressive / knapsack at tiers KV3 and KV2.5). LOCKED. Phase A (fp/kv4/kv3/kv2 x 200) on GPUs 0,3,7 since 09:37, ends ~16:30-17:30 (~18 GPU-h). Phase B: 8 picks, n=150 (cost rule), exec_2 launches them on GPUs 1,2,4,5,6 after E-0089 ends (~11:30).
   - E-0089 phase A: fp16 93.0, W4+KV2 89.5 (-3.5 [-7,-0.5]); phase B (W4+KV4/3, knap_lo, grid_lo) on GPUs 1,2,4,5,6 to ~11:30 -> finalize. Q-022: P1-P4 not built; next dense table at batch 24. 09:15: E-0089 = stage-2 DENSE table (MATH 200 think 16K, budgets B_hi/B_mid/B_lo, uniform/knapsack/grid/KVTuner-style/weight-first). LOCKED 09:17 (review_3 pass). exec_1: phase A (fp16, W4+KV2) running on GPUs 1,2,4,5 since 09:17; phase B (tier enumeration, picks) launches on 6,7 then freed lanes. E-0083 full-c FAILED (waits, Q-019). E-0085 audit before stage-3 citation.
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next

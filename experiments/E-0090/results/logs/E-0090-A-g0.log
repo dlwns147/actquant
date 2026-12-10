@@ -1,0 +1,16 @@
+START 1796895419 163f1ef530de GPUS=0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 270.59it/s]Loading weights:  13%|█▎        | 56/426 [00:00<00:01, 264.57it/s]Loading weights:  19%|█▉        | 83/426 [00:00<00:01, 257.11it/s]Loading weights:  26%|██▌       | 109/426 [00:00<00:01, 251.78it/s]Loading weights:  32%|███▏      | 135/426 [00:00<00:01, 247.62it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:01, 246.89it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 246.68it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 246.89it/s]Loading weights:  56%|█████▌    | 239/426 [00:00<00:00, 246.06it/s]Loading weights:  62%|██████▏   | 264/426 [00:01<00:00, 244.60it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 248.53it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 232.57it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 229.63it/s]Loading weights:  85%|████████▌ | 364/426 [00:01<00:00, 226.26it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 250.71it/s]Loading weights:  99%|█████████▉| 422/426 [00:01<00:00, 235.59it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 243.58it/s]
+/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/hybrid90.py:89: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(**enc, past_key_values=cache, max_new_tokens=a.cap, do_sample=False, pad_token_id=M.EOT, eos_token_id=M.IM_END, logits_processor=LogitsProcessorList(pr + [beat, rec]))
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e90] fp s0 step 0 2s unfinished 50
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e90] fp s0 step 2000 98s unfinished 47
+[e90] fp s0 step 4000 210s unfinished 33
+[e90] fp s0 step 6000 336s unfinished 24
+[e90] fp s0 step 8000 478s unfinished 17
+[e90] fp s0 step 10000 635s unfinished 12
+[e90] fp s0 step 12000 852s unfinished 10
+[e90] fp s0 step 14000 1240s unfinished 6
