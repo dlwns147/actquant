@@ -1,0 +1,81 @@
+START 1796930178 163f1ef530de GPUS=1
+lane E-0094-x5score1: GPU 1 at 2026-12-10T19:16:18+00:00
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2507  rotated 0.252 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.37it/s]Loading weights:   1%|          | 2/399 [00:00<00:59,  6.65it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:06, 55.57it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 100.29it/s]Loading weights:  13%|█▎        | 50/399 [00:00<00:03, 103.70it/s]Loading weights:  17%|█▋        | 68/399 [00:00<00:02, 125.87it/s]Loading weights:  21%|██        | 82/399 [00:00<00:02, 120.55it/s]Loading weights:  24%|██▍       | 95/399 [00:00<00:02, 121.59it/s]Loading weights:  28%|██▊       | 111/399 [00:01<00:02, 129.04it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 128.81it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 120.79it/s]Loading weights:  39%|███▉      | 155/399 [00:01<00:01, 131.25it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 130.39it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 120.53it/s]Loading weights:  50%|████▉     | 199/399 [00:01<00:01, 129.73it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 129.08it/s]Loading weights:  57%|█████▋    | 227/399 [00:02<00:01, 121.12it/s]Loading weights:  61%|██████    | 243/399 [00:02<00:01, 129.22it/s]Loading weights:  64%|██████▍   | 257/399 [00:02<00:01, 128.88it/s]Loading weights:  68%|██████▊   | 271/399 [00:02<00:01, 121.19it/s]Loading weights:  72%|███████▏  | 287/399 [00:02<00:00, 130.24it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 129.33it/s]Loading weights:  79%|███████▉  | 315/399 [00:02<00:00, 121.37it/s]Loading weights:  83%|████████▎ | 331/399 [00:02<00:00, 131.09it/s]Loading weights:  86%|████████▋ | 345/399 [00:02<00:00, 127.57it/s]Loading weights:  90%|████████▉ | 358/399 [00:03<00:00, 118.48it/s]Loading weights:  94%|█████████▍| 375/399 [00:03<00:00, 131.69it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 130.71it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 119.79it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1222.20it/s]
+[score] layers 0:36 traces 48 rule fake93k3 (sim94b)
+[score] fp16 pass 24s  peak 36.4 GiB
+[score] layer 0 done or claimed by another worker, advancing
+[score] layer 1 done or claimed by another worker, advancing
+[score] layer 2 done or claimed by another worker, advancing
+[score] layer 3 done or claimed by another worker, advancing
+[score] layer 4 done or claimed by another worker, advancing
+[score] layer 5 done or claimed by another worker, advancing
+[score] layer 6 done or claimed by another worker, advancing
+[score] layer 7 done or claimed by another worker, advancing
+[score] layer 8 done or claimed by another worker, advancing
+[score] layer 9 done or claimed by another worker, advancing
+[score] layer 10 done or claimed by another worker, advancing
+[score] layer 11 done or claimed by another worker, advancing
+[score] layer 12 done or claimed by another worker, advancing
+[score] layer 13 done or claimed by another worker, advancing
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1172.19it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1207.56it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1218.32it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1225.73it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1245.68it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1241.30it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1236.99it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1219.55it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1239.71it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1210.37it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1206.51it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1201.29it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1149.52it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1155.62it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1143.64it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1158.55it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1148.34it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1144.70it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1153.40it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1145.38it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1145.52it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1240.89it/s]
+[score] layer 14: 4848 rows 1476s (total 1507s, peak 39.2 GiB)
+[score] layer 15 done or claimed by another worker, advancing
+[score] layer 16 done or claimed by another worker, advancing
+[score] layer 17 done or claimed by another worker, advancing
+[score] layer 18 done or claimed by another worker, advancing
+[score] layer 19 done or claimed by another worker, advancing
+[score] layer 20 done or claimed by another worker, advancing
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1204.35it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1200.62it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1221.17it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1221.95it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1224.98it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1231.26it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1248.07it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1231.10it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1243.33it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1202.37it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1207.36it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1194.65it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1148.02it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1151.41it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1142.03it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1151.59it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1156.71it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1155.90it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1147.90it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1151.40it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1148.08it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1237.34it/s]
+[score] layer 21: 4848 rows 1088s (total 2598s, peak 39.3 GiB)
+[score] layer 22 done or claimed by another worker, advancing
+[score] layer 23 done or claimed by another worker, advancing
+[score] layer 24 done or claimed by another worker, advancing
+[score] layer 25 done or claimed by another worker, advancing
