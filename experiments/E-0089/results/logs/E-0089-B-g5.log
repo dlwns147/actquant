@@ -55,3 +55,21 @@ QEFT CUDA kernel extension is not installed.
 [e85] step 23000 active 21 queue 0 maxlen 13031 tok 550640 377 tok/s
 [e85] step 23500 active 20 queue 0 maxlen 13531 tok 561063 378 tok/s
 [e85] step 24000 active 19 queue 0 maxlen 14031 tok 570614 378 tok/s
+[e85] step 24500 active 16 queue 0 maxlen 14531 tok 579266 377 tok/s
+[e85] step 25000 active 13 queue 0 maxlen 15031 tok 586511 376 tok/s
+[e85] step 25500 active 11 queue 0 maxlen 10467 tok 592580 374 tok/s
+[e85] step 26000 active 9 queue 0 maxlen 10967 tok 597206 372 tok/s
+[e85] step 26500 active 8 queue 0 maxlen 11467 tok 601439 370 tok/s
+[e85] step 27000 active 8 queue 0 maxlen 11967 tok 605439 367 tok/s
+[e85] step 27500 active 8 queue 0 maxlen 12467 tok 609439 365 tok/s
+[e85] step 28000 active 6 queue 0 maxlen 12967 tok 612594 362 tok/s
+[e85] step 28500 active 6 queue 0 maxlen 13467 tok 615594 358 tok/s
+[e85] step 29000 active 5 queue 0 maxlen 13967 tok 618417 355 tok/s
+[e85] step 29500 active 5 queue 0 maxlen 14467 tok 620917 352 tok/s
+[e85] step 30000 active 3 queue 0 maxlen 10500 tok 623018 348 tok/s
+[e85] step 30500 active 3 queue 0 maxlen 11000 tok 624518 345 tok/s
+[e85] step 31000 active 3 queue 0 maxlen 11500 tok 626018 342 tok/s
+[e85] step 31500 active 2 queue 0 maxlen 11761 tok 627424 339 tok/s
+[e85] endpoint: 31806 steps 627748 tokens 1866s
+[e89] w4kv3 shard 1/2 finished 100 items 1879s
+EXIT 0 1796898314

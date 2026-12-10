@@ -88,3 +88,36 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 55.55it/s]pseudo weight quantization...: 17it [00:00, 82.55it/s]pseudo weight quantization...: 27it [00:00, 88.67it/s]pseudo weight quantization...: 36it [00:00, 77.50it/s]pseudo weight quantization...: 36it [00:00, 78.22it/s]
 [e89] grid_lo ready 11s memory_bytes 5533326336 weights+other 15.3 GiB
+[e85] step 500 active 24 queue 76 maxlen 914 tok 12000 672 tok/s
+[e85] step 1000 active 24 queue 76 maxlen 1414 tok 24000 690 tok/s
+[e85] step 1500 active 24 queue 75 maxlen 1914 tok 36000 695 tok/s
+[e85] step 2000 active 24 queue 72 maxlen 2414 tok 48000 696 tok/s
+[e85] step 2500 active 24 queue 69 maxlen 2914 tok 60000 692 tok/s
+[e85] step 3000 active 24 queue 66 maxlen 3414 tok 72000 683 tok/s
+[e85] step 3500 active 24 queue 62 maxlen 3914 tok 84000 671 tok/s
+[e85] step 4000 active 24 queue 60 maxlen 4414 tok 96000 658 tok/s
+[e85] step 4500 active 24 queue 58 maxlen 4914 tok 108000 644 tok/s
+[e85] step 5000 active 24 queue 56 maxlen 5414 tok 120000 630 tok/s
+[e85] step 5500 active 24 queue 53 maxlen 5914 tok 132000 616 tok/s
+[e85] step 6000 active 24 queue 53 maxlen 6414 tok 144000 602 tok/s
+[e85] step 6500 active 24 queue 53 maxlen 6914 tok 156000 589 tok/s
+[e85] step 7000 active 24 queue 51 maxlen 7414 tok 168000 575 tok/s
+[e85] step 7500 active 24 queue 49 maxlen 7914 tok 180000 562 tok/s
+[e85] step 8000 active 24 queue 49 maxlen 8414 tok 192000 550 tok/s
+[e85] step 8500 active 24 queue 48 maxlen 8602 tok 204000 538 tok/s
+[e85] step 9000 active 24 queue 47 maxlen 9070 tok 216000 528 tok/s
+[e85] step 9500 active 24 queue 46 maxlen 9570 tok 228000 517 tok/s
+[e85] step 10000 active 24 queue 45 maxlen 10070 tok 240000 507 tok/s
+[e85] step 10500 active 24 queue 43 maxlen 10570 tok 252000 497 tok/s
+[e85] step 11000 active 24 queue 43 maxlen 11070 tok 264000 488 tok/s
+[e85] step 11500 active 24 queue 43 maxlen 11570 tok 276000 478 tok/s
+[e85] step 12000 active 24 queue 42 maxlen 12048 tok 288000 469 tok/s
+[e85] step 12500 active 24 queue 40 maxlen 12548 tok 300000 461 tok/s
+[e85] step 13000 active 24 queue 39 maxlen 13048 tok 312000 452 tok/s
+[e85] step 13500 active 24 queue 39 maxlen 13548 tok 324000 444 tok/s
+[e85] step 14000 active 24 queue 37 maxlen 14048 tok 336000 436 tok/s
+[e85] step 14500 active 24 queue 34 maxlen 14548 tok 348000 429 tok/s
+[e85] step 15000 active 24 queue 33 maxlen 15048 tok 360000 421 tok/s
+[e85] step 15500 active 24 queue 33 maxlen 15548 tok 372000 414 tok/s
+[e85] step 16000 active 24 queue 33 maxlen 16048 tok 384000 407 tok/s
+[e85] step 16500 active 24 queue 32 maxlen 14624 tok 396000 401 tok/s

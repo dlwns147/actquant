@@ -41,3 +41,5 @@
 {"run_id": "E-0089-A-fp16-s0", "event": "end", "status": "done", "rc": 0, "start": 1796894210, "end": 1796896060}
 {"run_id": "E-0089-A-w4kv2-s0", "event": "end", "status": "done", "rc": 0, "start": 1796894210, "end": 1796896194}
 {"run_id": "E-0089-A-w4kv2-s1", "event": "end", "status": "done", "rc": 0, "start": 1796894210, "end": 1796896393}
+{"run_id": "E-0089-B-g4", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796898213}
+{"run_id": "E-0089-B-g5", "event": "end", "status": "done", "rc": 0, "start": 1796895891, "end": 1796898314}
