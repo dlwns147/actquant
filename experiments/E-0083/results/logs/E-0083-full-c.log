@@ -92,3 +92,8 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 04:10:29 mrcr_32k 39 stream pre 38.39 dec 32.48 [('KV4', 0.03, 488, '8qpZ69B1Px**Verse 1**  \nIn the silence o'), ('KV2', 0.03, 488, '8qpZ69B1Px**Verse 1**  \nIn the silence o')]
 04:11:28 mrcr_32k 40 whole pre 28.18 dec 31.54 [('KV16', 1.0, 398, 'MuNjUW6Ruw(Verse 1)  \nWoke up in the mor'), ('KV4', 1.0, 398, 'MuNjUW6Ruw(Verse 1)  \nWoke up in the mor'), ('KV2', 1.0, 398, 'MuNjUW6Ruw(Verse 1)  \nWoke up in the mor')]
 04:12:35 mrcr_32k 40 stream pre 39.58 dec 27.02 [('KV4', 1.0, 398, 'MuNjUW6Ruw(Verse 1)  \nWoke up in the mor'), ('KV2', 1.0, 398, 'MuNjUW6Ruw(Verse 1)  \nWoke up in the mor')]
+04:13:09 mrcr_32k 41 whole pre 26.74 dec 6.81 [('KV16', 0.06, 12, 'sKyfnZZ0YIWhat am I?'), ('KV4', 0.15, 81, 'sKyfnZZ0YII stand guard day and night, t'), ('KV2', 0.01, 35, 'sKyfnZZ0YIWhat am I, with my silent migh')]
+04:13:53 mrcr_32k 41 stream pre 37.65 dec 6.32 [('KV4', 0.1, 82, 'sKyfnZZ0YI I stand guard day and night, '), ('KV2', 1.0, 86, 'sKyfnZZ0YI I stand guard both night and ')]
+04:14:40 mrcr_32k 42 whole pre 26.74 dec 20.68 [('KV16', 0.05, 251, 'nDu5KUkDPeIn the cradle of dawn where dr'), ('KV4', 0.05, 251, 'nDu5KUkDPeIn the cradle of dawn where dr'), ('KV2', 0.04, 249, 'nDu5KUkDPeIn the cradle of dawn where dr')]
+04:15:36 mrcr_32k 42 stream pre 39.05 dec 17.31 [('KV4', 0.05, 251, 'nDu5KUkDPeIn the cradle of dawn where dr'), ('KV2', 0.05, 251, 'nDu5KUkDPeIn the cradle of dawn where dr')]
+04:16:13 mrcr_32k 43 whole pre 27.77 dec 9.11 [('KV16', 0.99, 60, "xTVY4fs24UI'm crafted by hands, yet I st"), ('KV4', 0.99, 60, "xTVY4fs24UI'm crafted by hands, yet I st"), ('KV2', 0.23, 106, 'xTVY4fs24UI stand tall in cities, yet ca')]
