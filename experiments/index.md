@@ -79,3 +79,4 @@
 - E-0077 · done · E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV schedule (from store… · ESTIMAND MISSING
 - E-0078 · done · E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on hard math (feasibil… · ESTIMAND MISSING
 - E-0079 · running · E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in a hybrid) · ESTIMAND MISSING
+- E-0080 · - · E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed live caches (enginee… · ESTIMAND MISSING

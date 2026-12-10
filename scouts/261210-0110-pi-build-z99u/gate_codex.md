@@ -1,0 +1,23 @@
+**K1 — REJECT as a standalone claim. Class: incremental.** One question remains open: if a practitioner chooses widths today and rebuilds the weights tomorrow, how often does the preferred allocation change? K1 could answer that for `json_kv` at one cap. The proposed reliability ratio cannot establish a ceiling for T-1, because T-1 scorers can inspect the weights that will actually be deployed.
+
+The closest paper makes the distinction precise. It gave GPTQ and AWQ the same ordered calibration text on each of five draws. The winning 4-bit method changed in five of eight model–task cells. K1 changes the comparison from two quantizers to allocations built with one recipe. That leaves the within-cap reversal rate open, while carrying forward the paper’s explanation and its practical consequence for choices made before calibration. Internally, C-0015 already asks how AWQ draws change fixed-allocation verdicts. C-0032 narrows that to a paired advantage. E-0006 was cancelled before running, and E-0062 used one AWQ table. None measured K1’s rank reliability, so there is no completed parent result to merge it into. [Certification study, §§6.1–6.2 and Appendix G.1](https://arxiv.org/html/2608.15046v1) · [Internal history](./HISTORY.md)
+
+The decisive issue is **when the score is computed**. Under K1’s variance model, after centering each build, let \(R\) be the fraction of accuracy variance attributable to configuration. Even an oracle that knows each configuration’s mean accuracy has Pearson correlation only \(\sqrt R\) with accuracy on a fresh random build. That result applies to a score fixed *before* the draw and gives no general ceiling on Spearman rank agreement. E-0062’s divergence score observes the built model, as does the frontier’s strongest direct estimator, MINCE. Either can, in principle, track a reversal. A low \(R\) would justify averaging over draws when recommending widths for future rebuilds. It would establish neither a limit on these scorers nor a cost advantage for selecting builds. A high \(R\) would rule out rebuild instability as a major explanation on the chosen panel, while leaving the cause of the score’s errors open. [MINCE, validation method and Table 2](https://arxiv.org/html/2606.22826v1) · [T-1 frontier](./process/frontier.md)
+
+`json_kv` is a credible task for the narrower question. E-0062 found 61–67% of its within-cap pairs separable at two paired standard errors, versus 10–37% on the other tasks. Ten configurations give 45 overlapping pairs, however, and four calibration draws give only four independent build conditions. The observed item precision does not establish that the proposed interval can distinguish \(R<0.60\) from \(R\geq0.85\). Even perfect precision would leave the scorer-ceiling inference unresolved, which is why this is a rejection rather than a feasibility park. [E-0062 outcome](./knowledge/outcomes.jsonl)
+
+```gate
+gate:
+- id: "K1"
+  verdict: REJECT
+  class: incremental
+  pattern: measurement-only
+  parent: ""
+  missing: ""
+  searched: "2026-12-10. Searched GPTQ/AWQ calibration-seed ranking reversals, mixed-precision allocation stability at equal budget, calibration-dataset sampling, retrieval and repeated builds. Checked claims, outcomes, graveyard and literature under calibration draw, seed, rebuild, rounding dither and weight table."
+  nearest: "arXiv:2608.15046 §§6.1–6.2, Table 5 and Appendix G.1. Frontier comparator arXiv:2606.22826, validation and Table 2. C-0015 open, C-0032 parked as incremental, E-0006 abandoned without running, E-0062 done on one AWQ table."
+  shown: "Calibration draws can reverse paired 4-bit method rankings. E-0062 establishes weak within-cap fidelity rankings and appreciable item-level separation on json_kv with the weight table fixed."
+  open: "For ten same-recipe joint W+KV allocations at one cap, is build reliability below 0.60 with at least 20% of initially separable pairs reversing, or at least 0.85 with fewer than 5% reversing?"
+  reason: "The open comparison measures the portability of a width choice across rebuilds. Both low and high reliability are compatible with an accurate scorer of the realized weights. No build-selection rule, cost comparison or test of a scorer tracking reversals supports the broader contribution."
+  contribution: "A low result would show that a width recommendation for a future rebuild should average over calibration draws on this panel. A high result would support reusing its within-cap ordering."
+```

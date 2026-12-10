@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-10 01:07 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 01:09 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 79 · closed 74 (abandoned 9, done 31, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 354.1 · claims 160 · graveyard 169 · open decisions 10
+Experiments 80 · closed 74 (abandoned 9, done 31, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 354.1 · claims 160 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
@@ -96,6 +96,7 @@ Experiments 79 · closed 74 (abandoned 9, done 31, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes wi… |  |  | – | ✓ | – | – | – | 0 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-… |  |  | – | ✓ | running | – | – | 4 (2 running) |
 | [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and… |  |  | – | ✓ | running | – | – | 28 (3 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
@@ -209,7 +210,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261210-0110-pi-build-z99u | – | – | – | – | 0 |
+| 261210-0110-pi-build-z99u | – | – | [codex](scouts/261210-0110-pi-build-z99u/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0105-complete-J7U0 (codex=literature claude=observations | areas: helmet; longbench; ruler; task-conditioned; think
 # Areas (from process/frontier.md, 2026-12-09)
 - Goal 2, "what no method demonstrates": one-budget search over W, K/V widths and pruning against grid and knapsack at 16-128K; rows 1 (HqeKV TPE), 3 (QEvict recoverable windows).
@@ -265,6 +266,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | – | – | – | 0.00 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.57 |
 | [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |
 | [E-0077](experiments/E-0077/) | E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV … | done | – | – | 0.00 |

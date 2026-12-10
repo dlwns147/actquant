@@ -9,3 +9,6 @@ START 1796863224 163f1ef530de GPUS=7
 A kv2 00:55:37
 A kv3 01:00:59
 A kv4 01:04:58
+CHECK {'kv2rows_at_2b_eq_kv2': True, 'read_noround_eq_fp_2048': True, 'read_noround_eq_fp_7680': True}
+A cleanstate 0 01:08:33
+A cleanstate 1024 01:09:33
