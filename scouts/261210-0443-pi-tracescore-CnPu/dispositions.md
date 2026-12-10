@@ -1,0 +1,2 @@
+# Dispositions (PI 2026-12-10 04:44 UTC)
+- PI-18 (reasoning-trace dNLL as a long-generation score): Codex REJECT moderate (pooled tau can be won by ordering gross failures while inverting the pair that decides an allocation; arXiv:2612.11997 and others already use task-trace KL / NLL). Not adopted. For stage 3 of Q-019: any score must pick between viable allocations at one cap, against direct subset generation at equal cost.
