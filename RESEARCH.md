@@ -22,7 +22,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): exec_8 done: rules A held at both tiers (machine rows say kill at point; interval rules govern). T1 knap_long 77.0 vs knap 72.0 (+5, Bonferroni lb -0.7; gain = termination 23 vs 10); T24a saturated (88.3-90.3 vs fp16 90.3: non-discriminating); T1 uniform 0% (all cap). Blind audit_1 RUNNING (Codex, packet scratchpad/a94). Q-040: T24c arms 1-5 lane x8c4 GPU 4 (~4.5 h). NEXT: read audit_1, PI verdict, step-8.
+  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040: T24c arms 1-5 lane x8c4 GPU 4 (~04:30 UTC). NEXT: T24c -> rule A third tier -> close (step 8). Then draft hybrid stage-3 prereg (tight tier only).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
