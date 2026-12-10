@@ -129,3 +129,4 @@
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)
 - engine-era 12-02 E-0001 implementation fixes, 12-02 CPU-only `rloop job` route, 12-03 E-0001 stop, 12-03 06:45 E-0002/E-0009 accepted failed + T08 stop, 12-04 14:00 E-0034 re-audit, 12-04 15:05 E-0027 failed + T14 low — experiment-specific, those experiments are closed (archive/engine/process/directives_engine.md).
 - engine-era 12-03 02:30 (2) / 03:45 / 12-04 08:15 breadth rules ("at least three / four competing metrics or methods per answer, split into threads, up to 3 PoCs per synthesis") — superseded by D-001 (the kit: scouts + value gate, no quota, idle lanes filled). Their aim (new search METRICS / METHODS over the W/KV/pruning space, theory-derived) is in CHARTER §1-2.
+- D-061 · 2026-12-10 · all · "hqq는 3비트 패킹을 잘 처리하지 않았나? 관련해서 3비트 패킹 잘한 거를 좀 찾아봐"

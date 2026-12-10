@@ -215,11 +215,18 @@ E-0093 step 12 (PI decision Q-032 in decisions.jsonl). Read report.md "Step 11" 
    first K-group quantization (the moment the row holds 128 tokens, prompt + generated), on the unrotated K / V as now;
    rows with <= 128 tokens stay in the BF16 residual until then, so no prompt length is refused. Same rule in the fake
    path so packed vs fake stays comparable.
+2b. 3-bit packing without waste (user D-061). Today K3 packs 10 codes per 32-bit word (the HQQ pack_3bit_32 layout,
+   checked in hqq 0.2.8: 2 bits of 32 wasted, and rows padded to a multiple of 10), which is most of the +4% excess.
+   Replace it in engine93sp3 by a bit-plane split as in llama.cpp Q3_K: a 2-bit plane (16 codes per 32-bit word) plus a
+   1-bit plane (32 codes per word), so 32 codes take exactly 3 words, word-aligned, decoded with shift / mask only (no
+   word-straddling). If the split is slower in the attention kernel than the 10-per-word layout, also try 32 codes in 3
+   straddling words (GPTQ / ExLlamaV2 layout) and keep the faster one; report both speeds. Codes must be identical
+   after unpacking (bitwise check vs the 10-per-word path).
 3. A layout byte function (from kvbytes93 rule) usable by the search side: given a config (per-layer K / V bits, group
    sizes, prune ratios), return stored KV bytes per token exactly as the engine stores them. Put it in
    experiments/E-0093/code/kvlayout.py with a unit check against measured bytes for knap7 and grid344.
 4. Acceptance of engine93sp3 on knap7 and grid344: (a) packed vs new fake stored values identical and logit gap /
    argmax agreement with 8 prompts, at least 3 of them <= 128 tokens (MATH-500 problems as they are) and at least 4
    longer than 512; (b) bitwise B 1 / 8 / 24 / 128 incl. a batch mixing short and long rows; (c) measured KV bytes
-   per token equal kvlayout.py's value (exact) and their ratio to the old formula reported; (d) speed at 16K B 24 vs
+   per token equal kvlayout.py's value (exact) and their ratio to the old formula reported (target within 1%); (d) speed at 16K B 24 vs
    engine93sp2. report.md "Step 12". Cap: 4 GPU-h.
