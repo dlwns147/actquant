@@ -34,3 +34,4 @@ batch 4 B=32 S=6400 prefill 8.2s
   wrecip: 5376 steps 224.2s mem 41.1G
 batch 5 B=32 S=6400 prefill 8.2s
   fp: 6400 steps 259.7s mem 41.1G
+  wpert: 6400 steps 259.7s mem 41.1G

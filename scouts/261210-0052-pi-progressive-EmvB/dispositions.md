@@ -1,0 +1,2 @@
+# Dispositions (PI 2026-12-10 00:53 UTC)
+- PI-14 (progressive KV vs best static at equal peak): Codex REJECT superficial (transfers PM-KVQ's published shrink to one hybrid; nesting follows by derivation; win rule can pass when nesting fails). Not adopted, no override. Consequence: the progressive schedule (E-0078) is the COMPARATOR any later T-4 long-generation allocation must beat at equal measured peak; static uniform KV2 is too weak.
