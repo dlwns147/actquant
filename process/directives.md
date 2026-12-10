@@ -112,6 +112,8 @@
   - meaning: make our own HF / KIVI-packed engine batch-invariant (fixed split in packed attention, pad-free quantization, batch-invariant GEMM / norm / softmax), verified bitwise batch 1 vs N; dense evaluation then runs batched in our engine.
 - D-055 · 2026-12-10 · all · "패킹 커널 적용한거라 생각하셈 dense 는 이제 packing kernel 반드시 적용할거임"
   - meaning: dense evaluation from now on runs the KIVI packed KV kernel (real packed cache, not fake quant); cost and batch estimates assume packing. Engine needs: batch, variable lengths, per-layer bits, batch invariance (E-0093), parity with fake quant (E-0048/E-0051 bit-exact at batch 1).
+- D-056 · 2026-12-10 · all · "메모리는 딱 안맞춰도 됨 대충 작은 오차는 반영해도 됨"
+  - acted on: equal-memory comparisons allow a small tolerance (fixed per prereg: a pick within +1% of its tier counts as at the tier; the overshoot is reported). E-0094 tiers use it; E-0089 knap/grid low-tier picks (+0.18% / +0.16%) are within it, so their low-tier numbers stand (Q-025 revised).
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)

@@ -47,7 +47,8 @@ Run on engine93x (E-0093 step 6) on one empty GPU, <= 3 GPU-h:
 - Measured peak: for 4 candidate configs (cheapest, W4+KV2, W4+KV4, one mixed), the CUDA high-water mark through
   prefill and decode to the full reservation at B = 1 and B = 24 (workspace, scales, FP residual included). Fit
   peak = formula + overhead(B); the ceiling of each tier is a measured-peak number, and every pick must fit it by
-  measurement (a pick that does not fit is replaced by the next-best feasible solution of the same search, frozen rule).
+  measurement within +1% (user D-056: small memory error is acceptable; the overshoot is reported per pick; a pick
+  above +1% is replaced by the next-best feasible solution of the same search, frozen rule).
 - Timing: teacher-forced scoring throughput (see Score) and generation s/item at B = 1 and B = 24 at 16K caps.
 - Budget gate: total = calibration + scoring + (distinct evaluations, counted conservatively as every arm distinct)
   x n items, from measured rates. Branches tried in order, the total recomputed after each: (i) all tiers, n = 500;
@@ -145,6 +146,7 @@ Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 end
   transfer carried as a rival; no PM-KVQ superiority claim); 5 accepted (per-trace means with equal weights; length
   contrast demoted to a secondary action; termination split C); 6 accepted (separate actions, interval rules); 7
   accepted (numerical scorer check replaces the planted-order test).
+- user D-056 (12-10): +1% memory tolerance at every tier.
 - review_2: 1 accepted (decision tiers / rivals frozen from p1; R24-only branch decisive; unmeasured rival blocks only
   REPLACE); 2 accepted (A = objective replacement with non-inferiority; A2 = best in family with positive bounds); 3
   accepted (B is a recipe decision, no history-length claim); 4 accepted (branch totals recomputed, stop if none fits,
