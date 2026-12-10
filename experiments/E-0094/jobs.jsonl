@@ -55,3 +55,5 @@
 {"run_id": "E-0094-x5score1", "event": "end", "status": "done", "rc": 0, "start": 1796930178, "end": 1796933918}
 {"run_id": "E-0094-x5score7", "event": "end", "status": "done", "rc": 0, "start": 1796926439, "end": 1796933958}
 {"run_id": "E-0094-x4score2", "status": "done", "rc": 0, "start": 1796923996, "end": 1796934009}
+{"run_id": "E-0094-x5grid", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x5grid.log", "cmd": "bash code/lane94k.sh 0", "status": "running"}
+{"run_id": "E-0094-x5grid", "event": "submitted", "pid": 686764, "host": "163f1ef530de"}

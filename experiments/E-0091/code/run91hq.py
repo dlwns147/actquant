@@ -22,7 +22,7 @@ os.makedirs(f'{a.out}/hybrid', exist_ok=True); fn = f'{a.out}/hybrid/{a.arm}{a.t
 model, tok = R.load_model(os.environ['M4B']); tok.padding_side = 'left'; assert tok.pad_token_id == M.EOT and tok.eos_token_id == M.IM_END
 ws = R.set_weights(model, 'awqgptq4')                                     # $QW = the awqclipstd build
 pace = R.calibrate_pace(model, tok)[0] if pace_on else None
-sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=False); wck = sw.check(); sw.set('packed'); del ws
+sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=True); wck = sw.check(); sw.drop_fake(); del ws   # check() needs the fake weights; drop them after
 for q in model.parameters(): q.requires_grad_(False)
 import gc; gc.collect(); torch.cuda.empty_cache()
 w4b = sw.nbytes(); other = sum(t.numel() * t.element_size() for t in list(model.parameters()) + list(model.buffers())) - w4b

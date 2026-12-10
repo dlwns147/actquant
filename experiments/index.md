@@ -94,4 +94,4 @@
 - E-0092 · running · E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV path (engineering feas… · ESTIMAND MISSING
 - E-0093 · running · E-0093 — do quantized results change with batch size, and why? (validity probe; user 2026-12-10) · ESTIMAND MISSING
 - E-0094 · running · E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knapsack / grid at equal … · ESTIMAND MISSING
-- E-0095 · running · E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Qwen3.5-4B property? · ESTIMAND MISSING
+- E-0095 · done · E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Qwen3.5-4B property? · ESTIMAND MISSING

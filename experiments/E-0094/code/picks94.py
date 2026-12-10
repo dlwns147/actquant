@@ -65,11 +65,15 @@ def uni(w, ko, vo): return arch_of({l: [w] * L for l in LIN}, [ko] * L, [vo] * L
 
 # ---------------------------------------------------------------- tiers
 def overheads(T):
-    ov = {}
+    """Q-036: overhead = KV-independent part c. Fit non_weight = c + slope * kvlayout bytes/token over the probe rows (6 rows, 3 configs x B 1/24).
+    Free-slope least squares (the engine's slope is 2 x 32 x Tmax, not the 32 x RES assumed in Q-036, see report exec_5); c is the same for every B."""
+    xs, ys = [], []
     for r in T:
         a_ = uni(*{'cheapest': (2, (2, 128, 0), (2, 128, 0)), 'w4kv2': (4, (2, 128, 0), (2, 128, 0)), 'w4kv4': (4, (4, 128, 0), (4, 128, 0))}[r['cfg']])
-        ov.setdefault(r['B'], []).append(r['non_weight'] - r['B'] * RES * kvtok(a_))
-    return {B: (float(np.mean(v)), float(min(v)), float(max(v))) for B, v in ov.items()}
+        xs.append(kvtok(a_)); ys.append(r['non_weight'])
+    A = np.array([[1.0, x] for x in xs]); sol, *_ = np.linalg.lstsq(A, np.array(ys, float), rcond=None); c = float(sol[0])
+    global FIT; FIT = dict(c=c, slope=float(sol[1]), resid=[float(y - c - sol[1] * x) for x, y in zip(xs, ys)], x=xs, y=ys)
+    return {B: (c, c, c) for B in sorted({r['B'] for r in T})}
 
 
 def deployed(arch, B, OV): return CONST + wbytes(arch) + B * RES * kvtok(arch) + OV[B][0]
@@ -209,7 +213,7 @@ TJ = json.load(open(a.tiers)); OV = overheads(TJ)
 D = lambda n, B: deployed(uni(*{'cheapest': (2, (2, 128, 0), (2, 128, 0)), 'w4kv2': (4, (2, 128, 0), (2, 128, 0)), 'w4kv4': (4, (4, 128, 0), (4, 128, 0))}[n]), B, OV)
 TIERS = dict(T1=(1, 0.85 * D('w4kv2', 1)), T24a=(24, (D('w4kv2', 24) + D('w4kv4', 24)) / 2), T24c=(24, (D('cheapest', 24) + D('w4kv2', 24)) / 2))
 CAP = {t: (B, TOL * c) for t, (B, c) in TIERS.items()}
-res = dict(overhead_gib={B: [x / GiB for x in v] for B, v in OV.items()}, tiers={t: dict(B=B, tier_gib=c / GiB, cap_gib=TOL * c / GiB) for t, (B, c) in TIERS.items()},
+res = dict(fit=FIT, overhead_gib={B: [x / GiB for x in v] for B, v in OV.items()}, tiers={t: dict(B=B, tier_gib=c / GiB, cap_gib=TOL * c / GiB) for t, (B, c) in TIERS.items()},
            frozen_p1={'T1': 5.387, 'T24a': 18.49, 'T24c': 14.13}, deployed_defining={n: {B: D(n, B) / GiB for B in (1, 24)} for n in ('cheapest', 'w4kv2', 'w4kv4')}, picks={}, missing=[])
 for t, (B, cap) in CAP.items():
     u = uniform(B, cap, OV); res['picks'][f'{t}/uniform'] = u

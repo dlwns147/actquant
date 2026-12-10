@@ -1,30 +1,55 @@
-START 1796933998 163f1ef530de GPUS=3
-Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 29/426 [00:00<00:01, 288.95it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 286.80it/s]Loading weights:  21%|██        | 88/426 [00:00<00:01, 281.19it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:01, 275.80it/s]Loading weights:  34%|███▍      | 145/426 [00:00<00:01, 265.71it/s]Loading weights:  40%|████      | 172/426 [00:00<00:00, 262.23it/s]Loading weights:  47%|████▋     | 200/426 [00:00<00:00, 265.43it/s]Loading weights:  53%|█████▎    | 227/426 [00:00<00:00, 261.97it/s]Loading weights:  60%|█████▉    | 254/426 [00:00<00:00, 263.79it/s]Loading weights:  67%|██████▋   | 287/426 [00:01<00:00, 278.04it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 262.24it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 269.27it/s]Loading weights:  88%|████████▊ | 373/426 [00:01<00:00, 266.31it/s]Loading weights:  94%|█████████▍| 401/426 [00:01<00:00, 269.86it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 268.90it/s]
+START 1796934673 163f1ef530de GPUS=5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 257.13it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:01, 228.75it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:01, 235.50it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:01, 221.17it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 239.15it/s]Loading weights:  37%|███▋      | 157/426 [00:00<00:01, 228.59it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:01, 240.27it/s]Loading weights:  49%|████▉     | 209/426 [00:00<00:00, 232.08it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 244.79it/s]Loading weights:  62%|██████▏   | 264/426 [00:01<00:00, 237.56it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 245.52it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 246.00it/s]Loading weights:  81%|████████  | 346/426 [00:01<00:00, 248.32it/s]Loading weights:  87%|████████▋ | 371/426 [00:01<00:00, 244.15it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 247.19it/s]Loading weights: 100%|█████████▉| 424/426 [00:01<00:00, 246.53it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 241.96it/s]
 Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-Traceback (most recent call last):
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91hq.py", line 25, in <module>
-    sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=False); wck = sw.check(); sw.set('packed'); del ws
-                                                                    ^^^^^^^^^^
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 200, in check
-    d = int((p.dense().view(torch.int16) != s.fake[n].weight.data.view(torch.int16)).sum()); nv += d; bad += d > 0
-                                            ~~~~~~^^^
-KeyError: 'model.layers.0.linear_attn.in_proj_qkv'
-Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 33/426 [00:00<00:01, 293.04it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 286.82it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 284.25it/s]Loading weights:  29%|██▊       | 122/426 [00:00<00:01, 270.11it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 269.67it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:00, 285.63it/s]Loading weights:  50%|█████     | 213/426 [00:00<00:00, 265.99it/s]Loading weights:  58%|█████▊    | 245/426 [00:00<00:00, 280.38it/s]Loading weights:  64%|██████▍   | 274/426 [00:01<00:00, 266.79it/s]Loading weights:  71%|███████▏  | 304/426 [00:01<00:00, 275.73it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 261.28it/s]Loading weights:  85%|████████▌ | 363/426 [00:01<00:00, 269.44it/s]Loading weights:  93%|█████████▎| 396/426 [00:01<00:00, 284.65it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 269.47it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 274.07it/s]
+[e91h-kv2p] ready 13s model 3.02 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 4 part 0/1
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e91h-kv2p] cell A B=1 n=2 21s peak 9.5 GiB layout 6.4 GiB err=None
+[e91h-kv2p] cell B B=1 n=2 16s peak 11.4 GiB layout 4.7 GiB err=None
+[e91h-kv2p] finished 51s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 34/426 [00:00<00:01, 317.54it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:01, 279.21it/s]Loading weights:  22%|██▏       | 95/426 [00:00<00:01, 269.69it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 283.73it/s]Loading weights:  37%|███▋      | 157/426 [00:00<00:01, 268.57it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 270.90it/s]Loading weights:  52%|█████▏    | 220/426 [00:00<00:00, 283.29it/s]Loading weights:  58%|█████▊    | 249/426 [00:00<00:00, 282.84it/s]Loading weights:  65%|██████▌   | 278/426 [00:01<00:00, 271.55it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 271.83it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 285.74it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 270.34it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 273.93it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 278.07it/s]
 Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
 Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-Traceback (most recent call last):
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91hq.py", line 25, in <module>
-    sw = Q.W4Swap(model, os.environ['W4Q'], keep_fake=False); wck = sw.check(); sw.set('packed'); del ws
-                                                                    ^^^^^^^^^^
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 200, in check
-    d = int((p.dense().view(torch.int16) != s.fake[n].weight.data.view(torch.int16)).sum()); nv += d; bad += d > 0
-                                            ~~~~~~^^^
-KeyError: 'model.layers.0.linear_attn.in_proj_qkv'
-EXIT 1 1796934032
+[e91h-kv2p] ready 12s model 3.02 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 4 part 0/1
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e91h-kv2p] cell A B=2 n=2 15s peak 9.5 GiB layout 6.4 GiB err=None
+[e91h-kv2p] cell B B=2 n=2 10s peak 11.4 GiB layout 4.7 GiB err=None
+[e91h-kv2p] finished 38s
+## smoke_hq kv2p: 4 items (2 per cell), cap 64, B=1 vs B=2
+expected: 4 / 4 identical (tokens and margins); actual: 4 / 4; tolerance 0 (bitwise).
+rows B1 4, B2 4; non-finite margins: 0
+layout / peak (first attempt per B): B=1 A peak 9.54 GiB layout_codec 6.36 GiB; B=1 B peak 11.43 GiB layout_codec 4.67 GiB; B=2 A peak 9.51 GiB layout_codec 6.36 GiB; B=2 B peak 11.40 GiB layout_codec 4.67 GiB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 33/426 [00:00<00:01, 305.52it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:01, 301.04it/s]Loading weights:  22%|██▏       | 95/426 [00:00<00:01, 265.35it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 280.63it/s]Loading weights:  37%|███▋      | 157/426 [00:00<00:01, 265.61it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 269.52it/s]Loading weights:  52%|█████▏    | 220/426 [00:00<00:00, 282.93it/s]Loading weights:  58%|█████▊    | 249/426 [00:00<00:00, 282.51it/s]Loading weights:  65%|██████▌   | 278/426 [00:01<00:00, 272.67it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 271.66it/s]Loading weights:  79%|███████▉  | 337/426 [00:01<00:00, 277.17it/s]Loading weights:  86%|████████▌ | 365/426 [00:01<00:00, 266.50it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 275.33it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 277.15it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e91h-kv2p] ready 12s model 3.02 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 100 part 0/1
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 164s
+[e93h] calls 1000 217s
+[e93h] calls 1500 270s
+[e93h] calls 2000 322s
+[e93h] calls 2500 373s

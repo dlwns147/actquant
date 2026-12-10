@@ -83,3 +83,9 @@
 {"run_id": "E-0091-h11-kv2p", "event": "end", "status": "failed", "rc": 1, "start": 1796933998, "end": 1796934032}
 {"run_id": "E-0091-h11-kv3", "event": "gpu", "gpu_ids": [4], "where": "local:gpu4", "host": "163f1ef530de", "code_rev": "dd0e32aeb5c45a70", "t": 1796934298}
 {"run_id": "E-0091-h11-kv3", "event": "end", "status": "failed", "rc": 1, "start": 1796934298, "end": 1796934321}
+{"run_id": "E-0091-h11-kv2p", "event": "submitted", "pid": 686250, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv3", "event": "submitted", "pid": 686251, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv4", "event": "submitted", "pid": 686252, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv4", "event": "gpu", "gpu_ids": [7], "where": "local:gpu7", "host": "163f1ef530de", "code_rev": "3d52c8a26583592b", "t": 1796934673}
+{"run_id": "E-0091-h11-kv2p", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "host": "163f1ef530de", "code_rev": "3d52c8a26583592b", "t": 1796934673}
+{"run_id": "E-0091-h11-kv3", "event": "gpu", "gpu_ids": [6], "where": "local:gpu6", "host": "163f1ef530de", "code_rev": "3d52c8a26583592b", "t": 1796934673}
