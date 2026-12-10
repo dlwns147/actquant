@@ -1,6 +1,6 @@
 # rloop — history
 
-Updated 2026-12-10 01:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 02:04 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 80 · closed 75 (abandoned 9, done 32, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 361.5 · claims 160 · graveyard 169 · open decisions 10
 
@@ -8,6 +8,7 @@ Experiments 80 · closed 75 (abandoned 9, done 32, done (engineering; acceptance
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T02:06 | [E-0076](experiments/E-0076/) | **done** | none / unscorable | Audit of the W2 / W3 menu (supersedes the 02:02 line). W4 alone meets the registered point-estimate rule on these 300 items; W3 AWQ-clip misses by 5 thinking a… |
 | 2026-12-10T02:02 | [E-0076](experiments/E-0076/) | **done** | none /  | W2 / W3 on 4B with KV4 + PACE48 (user direction). Use rule: no arm within .05 of W4 -> menu W4 only. Thinking 16K: W4 .807, W3 AWQ-clip .740 (-.067 [-.107,-.02… |
 | 2026-12-10T01:08 | [E-0068](experiments/E-0068/) | **done** | none / unscorable | Audit of the T-4 comparator table (supersedes the 12-09 'audit not run' line). Verified: KV2 vs KV4 at fixed W4 + S8EF, 4B thinking 16K: -11.3 pp [-16.6, -6.1]… |
 | 2026-12-10T00:50 | [E-0078](experiments/E-0078/) | **done** | none /  (override) | Feasibility, exploratory (run after Q-017 overrode a gate stop on seen data). 4B W4 + PACE48, 120 hard MATH, one seed: progressive KV4->KV2 at 8K .433 vs stati… |
@@ -210,7 +211,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
-| 261210-0205-pi-wstate-VXYg | – | – | – | – | 0 |
+| 261210-0205-pi-wstate-VXYg | – | – | [codex](scouts/261210-0205-pi-wstate-VXYg/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0110-pi-build-z99u | – | – | [codex](scouts/261210-0110-pi-build-z99u/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0105-complete-J7U0 (codex=literature claude=observations | areas: helmet; longbench; ruler; task-conditioned; think
 # Areas (from process/frontier.md, 2026-12-09)
@@ -270,7 +271,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.57 |
 | [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |
 | [E-0077](experiments/E-0077/) | E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV … | done | – | – | 0.00 |
-| [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound… | done | – | ? | 10.39 |
+| [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound… | done | – | pass (unscorable) | 10.39 |
 | [E-0075](experiments/E-0075/) | E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error … | done | none | – | 3.32 |
 | [E-0074](experiments/E-0074/) | E-0074 — feasibility check for C-0157 (fast- vs slow-time-constant head protect… | done | none | – | 6.83 |
 | [E-0073](experiments/E-0073/) | E-0073 — feasibility check for C-0156 (stopping-decision sensitivity as a hybri… | done | – | – | 1.01 |
