@@ -1,0 +1,306 @@
+{
+ "metrics": {
+  "hybrid/math": {
+   "n": 40,
+   "fp_acc": 0.875,
+   "kv2_acc": 0.55,
+   "gap": {
+    "n": 40,
+    "diff": 0.325,
+    "lo": 0.175,
+    "hi": 0.475,
+    "fp_only": 13,
+    "kv2_only": 0,
+    "sd": 0.4743416490252569,
+    "sd_floor": false,
+    "n_needed": 346
+   },
+   "gap16k": {
+    "n": 40,
+    "diff": 0.2,
+    "lo": 0.075,
+    "hi": 0.325,
+    "fp_only": 8,
+    "kv2_only": 0,
+    "sd": 0.4050957468334667,
+    "sd_floor": false,
+    "n_needed": 253
+   },
+   "fp_acc16": 0.675,
+   "kv2_acc16": 0.475,
+   "fp_cap16": 0.325,
+   "fp_cap32": 0.125,
+   "kv2_cap16": 0.525,
+   "kv2_cap32": 0.425,
+   "sec_per_item": {
+    "fp": 66.42357810735703,
+    "kv2": 75.33825218677521
+   },
+   "n_needed": 346,
+   "gpu_h_per_arm": 7.240843126840062,
+   "label": "COSTLY",
+   "fp_types": {
+    "correct": 35,
+    "cap_open_think": 4,
+    "cap_after_think": 1
+   },
+   "kv2_types": {
+    "cap_after_think": 3,
+    "correct": 22,
+    "cap_open_think": 14,
+    "stop_open_think": 1
+   }
+  },
+  "hybrid/gpqa": {
+   "n": 40,
+   "fp_acc": 0.575,
+   "kv2_acc": 0.2,
+   "gap": {
+    "n": 40,
+    "diff": 0.375,
+    "lo": 0.225,
+    "hi": 0.525,
+    "fp_only": 15,
+    "kv2_only": 0,
+    "sd": 0.4902903378454601,
+    "sd_floor": false,
+    "n_needed": 370
+   },
+   "gap16k": {
+    "n": 40,
+    "diff": 0.175,
+    "lo": 0.075,
+    "hi": 0.3,
+    "fp_only": 7,
+    "kv2_only": 0,
+    "sd": 0.38480764425479264,
+    "sd_floor": false,
+    "n_needed": 228
+   },
+   "fp_acc16": 0.25,
+   "kv2_acc16": 0.075,
+   "fp_cap16": 0.75,
+   "fp_cap32": 0.4,
+   "kv2_cap16": 0.925,
+   "kv2_cap32": 0.75,
+   "sec_per_item": {
+    "fp": 68.36472609639168,
+    "kv2": 76.75957871079444
+   },
+   "n_needed": 370,
+   "gpu_h_per_arm": 7.889178923053873,
+   "label": "CAPPED",
+   "fp_types": {
+    "correct": 23,
+    "cap_open_think": 15,
+    "wrong_answer": 1,
+    "cap_after_think": 1
+   },
+   "kv2_types": {
+    "correct": 8,
+    "cap_open_think": 28,
+    "stop_open_think": 2,
+    "cap_after_think": 2
+   }
+  },
+  "hybrid/aime": {
+   "n": 30,
+   "fp_acc": 0.43333333333333335,
+   "kv2_acc": 0.1,
+   "gap": {
+    "n": 30,
+    "diff": 0.3333333333333333,
+    "lo": 0.16666666666666666,
+    "hi": 0.5,
+    "fp_only": 10,
+    "kv2_only": 0,
+    "sd": 0.47946330148538413,
+    "sd_floor": false,
+    "n_needed": 354
+   },
+   "gap16k": {
+    "n": 30,
+    "diff": 0.1,
+    "lo": 0.0,
+    "hi": 0.2,
+    "fp_only": 3,
+    "kv2_only": 0,
+    "sd": 0.30512857662936466,
+    "sd_floor": false,
+    "n_needed": 144
+   },
+   "fp_acc16": 0.1,
+   "kv2_acc16": 0.0,
+   "fp_cap16": 0.9,
+   "fp_cap32": 0.5666666666666667,
+   "kv2_cap16": 1.0,
+   "kv2_cap32": 0.9,
+   "sec_per_item": {
+    "fp": 68.86510387261708,
+    "kv2": 77.73908879756928
+   },
+   "n_needed": 354,
+   "gpu_h_per_arm": 7.644343731760979,
+   "label": "CAPPED",
+   "fp_types": {
+    "correct": 13,
+    "cap_after_think": 1,
+    "cap_open_think": 16
+   },
+   "kv2_types": {
+    "correct": 3,
+    "cap_open_think": 25,
+    "cap_after_think": 2
+   }
+  },
+  "dense/math": {
+   "n": 40,
+   "fp_acc": 0.975,
+   "kv2_acc": 0.925,
+   "gap": {
+    "n": 40,
+    "diff": 0.05,
+    "lo": 0.0,
+    "hi": 0.125,
+    "fp_only": 2,
+    "kv2_only": 0,
+    "sd": 0.22072142786315221,
+    "sd_floor": false,
+    "n_needed": 75
+   },
+   "gap16k": {
+    "n": 40,
+    "diff": 0.05,
+    "lo": -0.05,
+    "hi": 0.15,
+    "fp_only": 3,
+    "kv2_only": 1,
+    "sd": 0.3162277660168379,
+    "sd_floor": false,
+    "n_needed": 154
+   },
+   "fp_acc16": 0.95,
+   "kv2_acc16": 0.9,
+   "fp_cap16": 0.025,
+   "fp_cap32": 0.0,
+   "kv2_cap16": 0.075,
+   "kv2_cap32": 0.05,
+   "sec_per_item": {
+    "fp": 22.67752361328936,
+    "kv2": 37.412719247041835
+   },
+   "n_needed": 75,
+   "gpu_h_per_arm": 0.7794316509800382,
+   "label": "TOO EASY",
+   "fp_types": {
+    "correct": 39,
+    "wrong_answer": 1
+   },
+   "kv2_types": {
+    "correct": 37,
+    "wrong_answer": 1,
+    "cap_open_think": 2
+   }
+  },
+  "dense/gpqa": {
+   "n": 40,
+   "fp_acc": 0.575,
+   "kv2_acc": 0.525,
+   "gap": {
+    "n": 40,
+    "diff": 0.05,
+    "lo": -0.125,
+    "hi": 0.225,
+    "fp_only": 7,
+    "kv2_only": 5,
+    "sd": 0.5523841101337049,
+    "sd_floor": false,
+    "n_needed": 469
+   },
+   "gap16k": {
+    "n": 40,
+    "diff": 0.1,
+    "lo": -0.075,
+    "hi": 0.275,
+    "fp_only": 9,
+    "kv2_only": 5,
+    "sd": 0.5905234531480936,
+    "sd_floor": false,
+    "n_needed": 536
+   },
+   "fp_acc16": 0.575,
+   "kv2_acc16": 0.475,
+   "fp_cap16": 0.075,
+   "fp_cap32": 0.0,
+   "kv2_cap16": 0.125,
+   "kv2_cap32": 0.05,
+   "sec_per_item": {
+    "fp": 36.55502983046482,
+    "kv2": 56.505578451217104
+   },
+   "n_needed": 469,
+   "gpu_h_per_arm": 7.36142119267245,
+   "label": "COSTLY",
+   "fp_types": {
+    "correct": 23,
+    "wrong_answer": 17
+   },
+   "kv2_types": {
+    "wrong_answer": 17,
+    "correct": 21,
+    "cap_open_think": 2
+   }
+  },
+  "dense/aime": {
+   "n": 30,
+   "fp_acc": 0.7333333333333333,
+   "kv2_acc": 0.6,
+   "gap": {
+    "n": 30,
+    "diff": 0.13333333333333333,
+    "lo": -0.03333333333333333,
+    "hi": 0.3,
+    "fp_only": 6,
+    "kv2_only": 2,
+    "sd": 0.5074162634049248,
+    "sd_floor": false,
+    "n_needed": 396
+   },
+   "gap16k": {
+    "n": 30,
+    "diff": 0.13333333333333333,
+    "lo": 0.0,
+    "hi": 0.3,
+    "fp_only": 5,
+    "kv2_only": 1,
+    "sd": 0.43417248545530474,
+    "sd_floor": false,
+    "n_needed": 290
+   },
+   "fp_acc16": 0.6,
+   "kv2_acc16": 0.4666666666666667,
+   "fp_cap16": 0.36666666666666664,
+   "fp_cap32": 0.1,
+   "kv2_cap16": 0.43333333333333335,
+   "kv2_cap32": 0.06666666666666667,
+   "sec_per_item": {
+    "fp": 58.26560482522586,
+    "kv2": 84.60157135836337
+   },
+   "n_needed": 396,
+   "gpu_h_per_arm": 9.306172849419971,
+   "label": "COSTLY",
+   "fp_types": {
+    "correct": 22,
+    "wrong_answer": 5,
+    "cap_open_think": 3
+   },
+   "kv2_types": {
+    "correct": 18,
+    "wrong_answer": 10,
+    "cap_open_think": 2
+   }
+  }
+ },
+ "short": []
+}

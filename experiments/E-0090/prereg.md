@@ -1,0 +1,44 @@
+# E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equal KV memory, Qwen3.5-4B (measurement)
+kind: measurement (no win / kill predictions; the table a stage-3 method must beat). Where: gs15 GPUs 0, 3, 7 then any
+freed lane; <= 36 GPU-h.
+
+## Why
+E-0087 (stage 1; no benchmark labelled USE). Hybrid 4B, cap 32K: MATH FP 87.5, KV2 55.0 (gap +32.5 [+17.5,+47.5]),
+FP cap rate 12% at 32K (COSTLY: 7.2 GPU-h per arm for +-5); GPQA and AIME CAPPED (FP cap 40% / 57%). By E-0087's Use
+rule the hybrid benchmark is MATH at a 32K cap (lowest FP cap rate), with finish rate and accuracy-given-finish
+reported separately. E-0084 (GSM8K dev, 16K): KV4 .803, KV3 .840, KV2+KV4 on 2 layers .763, KV2 .690. On the hybrid
+the allocation lever is KV bits per full-attention layer (E-0076: W4 only; state codec fixed).
+
+## Fixed
+Weights W4 AWQ-only (Q-020; E-0086: = GPTQ = BF16 on long thinking). State PACE48 (E-0068 a-series). KIVI KV (group,
+residual window as E-0084). Thinking, Qwen3.5 recommended sampler, per-item seeds shared by arms, cap 32,768.
+Items: 200 MATH test problems levels 3-5, not in MATH-500 and not in E-0078 / E-0085 / E-0087 / E-0089 (seed 90090).
+Memory: KV payload per token by E-0084's formula (scales and FP window included) at the 32K cap, batch 1; state and
+weights are equal across arms. Payload-controlled, not a measured peak (said in every table).
+
+## Arms
+Phase A (cannot change): FP reference (BF16 weights and KV, FP32 state); W4 + uniform KV4; W4 + uniform KV3;
+W4 + uniform KV2.
+Phase B (tiers T_3 = uniform KV3 payload, T_2.5 = midpoint of KV2 and KV3 payloads; each pick at or under its tier,
+slack reported; a pick equal to another arm is reused and counted once; no feasible distinct pick -> "infeasible"):
+1. Layer-wise KV sensitivity (KVTuner-style proxy, named so): per full-attention layer K / V bits in {2, 3, 4} ranked by
+   a calibration sensitivity (E-0062-style short calibration), filled greedily to the tier.
+2. Mixed by E-0084's rule (KV4 on the layers E-0084 protected, KV2 elsewhere), scaled to the tier.
+3. Progressive KV (E-0078 schedule, PM-KVQ-like transfer, no reproduction claim): KV4 for the first s generated tokens,
+   then re-quantized to KV2; prompt reservation p = longest prompt of the 200 items; payload peak
+   max(KV4(p+s), KV2(p+L)); s = latest admissible switch (multiple of the KV group); s >= L -> equals KV4 (reused);
+   s = 0 infeasible -> "infeasible".
+4. Knapsack over per-layer KV bits with the project's short-context objective (E-0062 JSD on calibration text) at the
+   tier: the Transformer-side baseline applied to the hybrid's full-attention layers.
+
+## Report
+Per arm: config (bits per layer), payload and slack, accuracy, finish rate (closed thinking and answered), accuracy
+given finish (post-treatment, labelled), cap rate at 16K and 32K, tokens mean / median, failure types, per level.
+Paired differences vs FP and vs uniform KV3 / KV2, bootstrap 95% CI, sign test. Seconds per item.
+
+## Use
+Per tier, each phase-B arm vs every arm at or under that tier (uniform KV3 at T_3, uniform KV2 at T_2.5 and T_3);
+Bonferroni over comparisons per tier (family .05). An arm "beats" another by >= 5 points with the interval excluding 0;
+"holds" if every lower bound of (arm - other) > -.05. The best arm per tier is the stage-3 hurdle. If knapsack (arm 4)
+loses to any arm at a tier, its frozen-objective score of the winner is logged (ranking reversal -> objective is the
+stage-3 target). Capped runs score 0; infrastructure losses re-run, else unresolved pairs with both outcomes.
