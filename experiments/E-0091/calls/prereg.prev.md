@@ -20,7 +20,9 @@ Output tiers at the same input length:
 Items: 40 per task x length (new seeds 91091; not E-0083 / E-0085 items).
 Arms: FP reference (dense BF16 + KV16; hybrid BF16 + KV16 + FP32 state); W4 + KV4; W4 + KV2 (dense: project AWQ table,
 KIVI as E-0085; hybrid: W4 AWQ-only, PACE48, KIVI as E-0084). Dense also E-0085's knapsack and grid picks (5.155 GiB).
-Scoring: each task's official metric (exact match / F1 / row-level F1 for LongProc), capped runs score 0.
+Scoring: each task's official scorer applied to every returned prediction, truncated ones included; finishing within
+the cell's token budget (identical across arms in a cell) is a separate endpoint; stop reason, generated length,
+missing and extra entries are kept.
 
 ## Report
 Per model x task x length x arm: score, output tokens mean / median, cap rate, failure types, 2 examples per arm with
@@ -32,3 +34,24 @@ score by output position (first / second half of the required rows) to see wheth
 Descriptive (the user's analysis). If the gap grows with output tier for an arm (difference of gaps with interval
 excluding 0), long-input allocations must be judged with long-output tasks; if flat, short-output tasks suffice at long
 input. It sizes the long-context stage after Q-019 stage 2. Development items only.
+
+## Revision after review 1
+- Length contrast (issue 1): the length claim comes only from a WITHIN-TASK design: the same long document, extraction
+  rule, scorer and arms, with the prompt requesting k entries, k in {8, 64, all} (LongProc html_to_tsv rows; and
+  path_traversal steps if its documents allow a prefix request; RULER vt with 1 vs 8 chains on the same haystack).
+  Which entries form the short request is counterbalanced (first / middle / last block, rotated by item). The native
+  benchmark tiers (RULER / BABILong short, LongProc 0.5K / 2K) are reported descriptively, conclusions restricted to the
+  named workloads.
+- Decision (issue 2): the decision is about ABSOLUTE quality loss (FP - arm), not choosing an allocation (the arms are
+  not budget-matched). Smallest consequential growth = 5 points. Per model x input length x arm: growth of the gap from
+  k=8 to k=all with a paired bootstrap 95% interval; "grows" if the lower bound > 0 and the point >= 5; "flat enough"
+  (short requests suffice to measure loss) only if the upper bound < 5; else "unresolved". Missing / unestimable cells
+  reported separately. For dense, the knapsack-vs-grid-vs-uniform ordering at k=8 and k=all is reported descriptively.
+- Inventory (issue 3): before launch the executor tokenizes prompts and gold outputs for both models, locks input
+  bins (16K +- 10%, 32K +- 10%), eligible item ids per task x bin x k, and verifies prompt + budget fits under the
+  memory cap; measures prefill / decode time on the longest cell and projects GPU-h. Priority if over 24 GPU-h:
+  (1) within-task html_to_tsv at 16K, both models, all arms; (2) the same at 32K; (3) RULER vt 1 vs 8 chains;
+  (4) descriptive native tiers. Cells left out are marked unestimable before any accuracy is seen. Required tokens and
+  realized generation length are reported separately.
+- Scoring (issue 4): official scorer on every prediction incl. truncated; finish rate separate (see Design).
+Review 1: issues 1-4 accepted as above.

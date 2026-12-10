@@ -39,19 +39,26 @@ input. It sizes the long-context stage after Q-019 stage 2. Development items on
 - Length contrast (issue 1): the length claim comes only from a WITHIN-TASK design: the same long document, extraction
   rule, scorer and arms, with the prompt requesting k entries, k in {8, 64, all} (LongProc html_to_tsv rows; and
   path_traversal steps if its documents allow a prefix request; RULER vt with 1 vs 8 chains on the same haystack).
-  Which entries form the short request is counterbalanced (first / middle / last block, rotated by item). The native
+  The 8-row request is a block drawn uniformly from a random partition of the document's gold rows into blocks of 8
+  (a partial last block merged so every row has equal inclusion probability), seed per document; pairing and resampling
+  by document. The native
   benchmark tiers (RULER / BABILong short, LongProc 0.5K / 2K) are reported descriptively, conclusions restricted to the
   named workloads.
 - Decision (issue 2): the decision is about ABSOLUTE quality loss (FP - arm), not choosing an allocation (the arms are
-  not budget-matched). Smallest consequential growth = 5 points. Per model x input length x arm: growth of the gap from
-  k=8 to k=all with a paired bootstrap 95% interval; "grows" if the lower bound > 0 and the point >= 5; "flat enough"
-  (short requests suffice to measure loss) only if the upper bound < 5; else "unresolved". Missing / unestimable cells
+  not budget-matched). Smallest consequential growth = 5 points. Per task x model x input bin x arm: D_k = (FP - arm at k)
+  - (FP - arm at 8) for k = 64 and k = all, paired bootstrap 95% intervals by document. "8 suffices within 5 points"
+  only if BOTH intervals lie strictly inside (-5, +5); "consequential growth" if a lower bound >= +5; "consequential
+  decline" if an upper bound <= -5; otherwise the estimate with "unresolved". RULER: the 1-vs-8-chain contrast is
+  registered separately with the same rule. Missing / unestimable cells
   reported separately. For dense, the knapsack-vs-grid-vs-uniform ordering at k=8 and k=all is reported descriptively.
 - Inventory (issue 3): before launch the executor tokenizes prompts and gold outputs for both models, locks input
-  bins (16K +- 10%, 32K +- 10%), eligible item ids per task x bin x k, and verifies prompt + budget fits under the
+  bins ([16K, 17.6K] and [32K, 35.2K] formatted tokens, no prompt below 16K), eligible item ids per task x bin x k, and verifies prompt + budget fits under the
   memory cap; measures prefill / decode time on the longest cell and projects GPU-h. Priority if over 24 GPU-h:
   (1) within-task html_to_tsv at 16K, both models, all arms; (2) the same at 32K; (3) RULER vt 1 vs 8 chains;
   (4) descriptive native tiers. Cells left out are marked unestimable before any accuracy is seen. Required tokens and
   realized generation length are reported separately.
 - Scoring (issue 4): official scorer on every prediction incl. truncated; finish rate separate (see Design).
 Review 1: issues 1-4 accepted as above.
+- Review 2: issue 1 accepted (uniform block from a random partition, resample by document); 2 accepted (two-sided
+  margin on D); 3 accepted (both D_64 and D_all must meet it); 4 accepted (16K floor; the executor's inventory of
+  complete paired documents per tokenizer, gold rows / tokens per k and projected GPU-h goes to review 3 before lock).
