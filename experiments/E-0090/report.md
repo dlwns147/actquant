@@ -1,4 +1,4 @@
-status: running        # phase A running (3 detached lanes); phase B picked + smoked, NOT launched (no prereg.lock; GPU-h over cap, see Problems)
+status: running        # phase A running (GPUs 0,3,7); phase B launched 2026-12-10 10:02 UTC on GPUs 1,2,4 (waiting for E-0089's lane ends), n = 150
 
 # Report E-0090
 
@@ -47,6 +47,17 @@ Ready launch command (do not run before the lock and a GPU-h decision): `bash ex
 prereg.lock; one job per GPU 0 / 3 / 7, each waits for its phase-A lane's end line in jobs.jsonl (file check, no pid), then chains its
 phase-B units (8 arms x 4 shards, shard-major), then finalize.sh. finalize90.py then writes the per-tier Use tables (Bonferroni per tier).
 
+## Phase B cost rule applied (fixed before any phase-B accuracy)
+Union cost > 45 GPU-h (phase A ~18 + phase B ~35). Every pick is kept; common paired n = 150 (first 150 of the frozen item order = 3 shards of 50).
+Arithmetic: cap 27 GPU-h for phase B / (8 arms x ~1.1 GPU-h per 50 items) = 153 items -> rounded down to the shard size = 150.
+Phase B = 8 arms x 3 shards = 24 units x ~1.1 h = ~26.4 GPU-h (<= 27). finalize90.py (NB = 150) compares phase-A arms on the same 150 items for the
+phase-B families and reports phase A on all 200 separately.
+Launch: `bash code/launch_b.sh` (now GPUs 1, 2, 4 only; unit u -> lane u mod 3, 8 units per lane, <= 2 h each, then finalize under flock).
+Run ids E-0090-B2-g1 (pid 511899), -g2 (511918), -g4 (511937), host 163f1ef530de, launched 10:02:25 UTC. Each waits for the `end` line of
+E-0089-B-g<gpu> in E-0089/jobs.jsonl and <1 GB used on its GPU. Expected: E-0089 ends ~11:30-12:00 UTC; phase-B lanes then ~8.8 h -> end ~20:30-21:00 UTC.
+Correction: an earlier launch (E-0090-B-g1,2,4,5,6 at 10:01:29, 5 lanes incl. GPUs 5, 6 that belong to E-0091) was stopped 10:02 by exact pid while
+still in its wait loop (no unit had started; cancelled end lines in jobs.jsonl); launch_b.sh was changed to GPUs 1, 2, 4 and run id B2.
+
 ## Against published work
 
 ## Calls
@@ -54,6 +65,7 @@ phase-B units (8 arms x 4 shards, shard-major), then finalize.sh. finalize90.py 
   smoke (8 picks); phase A launched on GPUs 0, 3, 7; phase-B calibration run (GPU 7, co-located with phase A) and picks; launch_b.sh ready,
   not launched. Files changed: only under experiments/E-0090/ (code/*, results/{items,picks,smoke,logs}/*, jobs.jsonl, report.md);
   raw rows outside the project root at /SSD/actquant_rloop/E-0090/{raw,raw_smoke}.
+- 2026-12-10 exec_2 (fix round) · fixed n = 150 for phase B (arithmetic above); stopped the stale 5-lane launch (pids 511123/142/161/180/199 and their sleeps); launch_b.sh edited (GPUS=(1 2 4), run ids E-0090-B2-g*); launched 3 lanes. Files changed: code/launch_b.sh, jobs.jsonl, report.md, results/logs/E-0090-B-g{1,2,4,5,6}.log (stale, wrote only wait output), results/logs/E-0090-B2-g*.log.
 
 ## Breakdown and outputs
 Phase A is running; finalize.sh (run by each lane at its end, also runnable by hand on partial rows) writes results/tables.md (per arm:
@@ -76,6 +88,7 @@ Smoke only so far (cap 2048, not results): 23 of 24 rows cap_open_think; mix3 an
   composition (shard) is the same for every arm.
 
 ## Problems / what a fix round needs
+- (resolved in exec_2) GPU-h: phase B cut to n = 150 (~26.4 GPU-h). Zombie bash entries from the stopped jobs remain (PID 1 never reaps); harmless.
 - **GPU-h**: phase A ~18 GPU-h (measured pace ~1.1 h per 50-item unit at 32K; an HF batch runs until its longest item ends). Phase B as
   registered = 8 distinct arms x 200 items = 32 units ~ 35 GPU-h. Total ~53 GPU-h > the 36 GPU-h cap. launch_b.sh runs all 8; the PI must
   either raise the cap (~+17 GPU-h) or register fewer phase-B arms / items before the lock. Nothing of phase B was launched.
