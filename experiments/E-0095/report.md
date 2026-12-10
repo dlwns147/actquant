@@ -1,0 +1,46 @@
+status: running        # smoke passed; timing pilot running (hybrid lane) / waiting for an empty GPU (dense lane); full run NOT launched
+
+# Report E-0095
+Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum | sha256sum): d19c64cf6f4de4b72dbf91461dc12a3dc42b1fac781a4b55e5652e35a65365a3
+
+## Milestones
+- [x] code written: code/awqclip95.py (E-0086's awqclip76.py + clip counts per type), build.sh, gsm95.py + arms95.py (hybrid runner = E-0086's gsm76 with weights-only arms), engine95.py + run95d.py (dense runner = engine93 fp mode), job95.sh / waitgpu.sh (lanes), smoke.sh, smoke2.sh, check95d.py, pilot.sh, pilot95.py, full.sh, launch.sh, finalize.sh, finalize95.py, sanity95.py
+- [x] builds: 8 W4 g128 builds (awqonly = --clip none, awqclipstd = --clip std) for q35_4b, q35_2b, q3_4b, q3_17b under /SSD/huggingface/actquant_E-0095/qweights (jobs E-0095-build-hyb 880 s, E-0095-build-dense2 ~13 min; build metas in results/qweights/*.json)
+- [x] sanity (results/sanity.json; table in results/smoke/smoke.md): clip counts per type match the rule in all 4 models, awqonly has 0 clipped linears
+- [x] smoke through the production runners and scorer (results/smoke/smoke.md, score_smoke.json: problems [], lock_ok true), known-answer contrast matches (-0.5)
+- [ ] timing pilot (first 8 items per cell, both arms, bs 8): jobs E-0095-pilot-hyb (running on GPU 1 at the time of writing; q35_4b awqonly think 8 items: 567 s, 15822 steps, 50582 tokens) and E-0095-pilot-dense (still waiting for an empty GPU: none was empty). Pilot raw: results/pilot/raw/<model>/<arm>
+- [ ] full run: NOT launched (needs the pilot's n per model; see "Next step")
+- [ ] done
+
+## Next step (nothing re-invokes this call)
+1. When both pilot jobs have an end line in jobs.jsonl: `source code/env.sh; python code/pilot95.py` writes results/pilot/pilot.md (wall, tokens, tok/s per cell; paired discordance of ours vs awqonly on the 8 items; attainable half-widths for n = 300 / 200 / 150). Copy its numbers into this report ("Pilot") BEFORE the full run (prereg).
+2. Decide n per model (prereg: all 300 unless the 20 GPU-h projection is exceeded; my a-priori estimate from E-0086's ~3 h per 4B arm: 4B 2 arms ~6 GPU-h, 2B ~4, dense 4B ~2-3, 1.7B ~1.5-2, i.e. ~14-15 GPU-h at n = 300) and write results/n_per_model.json, e.g. {"q35_4b": 300, "q35_2b": 300, "q3_4b": 300, "q3_17b": 300}.
+3. `bash code/launch.sh` (two lanes E-0095-full-A: q35_4b then q3_17b; E-0095-full-B: q35_2b then q3_4b; each waits for ONE empty GPU, so at most 2 GPUs), then `bash code/finalize.sh` and `python scripts/score.py experiments/E-0095 --out experiments/E-0095/verdict.json`.
+BF16 arms (prereg arm 0) are not in the lanes: the decision table uses awqonly vs ours only; q35_4b BF16 think / nothink rows exist from E-0086 (E-0068 a0, same runtime); BF16 for the other 3 models would cost ~2-4 GPU-h more and only enter if the PI wants it.
+
+## Pilot
+(pending; see Next step 1.) Partial fact so far (q35_4b awqonly, 8 items, bs 8): nothink greedy 1K 23 s (2895 tokens, 656 steps); think 16K 567 s (50582 tokens, 15822 steps, 36 ms / step). Dense engine95 at B = 2: ~90 tok/s (22 ms / step) on a smoke run; dense speed at B = 24 not measured yet.
+
+## Against published work
+none (internal comparison).
+
+## Calls
+- 2026-12-10 · exec_1: wrote the code above, ran the 8 builds, sanity, smoke (+ a fix round: engine93 path in env.sh, dtype log for GDN states, engine95-vs-HF check), launched the pilot lanes, wrote launch.sh / finalize.sh / finalize95.py; files changed: only inside experiments/E-0095/ (code/, results/, jobs.jsonl, report.md); outside: /SSD/huggingface/actquant_E-0095/qweights (builds, 38 GB), /SSD/actquant_rloop/E-0095/triton (triton cache).
+
+## Breakdown and outputs
+(pending the full run; finalize95.py writes tables.md with per model x arm x endpoint: acc, cap rate, loop, tokens mean / median, </think> position, margin / entropy medians, failure types; paired ours - awqonly with bootstrap CI and the HARM / NO HARM / UNRESOLVED call per model; examples.md with 5 ours-capped / awqonly-finished items per model.)
+Smoke-level facts only: results/smoke/tables.md (2 items; ours = a synthetic copy).
+
+## Deviations from the prereg
+1. Builds are sequential (E-0086's awqclip76 procedure): layer i is calibrated on the outputs of the already-quantized layers < i, so awqonly and awqclipstd differ not only in the clipped tensors but also, from layer 1 on, in the unclipped ones (their inputs differ). The prereg's sanity line "the two W4 builds differ exactly in the clipped tensors" holds only for layer 0 (checked: unclipped types equal, clipped types different). Same procedure as E-0086's builds.
+2. GDN recurrent state is native fp32 (conv state bf16), not BF16; both are unquantized, as in E-0068 a0 / E-0086's runtime. Logged in info.json "dtypes" and smoke.md. KV is bf16.
+3. Dense runner: sampler = the same E-0064 sampler definition (per-item torch Generator, seed 64000 + idx, T 1.0, top-k 20, top-p .95, inverse CDF) applied to engine95 logits, but the dense model's logits differ from the hybrids', so streams are shared across the two arms of a model, not across models. Dense signals: margin / entropy / ptok computed as in gsm76 (raw top1-top2, entropy of softmax(logits / T), probability of the emitted token under the warped distribution).
+4. Endpoints: nothink greedy 1K and think sampled 16K only (the prereg's endpoints); E-0086's extra nothink sampled run is not repeated. Hybrid batch 50 (nothink 100), dense continuous batching B = 24 (4B KV memory), pilot bs 8.
+5. The dense 4B hybrid-vs-HF check diverges at token 29 on a 0.25-logit near-tie (smoke.md).
+
+## Problems / what a fix round needs
+- GPUs: none empty at call time; each lane waits (waitgpu.sh, flock so lanes do not pick the same GPU; a first version raced and picked GPU 6 twice: E-0095-build-dense was killed by pid and relaunched as E-0095-build-dense2, see its end line in jobs.jsonl).
+- No dense thinking completion finished within the 2048-token smoke; finished dense think scoring is checked on pilot rows (pilot95 / finalize95 read them).
+
+## Cleanup
+Deleted: results/smoke/raw_hyb_run1 (smoke rows of the pre-dtype-log code, small), results/sanity_part.json, code/__pycache__. Left on purpose: /SSD/huggingface/actquant_E-0095/qweights (38 GB: the 8 builds; the full run loads them), /SSD/actquant_rloop/E-0095/triton (triton cache used by the dense lanes), results/smoke/fin_raw (known-answer input, cited in smoke.md), all logs and jobs.jsonl. Detached jobs still running: E-0095-pilot-hyb, E-0095-pilot-dense (needed; end by themselves).

@@ -1,0 +1,49 @@
+{
+ "decision_by_model": {
+  "qwen35_4b": {
+   "diff": -0.5,
+   "lo": -1.0,
+   "hi": 0.0,
+   "n": 2,
+   "decision": "UNRESOLVED",
+   "discordance": 0.5,
+   "ours_only": 0,
+   "awqonly_only": 1,
+   "halfwidth_at_n": 0.98
+  },
+  "qwen35_2b": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 2,
+   "decision": "NO HARM",
+   "discordance": 0.0,
+   "ours_only": 0,
+   "awqonly_only": 0,
+   "halfwidth_at_n": 0.0
+  },
+  "qwen3_4b": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 2,
+   "decision": "NO HARM",
+   "discordance": 0.0,
+   "ours_only": 0,
+   "awqonly_only": 0,
+   "halfwidth_at_n": 0.0
+  },
+  "qwen3_1.7b": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n": 2,
+   "decision": "NO HARM",
+   "discordance": 0.0,
+   "ours_only": 0,
+   "awqonly_only": 0,
+   "halfwidth_at_n": 0.0
+  }
+ },
+ "n_items": 2
+}

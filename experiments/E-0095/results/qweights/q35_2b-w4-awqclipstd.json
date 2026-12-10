@@ -1,0 +1,2335 @@
+{
+ "clip": "std",
+ "bits": 4,
+ "group": 128,
+ "model": "/SSD/huggingface/Qwen/Qwen3.5-2B",
+ "quantizer": "AWQ scale search (n_grid 20) + per-group asym MSE clipping (n_grid 20, max_shrink 0.5), asym g128, no GPTQ, sequential",
+ "calib": "pileval (mit-han-lab/pile-val-backup validation, shuffle seed 42, lines <= 512 tokens, concatenated, cut into blocks)",
+ "nsamples": 128,
+ "seqlen": 2048,
+ "calib_tokens": 262144,
+ "awq_nsamples": 32,
+ "awq_tokens": 65536,
+ "keep_bf16": [
+  "linear_attn.in_proj_a",
+  "linear_attn.in_proj_b"
+ ],
+ "prereg_rev": "r2",
+ "layers": {
+  "0": {
+   "kind": "gdn",
+   "sec": 6.8,
+   "block_rel_mse": 0.021238354966044426,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.009170891717076302,
+     "rel_out_err_rtn": 0.021081553772091866,
+     "rel_out_err_awq_noclip": 0.021081553772091866,
+     "clip_frac": 0.86279296875,
+     "clip_at_bound_frac": 0.069091796875,
+     "clip_shrink_mean": 0.8412002325057983,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.002785955322906375,
+     "rel_out_err_rtn": 0.0027570331003516912,
+     "rel_out_err_awq_noclip": 0.002785636344924569,
+     "clip_frac": 0.0022786459885537624,
+     "clip_at_bound_frac": 0.0022786459885537624,
+     "clip_shrink_mean": 0.9977213740348816,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.004025402944535017,
+     "rel_out_err_rtn": 0.005106961354613304,
+     "rel_out_err_awq_noclip": 0.005183956120163202,
+     "clip_frac": 0.781280517578125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9271056652069092,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.005278618074953556,
+     "rel_out_err_rtn": 0.006353405769914389,
+     "rel_out_err_awq_noclip": 0.0057516321539878845,
+     "clip_frac": 0.7811177968978882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9332231879234314,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.008246535435318947,
+     "rel_out_err_rtn": 0.010840767994523048,
+     "rel_out_err_awq_noclip": 0.009161334484815598,
+     "clip_frac": 0.8211771845817566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9276658892631531,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.007409099955111742,
+     "rel_out_err_rtn": 0.008350338786840439,
+     "rel_out_err_awq_noclip": 0.0078715980052948,
+     "clip_frac": 0.8089599609375,
+     "clip_at_bound_frac": 1.0172526344831567e-05,
+     "clip_shrink_mean": 0.9157716631889343,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "1": {
+   "kind": "gdn",
+   "sec": 6.9,
+   "block_rel_mse": 0.008073125034570694,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.007977808825671673,
+     "rel_out_err_rtn": 0.00997895747423172,
+     "rel_out_err_awq_noclip": 0.00997895747423172,
+     "clip_frac": 0.85748291015625,
+     "clip_at_bound_frac": 0.00689697265625,
+     "clip_shrink_mean": 0.8730437755584717,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.004440005868673325,
+     "rel_out_err_rtn": 0.0070889112539589405,
+     "rel_out_err_awq_noclip": 0.004437470808625221,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.002505598356947303,
+     "rel_out_err_rtn": 0.004100488033145666,
+     "rel_out_err_awq_noclip": 0.0027379984967410564,
+     "clip_frac": 0.707305908203125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9427870512008667,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.006065150257200003,
+     "rel_out_err_rtn": 0.008811973966658115,
+     "rel_out_err_awq_noclip": 0.006581301800906658,
+     "clip_frac": 0.7813822627067566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9346518516540527,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.008479475043714046,
+     "rel_out_err_rtn": 0.013476490043103695,
+     "rel_out_err_awq_noclip": 0.009333664551377296,
+     "clip_frac": 0.8139241933822632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9285728335380554,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.008773201145231724,
+     "rel_out_err_rtn": 0.00978187657892704,
+     "rel_out_err_awq_noclip": 0.009453761391341686,
+     "clip_frac": 0.821502685546875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9242209792137146,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "2": {
+   "kind": "gdn",
+   "sec": 6.5,
+   "block_rel_mse": 0.008316582068800926,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.006170168053358793,
+     "rel_out_err_rtn": 0.012999729253351688,
+     "rel_out_err_awq_noclip": 0.012999729253351688,
+     "clip_frac": 0.865203857421875,
+     "clip_at_bound_frac": 0.0157470703125,
+     "clip_shrink_mean": 0.8661605715751648,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.004328235983848572,
+     "rel_out_err_rtn": 0.0063968016766011715,
+     "rel_out_err_awq_noclip": 0.004326684400439262,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0022126806434243917,
+     "rel_out_err_rtn": 0.003129814751446247,
+     "rel_out_err_awq_noclip": 0.002357904566451907,
+     "clip_frac": 0.689971923828125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9448409080505371,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.003987833391875029,
+     "rel_out_err_rtn": 0.006074859760701656,
+     "rel_out_err_awq_noclip": 0.004333771765232086,
+     "clip_frac": 0.7537638545036316,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9380831122398376,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.00867275521159172,
+     "rel_out_err_rtn": 0.01496174931526184,
+     "rel_out_err_awq_noclip": 0.00972256064414978,
+     "clip_frac": 0.8222452998161316,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9267157316207886,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.00617600604891777,
+     "rel_out_err_rtn": 0.007130532991141081,
+     "rel_out_err_awq_noclip": 0.006593640428036451,
+     "clip_frac": 0.8195902705192566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9193493723869324,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "3": {
+   "kind": "attn",
+   "sec": 5.1,
+   "block_rel_mse": 0.008510063402354717,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0013032677816227078,
+     "rel_out_err_rtn": 0.001793795032426715,
+     "rel_out_err_awq_noclip": 0.0013029917608946562,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.006107025779783726,
+     "rel_out_err_rtn": 0.00835332553833723,
+     "rel_out_err_awq_noclip": 0.006105694454163313,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.006144719664007425,
+     "rel_out_err_rtn": 0.011018896475434303,
+     "rel_out_err_awq_noclip": 0.0069858357310295105,
+     "clip_frac": 0.766845703125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9326721429824829,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.012344015762209892,
+     "rel_out_err_rtn": 0.022147953510284424,
+     "rel_out_err_awq_noclip": 0.022147953510284424,
+     "clip_frac": 0.857818603515625,
+     "clip_at_bound_frac": 0.003387451171875,
+     "clip_shrink_mean": 0.8762009143829346,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0032812312711030245,
+     "rel_out_err_rtn": 0.00426880270242691,
+     "rel_out_err_awq_noclip": 0.00354584283195436,
+     "clip_frac": 0.7451070547103882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9399121999740601,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.008898064494132996,
+     "rel_out_err_rtn": 0.014192793518304825,
+     "rel_out_err_awq_noclip": 0.010012784972786903,
+     "clip_frac": 0.8300679922103882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9260296821594238,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.008590435609221458,
+     "rel_out_err_rtn": 0.009431577287614346,
+     "rel_out_err_awq_noclip": 0.009233313612639904,
+     "clip_frac": 0.82818603515625,
+     "clip_at_bound_frac": 0.000274658203125,
+     "clip_shrink_mean": 0.9231376051902771,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "4": {
+   "kind": "gdn",
+   "sec": 6.6,
+   "block_rel_mse": 0.00768792862072587,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.01182058546692133,
+     "rel_out_err_rtn": 0.01721980608999729,
+     "rel_out_err_awq_noclip": 0.01721980608999729,
+     "clip_frac": 0.86279296875,
+     "clip_at_bound_frac": 0.00518798828125,
+     "clip_shrink_mean": 0.8747924566268921,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0029639501590281725,
+     "rel_out_err_rtn": 0.003861391916871071,
+     "rel_out_err_awq_noclip": 0.002963157370686531,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0018516727723181248,
+     "rel_out_err_rtn": 0.00247284397482872,
+     "rel_out_err_awq_noclip": 0.0020020706579089165,
+     "clip_frac": 0.69189453125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9419630765914917,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0029518797527998686,
+     "rel_out_err_rtn": 0.003999046050012112,
+     "rel_out_err_awq_noclip": 0.003212508512660861,
+     "clip_frac": 0.7411295771598816,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9377305507659912,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.009042825549840927,
+     "rel_out_err_rtn": 0.014298446476459503,
+     "rel_out_err_awq_noclip": 0.010185523889958858,
+     "clip_frac": 0.8215433955192566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9244727492332458,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.008973252959549427,
+     "rel_out_err_rtn": 0.009940165095031261,
+     "rel_out_err_awq_noclip": 0.009755569510161877,
+     "clip_frac": 0.8296000361442566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9238537549972534,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "5": {
+   "kind": "gdn",
+   "sec": 6.6,
+   "block_rel_mse": 0.0072525013238191605,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.012046069838106632,
+     "rel_out_err_rtn": 0.017769167199730873,
+     "rel_out_err_awq_noclip": 0.017769167199730873,
+     "clip_frac": 0.866790771484375,
+     "clip_at_bound_frac": 0.006317138671875,
+     "clip_shrink_mean": 0.8735549449920654,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0029818278271704912,
+     "rel_out_err_rtn": 0.0038965509738773108,
+     "rel_out_err_awq_noclip": 0.0029801735654473305,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.002085048472508788,
+     "rel_out_err_rtn": 0.0029374565929174423,
+     "rel_out_err_awq_noclip": 0.0022448257077485323,
+     "clip_frac": 0.69793701171875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9410842657089233,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.003149420488625765,
+     "rel_out_err_rtn": 0.004248853772878647,
+     "rel_out_err_awq_noclip": 0.003386856522411108,
+     "clip_frac": 0.736907958984375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9384411573410034,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.008891589939594269,
+     "rel_out_err_rtn": 0.01425730250775814,
+     "rel_out_err_awq_noclip": 0.009931090287864208,
+     "clip_frac": 0.816192626953125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.92563796043396,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.009114990942180157,
+     "rel_out_err_rtn": 0.010051309131085873,
+     "rel_out_err_awq_noclip": 0.009918379597365856,
+     "clip_frac": 0.8291117548942566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9252259731292725,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "6": {
+   "kind": "gdn",
+   "sec": 6.6,
+   "block_rel_mse": 0.006291201338171959,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.011288609355688095,
+     "rel_out_err_rtn": 0.014981832355260849,
+     "rel_out_err_awq_noclip": 0.014981832355260849,
+     "clip_frac": 0.8494873046875,
+     "clip_at_bound_frac": 0.017791748046875,
+     "clip_shrink_mean": 0.8845183849334717,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0035510833840817213,
+     "rel_out_err_rtn": 0.005049203056842089,
+     "rel_out_err_awq_noclip": 0.003549559973180294,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.001522810896858573,
+     "rel_out_err_rtn": 0.00223287520930171,
+     "rel_out_err_awq_noclip": 0.0016515525057911873,
+     "clip_frac": 0.67950439453125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9416930675506592,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0031350364442914724,
+     "rel_out_err_rtn": 0.004698145668953657,
+     "rel_out_err_awq_noclip": 0.0034595488104969263,
+     "clip_frac": 0.749755859375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.934701144695282,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.008240814320743084,
+     "rel_out_err_rtn": 0.013538920320570469,
+     "rel_out_err_awq_noclip": 0.009385638870298862,
+     "clip_frac": 0.8107503652572632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9238960146903992,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.00925441924482584,
+     "rel_out_err_rtn": 0.010654016397893429,
+     "rel_out_err_awq_noclip": 0.01015677023679018,
+     "clip_frac": 0.811767578125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9273775815963745,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "7": {
+   "kind": "attn",
+   "sec": 5.4,
+   "block_rel_mse": 0.007372529245913029,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0016700912965461612,
+     "rel_out_err_rtn": 0.0024060439318418503,
+     "rel_out_err_awq_noclip": 0.001669752993620932,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.006011077202856541,
+     "rel_out_err_rtn": 0.008138748817145824,
+     "rel_out_err_awq_noclip": 0.0060071866028010845,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.005775800906121731,
+     "rel_out_err_rtn": 0.009221654385328293,
+     "rel_out_err_awq_noclip": 0.0063055637292563915,
+     "clip_frac": 0.75537109375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9336486458778381,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.02694564126431942,
+     "rel_out_err_rtn": 0.03932461515069008,
+     "rel_out_err_awq_noclip": 0.03932461515069008,
+     "clip_frac": 0.84027099609375,
+     "clip_at_bound_frac": 0.002899169921875,
+     "clip_shrink_mean": 0.8841277956962585,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0029634074307978153,
+     "rel_out_err_rtn": 0.004093653988093138,
+     "rel_out_err_awq_noclip": 0.0032382658682763577,
+     "clip_frac": 0.7326558828353882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9369050860404968,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.008606445044279099,
+     "rel_out_err_rtn": 0.013979803770780563,
+     "rel_out_err_awq_noclip": 0.009752964600920677,
+     "clip_frac": 0.8141886591911316,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9237581491470337,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.009225677698850632,
+     "rel_out_err_rtn": 0.010085170157253742,
+     "rel_out_err_awq_noclip": 0.010040669701993465,
+     "clip_frac": 0.8087972402572632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9273632764816284,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "8": {
+   "kind": "gdn",
+   "sec": 7.0,
+   "block_rel_mse": 0.004782000090926886,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.013753666542470455,
+     "rel_out_err_rtn": 0.018743719905614853,
+     "rel_out_err_awq_noclip": 0.018743719905614853,
+     "clip_frac": 0.855316162109375,
+     "clip_at_bound_frac": 0.001983642578125,
+     "clip_shrink_mean": 0.8858153820037842,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0021845095325261354,
+     "rel_out_err_rtn": 0.003103982424363494,
+     "rel_out_err_awq_noclip": 0.002183843171223998,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0013516226317733526,
+     "rel_out_err_rtn": 0.0018024337477982044,
+     "rel_out_err_awq_noclip": 0.0014170401263982058,
+     "clip_frac": 0.660614013671875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9443359375,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0032943340484052896,
+     "rel_out_err_rtn": 0.004496193956583738,
+     "rel_out_err_awq_noclip": 0.003547083819285035,
+     "clip_frac": 0.7332865595817566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9376858472824097,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.008088471367955208,
+     "rel_out_err_rtn": 0.01323990523815155,
+     "rel_out_err_awq_noclip": 0.009091097861528397,
+     "clip_frac": 0.81121826171875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9254330396652222,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.15,
+     "rel_out_err": 0.009391775354743004,
+     "rel_out_err_rtn": 0.010442429222166538,
+     "rel_out_err_awq_noclip": 0.010287796147167683,
+     "clip_frac": 0.80712890625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9298693537712097,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "9": {
+   "kind": "gdn",
+   "sec": 6.7,
+   "block_rel_mse": 0.004391614813357592,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.011637340299785137,
+     "rel_out_err_rtn": 0.017460403963923454,
+     "rel_out_err_awq_noclip": 0.017460403963923454,
+     "clip_frac": 0.865875244140625,
+     "clip_at_bound_frac": 0.002471923828125,
+     "clip_shrink_mean": 0.8780532479286194,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0034723577555269003,
+     "rel_out_err_rtn": 0.005045739933848381,
+     "rel_out_err_awq_noclip": 0.003470947500318289,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0016316287219524384,
+     "rel_out_err_rtn": 0.002149787964299321,
+     "rel_out_err_awq_noclip": 0.0017122196732088923,
+     "clip_frac": 0.66802978515625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9442534446716309,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0037314759101718664,
+     "rel_out_err_rtn": 0.005347986705601215,
+     "rel_out_err_awq_noclip": 0.004084305372089148,
+     "clip_frac": 0.7467753291130066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9349281191825867,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.007594533730298281,
+     "rel_out_err_rtn": 0.012482291087508202,
+     "rel_out_err_awq_noclip": 0.00854060985147953,
+     "clip_frac": 0.8052877187728882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.92563796043396,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.009492695331573486,
+     "rel_out_err_rtn": 0.010827896185219288,
+     "rel_out_err_awq_noclip": 0.010469366796314716,
+     "clip_frac": 0.809356689453125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.928595244884491,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "10": {
+   "kind": "gdn",
+   "sec": 6.7,
+   "block_rel_mse": 0.004507445730268955,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.010595847852528095,
+     "rel_out_err_rtn": 0.016576843336224556,
+     "rel_out_err_awq_noclip": 0.016576843336224556,
+     "clip_frac": 0.84576416015625,
+     "clip_at_bound_frac": 0.00079345703125,
+     "clip_shrink_mean": 0.894183337688446,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0035667691845446825,
+     "rel_out_err_rtn": 0.005332786124199629,
+     "rel_out_err_awq_noclip": 0.003565426915884018,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0011316107120364904,
+     "rel_out_err_rtn": 0.0012653698213398457,
+     "rel_out_err_awq_noclip": 0.0011401292867958546,
+     "clip_frac": 0.62139892578125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9502608776092529,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.003344482509419322,
+     "rel_out_err_rtn": 0.0049781096167862415,
+     "rel_out_err_awq_noclip": 0.0036648313980549574,
+     "clip_frac": 0.7289022207260132,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9370322227478027,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.007670222315937281,
+     "rel_out_err_rtn": 0.013253703713417053,
+     "rel_out_err_awq_noclip": 0.008714518509805202,
+     "clip_frac": 0.7962545156478882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9265066981315613,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.009447306394577026,
+     "rel_out_err_rtn": 0.011006134562194347,
+     "rel_out_err_awq_noclip": 0.010553100146353245,
+     "clip_frac": 0.799835205078125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9290865659713745,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "11": {
+   "kind": "attn",
+   "sec": 5.6,
+   "block_rel_mse": 0.006766297854483128,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0017127441242337227,
+     "rel_out_err_rtn": 0.002293951343744993,
+     "rel_out_err_awq_noclip": 0.001712231314741075,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.006007074844092131,
+     "rel_out_err_rtn": 0.007907694205641747,
+     "rel_out_err_awq_noclip": 0.0060091521590948105,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.006497831083834171,
+     "rel_out_err_rtn": 0.009887226857244968,
+     "rel_out_err_awq_noclip": 0.007275319192558527,
+     "clip_frac": 0.7864990234375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.927233874797821,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.0355580598115921,
+     "rel_out_err_rtn": 0.05072628706693649,
+     "rel_out_err_awq_noclip": 0.05072628706693649,
+     "clip_frac": 0.8402099609375,
+     "clip_at_bound_frac": 0.002960205078125,
+     "clip_shrink_mean": 0.8837142586708069,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0032984097488224506,
+     "rel_out_err_rtn": 0.004716533701866865,
+     "rel_out_err_awq_noclip": 0.0036474629305303097,
+     "clip_frac": 0.7374064326286316,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.934964656829834,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.007851163856685162,
+     "rel_out_err_rtn": 0.012950864620506763,
+     "rel_out_err_awq_noclip": 0.008962441235780716,
+     "clip_frac": 0.799163818359375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9248394966125488,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.15,
+     "rel_out_err": 0.009432867169380188,
+     "rel_out_err_rtn": 0.010632210411131382,
+     "rel_out_err_awq_noclip": 0.010320739820599556,
+     "clip_frac": 0.7876790761947632,
+     "clip_at_bound_frac": 1.0172526344831567e-05,
+     "clip_shrink_mean": 0.9275764226913452,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "12": {
+   "kind": "gdn",
+   "sec": 6.6,
+   "block_rel_mse": 0.004247714765369892,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.013030077330768108,
+     "rel_out_err_rtn": 0.020182745531201363,
+     "rel_out_err_awq_noclip": 0.020182745531201363,
+     "clip_frac": 0.868865966796875,
+     "clip_at_bound_frac": 0.010284423828125,
+     "clip_shrink_mean": 0.8623763918876648,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.002885076217353344,
+     "rel_out_err_rtn": 0.0039368923753499985,
+     "rel_out_err_awq_noclip": 0.0028844336047768593,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.001436372403986752,
+     "rel_out_err_rtn": 0.0018917206907644868,
+     "rel_out_err_awq_noclip": 0.0015235054306685925,
+     "clip_frac": 0.67071533203125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9439116716384888,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.003234568750485778,
+     "rel_out_err_rtn": 0.004557221196591854,
+     "rel_out_err_awq_noclip": 0.0035727943759411573,
+     "clip_frac": 0.732696533203125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9355078935623169,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.007474676705896854,
+     "rel_out_err_rtn": 0.012240790762007236,
+     "rel_out_err_awq_noclip": 0.008547710254788399,
+     "clip_frac": 0.7920939326286316,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.926060676574707,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.010006717406213284,
+     "rel_out_err_rtn": 0.011941628530621529,
+     "rel_out_err_awq_noclip": 0.011040051467716694,
+     "clip_frac": 0.799652099609375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9285804629325867,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "13": {
+   "kind": "gdn",
+   "sec": 6.5,
+   "block_rel_mse": 0.004498074296861887,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.010790892876684666,
+     "rel_out_err_rtn": 0.01597357541322708,
+     "rel_out_err_awq_noclip": 0.01597357541322708,
+     "clip_frac": 0.853515625,
+     "clip_at_bound_frac": 0.001800537109375,
+     "clip_shrink_mean": 0.8855941295623779,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0031358753331005573,
+     "rel_out_err_rtn": 0.004261773545295,
+     "rel_out_err_awq_noclip": 0.0031353693921118975,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0014653144171461463,
+     "rel_out_err_rtn": 0.0018159374594688416,
+     "rel_out_err_awq_noclip": 0.0015248010167852044,
+     "clip_frac": 0.646728515625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9486724138259888,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.003227780805900693,
+     "rel_out_err_rtn": 0.004540308844298124,
+     "rel_out_err_awq_noclip": 0.003582521341741085,
+     "clip_frac": 0.72607421875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9370216131210327,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.006982364226132631,
+     "rel_out_err_rtn": 0.011395329609513283,
+     "rel_out_err_awq_noclip": 0.008050870150327682,
+     "clip_frac": 0.7840067744255066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9273388385772705,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.010157430544495583,
+     "rel_out_err_rtn": 0.012739199213683605,
+     "rel_out_err_awq_noclip": 0.011375319212675095,
+     "clip_frac": 0.790313720703125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9291841387748718,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "14": {
+   "kind": "gdn",
+   "sec": 6.8,
+   "block_rel_mse": 0.006597846746444702,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.01078636385500431,
+     "rel_out_err_rtn": 0.01635405607521534,
+     "rel_out_err_awq_noclip": 0.01635405607521534,
+     "clip_frac": 0.861328125,
+     "clip_at_bound_frac": 0.0023193359375,
+     "clip_shrink_mean": 0.8810454607009888,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.003318522125482559,
+     "rel_out_err_rtn": 0.004488837439566851,
+     "rel_out_err_awq_noclip": 0.0033166706562042236,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.001247713342308998,
+     "rel_out_err_rtn": 0.0015136190922930837,
+     "rel_out_err_awq_noclip": 0.001316921436227858,
+     "clip_frac": 0.631561279296875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9493788480758667,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.003213591407984495,
+     "rel_out_err_rtn": 0.004305565729737282,
+     "rel_out_err_awq_noclip": 0.00356791983358562,
+     "clip_frac": 0.7138773798942566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9390057325363159,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.005626237019896507,
+     "rel_out_err_rtn": 0.008667787536978722,
+     "rel_out_err_awq_noclip": 0.006406743545085192,
+     "clip_frac": 0.7686666250228882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9298042058944702,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.010488472878932953,
+     "rel_out_err_rtn": 0.01507614366710186,
+     "rel_out_err_awq_noclip": 0.011473746038973331,
+     "clip_frac": 0.7724100947380066,
+     "clip_at_bound_frac": 0.0032755534630268812,
+     "clip_shrink_mean": 0.9243654012680054,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "15": {
+   "kind": "attn",
+   "sec": 5.3,
+   "block_rel_mse": 0.007450353819876909,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.0018540500896051526,
+     "rel_out_err_rtn": 0.002155421767383814,
+     "rel_out_err_awq_noclip": 0.0018533574184402823,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.007393467240035534,
+     "rel_out_err_rtn": 0.0077057513408362865,
+     "rel_out_err_awq_noclip": 0.007389140781015158,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.010687803849577904,
+     "rel_out_err_rtn": 0.012870470993220806,
+     "rel_out_err_awq_noclip": 0.011583545245230198,
+     "clip_frac": 0.7332763671875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.940264880657196,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.019111713394522667,
+     "rel_out_err_rtn": 0.030344374477863312,
+     "rel_out_err_awq_noclip": 0.030344374477863312,
+     "clip_frac": 0.869842529296875,
+     "clip_at_bound_frac": 0.02508544921875,
+     "clip_shrink_mean": 0.8508163690567017,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0027296440675854683,
+     "rel_out_err_rtn": 0.0032946402207016945,
+     "rel_out_err_awq_noclip": 0.0029837123584002256,
+     "clip_frac": 0.7042948603630066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9423708319664001,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.006708835251629353,
+     "rel_out_err_rtn": 0.009898983873426914,
+     "rel_out_err_awq_noclip": 0.007590407971292734,
+     "clip_frac": 0.7698466181755066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9314083456993103,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.010097929276525974,
+     "rel_out_err_rtn": 0.013096893206238747,
+     "rel_out_err_awq_noclip": 0.0111637432128191,
+     "clip_frac": 0.7935689687728882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9229661822319031,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "16": {
+   "kind": "gdn",
+   "sec": 6.5,
+   "block_rel_mse": 0.004357438068836927,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.010466281324625015,
+     "rel_out_err_rtn": 0.015561645850539207,
+     "rel_out_err_awq_noclip": 0.015561645850539207,
+     "clip_frac": 0.86785888671875,
+     "clip_at_bound_frac": 0.004608154296875,
+     "clip_shrink_mean": 0.8733932375907898,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0023147016763687134,
+     "rel_out_err_rtn": 0.0026507300790399313,
+     "rel_out_err_awq_noclip": 0.002314391080290079,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0014623890165239573,
+     "rel_out_err_rtn": 0.0018073450773954391,
+     "rel_out_err_awq_noclip": 0.0015785305295139551,
+     "clip_frac": 0.689666748046875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9411895275115967,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0025034542195498943,
+     "rel_out_err_rtn": 0.0030714720487594604,
+     "rel_out_err_awq_noclip": 0.0027821441181004047,
+     "clip_frac": 0.7092387080192566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9410194158554077,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.006479247007519007,
+     "rel_out_err_rtn": 0.009468695148825645,
+     "rel_out_err_awq_noclip": 0.007458101492375135,
+     "clip_frac": 0.7815450429916382,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9286363124847412,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.009846524335443974,
+     "rel_out_err_rtn": 0.012542633339762688,
+     "rel_out_err_awq_noclip": 0.0108582628890872,
+     "clip_frac": 0.7968241572380066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9229387044906616,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "17": {
+   "kind": "gdn",
+   "sec": 6.9,
+   "block_rel_mse": 0.0030991104431450367,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.009882480837404728,
+     "rel_out_err_rtn": 0.014597075060009956,
+     "rel_out_err_awq_noclip": 0.014597075060009956,
+     "clip_frac": 0.88140869140625,
+     "clip_at_bound_frac": 0.00457763671875,
+     "clip_shrink_mean": 0.8596878051757812,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.002330017276108265,
+     "rel_out_err_rtn": 0.0026698887813836336,
+     "rel_out_err_awq_noclip": 0.0023293830454349518,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0019215117208659649,
+     "rel_out_err_rtn": 0.002478491049259901,
+     "rel_out_err_awq_noclip": 0.0021510631777346134,
+     "clip_frac": 0.72216796875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9362425804138184,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.0022215114440768957,
+     "rel_out_err_rtn": 0.0026652938686311245,
+     "rel_out_err_awq_noclip": 0.002458354225382209,
+     "clip_frac": 0.7169901728630066,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9404873847961426,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.006497131660580635,
+     "rel_out_err_rtn": 0.009266164153814316,
+     "rel_out_err_awq_noclip": 0.0074665481224656105,
+     "clip_frac": 0.7930908203125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9273408651351929,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.009755788370966911,
+     "rel_out_err_rtn": 0.012373792007565498,
+     "rel_out_err_awq_noclip": 0.01084054633975029,
+     "clip_frac": 0.7941793203353882,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9229092001914978,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "18": {
+   "kind": "gdn",
+   "sec": 7.1,
+   "block_rel_mse": 0.002854315098375082,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.009608075954020023,
+     "rel_out_err_rtn": 0.013665962032973766,
+     "rel_out_err_awq_noclip": 0.013665962032973766,
+     "clip_frac": 0.867523193359375,
+     "clip_at_bound_frac": 0.00396728515625,
+     "clip_shrink_mean": 0.8661864995956421,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0019745626486837864,
+     "rel_out_err_rtn": 0.002238534390926361,
+     "rel_out_err_awq_noclip": 0.0019739705603569746,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0018189663533121347,
+     "rel_out_err_rtn": 0.0023355281446129084,
+     "rel_out_err_awq_noclip": 0.0020452297758311033,
+     "clip_frac": 0.71160888671875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9382598400115967,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0021074640098959208,
+     "rel_out_err_rtn": 0.0025033773854374886,
+     "rel_out_err_awq_noclip": 0.00228829775005579,
+     "clip_frac": 0.710845947265625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9425992369651794,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0064684078097343445,
+     "rel_out_err_rtn": 0.009425890631973743,
+     "rel_out_err_awq_noclip": 0.007397802080959082,
+     "clip_frac": 0.7934672236442566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9287523031234741,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.45,
+     "rel_out_err": 0.008653019554913044,
+     "rel_out_err_rtn": 0.012258274480700493,
+     "rel_out_err_awq_noclip": 0.0096752243116498,
+     "clip_frac": 0.778076171875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9259548187255859,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "19": {
+   "kind": "attn",
+   "sec": 5.0,
+   "block_rel_mse": 0.004146585240960121,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.0021796172950416803,
+     "rel_out_err_rtn": 0.002455316949635744,
+     "rel_out_err_awq_noclip": 0.0021789753809571266,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.007723534479737282,
+     "rel_out_err_rtn": 0.007880977354943752,
+     "rel_out_err_awq_noclip": 0.007722914684563875,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.01030214224010706,
+     "rel_out_err_rtn": 0.010968811810016632,
+     "rel_out_err_awq_noclip": 0.010990992188453674,
+     "clip_frac": 0.648681640625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9535461664199829,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.012370913289487362,
+     "rel_out_err_rtn": 0.032735008746385574,
+     "rel_out_err_awq_noclip": 0.032735008746385574,
+     "clip_frac": 0.847808837890625,
+     "clip_at_bound_frac": 0.005889892578125,
+     "clip_shrink_mean": 0.8713607788085938,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0022250537294894457,
+     "rel_out_err_rtn": 0.002657797420397401,
+     "rel_out_err_awq_noclip": 0.0024388327728956938,
+     "clip_frac": 0.71148681640625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9429038763046265,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.006166920531541109,
+     "rel_out_err_rtn": 0.008806080557405949,
+     "rel_out_err_awq_noclip": 0.007030587177723646,
+     "clip_frac": 0.783172607421875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9311408400535583,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.008321046829223633,
+     "rel_out_err_rtn": 0.013451628386974335,
+     "rel_out_err_awq_noclip": 0.009442766197025776,
+     "clip_frac": 0.7926127314567566,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9240862131118774,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "20": {
+   "kind": "gdn",
+   "sec": 6.8,
+   "block_rel_mse": 0.002255037659779191,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.007306243292987347,
+     "rel_out_err_rtn": 0.010957075282931328,
+     "rel_out_err_awq_noclip": 0.010957075282931328,
+     "clip_frac": 0.859893798828125,
+     "clip_at_bound_frac": 0.006072998046875,
+     "clip_shrink_mean": 0.8671920299530029,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.002200306858867407,
+     "rel_out_err_rtn": 0.0024809713941067457,
+     "rel_out_err_awq_noclip": 0.0021998388692736626,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.0016318871639668941,
+     "rel_out_err_rtn": 0.00205297046341002,
+     "rel_out_err_awq_noclip": 0.0018504480831325054,
+     "clip_frac": 0.71429443359375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.93775475025177,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.00231795571744442,
+     "rel_out_err_rtn": 0.0029534860514104366,
+     "rel_out_err_awq_noclip": 0.002589569194242358,
+     "clip_frac": 0.7178141474723816,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.940637469291687,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.006272597704082727,
+     "rel_out_err_rtn": 0.009116540662944317,
+     "rel_out_err_awq_noclip": 0.007256289944052696,
+     "clip_frac": 0.7837321162223816,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9299124479293823,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.008880323730409145,
+     "rel_out_err_rtn": 0.011455749161541462,
+     "rel_out_err_awq_noclip": 0.009846065193414688,
+     "clip_frac": 0.78057861328125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9279370307922363,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "21": {
+   "kind": "gdn",
+   "sec": 6.3,
+   "block_rel_mse": 0.001856081304140389,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.00843404233455658,
+     "rel_out_err_rtn": 0.012703892774879932,
+     "rel_out_err_awq_noclip": 0.012703892774879932,
+     "clip_frac": 0.880462646484375,
+     "clip_at_bound_frac": 0.01226806640625,
+     "clip_shrink_mean": 0.85064697265625,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0021821879781782627,
+     "rel_out_err_rtn": 0.0025278034154325724,
+     "rel_out_err_awq_noclip": 0.0021811986807733774,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0016297631664201617,
+     "rel_out_err_rtn": 0.002132624154910445,
+     "rel_out_err_awq_noclip": 0.0018454637611284852,
+     "clip_frac": 0.710601806640625,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9401777982711792,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0023023709654808044,
+     "rel_out_err_rtn": 0.0028610273730009794,
+     "rel_out_err_awq_noclip": 0.0025407623033970594,
+     "clip_frac": 0.7154134511947632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9419867992401123,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.006132715847343206,
+     "rel_out_err_rtn": 0.008756794966757298,
+     "rel_out_err_awq_noclip": 0.0069981650449335575,
+     "clip_frac": 0.777435302734375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9324490427970886,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.008632330223917961,
+     "rel_out_err_rtn": 0.011751786805689335,
+     "rel_out_err_awq_noclip": 0.0096379229798913,
+     "clip_frac": 0.7760518789291382,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9285407066345215,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "22": {
+   "kind": "gdn",
+   "sec": 8.4,
+   "block_rel_mse": 0.0024445063900202513,
+   "linears": {
+    "linear_attn.out_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.00972255039960146,
+     "rel_out_err_rtn": 0.019022753462195396,
+     "rel_out_err_awq_noclip": 0.019022753462195396,
+     "clip_frac": 0.870025634765625,
+     "clip_at_bound_frac": 0.009521484375,
+     "clip_shrink_mean": 0.8562408685684204,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_qkv": {
+     "clipped": false,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0020948094315826893,
+     "rel_out_err_rtn": 0.0025250224862247705,
+     "rel_out_err_awq_noclip": 0.002094397321343422,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "linear_attn.in_proj_z": {
+     "clipped": true,
+     "awq_ratio": 0.25,
+     "rel_out_err": 0.0016281744465231895,
+     "rel_out_err_rtn": 0.002196103800088167,
+     "rel_out_err_awq_noclip": 0.0018744181143119931,
+     "clip_frac": 0.70843505859375,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9408751726150513,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.001987309427931905,
+     "rel_out_err_rtn": 0.00260903243906796,
+     "rel_out_err_awq_noclip": 0.002236421685665846,
+     "clip_frac": 0.7224935293197632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9402351379394531,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.3,
+     "rel_out_err": 0.004945747088640928,
+     "rel_out_err_rtn": 0.007172237616032362,
+     "rel_out_err_awq_noclip": 0.005738729145377874,
+     "clip_frac": 0.7753499746322632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9315564036369324,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.4,
+     "rel_out_err": 0.005859362427145243,
+     "rel_out_err_rtn": 0.011594860814511776,
+     "rel_out_err_awq_noclip": 0.00667970348149538,
+     "clip_frac": 0.7437337636947632,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9320308566093445,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  },
+  "23": {
+   "kind": "attn",
+   "sec": 6.0,
+   "block_rel_mse": 0.005209694616496563,
+   "linears": {
+    "self_attn.q_proj": {
+     "clipped": false,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.002091137459501624,
+     "rel_out_err_rtn": 0.002240590052679181,
+     "rel_out_err_awq_noclip": 0.0020901791285723448,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      4096,
+      2048
+     ]
+    },
+    "self_attn.k_proj": {
+     "clipped": false,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.013047033920884132,
+     "rel_out_err_rtn": 0.01373512763530016,
+     "rel_out_err_awq_noclip": 0.013047141022980213,
+     "clip_frac": 0.0,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 1.0,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.v_proj": {
+     "clipped": true,
+     "awq_ratio": 0.1,
+     "rel_out_err": 0.0013971857260912657,
+     "rel_out_err_rtn": 0.0016314501408487558,
+     "rel_out_err_awq_noclip": 0.00159668386913836,
+     "clip_frac": 0.71826171875,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9397643804550171,
+     "shape": [
+      512,
+      2048
+     ]
+    },
+    "self_attn.o_proj": {
+     "clipped": true,
+     "awq_ratio": null,
+     "rel_out_err": 0.013470692560076714,
+     "rel_out_err_rtn": 0.03449539840221405,
+     "rel_out_err_awq_noclip": 0.03449539840221405,
+     "clip_frac": 0.9144287109375,
+     "clip_at_bound_frac": 0.024139404296875,
+     "clip_shrink_mean": 0.814648449420929,
+     "shape": [
+      2048,
+      2048
+     ]
+    },
+    "mlp.gate_proj": {
+     "clipped": true,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.0014758239267393947,
+     "rel_out_err_rtn": 0.0020876936614513397,
+     "rel_out_err_awq_noclip": 0.0017847411800175905,
+     "clip_frac": 0.762237548828125,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9309592247009277,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.up_proj": {
+     "clipped": true,
+     "awq_ratio": 0.2,
+     "rel_out_err": 0.0029350880067795515,
+     "rel_out_err_rtn": 0.004287876654416323,
+     "rel_out_err_awq_noclip": 0.0035402867943048477,
+     "clip_frac": 0.78851318359375,
+     "clip_at_bound_frac": 1.0172526344831567e-05,
+     "clip_shrink_mean": 0.9261817336082458,
+     "shape": [
+      6144,
+      2048
+     ]
+    },
+    "mlp.down_proj": {
+     "clipped": true,
+     "awq_ratio": 0.35,
+     "rel_out_err": 0.0018253312446177006,
+     "rel_out_err_rtn": 0.0062760221771895885,
+     "rel_out_err_awq_noclip": 0.002088298089802265,
+     "clip_frac": 0.6908366084098816,
+     "clip_at_bound_frac": 0.0,
+     "clip_shrink_mean": 0.9276002645492554,
+     "shape": [
+      2048,
+      6144
+     ]
+    }
+   }
+  }
+ },
+ "sec_total": 178.2,
+ "path": "/SSD/huggingface/actquant_E-0095/qweights/q35_2b/w4-awqclipstd/w4.safetensors",
+ "n_linears": 150,
+ "bytes_file": 2743091336,
+ "clip_counts_by_type": {
+  "out_proj": {
+   "clipped": 18,
+   "unclipped": 0
+  },
+  "in_proj_qkv": {
+   "clipped": 0,
+   "unclipped": 18
+  },
+  "in_proj_z": {
+   "clipped": 18,
+   "unclipped": 0
+  },
+  "gate_proj": {
+   "clipped": 24,
+   "unclipped": 0
+  },
+  "up_proj": {
+   "clipped": 24,
+   "unclipped": 0
+  },
+  "down_proj": {
+   "clipped": 24,
+   "unclipped": 0
+  },
+  "q_proj": {
+   "clipped": 0,
+   "unclipped": 6
+  },
+  "k_proj": {
+   "clipped": 0,
+   "unclipped": 6
+  },
+  "v_proj": {
+   "clipped": 6,
+   "unclipped": 0
+  },
+  "o_proj": {
+   "clipped": 6,
+   "unclipped": 0
+  }
+ },
+ "n_clipped": 120
+}

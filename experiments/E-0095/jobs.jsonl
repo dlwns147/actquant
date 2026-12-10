@@ -1,0 +1,37 @@
+{"run_id": "E-0095-build-hyb", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T13:18:02+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-build-hyb.log", "cmd": "bash code/build.sh q35_4b && bash code/build.sh q35_2b", "code_rev": "cff12dac82a3f296", "status": "running"}
+{"run_id": "E-0095-build-dense", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T13:18:02+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-build-dense.log", "cmd": "bash code/build.sh q3_4b && bash code/build.sh q3_17b", "code_rev": "cff12dac82a3f296", "status": "running"}
+{"run_id": "E-0095-build-hyb", "event": "submitted", "pid": 582925, "host": "163f1ef530de"}
+{"run_id": "E-0095-build-dense", "event": "submitted", "pid": 582928, "host": "163f1ef530de"}
+{"run_id": "E-0095-build-hyb", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796908705}
+{"run_id": "E-0095-build-dense", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796908705}
+{"run_id": "E-0095-build-dense", "event": "end", "status": "failed", "rc": 143, "note": "killed by the executor: picked GPU 6 at the same moment as E-0095-build-hyb (race in waitgpu); relaunched as E-0095-build-dense2 with a lock", "end": 1796908742}
+{"run_id": "E-0095-build-dense2", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T13:19:02+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-build-dense2.log", "cmd": "bash code/build.sh q3_4b && bash code/build.sh q3_17b", "code_rev": "a597ea5a5f8fe8e2", "status": "running"}
+{"run_id": "E-0095-build-dense2", "event": "submitted", "pid": 584328, "host": "163f1ef530de"}
+{"run_id": "E-0095-build-hyb", "event": "end", "status": "done", "rc": 0, "start": 1796908705, "end": 1796909585}
+{"run_id": "E-0095-smoke-hyb", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T13:33:37+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-smoke-hyb.log", "cmd": "bash code/smoke.sh q35_4b q35_2b", "code_rev": "4c405139031f6224", "status": "running"}
+{"run_id": "E-0095-smoke-hyb", "event": "submitted", "pid": 588880, "host": "163f1ef530de"}
+{"run_id": "E-0095-build-dense2", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796909732}
+{"run_id": "E-0095-build-dense2", "event": "end", "status": "done", "rc": 0, "start": 1796909732, "end": 1796910510}
+{"run_id": "E-0095-smoke-dense", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T13:49:04+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-smoke-dense.log", "cmd": "bash code/smoke.sh q3_4b q3_17b", "code_rev": "4c405139031f6224", "status": "running"}
+{"run_id": "E-0095-smoke-dense", "event": "submitted", "pid": 592135, "host": "163f1ef530de"}
+{"run_id": "E-0095-smoke-hyb", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796910842}
+{"run_id": "E-0095-smoke-hyb", "event": "end", "status": "done", "rc": 0, "start": 1796910842, "end": 1796911095}
+{"run_id": "E-0095-smoke-hyb2", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:00:58+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-smoke-hyb2.log", "cmd": "bash code/smoke.sh q35_4b q35_2b", "code_rev": "fcb3d35d88a5f5b7", "status": "running"}
+{"run_id": "E-0095-smoke-hyb2", "event": "submitted", "pid": 594520, "host": "163f1ef530de"}
+{"run_id": "E-0095-smoke-dense", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796911308}
+{"run_id": "E-0095-smoke-dense2", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:02:13+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-smoke-dense2.log", "cmd": "bash code/smoke.sh q3_4b q3_17b", "code_rev": "5ec418d4c11ea08f", "status": "running"}
+{"run_id": "E-0095-smoke-dense2", "event": "submitted", "pid": 595173, "host": "163f1ef530de"}
+{"run_id": "E-0095-smoke-dense", "event": "end", "status": "failed", "rc": 1, "start": 1796911308, "end": 1796911428}
+{"run_id": "E-0095-smoke-hyb2", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796911450}
+{"run_id": "E-0095-smoke-hyb2", "event": "end", "status": "done", "rc": 0, "start": 1796911450, "end": 1796911671}
+{"run_id": "E-0095-smoke-dense2", "event": "gpu", "gpu_ids": "4", "where": "local:gpu4", "t": 1796911915}
+{"run_id": "E-0095-smoke-dense2", "event": "end", "status": "done", "rc": 0, "start": 1796911915, "end": 1796912088}
+{"run_id": "E-0095-smoke2", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:15:16+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-smoke2.log", "cmd": "bash code/smoke2.sh", "code_rev": "9a55032d9ced2d2c", "status": "running"}
+{"run_id": "E-0095-smoke2", "event": "submitted", "pid": 599340, "host": "163f1ef530de"}
+{"run_id": "E-0095-smoke2", "event": "gpu", "gpu_ids": "4", "where": "local:gpu4", "t": 1796912139}
+{"run_id": "E-0095-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1796912139, "end": 1796912259}
+{"run_id": "E-0095-pilot-hyb", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:17:58+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-pilot-hyb.log", "cmd": "bash code/pilot.sh q35_4b q35_2b", "code_rev": "502a54c235389b3f", "status": "running"}
+{"run_id": "E-0095-pilot-hyb", "event": "submitted", "pid": 600807, "host": "163f1ef530de"}
+{"run_id": "E-0095-pilot-dense", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:17:59+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-pilot-dense.log", "cmd": "bash code/pilot.sh q3_4b q3_17b", "code_rev": "502a54c235389b3f", "status": "running"}
+{"run_id": "E-0095-pilot-dense", "event": "submitted", "pid": 600862, "host": "163f1ef530de"}
+{"run_id": "E-0095-pilot-hyb", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796912301}

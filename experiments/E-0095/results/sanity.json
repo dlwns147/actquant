@@ -1,0 +1,492 @@
+{
+ "q35_4b": {
+  "n_linears": 200,
+  "n_linears_clip": 200,
+  "clip_counts_awqonly": {
+   "out_proj": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "in_proj_qkv": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "in_proj_z": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "gate_proj": {
+    "clipped": 0,
+    "unclipped": 32
+   },
+   "up_proj": {
+    "clipped": 0,
+    "unclipped": 32
+   },
+   "down_proj": {
+    "clipped": 0,
+    "unclipped": 32
+   },
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   },
+   "v_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   },
+   "o_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   }
+  },
+  "clip_counts_awqclipstd": {
+   "out_proj": {
+    "clipped": 24,
+    "unclipped": 0
+   },
+   "in_proj_qkv": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "in_proj_z": {
+    "clipped": 24,
+    "unclipped": 0
+   },
+   "gate_proj": {
+    "clipped": 32,
+    "unclipped": 0
+   },
+   "up_proj": {
+    "clipped": 32,
+    "unclipped": 0
+   },
+   "down_proj": {
+    "clipped": 32,
+    "unclipped": 0
+   },
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 8
+   },
+   "v_proj": {
+    "clipped": 8,
+    "unclipped": 0
+   },
+   "o_proj": {
+    "clipped": 8,
+    "unclipped": 0
+   }
+  },
+  "problems": [],
+  "tensors_equal_vs_different_by_type": {
+   "in_proj_qkv": [
+    1,
+    23
+   ],
+   "in_proj_z": [
+    0,
+    24
+   ],
+   "out_proj": [
+    0,
+    24
+   ],
+   "down_proj": [
+    0,
+    32
+   ],
+   "gate_proj": [
+    0,
+    32
+   ],
+   "up_proj": [
+    0,
+    32
+   ],
+   "k_proj": [
+    0,
+    8
+   ],
+   "o_proj": [
+    0,
+    8
+   ],
+   "q_proj": [
+    0,
+    8
+   ],
+   "v_proj": [
+    0,
+    8
+   ]
+  },
+  "layer0_equal_by_type": {
+   "in_proj_qkv": true,
+   "in_proj_z": false,
+   "out_proj": false,
+   "down_proj": false,
+   "gate_proj": false,
+   "up_proj": false
+  },
+  "dtype": "torch.bfloat16"
+ },
+ "q35_2b": {
+  "n_linears": 150,
+  "n_linears_clip": 150,
+  "clip_counts_awqonly": {
+   "out_proj": {
+    "clipped": 0,
+    "unclipped": 18
+   },
+   "in_proj_qkv": {
+    "clipped": 0,
+    "unclipped": 18
+   },
+   "in_proj_z": {
+    "clipped": 0,
+    "unclipped": 18
+   },
+   "gate_proj": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "up_proj": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "down_proj": {
+    "clipped": 0,
+    "unclipped": 24
+   },
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   },
+   "v_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   },
+   "o_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   }
+  },
+  "clip_counts_awqclipstd": {
+   "out_proj": {
+    "clipped": 18,
+    "unclipped": 0
+   },
+   "in_proj_qkv": {
+    "clipped": 0,
+    "unclipped": 18
+   },
+   "in_proj_z": {
+    "clipped": 18,
+    "unclipped": 0
+   },
+   "gate_proj": {
+    "clipped": 24,
+    "unclipped": 0
+   },
+   "up_proj": {
+    "clipped": 24,
+    "unclipped": 0
+   },
+   "down_proj": {
+    "clipped": 24,
+    "unclipped": 0
+   },
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 6
+   },
+   "v_proj": {
+    "clipped": 6,
+    "unclipped": 0
+   },
+   "o_proj": {
+    "clipped": 6,
+    "unclipped": 0
+   }
+  },
+  "problems": [],
+  "tensors_equal_vs_different_by_type": {
+   "in_proj_qkv": [
+    1,
+    17
+   ],
+   "in_proj_z": [
+    0,
+    18
+   ],
+   "out_proj": [
+    0,
+    18
+   ],
+   "down_proj": [
+    0,
+    24
+   ],
+   "gate_proj": [
+    0,
+    24
+   ],
+   "up_proj": [
+    0,
+    24
+   ],
+   "k_proj": [
+    0,
+    6
+   ],
+   "o_proj": [
+    0,
+    6
+   ],
+   "q_proj": [
+    0,
+    6
+   ],
+   "v_proj": [
+    0,
+    6
+   ]
+  },
+  "layer0_equal_by_type": {
+   "in_proj_qkv": true,
+   "in_proj_z": false,
+   "out_proj": false,
+   "down_proj": false,
+   "gate_proj": false,
+   "up_proj": false
+  },
+  "dtype": "torch.bfloat16"
+ },
+ "q3_4b": {
+  "n_linears": 252,
+  "n_linears_clip": 252,
+  "clip_counts_awqonly": {
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "v_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "o_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "gate_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "up_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "down_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   }
+  },
+  "clip_counts_awqclipstd": {
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 36
+   },
+   "v_proj": {
+    "clipped": 36,
+    "unclipped": 0
+   },
+   "o_proj": {
+    "clipped": 36,
+    "unclipped": 0
+   },
+   "gate_proj": {
+    "clipped": 36,
+    "unclipped": 0
+   },
+   "up_proj": {
+    "clipped": 36,
+    "unclipped": 0
+   },
+   "down_proj": {
+    "clipped": 36,
+    "unclipped": 0
+   }
+  },
+  "problems": [],
+  "tensors_equal_vs_different_by_type": {
+   "down_proj": [
+    0,
+    36
+   ],
+   "gate_proj": [
+    0,
+    36
+   ],
+   "up_proj": [
+    0,
+    36
+   ],
+   "k_proj": [
+    1,
+    35
+   ],
+   "o_proj": [
+    0,
+    36
+   ],
+   "q_proj": [
+    1,
+    35
+   ],
+   "v_proj": [
+    0,
+    36
+   ]
+  },
+  "layer0_equal_by_type": {
+   "down_proj": false,
+   "gate_proj": false,
+   "up_proj": false,
+   "k_proj": true,
+   "o_proj": false,
+   "q_proj": true,
+   "v_proj": false
+  },
+  "dtype": "torch.bfloat16"
+ },
+ "q3_17b": {
+  "n_linears": 196,
+  "n_linears_clip": 196,
+  "clip_counts_awqonly": {
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "v_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "o_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "gate_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "up_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "down_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   }
+  },
+  "clip_counts_awqclipstd": {
+   "q_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "k_proj": {
+    "clipped": 0,
+    "unclipped": 28
+   },
+   "v_proj": {
+    "clipped": 28,
+    "unclipped": 0
+   },
+   "o_proj": {
+    "clipped": 28,
+    "unclipped": 0
+   },
+   "gate_proj": {
+    "clipped": 28,
+    "unclipped": 0
+   },
+   "up_proj": {
+    "clipped": 28,
+    "unclipped": 0
+   },
+   "down_proj": {
+    "clipped": 28,
+    "unclipped": 0
+   }
+  },
+  "problems": [],
+  "tensors_equal_vs_different_by_type": {
+   "down_proj": [
+    0,
+    28
+   ],
+   "gate_proj": [
+    0,
+    28
+   ],
+   "up_proj": [
+    0,
+    28
+   ],
+   "k_proj": [
+    1,
+    27
+   ],
+   "o_proj": [
+    0,
+    28
+   ],
+   "q_proj": [
+    1,
+    27
+   ],
+   "v_proj": [
+    0,
+    28
+   ]
+  },
+  "layer0_equal_by_type": {
+   "down_proj": false,
+   "gate_proj": false,
+   "up_proj": false,
+   "k_proj": true,
+   "o_proj": false,
+   "q_proj": true,
+   "v_proj": false
+  },
+  "dtype": "torch.bfloat16"
+ }
+}
