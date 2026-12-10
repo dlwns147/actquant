@@ -1,0 +1,35 @@
+prompt tokens {'max': 499, 'mean': 94.61, 'p_rounded': 512}
+
+== reading A_n16384 (n = 16384)
+ T_hi 6.3766 GiB | arm1 w4kv4 slack 0 | W4+KV2 fits True | arm4 same as arm 1 (W4 fixed and every layer already at the top K | arm5 same as arm 1 (uniform W4 + KV4 fits: zero downgrades)
+     arm6 {'s': 15872, 'peak_bytes': 6846797824, 'slack_bytes': 0, 'status': 'distinct: switch KV4 -> KV2 after 15872 generated tokens', 'needs': 'engine support for the one-time re-quantization of the cache at s (not in engine85)'} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4883376736, 'slack_bytes': 1963421088}, 'idx3 (4.750 GiB)': {'bytes': 5100253664, 'slack_bytes': 1746544160}, 'idx5 (4.953 GiB)': {'bytes': 5318218624, 'slack_bytes': 1528579200}, 'idx7 (5.155 GiB)': {'bytes': 5535126336, 'slack_bytes': 1311671488}, 'idx9 (5.357 GiB)': {'bytes': 5752024832, 'slack_bytes': 1094772992}, 'idx11 (5.559 GiB)': {'bytes': 5968879744, 'slack_bytes': 877918080}, 'idx13 (5.762 GiB)': {'bytes': 6186885792, 'slack_bytes': 659912032}, 'idx15 (5.964 GiB)': {'bytes': 6403749408, 'slack_bytes': 443048416}, 'idx17 (6.165 GiB)': {'bytes': 6619593376, 'slack_bytes': 227204448}, 'idx19 (6.368 GiB)': {'bytes': 6736369696, 'slack_bytes': 110428128}}
+     grid stored {'5.155 (row 344)': {'bytes': 5533326336, 'slack_bytes': 1313471488}, '5.762 (row 89)': {'bytes': 6175729248, 'slack_bytes': 671068576}}
+     min KV (fixed W): {'W4': (6.0977, 5.9342), 'W3': (5.2891, 5.1256), 'W2': (4.4805, 4.317)}
+ T_mid 6.2371 GiB | arm1 w4kv3 slack 0 | W4+KV2 fits True | arm4 distinct (needs the per-layer K / V sensitivity ranking: a G | arm5 same as arm 1 (uniform W4 + KV3 fits: zero downgrades)
+     arm6 {'s': 12032, 'peak_bytes': 6696392704, 'slack_bytes': 663552, 'status': 'distinct: switch KV4 -> KV2 after 12032 generated tokens', 'needs': 'engine support for the one-time re-quantization of the cache at s (not in engine85)'} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4883376736, 'slack_bytes': 1813679520}, 'idx3 (4.750 GiB)': {'bytes': 5100253664, 'slack_bytes': 1596802592}, 'idx5 (4.953 GiB)': {'bytes': 5318218624, 'slack_bytes': 1378837632}, 'idx7 (5.155 GiB)': {'bytes': 5535126336, 'slack_bytes': 1161929920}, 'idx9 (5.357 GiB)': {'bytes': 5752024832, 'slack_bytes': 945031424}, 'idx11 (5.559 GiB)': {'bytes': 5968879744, 'slack_bytes': 728176512}, 'idx13 (5.762 GiB)': {'bytes': 6186885792, 'slack_bytes': 510170464}, 'idx15 (5.964 GiB)': {'bytes': 6403749408, 'slack_bytes': 293306848}, 'idx17 (6.165 GiB)': {'bytes': 6619593376, 'slack_bytes': 77462880}}
+     grid stored {'5.155 (row 344)': {'bytes': 5533326336, 'slack_bytes': 1163729920}, '5.762 (row 89)': {'bytes': 6175729248, 'slack_bytes': 521327008}}
+     min KV (fixed W): {'W4': (6.0977, 5.9342), 'W3': (5.2891, 5.1256), 'W2': (4.4805, 4.317)}
+ T_lo 5.1550 GiB | arm1 None slack None | W4+KV2 fits False | arm4 infeasible (W3 + KV2 everywhere, no pruning in the arm space | arm5 infeasible (every layer W3 + KV2 still exceeds the tier; the
+     arm6 {'status': 'infeasible (s = 0: W4 + KV2(p+L) exceeds the tier)', 'w4kv2_peak_gib': 6.107549667358398} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4883376736, 'slack_bytes': 651762366}, 'idx3 (4.750 GiB)': {'bytes': 5100253664, 'slack_bytes': 434885438}, 'idx5 (4.953 GiB)': {'bytes': 5318218624, 'slack_bytes': 216920478}, 'idx7 (5.155 GiB)': {'bytes': 5535126336, 'slack_bytes': 12766}}
+     grid stored {'5.155 (row 344)': {'bytes': 5533326336, 'slack_bytes': 1812766}}
+     min KV (fixed W): {'W4': (6.0977, 5.9342), 'W3': (5.2891, 5.1256), 'W2': (4.4805, 4.317)}
+
+== reading B_n16384+p (n = 16896)
+ T_hi 6.3953 GiB | arm1 w4kv4 slack 0 | W4+KV2 fits True | arm4 same as arm 1 (W4 fixed and every layer already at the top K | arm5 same as arm 1 (uniform W4 + KV4 fits: zero downgrades)
+     arm6 {'s': 16384, 'peak_bytes': 6866851840, 'slack_bytes': 0, 'status': 'same as static W4+KV4 (s >= L, reused)', 'needs': 'engine support for the one-time re-quantization of the cache at s (not in engine85)'} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4891169376, 'slack_bytes': 1975682464}, 'idx3 (4.750 GiB)': {'bytes': 5109365216, 'slack_bytes': 1757486624}, 'idx5 (4.953 GiB)': {'bytes': 5327729536, 'slack_bytes': 1539122304}, 'idx7 (5.155 GiB)': {'bytes': 5545100096, 'slack_bytes': 1321751744}, 'idx9 (5.357 GiB)': {'bytes': 5763051264, 'slack_bytes': 1103800576}, 'idx11 (5.559 GiB)': {'bytes': 5981061248, 'slack_bytes': 885790592}, 'idx13 (5.762 GiB)': {'bytes': 6200113824, 'slack_bytes': 666738016}, 'idx15 (5.964 GiB)': {'bytes': 6418099744, 'slack_bytes': 448752096}, 'idx17 (6.165 GiB)': {'bytes': 6635049632, 'slack_bytes': 231802208}, 'idx19 (6.368 GiB)': {'bytes': 6753308704, 'slack_bytes': 113543136}}
+     grid stored {'5.155 (row 344)': {'bytes': 5543877632, 'slack_bytes': 1322974208}, '5.762 (row 89)': {'bytes': 6190403168, 'slack_bytes': 676448672}}
+     min KV (fixed W): {'W4': (6.1075, 5.9391), 'W3': (5.299, 5.1305), 'W2': (4.4904, 4.3219)}
+ T_mid 6.2514 GiB | arm1 w4kv3 slack 0 | W4+KV2 fits True | arm4 distinct (needs the per-layer K / V sensitivity ranking: a G | arm5 same as arm 1 (uniform W4 + KV3 fits: zero downgrades)
+     arm6 {'s': 12416, 'peak_bytes': 6711433216, 'slack_bytes': 958464, 'status': 'distinct: switch KV4 -> KV2 after 12416 generated tokens', 'needs': 'engine support for the one-time re-quantization of the cache at s (not in engine85)'} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4891169376, 'slack_bytes': 1821222304}, 'idx3 (4.750 GiB)': {'bytes': 5109365216, 'slack_bytes': 1603026464}, 'idx5 (4.953 GiB)': {'bytes': 5327729536, 'slack_bytes': 1384662144}, 'idx7 (5.155 GiB)': {'bytes': 5545100096, 'slack_bytes': 1167291584}, 'idx9 (5.357 GiB)': {'bytes': 5763051264, 'slack_bytes': 949340416}, 'idx11 (5.559 GiB)': {'bytes': 5981061248, 'slack_bytes': 731330432}, 'idx13 (5.762 GiB)': {'bytes': 6200113824, 'slack_bytes': 512277856}, 'idx15 (5.964 GiB)': {'bytes': 6418099744, 'slack_bytes': 294291936}, 'idx17 (6.165 GiB)': {'bytes': 6635049632, 'slack_bytes': 77342048}}
+     grid stored {'5.155 (row 344)': {'bytes': 5543877632, 'slack_bytes': 1168514048}, '5.762 (row 89)': {'bytes': 6190403168, 'slack_bytes': 521988512}}
+     min KV (fixed W): {'W4': (6.1075, 5.9391), 'W3': (5.299, 5.1305), 'W2': (4.4904, 4.3219)}
+ T_lo 5.1550 GiB | arm1 None slack None | W4+KV2 fits False | arm4 infeasible (W3 + KV2 everywhere, no pruning in the arm space | arm5 infeasible (every layer W3 + KV2 still exceeds the tier; the
+     arm6 {'status': 'infeasible (s = 0: W4 + KV2(p+L) exceeds the tier)', 'w4kv2_peak_gib': 6.107549667358398} 
+     knap stored {'idx1 (4.548 GiB)': {'bytes': 4891169376, 'slack_bytes': 643969726}, 'idx3 (4.750 GiB)': {'bytes': 5109365216, 'slack_bytes': 425773886}, 'idx5 (4.953 GiB)': {'bytes': 5327729536, 'slack_bytes': 207409566}}
+     grid stored {}
+     min KV (fixed W): {'W4': (6.1075, 5.9391), 'W3': (5.299, 5.1305), 'W2': (4.4904, 4.3219)}

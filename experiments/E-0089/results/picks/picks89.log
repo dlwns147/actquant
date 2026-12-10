@@ -1,0 +1,12 @@
+u_mid uniform 5.1547 GiB slack 0.27 MiB w3_k2g128p48_v2g64p64 (tie at equal memory: ['w3_k2g64p64_v2g128p48', 'w3_k2g128p48_v2g64p64'])
+   fewer bits than uniform B_mid: None
+   fewer bits than W4+KV2: {'W self_attn.q_proj 3b': 36, 'W self_attn.k_proj 3b': 36, 'W self_attn.v_proj 3b': 36, 'W self_attn.o_proj 3b': 36, 'W mlp.gate_proj 3b': 36, 'W mlp.up_proj 3b': 36, 'W mlp.down_proj 3b': 36, 'K prune48': 36, 'V prune64': 36}
+knap_mid knapsack 5.1550 GiB slack 0.01 MiB save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv#idx=7
+   fewer bits than uniform B_mid: {'W mlp.down_proj 2b': 9, 'W mlp.gate_proj 2b': 17, 'W mlp.up_proj 2b': 9, 'K prune64': 11}
+   fewer bits than W4+KV2: {'W mlp.down_proj 2b': 9, 'W mlp.down_proj 3b': 27, 'W mlp.gate_proj 2b': 17, 'W mlp.gate_proj 3b': 18, 'W mlp.up_proj 2b': 9, 'W mlp.up_proj 3b': 27, 'W self_attn.k_proj 3b': 4, 'W self_attn.o_proj 3b': 21, 'W self_attn.q_proj 3b': 23, 'W self_attn.v_proj 3b': 2, 'K prune64': 11, 'K prune16': 6, 'K prune48': 10, 'K prune32': 7, 'V prune64': 2, 'V prune48': 2, 'V prune16': 5, 'V prune32': 4}
+grid_mid grid 5.1533 GiB slack 1.73 MiB E-0023/results/prep/cfg_grid344.json (hard-cap grid row 344)
+   fewer bits than uniform B_mid: {'W self_attn.q_proj 2b': 1, 'W self_attn.o_proj 2b': 2, 'W mlp.gate_proj 2b': 15, 'W mlp.up_proj 2b': 15, 'W mlp.down_proj 2b': 12, 'K prune64': 14}
+   fewer bits than W4+KV2: {'W self_attn.q_proj 3b': 14, 'W self_attn.q_proj 2b': 1, 'W self_attn.k_proj 3b': 3, 'W self_attn.v_proj 3b': 2, 'W self_attn.o_proj 3b': 13, 'W self_attn.o_proj 2b': 2, 'W mlp.gate_proj 2b': 15, 'W mlp.gate_proj 3b': 20, 'W mlp.up_proj 3b': 21, 'W mlp.up_proj 2b': 15, 'W mlp.down_proj 3b': 24, 'W mlp.down_proj 2b': 12, 'K prune64': 14, 'K prune16': 6, 'K prune32': 3, 'K prune48': 2, 'V prune64': 6, 'V prune48': 2, 'V prune32': 1, 'V prune16': 2}
+stored knapsack finals under B_hi: [(1, '4.548', 1586.9), (3, '4.750', 1380.0), (5, '4.953', 1172.2), (7, '5.155', 965.3), (9, '5.357', 758.4), (11, '5.559', 551.6), (13, '5.762', 343.7), (15, '5.964', 136.9)]
+stored grid row 89 (5.762): 354.4 MiB under B_hi
+stored knapsack finals under B_lo: []

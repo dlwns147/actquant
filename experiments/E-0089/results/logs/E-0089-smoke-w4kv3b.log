@@ -1,0 +1,23 @@
+START 1796895669 163f1ef530de GPUS=6
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2502  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:04,  6.14it/s]Loading weights:   1%|          | 2/399 [00:00<01:09,  5.72it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 48.06it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 68.77it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 98.77it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 108.01it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:03, 109.03it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 110.08it/s]Loading weights:  25%|██▍       | 98/399 [00:01<00:02, 121.59it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 128.79it/s]Loading weights:  32%|███▏      | 128/399 [00:01<00:02, 119.30it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 128.72it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 126.62it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 115.75it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 128.79it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 121.63it/s]Loading weights:  54%|█████▍    | 215/399 [00:02<00:01, 122.07it/s]Loading weights:  58%|█████▊    | 232/399 [00:02<00:01, 134.90it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 133.55it/s]Loading weights:  65%|██████▌   | 260/399 [00:02<00:01, 125.88it/s]Loading weights:  69%|██████▉   | 277/399 [00:02<00:00, 137.27it/s]Loading weights:  73%|███████▎  | 291/399 [00:02<00:00, 127.62it/s]Loading weights:  76%|███████▋  | 305/399 [00:02<00:00, 126.44it/s]Loading weights:  80%|████████  | 320/399 [00:02<00:00, 130.83it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 127.77it/s]Loading weights:  87%|████████▋ | 347/399 [00:03<00:00, 115.57it/s]Loading weights:  91%|█████████ | 364/399 [00:03<00:00, 127.83it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 129.02it/s]Loading weights:  98%|█████████▊| 392/399 [00:03<00:00, 123.19it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 116.35it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 89.52it/s]pseudo weight quantization...: 20it [00:00, 95.89it/s]pseudo weight quantization...: 30it [00:00, 95.52it/s]pseudo weight quantization...: 36it [00:00, 94.36it/s]
+[e89] w4kv3 ready 12s memory_bytes 6697056256 weights+other 15.3 GiB
+[e85] step 500 active 3 queue 0 maxlen 751 tok 1500 92 tok/s
+[e85] step 1000 active 3 queue 0 maxlen 1251 tok 3000 93 tok/s
+[e85] step 1500 active 3 queue 0 maxlen 1751 tok 4500 93 tok/s
+[e85] step 2000 active 3 queue 0 maxlen 2251 tok 6000 93 tok/s
+[e85] step 2500 active 3 queue 0 maxlen 2751 tok 7500 93 tok/s
+[e85] step 3000 active 2 queue 0 maxlen 3173 tok 8621 90 tok/s
+[e85] step 3500 active 2 queue 0 maxlen 3673 tok 9621 86 tok/s
+[e85] step 4000 active 2 queue 0 maxlen 4173 tok 10621 83 tok/s
+[e85] step 4500 active 2 queue 0 maxlen 4673 tok 11621 81 tok/s
+[e85] step 5000 active 2 queue 0 maxlen 5173 tok 12621 79 tok/s
+[e85] step 5500 active 1 queue 0 maxlen 5573 tok 13614 77 tok/s
+[e85] endpoint: 5809 steps 13923 tokens 186s
+[e89] w4kv3 shard 0/1 finished 3 items 198s
+EXIT 0 1796895870

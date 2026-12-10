@@ -1,45 +1,54 @@
-{"metric": "acc", "group": "fp16", "unit": "smoke|687", "value": 1.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
-{"metric": "cap", "group": "fp16", "unit": "smoke|687", "value": 0.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
-{"metric": "tokens", "group": "fp16", "unit": "smoke|687", "value": 4029, "by": {"budget": "shared", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
-{"metric": "acc", "group": "fp16", "unit": "smoke|4008", "value": 1.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "cap", "group": "fp16", "unit": "smoke|4008", "value": 0.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "tokens", "group": "fp16", "unit": "smoke|4008", "value": 5670, "by": {"budget": "shared", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "acc", "group": "fp16", "unit": "smoke|7335", "value": 1.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "cap", "group": "fp16", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "shared", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "tokens", "group": "fp16", "unit": "smoke|7335", "value": 7076, "by": {"budget": "shared", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "acc", "group": "w4kv2", "unit": "smoke|687", "value": 1.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "cap", "group": "w4kv2", "unit": "smoke|687", "value": 0.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "tokens", "group": "w4kv2", "unit": "smoke|687", "value": 1849, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "acc", "group": "w4kv2", "unit": "smoke|7335", "value": 1.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "cap", "group": "w4kv2", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "tokens", "group": "w4kv2", "unit": "smoke|7335", "value": 4587, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "acc", "group": "w4kv2", "unit": "smoke|4008", "value": 1.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "cap", "group": "w4kv2", "unit": "smoke|4008", "value": 0.0, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "tokens", "group": "w4kv2", "unit": "smoke|4008", "value": 6630, "by": {"budget": "B_hi", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "acc", "group": "u_mid", "unit": "smoke|687", "value": 1.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "cap", "group": "u_mid", "unit": "smoke|687", "value": 0.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "tokens", "group": "u_mid", "unit": "smoke|687", "value": 1133, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 3", "subject": "algebra"}}
-{"metric": "acc", "group": "u_mid", "unit": "smoke|4008", "value": 1.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "cap", "group": "u_mid", "unit": "smoke|4008", "value": 0.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "tokens", "group": "u_mid", "unit": "smoke|4008", "value": 4468, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "acc", "group": "u_mid", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "cap", "group": "u_mid", "unit": "smoke|7335", "value": 1.0, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "tokens", "group": "u_mid", "unit": "smoke|7335", "value": 16384, "by": {"budget": "B_mid", "rule": "uniform", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "acc", "group": "knap_mid", "unit": "smoke|687", "value": 1.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
-{"metric": "cap", "group": "knap_mid", "unit": "smoke|687", "value": 0.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
-{"metric": "tokens", "group": "knap_mid", "unit": "smoke|687", "value": 2375, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
-{"metric": "acc", "group": "knap_mid", "unit": "smoke|4008", "value": 1.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "cap", "group": "knap_mid", "unit": "smoke|4008", "value": 0.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "tokens", "group": "knap_mid", "unit": "smoke|4008", "value": 5129, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "acc", "group": "knap_mid", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "cap", "group": "knap_mid", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "tokens", "group": "knap_mid", "unit": "smoke|7335", "value": 6665, "by": {"budget": "B_mid", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "acc", "group": "grid_mid", "unit": "smoke|687", "value": 1.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
-{"metric": "cap", "group": "grid_mid", "unit": "smoke|687", "value": 0.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
-{"metric": "tokens", "group": "grid_mid", "unit": "smoke|687", "value": 1951, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
-{"metric": "acc", "group": "grid_mid", "unit": "smoke|4008", "value": 1.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "cap", "group": "grid_mid", "unit": "smoke|4008", "value": 0.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "tokens", "group": "grid_mid", "unit": "smoke|4008", "value": 4466, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
-{"metric": "acc", "group": "grid_mid", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "cap", "group": "grid_mid", "unit": "smoke|7335", "value": 0.0, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}
-{"metric": "tokens", "group": "grid_mid", "unit": "smoke|7335", "value": 13566, "by": {"budget": "B_mid", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "fp16", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "fp16", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "fp16", "unit": "smoke|687", "value": 4029, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "fp16", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "fp16", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "fp16", "unit": "smoke|4008", "value": 5670, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "fp16", "unit": "smoke|7335", "value": 1.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "fp16", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "fp16", "unit": "smoke|7335", "value": 7076, "by": {"tiers": "reference", "rule": "fp16", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "w4kv4", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "w4kv4", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "smoke|687", "value": 3661, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "w4kv4", "unit": "smoke|7335", "value": 1.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "w4kv4", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "smoke|7335", "value": 4584, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "w4kv4", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "w4kv4", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "smoke|4008", "value": 5212, "by": {"tiers": "T_hi", "rule": "uniform (arm 1; = arms 4, 5 at T_hi)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "w4kv3", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "w4kv3", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "smoke|687", "value": 2622, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "w4kv3", "unit": "smoke|7335", "value": 1.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "w4kv3", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "smoke|7335", "value": 5494, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "w4kv3", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "w4kv3", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "smoke|4008", "value": 5810, "by": {"tiers": "T_mid", "rule": "uniform (arm 1; = arm 5 at T_mid)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "w4kv2", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "w4kv2", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "smoke|687", "value": 1849, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "w4kv2", "unit": "smoke|7335", "value": 1.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "w4kv2", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "smoke|7335", "value": 4587, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "w4kv2", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "w4kv2", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "smoke|4008", "value": 6630, "by": {"tiers": "T_hi+T_mid", "rule": "reference W4+KV2 (family member)", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "knap_lo", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "knap_lo", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "knap_lo", "unit": "smoke|687", "value": 2375, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "knap_lo", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "knap_lo", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "knap_lo", "unit": "smoke|4008", "value": 5129, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "knap_lo", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "knap_lo", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "knap_lo", "unit": "smoke|7335", "value": 6665, "by": {"tiers": "T_lo", "rule": "knapsack", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "acc", "group": "grid_lo", "unit": "smoke|687", "value": 1.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
+{"metric": "cap", "group": "grid_lo", "unit": "smoke|687", "value": 0.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
+{"metric": "tokens", "group": "grid_lo", "unit": "smoke|687", "value": 1951, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 3", "subject": "algebra"}}
+{"metric": "acc", "group": "grid_lo", "unit": "smoke|4008", "value": 1.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "cap", "group": "grid_lo", "unit": "smoke|4008", "value": 0.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "tokens", "group": "grid_lo", "unit": "smoke|4008", "value": 4466, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 2", "subject": "intermediate_algebra"}}
+{"metric": "acc", "group": "grid_lo", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "cap", "group": "grid_lo", "unit": "smoke|7335", "value": 0.0, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}
+{"metric": "tokens", "group": "grid_lo", "unit": "smoke|7335", "value": 13566, "by": {"tiers": "T_lo", "rule": "grid", "level": "Level 4", "subject": "precalculus"}}

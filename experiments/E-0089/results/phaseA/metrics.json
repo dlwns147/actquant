@@ -1,0 +1,178 @@
+{
+ "metrics": {
+  "T_hi/fp16": {
+   "tier": "T_hi",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 200,
+   "acc": 0.93,
+   "cap_rate": 0.025,
+   "tokens_mean": 5935.945,
+   "tokens_median": 4883.5,
+   "acc_finished_all": 0.9578947368421052,
+   "n_finished_all": 190,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 186,
+    "wrong_answer": 9,
+    "cap_open_think": 5
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9344262295081968,
+    "Level 5": 0.927536231884058
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 1.0,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.95,
+    "prealgebra": 1.0,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_hi/w4kv2": {
+   "tier": "T_hi",
+   "rule": "reference W4+KV2 (family member)",
+   "memory_bytes": 6547314688,
+   "slack_bytes": 299483136,
+   "n": 200,
+   "acc": 0.895,
+   "cap_rate": 0.035,
+   "tokens_mean": 6230.44,
+   "tokens_median": 4761.5,
+   "acc_finished_all": 0.9315789473684211,
+   "n_finished_all": 190,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.035,
+    "lo": -0.07,
+    "hi": -0.005,
+    "wins": 2,
+    "losses": 9,
+    "sd": 0.2324762915452956,
+    "n_for_5pt": 170
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 179,
+    "wrong_answer": 14,
+    "cap_after_think": 1,
+    "cap_open_think": 6
+   },
+   "per_level": {
+    "Level 3": 0.9142857142857143,
+    "Level 4": 0.9016393442622951,
+    "Level 5": 0.8695652173913043
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9545454545454546,
+    "geometry": 0.8571428571428571,
+    "intermediate_algebra": 0.7428571428571429,
+    "number_theory": 1.0,
+    "prealgebra": 1.0,
+    "precalculus": 0.6521739130434783
+   },
+   "lower_than_uniform": null
+  },
+  "T_mid/fp16": {
+   "tier": "T_mid",
+   "rule": "fp16",
+   "memory_bytes": null,
+   "slack_bytes": null,
+   "n": 200,
+   "acc": 0.93,
+   "cap_rate": 0.025,
+   "tokens_mean": 5935.945,
+   "tokens_median": 4883.5,
+   "acc_finished_all": 0.9578947368421052,
+   "n_finished_all": 190,
+   "loops": 0,
+   "vs_fp16": null,
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 186,
+    "wrong_answer": 9,
+    "cap_open_think": 5
+   },
+   "per_level": {
+    "Level 3": 0.9285714285714286,
+    "Level 4": 0.9344262295081968,
+    "Level 5": 0.927536231884058
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 1.0,
+    "geometry": 0.9047619047619048,
+    "intermediate_algebra": 0.8285714285714286,
+    "number_theory": 0.95,
+    "prealgebra": 1.0,
+    "precalculus": 0.782608695652174
+   },
+   "lower_than_uniform": null
+  },
+  "T_mid/w4kv2": {
+   "tier": "T_mid",
+   "rule": "reference W4+KV2 (family member)",
+   "memory_bytes": 6547314688,
+   "slack_bytes": 149741568,
+   "n": 200,
+   "acc": 0.895,
+   "cap_rate": 0.035,
+   "tokens_mean": 6230.44,
+   "tokens_median": 4761.5,
+   "acc_finished_all": 0.9315789473684211,
+   "n_finished_all": 190,
+   "loops": 0,
+   "vs_fp16": {
+    "n": 200,
+    "diff": -0.035,
+    "lo": -0.07,
+    "hi": -0.005,
+    "wins": 2,
+    "losses": 9,
+    "sd": 0.2324762915452956,
+    "n_for_5pt": 170
+   },
+   "vs_uniform": null,
+   "loss_vs_uniform": null,
+   "types": {
+    "correct": 179,
+    "wrong_answer": 14,
+    "cap_after_think": 1,
+    "cap_open_think": 6
+   },
+   "per_level": {
+    "Level 3": 0.9142857142857143,
+    "Level 4": 0.9016393442622951,
+    "Level 5": 0.8695652173913043
+   },
+   "per_subject": {
+    "algebra": 1.0,
+    "counting_and_probability": 0.9545454545454546,
+    "geometry": 0.8571428571428571,
+    "intermediate_algebra": 0.7428571428571429,
+    "number_theory": 1.0,
+    "prealgebra": 1.0,
+    "precalculus": 0.6521739130434783
+   },
+   "lower_than_uniform": null
+  }
+ },
+ "short": [
+  "w4kv4: 0 of 200",
+  "w4kv3: 0 of 200",
+  "knap_lo: 0 of 200",
+  "grid_lo: 0 of 200"
+ ]
+}

@@ -1,0 +1,28 @@
+START 1796895891 163f1ef530de GPUS=1
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2527  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:56,  7.08it/s]Loading weights:   1%|          | 2/399 [00:00<01:10,  5.66it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 48.50it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 77.46it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 98.27it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 101.45it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:03, 104.50it/s]Loading weights:  22%|██▏       | 89/399 [00:01<00:02, 123.10it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 125.57it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 117.61it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:01, 134.51it/s]Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 126.95it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 129.88it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 136.23it/s]Loading weights:  49%|████▊     | 194/399 [00:01<00:01, 125.35it/s]Loading weights:  53%|█████▎    | 210/399 [00:01<00:01, 134.32it/s]Loading weights:  56%|█████▌    | 224/399 [00:02<00:01, 129.85it/s]Loading weights:  60%|█████▉    | 238/399 [00:02<00:01, 115.85it/s]Loading weights:  63%|██████▎   | 253/399 [00:02<00:01, 123.32it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:01, 126.63it/s]Loading weights:  70%|███████   | 281/399 [00:02<00:01, 117.58it/s]Loading weights:  75%|███████▍  | 298/399 [00:02<00:00, 129.64it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 128.53it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 121.39it/s]Loading weights:  85%|████████▌ | 340/399 [00:02<00:00, 125.28it/s]Loading weights:  88%|████████▊ | 353/399 [00:03<00:00, 126.18it/s]Loading weights:  92%|█████████▏| 367/399 [00:03<00:00, 123.34it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 114.90it/s]Loading weights:  99%|█████████▉| 395/399 [00:03<00:00, 123.83it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 115.56it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 87.61it/s]pseudo weight quantization...: 19it [00:00, 94.50it/s]pseudo weight quantization...: 29it [00:00, 94.59it/s]pseudo weight quantization...: 36it [00:00, 93.36it/s]
+[e89] w4kv4 ready 12s memory_bytes 6846797824 weights+other 15.3 GiB
+[e85] step 500 active 24 queue 76 maxlen 680 tok 12000 668 tok/s
+[e85] step 1000 active 24 queue 76 maxlen 1180 tok 24000 689 tok/s
+[e85] step 1500 active 24 queue 74 maxlen 1680 tok 36000 696 tok/s
+[e85] step 2000 active 24 queue 71 maxlen 2180 tok 48000 699 tok/s
+[e85] step 2500 active 24 queue 68 maxlen 2680 tok 60000 696 tok/s
+[e85] step 3000 active 24 queue 67 maxlen 3180 tok 72000 689 tok/s
+[e85] step 3500 active 24 queue 64 maxlen 3680 tok 84000 679 tok/s
+[e85] step 4000 active 24 queue 63 maxlen 4180 tok 96000 667 tok/s
+[e85] step 4500 active 24 queue 60 maxlen 4650 tok 108000 654 tok/s
+[e85] step 5000 active 24 queue 57 maxlen 5150 tok 120000 640 tok/s
+[e85] step 5500 active 24 queue 55 maxlen 5650 tok 132000 626 tok/s
+[e85] step 6000 active 24 queue 55 maxlen 6150 tok 144000 613 tok/s
+[e85] step 6500 active 24 queue 51 maxlen 6650 tok 156000 599 tok/s
+[e85] step 7000 active 24 queue 49 maxlen 7150 tok 168000 586 tok/s
+[e85] step 7500 active 24 queue 48 maxlen 7650 tok 180000 573 tok/s
+[e85] step 8000 active 24 queue 46 maxlen 8150 tok 192000 560 tok/s
+[e85] step 8500 active 24 queue 44 maxlen 8650 tok 204000 548 tok/s
+[e85] step 9000 active 24 queue 42 maxlen 9150 tok 216000 536 tok/s
+[e85] step 9500 active 24 queue 41 maxlen 9650 tok 228000 525 tok/s
