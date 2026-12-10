@@ -1,0 +1,65 @@
+START 1796914753 163f1ef530de GPUS=6
+[acc] test prompt lengths [182, 532, 682, 953, 1229, 1602, 2263, 3021]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2505  rotated 0.2522 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.25it/s]Loading weights:   1%|          | 2/399 [00:00<01:00,  6.51it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.79it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 86.41it/s]Loading weights:  12%|█▏        | 47/399 [00:00<00:03, 101.45it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 107.90it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 109.30it/s]Loading weights:  22%|██▏       | 88/399 [00:00<00:02, 124.07it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 129.12it/s]Loading weights:  29%|██▉       | 117/399 [00:01<00:02, 122.39it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:01, 135.36it/s]Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 127.39it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 129.22it/s]Loading weights:  44%|████▍     | 177/399 [00:01<00:01, 134.10it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 132.14it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 124.26it/s]Loading weights:  56%|█████▌    | 222/399 [00:01<00:01, 136.67it/s]Loading weights:  59%|█████▉    | 236/399 [00:02<00:01, 128.01it/s]Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 129.33it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 135.58it/s]Loading weights:  71%|███████   | 282/399 [00:02<00:00, 127.04it/s]Loading weights:  75%|███████▍  | 299/399 [00:02<00:00, 138.18it/s]Loading weights:  79%|███████▊  | 314/399 [00:02<00:00, 125.27it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 138.71it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 124.74it/s]Loading weights:  91%|█████████▏| 365/399 [00:03<00:00, 138.22it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 126.02it/s]Loading weights:  99%|█████████▉| 397/399 [00:03<00:00, 136.34it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 121.52it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.83it/s]pseudo weight quantization...: 20it [00:00, 95.70it/s]pseudo weight quantization...: 30it [00:00, 95.47it/s]pseudo weight quantization...: 36it [00:00, 88.45it/s]
+[acc] kvbytes {"per_token": 20260.0, "raw_per_row": 38928384.0, "Tmax": 16384, "formula_per_token": 19480.0, "formula_unpruned_per_token": 25248.0, "ratio_measured_over_formula": 1.040041067761807}
+[acc] cfg knap5.155 {"kb": [3, 2, 3, 2, 2, 3, 2, 3, 3, 3, 2, 3, 3, 3, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2], "vb": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "kg": [128, 128, 64, 128, 64, 64, 128, 64, 128, 64, 64, 128, 128, 128, 32, 128, 64, 64, 64, 128, 128, 64, 128, 128, 128, 64, 64, 64, 128, 64, 64, 128, 128, 128, 64, 64], "vg": [128, 128, 128, 128, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128], "kp": [64, 16, 48, 16, 48, 16, 48, 16, 0, 16, 64, 16, 32, 32, 32, 0, 48, 48, 48, 32, 32, 32, 48, 64, 32, 64, 64, 48, 64, 48, 64, 64, 64, 64, 64, 48], "vp": [64, 64, 48, 16, 32, 0, 32, 32, 0, 16, 48, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 16, 0, 0, 16, 0], "think": true}
+[acc] ref(fake93k) test 0 len 182 done 83s
+[acc] ref(fake93k) test 1 len 532 done 153s
+[acc] ref(fake93k) test 2 len 682 done 224s
+[acc] ref(fake93k) test 3 len 953 done 294s
+[acc] ref(fake93k) test 4 len 1229 done 364s
+[acc] ref(fake93k) test 5 len 1602 done 435s
+[acc] ref(fake93k) test 6 len 2263 done 505s
+[acc] ref(fake93k) test 7 len 3021 done 576s
+[acc] storage {"n_layer_prompts": 288, "masks_equal": true, "k_exact_min": 1.0, "k_exact_mean": 1.0, "k_maxabs": 0.0, "v_exact_min": 1.0, "v_exact_mean": 1.0, "v_maxabs": 0.0, "pruned_zero_both": true, "n_layers_k_pruned": 34, "n_layers_v_pruned": 13}
+[e93x] step 500 active 1 queue 0 maxlen 681 tok 500 36 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1181 tok 1000 36 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 1031 tok 500 34 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1531 tok 1000 35 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 1181 tok 500 35 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1681 tok 1000 36 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 1452 tok 500 35 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1952 tok 1000 36 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 1728 tok 500 34 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 2228 tok 1000 35 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 2101 tok 500 35 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 2601 tok 1000 35 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 2762 tok 500 34 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 3262 tok 1000 35 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[e93x] step 500 active 1 queue 0 maxlen 3520 tok 500 34 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 4020 tok 1000 35 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 29s
+[acc] knap5.155 packed B=1 232s 8192 tokens
+[e93x] step 500 active 8 queue 0 maxlen 3520 tok 4000 228 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 4020 tok 8000 246 tok/s
+[e93x] endpoint: 1023 steps 8184 tokens 33s
+[acc] knap5.155 packed B=8 33s 8192 tokens
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93sp2.py", line 115, in <module>
+    groups = [[t] for t in ft] if B == 1 else ([ft] if B == 8 else [[dict(x, force=FK[x['test']]['gen']) if x.get('test') is not None else x for x in queue(B)]])
+                                                                                                                                                      ^^^^^
+NameError: name 'queue' is not defined. Did you forget to import 'queue'?
+lane93sp2: accept knap5.155 rc 1 2026-12-10T15:15:08+00:00
+[acc] test prompt lengths [182, 532, 682, 953, 1229, 1602, 2263, 3021]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2462  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:05,  6.10it/s]Loading weights:   1%|          | 2/399 [00:00<01:05,  6.03it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 50.07it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:04, 83.70it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 101.49it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 103.33it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:03, 104.64it/s]Loading weights:  22%|██▏       | 87/399 [00:00<00:02, 114.73it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 120.29it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 113.40it/s]Loading weights:  33%|███▎      | 133/399 [00:01<00:02, 126.79it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:02, 125.40it/s]Loading weights:  40%|████      | 160/399 [00:01<00:02, 117.24it/s]Loading weights:  44%|████▍     | 177/399 [00:01<00:01, 128.61it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 127.95it/s]Loading weights:  51%|█████     | 204/399 [00:01<00:01, 118.18it/s]Loading weights:  55%|█████▌    | 221/399 [00:02<00:01, 131.34it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 129.74it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 123.26it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 131.19it/s]Loading weights:  71%|███████   | 282/399 [00:02<00:00, 123.45it/s]Loading weights:  75%|███████▍  | 298/399 [00:02<00:00, 131.90it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 130.26it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 121.46it/s]Loading weights:  85%|████████▌ | 341/399 [00:02<00:00, 126.79it/s]Loading weights:  89%|████████▉ | 355/399 [00:03<00:00, 125.03it/s]Loading weights:  92%|█████████▏| 368/399 [00:03<00:00, 123.83it/s]Loading weights:  95%|█████████▌| 381/399 [00:03<00:00, 122.91it/s]Loading weights:  99%|█████████▉| 395/399 [00:03<00:00, 125.57it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 116.02it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.82it/s]pseudo weight quantization...: 20it [00:00, 95.62it/s]pseudo weight quantization...: 30it [00:00, 95.39it/s]pseudo weight quantization...: 36it [00:00, 94.25it/s]
+[acc] kvbytes {"per_token": 21524.0, "raw_per_row": 38928384.0, "Tmax": 16384, "formula_per_token": 20608.0, "formula_unpruned_per_token": 25632.0, "ratio_measured_over_formula": 1.0444487577639752}
+[acc] cfg grid5.155 {"kb": [3, 2, 2, 2, 3, 3, 2, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 2], "vb": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "kg": [128, 128, 64, 128, 128, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 64, 64, 128, 128, 128, 128, 128, 64, 64, 64, 64, 128, 128, 128, 128, 32, 128, 128], "vg": [64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128], "kp": [64, 16, 64, 16, 0, 0, 64, 16, 0, 0, 64, 0, 0, 16, 64, 0, 16, 0, 32, 32, 16, 32, 0, 48, 0, 64, 0, 48, 64, 64, 64, 64, 64, 64, 64, 64], "vp": [64, 64, 64, 0, 0, 48, 64, 48, 0, 0, 64, 32, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 64], "think": true}

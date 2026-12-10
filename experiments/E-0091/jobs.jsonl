@@ -47,3 +47,5 @@
 {"run_id": "E-0091-r8-smoke-g5", "event": "end", "status": "done", "rc": 0, "start": 1796913558, "end": 1796913703}
 {"run_id": "E-0091-r8-g5", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T14:51:30+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-r8-g5.log", "cmd": "bash $E91/code/lane8.sh", "code_rev": "f0f026b237d447c0", "status": "running"}
 {"run_id": "E-0091-r8-g5", "event": "submitted", "pid": 607288, "host": "163f1ef530de"}
+{"run_id": "E-0091-r7-g4", "event": "end", "status": "failed", "rc": 1, "start": 1796912263, "end": 1796915632}
+{"run_id": "E-0091-r8-g5", "event": "end", "status": "done", "rc": 0, "start": 1796914290, "end": 1796915954}

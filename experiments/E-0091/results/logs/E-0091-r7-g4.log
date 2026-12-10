@@ -94,3 +94,43 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 10500 active 22 queue 26 maxlen 14520 tok 231000 277 tok/s
 [e93] step 11000 active 22 queue 26 maxlen 15020 tok 242000 278 tok/s
 [e93] step 11500 active 22 queue 25 maxlen 15520 tok 253000 278 tok/s
+[e93] step 12000 active 22 queue 24 maxlen 12836 tok 264000 278 tok/s
+[e93] step 12500 active 22 queue 23 maxlen 13331 tok 275000 278 tok/s
+[e93] step 13000 active 22 queue 22 maxlen 13831 tok 286000 278 tok/s
+[e93] step 13500 active 22 queue 21 maxlen 14331 tok 297000 278 tok/s
+[e93] step 14000 active 22 queue 21 maxlen 14831 tok 308000 278 tok/s
+[e93] step 14500 active 22 queue 20 maxlen 15331 tok 319000 277 tok/s
+[e93] step 15000 active 22 queue 18 maxlen 15543 tok 330000 276 tok/s
+[e93] step 15500 active 22 queue 16 maxlen 14801 tok 341000 276 tok/s
+[e93] step 16000 active 22 queue 16 maxlen 15301 tok 352000 275 tok/s
+[e93] step 16500 active 22 queue 14 maxlen 14689 tok 363000 274 tok/s
+[e93] step 17000 active 22 queue 13 maxlen 15189 tok 374000 274 tok/s
+[e93] step 17500 active 22 queue 13 maxlen 15689 tok 385000 273 tok/s
+[e93] step 18000 active 22 queue 12 maxlen 15534 tok 396000 272 tok/s
+[e93] step 18500 active 22 queue 4 maxlen 14873 tok 407000 271 tok/s
+[e93] step 19000 active 22 queue 4 maxlen 15373 tok 418000 272 tok/s
+[e93] step 19500 active 22 queue 2 maxlen 14303 tok 429000 272 tok/s
+[e93] step 20000 active 22 queue 2 maxlen 14803 tok 440000 272 tok/s
+[e93] step 20500 active 22 queue 1 maxlen 15016 tok 451000 273 tok/s
+[e93] step 21000 active 21 queue 0 maxlen 15516 tok 461749 273 tok/s
+[e93] step 21500 active 19 queue 0 maxlen 13988 tok 471481 273 tok/s
+[e93] step 22000 active 18 queue 0 maxlen 14488 tok 480873 272 tok/s
+[e93] step 22500 active 17 queue 0 maxlen 14988 tok 489387 272 tok/s
+[e93] step 23000 active 15 queue 0 maxlen 15488 tok 497273 271 tok/s
+[e93] step 23500 active 14 queue 0 maxlen 15118 tok 504548 270 tok/s
+[e93] step 24000 active 12 queue 0 maxlen 15618 tok 510802 269 tok/s
+[e93] step 24500 active 10 queue 0 maxlen 14711 tok 516386 267 tok/s
+[e93] step 25000 active 8 queue 0 maxlen 15211 tok 520821 266 tok/s
+[e93] step 25500 active 8 queue 0 maxlen 15711 tok 524821 265 tok/s
+[e93] step 26000 active 7 queue 0 maxlen 14975 tok 528373 263 tok/s
+[e93] step 26500 active 7 queue 0 maxlen 15475 tok 531873 262 tok/s
+[e93] step 27000 active 6 queue 0 maxlen 15275 tok 535163 261 tok/s
+[e93] step 27500 active 5 queue 0 maxlen 15637 tok 538152 259 tok/s
+[e93] step 28000 active 2 queue 0 maxlen 15277 tok 539569 258 tok/s
+[e93] step 28500 active 1 queue 0 maxlen 15014 tok 540555 256 tok/s
+[e93] step 29000 active 1 queue 0 maxlen 15514 tok 541055 254 tok/s
+[e93] endpoint: 29249 steps 541304 tokens 2137s
+[e91] dense fp16 rest cell B n=72 B=22 2137s
+[e91] dense fp16 rest finished 2420s
+[lane7 g4] 15:13:51 end dense:fp16 rc=0
+EXIT 1 1796915632

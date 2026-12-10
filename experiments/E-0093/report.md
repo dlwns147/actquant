@@ -1,6 +1,83 @@
-status: running        # call 8 (step 10, D-060): engine93sp (code/engine93sp.py) = engine93s + ThinK K/V pruning + groups 32/64/128 + per-linear W. knap7: masks and stored K/V bitwise equal to the fake rule; B 1/8/24/128 bitwise; packed-vs-fake gap max 5.2-18.3, argmax 97.0-98.7 %. grid344: storage after prefill also bitwise equal (masks 288/288; 25 K-pruned / 11 V-pruned layers); its logit / batch legs and the speed runs are still running in lane E-0093-s10lane (pid 601506, GPU 6); results/s10/.
+status: running        # call 9 (step 11, Q-031 rule (a) rotate-kept): engine93sp2 + fake93k built. Smoke on knap7 passed: storage bitwise, masks = old rule, B1 = B8 = B24 bitwise, gap max <= 1.5. Acceptance (3): KV bytes +4.0 % over the formula, FAILS the 2 % bar; the excess is 3-bit word padding 600 B + partial V groups 116 B, and the measured bytes equal the layout exactly. Rule (a) cannot hold prompts n <= 128 (no mask): PI decision needed. Lane E-0093-s11lane2 (GPU 6, pid 612605, from 15:17 UTC, expected end ~16:20) runs acceptance (1)-(2) on knap7 / grid344 and speed (4); results not yet read. See Step 11.
 
 # Report E-0093
+
+## Step 11 (call 9, exec_9, PI decision Q-031): rule (a), rotate only the kept channels; packed storage at kept width
+New files:
+- `code/engine93sp2.py`: subclass of engine93sp.Engine, plus a new kernel `_attn_sk`.
+- `code/fake93k.py`: the fake path of rule (a), `rot_kept=True`. It subclasses engine93x.Engine in fake mode.
+- `code/accept93sp2.py`, from accept93sp.py.
+- `code/bench93sp2.py`, from bench93sp.py. Its `--Bs` argument is fixed: step 10's lane lost it to a comment.
+- `code/kvbytes93.py`, `code/lane93sp2.sh`.
+
+engine93sp.py / engine93s.py / engine93x.py are untouched. Nothing outside E-0093 changed. GPU 6 only. Results are in `results/s11/`.
+
+### Rule (a) as implemented (the same in both paths)
+- **Masks.** ThinK masks are computed at prefill on the unrotated post-RoPE K / V, using engine93sp.prefill's code and the search_tf5 pruner functions. They are per (row, KV head). The kept index is the mask's nonzero channels in ascending order, Dk = 128 − pruning_dim.
+  - Smoke check: the masks equal the old engine93x fake masks in 288 / 288 layer-prompts.
+- **Rotation.** Block Hadamard over Dk, with blocks equal to the binary digits of Dk, largest first (112 = 64 + 32 + 16, 96 = 64 + 32, 80 = 64 + 16). Each block is the normalized Sylvester matrix. Dk = 128 gives the old H.
+- **Storage** (codes of gather(x, kept) @ Hk, Dk wide):
+  - K: per-channel groups of kg tokens, as before.
+  - V: per-token groups of vg over the Dk rotated channels. **The last group is partial when vg does not divide Dk** (e.g. Dk 112, vg 64 → 64 + 48). This is a choice I made; the brief does not fix it.
+- **Read path.**
+  - K: q_k = gather(q, kept) @ Hk in fp32, zero-padded to 128 in the kernel's hi / lo query tile. Code rows ≥ Dk are masked to 0.
+  - V: o_q[:Dv] @ Hv^T is scattered to the kept channels. Pruned channels output 0 for quantized tokens.
+- **Sink / ring, unchanged from step 10.**
+  - K sink (< fk) is stored as m ⊙ K when the prompt has a quantized region.
+  - V sink positions become m ⊙ V once they leave the ring.
+  - Rings stay raw.
+  - The old pre-mask / post-mask difference (kpre, the masked-query tile) disappears: every quantized K token is now zero on pruned channels.
+- **Not covered: prompts with n ≤ R = 128.** The fake rule makes no mask for them, so they would need 128-wide storage in a Dk buffer. engine93sp2 asserts n > R when a layer prunes. **This needs a PI decision**, for two reasons:
+  - Most MATH prompts are < 128 tokens, so under this rule they are never pruned.
+  - The memory formula credits pruning for them anyway.
+  - Two fixes: decide masks for such rows at their first K-group quantization (n = 128), or give short rows a 128-wide buffer.
+
+### Smoke (`results/s11/smoke/smoke.md`; knap7, 64 tokens, B 1 / 8, prompts 182-3021 tokens; 127 s)
+- Stored K and V (dequantized, un-rotated, scattered) vs the fake93k buffers: **bitwise equal in all 288 layer-prompts**. Pruned channels are zero in both (272 K-pruned / 104 V-pruned layer-prompts).
+- B1 vs B8: bitwise on 8 × 64 steps.
+- Packed vs fake over 64 steps: max gap 0.69-1.50, median 0.25-0.38. There are 9 argmax disagreements, all where fake's top-1 margin is exactly 0.0.
+- No NaN.
+
+### (3) KV bytes per token (packed region; measured = buffer bytes / Tmax / row)
+| cfg | measured | formula (func.py _q_mem) | ratio | 3-bit K word padding | V word padding | partial V groups | ratio without 3-bit padding | 128-wide (step 10) formula |
+|---|---|---|---|---|---|---|---|---|
+| knap7 | 20,260 | 19,480 | **1.040** | 600 | 64 | 116 | 1.006 | 25,248 |
+
+- `kvbytes93.py` reproduces the measured bytes exactly from the layout.
+- **The 2 % criterion fails for knap7.** The cause is the existing 3-bit packing (10 codes per int32), not rule (a): 28 of knap7's 36 K layers are 3-bit.
+- Rule (a) itself is within 0.6 %. The remainder is partial V scale groups (4 B per group vs fractional in the formula).
+- grid344: after the lane.
+- Sink / ring raw buffers are a fixed 38.9 MB per row for knap7 (Tmax independent). The formula counts the sink and residual as fp16 too.
+
+### Lanes
+**First lane, E-0093-s11lane (pid 609065, 14:59-15:16 UTC): killed by me.**
+- My prompt-builder edit had deleted `def queue()` from accept93sp2.py. That gave a NameError at B = 24, after knap7's fake reference and B 1 / 8 had run. The summary is written only at the end, so no numbers were kept.
+- What its log (`results/s11/lane_killed.log`) does show: knap7 storage is bitwise equal again on 288 layer-prompts with 1,024-token settings, and the grid344 kvbytes line (below).
+- I killed it by exact PIDs; the processes are left `<defunct>`, since PID 1 does not reap.
+
+**Fix and re-smoke.** `queue()` was restored. Re-smoke `results/s11/smoke/smoke2_knap.log` (summary in `results/s11/smoke2/`): knap7, 32 tokens, B 1 / 24, fillers 130-1500 tokens refilled.
+- **B1 vs B24 bitwise on all 8 × 32 steps.**
+- Storage bitwise.
+- Gap max 0.69-1.19.
+
+**Running: E-0093-s11lane2 (GPU 6, pid 612605, started 15:17 UTC, expected end ≈ 16:20 UTC).** Same `code/lane93sp2.sh`:
+- accept93sp2 on knap5.155, then grid5.155: 1,024 tokens, B 1 / 8 / 24 / 128.
+- Then bench93sp2: sp2:knap5.155, sp2:grid5.155 and e93s:w4kv2 at B 24 / 64, 16K, profiled.
+
+Outputs: `results/s11/{knap5.155,grid5.155}_summary.json` (keys `packed_vs_fake`, `cmp`, `storage`, `kv_bytes`, `gen_len`), `_steps.json`, `bench_*.json`; log `results/s11/lane.log`. Its end line goes to jobs.jsonl.
+
+**What the next call reads:**
+- (1) the per-prompt gap / argmax table, and the margins at disagreements;
+- (2) `cmp.B1_vs_B{8,24,128}.all_bitwise`;
+- (3) grid344's `kv_bytes`, plus `python code/kvbytes93.py results/s11/lane.log` for the breakdown;
+- (4) tok/s of sp2 vs e93s:w4kv2 in `bench_*.json`.
+
+**grid344 KV bytes (from the killed lane's log, already final):**
+- Measured 21,524 B/token vs formula 20,608 = **1.044**.
+- The 128-wide formula is 25,632.
+- The breakdown comes with lane2: `kvbytes93.py` runs on the log.
+
+Code hash (lane2 code, after the queue fix): `75f925b1f52a80a63e4e891c4358ce6017254793aeb714975bccfdb5b05cc9f4`. The first smoke ran on `08d5a36f…`, which differs only by the missing queue() and the lane script.
 
 ## Step 10 (call 8, exec_8, user 12-10 "just make it support pruning", D-060): engine93sp, pruning + groups + per-linear W
 New files: `code/engine93sp.py` (subclass of engine93s.Engine; engine93s.py / engine93x.py untouched), `code/accept93sp.py` (from accept93s.py), `code/bench93sp.py` (from bench93s.py), `code/lane93sp.sh`. Results in `results/s10/`. GPU 6 only. Nothing outside E-0093 changed.
@@ -519,6 +596,14 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 · call 9 (exec_9, step 11, Q-031 rule (a)).
+  - Wrote `code/engine93sp2.py`, `code/fake93k.py`, `code/accept93sp2.py`, `code/bench93sp2.py`, `code/kvbytes93.py`, `code/lane93sp2.sh`.
+  - Results: `results/s11/` (smoke incl. `smoke/smoke.md`, lane outputs); `jobs.jsonl` and `report.md` updated.
+  - Nothing outside experiments/E-0093 changed. engine93sp.py is untouched (step 10's lane had ended, rc 1 on the bench argparse bug, before this call).
+  - The brief's rule text names E-0086; I followed "This call" (E-0093).
+  - GPU-h: smokes ≈ 0.07 + killed lane ≈ 0.28; lane2 estimate ≈ 1.0 (cap 4).
+  - Killed my own lane E-0093-s11lane (bug in my edit), fixed it, re-smoked, relaunched as E-0093-s11lane2.
+  - Cleanup: nothing temporary was created outside results/s11. `results/s11/smoke2/knap5.155_steps.json` was deleted (smoke per-step dump, not cited). The Triton cache `/SSD/actquant_rloop/E-0093/triton` stays: the lanes use it.
 - 2026-12-10 call 8 (exec_8, step 10): engine93sp (ThinK pruning + groups + per-linear W) built; smoke; knap7 acceptance PASS on storage / batch invariance; lane E-0093-s10lane (grid344 + speed) left running. Files: code/engine93sp.py, code/accept93sp.py, code/bench93sp.py, code/lane93sp.sh, results/s10/*, jobs.jsonl, report.md.
 - 2026-12-10 · call 7 (exec_7, step 9 speed).
   - Wrote `code/engine93s.py`, `code/kunit93s.py`, `code/sweep93s.py`, `code/bench93s.py`, `code/accept93s.py`, `code/attrib93s.py`, `code/table93s.py` and `code/lane93s.sh`.

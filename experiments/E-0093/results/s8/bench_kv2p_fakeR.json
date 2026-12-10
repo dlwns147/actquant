@@ -1,0 +1,1 @@
+{"mode": "fakeR", "arm": "kv2p", "B": 50, "n": 1024, "Tmax": 33280, "wall_s": 231.3809313774109, "tok_s": 221.28011887239953, "calls": 2046, "peak_gib": 76.37220191955566, "weights_gib": 7.865842819213867, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "graph": null}

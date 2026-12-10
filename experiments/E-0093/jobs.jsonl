@@ -68,3 +68,13 @@
 {"run_id": "E-0093-s10lane", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s10/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp.sh", "code_rev": "s10", "status": "running", "host": "163f1ef530de"}
 {"run_id": "E-0093-s10lane", "event": "submitted", "pid": 601506, "host": "163f1ef530de"}
 {"run_id": "E-0093-s10lane", "status": "failed", "rc": 1, "start": 1796912370, "end": 1796914274}
+{"run_id": "E-0093-s11smoke", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s11/smoke/smoke_knap.log", "cmd": "accept93sp2.py --cfg knap5.155 --Bs 1,8 --ntok 64 (foreground)", "code_rev": "s11", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s11smoke", "status": "done", "rc": 0, "note": "foreground; first try rc 1 (items lacked idx), rerun rc 0, 127 s"}
+{"run_id": "E-0093-s11lane", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s11/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp2.sh", "code_rev": "s11", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s11lane", "event": "submitted", "pid": 609065, "host": "163f1ef530de"}
+{"run_id": "E-0093-lane", "event": "gpu", "gpu_ids": "7", "where": "local:gpu7", "t": 1796915621}
+{"run_id": "E-0093-s11lane", "status": "failed", "rc": 1, "note": "killed by executor at 15:16: accept93sp2 lost def queue() in the prompt edit (NameError at B=24); knap B1/B8 had run; relaunched as E-0093-s11lane2"}
+{"run_id": "E-0093-s11smoke2", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s11/smoke/smoke2_knap.log", "cmd": "accept93sp2.py --cfg knap5.155 --Bs 1,24 --ntok 32 (foreground)", "code_rev": "s11b", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s11smoke2", "status": "done", "rc": 0, "note": "foreground 109 s; B1 vs B24 bitwise"}
+{"run_id": "E-0093-s11lane2", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s11/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp2.sh", "code_rev": "s11b", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s11lane2", "event": "submitted", "pid": 612605, "host": "163f1ef530de"}

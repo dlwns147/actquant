@@ -131,3 +131,10 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e90] kv4 s3 step 20000 1943s unfinished 15
 [e90] kv4 s3 step 22000 2219s unfinished 13
 [e90] kv4 s3 step 24000 2516s unfinished 12
+[e90] kv4 s3 step 26000 2822s unfinished 12
+[e90] kv4 s3 step 28000 3143s unfinished 12
+[e90] kv4 s3 step 30000 3479s unfinished 12
+[e90] kv4 s3 step 32000 3831s unfinished 12
+[e90] {'arm': 'kv4', 'shard': 3, 'wall_s': 3969.803429365158, 'steps': 32768, 'peak_gib': 64.38051795959473}
+finalize90 rc 4 (see results/finalize.log)
+EXIT 0 1796915376
