@@ -1,0 +1,275 @@
+# Literature map: kvtuner; knapsack; mixed-precision; pareto; think
+
+53 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- rStation:kv_cache_pareto_frontier/8 (2026-12) Rerunning the supplied Qwen3.5-4B KV baselines on fresh items: a frontier with explicit cost premises
+  - result: On fresh Qwen3.5-4B items, packed four-bit KV with 20% sparse reads scored −0.98 points versus xKV-512 on 512 SQuAD items, interval [−2.54, +0.39], and −1.30 on 384 variable-tracking items [−2.86, 0.00]. Relative to SGLang FP8 at 16K and 32K, the authors report 40–42% fewer resident bytes and 1.73× and 2.12× synthetic decode throughput.
+  - assumption: The comparison matches BF16 recurrent state. The four-bit arm uses an in-place recurrent update and selects pages at every decode step. Throughput uses different synthetic timing procedures across stacks.
+  - endpoint: Generated short-answer task scores, allocated resident bytes, and decode tokens/s at 4K–32K. See abstract and fresh-item comparisons in v2.
+  - open: At 4K, the throughput ratio fell to 0.98×. Reading 20% covered too few pages there. Dense reads and a 51-page budget recovered the full-cache score. Long-answer reasoning and end-to-end latency were unmeasured.
+  - contradicts: Qualifies a blanket throughput advantage over xKV-512. The claimed joint advantage depends on serialized execution of the comparator. Its overlap bound crosses the measured result.
+- rStation:kv_cache_pareto_frontier/4 (2026-12) Per-step sparse page reads over a low-bit KV cache on a hybrid model: quality-neutral on fresh data, and when they buy throughput
+  - result: Packed K4V4 with 20% of pages read per step differed from dense K4V4 by +0.78 points [0.00,+2.34] on 128 fresh retrieval items and −0.10 [−0.56,+0.34] on 240 fresh LongBench summarization/code items. At 16K it reached 1.19× dense K4V4 throughput at maximum admission.
+  - assumption: Qwen3.5-4B, one SM120 RTX 5090-class GPU, 64-token pages, page 0 and recent BF16 tail retained.
+  - endpoint: Paired generated-answer score differences and tok/s. §§4–5.
+  - open: Mixed 2/4-bit storage missed the three-point noninferiority margin on fresh SQuAD. At 10% reads TREC lost 10–15 points.
+  - contradicts: In this unpacking kernel, two-bit attention was about 30% slower per layer than four-bit. The comparison does not establish a general two-bit compute penalty.
+- rStation:kv_cache_pareto_frontier/6 (2026-12) Answer-opening format accounts for the largest LongBench code-score differences between KV-cache methods on Qwen3.5-4B
+  - result: Qwen3.5-4B LCC scored 42.6 with full attention, 50.9 with dense two-bit KV and 36.0 with dense four-bit KV. Prefilling a code fence reduced the packed four-bit minus full difference across the two code tasks to +0.84 points [−0.50,+2.50].
+  - assumption: Greedy generation, official first-line extraction, initially a 64-token cap. The paired intervention fixes the answer opening.
+  - endpoint: LongBench code string-similarity points and first-token transitions on 120 reused items. §§4.1–4.5.
+  - open: At a 256-token cap the free-form deficit persisted at −4.72 points [−8.18,−1.48]. Transfer to other models and functional code correctness were untested.
+  - contradicts: Revises /1's attribution of a roughly seven-point code deficit to lossy storage alone. KV-COBRA's supplied code gains concentrated in prose-to-code opening flips.
+- rStation:kv_cache_pareto_frontier/9 (2026-12) What sets decode cost for sparse low-bit KV reads on a hybrid model: a held-out grid, the recurrent-state crossover, and prefix sharing
+  - result: At 16K on Qwen3.5-4B, 128 questions sharing one document gave SGLang FP8 5,747 tok/s at 127 concurrent requests. The non-sharing low-bit harness achieved 5,588 tok/s on unique prompts. On the held-out grid, adding attended-token count reduced dense K4V4 step-time prediction error from 14.7% to 2.7% RMS.
+  - assumption: Synthetic decode, 4K–32K, batch 8–64. SGLang can share prefix KV and recurrent snapshots.
+  - endpoint: Decode tok/s, concurrent requests, RMS step-time error. Abstract and §§1, 4.
+  - open: The low-bit arm lacked prefix sharing. The inferred byte-read term was not measured with DRAM counters.
+  - contradicts: Limits the generality of rStation /8's throughput lead to its unique-prefix workload.
+- arXiv:2612.01177 (2026-12) QWER: Quantized Weights and Errors in Reasoning at Three Bits
+  - result: Qwen3-4B-Thinking GPTQ-3 fell from 77.5% to 55.0% on AIME 2025. Mean length changed by +3.1%, with an interval including zero.
+  - assumption: Reasoning-trace calibration permits a controlled comparison of weight quantization at the model's natural generation length.
+  - endpoint: Final correctness and generated tokens on 30 problems with four samples each.
+  - open: The near-constant mean length is compatible with both early mathematical errors and later reversals.
+  - contradicts: Output inflation is insufficient to account for accuracy loss in this setting.
+- arXiv:2612.12635 (2026-12) Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution
+  - result: Forced terminator plus a no-recheck prompt: Qwen3.6-27B W4A4 GPQA 162 to 173 of 198, tokens -23.6%
+  - assumption: Termination delay is a hypothesis; rank evidence from 9 truncated responses
+  - endpoint: Accuracy and token count
+  - open: No shared-prefix test; KV and weight effects not separated
+- arXiv:2611.10096 (2026-11) Coordinated Mixed-Precision KV Cache Quantization for Efficient LLM-based Multi-agent Systems
+  - result: At average 3-bit KV on Gemma-4-31B-it, CoMixKV averaged 68.35% across four benchmarks versus 67.76% for TurboQuant. The per-task comparison included a tie on AIME25 at 90.00% and a loss on GPQA, 84.85% versus 85.86%.
+  - assumption: Simultaneously resident agent caches. The controller pairs low- and high-precision layers of equal block size within an invocation. It charges packed codes, scales, offsets, native states, and observation storage. A chosen width applies to newly sealed blocks.
+  - endpoint: Task accuracy in percent and a physical-byte reservation checked each allocation round. Separately, Qwen3-32B used 32.08% less peak KV memory and ran 1.38× faster than FullKV.
+  - open: Recent-window attention error estimates future block sensitivity. The paper explicitly limits its error bound to the observed window. Agent task outcomes do not enter allocation.
+  - contradicts: The mean favors CoMixKV over TurboQuant in this setting. The task-wise reversal on GPQA limits any claim of per-task dominance.
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: Value-axis scales plus stochastic rounding; promoting the slowest-decaying half of heads from INT4 to INT5 recovers most of the gap to INT6
+  - assumption: Fresh rounding error is one term per step
+  - endpoint: Teacher-forced loss gap on eight 2,048-token sequences, plus benchmark accuracy on three hybrids
+  - open: Promotion of the fast half not seen in the extract; long decodes (GPQA, AIME) still degrade
+  - contradicts: arXiv:2611.38968 on stochastic rounding
+- arXiv:2611.35589 (2026-11) Closed-Form Fisher-Guided Compression-Rate Allocation for Large Language Models
+  - result: Table 3. On LLaMA-3-8B at 3 average weight bits, uniform GPTQ scored 402 PPL. The HAWQ-style knapsack using Fisher trace times measured layer quantization error scored 19.34 ± 0.38 PPL and gained 10.8 zero-shot accuracy points.
+  - assumption: A local second-order loss approximation and a block-diagonal Fisher treat cross-layer terms as negligible. The headline quantization result uses measured quantization error as well as Fisher sensitivity.
+  - endpoint: WikiText-2 perplexity and seven-task zero-shot accuracy at a specified average weight precision.
+  - open: Every tested 2-bit allocation failed. On LLaMA-2, integer rounding produced identical bit maps for several rules. There is no KV allocation in Table 3.
+  - contradicts: The measured-error knapsack beats the smoother Fisher rules for GPTQ. Bolaco is a cited Bayesian rival for low-rank allocation. Its search-cost comparison does not establish superiority over Bayesian search for KV bits.
+- rStation:kv_cache_pareto_frontier/1 (2026-11) Question-guided 4-bit pages over a 2-bit KV cache: a pre-registered noninferiority test on a hybrid and a dense model
+  - result: On Qwen3.5-4B's eight full-attention layers, upgrading 10% of 16-token pages over a K2V2 base gave −0.1 LongBench points versus K4V4, interval [−1.7, +1.5], at 0.74× resident bytes. On fresh SQuAD retrieval the deficit shrank from 7.8 to 0.8 points, but the uncertainty interval missed the preregistered margin.
+  - assumption: The question arrives after the document. Each layer and KV head selects pages once from resident two-bit keys. A four-bit host copy remains available until selection. The noninferiority margin was three points.
+  - endpoint: Held-out 10-task LongBench mean, retrieval QA scores, measured GPU allocation, and 16K request admission. Abstract and §§5.2–6, v4.
+  - open: Quality used simulated quantization. The page fraction needed calibration per model. Both K4V4 and guided pages lost roughly seven code-completion points against the uncompressed control. The packed-kernel quality evidence comes from later work.
+  - contradicts: Guidance beat equal-byte random pages in every tested cell, but beat question-free saliency significantly in only one of four. Cocktail's dense retriever was unavailable, so there is no head-to-head result against the closest published method.
+- arXiv:2611.12127 (2026-11) Lost in Rounding: bf16 Recurrent State Makes Hybrid Reasoning Models Think Longer
+  - result: Adds to the map row: Nemotron octiles q1+q2 (864 heads) remove 1.03 of the length excess; the slowest octile alone -0.12 [-0.37, 0.07]; on Qwen3.5-9B the band removes 0.35 and does not beat random heads
+  - assumption: Stochastic rounding applied at decode only
+  - endpoint: Share of excess reasoning length removed; caps of 590
+  - open: Why the slowest heads do not matter; teacher-forced KL misranks head groups; no head zeroed
+  - contradicts: Tension with our E-0073 (teacher-forced loss ranks codecs); different units: head groups against whole codecs
+- arXiv:2611.07217 (2026-11) TileQuant: Tile as the Precision-Allocation Unit for LLM Mixed-Precision Post-Training Quantization
+  - result: At 1% high-precision retention, gradient-informed vs input-activation-aware scores on HotpotWikiQA were 25.29 vs 24.22 at 16K, 18.43 vs 17.28 at 32K, and 13.61 vs 17.02 at 64K. CMRC reversed in the opposite direction: 23.82 vs 24.21 at 16K and 8.48 vs 8.00 at 64K.
+  - assumption: Same Llama-3.2-3B checkpoint. Both methods retain 1% of 64×64 weight tiles at 16 bits and quantize the rest to INT8.
+  - endpoint: LV-Eval task-score points at each input length. Table 2, rows 1 and 3. These are two allocations at equal nominal high-precision weight capacity.
+  - open: Different length subsets can differ in item difficulty. The table establishes a crossover of means but does not isolate a layer, an answer mechanism, or paired uncertainty.
+  - contradicts: The paper’s own activation-ranked allocation beats the gradient-ranked allocation on 64K HotpotWikiQA despite trailing at 16K and 32K. CMRC shows why the winner cannot be assigned from length alone.
+- arXiv:2611.28318 (2026-11) Selection Policies for Equal-Byte Mixed-Precision Quantization of Small Language Models
+  - result: GA with tournament selection lowers NLL vs uniform 4-bit at equal bytes (AG News -0.0616, 10/10 seeds); repaired random allocations returned uniform 4-bit in every seed; ARC-C 156 vs 163/400 for uniform
+  - assumption: held-out NLL stands in for quality
+  - endpoint: held-out NLL; ARC-C accuracy (Qwen3-1.7B, Qwen3.5-2B)
+  - open: why random search collapses to the uniform profile; why NLL gains turn into an accuracy loss
+  - contradicts: The paper's own ARC result rules out reading its NLL win as demonstrated task-accuracy improvement. Its direct rivals were Alternis selection and repaired random. EvoPress is a cited evolutionary predecessor, with no head-to-head result established here.
+- arXiv:2611.40077 (2026-11) Forget Faster, Think Shorter: Efficient Reasoning from Recurrent Memory in Hybrid Language Models
+  - result: Adds to the map row: held-out MATH-500 at doubled decay, thinking -11.7 to -18.6%, accuracy +10.0 pp (2B), +1.6 pp (4B, 9B); halved decay lowers accuracy in 17 of 18 text settings
+  - assumption: One factor on all recurrent heads; FP32 state
+  - endpoint: Thinking tokens and accuracy at a 34K budget
+  - open: Mechanism ('not why'); layer-restricted and random-sign edits named as future work; slow and fast heads not separated; no quantized state
+  - contradicts: Tension with our E-0074 if slow heads matter for their content
+- arXiv:2610.15629 (2026-10) The Price of Precision: A Calibrated Cost Model for Mixed-Precision LLM Serving
+  - result: The calibrated latency model has 6.73% prefill and 8.33% decode mean absolute percentage error across three platforms. Appendix H measures cache distortion separately on four text slices per length.
+  - assumption: Equation 12 proposes estimating cache cost with reference weights. The authors identify joint quality prediction as unvalidated.
+  - endpoint: Held-out serving latency. The separate cache diagnostic measures top-256 KL contributions over the final 64 positions.
+  - open: Whether a reference-weight cache ranking preserves downstream task ordering.
+- OpenReview:Ha1JYBbjAn (2026-10) When Per-Head KV Precision Helps: Interactions, Allocation, and Scale Timing
+  - result: The submission reports that the K/V sensitivity ordering reversed on both Qwen models across scale protocols. In a serially filled Mistral-7B cache, K2V4 improved teacher-forced loss by 0.16 nats over uniform three bits at equal modeled cost.
+  - assumption: The rule for calculating quantization scales is part of the mixed-precision comparison.
+  - endpoint: Paired teacher-forced loss on book-derived samples. The 0.16-nat comparator is K3V3.
+  - open: Whether the ordering reverses for free-running exact answers with scale granularity, cache implementation and retained bytes fixed. The abstract and reviews were available through a mirror.
+- arXiv:2610.05685 (2026-10) Spend Bytes on Breadth: Precision–Count Trade-offs for Decode-Time KV Compression in Long Chain-of-Thought Reasoning
+  - result: at a fixed KV byte budget, 2-4-bit breadth beats eviction by 17.4 pp; calibration picks 2 bits for Qwen3-8B
+  - assumption: derailing comes from dropped verified results (authors: untested)
+  - endpoint: AIME / MATH / GPQA accuracy at a 32K cap
+  - open: cause of derailing; hybrids
+  - contradicts: arXiv:2510.01290 (ThinKV: quantization, not eviction, lengthens output); RDKV attention-distortion allocation
+- arXiv:2610.10062 (2026-10) Loud Failures, Quiet Failures: Fault Detection and Recovery in Tool-Using Language Model Agents
+  - result: Two fault-free runs reached the same terminal state 63.3% of the time. Missing-tool recovery was 39.9%, while corruption remained within run-to-run variation.
+  - assumption: A fault-free repeat estimates background trajectory variation.
+  - endpoint: Detection, plan change, and terminal recovery after controlled tool faults.
+  - open: How much terminal disagreement is attributable to a particular mixed-precision allocation.
+- arXiv:2610.11201 (2026-10) PageWeaver: KV-Guided Query Unions for Sparse Attention
+  - result: Query unions achieved 1.70× geometric-mean complete-call speedup on six H200 captures. Online regrouping added only 0.47–0.73% median whole-model gains at 32K/64K and regressed at 8K.
+  - assumption: Grouping preserves every query's selected pages and uses FP8 KV throughout.
+  - endpoint: Complete attention-call latency and whole-model prefill throughput.
+  - open: The measured whole-model endpoint is prefill. It does not establish a mixed-precision decode allocation.
+- arXiv:2609.33923 (2026-09) Quantization Error Is Spectrally Flat: A Single Random Probe Is a Calibrated, Data-Free Sensitivity Estimator, with Application to Budget-Targeted Mixed-Precision Quantization
+  - result: Table 6. On Qwen3.8-27B, block cosine × isolated CKA gives WikiText-2 perplexity 5.991 at 12.79 GB versus 6.087 at 12.80 GB for the real-activation oracle and 6.336 at 12.58 GB for llama.cpp IQ3_M.
+  - assumption: One weight type per tensor, a shared importance matrix for quantization, and a common allocator for the sensitivity signals.
+  - endpoint: Serialized model GB and perplexity on 40 chunks of 2,048 tokens. The oracle comparison differs by 0.01 GB. The IQ3_M comparison differs by 0.21 GB.
+  - open: Weight files exclude live cache storage. Perplexity and MMLU can rank allocation signals differently. On Qwen3.5-35B-A3B, isolated and propagated signals tie on perplexity while the isolated signal leads MMLU by 1.1 points.
+  - contradicts: The real-activation oracle loses to the block-output signal on 35 of 40 chunks. The paper finds a tie against HAWQ-V2 on Qwen3-8B, so the superiority claim depends on the comparator and model.
+- arXiv:2609.34049 (2026-09) Thinking Outside the Box: Retention and Transmission of Information in Sliding-Window KV Inference
+  - result: At offset +2, after the code’s own KV entry became inaccessible, Llama-8B recovered it on 82% of trials, Mistral-7B on 97%, and Qwen-3B on 47%. Chance was 25%.
+  - assumption: Rolling cached states and recomputation of the same final text window differ in access to earlier context during prefill.
+  - endpoint: Four-choice code accuracy, 100 trials per model and offset, 512-token window.
+  - open: Which retained passage carries a particular answer and whether restoring it repairs a naturally occurring low-bit error.
+- arXiv:2608.28911 (2026-08) SemKV: Semantic Mixed-Precision KV Cache Quantization Guided by the Quality Cliff
+  - result: Llama-3.1-8B is indistinguishable from FP16 down to 2.322 bits/value and collapses at 2.0; 6.0x storage with no detectable loss (n=900, 3 seeds), 7.9x with TurboQuant-MSE; above the cliff the eight importance indicators tie
+  - assumption: Uniform affine on a fractional-bit grid
+  - endpoint: Long-context task quality, Llama-3.1-8B, Mistral-7B
+  - open: No length dependence of the cliff; no mechanism
+  - contradicts: NeurIPS2026-LCFM-173781 (bit-independent length cliff)
+- arXiv:2608.27513 (2026-08) DAMP: Decay-Aware Mixed-Precision Recurrent-State Quantization
+  - result: Key channels with the highest error x persistence kept in FP16, the rest INT8; 9.9 bits average, near FP32; uniform INT4/NVFP4 near zero on reasoning
+  - assumption: Decay sets error persistence
+  - endpoint: 6 reasoning/code benchmarks on Qwen3.6-35B, Kimi-Linear, Kimi-K3
+  - open: No control for erasure
+  - contradicts: arXiv:2611.38968
+- arXiv:2607.23047 (2026-07) MixQuant: Adaptive Mixed-Precision Quantization for Large Language Models
+  - result: December v2 reports up to 8 points higher average accuracy and a perplexity reduction from 12.43 to 10.70 at the tightest budget.
+  - assumption: Sensitivity averaged over sampled upstream W plans is useful across deployment budgets.
+  - endpoint: Task accuracy and perplexity of AWQ/GPTQ weight plans on three Llama/Mistral models.
+  - open: Does averaging discard a reversal in the preferred KV plan under different deployed query weights?
+  - contradicts: The controlled full-precision-context sensitivity tables and the published CoopQ allocation lose in the cited row. This supports an effect of calibration context, without establishing an equal-evaluation search advantage.
+- arXiv:2602.02599v4 (2026-07) RAP: KV-Cache Compression via RoPE-Aligned Pruning
+  - result: The July revision reports preserved accuracy at 30% KV compression across tested Llama, Mistral and Qwen models spanning 3B–14B parameters.
+  - assumption: Structured projection pruning retains or removes both dimensions of each selected rotary pair.
+  - endpoint: Downstream model accuracy at a specified KV retention ratio.
+  - open: The pair-preservation result concerns structured projection pruning. Its magnitude for dynamic ThinK masks and grouped low-bit caches requires a separate intervention.
+- arXiv:2505.18610v2 (2026-07) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% higher reasoning benchmark performance at matched memory across experiments on 7B–70B models. The full method combines progressive quantization, block allocation and positional calibration.
+  - assumption: Short calibration contexts undersample low-frequency rotary channels, and errors can accumulate during long decoding.
+  - endpoint: Reasoning benchmark performance at a fixed cache memory budget.
+  - open: The full-method gain does not quantify the value of common-origin shifts for selecting a joint allocation.
+- byteshape-2026-07 (2026-07) Displacement Is Not Direction: Why Fidelity Metrics Fail to Rank Near-Baseline Quants
+  - result: 17 near-baseline quants (KLD<=0.064): KLD vs quality rho≈0.00, KLD vs flip volume +0.94; full cohort -0.72; GSM8K thinking the only directional case (rho=-0.51)
+  - assumption: score = BF16 + flips*(2f-1)/N
+  - endpoint: LiveCodeBench, HumanEval, GSM8K item flips
+  - open: no predictor of direction f
+  - contradicts: arXiv:2610.00694 read as a ranking rule
+- ACL:2026.findings-acl.201 (2026-07) HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference
+  - result: Qwen3-8B LongBench 51.37 versus OTT 50.75 at the 2-bit-equivalent KV budget.
+  - assumption: Weights fixed; mixed precision and eviction share the KV budget.
+  - endpoint: LongBench mean and equivalent KV bits.
+  - open: No joint W allocation or grid/knapsack comparison.
+- 2026.findings-acl.201 (2026-07) HqeKV: Towards Hybrid Quantization and Eviction for KV Cache in Long-Context LLM Inference
+  - result: Llama-3.1-8B scores 50.33 versus KVTuner's 49.94 in the matched starred comparison.
+  - assumption: The model weights are fixed while cache compression actions are searched.
+  - endpoint: LongBench aggregate under a KV-memory constraint.
+  - open: Portability of the selected cache plan across W allocations at one total peak.
+- arXiv:2606.00206 (2026-06) Quantized Reasoning Models Think They Need to Think Longer, but They Do Not
+  - result: Search summary: in up to 52% of failures the quantized model reaches the correct answer, then abandons it; MATH-500 under 3-bit AWQ falls 85.6% to 47.0% while mean CoT grows 5.2K to 23.4K tokens
+  - assumption: KL at high-entropy positions on identical prefixes causes the overthinking
+  - endpoint: Accuracy and CoT length
+  - open: Identical-prefix divergence is not linked to the order of configurations in free generation; not opened in full
+  - contradicts: arXiv:2612.01177 (accuracy loss without length inflation)
+- arXiv:2606.06034 (2026-06) When Good Enough Is Optimal: Multiplication-Only Matrix Inversion Approximation for Quantized Gated DeltaNet
+  - result: On 4B, standard Flash Linear Attention at full precision scored 8.89 WikiText-2 perplexity and 74.77% RealWorldQA. Under W4A16 these became 9.66 and 73.33%. Substituting the proposed inverse at W4A16 yielded 9.67 and 72.81%.
+  - assumption: W4A16 language decoder, W8A16 visual decoder, thinking disabled. The intervention changes the chunkwise triangular inverse. The floating-point 2B comparison gave 11.07 perplexity for both kernels.
+  - endpoint: Validation perplexity and task accuracy, Tables 2–3. The quantized table includes 0.8B and 4B.
+  - open: The quantized table provides no 2B weight result and no persistent-state or KV-byte sweep. The kernel comparison cannot isolate upstream key rounding.
+  - contradicts: Table 3 qualifies the prose claim about RealWorldQA. The proposed inverse improves 0.8B from 56.08% to 60.39%, but the 4B result moves from 73.33% to 72.81% against the same W4A16 FLA control.
+- arXiv:2606.02011 (2026-06) Extreme Low-Bit Inference in Reasoning Models: Failure Modes and Targeted Recovery
+  - result: Search summary: at 2 bits, separates path-finding from commitment failure; loop rescue raises Qwen3-8B MATH-500 from 17.2% to 74.2%
+  - assumption: Failures can be detected from repetition at run time
+  - endpoint: MATH-500 accuracy, think-closed rate, loop rate
+  - open: No prediction of which configuration fails; no allocation; not opened in full
+  - contradicts: Qualifies an interpretation of low 2-bit final accuracy as loss of the ability to reach an answer. RTAQ provides related evidence for explicit thinking-token transitions in MoEs.
+- arXiv:2605.18475 (2026-05) GAMMA: Global Bit Allocation for Mixed-Precision Models under Arbitrary Budgets
+  - result: The authors report gains up to 7.00 benchmark-average points over search-based methods and configurations matching fixed 3-bit quality at 2.5 average weight bits.
+  - assumption: Module precision preferences learned from teacher-forced hidden-state reconstruction can be reused across weight budgets.
+  - endpoint: Average downstream quality at a weight budget on 8B–32B Llama and Qwen models.
+  - open: Whether reusable preferences select the right producer-weight versus KV-storage trade for a specific decoded task.
+  - contradicts: arXiv:2509.12019
+- arXiv:2605.17757 (2026-05) OSCAR: Offline Spectral Covariance-Aware Rotation for 2-bit KV Cache Quantization
+  - result: five-task mean at 2.28 b: Qwen3-8B 69.42 vs BF16 70.84, QuaRot-INT2 10.14; README preview Qwen3.5-4B GPQA 74.75 vs 75.25
+  - assumption: one offline query covariance replaces position-dependent ones
+  - endpoint: reasoning / coding accuracy at a 32K cap; RULER-NIAH to 128K
+  - open: query drift; hybrid mechanism; RULER-NIAH 128K 39.5 vs 81.0 on Qwen3-4B-Thinking
+  - contradicts: arXiv:2611.38968; arXiv:2606.03458 on cause
+- OpenReview:yjr2jX41qO (2026-04) Channel-Aware Mixed-Precision Quantization for Efficient Long-Context Inference
+  - result: Table 5. On Llama-3.1, the 2-bit base scored 75.40 on RULER using 15.78% of vanilla KV size. Outlier handling alone reached 81.13 at the same size. Adding retrieval-channel protection reached 82.16 at 19.45% of vanilla KV size. Vanilla scored 84.47.
+  - assumption: Retrieval-sensitive and outlier channels can be identified and treated separately. The implementation uses custom Triton kernels. Date is the ICLR proceedings month.
+  - endpoint: RULER score and relative cache size. Figure 5 separately measures the maximum context that fits at batch size one.
+  - open: On Llama-3.1 GSM8K, ChanMix scored 73.54 versus 74.75 for KIVI. The authors flag possible long-prefill issues in the KIVI implementation used for the systems comparison.
+  - contradicts: The same-size outlier ablation shows a gain without increasing average cache storage. The full retrieval-channel comparison spends more bytes, limiting what it establishes about allocation alone.
+- ACL:2026.eacl-industry.9 (2026-03) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: 68–78% total memory savings; 128K study directly measures peak.
+  - assumption: Discrete sweep over W4 AWQ, KV formats, granularity and chunking.
+  - endpoint: Total peak memory and shorter-context task scores.
+  - open: Section 6.3 defers quality measurement at 128K.
+- 2026.eacl-industry.9 (2026-03) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: The reported frontier reduces total memory by 68–78% with 1–3% long-context accuracy degradation.
+  - assumption: An enumerated menu of weight quantization, cache formats and prefill chunk sizes captures the deployment choices studied.
+  - endpoint: Task quality and total memory across Qwen, Llama and Mistral configurations. The 128K experiment measures peak memory.
+  - open: 128K task quality and per-linear W plus per-layer KV/pruning search at the same measured peak.
+- arXiv:2602.22268 (2026-02) AutoQRA: Joint Optimization of Mixed-Precision Quantization and Low-rank Adapters for Efficient LLM Fine-Tuning
+  - result: Table 1. On Qwen2.5-7B, the ≤4-bit AutoQRA run reached 71.35% mean accuracy at 3.71 average weight bits and 11.95 GB. AMQ+LoRA reached 70.71% at 14.90 GB. FP16 LoRA reached 71.33% at 20.20 GB.
+  - assumption: Layer weight bits and LoRA ranks are co-selected during fine-tuning. Multi-fidelity evolutionary search precedes local trust-region Bayesian optimization. The released implementation specifies a Matérn-5/2 Gaussian process and expected improvement.
+  - endpoint: Post-fine-tuning task-average accuracy and reported memory footprint in GB.
+  - open: These runs have different realized memory footprints. The measurements include adaptation through training, and the main comparison combines evolutionary and Bayesian stages.
+  - contradicts: Outperforms the sequential AMQ+LoRA and AMQ+AdaLoRA pipelines on this backbone. It supplies no head-to-head between Bayesian and evolutionary search for inference-only KV allocation.
+- arXiv:2512.01953 (2025-12) KV Pareto: Systems-Level Optimization of KV Cache and Model Compression for Long Context Inference
+  - result: At 10K context the measured systems frontiers saved 68–78% of total memory with a reported 1–3% task-score drop. With 4-bit AWQ weights, the selected cache format was K4/V4 for Qwen2.5-3B and K8/V8 for Qwen2.5-7B.
+  - assumption: The sweep combines chunked prefill, weight precision, and K/V precision and granularity. The main frontier fixes chunk size and uses round-to-nearest KV quantization.
+  - endpoint: Measured total inference memory and HotpotQA/Qasper scores at 10K. Additional checks included needle retrieval, GSM8K, MMLU, and contexts up to 128K.
+  - open: The authors identify chunk size as consequential at 128K. They leave layer-specific adaptive quantization and latency outside the main frontier. Their proposed smoothing explanation for a Qasper improvement remains a hypothesis.
+  - contradicts: The model-specific winners limit transfer of any single K/V profile. No matched-cost head-to-head with a layerwise search such as KVTuner was verified.
+- arXiv:2512.19206 (2025-12) MixKVQ: Query-Aware Mixed-Precision KV Cache Quantization for Long-Context Reasoning
+  - result: Existing methods degrade sharply on complex reasoning at 2-bit; long outputs accumulate quantization error (snippet only)
+  - assumption: Error accumulation over sequence
+  - endpoint: Reasoning benchmarks
+  - open: No test of a systematic attention-mass bias
+  - contradicts: arXiv:2605.26266 (implicitly)
+
+## Searches already made
+
+- mixed-precision LLM quantization allocation per-task downstream accuracy non-additive layer interactions search beyond KL proxy 2026 -> all optimize fidelity/loss proxies; none per-benchmark decision objectives
+- mixed-precision quantization task-specific sensitivity ICL vs retrieval vs summarization 2026 -> No per-benchmark-family sensitivity mechanism for long-context LLMs
+- circuit-aware mixed-precision quantization retrieval circuit hybrid linear attention model layer role allocation -> no allocation by circuit role in hybrids
+- "Lost in Rounding" bf16 recurrent state hybrid reasoning stochastic rounding think longer -> bias inferred from SR contrast; no integer-width GDN test; EF not compared
+- low bit quantization reasoning model looping failure termination quantization thinking attractors causal intervention answer reasoning quantized models -> Repairing an early step, forcing commitment, and falling back to FP16 can all improve final accuracy. These interventions change the continuation and do not isolate recurrent state at identical written prefixes.
+- Qwen3.5 hybrid 3-bit weight quantization reasoning runaway thinking GSM8K cap linear attention layers sensitivity decode position -> No published account of W3 runaway thinking in hybrids or of its path
+- KV cache channel pruning reconstruct dropped key channels positional bias mean RoPE residual key dimension pruning ThinK strongest compensating pruned channels long context -> RoPE-aware pruning and positional reconstruction already exist. Neither establishes that a change of weight precision moves the carrier enough to reverse a record lookup.
+- quantization reasoning LLM looping end thinking termination weight quantization mechanistic intervention stopping long reasoning mixed precision -> Failure to close thinking and protecting precision for termination already motivate a published allocator. E-0061 and E-0064 alone do not justify proposing that idea again.
+- mixed precision LLM allocation benchmark task accuracy perplexity fidelity search memory cap; ThinK pruning quantization rotation; PoSE positional skip training -> The search observations, ThinK mask overlap, and positional transfer supply no direct contradiction on the papers' own endpoints. In particular, document-specific masks can coexist with a transferable choice of pruning depth.
+- KV cache compression reasoning models longer outputs termination thinking length increase quantization -> Why compression inflates length (termination vs information loss) is not tested.
+- KV cache quantization reasoning long generation termination failure intervention forced thinking quantization reasoning loops -> E-0061 and E-0063 to E-0066: cumulative error and output length already have published accounts. Accuracy under a cap does not separate arithmetic from termination.
+- ThinK KV cache channel pruning quantization query aware document transfer KIVI RoPE PoSE -> E-0028, E-0036, E-0037 and E-0065: query-dependent reads, document-specific masks and deployment storage are distinct claims. ReadKV explicitly separates read bytes from retained bytes.
+- PoSE Efficient Context Window Extension skip-wise positional training ThinK Thinner Key Cache query driven pruning -> E-0035 and the length archive: successful positional extrapolation does not predict the accuracy headroom between candidate allocations.
+- mixed precision quantization LLM search allocation joint weight KV accuracy surrogate Pareto capacity batch Bayesian optimization -> E-0021 to E-0025, E-0030, E-0034 and E-0038 to E-0041: Pareto improvement across capacities does not establish selection quality within a deployment cap.
+- joint weight and KV cache mixed-precision quantization allocation long-context LLM 2026 -> No joint per-layer W+KV bit allocation for Transformers; the hybrid joint paper leaves weights untouched
+- mixed-precision bit allocation proxy metric fails to predict downstream task accuracy quantization 2026 arXiv -> No proxy is validated by per-task rank agreement
+- joint weight and KV cache mixed-precision quantization allocation long-context LLM 2026 -> no paper allocates per-layer bits jointly across weights and KV cache; KV Pareto searches system-level settings only
+- proxy metric fails to rank mixed-precision configurations at equal bit budget downstream task correlation -> short-context reasoning only; no long-context or KV axis; no within-budget config ranking
+- Pareto -> The final selector already uses task accuracy. Whether allocating bytes to upstream writers changes the best reachable configuration remains open.
+- hybrid linear attention model joint weight KV recurrent state quantization mixed-precision allocation -> no paper allocates weight bits jointly with KV and state; 2611.38968 leaves mixed precision to future work and keeps weights in bf16
+- Hadamard rotation key cache channel pruning ThinK interaction quantization 2025 -> ThinK + rotation + K quantization never studied jointly on LLMs
+- Direct checks of the stage-2 map entries on checkpoint compression and decay-controlled thinking -> Checkpoint storage and thinking length are each meaningful endpoints, but neither establishes the return on rank in the live state.
+- why reasoning models loop repetition mechanism analysis arXiv 2025 degenerate repetition thinking -> neither covers quantization; temporally correlated errors are not tied to a component (recurrent state, recency heads)
+- on-policy rollout sensitivity mixed-precision quantization allocation reasoning model teacher-forced metric fails generation length 2026 -> no rollout-based allocation tested against teacher-forced allocation; integer state widths untested for write erasure
+- hybrid linear attention reasoning termination end of thinking recurrent state fast decay heads short-range sensitive quantization -> No study ties termination in hybrid reasoning to a head time-constant class
+- joint weight KV cache mixed precision search evolutionary long context quantization; allocation weights KV pruning knapsack 16k 128k -> Grid-like system sweep, KV-only search, or separate W and KV budgets.
+- "Forget Faster, Think Shorter" recurrent memory hybrid language models decay edit quantized state low-bit -> no follow-up combining a decay edit with a quantized state found
+- rounding stagnation recurrent state decay lost bf16 Gated DeltaNet forgetting stops deadband overthinking quantized state slower forgetting -> no test separating lost erasure from lost writes
+- weight quantization hybrid linear attention Qwen3.5 2-bit 3-bit reasoning collapse thinking loops GDN layers vs attention layers -> no split by layer type found
+- Joint weight and KV mixed-precision allocation, upstream quantization context, retrieval-head sensitivity, and Pareto search with pruning -> MixQuant tests marginalization for weights. HqeKV searches cache actions at fixed weights. The Price of Precision explicitly leaves the joint quality criterion unvalidated.
+- KVTuner intra-layer Pareto pruning criterion and final search objective -> KVTuner already uses end-to-end accuracy after pruning. The remaining question is whether an option discarded before W selection would have produced a better locked joint pick.
+- Gated DeltaNet recurrent state quantization reasoning repetition overthinking length cause decay rate forgetting Qwen3.5 -> No link between rounding, effective decay rate and reasoning length
+- proxy over-optimization mixed-precision quantization search more search evaluations worse downstream accuracy winner's curse -> Proxy misalignment is argued; no downstream-accuracy vs search-effort curve
+- KVTuner layer-wise mixed precision KV error accumulation long reasoning follow-up -> dense only; no 2026 KVTuner follow-up found
+- rStation kv_cache_pareto_frontier Qwen3.5-4B hybrid 2-bit KV long reasoning -> no KV2 long-reasoning result from rStation found; record contents not readable
+- Forget Faster, Think Shorter recurrent memory hybrid -> no quantization or swap test; no follow-up found
+- quantization reasoning self-correction low bit quantization correct to incorrect incorrect to correct recovery paired answers rethink quantization allocation evaluate revision accuracy -> Both conditional rates and their trade-off are established. Neither paper predicts which joint W+KV allocation wins at fixed memory.
+- variance across rounding realizations same bit allocation quantized LLM benchmark accuracy noise mixed-precision search gain random seed dithering 2026 arXiv -> Training-seed and search-trajectory variance only; no benchmark variance over rounding redraws at a fixed allocation found
+- static query-independent key channel pruning, W_q/W_k, ThinK -> no removal of projection rows counted as weight memory
+- task-conditioned mixed-precision allocation -> weight-only; no within-cap rank test seen

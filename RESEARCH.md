@@ -12,10 +12,10 @@ Updated: 2026-12-09 20:20
 - T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- Runs (2026-12-10 03:20 UTC):
+- Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked -> batch dense-search):
   - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
   - GPU 3: E-0082 (KV-exposure state allocation, C-0154 follow-up, to ~04:40) -> decision rule in results/tables.md.
-  - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
+  - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 RUNNING (DENSE ladder, to ~07:15; autofinal).
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
   discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at

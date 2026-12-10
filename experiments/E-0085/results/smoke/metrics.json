@@ -116,16 +116,16 @@
    }
   },
   "math/math/knap5.155": {
-   "n": 1,
-   "acc": 1.0,
-   "cap_rate": 0.0,
-   "tokens_mean": 2267.0,
-   "tokens_median": 2267.0,
+   "n": 2,
+   "acc": 0.5,
+   "cap_rate": 0.5,
+   "tokens_mean": 9325.5,
+   "tokens_median": 9325.5,
    "acc_finished_all": 1.0,
    "n_finished_all": 1,
-   "loops": 0,
+   "loops": 1,
    "vs_fp16": {
-    "n": 1,
+    "n": 2,
     "diff": 0.0,
     "lo": 0.0,
     "hi": 0.0,
@@ -135,17 +135,18 @@
     "n_for_5pt": 0
    },
    "vs_w4kv4": {
-    "n": 1,
-    "diff": 0.0,
-    "lo": 0.0,
+    "n": 2,
+    "diff": -0.5,
+    "lo": -1.0,
     "hi": 0.0,
     "wins": 0,
-    "losses": 0,
-    "sd": 0.0,
-    "n_for_5pt": 0
+    "losses": 1,
+    "sd": 0.7071067811865476,
+    "n_for_5pt": 1568
    },
    "types": {
-    "correct": 1
+    "correct": 1,
+    "cap_open_think": 1
    }
   },
   "math/math/grid5.155": {
@@ -910,7 +911,5 @@
    }
   }
  },
- "short": [
-  "math/math/knap5.155: 1 of 2"
- ]
+ "short": []
 }

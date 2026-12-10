@@ -15,3 +15,8 @@
 {"run_id": "E-0085-smoke-grid5.155", "event": "end", "status": "done", "rc": 0, "start": 1796873143, "end": 1796874316}
 {"run_id": "E-0085-smoke-w4kv2", "event": "end", "status": "done", "rc": 0, "start": 1796873143, "end": 1796874536}
 {"run_id": "E-0085-smoke-g6", "event": "end", "status": "done", "rc": 0, "start": 1796872567, "end": 1796875119}
+{"run_id": "E-0085-smoke-knap", "event": "end", "status": "failed", "rc": 143, "start": 1796874259, "end": 1796875411}
+{"run_id": "E-0085-full-g6", "exp": "E-0085", "event": "launch", "launched": "2026-12-10T04:03:45+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0085/results/logs/E-0085-full-g6.log", "cmd": "rc=0; for x in fp16 w4kv3 knap5.155; do timeout 10800 python $E85/code/run85.py --arm $x --out $RAW || rc=1; done; (exit $rc)", "code_rev": "ef6cefb09bf9078a", "status": "running"}
+{"run_id": "E-0085-full-g6", "event": "submitted", "pid": 461634, "host": "163f1ef530de"}
+{"run_id": "E-0085-full-g7", "exp": "E-0085", "event": "launch", "launched": "2026-12-10T04:03:45+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0085/results/logs/E-0085-full-g7.log", "cmd": "rc=0; for x in w4kv4 w4kv2 grid5.155; do timeout 10800 python $E85/code/run85.py --arm $x --out $RAW || rc=1; done; (exit $rc)", "code_rev": "ef6cefb09bf9078a", "status": "running"}
+{"run_id": "E-0085-full-g7", "event": "submitted", "pid": 461652, "host": "163f1ef530de"}

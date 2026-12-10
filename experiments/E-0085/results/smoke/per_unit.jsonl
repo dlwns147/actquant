@@ -121,6 +121,9 @@
 {"metric": "acc", "group": "knap5.155", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
 {"metric": "cap", "group": "knap5.155", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
 {"metric": "tokens", "group": "knap5.155", "unit": "math|math|416", "value": 2267, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "knap5.155", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "knap5.155", "unit": "math|math|3702", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "math|math|3702", "value": 16384, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
 {"metric": "acc", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
 {"metric": "cap", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
 {"metric": "tokens", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 904, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
