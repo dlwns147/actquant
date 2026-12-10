@@ -54,3 +54,4 @@
 {"run_id": "E-0070-full-4b-main", "status": "done", "rc": 0, "start": 1796837943, "end": 1796858376}
 {"run_id": "E-0070-full-4b-w", "exp": "E-0070", "event": "launch", "launched": "2026-12-09T23:19:36", "where": "local:gpu3", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0070/results/logs/E-0070-full-4b-w.log", "cmd": "python -u code/run70.py --model 4b --docs results/panel_ids.pt --D 5376 --batch 32 --arms w --wq results/qweights/4b/w3_L1.safetensors --noop none --out /SSD/huggingface/actquant_E-0070/full/4b-w", "code_rev": "6afec839decbee00", "status": "running"}
 {"run_id": "E-0070-full-4b-w", "event": "submitted", "pid": 408973, "host": "163f1ef530de"}
+{"run_id": "E-0070-full-4b-w", "status": "done", "rc": 0, "start": 1796858376, "end": 1796868952}

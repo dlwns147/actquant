@@ -1,0 +1,137 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [
+  "verdict_win_flag/all: all 345 units have the same value (0.0); check that the metric is per unit",
+  "verdict_kill_flag/all: all 345 units have the same value (0.0); check that the metric is per unit"
+ ],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "verdict_win_flag",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 345
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "2b": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4b": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 345
+      }
+     }
+    },
+    "source": {
+     "freelaw": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 200
+      }
+     },
+     "pg19": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 145
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "verdict_kill_flag",
+   "group": "all",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "all": 345
+   },
+   "paired": false,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "model": {
+     "2b": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "all": 0
+      }
+     },
+     "4b": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 345
+      }
+     }
+    },
+    "source": {
+     "freelaw": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 200
+      }
+     },
+     "pg19": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": {
+       "all": 145
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "d93f756cf3b674cb899682d94f89acd9a3a5f232021a271c738874eaa7a93f39",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}

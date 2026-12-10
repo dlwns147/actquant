@@ -1,0 +1,106 @@
+{
+ "claim": {
+  "verdict": "HOLD",
+  "win": 0,
+  "kill": 0,
+  "note": "priceable but not dominant",
+  "per_source": {
+   "pg19": {
+    "pricing": "PRICE",
+    "carrier": "DOMINANT-KV",
+    "no_tail": false
+   },
+   "freelaw": {
+    "pricing": "PRICE",
+    "carrier": "MIXED",
+    "no_tail": false
+   }
+  }
+ },
+ "revival_W5_10": {
+  "flag": 1,
+  "per_source": {
+   "pg19": {
+    "T_lo": 0.014493813388980925,
+    "carrier": "DOMINANT-KV"
+   },
+   "freelaw": {
+    "T_lo": 0.012031811964698136,
+    "carrier": "DOMINANT-KV"
+   }
+  }
+ },
+ "sanity": {
+  "4b": {
+   "noop_fp": {
+    "docs": 32,
+    "window": [
+     1024,
+     1280
+    ],
+    "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
+    "identical": true,
+    "argmax_identical": true,
+    "max_abs_diff": 0.0
+   },
+   "noop_pert": {
+    "docs": 32,
+    "window": [
+     1024,
+     1280
+    ],
+    "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
+    "identical": true,
+    "argmax_identical": true,
+    "max_abs_diff": 0.0
+   },
+   "fp_equal_across_processes": true,
+   "step0_excess_pert_maxabs": 0.0,
+   "step0_excess_wpert_maxabs": 0.4247589111328125,
+   "splice_nan_before_TR": true,
+   "final_step_nll_nan": true,
+   "fp_finite_before_final_step": true,
+   "gate_pass": true
+  },
+  "2b": {
+   "noop_fp": {
+    "docs": 48,
+    "window": [
+     1024,
+     1280
+    ],
+    "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
+    "identical": true,
+    "argmax_identical": true,
+    "max_abs_diff": 0.0
+   },
+   "noop_pert": {
+    "docs": 48,
+    "window": [
+     1024,
+     1280
+    ],
+    "steps": 256,
+    "nonfinite_noop": 0,
+    "nonfinite_ref": 0,
+    "identical": true,
+    "argmax_identical": true,
+    "max_abs_diff": 0.0
+   },
+   "fp_equal_across_processes": true,
+   "step0_excess_pert_maxabs": 0.0,
+   "step0_excess_wpert_maxabs": 3.7767295837402344,
+   "splice_nan_before_TR": true,
+   "final_step_nll_nan": true,
+   "fp_finite_before_final_step": true,
+   "gate_pass": true
+  }
+ }
+}
+finalize checks pass; claim: HOLD revival_W5_10 flag: 1

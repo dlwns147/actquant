@@ -1,0 +1,80 @@
+# Literature map: 2611.38968; 2609.30950; 2610.29545; 2609.04098; 2612.01267
+
+12 papers (newest 2026-12); showing 12. Ids listed here need not be searched again.
+
+- NeurIPS2026-LCFM-173810 (2026-12) When Dynamic Scaling Fails: A Scale–State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs
+  - result: scale-state feedback causes norm explosion; scale yoking recovers 1.8 of 5.4 nats; plain persistent group-wise INT4 wins at matched rate; learned per-layer allocation collapses to protecting the first layers under article-disjoint splits; to 32K decode the policy is worth no more than dropping the state
+  - assumption: the remaining loss is a resolution problem
+  - endpoint: nats, synthetic recall vs decode horizon
+  - open: what recovers the remaining 3.6 nats; whether allocation helps at any specific horizon
+  - contradicts: arXiv:2610.39931, arXiv:2609.30950
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: HybridGDN-FLA reduces state storage from 48.0 to 12.4 MiB, with 98.78% and 98.80% macro next-token agreement on Qwen3.5-4B and 9B. Separate probes show recurrent construction of source keys and damage from truncating weak modes.
+  - assumption: Fixed-token agreement evaluates fidelity across domains. Associative-recall interventions identify the source-key pathway.
+  - endpoint: Agreement per fixed-input token, associative recall, and stored state/KV payload.
+  - open: No verified equal-peak comparison of basis-selection rules on correct, completed reasoning answers.
+  - contradicts: At nearly equal payload, the paper's KIVI comparator reaches 90.55%/92.05% at 22.4 MiB with 2-bit KV. This is a hybrid comparison with the same recurrent codec, not a refutation of KIVI's original Transformer results.
+- arXiv:2611.38968 (2026-11) Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs
+  - result: Qwen3.5-4B GSM8K: KV4 .595 vs BF16 .600; KV2+S8 .030; KV x state excess loss +0.029 nats at 4/4 on 0.8B, about 0 on 9B
+  - assumption: a KV error is committed once; the memories can be allocated almost independently
+  - endpoint: decode NLL (256 tokens), needle retrieval, GSM8K n=200 at a 4,096 cap
+  - open: KV2 failure cause; interaction over long horizons; only uniform group quantization
+  - contradicts: arXiv:2605.17757 (Qwen3.5-4B preview)
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: Value-axis scales plus stochastic rounding; promoting the slowest-decaying half of heads from INT4 to INT5 recovers most of the gap to INT6
+  - assumption: Fresh rounding error is one term per step
+  - endpoint: Teacher-forced loss gap on eight 2,048-token sequences, plus benchmark accuracy on three hybrids
+  - open: Promotion of the fast half not seen in the extract; long decodes (GPQA, AIME) still degrade
+  - contradicts: arXiv:2611.38968 on stochastic rounding
+- arXiv:2610.39931 (2026-10) Low-Bit GDN Recurrent-State Quantization: Global Gradient-aware Allocation and Pure-Write Sliding Windows
+  - result: 4B GGA@4+PW 69.83 versus STEP@4+PW 63.67.
+  - assumption: Frozen gradient plan and eight-write window.
+  - endpoint: Seven-task reasoning macro %, 5.784 versus 5.790 state bits/value.
+  - open: Repetition mechanism and whole-model peak unverified.
+  - contradicts: arXiv:2611.01864 / arXiv:2610.29545 (slow-head protection), implicitly
+- arXiv:2610.29545 (2026-10) PACE: Periodic and Channel-Aligned Encoding of Four-Bit Recurrent States
+  - result: At 6.44 state bits/value, 4B MATH-500 62.6 versus DAMP 58.2; RULER-32K tied at 100.
+  - assumption: Periodic rounding and buffered updates.
+  - endpoint: Per-benchmark score at equal resident state cost.
+  - open: Task gains differ even at equal state bytes.
+  - contradicts: Beats the authors' DSQ implementation at equal resident bits on all four backbones. DSQ omits original Q-Mamba fine-tuning. The default mixed buffer helps on the three larger models and loses on 4B.
+- arXiv:2609.30950 (2026-09) Low-Bit Recurrent States in Hybrid Language Models
+  - result: row bits from decay + erasure Gramian; 4 b per-token excess NLL 3.3-27.9x below the best of seven baselines
+  - assumption: erasure approximated per row, rounding noise uncorrelated across rows and write-backs
+  - endpoint: excess NLL and RULER-16K on hybrids
+  - open: approximation fails for directions never erased (exact 24.9 vs 2.06); correlated rounding at C=1
+  - contradicts: arXiv:2611.38968 (no correlation with half-life)
+- arXiv:2609.04098 (2026-09) Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM
+  - result: State error from quantized projections stays flat: about 13% at token 256, about 12% at 32,768; a 1% state impulse is forgotten faster than the decay gates alone predict; AIME'25 mean length 14,531 vs 14,532 tokens
+  - assumption: Recurrence run in FP32; projections quantized, state not described as quantized
+  - endpoint: Relative state error on five layers, perplexity to 32K, RULER to 64K; one model
+  - open: Repeated rounding of the state itself; beyond 64K
+  - contradicts: Error-accumulation accounts (arXiv:2611.12127, arXiv:2611.01864), though at a different injection site
+- NeurIPS2026:173810 (2026-09) When Dynamic Scaling Fails
+  - result: scale–state feedback drives norm explosion in recurrent-state quantization; anchoring the scale recovers 1.8 of 5.4 nats; INT4 recall fails ~1000 steps in; learned per-layer allocation is worth no more than discarding the state at 32K; persistent group INT4 beats learned allocations
+  - assumption: synthetic recall over the decode horizon
+  - endpoint: NLL, synthetic recall to 32K
+  - open: no reasoning endpoint; decay term not isolated
+  - contradicts: arXiv:2610.39931/2609.30950 (allocation helps)
+- arXiv:2608.27513 (2026-08) DAMP: Decay-Aware Mixed-Precision Recurrent-State Quantization
+  - result: Key channels with the highest error x persistence kept in FP16, the rest INT8; 9.9 bits average, near FP32; uniform INT4/NVFP4 near zero on reasoning
+  - assumption: Decay sets error persistence
+  - endpoint: 6 reasoning/code benchmarks on Qwen3.6-35B, Kimi-Linear, Kimi-K3
+  - open: No control for erasure
+  - contradicts: arXiv:2611.38968
+- arXiv:2605.17757 (2026-05) OSCAR: Offline Spectral Covariance-Aware Rotation for 2-bit KV Cache Quantization
+  - result: five-task mean at 2.28 b: Qwen3-8B 69.42 vs BF16 70.84, QuaRot-INT2 10.14; README preview Qwen3.5-4B GPQA 74.75 vs 75.25
+  - assumption: one offline query covariance replaces position-dependent ones
+  - endpoint: reasoning / coding accuracy at a 32K cap; RULER-NIAH to 128K
+  - open: query drift; hybrid mechanism; RULER-NIAH 128K 39.5 vs 81.0 on Qwen3-4B-Thinking
+  - contradicts: arXiv:2611.38968; arXiv:2606.03458 on cause
+- arXiv:2604.13440 (2026-04) A KL Lens on Quantization
+  - result: Forward-KL sensitivity on Hymba: x_proj is the most sensitive and dt_proj is insensitive; block 31 holds >70% of sensitivity
+  - assumption: the KL to the full model is the right sensitivity
+  - endpoint: KL and accuracy
+  - open: task-specific failure modes
+  - contradicts: E-0059 / arXiv:2611.38968 (first-layer concentration)
+
+## Searches already made
+
+- (abstract) arXiv:2610.29545 PACE head selection -> How error retention is measured is not stated on the abstract page; per-layer behaviour is not given.

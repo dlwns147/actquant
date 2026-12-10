@@ -13,3 +13,5 @@
 {"run_id": "E-0080-kvprog", "event": "submitted", "pid": 433852, "host": "163f1ef530de"}
 {"run_id": "E-0080-wdense", "exp": "E-0080", "event": "launch", "launched": "2026-12-10T01:39:40+00:00", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0080/results/logs/E-0080-wdense.log", "cmd": "while ! grep -q ^EXIT results/logs/E-0080-kv2.log; do sleep 15; done; python code/mem80.py --out results/raw --batch 1,4,16 --kv 16 --ctx 16384 --wdense && python code/mem80.py --out results/raw --batch 1,4,16 --kv 4 --ctx 16384 --wdense && python code/mem80.py --out results/raw --batch 1,4,16 --kv 2 --ctx 16384 --wdense", "code_rev": "a2dbe669fe23c87e", "status": "running"}
 {"run_id": "E-0080-wdense", "event": "submitted", "pid": 433871, "host": "163f1ef530de"}
+{"run_id": "E-0080-kv16", "event": "end", "status": "done", "rc": 0, "start": 1796866778, "end": 1796868817}
+{"run_id": "E-0080-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796866778, "end": 1796868828}
