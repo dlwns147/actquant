@@ -1,0 +1,177 @@
+{"metric": "acc", "group": "fp16", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "fp16", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "fp16", "unit": "math|math|416", "value": 1781, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "fp16", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "fp16", "unit": "math|math|3702", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "fp16", "unit": "math|math|3702", "value": 16384, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "acc", "group": "fp16", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "fp16", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_think|vt|s90020|1", "value": 685, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "fp16", "unit": "long_think|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "fp16", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_think|json_kv|s90050|0", "value": 791, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "fp16", "unit": "long_think|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "fp16", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_think|vt|s90020|0", "value": 997, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "fp16", "unit": "long_think|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "fp16", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_think|json_kv|s90050|1", "value": 1730, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "fp16", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "fp16", "unit": "long_nothink|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_nothink|vt|s90020|1", "value": 15, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "fp16", "unit": "long_nothink|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "fp16", "unit": "long_nothink|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_nothink|vt|s90020|0", "value": 17, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "fp16", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "fp16", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_nothink|json_kv|s90050|1", "value": 32, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "fp16", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "fp16", "unit": "long_nothink|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "fp16", "unit": "long_nothink|json_kv|s90050|0", "value": 33, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv4", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "w4kv4", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "math|math|416", "value": 2307, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "w4kv4", "unit": "math|math|3702", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "w4kv4", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "math|math|3702", "value": 15522, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_think|vt|s90020|1", "value": 760, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_think|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_think|vt|s90020|0", "value": 969, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_think|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_think|json_kv|s90050|1", "value": 1038, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_think|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_think|json_kv|s90050|0", "value": 1122, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_nothink|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_nothink|vt|s90020|1", "value": 15, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_nothink|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_nothink|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_nothink|vt|s90020|0", "value": 17, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|1", "value": 32, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv4", "unit": "long_nothink|json_kv|s90050|0", "value": 33, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv3", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "w4kv3", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "math|math|416", "value": 2371, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "w4kv3", "unit": "math|math|3702", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "w4kv3", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "math|math|3702", "value": 15899, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_think|vt|s90020|1", "value": 805, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_think|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_think|json_kv|s90050|0", "value": 935, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_think|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_think|vt|s90020|0", "value": 1150, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_think|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_think|json_kv|s90050|1", "value": 1208, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_nothink|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_nothink|vt|s90020|1", "value": 15, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_nothink|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_nothink|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_nothink|vt|s90020|0", "value": 17, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|1", "value": 32, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv3", "unit": "long_nothink|json_kv|s90050|0", "value": 33, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv2", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "w4kv2", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "math|math|416", "value": 2674, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "w4kv2", "unit": "math|math|3702", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "w4kv2", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "math|math|3702", "value": 13892, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_think|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_think|json_kv|s90050|0", "value": 1077, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_think|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_think|vt|s90020|0", "value": 1090, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_think|vt|s90020|1", "value": 1140, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_think|json_kv|s90050|1", "value": 2282, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_nothink|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_nothink|vt|s90020|1", "value": 15, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_nothink|vt|s90020|0", "value": 0.8, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_nothink|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_nothink|vt|s90020|0", "value": 16, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|1", "value": 34, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "w4kv2", "unit": "long_nothink|json_kv|s90050|0", "value": 100, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "knap5.155", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "knap5.155", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "math|math|416", "value": 2267, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_think|json_kv|s90050|1", "value": 904, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_think|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_think|json_kv|s90050|0", "value": 1290, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_think|vt|s90020|1", "value": 1314, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_think|vt|s90020|0", "value": 0.8, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_think|vt|s90020|0", "value": 1887, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_nothink|vt|s90020|1", "value": 60, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_nothink|vt|s90020|0", "value": 0.8, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_nothink|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_nothink|vt|s90020|0", "value": 60, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 100, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "knap5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 100, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "grid5.155", "unit": "math|math|416", "value": 1.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "cap", "group": "grid5.155", "unit": "math|math|416", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "math|math|416", "value": 2546, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 2"}}
+{"metric": "acc", "group": "grid5.155", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "cap", "group": "grid5.155", "unit": "math|math|3702", "value": 0.0, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "math|math|3702", "value": 10198, "by": {"endpoint": "math", "task": "math", "cell": "math/math", "level": "Level 5"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_think|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_think|json_kv|s90050|0", "value": 1269, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_think|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_think|json_kv|s90050|1", "value": 1273, "by": {"endpoint": "long_think", "task": "json_kv", "cell": "long_think/json_kv"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_think|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_think|vt|s90020|1", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_think|vt|s90020|1", "value": 1326, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_think|vt|s90020|0", "value": 1.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_think|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_think|vt|s90020|0", "value": 1800, "by": {"endpoint": "long_think", "task": "vt", "cell": "long_think/vt"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_nothink|vt|s90020|0", "value": 0.8, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_nothink|vt|s90020|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_nothink|vt|s90020|0", "value": 18, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_nothink|vt|s90020|1", "value": 0.8, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_nothink|vt|s90020|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_nothink|vt|s90020|1", "value": 60, "by": {"endpoint": "long_nothink", "task": "vt", "cell": "long_nothink/vt"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|0", "value": 33, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "acc", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 0.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "cap", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 1.0, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}
+{"metric": "tokens", "group": "grid5.155", "unit": "long_nothink|json_kv|s90050|1", "value": 100, "by": {"endpoint": "long_nothink", "task": "json_kv", "cell": "long_nothink/json_kv"}}

@@ -212,7 +212,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      `proposed` may get feasibility work; a decisive prereg under it is locked only after the user's activation
      (cite the decision row in the prereg).
    - **A direction the user added** (CHARTER.md "Directions the user added") is recorded at once and taken up at
-     once, never parked: a field-level question -> a thesis (the user asked for it; the row records it); a topic
+     once, never parked. Quote it and record its scope: adds an area, raises a priority, asks for a bounded sequence
+     (its end event), or suspends a named goal. "First", "also" or "one more comparison" keep every other active goal;
+     only an explicit "only X" / "stop Y" suspends one, and a bounded sequence restores the previous portfolio when it
+     ends (12-09: "why are these three areas thin" was turned into "every batch from these three", and a "parallel"
+     track got no run for 12 h). Then: a field-level question -> a thesis (the user asked for it; the row records it); a topic
      or area -> the next batch's areas and a RESEARCH.md Queue item; a new goal or criterion -> what it changes
      (theses, baselines, what counts). The experiments it leads to pass the ordinary rules before launch — the
      value gate for a new question, the prereg's `Parent` and `Strongest comparator` for a follow-up (12-09: one
@@ -259,6 +263,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    ```
    B=$(mktemp -d scouts/$(date +%y%m%d-%H%M)-XXXX)
    A="areas of this batch, from process/frontier.md (limits / open points of the best methods)"   # rotate every batch; include the active thesis with the fewest adoptions in the last two batches
+   # a batch scoped to one goal (Portfolio) gets only that goal's frontier rows, literature slice and observations
+   # (none -> say so; scouts start from literature): one prolific topic's observations otherwise pull both scouts to it
    # $B/observations.md: process/observations.md newest first; lines of families the last two batches proposed or
    # adopted move to the end (a fresh contradiction of them stays on top); never drop a line
    source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.sh $B "$A"
@@ -470,6 +476,15 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      experiment per finding is not. The entry is written at this close by the PI, a few lines; "none: <reason>" completes
      the method field (the finding id, evidence and limits stay, and an out-of-scope reason still gets its decisions row); no separate design calls or campaigns over old findings. An old "none" is reopened only when its
      recorded reason changes.
+   **Portfolio** (at every close and before choosing areas): list in Now the topic of each of the last six first
+   tests, and per active charter goal its last first test and the last decision it changed. Before a fourth
+   discretionary start on one topic within six, the next start goes to a qualified first test of the longest-waiting
+   goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and Now records its
+   blocker. After two follow-ups on one object (design turns at the gate count too), the next discretionary test is on
+   another topic; a registered decisive step, a validity repair or a run the user asked for is finished first, with
+   its basis quoted. Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a
+   lower bar for the outside test (12-10 review: one project put 23 of 34 experiments on one track after the user
+   asked for two in parallel; another spent three gate rounds explaining one unregistered pattern).
    A hold or a kill is not followed by the same test at a larger size or with more seeds; any follow-up is a new
    candidate for the value gate, with the unresolved decision it settles.
    Abandoning an experiment: same checklist with outcome `abandoned`, the reason, null verdicts, and the resources

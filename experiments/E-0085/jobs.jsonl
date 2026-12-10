@@ -13,3 +13,5 @@
 {"run_id": "E-0085-smoke-knap", "exp": "E-0085", "event": "launch", "launched": "2026-12-10T03:44:19+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0085/results/logs/E-0085-smoke-knap.log", "cmd": "python $E85/code/run85.py --arm knap5.155 --out $E85/results/smoke/raw --smoke --endpoints long_nothink,long_think,math", "code_rev": "ef6cefb09bf9078a", "status": "running"}
 {"run_id": "E-0085-smoke-knap", "event": "submitted", "pid": 459580, "host": "163f1ef530de"}
 {"run_id": "E-0085-smoke-grid5.155", "event": "end", "status": "done", "rc": 0, "start": 1796873143, "end": 1796874316}
+{"run_id": "E-0085-smoke-w4kv2", "event": "end", "status": "done", "rc": 0, "start": 1796873143, "end": 1796874536}
+{"run_id": "E-0085-smoke-g6", "event": "end", "status": "done", "rc": 0, "start": 1796872567, "end": 1796875119}

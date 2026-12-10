@@ -19,3 +19,6 @@
 {"arm": "grid5.155", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 335.9153964519501, "sec_per_item": 83.97884917259216, "peak_gib": 45.29219579696655, "memory_bytes": 5533326336}
 {"arm": "w4kv2", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 16.56021809577942, "sec_per_item": 8.280109167098999, "peak_gib": 31.908277988433838, "memory_bytes": 6547314688}
 {"arm": "knap5.155", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 26.608185291290283, "sec_per_item": 13.304092764854431, "peak_gib": 31.90832281112671, "memory_bytes": 5535126336}
+{"arm": "w4kv2", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 208.62067985534668, "sec_per_item": 52.15517008304596, "peak_gib": 45.29216146469116, "memory_bytes": 6547314688}
+{"arm": "knap5.155", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 347.33224630355835, "sec_per_item": 86.83306163549423, "peak_gib": 45.29220628738403, "memory_bytes": 5535126336}
+{"arm": "knap5.155", "endpoint": "math", "cap": 16384, "n": 2, "B": 2, "sec": 1065.722377538681, "sec_per_item": 532.8611888885498, "peak_gib": 19.836642742156982, "memory_bytes": 5535126336}

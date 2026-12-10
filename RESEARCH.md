@@ -3,7 +3,7 @@
 Updated: 2026-12-09 20:20
 
 ## Now
-- Method: kit 462e6cb (frontier-first: process/frontier.md before any scout batch — reader running, scripts copied; dry batch is not a stop; next batch prepared while a gate runs; PARK names its missing fact;
+- Method: kit 2fc00c8 (frontier-first: process/frontier.md before any scout batch — reader running, scripts copied; dry batch is not a stop; next batch prepared while a gate runs; PARK names its missing fact;
   launch recheck after any fix). Site gs15-nas container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015; Q-018: at least half of freed lanes go to dense; PI-17 and PI-17r rejected, no dense run yet). Primary eval = long input + long output (user 12-10); T-1 per-benchmark score; hybrid baselines =
@@ -16,6 +16,10 @@ Updated: 2026-12-09 20:20
   - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
   - GPU 3: E-0082 (KV-exposure state allocation, C-0154 follow-up, to ~04:40) -> decision rule in results/tables.md.
   - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
+- Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
+  E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
+  discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at
+  least half of freed lanes); long input + long output (raises); AWQ clipping (bounded: E-0081, E-0086).
 - Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 

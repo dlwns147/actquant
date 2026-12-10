@@ -41,3 +41,8 @@ QEFT CUDA kernel extension is not installed.
 [e85] w4kv2 long_nothink finished 1178s
 [e85] step 500 active 4 queue 0 maxlen 32961 tok 2000 38 tok/s
 [e85] step 1000 active 4 queue 0 maxlen 33461 tok 4000 42 tok/s
+[e85] step 1500 active 1 queue 0 maxlen 33961 tok 4804 34 tok/s
+[e85] step 2000 active 1 queue 0 maxlen 34461 tok 5304 29 tok/s
+[e85] endpoint: 2281 steps 5585 tokens 209s
+[e85] w4kv2 long_think finished 1387s
+EXIT 0 1796874536

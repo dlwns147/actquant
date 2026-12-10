@@ -11,3 +11,25 @@ QEFT CUDA kernel extension is not installed.
 [e85] endpoint: 99 steps 198 tokens 27s
 [e85] knap5.155 long_nothink finished 63s
 [e85] step 500 active 4 queue 0 maxlen 32961 tok 2000 19 tok/s
+[e85] step 1000 active 3 queue 0 maxlen 33456 tok 3903 20 tok/s
+[e85] step 1500 active 1 queue 0 maxlen 33956 tok 5005 18 tok/s
+[e85] endpoint: 1886 steps 5391 tokens 347s
+[e85] knap5.155 long_think finished 411s
+[e85] step 500 active 1 queue 0 maxlen 633 tok 500 20 tok/s
+[e85] step 1000 active 1 queue 0 maxlen 1133 tok 1000 20 tok/s
+[e85] step 1500 active 1 queue 0 maxlen 1633 tok 1500 19 tok/s
+[e85] step 2000 active 1 queue 0 maxlen 2133 tok 2000 19 tok/s
+[e85] step 2500 active 1 queue 0 maxlen 2633 tok 2500 18 tok/s
+[e85] step 3000 active 1 queue 0 maxlen 3133 tok 3000 18 tok/s
+[e85] step 3500 active 1 queue 0 maxlen 3633 tok 3500 18 tok/s
+[e85] step 4000 active 1 queue 0 maxlen 4133 tok 4000 18 tok/s
+[e85] step 4500 active 1 queue 0 maxlen 4633 tok 4500 17 tok/s
+[e85] step 5000 active 1 queue 0 maxlen 5133 tok 5000 17 tok/s
+[e85] step 5500 active 1 queue 0 maxlen 5633 tok 5500 17 tok/s
+[e85] step 6000 active 1 queue 0 maxlen 6133 tok 6000 17 tok/s
+[e85] step 6500 active 1 queue 0 maxlen 6633 tok 6500 16 tok/s
+[e85] step 7000 active 1 queue 0 maxlen 7133 tok 7000 16 tok/s
+[e85] step 7500 active 1 queue 0 maxlen 7633 tok 7500 16 tok/s
+[e85] step 8000 active 1 queue 0 maxlen 8133 tok 8000 17 tok/s
+[e85] step 8500 active 1 queue 0 maxlen 8633 tok 8500 17 tok/s
+[e85] step 9000 active 1 queue 0 maxlen 9133 tok 9000 18 tok/s

@@ -18,6 +18,8 @@ understanding / measurement goal: changes the conclusion of the strongest accoun
 best account cannot explain moves the frontier). Check the
 frontier is still current for your gap (search for anything newer than its refresh date); a gap about a method or
 target the frontier has already passed is peripheral. Name the frontier row each gap stands against.
+When the batch is scoped to one goal, every gap must test that goal's open comparison; a lead on another topic goes
+under `leads:` (one line each), not into `gaps`, and `gaps: []` is a good answer when none qualifies.
 
 ## Your source (the line at the end says which)
 - **literature**: `literature.md` is the project's map of recent papers in your areas (result, assumption,
