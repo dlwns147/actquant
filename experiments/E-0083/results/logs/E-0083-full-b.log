@@ -24,3 +24,5 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 03:08:57 kilt_nq_32k 11 whole pre 17.3 dec 1.52 [('KV16', 0.0, 20, ' In North American and Australian Englis'), ('KV4', 0.0, 20, ' In North American and Australian Englis'), ('KV2', 1.0, 20, ' In North American and Australian Englis')]
 03:09:13 kilt_nq_32k 12 whole pre 15.83 dec 0.35 [('KV16', 1.0, 3, ' The Netherlands'), ('KV4', 1.0, 3, ' The Netherlands'), ('KV2', 1.0, 3, ' The Netherlands')]
 03:09:32 kilt_nq_32k 13 whole pre 16.94 dec 1.56 [('KV16', 0.0, 11, ' September 21, 2018'), ('KV4', 0.0, 11, ' September 21, 2018'), ('KV2', 0.0, 20, ' Hotel Transylvania 3: Summer Vacation w')]
+03:09:50 kilt_nq_32k 14 whole pre 17.22 dec 0.41 [('KV16', 0.0, 4, ' Chrissy Metz'), ('KV4', 0.0, 4, ' Chrissy Metz'), ('KV2', 0.0, 4, ' Chrissy Metz')]
+03:10:07 kilt_nq_32k 15 whole pre 16.42 dec 0.78 [('KV16', 1.0, 10, ' March 5, 2018'), ('KV4', 1.0, 10, ' March 5, 2018'), ('KV2', 1.0, 10, ' March 5, 2018')]

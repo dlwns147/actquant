@@ -29,3 +29,4 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 03:09:17 icl_banking77_32k 16 whole pre 13.94 dec 0.32 [('KV16', 0.0, 4, ' 17'), ('KV4', 0.0, 4, ' 17'), ('KV2', 0.0, 4, ' 17')]
 03:09:33 icl_banking77_32k 17 whole pre 15.44 dec 0.32 [('KV16', 1.0, 4, ' 20'), ('KV4', 1.0, 4, ' 20'), ('KV2', 1.0, 4, ' 20')]
 03:09:48 icl_banking77_32k 18 whole pre 15.05 dec 0.36 [('KV16', 1.0, 4, ' 33'), ('KV4', 1.0, 4, ' 33'), ('KV2', 1.0, 4, ' 33')]
+03:10:03 icl_banking77_32k 19 whole pre 14.25 dec 0.34 [('KV16', 0.0, 4, ' 17'), ('KV4', 0.0, 4, ' 17'), ('KV2', 0.0, 4, ' 17')]
