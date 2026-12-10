@@ -112,3 +112,10 @@ Review 1: issues 1-4 accepted as above.
   ordering (dense) and E-0090's (hybrid). Development items.
 - Use: shows which configs lose under long input vs under long output; sizes the long-context stage. The registered
   within-task design (revisions 1-4) is set aside, not run.
+- Review 5 issue 2: accepted — timing items are the first 8 of a seeded random order (seed 91092) per cell; their
+  timings fix n for the rest; gaps and orderings are estimated on the remaining items only; timing items are reported
+  separately as pilot. If only the timing items fit, no ordering is reported. Issue 1: accepted — cell B conclusions
+  are about Countdown solution accuracy; paired generated lengths, stop reasons and the split (valid short solution /
+  completed long trace / capped failure) are reported per arm; decode cap for cell B fixed at 9,216 tokens (1.5 x ~6K
+  typical gold trace, below the tier's limit), the same for all arms.
+- Reviewed: review_5 (fixes applied as specified; locked), sha256 246ba20983b36cbe0eb96ad08ce71428edcc522b969c4ae2b35b8346bc6a0329
