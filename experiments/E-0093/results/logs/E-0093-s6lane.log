@@ -1,0 +1,33 @@
+START 1796901645 163f1ef530de GPUS=0|1|2|3|4|5|6|7
+lane93x: GPU 5 free at 2026-12-10T11:50:51+00:00
+[U1] {'bits': 2, 'group': 32, 'words_per_128': 8, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 2, 'group': 128, 'words_per_128': 8, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 3, 'group': 32, 'words_per_128': 13, 'roundtrip_exact': True}
+[U1] {'bits': 3, 'group': 128, 'words_per_128': 13, 'roundtrip_exact': True}
+[U1] {'bits': 4, 'group': 32, 'words_per_128': 16, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 4, 'group': 128, 'words_per_128': 16, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 8, 'group': 32, 'words_per_128': 32, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 8, 'group': 128, 'words_per_128': 32, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U2] {'layer': 0, 'kbits': 3, 'vbits': 3, 'row': 0, 'n': 300, 'max_abs_err_vs_fp64': 6.397730818452629e-07, 'ref_absmax': 0.774430708073903} {'layer': 0, 'row': 0, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 0, 'kbits': 3, 'vbits': 3, 'row': 1, 'n': 700, 'max_abs_err_vs_fp64': 3.023768059273735e-07, 'ref_absmax': 0.3717639174401499} {'layer': 0, 'row': 1, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 0, 'kbits': 3, 'vbits': 3, 'row': 2, 'n': 1030, 'max_abs_err_vs_fp64': 1.4332012329698607e-07, 'ref_absmax': 0.20904105421579194} {'layer': 0, 'row': 2, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 1, 'kbits': 2, 'vbits': 4, 'row': 0, 'n': 300, 'max_abs_err_vs_fp64': 2.9275469171086144e-07, 'ref_absmax': 0.41339350292379073} {'layer': 1, 'row': 0, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 1, 'kbits': 2, 'vbits': 4, 'row': 1, 'n': 700, 'max_abs_err_vs_fp64': 1.891410899984569e-07, 'ref_absmax': 0.28461995862496464} {'layer': 1, 'row': 1, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 1, 'kbits': 2, 'vbits': 4, 'row': 2, 'n': 1030, 'max_abs_err_vs_fp64': 1.5123043906051237e-07, 'ref_absmax': 0.2579502117956337} {'layer': 1, 'row': 2, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 2, 'kbits': 8, 'vbits': 2, 'row': 0, 'n': 300, 'max_abs_err_vs_fp64': 3.327315156453903e-07, 'ref_absmax': 0.42015604987857347} {'layer': 2, 'row': 0, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 2, 'kbits': 8, 'vbits': 2, 'row': 1, 'n': 700, 'max_abs_err_vs_fp64': 1.810520198625154e-07, 'ref_absmax': 0.27827177864261243} {'layer': 2, 'row': 1, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 2, 'kbits': 8, 'vbits': 2, 'row': 2, 'n': 1030, 'max_abs_err_vs_fp64': 1.4566175779613666e-07, 'ref_absmax': 0.22415503309350743} {'layer': 2, 'row': 2, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 3, 'kbits': 4, 'vbits': 8, 'row': 0, 'n': 300, 'max_abs_err_vs_fp64': 2.4666077355628424e-07, 'ref_absmax': 0.3979775474013568} {'layer': 3, 'row': 0, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 3, 'kbits': 4, 'vbits': 8, 'row': 1, 'n': 700, 'max_abs_err_vs_fp64': 3.465435445548781e-07, 'ref_absmax': 0.27911933701107716} {'layer': 3, 'row': 1, 'alone_vs_batch_bitwise': True}
+[U2] {'layer': 3, 'kbits': 4, 'vbits': 8, 'row': 2, 'n': 1030, 'max_abs_err_vs_fp64': 1.0803044607141099e-07, 'ref_absmax': 0.20977284932553242} {'layer': 3, 'row': 2, 'alone_vs_batch_bitwise': True}
+[unit93x] pass True
+[acc] test prompt lengths [33, 51, 60, 69, 80, 94, 136, 499]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2482  rotated 0.2517 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:22,  4.81it/s]Loading weights:   1%|          | 2/399 [00:00<01:59,  3.32it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:11, 32.50it/s]Loading weights:   8%|▊         | 31/399 [00:00<00:06, 59.42it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:04, 84.98it/s]Loading weights:  18%|█▊        | 71/399 [00:01<00:02, 116.12it/s]Loading weights:  22%|██▏       | 89/399 [00:01<00:02, 119.91it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:02, 124.86it/s]Loading weights:  30%|██▉       | 118/399 [00:01<00:02, 121.20it/s]Loading weights:  33%|███▎      | 132/399 [00:01<00:02, 109.76it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:02, 100.45it/s]Loading weights:  40%|███▉      | 159/399 [00:01<00:02, 97.97it/s] Loading weights:  45%|████▍     | 178/399 [00:01<00:01, 116.18it/s]Loading weights:  49%|████▉     | 196/399 [00:02<00:01, 119.99it/s]Loading weights:  53%|█████▎    | 211/399 [00:02<00:01, 126.06it/s]Loading weights:  59%|█████▊    | 234/399 [00:02<00:01, 148.84it/s]Loading weights:  65%|██████▍   | 258/399 [00:02<00:00, 164.81it/s]Loading weights:  69%|██████▉   | 276/399 [00:02<00:00, 168.75it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 162.45it/s]Loading weights:  79%|███████▊  | 314/399 [00:02<00:00, 170.72it/s]Loading weights:  84%|████████▍ | 335/399 [00:02<00:00, 166.00it/s]Loading weights:  89%|████████▉ | 357/399 [00:03<00:00, 178.76it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 186.45it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 124.62it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.59it/s]pseudo weight quantization...: 19it [00:00, 95.23it/s]pseudo weight quantization...: 29it [00:00, 93.24it/s]pseudo weight quantization...: 36it [00:00, 92.79it/s]
+[acc] cfg mixA k_bits [4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4, 4, 2, 8, 4, 2, 4] v_bits [2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2, 2, 4, 2, 8, 4, 2]
+[acc] fake test 0 len 33 done 64s

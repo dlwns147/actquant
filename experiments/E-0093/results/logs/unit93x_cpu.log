@@ -1,0 +1,39 @@
+[U1] {'bits': 2, 'group': 32, 'words_per_128': 8, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 2, 'group': 128, 'words_per_128': 8, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 3, 'group': 32, 'words_per_128': 13, 'roundtrip_exact': True}
+[U1] {'bits': 3, 'group': 128, 'words_per_128': 13, 'roundtrip_exact': True}
+[U1] {'bits': 4, 'group': 32, 'words_per_128': 16, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 4, 'group': 128, 'words_per_128': 16, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 8, 'group': 32, 'words_per_128': 32, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+[U1] {'bits': 8, 'group': 128, 'words_per_128': 32, 'roundtrip_exact': True, 'same_as_engine93_layout': True}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/interpreter.py", line 1357, in __call__
+    self.fn(**args)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 79, in _attn_packed
+    for t0 in range(t_lo, t_hi, BN):
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/interpreter.py", line 888, in <lambda>
+    scope.set_attr(tensor, "__index__", lambda self: int(self.handle.data))
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/unit93x.py", line 50, in <module>
+    out = run(eb, slice(0, len(ns)), l)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/unit93x.py", line 42, in run
+    o1, o2 = X.attn_decode_packed(q, qr, lens[rows], dict(e.P, **sl), l, nch)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 143, in attn_decode_packed
+    _attn_packed[(A * nkv, nch)](q.contiguous(), qr.contiguous(), lens, P['Kq'][l], P['Ks'][l], P['Km'][l], P['Vq'][l], P['Vs'][l], P['Vm'][l],
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/interpreter.py", line 1470, in run
+    return GridExecutor(fn, self.arg_names, grid, self.pre_run_hooks)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/interpreter.py", line 1361, in __call__
+    raise InterpreterError(repr(e)) from e
+triton.runtime.errors.InterpreterError: TypeError('only 0-dimensional arrays can be converted to Python scalars')

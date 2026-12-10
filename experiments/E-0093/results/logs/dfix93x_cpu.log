@@ -1,0 +1,4 @@
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+engine93x {'config_changed_by_fp_engine': {}, 'engine85_constructs_after': True}
+engine93 {'config_changed_by_fp_engine': {'residual_length': '(128, 1000000000)', 'enable_think': '(True, False)'}, 'engine85_constructs_after': False}
+pass True
