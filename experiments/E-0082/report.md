@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0082 (feasibility: KV-exposure term in the state-bit allocation)
 **Handover.** `E-0082-main` (pid 444491, host 163f1ef530de, GPU 3, launched 2026-12-10 02:38) runs the whole chain: item 2 (24 layers x 2 batches), item 3, item 4, then finalize.sh. Estimate about 2 h (a layer takes about 120 s per batch, measured), about 2.1 GPU-h in all, under the 5 GPU-h cap. Items 2-4 have **no results yet**.
@@ -42,3 +42,9 @@ None in arms, units or budget. The full run was launched in this call without a 
 
 ## Cleanup
 Deleted: code/__pycache__, synthetic known-answer files. Kept: results/smoke/ (cited), results/gga_costs.pt (the running job reads it), results/pace_masks.pt.
+
+## Result (PI, 2026-12-10 04:42 UTC; results/tables.md): decision rule NOT met -> the method route closes
+At GGA@44's own widths the KV-removable tail R_l is indistinguishable from 0 in every layer (all 24 intervals include 0).
+Re-allocating by the KV term does not help on held-out documents: lambda 1 +.0017 [-.0002, .0035], lambda 10 +.0066
+[.0041, .0092] against GGA; layer-0 protection +.0036 [.0013, .0058]. GGA already spends where the tail would come from.
+C-0154 stays a mechanism result (E-0070 HOLD).

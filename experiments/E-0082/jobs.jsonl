@@ -6,3 +6,4 @@
 {"run_id": "E-0082-smoke", "status": "done", "rc": 0, "start": 1796870062, "end": 1796870293}
 {"run_id": "E-0082-main", "exp": "E-0082", "event": "launch", "launched": "2026-12-10T02:38:33", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0082/results/logs/E-0082-main.log", "cmd": "bash code/main.sh", "code_rev": "a556fe936a8bfd04", "status": "running"}
 {"run_id": "E-0082-main", "event": "submitted", "pid": 444491, "host": "163f1ef530de"}
+{"run_id": "E-0082-main", "status": "done", "rc": 0, "start": 1796870313, "end": 1796876916}

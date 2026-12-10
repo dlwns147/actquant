@@ -81,8 +81,8 @@
 - E-0079 · done · E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in a hybrid) · ESTIMAND MISSING
 - E-0080 · done · E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed live caches (enginee… · ESTIMAND MISSING
 - E-0081 · done · E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measurement) · ESTIMAND MISSING
-- E-0082 · running · E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method follow-up, feasibilit… · ESTIMAND MISSING
+- E-0082 · done · E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method follow-up, feasibilit… · ESTIMAND MISSING
 - E-0083 · running · E-0083 — which long-context benchmarks can tell hybrid compression recipes apart? (screening, devel… · ESTIMAND MISSING
-- E-0084 · ready · E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) · ESTIMAND MISSING
+- E-0084 · running · E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) · ESTIMAND MISSING
 - E-0085 · running · E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and long input (measure… · ESTIMAND MISSING
-- E-0086 · - · E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking? (measurement) · ESTIMAND MISSING
+- E-0086 · running · E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking? (measurement) · ESTIMAND MISSING

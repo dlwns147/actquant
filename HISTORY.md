@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 03:31 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 04:39 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 86 · closed 79 (abandoned 9, done 35, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, pass 1, win 1) · running jobs 7 · measured GPU-h 378.3 · claims 160 · graveyard 170 · open decisions 10
+Experiments 86 · closed 80 (abandoned 9, done 36, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, pass 1, win 1) · running jobs 9 · measured GPU-h 382.1 · claims 160 · graveyard 170 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T04:42 | [E-0082](experiments/E-0082/) | **done** | none /  | Feasibility of a KV-exposure term in the state-bit allocation (4B, 64 dev documents): at GGA@44's widths the KV-removable tail is ~0 in all 24 layers; re-alloc… |
 | 2026-12-10T03:35 | [E-0081](experiments/E-0081/) | **done** | none /  | User question: W4 with AWQ asymmetric clipping (no GPTQ, clip on every linear) vs the hybrid W4 (AWQ scale + GPTQ), 4B, KV4 + PACE48: short greedy +.023 [-.007… |
 | 2026-12-10T03:15 | [E-0080](experiments/E-0080/) | **done** | none /  | Measured packed peak (4B, streaming prefill): KV4->KV2 saves 7.99 of 8.00 projected GiB at 128K x16; peaks 71.3 / 27.3 / 19.3 GiB for KV16 / 4 / 2 with FP32 st… |
 | 2026-12-10T03:15 | [E-0079](experiments/E-0079/) | **done** | none /  | Priced-PARK facts for C-0160 (4B, 32 fixed long traces): gate rule fails 4 of 5 conditions. KV2 excess NLL at 8K .0122 [.0094,.0151]; 2-bit reads of clean rows… |
@@ -102,11 +103,10 @@ Experiments 86 · closed 79 (abandoned 9, done 35, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long gene… |  |  | – | ✓ | running | – | – | 5 (3 running) |
-| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measur… |  |  | – | ✓ | ready | – | – | 5 |
+| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long… |  |  | – | ✓ | running | – | – | 7 (2 running) |
+| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long gene… |  |  | – | ✓ | running | – | – | 8 (2 running) |
+| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measur… |  |  | – | ✓ | running | – | – | 7 (2 running) |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 (3 running) |
-| [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-015… |  |  | – | ✓ | running | – | – | 3 (1 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -119,7 +119,7 @@ Experiments 86 · closed 79 (abandoned 9, done 35, done (engineering; acceptance
 | C-0157 | hypothesis | parked | not gated | Low-bit state damage to hybrid reasoning sits in short-time-constant GDN heads |
 | C-0156 | hypothesis | parked | not gated | Stopping-decision sensitivity prices hybrid W/KV/state components better than whole-sequence gradients |
 | C-0155 | hypothesis | parked | not gated | GDN state failure below 8 b = rounding bias x scale-state feedback; zero-byte fix of both at 6 b |
-| C-0154 | hypothesis | hypothesized | not gated | Hybrid upstream state error lives as long as the attention KV it corrupts |
+| C-0154 | hypothesis | parked | not gated | Hybrid upstream state error lives as long as the attention KV it corrupts |
 | C-0153 | hypothesis | parked | not gated | Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5 b on GDN |
 | C-0141 | hypothesis | parked | not gated | Joint value screen beats independent-head screen |
 | C-0140 | solution | hypothesized | not gated | One-edit repair from larger cap |
@@ -202,13 +202,13 @@ Graveyard entries with a revive condition (check whether it is now met): G-0147 
 
 **refuted** (6): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
-**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…
+**hypothesized** (9): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
 **open** (25): C-0011 Does a knapsack-independent candidate pool contain a feasible config …; C-0014 What effects can the prospective joint verdict resolve against both b…; C-0015 At fixed target-budget allocations, how much does the AWQ calibration…; C-0016 How do paired wins and losses against FP16 vary across tasks and budg…; C-0019 How does the mix of placeholders, repeats, empty outputs and other fa…; C-0020 Does the TREC coarse accuracy gain include improved within-map class-…; C-0021 Does blinded entity-level adjudication preserve a paired RAG advantag…; C-0035 Opposing key/weight precision rankings exist; C-0036 Six-task subset reproduces eight-family contrasts; C-0074 Complete-answer readout of lookup edge; C-0076 Lookup answers lack identifiable records; C-0089 Inventory upgrade-compatible allocation pairs; C-0090 Classify stored answer failures; C-0091 Verify verdict cache commit boundary; C-0093 Reconcile shuffle experiment audit status; C-0094 What limits fixed-cost joint compression search; C-0108 Shared key scales and allocation ranking; C-0109 Trace weight-dependent ThinK mask turnover; C-0110 Trace wrong-record suffixes in lookup outputs; C-0114 Search-METHOD gap (efficiency): 162/200 stage-2 batches impr; C-0115 Search-METRIC gap (decision level): every fidelity-to-FP16 r; C-0116 Pruning-axis coupling gap: ThinK channel pruning and K/V qua; C-0117 Length-transfer gap: the procedure must hold for every lengt; C-0137 Verify simulated and packed operand parity; C-0138 Trace decisive value-cache migration
 
-**parked** (61): C-0061 Document sampling obscures energy orderings; C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …
+**parked** (62): C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …
 
 **killed** (6): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …
 
@@ -216,6 +216,11 @@ Graveyard entries with a revive condition (check whether it is now met): G-0147 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261210-0443-pi-tracescore-CnPu | – | – | – | – | 0 |
+| 261210-0413-dense-search-VWie (claude=literature codex=observations | areas: kvtuner; knapsack; mixed-precision; pareto; think
+# Areas (from process/frontier.md, 2026-12-09; goal 2 only)
+- Goal 2 rows 1-2 (HqeKV, MultiAlloc): KV-only searches with weights fixed; the ranking reverses between workloads.
+- Goal 2 row 4 (KV Pareto) and "what no method demonstrates": W and KV searched under one measured peak, 16-128K, against grid and an unchanged knapsack.) | [0 gaps](scouts/261210-0413-dense-search-VWie/codex.md) | [0 gaps](scouts/261210-0413-dense-search-VWie/claude.md) | – | – | 0 |
 | 261210-0306-pi-dense2-OKSr | – | – | [codex](scouts/261210-0306-pi-dense2-OKSr/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0305-pi-dense-FAEp | – | – | [codex](scouts/261210-0305-pi-dense-FAEp/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261210-0205-pi-wstate-VXYg | – | – | [claude](scouts/261210-0205-pi-wstate-VXYg/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261210-0205-pi-wstate-VXYg/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
@@ -261,10 +266,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0147 
 | 261209-1530-dense-wkv-mQfg (claude=literature codex=observations | areas: KV cache quantization; mixed-precision allocation; weight quantization; KV cache eviction; long-context reasoning) | [2 gaps](scouts/261209-1530-dense-wkv-mQfg/codex.md) (bridge 2) | [1 gaps](scouts/261209-1530-dense-wkv-mQfg/claude.md) (bridge 1) | [claude](scouts/261209-1530-dense-wkv-mQfg/gate_claude.md): 0 / 0 / 1 / 2<br>[codex](scouts/261209-1530-dense-wkv-mQfg/gate_codex.md): 1 / 0 / 2 / 0 | claude: moderate 1, incremental 2; codex: strong 2, moderate 1; split 2 | 0 |
 | 261209-1525-hybrid-kv-transfer-Mgu1 (codex=literature claude=observations | areas: KV cache quantization; KV cache eviction; KV channel pruning; hybrid models; long-context reasoning) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/codex.md) (bridge 1) | [1 gaps](scouts/261209-1525-hybrid-kv-transfer-Mgu1/claude.md) (bridge 1) | [claude](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1525-hybrid-kv-transfer-Mgu1/gate_codex.md): 0 / 0 / 2 / 0 | claude: moderate 1, incremental 1; codex: strong 2; split 1 | 0 |
 | 261209-1400-pi-closedloop-JIAn | – | – | [codex](scouts/261209-1400-pi-closedloop-JIAn/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
-| 261209-1336-hybrid-budget-mzpn (claude=literature codex=observations | areas: mixed-precision allocation; hybrid models; KV cache quantization; weight quantization; memory budget) | [0 gaps](scouts/261209-1336-hybrid-budget-mzpn/codex.md) | [1 gaps](scouts/261209-1336-hybrid-budget-mzpn/claude.md) (lit-lit 1) | [claude](scouts/261209-1336-hybrid-budget-mzpn/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1336-hybrid-budget-mzpn/gate_codex.md): 0 / 0 / 1 / 0 | claude: incremental 1; codex: strong 1; split 1 | 0 |
-| 261209-1315-hybrid-alloc-QkQ0 (codex=literature claude=observations | areas: recurrent state quantization; linear attention; hybrid models; KV cache quantization; mixed-precision allocation) | [0 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/codex.md) | [2 gaps](scouts/261209-1315-hybrid-alloc-QkQ0/claude.md) (lit-lit 2) | [claude](scouts/261209-1315-hybrid-alloc-QkQ0/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1315-hybrid-alloc-QkQ0/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1; codex: strong 2; split 0 | 0 |
 
-Last 30 batches: 48 gate verdicts, 3 PASS, 8 candidates the two gates split on, 0 adopted.
+Last 30 batches: 43 gate verdicts, 3 PASS, 7 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -272,11 +275,11 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking?… | – | – | – | 0.00 |
-| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and… | – | – | – | 0.27 |
+| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking?… | – | – | – | 0.26 |
+| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and… | – | – | – | 2.01 |
 | [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) | – | – | – | 0.18 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression recipes apar… | – | – | – | 0.17 |
-| [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method f… | – | – | – | 0.15 |
+| [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method f… | done | – | – | 1.98 |
 | [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measureme… | done | – | – | 3.24 |
 | [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | done | – | – | 6.01 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | done | – | – | 4.49 |
