@@ -44,3 +44,12 @@
 {"run_id": "E-0095-full-B", "event": "submitted", "pid": 608214, "host": "163f1ef530de"}
 {"run_id": "E-0095-full-A", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796914596}
 {"run_id": "E-0095-full-B", "event": "gpu", "gpu_ids": "3", "where": "local:gpu3", "t": 1796915595}
+{"run_id": "E-0095-par-guard", "exp": "E-0095", "event": "launch", "where": "local:gpu-", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "-", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-par-guard.log", "cmd": "bash code/par_guard.sh", "code_rev": "ff0e26ae2fe84643", "status": "running"}
+{"run_id": "E-0095-par-guard", "event": "submitted", "pid": 657974, "host": "163f1ef530de"}
+{"run_id": "E-0095-par-C", "exp": "E-0095", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-par-C.log", "cmd": "bash code/full.sh q3_17b", "code_rev": "ff0e26ae2fe84643", "status": "running"}
+{"run_id": "E-0095-par-C", "event": "submitted", "pid": 657982, "host": "163f1ef530de"}
+{"run_id": "E-0095-par-D", "exp": "E-0095", "event": "launch", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-par-D.log", "cmd": "bash code/runm.sh q3_4b awqclipstd (think+nothink, bs 24)", "code_rev": "ff0e26ae2fe84643", "status": "running"}
+{"run_id": "E-0095-par-D", "event": "submitted", "pid": 657989, "host": "163f1ef530de"}
+{"run_id": "E-0095-par-guard", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0095-par-C", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0095-par-D", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}

@@ -13,3 +13,99 @@ DTYPES {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16
 {"b0": 100, "n": 100, "wall_s": 31.68987536430359, "gen_tokens": 44782, "steps": 1024, "prompt_len": 144, "peak_mem_GiB": 8.1921968460083}
 {"b0": 200, "n": 100, "wall_s": 31.741955518722534, "gen_tokens": 45454, "steps": 1024, "prompt_len": 166, "peak_mem_GiB": 8.281871795654297}
 {"arm": "awqonly", "model_key": "q35_2b", "desc": "W4 g128 awqonly, BF16 KV, native (fp32) GDN state", "arm_spec": {"w": 4, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "nothink", "decoder": "greedy", "max_new": 1024, "bs": 100, "split": "test", "weights": {"key": "awqgptq4", "n_linears": 150, "sha16_first16MiB": "7c6a00e358f94898", "relerr_frob": 0.11292482938450052}, "sampler": "greedy argmax", "mem_cap_gib": null, "dtypes": {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}, "n": 300, "wall_s": 96.14598226547241, "acc": 0.7166666666666667, "cap_rate": 0.09333333333333334}
+{"b0": 0, "n": 50, "wall_s": 548.358624458313, "gen_tokens": 573469, "steps": 16384, "prompt_len": 151, "peak_mem_GiB": 15.117376804351807}
+DTYPES {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}
+{"b0": 50, "n": 50, "wall_s": 558.4182741641998, "gen_tokens": 613041, "steps": 16384, "prompt_len": 149, "peak_mem_GiB": 16.4198055267334}
+{"b0": 100, "n": 50, "wall_s": 560.2779834270477, "gen_tokens": 612738, "steps": 16384, "prompt_len": 134, "peak_mem_GiB": 16.41047191619873}
+{"b0": 150, "n": 50, "wall_s": 714.2677569389343, "gen_tokens": 625184, "steps": 16384, "prompt_len": 142, "peak_mem_GiB": 16.41545009613037}
+{"b0": 200, "n": 50, "wall_s": 663.558623790741, "gen_tokens": 590913, "steps": 16384, "prompt_len": 147, "peak_mem_GiB": 16.418561458587646}
+{"b0": 250, "n": 50, "wall_s": 587.5930802822113, "gen_tokens": 622804, "steps": 16384, "prompt_len": 164, "peak_mem_GiB": 16.429138660430908}
+{"arm": "awqonly", "model_key": "q35_2b", "desc": "W4 g128 awqonly, BF16 KV, native (fp32) GDN state", "arm_spec": {"w": 4, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 50, "split": "test", "weights": {"key": "awqgptq4", "n_linears": 150, "sha16_first16MiB": "7c6a00e358f94898", "relerr_frob": 0.11292482938450052}, "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "mem_cap_gib": null, "dtypes": {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}, "n": 300, "wall_s": 3632.474343061447, "acc": 0.43666666666666665, "cap_rate": 0.5433333333333333}
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /SSD/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed May 20 08:09:57 2026).
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<00:37,  8.58it/s]Loading weights:  17%|█▋        | 55/320 [00:00<00:00, 300.25it/s]Loading weights:  31%|███▏      | 100/320 [00:00<00:00, 363.88it/s]Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 417.30it/s]Loading weights:  64%|██████▍   | 204/320 [00:00<00:00, 449.77it/s]Loading weights:  79%|███████▉  | 253/320 [00:00<00:00, 460.15it/s]Loading weights:  96%|█████████▌| 306/320 [00:00<00:00, 477.67it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 421.10it/s]
+/SSD/actquant_rloop/work/rloop/experiments/E-0095/code/gsm95.py:111: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(**enc, past_key_values=cache, max_new_tokens=cap, do_sample=False,
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"b0": 0, "n": 100, "wall_s": 32.412365198135376, "gen_tokens": 39573, "steps": 1024, "prompt_len": 153, "peak_mem_GiB": 7.9069132804870605}
+DTYPES {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}
+{"b0": 100, "n": 100, "wall_s": 31.677059173583984, "gen_tokens": 41645, "steps": 1024, "prompt_len": 144, "peak_mem_GiB": 8.1921968460083}
+{"b0": 200, "n": 100, "wall_s": 31.758180141448975, "gen_tokens": 46252, "steps": 1024, "prompt_len": 166, "peak_mem_GiB": 8.281871795654297}
+{"arm": "awqclipstd", "model_key": "q35_2b", "desc": "W4 g128 awqclipstd, BF16 KV, native (fp32) GDN state", "arm_spec": {"w": 4, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "nothink", "decoder": "greedy", "max_new": 1024, "bs": 100, "split": "test", "weights": {"key": "awqgptq4", "n_linears": 150, "sha16_first16MiB": "cade4442f6e1f27d", "relerr_frob": 0.11208315565637847}, "sampler": "greedy argmax", "mem_cap_gib": null, "dtypes": {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}, "n": 300, "wall_s": 95.84760451316833, "acc": 0.6766666666666666, "cap_rate": 0.09666666666666666}
+{"b0": 0, "n": 50, "wall_s": 556.744734287262, "gen_tokens": 622462, "steps": 16384, "prompt_len": 151, "peak_mem_GiB": 15.117376804351807}
+DTYPES {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}
+{"b0": 50, "n": 50, "wall_s": 546.898374080658, "gen_tokens": 667259, "steps": 16384, "prompt_len": 149, "peak_mem_GiB": 16.4198055267334}
+{"b0": 100, "n": 50, "wall_s": 551.8378057479858, "gen_tokens": 661703, "steps": 16384, "prompt_len": 134, "peak_mem_GiB": 16.41047191619873}
+{"b0": 150, "n": 50, "wall_s": 547.8542513847351, "gen_tokens": 642460, "steps": 16384, "prompt_len": 142, "peak_mem_GiB": 16.41545009613037}
+{"b0": 200, "n": 50, "wall_s": 547.9106571674347, "gen_tokens": 682243, "steps": 16384, "prompt_len": 147, "peak_mem_GiB": 16.418561458587646}
+{"b0": 250, "n": 50, "wall_s": 546.7328615188599, "gen_tokens": 664256, "steps": 16384, "prompt_len": 164, "peak_mem_GiB": 16.429138660430908}
+{"arm": "awqclipstd", "model_key": "q35_2b", "desc": "W4 g128 awqclipstd, BF16 KV, native (fp32) GDN state", "arm_spec": {"w": 4, "kv": "bf16", "kvb": 16, "state": "fp32"}, "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 50, "split": "test", "weights": {"key": "awqgptq4", "n_linears": 150, "sha16_first16MiB": "cade4442f6e1f27d", "relerr_frob": 0.11208315565637847}, "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "mem_cap_gib": null, "dtypes": {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16"], "recurrent_states": ["non-tensor:NoneType", "torch.float32"], "cumulative_length_linear": ["torch.int64"], "keys": ["torch.bfloat16"], "values": ["torch.bfloat16"]}, "weights_param": ["torch.bfloat16"], "model_key": "q35_2b"}, "n": 300, "wall_s": 3297.9786841869354, "acc": 0.35333333333333333, "cap_rate": 0.6433333333333333}
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /SSD/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed May 20 08:09:57 2026).
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   1%|▏         | 5/398 [00:00<00:08, 46.55it/s]Loading weights:   9%|▉         | 36/398 [00:00<00:01, 196.77it/s]Loading weights:  15%|█▌        | 60/398 [00:00<00:01, 210.28it/s]Loading weights:  22%|██▏       | 89/398 [00:00<00:01, 239.97it/s]Loading weights:  29%|██▊       | 114/398 [00:00<00:01, 234.16it/s]Loading weights:  35%|███▍      | 138/398 [00:00<00:01, 235.79it/s]Loading weights:  41%|████      | 164/398 [00:00<00:00, 243.07it/s]Loading weights:  48%|████▊     | 190/398 [00:00<00:00, 246.99it/s]Loading weights:  54%|█████▍    | 215/398 [00:00<00:00, 239.54it/s]Loading weights:  62%|██████▏   | 245/398 [00:01<00:00, 250.40it/s]Loading weights:  68%|██████▊   | 271/398 [00:01<00:00, 245.74it/s]Loading weights:  75%|███████▌  | 300/398 [00:01<00:00, 245.54it/s]Loading weights:  82%|████████▏ | 328/398 [00:01<00:00, 253.44it/s]Loading weights:  89%|████████▉ | 355/398 [00:01<00:00, 255.81it/s]Loading weights:  96%|█████████▌| 381/398 [00:01<00:00, 251.02it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 241.82it/s]
+DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 alloc)", "state": "none (dense)", "model_key": "q3_4b"}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e95] step 500 active 24 queue 244 maxlen 404 tok 12000 660 tok/s
+[e95] step 1000 active 24 queue 207 maxlen 904 tok 24000 684 tok/s
+[e95] step 1500 active 24 queue 163 maxlen 694 tok 36000 691 tok/s
+[e95] step 2000 active 24 queue 124 maxlen 781 tok 48000 694 tok/s
+[e95] step 2500 active 24 queue 91 maxlen 918 tok 60000 699 tok/s
+[e95] step 3000 active 24 queue 55 maxlen 1060 tok 72000 701 tok/s
+[e95] step 3500 active 24 queue 16 maxlen 1030 tok 84000 702 tok/s
+[e95] step 4000 active 2 queue 0 maxlen 549 tok 91912 681 tok/s
+{"arm": "awqonly", "model_key": "q3_4b", "mode": "nothink", "decoder": "greedy", "max_new": 1024, "bs": 24, "split": "test", "n": 300, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": "greedy argmax", "run_stats": {"steps": 4048, "tokens": 91971, "wall_s": 136.19147324562073}, "peak_gib": 12.615853309631348, "acc": 0.8333333333333334, "cap_rate": 0.016666666666666666, "gen_tokens": 92271, "setup_s": 140.86694598197937}
+[e95] step 500 active 24 queue 276 maxlen 626 tok 12000 514 tok/s
+[e95] step 1000 active 24 queue 274 maxlen 1126 tok 24000 522 tok/s
+[e95] step 1500 active 24 queue 268 maxlen 1626 tok 36000 524 tok/s
+[e95] step 2000 active 24 queue 264 maxlen 2126 tok 48000 525 tok/s
+[e95] step 2500 active 24 queue 260 maxlen 2626 tok 60000 526 tok/s
+[e95] step 3000 active 24 queue 253 maxlen 3126 tok 72000 525 tok/s
+[e95] step 3500 active 24 queue 249 maxlen 3626 tok 84000 525 tok/s
+[e95] step 4000 active 24 queue 242 maxlen 4095 tok 96000 525 tok/s
+[e95] step 4500 active 24 queue 239 maxlen 4595 tok 108000 526 tok/s
+[e95] step 5000 active 24 queue 233 maxlen 5095 tok 120000 526 tok/s
+[e95] step 5500 active 24 queue 230 maxlen 4551 tok 132000 526 tok/s
+[e95] step 6000 active 24 queue 225 maxlen 5051 tok 144000 525 tok/s
+[e95] step 6500 active 24 queue 222 maxlen 5551 tok 156000 524 tok/s
+[e95] step 7000 active 24 queue 214 maxlen 6051 tok 168000 523 tok/s
+[e95] step 7500 active 24 queue 212 maxlen 6551 tok 180000 522 tok/s
+[e95] step 8000 active 24 queue 206 maxlen 6382 tok 192000 521 tok/s
+[e95] step 8500 active 24 queue 202 maxlen 6882 tok 204000 520 tok/s
+[e95] step 9000 active 24 queue 199 maxlen 7382 tok 216000 519 tok/s
+[e95] step 9500 active 24 queue 193 maxlen 6065 tok 228000 518 tok/s
+[e95] step 10000 active 24 queue 189 maxlen 6565 tok 240000 517 tok/s
+[e95] step 10500 active 24 queue 182 maxlen 7065 tok 252000 515 tok/s
+[e95] step 11000 active 24 queue 179 maxlen 7565 tok 264000 514 tok/s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e95] step 11500 active 24 queue 175 maxlen 8065 tok 276000 513 tok/s
+[e95] step 12000 active 24 queue 171 maxlen 8565 tok 288000 511 tok/s
+[e95] step 12500 active 24 queue 166 maxlen 9065 tok 300000 510 tok/s
+[e95] step 13000 active 24 queue 163 maxlen 9565 tok 312000 510 tok/s
+[e95] step 13500 active 24 queue 160 maxlen 5869 tok 324000 509 tok/s
+[e95] step 14000 active 24 queue 153 maxlen 6369 tok 336000 509 tok/s
+[e95] step 14500 active 24 queue 148 maxlen 6869 tok 348000 509 tok/s
+[e95] step 15000 active 24 queue 145 maxlen 7369 tok 360000 508 tok/s
+[e95] step 15500 active 24 queue 142 maxlen 6062 tok 372000 508 tok/s
+[e95] step 16000 active 24 queue 137 maxlen 5173 tok 384000 507 tok/s
+[e95] step 16500 active 24 queue 131 maxlen 5673 tok 396000 507 tok/s
+[e95] step 17000 active 24 queue 127 maxlen 5487 tok 408000 507 tok/s
+[e95] step 17500 active 24 queue 122 maxlen 5987 tok 420000 507 tok/s
+[e95] step 18000 active 24 queue 114 maxlen 6487 tok 432000 507 tok/s
+[e95] step 18500 active 24 queue 111 maxlen 6987 tok 444000 508 tok/s
+[e95] step 19000 active 24 queue 107 maxlen 7487 tok 456000 507 tok/s
+[e95] step 19500 active 24 queue 103 maxlen 7987 tok 468000 508 tok/s
+[e95] step 20000 active 24 queue 99 maxlen 8487 tok 480000 508 tok/s
+[e95] step 20500 active 24 queue 96 maxlen 8987 tok 492000 507 tok/s
+[e95] step 21000 active 24 queue 93 maxlen 9487 tok 504000 506 tok/s
+[e95] step 21500 active 24 queue 90 maxlen 7501 tok 516000 505 tok/s
+[e95] step 22000 active 24 queue 87 maxlen 8001 tok 528000 504 tok/s
+[e95] step 22500 active 24 queue 80 maxlen 8501 tok 540000 503 tok/s
+[e95] step 23000 active 24 queue 76 maxlen 9001 tok 552000 503 tok/s
+[e95] step 23500 active 24 queue 69 maxlen 6615 tok 564000 502 tok/s

@@ -1,4 +1,4 @@
-status: running        # pilot done; full run launched 2026-12-10: lanes E-0095-full-A (q35_4b, q3_17b), E-0095-full-B (q35_2b, q3_4b), each waits for an empty GPU
+status: running        # full run: lanes A (q35_4b), B (q35_2b, q3_4b awqonly), par-C (q3_17b, GPU 0), par-D (q3_4b awqclipstd, GPU 7), guard; see "Parallel second models"
 
 # Report E-0095
 Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum | sha256sum): d19c64cf6f4de4b72dbf91461dc12a3dc42b1fac781a4b55e5652e35a65365a3
@@ -82,3 +82,19 @@ Smoke-level facts only: results/smoke/tables.md (2 items; ours = a synthetic cop
 
 ## Cleanup
 Deleted: results/smoke/raw_hyb_run1 (smoke rows of the pre-dtype-log code, small), results/sanity_part.json, code/__pycache__. Left on purpose: /SSD/huggingface/actquant_E-0095/qweights (38 GB: the 8 builds; the full run loads them), /SSD/actquant_rloop/E-0095/triton (triton cache used by the dense lanes), results/smoke/fin_raw (known-answer input, cited in smoke.md), all logs and jobs.jsonl. Detached jobs still running: E-0095-pilot-hyb, E-0095-pilot-dense (needed; end by themselves).
+
+## Parallel second models (call exec_3, 2026-12-10)
+- Smoke (2 items, think cap 256 + nothink, bs 24) on the new GPUs: GPU 0 q3_17b awqonly rc 0, GPU 7 q3_4b awqclipstd rc 0; outputs and logs in results/smoke/par/ (no scorer run: same runners as the full run).
+- State at the call: lane B had already left q35_2b (both arms done) and was running q3_4b awqonly (think phase, GPU 3); lane A was running q35_4b awqclipstd (GPU 1). So the split differs from "second models start on GPU 0 / 7":
+  - **E-0095-par-C** (GPU 0, `code/full.sh q3_17b`): both q3_17b arms, same code / items / settings. Replaces lane A's second model.
+  - **E-0095-par-D** (GPU 7, `runm.sh q3_4b awqclipstd ... --first 300 --bs 24`): the q3_4b awqclipstd arm only. q3_4b awqonly stays with lane B (its raw dir is being written by it), so no raw dir has two writers.
+  - **E-0095-par-guard** (`code/par_guard.sh`, pid in jobs.jsonl): SIGSTOPped the two lanes' `full.sh` shells (pids 608423, 610986) so they cannot start another cell; their running python children continue. When A's q35_4b awqclipstd python (648992) / B's q3_4b awqonly python (651008) exits, the guard SIGKILLs the stopped shell. Lane A and B then end with rc 137 in jobs.jsonl (the end line comes after the real work finished; not a failure of the cells). Lane files read by the running lanes were not edited.
+- finalize needs: q35_4b, q35_2b (lanes A, B), q3_4b awqonly (B) + awqclipstd (D), q3_17b (C). The `code/finalize.sh` run ids list should include E-0095-par-C / -D.
+- New files: code/par_lane.sh, code/par_guard.sh, results/smoke/par/, results/logs/E-0095-par-*.log. No project code outside E-0095 changed.
+- Observed after 1 min: par-C ~860 tok/s, par-D ~690 tok/s.
+
+## Calls (exec_3)
+2026-12-10: smoked 2 items on GPU 0 and 7, launched par-C, par-D and the guard; files: report.md, jobs.jsonl, code/par_lane.sh, code/par_guard.sh, results/smoke/par/, results/logs/E-0095-par-*.log.
+
+## Cleanup (exec_3)
+Removed the two /tmp gpu lock dirs. Left on purpose: results/smoke/par (cited above), the guard (runs until the two lane children exit; needed so lanes A/B never start their second models).
