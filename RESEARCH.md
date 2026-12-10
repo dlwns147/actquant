@@ -13,7 +13,7 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Long-context (user 12-10): E-0091 LOCKED rev 5 = two cells (html_to_tsv 16-24K/2K; countdown ~6.5K/8K), dense 5 arms + hybrid 3; exec_2 on GPUs 5,6: timing pilot then n.
-- E-0093 (user D-054/D-055): engine93 dense batch-invariant (bitwise B 1/8/24) PASS; step 6 engine93x (per-layer, 3-bit, varlen) CPU pass, GPU lane queued; hybrid fix + Q-023 check queued.
+- E-0093 (user D-054/D-055): engine93 dense batch-invariant (bitwise B 1/8/24) PASS; step 6 engine93x (per-layer, 3-bit, varlen) CPU pass, GPU lane queued; hybrid fix + Q-023 check queued; exec_4: hybrid bitwise batch-invariant engine (user: most important).
 - D-055 (user): dense ALWAYS uses the KIVI packed kernel from now on -> E-0093 next round builds the batched packed dense engine (varlen, per-layer bits, batch-invariant).
 - D-053 (user): keep real generation, make it fast. E-0092 (vLLM) cancelled by D-055 (Q-024).
 - PLAN (told the user 12-10 09:25): gap = knapsack/grid objectives miss long-generation failure (unfinished thinking): dense picks -10/-17 at 5.155 GiB while W4+KV2 = fp16; hybrid KV2 / clipping fail only when long. Order: E-0089 dense table -> E-0087 benchmarks -> hybrid table -> stage 3 = long-generation-aware score (whole-trace dNLL, E-0073 rho .77-.93) inside knapsack vs knapsack / grid on MATH-500. Not doing: scouts, side checks, review loops on minor checks. Write the stage-3 prereg while E-0089 runs.
