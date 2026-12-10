@@ -6,3 +6,16 @@
 {"arm": "w4kv4", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 8.060478687286377, "sec_per_item": 4.030239462852478, "peak_gib": 31.908277988433838, "memory_bytes": 6846797824}
 {"arm": "w4kv4", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 106.47194385528564, "sec_per_item": 26.617986023426056, "peak_gib": 45.29216146469116, "memory_bytes": 6846797824}
 {"arm": "fp16", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 313.1005208492279, "sec_per_item": 78.27513033151627, "peak_gib": 45.29213094711304, "memory_bytes": null}
+{"arm": "w4kv3", "endpoint": "math", "cap": 16384, "n": 2, "B": 2, "sec": 602.5392262935638, "sec_per_item": 301.2696133852005, "peak_gib": 19.83659791946411, "memory_bytes": 6697056256}
+{"arm": "w4kv3", "endpoint": "long_nothink", "cap": 60, "n": 2, "B": 2, "sec": 6.750292539596558, "sec_per_item": 3.3751463890075684, "peak_gib": 31.908767700195312, "memory_bytes": 6697056256}
+{"arm": "w4kv3", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 8.06310510635376, "sec_per_item": 4.031553030014038, "peak_gib": 31.908277988433838, "memory_bytes": 6697056256}
+{"arm": "grid5.155", "endpoint": "math", "cap": 16384, "n": 2, "B": 2, "sec": 759.6170616149902, "sec_per_item": 379.8085308074951, "peak_gib": 19.836632251739502, "memory_bytes": 5533326336}
+{"arm": "grid5.155", "endpoint": "long_nothink", "cap": 60, "n": 2, "B": 2, "sec": 20.628374814987183, "sec_per_item": 10.31418752670288, "peak_gib": 31.908802032470703, "memory_bytes": 5533326336}
+{"arm": "grid5.155", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 27.4287588596344, "sec_per_item": 13.71437954902649, "peak_gib": 31.90831232070923, "memory_bytes": 5533326336}
+{"arm": "w4kv3", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 114.08096575737, "sec_per_item": 28.520241498947144, "peak_gib": 45.29216146469116, "memory_bytes": 6697056256}
+{"arm": "w4kv2", "endpoint": "math", "cap": 16384, "n": 2, "B": 2, "sec": 1124.7013731002808, "sec_per_item": 562.350686788559, "peak_gib": 19.83659791946411, "memory_bytes": 6547314688}
+{"arm": "knap5.155", "endpoint": "long_nothink", "cap": 60, "n": 2, "B": 2, "sec": 20.282146692276, "sec_per_item": 10.14107346534729, "peak_gib": 31.908812522888184, "memory_bytes": 5535126336}
+{"arm": "w4kv2", "endpoint": "long_nothink", "cap": 60, "n": 2, "B": 2, "sec": 13.746338367462158, "sec_per_item": 6.873169422149658, "peak_gib": 31.908767700195312, "memory_bytes": 6547314688}
+{"arm": "grid5.155", "endpoint": "long_think", "cap": 8192, "n": 4, "B": 4, "sec": 335.9153964519501, "sec_per_item": 83.97884917259216, "peak_gib": 45.29219579696655, "memory_bytes": 5533326336}
+{"arm": "w4kv2", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 16.56021809577942, "sec_per_item": 8.280109167098999, "peak_gib": 31.908277988433838, "memory_bytes": 6547314688}
+{"arm": "knap5.155", "endpoint": "long_nothink", "cap": 100, "n": 2, "B": 2, "sec": 26.608185291290283, "sec_per_item": 13.304092764854431, "peak_gib": 31.90832281112671, "memory_bytes": 5535126336}
