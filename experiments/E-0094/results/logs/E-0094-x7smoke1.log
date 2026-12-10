@@ -1,0 +1,18 @@
+START 1796940453 163f1ef530de GPUS=6
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Fri Oct 16 17:59:34 2026).
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2534  rotated 0.2527 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:52,  7.60it/s]Loading weights:   1%|          | 2/399 [00:00<00:59,  6.68it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 53.46it/s]Loading weights:   8%|▊         | 31/399 [00:00<00:04, 85.76it/s]Loading weights:  12%|█▏        | 46/399 [00:00<00:03, 106.11it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 111.45it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:02, 112.14it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 113.38it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:02, 124.69it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 125.41it/s]Loading weights:  34%|███▍      | 135/399 [00:01<00:01, 136.66it/s]Loading weights:  37%|███▋      | 149/399 [00:01<00:01, 129.88it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 141.72it/s]Loading weights:  46%|████▌     | 184/399 [00:01<00:01, 133.99it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 138.96it/s]Loading weights:  54%|█████▍    | 216/399 [00:01<00:01, 131.37it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 140.21it/s]Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 134.94it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 140.93it/s]Loading weights:  71%|███████   | 283/399 [00:02<00:00, 134.50it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 140.04it/s]Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 135.04it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 132.57it/s]Loading weights:  87%|████████▋ | 348/399 [00:02<00:00, 132.92it/s]Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 141.26it/s]Loading weights:  96%|█████████▌| 382/399 [00:03<00:00, 136.41it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 125.28it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 72.40it/s]pseudo weight quantization...: 17it [00:00, 78.01it/s]pseudo weight quantization...: 26it [00:00, 79.44it/s]pseudo weight quantization...: 34it [00:00, 79.53it/s]pseudo weight quantization...: 36it [00:00, 78.61it/s]
+[e94] T24a_prog_B1 ready 10s engine e93pg kvlayout 39168.0 weights+other 5.7 GiB todo 4
+[e93x] step 500 active 1 queue 3 maxlen 570 tok 500 39 tok/s
+[e93x] step 1000 active 1 queue 2 maxlen 534 tok 1000 43 tok/s
+[e93x] step 1500 active 1 queue 1 maxlen 371 tok 1500 45 tok/s
+[e93x] step 2000 active 1 queue 0 maxlen 239 tok 2000 46 tok/s
+[e93x] endpoint: 2396 steps 2396 tokens 51s
+[e94] T24a_prog_B1 finished 4 items 61s
+EXIT 0 1796940520

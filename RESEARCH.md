@@ -12,7 +12,7 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
-- E-0096 LOCKED (review_2; primary FP-KV4): lanes L5 (kv2p, fp) GPU 5, L7 (kv4, kv3) GPU 7, end ~05:00-07:00 UTC 12-11, cap 17 GPU-h (Q-039). NEXT: finalize call.
+- E-0096 LOCKED (review_2; primary FP-KV4): lanes L5 (kv2p, fp) GPU 5, L7 (kv4, kv3) GPU 7, end ~05:00-07:00 UTC 12-11, cap 17 GPU-h (Q-039). NEXT: finalize call. Probe p1 (GPU 0, descriptive): awqclipstd + KV4 no rotation on E-0090's runner, to split rotation vs W recipe.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
 - E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
@@ -22,7 +22,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): picks done (15, +-1%), gate branch (iii); MATH-500 11 arms T24a+T1 n300 RUNNING GPUs 0-4 (engine93sw), ends ~02:00-03:00 UTC; arm 6: engine93pg PASS -> exec_7 (pid 702572) s per Q-039, T24a_prog on GPU 6. NEXT on lane ends: tables call. Deviations Q-034..Q-038.
+  - E-0094 (stage 3): picks done (15, +-1%), gate branch (iii); MATH-500 11 arms T24a+T1 n300 RUNNING GPUs 0-4 (engine93sw), ends ~02:00-03:00 UTC; arm 6 T24a_prog running GPU 6 (s=11,776, 0.85% over T24a, extra 0.645 GiB charged). NEXT on lane ends: tables call. Deviations Q-034..Q-038.
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue

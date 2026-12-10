@@ -1,4 +1,37 @@
-status: running     # exec_6: MATH-500 thinking (branch iii, n 300) launched on GPUs 0-4, 11 arms; arm 6 not run. Next call: wait for lanes, build tables (exec_6 below).
+status: running   # exec_7: arm 6 (T24a_prog, s = 11,776) launched on GPU 6 as E-0094-x7prog (n 300, resume-safe); exec_6 lanes (x6m0-4) as below. Next call: wait for x7prog and the lanes, build tables.
+
+## exec_7 (2026-12-10, arm 6 progressive KV4 -> KV2 at T24a on engine93pg)
+Nothing outside experiments/E-0094 changed; prereg.md / prereg.lock untouched. (The brief's template text says E-0086; this is E-0094.)
+
+### 1. s per Q-039 (measured on engine93pg, B 24, p 832, L 16,384; `results/probes/prog_s.json`, `prog_mem_<s>.json`, one process per s)
+- Charge = same function as the other arms (`picks94.deployed`: CONST + W4 formula bytes + c + B x KV bytes) with the KV term of arm 6's own schedule, 24 x max(KV4(p+s), KV2(p+L)) per row bytes, plus extra.
+- extra = measured non-weight peak (peak_alloc - memory_allocated before eng.alloc, as tier94) - 24 x formula KV - c (c = 1.165 GiB, the Q-038 fit). It holds the pg fixed buffers beyond c, the arena padding and the switch spike.
+- T24a = 18.456 GiB, cap 1.01x = 18.640 GiB. W4 + CONST + c = 6.930 GiB.
+
+| s | non-weight peak (GB) | 24 x KV formula (GB) | extra (GiB) | deployed (GiB) | slack to cap (GiB) | fits |
+|---|---|---|---|---|---|---|
+| 11,776 | 13.794 | 11.852 | 0.645 | 18.612 (+0.85 % over T24a) | +0.028 | yes |
+| 11,904 | 13.920 | 11.972 | 0.649 | 18.729 (+1.48 %) | -0.089 | no |
+
+- **s = 11,776** (generated tokens at KV4; the cache is re-quantized to KV2 when row generated count reaches 11,776), measured peak at B 24 = 13.794 GB non-weight, slack 0.028 GiB (0.15 % of the cap). s = 0 is not needed: the cell is feasible.
+- Note: a first single-process probe of 11,648 / 11,776 / 11,904 (`prog_mem_multi.json`) had a growing base from leftovers of the freed engines (6.17 -> 6.27 GB); the s values above are the clean one-process-per-s runs. The 11,648 row of the multi file (extra 0.640 GiB) agrees.
+
+### 2. Runner and smoke
+- `code/run94pg.py` (copy of run94.py; engine93pg.Engine(model, s, 832, cap); extra args --s, --memonly, --slist), `code/lane94p.sh` (modes mem / smoke1 / smoke8 / run, GPU lock). Pick `results/picks/T24a_prog.json` = W4 uniform, KV4 g128, no pruning (same AWQ W4 route as the other arms).
+- Smoke (details in `results/smoke/smoke.md` "exec_7"): 4 items, cap 600, s = 300 (switch inside the run): B 1 vs B 8 gen_ids identical 4 / 4, 600 tokens each (all cap_open_think at this short cap).
+- Code hash is not recomputed (no code/ hash step for a full run is requested in this call); run94pg.py unchanged since the smoke.
+
+### 3. Launched
+| run id | GPU | cmd | state |
+|---|---|---|---|
+| E-0094-x7prog | 6 | `bash code/lane94p.sh 6 run 11776` (n 300, B 24, cap 16384; rows to `results/math/T24a_prog.jsonl`; arms.jsonl record at the end) | running, pid 703880; early rate 970 tok/s at short context |
+Relaunch the same command to continue (finished item ids are skipped). Cap 5 GPU-h; expected under 3.
+
+### 4. Not done / missing
+- Results of arm 6 (the run is in progress); no accuracy or output analysis yet.
+- Calls: exec_7 added `code/run94pg.py`, `code/lane94p.sh`, `results/picks/T24a_prog.json`, `results/probes/prog_*.json`, `results/smoke/prog/`, `results/logs/E-0094-x7*.log`; edited `jobs.jsonl`, `results/smoke/smoke.md`, `report.md`.
+- Cleanup: GPU lock dir is removed by the lane at its end; no temp files outside results/. Left on purpose: smoke rows (cited in smoke.md).
+
 
 # Report E-0094
 

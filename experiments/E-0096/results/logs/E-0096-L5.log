@@ -13,3 +13,7 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [e93h] calls 1500 229s
+[e93h] calls 3000 427s
+[e93h] calls 4500 626s
+[e93h] calls 6000 825s
+[e93h] calls 7500 1023s

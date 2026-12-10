@@ -71,3 +71,17 @@
 {"run_id": "E-0094-x6m4", "event": "submitted", "pid": 691645, "host": "163f1ef530de"}
 {"run_id": "E-0094-x6m0", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m0.log", "cmd": "bash code/lane94m.sh 0 fp16", "status": "running"}
 {"run_id": "E-0094-x6m0", "event": "submitted", "pid": 691646, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m0", "status": "done", "rc": 0, "start": 1796936101, "end": 1796940247}
+{"run_id": "E-0094-x7mem", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7mem.log", "cmd": "bash code/lane94p.sh 6 mem 11648,11776,11904", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7mem", "event": "submitted", "pid": 702958, "host": "163f1ef530de"}
+{"run_id": "E-0094-x7mem", "status": "done", "rc": 0, "start": 1796940302, "end": 1796940332}
+{"run_id": "E-0094-x7mem11776", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7mem11776.log", "cmd": "bash code/lane94p.sh 6 mem 11776", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7mem11776", "status": "done", "rc": 0, "start": 1796940400, "end": 1796940421}
+{"run_id": "E-0094-x7mem11904", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7mem11904.log", "cmd": "bash code/lane94p.sh 6 mem 11904", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7mem11904", "status": "done", "rc": 0, "start": 1796940421, "end": 1796940442}
+{"run_id": "E-0094-x7smoke1", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7smoke1.log", "cmd": "bash code/lane94p.sh 6 smoke1 300", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7smoke1", "status": "done", "rc": 0, "start": 1796940453, "end": 1796940520}
+{"run_id": "E-0094-x7smoke8", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7smoke8.log", "cmd": "bash code/lane94p.sh 6 smoke8 300", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7smoke8", "status": "done", "rc": 0, "start": 1796940520, "end": 1796940550}
+{"run_id": "E-0094-x7prog", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x7prog.log", "cmd": "bash code/lane94p.sh 6 run 11776", "code_rev": "exec_7 run94pg.py", "status": "running"}
+{"run_id": "E-0094-x7prog", "event": "submitted", "pid": 703880, "host": "163f1ef530de"}

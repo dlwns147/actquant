@@ -83,3 +83,8 @@ Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
   The smoke items all hit the 1200 cap with an open think (cap_open_think x4): the scorer on real outputs is only exercised on that type; the other types were checked on the synthetic ids.
 - fp16 arm (engine93x mode 'fp', B 16): 2 items cap 150 ran (149 steps, rc 0) before launch; no identity test for fp16.
 - Not a registered-prereg smoke (score.py on per_unit.jsonl is the next call's job: run94 writes `results/math/<arm>.jsonl`, not per_unit.jsonl).
+
+## exec_7 (arm 6, engine93pg via code/run94pg.py)
+- Smoke: 4 items (math500|0-3), thinking on, cap 600, switch s = 300 (so the KV4 -> KV2 switch happens inside the run), pick T24a_prog (W4 uniform, KV4 g128). B 1 vs B 8: gen_ids identical 4 / 4 (600 tokens each), margin medians equal. Expected identical, observed identical, tolerance 0. Logs results/logs/E-0094-x7smoke1.log, x7smoke8.log; rows results/smoke/prog/.
+- Memory probe (B 24, one process per s): results/probes/prog_s.json. s = 11,776 fits (18.612 GiB <= cap 18.640), s = 11,904 does not (18.729).
+- Not a known-answer contrast: the E-0094 comparison (arm 6 vs arms 1-5) is made in the final scoring, not here.
