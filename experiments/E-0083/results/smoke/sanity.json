@@ -1,0 +1,12 @@
+{
+ "kv16_diff_values": 0,
+ "kv4_diff_values": 0,
+ "kv2_diff_values": 0,
+ "state_rows_diff": 0,
+ "kv2_vs_bf16_relerr": {
+  "3": 0.21050134301185608,
+  "7": 0.2309507578611374
+ },
+ "tolerance": 0,
+ "pass": true
+}

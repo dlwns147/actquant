@@ -101,6 +101,9 @@ solve
 - 2026-12-10 · dense · "왜 hybrid 모델만 고려하고 dense 쪽은 고려안하는 거임"
   - acted on: Q-018 (dense gets the next freed lanes; at least half of them until a dense verdict exists); PI-17 to the gate.
 
+- 2026-12-10 · all · "긴 생성이라는게 long context generation 을 고려해야 하는지? math나 gpqa mbpp는 짧은 context generation task아닌가"
+  - acted on (PI): correct; MATH / GPQA / MBPP are short input + long output. The primary evaluation regime is long input (16-128K, D-007) + long output; short-input reasoning is secondary.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
