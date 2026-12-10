@@ -1,6 +1,86 @@
-status: running        # call 10 (step 12, Q-032): engine93sp3 built: ThinK mask deferred to the first K-group quantization, plus 3-bit bit-plane packing. kvlayout.py built. Smoke on knap7 (160 tokens, B 1 / 24, 3 prompts <= 128 tokens): masks equal; stored K / V equal the fake rule exactly (short rows included); codes equal sp2's 10-per-word codes; measured 19,596 B/token = kvlayout exactly, 1.006 x formula (sp2 1.040); B1 = B24 bitwise. Full acceptance (knap7 + grid344, 1,024 tokens, B 1 / 8 / 24 / 128) and the speed bench sp3 vs sp2 are running in lane E-0093-s12lane3 (pid 628924, launched 15:58 UTC, took GPU 4 at 16:03; re-smoke first). Step 11 lane s11lane2 ended rc 0 and its results are in Step 11: storage bitwise, B1 = B8 = B24 = B128 bitwise on both cfgs, bytes 1.040 / 1.044; sp2 is 2.0-2.4x slower than w4kv2, almost all of it in attention; one non-tie logit excursion (knap7, step 191). See Step 12.
+status: smoke_pending   # call exec_15 (step 15, Q-038): engine93pg (progressive KV4 -> KV2 for E-0094 arm 6) + fake93pg built; kernel unit test passes on CPU (Triton interpreter, bitwise). All 8 GPUs were taken (E-0094 lanes 0-4, E-0091 5-7), so nothing has run on a GPU yet. Lane E-0093-s15lane (pid 693240) waits for an empty GPU in a sleep-300 loop, then runs: smoke (gated) -> acceptance (a) / (b) -> bench (c) / (d). See "Step 15".
 
 # Report E-0093
+
+## Step 15 (call exec_15, PI decision Q-038): engine93pg — progressive KV (E-0089 arm 6) in the packed engine — status: smoke_pending
+New files only, all in `code/`: `engine93pg.py` (subclass of engine93sw), `fake93pg.py` (subclass of fake93k3), `unit93pg.py`, `accept93pg.py`, `check93pg.py`, `bench93pg.py`, `lane93pg.sh`. No existing engine and nothing outside E-0093 was edited.
+Code hash (code/ without `__pycache__`): `a416322f9fb906772b13202741383ab4c0fd84fbbca0f4225ae3e70043da5ae0`.
+
+### What the engine does
+- **Schedule.** Per row: the cfg's KV (W4 + KV4 for arm 6) for the first s generated tokens. After the step that stores generated token s, the row's whole packed cache is re-quantized to KV2, and every later K group / V token is stored at 2 bits. The residual window (K ring 128, V ring 256, sinks) is unchanged.
+  - s = 0 switches right after prefill. s >= L never switches (static KV4).
+- **Re-quantization rule.** The fake path's (`fake93pg.requant`): its stored bf16 values x4 = deq4 @ H^T are quantized again with the same KIVI / Hadamard rule at 2 bits:
+  - K: per channel, over the quantized groups [fk, ke);
+  - V: per token, over [SINK, ve);
+  - one call each.
+  - The packed path (`engine93pg.requant`) rebuilds x4 from its KV4 codes with the same bf16 arithmetic (deq_t, then @ H^T), then applies the same Q2(x4 @ H).
+- **Memory.** One int32 arena per (layer, row) of max(KV4 layout words at T4, KV2 layout words at T2) words, with T4 = round128(p + s) and T2 = round128(p + L).
+  - Both layouts (codes + bf16 scales + bf16 mins, K and V) are strided views of the same arena. The KV2 data overwrites the KV4 bytes in place: per layer, everything is read before anything is written.
+  - Arena rows = B. They are not padded to the 32-row slice: pad rows of a slice mirror the first row's writes (same row, index and value).
+  - So the packed bytes per row are max(KV4(p + s), KV2(p + L)), up to the 128-token rounding.
+  - The raw sink / ring buffers stay at 32-row slices, as in every engine93 engine.
+- **Batch invariance.** The attention kernel `_attn_pg` is engine93sp3's `_attn_sk3` line for line, plus two changes: arena row strides, and a phase gate.
+  - It is launched once per phase: KV4 views at TMAX = T4, then KV2 views at TMAX = T2.
+  - Each launch skips the rows of the other phase (per-row phase tensor), so every row is computed by exactly one launch with sp3's split, whatever the other rows' phases.
+  - Writes of the V token: per row, the inactive layout writes back its own old value.
+  - The switch is eager, per row, after the step (after the step's K-group quantization).
+- **Graph warm-up.** engine93s backs up the KV buffers around the graph warm-up. engine93pg does not: every write of the body is idempotent for the same inputs. The backup would be a ~5 GB transient at 16K, which would break the peak formula.
+  - This is checked as graph vs no-graph, bitwise, in (b).
+- **Scope.** No ThinK pruning (asserted; arm 6 is W4 + uniform KV). Prompt length <= p (asserted).
+
+### Done in this call (CPU only)
+- **Kernel unit test (`unit93pg.py`, Triton interpreter on CPU, `results/s15/unit_cpu_interp.json`): pass.** Random codes and scales; 3 rows:
+  - row 0 in phase KV4 (T4 512);
+  - row 1 in phase KV2 (T2 1,024);
+  - row 2 is a pad row reading the clamped row.
+  - Results: PM / PL / PA of rows 0 and 1 are bitwise equal to the sp3 kernel on contiguous buffers holding the same data (max abs 0). The alias round trip is exact. Chunks of row 0 beyond its length stay untouched (the gate works).
+  - Expected value: bitwise; tolerance 0.
+- No GPU test has run yet. At 21:03 UTC all 8 GPUs had a process: E-0094 lanes on 0-4 (locks gpu0-4), E-0091 on 5-7.
+
+### Lane E-0093-s15lane (pid 693240, log `results/logs/E-0093-s15lane.log`), running, waiting for a GPU
+Order of `code/lane93pg.sh`:
+1. **Wait for an empty GPU** in a sleep-300 loop: no compute process, < 1 GB used, and no `gpu<N>.lock` in any experiment. Then take `results/logs/gpu<N>.lock` (released at exit).
+2. **`unit93pg.py` on the GPU.**
+3. **Smoke:** `accept93pg.py --ntest 2 --ntok 200 --M 120 --S 64 --Sa 0,50 --Bs 1,8 --nog 1`.
+   - `check93pg.py` writes `results/s15/smoke/smoke.md` (expected / actual / tolerance per check).
+   - The lane stops (rc 3) unless every check passes.
+4. **Acceptance:** `accept93pg.py --ntest 8 --ntok 1024 --M 400 --S 384 --Sa 0,200 --Bs 1,8,24 --nog 2`, on prompts and fillers as accept93sp3 (3 short, 5 of 300-3,000 tokens). Checks:
+   - **(k) known answer:** pg with s >= L must equal engine93sw on w4kv4 bitwise (forced tokens, B 1, 4 prompts).
+   - **(a) storage:** the raw K / V the packed run received go through the fake rule. That is KV4 for the first n0 + s positions, then `fake93pg.requant`, then KV2 from raw. The packed KV2 storage (dequantized, un-rotated) must match it with max |diff| = 0 at s = 0 and s = 200 (M 400 steps). The comparison is split into requantized positions and positions quantized after the switch.
+   - **(b) batch invariance:** B 1 vs B 8 / 24 bitwise, plus graph vs no-graph at B 1.
+     - The B 24 queue has fillers with their own caps (40-900), so rows enter, and switch, at different global steps. s = 384; p = round128 of the longest prompt in the queue.
+   - **(g) logits:** packed vs fake93pg (forced to the fake's greedy tokens), with gap, argmax agreement and margins before and after the switch, and examples of disagreements.
+5. **`bench93pg.py` (c) + (d)**, B 24, p 832, L 16,384, s 12,416.
+   - **Where s = 12,416 comes from:** the latest multiple of 128 with KV4(p + s) <= RES · (kv2 + kv4) / 2 + 0.01 · T24a / B. That is the 1.01 × T24a cap, with T24a taken as the formula midpoint of W4+KV2 and W4+KV4. The limit is p + s <= 13,375.99.
+     - This is my derivation, not E-0094's locked arm-6 pick.
+   - **Peak:** measured over alloc → decode at context p → decode at p + s − 48 (KV4) → the switch step (all 24 rows re-quantize over 13,248 positions) → decode at p + L − 48 (KV2). Reported against:
+     - W + B × max(KV4(p+s), KV2(p+L)), the kvlayout bytes / token;
+     - the same plus the fixed non-arena allocations (rings, masks);
+     - arena / formula.
+   - **Speed:** tok/s and GPU ms by kernel class in three states: all rows KV4 at p + s, all rows KV2 at 16K, and half / half.
+   - **Then `bench93sw.py`** for sw:w4kv2 (B 24, ctx 16,384) and sw:w4kv4 (ctx 13,376 and 16,384) for the tok/s comparison.
+- Expected wall time once a GPU is free: about 1 h (smoke ~5 min, acceptance ~30 min, benches ~15 min). Cap 4 GPU-h.
+
+### What the next call does
+- Read `results/s15/smoke/smoke.md` and `results/s15/pg_summary.json` (`check93pg.py results/s15` prints the table), `bench_pg.json` and `bench_sw_*.json`.
+- Fill in the (a)-(d) tables and the examples, and set the status.
+- If the lane stopped at rc 2 / 3, the log names the failing check.
+
+### Breakdown and outputs (step 15)
+- Not yet: no GPU result. Planned per-prompt × phase (before / after switch) gaps, per-s storage exactness (requantized vs later positions), per-B bitwise, and per-state speed, in `results/s15/`.
+
+### Calls
+- 2026-12-10 · exec_15 (step 15):
+  - Wrote `code/{engine93pg.py, fake93pg.py, unit93pg.py, accept93pg.py, check93pg.py, bench93pg.py, lane93pg.sh}`, `results/s15/unit_cpu_interp.json` and this section; appended to jobs.jsonl.
+  - Launched E-0093-s15lane.
+  - Nothing outside E-0093 was edited. The brief's rule text names E-0086; I followed "This call" (E-0093 step 15).
+
+### Cleanup
+- **Deleted:** nothing of size (the CPU interpreter run left no cache; the scratch Triton cache dir did not persist).
+- **Released:** briefly took `results/logs/gpu4.lock` while GPU 4 was empty, then released it when E-0094's lanes started there. Nothing ran on it.
+- **Left on purpose:**
+  - the lane (pid 693240) and its log;
+  - `/SSD/actquant_rloop/E-0093/triton15` will be the lane's Triton cache. The next call deletes it after the lane ends.
 
 ## Step 12 (call 10, exec_10, PI decision Q-032 + user D-061): engine93sp3, deferred mask, 3-bit bit planes, kvlayout.py
 New files, all in `code/`; nothing else changed. engine93sp2.py, fake93k.py and accept93sp2.py are untouched, because lane s11lane2 uses them.
