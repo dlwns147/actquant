@@ -1,0 +1,69 @@
+{
+ "weights_resident_bytes": 16415077376,
+ "peak": [
+  {
+   "cfg": "cheapest",
+   "B": 1,
+   "peak_alloc": 17026951168,
+   "peak_reserved": 17054040064,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "cheapest",
+   "B": 24,
+   "peak_alloc": 26228058112,
+   "peak_reserved": 26273120256,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "w4kv2",
+   "B": 1,
+   "peak_alloc": 17026951168,
+   "peak_reserved": 17054040064,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "w4kv2",
+   "B": 24,
+   "peak_alloc": 26228058112,
+   "peak_reserved": 26273120256,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "w4kv4",
+   "B": 1,
+   "peak_alloc": 17347815424,
+   "peak_reserved": 17389584384,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "w4kv4",
+   "B": 24,
+   "peak_alloc": 33928800256,
+   "peak_reserved": 33969668096,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "mixA",
+   "B": 1,
+   "peak_alloc": 17321076736,
+   "peak_reserved": 17347641344,
+   "base": 16415175680,
+   "after_alloc_only": null
+  },
+  {
+   "cfg": "mixA",
+   "B": 24,
+   "peak_alloc": 33287071744,
+   "peak_reserved": 33319550976,
+   "base": 16415175680,
+   "after_alloc_only": null
+  }
+ ]
+}

@@ -1,3 +1,4 @@
 {"run_id": "E-0094-p1gpu", "exp": "E-0094", "event": "launch", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "TBD (see event gpu)", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-p1gpu.log", "cmd": "bash experiments/E-0094/code/lane94.sh", "code_rev": "1bda2ec2dd058404", "status": "running"}
 {"run_id": "E-0094-p1gpu", "event": "submitted", "pid": 541031, "host": "163f1ef530de"}
 {"run_id": "E-0094-p1gpu", "event": "gpu", "gpu_ids": "6", "where": "local:gpu6", "t": 1796905994}
+{"run_id": "E-0094-p1gpu", "event": "end", "status": "failed", "rc": 1, "start": 1796902378, "end": 1796907307}

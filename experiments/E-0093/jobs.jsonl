@@ -29,3 +29,8 @@
 {"run_id": "E-0093-p3speed", "event": "end", "status": "done", "rc": 0, "start": 1796903469, "end": 1796905980}
 {"run_id": "E-0093-s7lane", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796906735}
 {"run_id": "E-0093-s7lane", "event": "end", "status": "failed", "rc": 2, "start": 1796903728, "end": 1796906739}
+{"run_id": "E-0093-s8lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T12:57:38+00:00", "where": "local:gpu-any-empty", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s8lane.log", "cmd": "bash $E93/code/lane93hp.sh", "code_rev": "618138833b956821", "status": "running"}
+{"run_id": "E-0093-s8lane", "event": "submitted", "pid": 564101, "host": "163f1ef530de"}
+{"run_id": "E-0093-s6lane", "event": "end", "status": "done", "rc": 0, "start": 1796901645, "end": 1796907758}
+{"run_id": "E-0093-s8lane", "event": "gpu", "gpu_ids": "2", "where": "local:gpu2", "t": 1796907759}
+{"run_id": "E-0093-s8lane", "event": "end", "status": "failed", "rc": 2, "start": 1796907458, "end": 1796907764}

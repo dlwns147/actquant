@@ -1,6 +1,47 @@
-status: running        # call 4 (step 7): batch-invariant hybrid engine code/hyb93b.py written; CPU bitwise B 1 vs 8/24/40 PASS (tiny model, both arms) + real-model CPU smoke; GPU acceptance (Qwen3.5-4B, 1,024 tokens) + speed vs hybrid90 at B 50 queued in detached lane E-0093-s7lane (no empty GPU). Lanes E-0093-lane / -s6lane from calls 2-3 still running.
+status: running        # call 5 (step 8): engine93hp (packed W4 + packed Hadamard-rotated KIVI 2/4 + batch-invariant hybrid decode) written in code/hyb93hp.py; CPU tiny tests PASS (storage bit-identical to fq, packed = rotated fake within 0.016 logits, no divergence, bitwise B 1 vs 8 / 24); GPU acceptance + speed queued in detached lane E-0093-s8lane (waits behind s6lane / s7lane for an empty GPU). Packed KV3 and packed PACE48 state NOT done (see Step 8).
 
 # Report E-0093
+
+## Step 8 (call 5, user 12-10 "is there no hybrid kernel?", D-058): engine93hp = hyb93b decode + E-0080 packed storage / kernels + Hadamard KV
+
+### What was built (`code/hyb93hp.py`, nothing outside E-0093 changed; E-0080 files are read, not edited)
+- **EngineR** (reference "engine93h fake with the same rotation"): hyb93b with the D-058 rotation. K and V are stored rotated: `x @ H`, where H is the normalised Sylvester Hadamard of head_dim, computed as an fp32 product and stored in BF16. This happens at the decode write (`RSlotLayer.update`) and at the prefill join. KIVI (e61 `fq_masked` / `fq_asym`, G 32, last 32 tokens BF16) runs on the rotated values. Decode attention is engine93's own-length Triton kernel on `(q @ H)` in BF16; the output is multiplied by `H^T`.
+- **EnginePK** (engine93hp): the same rotated BF16 K / V are packed per slot row at a fixed capacity `Tcap = ceil(Tmax / 1024) * 1024`:
+  - K: `kc [32*nkv, D, Tcap*b/32]` int32 + `kx / km` BF16 (max / min per 32-token channel group);
+  - V: `vc [32*nkv, Tcap, D*b/32]` + `vx / vm` (per 32-channel token group);
+  - a 64-slot BF16 ring (position p at slot p % 64) for the unquantised window [done, n].
+  - Packing uses E-0080's `quant_pack` / `unpack`.
+  - Decode attention, per layer: E-0080's `qk_packed` over the whole capacity (t >= done masked to -inf), plus fp32 `q · ring` scores, then one fp32 softmax over Tcap + 64. Then E-0080's `pv_packed` with a FIXED split count (Tcap / 1024), summed in a fixed order, plus `P · ring_v`, then `@ H^T`.
+  - W4 is E-0080's `PackedLinear` (`w4packed.safetensors`: codes, scale, zero and the AWQ column scale; E-0080 measured it bit-identical to E-0068's w4).
+  - Every decode shape is fixed by (32 rows, Tcap), so the step is static. A CUDA-graph mode is implemented (`EnginePK(..., graph=True)`: one graph per 32-slot slice, captured after a warm-up step). Its correctness is checked against eager bitwise in the GPU lane; that result is not in yet.
+  - No CUDA (CPU tests): the two kernels are replaced by `unpack` + an fp32 matmul at the same fixed shapes.
+- **V rotation is NOT folded into W_v / W_o.** Qwen3.5's full-attention output gate is elementwise over head_dim and sits between attention and o_proj, so folding into W_o would not be exact. Instead V is rotated at write and the output is un-rotated once per decode step (one D×D product per head-row). Folding into W_v alone would be exact, but it is not done: rotation at write is numerically the same as the fake reference.
+- **Not done (open):**
+  1. Packed KV3. E-0080's word layout needs 32 % (32 // b) == 0, which fails for b = 3 (10 codes per int32). `PKLayer` asserts. Smallest fix: pack 3-bit as 32 codes in 3 int32 words per group (bit-plane or 96-bit group layout) in both kernels.
+  2. Packed PACE48 state. The state stays fp32 under hyb93b's per-row PACE fake path (statequant counter per row). E-0080's PaceState + replay buffer is per-batch and variable-length, so a fixed-shape per-row version needs its own design.
+  3. KV16 (no KIVI) is not supported by EnginePK. Use hyb93b.
+  - Per-layer KV bits ARE supported (`kvb = {layer: 2 | 4}`; each layer has its own buffers and kernel instantiation). Variable lengths: own-position storage per row (no padding).
+- Cost note: every decode step reads the full capacity Tcap for every row (masked), whatever the row's length. That keeps shapes fixed (batch invariance, graph capture) but costs time on short rows. A length-bucketed capacity would cut it but breaks the fixed shape.
+
+### CPU tests (tiny random 4-layer Qwen3.5, real layer types, small dims; `results/s8/tiny_cpu_<arm>.json`, logs alongside)
+| check | kv2p (KV2 + PACE48) | kv4 (KV4, fp32 state) |
+|---|---|---|
+| storage: `unpack(quant_pack(x))` vs `fq_masked` (K) / `fq_asym` (V), rotated K / V of a 130-token prefill, values differing | 0 / 0 (128 tokens) | KV4_STORAGE |
+| packed vs rotated fake, B = 1, 48 greedy tokens × 8 prompts: first divergence / max logit gap / argmax agreement | none in 8 / 8; max gap 0.0078–0.0156; step-0 gap 0.0 (same prefill); agreement 1.0 | KV4_CMP |
+| packed bitwise B = 1 vs B = 8 / 24 (refilled fillers) | PASS / PASS | KV4_BIT |
+| NaN steps | 0 | KV4_NAN |
+
+### GPU (detached lane E-0093-s8lane, `code/lane93hp.sh`, one GPU, cap 4 GPU-h)
+The lane waits until E-0093-s6lane and E-0093-s7lane hold their GPUs (or have ended), then for an empty GPU (two checks 300 s apart). It runs:
+1. the tiny model on CUDA (the real kernels), both arms;
+2. `accept93hp.py` on Qwen3.5-4B, arms kv2p (W4 + KV2 + PACE48) and kv4 (W4 + KV4), the 8 mixed-length E-0090 prompts (length quantiles over the first 200 items), greedy 1,024 tokens. Checked: packed B = 1 vs rotated fake B = 1 (max gap before the first divergence, argmax agreement, first divergence); packed B = 1 vs 8 / 24 bitwise; graph-mode B = 8 vs eager B = 1 bitwise + capture status → `results/s8/acc_<arm>.json`;
+3. `bench93hp.py`, B = 50 E-0090 items, 32K caps (Tmax = max prompt + 32,768), n = 1,024 greedy, modes eager / graph / fakeR (rotated fake) → `results/s8/bench_kv2p_<mode>.json` (tok/s, peak GiB);
+4. `bench93h.py --n 1024` (hyb93b = engine93h, and the hybrid90 HF path) on the same GPU → `results/s8/bench93h_n1024.json`.
+
+Results are NOT in yet (no empty GPU at the end of this call). The PI reads them from those files.
+
+### How to run an E-0090 arm with it (after the lane passes)
+`run93h.py` with the engine swapped. Replace `R.set_weights(model, 'awqgptq4')` by `HP.load_w4_packed(model, $W4P)` (after set_weights, as accept93hp does), and `H.Engine(model, kvb=..., pace_on=...)` by `HP.EnginePK(model, kvb={i: bits for i in att}, pace_on=True, graph=<True only if the lane's graph check passed>)`. Keep `--bs 50` and the same sampler. Only kv2 / kv4 arms: kv3 needs the 3-bit packing above, and fp stays on hyb93b. The rotation changes the KV codec (D-058), so these outputs are not comparable with E-0090's unrotated arms.
 
 ## Step 7 (call 4, user 12-10: batch > 1 must lose no accuracy): batch-invariant hybrid engine
 **New file `code/hyb93b.py`** (engine) + `code/run93h.py` (E-0090 arm runner). hybrid90.py, e61, statequant and search_tf5 are not edited: the engine drives the HF Qwen3.5 model from outside.
@@ -249,6 +290,7 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 · call 5 (exec_5, step 8): wrote `code/hyb93hp.py`, `code/accept93hp.py`, `code/bench93hp.py`, `code/lane93hp.sh`; ran CPU tiny tests (`results/s8/tiny_cpu_{kv2p,kv4}.{json,log}`); launched detached lane E-0093-s8lane (jobs.jsonl launch / submitted lines). Nothing outside experiments/E-0093 changed. GPU-h used in this call: 0 (lane estimate ≈ 2.5, cap 4). Code hash at launch (16 hex): `618138833b956821`.
 - 2026-12-10 · call 4 (exec_4, step 7): wrote `code/hyb93b.py`, `code/accept93h.py`, `code/bench93h.py`, `code/run93h.py`, `code/lane93h.sh`; ran the CPU tests (`results/s7/*.json`, `results/logs/s7_*.log`); launched the detached lane E-0093-s7lane (jobs.jsonl launch / submitted / note lines). Nothing outside experiments/E-0093 changed. GPU-h used in this call: 0 (lane estimate ≈ 1). Code hash `88cdae9453478f0521e19c115acfbfc01638369749cdcd4dd20ca6cd851e5df3` (the lane's launch line says 31a15c82…; accept93h.py got a CPU-only branch and run93h.py was added before the lane reached python, recorded in a jobs.jsonl note line).
 - 2026-12-10 · call 3 (exec_3, step 6).
   - Wrote `code/engine93x.py`, `code/unit93x.py`, `code/dfix93x.py`, `code/accept93x.py`, `code/accept93x_cfgs.py`, `code/accept93d.py`, `code/bench93x.py` and `code/lane93x.sh`.
@@ -298,6 +340,7 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - Dense: GPU check of the NaN-tail risk (above).
 
 ## Cleanup
+- Call 5: CLEANUP5
 - Call 4: deleted `code/__pycache__` (py_compile output, < 100 KB). The first CPU tiny run (full 2560-hidden tiny model, too slow) was killed by its pid; its log was overwritten by the rerun. Kept: results/s7 JSONs and logs (cited). Left running on purpose: E-0093-s7lane (waits for an empty GPU), E-0093-lane, E-0093-s6lane.
 - Call 3: deleted nothing. No temporary files were made: runs used PYTHONDONTWRITEBYTECODE, and the interpreter run wrote no cache. Kept the CPU test logs and JSONs (cited above). Left running on purpose: lane E-0093-s6lane (pid 538128). It holds no GPU until one is empty, and it writes `results/s6/`.
 - Call 2: deleted nothing. Kept:

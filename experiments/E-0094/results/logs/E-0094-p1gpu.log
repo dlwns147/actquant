@@ -99,3 +99,8 @@ QEFT CUDA kernel extension is not installed.
 [e93x] step 15000 active 3 queue 0 maxlen 15158 tok 64165 58 tok/s
 [e93x] step 15500 active 3 queue 0 maxlen 15658 tok 65665 58 tok/s
 [e93x] step 16000 active 2 queue 0 maxlen 16058 tok 66680 57 tok/s
+[e93x] endpoint: 16383 steps 67446 tokens 1204s
+[p1] gen {"B": 24, "items": 8, "wall_s": 1203.9860336780548, "finished": [{"idx": 7, "n_tokens": 1419, "hit_cap": false, "sec_decode": 102.78955626487732}, {"idx": 0, "n_tokens": 1524, "hit_cap": false, "sec_decode": 110.9176127910614}, {"idx": 6, "n_tokens": 3930, "hit_cap": false, "sec_decode": 281.17337346076965}, {"idx": 3, "n_tokens": 4920, "hit_cap": false, "sec_decode": 351.91522765159607}, {"idx": 2, "n_tokens": 7377, "hit_cap": false, "sec_decode": 527.3472325801849}, {"idx": 5, "n_tokens": 15516, "hit_cap": false, "sec_decode": 1138.7762188911438}, {"idx": 1, "n_tokens": 16384, "hit_cap": true, "sec_decode": 1203.5692794322968}, {"idx": 4, "n_tokens": 16384, "hit_cap": true, "sec_decode": 1203.3402726650238}], "unfinished_tokens": [[4, 16383], [1, 16383]], "total_tokens": 100220, "tok_per_s": 83.24016823836244, "all_finished": true, "limit_min": 25}
+[p1] done
+lane94: stage D done 2026-12-10T12:55:07+00:00
+EXIT 1 1796907307

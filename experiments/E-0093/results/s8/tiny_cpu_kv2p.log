@@ -1,0 +1,16 @@
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 248044. This may result in unexpected behavior.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[acc8] storage {3: {'n': 128, 'k_differ': 0, 'v_differ': 0}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc8] EngineR B=1 wall 321s calls 376
+[acc8] EnginePK B=1 wall 336s calls 376
+[acc8] pk vs ref [(None, 0.0078), (None, 0.0156), (None, 0.0156), (None, 0.0078), (None, 0.0078), (None, 0.0156), (None, 0.0156), (None, 0.0078)]
+[acc8] EnginePK B=8 wall 59s calls 47
+[acc8] B 8 True
+[acc8] EnginePK B=24 wall 141s calls 65
+[acc8] B 24 True
+[acc8] done {8: True, 24: True} graph None
