@@ -1,0 +1,1 @@
+{"mode": "eager", "arm": "kv2p", "B": 50, "n": 1024, "Tmax": 33280, "wall_s": 405.69944739341736, "tok_s": 126.20179871812846, "calls": 2046, "peak_gib": 19.0238299369812, "weights_gib": 3.0174694061279297, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "graph": {"captured": 0, "failed": null, "replays": 0}}

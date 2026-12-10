@@ -1225,3 +1225,72 @@ eng = SW.Engine(model)                                            # same API as 
   - `results/s14/*`, including the steps JSONs (cited);
   - `results/s14/smoke/unit_sweep.log`: the first unit run and the partial sweep, cited.
 - **Processes and locks:** no process of this call is running; the GPU 4 lock is released.
+
+## Step 13 verdict (call exec_14) — status: running (kv3 / kv2p judged; kv4 arm running as E-0093-s13lane5c on GPU 5)
+Table with every number: `results/s13/verdict_table.md` (built by `code/verdict93hq.py`; rerun it after the kv4 lane ends and it fills the kv4 rows).
+
+### Lane change
+- s13lane6b (kv4, waiting for GPU 6, never held a GPU) stopped by pid 650177 / 650180 (both now zombies of PID 1).
+- Relaunched the kv4 arm as **E-0093-s13lane5c**: `SKIPGATE=1 ROLE=arms ARMS=kv4 HPB=0 GPUS=5 code/lane93hq.sh`, same script and settings. The only code change is the `SKIPGATE=1` switch in `lane93hq.sh` (skip the wait for a fresh gate marker: the main lane's gate passed at 17:16, `smoke/lane_gate.passed`).
+- Steps run: `accept93hq --arm kv4 --n 1024 --bs 8,24,50 --graph_bs 50,1` (about 50 min from the kv2p / kv3 times), then `bench93hq` kv4 eager and graph (about 4 min each). Expected end about 1.2 h after it takes GPU 5. At this write-up it was still in its 2 x 300 s free-GPU check.
+
+### Acceptance table (exec_11 item 5; kv3 and kv2p measured, kv4 pending)
+| item | required | kv4 | kv3 | kv2p | verdict kv3 / kv2p |
+|---|---|---|---|---|---|
+| 1 W4 weights | packed dequant = fake awqclipstd bitwise | pending | 0 / 200 linears, 0 values differ | same | PASS / PASS |
+| 5a stored values | packed K / V = fake, layers 3 and 7, 8,032 tokens | pending | 0 / 0 differ, 3 words per 32 codes | 0 / 0, 2 words per 32 | PASS / PASS |
+| 5a step-0 logits | gap 0 | pending | 0.0 on 8 / 8 | 0.0 on 8 / 8 | PASS / PASS |
+| 5a decode logit gap, argmax before first divergence | reported (no threshold in the brief) | pending | step-1 gap median 0.31 (0.22-0.50); max gap before divergence 0.375-25.4; first divergence at step 26-396; argmax agreement 0.10-0.89 | step-1 gap median 0.39 (0.33-0.55); max before divergence 0.54-22.8; first divergence at step 2-100; argmax agreement 0.04-0.20 | reported, **not equal** |
+| 5b bitwise B 1 = 8 = 24 = 50 | bitwise | pending | True / True / True | True / True / True | PASS / PASS |
+| 5b graph = eager, B 50 and B 1 | bitwise | pending | True / True (2 captured, 2,275 and 8,183 replays) | True / True (same counts) | PASS / PASS |
+| 5c peak vs layout bytes, B 50, 32K cap | within ~1 GiB, KV formula = allocation | pending | eager 22.96 vs 22.70 GiB (+0.26); graph +0.44 | eager 19.02 vs 18.58 (+0.44); graph +0.63 | PASS / PASS |
+| 5d tokens/s B 50, n 1024 | vs engine93hp and hybrid90 | pending | eager 250.6, graph 264.7 | eager 236.9, graph 251.2 | see below |
+| NaN steps | 0 | pending | 0 | 0 | PASS / PASS |
+
+("within ~1 GiB" is my reading, the brief gives no number for 5c; the kv4 rows fill in when the lane ends.)
+
+### 5a: the 4B kv2p gap of 0.3-0.9 persists, and it is not from PACE
+- The kv2p gap from step 1 on persists in the full run: step-1 gap 0.33-0.55 on all 8 prompts, and 0.14-0.84 over steps 2-8. The first divergence is early (step 2-100) on 8 / 8 prompts, and argmax agreement over the 1,024 tokens is 0.04-0.20.
+- **kv3 has the same gap with no PACE in it** (state fp32 on both sides, no state codec): step-1 gap 0.22-0.50 on 8 / 8 prompts, 0.12-0.5 over steps 2-8. So the PACE fake state path is not the source. The kv3 gap is slightly smaller (median 0.31 vs 0.39), and first divergence is later (step 26-396 vs 2-100) and argmax agreement higher on 3 prompts.
+- Where it does not come from: the stored values (K / V codes and scales: 0 differing in 8,032 tokens at two layers), the weights (0 of 200 linears differ) and the prefill (step-0 gap exactly 0.0 on 8 / 8). B 1 = B 8 = B 24 = B 50 and graph = eager bitwise, so it is not batch or graph noise either.
+- What remains (not isolated, no run in this call tests it): the decode-step arithmetic of the two engines, i.e. the packed W4 dequant GEMM and the packed-KV attention kernel (engine93hq) against fake-weight cuBLAS and sdpa on fake KV (EngineR). The gap is 2-4 BF16 units at the logit scale (a BF16 ulp is 0.125 at |x| 16-32), it appears at step 1 and stays about 0.1-0.5 per step, which looks like accumulated BF16 reordering. Large gaps (up to 25) appear only in the steps just before a divergence, where the margin is large (ref margin at divergence up to 13.4 for kv2p prompt 4, 11.6 for kv3 prompt 6), so on those prompts the divergence is not a near tie. A near tie (margin 0 / 0.125) explains the first divergence on kv2p prompts 0, 2, 3, 5, 6, 7 and kv3 prompts 0, 1, 4, 5.
+- Tiny CUDA model (unit smoke) gives 0.008-0.016, so the 4B gap is a size effect of the real model, not a layout error.
+- What would isolate it (smallest change): one 4B run of `accept93hq` with fake weights on both sides (the packed engine reading the fake W as BF16) and one with packed W4 and fake KV; I did not run it: the one GPU assigned is held by the kv4 lane.
+
+### 5d speed (B 50, 32K cap, n 1024, prefill included)
+| run | tok/s | peak GiB |
+|---|---|---|
+| engine93hq kv3 eager / graph | 250.6 / 264.7 | 22.96 / 23.14 |
+| engine93hq kv2p eager / graph | 236.9 / 251.2 | 19.02 / 19.21 |
+| engine93hp kv2p eager | 126.2 | 19.02 |
+| hybrid90 HF path, kv2 + PACE48 (fake KV and state) | 306.4 | 12.79 |
+| hyb93b engine kv2 + PACE48 | 230.2 | 76.37 |
+- engine93hq kv2p is 1.88× engine93hp eager (graph 1.99×) at the same peak (19.02 GiB), and 1.03× hyb93b with 0.25× its peak memory.
+- It is **0.77× (eager) / 0.82× (graph) the speed of the hybrid90 HF path**. The HF path's 12.79 GiB peak is not comparable: that path stores no packed KV, B 50 is one batch there, and `peak_gib` there is for a run whose cache cap only bounds generate (bench93h.py docstring), so it does not hold 32K per slot. I did not measure why hq is slower than the HF path.
+- Lanes ran one at a time on GPU 5 for these runs (lane s13lane6); the host CPU was shared with other lanes.
+
+### State of the layout (what is fake)
+- **PACE48 state is fake**: stored as fp32 with the codec applied (`state: "fp32 + PACE48 codec applied as fake (not packed)"`). Measured kv2p peak 19.02 GiB includes 3.22 GiB of fp32 recurrent state; packed it would be 0.53 GiB (`recurrent_bytes_if_packed` 569,376,768 B at 5.656 bits per value), so the real PACE48 memory saving is not in the measured peak.
+- KV2 / KV3 / KV4 (kv4 pending) KV is really packed (kv_formula = kv_alloc, bytes equal); W4 is really packed (1.92 GiB).
+- kv3 arm has fp32 state, no codec.
+
+### Ready for the E-0091 hybrid W4 arms? (kv4 not yet measured)
+- **W4 + KV3: ready by the brief's criteria** (all items pass; the packed-vs-fake logit gap is reported, it is not zero).
+- **W4 + KV2 + PACE48: ready for accuracy and speed runs with the same caveats**: all bitwise and storage items pass; state memory is fake; the packed-vs-fake gap is the same as kv3's (and not PACE-caused).
+- **W4 + KV4: not judged**, waiting for E-0093-s13lane5c. Rerun `python code/verdict93hq.py` and read the kv4 rows.
+- A decision for the PI: whether the 0.2-0.5 per-step packed-vs-fake logit gap (greedy outputs diverge on 8 / 8 prompts within 1,024 tokens) is acceptable when the E-0091 arms are scored against fake-quant numbers. The packed engine is bitwise stable against itself (B and graph), so its scores are reproducible; they are not bitwise equal to the fake path's.
+
+### Breakdown and outputs
+Per-prompt tables above and in `results/s13/verdict_table.md`; generated tokens and margins are in `results/s13/acc_{kv3,kv2p}_outputs.json` (ref / pk tokens and margins per step). Breakdown by prompt length shows no length trend in the step-1 gap (kv3: 0.22 at 1,414 tokens, 0.50 at 8,033; kv2p: 0.33-0.55 at all lengths).
+
+### Hand-over
+- Wait for `E-0093-s13lane5c` (log `results/logs/E-0093-s13lane5c.log`; it appends its end line to jobs.jsonl). Then `python code/verdict93hq.py` and fill the kv4 column.
+- GPU use of this call: about 0 GPU-h so far; the kv4 lane about 1.2 GPU-h (cap 2).
+
+### Calls
+- 2026-12-10 · exec_14 (step 13 verdict): stopped s13lane6b by pid; launched E-0093-s13lane5c (kv4, GPU 5); judged kv3 / kv2p. Changed: `code/lane93hq.sh` (SKIPGATE switch), new `code/verdict93hq.py`, `results/s13/verdict_table.md`, `jobs.jsonl` (appended), this report.
+- Nothing outside experiments/E-0093 changed. The brief's rule text names E-0086; I followed "This call" (E-0093).
+
+### Cleanup
+- Deleted: nothing (the lock folder I made, `/tmp/gpu5lock`, was removed below).
+- Left on purpose: s13lane5c running (it holds GPU 5, writes the kv4 results). Zombie entries of pids 650177 / 650180 belong to PID 1, which never reaps; they hold nothing.

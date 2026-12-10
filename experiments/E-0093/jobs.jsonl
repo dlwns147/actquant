@@ -138,3 +138,6 @@
 {"run_id": "E-0093-s14lane", "event": "submitted", "pid": 655422, "host": "163f1ef530de"}
 {"run_id": "E-0093-s14lane", "event": "pid_correction", "pid": 655424, "note": "submitted line holds the setsid parent (exited at fork); the job is 655424, lane script 655427", "host": "163f1ef530de"}
 {"run_id": "E-0093-s14lane", "status": "done", "rc": 0, "start": 1796923629, "end": 1796924880}
+{"run_id": "E-0093-s13lane6", "status": "done", "rc": 0, "start": 1796922511, "end": 1796929206}
+{"run_id": "E-0093-s13lane5c", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane5c.log", "cmd": "SKIPGATE=1 ROLE=arms ARMS=kv4 HPB=0 RID=E-0093-s13lane5c GPUS=5 bash code/lane93hq.sh", "code_rev": "s13fix3 bf7c0244 + SKIPGATE", "status": "running", "host": "163f1ef530de", "note": "replaces s13lane6b (killed, pids 650177/650180, never held a GPU)"}
+{"run_id": "E-0093-s13lane5c", "event": "submitted", "pid": 680447, "host": "163f1ef530de", "note": "setsid parent; real job = child"}

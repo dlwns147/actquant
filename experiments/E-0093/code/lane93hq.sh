@@ -12,7 +12,7 @@
 # gate marker BEFORE taking a GPU, then runs only steps 5-6 for its ARMS).
 E93=/SSD/actquant_rloop/work/rloop/experiments/E-0093; O=$E93/results/s13; LK=$E93/results/logs; J=$E93/jobs.jsonl; RID=${RID:-E-0093-s13lane}
 ROLE=${ROLE:-main}; ARMS=${ARMS:-kv4 kv3 kv2p}; HPB=${HPB:-1}
-if [ $ROLE = arms ]; then
+if [ $ROLE = arms ] && [ "${SKIPGATE:-0}" != 1 ]; then
   T0=$(date +%s); fresh() { [ -f $1 ] && [ $(stat -c %Y $1) -ge $T0 ]; }      # markers older than this lane belong to an earlier main lane
   while ! fresh $O/smoke/lane_gate.passed; do fresh $O/smoke/lane_gate.failed && { echo "lane $RID: main lane gate failed"; exit 2; }; sleep 60; done
   echo "lane $RID: main lane gate passed, $(date -Is)"
