@@ -13,3 +13,8 @@ CHECK {'kv2rows_at_2b_eq_kv2': True, 'read_noround_eq_fp_2048': True, 'read_noro
 B cleanstate 0 02:49:31
 B cleanstate 1024 02:50:31
 B cleanstate 2048 02:51:31
+B cleanstate 3072 02:52:31
+B cleanstate 4096 02:53:32
+B cleanstate 5120 02:54:32
+B cleanstate 6144 02:55:32
+B cleanstate 7168 02:56:33

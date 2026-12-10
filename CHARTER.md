@@ -98,6 +98,9 @@ solve
 - 2026-12-10 · all · "어떤 벤치마크와 테스트를 해야할지 제안해봐"
   - acted on (PI 02:58 UTC): suite proposed to the user (MATH-500 thinking; RULER hard subtasks and HELMET at 32K / 128K; MRCR); E-0083 screens which of them separate KV4 from KV2 before any verdict item is spent.
 
+- 2026-12-10 · dense · "왜 hybrid 모델만 고려하고 dense 쪽은 고려안하는 거임"
+  - acted on: Q-018 (dense gets the next freed lanes; at least half of them until a dense verdict exists); PI-17 to the gate.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).

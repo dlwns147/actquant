@@ -20,3 +20,10 @@ alloc pert4 77.2s mem 40.9G nll 1.9499
 alloc kvswap4 38.0s mem 40.9G nll 1.9425
 alloc pert5 77.0s mem 40.9G nll 1.9502
 alloc kvswap5 38.0s mem 40.9G nll 1.9422
+alloc pert6 77.1s mem 40.9G nll 1.9502
+alloc kvswap6 38.0s mem 40.9G nll 1.9422
+alloc pert7 77.0s mem 40.9G nll 1.9502
+alloc kvswap7 38.0s mem 40.9G nll 1.9424
+alloc pert8 77.0s mem 40.9G nll 1.9505
+alloc kvswap8 38.0s mem 40.9G nll 1.9427
+alloc pert9 77.0s mem 40.9G nll 1.9505

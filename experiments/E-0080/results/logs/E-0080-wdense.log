@@ -78,3 +78,15 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 9.302, 'reserved': 9.453} {'tok_s': 7947.9829, 'unexplained_peak': 0.0009, 'sec': 7.7303}
 {'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 8.442} {'tok_s': 122.8739, 'ms_step': 32.5537, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0014}
 {'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 8.487, 'before': 8.415, 'after': 8.464} {}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 8.517} {'tok_s': 104.2603, 'ms_step': 38.3655, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0014}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 8.313} {'tok_s': 47.6879, 'ms_step': 83.8787, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0019}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 8.695} {}
+{'kv': '2', 'batch': 4, 'phase': 'complete'} {} {}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 13.68, 'reserved': 14.324} {'tok_s': 7763.1334, 'unexplained_peak': 0.0006, 'sec': 31.6573}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 10.24} {'tok_s': 496.2274, 'ms_step': 32.2433, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.002}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 10.422, 'before': 10.132, 'after': 10.328} {}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 10.54} {'tok_s': 385.0003, 'ms_step': 41.5584, 'unexplained_rest': 0.0008, 'unexplained_peak': 0.002}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 9.725} {'tok_s': 182.5702, 'ms_step': 87.6375, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0038}
+{'kv': '2', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 11.253} {}
+{'kv': '2', 'batch': 16, 'phase': 'complete'} {} {}
+EXIT 0 1796871174
