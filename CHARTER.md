@@ -106,6 +106,8 @@ solve
 
 - 2026-12-10 · all · "왤케 정리가 안되지? 긴추론 할려면 긴추론의 벤치마크를 골라야 하잖아" + "범위가 넓어서 다룰게 많은건 아는데 좀 중구난방임"
   - acted on: Q-019. One question (which W + KV allocation is most accurate on long reasoning at equal peak memory), one benchmark set chosen first (E-0087), then one baseline table, then one method contest. Scope: raises long reasoning; long-context and state-mechanism work waits.
+- 2026-12-10 · all · "저비용 longcontext 태스크가 뭐가 잇지?" + "일단 16K 이상을 고려중임"
+  - scope: long-context work (input length) is considered at >= 16K tokens; cheap tasks first (RULER vt / json_kv / multi-key NIAH / cwe, BABILong, LongProc short-output tiers). Runs after the Q-019 stage-2 tables unless the user says otherwise.
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->

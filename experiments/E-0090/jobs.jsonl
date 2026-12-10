@@ -6,3 +6,4 @@
 {"run_id": "E-0090-smoke-A-kv3kv2", "event": "submitted", "pid": 494205, "host": "163f1ef530de"}
 {"run_id": "E-0090-smoke-A-fp", "event": "end", "status": "done", "rc": 0, "start": 1796895164, "end": 1796895246}
 {"run_id": "E-0090-smoke-A-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796895164, "end": 1796895270}
+{"run_id": "E-0090-smoke-A-kv3kv2", "event": "end", "status": "done", "rc": 0, "start": 1796895165, "end": 1796895371}
