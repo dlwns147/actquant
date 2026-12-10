@@ -191,3 +191,134 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 06:24:48 mv_128k 24 whole pre 99.25 dec 7.24 [('KV16', 1.0, 50, ':\n\n*   **3292339**\n*   **4044164**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **3292339**\n*   **4044164**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **3292339**\n*   **4044164**\n*   *')]
 06:26:33 mv_128k 25 whole pre 98.08 dec 6.79 [('KV16', 1.0, 50, ':\n\n*   **1557602**\n*   **4942666**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **1557602**\n*   **4942666**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **1557602**\n*   **4942666**\n*   *')]
 06:28:19 mv_128k 26 whole pre 98.42 dec 7.06 [('KV16', 1.0, 50, ':\n\n*   **5899782**\n*   **4771516**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **5899782**\n*   **4771516**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **5899782**\n*   **4771516**\n*   *')]
+06:30:05 mv_128k 27 whole pre 98.8 dec 7.12 [('KV16', 1.0, 50, ':\n\n*   **1914985**\n*   **7113977**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **1914985**\n*   **7113977**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **1914985**\n*   **7113977**\n*   *')]
+06:31:50 mv_128k 28 whole pre 98.91 dec 6.94 [('KV16', 1.0, 50, ':\n\n*   **3164639**\n*   **2943512**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **3164639**\n*   **2943512**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **3164639**\n*   **2943512**\n*   *')]
+06:33:37 mv_128k 29 whole pre 99.5 dec 7.06 [('KV16', 1.0, 50, ':\n\n*   **4123941**\n*   **7444615**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4123941**\n*   **7444615**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4123941**\n*   **7444615**\n*   *')]
+06:35:22 mv_128k 30 whole pre 98.69 dec 6.5 [('KV16', 1.0, 50, ':\n\n*   **4887383**\n*   **5164176**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4887383**\n*   **5164176**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4887383**\n*   **5164176**\n*   *')]
+06:37:17 mv_128k 31 whole pre 99.08 dec 15.71 [('KV16', 1.0, 50, ':\n\n*   **3880045**\n*   **9175364**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **3880045**\n*   **9175364**\n*   *'), ('KV2', 1.0, 128, ':\n\n*   **3880045**\n*   **9175364**\n*   *')]
+06:39:03 mv_128k 32 whole pre 99.8 dec 6.44 [('KV16', 1.0, 50, ':\n\n*   **9499881**\n*   **6330567**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **9499881**\n*   **6330567**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **9499881**\n*   **6330567**\n*   *')]
+06:40:50 mv_128k 33 whole pre 100.02 dec 6.5 [('KV16', 1.0, 50, ':\n\n*   **4693979**\n*   **3518295**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4693979**\n*   **3518295**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4693979**\n*   **3518295**\n*   *')]
+06:42:35 mv_128k 34 whole pre 99.59 dec 6.1 [('KV16', 1.0, 50, ':\n\n*   **1295166**\n*   **8023671**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **1295166**\n*   **8023671**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **1295166**\n*   **8023671**\n*   *')]
+06:44:21 mv_128k 35 whole pre 99.31 dec 6.31 [('KV16', 1.0, 50, ':\n\n*   **8044985**\n*   **9530026**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **8044985**\n*   **9530026**\n*   *'), ('KV2', 0.75, 38, ':\n\n*   **8044985**\n*   **9530026**\n*   *')]
+06:46:06 mv_128k 36 whole pre 99.02 dec 6.41 [('KV16', 1.0, 50, ':\n\n*   **4139476**\n*   **6126495**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4139476**\n*   **6126495**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4139476**\n*   **6126495**\n*   *')]
+06:47:52 mv_128k 37 whole pre 98.92 dec 6.54 [('KV16', 1.0, 50, ':\n\n*   **9937863**\n*   **2631896**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **9937863**\n*   **2631896**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **9937863**\n*   **2631896**\n*   *')]
+06:49:37 mv_128k 38 whole pre 98.1 dec 6.55 [('KV16', 1.0, 50, ':\n\n*   **2502022**\n*   **7658326**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **2502022**\n*   **7658326**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **2502022**\n*   **7658326**\n*   *')]
+06:51:22 mv_128k 39 whole pre 99.04 dec 6.19 [('KV16', 1.0, 50, ':\n\n*   **4068728**\n*   **4391931**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4068728**\n*   **4391931**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4068728**\n*   **4391931**\n*   *')]
+06:53:07 mv_128k 40 whole pre 99.17 dec 6.4 [('KV16', 1.0, 50, ':\n\n*   **2841424**\n*   **3873290**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **2841424**\n*   **3873290**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **2841424**\n*   **3873290**\n*   *')]
+06:54:54 mv_128k 41 whole pre 99.95 dec 6.51 [('KV16', 1.0, 50, ':\n\n*   **5005559**\n*   **9278220**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **5005559**\n*   **9278220**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **5005559**\n*   **9278220**\n*   *')]
+06:56:40 mv_128k 42 whole pre 99.3 dec 6.67 [('KV16', 1.0, 50, ':\n\n*   **4225837**\n*   **9474488**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4225837**\n*   **9474488**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4225837**\n*   **9474488**\n*   *')]
+06:58:26 mv_128k 43 whole pre 99.49 dec 6.64 [('KV16', 1.0, 50, ':\n\n*   **9247412**\n*   **9032593**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **9247412**\n*   **9032593**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **9247412**\n*   **9032593**\n*   *')]
+07:00:11 mv_128k 44 whole pre 99.24 dec 6.24 [('KV16', 1.0, 50, ':\n\n*   **7908945**\n*   **4282421**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **7908945**\n*   **4282421**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **7908945**\n*   **4282421**\n*   *')]
+07:01:57 mv_128k 45 whole pre 99.34 dec 6.44 [('KV16', 1.0, 50, ':\n\n*   **4508906**\n*   **8058151**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4508906**\n*   **8058151**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **4508906**\n*   **8058151**\n*   *')]
+07:03:43 mv_128k 46 whole pre 99.52 dec 6.48 [('KV16', 1.0, 50, ':\n\n*   **6714192**\n*   **1327028**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **6714192**\n*   **1327028**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **6714192**\n*   **1327028**\n*   *')]
+07:05:30 mv_128k 47 whole pre 99.71 dec 6.63 [('KV16', 1.0, 50, ':\n\n*   **6339996**\n*   **1143523**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **6339996**\n*   **1143523**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **6339996**\n*   **1143523**\n*   *')]
+07:07:16 mv_128k 48 whole pre 99.47 dec 6.65 [('KV16', 1.0, 50, ':\n\n*   **5922739**\n*   **6326522**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **5922739**\n*   **6326522**\n*   *'), ('KV2', 1.0, 50, ':\n\n*   **5922739**\n*   **6326522**\n*   *')]
+07:08:58 mv_128k 49 whole pre 95.91 dec 6.14 [('KV16', 1.0, 50, ':\n\n*   **4640785**\n*   **8612328**\n*   *'), ('KV4', 1.0, 50, ':\n\n*   **4640785**\n*   **8612328**\n*   *'), ('KV2', 0.75, 38, ':\n\n*   **4640785**\n*   **8612328**\n*   *')]
+07:09:50 cell mrcr:128 n 50 len 132704 cap 978
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+07:12:09 mrcr_128k 0 whole pre 100.88 dec 37.66 [('KV16', 0.03, 307, 'OuMxnXQLMoIn the embrace of today, where'), ('KV4', 0.03, 307, 'OuMxnXQLMoIn the embrace of today, where'), ('KV2', 0.04, 219, "OuMxnXQLMoIn the cradle of the sun's fir")]
+07:14:51 mrcr_128k 1 whole pre 102.41 dec 60.19 [('KV16', 0.07, 471, 'Quas6znxRH[Your Name]  \n[Your Address]  '), ('KV4', 0.07, 471, 'Quas6znxRH[Your Name]  \n[Your Address]  '), ('KV2', 0.12, 441, 'Quas6znxRH[Your Name]  \n[Your Address]  ')]
+07:17:04 mrcr_128k 2 whole pre 104.84 dec 27.69 [('KV16', 0.04, 222, '1BtqTxDAsW🌟 **Stand Up for What Matters!'), ('KV4', 0.04, 222, '1BtqTxDAsW🌟 **Stand Up for What Matters!'), ('KV2', 0.04, 222, '1BtqTxDAsW🌟 **Stand Up for What Matters!')]
+07:18:54 mrcr_128k 3 whole pre 103.74 dec 6.45 [('KV16', 0.34, 68, '1pTOVbNUh4I am sharp without a tongue,  '), ('KV4', 0.32, 68, "1pTOVbNUh4I'm sharp without a tongue,  \n"), ('KV2', 0.32, 68, "1pTOVbNUh4I'm sharp without a tongue,  \n")]
+07:21:49 mrcr_128k 4 whole pre 98.95 dec 75.51 [('KV16', 0.06, 520, 'bYHI1Fl2iEMachines have been an integral'), ('KV4', 0.02, 589, 'bYHI1Fl2iETitle: The Integral Role of Ma'), ('KV2', 0.07, 513, 'bYHI1Fl2iEMachines have been an integral')]
+07:24:57 mrcr_128k 5 whole pre 109.86 dec 77.97 [('KV16', 0.05, 602, 'BfohKPVF96Muffins, a quintessential comf'), ('KV4', 0.05, 602, 'BfohKPVF96Muffins, a quintessential comf'), ('KV2', 0.03, 597, 'BfohKPVF96Muffins, those delightful dome')]
+07:27:37 mrcr_128k 6 whole pre 103.35 dec 57.29 [('KV16', 0.06, 456, 'GhnPIoJw2MSubject: Exploring the World o'), ('KV4', 0.06, 456, 'GhnPIoJw2MSubject: Exploring the World o'), ('KV2', 0.11, 333, 'GhnPIoJw2MSubject: Exploring the Benefit')]
+07:31:06 mrcr_128k 7 whole pre 111.4 dec 97.69 [('KV16', 1.0, 592, 'dlUj2XS3iz**Title: Ringtone Reality**\n\n*'), ('KV4', 1.0, 592, 'dlUj2XS3iz**Title: Ringtone Reality**\n\n*'), ('KV2', 0.05, 746, 'dlUj2XS3iz**Title: Ringing Truths**\n\n**S')]
+07:33:50 mrcr_128k 8 whole pre 105.63 dec 58.26 [('KV16', 0.06, 452, 'NPnuBb2ccE**[Date: October 5, 2023]**\n\nD'), ('KV4', 0.06, 452, 'NPnuBb2ccE**[Date: October 5, 2023]**\n\nD'), ('KV2', 0.06, 452, 'NPnuBb2ccE**[Date: October 5, 2023]**\n\nD')]
+07:36:15 mrcr_128k 9 whole pre 116.55 dec 27.9 [('KV16', 0.03, 208, 'kZWrPWyo2z🌟 Unlocking New Levels in Life'), ('KV4', 0.03, 208, 'kZWrPWyo2z🌟 Unlocking New Levels in Life'), ('KV2', 0.11, 192, 'kZWrPWyo2z🎮🚀 Unlocking New Levels in Lif')]
+07:38:36 mrcr_128k 10 whole pre 116.9 dec 24.76 [('KV16', 0.01, 191, 'kej4Qdr9MfSubject: Exploring Opportuniti'), ('KV4', 0.01, 191, 'kej4Qdr9MfSubject: Exploring Opportuniti'), ('KV2', 0.01, 191, 'kej4Qdr9MfSubject: Exploring Opportuniti')]
+07:41:10 mrcr_128k 11 whole pre 114.24 dec 39.01 [('KV16', 0.02, 291, 'VAUPEFeyUyIn a quiet room where thoughts'), ('KV4', 0.02, 291, 'VAUPEFeyUyIn a quiet room where thoughts'), ('KV2', 0.02, 291, 'VAUPEFeyUyIn a quiet room where thoughts')]
+07:44:05 mrcr_128k 12 whole pre 116.74 dec 58.85 [('KV16', 0.05, 438, 'HdvXqxVvwQ**[Date: October 12, 2023]**\n\n'), ('KV4', 0.05, 438, 'HdvXqxVvwQ**[Date: October 12, 2023]**\n\n'), ('KV2', 0.05, 438, 'HdvXqxVvwQ**[Date: October 12, 2023]**\n\n')]
+07:47:34 mrcr_128k 13 whole pre 118.53 dec 90.65 [('KV16', 0.03, 680, 'piNIebm2Zr**Title: The Tangled Truth**\n\n'), ('KV4', 0.03, 680, 'piNIebm2Zr**Title: The Tangled Truth**\n\n'), ('KV2', 0.0, 659, 'piNIebm2ZR**Title: The Tangled Truth**\n\n')]
+07:50:27 mrcr_128k 14 whole pre 118.01 dec 54.15 [('KV16', 0.19, 402, 'XSqiSGXXmKSubject: Celebrating the Timel'), ('KV4', 0.19, 402, 'XSqiSGXXmKSubject: Celebrating the Timel'), ('KV2', 0.59, 360, 'XSqiSGXXmKSubject: Celebrating the Timel')]
+07:53:05 mrcr_128k 15 whole pre 117.37 dec 40.91 [('KV16', 0.11, 288, '4KJuJvpDKt🌟 Unlock the Power of Meetings'), ('KV4', 1.0, 207, '4KJuJvpDKt🌟 Elevate Your Meetings Game! '), ('KV2', 0.03, 309, '4KJuJvpDKt🌟 Unlock the Power of Meetings')]
+07:56:19 mrcr_128k 16 whole pre 119.8 dec 74.61 [('KV16', 1.0, 535, 'j1PZpXqtM3Machinery has been a cornersto'), ('KV4', 1.0, 535, 'j1PZpXqtM3Machinery has been a cornersto'), ('KV2', 0.03, 546, 'j1PZpXqtM3Machinery has been a pivotal f')]
+07:59:33 mrcr_128k 17 whole pre 117.23 dec 76.32 [('KV16', 1.0, 569, '9W0rMIR3gMExistence is one of the most p'), ('KV4', 1.0, 569, '9W0rMIR3gMExistence is one of the most p'), ('KV2', 1.0, 569, '9W0rMIR3gMExistence is one of the most p')]
+08:02:42 mrcr_128k 18 whole pre 123.69 dec 65.32 [('KV16', 0.07, 482, 'NjaKukEcWw**Verse 1**  \nIn a world of en'), ('KV4', 0.07, 482, 'NjaKukEcWw**Verse 1**  \nIn a world of en'), ('KV2', 0.05, 391, 'NjaKukEcWw**Verse 1**  \nIn a world of fa')]
+08:05:45 mrcr_128k 19 whole pre 124.42 dec 58.72 [('KV16', 0.13, 434, 'n6q4IZEqu0**Title: Breakthroughs in Mate'), ('KV4', 0.13, 434, 'n6q4IZEqu0**Title: Breakthroughs in Mate'), ('KV2', 0.13, 432, 'n6q4IZEqu0**Title: Breakthroughs in Mate')]
+08:09:08 mrcr_128k 20 whole pre 124.44 dec 78.81 [('KV16', 0.04, 577, 'l4d2BA2kq8Distance is a multifaceted con'), ('KV4', 0.04, 577, 'l4d2BA2kq8Distance is a multifaceted con'), ('KV2', 0.07, 522, 'l4d2BA2kq8Distance, in its most fundamen')]
+08:12:17 mrcr_128k 21 whole pre 124.96 dec 64.0 [('KV16', 0.03, 461, 'YzjfG3Mvim**Title: Breakthrough Clinical'), ('KV4', 0.03, 461, 'YzjfG3Mvim**Title: Breakthrough Clinical'), ('KV2', 0.04, 363, 'YzjfG3Mvim**Title: Breakthrough Clinical')]
+08:15:46 mrcr_128k 22 whole pre 129.57 dec 78.78 [('KV16', 0.98, 564, 'NJMsql7L9a**[Date: October 18, 2023]**\n\n'), ('KV4', 0.98, 564, 'NJMsql7L9a**[Date: October 18, 2023]**\n\n'), ('KV2', 0.98, 562, 'NJMsql7L9a**[Date: October 18, 2023]**\n\n')]
+08:19:13 mrcr_128k 23 whole pre 132.8 dec 74.87 [('KV16', 0.06, 451, 'uLtT3MgXOOAnkles, though often overlooke'), ('KV4', 0.06, 451, 'uLtT3MgXOOAnkles, though often overlooke'), ('KV2', 0.04, 519, 'uLtT3MgXOOAnkles, though often overlooke')]
+08:22:40 mrcr_128k 24 whole pre 136.15 dec 70.14 [('KV16', 1.0, 392, 'JP1ix1ZvDj[Your Name]  \n[Your Address]  '), ('KV4', 0.13, 496, 'JP1ix1ZvDj[Your Name]  \n[Your Address]  '), ('KV2', 0.17, 495, 'JP1ix1ZvDj[Your Name]  \n[Your Address]  ')]
+08:26:22 mrcr_128k 25 whole pre 137.26 dec 85.61 [('KV16', 0.08, 606, 'r5MtetsWJa**Date: October 15, 2023**\n\n**'), ('KV4', 0.08, 606, 'r5MtetsWJa**Date: October 15, 2023**\n\n**'), ('KV2', 0.08, 606, 'r5MtetsWJa**Date: October 15, 2023**\n\n**')]
+08:30:00 mrcr_128k 26 whole pre 141.16 dec 76.81 [('KV16', 0.06, 536, 'jtD7Hxlt3gTradition is the lifeblood of '), ('KV4', 0.06, 536, 'jtD7Hxlt3gTradition is the lifeblood of '), ('KV2', 0.07, 504, 'jtD7Hxlt3gTradition is the tapestry of c')]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0083/code/run83.py", line 106, in <module>
+    torch.cuda.reset_peak_memory_stats(); rows = run(it, bits, s)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0083/code/run83.py", line 69, in run
+    lg = fwd(torch.tensor([it["q_ids"]] * B, device="cuda"), cache); kv(cache)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0083/code/run83.py", line 55, in fwd
+    return model(input_ids=ids, past_key_values=cache, use_cache=True, logits_to_keep=1).logits[:, -1].float()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 974, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 882, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 128, in sdpa_attention_forward
+    value = repeat_kv(value, module.num_key_value_groups)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/sdpa_attention.py", line 28, in repeat_kv
+    return hidden_states.reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.85 GiB. GPU 0 has a total capacity of 94.97 GiB of which 3.79 GiB is free. Process 450594 has 31.55 GiB memory in use. Process 450607 has 31.63 GiB memory in use. Including non-PyTorch memory, this process has 27.98 GiB memory in use. Of the allocated memory 27.22 GiB is allocated by PyTorch, and 121.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT 1 1796891547

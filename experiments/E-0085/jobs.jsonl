@@ -20,3 +20,5 @@
 {"run_id": "E-0085-full-g6", "event": "submitted", "pid": 461634, "host": "163f1ef530de"}
 {"run_id": "E-0085-full-g7", "exp": "E-0085", "event": "launch", "launched": "2026-12-10T04:03:45+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0085/results/logs/E-0085-full-g7.log", "cmd": "rc=0; for x in w4kv4 w4kv2 grid5.155; do timeout 10800 python $E85/code/run85.py --arm $x --out $RAW || rc=1; done; (exit $rc)", "code_rev": "ef6cefb09bf9078a", "status": "running"}
 {"run_id": "E-0085-full-g7", "event": "submitted", "pid": 461652, "host": "163f1ef530de"}
+{"run_id": "E-0085-full-g6", "event": "end", "status": "done", "rc": 0, "start": 1796875425, "end": 1796888585}
+{"run_id": "E-0085-full-g7", "event": "end", "status": "done", "rc": 0, "start": 1796875425, "end": 1796890366}

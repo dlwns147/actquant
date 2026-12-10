@@ -10,3 +10,6 @@
 {"run_id": "E-0083-full-b", "event": "submitted", "pid": 450596, "host": "163f1ef530de"}
 {"run_id": "E-0083-full-c", "exp": "E-0083", "event": "launch", "launched": "2026-12-10T03:04:55+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "mem_cap_gib": 0.0, "after_pid": 0, "log": "results/logs/E-0083-full-c.log", "cmd": "python code/run83.py --cells mrcr:32:stream,icl_clinic150:128,mv:128,mrcr:128 --n 50 --deadline_h 7 --out results/raw", "code_rev": "069b34872f424f70", "status": "running"}
 {"run_id": "E-0083-full-c", "event": "submitted", "pid": 450612, "host": "163f1ef530de"}
+{"run_id": "E-0083-full-c", "event": "end", "status": "failed", "rc": 1, "start": 1796871895, "end": 1796891547}
+{"run_id": "E-0083-full-a", "event": "end", "status": "done", "rc": 0, "start": 1796871895, "end": 1796892267}
+{"run_id": "E-0083-full-b", "event": "end", "status": "done", "rc": 0, "start": 1796871895, "end": 1796892580}

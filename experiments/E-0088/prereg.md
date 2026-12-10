@@ -42,7 +42,7 @@ Counts are correct answers on the same 100 paired items. A KV4 recipe is eligibl
   awq-only, clipped, awq-gptq (awq-only first because Q-020 unifies the recipe across models; clipped second as the
   deployed table). None eligible -> the KV4 recipe with the highest count (ties broken by the same order), and stage 2 reports the gap.
 - Fitness claim of the chosen recipe: an interval for p(win) - p(loss) obtained by inverting the unconditional
-  paired trinomial test (each tail maximized over the nuisance discordance probability), two-sided at error .05/3 per
+  paired trinomial test (each tail maximized over the nuisance discordance probability; tables ordered by the signed likelihood-ratio statistic comparing the unrestricted trinomial fit with the fit constrained to the tested difference, ties entering only through the fitted probabilities), two-sided at error .05/3 per
   selectable KV4 recipe; lower bound >= -.05 -> "fit"; upper bound < -.05 -> "unfit";
   otherwise "unresolved at n=100". The prespecified weight-only gap (arm 3 - BF16) uses the same interval at error .05.
 - Removing clipping: reported with its interval; a dense clipping claim only if the interval excludes 0, otherwise
@@ -57,3 +57,6 @@ Counts are correct answers on the same 100 paired items. A KV4 recipe is eligibl
   ties broken by the priority order.
 - Review 3 issue 1: accepted — unconditional trinomial interval. Issue 2: accepted — all loaded tensors exactly equal
   or arm 4; no matched build -> clipping unresolved.
+- Review 4 issue 1: accepted — ordering statistic registered as the reviewer proposed (signed LR). Locked after
+  this change; review_5 checks it in parallel with the build (no data before the build ends); a blocking finding there
+  means a pre-data revision.

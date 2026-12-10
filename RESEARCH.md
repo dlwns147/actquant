@@ -16,9 +16,8 @@ Updated: 2026-12-09 20:20
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0086 done (Q-020: recipe AWQ-only; audit_1 running). GPU 0: E-0087 DENSE running (06:27). 
   - GPU 3: E-0087 hybrid (to ~11:40); E-0087 dense on GPU 0 since 06:25 (to ~11:00). Then stage 1 decision.
-  - GPUs 2,4,5: E-0088 (dense W4 recipe: awq-only / awq-gptq on E-0085's 100 MATH think-16K; stage-2 base) prereg in review_1 -> fix, lock, `ex E-0088 1 opus 9` (brief written), launch check, launch. GPUs 6,7: E-0085 dense ladder (~07:15) -> read, then write stage-2 prereg (benchmarks from E-0087).
+  - 09:05: GPUs 1,2,4,5,6,7 idle. E-0085 done (audit before stage 2 cites it). E-0088 cancelled (Q-021). E-0083 full-c FAILED (rc 1) -> executor fix round later (long-context, waits per Q-019). NEXT: write stage-2 dense prereg on MATH (dense MATH already USE: fp16 84, cap 7% at 16K) and start it on idle lanes; hybrid stage 2 after E-0087.
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
   discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at
@@ -30,6 +29,7 @@ Updated: 2026-12-09 20:20
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0085 (dense 8B, MATH think 16K, n=100): fp16 84 = W4+KV4/3/2 (84-85); knapsack@5.155 74, grid@5.155 67 (cap 17/22%). Dense KV2 free; TF baselines' picks fail long reasoning. E-0088 cancelled (Q-021).
 - E-0084 (4B dev, think 16K): KV4 .803, KV3 .840, KV2.5 mix .763, KV2 .690 -> KV3 is a free step; stage 2 must include KV3.
 - E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
