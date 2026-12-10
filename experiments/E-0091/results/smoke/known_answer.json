@@ -1,0 +1,22 @@
+{
+ "gap|dense|w4kv2|16384|short": {
+  "expected": 0.6,
+  "actual": 0.6,
+  "ok": true
+ },
+ "gap|dense|w4kv2|32768|short": {
+  "expected": 0.6,
+  "actual": 0.6,
+  "ok": true
+ },
+ "gap|dense|w4kv2|16384|medium": {
+  "expected": 0.0,
+  "actual": 0.0,
+  "ok": true
+ },
+ "gapdiff|dense|w4kv2|16384|short->medium": {
+  "expected": -0.6,
+  "actual": -0.6,
+  "ok": true
+ }
+}

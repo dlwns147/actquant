@@ -1,0 +1,33 @@
+START 1796896392 163f1ef530de GPUS=0
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2491  rotated 0.2488 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:04,  6.16it/s]Loading weights:   1%|          | 2/399 [00:00<01:12,  5.50it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 46.58it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 68.41it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 97.28it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 107.71it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:03, 108.81it/s]Loading weights:  21%|██        | 83/399 [00:01<00:02, 109.18it/s]Loading weights:  25%|██▌       | 100/399 [00:01<00:02, 124.80it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 126.24it/s]Loading weights:  32%|███▏      | 127/399 [00:01<00:02, 115.95it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 129.39it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 128.29it/s]Loading weights:  43%|████▎     | 172/399 [00:01<00:01, 120.81it/s]Loading weights:  47%|████▋     | 187/399 [00:01<00:01, 128.29it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 127.97it/s]Loading weights:  54%|█████▍    | 215/399 [00:02<00:01, 117.96it/s]Loading weights:  58%|█████▊    | 231/399 [00:02<00:01, 126.80it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 128.98it/s]Loading weights:  65%|██████▌   | 260/399 [00:02<00:01, 120.75it/s]Loading weights:  69%|██████▉   | 276/399 [00:02<00:00, 130.82it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 127.50it/s]Loading weights:  76%|███████▌  | 303/399 [00:02<00:00, 115.59it/s]Loading weights:  79%|███████▉  | 315/399 [00:02<00:00, 115.48it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 129.83it/s]Loading weights:  87%|████████▋ | 346/399 [00:03<00:00, 121.41it/s]Loading weights:  90%|████████▉ | 359/399 [00:03<00:00, 117.67it/s]Loading weights:  94%|█████████▍| 375/399 [00:03<00:00, 128.07it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 130.22it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 114.68it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1244.41it/s]
+[e91] dense fp16 ready 19s memory_bytes None weights+other 15.3 GiB items 14
+[e85] endpoint: 16 steps 16 tokens 5s
+[e91] dense fp16 ('vt', 16384) n=1 B=1 6s
+[e85] endpoint: 16 steps 16 tokens 10s
+[e91] dense fp16 ('vt', 32768) n=1 B=1 10s
+[e85] endpoint: 36 steps 36 tokens 8s
+[e91] dense fp16 ('mk3', 16384) n=1 B=1 8s
+[e85] endpoint: 37 steps 37 tokens 15s
+[e91] dense fp16 ('mk3', 32768) n=1 B=1 15s
+[e85] endpoint: 9 steps 9 tokens 4s
+[e91] dense fp16 ('qa1', 16384) n=1 B=1 4s
+[e85] endpoint: 9 steps 9 tokens 8s
+[e91] dense fp16 ('qa1', 32768) n=1 B=1 8s
+[e85] endpoint: 7 steps 7 tokens 4s
+[e91] dense fp16 ('qa2', 16384) n=1 B=1 4s
+[e85] endpoint: 7 steps 7 tokens 6s
+[e91] dense fp16 ('qa2', 32768) n=1 B=1 6s
+[e85] endpoint: 10 steps 10 tokens 3s
+[e91] dense fp16 ('qa3', 16384) n=1 B=1 4s
+[e85] endpoint: 10 steps 10 tokens 7s
+[e91] dense fp16 ('qa3', 32768) n=1 B=1 7s
+[e85] step 500 active 1 queue 0 maxlen 14083 tok 985 15 tok/s
+[e85] step 1000 active 1 queue 0 maxlen 14583 tok 1485 11 tok/s
+[e85] endpoint: 1023 steps 1508 tokens 134s
+[e91] dense fp16 ('html_0.5k', 16384) n=2 B=2 134s

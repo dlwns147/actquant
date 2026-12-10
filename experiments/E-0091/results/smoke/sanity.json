@@ -1,0 +1,338 @@
+[
+ {
+  "case": "vt gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "vt wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "vt gold but capped",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "vt gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "vt wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "vt gold but capped",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 gold but capped",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "mk3 gold but capped",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa1 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa1 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa1 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa1 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa2 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa2 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa2 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa2 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa3 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa3 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa3 gold",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "qa3 wrong",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k reference f1",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k reference second half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: recall",
+  "expected": 0.5555555555555556,
+  "actual": 0.5555555555555556,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: first half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: second half",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k empty",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k reference f1",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k reference second half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: recall",
+  "expected": 0.5333333333333333,
+  "actual": 0.5333333333333333,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: first half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k first-half rows: second half",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_0.5k empty",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k reference f1",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k reference second half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: recall",
+  "expected": 0.5161290322580645,
+  "actual": 0.5161290322580645,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: first half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: second half",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k empty",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k reference f1",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k reference second half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: recall",
+  "expected": 0.5,
+  "actual": 0.5,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: first half",
+  "expected": 1.0,
+  "actual": 1.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k first-half rows: second half",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ },
+ {
+  "case": "html_2k empty",
+  "expected": 0.0,
+  "actual": 0.0,
+  "tol": 1e-09,
+  "ok": true
+ }
+]

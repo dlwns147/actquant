@@ -62,3 +62,19 @@ Review 1: issues 1-4 accepted as above.
 - Review 2: issue 1 accepted (uniform block from a random partition, resample by document); 2 accepted (two-sided
   margin on D); 3 accepted (both D_64 and D_all must meet it); 4 accepted (16K floor; the executor's inventory of
   complete paired documents per tokenizer, gold rows / tokens per k and projected GPU-h goes to review 3 before lock).
+
+## Revision after the inventory (exec_1, results/prep/longproc_bins.json)
+- Facts: of LongProc, only html_to_tsv reaches >= 16K input; path_traversal (max 12.8K) and the other tasks do not.
+  Native html 0.5k has 15 dense / 20 hybrid items in [16K, 32K) and ~1 at 32K; html 2k has 80 / 69 in [16K, 32K) and
+  20 / 33 in [32K, 37.9K); html 8k 52 / 12. Co-location on E-0090's GPUs slowed it by 39-81%: whole GPUs only.
+- Within-task contrast (the length claim): html_to_tsv documents from the 2k and 8k tiers with >= 64 gold rows and
+  input >= 16K; the same document asked for k = 8, 64 and all rows (8-row block as in revision 2). Input bins
+  [16K, 24K) and [24K, 37.9K) (the latter bounded by Qwen3-8B's 40,960 positions minus the output budget); 40 documents
+  per bin per model where available, fewer reported as such. Output budget per k identical across arms: 1.5 x the
+  longest gold output for that k, capped at 8K tokens. path_traversal is dropped from the within-task design.
+- Native tiers (descriptive only): RULER vt / mk3 and BABILong qa1-3 at 16K and 32K; html 0.5k (16K bin only, n as
+  available) and html 2k at both bins; tier confounded with item set, said so.
+- Short-tier score: the official scorer on the raw output (string_match_all for RULER), as revision 1 already states;
+  hitting the token cap is the separate finish endpoint.
+- GPUs: whole empty GPUs (5 and 6 after E-0089 ends, then any freed). Budget unchanged (24 GPU-h); priority order of
+  revision 1 applies to the within-task cells.

@@ -1,0 +1,154 @@
+START 1796896392 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 257.99it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:01, 217.69it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:01, 230.65it/s]Loading weights:  24%|██▍       | 102/426 [00:00<00:01, 209.53it/s]Loading weights:  31%|███       | 130/426 [00:00<00:01, 231.23it/s]Loading weights:  36%|███▌      | 154/426 [00:00<00:01, 212.54it/s]Loading weights:  43%|████▎     | 183/426 [00:00<00:01, 232.62it/s]Loading weights:  49%|████▊     | 207/426 [00:00<00:00, 222.28it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 241.12it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 231.23it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 241.29it/s]Loading weights:  74%|███████▍  | 316/426 [00:01<00:00, 241.97it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 252.43it/s]Loading weights:  87%|████████▋ | 370/426 [00:01<00:00, 237.97it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 241.96it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 230.73it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 232.59it/s]
+[e91] hybrid fp ready 4s items 14
+/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/hybrid91.py:76: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(**enc, past_key_values=cache, max_new_tokens=cap, do_sample=False, pad_token_id=M.EOT, eos_token_id=M.IM_END,
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e91] hybrid fp ('vt', 16384) n=1 5s
+[e91] hybrid fp ('vt', 32768) n=1 10s
+[e91] hybrid fp ('mk3', 16384) n=1 5s
+[e91] hybrid fp ('mk3', 32768) n=1 9s
+[e91] hybrid fp ('qa1', 16384) n=1 4s
+[e91] hybrid fp ('qa1', 32768) n=1 7s
+[e91] hybrid fp ('qa2', 16384) n=1 4s
+[e91] hybrid fp ('qa2', 32768) n=1 7s
+[e91] hybrid fp ('qa3', 16384) n=1 4s
+[e91] hybrid fp ('qa3', 32768) n=1 7s
+[e91] hybrid fp ('html_0.5k', 16384) n=2 41s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/hybrid91.py", line 76, in <module>
+    out = model.generate(**enc, past_key_values=cache, max_new_tokens=cap, do_sample=False, pad_token_id=M.EOT, eos_token_id=M.IM_END,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3038, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3235, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 4382, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 682, in forward
+    chunked_attn_out, chunked_last_recurrent_state = torch_chunk_gated_delta_rule(
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 646, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 450, in torch_chunk_gated_delta_rule
+    query = query * cum_decay.exp().unsqueeze(-1)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 830.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 31.76 GiB is free. Process 496951 has 33.24 GiB memory in use. Including non-PyTorch memory, this process has 20.44 GiB memory in use. Process 506415 has 9.51 GiB memory in use. 20.00 GiB allowed; Of the allocated memory 19.69 GiB is allocated by PyTorch, and 109.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 266.88it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:01, 236.96it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 242.30it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:01, 221.66it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 235.46it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 221.63it/s]Loading weights:  43%|████▎     | 183/426 [00:00<00:01, 234.29it/s]Loading weights:  49%|████▊     | 207/426 [00:00<00:00, 221.47it/s]Loading weights:  56%|█████▌    | 237/426 [00:01<00:00, 241.15it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 226.86it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 241.43it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 228.60it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 238.55it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 225.03it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 238.99it/s]Loading weights:  99%|█████████▉| 422/426 [00:01<00:00, 228.62it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 232.61it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e91] hybrid kv4 ready 17s items 14
+/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/hybrid91.py:76: FutureWarning: `past_key_values` is deprecated and will be removed in version 6.0.0 for `Qwen3_5ForCausalLM.generate`. Use `cache` instead.
+  out = model.generate(**enc, past_key_values=cache, max_new_tokens=cap, do_sample=False, pad_token_id=M.EOT, eos_token_id=M.IM_END,
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e91] hybrid kv4 ('vt', 16384) n=1 9s
+[e91] hybrid kv4 ('vt', 32768) n=1 17s
+[e91] hybrid kv4 ('mk3', 16384) n=1 10s
+[e91] hybrid kv4 ('mk3', 32768) n=1 18s
+[e91] hybrid kv4 ('qa1', 16384) n=1 8s
+[e91] hybrid kv4 ('qa1', 32768) n=1 16s
+[e91] hybrid kv4 ('qa2', 16384) n=1 8s
+[e91] hybrid kv4 ('qa2', 32768) n=1 16s
+[e91] hybrid kv4 ('qa3', 16384) n=1 8s
+[e91] hybrid kv4 ('qa3', 32768) n=1 16s

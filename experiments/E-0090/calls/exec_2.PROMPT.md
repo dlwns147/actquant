@@ -204,7 +204,7 @@ Your final message: one line (the status and the report path).
 - D-045 · 2026-12-09 · all · "NAS 가 불안정하니 천천히 진행" + "최대한 빨리 진행해"
 - D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
 - D-051 · 2026-12-09 · all · "모델은 /SSD/huggingface 에 받으라고"
-## GPUs: phase B goes on GPUs 1, 2, 4, 5, 6 only after E-0089's jobs there have ended (each `E-0089-B-g*` run id has an
+## GPUs: phase B goes on GPUs 1, 2, 4 only (5 and 6 go to E-0091) after E-0089's jobs there have ended (each `E-0089-B-g*` run id has an
 `end` line in experiments/E-0089/jobs.jsonl; expected ~11:30-12:00 UTC); wait for that in ONE blocking loop (sleep 300
 between checks, no repeated log reads). Before using a GPU, confirm nvidia-smi shows it empty and that no other
 experiment's jobs.jsonl has a pending chained step there. Never touch GPUs 0, 3, 7 (your own phase A) nor any other
@@ -215,6 +215,6 @@ cost exceeds 45 GPU-h (phase A ~18 + phase B ~35). By the prereg rule, every pha
 item count n is fixed now from the cost table, before any phase-B accuracy: n = 150 (the first 150 of the frozen item
 order; 27 GPU-h left / (8 arms x ~1.1 GPU-h per 50 items) = 153, rounded down to the shard size). Write that in
 report.md with the arithmetic. Make launch_b.sh run the 8 picks on items 0-149 only (3 shards of 50), spread over the
-five GPUs as they free, chained inside one job per GPU; finalize.sh compares phase-A arms on the same 150 for the
+three GPUs (1, 2, 4) as they free, chained inside one job per GPU; finalize.sh compares phase-A arms on the same 150 for the
 phase-B families (and reports phase A on all 200 separately). Launch, confirm the jobs started, update report.md
 (run ids, expected end), hand over. Cap: 27 GPU-h for phase B.

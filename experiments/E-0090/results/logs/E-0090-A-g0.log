@@ -14,3 +14,4 @@ START 1796895419 163f1ef530de GPUS=0
 [e90] fp s0 step 10000 635s unfinished 12
 [e90] fp s0 step 12000 852s unfinished 10
 [e90] fp s0 step 14000 1240s unfinished 6
+[e90] fp s0 step 16000 1447s unfinished 6

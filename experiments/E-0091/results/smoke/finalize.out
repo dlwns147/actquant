@@ -1,0 +1,7 @@
+## Per model x task x L x arm
+
+| model | task | L | arm | n | score | score_raw (no cap rule) | tok mean | tok med | cap | failure types |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dense | vt | 16384 | fp16 | 1 | 1.000 | 1.000 | 17 | 17 | 0.00 | {'correct': 1} |
+| dense | vt | 16384 | knap5.155 | 1 | 1.000 | 1.000 | 17 | 17 | 0.00 | {'correct': 1} | 
+[finalize91] rows 46

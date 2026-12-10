@@ -10,6 +10,7 @@ sys.path.insert(0, '/SSD/actquant_rloop/work/rloop/experiments/E-0087/code')
 from finalize87 import score
 from scipy.stats import binomtest
 CAP, HALF, N = 32768, 16384, 200
+NB = 150   # common paired item count (first NB of the frozen order) fixed before any phase-B accuracy (report.md, cost rule)
 KV_G = KV_R = 32
 REF = ['fp', 'kv4', 'kv3', 'kv2']
 
@@ -44,6 +45,10 @@ def paired(a, b, alpha=.05, boot=10000):
                 sign_p=float(binomtest(w, w + l).pvalue) if w + l else 1.0)
 
 
+def short_chk(CF, need, nb):
+    return [f'{x}: {len(d)} of {need if x in REF else nb} (all rows)' for x, d in CF.items() if len(d) != (need if x in REF else nb)]
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('dest'); ap.add_argument('--smoke', action='store_true'); a = ap.parse_args()
     from transformers import AutoTokenizer
@@ -64,6 +69,12 @@ def main():
                          gold_in_think=bool(r.get('gold_boxed_in_think')))
                 C[arm][x['id']] = x
     if not C: sys.exit('no rows')
+    CF = {x: dict(d) for x, d in C.items()}           # all rows (phase-A arms: 200 items)
+    if not a.smoke:
+        keep = {z['id'] for z in its[:NB]}
+        for x in short_chk(CF, need, NB): short.append(x)
+        C = collections.defaultdict(dict, {x: {i: z for i, z in d.items() if i in keep} for x, d in C.items()})
+        need = NB
     arms = [x for x in REF if x in C] + sorted(x for x in C if x not in REF)
     cfgs = {x: (dict(kv='bf16') if x == 'fp' else info[x]['kvcfg']) for x in arms}
     pay = {x: payload(cfgs[x], p_res, g) / (p_res + CAP) / 1024 for x in arms}         # KiB per token at the peak length
@@ -71,7 +82,7 @@ def main():
     if 'kv3' in pay and 'kv2' in pay: tiers.update({'T_3': pay['kv3'], 'T_2.5': (pay['kv3'] + pay['kv2']) / 2})
     with open(a.dest + '/per_unit.jsonl', 'w') as pu, open(a.dest + '/outputs.jsonl', 'w') as ou:
         for arm in arms:
-            if len(C[arm]) != need: short.append(f'{arm}: {len(C[arm])} of {need}')
+            if len(C[arm]) != need: short.append(f'{arm}: {len(C[arm])} of {need} (common set)')
             for x in C[arm].values():
                 by = dict(level=x['level'], subject=x['subject'])
                 for mt, k in (('acc', 'acc'), ('acc16k', 'acc16'), ('finish', 'finish'), ('cap32k', 'cap_hit'), ('cap16k', 'cap16'), ('tokens', 'n_tokens')):
@@ -118,6 +129,16 @@ def main():
         for x, o in pairs:
             d = paired(acc[x], acc[o], alpha=al); use[t].append(dict(arm=x, vs=o, **d))
             L.append(f"| {x} | {o} | {f(d)} | {d['diff'] >= .05 and d['lo'] > 0} | {d['lo'] > -.05} |")
+    if not a.smoke:
+        RA = [x for x in REF if x in CF]
+        L += ['', f'## Phase A on all {N} items (separate from the common {NB}; acc / finish / cap 32K / tokens median)', '', '| arm | n | acc | finish | cap 32K | tokens median | acc vs fp | acc vs kv2 |', '|' + '---|' * 8]
+        A2 = {x: {i: z['acc'] for i, z in CF[x].items()} for x in RA}
+        for x in RA:
+            Z = list(CF[x].values()); L.append(f"| {x} | {len(Z)} | {pct(mean([z['acc'] for z in Z]))} | {pct(mean([z['finish'] for z in Z]))} | {pct(mean([z['cap_hit'] for z in Z]))}% | {np.median([z['n_tokens'] for z in Z]):.0f} | " + ' | '.join(f(paired(A2[x], A2[o]) if o in A2 and o != x else None) for o in ('fp', 'kv2')) + ' |')
+        with open(a.dest + '/per_unit_A200.jsonl', 'w') as pu:
+            for x in RA:
+                for z in CF[x].values():
+                    for mt, k in (('acc', 'acc'), ('finish', 'finish'), ('cap32k', 'cap_hit'), ('tokens', 'n_tokens')): pu.write(json.dumps(dict(metric=mt, group=x, unit=z['id'], value=z[k], by=dict(level=z['level'], subject=z['subject']))) + '\n')
     ex = []
     for x in arms:
         for nm, sel in (('win', lambda z: z['acc'] == 1), ('loss (capped)', lambda z: z['cap_hit'] == 1), ('loss (wrong)', lambda z: z['ftype'] == 'wrong_answer')):

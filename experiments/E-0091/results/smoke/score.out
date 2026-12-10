@@ -1,0 +1,14 @@
+{
+ "verdict": "none",
+ "problems": [
+  "no ```predictions block with rows in prereg.md",
+  "prereg.lock missing or not the sha256 of prereg.md"
+ ],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "32170e5b18952d826ee3ff575372e25035e449131a0cfd26ac56c296a0c9f74f",
+ "lock_ok": false,
+ "source": "results/smoke/per_unit.jsonl"
+}
