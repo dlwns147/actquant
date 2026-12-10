@@ -1,8 +1,46 @@
-status: done        # call 1 scope only (step A code trace + step B question-1 unit test on CPU). Questions 2-3 were not in this call. A GPU repeat of step B is ready (below).
+status: running        # call 2 (step 5): fixes (a)-(d) written and unit-verified; dense acceptance jobs running on GPU 5; throughput + (e) queued in lane E-0093-lane (waits for a GPU of E-0090 phase A)
 
 # Report E-0093
 
-## Summary (call 1, question 1)
+## Summary (call 2, step 5 — user D-054: solve it in our engine)
+- **Fixed dense engine `code/engine93.py`** (a batch-invariant copy of engine85; engine85 itself is untouched). It has three modes: `fp`, `fake` (engine85's fake-quant rule) and `packed` (real 2 / 4 / 8-bit KIVI storage).
+  - (a) **Packed attention split.** The split is fixed by absolute position: chunks of 512 tokens of the row's own length. That is stronger than "from T only", because T itself depends on the longest row. Partials are combined in sequential order. `pv_out_fixed` is the T-only-split drop-in for the HF packed path. It is written but not run in any test.
+  - (b) **Pad-free quantization.** Kept from engine85: batch-1 prefill, every row stored from its own position 0, K groups and the V window counted in own positions. The packed mode follows the same rule.
+  - (c) **Batch-invariant ops.** Every dense decode op runs on a **fixed row count MF = 32**, with dummy rows; a batch above 32 runs in 32-row slices. This covers embedding, RMSNorm, the q/k/v/o and MLP GEMMs, lm_head, the V fake-quant and its Hadamard matmul, and the sampler. cuBLAS therefore always sees one shape. Attention is a new Triton split-KV decode kernel: fp32 IEEE dots, online softmax, fixed 32-token inner blocks, and chunks fixed by absolute position. Each row reads only its own length, so nothing depends on B, T or the other rows. No external `batch_invariant_ops` / vLLM package was used: this is the "fixed-tile torch ops + own Triton kernel" route.
+  - Buffers are zero-initialized, which removes exec_1's NaN-tail risk (T3).
+- **Kernel unit test (GPU 5, `results/unit/kunit93.json`): PASS.**
+  - bf16 kernel vs an fp64 reference: max abs error 3.0e-7.
+  - The same row alone vs in a batch of 24 (4 rows tested), at permuted batch positions, and with the other rows' contents and lengths changed: **bitwise identical**.
+  - Packed kernel (k2v2 g128, k4v4 g128, k2v2 g32) vs an fp64 reference on the dequantized values: max abs error ≤ 5.6e-7. Alone vs batch: bitwise identical.
+- **(d) Fixed hybrid cache `code/fixhybrid93.py`.** For each row, the KIVI K groups and the BF16 residual window are counted from the row's own first real token, and the PACE counter starts at −pads. Left padding is kept. Verified on exec_1's random-weight 4-layer Qwen3.5 setup (`code/test_hybrid93.py`, CPU, `results/unit/hybrid93_cpu.json`):
+  - **H4 PASS:** every row's stored K / V equals, bitwise, the alone rule applied to the same raw values. That holds at all positions, for all 4 rows (pads 470 / 380 / 230 / 0), and quantized counts match (64 / 128 / 288 / 512). Before the fix, 64–288 K positions per padded row differed.
+  - **H5 PASS:** the instrumented PACE rounding hits (layer, own position) in the batch equal the row's alone run (15 / 15 / 18 / 21 hits).
+  - H1 (pad id) and H2 (other rows) stay bitwise.
+  - H3 end to end, quantized arm, alone vs batch: logits relative difference is **0.0098–0.0113**. The BF16 arm is 0.0088–0.0099; before the fix it was 0.029–0.033. The stored K / V still differ (max abs 2.1–2.3; relative 0.04–0.08 vs BF16's 0.002–0.007), including the 0-pad row. These are 2-bit code flips caused by the BF16-level numeric differences, which now also include prefill pieces split at the other rows' PACE boundaries. They are not a grid mismatch: H4 shows the grid is identical.
+- **Dense acceptance test** (`code/accept93.py`: Qwen3-8B, 8 MATH prompts of length 33–499, greedy 1,024 tokens, no stop, B = 1 / 8 / 24 with B = 24 among 40 fillers that finish and move rows; per-step logits checksum): **running** (see Jobs). Results go to `results/accept/`. Throughput and (e) are not measured yet (lane below).
+
+## Jobs (this call)
+| run_id | where | what | status at hand-over |
+|---|---|---|---|
+| E-0093-kunit / -kunit2 / -kunit3 | gpu5 | kernel unit test (the first two failed on test-script bugs: shared memory → `num_stages=1`; a list-slicing bug in the test) | done (kunit3 rc 0) |
+| E-0093-acc-w4kv2-e93 | gpu5 | acceptance, W4KV2, engine93 fake + packed, B 1 / 8 / 24 | running |
+| E-0093-acc-w4kv2-e85 | gpu5 | the same with the current engine85 (baseline) | running |
+| E-0093-acc-fp16 | gpu5 | acceptance, fp16, engine93 fp + engine85 | running |
+| E-0093-lane | waits for the first of gpu 0 / 3 / 7 released by E-0090 phase A (end line + < 1 GiB) | `code/lane93.sh`: throughput bench (w4kv2: e85 / e93 fake / e93 packed; fp16: e85 / e93 fp; B × ctx = 24×16K, 24×1K, 1×16K, 1×1K) → hybrid smoke (2 items, cap 2048) → (e) hybrid93 kv2 then kv4, E-0090 shard 0, B = 50, cap 32K → cmp93 vs E-0090's padded kv2_s0 / kv4_s0 | waiting (pid in jobs.jsonl) |
+
+Note: the three acceptance jobs share GPU 5 (my own jobs only). The brief reserves 5 / 6 for E-0091 after E-0089 ends (~11:30). These jobs should end around then, and none of them restarts on GPU 5.
+
+## How to run an arm with the fixed engine
+- Dense: same as run89.py, with `import engine93 as G` and `G.Engine(model, mode='fake' | 'packed' | 'fp')`. The `Engine.run` signature is engine85's, plus an optional per-item `cap`. Environment: `source experiments/E-0093/code/env.sh` (E-0089 env + E-0093/code first, `CUBLAS_WORKSPACE_CONFIG=:4096:8`), cwd = search_tf5. `E93_MF` sets the fixed row count; default 32, and B ≤ 32 is one slice. Packed mode needs no ThinK pruning and bits in {2, 4, 8}.
+- Hybrid: `python $E93/code/hybrid93.py --arm kv2|kv4 --shard k --bs 50 --out <dir>` under `code/env_hybrid.sh`. It is hybrid90.py verbatim, except `Sess93` (per-row own-position KIVI) and the `own_positions(pads)` PACE context. Uniform arms only; the spec / prog arms are not ported.
+
+## Step 5 files
+`code/engine93.py`, `code/kunit93.py`, `code/accept93.py`, `code/bench93.py`, `code/fixhybrid93.py`, `code/test_hybrid93.py`, `code/hybrid93.py`, `code/cmp93.py`, `code/lane93.sh`, `code/job.sh`, `code/env.sh`, `code/env_hybrid.sh`; results in `results/unit/`, `results/accept/`, `results/bench/`, `results/hyb/`, logs in `results/logs/`.
+Code hash at the lane launch: `7616fb009a8bb1d1b40db4c9bb4f75a97b35e86e57b60c351093c8c2e95fa4fd`.
+
+
+
+## Call 1 summary (question 1)
 - **Dense (engine85, used by E-0085 / E-0089): no batching bug in the codec.** Every prefill runs at batch 1. Each row starts at position 0. The K/V fake quantizer works on one row at a time (K), or on each token separately (V). Over 2,180 row checks, re-quantizing each row by itself gave bit-identical results (T4). Changing the other rows' tokens left row 0 bit-identical (T2). Changing the finite contents of the unused buffer positions also changed nothing (T3b). The batch-of-4 vs batch-of-1 difference (T1) comes only from GEMM / SDPA arithmetic on different shapes, which is question 2. **One open risk:** non-finite values (NaN) in the unused buffer tail `[len+1, T)` turn every row's logits into NaN from step 0 on the CPU SDPA path (T3). engine85 allocates that buffer with `torch.empty` (engine85.py:58). This has not been checked on GPU with the EFFICIENT_ATTENTION kernel that the runs used. The command to run it is below.
 - **Hybrid (hybrid90 + e61 + statequant PACE, used by E-0090): question 1 FAILS. This is a systematic, by-design difference.** Pad content does not leak: changing the pad id or the other rows' content gave bit-identical results for every row (H1, H2), and position ids are correct per sequence. But the KIVI group grid, the residual window and the PACE state-rounding schedule all count positions in **padded** coordinates. So a left-padded sequence is quantized differently from the same sequence run alone:
   - On the same raw K values, every quantized K position of every padded row differs (64 / 132 / 288 positions). V differs at 4–22 positions where the residual window boundary moved (H4).

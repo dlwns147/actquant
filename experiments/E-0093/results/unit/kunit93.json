@@ -1,0 +1,40 @@
+{
+ "bf16": {
+  "max_abs_err_vs_fp64": 3.045297991000062e-07,
+  "alone_vs_batch_bitwise": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "permuted_bitwise": true,
+  "other_rows_changed_bitwise": true
+ },
+ "packed_k2v2g128": {
+  "max_abs_err_vs_fp64_of_dequant": 5.583881137749547e-07,
+  "alone_vs_batch_bitwise": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "packed_k4v4g128": {
+  "max_abs_err_vs_fp64_of_dequant": 3.045297991000062e-07,
+  "alone_vs_batch_bitwise": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "packed_k2v2g32": {
+  "max_abs_err_vs_fp64_of_dequant": 3.261074768001748e-07,
+  "alone_vs_batch_bitwise": [
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

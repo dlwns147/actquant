@@ -1,0 +1,25 @@
+START 1796899113 163f1ef530de GPUS=5
+[acc] test prompt lengths [33, 51, 60, 69, 80, 94, 136, 499]
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2478  rotated 0.2512 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:44,  3.80it/s]Loading weights:   1%|          | 2/399 [00:00<02:07,  3.13it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:12, 30.57it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:08, 44.85it/s]Loading weights:  10%|▉         | 38/399 [00:01<00:06, 55.85it/s]Loading weights:  12%|█▏        | 49/399 [00:01<00:05, 65.53it/s]Loading weights:  15%|█▌        | 60/399 [00:01<00:04, 72.65it/s]Loading weights:  18%|█▊        | 71/399 [00:01<00:04, 76.37it/s]Loading weights:  21%|██        | 82/399 [00:01<00:03, 80.55it/s]Loading weights:  23%|██▎       | 93/399 [00:01<00:03, 84.14it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:03, 85.40it/s]Loading weights:  29%|██▉       | 115/399 [00:01<00:03, 85.67it/s]Loading weights:  32%|███▏      | 126/399 [00:01<00:03, 85.53it/s]Loading weights:  34%|███▍      | 137/399 [00:02<00:03, 86.82it/s]Loading weights:  37%|███▋      | 148/399 [00:02<00:02, 88.45it/s]Loading weights:  40%|███▉      | 159/399 [00:02<00:02, 88.39it/s]Loading weights:  43%|████▎     | 170/399 [00:02<00:02, 87.78it/s]Loading weights:  45%|████▌     | 181/399 [00:02<00:02, 87.85it/s]Loading weights:  48%|████▊     | 192/399 [00:02<00:02, 88.59it/s]Loading weights:  51%|█████     | 203/399 [00:02<00:02, 91.97it/s]Loading weights:  54%|█████▎    | 214/399 [00:02<00:01, 94.00it/s]Loading weights:  56%|█████▋    | 225/399 [00:03<00:01, 96.25it/s]Loading weights:  59%|█████▉    | 236/399 [00:03<00:01, 96.65it/s]Loading weights:  62%|██████▏   | 247/399 [00:03<00:01, 96.59it/s]Loading weights:  65%|██████▍   | 258/399 [00:03<00:01, 97.53it/s]Loading weights:  67%|██████▋   | 268/399 [00:03<00:01, 93.73it/s]Loading weights:  70%|███████   | 280/399 [00:03<00:01, 94.92it/s]Loading weights:  73%|███████▎  | 291/399 [00:03<00:01, 92.63it/s]Loading weights:  75%|███████▌  | 301/399 [00:03<00:01, 89.51it/s]Loading weights:  78%|███████▊  | 312/399 [00:03<00:00, 94.75it/s]Loading weights:  81%|████████  | 323/399 [00:04<00:00, 91.97it/s]Loading weights:  83%|████████▎ | 333/399 [00:04<00:00, 92.76it/s]Loading weights:  86%|████████▌ | 343/399 [00:04<00:00, 86.86it/s]Loading weights:  88%|████████▊ | 352/399 [00:04<00:00, 84.89it/s]Loading weights:  90%|█████████ | 361/399 [00:04<00:00, 83.32it/s]Loading weights:  93%|█████████▎| 370/399 [00:04<00:00, 80.27it/s]Loading weights:  95%|█████████▌| 380/399 [00:04<00:00, 80.40it/s]Loading weights:  98%|█████████▊| 391/399 [00:04<00:00, 83.38it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 80.17it/s]
+[awq_table] FP16 master (12.9 GB) on pinned CPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 3it [00:00, 26.74it/s]pseudo weight quantization...: 6it [00:00, 25.27it/s]pseudo weight quantization...: 10it [00:00, 28.29it/s]pseudo weight quantization...: 14it [00:00, 32.07it/s]pseudo weight quantization...: 19it [00:00, 36.66it/s]pseudo weight quantization...: 23it [00:00, 37.61it/s]pseudo weight quantization...: 27it [00:00, 26.05it/s]pseudo weight quantization...: 31it [00:01, 21.12it/s]pseudo weight quantization...: 34it [00:01, 18.97it/s]pseudo weight quantization...: 36it [00:01, 23.37it/s]
+[e93] step 500 active 1 queue 0 maxlen 532 tok 500 7 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1032 tok 1000 7 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 150s
+[e93] step 500 active 1 queue 0 maxlen 550 tok 500 8 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1050 tok 1000 8 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 132s
+[e93] step 500 active 1 queue 0 maxlen 559 tok 500 8 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1059 tok 1000 7 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 139s
+[e93] step 500 active 1 queue 0 maxlen 568 tok 500 7 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1068 tok 1000 7 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 145s
+[e93] step 500 active 1 queue 0 maxlen 579 tok 500 8 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1079 tok 1000 8 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 121s
+[e93] step 500 active 1 queue 0 maxlen 593 tok 500 9 tok/s

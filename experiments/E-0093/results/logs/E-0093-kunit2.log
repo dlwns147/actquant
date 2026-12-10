@@ -1,0 +1,17 @@
+START 1796899063 163f1ef530de GPUS=5
+{'max_abs_err_vs_fp64': 3.045297991000062e-07, 'alone_vs_batch_bitwise': [True, True, True, True], 'permuted_bitwise': True, 'other_rows_changed_bitwise': True}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/kunit93.py", line 94, in <module>
+    a1, a2 = E.attn_decode_packed(q[i:i + 1], qr[i:i + 1], li, Pi, 0, n1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93.py", line 138, in attn_decode_packed
+    _attn_packed[(A * nkv, nch)](q.contiguous(), qr.contiguous(), lens, P['Kq'][l], P['Ks'][l], P['Km'][l], P['Vq'][l], P['Vs'][l], P['Vm'][l],
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 710, in run
+    bound_args, specialization, options = binder(*args, **kwargs)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 4, in dynamic_func
+TypeError: failed to specialize argument of type: list
+EXIT 1 1796899072
