@@ -130,3 +130,4 @@ Downloading setuptools (1.0MiB)
  Downloaded tokenspeed-triton
  Downloaded flashinfer-python
  Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13

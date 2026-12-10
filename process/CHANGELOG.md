@@ -127,3 +127,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-10 kit 2fc00c8 -> ae7e9f4: copied PROCESS.md, prompts/ (row 0b4d0b4: decision review); process/decisions_calls/ made.
 - 2026-12-10 05:27 UTC kit ae7e9f4 -> 3550548: PROCESS.md, prompts/, scripts/kit.sh (rows 1ee5ee2, 90437f6).
 - 2026-12-10 09:20 UTC kit 3550548 -> d64872c: PROCESS.md, prompts/value_gate.md, templates/claude_settings.json; .claude/settings.json env CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000 (rows d65078b, b5a8be8).
+- 2026-12-10 10:00 cleanup: deleted /SSD/huggingface/actquant_E-0081 (w4-awqclip) and actquant_E-0086/qweights/w4-awqclipstd (~14 GB; both experiments closed, audited; no running job reads them).

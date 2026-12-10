@@ -67,8 +67,8 @@ def main():
     arms = [x for x in REF if x in C] + sorted(x for x in C if x not in REF)
     cfgs = {x: (dict(kv='bf16') if x == 'fp' else info[x]['kvcfg']) for x in arms}
     pay = {x: payload(cfgs[x], p_res, g) / (p_res + CAP) / 1024 for x in arms}         # KiB per token at the peak length
-    tiers = dict(picks.get('tiers') or {})
-    if 'kv3' in pay and 'kv2' in pay: tiers.setdefault('T_3', pay['kv3']); tiers.setdefault('T_2.5', (pay['kv3'] + pay['kv2']) / 2)
+    tiers = dict(picks.get('tiers') or {})          # picks90 values (p of the 200 items); recomputed from this run's uniform arms when present
+    if 'kv3' in pay and 'kv2' in pay: tiers.update({'T_3': pay['kv3'], 'T_2.5': (pay['kv3'] + pay['kv2']) / 2})
     with open(a.dest + '/per_unit.jsonl', 'w') as pu, open(a.dest + '/outputs.jsonl', 'w') as ou:
         for arm in arms:
             if len(C[arm]) != need: short.append(f'{arm}: {len(C[arm])} of {need}')
@@ -110,8 +110,8 @@ def main():
     # Use rule (phase B): per tier, each phase-B arm vs every arm at or under that tier; Bonferroni per tier (family .05)
     use = {}
     for t, T in tiers.items():
-        B = [x for x in arms if (picks['arms'].get(x) or {}).get('tier') == t]; others = [o for o in arms if o != 'fp' and pay[o] <= T + 1e-9]
-        pairs = [(x, o) for x in B for o in others if o != x]
+        B = [x for x in arms if (picks['arms'].get(x) or {}).get('tier') == t]; others = [o for o in arms if o != 'fp' and pay[o] <= T * (1 + 1e-9)]
+        pairs = [(x, o) for x in B for o in others if o != x and not (o in B and arms.index(o) < arms.index(x))]   # each unordered pair once
         if not pairs: continue
         al = .05 / len(pairs); use[t] = []
         L += ['', f'## Use rule, tier {t} ({T:.3f} KiB/token): {len(pairs)} comparisons, Bonferroni alpha {al:.4f}', '', '| arm | vs | diff [CI] | beats (>= 5 pt, CI excludes 0) | holds (lower bound > -5 pt) |', '|---|---|---|---|---|']
