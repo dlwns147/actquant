@@ -14,8 +14,9 @@
   (+4.33 points, weights only), so a gain far beyond that is read as rotation's, labelled as such, not proven.
 - Published reference numbers: none (no published Qwen3.5 long-thinking KIVI+Hadamard number found).
 - Gate lines: none (planned stage-2 table, Q-019 / Q-028).
-- Estimand: per KV arm, accuracy difference FP minus arm on the 200 E-0090 items (paired), and its change against
-  E-0090's no-rotation row.
+- Estimand: PRIMARY (the only decision contrast): paired accuracy difference FP minus W4+KV4 on the 200 E-0090 items.
+  Secondary (table rows, no decision): FP minus W4+KV3, FP minus W4+KV2+PACE48, and each arm's change against E-0090's
+  no-rotation row.
 - Hypothesis: Hadamard spreads K / V outlier channels before 2-4 bit KIVI, so KV4 and KV3 recover most of the 21-25
   point no-rotation loss (FP - KV4 <= 5 points) and KV2+PACE48 recovers part of its 38.5.
 - Rival mechanism: the hybrid loss is closed-loop length drift (non-finishing) that rotation does not touch; then FP -
@@ -33,9 +34,10 @@
 - Recorded: per item generated tokens, closed-think flag, cap flag, extracted answer, correct; per arm measured peak
   and layout bytes (state at codec bytes per Q-037).
 - Sanity test: smoke 4 items, B 1 vs B used identical tokens; scorer on smoke outputs.
-- Sample size: E-0090 paired FP - KV4 = 21.5 with 95% CI half-width ~6.5 points at n = 200 (paired bootstrap);
-  smallest detectable change vs that row ~9 points.
-- Test: paired bootstrap 95% CI (10k resamples) of FP minus arm per arm; Holm over the 3 KV arms for the hypothesis.
+- Sample size: E-0090 paired FP - KV4 = 21.5, 95% CI [15.0, 28.0] at n = 200 (half-width 6.5, paired SE ~3.3 points);
+  the primary contrast alone (no multiplicity) detects ~9.3 points at 80% power, below the 10-point win-kill gap.
+- Test: paired bootstrap 95% CI (10k resamples) of FP minus W4+KV4 (primary, one contrast, no adjustment); win / kill
+  margins inclusive on that interval. KV3 / KV2 rows: paired bootstrap CIs reported, descriptive.
 - Threshold basis: 5 points = E-0089 dense KV4 loss scale (fp16 93.0 vs W4KV4 91.0) plus noise; 15 points = 2/3 of
   E-0090's no-rotation KV4 loss.
 - Budget: 14 GPU-h cap (4 arms x 200 items x ~20K mean tokens at ~250-476 tok/s at B 50).
@@ -49,3 +51,6 @@
 - {role: win, metric: accuracy, group: fp, vs: w4kv4, direction: below, threshold: 0.05}
 - {role: kill, metric: accuracy, group: fp, vs: w4kv4, direction: above, threshold: 0.15}
 ```
+
+- Review 1 issue 1 (D, blocking: Holm over 3 arms raises the detectable difference to 10.7 > 10-point gap): accepted -
+  FP minus KV4 is the sole primary contrast, KV3 / KV2 secondary rows.
