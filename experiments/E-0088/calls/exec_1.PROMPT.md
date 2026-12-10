@@ -209,12 +209,13 @@ code and raw rows are read-only for you (its jobs are still running: copy, never
 wait on a pid. Never search from / or on /NAS. /SSD is ~97% full: two new weight files at most (~5.5 GB each), under
 /SSD/huggingface/actquant_E-0088; delete calibration scratch when done.
 ## This call
-E-0088 (read prereg.md). Copy experiments/E-0085/code into E-0088/code (runner, tasks, items, sampler, seeds, KIVI KV4
-exactly as E-0085's W4 + KV4 arm; only the weight path changes). Build the two Qwen3-8B W4 recipes: awq-only (AWQ scale
-search as the project's dense AWQ table, clipping off) and awq-gptq (same scales, then GPTQ as E-0068's hybrid W4
-recipe; reuse that code). Check that your AWQ scale step with clipping on reproduces the project table's W4 weights on
-one layer (max abs diff), so the only change is the clip step. Sanity: wikitext NLL per build (as E-0086). Smoke a few
-items, then launch detached, items sharded across GPUs 2, 4, 5 (jobs.jsonl lines first), E-0085 endpoint 1 only (its
-100 MATH items, thinking, 16K). finalize.sh must produce results/tables.md with the prereg's report, using E-0085's
-fp16 and W4 + KV4 rows on the same items as references (if E-0085 has not finished when you hand over, finalize.sh
-reads them when run later; say so). report.md with run ids and how to continue. Cap: 9 GPU-h.
+E-0088 (read prereg.md: three arms). Copy experiments/E-0085/code into E-0088/code (runner, tasks, items, sampler,
+seeds, KIVI KV4 exactly as E-0085's W4 + KV4 arm; only the weight path and, for arm 3, KV16 change). Find the build
+path of the project's dense AWQ table; with clipping on it must reproduce the historical clipped W4 weights (report max
+abs diff per checked layer; ~0 required before launch). Then reuse the same pre-clipping scales: awq-only (clip step
+off) and awq-gptq (then GPTQ as E-0068's hybrid W4 recipe; reuse that code). Sanity: wikitext NLL per build (as
+E-0086). Smoke a few items, then launch detached, one arm per GPU (2, 4, 5; jobs.jsonl lines first), E-0085 endpoint 1
+only (its 100 MATH items, thinking, 16K). finalize.sh: results/tables.md with the prereg's report and Use rows, using
+E-0085's fp16 and W4 + KV4 rows on the same items; it checks those references cover all 100 items (ids, prompt tokens,
+cap, seeds) and says which are missing (E-0085 may still be running at your hand-over: say so). report.md with run ids
+and how to continue. Cap: 12 GPU-h.
