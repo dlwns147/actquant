@@ -134,6 +134,12 @@ without an end line, a call's streamed output (`ex`, `cx` logs; never a json rec
 20 / 30 min; runs of an experiment whose executor is alive are left to it), a lane of ours stays idle
 (10 min), or at the check time; kit.json `"watch"` changes the minutes. An end or stall that already holds when the
 wait starts wakes at once, so nothing is slept through: handle it, or pass `--ok "<text>"` (a piece of the printed line) once its reason is in Now.
+A wake whose conditions are all already explained in Now (`--ok`) and nothing else changed is one short turn: the
+GPU checker, re-arm, end — no re-reading of records; an explained idle or stall stays `--ok` until the dependency
+Now names for it changes (12-10 cost audit: the PI session is ~41% of Claude spend, every turn re-reads ~250-300k
+tokens of context, so a turn that decides nothing is pure cost).
+Packets: a fact goes into a packet once (never the same facts through HISTORY.md, an index and a PI summary);
+a call reads each file once and greps large records (the call helpers' prompt says so).
 Write in RESEARCH.md Now what the armed wait is. On every wake:
 1. Read the hook / RESEARCH.md Now. **Run the GPU checker on every wake** (`python3 scripts/watch.py --lanes`) and
    put its idle / busy line in Now, whatever the wake is about; then look at what the wake is about. **Handle it in this wake**, never at a later
@@ -480,8 +486,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    tests, and per active charter goal its last first test and the last decision it changed. Before a fourth
    discretionary start on one topic within six, the next start goes to a qualified first test of the longest-waiting
    goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and Now records its
-   blocker. After two follow-ups on one object (design turns at the gate count too), the next discretionary test is on
-   another topic; a registered decisive step, a validity repair or a run the user asked for is finished first, with
+   blocker. After two follow-ups on one object (design turns at the gate count too), the next discretionary GPU start
+   goes to another topic — the question is not dropped: a candidate the gate rates strong or moderate whose REJECT
+   names a concrete design flaw keeps being revised in parallel (fix exactly the named flaw, then back to the gate) and
+   takes the next start after the outside test; the limit stops re-explaining one weak pattern, never a strong question
+   with a fixable design. A registered decisive step, a validity repair or a run the user asked for is finished first, with
    its basis quoted. Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a
    lower bar for the outside test (12-10 review: one project put 23 of 34 experiments on one track after the user
    asked for two in parallel; another spent three gate rounds explaining one unregistered pattern).

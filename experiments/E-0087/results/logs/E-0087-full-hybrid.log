@@ -10,3 +10,13 @@ START 1796878316 163f1ef530de GPUS=3
 [e87] hybrid fp math step 2000 81s unfinished 39
 [e87] hybrid fp math step 4000 171s unfinished 35
 [e87] hybrid fp math step 6000 272s unfinished 28
+[e87] hybrid fp math step 8000 383s unfinished 24
+[e87] hybrid fp math step 10000 505s unfinished 23
+[e87] hybrid fp math step 12000 638s unfinished 19
+[e87] hybrid fp math step 14000 782s unfinished 19
+[e87] hybrid fp math step 16000 937s unfinished 16
+[e87] hybrid fp math step 18000 1102s unfinished 13
+[e87] hybrid fp math step 20000 1279s unfinished 11
+[e87] hybrid fp math step 22000 1466s unfinished 10
+[e87] hybrid fp math step 24000 1663s unfinished 10
+[e87] hybrid fp math step 26000 1872s unfinished 8

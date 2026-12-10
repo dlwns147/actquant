@@ -125,3 +125,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-10 02:55 UTC kit f4260b3 -> 462e6cb: copied PROCESS.md, prompts/, scripts/watch.py (rows 5c81611, a1e12a5).
 - 2026-12-10 04:02 UTC kit 462e6cb -> 2fc00c8: copied PROCESS.md, prompts/ (row 549e052: portfolio rule, user-direction scope).
 - 2026-12-10 kit 2fc00c8 -> ae7e9f4: copied PROCESS.md, prompts/ (row 0b4d0b4: decision review); process/decisions_calls/ made.
+- 2026-12-10 05:27 UTC kit ae7e9f4 -> 3550548: PROCESS.md, prompts/, scripts/kit.sh (rows 1ee5ee2, 90437f6).

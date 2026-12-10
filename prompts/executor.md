@@ -60,6 +60,8 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    queue for more than a few minutes or will not finish within ~20 minutes, do not wait: set report.md
    `status: smoke_pending` with its run id and end. A smoke that is running and will end sooner: wait for it in the
    foreground (`while ! grep -q '^EXIT' <log>; do sleep 60; done` under `timeout 600`, repeated), then check it.
+   Wait with that one blocking loop, never with repeated short looks at the same log (each look is a paid turn); after
+   it, read only the end lines and the smoke files.
    Nothing re-invokes you; the PI starts a new executor call to continue after the smoke.
 8. **Hand over for the pre-launch check, then stop.** Write `code/launch.sh` (launches exactly the registered arms /
    seeds / shards, never more, as separate detached jobs with their jobs.jsonl lines, rules 4-6) and `code/finalize.sh`
