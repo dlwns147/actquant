@@ -52,15 +52,19 @@ Run on engine93x (E-0093 step 6) on one empty GPU, <= 3 GPU-h:
 - Timing: teacher-forced scoring throughput (see Score) and generation s/item at B = 1 and B = 24 at 16K caps.
 - Budget gate: total = calibration + scoring + (distinct evaluations, counted conservatively as every arm distinct)
   x n items, from measured rates. Branches tried in order, the total recomputed after each: (i) all tiers, n = 500;
-  (ii) R24 only (T24b, T24c), n = 500; (iii) R24 only, n = 300; (iv) T24c only, n = 300. The first branch <= 40 GPU-h
+  (ii) R24 only (T24a, T24c), n = 500; (iii) R24 only, n = 300; (iv) T24a only, n = 300. The first branch <= 40 GPU-h
   is locked; if none fits, stop before launch and report. The p1 numbers (reservation, widths, ceilings, trades,
   feasible rivals per tier, rates, total per branch) are written into this prereg before the lock.
 
 ## Memory and tiers
 Two regimes, tiers frozen from p1 before any pick:
 - R1, batch 1 (weight-dominated): T1 = measured peak(W4+KV2, 1) x 0.85.
-- R24, batch 24 (KV-dominated): T24b = measured peak(W4+KV2, 24); T24c = 0.85 x T24b. (No KV3 tier: KV3 depends on
-  E-0093 step 6; if 3-bit passes, it is a width inside the space, not a tier.)
+- R24, batch 24 (KV-dominated). p1 CPU (formula): cheapest W2K2V2 = 12.51 GiB, W4+KV2 = 14.13 GiB, so 0.85 x W4+KV2
+  is below the cheapest config (infeasible). Tiers (PI, 12-10 11:40, before any pick):
+  T24a = midpoint of measured peak(W4+KV2, 24) and measured peak(W4+KV4, 24): the KV3-equivalent budget, where W3+KV4
+  layers trade against W4+KV2/4 mixes in both directions (the main KV-vs-W allocation tier);
+  T24c = midpoint of measured peak(cheapest, 24) and measured peak(W4+KV2, 24): KV at its floor in most layers, so the
+  allocation is mostly which layers drop below W4 (a W-dominated tier at batch 24).
 
 ## Score (arm 4)
 dNLL_long(l, c, b) = mean over calibration traces t of [ (1/|t|) sum over tokens of NLL(t | only component (layer l, part
@@ -82,8 +86,8 @@ Identical picks are run once; two arms with the same pick are a demonstrated tie
 - claim: C-0161
   role: win
   metric: acc
-  group: T24c/knap_long
-  vs: T24c/knap
+  group: T24a/knap_long
+  vs: T24a/knap
   direction: above
   threshold: 0.05
   why: "at the KV-dominated tier the long-trace objective recovers at least 5 points over the project knapsack"
@@ -98,8 +102,8 @@ Identical picks are run once; two arms with the same pick are a demonstrated tie
 - claim: C-0161
   role: kill
   metric: acc
-  group: T24c/knap_long
-  vs: T24c/knap
+  group: T24a/knap_long
+  vs: T24a/knap
   direction: below
   threshold: 0.0
   why: "no gain over the old objective at the tier where the method should matter most"
@@ -114,7 +118,7 @@ A. Objective replacement (primary; the action is "replace the old knapsack objec
    rival (lower bound of arm 4 - rival > -2 points). An applicable rival that was not measured blocks REPLACE at that
    tier but not a LOSS. LOSS at a tier = upper bound of (arm 4 - arm 2) < +2. Otherwise UNRESOLVED.
    C-0161: supported if REPLACE at >= 1 decision tier and LOSS at none; killed if LOSS at every decision tier (in the
-   R24-only branches, T24c alone decides when it is the only decision tier left); else held.
+   R24-only branches, T24a alone decides when it is the only decision tier left); else held.
 A2. Best in family (separate, stronger): arm 4 "beats the feasible family" at a tier only if the simultaneous
    (Bonferroni) lower bound of arm 4 - rival is > 0 for every distinct applicable rival. Reported per tier.
    The machine predictions mirror the point thresholds; the interval rules above govern.
@@ -147,6 +151,7 @@ Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 end
   contrast demoted to a secondary action; termination split C); 6 accepted (separate actions, interval rules); 7
   accepted (numerical scorer check replaces the planted-order test).
 - user D-056 (12-10): +1% memory tolerance at every tier.
+- p1 CPU (12-10 11:34): 0.85 x W4+KV2 at B = 24 is below the cheapest config -> R24 tiers redefined as T24a / T24c midpoints.
 - review_2: 1 accepted (decision tiers / rivals frozen from p1; R24-only branch decisive; unmeasured rival blocks only
   REPLACE); 2 accepted (A = objective replacement with non-inferiority; A2 = best in family with positive bounds); 3
   accepted (B is a recipe decision, no history-length claim); 4 accepted (branch totals recomputed, stop if none fits,
