@@ -18,3 +18,11 @@ If 1 fails: a bug; affected runs (E-0085, E-0089, E-0090) get a fix round and re
 and 2 shows only kernel-order noise: batching is valid when every arm of a comparison runs at the same batch, and 3
 tells whether per-item noise matters. Fix options reported: pad-aware grouping, length bucketing / no padding,
 batch-invariant kernels.
+
+## Added (user 2026-12-10: "vllm 이 해결을 할수 잇는 걸로 앎")
+4. vLLM route: vLLM has a batch-invariance mode (`VLLM_BATCH_INVARIANT=1`; docs list compute capability >= 8.0 and
+   Qwen3 among validated models; Qwen3.5 hybrid not listed) and paged / variable-length batching without padding.
+   Once E-0092's fake-quant KV hook passes its checks: with the mode on, logits of the same prefix at batch 1 vs 24
+   (fp16 and W4+KV2 dense) must be bitwise identical, and greedy 1,024-token continuations identical; throughput cost
+   of the mode vs off is reported. If it holds, batched evaluation moves to this path and the HF-engine padding
+   question (1) matters only for already-run results.
