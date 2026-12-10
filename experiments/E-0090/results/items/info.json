@@ -1,0 +1,30 @@
+{
+ "seed": 90090,
+ "math_test": 5000,
+ "eligible": 2842,
+ "excluded": {
+  "math500_texts": 500,
+  "e78": 120,
+  "e85": 100,
+  "e87": 40,
+  "e89": 200
+ },
+ "levels": {
+  "Level 5": 79,
+  "Level 3": 67,
+  "Level 4": 54
+ },
+ "subjects": {
+  "algebra": 47,
+  "counting_and_probability": 21,
+  "geometry": 20,
+  "intermediate_algebra": 38,
+  "number_theory": 22,
+  "prealgebra": 35,
+  "precalculus": 17
+ },
+ "smoke_ids": [
+  "smoke|351",
+  "smoke|7425"
+ ]
+}
