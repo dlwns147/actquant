@@ -16,3 +16,9 @@ Cell B, 10 main items: FP right on 10; arm right on 4, wrong on 6 (3 capped). Re
 - Paths exercised: html capped (768) in all arms, countdown finished with stop token (fp16 2/2, w4kv4 1/2, w4kv2 1/2) and capped (768), dense cell A -> free -> cell B in one process (no NaN: engine93 allocates zeroed buffers).
 - Speed at B = 2: 62 s for cell A (2 items, 16.4K prompts + 768 tokens), ~12 steps/s.
 - Mixed-bit arms (knap / grid, engine93x) were NOT smoked here: the guard (code/guard_s6.py) blocks them until E-0093 writes results/s6/PASS.
+
+## Fix round 7 smoke (engine93s), 2026-12-10
+- Job E-0091-r7-smoke-g5 (GPU 5, rc 0), 4 items per arm (2 html_2k + 2 countdown_0.5k, cap 768), raw in /SSD/actquant_rloop/E-0091/raw7_smoke/dense/{fp16,w4kv4,w4kv2}.jsonl.
+- fp16 (engine93 'fp', unchanged): identical generated lengths and text starts to the rev 6 smoke on engine93 (768 / 768 / 436 / 537 tokens).
+- w4kv4 / w4kv2 (engine93s): all 4 items finish with sane text; lengths vs engine93: w4kv4 768 / 768 / 420 / 768 (engine93: 768 / 768 / 428 / 768), w4kv2 768 / 768 / 428 / 768 (engine93: same). Differences are the expected bf16-noise-level drift (E-0093 step 9). No NaN, no empty output.
+- Code hash after the fix (run inside E-0091): f2639586433ca9a2

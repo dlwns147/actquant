@@ -1,7 +1,7 @@
 """E-0091 rev 6 dense runner = run5d.py ported to engine93 (E-0093: packed KIVI 2/4 + Hadamard K and V, batch-invariant, own-length rows; W4 = project AWQ table).
 One arm,
 greedy, non-thinking (prompt text carries the chat template). Arms: fp16 (BF16 + KV16), w4kv4, w4kv2, knap5.155, grid5.155 (engine85.arch_of).
---sel smoke | timing | rest: smoke = r5_smoke items; timing = order 0-7 of each cell; rest = order 8 .. 8+n-1, n per cell from results/plan.json.
+--sel smoke | timing | rest: smoke = r5_smoke items; timing = order 0-7 of each cell; rest = order 8 .. 8+n-1, n per cell from results/plan6.json.
 engine93 allocates zeroed buffers itself. Mode: fp16 -> 'fp', w4kv4 / w4kv2 -> 'packed', knap5.155 / grid5.155 -> engine93x (needs E-0093 results/s6 PASS; guard below).
 Cells run A then B; cap per item from the item file (identical across arms); --cap_override only for the smoke.
 Rows -> <out>/dense/<arm>.jsonl (resumable: finished ids skipped); per cell timing -> <out>/dense/timing.jsonl.
@@ -20,7 +20,7 @@ else:
     its = json.load(open(f'{I}/r5_dense.json'))
     if a.sel == 'timing': its = [x for x in its if x['order'] < 8]
     else:
-        n = json.load(open(f'{E91}/results/plan.json'))['n_rest']['dense']; its = [x for x in its if 8 <= x['order'] < 8 + n[x['cell']]]
+        n = json.load(open(f'{E91}/results/plan6.json'))['n_rest']['dense']; its = [x for x in its if 8 <= x['order'] < 8 + n[x['cell']]]
 if a.cap_override: [x.update(cap=a.cap_override) for x in its]
 os.makedirs(f'{a.out}/dense', exist_ok=True); fn = f'{a.out}/dense/{a.arm}.jsonl'
 done = {json.loads(l)['id'] for l in open(fn)} if os.path.exists(fn) else set(); its = [x for x in its if x['id'] not in done]
@@ -32,13 +32,15 @@ if a.arm in ('knap5.155', 'grid5.155'):
     print('[e91] guard_s6:', g.stdout.strip(), flush=True)
     if g.returncode: raise SystemExit(4)
     import engine93x as G
-else: import engine93 as G
+else:
+    import engine93 as G
+    if a.arm != 'fp16': import engine93s as S   # packed uniform arms: engine93s (E-0093 step 9); fp16 stays on engine93 'fp' (engine93s is packed-only)
 tok = AutoTokenizer.from_pretrained('/SSD/huggingface/Qwen/Qwen3-8B'); enc = lambda s: tok(s, add_special_tokens=False).input_ids
 ev, cfg = G.build_ev(); arch = G.arch_of(a.arm, cfg['linear']); model = ev.sample(arch); ev.awq_tm.master = None; ev.awq_tm = None; torch.cuda.empty_cache()
 sys.path.insert(0, 'tests/rloop'); import e0013_frame as FR
 mem = FR.memory(FR.load_cfg(), arch) if a.arm != 'fp16' else None
 MODE = 'fp' if a.arm == 'fp16' else ('fake' if a.arm in ('knap5.155', 'grid5.155') else 'packed')   # the two picks use ThinK pruning + group 32 / 64 (engine93x packed asserts none): fake mode (batch-invariant, same rule as engine85); PI to confirm, see report
-eng = G.Engine(model, mode=MODE); wgib = torch.cuda.memory_allocated() / 2 ** 30; t_load = time.time() - t0
+eng = S.Engine(model) if (MODE == 'packed') else G.Engine(model, mode=MODE); ENG = 'e93s' if MODE == 'packed' else 'e93'; wgib = torch.cuda.memory_allocated() / 2 ** 30; t_load = time.time() - t0
 print(f'[e91] dense {a.arm} {a.sel} ready {t_load:.0f}s memory_bytes {mem} weights+other {wgib:.1f} GiB items {len(its)}', flush=True)
 for x in its: x['ids'] = enc(x['prompt'])
 for cell in ('A', 'B'):
@@ -49,12 +51,12 @@ for cell in ('A', 'B'):
     torch.cuda.reset_peak_memory_stats(); ts = time.time()
     def on_done(it, r):
         g = r['gen_ids']; body = g[:-1] if r['stop'] else g
-        row = dict(model='dense', engine='e93', arm=a.arm, task=it['task'], cell=it['cell'], L=it['cell'], tier=it['tier'], phase=it['phase'], order=it['order'], id=it['id'], idx=it['idx'],
+        row = dict(model='dense', engine=ENG, arm=a.arm, task=it['task'], cell=it['cell'], L=it['cell'], tier=it['tier'], phase=it['phase'], order=it['order'], id=it['id'], idx=it['idx'],
                    cap=cap, text=tok.decode(body, skip_special_tokens=True), t_end=time.time() - ts, B=B, **r)
         with open(fn, 'a') as f: f.write(json.dumps(row) + '\n')
     eng.run(grp, cap, greedy=True, seed=91091, on_done=on_done, log=lambda m: print(m, flush=True))
     with open(f'{a.out}/dense/timing.jsonl', 'a') as f:
-        f.write(json.dumps(dict(model='dense', engine='e93', arm=a.arm, sel=a.sel, cell=cell, cap=cap, n=len(grp), B=B, sec=time.time() - ts, load_sec=t_load,
+        f.write(json.dumps(dict(model='dense', engine=ENG, arm=a.arm, sel=a.sel, cell=cell, cap=cap, n=len(grp), B=B, sec=time.time() - ts, load_sec=t_load,
                                 peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30, memory_bytes=mem, end=time.time())) + '\n')
     eng.free(); print(f'[e91] dense {a.arm} {a.sel} cell {cell} n={len(grp)} B={B} {time.time() - ts:.0f}s', flush=True)
 print(f'[e91] dense {a.arm} {a.sel} finished {time.time() - t0:.0f}s', flush=True)

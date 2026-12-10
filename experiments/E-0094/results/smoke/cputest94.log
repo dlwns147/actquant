@@ -1,0 +1,19 @@
+n 300 m 420 L1 k b2 g32 p32: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 7.95e-09  (effect max|lp - lp_fp| 0.069) OK
+n 300 m 420 L0 k b3 g128 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.14e-09  (effect max|lp - lp_fp| 0.036) OK
+n 300 m 420 L2 k b2 g64 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 2.50e-08  (effect max|lp - lp_fp| 0.011) OK
+n 300 m 420 L1 v b2 g64 p48: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 3.86e-08  (effect max|lp - lp_fp| 0.156) OK
+n 300 m 420 L2 v b4 g128 p0: max|lp_par - lp_ref| 7.20e-05  |dNLL diff| 4.77e-08  (effect max|lp - lp_fp| 0.006) OK
+n 300 m 420 L0 v b2 g32 p16: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.35e-08  (effect max|lp - lp_fp| 0.157) OK
+n 100 m 300 L1 k b2 g32 p32: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.91e-08  (effect max|lp - lp_fp| 0.039) OK
+n 100 m 300 L0 k b3 g128 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 9.55e-09  (effect max|lp - lp_fp| 0.027) OK
+n 100 m 300 L2 k b2 g64 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 2.86e-08  (effect max|lp - lp_fp| 0.016) OK
+n 100 m 300 L1 v b2 g64 p48: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 4.29e-08  (effect max|lp - lp_fp| 0.058) OK
+n 100 m 300 L2 v b4 g128 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.11e-08  (effect max|lp - lp_fp| 0.008) OK
+n 100 m 300 L0 v b2 g32 p16: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 4.66e-09  (effect max|lp - lp_fp| 0.083) OK
+n 129 m 260 L1 k b2 g32 p32: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 5.36e-09  (effect max|lp - lp_fp| 0.086) OK
+n 129 m 260 L0 k b3 g128 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.83e-08  (effect max|lp - lp_fp| 0.033) OK
+n 129 m 260 L2 k b2 g64 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 7.34e-09  (effect max|lp - lp_fp| 0.021) OK
+n 129 m 260 L1 v b2 g64 p48: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 9.20e-09  (effect max|lp - lp_fp| 0.259) OK
+n 129 m 260 L2 v b4 g128 p0: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 1.28e-08  (effect max|lp - lp_fp| 0.010) OK
+n 129 m 260 L0 v b2 g32 p16: max|lp_par - lp_ref| 9.54e-07  |dNLL diff| 7.33e-09  (effect max|lp - lp_fp| 0.101) OK
+CPU TEST PASS

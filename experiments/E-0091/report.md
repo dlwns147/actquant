@@ -1,4 +1,4 @@
-status: running        # rev 6 exec_3: dense uniform lane E-0091-r6-g4 running (timing -> plan6 -> rest); knap / grid and hybrid prepared, NOT launched
+status: running        # fix round 7 (exec_4): rest of fp16 (engine93) + w4kv4 / w4kv2 (engine93s) running as E-0091-r7-g4 (GPU 4) and E-0091-r7-g5 (GPU 5); knap / grid wait for E-0094 (Q-030), hybrid for E-0093 step 8
 
 # Report E-0091 (revision 6: engines only; the r5 sections below are history, their runs were discarded)
 
@@ -192,3 +192,12 @@ status: running        # rev 6 exec_3: dense uniform lane E-0091-r6-g4 running (
 ## Calls (p3 addendum)
 - 2026-12-10, exec p3 (CPU only, 0 GPU-h): task-set length probe. Wrote results/probes/p3_tasks.md and p3_stats3.json, code/p3_dl.py, p3_stats.py, p3_stats2.py, p3_stats3.py. No file outside experiments/E-0091 changed. report.md otherwise untouched (status unchanged).
 - p3 cleanup: deleted /SSD/actquant_rloop/E-0091/p3dl (about 0.96 GB of downloads). Left: nothing from p3.
+
+## Call 2026-12-10 (exec_4, fix round 7)
+- Cause of the rev 6 rest failure: run91d.py read results/plan.json, plan6.py wrote results/plan6.json. Fixed (run91d.py line 23).
+- Engines: the 8 timing items per cell stay a separate pilot on engine93 (raw6/dense/timing.jsonl and the rows with engine "e93" and order < 8). The rest of w4kv4 and w4kv2 runs on engine93s (rows labelled engine "e93s"). **fp16 rest stays on engine93 'fp'**: engine93s is packed-only (asserts mode == 'packed'), so it cannot run the BF16 KV arm. n per cell is unchanged from results/plan6.json (A 16, B 72 per arm; plan6.json was projected at the slower engine, 12.52 GPU-h; engine93s should need less).
+- Smoke on engine93s: results/smoke/smoke.md (fix round 7 section), job E-0091-r7-smoke-g5, rc 0. Code hash f2639586433ca9a2.
+- Launched (after the smoke): E-0091-r7-g4 (GPU 4) and E-0091-r7-g5 (GPU 5), code/lane7.sh, B up to 72, mem 88 GiB; raw rows -> /SSD/actquant_rloop/E-0091/raw6/dense/{arm}.jsonl. Units claimed from queue rest7 (w4kv4, w4kv2, then fp16). status: running. GPU 4 was taken by an E-0095 smoke for a few minutes during this call, so I started the lanes only when it showed 0 MiB.
+- Knap / grid arms: not launched (Q-030, wait for E-0094's packed T1 picks). Hybrid arms: not launched (wait for E-0093 step 8 PASS). No finalize yet.
+- Files changed: code/run91d.py; new code/smoke7.sh, code/lane7.sh; results/smoke/smoke.md, report.md, jobs.jsonl (via job.sh).
+- Cleanup: nothing deleted. Left: raw7_smoke (cited by smoke.md, < 1 MB), raw6 (in use).

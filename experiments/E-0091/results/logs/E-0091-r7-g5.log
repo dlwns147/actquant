@@ -1,0 +1,55 @@
+START 1796912263 163f1ef530de GPUS=5
+[lane7 g5] 14:17:43 start dense:w4kv2 (timeout 11523)
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.25  rotated 0.2463 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:56,  7.09it/s]Loading weights:   1%|          | 2/399 [00:00<01:09,  5.71it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:04, 80.60it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:02, 118.51it/s]Loading weights:  17%|█▋        | 68/399 [00:00<00:02, 142.81it/s]Loading weights:  21%|██▏       | 85/399 [00:00<00:02, 145.50it/s]Loading weights:  26%|██▋       | 105/399 [00:00<00:01, 159.03it/s]Loading weights:  32%|███▏      | 126/399 [00:00<00:01, 163.99it/s]Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 162.48it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 175.97it/s]Loading weights:  48%|████▊     | 190/399 [00:01<00:01, 171.59it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 185.16it/s]Loading weights:  58%|█████▊    | 232/399 [00:01<00:00, 177.74it/s]Loading weights:  63%|██████▎   | 251/399 [00:01<00:00, 166.52it/s]Loading weights:  67%|██████▋   | 268/399 [00:01<00:00, 165.65it/s]Loading weights:  71%|███████▏  | 285/399 [00:01<00:00, 161.61it/s]Loading weights:  76%|███████▌  | 302/399 [00:02<00:00, 160.12it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 160.76it/s]Loading weights:  85%|████████▌ | 340/399 [00:02<00:00, 162.23it/s]Loading weights:  91%|█████████ | 364/399 [00:02<00:00, 180.90it/s]Loading weights:  96%|█████████▌| 383/399 [00:02<00:00, 175.92it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 155.37it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.72it/s]pseudo weight quantization...: 20it [00:00, 95.61it/s]pseudo weight quantization...: 30it [00:00, 95.38it/s]pseudo weight quantization...: 36it [00:00, 94.20it/s]
+[e91] dense w4kv2 rest ready 12s memory_bytes 6547314688 weights+other 15.3 GiB items 88
+[e93x] step 500 active 16 queue 0 maxlen 24090 tok 8000 119 tok/s
+[e93x] step 1000 active 14 queue 0 maxlen 24590 tok 15329 178 tok/s
+[e93x] step 1500 active 14 queue 0 maxlen 25090 tok 22329 212 tok/s
+[e93x] step 2000 active 12 queue 0 maxlen 25590 tok 29000 234 tok/s
+[e93x] step 2500 active 11 queue 0 maxlen 26090 tok 34584 244 tok/s
+[e93x] step 3000 active 11 queue 0 maxlen 26590 tok 40084 251 tok/s
+[e93x] endpoint: 3071 steps 40865 tokens 162s
+[e91] dense w4kv2 rest cell A n=16 B=16 163s
+[e93x] step 500 active 72 queue 0 maxlen 7050 tok 36000 324 tok/s
+[e93x] step 1000 active 71 queue 0 maxlen 7550 tok 71599 450 tok/s
+[e93x] step 1500 active 70 queue 0 maxlen 8050 tok 107030 513 tok/s
+[e93x] step 2000 active 70 queue 0 maxlen 8550 tok 142030 549 tok/s
+[e93x] step 2500 active 67 queue 0 maxlen 9050 tok 176485 569 tok/s
+[e93x] step 3000 active 66 queue 0 maxlen 9550 tok 209840 580 tok/s
+[e93x] step 3500 active 65 queue 0 maxlen 10050 tok 242632 584 tok/s
+[e93x] step 4000 active 65 queue 0 maxlen 10550 tok 275132 584 tok/s
+[e93x] step 4500 active 64 queue 0 maxlen 11050 tok 307246 595 tok/s
+[e93x] step 5000 active 63 queue 0 maxlen 11550 tok 339121 605 tok/s
+[e93x] step 5500 active 63 queue 0 maxlen 12050 tok 370621 609 tok/s
+[e93x] step 6000 active 60 queue 0 maxlen 12550 tok 401304 613 tok/s
+[e93x] step 6500 active 59 queue 0 maxlen 13050 tok 430872 616 tok/s
+[e93x] step 7000 active 59 queue 0 maxlen 13550 tok 460372 616 tok/s
+[e93x] step 7500 active 59 queue 0 maxlen 14050 tok 489872 617 tok/s
+[e93x] step 8000 active 59 queue 0 maxlen 14550 tok 519372 619 tok/s
+[e93x] step 8500 active 58 queue 0 maxlen 15050 tok 548403 618 tok/s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91d.py", line 57, in <module>
+    eng.run(grp, cap, greedy=True, seed=91091, on_done=on_done, log=lambda m: print(m, flush=True))
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 393, in run
+    lg = s.step([st['gen'][-1] for st in act], lens); nstep += 1; ntok += len(act)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93s.py", line 173, in step
+    outs.append(s._step_s(toks[a0:a0 + MF], lens[a0:a0 + MF], a0))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93s.py", line 232, in _step_s
+    s._qk_group(l, r, a, P['Krg'][l][r:r + 1, :, f0:R])
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 237, in _qk_group
+    q, sc, mn = quant_codes((x @ s.H).transpose(2, 3).contiguous(), g, b)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 161, in quant_codes
+    q = (y - mn.unsqueeze(-1)).div_(sc.unsqueeze(-1) + 1e-7).clamp_(0, mi).round_().to(torch.int32)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 6.20 GiB is free. Including non-PyTorch memory, this process has 88.76 GiB memory in use. 88.00 GiB allowed; Of the allocated memory 87.90 GiB is allocated by PyTorch, with 36.62 MiB allocated in private pools (e.g., CUDA Graphs), and 98.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[lane7 g5] 14:35:44 end dense:w4kv2 rc=1
+EXIT 1 1796913344
