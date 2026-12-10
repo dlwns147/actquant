@@ -18,7 +18,7 @@ Updated: 2026-12-09 20:20
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0086 done (Q-020: recipe AWQ-only; audit_1 running). GPU 0: E-0087 DENSE running (06:27). GPU 2 held (focus Q-019): at E-0085 end (~07:15) read dense W4(clip) think gap to fp16; if > .05 brief a dense awq-only W4 MATH-think check on GPU 2 (stage-2 base), else GPU 2 waits for stage 2.
   - GPU 3: E-0087 hybrid (to ~11:40); E-0087 dense on GPU 0 since 06:25 (to ~11:00). Then stage 1 decision.
-  - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 RUNNING (DENSE ladder, to ~07:15; autofinal).
+  - GPUs 4,5 free (E-0084 done). GPUs 6,7: E-0085 dense ladder (~07:15) -> read, then write stage-2 prereg (benchmarks from E-0087).
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
   discretionary test goes there. User directions, scope: hybrid main (raises, not "only"); dense W+KV (adds, Q-018: at
@@ -30,6 +30,7 @@ Updated: 2026-12-09 20:20
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0084 (4B dev, think 16K): KV4 .803, KV3 .840, KV2.5 mix .763, KV2 .690 -> KV3 is a free step; stage 2 must include KV3.
 - E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
 - E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
@@ -38,12 +39,8 @@ Updated: 2026-12-09 20:20
 - E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.
-- E-0069 feasibility (C-0154): a released layer-0 4-bit state error leaves a tail; KV-only swap removes .66, reciprocal
-  carries .56; layers 1-2 / 20 no tail -> E-0070.
 - E-0067 feasibility (C-0153 parked, Q-016): Weyl fails at 4.75 b; GGA+PW / PACE48 ~ fp at 8K; PW gain in short-tau heads.
 - E-0066 done: non-thinking 1K protocol (Q-014); KV2 / S8 gaps ~0 on short answers, grow with generation length.
-- E-0064 HOLD (audit pass): Weyl-8 recovers 80% of EF-8 on 4B but caps more; failures = unfinished thinking.
-- E-0065 feasibility: KV2 Jensen bias group-constant, corrections ~0 -> C-0152 parked.
 - E-0062 done (audit pass): within-cap J rho -0.25..0.39; bytes > J in 10/12; 10-37% of within-cap pairs separable.
 - E-0061 done (audit pass): 2B W4/KV3 ~ref; W3 / KV2 keep retrieval, collapse GSM8K; W2 malformed; AWQ+GPTQ >> RTN.
 - Gates today: ~30 candidates, adopted C-0151, C-0153..C-0158 (+ merges); PM-KVQ / length-prediction / dense

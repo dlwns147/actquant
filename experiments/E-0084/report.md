@@ -1,4 +1,4 @@
-status: running
+status: done
 
 # Report E-0084
 Measurement: KIVI KV3 (a2k3) and the KV2 + KV4-on-layers-27/31 mix (a2mix) on E-0068's 300 GSM8K items; references a2 / a3 are
@@ -34,3 +34,6 @@ results/smoke/tables.md, examples.md. Think smoke at cap 2048 hit the cap for a3
 
 ## Cleanup
 Deleted: stuck smoke logs of the cancelled chain (results/logs/E-0084-smoke-gsm-*.log, empty). Exec_2: nothing created beyond the above. Left: results/smoke/raw (small, cited), E-0084 code. No new weights (QW points at E-0068's /SSD/huggingface/actquant_E-0068/qweights, in use).
+
+## Score (PI 07:00)
+finalize ok; verdict none (comparator). Thinking: KV4 .803, KV3 .840, mix2.5 .763, KV2 .690.

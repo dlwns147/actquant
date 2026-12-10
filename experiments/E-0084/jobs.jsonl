@@ -17,3 +17,5 @@
 {"run_id": "E-0084-full-a2k3", "event": "submitted", "pid": 458160, "host": "163f1ef530de"}
 {"run_id": "E-0084-full-a2mix", "exp": "E-0084", "event": "launch", "launched": "2026-12-10T03:33:35+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "mem_cap_gib": 46.0, "after_pid": 0, "log": "results/logs/E-0084-full-a2mix.log", "cmd": "bash code/lane.sh results/raw/gsm full a2mix", "code_rev": "b66a92074fdd4941", "status": "running"}
 {"run_id": "E-0084-full-a2mix", "event": "submitted", "pid": 458177, "host": "163f1ef530de"}
+{"run_id": "E-0084-full-a2mix", "event": "end", "status": "done", "rc": 0, "start": 1796873615, "end": 1796885637}
+{"run_id": "E-0084-full-a2k3", "event": "end", "status": "done", "rc": 0, "start": 1796873615, "end": 1796885643}
