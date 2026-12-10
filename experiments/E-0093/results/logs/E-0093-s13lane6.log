@@ -1,0 +1,102 @@
+START 1796922511 163f1ef530de GPUS=(lane picks 5)
+lane E-0093-s13lane6: GPU 5 free at 2026-12-10T17:13:32+00:00
+[unit93hq] {'codes_n32': {'words': 3, 'expect': 3, 'equal': True}, 'codes_n64': {'words': 6, 'expect': 6, 'equal': True}, 'codes_n256': {'words': 24, 'expect': 24, 'equal': True}, 'codes_n4096': {'words': 384, 'expect': 384, 'equal': True}, 'v_vs_fq_asym_differ': 0, 'k_vs_fq_masked_differ': 0, 'w4_torch_differ': 0, 'w4_triton_differ': 0, 'qk3_maxabs': 2.1457672119140625e-06, 'qk3_ref_scale': 8.864768028259277, 'pv3_maxabs': 3.5762786865234375e-07, 'pv3_ref_scale': 0.8054206967353821, 'pv3_repeat_bitwise': True, 'qk3_pv3_ms_T2048_BHkv8': 0.08807182312011719, 'pass': True}
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 248044. This may result in unexpected behavior.
+[acc13] wcheck {'n': 25, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc13] storage {3: {'n': 288, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 3}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e93h] calls 500 3s
+[acc13] EngineR B=1 graph=None wall 3s calls 504
+[e93h] calls 500 4s
+[acc13] EnginePKQ B=1 graph=False wall 4s calls 504
+[acc13] pk vs ref [(None, 0.0312, 1.0), (None, 0.0215, 1.0), (None, 0.0156, 1.0), (None, 0.0083, 1.0), (None, 0.0156, 1.0), (None, 0.0156, 1.0), (None, 0.0078, 1.0), (None, 0.0156, 1.0)]
+[acc13] EnginePKQ B=8 graph=False wall 1s calls 63
+[acc13] B 8 True
+[acc13] EnginePKQ B=24 graph=False wall 2s calls 80
+[acc13] B 24 True
+[acc13] EnginePKQ B=8 graph=True wall 0s calls 63
+[acc13] graph B 8 True {'captured': 1, 'failed': None, 'replays': 62}
+[e93h] calls 500 1s
+[acc13] EnginePKQ B=1 graph=True wall 1s calls 504
+[acc13] graph B 1 True {'captured': 1, 'failed': None, 'replays': 503}
+[acc13] done {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+gate /SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s13/smoke/tiny_cuda_kv3.json {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 248044. This may result in unexpected behavior.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc13] wcheck {'n': 25, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[acc13] storage {3: {'n': 288, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 2}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e93h] calls 500 4s
+[acc13] EngineR B=1 graph=None wall 4s calls 504
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 5s
+[acc13] EnginePKQ B=1 graph=False wall 5s calls 504
+[acc13] pk vs ref [(None, 0.0293, 1.0), (None, 0.0195, 1.0), (None, 0.0156, 1.0), (None, 0.0078, 1.0), (None, 0.0156, 1.0), (None, 0.0156, 1.0), (None, 0.0156, 1.0), (None, 0.0156, 1.0)]
+[acc13] EnginePKQ B=8 graph=False wall 1s calls 63
+[acc13] B 8 True
+[acc13] EnginePKQ B=24 graph=False wall 2s calls 80
+[acc13] B 24 True
+[acc13] EnginePKQ B=8 graph=True wall 0s calls 63
+[acc13] graph B 8 True {'captured': 1, 'failed': None, 'replays': 62}
+[e93h] calls 500 1s
+[acc13] EnginePKQ B=1 graph=True wall 1s calls 504
+[acc13] graph B 1 True {'captured': 1, 'failed': None, 'replays': 503}
+[acc13] done {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+gate /SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s13/smoke/tiny_cuda_kv2p.json {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 260.87it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 258.35it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 246.62it/s]Loading weights:  25%|██▍       | 106/426 [00:00<00:01, 238.66it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 240.38it/s]Loading weights:  37%|███▋      | 158/426 [00:00<00:01, 241.61it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 250.76it/s]Loading weights:  50%|█████     | 213/426 [00:00<00:00, 251.72it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 253.20it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 253.21it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 253.83it/s]Loading weights:  75%|███████▍  | 319/426 [00:01<00:00, 255.05it/s]Loading weights:  81%|████████  | 346/426 [00:01<00:00, 255.67it/s]Loading weights:  87%|████████▋ | 372/426 [00:01<00:00, 251.74it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 252.44it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 252.28it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 251.44it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc13] wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[acc13] storage {3: {'n': 8032, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 2}, 7: {'n': 8032, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 2}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 37s
+[acc13] EngineR B=1 graph=None wall 37s calls 504
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 54s
+[acc13] EnginePKQ B=1 graph=False wall 54s calls 504
+[acc13] pk vs ref [(2, 0.5508, 0.875), (None, 0.875, 1.0), (None, 0.9062, 1.0), (31, 11.4375, 0.5156), (None, 1.3242, 1.0), (None, 1.3125, 1.0), (41, 0.5938, 0.9844), (30, 0.5566, 0.6406)]
+[acc13] EnginePKQ B=8 graph=False wall 12s calls 63
+[acc13] B 8 True
+[acc13] EnginePKQ B=8 graph=True wall 12s calls 63
+[acc13] graph B 8 True {'captured': 1, 'failed': None, 'replays': 62}
+[acc13] done {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+gate /SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s13/smoke/acc_kv2p_n64.json {'wcheck': True, 'storage': True, 'bitwise': True, 'graph': True, 'step0_gap_zero': True}
+lane: smoke passed 2026-12-10T17:16:31+00:00
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 30/426 [00:00<00:01, 299.88it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:01, 283.38it/s]Loading weights:  21%|██        | 90/426 [00:00<00:01, 279.98it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 259.08it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:01, 259.22it/s]Loading weights:  41%|████      | 174/426 [00:00<00:01, 250.47it/s]Loading weights:  47%|████▋     | 200/426 [00:00<00:00, 248.41it/s]Loading weights:  54%|█████▎    | 228/426 [00:00<00:00, 257.31it/s]Loading weights:  60%|█████▉    | 255/426 [00:00<00:00, 260.83it/s]Loading weights:  67%|██████▋   | 287/426 [00:01<00:00, 269.44it/s]Loading weights:  74%|███████▎  | 314/426 [00:01<00:00, 258.02it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 269.41it/s]Loading weights:  88%|████████▊ | 373/426 [00:01<00:00, 266.60it/s]Loading weights:  94%|█████████▍| 401/426 [00:01<00:00, 269.87it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 264.72it/s]
+[acc13] wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc13] storage {3: {'n': 8032, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 3}, 7: {'n': 8032, 'k_differ': 0, 'v_differ': 0, 'words_per_32': 3}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 24s
+[e93h] calls 1000 46s
+[e93h] calls 1500 68s
+[e93h] calls 2000 90s
+[e93h] calls 2500 112s
+[e93h] calls 3000 135s
+[e93h] calls 3500 157s
+[e93h] calls 4000 179s

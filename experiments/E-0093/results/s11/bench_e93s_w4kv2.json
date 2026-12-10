@@ -1,0 +1,42 @@
+[
+ {
+  "engine": "e93s",
+  "cfg": "w4kv2",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.042461901903152466,
+  "tok_per_s": 565.2125534729802,
+  "prefill_copy_s": 2.713204860687256,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 5.65,
+    "gemm": 13.78,
+    "attn": 20.76
+   },
+   "wall_ms_per_step": 42.461901903152466
+  },
+  "peak_gib": 33.78631782531738,
+  "kv_bytes": null
+ },
+ {
+  "engine": "e93s",
+  "cfg": "w4kv2",
+  "B": 64,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.09668933600187302,
+  "tok_per_s": 661.9137398850296,
+  "prefill_copy_s": 3.0355358123779297,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 12.15,
+    "gemm": 27.5,
+    "attn": 52.3
+   },
+   "wall_ms_per_step": 96.68933600187302
+  },
+  "peak_gib": 45.88847827911377,
+  "kv_bytes": null
+ }
+]

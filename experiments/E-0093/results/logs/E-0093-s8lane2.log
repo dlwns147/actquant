@@ -245,3 +245,8 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e93h] calls 500 57s
 [e93h] calls 1000 110s
 [e93h] calls 1500 164s
+[e93h] calls 2000 217s
+[bench] engine {'wall': 222.06171870231628, 'tok_s': 230.5665303286061, 'Tmax': 33280, 'calls': 2046, 'peak_gib': 76.37210273742676, 'call_ms_median': 105.68833351135254, 'call_ms_p90': 107.62381553649902, 'decode_s': 216.66413283348083}
+lane93hp: bench93h rc 0 2026-12-10T15:20:38+00:00
+lane93hp: done rc 0 2026-12-10T15:20:38+00:00
+EXIT 0 1796916038

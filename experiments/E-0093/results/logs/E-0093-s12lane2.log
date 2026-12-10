@@ -1,0 +1,66 @@
+START 1796917498 163f1ef530de GPUS=(lane picks)
+lane E-0093-s12lane2: GPU 4 free at 2026-12-10T15:49:59+00:00
+unit93sp3 cuda all_ok True [(128, 3, 12, 12), (112, 3, 12, 11), (96, 3, 12, 9), (80, 3, 12, 8), (64, 3, 12, 6), (48, 3, 12, 5), (32, 3, 12, 3), (16, 3, 12, 2)]
+[acc] test prompt lengths [70, 86, 118, 348, 929, 1350, 2287, 3070] fillers <= R: 68 / 160
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2485  rotated 0.2512 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:04,  3.19it/s]Loading weights:   1%|          | 2/399 [00:00<02:18,  2.86it/s]Loading weights:   2%|▏         | 6/399 [00:00<00:42,  9.33it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:13, 28.28it/s]Loading weights:   7%|▋         | 27/399 [00:01<00:08, 43.31it/s]Loading weights:  11%|█         | 42/399 [00:01<00:05, 65.31it/s]Loading weights:  15%|█▌        | 61/399 [00:01<00:03, 93.85it/s]Loading weights:  18%|█▊        | 73/399 [00:01<00:03, 99.93it/s]Loading weights:  22%|██▏       | 88/399 [00:01<00:02, 110.05it/s]Loading weights:  28%|██▊       | 113/399 [00:01<00:01, 144.98it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:02, 130.79it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 130.81it/s]Loading weights:  40%|███▉      | 159/399 [00:01<00:01, 132.89it/s]Loading weights:  45%|████▍     | 179/399 [00:02<00:01, 148.07it/s]Loading weights:  49%|████▉     | 197/399 [00:02<00:01, 154.78it/s]Loading weights:  55%|█████▌    | 220/399 [00:02<00:01, 148.36it/s]Loading weights:  61%|██████    | 242/399 [00:02<00:00, 161.05it/s]Loading weights:  66%|██████▋   | 265/399 [00:02<00:00, 167.90it/s]Loading weights:  72%|███████▏  | 289/399 [00:02<00:00, 166.08it/s]Loading weights:  78%|███████▊  | 311/399 [00:02<00:00, 168.45it/s]Loading weights:  83%|████████▎ | 333/399 [00:02<00:00, 173.20it/s]Loading weights:  88%|████████▊ | 351/399 [00:03<00:00, 136.49it/s]Loading weights:  92%|█████████▏| 366/399 [00:03<00:00, 126.19it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 121.96it/s]Loading weights:  98%|█████████▊| 393/399 [00:03<00:00, 121.41it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 111.21it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 3it [00:00, 25.48it/s]pseudo weight quantization...: 9it [00:00, 42.19it/s]pseudo weight quantization...: 14it [00:00, 43.48it/s]pseudo weight quantization...: 19it [00:00, 43.72it/s]pseudo weight quantization...: 24it [00:00, 40.99it/s]pseudo weight quantization...: 29it [00:00, 43.29it/s]pseudo weight quantization...: 34it [00:00, 44.05it/s]pseudo weight quantization...: 36it [00:00, 42.84it/s]
+[acc] kvbytes {"per_token": 19596.0, "raw_per_row": 38928384.0, "Tmax": 16384, "sp2_per_token_measured": 20260.0, "kvlayout_sp3": 19596.0, "kvlayout_sp2": 20260.0, "formula_per_token": 19480.0, "kvlayout_raw_per_row": 38928384, "breakdown": {"sp2": {"k_word_padding": 600.0, "v_word_padding": 64.0, "v_partial_groups": 116.0}, "sp3": {"k_word_padding": 0.0, "v_word_padding": 0.0, "v_partial_groups": 116.0}}, "exact_sp3": true, "exact_sp2": true, "exact_raw": true, "ratio_sp3_over_formula": 1.0059548254620123, "ratio_sp2_over_formula": 1.040041067761807, "ratio_sp3_over_sp2": 0.9672260612043435}
+[acc] cfg knap5.155 {"kb": [3, 2, 3, 2, 2, 3, 2, 3, 3, 3, 2, 3, 3, 3, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2], "vb": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "kg": [128, 128, 64, 128, 64, 64, 128, 64, 128, 64, 64, 128, 128, 128, 32, 128, 64, 64, 64, 128, 128, 64, 128, 128, 128, 64, 64, 64, 128, 64, 64, 128, 128, 128, 64, 64], "vg": [128, 128, 128, 128, 64, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128], "kp": [64, 16, 48, 16, 48, 16, 48, 16, 0, 16, 64, 16, 32, 32, 32, 0, 48, 48, 48, 32, 32, 32, 48, 64, 32, 64, 64, 48, 64, 48, 64, 64, 64, 64, 64, 48], "vp": [64, 64, 48, 16, 32, 0, 32, 32, 0, 16, 48, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 16, 0, 0, 16, 0], "think": true}
+[acc] ref(fake93k3) test 0 len 70 done 38s
+[acc] ref(fake93k3) test 1 len 86 done 57s
+[acc] ref(fake93k3) test 2 len 118 done 76s
+[acc] ref(fake93k3) test 3 len 348 done 96s
+[acc] ref(fake93k3) test 4 len 929 done 117s
+[acc] ref(fake93k3) test 5 len 1350 done 130s
+[acc] ref(fake93k3) test 6 len 2287 done 142s
+[acc] ref(fake93k3) test 7 len 3070 done 156s
+[acc] storage {"M": 160, "n_layer_prompts": 288, "masks_equal": true, "masks_equal_old_rule_long": true, "k_exact_min": 1.0, "k_maxabs": 0.0, "v_exact_min": 0.9999999403953552, "v_maxabs": 0.0, "pruned_zero_both": true, "short_rows_pruned": 102, "short_k_exact_min": 1.0, "short_v_exact_min": 1.0, "codes_vs_sp2_layer_prompts": 180, "codes_vs_sp2_all_equal": true, "codes_vs_sp2_k3_layer_prompts": 140, "codes_vs_sp2_v3_layer_prompts": 10}
+[e93x] endpoint: 159 steps 159 tokens 4s
+[e93x] endpoint: 159 steps 159 tokens 4s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[e93x] endpoint: 159 steps 159 tokens 5s
+[acc] knap5.155 packed B=1 39s 1280 tokens, deferred mask decisions 3
+[e93x] step 500 active 24 queue 7 maxlen 2340 tok 12000 506 tok/s
+[e93x] step 1000 active 7 queue 0 maxlen 2239 tok 19885 501 tok/s
+[e93x] endpoint: 1352 steps 20863 tokens 49s
+[acc] knap5.155 packed B=24 49s 20911 tokens, deferred mask decisions 23
+[acc] knap5.155 {"B1_vs_B24": true} [[2.5, 1.0], [2.34375, 1.0], [1.71875, 0.98125], [1.75, 0.98125], [1.5, 0.96875], [2.0625, 0.98125], [3.75, 0.98125], [2.46875, 0.9875]]
+[acc] done 438s
+### check93sp3 knap5.155 ntok 160: FAIL
+| check | expected | actual | ok |
+|---|---|---|---|
+| masks fake == packed | True | True | True |
+| masks == old rule (prompts > R) | True | True | True |
+| K exact fraction min | 1.0 (tol 0) | 1.0 | True |
+| V exact fraction min | 1.0 (tol 0) | 0.9999999403953552 | False |
+| short-prompt K / V exact min | 1.0 / 1.0 | (1.0, 1.0) | True |
+| short-prompt layer-prompts pruned | > 0 | 102 | True |
+| pruned channels zero in both | True | True | True |
+| codes vs sp2 10-per-word layout | all equal | True (180 layer-prompts, K3 140, V3 10) | True |
+| measured B/token == kvlayout sp3 | exact | 19596.0 vs 19596.0 | True |
+| measured sp2 B/token == kvlayout sp2 | exact | 20260.0 vs 20260.0 | True |
+| sp3 / formula | <= 1.01 | 1.00595 | True |
+| B1_vs_B24 bitwise | True | True | True |
+| NaN steps | 0 | 0 | True |
+
+| test | prompt len | max gap | gap before row 128 | gap from row 128 | median | argmax agree | disagree (fake margin) |
+|---|---|---|---|---|---|---|---|
+| 0 | 70 | 2.500 | 0.609375 | 2.5 | 0.625 | 1.0000 | 0 ([]) |
+| 1 | 86 | 2.344 | 0.67578125 | 2.34375 | 0.500 | 1.0000 | 0 ([]) |
+| 2 | 118 | 1.719 | 0.5 | 1.71875 | 0.500 | 0.9812 | 3 ([0.0, 0.0, 0.0]) |
+| 3 | 348 | 1.750 | None | 1.75 | 0.500 | 0.9812 | 3 ([0.5, 0.25, 0.0]) |
+| 4 | 929 | 1.500 | None | 1.5 | 0.438 | 0.9688 | 5 ([0.0, 0.0, 0.0, 0.25, 0.25]) |
+| 5 | 1350 | 2.062 | None | 2.0625 | 0.500 | 0.9812 | 3 ([0.0, 0.0, 0.0]) |
+| 6 | 2287 | 3.750 | None | 3.75 | 0.609 | 0.9812 | 3 ([0.0, 0.0, 0.0]) |
+| 7 | 3070 | 2.469 | None | 2.46875 | 0.312 | 0.9875 | 2 ([0.0, 0.0]) |
+lane: smoke check FAILED, stop before the full acceptance
+EXIT 2 1796918247

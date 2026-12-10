@@ -78,3 +78,55 @@
 {"run_id": "E-0093-s11smoke2", "status": "done", "rc": 0, "note": "foreground 109 s; B1 vs B24 bitwise"}
 {"run_id": "E-0093-s11lane2", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s11/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp2.sh", "code_rev": "s11b", "status": "running", "host": "163f1ef530de"}
 {"run_id": "E-0093-s11lane2", "event": "submitted", "pid": 612605, "host": "163f1ef530de"}
+{"run_id": "E-0093-s8lane2", "event": "end", "status": "done", "rc": 0, "start": 1796908380, "end": 1796916038}
+{"run_id": "E-0093-s8wf", "event": "gpu", "gpu_ids": "2", "where": "local:gpu2", "t": 1796916540}
+{"run_id": "E-0093-s12lane", "where": "local:gpu(waits for an empty one)", "gpus": 1, "gpu_ids": [], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s12lane.log", "cmd": "bash code/lane93sp3.sh", "code_rev": "s12a 7f1117f8", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s12lane", "event": "submitted", "pid": 618001, "host": "163f1ef530de"}
+{"run_id": "E-0093-s12lane", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796916973}
+{"run_id": "E-0093-s12lane", "status": "failed", "rc": 2, "start": 1796916672, "end": 1796917385}
+{"run_id": "E-0093-s12lane2", "where": "local:gpu(waits for an empty one)", "gpus": 1, "gpu_ids": [], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s12lane2.log", "cmd": "RID=E-0093-s12lane2 bash code/lane93sp3.sh", "code_rev": "s12b 33aa504a89bbc250c950d7b33308fef99be78a41d35685a3f86a84de11a9971f", "status": "running", "host": "163f1ef530de", "note": "s12lane smoke check failed on two check bugs (Tmax-mismatched tensor compare; post-decode compare without identical inputs); accept93sp3 storage_check rewritten"}
+{"run_id": "E-0093-s12lane2", "event": "submitted", "pid": 622878, "host": "163f1ef530de"}
+{"run_id": "E-0093-s12lane2", "event": "gpu", "gpu_ids": [4], "where": "local:gpu4", "t": 1796917799}
+{"run_id": "E-0093-s12lane2", "status": "failed", "rc": 2, "start": 1796917498, "end": 1796918247}
+{"run_id": "E-0093-s12lane3", "where": "local:gpu(waits for an empty one)", "gpus": 1, "gpu_ids": [], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s12lane3.log", "cmd": "RID=E-0093-s12lane3 bash code/lane93sp3.sh", "code_rev": "s12c f275ede584569b3ae1ee976660524b80c2a818f9adf534287391a1fc7101c22c", "status": "running", "host": "163f1ef530de", "note": "s12lane2 smoke: all checks exact; failed only on float32-mean exact fraction 0.99999994 with maxabs 0; check93sp3 gates on maxabs now"}
+{"run_id": "E-0093-s12lane3", "event": "submitted", "pid": 628924, "host": "163f1ef530de"}
+{"run_id": "E-0093-s12lane3", "event": "gpu", "gpu_ids": [4], "where": "local:gpu4", "t": 1796918589}
+{"run_id": "E-0093-s11lane2", "status": "done", "rc": 0, "start": 1796915872, "end": 1796918591}
+{"run_id": "E-0093-s13lane", "where": "local:gpu(waits for an empty one)", "gpus": 1, "gpu_ids": [], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane.log", "cmd": "bash code/lane93hq.sh", "code_rev": "s13 f275ede5", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane", "event": "submitted", "pid": 636944, "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane", "event": "pid_correction", "pid": 636946, "note": "submitted line holds the setsid parent 636944 (exited at fork); the job is 636946 (lane script 636949)", "host": "163f1ef530de"}
+{"run_id": "E-0093-s8wf", "event": "end", "status": "done", "rc": 0, "start": 1796910839, "end": 1796919223}
+{"run_id": "E-0093-s13lane", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796920197}
+{"run_id": "E-0093-s13lane", "status": "failed", "rc": 2, "start": 1796918994, "end": 1796920203}
+{"run_id": "E-0093-s13tol", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13tol.log", "cmd": "python code/tol93hq.py results/s13/fix/tol_kv234.json", "code_rev": "7dcf630a39a6", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13tol", "event": "submitted", "pid": 643815, "host": "163f1ef530de", "note": "foreground"}
+{"run_id": "E-0093-s13tol", "status": "done", "rc": 0, "start": 1796921119, "end": 1796921122}
+{"run_id": "E-0093-s13fixchk", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13fixchk.log", "cmd": "torch div check; dbg93hq; dbg93hq2; tol93hq; unit93hq cuda (after INV7 fix)", "code_rev": "82e5ccb939fb", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13fixchk", "event": "submitted", "pid": 644782, "host": "163f1ef530de", "note": "foreground"}
+{"run_id": "E-0093-s13fixchk", "status": "done", "rc": 0, "start": 1796921209, "end": 1796921228}
+{"run_id": "E-0093-s13lane4", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane4.log", "cmd": "ROLE=main ARMS=kv3 kv2p HPB=1 RID=E-0093-s13lane4 GPUS=5 bash code/lane93hq.sh", "code_rev": "s13fix 333bbb49", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4", "event": "submitted", "pid": 645326, "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4b", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane4b.log", "cmd": "ROLE=arms ARMS=kv4 HPB=0 RID=E-0093-s13lane4b GPUS=6 bash code/lane93hq.sh", "code_rev": "s13fix 333bbb49", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4b", "event": "submitted", "pid": 645340, "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4", "event": "pid_correction", "pid": 645328, "note": "submitted line holds the setsid parent 645326 (exited at fork); the job is 645328 (lane script 645331)", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4b", "event": "pid_correction", "pid": 645342, "note": "submitted line holds the setsid parent 645340 (exited at fork); the job is 645342 (lane script 645345); waits for results/s13/smoke/lane_gate.passed before taking GPU 6", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane4", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796921568}
+{"run_id": "E-0093-s13lane4", "status": "failed", "rc": 2, "start": 1796921268, "end": 1796921606}
+{"run_id": "E-0093-s13lane4b", "status": "failed", "rc": 2, "start": 1796921269, "end": 1796921629}
+{"run_id": "E-0093-s12lane3", "status": "done", "rc": 0, "start": 1796918288, "end": 1796921636}
+{"run_id": "E-0093-s13lane5", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane5.log", "cmd": "ROLE=main ARMS=kv3 kv2p HPB=1 RID=E-0093-s13lane5 GPUS=5 bash code/lane93hq.sh", "code_rev": "s13fix2 e21d0f41", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane5", "event": "submitted", "pid": 646512, "host": "163f1ef530de", "note": "setsid parent; the job is the next pid (see pid_correction)"}
+{"run_id": "E-0093-s13lane5b", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane5b.log", "cmd": "ROLE=arms ARMS=kv4 HPB=0 RID=E-0093-s13lane5b GPUS=6 bash code/lane93hq.sh", "code_rev": "s13fix2 e21d0f41", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane5b", "event": "submitted", "pid": 646526, "host": "163f1ef530de", "note": "setsid parent; the job is the next pid (see pid_correction)"}
+{"run_id": "E-0093-s13lane5", "event": "pid_correction", "pid": 646514, "note": "submitted line holds the setsid parent 646512 (exited at fork); the job is 646514", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane5b", "event": "pid_correction", "pid": 646528, "note": "submitted line holds the setsid parent 646526; the job is 646528; waits for a fresh results/s13/smoke/lane_gate.passed before taking GPU 6", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane5", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796922015}
+{"run_id": "E-0093-s13lane5", "status": "failed", "rc": 2, "start": 1796921715, "end": 1796922448}
+{"run_id": "E-0093-s13lane5b", "status": "failed", "rc": 2, "start": 1796921716, "end": 1796922496}
+{"run_id": "E-0093-s13lane6", "where": "local:gpu5", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane6.log", "cmd": "ROLE=main ARMS=kv3 kv2p HPB=1 RID=E-0093-s13lane6 GPUS=5 bash code/lane93hq.sh", "code_rev": "s13fix3 bf7c0244", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane6", "event": "submitted", "pid": 650157, "host": "163f1ef530de", "note": "setsid parent; the job is the next pid (see pid_correction)"}
+{"run_id": "E-0093-s13lane6b", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s13lane6b.log", "cmd": "ROLE=arms ARMS=kv4 HPB=0 RID=E-0093-s13lane6b GPUS=6 bash code/lane93hq.sh", "code_rev": "s13fix3 bf7c0244", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane6b", "event": "submitted", "pid": 650175, "host": "163f1ef530de", "note": "setsid parent; the job is the next pid (see pid_correction)"}
+{"run_id": "E-0093-s13lane6", "event": "pid_correction", "pid": 650159, "note": "submitted line holds the setsid parent 650157 (exited at fork); the job is 650159", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane6b", "event": "pid_correction", "pid": 650177, "note": "submitted line holds the setsid parent 650175; the job is 650177; waits for a fresh results/s13/smoke/lane_gate.passed before taking GPU 6", "host": "163f1ef530de"}
+{"run_id": "E-0093-s13lane6", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796922812}

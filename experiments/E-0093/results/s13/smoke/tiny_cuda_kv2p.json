@@ -1,0 +1,561 @@
+{
+ "arm": "kv2p",
+ "tiny": true,
+ "device": "cuda",
+ "lens": [
+  5,
+  21,
+  33,
+  64,
+  130,
+  200,
+  260,
+  300
+ ],
+ "n": 64,
+ "mf": 32,
+ "Tmax": 512,
+ "wcheck": {
+  "n": 25,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "runs": {
+  "ref": {
+   "wall": 3.568632125854492,
+   "calls": 504
+  },
+  "pk1": {
+   "wall": 5.264067888259888,
+   "calls": 504
+  },
+  "pk8": {
+   "wall": 0.7945082187652588,
+   "calls": 63
+  },
+  "pk24": {
+   "wall": 2.0429527759552,
+   "calls": 80
+  },
+  "graph8": {
+   "wall": 0.3162400722503662,
+   "calls": 63
+  },
+  "graph1": {
+   "wall": 0.9764018058776855,
+   "calls": 504
+  }
+ },
+ "w4": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s13/smoke/tiny_cuda_kv2p.json.tinyw4.safetensors",
+ "state": "fp32 + PACE48 codec applied as fake (not packed)",
+ "storage_check": {
+  "3": {
+   "n": 288,
+   "k_differ": 0,
+   "v_differ": 0,
+   "words_per_32": 2
+  }
+ },
+ "pk_vs_ref": [
+  {
+   "prompt": 0,
+   "len": 5,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0293,
+   "mean_gap_to_div": 0.0103,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0293,
+    0.0195,
+    0.0186,
+    0.0176,
+    0.0176,
+    0.0137,
+    0.0127
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 1,
+   "len": 21,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0195,
+   "mean_gap_to_div": 0.0156,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0181,
+    0.0195,
+    0.0156,
+    0.0156,
+    0.0156,
+    0.0156,
+    0.0156
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 2,
+   "len": 33,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0156,
+   "mean_gap_to_div": 0.0115,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0122,
+    0.0117,
+    0.0156,
+    0.0156,
+    0.0093,
+    0.0117,
+    0.0156
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 3,
+   "len": 64,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0078,
+   "mean_gap_to_div": 0.0073,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0078,
+    0.0078,
+    0.0078,
+    0.0078,
+    0.0063,
+    0.0059,
+    0.0078
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 4,
+   "len": 130,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0156,
+   "mean_gap_to_div": 0.0075,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0078,
+    0.0059,
+    0.0063,
+    0.0156,
+    0.0044,
+    0.0078,
+    0.0059
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 5,
+   "len": 200,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0156,
+   "mean_gap_to_div": 0.0053,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0048,
+    0.0078,
+    0.0078,
+    0.0039,
+    0.0078,
+    0.0039,
+    0.0039
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 6,
+   "len": 260,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0156,
+   "mean_gap_to_div": 0.0064,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0078,
+    0.0044,
+    0.0078,
+    0.0078,
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 7,
+   "len": 300,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.0156,
+   "mean_gap_to_div": 0.0061,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.0039,
+    0.0078,
+    0.0039,
+    0.0039,
+    0.0156,
+    0.0078,
+    0.0039
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  }
+ ],
+ "bitwise": {
+  "8": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  },
+  "24": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "graph": {
+  "8": {
+   "info": {
+    "captured": 1,
+    "failed": null,
+    "replays": 62
+   },
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  },
+  "1": {
+   "info": {
+    "captured": 1,
+    "failed": null,
+    "replays": 503
+   },
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "nan_steps": 0,
+ "wall_total": 15.748307943344116,
+ "peak_gib": 0.177734375,
+ "pass": {
+  "wcheck": true,
+  "storage": true,
+  "bitwise": true,
+  "graph": true,
+  "step0_gap_zero": true
+ }
+}

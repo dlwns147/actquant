@@ -1,0 +1,26 @@
+[
+ {
+  "engine": "sp2",
+  "cfg": "knap5.155",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.09645533561706543,
+  "tok_per_s": 248.81982781420942,
+  "prefill_copy_s": 2.5839498043060303,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.93,
+    "gemm": 14.18,
+    "attn": 72.52
+   },
+   "wall_ms_per_step": 96.45533561706543
+  },
+  "peak_gib": 39.85530710220337,
+  "kv_bytes": {
+   "per_token": 20260.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  }
+ }
+]

@@ -1,6 +1,89 @@
-status: running        # call 9 (step 11, Q-031 rule (a) rotate-kept): engine93sp2 + fake93k built. Smoke on knap7 passed: storage bitwise, masks = old rule, B1 = B8 = B24 bitwise, gap max <= 1.5. Acceptance (3): KV bytes +4.0 % over the formula, FAILS the 2 % bar; the excess is 3-bit word padding 600 B + partial V groups 116 B, and the measured bytes equal the layout exactly. Rule (a) cannot hold prompts n <= 128 (no mask): PI decision needed. Lane E-0093-s11lane2 (GPU 6, pid 612605, from 15:17 UTC, expected end ~16:20) runs acceptance (1)-(2) on knap7 / grid344 and speed (4); results not yet read. See Step 11.
+status: running        # call 10 (step 12, Q-032): engine93sp3 built: ThinK mask deferred to the first K-group quantization, plus 3-bit bit-plane packing. kvlayout.py built. Smoke on knap7 (160 tokens, B 1 / 24, 3 prompts <= 128 tokens): masks equal; stored K / V equal the fake rule exactly (short rows included); codes equal sp2's 10-per-word codes; measured 19,596 B/token = kvlayout exactly, 1.006 x formula (sp2 1.040); B1 = B24 bitwise. Full acceptance (knap7 + grid344, 1,024 tokens, B 1 / 8 / 24 / 128) and the speed bench sp3 vs sp2 are running in lane E-0093-s12lane3 (pid 628924, launched 15:58 UTC, took GPU 4 at 16:03; re-smoke first). Step 11 lane s11lane2 ended rc 0 and its results are in Step 11: storage bitwise, B1 = B8 = B24 = B128 bitwise on both cfgs, bytes 1.040 / 1.044; sp2 is 2.0-2.4x slower than w4kv2, almost all of it in attention; one non-tie logit excursion (knap7, step 191). See Step 12.
 
 # Report E-0093
+
+## Step 12 (call 10, exec_10, PI decision Q-032 + user D-061): engine93sp3, deferred mask, 3-bit bit planes, kvlayout.py
+New files, all in `code/`; nothing else changed. engine93sp2.py, fake93k.py and accept93sp2.py are untouched, because lane s11lane2 uses them.
+- `engine93sp3.py`: a subclass of engine93sp2.Engine, plus the mixin `DeferMask` and the kernel `_attn_sk3`.
+- `fake93k3.py`: fake93k plus the same `DeferMask`.
+- `kvlayout.py`, `unit93sp3.py`, `accept93sp3.py`, `check93sp3.py`, `bench93sp3.py`, `lane93sp3.sh`.
+
+### (2) Deferred mask (the same code in both paths: `DeferMask.prefill / step / _decide / _set_masks`)
+The mask is decided at the row's first K-group quantization. Masks come from the same search_tf5 ThinK pruners, on the unrotated post-RoPE K / V and the last 32 queries.
+- **Prompt n > 128:** decided at prefill over K[:n-128], as in step 11 (unchanged).
+- **Prompt n = 128:** decided at prefill over K[:128]. The first group is quantized there; under the old rule (old_len 0) this row got no mask.
+- **Prompt n < 128:** the row stays in the BF16 sink / ring. At the decode step that feeds its 128th token, the 128 token ids (prompt + generated) are re-run through the model at batch 1, using the same forward as prefill. The mask is taken from that forward exactly as for a 128-token prompt.
+  - **My choice: the re-run supplies only the mask.** The brief does not fix where the queries come from, and the engine keeps no past queries. The stored K / V stay the decode-produced ring values.
+  - The re-run is batch-1, so it is batch-invariant. It costs one 128-token forward per short row.
+- **Ordering inside that step.**
+  - Kept indices are set before the step. Nothing quantized is read at that step: kq_end = 0 and vq_end < SINK.
+  - The packed K sink (< fk) is multiplied by m after the step. The fake path does the same in its per-layer loop, after attention.
+  - V sink positions are masked when they leave the ring at the next step, as before.
+- The n > R assert of engine93sp2 is gone.
+
+### (2b) 3-bit bit planes (engine93sp3 `pack3 / unpack3`, kernel branch `KB == 3` / `VB == 3`)
+- **Layout.** A run of 3-bit codes is a 2-bit plane (16 codes per int32, `code & 3` at shift 2i) followed by a 1-bit plane (32 codes per int32, `code >> 2` at shift i).
+  - K, per channel and 128-token block: 8 + 4 = **12 words** (was 13 at 10 per word).
+  - V, per token over Dv kept channels: ceil(Dv/16) + ceil(Dv/32) words. Dv 128 / 112 / 96 / 80 / 64 gives 12 / 11 / 9 / 8 / 6 words (10-per-word: 13 / 12 / 10 / 8 / 7).
+  - 2 / 4 / 8 bits are unchanged.
+- **Decode** is shift / mask only. The kernel loads the plane words of a BN tile as `[D, BN/16]` and `[D, BN/32]` vectors and reshapes them (K). For V the tiles are `[BN, 8]` and `[BN, 4]`. No word straddles.
+  - The old 3-bit K path loaded one word per code (BN 128 is not a multiple of 10).
+- **CPU unit check** (`results/s12/smoke/unit_cpu.json`): random codes, d ∈ {128 … 16}, b ∈ {2, 3, 4, 8}. Packed both ways and unpacked: **codes bitwise equal in all cases**. Word counts equal kvlayout's. The GPU repeat runs first in the lane.
+- **Speed vs 10-per-word.** The lane benches sp3 vs sp2 on knap7 and grid344 at 16K, B 24, on the same GPU. The straddling layout (GPTQ / ExLlamaV2) is built only if the bit planes turn out slower.
+
+### (3) `code/kvlayout.py`
+- `kv_bytes_per_token(cfg, layout='sp3'|'sp2')` takes the per-layer kb / vb / kg / vg / kp / vp / think lists, in the format of the `[acc] cfg` log line and `engine93sp.set_arch_kv`.
+- `formula_per_token(cfg)` is the func.py `_q_mem` formula. `raw_per_row()` is the fixed sink / ring bytes. `breakdown(cfg)` gives the bytes above the formula by cause.
+- **Check against measured bytes** (step 11's engine93sp2 buffers, from `results/s11/lane_killed.log`):
+
+| cfg | measured sp2 | kvlayout sp2 | kvlayout sp3 | formula | sp2 / formula | sp3 / formula | sp3 excess: partial V groups |
+|---|---|---|---|---|---|---|---|
+| knap7 | 20,260 | **20,260** | 19,596 | 19,480 | 1.0400 | **1.0060** | 116 B |
+| grid344 | 21,524 | **21,524** | 20,732 | 20,608 | 1.0445 | **1.0060** | 124 B |
+
+  - raw_per_row = 38,928,384 B, equal to the measured value.
+  - The sp3 values are predictions until the lane measures them. accept93sp3 asserts exact equality, `kv_bytes.exact_sp3`.
+  - The 3-bit word padding (knap7: K 600 + V 64 B; grid344: K 696 + V 96 B) disappears. What remains is the partial last V scale group (4 B per group vs fractional in the formula).
+- **grid344 breakdown (Step 11 item (3)):** K 3-bit word padding 696 B, V word padding 96 B, partial V groups 124 B. Without the 3-bit padding, sp2 / formula = 1.006.
+
+### (4) Acceptance (lane E-0093-s12lane, `code/lane93sp3.sh`, log `results/logs/E-0093-s12lane.log`, outputs `results/s12/`)
+- **Order:**
+  1. Wait for an empty GPU (two checks 300 s apart, mkdir lock `results/logs/gpu<g>.lock`).
+  2. `unit93sp3.py cuda`.
+  3. **Smoke:** accept93sp3 knap7, 160 tokens, B 1 / 24, gated by `check93sp3.py`. The lane stops on any failed check (rc 2).
+  4. accept93sp3 on knap7, then grid344: 1,024 tokens, B 1 / 8 / 24 / 128.
+  5. bench93sp3: sp3 / sp2 × knap7 / grid344, 16K, B 24, profiled.
+- **Prompts.** 3 single MATH-500 problems as they are, at ≤ 128 tokens (one each from the length bands ≤ 80, 81-110, 111-128). One prompt of about 300 tokens. Four prompts > 512 tokens (600-3,000). B 24 / 128 fillers: half single problems as they are, half joined 130-1,500-token prompts.
+- **Checks** (`check93sp3.py`, written to `results/s12/check_<cfg>.md`):
+  - (a) After prefill plus 200 forced decode steps in both paths: masks equal; stored K / V exact fraction = 1 (tolerance 0), including the short rows; pruned channels zero in both. For prompts > R: codes / scales equal to engine93sp2's 10-per-word codes. Logit gap and argmax agreement per prompt are reported, split into before / from the row's 128th token.
+  - (b) B1 vs B8 / 24 / 128 bitwise.
+  - (c) Measured B/token equals kvlayout exactly, with its ratio to the formula and to sp2.
+  - (d) tok/s of sp3 vs sp2 (`results/s12/bench_*.json`).
+### Smoke (`results/s12/smoke/smoke.md`; knap7, 160 tokens, B 1 / 24, GPU 5, 438 s)
+- **Try 1 (E-0093-s12lane): failed on two bugs in my check, not in the engine.**
+  - The codes-vs-sp2 compare covered whole buffers, and the two engines had different Tmax.
+  - Stored values were compared after 160 decode steps of two separate runs. Their decode K / V differ, because the attention arithmetic differs.
+  - Fixed: the fake rule is now applied to the same raw K / V the packed run received (prefill forward + each step's ring entry). The codes compare is sliced to the quantized region.
+- **Try 2 (E-0093-s12lane2): every check exact.**
+  - The checker flagged one row: a V exact fraction of 0.99999994, which is a float32 mean over 1.4-3.2 M values, with max |diff| 0.0. It now gates on max |diff| = 0. Re-checked on the same output: **PASS**.
+  - Masks equal in 288 / 288 layer-prompts, and equal to the old rule for prompts > 128.
+  - Stored K / V max |packed − fake| = 0.0, including the 3 short prompts, whose masks are decided at token 128. Pruning is active in 102 of the short prompts' layer-prompts.
+  - Codes / scales equal sp2's 10-per-word codes in 180 layer-prompts (K3 140, V3 10).
+  - Measured 19,596 B/token = kvlayout sp3. Measured sp2 20,260 = kvlayout sp2. Raw sink / ring bytes per row equal kvlayout's.
+  - B1 vs B24 bitwise.
+  - Deferred decisions: 3 at B 1; 23 at B 24 (short fillers included). No NaN.
+- **Known-answer contrast:** sp2 − sp3 = 664 B/token, measured and predicted (K pad 600 + V pad 64).
+- **Logit gap, forced, 160 steps.** Max 1.5-3.75, median 0.31-0.63. Argmax agreement 0.969-1.0; disagreements are at fake margins of 0.0-0.5.
+  - Short rows before token 128 (nothing quantized yet; the bf16 vs packed kernels differ): max 0.50-0.68.
+  - Step 10 at 1,024 tokens had max 5.2-18.3, median 0.69-1.48, so this is in the same range.
+
+### Full acceptance and speed: running (E-0093-s12lane3, pid 628924, launched 15:58 UTC, GPU 4 from 16:03; same lane script; expected ≈ 1-1.5 h)
+- Steps: the smoke again on the current code → knap7 → grid344 → bench.
+- The next call reads `results/s12/{check_knap5.155.md, check_grid5.155.md, *_summary.json, bench_sp{2,3}_*.json}` and `results/logs/E-0093-s12lane3.log`.
+- (d) speed is read from bench `tok_per_s` and `prof.gpu_ms_per_step.attn`, sp3 vs sp2 at B 24, 16K.
+- If the bit planes are slower, the straddling layout is the next build. It does not exist yet.
+
+Code hash (code/ without `__pycache__`), lane3: `f275ede584569b3ae1ee976660524b80c2a818f9adf534287391a1fc7101c22c`.
 
 ## Step 11 (call 9, exec_9, PI decision Q-031): rule (a), rotate only the kept channels; packed storage at kept width
 New files:
@@ -78,6 +161,57 @@ Outputs: `results/s11/{knap5.155,grid5.155}_summary.json` (keys `packed_vs_fake`
 - The breakdown comes with lane2: `kvbytes93.py` runs on the log.
 
 Code hash (lane2 code, after the queue fix): `75f925b1f52a80a63e4e891c4358ce6017254793aeb714975bccfdb5b05cc9f4`. The first smoke ran on `08d5a36f…`, which differs only by the missing queue() and the lane script.
+
+### Lane2 results (E-0093-s11lane2, rc 0, ended 16:03 UTC; read in call 10)
+Outputs: `results/s11/{knap5.155,grid5.155}_summary.json`, `_steps.json`, `bench_*.json`. Setup: 8 prompts of 182 / 532 / 682 / 953 / 1229 / 1602 / 2263 / 3021 tokens; 1,024 forced tokens; GPU 6.
+
+**(1) Storage and logits, packed (engine93sp2) vs fake (fake93k)**
+- Storage after prefill: masks equal in 288 / 288 layer-prompts for both cfgs.
+- Stored K / V are bitwise equal, max |diff| 0.0. Pruned channels are zero in both.
+  - knap7: 34 K-pruned layers, 13 V-pruned.
+  - grid344: 25 K-pruned layers, 11 V-pruned.
+
+| cfg | prompt len | 182 | 532 | 682 | 953 | 1229 | 1602 | 2263 | 3021 |
+|---|---|---|---|---|---|---|---|---|---|
+| knap7 | max gap | 7.41 | 4.98 | **40.44** | 11.53 | 14.78 | 11.50 | 12.84 | 8.30 |
+| knap7 | median gap | 0.63 | 0.75 | 0.72 | 0.78 | 0.75 | 0.75 | 0.77 | 0.72 |
+| knap7 | argmax agree | 98.2 % | 98.2 % | 97.6 % | 98.4 % | 98.8 % | 98.9 % | 98.3 % | 98.0 % |
+| grid344 | max gap | 3.84 | 8.97 | 5.78 | 15.61 | 4.91 | 16.25 | 6.14 | 6.34 |
+| grid344 | median gap | 0.56 | 0.81 | 0.75 | 0.75 | 0.63 | 0.81 | 1.06 | 0.64 |
+| grid344 | argmax agree | 98.9 % | 97.9 % | 97.9 % | 98.1 % | 98.2 % | 98.5 % | 97.6 % | 98.2 % |
+
+- **Disagreements are near-ties, with one exception.** Fake's top-1 margin at the listed disagreements (up to 20 per prompt) is 0.0-1.25 in every case but one.
+- **The exception: knap7, 682-token prompt, step 191.**
+  - Fake's margin is 23.1 there and packed's is 1.72, with a max logit gap of 40.4.
+  - Steps 191-192 are the only steps of that prompt with a gap > 10. The forced run is back below 10 from step 193.
+  - This is a single-step logit excursion in the packed path, not a near-tie. I did not trace its cause.
+- No NaN in either path.
+- Example output, fake knap7, 182-token prompt: "<think>\nOkay, so I need to solve these two problems. Let me start with Problem 1. … Mr. Madoff invests $1000 in a fund that compounds annually …"
+
+**(2) Batch invariance:** B1 vs B8 / B24 / B128 are **bitwise equal on all 8 × 1,024 steps**, for both cfgs. Wall time, knap7: 228 / 33 / 69 / 140 s; grid344: 255 / 35 / 72 / 147 s.
+
+**(3) KV bytes** (`python code/kvbytes93.py results/s11/lane.log`):
+
+| cfg | measured | formula | ratio | K 3-bit word padding | V word padding | partial V groups | ratio without 3-bit padding |
+|---|---|---|---|---|---|---|---|
+| knap7 | 20,260 | 19,480 | 1.0400 | 600 | 64 | 116 | 1.006 |
+| grid344 | 21,524 | 20,608 | 1.0444 | 696 | 96 | 124 | 1.006 |
+
+- Both fail the 2 % bar because of the 3-bit word padding. Step 12's bit planes remove that padding; see Step 12.
+
+**(4) Speed** (bench93sp2, 16K context, Tmax 16,640, 32 timed steps, profiled GPU ms per step):
+
+| engine / cfg | B | tok/s | ms / step | attn ms | gemm ms | other ms | peak GiB |
+|---|---|---|---|---|---|---|---|
+| e93s w4kv2 (no pruning, 2-bit) | 24 | 565.2 | 42.5 | 20.8 | 13.8 | 5.7 | 33.8 |
+| sp2 knap7 | 24 | 250.7 | 95.8 | 72.3 | 14.2 | 6.9 | 39.9 |
+| sp2 grid344 | 24 | 288.7 | 83.1 | 60.6 | 14.1 | 6.9 | 40.7 |
+| e93s w4kv2 | 64 | 661.9 | 96.7 | 52.3 | 27.5 | 12.2 | 45.9 |
+| sp2 knap7 | 64 | 270.4 | 236.7 | 189.3 | 28.4 | 15.2 | 64.5 |
+| sp2 grid344 | 64 | 310.9 | 205.9 | 157.9 | 28.2 | 15.2 | 66.2 |
+
+- **sp2 is 2.0-2.4× slower than w4kv2.** The attention kernel accounts for nearly all of the difference: 3.5× more attention time at B 24.
+- knap7 has 28 3-bit K layers and is slower than grid344. In sp2 the 3-bit K path loads one word per code (BN 128 is not a multiple of 10).
 
 ## Step 10 (call 8, exec_8, user 12-10 "just make it support pruning", D-060): engine93sp, pruning + groups + per-linear W
 New files: `code/engine93sp.py` (subclass of engine93s.Engine; engine93s.py / engine93x.py untouched), `code/accept93sp.py` (from accept93s.py), `code/bench93sp.py` (from bench93s.py), `code/lane93sp.sh`. Results in `results/s10/`. GPU 6 only. Nothing outside E-0093 changed.
@@ -596,6 +730,14 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 · call 10 (exec_10, step 12, Q-032 + D-061).
+  - Wrote `code/engine93sp3.py`, `code/fake93k3.py`, `code/kvlayout.py`, `code/unit93sp3.py`, `code/accept93sp3.py`, `code/check93sp3.py`, `code/bench93sp3.py` and `code/lane93sp3.sh`.
+  - Results: `results/s12/smoke/*` (incl. smoke.md); logs `results/logs/E-0093-s12lane{,2,3}.log`. `jobs.jsonl` and `report.md` updated.
+  - Nothing outside experiments/E-0093 changed. No file used by s11lane2 was edited.
+  - Lanes: s12lane failed (rc 2) and s12lane2 failed (rc 2), both at the smoke gate (check bugs, see Step 12). s12lane3 is running.
+  - GPU-h so far ≈ 0.3 (2 smokes on GPU 5). Lane3 estimate ≈ 1.5, cap 4.
+  - Step 1: read s11lane2's results after it ended (rc 0, 16:03 UTC) and completed Step 11 "Lane2 results".
+  - The brief's rule text names E-0086; I followed "This call" (E-0093).
 - 2026-12-10 · call 9 (exec_9, step 11, Q-031 rule (a)).
   - Wrote `code/engine93sp2.py`, `code/fake93k.py`, `code/accept93sp2.py`, `code/bench93sp2.py`, `code/kvbytes93.py`, `code/lane93sp2.sh`.
   - Results: `results/s11/` (smoke incl. `smoke/smoke.md`, lane outputs); `jobs.jsonl` and `report.md` updated.
@@ -667,6 +809,7 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - 2026-12-10 · call 6 (exec_6): fixed the Triton launch for head_dim 256 (`code/k93.py` num_stages=1), made `code/lane93h.sh` take its GPU from G_ASSIGNED, killed s7lane2 by pid, launched E-0093-s7lane3 on GPU 1; edited jobs.jsonl (append only), report.md.
 
 ## Cleanup
+- Call 10: nothing deleted. Kept: `results/s12/smoke/*` (cited in smoke.md: unit JSONs, the try-1 / try-2 check outputs, the summary and steps dumps; lane3's smoke overwrites the summary and steps), `code/*sp3*` and `code/kvlayout.py`. The Triton cache `/SSD/actquant_rloop/E-0093/triton` is shared by running lanes. Left running on purpose: E-0093-s12lane3 (pid 628924). It releases its GPU lock `results/logs/gpu<g>.lock` on exit. `code/__pycache__` was written by the lanes' imports and stays while they run.
 - Call 8: nothing deleted. Kept: results/s10/smoke/ (cited in Step 10), results/s10/* (lane outputs), code/*93sp*. No temp files outside E-0093; the Triton cache under /SSD/actquant_rloop/E-0093/triton is shared with the other E-0093 lanes and was left as is.
 - Call 7:
   - Deleted: `code/__pycache__/accept93x_cfgs.cpython-312.pyc` (< 1 KB, written by my first table93s run) and the session scratchpad (pid files, report draft).
@@ -693,3 +836,223 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - Code (all new, under `experiments/E-0093/code/`): `hyb_p3.py`, `hybrid93_p3.py` (Proc90 copy), `p3.sh`. No file outside `experiments/E-0093/` changed except the new `/SSD/actquant_rloop/E-0093/fastkern` (kept: the running job uses it).
 - Cleanup: deleted the causal-conv1d sdist scratch dir (scratchpad). Left on purpose: `fastkern/` (running job), `results/probes/p3/smoke_*` (cited).
 - Calls: 2026-12-10 p3 — installed fast kernels isolated, wrote hyb_p3.py / hybrid93_p3.py / p3.sh, smoke OK, launched E-0093-p3speed (appended to jobs.jsonl, report.md).
+
+## Probe p4: hybrid acceptance
+Read-only verdict, 2026-12-10 (exec_p4, 0 GPU-h). Sources: `results/s7/acc_{bf16,kv2p}.json`, `results/s7/bench93h.json`, `results/s8/acc_{kv2p,kv4}.json`, `results/s8/bench_kv2p_{eager,graph,fakeR}.json`, `results/s8/bench93h_n1024.json`, `results/logs/E-0093-s8lane2.log`. All GPU runs: RTX PRO 6000, Qwen3.5-4B, 8 mixed-length prompts (36 / 54 / 63 / 69 / 78 / 95 / 128 / 1,414 tokens), greedy 1,024 tokens, MF = 32. NaN steps: 0 in every run.
+
+### Step 7: engine93h (hyb93b, fake KV)
+| item | required | measured | verdict |
+|---|---|---|---|
+| bitwise B 1 / 8 / 24, BF16 | identical logits every step | B 8 and B 24 (and B 40) identical to B 1 for 8 / 8 prompts, 1,024 / 1,024 steps (token-hash compare of all steps: 0 diffs) | PASS |
+| bitwise B 1 / 8 / 24, KV2 + PACE48 | same | same: 8 / 8, 0 diffs at B 8 / 24 / 40 | PASS |
+| speed vs hybrid90, B 50, 32K caps, n 2,048 (and n 1,024) | no number set; "speed vs hybrid90" | engine93h 230.9 tok/s (n 2,048) / 230.6 (n 1,024); hybrid90 HF path 307.3 / 306.4. Ratio 0.75. | measured, slower by 25 % |
+| memory B 50, 32K caps | none set | engine93h peak 76.4 GiB; hybrid90 HF 14.3 GiB (n 2,048) / 12.8 GiB (n 1,024) | measured |
+| HF comparison | none | `vs_hf` is only meaningful for BF16 before the first K group (HF has no KIVI); BF16 max logit gap 0.23-0.27 at steps 1-2, then up to 30 | not a gate |
+
+### Step 8: engine93hp (packed W4 + packed Hadamard KV)
+| item | required | measured | verdict |
+|---|---|---|---|
+| bitwise B 1 / 8 / 24, kv2p (W4 + KV2 + PACE48) | identical every step | B 8 and B 24 identical to B 1, 8 / 8 prompts, 1,024 steps | PASS |
+| bitwise B 1 / 8 / 24, kv4 | same | same, 8 / 8 | PASS |
+| stored values, packed vs fake with rotation (layers 3, 7; 1,408 tokens) | identical | 0 K and 0 V values differ, both arms | PASS |
+| Hadamard on K and V | rotated K / V stored, same as the fake reference | rotation at write; output un-rotated once per step. Storage check above shows packed = rotated fake. V rotation is not folded into W_v / W_o (Qwen3.5's elementwise output gate sits before o_proj). | PASS (deployed form differs from D-058: rotation at write, not folded) |
+| packed vs fake logits, B 1 (max gap before first divergence / argmax agreement / first divergence step) | small gap, agreement near 1 | kv2p: 5.4-13.9 / 0.02-0.29 / steps 1-187 (median ~30). kv4: 5.7-11.1 / 0.03-0.11 / steps 1-95. Per prompt (kv2p first div, max gap, agree): 2, 6.17, 0.023; 26, 8.56, 0.088; 5, 6.49, 0.032; 187, 12.6, 0.293; 77, 13.9, 0.111; 35, 7.73, 0.060; 56, 11.9, 0.076; 1, 5.44, 0.021. | FAIL as measured, **confounded**: packed W4 is E-0068 AWQ+GPTQ, fake side is `$QW` awq-only; step-0 gap is already 4-6. Not a KV test. The tiny random-weight model, same weights both sides, agreed (no divergence in 8 / 8, gap <= 0.033). |
+| CUDA graph, kv4 | bitwise vs eager | captured 1 graph, 1,022 replays, identical for 8 / 8 | PASS |
+| CUDA graph, kv2p | bitwise vs eager | capture failed ("Cannot copy between CPU and CUDA tensors during CUDA graph capture"; the PACE per-row position path copies from CPU). Fallback output differs from eager from step 1 on all 8 prompts (the failed attempt already advanced state). | FAIL |
+| memory, B 50, 32K caps, kv2p | below fake | eager 19.0 GiB (weights 3.0), graph-mode 19.2 GiB; fake-rotated 76.4 GiB (weights 7.9); engine93h 76.4; hybrid90 HF 12.8 | PASS vs fake (4x lower); hybrid90 HF is lower still |
+| speed, B 50, 32K caps, n 1,024, kv2p | no number set | packed eager 126.4 tok/s; "graph" 125.0 (no graph was captured, so this is eager); fake-rotated 221.3; engine93h 230.6; hybrid90 306.4. Packed = 0.41 x hybrid90. B = 8 wall, 1,024 tokens x 8: kv4 eager 301 s vs graph 206 s (1.46x); kv2p 374 s vs 301 s (failed capture, not a graph speed). | measured, packed is the slowest |
+| B = 1 packed wall | none | 1,427 s (kv2p), 1,294 s (kv4) vs fake 629 / 500 s: each step unpacks every W4 linear | measured |
+
+Breakdown: bitwise results hold in every cell (2 arms x B 8 / 24 x 8 prompts, all lengths including the 1,414-token prompt). The packed-vs-fake gap does not vary with length (prompt 7, 1,414 tokens, diverges at step 1 like the 36-token prompt); it is present from the prefill, so it comes from the weights, not the KV or the decode path.
+
+### s8wf (E-0093-s8wf)
+It is a shell loop (pid 592748, alive) that waited for E-0093-s8lane2 to end (done 15:20 UTC), then for a GPU with no process and < 1 GB, checked twice 300 s apart. Its log holds only the START line and jobs.jsonl has no `gpu` event yet, so `accept93hp_wf.py` has not started. At this read GPUs 2 and 5 showed 0 MiB, so it should start at its next check. It is still needed: it is the only packed-vs-fake test with the same W4 on both sides (kv2p, kv4, B 1, 1,024 tokens, fake W4 + packed KV), and it decides whether the FAIL row above is the weights alone. It does not test packed W4 itself.
+
+### What the hybrid engine still lacks for the E-0091 hybrid arms
+1. **Packed KV3.** `PKLayer` asserts for 3 bits (10 codes per int32). The dense engine's 3-bit layout (13 words per 128 codes, steps 9-10 of this report) is not ported to the hybrid kernels (`qk_packed` / `pv_packed`, 32-token groups).
+2. **Packed PACE48 state.** The recurrent state stays fp32 with the per-row PACE fake path; E-0080's PaceState is per-batch, not fixed-shape per-row.
+3. **W4 = our AWQ.** The packed weights are E-0080's `w4packed` (E-0068 AWQ+GPTQ). E-0095 has the Qwen3.5-4B builds (`/SSD/huggingface/actquant_E-0095/qweights`, `q35_4b-w4-awqonly` and `-awqclipstd`; metas in `experiments/E-0095/results/qweights/`), but no export to codes / scales / zeros exists. Whether the asymmetric-clipping, q / k unclipped build is one of these two is not stated in what I read; the PI must name it. The export (E-0080's `awqgptq80.py` path applied to that build) and bitwise agreement with the fake build still have to be written.
+4. **KV16 arms** are not supported by EnginePK (use hyb93b); spec / prog arms are not ported.
+5. **kv2p CUDA graph** fails (CPU copy in the PACE position path); the fallback is also wrong (it returns a forward that already mutated state).
+6. **Speed.** Packed eager is 0.41 x hybrid90 and 0.57 x engine93h at B 50; the kv4 graph works, but no B 50 graph timing exists. Each step unpacks all W4 linears and reads full Tcap per row.
+7. **Packed-vs-fake with equal weights** at full size (s8wf, pending). Without it, no full-size number shows that packed KV matches the fake KV.
+
+### Calls
+- 2026-12-10 · exec_p4: read results/s7, results/s8, logs, jobs.jsonl and E-0095 qweights list; wrote this section only. No job launched, no GPU used.
+
+### Cleanup
+Nothing created, nothing deleted. s8wf (pid 592748) left running: it is the PI's queued job.
+
+## Step 13 (call exec_11): packed hybrid engine93hq for the E-0091 hybrid arms — status: smoke_pending (lane E-0093-s13lane waits for an empty GPU)
+New files only, all in `code/`: `engine93hq.py`, `awqexport93.py`, `unit93hq.py`, `accept93hq.py`, `bench93hq.py`, `lane93hq.sh`.
+- `hyb93hp.py` (engine93hp; s8wf uses it), E-0080, E-0095, statequant and search_tf5 are not edited.
+- engine93hq imports hyb93hp and subclasses it (`EnginePKQ`, `PKSliceQ`, `PKLayerQ`) rather than copying it. engine93hp's behaviour is unchanged: the subclass only adds to it.
+- Outputs go to `results/s13/`. The packed W4 goes to `/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors` (asset folder, about 2.3 GB; written by the lane).
+- Code hash at launch: `f275ede584569b3ae1ee976660524b80c2a818f9adf534287391a1fc7101c22c`.
+
+### What was built
+1. **W4 = awqclipstd (E-0095 q35_4b).** The saved build holds only the dequantized BF16 `W_eff = bf16(Q(clip(W·diag s)) / s)`, so codes cannot be read back from it.
+   - `awqexport93.py` is awqclip95.py verbatim (`--clip std`) with two additions:
+     1. It keeps the final quantizer's codes / scale / zero and the AWQ column scale `sv`. The codes are recomputed line for line from `pseudo_quantize_tensor`, and the script asserts that they rebuild `Q` exactly.
+     2. It asserts `bf16((Q / sv))` == the build's own W_eff. It also counts, per linear, the values differing from E-0095's `w4.safetensors` (→ `results/s13/w4export.json`).
+   - If any linear differs (the rebuild is not deterministic), the lane writes the rebuilt BF16 file and uses it as the fake side. Both sides still carry the same weights.
+   - Packed format: int32 words of 8 nibbles along the input dim, fp32 scale, uint8 zero per 128-group, fp32 `sv` (1 where AWQ has no scale).
+   - `W4Linear` dequantizes it with a Triton kernel as `bf16(div_rn((c - z) * scale, sv))`, without FMA contraction, then calls `F.linear`. So the GEMM input is the fake matrix bitwise.
+   - `W4Swap.check()` counts differing values per linear. CPU tiny model: 0 of 25 linears differ. Qwen3.5-4B: in the lane.
+2. **Packed KV3, bit planes (D-061).** Each 32-code group takes 3 int32 words:
+   - the 2-bit plane of codes 0-15 (`code & 3` at shift 2i);
+   - the 2-bit plane of codes 16-31;
+   - the 1-bit plane of all 32 codes (`code >> 2` at shift i).
+
+   Decode is shift / mask only, and no word straddles. K is grouped as 32 tokens per channel, V as 32 channels per token, as for KV2 / KV4, with the Hadamard rotation as in engine93hp. Quantisation uses E-0080's `quant_pack` arithmetic.
+   - New Triton kernels `qk3` and `pv3`: fixed shapes; pv3 uses a fixed split count and a fixed in-split order.
+   - KV2 / KV4 keep E-0080's CUDA kernels.
+   - Word count: 12 per 128 codes (E-0080's 10-per-word layout: 13).
+3. **Packed PACE48 state: NOT done; the state stays fp32 with the PACE48 codec applied as fake.** All results are marked `state: fp32 + PACE48 codec applied as fake`. Two things block it:
+   - (i) HF's Qwen3.5 GDN layer reads and updates one persistent fp32 `recurrent_states` tensor per layer in place. Keeping only codes needs a cache layer that holds per-row PaceState codes (int4 low heads, int8 Hadamard high heads, plus side data) and a fixed 8-slot per-row buffer (int8 k / v + scales, fp32 g / beta). It also needs a GDN hook that, per layer and step, decodes the codes into a transient fp32 buffer, replays the buffered tokens, runs the step and re-encodes at the boundary.
+   - (ii) For fixed shapes (batch invariance, graph), the replay is always 7 masked recurrent steps per GDN layer per decode step.
+
+   Bitwise equality with the fake path looks reachable (same ops at the same shapes; the inverse Hadamard must run on the full-shape tensor, as E-0080's `PaceState.get` does), but it is not built or tested. `bench93hq` reports the codec's byte count as computed (PACE48 bits per value × state size), not measured.
+4. **kv2p CUDA graph.** Cause: statequant's decode wrapper keeps a CPU position counter. It branches on it on the host (`bool(hit.any())`) and copies `hit.to(device)` inside the step, and HeadMix moves its CPU head mask to the GPU each call.
+   - Fix: inside the packed engine's decode only, the one-token scan path reads a device position buffer (filled before the step, outside the graph). It computes the boundary quantizer every step and keeps it on boundary rows with `torch.where`. This gives the same values as the reference, which computes Sq only when some row hits and then applies the same where / all.
+   - The PACE head masks are moved to the GPU once.
+   - The capture fallback now returns the warm-up step's output (that step's real result) instead of running the step a second time.
+   - Prefill and the fake reference keep statequant's own path.
+
+### Acceptance (lane `code/lane93hq.sh`, log `results/logs/E-0093-s13lane.log`, outputs `results/s13/`; one GPU, cap 6 GPU-h, about 4 h)
+Order, with a gate after each of 1-4 (the lane stops on a failure, rc 2):
+1. `unit93hq.py cuda`: W4 Triton dequant bitwise; qk3 / pv3 vs unpack3 + fp32 matmul.
+2. W4 export, about 10 min.
+3. Tiny model on CUDA, kv3 / kv2p, 64 tokens, B 8 / 24, graph B 8 / 1.
+4. Qwen3.5-4B smoke: kv2p, 64 tokens, B 8, graph B 8.
+5. `accept93hq.py` for kv4, kv3, kv2p.
+6. `bench93hq.py` for the 3 arms × eager / graph, plus engine93hp kv2p eager and hyb93b / hybrid90 on the same GPU.
+
+What step 5 covers:
+- **Prompts:** 4 single E-0090 items (length quantiles of the first 200) and 4 joined prompts of ≥ 2,300 / 3,500 / 5,000 / 8,000 tokens.
+- **Decoding:** greedy, 1,024 tokens.
+- (a) Same weights both sides: the fake nn.Linear vs W4Linear (wcheck). Stored rotated K / V, packed vs fq, exact. ref (EngineR, fake) B 1 vs pk (EnginePKQ) B 1, per prompt: step-0 gap (expected 0), max gap before the first argmax divergence, agreement, divergence step, top-2 margins at the divergence. Tokens and margins go to `acc_<arm>_outputs.json`.
+- (b) pk B 1 vs eager B 8 / 24 / 50 and graph B 50 / 1, sha of every logits row.
+- (c) At B 50, 32K caps: measured peak vs the layout count. The count is W4 packed + the other BF16 tensors + KV (formula, checked equal to the allocated buffers) + state (allocated fp32).
+- (d) tok/s.
+
+**Results: none yet.** No GPU was empty at hand-over: at the last check all 8 held 11-53 GB of other users' jobs. GPUs 0 / 5 / 6 were empty when the lane started but were taken before its second check, 300 s later.
+
+CPU smoke, done this call (`results/s13/smoke/smoke.md`; tiny random 4-layer Qwen3.5, 8 prompts of 5-300 tokens):
+
+| arm | W4 packed vs fake | KV storage vs fq | step-0 gap | first divergence / max gap before it | B 1 vs B 8 |
+|---|---|---|---|---|---|
+| kv3 (16 tok) | 0 values differ, 25 linears | 0 / 0 | 0.0 (8 / 8) | none in 8 / 8; 0.0078-0.0156 | bitwise |
+| kv2p (10 tok, PACE via the device path) | 0 | 0 / 0 | 0.0 (8 / 8) | none in 8 / 8; 0.0078-0.0156 | bitwise |
+
+Not covered on CPU: the Triton kernels (qk3, pv3, W4 dequant), graph capture and the real model. The lane covers them.
+
+### Jobs
+- E-0093-s13lane: job pid 636946 (lane script 636949), host 163f1ef530de. It waits for an empty GPU and takes the mkdir lock `results/logs/gpu<g>.lock`.
+- The `submitted` line in jobs.jsonl holds 636944, the setsid parent that exited at fork; a `pid_correction` line follows it. The lane appends a `gpu` event when it starts and its end line when it exits.
+
+### Next call
+- Read `results/s13/{smoke/unit_cuda.json, w4export.json, smoke/tiny_cuda_*.json, smoke/acc_kv2p_n64.json, acc_{kv4,kv3,kv2p}.json, acc_*_outputs.json, bench_*.json, bench_hp_kv2p_eager.json, bench93h_n1024.json}`.
+- If a gate failed, the log names the step.
+
+### Calls
+- 2026-12-10 · exec_11 (step 13):
+  - Wrote `code/{engine93hq.py, awqexport93.py, unit93hq.py, accept93hq.py, bench93hq.py, lane93hq.sh}`, `results/s13/smoke/*` (CPU unit + tiny kv3 / kv2p runs, smoke.md) and this section; appended to jobs.jsonl.
+  - Created `/SSD/huggingface/actquant_E-0093/` and `/SSD/actquant_rloop/E-0093/triton13/` (empty; the lane fills them).
+  - Launched E-0093-s13lane. Nothing outside E-0093 was edited.
+
+### Cleanup
+- Deleted: the tiny W4 export files (`results/s13/smoke/*.tinyw4.safetensors`); accept93hq removes them itself.
+- Kept: `results/s13/smoke/*` (cited), the asset folders above (the running lane writes there), and the lane process (it is the hand-over).
+- No other process of this call is left running.
+
+## Step 13 fix (call exec_12): KV3 kernel bug fixed, lane relaunched — status: running (lanes E-0093-s13lane6, -s13lane6b)
+Code hash at launch (`find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum`): `27a6da1a…` (rev tag `s13fix3 bf7c0244` in jobs.jsonl uses the first 8 hex digits of the same hash computed in the launch shell).
+
+### 1. The unit failure was a real KV3 kernel error, not a tolerance issue
+`code/tol93hq.py` (run E-0093-s13tol, GPU 5, 3 s; `results/s13/fix/tol_kv234.json`) uses unit93hq's shapes, data and reference (BHkv 8, R 4, D 256, T 2048, G 32) for b = 2 / 3 / 4. KV2 / KV4 = E-0080's CUDA `qk_packed` / `pv_packed`, KV3 = engine93hq `qk3` / `pv3`. It also adds an fp64 reference. TF32 is off.
+
+| b | qk: kernel − fp32 ref | qk: fp32 ref − fp64 | pv: kernel − fp32 ref | ref scale qk / pv |
+|---|---|---|---|---|
+| 2 (seed 0 / 1) | 6.7e-6 / 7.6e-6 | 2.0e-6 / 2.2e-6 | 3.6e-7 / 3.6e-7 | 10.5 / 0.81 |
+| 4 | 5.7e-6 / 5.2e-6 | 1.9e-6 / 1.9e-6 | 4.2e-7 / 2.2e-7 | 9.1 / 0.90 |
+| **3 before the fix** | **6.0e-3 / 5.4e-3** | 2.0e-6 / 2.1e-6 | **8.8e-4 / 2.3e-4** | 9.2 / 0.86 |
+| 3 after the fix | 2.4e-6 / 2.4e-6 | 2.0e-6 / 2.1e-6 | 4.8e-7 / 2.2e-7 | 9.2 / 0.86 |
+
+So KV3 was about 1,000× worse than KV2 / KV4 against the same reference. The reference is exact to about 2e-6, so the gap came from the kernel.
+
+**Cause.**
+- `dbg93hq.py` (`results/s13/fix/decode_probe.json`) decodes K / V through the kernels using one-hot q / P. On D 256, T 256, 23 K and 14 V values differ from `unpack3`, all of them code-4 values near zero (kernel 0.0, torch 4.8e-7).
+- `dbg93hq2.py` (`results/s13/fix/localize.json`) shows the large errors appear only at bigger shapes. Every worst column has exactly 1 decoded element off by one BF16 ulp (e.g. 38.272 vs 38.375).
+- The PTX has no FMA (`--fmad=false` is honoured). The cause is the step size:
+  - the kernel used IEEE `div_rn(mx − mn, 7)`;
+  - PyTorch on CUDA divides by a Python scalar as a multiply by the fp32 reciprocal. Checked on GPU 5 over 4M values: `x / 7 == x * fl32(1/7)` is bitwise True, and it is not equal to the true division.
+  - So `quant_pack3` / `unpack3` and the fake path (e61 `fq_asym` / `fq_masked`) all use `(mx − mn) * fl32(1/7)`. The kernel's `s` differed in the last bit, which sometimes flipped the BF16 rounding of `c·s + mn`.
+- **Fix** (`code/engine93hq.py`, kernels `_qk3` / `_pv3`): `s = max((mx − mn) * INV7, 1e-10)`, where `INV7 = float(torch.tensor(1.0) / 7)` is passed as an fp32 argument.
+- After the fix:
+  - decode is bitwise equal to `unpack3` (0 / 0 differing; `decode_probe_fixed.json`);
+  - the error is 1.0e-5 – 1.5e-5 at every shape (`localize_fixed.json`);
+  - the unit check passes (`results/s13/smoke/unit_cuda.json`: qk3 2.1e-6 on scale 8.86, pv3 3.6e-7, pv3 repeat bitwise, 0.088 ms).
+- The unit tolerance stays as written (qk ≤ 1e-3 × scale, pv ≤ 1e-4). KV2 / KV4 sit about 100× under it, and it caught this bug.
+- Not affected: the CPU path (`unpack3` on CPU, used by the CPU tiny smoke) does a true division on both sides, so the CPU smoke results of exec_11 stand.
+
+### 2. Two more lane bugs found and fixed on the way (both blocked the acceptance)
+- **W4 export** (lane s13lane4 failed, rc 2): inside the export subshell, `source E-0095/code/env.sh` resets `$QW` to E-0068's path, so `--ref` pointed to a file that does not exist. Fix in `lane93hq.sh`: `REF=$QW/w4.safetensors` is set before the subshell.
+  - Result (lane s13lane5): `results/s13/w4export.json`: **0 of 200 linears and 0 values differ** from E-0095's awqclipstd `w4.safetensors`. Packed W4 is at `/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors`.
+- **Acceptance prompts** (lane s13lane5 failed at the 4B smoke, rc 2, `IndexError` in accept93hq.py:58): E-0090's `items.json` holds 200 items, but the joined long prompts read `its[200:]`.
+  - Fix: the joined prompts cycle through the 196 items not used as single prompts, continuing across prompts. The 8,033-token prompt reuses 13 items from the first joined prompt.
+  - Prompt lengths (checked on CPU with the tokenizer, then in the lane): 36 / 65 / 89 / 1,414 / 2,333 / 3,657 / 5,010 / 8,033. That is 4 prompts longer than 2K, as the brief requires.
+
+### 3. Lane split (GPU 5 + GPU 6), `code/lane93hq.sh`
+New env knobs, with defaults equal to the old behaviour:
+- `GPUS`: candidate GPUs.
+- `ARMS`: arms for steps 5-6.
+- `HPB`: run the engine93hp / hybrid90 bench.
+- `ROLE`:
+  - `main` runs steps 1-6 and writes `results/s13/smoke/lane_gate.{passed,failed}`;
+  - `arms` waits for a gate marker newer than its own start before it takes a GPU, then runs only steps 5-6.
+
+The lanes:
+- **E-0093-s13lane6** (GPU 5, job pid 650159): ROLE main, ARMS "kv3 kv2p", HPB 1.
+  - Took GPU 5 at 17:13 UTC. Unit, tiny kv3 / kv2p (CUDA, graph) and the 4B smoke all passed; smoke passed at 17:16.
+  - Now running `accept93hq --arm kv3 --n 1024`. First output: stored K / V at layers 3 and 7 over 8,032 tokens, 0 / 0 differ, 3 words per 32 codes.
+- **E-0093-s13lane6b** (GPU 6, job pid 650177): ROLE arms, ARMS kv4, HPB 0. Gate seen at 17:16:35; running kv4 acceptance, then the kv4 bench.
+- Speed caveat: tokens/s from the two lanes run at the same time on separate GPUs, sharing the host CPU.
+- Expected GPU time: about 2-4 h on GPU 5 and 1.5-2.5 h on GPU 6. The sum of the per-step timeouts is larger (GPU 5: 2 × 1.5 h + 4 × 0.67 h + 2 × 0.67 h). If every step ran to its timeout, the lanes would exceed the 5 GPU-h cap. Stop them by pid if that happens.
+- Used so far: about 0.5 GPU-h (diagnostics plus the failed lanes s13lane4 / s13lane5 on GPU 5).
+
+### 4. 4B smoke readings (kv2p, 64 tokens, B 8; `results/s13/smoke/acc_kv2p_n64.json`), facts only
+- W4 wcheck: 0 of 200 linears differ. Storage: 0 / 0. B 1 = B 8 bitwise, graph B 8 bitwise. Step-0 gap 0.0 on 8 / 8.
+- Packed vs fake (same weights, PACE48 state codec applied as fake on both sides):
+  - logit gaps are 0.3-0.9 from step 1 on every prompt;
+  - first divergence on 4 / 8 prompts, at steps 2 / 31 / 41 / 30, with margins at the divergence of ref 0.25 / 0.375 / 0.125 / 0.0 and pk 0.0 / 0.25 / 0.0 / 0.125;
+  - prompt 3 (1,414 tokens) has a max gap of **11.44** before its divergence at step 31, and argmax agreement 0.52.
+
+  The tiny CUDA runs gave gaps of 0.008-0.016. The full acceptance (1,024 tokens) will show whether this is a near-tie chain or a real packed/fake difference in the kv2p (PACE) path. It is not examined in this call.
+
+### Hand-over
+- Read `results/s13/{acc_kv3,acc_kv2p,acc_kv4}.json` (+ `_outputs.json`), `bench_{kv3,kv2p,kv4}_{eager,graph}.json`, `bench_hp_kv2p_eager.json` and `bench93h_n1024.json`.
+- Logs: `results/logs/E-0093-s13lane6{,b}.log`. Each lane appends its end line to jobs.jsonl.
+
+### Calls
+- 2026-12-10 · exec_12 (step 13 fix):
+  - New: `code/tol93hq.py`, `code/dbg93hq.py`, `code/dbg93hq2.py`, and `results/s13/fix/*` (tol_kv234{,_fixed}.json, decode_probe{,_fixed}.json, localize{,_fixed}.json).
+  - Edited: `code/engine93hq.py` (INV7 in `_qk3` / `_pv3`), `code/lane93hq.sh` (export `--ref`, GPUS / ARMS / HPB / ROLE split) and `code/accept93hq.py` (joined prompts).
+  - `results/s13/smoke/unit_cuda.json` was overwritten by the passing run; the lanes rewrote the other smoke files.
+  - Appended to jobs.jsonl.
+  - Runs: s13tol, s13fixchk (foreground, GPU 5), and s13lane4, s13lane4b, s13lane5, s13lane5b (each failed or stopped at a gate, rc 2).
+  - Running: s13lane6 and s13lane6b.
+  - Nothing outside experiments/E-0093 was edited. Lane s12lane3 (GPU 4) was not touched.
+  - The rule text of the brief names E-0086; I followed "This call" (E-0093).
+
+### Cleanup
+- Deleted:
+  - a pre-edit backup copy of engine93hq.py in the session scratchpad (17 KB);
+  - the empty folder `/SSD/huggingface/actquant_E-0093/w4-awqclipstd-rebuild`, made by the export's `--outdir`. Nothing was written to it because the rebuild equals E-0095's file.
+- The packed W4 file is 1.8 GB.
+- Kept:
+  - `results/s13/fix/*` and `code/{tol,dbg,dbg2}93hq.py`: cited above.
+  - Logs of the failed lanes: they record the two lane bugs.
+  - `/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors` and the Triton cache `/SSD/actquant_rloop/E-0093/triton13`: the running lanes use them.
+  - `results/s13/smoke/lane_gate.passed`: the lanes' marker.
+- Still running: only the two lanes. No other process of this call is left.

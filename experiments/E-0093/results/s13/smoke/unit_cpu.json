@@ -1,0 +1,26 @@
+{
+ "codes_n32": {
+  "words": 3,
+  "expect": 3,
+  "equal": true
+ },
+ "codes_n64": {
+  "words": 6,
+  "expect": 6,
+  "equal": true
+ },
+ "codes_n256": {
+  "words": 24,
+  "expect": 24,
+  "equal": true
+ },
+ "codes_n4096": {
+  "words": 384,
+  "expect": 384,
+  "equal": true
+ },
+ "v_vs_fq_asym_differ": 0,
+ "k_vs_fq_masked_differ": 0,
+ "w4_torch_differ": 0,
+ "pass": true
+}

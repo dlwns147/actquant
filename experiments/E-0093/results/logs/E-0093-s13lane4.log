@@ -1,0 +1,19 @@
+START 1796921268 163f1ef530de GPUS=(lane picks 5)
+lane E-0093-s13lane4: GPU 5 free at 2026-12-10T16:52:48+00:00
+[unit93hq] {'codes_n32': {'words': 3, 'expect': 3, 'equal': True}, 'codes_n64': {'words': 6, 'expect': 6, 'equal': True}, 'codes_n256': {'words': 24, 'expect': 24, 'equal': True}, 'codes_n4096': {'words': 384, 'expect': 384, 'equal': True}, 'v_vs_fq_asym_differ': 0, 'k_vs_fq_masked_differ': 0, 'w4_torch_differ': 0, 'w4_triton_differ': 0, 'qk3_maxabs': 2.1457672119140625e-06, 'qk3_ref_scale': 8.864768028259277, 'pv3_maxabs': 3.5762786865234375e-07, 'pv3_ref_scale': 0.8054206967353821, 'pv3_repeat_bitwise': True, 'qk3_pv3_ms_T2048_BHkv8': 0.08789300918579102, 'pass': True}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:03,  6.66it/s]Loading weights:   8%|▊         | 34/426 [00:00<00:02, 159.24it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:01, 211.58it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 232.15it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 234.59it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:01, 239.18it/s]Loading weights:  42%|████▏     | 179/426 [00:00<00:00, 261.70it/s]Loading weights:  48%|████▊     | 206/426 [00:00<00:00, 244.94it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 262.24it/s]Loading weights:  62%|██████▏   | 265/426 [00:01<00:00, 260.69it/s]Loading weights:  69%|██████▉   | 295/426 [00:01<00:00, 271.48it/s]Loading weights:  77%|███████▋  | 326/426 [00:01<00:00, 275.15it/s]Loading weights:  84%|████████▎ | 356/426 [00:01<00:00, 271.77it/s]Loading weights:  90%|█████████ | 384/426 [00:01<00:00, 272.47it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 268.63it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 249.13it/s]
+Using the latest cached version of the dataset since mit-han-lab/pile-val-backup couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/mit-han-lab___pile-val-backup/default/0.0.0/2f5e46ae6a69cf0dce4b12f78241c408936ca0e4 (last modified on Wed May 20 07:56:01 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (292535 > 262144). Running this sequence through the model will result in indexing errors
+ * Split into 497 blocks
+16:53:23 calib (128, 2048) tokens 262144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+16:53:24 kwargs keys {0: ['attention_mask', 'cache', 'position_embeddings', 'position_ids'], 3: ['attention_mask', 'cache', 'position_embeddings', 'position_ids']}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/awqexport93.py", line 187, in <module>
+    REF = safe_open(a.ref, "pt", device="cpu")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: No such file or directory: /SSD/huggingface/actquant_E-0068/qweights/w4.safetensors
+lane: export FAILED
+EXIT 2 1796921606

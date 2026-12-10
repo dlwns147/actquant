@@ -1,1 +1,103 @@
 START 1796910839 163f1ef530de GPUS=lane
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:01, 254.26it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:01, 214.71it/s]Loading weights:  18%|█▊        | 76/426 [00:00<00:01, 224.08it/s]Loading weights:  23%|██▎       | 99/426 [00:00<00:01, 191.04it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 218.26it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 203.28it/s]Loading weights:  40%|████      | 172/426 [00:00<00:01, 204.54it/s]Loading weights:  47%|████▋     | 199/426 [00:00<00:01, 221.65it/s]Loading weights:  52%|█████▏    | 223/426 [00:01<00:01, 198.17it/s]Loading weights:  61%|██████▏   | 261/426 [00:01<00:00, 242.33it/s]Loading weights:  72%|███████▏  | 308/426 [00:01<00:00, 301.02it/s]Loading weights:  83%|████████▎ | 352/426 [00:01<00:00, 324.73it/s]Loading weights:  92%|█████████▏| 394/426 [00:01<00:00, 348.03it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 270.97it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[acc8] storage {3: {'n': 1408, 'k_differ': 0, 'v_differ': 0}, 7: {'n': 1408, 'k_differ': 0, 'v_differ': 0}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 37s
+[e93h] calls 1000 72s
+[e93h] calls 1500 108s
+[e93h] calls 2000 144s
+[e93h] calls 2500 179s
+[e93h] calls 3000 214s
+[e93h] calls 3500 250s
+[e93h] calls 4000 286s
+[e93h] calls 4500 322s
+[e93h] calls 5000 357s
+[e93h] calls 5500 393s
+[e93h] calls 6000 429s
+[e93h] calls 6500 464s
+[e93h] calls 7000 500s
+[e93h] calls 7500 541s
+[e93h] calls 8000 577s
+[acc8] EngineR B=1 wall 590s calls 8184
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 37s
+[e93h] calls 1000 74s
+[e93h] calls 1500 111s
+[e93h] calls 2000 147s
+[e93h] calls 2500 194s
+[e93h] calls 3000 243s
+[e93h] calls 3500 291s
+[e93h] calls 4000 340s
+[e93h] calls 4500 389s
+[e93h] calls 5000 439s
+[e93h] calls 5500 489s
+[e93h] calls 6000 538s
+[e93h] calls 6500 602s
+[e93h] calls 7000 666s
+[e93h] calls 7500 736s
+[e93h] calls 8000 796s
+[acc8] EnginePK B=1 wall 814s calls 8184
+[acc8] pk vs ref [(242, 12.3594), (258, 5.4844), (5, 0.7695), (190, 11.1875), (108, 2.9688), (258, 14.9194), (134, 3.4375), (16, 0.5312)]
+[acc8] done {} graph None
+lane93hp_wf: kv2p rc 0 2026-12-10T15:52:45+00:00
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 49/426 [00:00<00:00, 450.70it/s]Loading weights:  22%|██▏       | 95/426 [00:00<00:00, 371.53it/s]Loading weights:  31%|███       | 133/426 [00:00<00:00, 296.55it/s]Loading weights:  39%|███▊      | 165/426 [00:00<00:00, 272.69it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 257.54it/s]Loading weights:  53%|█████▎    | 224/426 [00:00<00:00, 262.29it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 244.10it/s]Loading weights:  65%|██████▍   | 276/426 [00:01<00:00, 216.62it/s]Loading weights:  70%|███████   | 299/426 [00:01<00:00, 194.34it/s]Loading weights:  75%|███████▍  | 319/426 [00:01<00:00, 178.48it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 197.50it/s]Loading weights:  86%|████████▌ | 366/426 [00:01<00:00, 198.12it/s]Loading weights:  94%|█████████▍| 402/426 [00:01<00:00, 240.81it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 243.48it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[acc8] storage {3: {'n': 1408, 'k_differ': 0, 'v_differ': 0}, 7: {'n': 1408, 'k_differ': 0, 'v_differ': 0}}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 44s
+[e93h] calls 1000 84s
+[e93h] calls 1500 124s
+[e93h] calls 2000 164s
+[e93h] calls 2500 203s
+[e93h] calls 3000 243s
+[e93h] calls 3500 282s
+[e93h] calls 4000 322s
+[e93h] calls 4500 362s
+[e93h] calls 5000 400s
+[e93h] calls 5500 440s
+[e93h] calls 6000 479s
+[e93h] calls 6500 520s
+[e93h] calls 7000 556s
+[e93h] calls 7500 595s
+[e93h] calls 8000 635s
+[acc8] EngineR B=1 wall 650s calls 8184
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 41s
+[e93h] calls 1000 81s
+[e93h] calls 1500 136s
+[e93h] calls 2000 177s
+[e93h] calls 2500 218s
+[e93h] calls 3000 259s
+[e93h] calls 3500 299s
+[e93h] calls 4000 340s
+[e93h] calls 4500 372s
+[e93h] calls 5000 401s
+[e93h] calls 5500 431s
+[e93h] calls 6000 460s
+[e93h] calls 6500 490s
+[e93h] calls 7000 519s
+[e93h] calls 7500 548s
+[e93h] calls 8000 578s
+[acc8] EnginePK B=1 wall 589s calls 8184
+[acc8] pk vs ref [(34, 0.3281), (643, 4.8906), (203, 1.0781), (599, 9.4844), (176, 1.25), (135, 0.3906), (305, 4.0938), (16, 0.2695)]
+[acc8] done {} graph None
+lane93hp_wf: kv4 rc 0 2026-12-10T16:13:43+00:00
+EXIT 0 1796919223

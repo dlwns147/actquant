@@ -1,0 +1,50 @@
+[
+ {
+  "engine": "sp2",
+  "cfg": "grid5.155",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.08312023431062698,
+  "tok_per_s": 288.7383583437707,
+  "prefill_copy_s": 3.0106256008148193,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.92,
+    "gemm": 14.08,
+    "attn": 60.6
+   },
+   "wall_ms_per_step": 83.12023431062698
+  },
+  "peak_gib": 40.70156478881836,
+  "kv_bytes": {
+   "per_token": 21524.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  }
+ },
+ {
+  "engine": "sp2",
+  "cfg": "grid5.155",
+  "B": 64,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.2058485969901085,
+  "tok_per_s": 310.9081185677226,
+  "prefill_copy_s": 2.875943422317505,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 15.17,
+    "gemm": 28.23,
+    "attn": 157.91
+   },
+   "wall_ms_per_step": 205.8485969901085
+  },
+  "peak_gib": 66.20651626586914,
+  "kv_bytes": {
+   "per_token": 21524.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  }
+ }
+]

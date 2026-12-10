@@ -1,0 +1,26 @@
+[
+ {
+  "engine": "sp3",
+  "cfg": "grid5.155",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.05777864158153534,
+  "tok_per_s": 415.37840529068137,
+  "prefill_copy_s": 2.6289544105529785,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.97,
+    "gemm": 13.96,
+    "attn": 35.74
+   },
+   "wall_ms_per_step": 57.77864158153534
+  },
+  "peak_gib": 40.30276107788086,
+  "kv_bytes": {
+   "per_token": 20732.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  }
+ }
+]

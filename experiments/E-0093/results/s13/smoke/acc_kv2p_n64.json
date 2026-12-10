@@ -1,0 +1,411 @@
+{
+ "arm": "kv2p",
+ "tiny": false,
+ "device": "cuda",
+ "lens": [
+  36,
+  65,
+  89,
+  1414,
+  2333,
+  3657,
+  5010,
+  8033
+ ],
+ "n": 64,
+ "mf": 32,
+ "Tmax": 8192,
+ "wcheck": {
+  "n": 200,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "runs": {
+  "ref": {
+   "wall": 37.11272192001343,
+   "calls": 504
+  },
+  "pk1": {
+   "wall": 54.18203949928284,
+   "calls": 504
+  },
+  "pk8": {
+   "wall": 12.354514122009277,
+   "calls": 63
+  },
+  "graph8": {
+   "wall": 12.160954713821411,
+   "calls": 63
+  }
+ },
+ "w4": "/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors",
+ "state": "fp32 + PACE48 codec applied as fake (not packed)",
+ "storage_check": {
+  "3": {
+   "n": 8032,
+   "k_differ": 0,
+   "v_differ": 0,
+   "words_per_32": 2
+  },
+  "7": {
+   "n": 8032,
+   "k_differ": 0,
+   "v_differ": 0,
+   "words_per_32": 2
+  }
+ },
+ "pk_vs_ref": [
+  {
+   "prompt": 0,
+   "len": 36,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": 2,
+   "max_gap_to_div": 0.5508,
+   "mean_gap_to_div": 0.3115,
+   "argmax_agree": 0.875,
+   "gap_first8": [
+    0.0,
+    0.3838,
+    0.5508
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.25,
+   "pk_margin_at_div": 0.0
+  },
+  {
+   "prompt": 1,
+   "len": 65,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.875,
+   "mean_gap_to_div": 0.4236,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.3438,
+    0.5547,
+    0.5469,
+    0.6465,
+    0.6094,
+    0.3823,
+    0.3086
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 2,
+   "len": 89,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 0.9062,
+   "mean_gap_to_div": 0.4724,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.4375,
+    0.75,
+    0.5312,
+    0.7031,
+    0.5,
+    0.375,
+    0.375
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 3,
+   "len": 1414,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": 31,
+   "max_gap_to_div": 11.4375,
+   "mean_gap_to_div": 0.8674,
+   "argmax_agree": 0.5156,
+   "gap_first8": [
+    0.0,
+    0.3438,
+    0.375,
+    0.3242,
+    0.375,
+    0.4062,
+    0.2812,
+    0.1562
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.375,
+   "pk_margin_at_div": 0.25
+  },
+  {
+   "prompt": 4,
+   "len": 2333,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 1.3242,
+   "mean_gap_to_div": 0.5268,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.4102,
+    0.625,
+    0.5938,
+    0.7744,
+    0.6875,
+    0.584,
+    0.4609
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 5,
+   "len": 3657,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": null,
+   "max_gap_to_div": 1.3125,
+   "mean_gap_to_div": 0.4522,
+   "argmax_agree": 1.0,
+   "gap_first8": [
+    0.0,
+    0.424,
+    0.5625,
+    0.4688,
+    0.3125,
+    0.2891,
+    0.3125,
+    0.25
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": null,
+   "pk_margin_at_div": null
+  },
+  {
+   "prompt": 6,
+   "len": 5010,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": 41,
+   "max_gap_to_div": 0.5938,
+   "mean_gap_to_div": 0.3856,
+   "argmax_agree": 0.9844,
+   "gap_first8": [
+    0.0,
+    0.5,
+    0.5,
+    0.4375,
+    0.3125,
+    0.3125,
+    0.3125,
+    0.2656
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.125,
+   "pk_margin_at_div": 0.0
+  },
+  {
+   "prompt": 7,
+   "len": 8033,
+   "steps": [
+    64,
+    64
+   ],
+   "first_divergence": 30,
+   "max_gap_to_div": 0.5566,
+   "mean_gap_to_div": 0.3634,
+   "argmax_agree": 0.6406,
+   "gap_first8": [
+    0.0,
+    0.4844,
+    0.4688,
+    0.4375,
+    0.4062,
+    0.3579,
+    0.2617,
+    0.2344
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.0,
+   "pk_margin_at_div": 0.125
+  }
+ ],
+ "bitwise": {
+  "8": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "graph": {
+  "8": {
+   "info": {
+    "captured": 1,
+    "failed": null,
+    "replays": 62
+   },
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      64,
+      64
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "nan_steps": 0,
+ "wall_total": 130.98306798934937,
+ "peak_gib": 20.709933280944824,
+ "pass": {
+  "wcheck": true,
+  "storage": true,
+  "bitwise": true,
+  "graph": true,
+  "step0_gap_zero": true
+ }
+}

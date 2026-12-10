@@ -1,0 +1,5 @@
+START 1796918994 163f1ef530de GPUS=(lane picks)
+lane E-0093-s13lane: GPU 5 free at 2026-12-10T16:29:57+00:00
+[unit93hq] {'codes_n32': {'words': 3, 'expect': 3, 'equal': True}, 'codes_n64': {'words': 6, 'expect': 6, 'equal': True}, 'codes_n256': {'words': 24, 'expect': 24, 'equal': True}, 'codes_n4096': {'words': 384, 'expect': 384, 'equal': True}, 'v_vs_fq_asym_differ': 0, 'k_vs_fq_masked_differ': 0, 'w4_torch_differ': 0, 'w4_triton_differ': 0, 'qk3_maxabs': 0.005848050117492676, 'qk3_ref_scale': 8.864768028259277, 'pv3_maxabs': 0.00038577616214752197, 'pv3_ref_scale': 0.8054206967353821, 'pv3_repeat_bitwise': True, 'qk3_pv3_ms_T2048_BHkv8': 0.14873743057250977, 'pass': False}
+lane: unit FAILED
+EXIT 2 1796920203
