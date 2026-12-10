@@ -8,3 +8,5 @@
 {"run_id": "E-0087-full-hybrid", "event": "submitted", "pid": 471179, "host": "163f1ef530de"}
 {"run_id": "E-0087-full-dense", "exp": "E-0087", "event": "launch", "launched": "2026-12-10T06:25:05+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0087/results/logs/E-0087-full-dense.log", "cmd": "rc=0; for x in fp16 w4kv2; do timeout 8280 python $E87/code/dense87.py --arm $x --out $RAW || rc=1; done; (exit $rc)", "code_rev": "ae3faf2938e75c9c", "status": "running"}
 {"run_id": "E-0087-full-dense", "event": "submitted", "pid": 479460, "host": "163f1ef530de"}
+{"run_id": "E-0087-full-hybrid", "event": "end", "status": "done", "rc": 0, "start": 1796878316, "end": 1796894283}
+{"run_id": "E-0087-full-dense", "event": "end", "status": "done", "rc": 0, "start": 1796883905, "end": 1796894350}

@@ -7,3 +7,20 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1241.22it/s]
 [e89] fp16 ready 13s memory_bytes None weights+other 15.3 GiB
+[e85] step 500 active 24 queue 76 maxlen 680 tok 12000 922 tok/s
+[e85] step 1000 active 24 queue 76 maxlen 1180 tok 24000 931 tok/s
+[e85] step 1500 active 24 queue 75 maxlen 1680 tok 36000 911 tok/s
+[e85] step 2000 active 24 queue 75 maxlen 2180 tok 48000 887 tok/s
+[e85] step 2500 active 24 queue 70 maxlen 2680 tok 60000 858 tok/s
+[e85] step 3000 active 24 queue 69 maxlen 3180 tok 72000 832 tok/s
+[e85] step 3500 active 24 queue 66 maxlen 3680 tok 84000 805 tok/s
+[e85] step 4000 active 24 queue 65 maxlen 4180 tok 96000 779 tok/s
+[e85] step 4500 active 24 queue 62 maxlen 4680 tok 108000 755 tok/s
+[e85] step 5000 active 24 queue 58 maxlen 5150 tok 120000 732 tok/s
+[e85] step 5500 active 24 queue 58 maxlen 5650 tok 132000 710 tok/s
+[e85] step 6000 active 24 queue 58 maxlen 6150 tok 144000 690 tok/s
+[e85] step 6500 active 24 queue 55 maxlen 6650 tok 156000 670 tok/s
+[e85] step 7000 active 24 queue 54 maxlen 7150 tok 168000 652 tok/s
+[e85] step 7500 active 24 queue 50 maxlen 7650 tok 180000 634 tok/s
+[e85] step 8000 active 24 queue 48 maxlen 8150 tok 192000 618 tok/s
+[e85] step 8500 active 24 queue 45 maxlen 8585 tok 204000 602 tok/s
