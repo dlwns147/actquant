@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 20:40 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 21:54 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 95 · closed 89 (? 2, abandoned 9, done 42, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 5 · measured GPU-h 512.4 · claims 162 · graveyard 170 · open decisions 30
+Experiments 96 · closed 89 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 10 · measured GPU-h 515.7 · claims 162 · graveyard 170 · open decisions 31
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T22:00 | [E-0091](experiments/E-0091/) | **done** | none /  | Hybrid Qwen3.5-4B (engine93hq, KIVI+Hadamard, our AWQ W4) countdown 8k n=80 FP minus arm: W4+KV2+PACE48 +.338, W4+KV3 +.263, W4+KV4 +.287; 69-80% capped vs ~50… |
 | 2026-12-10T20:45 | [E-0095](experiments/E-0095/) | **done** | promote (… / hold | Audit: four-model table governs -> HOLD/claim pattern fails (2B HARM only). Blocking D: machine rows check only 2B and dense 4B. Nonblocking V: downstream reca… |
 | 2026-12-10T20:35 | [E-0095](experiments/E-0095/) | **done (audit…** | promote /  | Our AWQ (asym clip, q/k unclipped) minus AWQ-only, GSM8K n=300 think 16K: Qwen3.5-4B +0.043 NO HARM; Qwen3.5-2B -0.083 [-0.14,-0.027] HARM; Qwen3-4B 0.000 NO H… |
 | 2026-12-10T19:55 | [E-0093](experiments/E-0093/) | **** |  /  | engine93hq W4+KV4: all flags True, step-1 gap median .39, B50 32K 432 tok/s eager / 476 graph (1.4-1.6x hybrid90 HF 306), peak 27.1 vs layout 26.8 GiB. kv3 265… |
@@ -123,7 +124,8 @@ Experiments 95 · closed 89 (? 2, abandoned 9, done 42, done (engineering; accep
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsac… |  | small (score + reuse of the E-0089 knapsack / grid code on engine93 packed) | ✓ | ✓ | running | – | – | 21 (1 running) |
+| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long t… | per KV arm, accuracy difference FP minus arm on the 200 E-0… | small (runner wiring of engine93hq onto E-0090's MATH thinking protocol; executor sonnet). | ✓ | – | – | – | – | 4 |
+| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsac… |  | small (score + reuse of the E-0089 knapsack / grid code on engine93 packed) | ✓ | ✓ | running | – | – | 27 (5 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
@@ -307,11 +309,12 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | – | – | – | 0.05 |
 | [E-0095](experiments/E-0095/) | E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Q… | done | promote | fail (hold) | 9.65 |
-| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knaps… | – | – | – | 21.88 |
-| [E-0093](experiments/E-0093/) | E-0093 — do quantized results change with batch size, and why? (validity probe;… | – | – | – | 23.82 |
+| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knaps… | – | – | – | 22.25 |
+| [E-0093](experiments/E-0093/) | E-0093 — do quantized results change with batch size, and why? (validity probe;… | – | – | – | 24.11 |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV pa… | – | – | – | 0.00 |
-| [E-0091](experiments/E-0091/) | E-0091 — at long input (>= 16K), does the quantization damage grow with output … | – | – | – | 4.50 |
+| [E-0091](experiments/E-0091/) | E-0091 — at long input (>= 16K), does the quantization damage grow with output … | done | none | – | 7.11 |
 | [E-0090](experiments/E-0090/) | E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equa… | partial | – | – | 18.30 |
 | [E-0089](experiments/E-0089/) | E-0089 — Q-019 stage 2 (dense): baseline table for long reasoning at equal memo… | done | none | fail (unscorable) | 8.01 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the project AWQ clip… | – | – | – | 0.00 |

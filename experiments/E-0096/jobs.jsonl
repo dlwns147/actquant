@@ -1,0 +1,12 @@
+{"run_id": "E-0096-smoke-g5", "exp": "E-0096", "event": "launch", "launched": "2026-12-10T21:52:18+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0096/results/logs/E-0096-smoke-g5.log", "cmd": "bash $E96/code/smoke.sh fp kv2p", "code_rev": "72f5fbc4a15021dd", "status": "running"}
+{"run_id": "E-0096-smoke-g5", "event": "submitted", "pid": 697951, "host": "163f1ef530de"}
+{"run_id": "E-0096-smoke-g7", "exp": "E-0096", "event": "launch", "launched": "2026-12-10T21:52:18+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0096/results/logs/E-0096-smoke-g7.log", "cmd": "bash $E96/code/smoke.sh kv4 kv3", "code_rev": "72f5fbc4a15021dd", "status": "running"}
+{"run_id": "E-0096-smoke-g7", "event": "submitted", "pid": 697977, "host": "163f1ef530de"}
+{"run_id": "E-0096-smoke-g5", "event": "end", "status": "killed", "note": "2-item smoke file; killed by PI-executor, relaunched as -b"}
+{"run_id": "E-0096-smoke-g7", "event": "end", "status": "killed", "note": "same"}
+{"run_id": "E-0096-smoke-g5b", "exp": "E-0096", "event": "launch", "launched": "2026-12-10T21:52:54+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0096/results/logs/E-0096-smoke-g5b.log", "cmd": "bash $E96/code/smoke.sh fp kv2p", "code_rev": "b2ad9a1690776a16", "status": "running"}
+{"run_id": "E-0096-smoke-g5b", "event": "submitted", "pid": 698790, "host": "163f1ef530de"}
+{"run_id": "E-0096-smoke-g7b", "exp": "E-0096", "event": "launch", "launched": "2026-12-10T21:52:54+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0096/results/logs/E-0096-smoke-g7b.log", "cmd": "bash $E96/code/smoke.sh kv4 kv3", "code_rev": "b2ad9a1690776a16", "status": "running"}
+{"run_id": "E-0096-smoke-g7b", "event": "submitted", "pid": 698816, "host": "163f1ef530de"}
+{"run_id": "E-0096-smoke-g7b", "event": "end", "status": "done", "rc": 0, "start": 1796939574, "end": 1796939662}
+{"run_id": "E-0096-smoke-g5b", "event": "end", "status": "done", "rc": 0, "start": 1796939574, "end": 1796939674}

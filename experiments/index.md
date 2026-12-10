@@ -90,9 +90,9 @@
 - E-0088 · cancelled · E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the project AWQ clipping hurt, and does … · ESTIMAND MISSING
 - E-0089 · done · E-0089 — Q-019 stage 2 (dense): baseline table for long reasoning at equal memory, Qwen3-8B (measur… · ESTIMAND MISSING
 - E-0090 · partial · E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equal KV memory, Qwen3.5… · ESTIMAND MISSING
-- E-0091 · running · E-0091 — at long input (>= 16K), does the quantization damage grow with output length? (measurement… · ESTIMAND MISSING
+- E-0091 · done · E-0091 — at long input (>= 16K), does the quantization damage grow with output length? (measurement… · ESTIMAND MISSING
 - E-0092 · running · E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV path (engineering feas… · ESTIMAND MISSING
 - E-0093 · running · E-0093 — do quantized results change with batch size, and why? (validity probe; user 2026-12-10) · ESTIMAND MISSING
 - E-0094 · running · E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knapsack / grid at equal … · ESTIMAND MISSING
 - E-0095 · done · E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Qwen3.5-4B property? · ESTIMAND MISSING
-| E-0096 | Hybrid stage-2 table on the settled stack (KIVI+Hadamard, our AWQ W4), Qwen3.5-4B MATH 32K | running |
+- E-0096 · - · Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking with KIVI + Hadamard a… · per KV arm, accuracy difference FP minus arm on the 200 E-0090 items (paired), and its change against

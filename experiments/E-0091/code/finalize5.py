@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import score5 as S
 ap = argparse.ArgumentParser(); ap.add_argument('--raw', required=True); ap.add_argument('--res', required=True); ap.add_argument('--items', default='r5')
 ap.add_argument('--boot', type=int, default=4000); a = ap.parse_args(); os.makedirs(a.res, exist_ok=True)
-FP = dict(dense='fp16', hybrid='fp'); ARMS = dict(dense=['fp16', 'w4kv4', 'w4kv2', 'knap5.155', 'grid5.155'], hybrid=['fp', 'kv4', 'kv2'])
+FP = dict(dense='fp16', hybrid='fp'); ARMS = dict(dense=['fp16', 'w4kv4', 'w4kv2', 'knap5.155', 'grid5.155'], hybrid=['fp', 'w4kv4', 'w4kv2pace'])
 rng = np.random.default_rng(91092)
 items = {}
 for m in ('dense', 'hybrid'):

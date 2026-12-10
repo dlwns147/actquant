@@ -1,4 +1,5 @@
 # Observations no account explains (process/observations.md; PI; scouts read this, never the records)
+- 12-10 E-0091 hybrid Qwen3.5-4B with Hadamard-rotated KIVI and our AWQ W4 (packed engine93hq), countdown 8k non-thinking: W4+KV4 still loses .287 to FP (KV3 .263, KV2+PACE .338), 69-80% of items hit the 9,216 cap vs ~50% FP: rotation does not stop the length drift on this task; on html_to_tsv 2k KV3/KV4 stay near FP.
 - 12-10 E-0091 dense knap5.155 pick (engine93sp3) on countdown 8k non-thinking: 77/80 items answered in ~39 tokens with no search trace, all wrong (fp16 .472 with search traces; w4kv2 .056 by capped loops); grid5.155 hits the cap on 77/80. Two picks at the same memory fail by opposite length modes (too short vs too long).
 - 12-10 E-0091 (Qwen3-8B dense, packed engine93s, KIVI+Hadamard): countdown 8k n=72 fp16 .472 / W4KV4 .333 / W4KV2 .056, cap .444 / .625 / .792; html_to_tsv 2k n=16 .417 / .401 / .167, KV2 cap .688. KV2 failures = repetition loops (2k) and unfinished search traces (8k); W4KV4 loses on 8k but not on 2k.
 

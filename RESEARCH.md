@@ -11,7 +11,7 @@ Updated: 2026-12-10 11:35
 - T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- E-0091 rev 6 LOCKED: dense uniform rest ended (r8-g5 ok; r7-g4 exit 1 after fp16 done) -> rows built (B countdown 8k: fp16 .472, W4KV4 .333, W4KV2 .056; KV2 = loops / unfinished); knap/grid lanes done -> exec_9 (pid 643315) builds rows; hybrid FP done (A .418, B .525); hybrid W4 all done -> exec_12 rows + finalize (cell A partial: kv2p .244, kv3 .379, kv4 .384 vs FP .418); rows script code/hybrid_q_rows.py when ends; hybrid waits engine93hp PASS.
+- E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
 - E-0096 (rotated hybrid stage-2 table, MATH 32K, engine93hq): review_1 + exec_1 (GPUs 5/7) in parallel.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
