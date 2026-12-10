@@ -87,3 +87,8 @@
 {"run_id": "E-0094-x7prog", "event": "submitted", "pid": 703880, "host": "163f1ef530de"}
 {"run_id": "E-0094-x6m3", "status": "done", "rc": 0, "start": 1796936101, "end": 1796941384}
 {"run_id": "E-0094-x7prog", "status": "done", "rc": 0, "start": 1796940561, "end": 1796942632}
+{"run_id": "E-0094-x6m2", "status": "done", "rc": 0, "start": 1796936101, "end": 1796944736}
+{"run_id": "E-0094-x6m1", "status": "done", "rc": 0, "start": 1796936101, "end": 1796944930}
+{"run_id": "E-0094-x6m4", "status": "done", "rc": 0, "start": 1796936101, "end": 1796945688}
+{"run_id": "E-0094-x8c4", "exp": "E-0094", "event": "launch", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c4.log", "cmd": "bash code/lane94m.sh 4 T24c_knap_long T24c_knap T24c_grid T24c_uniform T24c_knap_short", "note": "Q-040 T24c extension", "status": "running"}
+{"run_id": "E-0094-x8c4", "event": "submitted", "pid": 709166, "host": "163f1ef530de"}
