@@ -216,4 +216,10 @@ step A's findings, (c) batch-invariant GEMM / RMSNorm / softmax (try the open ba
 fixed-tile torch ops; say what you used). Verify the acceptance test (dense Qwen3-8B, fp16 and W4+KV2, fake and packed
 paths, 8 mixed-length prompts, batch 1 / 8 / 24, bitwise identical logits through a 1,024-token greedy continuation),
 then measure throughput vs the current engine at batch 24, 16K. report.md: what passed, numbers, how to run an arm with
-the fixed engine. Cap: 4 GPU-h.
+the fixed engine. (cap: see end)
+Also (hybrid, from step A): (d) a fixed copy of the hybrid quantized cache (e61 / hybrid90 path) whose KIVI K groups,
+residual window and PACE rounding counter are computed per row from the row's own positions (pads excluded), verified
+bitwise against the same row run alone (H4 test) — keep left padding otherwise. Then (e) the Q-023 check: with the
+fixed hybrid code, run E-0090's KV2 and KV4 arms on its first 50 items at B = 50 (same seeds, cap 32K) on one empty GPU
+and write the paired comparison vs E-0090's padded rows for those items (accuracy, cap rate, 95% intervals). Order:
+(a), (b), (d) first (no big GPU), then the dense acceptance test, then (e). Cap: 7 GPU-h.
