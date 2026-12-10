@@ -12,7 +12,7 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Long-context: E-0091 rev 6 (engines only: dense engine93 packed, hybrid engine93hp; review_6 running) exec_3 (pid 559536) dense uniform arms on GPUs 2,4; knap/grid wait s6 PASS; hybrid waits step 8. E-0093 exec_6 fixes s7lane (triton jit-from-string bug) on GPU 1.
-- E-0095 (user 22:00 KST: clip harm hybrid-only or model-only?): prereg + review_1 running; Qwen3.5-4B/2B vs Qwen3-4B/1.7B, BF16 / AWQ-only / ours, weights only, GSM8K think 16K, n=200; needs GPUs (next free).
+- E-0095 (user: clip harm hybrid-only or model-only?): LOCKED (review_1 fixed), exec_1 builds 4 models x {AWQ-only, ours}; waits for a free GPU; n=300 per pilot.
 - E-0093: dense engine93x bitwise B 1/8/24/128 PASS incl. 3-bit + mixed (s6), but 101 tok/s at B24 16K (2.5x slower than engine85) -> exec_7 speed round (GPUs 5,6). Hybrid: exec_6 fixes s7 (GPU 1); exec_5 builds engine93hp (packed+Hadamard).
 - D-055 (user): dense ALWAYS uses the KIVI packed kernel from now on -> E-0093 next round builds the batched packed dense engine (varlen, per-layer bits, batch-invariant).
 - D-053 (user): keep real generation, make it fast. E-0092 (vLLM) cancelled by D-055 (Q-024).
