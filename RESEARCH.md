@@ -23,7 +23,6 @@ Updated: 2026-12-10 11:35
   - E-0090 hybrid stage-2: phase A (fp/kv4/kv3/kv2 x200, GPUs 0,3,7, ends ~01:30-02:30 KST) = no-rotation reference; phase B STOPPED (Q-028, D-058 KIVI+Hadamard). Rotated hybrid table re-runs on engine93hp after E-0093 step 8 (exec_5, pid 553949).
   - E-0089 DONE 11:15 (dense, 200 MATH, 16K): fp16 93.0; W4KV4 91.0, W4KV3 90.0, W4KV2 89.5; @5.155 GiB knap 82.5 / grid 78.5, loss = unfinished thinking (finished-in-all 94 vs 97). audit_1 FAIL (picks 9 MiB over budget: prompt reservation omitted; upper tiers not run) -> within +1% tolerance (D-056) -> T_lo numbers stand, Q-025r. Stage 3 = E-0094 prereg DRAFT (knapsack + whole-trace dNLL on 16K fp16 traces vs knap/grid/short-trace ablation, batch 1 + batch 24 tiers, engine93 packed) -> review next. E-0093 exec_3 (pid 535735): per-layer packed bits, 3-bit, varlen batching, cost. E-0094: p1 numbers in (tiers T1 5.39, T24a 18.49, T24c 14.13 GiB; engine93s; branch (i) ~32 GPU-h); review_3 running; then add pruning to the space (D-060, Q-030r) -> lock -> exec. E-0093 exec_8 (pid 598120): pruning + groups in engine93sp; E-0091 knap7/grid344 run on it. Task set proposed to user (CHARTER 12-10, from E-0091 p3).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
-- Open claims under test: none. Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 
 ## Queue
 - (empty: every adopted claim is running or closed)
