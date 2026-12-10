@@ -1,6 +1,61 @@
-status: running        # call 2 (step 5): fixes (a)-(d) written and unit-verified; dense acceptance jobs running on GPU 5; throughput + (e) queued in lane E-0093-lane (waits for a GPU of E-0090 phase A)
+status: running        # call 3 (step 6): engine93x written (mixed per-layer K/V bits, 3-bit packed, fp-mode fix); CPU tests U1 + (d) PASS; GPU tests (kernel U2/U3, acceptance, cost) queued in detached lane E-0093-s6lane (no empty GPU during the call). Call-2 lane E-0093-lane still waiting.
 
 # Report E-0093
+
+## Step 6 (call 3, user D-055 / D-038): packed engine for mixed-bit allocation searches
+New file `code/engine93x.py`. It is a copy of engine93; engine93.py is untouched because E-0093-lane uses it.
+
+**What changed**
+- (a) **Per-layer, per-K / per-V bits.** engine93 already read `kc.k_bits[l]` / `kc.v_bits[l]` per layer. The kernel takes the bits as compile-time constants, so each (K bits, V bits) pair gets its own compiled kernel. New helper `set_kv_bits(model, kbits, vbits)` sets 36-entry lists on the model's kivi_config, any mix of {2, 3, 4, 8}. Group size stays 128.
+  - Batch invariance carries over from call 2: there are no new reductions, the split is still by absolute position, and every op still runs on MF = 32 rows. This still has to be confirmed on GPU (U3 and the acceptance run, below).
+- (b) **3-bit packing (HQQ-style: 10 codes per int32, top 2 bits unused).** Exact layout for every bit width:
+  - **K:** codes are packed along tokens inside each 128-token block. Block j holds WPK = ceil(128 / PF) words (PF = 32 // bits). Local position p goes to word `j*WPK + p // PF` at shift `(p % PF) * bits`.
+  - **V:** codes are packed along channels per token, WPV = ceil(128 / PF) words.
+  - A 128-token K block (the quantization unit) never shares a word with another block, so a write is never a read-modify-write.
+  - For 2 / 4 / 8 bits, WPK = 128 / PF, so the words are **bitwise identical to engine93's layout** (U1). For 3 bits, WPK = WPV = 13 (130 slots for 128 codes).
+  - Quantization is `quant_codes`, the arithmetic of `kivi_packed.quantize_and_pack_last_dim` without the packing. The kernel change is the address and shift formula only.
+- (c) **Variable-length continuous batching with per-item caps.** This already existed in engine93: per-item `cap`, `alloc(B, Tmax)` with Tmax rounded to 512, and B > 32 run as 32-row slices. Added: optional per-item `force` tokens (teacher forcing, used by the tests).
+  - Checked for B = 24 / 128 with refilled fillers (acceptance, queued) and for B = 24 / 64 / 128 at a 16K cap (bench, queued).
+- (d) **Test-script bug fixed.** engine93x fp mode no longer changes the shared kivi_config in `__init__`. It applies `residual_length = 1e9` / `enable_think = False` only inside `prefill` and restores them afterwards.
+
+**Results so far (CPU)**
+- **U1 PASS** (`results/unit/unit93x_cpu.json`, log `results/logs/unit93x_cpu.log`). Setup: bits {2, 3, 4, 8} × groups {32, 128}.
+  - Unpacking the words returns the codes exactly in all 8 cases. The 3-bit case uses 13 words per 128.
+  - For bits 2 / 4 / 8, the words, scales and minimums equal `quantize_and_pack_last_dim` bitwise (6 / 6).
+- **U2 / U3: not run on CPU.** The Triton interpreter (`TRITON_INTERPRET=1`, triton 3.6.0) fails on the kernel's scalar loop bound (`range(t_lo, t_hi, BN)` with `t_hi` from a load: "only 0-dimensional arrays can be converted to Python scalars"). They run first in the GPU lane (`unit93x.py --device cuda`). The lane stops if they fail.
+- **(d) PASS** (`results/unit/dfix93x.json`). Test: build an fp engine, then an engine85 Engine in the same process (mock model).
+  - engine93x: kivi_config unchanged, and engine85 constructs.
+  - Old engine93: it changes `residual_length` 128 → 1e9 and `enable_think` True → False, and engine85 then fails its assert. This reproduces the call-2 bug.
+
+**GPU tests: queued, not run.** No GPU was empty during this call. At 11:15 UTC all 8 GPUs had processes, using 24–79 GB each. Detached lane **E-0093-s6lane** (pid 538128, `code/lane93x.sh`, code_rev c1ccfb58):
+- **GPU choice.** It waits for a GPU with no compute process and < 1 GiB used, at two checks 300 s apart. It never takes the GPU held by E-0093-lane, and it avoids 0 / 3 / 7 until that lane has taken its GPU.
+- **Steps:**
+  1. `unit93x.py --device cuda` (U2: mixed layers (3,3) (2,4) (8,2) (4,8), packed kernel vs an fp64 reference; U3: alone vs batch bitwise).
+  2. `accept93x.py --cfg mixA` then `--cfg mixB`, with B = 1 / 8 / 24 / 128.
+  3. `bench93x.py`.
+  4. `accept93d.py --arm fp16 --engines e93:fp,e85` (the engine85 fp16 baseline leg, in one process with the fix).
+- **Outputs** go to `results/s6/`. Estimated ≈ 2.5 GPU-h.
+- **Acceptance design** (`code/accept93x.py`): 8 prompts, the same as call 2.
+  - The fake path runs at B = 1, greedy, 1,024 tokens, and keeps every logits row.
+  - The packed path runs at B = 1 / 8 / 24 / 128 with the test rows **forced to the fake tokens**, so all runs see the same inputs.
+  - Per step it records a 64-bit checksum (bitwise test across B), argmax and top-2. At B = 1 it also records packed vs fake: max |logit gap| over the vocab, argmax agreement, and the margins at each disagreement.
+  - Configs (`code/accept93x_cfgs.py`): mixA K = [4,2,8,4,2,4]×6, V = [2,4,2,8,4,2]×6; mixB (3-bit) K = [3,4,2,3,8,3]×6, V = [3,2,4,3,3,8]×6. Weights W4 (AWQ table), group 128.
+- **Cost design** (`code/bench93x.py`): Tmax = 256 + 16,384 (16K generation cap).
+  - Packed runs: w4kv4, w4kv2 and mixB at B = 24 / 64 / 128. engine85 fake w4kv2 runs at B = 24.
+  - Decode tok/s and peak memory are read at contexts 1K / 8K / 16K.
+  - From these: GPU-h per 100 MATH items ≈ 100 × 5,000 / tok/s at the mean context (prompt + ≈ 2.5K) / 3,600 at full batch. This is not computed yet: it needs the bench numbers.
+
+**How to run a mixed-bit arm (dense, packed)**
+```
+cd /SSD/actquant_rloop/work/search_tf5; source /SSD/actquant_rloop/work/rloop/experiments/E-0093/code/env.sh
+# in the runner (as run89.py, with engine93x):
+import engine85 as E85, engine93x as X
+ev, cfg = E85.build_ev(); model = ev.sample(E85.arch_of('w4kv4', cfg['linear']))      # or the arm's own W arch
+X.set_kv_bits(model, kbits, vbits)            # 36 + 36 ints in {2,3,4,8}; group 128; no ThinK pruning in packed mode
+eng = X.Engine(model, mode='packed'); eng.alloc(B, max_prompt + cap + 16)
+eng.run(items, cap, greedy, seed, on_done)    # item['cap'] = per-item cap (<= 16K), continuous batching, B > 32 in 32-row slices
+```
+Bits must be in {2, 3, 4, 8}. With group 128 and sink 8, the first 128 K tokens stay FP (`fk = 128`), as in engine93.
 
 ## Summary (call 2, step 5 — user D-054: solve it in our engine)
 - **Fixed dense engine `code/engine93.py`** (a batch-invariant copy of engine85; engine85 itself is untouched). It has three modes: `fp`, `fake` (engine85's fake-quant rule) and `packed` (real 2 / 4 / 8-bit KIVI storage).
@@ -17,18 +72,39 @@ status: running        # call 2 (step 5): fixes (a)-(d) written and unit-verifie
   - **H5 PASS:** the instrumented PACE rounding hits (layer, own position) in the batch equal the row's alone run (15 / 15 / 18 / 21 hits).
   - H1 (pad id) and H2 (other rows) stay bitwise.
   - H3 end to end, quantized arm, alone vs batch: logits relative difference is **0.0098–0.0113**. The BF16 arm is 0.0088–0.0099; before the fix it was 0.029–0.033. The stored K / V still differ (max abs 2.1–2.3; relative 0.04–0.08 vs BF16's 0.002–0.007), including the 0-pad row. These are 2-bit code flips caused by the BF16-level numeric differences, which now also include prefill pieces split at the other rows' PACE boundaries. They are not a grid mismatch: H4 shows the grid is identical.
-- **Dense acceptance test** (`code/accept93.py`: Qwen3-8B, 8 MATH prompts of length 33–499, greedy 1,024 tokens, no stop, B = 1 / 8 / 24 with B = 24 among 40 fillers that finish and move rows; per-step logits checksum): **running** (see Jobs). Results go to `results/accept/`. Throughput and (e) are not measured yet (lane below).
+- **Dense acceptance test** (`code/accept93.py`). Setup: Qwen3-8B, 8 E-0089 MATH prompts with thinking template, lengths 33 / 51 / 60 / 69 / 80 / 94 / 136 / 499 (so the K-group and V-window boundaries are crossed during decode); greedy, 1,024 tokens, no stop. B = 1 runs each prompt alone, B = 8 runs the 8 together, and B = 24 runs them among 40 fillers with caps 40–900 that finish, move rows and are refilled. Each test step's fp32 logits row is reduced to a 64-bit checksum, plus argmax and top-2. Results in `results/accept/`.
+
+  | engine / path | B1 vs B8 | B1 vs B24 | NaN steps | wall B=1 (8 × 1,024) / B=8 / B=24 (s, 3 jobs sharing gpu5) |
+  |---|---|---|---|---|
+  | **engine93 fp (fp16)** | **bitwise, 8/8 prompts, 1,024/1,024 steps** | **bitwise 8/8** | 0 | 957 / 117 / 171 |
+  | **engine93 fake (W4KV2)** | **bitwise 8/8** | **bitwise 8/8** | 0 | 1,024 / 121 / 148 |
+  | **engine93 packed (W4KV2)** | **bitwise 8/8** | **bitwise 8/8** | 0 | 559 / 71 / 120 (gpu5 shared with E-0091's smoke for part of B = 1) |
+  | engine85 fake (W4KV2, current engine) | not bitwise: 5/8 prompts differ | not bitwise: 8/8 differ | see below | 915 / 116 / 179 |
+  | engine85 fp (fp16) | not run: harness bug, below | | | |
+
+  - **engine85 NaN logits (exec_1's T3 risk, now seen on GPU).** In these runs, engine85 produced all-NaN logits in many test rows from step 1 on. Greedy then emits token id 1 for the rest of the row.
+    - B = 1: 5 of 8 prompts from step 1, and 2 more from steps 286 / 197.
+    - B = 8: 6 of 8.
+    - B = 24: 2 of 8, plus 1 from step 23 and 1 from step 1,020.
+    - Which rows get NaN changes with B and with the process's memory history. engine85 allocates K / V with `torch.empty` (engine85.py:58), and the EFFICIENT SDPA reads the masked tail `[len+1, T)`.
+    - engine93 (zero-initialized buffers, own kernel reading only `[0, len]`) had 0 NaN steps.
+  - **Registered runs are clean.** A read-only scan of every E-0085 raw file (`/SSD/actquant_rloop/E-0085/raw/*.jsonl`, 100 rows each) and of E-0089's raw files written so far (fp16 / w4kv2 / w4kv3 / w4kv4 200 rows; grid_lo 197, knap_lo 196) found **0 rows with a NaN log-prob and 0 rows with ≥ 32 consecutive token-1**. So the NaN cases here come from this test's conditions: buffers reused after `free()` within one process, and 3 processes on one GPU. I did not find them in the registered runs. They remain a latent risk of engine85.
+  - **engine85 numeric non-invariance without NaN.** Prompt 2 (60 tokens) is NaN-free in B = 1 up to step 197 and in B = 24 throughout. Its logits checksums differ from step 1, and its greedy tokens diverge at step 88 (top-1 logit difference 0.25 at the first differing step). This is the kernel-shape effect (GEMM M, SDPA T) that engine93 removes.
+  - engine93 packed vs engine93 fake at B = 1: greedy tokens first differ at steps 233 / 99 / 241 / 120 / 122 / 178 / 160 / 45 (prompts by length 33 … 499). The paths do different arithmetic: packed codes come from raw prefill K / V and rotate q in fp32, while fake applies bf16 rotate / unrotate around each quantization. Neither path depends on the batch.
+  - engine85 vs engine93 at B = 1 (both greedy, NaN-free rows): token streams first differ at steps 342 / 19 / 197 for prompts 0 / 1 / 2. These are different arithmetic paths (SDPA bf16 vs fp32 IEEE attention, M = 1 vs 32 GEMMs), not a batching effect.
+  - Harness bug: in the fp16 process, `engine93.Engine(mode='fp')` sets the shared `kivi_config.residual_length = 1e9` (as engine85's fp mode does). engine85's constructor then failed its `residual_length == 128` assert, so the engine85 fp16 baseline leg did not run (job E-0093-acc-fp16 rc 1 after the engine93 fp leg passed). It is a baseline only; the W4KV2 engine85 leg already shows the non-invariance.
+- **Throughput (batch 24 at 16K, engine85 vs engine93) and (e): not measured in this call.** Both are queued in the detached lane E-0093-lane. It waits for the first GPU of 0 / 3 / 7 released by E-0090 phase A (≈ 16–17 h), then writes `results/bench/{w4kv2,fp16}.json` and `results/hyb/cmp.{json,md}`. Wall times in the table above are not throughput measurements: three jobs shared one GPU.
 
 ## Jobs (this call)
 | run_id | where | what | status at hand-over |
 |---|---|---|---|
 | E-0093-kunit / -kunit2 / -kunit3 | gpu5 | kernel unit test (the first two failed on test-script bugs: shared memory → `num_stages=1`; a list-slicing bug in the test) | done (kunit3 rc 0) |
-| E-0093-acc-w4kv2-e93 | gpu5 | acceptance, W4KV2, engine93 fake + packed, B 1 / 8 / 24 | running |
-| E-0093-acc-w4kv2-e85 | gpu5 | the same with the current engine85 (baseline) | running |
-| E-0093-acc-fp16 | gpu5 | acceptance, fp16, engine93 fp + engine85 | running |
+| E-0093-acc-w4kv2-e93 | gpu5 | acceptance, W4KV2, engine93 fake + packed, B 1 / 8 / 24 | done rc 0 (both bitwise) |
+| E-0093-acc-w4kv2-e85 | gpu5 | the same with the current engine85 (baseline) | done rc 0 |
+| E-0093-acc-fp16 | gpu5 | acceptance, fp16, engine93 fp + engine85 | rc 1: engine93 fp passed and saved; engine85 leg hit the harness bug |
 | E-0093-lane | waits for the first of gpu 0 / 3 / 7 released by E-0090 phase A (end line + < 1 GiB) | `code/lane93.sh`: throughput bench (w4kv2: e85 / e93 fake / e93 packed; fp16: e85 / e93 fp; B × ctx = 24×16K, 24×1K, 1×16K, 1×1K) → hybrid smoke (2 items, cap 2048) → (e) hybrid93 kv2 then kv4, E-0090 shard 0, B = 50, cap 32K → cmp93 vs E-0090's padded kv2_s0 / kv4_s0 | waiting (pid in jobs.jsonl) |
 
-Note: the three acceptance jobs share GPU 5 (my own jobs only). The brief reserves 5 / 6 for E-0091 after E-0089 ends (~11:30). These jobs should end around then, and none of them restarts on GPU 5.
+Note: the three acceptance jobs shared GPU 5 (10:38–11:13 UTC). E-0091's run5d smoke also ran on GPU 5 from 10:49 (exec_p2 note above) while they were there. All E-0093 jobs on GPU 5 have ended; none will restart there.
 
 ## How to run an arm with the fixed engine
 - Dense: same as run89.py, with `import engine93 as G` and `G.Engine(model, mode='fake' | 'packed' | 'fp')`. The `Engine.run` signature is engine85's, plus an optional per-item `cap`. Environment: `source experiments/E-0093/code/env.sh` (E-0089 env + E-0093/code first, `CUBLAS_WORKSPACE_CONFIG=:4096:8`), cwd = search_tf5. `E93_MF` sets the fixed row count; default 32, and B ≤ 32 is one slice. Packed mode needs no ThinK pruning and bits in {2, 4, 8}.
@@ -116,10 +192,35 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 ```
 (Wrap with the START / EXIT stamps and add jobs.jsonl lines per rules 4-6 when launched detached.) The key reading is dense T3 on GPU. If NaN tails also poison the EFFICIENT kernel, zero-initialize the buffers (`torch.zeros` at engine85.py:58), or zero the tail in move(), before trusting B > 1 and B = 1 runs alike.
 
+## Probe p2 (exec_p2, 2026-12-10 10:51 UTC): blocked, not run
+GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
+
 ## Calls
+- 2026-12-10 · call 3 (exec_3, step 6).
+  - Wrote `code/engine93x.py`, `code/unit93x.py`, `code/dfix93x.py`, `code/accept93x.py`, `code/accept93x_cfgs.py`, `code/accept93d.py`, `code/bench93x.py` and `code/lane93x.sh`.
+  - Ran U1 and (d) on CPU: `results/unit/unit93x_cpu.json`, `results/unit/dfix93x.json`, logs `results/logs/{unit93x_cpu,dfix93x_cpu}.log`.
+  - Launched the detached lane E-0093-s6lane (jobs.jsonl lines added).
+  - Nothing outside experiments/E-0093 changed. GPU-h used in this call: 0 (the lane estimate is ≈ 2.5).
+  - The brief's rule text names E-0086; I followed "This call" (E-0093).
+  - Code hash: `c1ccfb5810195c55e26914d4ffab7fd28907860170953789b7a7be9062c4c922`.
+- 2026-12-10 · call 2 (exec_2, step 5).
+  - Wrote fixes (a)–(d): `code/engine93.py`, `code/fixhybrid93.py`, `code/hybrid93.py`.
+  - Tests: `code/kunit93.py` (GPU), `code/test_hybrid93.py` (CPU), `code/accept93.py` (GPU, 3 jobs).
+  - Throughput and (e) are queued in the detached lane `code/lane93.sh` (`code/bench93.py`, `code/cmp93.py`).
+  - Launch helpers: `code/job.sh`, `code/env.sh`, `code/env_hybrid.sh`.
+  - Results: `results/unit/{kunit93.json,hybrid93_cpu.json}`, `results/accept/*.json`, `results/logs/*`; `jobs.jsonl` and `report.md` updated.
+  - Nothing outside experiments/E-0093 changed. Run-time outputs go to `/SSD/actquant_rloop/E-0093/{raw,triton}`.
+  - The prompt's rule text names E-0086; I followed its "This call" section (E-0093), which matches the file's location.
+  - GPU-h so far: ≈ 0.9 (gpu5, 3 acceptance jobs ≈ 20–30 min each + unit tests). Lane estimate ≈ 2.6 GPU-h.
 - 2026-12-10 · call 1 (exec_1): step A code trace (dense engine85, hybrid90 / e61 / StateQuant patch / transformers Qwen3.5 padding), step B question-1 CPU unit tests. Files: `code/test_dense.py`, `code/test_hybrid.py`, `results/unit/dense_cpu.json`, `results/unit/hybrid_cpu.json`, `results/logs/test_dense_cpu.log`, `results/logs/test_hybrid_cpu.log`, `report.md`. Nothing outside experiments/E-0093 changed. GPU-h used: 0.
 
+- 2026-12-10 · exec_p2: probe p2 blocked (GPU 5 occupied, E-0091 job on it); nothing launched, 0 GPU-h. Files: `results/probes/p2.md`, `report.md`.
+
 ## Breakdown and outputs
+- Step 5 acceptance: there is no score metric. The breakdown is per prompt (8 lengths) × B (1 / 8 / 24) × path; checksums, argmax and top-2 for every step are in `results/accept/*.json`.
+  - Failure types: engine85 NaN rows (all-NaN logits, argmax token id 1 repeated to the cap): 7 / 6 / 4 of 8 prompts at B = 1 / 8 / 24, counting late onsets. engine93: none.
+  - Real example (engine85, B = 1, the 69-token prompt): argmax at steps 1–5 = [1, 1, 1, 1, 1], top-2 logits NaN at all 1,023 decode steps. The same prompt at B = 24: [198, 32313, 11, 1077, 752], with finite logits throughout. engine93 at B = 1 / 8 / 24 gives identical checksums on all 1,024 steps.
+  - The hybrid (e) comparison will add accuracy, cap rate and output examples once the lane runs.
 Per row (sequence length / pad count) and per tensor in the tables above. No generated text: decoding was teacher-forced on random-weight models, so tokens carry no meaning. Signals recorded: raw logits per step and per row (compared bitwise and by max abs / relative difference), stored K / V, GDN recurrent and conv states.
 
 ## Deviations from the prereg
@@ -129,6 +230,12 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - PACE was calibrated on 2 × 1024 random tokens (registered runs: wikitext 8 × 2048).
 
 ## Problems / what a fix round needs
+- Call 2 / step 5, open items:
+  1. (done: packed acceptance passed.)
+  2. Throughput and (e) are waiting for a GPU (lane).
+  3. The engine85 fp16 baseline leg did not run (harness bug; rerun with engine85 constructed before any engine93 'fp', or in its own process).
+  4. engine85's `torch.empty` NaN-tail risk is real on GPU (seen here). Registered runs show no sign of it, but runs that continue on engine85 should zero the buffers, or move to engine93.
+  5. Hybrid: after the fix, numeric noise still flips 2-bit codes alone vs batch. That is expected and sits at the BF16 level of the logits. Hybrid fixed copy supports uniform arms only.
 - Hybrid (E-0090 quantized arms): sequences in a left-padded batch get a different KIVI group grid, residual window and PACE rounding schedule than alone. Each depends on how much padding the row gets, which depends on the longest prompt in its shard. Fix options:
   1. Per-row offsets: groups and window from each row's own first real position. Sess90.quant_kv needs per-row `d0` / target, and statequant needs `set_positions`-style per-row counters starting at the first real token.
   2. Length bucketing so no row has padding.
@@ -137,5 +244,11 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - Dense: GPU check of the NaN-tail risk (above).
 
 ## Cleanup
+- Call 3: deleted nothing. No temporary files were made: runs used PYTHONDONTWRITEBYTECODE, and the interpreter run wrote no cache. Kept the CPU test logs and JSONs (cited above). Left running on purpose: lane E-0093-s6lane (pid 538128). It holds no GPU until one is empty, and it writes `results/s6/`.
+- Call 2: deleted nothing. Kept:
+  - `/SSD/actquant_rloop/E-0093/triton` (Triton cache; running jobs use it, small);
+  - `/SSD/actquant_rloop/E-0093/raw` (the lane's outputs; empty now);
+  - all code / results / logs (cited).
+  - Failed unit-test logs (`E-0093-kunit.log`, `-kunit2.log`) are kept: they record the shared-memory fix.
 - Deleted: nothing (no temporary files, caches or environments were created; PYTHONDONTWRITEBYTECODE=1, no __pycache__).
 - Left on purpose: code/, results/unit/*.json, results/logs/*.log (cited above).

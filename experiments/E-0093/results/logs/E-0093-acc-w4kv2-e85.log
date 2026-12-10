@@ -25,3 +25,22 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 500 active 1 queue 0 maxlen 593 tok 500 10 tok/s
 [e93] step 1000 active 1 queue 0 maxlen 1093 tok 1000 10 tok/s
 [e93] endpoint: 1023 steps 1023 tokens 101s
+[e93] step 500 active 1 queue 0 maxlen 635 tok 500 10 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1135 tok 1000 10 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 103s
+[e93] step 500 active 1 queue 0 maxlen 998 tok 500 10 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1498 tok 1000 11 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 95s
+[acc] w4kv2 e85_fake B=1 915s 8192 tokens
+[e93] step 500 active 8 queue 0 maxlen 998 tok 4000 71 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 1498 tok 8000 71 tok/s
+[e93] endpoint: 1023 steps 8184 tokens 116s
+[acc] w4kv2 e85_fake B=8 116s 8192 tokens
+[e93] step 500 active 24 queue 14 maxlen 716 tok 12000 199 tok/s
+[e93] step 1000 active 17 queue 0 maxlen 1079 tok 23216 198 tok/s
+[e93] step 1500 active 3 queue 0 maxlen 1360 tok 27652 170 tok/s
+[e93] endpoint: 1661 steps 28026 tokens 179s
+[acc] w4kv2 e85_fake B=24 179s 28074 tokens
+[acc] w4kv2 e85_fake {"B1_vs_B8": false, "B1_vs_B24": false}
+[acc] done 1233s
+EXIT 0 1796900353

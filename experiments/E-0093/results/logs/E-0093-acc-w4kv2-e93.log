@@ -23,3 +23,59 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 1000 active 1 queue 0 maxlen 1079 tok 1000 8 tok/s
 [e93] endpoint: 1023 steps 1023 tokens 121s
 [e93] step 500 active 1 queue 0 maxlen 593 tok 500 9 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1093 tok 1000 9 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 116s
+[e93] step 500 active 1 queue 0 maxlen 635 tok 500 9 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1135 tok 1000 10 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 102s
+[e93] step 500 active 1 queue 0 maxlen 998 tok 500 9 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1498 tok 1000 9 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 118s
+[acc] w4kv2 e93_fake B=1 1024s 8192 tokens
+[e93] step 500 active 8 queue 0 maxlen 998 tok 4000 67 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 1498 tok 8000 67 tok/s
+[e93] endpoint: 1023 steps 8184 tokens 121s
+[acc] w4kv2 e93_fake B=8 121s 8192 tokens
+[e93] step 500 active 24 queue 14 maxlen 716 tok 12000 228 tok/s
+[e93] step 1000 active 17 queue 0 maxlen 1079 tok 23216 224 tok/s
+[e93] step 1500 active 3 queue 0 maxlen 1360 tok 27652 201 tok/s
+[e93] endpoint: 1661 steps 28026 tokens 148s
+[acc] w4kv2 e93_fake B=24 148s 28074 tokens
+[acc] w4kv2 e93_fake {"B1_vs_B8": true, "B1_vs_B24": true}
+[e93] step 500 active 1 queue 0 maxlen 532 tok 500 13 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1032 tok 1000 14 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 73s
+[e93] step 500 active 1 queue 0 maxlen 550 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1050 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 69s
+[e93] step 500 active 1 queue 0 maxlen 559 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1059 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 69s
+[e93] step 500 active 1 queue 0 maxlen 568 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1068 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 70s
+[e93] step 500 active 1 queue 0 maxlen 579 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1079 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 69s
+[e93] step 500 active 1 queue 0 maxlen 593 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1093 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 70s
+[e93] step 500 active 1 queue 0 maxlen 635 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1135 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 70s
+[e93] step 500 active 1 queue 0 maxlen 998 tok 500 15 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1498 tok 1000 15 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 70s
+[acc] w4kv2 e93_packed B=1 559s 8192 tokens
+[e93] step 500 active 8 queue 0 maxlen 998 tok 4000 114 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 1498 tok 8000 116 tok/s
+[e93] endpoint: 1023 steps 8184 tokens 71s
+[acc] w4kv2 e93_packed B=8 71s 8192 tokens
+[e93] step 500 active 24 queue 14 maxlen 716 tok 12000 316 tok/s
+[e93] step 1000 active 17 queue 0 maxlen 1079 tok 23216 311 tok/s
+[e93] step 1500 active 3 queue 0 maxlen 1360 tok 27652 253 tok/s
+[e93] endpoint: 1661 steps 28026 tokens 120s
+[acc] w4kv2 e93_packed B=24 120s 28074 tokens
+[acc] w4kv2 e93_packed {"B1_vs_B8": true, "B1_vs_B24": true}
+[acc] done 2066s
+EXIT 0 1796901186

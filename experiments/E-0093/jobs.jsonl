@@ -15,3 +15,8 @@
 {"run_id": "E-0093-acc-fp16", "event": "submitted", "pid": 527481, "host": "163f1ef530de"}
 {"run_id": "E-0093-lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T10:43:40+00:00", "where": "local:gpu0|3|7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|3|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-lane.log", "cmd": "bash $E93/code/lane93.sh", "code_rev": "7616fb009a8bb1d1", "status": "running"}
 {"run_id": "E-0093-lane", "event": "submitted", "pid": 529765, "host": "163f1ef530de"}
+{"run_id": "E-0093-acc-w4kv2-e85", "event": "end", "status": "done", "rc": 0, "start": 1796899113, "end": 1796900353}
+{"run_id": "E-0093-acc-fp16", "event": "end", "status": "failed", "rc": 1, "start": 1796899113, "end": 1796900387}
+{"run_id": "E-0093-acc-w4kv2-e93", "event": "end", "status": "done", "rc": 0, "start": 1796899113, "end": 1796901186}
+{"run_id": "E-0093-s6lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T11:20:45+00:00", "where": "local:gpu0|1|2|3|4|5|6|7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s6lane.log", "cmd": "bash $E93/code/lane93x.sh", "code_rev": "c1ccfb5810195c55", "status": "running"}
+{"run_id": "E-0093-s6lane", "event": "submitted", "pid": 538128, "host": "163f1ef530de"}

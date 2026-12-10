@@ -114,6 +114,8 @@
   - meaning: dense evaluation from now on runs the KIVI packed KV kernel (real packed cache, not fake quant); cost and batch estimates assume packing. Engine needs: batch, variable lengths, per-layer bits, batch invariance (E-0093), parity with fake quant (E-0048/E-0051 bit-exact at batch 1).
 - D-056 · 2026-12-10 · all · "메모리는 딱 안맞춰도 됨 대충 작은 오차는 반영해도 됨"
   - acted on: equal-memory comparisons allow a small tolerance (fixed per prereg: a pick within +1% of its tier counts as at the tier; the overshoot is reported). E-0094 tiers use it; E-0089 knap/grid low-tier picks (+0.18% / +0.16%) are within it, so their low-tier numbers stand (Q-025 revised).
+- D-057 · 2026-12-10 · PI · "huggingface/Qwen/Qwen2.5-72B-Instruct huggingface/models/Tongyi-DeepResearch-30B-A3B huggingface/models (이건 확인해보고) 지워도 됨"
+  - acted on: both deleted 12-10 (~193G freed, /SSD 97% -> 91%); huggingface/models held only Tongyi, removed. Note: search_tf5 key-token evaluator default was Qwen2.5-72B-Instruct; existing key_token/ outputs are kept, a new key-token run needs another evaluator or a re-download.
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)

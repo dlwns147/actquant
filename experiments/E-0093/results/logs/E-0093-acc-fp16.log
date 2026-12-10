@@ -23,3 +23,31 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 1000 active 1 queue 0 maxlen 1079 tok 1000 8 tok/s
 [e93] endpoint: 1023 steps 1023 tokens 122s
 [e93] step 500 active 1 queue 0 maxlen 593 tok 500 10 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1093 tok 1000 10 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 106s
+[e93] step 500 active 1 queue 0 maxlen 635 tok 500 10 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1135 tok 1000 10 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 107s
+[e93] step 500 active 1 queue 0 maxlen 998 tok 500 12 tok/s
+[e93] step 1000 active 1 queue 0 maxlen 1498 tok 1000 10 tok/s
+[e93] endpoint: 1023 steps 1023 tokens 98s
+[acc] fp16 e93_fp B=1 957s 8192 tokens
+[e93] step 500 active 8 queue 0 maxlen 998 tok 4000 69 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 1498 tok 8000 70 tok/s
+[e93] endpoint: 1023 steps 8184 tokens 117s
+[acc] fp16 e93_fp B=8 117s 8192 tokens
+[e93] step 500 active 24 queue 14 maxlen 716 tok 12000 201 tok/s
+[e93] step 1000 active 17 queue 0 maxlen 1079 tok 23216 217 tok/s
+[e93] step 1500 active 3 queue 0 maxlen 1360 tok 27652 176 tok/s
+[e93] endpoint: 1661 steps 28026 tokens 171s
+[acc] fp16 e93_fp B=24 171s 28074 tokens
+[acc] fp16 e93_fp {"B1_vs_B8": true, "B1_vs_B24": true}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/accept93.py", line 34, in <module>
+    eng = Eng(model, fp=a.arm == 'fp16'); eng.on_step = None; path = 'fp' if a.arm == 'fp16' else 'fake'
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0089/code/engine85.py", line 51, in __init__
+    assert s.kc.residual_length == R and s.kc.sink == SINK and not s.kc.packing and s.kc.k_quant_scheme == 'channel'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+EXIT 1 1796900387
