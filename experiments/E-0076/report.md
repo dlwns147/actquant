@@ -143,3 +143,4 @@ Use rule (within .05 of W4 on non-thinking greedy AND thinking 16K): NO W3 or W2
 - Post hoc, across experiments (not registered): the same W3 AWQ+GPTQ weights score .403 with S8EF (E-0068 a6) and .237
   with PACE48 here, paired -.167 [-.233, -.103] (27 / 77), while at W4 the two state codecs tie (.803 / .807). PACE's
   masks were calibrated on the W4 model.
+- Correction (PI, 2026-12-10 02:04 UTC): PACE was calibrated on each loaded W3 build (code/gsm76.py:48), not on W4; the stale-calibration explanation of the post hoc gap does not apply.
