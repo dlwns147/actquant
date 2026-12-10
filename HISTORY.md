@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 03:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 03:31 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 85 · closed 78 (abandoned 9, done 34, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 375.4 · claims 160 · graveyard 170 · open decisions 10
+Experiments 86 · closed 79 (abandoned 9, done 35, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, pass 1, win 1) · running jobs 7 · measured GPU-h 378.3 · claims 160 · graveyard 170 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T03:35 | [E-0081](experiments/E-0081/) | **done** | none /  | User question: W4 with AWQ asymmetric clipping (no GPTQ, clip on every linear) vs the hybrid W4 (AWQ scale + GPTQ), 4B, KV4 + PACE48: short greedy +.023 [-.007… |
 | 2026-12-10T03:15 | [E-0080](experiments/E-0080/) | **done** | none /  | Measured packed peak (4B, streaming prefill): KV4->KV2 saves 7.99 of 8.00 projected GiB at 128K x16; peaks 71.3 / 27.3 / 19.3 GiB for KV16 / 4 / 2 with FP32 st… |
 | 2026-12-10T03:15 | [E-0079](experiments/E-0079/) | **done** | none /  | Priced-PARK facts for C-0160 (4B, 32 fixed long traces): gate rule fails 4 of 5 conditions. KV2 excess NLL at 8K .0122 [.0094,.0151]; 2-bit reads of clean rows… |
 | 2026-12-10T02:26 | [E-0070](experiments/E-0070/) | **hold** | hold / hold | 4B, 345 documents: after a 4-bit layer-0 GDN state error is released, a tail persists at 20-40 half-lives on both sources, and repairing only the historical at… |
@@ -101,11 +102,11 @@ Experiments 85 · closed 78 (abandoned 9, done 34, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long gene… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measur… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long gene… |  |  | – | ✓ | running | – | – | 5 (3 running) |
+| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measur… |  |  | – | ✓ | ready | – | – | 5 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 (3 running) |
 | [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-015… |  |  | – | ✓ | running | – | – | 3 (1 running) |
-| [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? … |  |  | – | ✓ | running | – | – | 7 (2 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / tran… | (1) image works per GPU type; (2) agreement of the ported K… | new | – | ✓ | running | – | – | 47 |
 
@@ -271,11 +272,12 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and… | – | – | – | 0.00 |
-| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) | – | – | – | 0.00 |
+| [E-0086](experiments/E-0086/) | E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking?… | – | – | – | 0.00 |
+| [E-0085](experiments/E-0085/) | E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and… | – | – | – | 0.27 |
+| [E-0084](experiments/E-0084/) | E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) | – | – | – | 0.18 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression recipes apar… | – | – | – | 0.17 |
 | [E-0082](experiments/E-0082/) | E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method f… | – | – | – | 0.15 |
-| [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measureme… | – | – | – | 0.82 |
+| [E-0081](experiments/E-0081/) | E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measureme… | done | – | – | 3.24 |
 | [E-0080](experiments/E-0080/) | E-0080 — measured peak memory of the hybrid W / KV / state recipes with packed … | done | – | – | 6.01 |
 | [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | done | – | – | 4.49 |
 | [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |

@@ -1,0 +1,120 @@
+{
+ "n": 10,
+ "hash_ok": 10,
+ "hf_path_equal": 10,
+ "engine_equal": 9,
+ "rows": [
+  {
+   "task": "json_kv",
+   "hash_ok": true,
+   "n": 15263,
+   "hf_eq_stored": true,
+   "stored_top": 32.25,
+   "first_margin": 8.75,
+   "engine_eq_stored": true,
+   "stored_text": " 86461489-f443-4a3c-bc75-e62d1683e992\n\nKey: 532c6fbc-1c7c-4f71-803d-ce37b9705f4c\nCorresponding value: 11dfa8d4-c321-4c2b-86be-b04",
+   "engine_text": " 86461489-f443-4a3c-bc75-e62d1683e992\n\nKey: 532c6fbc-1c7c-4f71-803d-ce37b9705f4c\nCorresponding value: 11dfa8d4-c321-4c2b-86be-b04"
+  },
+  {
+   "task": "json_kv",
+   "hash_ok": true,
+   "n": 15375,
+   "hf_eq_stored": true,
+   "stored_top": 32.0,
+   "first_margin": 6.5,
+   "engine_eq_stored": true,
+   "stored_text": " 16695105-8e25-4713-a09e-3b6a51ed948d\n\nKey: 05c76f2f-ca54-4a3b-8c55-b3b25bdf4636\nCorresponding value: 9e464c1d-c913-4a87-af1c-f",
+   "engine_text": " 16695105-8e25-4713-a09e-3b6a51ed948d\n\nKey: 05c76f2f-ca54-4a3b-8c55-b3b25bdf4636\nCorresponding value: 9e464c1d-c913-4a87-af1c-f"
+  },
+  {
+   "task": "kilt_nq",
+   "hash_ok": true,
+   "n": 14301,
+   "hf_eq_stored": true,
+   "stored_top": 22.125,
+   "first_margin": 0.88,
+   "engine_eq_stored": false,
+   "diverge_at": 1,
+   "margin_at_divergence": 0.0,
+   "stored_text": " The Minnesota Vikings lost to the Oakland Raiders in Super Bowl XI.\nAnswer: The Minnesota Vikings lost to",
+   "engine_text": " The Kansas City Chiefs\n\n"
+  },
+  {
+   "task": "kilt_nq",
+   "hash_ok": true,
+   "n": 14445,
+   "hf_eq_stored": true,
+   "stored_top": 24.625,
+   "first_margin": 0.62,
+   "engine_eq_stored": true,
+   "stored_text": " Gil-galad, C\u00edrdan, and Galadriel\n\n",
+   "engine_text": " Gil-galad, C\u00edrdan, and Galadriel\n\n"
+  },
+  {
+   "task": "kilt_triviaqa",
+   "hash_ok": true,
+   "n": 14287,
+   "hf_eq_stored": true,
+   "stored_top": 25.375,
+   "first_margin": 7.12,
+   "engine_eq_stored": true,
+   "stored_text": " Ron Atkinson\n",
+   "engine_text": " Ron Atkinson\n"
+  },
+  {
+   "task": "kilt_triviaqa",
+   "hash_ok": true,
+   "n": 15348,
+   "hf_eq_stored": true,
+   "stored_top": 19.875,
+   "first_margin": 1.62,
+   "engine_eq_stored": true,
+   "stored_text": " \ud83c\udfc6\n",
+   "engine_text": " \ud83c\udfc6\n"
+  },
+  {
+   "task": "kilt_hotpotqa",
+   "hash_ok": true,
+   "n": 14656,
+   "hf_eq_stored": true,
+   "stored_top": 26.125,
+   "first_margin": 1.25,
+   "engine_eq_stored": true,
+   "stored_text": " Istanbul\n",
+   "engine_text": " Istanbul\n"
+  },
+  {
+   "task": "kilt_hotpotqa",
+   "hash_ok": true,
+   "n": 14037,
+   "hf_eq_stored": true,
+   "stored_top": 33.25,
+   "first_margin": 11.12,
+   "engine_eq_stored": true,
+   "stored_text": " Brittany Snow\n",
+   "engine_text": " Brittany Snow\n"
+  },
+  {
+   "task": "icl_banking77",
+   "hash_ok": true,
+   "n": 13542,
+   "hf_eq_stored": true,
+   "stored_top": 30.625,
+   "first_margin": 12.25,
+   "engine_eq_stored": true,
+   "stored_text": " 27\n\n",
+   "engine_text": " 27\n\n"
+  },
+  {
+   "task": "icl_banking77",
+   "hash_ok": true,
+   "n": 14112,
+   "hf_eq_stored": true,
+   "stored_top": 32.0,
+   "first_margin": 12.75,
+   "engine_eq_stored": true,
+   "stored_text": " 42\n\n",
+   "engine_text": " 42\n\n"
+  }
+ ]
+}

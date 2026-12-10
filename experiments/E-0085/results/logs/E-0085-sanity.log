@@ -1,0 +1,133 @@
+START 1796872502 163f1ef530de GPUS=6
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2517  rotated 0.2478 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.17it/s]Loading weights:   1%|          | 2/399 [00:00<01:13,  5.37it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:09, 41.24it/s]Loading weights:   8%|▊         | 31/399 [00:00<00:05, 70.13it/s]Loading weights:  11%|█         | 43/399 [00:00<00:04, 83.58it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:03, 98.46it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:03, 98.44it/s]Loading weights:  21%|██        | 83/399 [00:01<00:03, 98.56it/s]Loading weights:  25%|██▍       | 98/399 [00:01<00:02, 112.20it/s]Loading weights:  28%|██▊       | 113/399 [00:01<00:02, 115.42it/s]Loading weights:  32%|███▏      | 126/399 [00:01<00:02, 113.48it/s]Loading weights:  35%|███▍      | 138/399 [00:01<00:02, 108.78it/s]Loading weights:  38%|███▊      | 153/399 [00:01<00:02, 118.70it/s]Loading weights:  42%|████▏     | 166/399 [00:01<00:01, 120.33it/s]Loading weights:  45%|████▍     | 179/399 [00:01<00:01, 122.21it/s]Loading weights:  48%|████▊     | 192/399 [00:02<00:01, 109.11it/s]Loading weights:  51%|█████     | 204/399 [00:02<00:01, 107.06it/s]Loading weights:  55%|█████▍    | 219/399 [00:02<00:01, 117.04it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 113.89it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 114.39it/s]Loading weights:  66%|██████▌   | 262/399 [00:02<00:01, 118.89it/s]Loading weights:  69%|██████▉   | 277/399 [00:02<00:00, 126.72it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 121.00it/s]Loading weights:  76%|███████▌  | 303/399 [00:02<00:00, 110.92it/s]Loading weights:  80%|███████▉  | 318/399 [00:03<00:00, 119.91it/s]Loading weights:  83%|████████▎ | 331/399 [00:03<00:00, 120.97it/s]Loading weights:  86%|████████▋ | 345/399 [00:03<00:00, 118.78it/s]Loading weights:  90%|████████▉ | 358/399 [00:03<00:00, 110.36it/s]Loading weights:  93%|█████████▎| 373/399 [00:03<00:00, 119.47it/s]Loading weights:  97%|█████████▋| 386/399 [00:03<00:00, 121.30it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 106.93it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.39 examples/s]Map: 100%|██████████| 1/1 [00:00<00:00,  5.34 examples/s]
+[e62] 10 items, 1 configurations; setup 13s; gpu NVIDIA RTX PRO 6000 Blackwell Server Edition
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 89.27it/s]pseudo weight quantization...: 19it [00:00, 95.46it/s]pseudo weight quantization...: 29it [00:00, 95.29it/s]pseudo weight quantization...: 36it [00:00, 94.07it/s]
+[e85] endpoint: 99 steps 198 tokens 7s
+[e85] endpoint: 14 steps 33 tokens 9s
+{
+ "n": 10,
+ "hash_ok": 10,
+ "hf_path_equal": 10,
+ "engine_equal": 9,
+ "rows": [
+  {
+   "task": "json_kv",
+   "hash_ok": true,
+   "n": 15263,
+   "hf_eq_stored": true,
+   "stored_top": 32.25,
+   "first_margin": 8.75,
+   "engine_eq_stored": true,
+   "stored_text": " 86461489-f443-4a3c-bc75-e62d1683e992\n\nKey: 532c6fbc-1c7c-4f71-803d-ce37b9705f4c\nCorresponding value: 11dfa8d4-c321-4c2b-86be-b04",
+   "engine_text": " 86461489-f443-4a3c-bc75-e62d1683e992\n\nKey: 532c6fbc-1c7c-4f71-803d-ce37b9705f4c\nCorresponding value: 11dfa8d4-c321-4c2b-86be-b04"
+  },
+  {
+   "task": "json_kv",
+   "hash_ok": true,
+   "n": 15375,
+   "hf_eq_stored": true,
+   "stored_top": 32.0,
+   "first_margin": 6.5,
+   "engine_eq_stored": true,
+   "stored_text": " 16695105-8e25-4713-a09e-3b6a51ed948d\n\nKey: 05c76f2f-ca54-4a3b-8c55-b3b25bdf4636\nCorresponding value: 9e464c1d-c913-4a87-af1c-f",
+   "engine_text": " 16695105-8e25-4713-a09e-3b6a51ed948d\n\nKey: 05c76f2f-ca54-4a3b-8c55-b3b25bdf4636\nCorresponding value: 9e464c1d-c913-4a87-af1c-f"
+  },
+  {
+   "task": "kilt_nq",
+   "hash_ok": true,
+   "n": 14301,
+   "hf_eq_stored": true,
+   "stored_top": 22.125,
+   "first_margin": 0.88,
+   "engine_eq_stored": false,
+   "diverge_at": 1,
+   "margin_at_divergence": 0.0,
+   "stored_text": " The Minnesota Vikings lost to the Oakland Raiders in Super Bowl XI.\nAnswer: The Minnesota Vikings lost to",
+   "engine_text": " The Kansas City Chiefs\n\n"
+  },
+  {
+   "task": "kilt_nq",
+   "hash_ok": true,
+   "n": 14445,
+   "hf_eq_stored": true,
+   "stored_top": 24.625,
+   "first_margin": 0.62,
+   "engine_eq_stored": true,
+   "stored_text": " Gil-galad, C\u00edrdan, and Galadriel\n\n",
+   "engine_text": " Gil-galad, C\u00edrdan, and Galadriel\n\n"
+  },
+  {
+   "task": "kilt_triviaqa",
+   "hash_ok": true,
+   "n": 14287,
+   "hf_eq_stored": true,
+   "stored_top": 25.375,
+   "first_margin": 7.12,
+   "engine_eq_stored": true,
+   "stored_text": " Ron Atkinson\n",
+   "engine_text": " Ron Atkinson\n"
+  },
+  {
+   "task": "kilt_triviaqa",
+   "hash_ok": true,
+   "n": 15348,
+   "hf_eq_stored": true,
+   "stored_top": 19.875,
+   "first_margin": 1.62,
+   "engine_eq_stored": true,
+   "stored_text": " \ud83c\udfc6\n",
+   "engine_text": " \ud83c\udfc6\n"
+  },
+  {
+   "task": "kilt_hotpotqa",
+   "hash_ok": true,
+   "n": 14656,
+   "hf_eq_stored": true,
+   "stored_top": 26.125,
+   "first_margin": 1.25,
+   "engine_eq_stored": true,
+   "stored_text": " Istanbul\n",
+   "engine_text": " Istanbul\n"
+  },
+  {
+   "task": "kilt_hotpotqa",
+   "hash_ok": true,
+   "n": 14037,
+   "hf_eq_stored": true,
+   "stored_top": 33.25,
+   "first_margin": 11.12,
+   "engine_eq_stored": true,
+   "stored_text": " Brittany Snow\n",
+   "engine_text": " Brittany Snow\n"
+  },
+  {
+   "task": "icl_banking77",
+   "hash_ok": true,
+   "n": 13542,
+   "hf_eq_stored": true,
+   "stored_top": 30.625,
+   "first_margin": 12.25,
+   "engine_eq_stored": true,
+   "stored_text": " 27\n\n",
+   "engine_text": " 27\n\n"
+  },
+  {
+   "task": "icl_banking77",
+   "hash_ok": true,
+   "n": 14112,
+   "hf_eq_stored": true,
+   "stored_top": 32.0,
+   "first_margin": 12.75,
+   "engine_eq_stored": true,
+   "stored_text": " 42\n\n",
+   "engine_text": " 42\n\n"
+  }
+ ]
+}
+EXIT 0 1796872556

@@ -1,4 +1,4 @@
-status: running
+status: done
 
 # Report E-0081
 
@@ -39,3 +39,10 @@ arm (a win, a loss) with their signals -->
 
 ## Cleanup
 Deleted: nothing yet (no stray files). Left on purpose: the new weight file (7 GB, used by the running jobs and the audit), results/smoke/ (cited), results/raw/merged is recreated by finalize.
+
+## Result (PI, 2026-12-10 03:35 UTC; results/tables.md)
+W4 AWQ asymmetric clipping vs the hybrid W4 (AWQ scale + GPTQ), KV4 + PACE48: non-thinking greedy .890 vs .867 (+.023
+[-.007, .053]); thinking 16K .700 vs .807 (-.107 [-.153, -.060], 12 / 44). Use rule not met: the hybrid W4 stays.
+The contrast is clip INSTEAD OF GPTQ, with clipping also on q/k and GDN projections that released AWQ leaves unclipped,
+so it does not isolate clipping. W4 clip (.700) is not better than W3 clip (.740, E-0076): the two builds' order says
+long-thinking accuracy is not monotone in bits here, and one build per recipe cannot tell why.

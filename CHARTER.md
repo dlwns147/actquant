@@ -93,7 +93,7 @@ solve
   - acted on (PI 20:00): W2 arms use AWQ asymmetric + clipping search (and AutoRound, a learned rounding, as the alternative) instead of plain AWQ+GPTQ g128, which gave malformed outputs on 2B (E-0061).
 
 - 2026-12-10 · hybrid · "awq assymetric clipping 을 적용하고 있는 거지"
-  - acted on (PI 02:12 UTC): answered (dense table and E-0076 clip arms yes; hybrid W4 no) and E-0081 measures W4 with it.
+  - acted on (PI 02:12 UTC): answered (dense table and E-0076 clip arms yes; hybrid W4 no) and E-0081 measured W4 with it (short +.023 n.s., 16K thinking -.107): the hybrid W4 keeps GPTQ.
 
 - 2026-12-10 · all · "어떤 벤치마크와 테스트를 해야할지 제안해봐"
   - acted on (PI 02:58 UTC): suite proposed to the user (MATH-500 thinking; RULER hard subtasks and HELMET at 32K / 128K; MRCR); E-0083 screens which of them separate KV4 from KV2 before any verdict item is spent.

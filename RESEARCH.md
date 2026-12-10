@@ -13,10 +13,9 @@ Updated: 2026-12-09 20:20
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Runs (2026-12-10 03:20 UTC):
-  - GPU 0,4: E-0081 (W4 asym clipping, user) -> finalize. GPU 1: E-0083 (benchmark screening, to ~07:30; autofinal).
+  - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
   - GPU 3: E-0082 (KV-exposure state allocation, C-0154 follow-up, to ~04:40) -> decision rule in results/tables.md.
-  - GPU 5: E-0084 (KV3 cell, hybrid; exec_1). GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
-  - GPU 2 idle.
+  - GPUs 4,5: E-0084 (KV3 cell; exec_2 finalizer fix -> launch check). GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
 - Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 

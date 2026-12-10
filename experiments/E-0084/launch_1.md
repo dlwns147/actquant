@@ -1,0 +1,7 @@
+```launch
+ok_to_launch: false
+code_sha256: 38de943d3d99bffcb747609f61bc4dae4bac6e275be2bd7175c04b56ce5508e1
+issues:
+- {where: "code/finalize84.py:main", registered: "Paired loop-rate differences with intervals against a2 and a3 for all three GSM8K endpoints.", computed: "Every raw row has a loop flag, but only thinking rows contribute that flag to per_unit.jsonl and paired(). The smoke table gives marginal loop rates for both non-thinking decoders.", flip: "The greedy and sampled non-thinking loop contrasts have no paired interval. Marginal rates alone cannot recover item-level discordance.", fix: "Emit the per-item loop flag separately for non-thinking greedy and sampled decoding and pass both metrics through the existing paired calculation."}
+- {where: "code/finalize84.py:KV_KIB", registered: "KV bytes per arm under E-0080 accounting.", computed: "The table sums fixed per-layer KiB/token constants without identifying the cache length they represent. The packing formula in e61.cell_bytes depends on cache length because the last 32 tokens and any incomplete group stay BF16.", flip: "The reported 8.01 KiB/token for KV3 and 7.01 for the mixed arm cannot be traced to a common E-0080 accounting length or verified against the loaded KV geometry.", fix: "Use the E-0080 reference length and loaded KV dimensions to count packed codes, group metadata and BF16 tail bytes per layer. Sum by arm and report the reference length alongside KiB/token."}
+```

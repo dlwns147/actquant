@@ -17,3 +17,5 @@
 {"run_id": "E-0081-ref", "exp": "E-0081", "event": "launch", "launched": "2026-12-10T02:27:59+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "experiments/E-0081/results/logs/E-0081-ref.log", "cmd": "python code/gsm76.py --arm a4 --runs nothink:greedy:1024,nothink:sample:1024,think:sample:16384 --bs 50 --bs_nothink 100 --bidx 0 --out results/raw/ref", "code_rev": "b3209a793722d220", "status": "running"}
 {"run_id": "E-0081-ref", "event": "submitted", "pid": 443005, "host": "163f1ef530de"}
 {"run_id": "E-0081-ref", "event": "end", "status": "done", "rc": 0, "start": 1796869679, "end": 1796871361}
+{"run_id": "E-0081-think-a", "event": "end", "status": "done", "rc": 0, "start": 1796869024, "end": 1796873387}
+{"run_id": "E-0081-think-b", "event": "end", "status": "done", "rc": 0, "start": 1796869024, "end": 1796873391}
