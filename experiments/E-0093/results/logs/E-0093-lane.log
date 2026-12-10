@@ -79,3 +79,14 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e90] kv2 s0 step 26000 5690s unfinished 19
 [e90] kv2 s0 step 28000 6211s unfinished 19
 [e90] kv2 s0 step 30000 6747s unfinished 19
+lane93: hybrid rc 1 2026-12-10T17:20:11+00:00
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/cmp93.py", line 33, in <module>
+    F = load(f'{a.fixed}/{arm}_s{a.shard}.jsonl'); P = load(f'{a.padded}/{arm}_s{a.shard}.jsonl'); ids = sorted(set(F) & set(P))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/cmp93.py", line 19, in load
+    for l in open(fn):
+             ^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0093/raw/hyb/kv2_s0.jsonl'
+lane93: done rc 1 2026-12-10T17:20:15+00:00
+EXIT 1 1796923215

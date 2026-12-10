@@ -53,3 +53,4 @@
 {"run_id": "E-0095-par-guard", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "E-0095-par-C", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "E-0095-par-D", "exp": "E-0095", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0095-full-B", "event": "end", "status": "failed", "rc": 137, "start": 1796915595, "end": 1796924602}

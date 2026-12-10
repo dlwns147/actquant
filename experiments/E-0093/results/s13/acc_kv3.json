@@ -1,0 +1,640 @@
+{
+ "arm": "kv3",
+ "tiny": false,
+ "device": "cuda",
+ "lens": [
+  36,
+  65,
+  89,
+  1414,
+  2333,
+  3657,
+  5010,
+  8033
+ ],
+ "n": 1024,
+ "mf": 32,
+ "Tmax": 9216,
+ "wcheck": {
+  "n": 200,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "runs": {
+  "ref": {
+   "wall": 367.4723541736603,
+   "calls": 8184
+  },
+  "pk1": {
+   "wall": 477.8748643398285,
+   "calls": 8184
+  },
+  "pk8": {
+   "wall": 69.30012607574463,
+   "calls": 1023
+  },
+  "pk24": {
+   "wall": 89.04903626441956,
+   "calls": 1189
+  },
+  "pk50": {
+   "wall": 172.97196459770203,
+   "calls": 2379
+  },
+  "graph50": {
+   "wall": 146.69934701919556,
+   "calls": 2277
+  },
+  "graph1": {
+   "wall": 410.57559847831726,
+   "calls": 8184
+  }
+ },
+ "w4": "/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors",
+ "state": "fp32",
+ "storage_check": {
+  "3": {
+   "n": 8032,
+   "k_differ": 0,
+   "v_differ": 0,
+   "words_per_32": 3
+  },
+  "7": {
+   "n": 8032,
+   "k_differ": 0,
+   "v_differ": 0,
+   "words_per_32": 3
+  }
+ },
+ "pk_vs_ref": [
+  {
+   "prompt": 0,
+   "len": 36,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 55,
+   "max_gap_to_div": 0.4375,
+   "mean_gap_to_div": 0.1884,
+   "argmax_agree": 0.3721,
+   "gap_first8": [
+    0.0,
+    0.2969,
+    0.2656,
+    0.3125,
+    0.3125,
+    0.2812,
+    0.3359,
+    0.2188
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.0,
+   "pk_margin_at_div": 0.125
+  },
+  {
+   "prompt": 1,
+   "len": 65,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 161,
+   "max_gap_to_div": 1.4297,
+   "mean_gap_to_div": 0.2726,
+   "argmax_agree": 0.1758,
+   "gap_first8": [
+    0.0,
+    0.25,
+    0.3281,
+    0.3125,
+    0.5625,
+    0.2422,
+    0.1875,
+    0.1875
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.125,
+   "pk_margin_at_div": 0.125
+  },
+  {
+   "prompt": 2,
+   "len": 89,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 188,
+   "max_gap_to_div": 25.4336,
+   "mean_gap_to_div": 0.4612,
+   "argmax_agree": 0.2021,
+   "gap_first8": [
+    0.0,
+    0.2578,
+    0.3203,
+    0.25,
+    0.3438,
+    0.3047,
+    0.2031,
+    0.1465
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 4.5,
+   "pk_margin_at_div": 0.0
+  },
+  {
+   "prompt": 3,
+   "len": 1414,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 82,
+   "max_gap_to_div": 12.3906,
+   "mean_gap_to_div": 0.4977,
+   "argmax_agree": 0.1006,
+   "gap_first8": [
+    0.0,
+    0.2188,
+    0.1875,
+    0.1562,
+    0.25,
+    0.1289,
+    0.125,
+    0.125
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 1.125,
+   "pk_margin_at_div": 1.875
+  },
+  {
+   "prompt": 4,
+   "len": 2333,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 26,
+   "max_gap_to_div": 0.375,
+   "mean_gap_to_div": 0.2109,
+   "argmax_agree": 0.8857,
+   "gap_first8": [
+    0.0,
+    0.375,
+    0.3438,
+    0.293,
+    0.3594,
+    0.3281,
+    0.3125,
+    0.1875
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.0,
+   "pk_margin_at_div": 0.125
+  },
+  {
+   "prompt": 5,
+   "len": 3657,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 128,
+   "max_gap_to_div": 1.125,
+   "mean_gap_to_div": 0.2051,
+   "argmax_agree": 0.208,
+   "gap_first8": [
+    0.0,
+    0.3125,
+    0.3438,
+    0.1914,
+    0.1562,
+    0.125,
+    0.1562,
+    0.1562
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 0.0,
+   "pk_margin_at_div": 0.125
+  },
+  {
+   "prompt": 6,
+   "len": 5010,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 396,
+   "max_gap_to_div": 24.5469,
+   "mean_gap_to_div": 0.3666,
+   "argmax_agree": 0.4023,
+   "gap_first8": [
+    0.0,
+    0.3125,
+    0.3125,
+    0.2109,
+    0.1875,
+    0.1406,
+    0.125,
+    0.1406
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 11.625,
+   "pk_margin_at_div": 6.0
+  },
+  {
+   "prompt": 7,
+   "len": 8033,
+   "steps": [
+    1024,
+    1024
+   ],
+   "first_divergence": 69,
+   "max_gap_to_div": 18.0312,
+   "mean_gap_to_div": 0.5356,
+   "argmax_agree": 0.0967,
+   "gap_first8": [
+    0.0,
+    0.5,
+    0.3594,
+    0.2188,
+    0.1875,
+    0.1406,
+    0.1406,
+    0.125
+   ],
+   "step0_gap": 0.0,
+   "ref_margin_at_div": 1.125,
+   "pk_margin_at_div": 2.375
+  }
+ ],
+ "bitwise": {
+  "8": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    }
+   ]
+  },
+  "24": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    }
+   ]
+  },
+  "50": {
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "graph": {
+  "50": {
+   "info": {
+    "captured": 2,
+    "failed": null,
+    "replays": 2275
+   },
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    }
+   ]
+  },
+  "1": {
+   "info": {
+    "captured": 1,
+    "failed": null,
+    "replays": 8183
+   },
+   "bitwise": true,
+   "per": [
+    {
+     "prompt": 0,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 1,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 2,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 3,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 4,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 5,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 6,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    },
+    {
+     "prompt": 7,
+     "steps": [
+      1024,
+      1024
+     ],
+     "first_diff": null
+    }
+   ]
+  }
+ },
+ "nan_steps": 0,
+ "wall_total": 1743.264605998993,
+ "peak_gib": 42.82383584976196,
+ "pass": {
+  "wcheck": true,
+  "storage": true,
+  "bitwise": true,
+  "graph": true,
+  "step0_gap_zero": true
+ }
+}

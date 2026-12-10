@@ -130,3 +130,11 @@
 {"run_id": "E-0093-s13lane6", "event": "pid_correction", "pid": 650159, "note": "submitted line holds the setsid parent 650157 (exited at fork); the job is 650159", "host": "163f1ef530de"}
 {"run_id": "E-0093-s13lane6b", "event": "pid_correction", "pid": 650177, "note": "submitted line holds the setsid parent 650175; the job is 650177; waits for a fresh results/s13/smoke/lane_gate.passed before taking GPU 6", "host": "163f1ef530de"}
 {"run_id": "E-0093-s13lane6", "event": "gpu", "gpu_ids": [5], "where": "local:gpu5", "t": 1796922812}
+{"run_id": "E-0093-lane", "event": "end", "status": "failed", "rc": 1, "start": 1796899420, "end": 1796923215}
+{"run_id": "E-0093-s14smoke", "where": "local:gpu4", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s14smoke.log", "cmd": "accept93sw.py --cfg w4kv2 --Bs 1,8 --ntok 64 --out results/s14/smoke", "code_rev": "07b3c5addbef485d", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s14smoke", "event": "submitted", "pid": 654904, "host": "163f1ef530de"}
+{"run_id": "E-0093-s14smoke", "status": "done", "rc": 0, "start": 1796923533, "end": 1796923588}
+{"run_id": "E-0093-s14lane", "where": "local:gpu4", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s14lane.log", "cmd": "bash code/lane93sw.sh", "code_rev": "aed3deb8694c4dc3c06a77f97731553c3c8aff8b623e88804fa02fe8a3260f4d", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s14lane", "event": "submitted", "pid": 655422, "host": "163f1ef530de"}
+{"run_id": "E-0093-s14lane", "event": "pid_correction", "pid": 655424, "note": "submitted line holds the setsid parent (exited at fork); the job is 655424, lane script 655427", "host": "163f1ef530de"}
+{"run_id": "E-0093-s14lane", "status": "done", "rc": 0, "start": 1796923629, "end": 1796924880}

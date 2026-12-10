@@ -1056,3 +1056,172 @@ The lanes:
   - `/SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors` and the Triton cache `/SSD/actquant_rloop/E-0093/triton13`: the running lanes use them.
   - `results/s13/smoke/lane_gate.passed`: the lanes' marker.
 - Still running: only the two lanes. No other process of this call is left.
+
+## Step 14 (call exec_13): batch-invariant packed W GEMM for the dense engine (engine93sw) — status: done
+New files only, all in `code/`: `k93w4.py` (kernel, packing, AWQ code capture), `engine93sw.py` (subclass of engine93sp3.Engine), `unit93w4.py`, `accept93sw.py`, `bench93sw.py`, `lane93sw.sh`. No existing engine file and nothing outside E-0093 was edited. Outputs are in `results/s14/`. GPU 4 only, under the mkdir lock `results/logs/gpu4.lock`, released by the lane. GPU-h ≈ 0.6 (cap 5).
+Code hash (code/ without `__pycache__`): `aed3deb8694c4dc3c06a77f97731553c3c8aff8b623e88804fa02fe8a3260f4d`.
+
+### Why a new kernel
+- No Marlin, AWQ (autoawq), GemLite, vLLM, ExLlama or BitBLAS kernel is installed in the container (`pip list`: only hqq 0.2.8, whose W4 path is dequantize + torch matmul).
+- E-0080's and engine93hq's W4 path dequantizes and then calls F.linear. That still reads bf16 weights once per 32-row slice, so it is not a W4 GEMM.
+- So `k93w4._wmm` is new.
+
+### Weights: exactly the dense engine's AWQ
+- The dense engine's W are search_tf5's `awq_table` (`Qwen3-8B_w234_g128_pileval128x512_asym_bf16`, asymmetric clip). That AWQ folds its scales into the previous op and then runs `pseudo_quantize_tensor` in bf16 (g128, asymmetric).
+- `k93w4.capture()` wraps that call during `ev.sample(arch)` and keeps the codes c, the bf16 scale s and the zero z for each linear.
+- `attach()` asserts that bf16((c − z)·s) equals each module's weight bitwise. Result: **0 differing values in 252 / 252 linears, for both cfgs**. The packed round trip is also asserted.
+- **Mixed bits.** knap7's W is mostly 2 / 3 bit (35 × W2, 122 × W3, 95 × W4), so the kernel takes b ∈ {2, 3, 4}:
+  - b = 4: 8 codes per int32.
+  - b = 2: 16 codes per int32.
+  - b = 3: bit planes, 3 words per 32 codes (two 2-bit planes and one 1-bit plane, no straddling, as D-061).
+  - Words are laid out [K-words, N] with N fastest. Scale is bf16 and zero is uint8, both [K/128, N].
+- **This is a deviation from the brief's "W4 g128" scope**, which knap7 would otherwise barely use: the same kernel serves all three widths.
+
+### Kernel (`k93w4._wmm` + `_red`)
+- **Shape.** Decode always has M = MF = 32 rows. The grid is (N/BN, S).
+- **Each program.** Program (n, s) owns BN output columns and the K range s·K/S … (s+1)·K/S. It loops over that range in 128-wide steps, one scale / zero row per step.
+- **Dequantization.** The [128, BN] tile is dequantized in registers as bf16((float(c) − float(z))·float(s)). This is bitwise the fake weight; the unit test checks it against the torch dequant.
+- **Accumulation.** The product uses `tl.dot` with bf16 inputs and fp32 accumulate. The S fp32 partials are summed by `_red` in the fixed order s = 0 … S−1, with no atomics, and then cast to bf16.
+- **Pinned tiles.** BN / S / warps / stages are pinned per (N, K) in `k93w4.CFG` and never autotuned at run time:
+  - (4096, 4096): BN 64, S 8
+  - (1024, 4096): BN 64, S 16
+  - (12288, 4096): BN 64, S 4
+  - (4096, 12288): BN 64, S 16
+  - all with 4 warps and 3 stages.
+
+  So a row's reduction order depends only on (N, K).
+- **Partial sweep.** A tile sweep ran and stopped at its timeout after 2 of 12 cells. For 4096², b 4 / 3, the pinned tile was within 1 % of the best.
+- **Where the kernel is used.** Only inside engine93sw's captured decode body (`k93w4.ON['decode']`). Prefill and the deferred-mask re-run use dequant + F.linear, i.e. the same fake weight through cuBLAS as engine93sp3. So the step-0 logits are identical to sp3's.
+- **Not covered.** lm_head, the embedding and the norms stay bf16.
+
+### Acceptance (lane E-0093-s14lane, `code/lane93sw.sh`, log `results/logs/E-0093-s14lane.log`, rc 0, 21 min)
+**Unit (random codes, `results/s14/unit_gpu.json`), 4 shapes × b 2 / 3 / 4:**
+- Pack / unpack round trip: exact.
+- Triton dequant vs torch: bitwise.
+- Row 5 alone vs random other rows vs permuted rows: **bitwise in 12 / 12**.
+- 3 repeats: bitwise.
+- GPU time per call, timed inside a CUDA graph:
+  - kernel 0.011 / 0.008 / 0.027-0.032 / 0.026-0.031 ms;
+  - cuBLAS bf16 on the dequantized weight 0.021 / 0.007 / 0.047-0.051 / 0.043-0.044 ms;
+  - shapes in the order (4096², 1024×4096, 12288×4096, 4096×12288).
+  - The kernel reaches 420-910 GB/s, about 1.5-2× faster than cuBLAS bf16 except at N 1024, where it is about equal and launch-bound.
+
+**(a) Per linear on real inputs.** Inputs are hooked from a 348-token prefill: two 32-row windows per linear, 504 calls per cfg. The table compares wmm with F.linear(x, fake weight). "max rel" is max |diff| divided by max |ref|.
+| layer type | bits | knap: n / max abs / max rel / min frac bitwise | w4kv2: n / max abs / max rel / min frac bitwise |
+|---|---|---|---|
+| q_proj | 3 | 46 / 0.5 / 0.0043 / 0.998 | - |
+| q_proj | 4 | 26 / 0.25 / 0.0037 / 0.998 | 72 / 0.25 / 0.0060 / 0.998 |
+| k_proj | 3 | 8 / 0.5 / 0.0062 / 0.623 | - |
+| k_proj | 4 | 64 / 0.5 / 0.0074 / 0.594 | 72 / 0.25 / 0.0068 / 0.592 |
+| v_proj | 3 | 4 / 0.125 / 0.0055 / 0.570 | - |
+| v_proj | 4 | 68 / 0.25 / 0.0070 / 0.566 | 72 / 0.25 / 0.0072 / 0.564 |
+| o_proj | 3 | 42 / 0.0625 / 0.0028 / 0.998 | - |
+| o_proj | 4 | 30 / 0.015625 / 0.0019 / 0.998 | 72 / 0.125 / 0.0041 / 0.998 |
+| gate_proj | 2 | 34 / 0.25 / 0.0049 / 0.999 | - |
+| gate_proj | 3 | 36 / 0.0625 / 0.0051 / 0.999 | - |
+| gate_proj | 4 | 2 / 0.0625 / 0.0016 / 0.999 | 72 / 0.5 / 0.0051 / 0.999 |
+| up_proj | 2 | 18 / 0.25 / 0.0040 / 0.999 | - |
+| up_proj | 3 | 54 / 0.125 / 0.0053 / 0.999 | - |
+| up_proj | 4 | - | 72 / 2 / 0.0043 / 0.997 |
+| down_proj | 2 | 18 / 2 / 0.0074 / 0.626 | - |
+| down_proj | 3 | 54 / 64 / 0.0071 / 0.625 | - |
+| down_proj | 4 | - | 72 / 16 / 0.0076 / 0.625 |
+- The bitwise fraction is 0.998-0.999 where S ≤ 8, and 0.56-0.63 where S = 16 (k / v / down). Every gap is ≤ 2 bf16 ulp of the output's largest value (max rel ≤ 0.0076).
+- The 64.0 on knap's down_proj W3 is a large absolute value only because that output's values are large: max rel for that type is 0.0071.
+
+**(b) Batch invariance.** engine93sw B 1 vs B 8 / 24 / 128 (fillers, refills, row moves), checksum of every logits row, 8 prompts × 1,024 steps: **bitwise in all 3 comparisons, for both knap5.155 (knap7) and w4kv2**.
+
+**(c) engine93sw vs engine93sp3, forced to sp3's greedy tokens, 1,024 steps per prompt:**
+| cfg | prompt len | step-0 gap | max gap | median | p99 | argmax agree | n disagree | max ref margin at disagree | NaN |
+|---|---|---|---|---|---|---|---|---|---|
+| knap5.155 | 70 | 0 | 20.16 | 0.94 | 4.65 | 0.9805 | 20 | 0.5 | 0 |
+| knap5.155 | 86 | 0 | 6.95 | 0.78 | 2.11 | 0.9941 | 6 | 0.5 | 0 |
+| knap5.155 | 118 | 0 | 15.89 | 0.72 | 6.67 | 0.9824 | 18 | 0.5 | 0 |
+| knap5.155 | 348 | 0 | 8.59 | 0.75 | 3.26 | 0.9863 | 14 | 0.5 | 0 |
+| knap5.155 | 929 | 0 | 13.59 | 0.87 | 3.05 | 0.9844 | 16 | 0.5 | 0 |
+| knap5.155 | 1350 | 0 | 3.63 | 0.62 | 1.92 | 0.9824 | 18 | 0.5 | 0 |
+| knap5.155 | 2287 | 0 | 16.48 | 1.00 | 6.08 | 0.9854 | 15 | 0.75 | 0 |
+| knap5.155 | 3070 | 0 | 6.88 | 0.83 | 2.37 | 0.9775 | 23 | 0.5 | 0 |
+| w4kv2 | 70 | 0 | 17.05 | 0.90 | 7.11 | 0.9814 | 19 | 0.5 | 0 |
+| w4kv2 | 86 | 0 | 11.75 | 1.00 | 5.06 | 0.9863 | 14 | 1 | 0 |
+| w4kv2 | 118 | 0 | 13.81 | 0.97 | 8.89 | 0.9785 | 22 | 0.5 | 0 |
+| w4kv2 | 348 | 0 | 17.44 | 1.38 | 10.67 | 0.9668 | 34 | 1.25 | 0 |
+| w4kv2 | 929 | 0 | 17.56 | 1.38 | 10.14 | 0.9707 | 30 | 1 | 0 |
+| w4kv2 | 1350 | 0 | 10.75 | 1.08 | 4.57 | 0.9746 | 26 | 0.75 | 0 |
+| w4kv2 | 2287 | 0 | 21.25 | 1.08 | 10.14 | 0.9824 | 18 | 0.5 | 0 |
+| w4kv2 | 3070 | 0 | 11.97 | 1.00 | 4.33 | 0.9766 | 24 | 0.5 | 0 |
+- **Step 0 is bitwise equal in 16 / 16**, because prefill uses the same weights and the same path.
+- **Disagreement margins.** Argmax agreement is 0.967-0.994. The first ≤ 20 disagreements per prompt sit at sp3 top-1 margins of:
+  - knap: 0.0 in 80 cases, 0.125 in 10, 0.25 in 28, 0.5 in 8, 0.75 in 1.
+  - w4kv2: 0.0 in 69 cases, 0.125-0.5 in 73, 0.625-1.25 in 9.
+- **Same range as the attention-kernel swap.** Step 10 / 12 measured packed vs fake at 1,024 tokens with max 5.2-18.3 and median 0.69-1.48. The gap here is the GEMM accumulation order (≈ 1 bf16 ulp per linear), amplified through 36 layers over 1,024 steps.
+- **No NaN.**
+- **Examples (the token sp3 picked vs the one sw picked, with both margins):**
+  - knap, prompt 70, step 69: ref ',' vs sw ' like', both margins 0.0, after "…if we have a quadratic equation".
+  - knap, prompt 86, step 487: '.' vs ' or', ref margin 0.25, sw margin 0.0, after "…maybe I need to approximate it".
+  - w4kv2, prompt 70, step 300: '(a' vs 'Multip', ref margin 0.0, sw margin 0.25, after "Wait, let me check that again.\n\n".
+  - In every case listed, the two candidates are near-ties in both engines.
+
+**(d) + (e) Speed and peak memory at 16K.** Bench on GPU 4, 32 timed steps after 8 warm-up, profiled. "gemm" includes the k93w4 kernels and the bf16 lm_head.
+
+| cfg | B | engine | tok/s | ms/step | GPU attn | GPU gemm | GPU other | peak GiB | weights GB on GPU |
+|---|---|---|---|---|---|---|---|---|---|
+| knap5.155 | 24 | sp3 | 397.0 | 60.5 | 37.63 | 13.97 | 6.90 | 39.52 | 16.38 |
+| knap5.155 | 24 | **sw** | **450.6** | 53.3 | 37.42 | **6.77** | 6.84 | **29.05** | **5.14** |
+| knap5.155 | 64 | sp3 | 445.0 | 143.8 | 97.43 | 28.04 | 15.16 | 63.85 | 16.38 |
+| knap5.155 | 64 | **sw** | **491.9** | 130.1 | 97.76 | **13.71** | 15.11 | **53.37** | 5.14 |
+| w4kv2 | 24 | sp3 | 513.4 | 46.7 | 24.49 | 13.69 | 6.91 | 37.34 | 16.38 |
+| w4kv2 | 24 | **sw** | **601.8** | 39.9 | 24.60 | **6.59** | 6.84 | **27.79** | **6.13** |
+| w4kv2 | 64 | sp3 | 589.3 | 108.6 | 62.09 | 27.35 | 14.75 | 59.49 | 16.38 |
+| w4kv2 | 64 | **sw** | **670.6** | 95.4 | 62.45 | **13.21** | 14.80 | **49.93** | 6.13 |
+| both | 128 | sp3 and sw | OOM | | | | | | |
+
+- **GEMM time.** GPU GEMM per step falls 2.06-2.07×: 13.7-14.0 → 6.6-6.8 ms at B 24, and 27.4-28.0 → 13.2-13.7 ms at B 64.
+  - It is nearly the same for knap (≈ 2.9 bits average) and W4. The kernel does not reach the bandwidth limit, and the bf16 lm_head (1.24 GB per 32-row slice) is inside this number.
+- **Throughput.** tok/s rises by 10.5-17.2 %. Attention (37 / 98 ms for knap; 25 / 62 ms for w4kv2) is now 64-75 % of the step.
+- **Weight memory.** Packed linears take 2.65 GB for knap (W2 / W3 / W4 mix) and 3.64 GB for W4, against 13.89 GB of bf16. Weights in total (with the bf16 embed / lm_head / norms, 2.49 GB): 5.14 / 6.13 GB vs 16.38 GB. Peak drops by 9.5-10.5 GiB.
+- **B 128 at 16K OOMs on 96 GB for both engines.**
+  - At B 64 the peak is 53-64 GiB, and buffers add about 0.6 GB per row.
+  - The step-9 numbers "27-55 ms at B 64 / 128" therefore cannot be repeated at 16K. B 128 would need a smaller Tmax or a second GPU.
+  - Not run with another setting: the brief fixed 16K.
+
+### Breakdown and outputs (step 14)
+- **Per cfg × prompt:** table (c).
+- **Per layer type × bits:** table (a).
+- **Per B:** (b) bitwise everywhere.
+- **Failure types counted:** 0 NaN, 0 batch-dependence. The argmax flips are all at near-ties: ref margin ≤ 0.5 in 268 / 278 listed flips (the first ≤ 20 per prompt), max 1.25.
+- **Raw outputs:**
+  - per step, the logits checksums, argmax and top-2 of every B, plus the per-step gaps and margins at B 1: `results/s14/<cfg>_sw_steps.json`;
+  - the decoded examples: `<cfg>_sw_summary.json` → `disagree_examples`.
+
+### Smoke
+`results/s14/smoke/smoke.md` (job E-0093-s14smoke): w4kv2, 64 tokens, B 1 / 8.
+- Codes rebuild every weight; step 0 is bitwise; B1 = B8 bitwise.
+- Known-answer weight bytes: predicted 3,635,675,136 B = measured.
+- Not run: `scripts/score.py`. This step has no registered win / kill rows; it is an engine build, as steps 5-13 were.
+
+### Jobs
+- E-0093-s14smoke (pid 654904, rc 0).
+- E-0093-s14lane (job pid 655424; the `submitted` line holds the setsid parent, and a `pid_correction` line follows it; rc 0). Its end lines are in jobs.jsonl.
+
+### How to use
+```python
+import engine93sw as SW
+ev, cfg, model, info = SW.build('knap5.155', keep_fake=False)   # any E85 cfg name / arch
+eng = SW.Engine(model)                                            # same API as engine93sp3.Engine
+```
+
+### Calls
+- 2026-12-10 · exec_13 (step 14):
+  - Wrote `code/{k93w4.py, engine93sw.py, unit93w4.py, accept93sw.py, bench93sw.py, lane93sw.sh}`, `results/s14/*` and this section; appended to jobs.jsonl.
+  - Nothing outside E-0093 was edited.
+  - The rule text of the brief names E-0086; I followed "This call" (E-0093 step 14).
+
+### Cleanup
+- **Deleted:**
+  - the Triton cache `/SSD/actquant_rloop/E-0093/triton14` (420 MB; only this call used it);
+  - a scratch table and an empty scratch file in the session scratchpad.
+- **Kept:**
+  - `results/s14/*`, including the steps JSONs (cited);
+  - `results/s14/smoke/unit_sweep.log`: the first unit run and the partial sweep, cited.
+- **Processes and locks:** no process of this call is running; the GPU 4 lock is released.

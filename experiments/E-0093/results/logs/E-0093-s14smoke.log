@@ -1,0 +1,33 @@
+START 1796923533 163f1ef530de GPUS=4
+[acc] test prompt lengths [70, 86, 118, 348, 929, 1350, 2287, 3070] fillers <= R: 68 / 160
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2499  rotated 0.248 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:54,  7.32it/s]Loading weights:   1%|          | 2/399 [00:00<01:00,  6.55it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:06, 54.57it/s]Loading weights:   9%|▉         | 37/399 [00:00<00:03, 95.88it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:03, 101.99it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 105.80it/s]Loading weights:  20%|█▉        | 79/399 [00:00<00:02, 127.28it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 121.87it/s]Loading weights:  27%|██▋       | 106/399 [00:01<00:02, 122.87it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 134.09it/s]Loading weights:  35%|███▍      | 139/399 [00:01<00:02, 126.43it/s]Loading weights:  40%|███▉      | 158/399 [00:01<00:01, 136.41it/s]Loading weights:  43%|████▎     | 172/399 [00:01<00:01, 127.96it/s]Loading weights:  47%|████▋     | 188/399 [00:01<00:01, 135.64it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 134.77it/s]Loading weights:  54%|█████▍    | 216/399 [00:01<00:01, 127.36it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 136.54it/s]Loading weights:  62%|██████▏   | 249/399 [00:02<00:01, 128.39it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 137.00it/s]Loading weights:  71%|███████   | 282/399 [00:02<00:00, 128.92it/s]Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 130.82it/s]Loading weights:  79%|███████▉  | 315/399 [00:02<00:00, 132.24it/s]Loading weights:  83%|████████▎ | 332/399 [00:02<00:00, 141.89it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 126.28it/s]Loading weights:  91%|█████████▏| 365/399 [00:02<00:00, 139.55it/s]Loading weights:  95%|█████████▌| 380/399 [00:03<00:00, 127.02it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 123.19it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 2it [00:00, 10.60it/s]pseudo weight quantization...: 11it [00:00, 43.07it/s]pseudo weight quantization...: 20it [00:00, 58.51it/s]pseudo weight quantization...: 29it [00:00, 66.55it/s]pseudo weight quantization...: 36it [00:00, 59.22it/s]
+[acc] cfg w4kv2 linears packed 252 bits {2: 0, 3: 0, 4: 252} kv {"kb": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "vb": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "kg": [128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128], "vg": [128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128], "kp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "vp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "think": true}
+[acc] weight bytes {"packed_linears": 3635675136, "fake_linears_kept": 13891534848, "other_params": 2489936384, "total": 20017146368}
+[acc] (a) per-linear gap {"q_proj_w4": {"n": 72, "max_abs": 0.25, "max_rel": 0.0059523810632526875, "min_frac_bitwise": 0.9981536865234375, "mean_abs": 4.6930548605791005e-06}, "k_proj_w4": {"n": 72, "max_abs": 0.25, "max_rel": 0.006802720949053764, "min_frac_bitwise": 0.591827392578125, "mean_abs": 0.001710247997329538}, "v_proj_w4": {"n": 72, "max_abs": 0.25, "max_rel": 0.007194244768470526, "min_frac_bitwise": 0.5643310546875, "mean_abs": 0.0014562864183618432}, "o_proj_w4": {"n": 72, "max_abs": 0.125, "max_rel": 0.00413223123177886, "min_frac_bitwise": 0.9975357055664062, "mean_abs": 1.1478677939022773e-06}, "gate_proj_w4": {"n": 72, "max_abs": 0.5, "max_rel": 0.005076142027974129, "min_frac_bitwise": 0.9986776113510132, "mean_abs": 4.916293473260996e-06}, "up_proj_w4": {"n": 72, "max_abs": 2.0, "max_rel": 0.004273504484444857, "min_frac_bitwise": 0.9974619746208191, "mean_abs": 2.578717607251393e-06}, "down_proj_w4": {"n": 72, "max_abs": 16.0, "max_rel": 0.007575757801532745, "min_frac_bitwise": 0.6250457763671875, "mean_abs": 0.001321331518233314}}
+[acc] ref(sp3) test 0 len 70 done 17s
+[acc] ref(sp3) test 1 len 86 done 19s
+[acc] ref(sp3) test 2 len 118 done 21s
+[acc] ref(sp3) test 3 len 348 done 23s
+[acc] ref(sp3) test 4 len 929 done 26s
+[acc] ref(sp3) test 5 len 1350 done 28s
+[acc] ref(sp3) test 6 len 2287 done 31s
+[acc] ref(sp3) test 7 len 3070 done 33s
+[e93x] endpoint: 63 steps 63 tokens 1s
+[e93x] endpoint: 63 steps 63 tokens 1s
+[e93x] endpoint: 63 steps 63 tokens 1s
+[e93x] endpoint: 63 steps 63 tokens 2s
+[e93x] endpoint: 63 steps 63 tokens 2s
+[e93x] endpoint: 63 steps 63 tokens 2s
+[e93x] endpoint: 63 steps 63 tokens 2s
+[e93x] endpoint: 63 steps 63 tokens 2s
+[acc] w4kv2 sw B=1 13s 512 tokens
+[e93x] endpoint: 63 steps 504 tokens 3s
+[acc] w4kv2 sw B=8 3s 512 tokens
+[acc] w4kv2 {"B1_vs_B8": true} [[0.796875, 1.0], [0.6875, 0.9844], [1.75, 1.0], [4.9140625, 0.9844], [1.25, 1.0], [2.5, 1.0], [1.25, 0.9844], [0.765625, 1.0]]
+EXIT 0 1796923588

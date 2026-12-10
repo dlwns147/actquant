@@ -1,0 +1,573 @@
+{
+ "cfg": "w4kv2",
+ "kv": {
+  "kb": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "vb": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "kg": [
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128
+  ],
+  "vg": [
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128,
+   128
+  ],
+  "kp": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "vp": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "think": true
+ },
+ "weight_bytes": {
+  "packed_linears": 3635675136,
+  "fake_linears_kept": 13891534848,
+  "other_params": 2489936384,
+  "total": 20017146368
+ },
+ "n_linears": 252,
+ "bits_count": {
+  "2": 0,
+  "3": 0,
+  "4": 252
+ },
+ "packed_rebuild_differing_values": 0,
+ "per_linear_gap": {
+  "q_proj_w4": {
+   "n": 72,
+   "max_abs": 0.25,
+   "max_rel": 0.0059523810632526875,
+   "min_frac_bitwise": 0.9981536865234375,
+   "mean_abs": 4.6930548605791005e-06
+  },
+  "k_proj_w4": {
+   "n": 72,
+   "max_abs": 0.25,
+   "max_rel": 0.006802720949053764,
+   "min_frac_bitwise": 0.591827392578125,
+   "mean_abs": 0.001710247997329538
+  },
+  "v_proj_w4": {
+   "n": 72,
+   "max_abs": 0.25,
+   "max_rel": 0.007194244768470526,
+   "min_frac_bitwise": 0.5643310546875,
+   "mean_abs": 0.0014562864183618432
+  },
+  "o_proj_w4": {
+   "n": 72,
+   "max_abs": 0.125,
+   "max_rel": 0.00413223123177886,
+   "min_frac_bitwise": 0.9975357055664062,
+   "mean_abs": 1.1478677939022773e-06
+  },
+  "gate_proj_w4": {
+   "n": 72,
+   "max_abs": 0.5,
+   "max_rel": 0.005076142027974129,
+   "min_frac_bitwise": 0.9986776113510132,
+   "mean_abs": 4.916293473260996e-06
+  },
+  "up_proj_w4": {
+   "n": 72,
+   "max_abs": 2.0,
+   "max_rel": 0.004273504484444857,
+   "min_frac_bitwise": 0.9974619746208191,
+   "mean_abs": 2.578717607251393e-06
+  },
+  "down_proj_w4": {
+   "n": 72,
+   "max_abs": 16.0,
+   "max_rel": 0.007575757801532745,
+   "min_frac_bitwise": 0.6250457763671875,
+   "mean_abs": 0.001321331518233314
+  }
+ },
+ "test_prompt_lens": [
+  70,
+  86,
+  118,
+  348,
+  929,
+  1350,
+  2287,
+  3070
+ ],
+ "ntok": 64,
+ "wall_s": {
+  "1": 13.192699193954468,
+  "8": 3.467813491821289
+ },
+ "cmp": {
+  "B1_vs_B8": {
+   "all_bitwise": true,
+   "per_prompt": [
+    {
+     "test": 0,
+     "prompt_len": 70,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 1,
+     "prompt_len": 86,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 2,
+     "prompt_len": 118,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 3,
+     "prompt_len": 348,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 4,
+     "prompt_len": 929,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 5,
+     "prompt_len": 1350,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 6,
+     "prompt_len": 2287,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    },
+    {
+     "test": 7,
+     "prompt_len": 3070,
+     "n_diff_steps": 0,
+     "first_diff_step": null
+    }
+   ]
+  }
+ },
+ "sw_vs_sp3": [
+  {
+   "test": 0,
+   "prompt_len": 70,
+   "short": true,
+   "step0_gap": 0.0,
+   "max_logit_gap": 0.796875,
+   "median_logit_gap": 0.3125,
+   "p99_logit_gap": 0.6885937499999996,
+   "argmax_agree": 1.0,
+   "n_disagree": 0,
+   "disagree_steps": [],
+   "ref_margin_at_disagree": [],
+   "sw_margin_at_disagree": [],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 1,
+   "prompt_len": 86,
+   "short": true,
+   "step0_gap": 0.0,
+   "max_logit_gap": 0.6875,
+   "median_logit_gap": 0.29296875,
+   "p99_logit_gap": 0.6875,
+   "argmax_agree": 0.984375,
+   "n_disagree": 1,
+   "disagree_steps": [
+    59
+   ],
+   "ref_margin_at_disagree": [
+    0.0
+   ],
+   "sw_margin_at_disagree": [
+    0.0
+   ],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 2,
+   "prompt_len": 118,
+   "short": true,
+   "step0_gap": 0.0,
+   "max_logit_gap": 1.75,
+   "median_logit_gap": 0.25,
+   "p99_logit_gap": 1.2233593749999978,
+   "argmax_agree": 1.0,
+   "n_disagree": 0,
+   "disagree_steps": [],
+   "ref_margin_at_disagree": [],
+   "sw_margin_at_disagree": [],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 3,
+   "prompt_len": 348,
+   "short": false,
+   "step0_gap": 0.0,
+   "max_logit_gap": 4.9140625,
+   "median_logit_gap": 0.5,
+   "p99_logit_gap": 2.960078124999992,
+   "argmax_agree": 0.984375,
+   "n_disagree": 1,
+   "disagree_steps": [
+    18
+   ],
+   "ref_margin_at_disagree": [
+    0.25
+   ],
+   "sw_margin_at_disagree": [
+    0.0
+   ],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 4,
+   "prompt_len": 929,
+   "short": false,
+   "step0_gap": 0.0,
+   "max_logit_gap": 1.25,
+   "median_logit_gap": 0.31640625,
+   "p99_logit_gap": 1.013749999999999,
+   "argmax_agree": 1.0,
+   "n_disagree": 0,
+   "disagree_steps": [],
+   "ref_margin_at_disagree": [],
+   "sw_margin_at_disagree": [],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 5,
+   "prompt_len": 1350,
+   "short": false,
+   "step0_gap": 0.0,
+   "max_logit_gap": 2.5,
+   "median_logit_gap": 0.3125,
+   "p99_logit_gap": 1.8699999999999974,
+   "argmax_agree": 1.0,
+   "n_disagree": 0,
+   "disagree_steps": [],
+   "ref_margin_at_disagree": [],
+   "sw_margin_at_disagree": [],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 6,
+   "prompt_len": 2287,
+   "short": false,
+   "step0_gap": 0.0,
+   "max_logit_gap": 1.25,
+   "median_logit_gap": 0.5,
+   "p99_logit_gap": 1.25,
+   "argmax_agree": 0.984375,
+   "n_disagree": 1,
+   "disagree_steps": [
+    12
+   ],
+   "ref_margin_at_disagree": [
+    0.0
+   ],
+   "sw_margin_at_disagree": [
+    0.0
+   ],
+   "sw_nan_steps": 0
+  },
+  {
+   "test": 7,
+   "prompt_len": 3070,
+   "short": false,
+   "step0_gap": 0.0,
+   "max_logit_gap": 0.765625,
+   "median_logit_gap": 0.3125,
+   "p99_logit_gap": 0.7114843749999997,
+   "argmax_agree": 1.0,
+   "n_disagree": 0,
+   "disagree_steps": [],
+   "ref_margin_at_disagree": [],
+   "sw_margin_at_disagree": [],
+   "sw_nan_steps": 0
+  }
+ ],
+ "disagree_examples": [
+  {
+   "test": 1,
+   "step": 59,
+   "ref_tok": " Hmm",
+   "sw_tok": " Alright",
+   "ref_margin": 0.0,
+   "sw_margin": 0.0,
+   "context": " interest rate as a percentage, rounded to the nearest integer."
+  },
+  {
+   "test": 3,
+   "step": 18,
+   "ref_tok": ".",
+   "sw_tok": " to",
+   "ref_margin": 0.25,
+   "sw_margin": 0.0,
+   "context": " need to solve problem 5. Let me read it again"
+  },
+  {
+   "test": 6,
+   "step": 12,
+   "ref_tok": ",",
+   "sw_tok": ".",
+   "ref_margin": 0.0,
+   "sw_margin": 0.0,
+   "context": "<think>\nOkay, so I need to solve problem 1"
+  }
+ ],
+ "ref_text": {
+  "0": "<think>\nOkay, so I need to find the value of (a - 1)(b - 1) where a and b are the solutions to the quadratic equation x\u00b2 - 5x + 9 = 0. Hmm, let me think about how to approach this. \n\nFirst, I remember that",
+  "1": "<think>\nOkay, so Mr. Madoff invested $1000 in a fund that compounds annually at a constant interest rate. After three years, his investment grew to $1225. I need to find the annual interest rate as a percentage, rounded to the nearest integer. Alright, let me think",
+  "2": "<think>\nOkay, so I need to figure out when the ball hits the ground. The equation given is y equals -4.9t squared minus 3.5t plus 2.4. Alright, let me think. \n\nFirst, I remember that when the ball hits the ground, its height y will",
+  "3": "<think>\nOkay, so I need to solve problem 5. Let me read it again. \n\nThe equation is y = -4.9t\u00b2 - 3.5t + 2.4, which relates the height y (in meters) to the elapsed time t (in seconds) for a ball",
+  "4": "<think>\nOkay, so I need to solve problem 10. Let me read it again carefully.\n\nProblem 10: The dartboard below has a radius of 6 inches. Each of the concentric circles has a radius two inches less than the next larger circle. If nine darts land randomly on the",
+  "5": "<think>\nOkay, so I need to solve problem 4. Let me read it again.\n\nProblem 4: A unit circle has its center at (5,0) and a second circle with a radius of 2 units has its center at (11,0). A common internal tangent to the circles intersects",
+  "6": "<think>\nOkay, so I need to solve problem 1. Let me read it again:\n\nProblem 1: Find the minimum value of the function\n$$f(x) = \\sqrt{-x^2 + 4x + 21} - \\sqrt{-x^2 + 3x + ",
+  "7": "<think>\nOkay, let me try to solve this problem. Wait, the user mentioned \"Solve the last of these problems.\" But looking at the list, there are 35 problems. However, the user might have intended to ask for the last problem, which is Problem 35. Let me check the"
+ },
+ "kcfg": {
+  "4096x4096": [
+   64,
+   8,
+   4,
+   3
+  ],
+  "1024x4096": [
+   64,
+   16,
+   4,
+   3
+  ],
+  "12288x4096": [
+   64,
+   4,
+   4,
+   3
+  ],
+  "4096x12288": [
+   64,
+   16,
+   4,
+   3
+  ]
+ }
+}

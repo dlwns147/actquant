@@ -109,3 +109,31 @@ DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 a
 [e95] step 22500 active 24 queue 80 maxlen 8501 tok 540000 503 tok/s
 [e95] step 23000 active 24 queue 76 maxlen 9001 tok 552000 503 tok/s
 [e95] step 23500 active 24 queue 69 maxlen 6615 tok 564000 502 tok/s
+[e95] step 24000 active 24 queue 66 maxlen 7115 tok 576000 502 tok/s
+[e95] step 24500 active 24 queue 60 maxlen 7615 tok 588000 502 tok/s
+[e95] step 25000 active 24 queue 56 maxlen 8115 tok 600000 502 tok/s
+[e95] step 25500 active 24 queue 53 maxlen 3725 tok 612000 502 tok/s
+[e95] step 26000 active 24 queue 46 maxlen 4225 tok 624000 503 tok/s
+[e95] step 26500 active 24 queue 38 maxlen 4725 tok 636000 503 tok/s
+[e95] step 27000 active 24 queue 36 maxlen 5225 tok 648000 503 tok/s
+[e95] step 27500 active 24 queue 34 maxlen 5725 tok 660000 504 tok/s
+[e95] step 28000 active 24 queue 27 maxlen 6225 tok 672000 504 tok/s
+[e95] step 28500 active 24 queue 26 maxlen 6725 tok 684000 504 tok/s
+[e95] step 29000 active 24 queue 23 maxlen 4316 tok 696000 504 tok/s
+[e95] step 29500 active 24 queue 18 maxlen 4733 tok 708000 504 tok/s
+[e95] step 30000 active 24 queue 16 maxlen 5233 tok 720000 503 tok/s
+[e95] step 30500 active 24 queue 13 maxlen 5733 tok 732000 503 tok/s
+[e95] step 31000 active 24 queue 8 maxlen 5470 tok 744000 502 tok/s
+[e95] step 31500 active 24 queue 6 maxlen 5970 tok 756000 502 tok/s
+[e95] step 32000 active 24 queue 4 maxlen 6470 tok 768000 501 tok/s
+[e95] step 32500 active 21 queue 0 maxlen 6970 tok 779475 500 tok/s
+[e95] step 33000 active 14 queue 0 maxlen 7470 tok 788652 499 tok/s
+[e95] step 33500 active 8 queue 0 maxlen 7970 tok 793586 497 tok/s
+[e95] step 34000 active 6 queue 0 maxlen 8470 tok 797493 494 tok/s
+[e95] step 34500 active 6 queue 0 maxlen 8970 tok 800493 491 tok/s
+[e95] step 35000 active 2 queue 0 maxlen 9470 tok 802729 488 tok/s
+[e95] step 35500 active 2 queue 0 maxlen 9970 tok 803729 485 tok/s
+[e95] step 36000 active 2 queue 0 maxlen 10470 tok 804729 482 tok/s
+{"arm": "awqonly", "model_key": "q3_4b", "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 24, "split": "test", "n": 300, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "run_stats": {"steps": 36362, "tokens": 805323, "wall_s": 1681.0791754722595}, "peak_gib": 63.24000835418701, "acc": 0.93, "cap_rate": 0.0, "gen_tokens": 805623, "setup_s": 1822.5995585918427}
+code/job95.sh: line 17: 610986 Killed                  bash -c "$CMD"
+EXIT 137 1796924602

@@ -1,0 +1,72 @@
+[
+ {
+  "engine": "sw",
+  "cfg": "w4kv2",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.03988366574048996,
+  "tok_per_s": 601.7501038184453,
+  "prefill_copy_s": 2.8048627376556396,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.84,
+    "gemm": 6.59,
+    "attn": 24.6
+   },
+   "wall_ms_per_step": 39.88366574048996
+  },
+  "peak_gib": 27.79032611846924,
+  "kv_bytes": {
+   "per_token": 20736.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  },
+  "weight_bytes": {
+   "packed_linears": 3635675136,
+   "fake_linears_kept": 0,
+   "other_params": 2489936384,
+   "total": 6125611520,
+   "allocated_after_build": 6159217664
+  }
+ },
+ {
+  "engine": "sw",
+  "cfg": "w4kv2",
+  "B": 64,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.0954318419098854,
+  "tok_per_s": 670.6356989361482,
+  "prefill_copy_s": 2.720188617706299,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 14.8,
+    "gemm": 13.21,
+    "attn": 62.45
+   },
+   "wall_ms_per_step": 95.4318419098854
+  },
+  "peak_gib": 49.93364429473877,
+  "kv_bytes": {
+   "per_token": 20736.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  },
+  "weight_bytes": {
+   "packed_linears": 3635675136,
+   "fake_linears_kept": 0,
+   "other_params": 2489936384,
+   "total": 6125611520,
+   "allocated_after_build": 6159217664
+  }
+ },
+ {
+  "engine": "sw",
+  "cfg": "w4kv2",
+  "B": 128,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "error": "OOM"
+ }
+]

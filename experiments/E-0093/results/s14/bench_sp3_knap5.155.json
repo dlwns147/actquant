@@ -1,0 +1,72 @@
+[
+ {
+  "engine": "sp3",
+  "cfg": "knap5.155",
+  "B": 24,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.060454510152339935,
+  "tok_per_s": 396.9927130254162,
+  "prefill_copy_s": 2.6827309131622314,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 6.9,
+    "gemm": 13.97,
+    "attn": 37.63
+   },
+   "wall_ms_per_step": 60.454510152339935
+  },
+  "peak_gib": 39.52095651626587,
+  "kv_bytes": {
+   "per_token": 19596.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  },
+  "weight_bytes": {
+   "packed_linears": 0,
+   "fake_linears_kept": 0,
+   "other_params": 16381471232,
+   "total": 16381471232,
+   "allocated_after_build": 16415077376
+  }
+ },
+ {
+  "engine": "sp3",
+  "cfg": "knap5.155",
+  "B": 64,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "sec_per_step": 0.14381860196590424,
+  "tok_per_s": 445.00502108324474,
+  "prefill_copy_s": 3.021470546722412,
+  "prof": {
+   "gpu_ms_per_step": {
+    "other": 15.16,
+    "gemm": 28.04,
+    "attn": 97.43
+   },
+   "wall_ms_per_step": 143.81860196590424
+  },
+  "peak_gib": 63.84561014175415,
+  "kv_bytes": {
+   "per_token": 19596.0,
+   "raw_per_row": 38928384.0,
+   "Tmax": 16896
+  },
+  "weight_bytes": {
+   "packed_linears": 0,
+   "fake_linears_kept": 0,
+   "other_params": 16381471232,
+   "total": 16381471232,
+   "allocated_after_build": 16415077376
+  }
+ },
+ {
+  "engine": "sp3",
+  "cfg": "knap5.155",
+  "B": 128,
+  "ctx": 16384,
+  "Tmax": 16640,
+  "error": "OOM"
+ }
+]
