@@ -62,3 +62,8 @@
 {"run_id": "E-0093-s8wf", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T13:53:59+00:00", "where": "local:gpu-any-empty", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s8wf.log", "cmd": "bash $E93/code/lane93hp_wf.sh", "code_rev": "1bc4b8f93dccf368", "status": "running"}
 {"run_id": "E-0093-s8wf", "event": "submitted", "pid": 592748, "host": "163f1ef530de"}
 {"run_id": "E-0093-s9laneC", "status": "done", "rc": 0, "start": 1796910508, "end": 1796911800}
+{"run_id": "E-0093-s7lane3", "status": "done", "rc": 0, "start": 1796908532, "end": 1796912176}
+{"run_id": "E-0093-s10smoke", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s10/smoke/smoke_knap.log", "cmd": "accept93sp.py --cfg knap5.155 --Bs 1,8 --ntok 64 (foreground)", "code_rev": "s10", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s10smoke", "status": "done", "rc": 0, "note": "foreground; first try rc 2 (argparse typo), rerun rc 0, 72 s"}
+{"run_id": "E-0093-s10lane", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s10/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp.sh", "code_rev": "s10", "status": "running", "host": "163f1ef530de"}
+{"run_id": "E-0093-s10lane", "event": "submitted", "pid": 601506, "host": "163f1ef530de"}

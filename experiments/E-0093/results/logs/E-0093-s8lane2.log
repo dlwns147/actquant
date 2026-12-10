@@ -123,3 +123,43 @@ lane93hp: accept kv2p rc 0 2026-12-10T14:12:02+00:00
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [e93h] calls 500 31s
+[e93h] calls 1000 61s
+[e93h] calls 1500 91s
+[e93h] calls 2000 121s
+[e93h] calls 2500 152s
+[e93h] calls 3000 182s
+[e93h] calls 3500 213s
+[e93h] calls 4000 243s
+[e93h] calls 4500 273s
+[e93h] calls 5000 303s
+[e93h] calls 5500 334s
+[e93h] calls 6000 364s
+[e93h] calls 6500 397s
+[e93h] calls 7000 427s
+[e93h] calls 7500 458s
+[e93h] calls 8000 488s
+[acc8] EngineR B=1 wall 500s calls 8184
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 75s
+[e93h] calls 1000 150s
+[e93h] calls 1500 225s
+[e93h] calls 2000 300s
+[e93h] calls 2500 383s
+[e93h] calls 3000 468s
+[e93h] calls 3500 544s
+[e93h] calls 4000 633s
+[e93h] calls 4500 724s
+[e93h] calls 5000 811s
+[e93h] calls 5500 888s
+[e93h] calls 6000 963s
+[e93h] calls 6500 1039s
+[e93h] calls 7000 1114s
+[e93h] calls 7500 1189s
+[e93h] calls 8000 1265s
+[acc8] EnginePK B=1 wall 1294s calls 8184
+[acc8] pk vs ref [(2, 5.7344), (5, 9.2188), (5, 8.5312), (34, 7.0781), (95, 10.8984), (47, 7.9219), (24, 11.1094), (1, 5.8594)]
+[e93h] calls 500 168s
+[e93h] calls 1000 295s
+[acc8] EnginePK B=8 wall 301s calls 1023
+[acc8] B 8 True

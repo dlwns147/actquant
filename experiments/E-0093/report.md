@@ -1,6 +1,64 @@
-status: running        # call 7 (step 9, speed): engine93s (code/engine93s.py) = new packed split-KV tensor-core kernel + CUDA graphs. Bitwise batch invariance PASS (mixA and mixB, B 1 / 8 / 24 / 128, 8 x 1024 steps). Logits differ from engine93x at the bf16-noise level (attributed to the kernel's accumulation order: old kernel in the new engine = bitwise engine93x). 16K speed vs engine93x: KV2 5.6 / 6.3 / 6.2x (B 24 / 64 / 128), KV4 5.3 / 5.8x, mixB 4.7 / 5.2x (B 24 / 64). Other E-0093 lanes (s7lane2, s8) are from earlier calls.
+status: running        # call 8 (step 10, D-060): engine93sp (code/engine93sp.py) = engine93s + ThinK K/V pruning + groups 32/64/128 + per-linear W. knap7: masks and stored K/V bitwise equal to the fake rule; B 1/8/24/128 bitwise; packed-vs-fake gap max 5.2-18.3, argmax 97.0-98.7 %. grid344: storage after prefill also bitwise equal (masks 288/288; 25 K-pruned / 11 V-pruned layers); its logit / batch legs and the speed runs are still running in lane E-0093-s10lane (pid 601506, GPU 6); results/s10/.
 
 # Report E-0093
+
+## Step 10 (call 8, exec_8, user 12-10 "just make it support pruning", D-060): engine93sp, pruning + groups + per-linear W
+New files: `code/engine93sp.py` (subclass of engine93s.Engine; engine93s.py / engine93x.py untouched), `code/accept93sp.py` (from accept93s.py), `code/bench93sp.py` (from bench93s.py), `code/lane93sp.sh`. Results in `results/s10/`. GPU 6 only. Nothing outside E-0093 changed.
+
+### The fake rule that was copied (search_tf5)
+- **Mask choice.** `model/tf5/attention.py:318-353`. Masks are computed once, at prefill, and only if n > R (old_len = n − 128 > 0). They are per (row, KV head), over the 128 raw (unrotated) channels, after RoPE.
+  - K: `_think_key_pruner_query_driven(K[:n−R], Q)`. Score = mean(q²) over the last 32 queries (GQA-averaged) × mean(k²). The `k_pruning_dim` smallest channels are pruned.
+  - V: `_think_value_pruner_attention_driven`. Score = Σ (softmax(Q_tail Kᵀ) V)², using the unpruned K.
+  - If n ≤ R or the pruning dim is 0, there is no mask (all ones).
+- **K, prefill-quantized region [0, kq0), kq0 = (n // 128) × 128** (`KIVICache.py` fake `_update_prefill`, mask applied before and after): K_st = m ⊙ (deq(Q((m ⊙ K)H)) Hᵀ). The sink part is m ⊙ K.
+- **K groups quantized at decode** (engine85 `_step`: mask applied before only): K_st = deq(Q((m ⊙ K)H)) Hᵀ. The ring stays raw.
+- **V quantized region, prefill and decode** (mask applied before and after): V_st = m ⊙ deq(Q((m ⊙ V)H)) Hᵀ. Sink positions become m ⊙ V once they leave the ring. The ring stays raw.
+
+### How engine93sp reproduces it
+- **Masks.** A forward hook on each `q_norm` captures Q during the batch-1 prefill, which runs with residual 1e9 so the cache returns raw K / V. RoPE is applied with the model's `rotary_emb`, and the two search_tf5 pruner functions are called on the same tensors.
+- **K scores.** A new kernel `_attn_sp` (a copy of `_attn_s` plus two inputs) takes a second query tile hi / lo((q ⊙ m)H) and a per-row boundary `kpre` = kq0.
+  - Packed tiles below kq0 are scored with the masked query, since q · (m ⊙ x) = (q ⊙ m) · x. Tiles at or above kq0 use qH.
+  - kq0 is a multiple of 128, so every 64- or 128-token tile lies wholly on one side. Sink K is stored masked.
+- **V.** The un-rotated packed output is multiplied by m, so pruned V channels output zero for quantized tokens. When a sink position leaves the ring it is rewritten masked, as in fake.
+- **Groups 32 / 64 / 128 per layer.** engine93x / engine93s already handled these: buffers per layer, per-token scale loads when KG < BN, and fk = ceil(8 / g) · g. They were not exercised until now. **W per linear**: `ev.sample(arch)` dequantized to bf16, as before.
+- **Storage is not reduced by pruning.** "Store only the kept channels" cannot equal the fake rule under the same rotation. The fake rule rotates the masked 128-vector with a 128-point Hadamard, so all 128 rotated coordinates are nonzero. Packed codes are therefore stored 128 wide, and pruning saves no KV memory in this rule. Saving memory would need a different rule: rotate only the kept channels (a Hadamard of size 128 − p, which is not a power of 2 for p = 16 / 48), or prune after rotation. Either is a change to the method, not to the engine; the PI must decide.
+
+### Acceptance (1): packed vs fake, knap7 (`results/s10/knap5.155_summary.json`, `_steps.json`)
+- **Config** (from E-0062 cfgs.json via engine85.arch_of('knap5.155')):
+  - K bits: 2 in 8 layers, 3 in 28.
+  - V bits: 2, except 3 in 2 layers.
+  - K groups 32 / 64 / 128; V groups 64 / 128.
+  - K pruning in 34 layers (16-64 channels); V pruning in 13 layers.
+- **Storage after prefill, 8 prompts × 36 layers.**
+  - K / V masks equal to engine93x fake's: 288 / 288.
+  - Dequantized, un-rotated, masked packed K and V vs the fake engine's bf16 buffers: **bitwise equal in every layer and prompt** (exact fraction 1.0, max abs 0.0, `storage.per`). Pruned channels are zero in both.
+  - Only prompts 136 and 499 (n > 128) have masks. That gives 68 layer-prompt cases with K pruned and 26 with V pruned. The other 6 prompts test groups and bits only.
+- **Logits.** engine93sp at B = 1, forced to fake's greedy tokens, 1,024 steps:
+
+  | prompt length | 33 | 51 | 60 | 69 | 80 | 94 | 136 | 499 |
+  |---|---|---|---|---|---|---|---|---|
+  | max logit gap | 5.20 | 14.72 | 6.64 | 5.42 | 18.25 | 6.85 | 7.20 | 11.22 |
+  | median logit gap | 0.75 | 0.75 | 0.77 | 1.00 | 0.97 | 1.48 | 0.69 | 0.88 |
+  | argmax agree | 97.2 % | 98.6 % | 98.4 % | 98.5 % | 97.0 % | 98.7 % | 98.6 % | 97.5 % |
+
+  - Disagreements are at near-ties: fake's top-1 margin is ≤ 0.75 in 131 of the 132 listed (up to 20 per prompt), and the largest is 1.25.
+  - For comparison, step 6 / 9 on mixA / mixB (no pruning): engine93x vs fake had max 4.3-27.2, median 0.50-0.75, argmax 97.7-99.3 %. The knap7 medians are somewhat higher (0.69-1.48 vs 0.50-0.88). The pruned prompts (136, 499) are not worse than the unpruned ones.
+  - No NaN in either path.
+  - The fake text starts: "<think>\nOkay, so I need to compute the value of tan 30 degrees. Hmm, let me think. …"
+- **(2) Batch invariance:** B1 vs B8, B1 vs B24 and B1 vs B128 are **bitwise equal on all 8 × 1,024 steps**. B 24 / 128 run with refilled fillers (76,893 tokens at B 128, 110 s).
+
+### Acceptance (1)-(2) on grid344 and (3) speed: running (lane E-0093-s10lane)
+- `accept93sp.py --cfg grid5.155` writes `results/s10/grid5.155_summary.json` (≈ 16 min).
+- Then `bench93sp.py`, B 24 / 64 at 16K (prefill 16,384 + 32 timed steps), for sp:knap5.155, sp:grid5.155 and e93s:w4kv2. It writes `results/s10/bench_<engine>_<cfg>.json`.
+- Expected end ≈ 15:15 UTC. The log is `results/s10/lane.log`, and the end line goes to jobs.jsonl.
+- **grid344 storage (already in the log, 14:45 UTC):** masks equal 288 / 288; dequantized stored K / V bitwise equal to fake in every layer and prompt (exact 1.0, max abs 0.0); 25 layers with K pruning, 11 with V pruning.
+- Not yet checked by me: grid344's logit gap and B 1 / 8 / 24 / 128 bitwise legs, and the speed ratio vs engine93s w4kv2.
+
+### Smoke
+`results/s10/smoke/` (knap7, 64 tokens, B 1 / 8; 72 s): storage bitwise equal, B1 = B8 bitwise, gap max 0.75-2.03. The first try failed with rc 2: an argparse line was cut by a comment in the generated script. This was fixed before the rerun.
+
+Code hash (sorted code/ files excluding __pycache__): `9333638fdf7df42f0826b69611abec279a0ff4edac76522f4f86b88706f1fe62`.
+GPU-h this call: ≈ 0.3 so far (smoke + knap); lane total expected ≈ 0.8 (cap 4).
 
 ## Step 9 (speed) — call 7 (exec_7, user 12-10 "why is everything so slow")
 New files: `code/engine93s.py` (engine; subclass of engine93x.Engine, packed mode only; engine93x.py untouched), `code/kunit93s.py`, `code/sweep93s.py`, `code/bench93s.py`, `code/accept93s.py`, `code/attrib93s.py`, `code/table93s.py`, `code/lane93s.sh`. Results in `results/s9/`. GPU 5 only (GPU 6 turned out to be held by E-0095 awqclip95, see Jobs).
@@ -461,6 +519,7 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 call 8 (exec_8, step 10): engine93sp (ThinK pruning + groups + per-linear W) built; smoke; knap7 acceptance PASS on storage / batch invariance; lane E-0093-s10lane (grid344 + speed) left running. Files: code/engine93sp.py, code/accept93sp.py, code/bench93sp.py, code/lane93sp.sh, results/s10/*, jobs.jsonl, report.md.
 - 2026-12-10 · call 7 (exec_7, step 9 speed).
   - Wrote `code/engine93s.py`, `code/kunit93s.py`, `code/sweep93s.py`, `code/bench93s.py`, `code/accept93s.py`, `code/attrib93s.py`, `code/table93s.py` and `code/lane93s.sh`.
   - Results: `results/s9/*`, logs `results/logs/E-0093-s9lane{A,B,B2,C}.log`; `jobs.jsonl` and `report.md` updated.
@@ -523,6 +582,7 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - 2026-12-10 · call 6 (exec_6): fixed the Triton launch for head_dim 256 (`code/k93.py` num_stages=1), made `code/lane93h.sh` take its GPU from G_ASSIGNED, killed s7lane2 by pid, launched E-0093-s7lane3 on GPU 1; edited jobs.jsonl (append only), report.md.
 
 ## Cleanup
+- Call 8: nothing deleted. Kept: results/s10/smoke/ (cited in Step 10), results/s10/* (lane outputs), code/*93sp*. No temp files outside E-0093; the Triton cache under /SSD/actquant_rloop/E-0093/triton is shared with the other E-0093 lanes and was left as is.
 - Call 7:
   - Deleted: `code/__pycache__/accept93x_cfgs.cpython-312.pyc` (< 1 KB, written by my first table93s run) and the session scratchpad (pid files, report draft).
   - `results/s9/bench_smoke.{json,log}` stay: they hold the (a) profile.
