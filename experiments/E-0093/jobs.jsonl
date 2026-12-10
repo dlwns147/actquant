@@ -145,3 +145,4 @@
 {"run_id": "E-0093-s13lane5c", "status": "done", "rc": 0, "start": 1796929895, "end": 1796932016}
 {"run_id": "E-0093-s15lane", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T21:03:06+00:00", "where": "local:gpu(first empty GPU, chosen by the lane; see log)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "dynamic", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15lane.log", "cmd": "bash code/lane93pg.sh", "code_rev": "a416322f9fb906772b13202741383ab4c0fd84fbbca0f4225ae3e70043da5ae0", "status": "running"}
 {"run_id": "E-0093-s15lane", "event": "submitted", "pid": 693240, "host": "163f1ef530de"}
+{"run_id": "E-0093-s15lane", "status": "failed", "rc": 3, "start": 1796936586, "end": 1796937333}

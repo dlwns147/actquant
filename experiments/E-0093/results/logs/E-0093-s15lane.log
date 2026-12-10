@@ -1,2 +1,74 @@
 START 1796936586 163f1ef530de GPUS=dynamic
 lane93pg: no empty GPU 2026-12-10T21:03:06+00:00
+lane93pg: no empty GPU 2026-12-10T21:08:07+00:00
+lane93pg: took GPU 7 2026-12-10T21:13:07+00:00
+{
+ "device": "cuda",
+ "alias_roundtrip": true,
+ "Wrow": 147456,
+ "words4": 139264,
+ "words2": 147456,
+ "row0_PM_bitwise": true,
+ "row0_PM_maxabs": 0.0,
+ "row0_PL_bitwise": true,
+ "row0_PL_maxabs": 0.0,
+ "row0_PA_bitwise": true,
+ "row0_PA_maxabs": 0.0,
+ "row0_finite": true,
+ "row1_PM_bitwise": true,
+ "row1_PM_maxabs": 0.0,
+ "row1_PL_bitwise": true,
+ "row1_PL_maxabs": 0.0,
+ "row1_PA_bitwise": true,
+ "row1_PA_maxabs": 0.0,
+ "row1_finite": true,
+ "gate_untouched_chunks_row0": true,
+ "pass": true
+}
+[acc] test prompt lengths [70, 86] p 1792 L 200 S 64
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2478  rotated 0.2473 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:55,  7.12it/s]Loading weights:   1%|          | 2/399 [00:00<01:01,  6.48it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:07, 52.08it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 73.65it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 103.81it/s]Loading weights:  15%|█▍        | 58/399 [00:00<00:03, 108.82it/s]Loading weights:  18%|█▊        | 71/399 [00:00<00:02, 112.76it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 113.07it/s]Loading weights:  25%|██▌       | 100/399 [00:01<00:02, 129.39it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 129.78it/s]Loading weights:  32%|███▏      | 128/399 [00:01<00:02, 122.87it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 133.68it/s]Loading weights:  40%|████      | 161/399 [00:01<00:01, 126.15it/s]Loading weights:  44%|████▍     | 177/399 [00:01<00:01, 134.56it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 134.49it/s]Loading weights:  51%|█████▏    | 205/399 [00:01<00:01, 126.05it/s]Loading weights:  56%|█████▌    | 222/399 [00:01<00:01, 137.49it/s]Loading weights:  59%|█████▉    | 236/399 [00:02<00:01, 128.58it/s]Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 129.77it/s]Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 135.71it/s]Loading weights:  71%|███████   | 282/399 [00:02<00:00, 127.27it/s]Loading weights:  74%|███████▍  | 297/399 [00:02<00:00, 133.26it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 135.43it/s]Loading weights:  82%|████████▏ | 326/399 [00:02<00:00, 127.33it/s]Loading weights:  86%|████████▌ | 342/399 [00:02<00:00, 135.61it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 133.22it/s]Loading weights:  93%|█████████▎| 370/399 [00:03<00:00, 125.92it/s]Loading weights:  97%|█████████▋| 389/399 [00:03<00:00, 135.61it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 121.20it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 72.59it/s]pseudo weight quantization...: 17it [00:00, 78.46it/s]pseudo weight quantization...: 26it [00:00, 79.53it/s]pseudo weight quantization...: 34it [00:00, 79.54it/s]pseudo weight quantization...: 36it [00:00, 78.87it/s]
+[acc] ref(fake93pg) test 0 len 70 switch [(0, 134)] 28s
+[acc] ref(fake93pg) test 1 len 86 switch [(0, 150)] 42s
+[e93x] endpoint: 199 steps 199 tokens 9s
+[e93x] endpoint: 199 steps 199 tokens 7s
+[e93x] endpoint: 199 steps 199 tokens 4s
+[e93x] endpoint: 199 steps 199 tokens 4s
+[e93x] endpoint: 199 steps 199 tokens 4s
+[e93x] endpoint: 199 steps 199 tokens 4s
+[acc] known answer (pg s>=L vs sw w4kv4) [{"test": 0, "n": 200, "bitwise": true, "first_diff": null, "switches": []}, {"test": 1, "n": 200, "bitwise": true, "first_diff": null, "switches": []}, {"test": 1, "n": 200, "bitwise": true, "first_diff": null, "switches": []}]
+[acc] storage S=0 test 0 done 78s
+[acc] storage S=0 test 1 done 83s
+[acc] storage {"S": 0, "M": 120, "n": 72, "k_exact_min": null, "v_exact_min": 1.0, "k_maxabs": null, "v_maxabs": 0.0, "k_exact_requant_min": null, "v_exact_requant_min": null, "k_exact_after_min": null, "v_exact_after_min": 1.0, "n_switched": 2}
+[acc] storage S=50 test 0 done 87s
+[acc] storage S=50 test 1 done 91s
+[acc] storage {"S": 50, "M": 120, "n": 72, "k_exact_min": null, "v_exact_min": 1.0, "k_maxabs": null, "v_maxabs": 0.0, "k_exact_requant_min": null, "v_exact_requant_min": null, "k_exact_after_min": null, "v_exact_after_min": 1.0, "n_switched": 2}
+[e93x] endpoint: 199 steps 199 tokens 7s
+[e93x] endpoint: 199 steps 199 tokens 4s
+[acc] packed B=1 done, switches 2 103s
+[e93x] endpoint: 199 steps 398 tokens 4s
+[acc] packed B=8 done, switches 2 107s
+[e93x] endpoint: 199 steps 199 tokens 16s
+[acc] cmp {"B1_vs_B8": true, "B1_graph_vs_B1_nograph": true}
+[acc] gaps [[0, [0.5703125, 0.3046875], [2.09375, 0.375], 1.0, 1.0], [1, [0.5625, 0.3125], [2.86328125, 0.5], 1.0, 1.0]]
+[acc] done 136s
+| check | expected | actual | tolerance | pass |
+|---|---|---|---|---|
+| unit: _attn_pg vs sp3 kernel (arena strides, phase gate), GPU | pass | True | bitwise | True |
+| known answer: pg with s >= L vs engine93sw, w4kv4, forced, B 1 | bitwise all steps | [(0, True, None), (1, True, None), (1, True, None)] | bitwise | True |
+| (a) stored KV2 vs fake requant + later KV2, s = 0 | max |diff| 0 | {'k_maxabs': None, 'v_maxabs': 0.0, 'k_exact_min': None, 'v_exact_min': 1.0, 'k_req': None, 'v_req': None, 'k_after': None, 'v_after': 1.0, 'switched': 2} | 0 (exact) | False |
+| (a) stored KV2 vs fake requant + later KV2, s = 50 | max |diff| 0 | {'k_maxabs': None, 'v_maxabs': 0.0, 'k_exact_min': None, 'v_exact_min': 1.0, 'k_req': None, 'v_req': None, 'k_after': None, 'v_after': 1.0, 'switched': 2} | 0 (exact) | False |
+| (b) B1_vs_B8 | bitwise | [(0, 0), (1, 0)] | bitwise | True |
+| (b) B1_graph_vs_B1_nograph | bitwise | [(0, 0)] | bitwise | True |
+| NaN steps in packed logits (B 1) | 0 | 0 | 0 | True |
+
+gaps (test, pre-switch max/median, post-switch max/median, argmax agree pre / post): [[0, [0.5703125, 0.3046875], [2.09375, 0.375], 1.0, 1.0], [1, [0.5625, 0.3125], [2.86328125, 0.5], 1.0, 1.0]]
+switches per B: {"1": 2, "8": 2}
+OVERALL: FAIL
+lane93pg: smoke FAILED
+EXIT 3 1796937333

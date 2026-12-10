@@ -69,3 +69,44 @@ layout / peak (first attempt per B): B=1 A peak 13.46 GiB layout_codec 9.60 GiB;
 [e93h] calls 10500 732s
 [e93h] calls 11000 765s
 [e93h] calls 11500 798s
+[e93h] calls 12000 832s
+[e93h] calls 12500 864s
+[e93h] calls 13000 897s
+[e93h] calls 13500 930s
+[e93h] calls 14000 963s
+[e93h] calls 14500 995s
+[e93h] calls 15000 1030s
+[e93h] calls 15500 1062s
+[e93h] calls 16000 1094s
+[e93h] calls 16500 1126s
+[e93h] calls 17000 1159s
+[e93h] calls 17500 1190s
+[e93h] calls 18000 1222s
+[e93h] calls 18500 1254s
+[e93h] calls 19000 1282s
+[e93h] calls 19500 1310s
+[e93h] calls 20000 1338s
+[e93h] calls 20500 1366s
+[e93h] calls 21000 1395s
+[e93h] calls 21500 1423s
+[e93h] calls 22000 1450s
+[e93h] calls 22500 1478s
+[e93h] calls 23000 1506s
+[e93h] calls 23500 1534s
+[e93h] calls 24000 1562s
+[e93h] calls 24500 1590s
+[e93h] calls 25000 1618s
+[e93h] calls 25500 1646s
+[e93h] calls 26000 1674s
+[e93h] calls 26500 1702s
+[e93h] calls 27000 1729s
+[e93h] calls 27500 1757s
+[e93h] calls 28000 1785s
+[e93h] calls 28500 1812s
+[e93h] calls 29000 1840s
+[e93h] calls 29500 1868s
+[e93h] calls 30000 1895s
+[e93h] calls 30500 1923s
+[e91h-kv4] cell B B=64 n=80 1950s peak 28.0 GiB layout 16.2 GiB err=None
+[e91h-kv4] finished 2186s
+EXIT 0 1796936923

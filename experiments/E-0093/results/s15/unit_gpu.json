@@ -1,0 +1,23 @@
+{
+ "device": "cuda",
+ "alias_roundtrip": true,
+ "Wrow": 147456,
+ "words4": 139264,
+ "words2": 147456,
+ "row0_PM_bitwise": true,
+ "row0_PM_maxabs": 0.0,
+ "row0_PL_bitwise": true,
+ "row0_PL_maxabs": 0.0,
+ "row0_PA_bitwise": true,
+ "row0_PA_maxabs": 0.0,
+ "row0_finite": true,
+ "row1_PM_bitwise": true,
+ "row1_PM_maxabs": 0.0,
+ "row1_PL_bitwise": true,
+ "row1_PL_maxabs": 0.0,
+ "row1_PA_bitwise": true,
+ "row1_PA_maxabs": 0.0,
+ "row1_finite": true,
+ "gate_untouched_chunks_row0": true,
+ "pass": true
+}
