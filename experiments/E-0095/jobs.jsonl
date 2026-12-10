@@ -36,3 +36,5 @@
 {"run_id": "E-0095-pilot-dense", "event": "submitted", "pid": 600862, "host": "163f1ef530de"}
 {"run_id": "E-0095-pilot-hyb", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796912301}
 {"run_id": "E-0095-pilot-dense", "event": "gpu", "gpu_ids": "5", "where": "local:gpu5", "t": 1796913411}
+{"run_id": "E-0095-pilot-dense", "event": "end", "status": "done", "rc": 0, "start": 1796913411, "end": 1796914229}
+{"run_id": "E-0095-pilot-hyb", "event": "end", "status": "done", "rc": 0, "start": 1796912301, "end": 1796914336}

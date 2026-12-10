@@ -163,3 +163,8 @@ lane93hp: accept kv2p rc 0 2026-12-10T14:12:02+00:00
 [e93h] calls 1000 295s
 [acc8] EnginePK B=8 wall 301s calls 1023
 [acc8] B 8 True
+[e93h] calls 500 137s
+[e93h] calls 1000 271s
+[acc8] EnginePK B=24 wall 299s calls 1189
+[acc8] B 24 True
+[e93h] calls 500 102s

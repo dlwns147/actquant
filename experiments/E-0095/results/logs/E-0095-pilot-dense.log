@@ -62,3 +62,29 @@ DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 a
 [e95] step 5000 active 2 queue 0 maxlen 5126 tok 22112 189 tok/s
 [e95] step 5500 active 2 queue 0 maxlen 5626 tok 23112 181 tok/s
 [e95] step 6000 active 2 queue 0 maxlen 6126 tok 24112 174 tok/s
+[e95] step 6500 active 1 queue 0 maxlen 6585 tok 24978 168 tok/s
+[e95] step 7000 active 1 queue 0 maxlen 7085 tok 25478 160 tok/s
+{"arm": "awqonly", "model_key": "q3_17b", "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 8, "split": "test", "n": 8, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "run_stats": {"steps": 7037, "tokens": 25515, "wall_s": 160.26863884925842}, "peak_gib": 17.69617748260498, "acc": 0.875, "cap_rate": 0.0, "gen_tokens": 25523, "setup_s": 185.14290070533752}
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /SSD/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed May 20 08:09:57 2026).
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:22, 13.97it/s]Loading weights:  20%|█▉        | 61/311 [00:00<00:00, 296.66it/s]Loading weights:  41%|████      | 126/311 [00:00<00:00, 435.48it/s]Loading weights:  59%|█████▊    | 182/311 [00:00<00:00, 452.77it/s]Loading weights:  78%|███████▊  | 244/311 [00:00<00:00, 499.10it/s]Loading weights:  95%|█████████▌| 296/311 [00:00<00:00, 412.56it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 408.18it/s]
+DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 alloc)", "state": "none (dense)", "model_key": "q3_17b"}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e95] step 500 active 2 queue 0 maxlen 630 tok 2541 221 tok/s
+{"arm": "awqclipstd", "model_key": "q3_17b", "mode": "nothink", "decoder": "greedy", "max_new": 1024, "bs": 8, "split": "test", "n": 8, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": "greedy argmax", "run_stats": {"steps": 782, "tokens": 2839, "wall_s": 17.193907737731934}, "peak_gib": 4.5711774826049805, "acc": 0.75, "cap_rate": 0.0, "gen_tokens": 2847, "setup_s": 19.90953803062439}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e95] step 500 active 8 queue 0 maxlen 626 tok 4000 295 tok/s
+[e95] step 1000 active 7 queue 0 maxlen 1126 tok 7886 295 tok/s
+[e95] step 1500 active 5 queue 0 maxlen 1626 tok 10633 273 tok/s
+[e95] step 2000 active 4 queue 0 maxlen 2126 tok 12716 251 tok/s
+[e95] step 2500 active 4 queue 0 maxlen 2626 tok 14716 236 tok/s
+[e95] step 3000 active 2 queue 0 maxlen 3126 tok 16482 223 tok/s
+[e95] step 3500 active 2 queue 0 maxlen 3626 tok 17482 206 tok/s
+[e95] step 4000 active 2 queue 0 maxlen 4126 tok 18482 194 tok/s
+[e95] step 4500 active 2 queue 0 maxlen 4626 tok 19482 183 tok/s
+[e95] step 5000 active 1 queue 0 maxlen 5085 tok 20143 172 tok/s
+[e95] step 5500 active 1 queue 0 maxlen 5585 tok 20643 162 tok/s
+{"arm": "awqclipstd", "model_key": "q3_17b", "mode": "think", "decoder": "sample", "max_new": 16384, "bs": 8, "split": "test", "n": 8, "runner": "E-0095 engine95 (engine93 fp mode)", "sampler": {"temperature": 1.0, "top_k": 20, "top_p": 0.95, "min_p": 0.0, "seed": "64000 + item idx"}, "run_stats": {"steps": 5727, "tokens": 20870, "wall_s": 132.02673864364624}, "peak_gib": 17.69617748260498, "acc": 0.875, "cap_rate": 0.0, "gen_tokens": 20878, "setup_s": 152.0330822467804}
+EXIT 0 1796914229

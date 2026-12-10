@@ -1,4 +1,4 @@
-status: running        # fix round 7 (exec_4): rest of fp16 (engine93) + w4kv4 / w4kv2 (engine93s) running as E-0091-r7-g4 (GPU 4) and E-0091-r7-g5 (GPU 5); knap / grid wait for E-0094 (Q-030), hybrid for E-0093 step 8
+status: running
 
 # Report E-0091 (revision 6: engines only; the r5 sections below are history, their runs were discarded)
 
@@ -201,3 +201,13 @@ status: running        # fix round 7 (exec_4): rest of fp16 (engine93) + w4kv4 /
 - Knap / grid arms: not launched (Q-030, wait for E-0094's packed T1 picks). Hybrid arms: not launched (wait for E-0093 step 8 PASS). No finalize yet.
 - Files changed: code/run91d.py; new code/smoke7.sh, code/lane7.sh; results/smoke/smoke.md, report.md, jobs.jsonl (via job.sh).
 - Cleanup: nothing deleted. Left: raw7_smoke (cited by smoke.md, < 1 MB), raw6 (in use).
+
+## Call 2026-12-10 (exec_5, fix round 8: CUDA OOM in dense cell B)
+- **Cause.** engine93s allocates whole 32-row slices (`alloc` pads B up to a multiple of MF). run91d.py sized B = 72 from a per-token KV formula, so the engine really held 96 rows. Measured buffers (probe8.py, bytes per row of engine93s.alloc): w4kv2 351 MiB/row at Tmax 15.5k (96 rows = 33.7 GiB), w4kv4 630 MiB (19.7 GiB per 32). The run still reached 87.9 GiB allocated at step 8500, so the transient workspace was at least 38.9 GiB. I did not find its source; I could not profile it, because GPU 5 was occupied by E-0095 for most of the call. **Lane g4's w4kv4 unit died the same way** (rc 1, cell B 20 of 72 rows done); the brief only named g5.
+- **Fix (code/run91d.py).** `fit_B`: allocates one unit, reads the real bytes per row, and counts padded rows. Packed arms: weights + 2.5 x buffers + 4 GiB must fit under cap - 6 GiB (the 2.5 comes from the OOM above and the rest-cell-A peaks, which were +0.5 x buffers). fp arm: the old rule (1.3 x buffers + 10 GiB). If an OOM still happens: free, halve B (in slices), skip the finished item ids and continue the cell (batch invariance: same tokens). Log lines `[e91] fit_B ...` and `cell X B=..`.
+- **Chosen B.** w4kv2 cell B: B = 64 (padded 64, buffers 37.2 GiB incl. weights). Smoke (E-0091-r8-smoke-g5, w4kv4 + w4kv2, rc 0, raw8_smoke): B = 32 on both cells, no error. The smoke is a fit_B / OOM-path check only; the OOM-retry branch has not been exercised.
+- **Resumed.** E-0091-r8-g5 (GPU 5, code/lane8.sh): w4kv2 cell B (14 of 72 rows were done, 58 remain), then w4kv4 cell B (20 done, 52 remain), reading and appending to raw6/dense/{arm}.jsonl; finished ids are skipped. Launched 14:51 UTC. Status: running. Estimated 1-2 GPU-h (cap 6).
+- **Lane g4**: its last unit (fp16, B 13 in A, then ~21 in B by the old formula in the already-running process) is untouched; no unit is left in queue rest7. The old formula for fp16 cell B (exact BF16 rows) leaves 10 GiB + 30 % margin; it has no OOM-retry. If it dies, rerun `lane8.sh` with fp16 (the fixed code applies).
+- **GPU 5 co-location.** E-0095 jobs (run95d.py) used GPU 5 three times during this call (27 GB, 15 GB). My probe8 and smoke8 ran while it was occupied (my smoke timings are not clean); I launched the real lane only when it showed 0 MiB. If E-0095 takes GPU 5 again during the lane, both can run out of memory.
+- Files changed: code/run91d.py; new code/probe8.py, smoke8.sh, lane8.sh; report.md, jobs.jsonl (via job.sh). Nothing outside E-0091.
+- Cleanup: deleted code/__pycache__. Left: raw8_smoke (cited), raw6 (in use). No finalize yet.

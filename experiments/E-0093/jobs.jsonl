@@ -67,3 +67,4 @@
 {"run_id": "E-0093-s10smoke", "status": "done", "rc": 0, "note": "foreground; first try rc 2 (argparse typo), rerun rc 0, 72 s"}
 {"run_id": "E-0093-s10lane", "where": "local:gpu6", "gpus": 1, "gpu_ids": [6], "gpu_type": "RTX PRO 6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/s10/lane.log", "cmd": "G_ASSIGNED=6 bash code/lane93sp.sh", "code_rev": "s10", "status": "running", "host": "163f1ef530de"}
 {"run_id": "E-0093-s10lane", "event": "submitted", "pid": 601506, "host": "163f1ef530de"}
+{"run_id": "E-0093-s10lane", "status": "failed", "rc": 1, "start": 1796912370, "end": 1796914274}

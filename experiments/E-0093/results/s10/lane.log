@@ -96,3 +96,37 @@ QEFT CUDA kernel extension is not installed.
 [e93x] endpoint: 1023 steps 1023 tokens 27s
 [e93x] step 500 active 1 queue 0 maxlen 635 tok 500 37 tok/s
 [e93x] step 1000 active 1 queue 0 maxlen 1135 tok 1000 38 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 27s
+[e93x] step 500 active 1 queue 0 maxlen 998 tok 500 37 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1498 tok 1000 37 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 28s
+[acc] grid5.155 packed B=1 223s 8192 tokens
+[e93x] step 500 active 8 queue 0 maxlen 998 tok 4000 279 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1498 tok 8000 288 tok/s
+[e93x] endpoint: 1023 steps 8184 tokens 28s
+[acc] grid5.155 packed B=8 29s 8192 tokens
+[e93x] step 500 active 24 queue 13 maxlen 716 tok 12000 697 tok/s
+[e93x] step 1000 active 17 queue 0 maxlen 1068 tok 22876 701 tok/s
+[e93x] step 1500 active 4 queue 0 maxlen 1214 tok 27483 596 tok/s
+[e93x] endpoint: 1807 steps 28026 tokens 54s
+[acc] grid5.155 packed B=24 55s 28074 tokens
+[e93x] step 500 active 83 queue 0 maxlen 806 tok 56969 837 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1306 tok 76311 822 tok/s
+[e93x] endpoint: 1215 steps 76741 tokens 98s
+[acc] grid5.155 packed B=128 100s 76893 tokens
+[acc] grid5.155 {"B1_vs_B8": true, "B1_vs_B24": true, "B1_vs_B128": true} [[11.1875, 0.9833984375], [12.125, 0.9853515625], [5.0, 0.984375], [5.818359375, 0.9833984375], [10.3125, 0.9765625], [3.375, 0.9853515625], [11.6953125, 0.9736328125], [42.75, 0.9814453125]]
+[acc] done 945s
+lane93sp: accept grid5.155 rc 0 2026-12-10T14:51:10+00:00
+usage: bench93sp.py [-h] --cell CELL [--ctx CTX] [--ndec NDEC] [--prof PROF]
+                    --out OUT
+bench93sp.py: error: unrecognized arguments: --Bs 24,64
+lane93sp: bench sp:knap5.155 rc 1 2026-12-10T14:51:11+00:00
+usage: bench93sp.py [-h] --cell CELL [--ctx CTX] [--ndec NDEC] [--prof PROF]
+                    --out OUT
+bench93sp.py: error: unrecognized arguments: --Bs 24,64
+lane93sp: bench sp:grid5.155 rc 1 2026-12-10T14:51:13+00:00
+usage: bench93sp.py [-h] --cell CELL [--ctx CTX] [--ndec NDEC] [--prof PROF]
+                    --out OUT
+bench93sp.py: error: unrecognized arguments: --Bs 24,64
+lane93sp: bench e93s:w4kv2 rc 1 2026-12-10T14:51:14+00:00
+EXIT 1 1796914274
