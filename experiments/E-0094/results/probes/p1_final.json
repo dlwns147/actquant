@@ -1,0 +1,24 @@
+{
+ "tiers": {
+  "T1": {
+   "B": 1,
+   "cap_gib": 5.38709192276001,
+   "cheapest_fits": true
+  },
+  "T24b": {
+   "B": 24,
+   "cap_gib": 14.969006538391113,
+   "cheapest_fits": true
+  },
+  "T24c": {
+   "B": 24,
+   "cap_gib": 12.723655557632446,
+   "cheapest_fits": false
+  }
+ },
+ "overhead_gib": {
+  "1": 0.22402572631835938,
+  "24": 0.8392229080200195
+ },
+ "branches_fit": null
+}

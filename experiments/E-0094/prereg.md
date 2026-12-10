@@ -156,3 +156,21 @@ Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 end
   REPLACE); 2 accepted (A = objective replacement with non-inferiority; A2 = best in family with positive bounds); 3
   accepted (B is a recipe decision, no history-length claim); 4 accepted (branch totals recomputed, stop if none fits,
   p1 numbers written before lock); 5 accepted (per-token units and sign fixed).
+
+## p1 numbers (filled 12-10 23:20 KST from results/probes/p1.md, p1_gpu.md; engine change after E-0093 step 9)
+- Prompt reservation: MATH-500 max prompt 814 -> P = 832; reservation 17,216 tokens. Calibration: 48 MATH-train
+  items (L3-5, seed 94094), max 340 tokens, 0 overlap with MATH-500.
+- Measured peak = formula + overhead(B): overhead(1) = 0.224 GiB, overhead(24) = 0.839 GiB (4 configs, spread <= 0.14).
+  Deployed peaks: cheapest 4.72 / 13.35, W4+KV2 6.34 / 14.90, W4+KV4 6.63 / 22.08 GiB at B = 1 / 24.
+- Frozen tiers (measured ceilings; +1% tolerance, D-056):
+  T1 (B = 1) = 5.387 GiB (only W2 uniforms fit; W-for-KV trades exist pairwise);
+  T24a (B = 24) = (14.90 + 22.08) / 2 = 18.49 GiB (KV3-equivalent; W3+KV4 vs W4+KV2/4 mixes);
+  T24c (B = 24) = (13.35 + 14.90) / 2 = 14.13 GiB (KV near its floor; which layers drop below W4).
+- Engine: every generation arm runs on engine93s (E-0093 step 9: same codec, bitwise batch-invariant B 1 / 8 / 24 / 128,
+  566 tok/s at B = 24, 16K KV2; 5.6x engine93x). The p1 branch totals used engine93x rates (101 tok/s): 135.7 GPU-h for
+  branch (i). Rescaled by the measured step-9 speedup (>= 4.7x, mixB worst case) branch (i) = 4.2 + 131.5 / 4.7 =
+  32.2 GPU-h <= 40: branch (i) (all tiers T1, T24a, T24c; n = 500) is the locked branch. The executor re-times 8 items
+  per tier on engine93s first; if the measured total exceeds 40 GPU-h the next branch applies as registered.
+- Scoring: teacher-forced forward 0.41 s per 6K-token trace (lower bound; the decode-exact scorer is validated by the
+  sanity check); 324 components x 48 traces ~ 2.1 GPU-h.
+- E-0091 (Q-030) reuses the arm-2 / arm-3 picks at T1.
