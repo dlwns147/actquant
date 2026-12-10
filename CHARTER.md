@@ -104,6 +104,9 @@ solve
 - 2026-12-10 · all · "긴 생성이라는게 long context generation 을 고려해야 하는지? math나 gpqa mbpp는 짧은 context generation task아닌가"
   - acted on (PI): correct; MATH / GPQA / MBPP are short input + long output. The primary evaluation regime is long input (16-128K, D-007) + long output; short-input reasoning is secondary.
 
+- 2026-12-10 · all · "왤케 정리가 안되지? 긴추론 할려면 긴추론의 벤치마크를 골라야 하잖아" + "범위가 넓어서 다룰게 많은건 아는데 좀 중구난방임"
+  - acted on: Q-019. One question (which W + KV allocation is most accurate on long reasoning at equal peak memory), one benchmark set chosen first (E-0087), then one baseline table, then one method contest. Scope: raises long reasoning; long-context and state-mechanism work waits.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).

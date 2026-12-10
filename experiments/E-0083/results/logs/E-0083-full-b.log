@@ -297,3 +297,5 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 04:38:44 json_kv_32k 39 whole pre 16.97 dec 2.68 [('KV16', 1.0, 34, ' 72382a0e-4505-4fc2-aa63-fd14a7c2ad95'), ('KV4', 1.0, 34, ' 72382a0e-4505-4fc2-aa63-fd14a7c2ad95'), ('KV2', 1.0, 34, ' 72382a0e-4505-4fc2-aa63-fd14a7c2ad95')]
 04:39:10 json_kv_32k 39 stream pre 23.96 dec 2.31 [('KV4', 1.0, 34, ' 72382a0e-4505-4fc2-aa63-fd14a7c2ad95'), ('KV2', 1.0, 34, ' 72382a0e-4505-4fc2-aa63-fd14a7c2ad95')]
 04:39:29 json_kv_32k 40 whole pre 16.06 dec 2.54 [('KV16', 1.0, 33, ' aa062635-ea79-4fe8-9830-03177e9cfc0c'), ('KV4', 1.0, 33, ' aa062635-ea79-4fe8-9830-03177e9cfc0c'), ('KV2', 1.0, 33, ' aa062635-ea79-4fe8-9830-03177e9cfc0c')]
+04:39:55 json_kv_32k 40 stream pre 23.61 dec 2.39 [('KV4', 1.0, 33, ' aa062635-ea79-4fe8-9830-03177e9cfc0c'), ('KV2', 1.0, 33, ' aa062635-ea79-4fe8-9830-03177e9cfc0c')]
+04:40:12 json_kv_32k 41 whole pre 14.76 dec 1.76 [('KV16', 1.0, 30, ' dc736617-bb14-4a18-b006-59cac9fcce42'), ('KV4', 1.0, 30, ' dc736617-bb14-4a18-b006-59cac9fcce42'), ('KV2', 1.0, 30, ' dc736617-bb14-4a18-b006-59cac9fcce42')]
