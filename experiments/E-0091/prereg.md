@@ -83,3 +83,12 @@ Review 1: issues 1-4 accepted as above.
   (Qwen3-8B 40,960; Qwen3.5-4B its own); the same eligible ids across k and arms within a model. Issue 2: accepted —
   probe p1 (complete paired counts per tokenizer x bin, rows > 64, gold tokens and allowances per k, projected whole-GPU
   hours) goes to review 4 before lock; where 64 and all coincide, only the 8-vs-64 decision is registered.
+## Revision after probe p1 (results/probes/p1.md)
+- Eligible complete documents (all three k fit with allowances, >= 64 rows, >= 16K): Qwen3-8B 30 in [16K, 24K) and 26 in
+  [24K, 40,960); Qwen3.5-4B 24 and 22 (matched to 40,960). All of them, not 40; they come from 10-12 websites per bin,
+  so intervals resample by WEBSITE (cluster bootstrap), not by document. k=64 differs from k=all in every document.
+- Cost: p1 projects 53-72 GPU-h at batch 1 (decode 11-18 tok/s). Runs are batched (dense batch >= 8 as E-0089's engine;
+  hybrid as large as fits); budget 30 GPU-h. Order (fixed now, before any accuracy): (1) [16K, 24K) both models, all
+  arms; (2) [24K, 40,960) both models, all arms; (3) native descriptive tiers. A cell not reached is "not run".
+- The 2 hybrid documents whose k=all gold exceeds 8,192 tokens are outside the matched bin and are not used.
+- The k=8 / k=64 request sentence is code/p1.py `req` (locked with this text).

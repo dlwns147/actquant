@@ -36,6 +36,9 @@ status: infeasible        # running | smoke_pending | ready | done | failed | in
    all 5 correct names and then kept explaining until the 60-token cap. The registered score is 0; the official
    string-match is 1. finalize records both (`score`, `score_raw`). The PI should say which one the gap uses.
 
+## Probe p1 (exec_p1, tokenizer only)
+See results/probes/p1.md (code/p1.py, code/p1_report.py). Eligible docs: Qwen3-8B 30 / 26, Qwen3.5-4B 24 / 84 per bin [16K,24K) / [24K,window); projected 53-72 GPU-h decode-only for all arms vs the 24 GPU-h cap.
+
 ## Milestones
 - [x] code written. Files: code/lp_lengths.py, lp_bins.py, tasks91.py, prep91.py, run91.py (dense), hybrid91.py,
       finalize91.py, sanity91.py, known_answer.py, env_dense.sh, env_hybrid.sh, job.sh, smoke.sh, launch.sh, finalize.sh
@@ -90,6 +93,8 @@ without prereg.lock.
     results/smoke/*, results/logs/E-0091-smoke-*.log, jobs.jsonl, report.md}.
   - Outside it: /SSD/huggingface/datasets/E-0091/ (LongProc_repo, babilong qa1-3 16k/32k, babilong_repo) and
     /SSD/actquant_rloop/E-0091/{items, raw_smoke}.
+
+- 2026-12-10 exec_p1: tokenizer-only probe p1. Files: code/p1.py, code/p1_report.py, results/probes/{p1.md,p1_raw.json,p1_cells.json}, report.md. No GPU used; prereg.md untouched.
 
 ## Breakdown and outputs (smoke only; n = 1-2 per cell, nothing to read as a result)
 Per-cell table: `results/smoke/tables.md`. Smoke gaps, for illustration only: dense knap5.155 short +0.200 at 16K and at

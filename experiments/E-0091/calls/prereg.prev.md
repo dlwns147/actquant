@@ -78,3 +78,8 @@ Review 1: issues 1-4 accepted as above.
   hitting the token cap is the separate finish endpoint.
 - GPUs: whole empty GPUs (5 and 6 after E-0089 ends, then any freed). Budget unchanged (24 GPU-h); priority order of
   revision 1 applies to the within-task cells.
+- Review 3 issue 1: accepted — the output allowance per k (1.5 x longest gold output for k, cap 8K) is computed first;
+  a document is eligible only if EVERY formatted prompt (k = 8, 64, all) plus its full allowance fits the model window
+  (Qwen3-8B 40,960; Qwen3.5-4B its own); the same eligible ids across k and arms within a model. Issue 2: accepted —
+  probe p1 (complete paired counts per tokenizer x bin, rows > 64, gold tokens and allowances per k, projected whole-GPU
+  hours) goes to review 4 before lock; where 64 and all coincide, only the 8-vs-64 decision is registered.
