@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-10 00:25 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-10 00:49 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 79 · closed 73 (abandoned 9, done 30, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 7 · measured GPU-h 350.8 · claims 160 · graveyard 169 · open decisions 10
+Experiments 79 · closed 74 (abandoned 9, done 31, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 10, infeasible 6, kill 10, pass 1, win 1) · running jobs 6 · measured GPU-h 353.8 · claims 160 · graveyard 169 · open decisions 10
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-10T00:50 | [E-0078](experiments/E-0078/) | **done** | none /  (override) | Feasibility, exploratory (run after Q-017 overrode a gate stop on seen data). 4B W4 + PACE48, 120 hard MATH, one seed: progressive KV4->KV2 at 8K .433 vs stati… |
 | 2026-12-10T00:35 | [E-0077](experiments/E-0077/) | **done** | none /  | Priced-PARK fact (E-0068 stored 4B thinking-16K outputs): on GSM8K problems unfinished at 8K in both arms, KV4 minus KV2 accuracy = +0.274 [0.161, 0.403] (n=62… |
 | 2026-12-09T23:50 | [E-0074](experiments/E-0074/) | **done** | none /  | Feasibility (4B, MATH train dev 100, 8K, 5.78 b): giving the extra state bits to the SLOW-time-constant heads (S) beats giving them to the fast heads (F) by .1… |
 | 2026-12-09T23:25 | [E-0075](experiments/E-0075/) | **done** | none /  | Feasibility (4B, E-0067 BF16 dev traces split A/B): the loss-weighted second-order score disputes 45% of heads vs GGA's diagonal cost and changes the 4.75-b pi… |
@@ -94,8 +95,7 @@ Experiments 79 · closed 73 (abandoned 9, done 30, done (engineering; acceptance
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV s… |  |  | – | ✓ | running | – | – | 8 (3 running) |
+| [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-… |  |  | – | ✓ | running | – | – | 3 (2 running) |
 | [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and… |  |  | – | ✓ | running | – | – | 28 (3 running) |
 | [E-0071](experiments/E-0071/) | E-0071 — Do buffered GDN state codecs (PW-S8) fix rounding bias or re… |  |  | ✓ | – | abandoned | – | – | 0 |
 | [E-0070](experiments/E-0070/) | E-0070 — Does the post-release damage of a layer-0 GDN state error tr… |  |  | ✓ | ✓ | running | – | – | 19 (1 running) |
@@ -106,7 +106,7 @@ Experiments 79 · closed 73 (abandoned 9, done 30, done (engineering; acceptance
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
 | C-0160 | hypothesis | hypothesized | not gated | KV2 damage in a hybrid is inherited through written history, relayed by the recurrent state |
-| C-0159 | hypothesis | hypothesized | not gated | Progressive KV precision protects long reasoning through the written text, not the cache history |
+| C-0159 | hypothesis | parked | not gated | Progressive KV precision protects long reasoning through the written text, not the cache history |
 | C-0158 | hypothesis | parked | not gated | Loss-weighted second-order state-error model (cross-time covariance, erasure bias, scale feedback) beats GGA'… |
 | C-0157 | hypothesis | parked | not gated | Low-bit state damage to hybrid reasoning sits in short-time-constant GDN heads |
 | C-0156 | hypothesis | parked | not gated | Stopping-decision sensitivity prices hybrid W/KV/state components better than whole-sequence gradients |
@@ -194,13 +194,13 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 **refuted** (6): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…
 
-**hypothesized** (12): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0159 Progressive KV precision protects long reasoning through the written …; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …
+**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0154 Hybrid upstream state error lives as long as the attention KV it corr…; C-0160 KV2 damage in a hybrid is inherited through written history, relayed …
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
 **open** (25): C-0011 Does a knapsack-independent candidate pool contain a feasible config …; C-0014 What effects can the prospective joint verdict resolve against both b…; C-0015 At fixed target-budget allocations, how much does the AWQ calibration…; C-0016 How do paired wins and losses against FP16 vary across tasks and budg…; C-0019 How does the mix of placeholders, repeats, empty outputs and other fa…; C-0020 Does the TREC coarse accuracy gain include improved within-map class-…; C-0021 Does blinded entity-level adjudication preserve a paired RAG advantag…; C-0035 Opposing key/weight precision rankings exist; C-0036 Six-task subset reproduces eight-family contrasts; C-0074 Complete-answer readout of lookup edge; C-0076 Lookup answers lack identifiable records; C-0089 Inventory upgrade-compatible allocation pairs; C-0090 Classify stored answer failures; C-0091 Verify verdict cache commit boundary; C-0093 Reconcile shuffle experiment audit status; C-0094 What limits fixed-cost joint compression search; C-0108 Shared key scales and allocation ranking; C-0109 Trace weight-dependent ThinK mask turnover; C-0110 Trace wrong-record suffixes in lookup outputs; C-0114 Search-METHOD gap (efficiency): 162/200 stage-2 batches impr; C-0115 Search-METRIC gap (decision level): every fidelity-to-FP16 r; C-0116 Pruning-axis coupling gap: ThinK channel pruning and K/V qua; C-0117 Length-transfer gap: the procedure must hold for every lengt; C-0137 Verify simulated and packed operand parity; C-0138 Trace decisive value-cache migration
 
-**parked** (60): C-0060 Confidence strata explain pooled projection; C-0061 Document sampling obscures energy orderings; C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …
+**parked** (61): C-0061 Document sampling obscures energy orderings; C-0062 Extreme observations determine total error; C-0063 Knapsack error grows more slowly with context; C-0071 Competitor projection merely tracks total error; C-0072 Energy orderings disagree across spaces; C-0098 Redundant evidence and allocation ranking; C-0099 Second copy reverses allocation ranking; C-0100 Redundancy rescues all allocations equally; C-0101 Apparent redundancy gain is nearest-copy recency; C-0103 Low-bit weight base floors UUID retrieval; C-0111 Check answer completion before cap hits; C-0120 Feasible allocation coverage improves batch yield; C-0123 Pruning deletes rotated K-quantization noise; C-0136 Shared value errors and allocation ranking; C-0141 Joint value screen beats independent-head screen; C-0147 Quantization as accidental contextual calibration on class-decision t…; C-0149 Hybrid wrong records come from GDN key producers, not stored K; C-0150 Hybrid retrieval under weight rounding is bought by the pre-attention…; C-0152 KV2 reasoning collapse is a softmax Jensen bias, removable at zero by…; C-0153 Zero-byte Weyl dither vs buffered state codecs (PW-S8 / PACE) at ~4-5…; C-0155 GDN state failure below 8 b = rounding bias x scale-state feedback; z…; C-0156 Stopping-decision sensitivity prices hybrid W/KV/state components bet…; C-0157 Low-bit state damage to hybrid reasoning sits in short-time-constant …; C-0158 Loss-weighted second-order state-error model (cross-time covariance, …; C-0159 Progressive KV precision protects long reasoning through the written …
 
 **killed** (5): C-0038 Small pool plus noise hides winners; C-0039 Error projected onto answer-discriminating directions; C-0096 Task-specific allocation gains transfer; C-0124 Transferred query moments beat prompt-tail mask; C-0135 Compound byte-balanced compression exchanges
 
@@ -208,6 +208,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261210-0052-pi-progressive-EmvB | – | – | – | – | 0 |
 | 261210-0015-kv2-longrun-YZBU (codex=literature claude=observations | areas: low-bit; rotat; kvtuner; verbos
 # Areas (from process/frontier.md, 2026-12-09)
 - Goal 1, open point: no method demonstrates coupled 2/3/4-bit W, KV and state on Qwen3.5 under one measured peak. Our KV2 cell loses on long generations only.
@@ -248,9 +249,8 @@ Graveyard entries with a revive condition (check whether it is now met): G-0146 
 | 261209-1017-pi-hybrid-CLhR | – | – | [codex](scouts/261209-1017-pi-hybrid-CLhR/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0949-pi-hybrid-kstk | – | – | [codex](scouts/261209-0949-pi-hybrid-kstk/gate_codex.md): 0 / 0 / 0 / 1 | codex: strong 1 | 0 |
 | 261209-0946-pi-hybrid-0vRt | – | – | [codex](scouts/261209-0946-pi-hybrid-0vRt/gate_codex.md): 0 / 0 / 0 / 2 | codex: strong 1, incremental 1 | 0 |
-| 261209-0945-t1-score-NhL4 (claude=literature codex=observations | areas: proxy; rank correlation; benchmark; perplexity; downstream) | [0 gaps](scouts/261209-0945-t1-score-NhL4/codex.md) (bridge 1) | [1 gaps](scouts/261209-0945-t1-score-NhL4/claude.md) (bridge 1) | [claude](scouts/261209-0945-t1-score-NhL4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-0945-t1-score-NhL4/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: moderate 2; split 1 | 0 |
 
-Last 30 batches: 64 gate verdicts, 6 PASS, 11 candidates the two gates split on, 0 adopted.
+Last 30 batches: 61 gate verdicts, 6 PASS, 10 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -258,8 +258,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.00 |
-| [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | – | – | – | 0.10 |
+| [E-0079](experiments/E-0079/) | E-0079 — priced-PARK facts for C-0160 (inherited vs read damage of 2-bit KV in … | – | – | – | 0.26 |
+| [E-0078](experiments/E-0078/) | E-0078 — C-0159 priced step 2: survivor ceiling of a progressive KV schedule on… | done | – | – | 2.91 |
 | [E-0077](experiments/E-0077/) | E-0077 — priced-PARK fact for C-0159: the survivor ceiling of a progressive KV … | done | – | – | 0.00 |
 | [E-0076](experiments/E-0076/) | E-0076 — low-bit weights (W2 / W3) with AWQ asymmetric + clipping and AutoRound… | – | – | – | 3.15 |
 | [E-0075](experiments/E-0075/) | E-0075 — feasibility check for C-0158 (second-order, loss-weighted state-error … | done | none | – | 3.32 |

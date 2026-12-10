@@ -1,0 +1,7 @@
+{"run_id": "E-0079-unit", "exp": "E-0079", "where": "local:gpu7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0079/results/logs/E-0079-unit.log", "cmd": "python code/unit.py", "code_rev": "88a6deec06f0fdce", "status": "running"}
+{"run_id": "E-0079-unit", "event": "submitted", "pid": 419647, "host": "163f1ef530de"}
+{"run_id": "E-0079-A", "exp": "E-0079", "where": "local:gpu7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0079/results/logs/E-0079-A.log", "cmd": "python code/main.py A", "code_rev": "5698eece6f6d7d96", "status": "running"}
+{"run_id": "E-0079-A", "event": "submitted", "pid": 421150, "host": "163f1ef530de"}
+{"run_id": "E-0079-B", "exp": "E-0079", "where": "local:gpu7", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX PRO 6000 Blackwell", "log": "experiments/E-0079/results/logs/E-0079-B.log", "cmd": "python code/main.py B && python code/analysis.py", "code_rev": "5698eece6f6d7d96", "status": "running"}
+{"run_id": "E-0079-B", "event": "submitted", "pid": 421227, "host": "163f1ef530de"}
+{"run_id": "E-0079-unit", "status": "done", "rc": 0, "start": 1796862506, "end": 1796863442}

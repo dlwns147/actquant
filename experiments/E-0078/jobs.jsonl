@@ -19,3 +19,6 @@
 {"run_id": "E-0078-full-kv2", "event": "submitted", "pid": 414174, "host": "163f1ef530de"}
 {"run_id": "E-0078-full-prog", "exp": "E-0078", "event": "launch", "launched": "2026-12-09T23:41:34+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0078/results/logs/E-0078-full-prog.log", "cmd": "python code/run78.py --arm prog --out results/raw; rc=$?; flock results/.finlock bash code/finalize.sh; (exit $rc)", "code_rev": "4c888ce778b0a02a", "status": "running"}
 {"run_id": "E-0078-full-prog", "event": "submitted", "pid": 414254, "host": "163f1ef530de"}
+{"run_id": "E-0078-full-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796859694, "end": 1796863066}
+{"run_id": "E-0078-full-kv2", "event": "end", "status": "done", "rc": 0, "start": 1796859694, "end": 1796863066}
+{"run_id": "E-0078-full-prog", "event": "end", "status": "done", "rc": 0, "start": 1796859694, "end": 1796863070}

@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0078
 
@@ -50,3 +50,12 @@ None so far.
 
 ## Cleanup
 Nothing deleted. Kept: `results/smoke/` (cited above), all logs.
+
+## Result (PI, 2026-12-10 00:50 UTC; results/tables.md)
+Decision rule outcome: "survivor-efficacy question only" (ceiling +.133, 311 of 450 eligible; carrier contrast half-width
+.045 > .027, so the carrier test is not affordable). Feasibility after a post-result override (Q-017): exploratory.
+- All 120 problems: KV4 .458, progressive .433, KV2 .325; progressive - KV2 +.108 [.033, .183] (17 / 4). Per-sequence KV
+  peak at the 16K cap: progressive = KV2 = 97.8 MiB, KV4 162.0. The shrink reads the STORED KV4 values.
+- Joint survivors at 8K (post-treatment selected): progressive - KV2 +.096 [.012, .181] (11 / 3).
+- Split: Level 5 +.149 [.045, .254]; Level 4 +.057 [-.038, .151]; intermediate algebra all arms 0 of 21.
+- 54-67% of runs hit the 16K cap in every arm, so accuracy is largely completion within the cap. One seed.
