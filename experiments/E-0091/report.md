@@ -3,8 +3,23 @@ status: running        # running | smoke_pending | ready | done | failed | infea
 # Report E-0091 (revision 5: cell A = html_to_tsv 2k at 16-24K input, cell B = countdown 8k with ~8K output)
 
 ## Headline for the PI (exec_2)
-- Status: code written and CPU checks pass. Waiting for GPUs 5 / 6 (E-0089 B lanes still running there at 10:18 UTC).
-- Next: GPU smoke, then launch (see "How it runs").
+- **Status: running.** The jobs launched at 11:10 UTC are `E-0091-r5-g6` (pid 534661; it started on GPU 6) and `E-0091-r5-g5` (pid 534686).
+  - E-0093 started 3 jobs on GPU 5 at 10:38, the same second as my smoke. `E-0091-r5-g5` waits up to 3 h for E-0093's last GPU-5
+    job (`E-0093-acc-w4kv2-e93`, timeout 11:38) to write its end line and for GPU 5 to drop below 1 GB, and only then starts.
+  Update: that job ended at 11:13, and lane g5 started on the empty GPU 5 at 11:13:10 (first unit: hybrid fp timing).
+  - Check at 11:14: the first timing cell (dense fp16, cell A) gave 8 rows, 0 NaN, 2 capped, in 218 s at B = 8.
+  - The two lanes share a queue. Both run the timing items (8 per cell x arm) first. A barrier follows, then plan5.py fixes n from
+    timing only (results/plan.json / plan.md), then the rest units run, then finalize.sh.
+- **engine85 NaN bug hit this design; it is fixed.**
+  - In the first dense smoke, 6 of the 8 quantized-arm countdown rows had all-NaN log-probs. Those rows come from the second K / V
+    allocation in the process (cell A -> free -> cell B).
+  - This is E-0093's finding: engine85's `torch.empty` buffers, with SDPA reading the masked tail.
+  - run5d.py now zeroes K / V after every alloc; engine85 itself is unchanged. The re-smoke has 0 NaN rows. finalize labels any NaN
+    row `nan_logits`, so such a row is never counted as model output.
+- **Expect a cut n.** Early rate on GPU 6: dense fp16 cell A at batch 8 decodes about 89 tok/s. Cell B (9,216-token cap) will cost
+  roughly 1-1.5 min per item per arm at batch 8. All 192 remaining countdown items x 8 arms would far exceed 15 GPU-h, so the
+  registered rule will cut n (the same fraction f for every cell). The projection uses batch-8 timing, which makes it conservative,
+  so the run will likely use less than the budget.
 
 ## Items (code/prep5.py -> /SSD/actquant_rloop/E-0091/items/r5_{dense,hybrid}.json; index + sha256 in results/items/r5_info.json)
 | model | cell | n | prompt tokens | gold output tokens min / median / max | decode cap (all arms) | websites |
@@ -61,11 +76,45 @@ status: running        # running | smoke_pending | ready | done | failed | infea
   - cell B gap +0.600 (expected +0.600), finish gap +0.300 (expected +0.300), n 10 (expected 10)
   - cell A gap 0.000 (expected 0.000)
   - pilot rows (arm wrong) stay out of the gap
-- [ ] GPU smoke (2 items per cell x arm)
-- [ ] launch
-- Code hash (pre-smoke): `75a19e2b9af1cca39a1eb507548fce3f114b369ae5c42fe14976610e569f544a`
+- [x] GPU smoke (2 items per cell x arm, cap 768; details results/smoke/smoke.md)
+  - Runs: hybrid `E-0091-r5-smoke-h-g5`; dense `E-0091-r5-smoke-g5` (discarded: NaN, see headline); dense re-smoke `E-0091-r5-smoke2-g6`
+    after the fix.
+  - 32 rows through finalize5. `score.py --results results/smoke`: lock_ok true. Its only problem is "no predictions block": this
+    prereg is a measurement.
+- [x] launched 11:10 UTC: `E-0091-r5-g6` (GPU 6), `E-0091-r5-g5` (GPU 5, waits for E-0093's job to end and the GPU to empty)
+- [ ] timing -> plan.json (n) -> rest -> finalize.done
+- Code hash (final; smoke and launch ran on it, except where noted in smoke.md):
+  `57d220f2d3497b880580ee030baf17d0a1b08165b4807dc39a04ffc574a1271e`
+
+## How to continue (next call)
+- **Progress.**
+  - `tail results/logs/E-0091-r5-g{5,6}.log`. Lines starting `[lane gN]` mark unit start / end.
+  - `/SSD/actquant_rloop/E-0091/raw5/q_{timing,rest}.claimed` list the claimed units.
+  - `results/plan.md` holds the n arithmetic once timing is done.
+  - Each lane appends its end line to jobs.jsonl.
+- **Hard bounds.**
+  - Each timing unit has a 3,600 s timeout.
+  - The barrier waits at most 4 h.
+  - Each rest unit has its own timeout from plan.json (1.5 x projected + 900 s).
+- **When both lanes have ended**, finalize.sh has already run (the last lane calls it). If `results/finalize.done` exists, the
+  following are complete:
+  - results/per_unit.jsonl, outputs.jsonl, metrics.json, tables.md
+  - verdict.json (score.py)
+  - If finalize.done is missing, results/finalize.out says which arm units are incomplete (for example a timed-out unit). Re-running
+    `bash code/finalize.sh` is safe.
+- **Still to add at close:**
+  - the E-0089 (MATH, dense) and E-0090 (hybrid) arm orderings next to this run's orderings per cell (tables.md "Ordering" lines)
+  - the "Breakdown and outputs" section (types, examples with signals) from tables.md / outputs.jsonl
+- **To stop.** Kill the lane's bash pid (jobs.jsonl `submitted`) and its python child by exact pid.
 
 ## Deviations from the prereg
+- **Dense runner zeroes engine85's K / V buffers after each allocation.** This is not a change of the arm's arithmetic. Without it,
+  the second allocation in a process returns NaN logits; see the headline.
+- **The timing items (pilot) run at batch 8.** The rest runs at dense B <= 24 and hybrid batch 16 (cell B) / 4 (cell A). The plan's
+  projection uses the batch-8 seconds per item, so it is conservative.
+- **The `used` GPU-h in plan5 counts the GPU-5 lane from its launch time**, including its wait for E-0093. This makes it conservative.
+- **Countdown "trace" is defined by content** (`Initial number set` or `|- Try` lines). The '# Search Procedure' header is often
+  omitted. The official partial_accuracy still needs the header (official code).
 - Countdown scorer guard: the official validator calls `eval()` on the model's equation text. A <Solution> block with any
   character other than digits, `+ - * / = . ( )` and whitespace, or with `**`, is scored 0 without calling eval. On such text the
   official code would either crash (NameError) or compute a power. These items are counted as `unsafe_solution_text`.
@@ -76,15 +125,38 @@ status: running        # running | smoke_pending | ready | done | failed | infea
   smoke. Files: experiments/E-0091/{code/*, results/prep/*, results/items/info.json, results/smoke/*, results/logs/E-0091-smoke-*.log,
   jobs.jsonl, report.md}; outside: /SSD/huggingface/datasets/E-0091/, /SSD/actquant_rloop/E-0091/{items, raw_smoke}.
 - 2026-12-10 exec_p1: tokenizer-only probe p1. Files: code/p1.py, code/p1_report.py, results/probes/*.
-- 2026-12-10 exec_2: revision 5 build (cells A / B, seeded order, cap rules, plan rule), CPU sanity and known-answer contrast.
-  Files: code/{prep5.py, score5.py, sanity5.py, known5.py, run5d.py, run5h.py, finalize5.py, plan5.py, lane5.sh, launch.sh,
-  smoke5.sh, finalize.sh}, results/items/r5_info.json, results/smoke/{sanity5.json, known5.json}, report.md;
-  outside: /SSD/actquant_rloop/E-0091/items/r5_*.json.
+- 2026-12-10 exec_2: revision 5 build (cells A / B, seeded order, cap rules, plan rule); CPU sanity and known-answer contrast; GPU
+  smoke (NaN found, fixed, re-smoked); launched the 2 lanes.
+  - Files changed inside the experiment: code/{prep5.py, score5.py, sanity5.py, known5.py, run5d.py, run5h.py, finalize5.py,
+    plan5.py, lane5.sh, launch.sh (replaced), smoke5.sh, finalize.sh (replaced)}; results/items/r5_info.json;
+    results/smoke/{smoke.md, sanity5.json, known5.json, per_unit.jsonl, outputs.jsonl, metrics.json, score_smoke.out, r5/*};
+    results/logs/E-0091-r5-*.log; jobs.jsonl; report.md.
+  - Outside it: /SSD/actquant_rloop/E-0091/{items/r5_*.json, raw5_smoke, raw5_smoke2, raw5_smoke_comb (symlinks), raw5 (full run)}.
+  - Nothing outside the experiment's own folders was changed.
 
 ## Breakdown and outputs
 (after the run)
 
 ## Problems / what a fix round needs
+- **GPU 5 is shared with E-0093.** My first smoke ran alongside its 3 jobs and was about 4x slower. The GPU-5 lane waits until the
+  GPU is empty. If E-0093 keeps GPU 5 for more than 3 h, the lane gives up (exit 3), and GPU 6 does all units after the barrier's
+  4 h wait. The plan still holds.
+- **A launch slip, recorded in jobs.jsonl.** The first smoke call was given GPU 5 for both models, so 2 jobs got the same run id
+  `E-0091-r5-smoke-g5`. I stopped the hybrid one within 10 s by exact pids (527617, 527622, 527623; a note line is in jobs.jsonl)
+  and relaunched it as `E-0091-r5-smoke-h-g5`. smoke5.sh now uses distinct ids.
 
 ## Cleanup
-(at the end of this call)
+- **Deleted:**
+  - scratchpad test folders (plan / queue dry runs)
+  - code/__pycache__ (byte-compile output, a few KB)
+- **Left on purpose:**
+  - /SSD/actquant_rloop/E-0091/items/r5_*.json (inputs of the running jobs)
+  - raw5 (the running jobs write there)
+  - raw5_smoke (hybrid smoke rows are cited; the discarded NaN dense rows are kept as evidence for smoke.md, < 1 MB)
+  - raw5_smoke2 (cited)
+  - raw5_smoke_comb (symlinks)
+- **Left, PI to decide:**
+  - /SSD/actquant_rloop/E-0091/items/{dense,hybrid,smoke_*}.json (the set-aside design's items, about 79 MB, made by exec_1;
+    nothing in revision 5 reads them)
+  - /SSD/actquant_rloop/E-0091/raw_smoke (exec_1's, 192 KB, cited by its calls)
+- The stopped smoke processes are defunct entries: PID 1 does not reap them, and they hold no GPU memory.
