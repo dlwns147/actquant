@@ -1,4 +1,4 @@
-status: running        # smoke passed; timing pilot running (hybrid lane) / waiting for an empty GPU (dense lane); full run NOT launched
+status: running        # pilot done; full run launched 2026-12-10: lanes E-0095-full-A (q35_4b, q3_17b), E-0095-full-B (q35_2b, q3_4b), each waits for an empty GPU
 
 # Report E-0095
 Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum | sha256sum): d19c64cf6f4de4b72dbf91461dc12a3dc42b1fac781a4b55e5652e35a65365a3
@@ -8,8 +8,8 @@ Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum
 - [x] builds: 8 W4 g128 builds (awqonly = --clip none, awqclipstd = --clip std) for q35_4b, q35_2b, q3_4b, q3_17b under /SSD/huggingface/actquant_E-0095/qweights (jobs E-0095-build-hyb 880 s, E-0095-build-dense2 ~13 min; build metas in results/qweights/*.json)
 - [x] sanity (results/sanity.json; table in results/smoke/smoke.md): clip counts per type match the rule in all 4 models, awqonly has 0 clipped linears
 - [x] smoke through the production runners and scorer (results/smoke/smoke.md, score_smoke.json: problems [], lock_ok true), known-answer contrast matches (-0.5)
-- [ ] timing pilot (first 8 items per cell, both arms, bs 8): jobs E-0095-pilot-hyb (running on GPU 1 at the time of writing; q35_4b awqonly think 8 items: 567 s, 15822 steps, 50582 tokens) and E-0095-pilot-dense (still waiting for an empty GPU: none was empty). Pilot raw: results/pilot/raw/<model>/<arm>
-- [ ] full run: NOT launched (needs the pilot's n per model; see "Next step")
+- [x] timing pilot (first 8 items per cell, both arms, bs 8): jobs E-0095-pilot-hyb (running on GPU 1 at the time of writing; q35_4b awqonly think 8 items: 567 s, 15822 steps, 50582 tokens) and E-0095-pilot-dense (still waiting for an empty GPU: none was empty). Pilot raw: results/pilot/raw/<model>/<arm>
+- [ ] full run: launched (lanes E-0095-full-A, E-0095-full-B); finalize pending
 - [ ] done
 
 ## Next step (nothing re-invokes this call)
@@ -19,13 +19,51 @@ Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum
 BF16 arms (prereg arm 0) are not in the lanes: the decision table uses awqonly vs ours only; q35_4b BF16 think / nothink rows exist from E-0086 (E-0068 a0, same runtime); BF16 for the other 3 models would cost ~2-4 GPU-h more and only enter if the PI wants it.
 
 ## Pilot
-(pending; see Next step 1.) Partial fact so far (q35_4b awqonly, 8 items, bs 8): nothink greedy 1K 23 s (2895 tokens, 656 steps); think 16K 567 s (50582 tokens, 15822 steps, 36 ms / step). Dense engine95 at B = 2: ~90 tok/s (22 ms / step) on a smoke run; dense speed at B = 24 not measured yet.
+PILOT (code/pilot95.py, results/pilot/pilot.md; 8 items per cell, bs 8):
+
+# E-0095 timing pilot (first 8 items per cell, bs 8)
+
+| model | arm | endpoint | n | wall s | gen tokens | tok/s | cap rate | acc |
+|---|---|---|---|---|---|---|---|---|
+| q35_4b | awqonly | nothink_greedy | 8 | 23 | 2895 | 125 | 0.00 | 0.875 |
+| q35_4b | awqonly | think_sample | 8 | 568 | 50582 | 89 | 0.00 | 1.000 |
+| q35_4b | awqclipstd | nothink_greedy | 8 | 21 | 2979 | 139 | 0.00 | 1.000 |
+| q35_4b | awqclipstd | think_sample | 8 | 422 | 56044 | 133 | 0.00 | 1.000 |
+| q35_2b | awqonly | nothink_greedy | 8 | 25 | 4899 | 194 | 0.25 | 0.625 |
+| q35_2b | awqonly | think_sample | 8 | 477 | 102664 | 215 | 0.62 | 0.375 |
+| q35_2b | awqclipstd | nothink_greedy | 8 | 25 | 4174 | 169 | 0.25 | 0.625 |
+| q35_2b | awqclipstd | think_sample | 8 | 424 | 117453 | 277 | 0.75 | 0.250 |
+| q3_4b | awqonly | nothink_greedy | 8 | 14 | 2556 | 185 | 0.00 | 0.875 |
+| q3_4b | awqonly | think_sample | 8 | 109 | 18350 | 169 | 0.00 | 1.000 |
+| q3_4b | awqclipstd | nothink_greedy | 8 | 22 | 2802 | 128 | 0.00 | 0.875 |
+| q3_4b | awqclipstd | think_sample | 8 | 297 | 22492 | 76 | 0.00 | 1.000 |
+| q3_17b | awqonly | nothink_greedy | 8 | 22 | 2882 | 131 | 0.12 | 0.625 |
+| q3_17b | awqonly | think_sample | 8 | 160 | 25523 | 159 | 0.00 | 0.875 |
+| q3_17b | awqclipstd | nothink_greedy | 8 | 17 | 2847 | 166 | 0.00 | 0.750 |
+| q3_17b | awqclipstd | think_sample | 8 | 132 | 20878 | 158 | 0.00 | 0.875 |
+
+## paired discordance, think, ours (awqclipstd) vs awqonly, and attainable 95% half-width 1.96*sqrt(d/n)
+
+| model | pilot n | ours-only / awqonly-only | d (pilot) | hw n=300 | hw n=200 | hw n=150 | hw n=300 at d=0.10 | hw n=300 at d=0.20 |
+|---|---|---|---|---|---|---|---|---|
+| q35_4b | 8 | 0 / 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.036 | 0.051 |
+| q35_2b | 8 | 0 / 1 | 0.125 | 0.040 | 0.049 | 0.057 | 0.036 | 0.051 |
+| q3_4b | 8 | 0 / 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.036 | 0.051 |
+| q3_17b | 8 | 0 / 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.036 | 0.051 |
+
+NO HARM needs the lower bound of (ours - awqonly) above -0.05: with a true difference near 0 this needs a half-width below 0.05, i.e. d below 0.0007 * n (n = 300: d < 0.19; n = 200: d < 0.13).
+
+Reading (facts): think discordance in the pilot is 0 / 8 for q35_4b, q3_4b, q3_17b and 1 / 8 (awqonly-only) for q35_2b; the half-width at n = 300 is 0.036 at d = 0.10 and 0.051 at d = 0.20, NO HARM needs d < 0.19 at n = 300. With 8 items the discordance is not measured; the dense NO HARM can clear -0.05 only if the true discordance is < ~0.19 at n = 300 (not established by the pilot; stated before the full run as the prereg requires: if the final intervals do not clear, only the counterexample rows (2B HARM, dense HARM) are decisive). q35_2b caps 62 - 75 % of think completions at 16K in the pilot (floor effects likely).
+Cost projection (a-priori from the pilot tok/s and E-0086's ~3 h per 4B arm): q35_4b ~6 GPU-h, q35_2b ~4-5, q3_4b ~3, q3_17b ~2; ~15-17 GPU-h plus ~2 GPU-h pilot, under the 20 GPU-h cap; n is therefore kept at 300 (results/n_per_model.json). If the running lanes pass ~18 GPU-h, the cap is binding and a later call must cut.
+ so far (q35_4b awqonly, 8 items, bs 8): nothink greedy 1K 23 s (2895 tokens, 656 steps); think 16K 567 s (50582 tokens, 15822 steps, 36 ms / step). Dense engine95 at B = 2: ~90 tok/s (22 ms / step) on a smoke run; dense speed at B = 24 not measured yet.
 
 ## Against published work
 none (internal comparison).
 
 ## Calls
 - 2026-12-10 · exec_1: wrote the code above, ran the 8 builds, sanity, smoke (+ a fix round: engine93 path in env.sh, dtype log for GDN states, engine95-vs-HF check), launched the pilot lanes, wrote launch.sh / finalize.sh / finalize95.py; files changed: only inside experiments/E-0095/ (code/, results/, jobs.jsonl, report.md); outside: /SSD/huggingface/actquant_E-0095/qweights (builds, 38 GB), /SSD/actquant_rloop/E-0095/triton (triton cache).
+
+- 2026-12-10 · exec_2: ran pilot95.py, wrote results/n_per_model.json (300 each), changed code/job95.sh (lane GPU lock kept until the job's memory shows on its GPU, max 10 min, instead of a fixed 120 s) and a comment in code/waitgpu.sh (selection unchanged: no compute process and < 1 GiB, twice 20 s apart, flock between lanes), launched code/launch.sh. Only files inside experiments/E-0095. finalize / tables not run yet (lanes still running).
 
 ## Breakdown and outputs
 (pending the full run; finalize95.py writes tables.md with per model x arm x endpoint: acc, cap rate, loop, tokens mean / median, </think> position, margin / entropy medians, failure types; paired ours - awqonly with bootstrap CI and the HARM / NO HARM / UNRESOLVED call per model; examples.md with 5 ours-capped / awqonly-finished items per model.)

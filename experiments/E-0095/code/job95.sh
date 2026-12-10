@@ -13,7 +13,7 @@ export CUDA_VISIBLE_DEVICES=$G
 s=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"
 source code/env.sh
 bash -c "$CMD" & CP=$!
-sleep 120; flock -u 9
+for i in $(seq 60); do sleep 10; m=$(nvidia-smi -i $G --query-gpu=memory.used --format=csv,noheader,nounits); [ "$m" -ge 1024 ] && break; done; flock -u 9   # lock kept until the job's memory shows on its GPU (max 10 min)
 wait $CP; rc=$?
 e=$(date +%s); echo "EXIT $rc $e"
 echo "{\"run_id\": \"$RID\", \"event\": \"end\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> $J

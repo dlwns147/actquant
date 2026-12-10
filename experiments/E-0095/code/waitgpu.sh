@@ -9,6 +9,7 @@ while true; do
     echo "$a" | grep -q "$u" && continue; [ "$m" -lt 1024 ] && free="$free $g"
   done
   sleep 20
+  # (second check after 20 s; a third one in the job lock holder is the memory-visible wait in job95.sh)
   ok=""
   for g in $free; do
     u=$(nvidia-smi -i $g --query-gpu=uuid --format=csv,noheader); m=$(nvidia-smi -i $g --query-gpu=memory.used --format=csv,noheader,nounits)
