@@ -66,3 +66,22 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 500 active 13 queue 2 maxlen 24090 tok 6500 98 tok/s
 [e93] step 1000 active 13 queue 2 maxlen 24590 tok 13000 116 tok/s
 [e93] step 1500 active 13 queue 1 maxlen 25090 tok 19500 122 tok/s
+[e93] step 2000 active 7 queue 0 maxlen 25590 tok 25461 124 tok/s
+[e93] step 2500 active 4 queue 0 maxlen 24388 tok 28083 121 tok/s
+[e93] step 3000 active 4 queue 0 maxlen 24888 tok 30083 118 tok/s
+[e93] endpoint: 3365 steps 30654 tokens 268s
+[e91] dense fp16 rest cell A n=16 B=13 269s
+[e93] step 500 active 22 queue 50 maxlen 7050 tok 11000 284 tok/s
+[e93] step 1000 active 22 queue 50 maxlen 7550 tok 22000 314 tok/s
+[e93] step 1500 active 22 queue 50 maxlen 8050 tok 33000 321 tok/s
+[e93] step 2000 active 22 queue 49 maxlen 8550 tok 44000 322 tok/s
+[e93] step 2500 active 22 queue 49 maxlen 9050 tok 55000 321 tok/s
+[e93] step 3000 active 22 queue 48 maxlen 9550 tok 66000 318 tok/s
+[e93] step 3500 active 22 queue 48 maxlen 10050 tok 77000 314 tok/s
+[e93] step 4000 active 22 queue 48 maxlen 10550 tok 88000 309 tok/s
+[e93] step 4500 active 22 queue 48 maxlen 11050 tok 99000 304 tok/s
+[e93] step 5000 active 22 queue 47 maxlen 11550 tok 110000 299 tok/s
+[e93] step 5500 active 22 queue 47 maxlen 12050 tok 121000 295 tok/s
+[e93] step 6000 active 22 queue 43 maxlen 12550 tok 132000 291 tok/s
+[e93] step 6500 active 22 queue 42 maxlen 13050 tok 143000 288 tok/s
+[e93] step 7000 active 22 queue 41 maxlen 13550 tok 154000 286 tok/s

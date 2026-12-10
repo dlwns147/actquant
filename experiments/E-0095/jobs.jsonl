@@ -35,3 +35,4 @@
 {"run_id": "E-0095-pilot-dense", "exp": "E-0095", "event": "launch", "launched": "2026-12-10T14:17:59+00:00", "where": "local:gpu(wait for empty)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0095/results/logs/E-0095-pilot-dense.log", "cmd": "bash code/pilot.sh q3_4b q3_17b", "code_rev": "502a54c235389b3f", "status": "running"}
 {"run_id": "E-0095-pilot-dense", "event": "submitted", "pid": 600862, "host": "163f1ef530de"}
 {"run_id": "E-0095-pilot-hyb", "event": "gpu", "gpu_ids": "1", "where": "local:gpu1", "t": 1796912301}
+{"run_id": "E-0095-pilot-dense", "event": "gpu", "gpu_ids": "5", "where": "local:gpu5", "t": 1796913411}
