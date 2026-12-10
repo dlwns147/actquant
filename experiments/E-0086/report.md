@@ -1,4 +1,4 @@
-status: running
+status: done
 
 # Report E-0086
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -38,3 +38,6 @@ None so far.
 
 ## Cleanup
 Deleted: temporary 4-layer test weights (/SSD/huggingface/actquant_E-0086/tmp, ~1 GB), smoke scratch copies, __pycache__. Left on purpose: the two 7 GB weight files (running jobs, audit), results/smoke/raw (cited), logs.
+
+## Score (PI, 06:35 UTC)
+finalize done; score.py verdict none (no predictions block; use rule only). Thinking 16K: awq-only .820, w4 GPTQ .807, BF16 .827, clip-std .723 (clip effect -.097 [-.143,-.050]). Audit_1 running.

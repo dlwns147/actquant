@@ -16,8 +16,8 @@ Updated: 2026-12-09 20:20
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
-  - E-0082 done (KV term adds nothing over GGA; C-0154 parked). GPU 3: E-0087 hybrid RUNNING (to ~11:40). Its dense half: `bash experiments/E-0087/code/launch.sh dense <gpu>` on the first EMPTY GPU (needs ~90 GiB). PI-18 rejected.
+  - E-0086 done (Q-020: recipe AWQ-only; audit_1 running). GPU 0: E-0087 DENSE running (06:27). GPU 2 held (focus Q-019): at E-0085 end (~07:15) read dense W4(clip) think gap to fp16; if > .05 brief a dense awq-only W4 MATH-think check on GPU 2 (stage-2 base), else GPU 2 waits for stage 2.
+  - GPU 3: E-0087 hybrid (to ~11:40); E-0087 dense on GPU 0 since 06:25 (to ~11:00). Then stage 1 decision.
   - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 RUNNING (DENSE ladder, to ~07:15; autofinal).
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
@@ -30,8 +30,8 @@ Updated: 2026-12-09 20:20
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
-- E-0070 HOLD (audit pass): released layer-0 state error persists through historical KV on 4B (PRICE both sources; dominant on PG-19 only).
 - E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
 - E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
 - E-0075 (C-0158 parked): second-order error model predicts held-out loss no better than GGA diagonal.
