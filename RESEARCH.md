@@ -21,7 +21,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 hybrid stage-2: phase A (fp/kv4/kv3/kv2 x200, GPUs 0,3,7, ends ~01:30-02:30 KST) = no-rotation reference; phase B STOPPED (Q-028, D-058 KIVI+Hadamard). Rotated hybrid table re-runs on engine93hp after E-0093 step 8 (exec_5, pid 553949).
-  - E-0089 DONE (dense, 200 MATH, 16K): fp16 93.0; W4KV4 91.0, KV3 90.0, KV2 89.5; @5.155 GiB knap 82.5 / grid 78.5 (loss = unfinished thinking; Q-025r stands). E-0094 LOCKED; calib done; check redesign Q-034 -> 47/48 within 0.001 (one +0.00101) -> Q-035 proceed + ranking guard -> exec_4 (pid 657661): check 8 traces, scorer GPUs 0/2, re-price arms 2/3 under sp3 (GPU 6), tiers, picks, budget gate at measured 250-290 tok/s.
+  - E-0089 DONE (dense, 200 MATH, 16K): fp16 93.0; W4KV4 91.0, KV3 90.0, KV2 89.5; @5.155 GiB knap 82.5 / grid 78.5 (loss = unfinished thinking; Q-025r stands). E-0094 LOCKED; calib done; Q-035 guard PASS (4 pairs, 1 trace; scorer error ~ median component dNLL: weak per-component signal, noted). Lanes: scorer x4score2 GPU 2 (~4.5 GPU-h) + x4score6 (waits GPU 6/0); J marginals arms 2/3 GPU 6 (~20:00-20:30 UTC). Q-036 overhead = KV-independent part, logical B. NEXT when scores 36 .done + jmarg 36 .done: exec_5 picks (CPU) + grid J pairs + budget gate -> MATH-500.
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue

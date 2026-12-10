@@ -33,3 +33,12 @@
 {"run_id": "E-0094-x3tier", "status": "failed", "rc": 143, "start": 1796922823, "end": 1796923698}
 {"run_id": "E-0094-x3jmarg", "status": "failed", "rc": 143, "start": 1796922736, "end": 1796923701}
 {"run_id": "E-0094-x3score", "status": "failed", "rc": 3, "start": 1796922311, "end": 1796923751}
+{"run_id": "E-0094-x4score0", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x4score0.log", "cmd": "bash code/lane94f.sh E-0094-x4score0 score 0", "code_rev": "00bf681eb45e0f96", "status": "running"}
+{"run_id": "E-0094-x4score0", "event": "submitted", "pid": 658631, "host": "163f1ef530de"}
+{"run_id": "E-0094-x4score2", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x4score2.log", "cmd": "bash code/lane94f.sh E-0094-x4score2 score 2", "code_rev": "00bf681eb45e0f96", "status": "running"}
+{"run_id": "E-0094-x4score2", "event": "submitted", "pid": 658646, "host": "163f1ef530de"}
+{"run_id": "E-0094-x4tiermarg", "exp": "E-0094", "event": "launch", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x4tiermarg.log", "cmd": "bash code/lane94f.sh E-0094-x4tiermarg tiermarg 6", "code_rev": "00bf681eb45e0f96", "status": "running"}
+{"run_id": "E-0094-x4tiermarg", "event": "submitted", "pid": 658661, "host": "163f1ef530de"}
+{"run_id": "E-0094-x4score0", "status": "failed", "rc": 4, "start": 1796923996, "end": 1796923996}
+{"run_id": "E-0094-x4score6", "exp": "E-0094", "event": "launch", "where": "local:gpuwait", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x4score6.log", "cmd": "bash code/lane94g.sh E-0094-x4score6 6,0", "code_rev": "18bb9f103ed0aaa8", "status": "running"}
+{"run_id": "E-0094-x4score6", "event": "submitted", "pid": 659467, "host": "163f1ef530de"}

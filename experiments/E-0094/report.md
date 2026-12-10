@@ -1,6 +1,89 @@
-status: blocked     # exec_3: the Q-034 option-A check FAILED, 47 / 48 within 0.001 nats/token. The failing row is trace 44 (n 83), V L33 b4 g128 p16: +0.00101. Stopped as the brief says: the scorer was not run. Step-3 jobs that had been started in parallel were stopped by pid; code for steps 3-5 is written and self-tested. PI decision needed (exec_3 §1, §5).
+status: running     # exec_4: Q-035 ranking guard PASS (4 / 4 pairs, all on trace 23). The production scorer runs on GPU 2 (E-0094-x4score2), with a second worker waiting for GPU 6 / 0 (x4score6). Tier probe done; arm 2 / 3 J marginals run on GPU 6 (x4tiermarg). Picks, gate and MATH-500: next call (exec_4 §5).
 
 # Report E-0094
+
+## exec_4 (2026-12-10 17:28-17:45 UTC): Q-035 guard PASS; scorer, tier probe and J marginals launched
+GPU-h this call, until it ended: about 0.4 (GPU 2 and GPU 6 from 17:33). Running lanes add about 4.5 (scorer) + 2.5-3 (marginals) GPU-h after
+this call ends. The 16 GPU-h cap holds if the rates below hold. prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
+Code hash: 18bb9f103ed0aaa84a318c018067c896e70b951d2f4084ba8a99049f6fd5cb89.
+
+### 1. Q-034 check recorded as a deviation (decision Q-035)
+- Result: 47 / 48 within 0.001 nats/token. The one miss is trace 44 (n 83), V L33 b4 g128 p16, at +0.00101 (exec_3 §1). Q-035: proceed,
+  with the ranking guard below instead of a new threshold.
+
+### 2. Q-035 ranking guard: **PASS** (no GPU; `code/guard94.py` → `results/smoke/guard/{guard.json,guard.md}`)
+- Data: the existing check rows at m 4,096. That is 8 traces × 6 components, exec_2's check_b plus exec_3's check_c. Scorer dNLL =
+  `dnll_parallel`; decode dNLL = `dnll_decode`.
+- Rule (Q-035): within each trace, take every pair of components whose decode dNLLs differ by > 0.002 nats/token. The scorer must
+  order each such pair the same way decode does.
+- **Pairs tested: 4 of 120. All 4 agree.** All 4 are on trace 23 (n 48), and each pairs V L13 b2 g64 p48 with another component:
+
+| trace | a | b | decode diff | scorer diff |
+|---|---|---|---|---|
+| 23 | K L22 b3 g128 p16 | V L13 b2 g64 p48 | −0.00236 | −0.00140 |
+| 23 | K L4 b2 g32 p32 | V L13 b2 g64 p48 | −0.00218 | −0.00101 |
+| 23 | V L13 b2 g64 p48 | V L33 b4 g128 p16 | +0.00285 | +0.00193 |
+| 23 | V L13 b2 g64 p48 | W L30 self_attn.q_proj w3 | +0.00255 | +0.00110 |
+
+- On the other 7 traces, no pair differs by more than 0.002 in decode. Per trace, the decode dNLL span is 0.0012-0.0029, and the largest
+  pair gap over all traces is 0.00285. So on those 7 traces the guard tests nothing.
+- **Error next to signal (Q-035):**
+  - Check error: |q_offset| has median 0.00029 and max 0.00101 (48 rows).
+  - Median |component dNLL|: scorer 0.00029, decode 0.00113.
+  - So the check error's median equals the median |scorer dNLL| (ratio ≈ 1.0), and it is about 0.25 of the median decode dNLL.
+- Not required by Q-035, reported as facts:
+  - Over all 120 pairs, the sign agrees in 91 (76%).
+  - The full 6-component ranking is identical in 0 of 8 traces.
+  - Per-trace scorer dNLL ranges include negative values on 7 of 8 traces, e.g. trace 30: −0.00081 … +0.00022.
+
+### 3. Step 2: production scorer, launched
+- `code/lane94f.sh <rid> score <gpu>`: it gates on guard.json PASS, then runs `score94b.py` (unchanged since exec_2's smoke).
+  Claim files cover layers 0:36, and output goes to `results/scores/L<l>.jsonl` plus `.done`.
+- **E-0094-x4score2 (GPU 2): running since 17:33.** fp16 pass 24 s, peak 36.4 GiB. Layer 0 wrote 1,447 rows in about 260 s (≈ 0.18 s per
+  row; V rows 0.32 s). That is ≈ 870 s for the 4,848 rows of layer 0. Later layers run fewer layers (l..35), so the 36 layers take
+  ≈ 4.5 GPU-h. This is a measurement on layer 0 only; exec_2 estimated 10.
+- E-0094-x4score0 (GPU 0): exited rc 4 at once. E-0095 lane `run95d.py` (pid 657997) had taken GPU 0 seconds before.
+- **E-0094-x4score6** (`code/lane94g.sh`, a waiting lane): it waits up to 12 h for GPU 6 or GPU 0 to be empty (two checks 300 s apart,
+  not locked). Then it joins the claims, or it exits 0 if all 36 layers are done. GPU 6 is held by x4tiermarg until the marginals end.
+
+### 4. Step 3: tier probe done; arm 2 / 3 J marginals running
+- **tier94 (lane x4tiermarg, GPU 6, rc 0 at 17:33)** → `results/tiers/tier94.json`. Non-weight peak (max_alloc − alloc before eng.alloc):
+
+| config | B 1 | B 24 | packed KV bytes / token (eng) |
+|---|---|---|---|
+| cheapest (W2 K2 V2) | 22.68 GiB | 22.68 GiB | 20,736 |
+| W4 + KV2 | 22.68 GiB | 22.68 GiB | 20,736 |
+| W4 + KV4 | 41.81 GiB | 41.81 GiB | 39,168 |
+
+- **Fact that matters for step 4:** the peak is the same at B 1 and B 24. engine93s.alloc rounds the buffers up to whole MF = 32-row
+  slices (`engine93s.py:163`, `-(-B // MF) * MF`), so every B ≤ 32 allocates 32 rows.
+  - picks94's overhead(B) = non_weight − B × 17,216 × kvlayout bytes / token therefore holds the (32 − B) padding rows. That makes it
+    depend on the config. Computed with picks94's own functions: B 1: 22.35 GiB (KV2), 41.18 GiB (KV4), mean 28.62; B 24: 14.70 GiB (KV2),
+    26.73 GiB (KV4), mean 18.71.
+  - picks94 uses the mean over the 3 configs at each B. In the fit rule this constant cancels except inside the 1% margin, because it
+    is in both the tier and the candidate. Next call: decide before running the picks whether to keep that mean or set overhead to
+    the KV-independent part (the PI's call; I did not change picks94).
+- **j94 marginals (same lane, after tier94):** started 17:34. Layers 0-1 were skipped (`.done` from exec_3); J_ref = 0.006500, as
+  in exec_3. The rate measured in exec_3 gives ≈ 2.5-3 GPU-h for layers 2-35, so it should end around 20:00-20:30 UTC. Then x4score6
+  takes GPU 6 for the remaining scorer layers.
+
+### 5. Steps 4-5: not run in this call (inputs still being computed). What the next call does
+1. Check the lanes: x4score2, x4score6, x4tiermarg. Use their logs and jobs.jsonl end lines, plus `ls results/scores/*.done | wc -l` =
+   36 and `ls results/jmarg/*.done` = 36.
+2. Decide the overhead(B) question (§4). Then run `python code/picks94.py --tiers results/tiers/tier94.json --jmarg results/jmarg
+   --scores results/scores --out results/picks` on CPU. The arms 3 grid J pairs need `j94.py --mode arch` on a GPU (≈ 21 s each, ≤ 72).
+   Write `results/picks/` including T1 knap / grid for E-0091.
+3. Gate (`code/gate94.py`): use the measured scorer time (sum of the `.done` seconds) in place of the 10 GPU-h estimate, and the
+   sp3 throughput of 396.9 tok/s. With the scorer at ≈ 4.5 GPU-h, exec_3's table moves down by ≈ 5.5 GPU-h: (ii) would be ≈ 35 GPU-h
+   (≈ 39 with re-pricing), under 40. That is a projection, not a measurement. Launch MATH-500 only if the gate passes.
+
+### Jobs (this call)
+| run id | GPU | what | state at the end of this call |
+|---|---|---|---|
+| E-0094-x4score0 | 0 | scorer worker | rc 4 (GPU 0 taken by E-0095 first) |
+| E-0094-x4score2 | 2 | scorer worker (claims) | running, pid 658646 (wrapper) |
+| E-0094-x4tiermarg | 6 | tier94 (rc 0) → j94 marginals layers 2-35 | running, pid 658661 |
+| E-0094-x4score6 | wait (6, 0) | scorer worker, waits for an empty GPU | waiting, pid 659467 |
 
 ## exec_3 (2026-12-10 17:00-17:40 UTC): Q-034 check FAILED 47 / 48; stopped before the scorer
 GPU-h this call: 0.69. That is GPU 0 17:05-17:27 (check), GPU 6 17:10-17:28 (two j94 checks, then 16 min of marginals). GPU 2 was never
@@ -313,6 +396,13 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
     `report.md`.
   - Nothing outside experiments/E-0094 changed. GPU-h 0.69. Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
 
+- 2026-12-10 · exec_4 (E-0094): ran the Q-035 ranking guard (PASS 4 / 4); launched the scorer (x4score2 on GPU 2, plus a waiting worker
+  x4score6) and tier94 + j94 marginals (x4tiermarg on GPU 6); tier94 done. x4score0 exited rc 4 because GPU 0 was taken.
+  - New files: `code/{guard94.py,lane94f.sh,lane94g.sh}`.
+  - Outputs: `results/smoke/guard/`, `results/tiers/tier94.json`, `results/scores/` (in progress), `results/jmarg/` (in progress),
+    `results/logs/E-0094-x4{score0,score2,score6,tiermarg}.log`, `results/smoke/smoke.md` (exec_4 section), `jobs.jsonl`, `report.md`.
+  - Nothing outside experiments/E-0094 changed. Code hash 18bb9f103ed0aaa84a318c018067c896e70b951d2f4084ba8a99049f6fd5cb89.
+
 ## Breakdown and outputs
 None yet. The calibration traces and check rows land in results/calib and results/smoke/check.
 
@@ -330,8 +420,14 @@ None yet. The calibration traces and check rows land in results/calib and result
   as search_mckp's split product front, not the missing 520-row file. Tiers are re-derived from an engine93sp3 non-weight probe
   (not run yet).
 - exec_3: the budget gate includes the arms 2 / 3 re-pricing term, which is not in the registered formula. It is shown with and without.
+- exec_4 (Q-035): the Q-034 check's 47 / 48 is accepted as a deviation. The added ranking guard passes on 4 / 4 tested pairs, all on 1 trace (exec_4 §2).
+- exec_4: tier94 measures 32-row buffers at B 1 and B 24 (MF padding), so overhead(B) depends on the config (exec_4 §4). Its use in the picks is open.
 
 ## Cleanup
+exec_4:
+- Deleted: the launcher scripts in the session scratchpad (outside the project, < 4 KB).
+- Kept: guard/ (cited), tiers/ (cited), scores/ and jmarg/ (running lanes write there), and all logs.
+- Left running on purpose: x4score2, x4tiermarg and x4score6 (pids in jobs.jsonl). Each one writes its own end line and releases its lock.
 exec_3:
 - Deleted: the scratchpad self-test output of picks94 (/tmp/claude-0/s/206412102338/scratchpad/p94, < 1 MB).
 - Kept, all cited: check_c_smoke (100 KB), check_c (708 KB incl. check_tokens.npz), j_check, jmarg (120 KB; L02.jsonl is partial and

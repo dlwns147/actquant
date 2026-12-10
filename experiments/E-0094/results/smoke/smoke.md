@@ -64,3 +64,13 @@ Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
   - No tolerance was registered: this is a fact for the PI (report exec_3 §3).
 - **Known-answer contrast**: not applicable. No arm values exist; the scorer did not run.
 - **score.py**: not run. There are no per_unit rows this call.
+
+## exec_4 (2026-12-10): Q-035 ranking guard (no GPU; code/guard94.py → results/smoke/guard/)
+- Expected: for every within-trace pair of components with |decode dNLL diff| > 0.002, the scorer's sign equals decode's (tolerance:
+  exact sign agreement).
+- Actual: 4 pairs qualify, all on trace 23 (n 48); 4 / 4 agree. **PASS.** The other 7 traces have no qualifying pair (max decode
+  pair gap 0.00285).
+- Check error vs signal: median |q_offset| 0.00029 (max 0.00101); median |dNLL| scorer 0.00029, decode 0.00113. All-pair sign
+  agreement 91 / 120; identical full rankings in 0 / 8 traces.
+- Code hash 18bb9f103ed0aaa84a318c018067c896e70b951d2f4084ba8a99049f6fd5cb89. score.py / known-answer contrast: not run (no per_unit
+  rows yet; the scorer is running).
