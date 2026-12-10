@@ -38,3 +38,28 @@ QEFT CUDA kernel extension is not installed.
 [acc] fake test 5 len 94 done 304s
 [acc] fake test 6 len 136 done 354s
 [acc] fake test 7 len 499 done 402s
+[e93x] step 500 active 1 queue 0 maxlen 532 tok 500 11 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1032 tok 1000 12 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 83s
+[e93x] step 500 active 1 queue 0 maxlen 550 tok 500 14 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1050 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 76s
+[e93x] step 500 active 1 queue 0 maxlen 559 tok 500 14 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1059 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 76s
+[e93x] step 500 active 1 queue 0 maxlen 568 tok 500 14 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1068 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 76s
+[e93x] step 500 active 1 queue 0 maxlen 579 tok 500 14 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1079 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 76s
+[e93x] step 500 active 1 queue 0 maxlen 593 tok 500 13 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1093 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 77s
+[e93x] step 500 active 1 queue 0 maxlen 635 tok 500 13 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1135 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 77s
+[e93x] step 500 active 1 queue 0 maxlen 998 tok 500 13 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1498 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 77s
+[acc] mixA packed B=1 620s 8192 tokens
