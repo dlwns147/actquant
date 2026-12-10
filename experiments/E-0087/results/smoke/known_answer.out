@@ -1,0 +1,20 @@
+FP [1,1,0,1] - KV2 [0,1,0,0]: {'n': 4, 'diff': 0.5, 'lo': 0.0, 'hi': 1.0, 'fp_only': 2, 'kv2_only': 0, 'sd': 0.5773502691896257, 'sd_floor': False, 'n_needed': 513} expected diff +.5, 2/0, sd .577, items 513
+(0.5, 0.1, 2) USE USE
+(0.5, 0.2, 2) CAPPED CAPPED
+(0.95, 0, 1) TOO EASY TOO EASY
+(0.1, 0.1, 1) TOO HARD TOO HARD
+(0.5, 0.1, 6) COSTLY COSTLY
+so \boxed{B} B B
+\boxed{\text{C}} C C
+\boxed{(D)} D D
+The answer is A. A A
+**Answer:** C C C
+\boxed{B: 10 eV} B B
+nothing None None
+[9, 151668, 1, 151645] C gpqa 99 correct correct
+[9, 151668, 1, 151645] A gpqa 99 wrong_answer wrong_answer
+[9, 151668, 1, 151645] C gpqa 3 cap_after_think cap_after_think
+[9, 9, 9] C gpqa 3 cap_open_think cap_open_think
+[9, 151668, 2, 151645] 7 aime 99 correct correct
+[1, 151645] C gpqa 9 stop_open_think stop_open_think
+no discordant pair, n 40: 39 items, expected ceil(1536.64 / 40) = 39

@@ -1,0 +1,120 @@
+{"metric": "acc", "group": "fp", "unit": "hybrid|math|416", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|math|416", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|math|416", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|math|416", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|math|416", "value": 4096, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "acc", "group": "fp", "unit": "hybrid|math|3702", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|math|3702", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|math|3702", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|math|3702", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|math|3702", "value": 4096, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "acc", "group": "fp", "unit": "hybrid|gpqa|132", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|gpqa|132", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|gpqa|132", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|gpqa|132", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|gpqa|132", "value": 4096, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc", "group": "fp", "unit": "hybrid|gpqa|105", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|gpqa|105", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|gpqa|105", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|gpqa|105", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|gpqa|105", "value": 4096, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc", "group": "fp", "unit": "hybrid|aime2025|0", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|aime2025|0", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|aime2025|0", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|aime2025|0", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|aime2025|0", "value": 4096, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc", "group": "fp", "unit": "hybrid|aime2025|1", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc16k", "group": "fp", "unit": "hybrid|aime2025|1", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap", "group": "fp", "unit": "hybrid|aime2025|1", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap16k", "group": "fp", "unit": "hybrid|aime2025|1", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "tokens", "group": "fp", "unit": "hybrid|aime2025|1", "value": 4096, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|math|416", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|math|416", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|math|416", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|math|416", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|math|416", "value": 2814, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 2"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|math|3702", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|math|3702", "value": 0, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|math|3702", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|math|3702", "value": 1, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|math|3702", "value": 4096, "by": {"model": "hybrid", "bench": "math", "cell": "hybrid/math", "level": "Level 5"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|gpqa|132", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|gpqa|132", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|gpqa|132", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|gpqa|132", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|gpqa|132", "value": 4096, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|gpqa|105", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|gpqa|105", "value": 0, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|gpqa|105", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|gpqa|105", "value": 1, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|gpqa|105", "value": 4096, "by": {"model": "hybrid", "bench": "gpqa", "cell": "hybrid/gpqa"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|aime2025|0", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|aime2025|0", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|aime2025|0", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|aime2025|0", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|aime2025|0", "value": 4096, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc", "group": "kv2", "unit": "hybrid|aime2025|1", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc16k", "group": "kv2", "unit": "hybrid|aime2025|1", "value": 0, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap", "group": "kv2", "unit": "hybrid|aime2025|1", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "cap16k", "group": "kv2", "unit": "hybrid|aime2025|1", "value": 1, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "tokens", "group": "kv2", "unit": "hybrid|aime2025|1", "value": 4096, "by": {"model": "hybrid", "bench": "aime", "cell": "hybrid/aime"}}
+{"metric": "acc", "group": "fp", "unit": "dense|math|416", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|math|416", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "cap", "group": "fp", "unit": "dense|math|416", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|math|416", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|math|416", "value": 2153, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "acc", "group": "fp", "unit": "dense|math|3702", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|math|3702", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "cap", "group": "fp", "unit": "dense|math|3702", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|math|3702", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|math|3702", "value": 4096, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "acc", "group": "fp", "unit": "dense|gpqa|105", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|gpqa|105", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap", "group": "fp", "unit": "dense|gpqa|105", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|gpqa|105", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|gpqa|105", "value": 4096, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc", "group": "fp", "unit": "dense|gpqa|132", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|gpqa|132", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap", "group": "fp", "unit": "dense|gpqa|132", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|gpqa|132", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|gpqa|132", "value": 4096, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc", "group": "fp", "unit": "dense|aime2025|0", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|aime2025|0", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap", "group": "fp", "unit": "dense|aime2025|0", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|aime2025|0", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|aime2025|0", "value": 3915, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc", "group": "fp", "unit": "dense|aime2025|1", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc16k", "group": "fp", "unit": "dense|aime2025|1", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap", "group": "fp", "unit": "dense|aime2025|1", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap16k", "group": "fp", "unit": "dense|aime2025|1", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "tokens", "group": "fp", "unit": "dense|aime2025|1", "value": 4096, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|math|416", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|math|416", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|math|416", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|math|416", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|math|416", "value": 1851, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 2"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|math|3702", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|math|3702", "value": 0, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|math|3702", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|math|3702", "value": 1, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|math|3702", "value": 4096, "by": {"model": "dense", "bench": "math", "cell": "dense/math", "level": "Level 5"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|gpqa|105", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|gpqa|105", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|gpqa|105", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|gpqa|105", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|gpqa|105", "value": 4096, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|gpqa|132", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|gpqa|132", "value": 0, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|gpqa|132", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|gpqa|132", "value": 1, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|gpqa|132", "value": 4096, "by": {"model": "dense", "bench": "gpqa", "cell": "dense/gpqa"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|aime2025|1", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|aime2025|1", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|aime2025|1", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|aime2025|1", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|aime2025|1", "value": 4096, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc", "group": "kv2", "unit": "dense|aime2025|0", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "acc16k", "group": "kv2", "unit": "dense|aime2025|0", "value": 0, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap", "group": "kv2", "unit": "dense|aime2025|0", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "cap16k", "group": "kv2", "unit": "dense|aime2025|0", "value": 1, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}
+{"metric": "tokens", "group": "kv2", "unit": "dense|aime2025|0", "value": 4096, "by": {"model": "dense", "bench": "aime", "cell": "dense/aime"}}

@@ -17,7 +17,7 @@ Updated: 2026-12-09 20:20
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
-  - E-0082 done (KV term adds nothing over GGA; C-0154 parked). GPU 3: E-0087. PI-18 rejected.
+  - E-0082 done (KV term adds nothing over GGA; C-0154 parked). GPU 3: E-0087 hybrid RUNNING (to ~11:40). Its dense half: `bash experiments/E-0087/code/launch.sh dense <gpu>` on the first EMPTY GPU (needs ~90 GiB). PI-18 rejected.
   - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 RUNNING (DENSE ladder, to ~07:15; autofinal).
 - Portfolio (last six first tests): hybrid KV E-0079, E-0084; hybrid memory E-0080; hybrid state E-0082; benchmarks (user)
   E-0083; dense W+KV E-0085. Longest-waiting goals: T-1 per-benchmark score, dense search method (T-2) -> the next
