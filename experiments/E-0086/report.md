@@ -41,3 +41,4 @@ Deleted: temporary 4-layer test weights (/SSD/huggingface/actquant_E-0086/tmp, ~
 
 ## Score (PI, 06:35 UTC)
 finalize done; score.py verdict none (no predictions block; use rule only). Thinking 16K: awq-only .820, w4 GPTQ .807, BF16 .827, clip-std .723 (clip effect -.097 [-.143,-.050]). Audit_1 running.
+Audit_1 (06:28): measurement verified (intervals recomputed); pass false only because the use rule could clear the clipped dense table from 4B data; dense clipping fitness unresolved. Two inspected clipped failures reached the gold number in thinking but hit the cap.
