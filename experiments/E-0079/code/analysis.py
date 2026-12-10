@@ -82,4 +82,4 @@ with open("results/per_unit.jsonl", "w") as fu, open("results/outputs.jsonl", "w
                 by = dict(history="2K" if w == "2048" else "8K", split=s)
                 fu.write(json.dumps(dict(metric="nll", group=a, unit=f"{int(i)}:{by['history']}", value=float(v[j]), split=s, by=by)) + "\n")
                 fo.write(json.dumps(dict(idx=int(i), arm=a, history=by["history"], split=s, n_tokens=W, nll=float(v[j]), margin_mean=float(Z[s][f"{a}|mar.{w}"][j].mean()), top1_eq_fp=float(np.mean(Z[s][f"{a}|am.{w}"][j] == Z[s][f"fp|am.{w}"][j])), arrays=f"results/raw_{s}.npz")) + "\n")
-open("results/finalize.done", "w").write("E-0079-A E-0079-B\n"); print("\n".join(T[-40:]))
+open("results/finalize.done", "w").write("E-0079-A E-0079-B2\n"); print("\n".join(T[-40:]))

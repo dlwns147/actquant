@@ -1,0 +1,89 @@
+# Literature map: 2611.38968; 2610.39931; 2610.29545; 2402.02750
+
+12 papers (newest 2026-12); showing 12. Ids listed here need not be searched again.
+
+- NeurIPS2026-LCFM-173810 (2026-12) When Dynamic Scaling Fails: A Scale–State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs
+  - result: scale-state feedback causes norm explosion; scale yoking recovers 1.8 of 5.4 nats; plain persistent group-wise INT4 wins at matched rate; learned per-layer allocation collapses to protecting the first layers under article-disjoint splits; to 32K decode the policy is worth no more than dropping the state
+  - assumption: the remaining loss is a resolution problem
+  - endpoint: nats, synthetic recall vs decode horizon
+  - open: what recovers the remaining 3.6 nats; whether allocation helps at any specific horizon
+  - contradicts: arXiv:2610.39931, arXiv:2609.30950
+- arXiv:2611.38968 (2026-11) Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs
+  - result: Qwen3.5-4B GSM8K: KV4 .595 vs BF16 .600; KV2+S8 .030; KV x state excess loss +0.029 nats at 4/4 on 0.8B, about 0 on 9B
+  - assumption: a KV error is committed once; the memories can be allocated almost independently
+  - endpoint: decode NLL (256 tokens), needle retrieval, GSM8K n=200 at a 4,096 cap
+  - open: KV2 failure cause; interaction over long horizons; only uniform group quantization
+  - contradicts: arXiv:2605.17757 (Qwen3.5-4B preview)
+- arXiv:2611.01864 (2026-11) Quantizing Recurrent Language Models Is Easier Than You Think
+  - result: Value-axis scales plus stochastic rounding; promoting the slowest-decaying half of heads from INT4 to INT5 recovers most of the gap to INT6
+  - assumption: Fresh rounding error is one term per step
+  - endpoint: Teacher-forced loss gap on eight 2,048-token sequences, plus benchmark accuracy on three hybrids
+  - open: Promotion of the fast half not seen in the extract; long decodes (GPQA, AIME) still degrade
+  - contradicts: arXiv:2611.38968 on stochastic rounding
+- arXiv:2610.39931 (2026-10) Low-Bit GDN Recurrent-State Quantization: Global Gradient-aware Allocation and Pure-Write Sliding Windows
+  - result: 4B GGA@4+PW 69.83 versus STEP@4+PW 63.67.
+  - assumption: Frozen gradient plan and eight-write window.
+  - endpoint: Seven-task reasoning macro %, 5.784 versus 5.790 state bits/value.
+  - open: Repetition mechanism and whole-model peak unverified.
+  - contradicts: arXiv:2611.01864 / arXiv:2610.29545 (slow-head protection), implicitly
+- arXiv:2610.29545 (2026-10) PACE: Periodic and Channel-Aligned Encoding of Four-Bit Recurrent States
+  - result: At 6.44 state bits/value, 4B MATH-500 62.6 versus DAMP 58.2; RULER-32K tied at 100.
+  - assumption: Periodic rounding and buffered updates.
+  - endpoint: Per-benchmark score at equal resident state cost.
+  - open: Task gains differ even at equal state bytes.
+  - contradicts: Beats the authors' DSQ implementation at equal resident bits on all four backbones. DSQ omits original Q-Mamba fine-tuning. The default mixed buffer helps on the three larger models and loses on 4B.
+- arXiv:2609.38169 (2026-09) STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization
+  - result: lifetime- and magnitude-aware key-row/value-column scales; 6-bit matches FP32; 4-bit beats uniform INT8; serving memory up to -68.7% (Qwen3.8-27B, Kimi-Linear-48B)
+  - assumption: long-lived memory errors matter most
+  - endpoint: accuracy on long/short generation
+  - open: early vs late positions; head time-constant effects on termination
+  - contradicts: arXiv:2610.39931
+- arXiv:2609.30950 (2026-09) Low-Bit Recurrent States in Hybrid Language Models
+  - result: row bits from decay + erasure Gramian; 4 b per-token excess NLL 3.3-27.9x below the best of seven baselines
+  - assumption: erasure approximated per row, rounding noise uncorrelated across rows and write-backs
+  - endpoint: excess NLL and RULER-16K on hybrids
+  - open: approximation fails for directions never erased (exact 24.9 vs 2.06); correlated rounding at C=1
+  - contradicts: arXiv:2611.38968 (no correlation with half-life)
+- NeurIPS2026:173810 (2026-09) When Dynamic Scaling Fails
+  - result: scale–state feedback drives norm explosion in recurrent-state quantization; anchoring the scale recovers 1.8 of 5.4 nats; INT4 recall fails ~1000 steps in; learned per-layer allocation is worth no more than discarding the state at 32K; persistent group INT4 beats learned allocations
+  - assumption: synthetic recall over the decode horizon
+  - endpoint: NLL, synthetic recall to 32K
+  - open: no reasoning endpoint; decay term not isolated
+  - contradicts: arXiv:2610.39931/2609.30950 (allocation helps)
+- arXiv:2608.27513 (2026-08) DAMP: Decay-Aware Mixed-Precision Recurrent-State Quantization
+  - result: Key channels with the highest error x persistence kept in FP16, the rest INT8; 9.9 bits average, near FP32; uniform INT4/NVFP4 near zero on reasoning
+  - assumption: Decay sets error persistence
+  - endpoint: 6 reasoning/code benchmarks on Qwen3.6-35B, Kimi-Linear, Kimi-K3
+  - open: No control for erasure
+  - contradicts: arXiv:2611.38968
+- arXiv:2605.17757 (2026-05) OSCAR: Offline Spectral Covariance-Aware Rotation for 2-bit KV Cache Quantization
+  - result: five-task mean at 2.28 b: Qwen3-8B 69.42 vs BF16 70.84, QuaRot-INT2 10.14; README preview Qwen3.5-4B GPQA 74.75 vs 75.25
+  - assumption: one offline query covariance replaces position-dependent ones
+  - endpoint: reasoning / coding accuracy at a 32K cap; RULER-NIAH to 128K
+  - open: query drift; hybrid mechanism; RULER-NIAH 128K 39.5 vs 81.0 on Qwen3-4B-Thinking
+  - contradicts: arXiv:2611.38968; arXiv:2606.03458 on cause
+- arXiv:2604.13440 (2026-04) A KL Lens on Quantization
+  - result: Forward-KL sensitivity on Hymba: x_proj is the most sensitive and dt_proj is insensitive; block 31 holds >70% of sensitivity
+  - assumption: the KL to the full model is the right sensitivity
+  - endpoint: KL and accuracy
+  - open: task-specific failure modes
+  - contradicts: E-0059 / arXiv:2611.38968 (first-layer concentration)
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+
+## Searches already made
+
+- arXiv abstracts and primary full text for 2612.03029, 2612.04275, 2610.09827, 2610.18674, 2610.29378, 2609.20511, 2209.11895, 2402.02750, 2407.21018, 2505.10938, 2603.18426, 2611.27607, 2611.19925, 2010.07174, 2401.18079, and ACL 2025.emnlp-main.1584 -> The draft distinguished known local mechanisms from unresolved allocation comparisons.
+- Primary-source checks for arXiv:2610.03027, doi:10.18653/v1/2026.findings-eacl.156, arXiv:2506.09501, arXiv:2405.04532, arXiv:2407.11037, arXiv:2402.02750, arXiv:2607.11942, and arXiv:2505.23416. -> The retained citations support the mechanisms and controls described in the synthesis. The draft contains the earlier discovery queries, and the review records its independent simulation-versus-deployment query.
+- KV cache quantization sequential residual cache window length attention sink KIVI Reno KV latency fixed memory value quantization arxiv; KV cache quantization residual window policy boundary equal budget exact match quantization timing KIVI progressive window scale timing paper; arXiv:2402.02750 -> A residual-window sweep alone has direct prior work and supplies no distinct gap for this thread.
+- (abstract checks) arXiv:2611.01909, 2612.02307, 2610.15709, 2610.39931 -> Address-block precision never manipulated; GGA's calibration trajectory type not stated in abstract; 2610.15709 excludes hybrids and has no matched-memory comparison with GGA
+- arXiv 2610.39931 abstract (GGA details: positions, horizon, tasks) -> Abstract does not say which positions the gradient covers, whether the allocation varies with length, or whether any short-answer/retrieval task is included
+- GGA calibration details (fetched arXiv:2610.39931 HTML, first 100K characters only) -> adjoint truncated at the ends of 2048-token WikiText segments; no gains by decode position; no short-answer vs long-generation split; 32 FP16 pivot heads counted at 16 bits; PW queues add about 1.03 bit/value; 2-5 samples per problem
+- arXiv 2610.39931 full text (GGA objective, pivots, byte accounting, position analysis) -> static time-summed head cost; pivots are FP16 whole heads; no position or retrieval analysis; no uniform matched on counted bytes
+- GGA gradient computation details (fetch of arXiv:2610.39931 HTML) -> Sensitivity uses 32 WikiText-2 segments of 2,048 tokens, teacher-forced, with G_T = 0 at the segment end, so generated decoding is outside the gradient path. No per-layer or layer-0 analysis. Silent on early-decode or short-answer losses.
+- (abstract) arXiv:2610.29545 PACE head selection -> How error retention is measured is not stated on the abstract page; per-layer behaviour is not given.
+- GGA gradient-guided allocation recurrent cache quantization arXiv 2610.39931 -> GGA scores a second moment (residual x gradient); does not separate signed bias
+- arXiv:2610.39931 HTML: head decay split, PW window gain analysis, decay-based baseline, byte matching -> No per-decay breakdown of GGA bits or PW gain; no DAMP or slow-head baseline; single window m=8
