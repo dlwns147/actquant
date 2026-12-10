@@ -1,3 +1,8 @@
 KV + recurrent-state joint allocation for hybrids (frontier hybrid rows 1-3: no KV-vs-state byte split, no long-generation joint evaluation, feedback buffers unaccounted); dynamic KV precision allocation (dense row 5 PM-KVQ + MixKVQ / SemKV / KVC-Q / Kitty / QEvict / MultiAlloc: per-request fixed budget, one-way demotion, no cross-request pool allocation, attention-based importance, kernel / metadata cost unaccounted, nothing for hybrids); weights excluded: 0 papers, newest none, 0 searches -> scouts/261210-1516-hyb-kvdyn-0R5m/literature.md
 STOP: the literature slice of 'KV + recurrent-state joint allocation for hybrids (frontier hybrid rows 1-3: no KV-vs-state byte split, no long-generation joint evaluation, feedback buffers unaccounted); dynamic KV precision allocation (dense row 5 PM-KVQ + MixKVQ / SemKV / KVC-Q / Kitty / QEvict / MultiAlloc: per-request fixed budget, one-way demotion, no cross-request pool allocation, attention-based importance, kernel / metadata cost unaccounted, nothing for hybrids); weights excluded' has 0 papers -> refresh it with a literature reader or name other areas
 recurrent state; hybrid; gated deltanet; kv cache quantization; mixed-precision kv; progressive; eviction; dynamic precision: 111 papers, newest 2026-12, 40 searches -> scouts/261210-1516-hyb-kvdyn-0R5m/literature.md
+searches +3, refs 4, papers 0 -> map 381 rows
+searches +1, refs 1, papers 1 -> map 381 rows
+searches +6, refs 8, papers 6 -> map 382 rows
+searches +1, refs 2, papers 1 -> map 382 rows
+ended 15:22: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261210-1516-hyb-kvdyn-0R5m

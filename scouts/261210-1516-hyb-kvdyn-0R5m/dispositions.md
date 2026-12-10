@@ -1,0 +1,5 @@
+# Dispositions (batch 261210-1516-hyb-kvdyn-0R5m)
+- K1 (claude scout; codex scout gave 0 gaps): Codex gate REJECT, class moderate, pattern strawman-rival. Not sent to the Claude gate (a REJECT is not adoptable). Decision: not adopted; the reason stands (an early KV2-induced wrong token enters both the primary and the shadow history, so A~C and B~D passes the cache WIN with perfect later retrieval; the state WIN proves only an FP donor rescue, not a deployable correction).
+  - shown: "KV2 can severely impair reasoning. KV3 recovered the observed 16K development loss. Published donor swaps assign exact post-prefill recall to KV. None of these contrasts tests repeated state replacement under KV2 on 32K MATH."
+  - open: "Does a same-prefix FP-state donor rescue KV2 cap hits? Separately, can a correction computed from information available in the KV2 run beat the best feasible cache-side allocation on answer accuracy at equal peak memory?"
+- Dynamic KV allocation: no candidate (the claude scout dropped its old / recent / large-error entry as a tweak; codex scout found none). Follow-up batch 2 scoped to dynamic KV and to Codex's second open line.

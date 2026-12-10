@@ -1,0 +1,27 @@
+**K1 — REJECT, moderate value.** The reciprocal swaps could show whether replacing recurrent state changes the chance of hitting the 32K cap. The proposed WIN rule gives that result two further meanings it cannot establish: what caused the reasoning failure and where a serving system should spend its next byte.
+
+A concrete rival passes the cache-carried WIN rule. Suppose KV2 changes one early arithmetic token and the model spends the rest of the trace trying to reconcile the wrong intermediate result. In arm A, the FP shadow receives that same wrong token, so even its accurately computed recurrent state records the wrong history. In arm B, the FP cache can keep the primary run on the correct branch, and the KV2 shadow receives that correct history. A can retain all the excess cap hits and B none, even if every later retrieval is accurate. The distinction matters: protecting the decision that first goes wrong and protecting later reads of earlier work are different interventions.
+
+The converse result also has a narrower interpretation than K1 claims. If arm A rescues generation, an FP donor supplied information that helped. All four arms already store FP32 recurrent state. A state-rounding residual can therefore be zero even when the state faithfully records an incorrect KV-derived input. The donor result gives no evidence that error feedback can reconstruct that input at zero additional KV bytes.
+
+**What the nearest work settles.** The joint quantization paper explicitly scopes its reasoning claim to “bit-widths that are lossless on NLL.” On 4B GSM8K, KV4 scored .595 against .600 at baseline, while KV2 with 8-bit state scored .030. Its one-time-write argument concerns the stored KV entry. It permits a later read to change a token or a downstream state write. A cache-carried WIN on 32K MATH is compatible with that account. Afendulev et al. already crossed KV and recurrent-state donors after prefill and found that exact recall followed KV. Their experiment leaves repeated swaps during quantized reasoning decode open. [Joint quantization, §§4 and 6](https://arxiv.org/html/2611.38968v1) · [Crossed-cache method, Appendix A](https://arxiv.org/html/2609.04434v1) · [Reference implementation](https://github.com/kirillTerra/split-prefill)
+
+**What the records support.** E-0087 established a 32.5-point **accuracy** gap on 4B MATH at 32K. Its recorded summary gives the FP cap rate of 12% and both median lengths, but does not establish the assumed 30-point *excess cap rate*. E-0084 found cap rates of .13 for KV3 and .29 for KV2 on 16K GSM8K. E-0068 audited a KV2–KV4 accuracy contrast at fixed state codec. None tested a donor state, so there is no tested parent contrast that warrants MERGE. Even taking K1’s share SE of .17 at face value, an estimate of .70 has an approximate two-sided 95% lower bound of .37, below its .40 WIN threshold. More importantly, exact cap rates would still leave the early-token rival intact.
+
+For the charter’s allocation decision, the decisive comparison would put an implementable KV2 state-side correction against the strongest feasible cache-side allocation at the **same measured peak memory**, using 32K MATH answer accuracy. E-0084 makes KV3 a consequential comparator wherever it fits. A win would justify deploying the correction at that budget. A loss would favor the measured cache-side allocation. The donor swap could then help explain the result.
+
+```gate
+gate:
+  - id: K1
+    verdict: REJECT
+    class: moderate
+    pattern: strawman-rival
+    parent: ""
+    missing: ""
+    searched: "2026-12-10. Gated DeltaNet hybrid KV quantization and recurrent write-through, activation patching, counterfactual replay, state transplant, split-prefill, crossed-cache state swap, and convolution-cache carryover. Checked internal claims, outcomes, graveyard, and literature by mechanism and aliases."
+    nearest: "arXiv:2611.38968 §§4, 6, store-time quantization and 4B GSM8K cells. arXiv:2609.04434 Appendix A, Crossed cache (state-swap), released splitprefill/cache.py. E-0087 done, benchmark screen. E-0084 done, comparator measurement. E-0068 done, audited measurement. E-0073 / C-0156 parked, termination-score feasibility."
+    shown: "KV2 can severely impair reasoning. KV3 recovered the observed 16K development loss. Published donor swaps assign exact post-prefill recall to KV. None of these contrasts tests repeated state replacement under KV2 on 32K MATH."
+    open: "Does a same-prefix FP-state donor rescue KV2 cap hits? Separately, can a correction computed from information available in the KV2 run beat the best feasible cache-side allocation on answer accuracy at equal peak memory?"
+    reason: "An early KV2-induced wrong token enters both the primary and shadow histories. It can produce A≈C and B≈D with perfect subsequent retrieval, satisfying cache WIN. State WIN would establish rescue by an FP donor whose information the proposed correction does not possess. Intermediate shares also do not establish interaction: A and B can each retain half the excess under a strictly additive cap-risk model."
+    contribution: "A decisive swap would identify whether recurrent-state replacement can rescue long reasoning under KV2 and thereby select a direction for method development. Either allocation decision still requires a deployable comparison."
+```

@@ -1,4 +1,5 @@
 # Observations no account explains (process/observations.md; PI; scouts read this, never the records)
+- 12-10 E-0091 (Qwen3-8B dense, packed engine93s, KIVI+Hadamard): countdown 8k n=72 fp16 .472 / W4KV4 .333 / W4KV2 .056, cap .444 / .625 / .792; html_to_tsv 2k n=16 .417 / .401 / .167, KV2 cap .688. KV2 failures = repetition loops (2k) and unfinished search traces (8k); W4KV4 loses on 8k but not on 2k.
 
 One line each, newest first: what we measured (number, interval), the experiment id, and which published account it
 contradicts or leaves unexplained. Built 12-07 from the engine-era records (Qwen3-8B, 16K context, memory caps in GiB;
