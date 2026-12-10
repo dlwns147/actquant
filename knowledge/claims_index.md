@@ -160,7 +160,7 @@
 - C-0158 · parked · T-4 · 
 - C-0159 · parked · T-4 / T-3 · 
 - C-0160 · killed · T-4 · 
-- C-0162 · hypothesized · T-4 · 
+- C-0162 · refuted · T-4 · 
 - C-0161 · hypothesized · T-1 · 
 - G-0001 · graveyard · The historical audit counts approximately 70 reweightings. In the Nov 25 Qwen3 screen, J .781, TV and flip .750, KL .688 and excess CE .625… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
 - G-0002 · graveyard · Matched length selected the better config on 65% of 20 significant long-context pairs, versus 60% for 4K government prose. Gate required 75… · revive_if: a NEW mechanism (not a reweighting / variant) with a stated prediction that dif…
