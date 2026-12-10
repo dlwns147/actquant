@@ -119,3 +119,18 @@ Review 1: issues 1-4 accepted as above.
   completed long trace / capped failure) are reported per arm; decode cap for cell B fixed at 9,216 tokens (1.5 x ~6K
   typical gold trace, below the tier's limit), the same for all arms.
 - Reviewed: review_5 (fixes applied as specified; locked), sha256 246ba20983b36cbe0eb96ad08ce71428edcc522b969c4ae2b35b8346bc6a0329
+
+## Revision 6 (engines only; user D-055 / D-058 / D-059, Q-026, 2026-12-10 21:55 KST)
+- r5 lanes stopped before any non-timing item ran (Q-026). Cells, items, seed 91092 order, budgets, scorers, timing
+  rule and report are unchanged. Changed: the engine and the codec, for every arm.
+- Dense: engine93 / engine93x packed (E-0093; KIVI 2 / 3 / 4 + Hadamard K and V, batch-invariant, variable length),
+  W4 = our AWQ (actquant asymmetric clipping; the project table). Uniform arms (fp16, W4+KV4, W4+KV2) start at once on
+  engine93 (step-5 acceptance passed); knapsack / grid 5.155 picks start when engine93x step 6 passes (mixed / 3-bit
+  layers); if 3-bit fails there, the picks are re-run by the frozen E-0085 searches restricted to K / V in {2, 4, 8}
+  and that is reported.
+- Hybrid: engine93hp (E-0093 step 8: packed, batch-invariant, KIVI + Hadamard, PACE48 as before) with W4 = our AWQ
+  (D-059); arms start when step 8 passes. Until then no hybrid arm runs.
+- The r5 timing items ran on engine85 / hybrid90: they are discarded; the 8 timing items rerun on the new engines and
+  fix n as registered (<= 15 GPU-h total).
+- Batch: as large as the 96 GB card allows on the packed engine (results are batch-invariant, so batch is a speed
+  choice only).
