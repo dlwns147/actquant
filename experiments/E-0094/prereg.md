@@ -20,8 +20,9 @@ finish and keep accuracy at the same memory; if it does not, the objective is no
 - One-item command: written by the executor in report.md before the full run (smoke).
 - Expected fields: per item and arm: correct, finished (closed </think> and answered), n_tokens, type (correct /
   wrong_answer / cap_open_think / cap_after_think / loop), config id.
-- Question: At equal memory, does knapsack with a long-trace drift score (whole-trace teacher-forced dNLL) beat the
-  project's knapsack and grid, and does the gain come from the long traces rather than from the score's form?
+- Question: At equal measured peak memory, does replacing only the knapsack's per-component cost with a long-trace
+  drift score (teacher-forced dNLL on 16K fp16 reasoning traces) beat the project's knapsack, grid, uniform and the
+  progressive transfer on MATH-500? (Length attribution is a secondary contrast with its own action.)
 
 ## Why (value gate)
 - Gap: E-0089 (descriptive after audit_1, Q-025): fp16 93.0, W4+KV2 89.5, knapsack 82.5 and grid 78.5 near 5.155 GiB;
@@ -34,31 +35,43 @@ finish and keep accuracy at the same memory; if it does not, the objective is no
   the whole trace (no divergence of short-context output distributions); the hypothesis is about the data length, which
   the ablation arm isolates.
 
-## Memory and tiers (fixes E-0089 audit_1 blocking 1)
-memory(config, B) = weight bytes (incl. scales) + B * (P + G) * KV bytes per token (incl. scales and the FP residual
-window), P + G = 16,896 reserved tokens (prompt 512 + generation 16,384), every config evaluated on engine93 packed.
-Two regimes, each with its tiers fixed before any pick from the actual cost table (the executor enumerates the space
-first and writes `results/tiers.json`; the table below is what to build, not the bytes):
-- R1, batch 1 (weight-dominated): T1 = memory(W4+KV2, 1) * 0.85 (below every uniform W4; E-0089's 5.155 GiB regime).
-- R24, batch 24 (KV-dominated): T24a = memory(W4+KV3, 24), T24b = memory(W4+KV2, 24), T24c = 0.85 * T24b.
-A pick may not exceed its tier by a byte; slack is reported. Peak memory is also measured at B (packed engine) and
-reported next to the formula.
+## Pre-lock probe p1 (review_1 issues 1-3; the prereg locks only after it, with its numbers filled in below)
+Run on engine93x (E-0093 step 6) on one empty GPU, <= 3 GPU-h:
+- Space: per layer W in {2, 3, 4} (AWQ table, Q-021), K and V each in the packed widths that pass E-0093 step 6 ({2, 4, 8},
+  plus 3 if it passed). No pruning (packed mode has none): the old knapsack / grid are re-run on this same space, so no
+  option is unpriced. Report the byte cost of every width, the cheapest config, every uniform config, and per tier the
+  feasible uniforms and an exhibited W-for-KV trade (a config that spends fewer W bytes and more KV bytes, and the
+  reverse). A tier with no trade is dropped before lock.
+- Prompt reservation: tokenize all 500 MATH-500 prompts and the calibration prompts with the production template;
+  P = max prompt length rounded up to 64; reservation = P + 16,384.
+- Measured peak: for 4 candidate configs (cheapest, W4+KV2, W4+KV4, one mixed), the CUDA high-water mark through
+  prefill and decode to the full reservation at B = 1 and B = 24 (workspace, scales, FP residual included). Fit
+  peak = formula + overhead(B); the ceiling of each tier is a measured-peak number, and every pick must fit it by
+  measurement (a pick that does not fit is replaced by the next-best feasible solution of the same search, frozen rule).
+- Timing: teacher-forced scoring throughput (see Score) and generation s/item at B = 1 and B = 24 at 16K caps.
+- Budget gate: total = calibration + scoring + distinct evaluations x 500 items, from measured rates. If > 40 GPU-h,
+  the lock keeps R24 only (T24b, T24c) with its full rival family; if still > 40 GPU-h, n = 300 at every arm.
+
+## Memory and tiers
+Two regimes, tiers frozen from p1 before any pick:
+- R1, batch 1 (weight-dominated): T1 = measured peak(W4+KV2, 1) x 0.85.
+- R24, batch 24 (KV-dominated): T24b = measured peak(W4+KV2, 24); T24c = 0.85 x T24b. (No KV3 tier: KV3 depends on
+  E-0093 step 6; if 3-bit passes, it is a width inside the space, not a tier.)
+
+## Score (arm 4)
+dNLL_long(l, c, b) = mean over calibration traces t of [ (1/|t|) sum over tokens of NLL(t | only component (layer l, part
+c in {W, K, V}, width b) quantized) - same at fp16 ], per-token mean per trace, every trace equal weight. Teacher-forced
+in one parallel forward per trace with the quantized cache simulated exactly as the decode cache (KIVI K groups, V
+window, FP residual window, in the row's own positions). Calibration: 48 MATH train items (levels 3-5, no MATH-500
+overlap), fp16 greedy thinking traces at 16K, items and seed frozen in results/calib.json before scoring; capped traces
+kept to their cap. Cost: about 36 x 9 = 324 components x 48 traces; one parallel forward per (component, trace).
 
 ## Arms (per tier)
-0. fp16 (reference, once).
-1. Uniform: the best uniform config (W bits one value, K = V one value) that fits the tier; none at T1 / T24c ->
-   recorded "none".
-2. Knapsack (old): the E-0089 knapsack, its space and objective unchanged, at the tier.
-3. Grid (old): the E-0089 grid, same space and objective.
-4. Knapsack-long (method): same space and solver as arm 2; the per-component cost is dNLL_long(l, c, b) = mean over
-   calibration traces of [sum over trace tokens of NLL with only component (layer l, part c in {W, K, V}, bits b)
-   quantized - same sum at fp16], teacher-forced on fp16 traces. Calibration: 64 MATH train items (levels 3-5, no
-   MATH-500 overlap), fp16 greedy thinking traces at 16K (seed and items fixed in `results/calib.json` before scoring;
-   capped traces kept to their cap). KV-component cost is computed with the quantized cache path used at decode
-   (KIVI groups / residual window), not a prefill shortcut.
-5. Knapsack-short (ablation): arm 4's score on the first 1,024 tokens of the same traces. Separates data length from
-   score form.
-Identical picks across arms are run once and counted for each.
+0. fp16 (once).  1. Uniform: best uniform by the frozen rule "highest memory that fits, ties -> more W bits" (no
+accuracy look). 2. Knapsack (old objective, this space).  3. Grid (old objective, this space).  4. Knapsack-long.
+5. Knapsack-short: the same per-trace mean, on the first 1,024 tokens of each trace (equal item weights, same traces).
+6. Progressive KV (E-0089 arm 6 schedule, a Qwen3 transfer of PM-KVQ's idea, no reproduction claim) at R24 tiers.
+Identical picks are run once; two arms with the same pick are a demonstrated tie (no inference about trace sensitivity).
 
 ## Machine-readable predictions
 ```predictions
@@ -69,7 +82,7 @@ Identical picks across arms are run once and counted for each.
   vs: T24c/knap
   direction: above
   threshold: 0.05
-  why: "at the KV-dominated tier no uniform fits, the long-trace score recovers at least 5 points over the project knapsack"
+  why: "at the KV-dominated tier the long-trace objective recovers at least 5 points over the project knapsack"
 - claim: C-0161
   role: win
   metric: acc
@@ -77,45 +90,45 @@ Identical picks across arms are run once and counted for each.
   vs: T1/knap
   direction: above
   threshold: 0.05
-  why: "the same at the weight-dominated tier where E-0085 / E-0089 saw the 10-point loss"
+  why: "the same at the weight-dominated tier of the E-0085 / E-0089 loss"
 - claim: C-0161
   role: kill
   metric: acc
   group: T24c/knap_long
-  vs: T24c/knap_short
-  direction: below
-  threshold: 0.02
-  why: "if the long-trace score is not at least 2 points better than the same score on 1K tokens, trace length is not what helps (score form only, or nothing)"
-- claim: C-0161
-  role: kill
-  metric: acc
-  group: T1/knap_long
-  vs: T1/grid
+  vs: T24c/knap
   direction: below
   threshold: 0.0
-  why: "losing to grid at the low tier means the score misprices components"
+  why: "no gain over the old objective at the tier where the method should matter most"
 ```
 
-## Decision rules
-- Per tier: each of arms 1-3, 5 vs arm 4: paired accuracy difference, bootstrap 95% interval, Bonferroni over the
-  comparisons in the tier. Win at a tier = arm 4 >= every rival + 5 points with interval lower bound > 0, and its cap
-  rate not higher than arm 2's. Kill as in the predictions. Mixed tiers are reported separately, never averaged.
-- Never by the average alone: per tier, split by MATH level and subject, by finished vs unfinished (types), tokens
-  mean / median; read 5 items per arm where arm 4 and arm 2 disagree (outputs in results/examples.md).
-- Diagnosis when arm 4 loses: dNLL_long additivity check (predicted sum vs measured dNLL of the pick on 16 held-out
-  traces); rank agreement of dNLL_long and the old objective with per-config cap rate across the picks.
-- Coverage: the finalizer checks every registered (tier, arm) cell, distinct picks counted (fixes audit_1 blocking 2);
-  missing cells = unresolved, named.
+## Decision rules (separate actions; review_1 issue 6)
+A. Superiority (primary) per tier: arm 4 vs each of arms 1, 2, 3, 6 (and 0 reported), paired bootstrap 95% interval,
+   Bonferroni over that tier's comparisons. WIN at a tier = arm 4 - arm 2 >= 5 points with lower bound > 0 AND lower
+   bound > -2 vs every other rival. LOSS at a tier = the upper bound of (arm 4 - arm 2) < +2. Otherwise UNRESOLVED.
+   Claim C-0161: supported if WIN at T24c or T1 and LOSS at none; killed if LOSS at both T24c and T1; else held.
+   The machine predictions mirror the point thresholds; the interval rule above governs.
+B. Length contrast (secondary, does not change A): arm 4 vs arm 5 per tier with the same interval rule (>= 3 points,
+   lower bound > 0 = "length helps"; upper bound < +2 = "length not needed"). A missing arm 5 leaves only B unresolved.
+C. Mechanism (reported, not a verdict): paired transitions vs arm 2 split into cap->correct, correct->cap, and
+   wrong<->correct among answers finished in both; a gain is called "termination" only if cap->correct minus
+   correct->cap is >= half of the net gain.
+Identical picks = tie; missing cells = unresolved, named; the finalizer checks coverage against every registered
+(tier, arm) cell (audit E-0089 blocking 2). Never by the average alone: per tier by level, subject, type, tokens; read
+5 items per arm where arms 4 and 2 disagree (results/examples.md).
 
-## Sanity
-- Known-answer: plant one layer at 2-bit W in an otherwise fp16 model; dNLL_long must rank it above every 4-bit
-  component (else the score pipeline is broken).
-- engine93 batch invariance is assumed from E-0093; a smoke reruns 8 items at B = 1 and B = 24 and checks identical
-  tokens.
+## Sanity (review_1 issue 7)
+- Scorer exactness: on 4 fixed short traces that cross a K-group and the residual boundary, for 6 components, the
+  parallel teacher-forced dNLL equals the sum of reference-token log-prob differences from production decode logits
+  within 1e-3 nats per token; the fp16 path gives exactly 0.
+- Batch invariance: 8 items at B = 1 and B = 24 give identical tokens (engine93x).
 
 ## Cost
-- Scoring: about 36 layers x (W {2,3,4} + K {2,3,4} + V {2,3,4}) = 324 teacher-forced passes over 64 traces (~6K tokens
-  mean); calibration generation 64 items at fp16.
-- Eval: up to 4 tiers x 5 arms + fp16 at 500 items, 16K (dedup expected). Estimate from E-0093 step-6 throughput; the
-  executor stops and reports if the measured estimate exceeds 40 GPU-h.
-- Hybrid stage 3 is a separate prereg after E-0090 ends.
+Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 ends.
+
+## Review log
+- review_1: 1 accepted (measured peak ceilings, full prompt reservation, frozen replacement rule); 2 accepted (no
+  pruning, one space for all arms, trades exhibited per tier, KV3 tier dropped, frozen uniform rule, identical picks =
+  tie); 3 accepted (parallel teacher forcing, measured budget gate, fallback frozen now); 4 accepted in part (progressive
+  transfer carried as a rival; no PM-KVQ superiority claim); 5 accepted (per-trace means with equal weights; length
+  contrast demoted to a secondary action; termination split C); 6 accepted (separate actions, interval rules); 7
+  accepted (numerical scorer check replaces the planted-order test).
