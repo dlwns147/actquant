@@ -37,3 +37,29 @@ QEFT CUDA kernel extension is not installed.
 [score] layer 3 done or claimed by another worker, advancing
 [score] layer 4 done or claimed by another worker, advancing
 [score] layer 5 done or claimed by another worker, advancing
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1165.57it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1158.36it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1173.62it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1189.39it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1183.53it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1209.00it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1195.46it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1196.99it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1189.12it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1185.72it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1176.45it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1177.04it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1112.07it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1102.20it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1109.25it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1101.41it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1097.78it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1100.03it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1112.89it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1117.31it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1120.37it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1213.14it/s]
+[score] layer 6: 4848 rows 1916s (total 4133s, peak 39.3 GiB)
+[score] layer 7 done or claimed by another worker, advancing
+[score] layer 8 done or claimed by another worker, advancing
+[score] layer 9 done or claimed by another worker, advancing

@@ -40,3 +40,4 @@ DTYPES {"cache_tensors": {"conv_states": ["non-tensor:NoneType", "torch.bfloat16
 {"b0": 50, "n": 50, "wall_s": 1231.1665558815002, "gen_tokens": 379642, "steps": 16384, "prompt_len": 149, "peak_mem_GiB": 40.42600727081299}
 {"b0": 100, "n": 50, "wall_s": 1231.9363062381744, "gen_tokens": 407530, "steps": 16384, "prompt_len": 134, "peak_mem_GiB": 40.40165328979492}
 {"b0": 150, "n": 50, "wall_s": 1232.5440413951874, "gen_tokens": 368458, "steps": 16384, "prompt_len": 142, "peak_mem_GiB": 40.414642333984375}
+{"b0": 200, "n": 50, "wall_s": 1233.5761723518372, "gen_tokens": 366222, "steps": 16384, "prompt_len": 147, "peak_mem_GiB": 40.42276048660278}
