@@ -1294,3 +1294,6 @@ Per-prompt tables above and in `results/s13/verdict_table.md`; generated tokens 
 ### Cleanup
 - Deleted: nothing (the lock folder I made, `/tmp/gpu5lock`, was removed below).
 - Left on purpose: s13lane5c running (it holds GPU 5, writes the kv4 results). Zombie entries of pids 650177 / 650180 belong to PID 1, which never reaps; they hold nothing.
+
+## Step 13 verdict, kv4 (PI, 2026-12-10 19:55 UTC, after lane s13lane5c ended rc 0; `python code/verdict93hq.py` rerun)
+- W4 + KV4: PASS. Flags wcheck / storage (4 words per 32) / bitwise / graph / step-0 gap zero all True; step-1 logit gap median 0.392 (same kind as kv3 / kv2p, Q-037); B 50 32K: 432 tok/s eager, 476 graph; peak 27.1-27.3 GiB vs layout 26.8 GiB.
