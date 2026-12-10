@@ -15,3 +15,21 @@
 {"run_id": "E-0094-x2score", "event": "submitted", "pid": 642631, "host": "163f1ef530de"}
 {"run_id": "E-0094-x2main", "status": "failed", "rc": 2, "start": 1796920653, "end": 1796922041}
 {"run_id": "E-0094-x2score", "status": "failed", "rc": 3, "start": 1796920653, "end": 1796922093}
+{"run_id": "E-0094-x3main", "exp": "E-0094", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3main.log", "cmd": "bash code/lane94e.sh E-0094-x3main main 0", "code_rev": "4a4f25cff3c191f0", "status": "running"}
+{"run_id": "E-0094-x3main", "event": "submitted", "pid": 648331, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3score", "exp": "E-0094", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3score.log", "cmd": "bash code/lane94e.sh E-0094-x3score score 2", "code_rev": "4a4f25cff3c191f0", "status": "running"}
+{"run_id": "E-0094-x3score", "event": "submitted", "pid": 648332, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3jcheck", "exp": "E-0094", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3jcheck.log", "cmd": "bash code/lane94j.sh E-0094-x3jcheck check 6", "code_rev": "6508ba02ad6283f6", "status": "running"}
+{"run_id": "E-0094-x3jcheck", "event": "submitted", "pid": 650259, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3jcheck", "status": "done", "rc": 0, "start": 1796922618, "end": 1796922651}
+{"run_id": "E-0094-x3jcheck2", "exp": "E-0094", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3jcheck2.log", "cmd": "bash code/lane94j.sh E-0094-x3jcheck2 check 6", "code_rev": "e0ce08b3edf03929", "status": "running"}
+{"run_id": "E-0094-x3jcheck2", "event": "submitted", "pid": 650505, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3jcheck2", "status": "done", "rc": 0, "start": 1796922676, "end": 1796922710}
+{"run_id": "E-0094-x3jmarg", "exp": "E-0094", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3jmarg.log", "cmd": "bash code/lane94j.sh E-0094-x3jmarg marg 6", "code_rev": "e0ce08b3edf03929", "status": "running"}
+{"run_id": "E-0094-x3jmarg", "event": "submitted", "pid": 650743, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3tier", "exp": "E-0094", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0094/results/logs/E-0094-x3tier.log", "cmd": "bash code/lane94t.sh E-0094-x3tier 6 (waits for the gpu6 lock of E-0094-x3jmarg)", "code_rev": "644c4999578c8442", "status": "running"}
+{"run_id": "E-0094-x3tier", "event": "submitted", "pid": 651508, "host": "163f1ef530de"}
+{"run_id": "E-0094-x3main", "status": "failed", "rc": 2, "start": 1796922311, "end": 1796923658}
+{"run_id": "E-0094-x3tier", "status": "failed", "rc": 143, "start": 1796922823, "end": 1796923698}
+{"run_id": "E-0094-x3jmarg", "status": "failed", "rc": 143, "start": 1796922736, "end": 1796923701}
+{"run_id": "E-0094-x3score", "status": "failed", "rc": 3, "start": 1796922311, "end": 1796923751}

@@ -1,6 +1,138 @@
-status: infeasible     # exec_2: the registered scorer exactness check cannot pass as written for a bf16 parallel scorer: the decode fp16 baseline is the path the calibration traces were greedily selected on (offset 0.0003-0.0015 nats/token vs any other arithmetic); W components with no cache rule fail by the same amount. Quantized paths agree (24/24 <= 0.001 at m 4096). Scorer not run; steps 3-5 not started. PI decision needed (see exec_2).
+status: blocked     # exec_3: the Q-034 option-A check FAILED, 47 / 48 within 0.001 nats/token. The failing row is trace 44 (n 83), V L33 b4 g128 p16: +0.00101. Stopped as the brief says: the scorer was not run. Step-3 jobs that had been started in parallel were stopped by pid; code for steps 3-5 is written and self-tested. PI decision needed (exec_3 §1, §5).
 
 # Report E-0094
+
+## exec_3 (2026-12-10 17:00-17:40 UTC): Q-034 check FAILED 47 / 48; stopped before the scorer
+GPU-h this call: 0.69. That is GPU 0 17:05-17:27 (check), GPU 6 17:10-17:28 (two j94 checks, then 16 min of marginals). GPU 2 was never
+used: lane x3score waited for the check and then exited rc 3. prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
+Code hash (find code -type f | sort | xargs sha256sum | sha256sum): 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
+
+### 1. Step 1: the Q-034 option-A check (deviation, decision Q-034). Result: FAIL
+- Criterion: |q_offset| = |mean_t(log p_q_sim − log p_q_dec)| <= 0.001 nats/token at m = 4,096, for every (trace, component).
+  Scope: 8 traces × the 6 components. The scorer's fp16 path against itself must be exactly 0.
+- Code: `code/check94c.py`. It is check94b's code with 2 changes: traces are chosen by `--idx`, and the q_offset criterion is added. The 4
+  new traces ran on GPU 0 at B 4 (lane E-0094-x3main, `code/lane94e.sh`). They were pooled with exec_2's 4 traces (q_offset from
+  check_b/diag.json, the same quantity). Outputs: `results/smoke/check_c/{check.json, check_tokens.npz, table.md}`.
+- Traces:
+  - prompts < 128 tokens: 23 (n 48), 29 (n 52), 44 (n 83), 19 (n 125). That is 4, and the brief asks for >= 3.
+  - prompts > 128 tokens: 21 (n 129), 18 (n 171), 30 (n 277), 38 (n 340).
+- **Result: 47 / 48 within 0.001; max |q_offset| = 0.00101. fp16 sim vs itself = 0 bitwise on all 8 traces.**
+  **Failing row: trace 44 (n 83, deferred masks), V L33 b4 g128 p16: q_offset = +0.00101.** At the shorter prefixes the same row
+  gives +0.00181 (m 400), +0.00216 (m 1,024) and +0.00171 (m 2,048).
+- The next largest rows: W L9 down w2 on trace 44 at −0.00085, V L13 b2 g64 p48 on trace 23 at +0.00097 (exec_2), and K L4 b2 g32
+  p32 on trace 29 at −0.00068. Full table: `results/smoke/check_c/table.md`.
+- Facts on the size of the margin (from `check_tokens.npz`):
+  - Per token, q_offset has sd 0.028-0.030 nats on every row looked at, W rows included.
+  - So the mean of 4,096 tokens has a standard error of about 0.00045, if tokens were independent. The 0.001 tolerance is 2.2 of
+    those SE.
+  - If the 48 rows held only noise of that size, the expected largest |mean| would be about 2.31 × 0.00045 ≈ 0.00104.
+  - The failing row is spread over many tokens, not a few: its 10 largest tokens make 3% of the sum. Without them the mean is +0.00098.
+  - The W rows have no cache rule, and they reach the same size: −0.00085 and −0.00060 on traces 44 and 18.
+  - The signed q_offsets of the 48 rows sit on both sides of 0 (24 positive / 24 negative).
+- The registered gap (exec_2's criterion) on the 4 new traces: 19 / 24 within 0.001, max 0.00156. The fp offset is −0.0004 to
+  −0.0013 per trace, as in exec_2.
+- I did not interpret further. **Smallest changes that would let step 2 go on (PI decision):**
+  - (a) Accept 47 / 48, with the failing row and its size reported.
+  - (b) Set the tolerance relative to the measured per-token noise, e.g. |q_offset| <= 3 × sd / sqrt(m). That is ≈ 0.0013 here, and
+    all 48 rows pass.
+  - (c) Evaluate at the full trace length instead of 4,096. The SE shrinks with m. It costs about 1 GPU-h for 8 traces.
+  The scorer (`score94b.py`, unchanged since exec_2's smoke) launches as `bash code/lane94e.sh <rid> main|score <gpu>`. The
+  lane's gate is `check_c/check.json` "PASS", which is false now: (a) or (b) needs a one-line gate change, or a direct
+  `score94b.py` launch.
+
+### 2. Step 2: production scorer. NOT run (check failed)
+The lanes were E-0094-x3main (GPU 0, rc 2: "check did not pass; stop before scoring") and E-0094-x3score (GPU 2, rc 3). No
+`results/scores/`.
+
+### 3. Step 3, arms 2 / 3 (old objective under the sp3 rule): code built and checked, run stopped at layer 2 of 36
+- **Which code and data the old picks used (records, read-only):**
+  - The knapsack finals (`search_tf5/save/awq_table/2611101700_..._finals/archs.csv`) came from search_mckp.py. That is DP-MCKP over
+    per-module marginal J, where the marginal is J(ref with m := o) − J(ref), ref is every module at max quality, and the marginal
+    is clamped at 0 inside the DP.
+  - Its iter_mckp.stats (marginals) is on neither /SSD nor /NAS/SJ/actquant/search/save. There is no awq_table there.
+  - J is the project's eval_loss path in E-0062 score62.py `phase_j` (= E-0051 run51.py phase_j): JSD(FP ‖ quantized) per token over
+    the last 512 tokens of 16 gov_report docs × 8,192 tokens. The docs are E-0051 `results/inputs/qwen3.pt` 'gov', sha 79333b2e….
+    The value is a per-doc token mean, then the mean over docs. The LEDGER line "16 gov_report documents" is the same J.
+  - The grid (E-0021 / E-0023) was the lowest-J row under the cap among the 520 rows of
+    `rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats`. Those were split-grid seed configs from stage-1 per-axis fronts
+    (tests/analysis/rashomon_select.py). The stats file is not on this machine, and the generator of the 512 seed rows was not found.
+- **Built: `code/j94.py`.** It is phase_j's J on the engine93sp3 fake rule:
+  - It uses sim94b. The first 7,680 tokens are the prompt and the last 512 are decode positions with the sp3 thresholds.
+  - Marginals follow search_mckp's rule. ref = W4 everywhere, K / V (8, 128) p0. W options are 2 / 3. K / V options are the 39
+    non-ref options of the space.
+  - K / V options run only rows n−1.. through layers l..35, because prompt rows are unchanged by a K / V option. W options run the
+    full forward from layer l.
+  - Deviations from phase_j: per-token decode thresholds instead of prefill + 4 stride-128 chunks; the FP reference is the same bf16
+    simulator; gov only.
+- **Check (`results/smoke/j_check/check.json`, 2 docs, layer 30):**
+  - The ref through the full path from x_l equals the ref pass exactly (0.0 on both docs).
+  - Decode-row path vs full path: per-doc marginals differ by up to 7.8e-5 (K2 g32 p32), 5.1e-5 (V2 g64 p48) and 3.4e-5 (K3 g128 p0).
+  - Single-layer per-doc marginals at layer 30 are 5e-5 to 1.8e-4. So this bf16 row-count rounding is the same size as a one-layer
+    marginal, and its sign varies across docs.
+  - Because of that, K / V marginals are taken against a reference on the same decode-row path (row 'ref_fast' per layer).
+  - The old objective's own measurement had the same noise floor, which is why search_mckp clamps negatives. I did not test the
+    alternative of running K / V options on the full path. It would take about 8 GPU-h instead of about 1.5.
+- **Production run E-0094-x3jmarg (GPU 6), stopped at 17:28 when the check failed:**
+  - Layers 0 and 1 are complete (`results/jmarg/L00, L01.jsonl`, 92 rows each + ref_fast; J_ref = 0.006500).
+  - L02.jsonl is partial and gets rewritten on relaunch: j94 skips layers with a `.done` file.
+  - Measured rate: layer 0 took 469 s (78 K / V options at 3.8 s each over 16 docs, plus 14 W options). Layers get cheaper
+    toward 35, so the estimate for all 36 layers is ≈ 2.5-3 GPU-h.
+  - Layer 0/1 marginals: K / V −3e-5 … +1.0e-3; W −1e-5 … +4.3e-4.
+  - Relaunch: `bash code/lane94j.sh <rid> marg <gpu>`.
+- **Grid (arm 3):** `code/picks94.py` rebuilds the split grid as search_mckp's JOINT product.
+  - It builds a W-axis DP front (24 points) and a KV-axis front (64 points) from the same marginals.
+  - Per tier, each W point is paired with the most expensive KV point that fits.
+  - Those pairs get real J via `j94.py --mode arch` (≈ 21 s each, ≤ 72 pairs), and the lowest J that fits is the pick (E-0021 rule).
+  - This is a reconstruction, not the 520-row file.
+- **Tier probe `code/tier94.py` (+ `lane94t.sh`):**
+  - What it measures: the engine93sp3 non-weight peak (max_memory_allocated − allocated before alloc). Setup: prefill 832, then 8
+    decode steps at lens ≈ 17,216, B 1 / 24, for cheapest / W4+KV2 / W4+KV4.
+  - Why it is needed: the E-0093 s12 bench logs the peak but not the resident weights, so the term cannot be read from it.
+  - Status: queued behind jmarg on GPU 6 and stopped before it started. It is not run and not smoke-tested.
+
+### 4. Step 4 (tiers, picks): code only, `code/picks94.py`. `results/picks/` NOT written
+- What the code computes:
+  - deployed(arch, B) = const + W formula bytes (e0013_frame) + B × 17,216 × kvlayout sp3 bytes per token (per layer and part)
+    + overhead(B). overhead(B) comes from tier94, as the mean over the 3 configs.
+  - fits iff deployed <= 1.01 × tier (D-056).
+  - Tiers use the prereg definitions with p1's defining configs: T1 = 0.85 × W4+KV2 @1, T24a = mid(W4+KV2, W4+KV4) @24,
+    T24c = mid(cheapest, W4+KV2) @24. The frozen p1 values (5.387 / 18.49 / 14.13 GiB) are printed alongside.
+  - Arms: 1 uniform (frozen rule; ties → more W, then less K pruning); 2 knap (J marginals); 3 grid (§3); 4 / 5 (dNLL_long / short);
+    6 listed as missing (no progressive-KV schedule on engine93sp3).
+- Self-test (`--selftest`, synthetic costs, 1 s, PASS on every item):
+  - The DP equals brute force on a 3-module instance (0.260842 both).
+  - The DP pick fits the cap, and its objective equals the recomputed sum.
+  - The per-layer kvlayout sum equals kvlayout.kv_bytes_per_token exactly.
+- Not run on real data: tier94, the scores and the full marginals are missing. T1 knap / grid for E-0091: not produced.
+
+### 5. Step 5 budget gate (`code/gate94.py`, `results/gate/`). Preliminary; no launch
+- Rate used: **396.9 tok/s**. That is engine93sp3 at B 24, ctx 16,384, knap5.155 (E-0093 `results/s12/bench_sp3_knap5.155.json`;
+  grid5.155 gives 415.4). The 250-290 tok/s in the brief are engine93sp2 (bench_sp2_knap5.155: 248.8).
+- Other inputs:
+  - 8,000 tokens per item: p1's frozen conservative mean. The calibration fp16 traces averaged 6,675.
+  - Calibration 0.22 GPU-h (measured, exec_1).
+  - Scoring 10 GPU-h: exec_2's estimate, NOT measured, because the scorer never ran.
+  - Re-pricing of arms 2 / 3: 4 GPU-h (j94 marginals ≈ 3 + grid J ≈ 0.4, rounded up). This term is not in the registered formula.
+
+| branch | evaluations | eval GPU-h | total registered | + re-pricing | at 250 tok/s (+ re-pricing) |
+|---|---|---|---|---|---|
+| (i) 3 tiers, n 500 | 18 | 50.4 | 60.6 | 64.6 | 94.2 |
+| (ii) 3 tiers, n 300 | 18 | 30.2 | 40.5 | 44.5 | 62.2 |
+| (iii) T24a + T1, n 300 | 12 | 20.2 | 30.4 | 34.4 | 46.2 |
+| (iv) T24a, n 300 | 7 | 11.8 | 22.0 | 26.0 | 32.9 |
+
+- First branch <= 40 GPU-h: **(iii)** at the measured 396.9 tok/s, with or without re-pricing. At 250 tok/s it would be (iv).
+- (ii) misses by 0.5 GPU-h without re-pricing, so the measured scorer time decides how close it is. The MATH-500 run was not
+  launched: the check failed, and the picks do not exist.
+
+### Jobs (this call)
+| run id | GPU | what | end |
+|---|---|---|---|
+| E-0094-x3main | 0 | check94c smoke (M 300) + Q-034 check (M 4096) | rc 2 (check failed), 17:05-17:27 |
+| E-0094-x3score | 2 | wait for the check, then scorer | rc 3, GPU never used |
+| E-0094-x3jcheck, x3jcheck2 | 6 | j94 --mode check (2 docs, layer 30) | rc 0, about 1 min each |
+| E-0094-x3jmarg | 6 | j94 marginals, 16 docs, 36 layers | stopped by pid (rc 143) at 17:28, layers 0-1 done |
+| E-0094-x3tier | 6 | tier94, waiting for the gpu6 lock | stopped by pid (rc 143), never started |
 
 ## exec_2 (2026-12-10 16:20-17:10 UTC): scorer moved to the engine93sp3 rule; registered exactness check infeasible as written
 Steps run: (1) diagnosis of exec_1's failed check, (2) sim94 / check94 updated to the engine93sp3 fake rule, check re-run (smoke
@@ -173,6 +305,13 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
   ran lanes E-0094-x2main (GPU 0) / E-0094-x2score (GPU 2, unused); files: `results/smoke/{check_b_smoke,check_b,score_b}/`,
   `results/smoke/smoke.md` (exec_2 section), `results/logs/E-0094-x2{main,score}.log`, `jobs.jsonl`, `report.md`. Nothing outside
   experiments/E-0094 changed. GPU-h 0.39. Code hash 0641bda6cfd8ef89f0bcf8764f391caaf3d6824ecb20cf144697d74ed5e9f2e2.
+- 2026-12-10 · exec_3 (E-0094): ran the Q-034 check (FAIL 47 / 48); built and checked the arm 2 / 3 re-pricing (j94); ran its marginals
+  for 16 min and then stopped them; wrote the tier probe, the picks code and the gate.
+  - New files: `code/{check94c,j94,tier94,picks94,gate94}.py`, `code/{lane94e,lane94j,lane94t}.sh`.
+  - Outputs: `results/smoke/{check_c_smoke,check_c,j_check}/`, `results/jmarg/` (L00-L01 + partial L02, ref.json), `results/gate/`,
+    `results/logs/E-0094-x3{main,score,jcheck,jcheck2,jmarg,tier}.log`, `results/smoke/smoke.md` (exec_3 section), `jobs.jsonl`,
+    `report.md`.
+  - Nothing outside experiments/E-0094 changed. GPU-h 0.69. Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
 
 ## Breakdown and outputs
 None yet. The calibration traces and check rows land in results/calib and results/smoke/check.
@@ -185,8 +324,19 @@ None yet. The calibration traces and check rows land in results/calib and result
 - exec_2: exactness check evaluated at m = 4,096 tokens per trace (exec_1: 400). 2 of its 4 traces have prompts < 128 tokens,
   and K L22 is p16 instead of p0.
 - exec_2: registered check infeasible as written (exec_2 §4); options A / B await the PI.
+- exec_3 (Q-034 option A): the exactness check compares the scorer's quantized log-probs with the production decode's quantized
+  log-probs (|mean| <= 0.001 at m 4,096, 8 traces × 6 components). dNLL keeps the scorer's fp16 baseline. Result: 47 / 48 (exec_3 §1).
+- exec_3: arms 2 / 3 re-priced under the sp3 rule with phase_j's J (j94; three deviations listed in exec_3 §3). The grid is rebuilt
+  as search_mckp's split product front, not the missing 520-row file. Tiers are re-derived from an engine93sp3 non-weight probe
+  (not run yet).
+- exec_3: the budget gate includes the arms 2 / 3 re-pricing term, which is not in the registered formula. It is shown with and without.
 
 ## Cleanup
+exec_3:
+- Deleted: the scratchpad self-test output of picks94 (/tmp/claude-0/s/206412102338/scratchpad/p94, < 1 MB).
+- Kept, all cited: check_c_smoke (100 KB), check_c (708 KB incl. check_tokens.npz), j_check, jmarg (120 KB; L02.jsonl is partial and
+  is rewritten on relaunch), gate, logs.
+- All 6 lanes ended with their end lines in jobs.jsonl. No GPU lock dirs are left, and no background process is left.
 exec_2: nothing deleted. All exec_2 outputs are cited: check_b_smoke, check_b (incl. check_tokens.npz, 0.4 MB), score_b, logs.
 Both lanes ended and their GPU locks were released. No background process is left. The scratch draft of this section is in the
 session scratchpad, outside the project.

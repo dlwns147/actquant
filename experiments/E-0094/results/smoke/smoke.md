@@ -47,3 +47,20 @@ Code hash (code/, no __pycache__): 0641bda6cfd8ef89f0bcf8764f391caaf3d6824ecb20c
   term within the quantized term; it is negative in 23 / 24 rows, for W components (no cache rule) as for K / V.
 - Known-answer contrast (identity check of the decomposition): trace 38, K L22 b3 g128 p16: fp term -0.00148, quantized term
   +0.00034 -> predicted registered gap -0.00182; measured -0.00181 (rounding).
+
+## exec_3 (2026-12-10): Q-034 option-A check + j94 path check
+Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
+- **Q-034 check** (`check_c/check.json`, `check_c/table.md`):
+  - Expected: |mean_t(lp_q_sim − lp_q_dec)| <= 0.001 nats/token at m 4,096 for all 48 rows (8 traces × 6 components); fp16 sim vs
+    itself 0 bitwise.
+  - Actual: 47 / 48; max 0.00101 (trace 44, V L33 b4 g128 p16); fp16 self 0 bitwise on 8 / 8 traces.
+  - Tolerance 0.001 → **FAIL**.
+  - Per-token sd of the offset is 0.028-0.030, so the SE of the 4,096-token mean is ≈ 0.00045. The check smoke (M 300, 4 new traces,
+    rc check only) ran: `check_c_smoke/`.
+- **j94 path check** (`j_check/check.json`, 2 gov docs, layer 30):
+  - Expected: ref through the full path from x_l == ref pass (exact). Actual: 0.0 / 0.0. PASS.
+  - Decode-row path vs full path, per-doc marginal |diff|: 7.8e-5 / 5.1e-5 / 3.4e-5 (K2 g32 p32, V2 g64 p48, K3 g128 p0). The
+    marginals themselves are 5e-5-1.8e-4.
+  - No tolerance was registered: this is a fact for the PI (report exec_3 §3).
+- **Known-answer contrast**: not applicable. No arm values exist; the scorer did not run.
+- **score.py**: not run. There are no per_unit rows this call.
