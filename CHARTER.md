@@ -110,6 +110,8 @@ solve
   - scope: long-context work (input length) is considered at >= 16K tokens; cheap tasks first (RULER vt / json_kv / multi-key NIAH / cwe, BABILong, LongProc short-output tiers). Runs after the Q-019 stage-2 tables unless the user says otherwise.
 - 2026-12-10 · all · "긴 입력 하나 긴 출력 하나 태스크씩 돌리면 될거 같은데 그럼 비용이 얼마나 되는지 확인할 수 있나? 뭐 16K/2K 랑 8K/8K 정도?"
   - acted on: E-0091 revision 5 = two cells (html_to_tsv 16K/2K, countdown ~6.5K/8K).
+- 2026-12-10 · all · "긴출력은 다양하게 출력량도 고려해서 적당히 골라봐,  긴입력 태스크는 약간 출력있으면 좋겠는데"
+  - acted on: task-set proposal 12-10 11:30 (long output: several tasks spread over output length, not math only; long input: tasks with a few hundred to ~2K output tokens, not 20-token answers); lengths verified before adoption.
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
