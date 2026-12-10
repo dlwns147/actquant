@@ -121,3 +121,4 @@ QEFT CUDA kernel extension is not installed.
 [score] layer 21 done or claimed by another worker, advancing
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1174.32it/s]
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1159.63it/s]
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1163.50it/s]
