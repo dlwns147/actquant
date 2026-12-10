@@ -107,3 +107,8 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [acc8] EnginePK B=24 wall 459s calls 1189
 [acc8] B 24 True
 [e93h] calls 500 149s
+[e93h] calls 1000 295s
+[acc8] EnginePK B=8 wall 301s calls 1023
+[acc8] graph False {'captured': 0, 'failed': "RuntimeError('Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True.')", 'replays': 0}
+[acc8] done {8: True, 24: True} graph False
+lane93hp: accept kv2p rc 0 2026-12-10T14:12:02+00:00
