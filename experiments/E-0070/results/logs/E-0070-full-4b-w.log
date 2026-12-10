@@ -58,3 +58,4 @@ batch 9 B=32 S=6400 prefill 8.2s
   wkvswap: 5376 steps 223.4s mem 41.1G
   wrecip: 5376 steps 223.3s mem 41.1G
 batch 10 B=25 S=6400 prefill 6.7s
+  fp: 6400 steps 214.6s mem 41.1G

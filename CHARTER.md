@@ -92,6 +92,9 @@ solve
 - 2026-12-09 · hybrid · "2비트의 경우는 AWQ asym clipping 을 쓰는걸 고려해도됨 아니면 autoround 같은 학습형 도 고려해도 되기는 함  일단"
   - acted on (PI 20:00): W2 arms use AWQ asymmetric + clipping search (and AutoRound, a learned rounding, as the alternative) instead of plain AWQ+GPTQ g128, which gave malformed outputs on 2B (E-0061).
 
+- 2026-12-10 · hybrid · "awq assymetric clipping 을 적용하고 있는 거지"
+  - acted on (PI 02:12 UTC): answered (dense table and E-0076 clip arms yes; hybrid W4 no) and E-0081 measures W4 with it.
+
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->
 - Another fidelity-to-FP16 reading of prose (about 100 attempts, G-0001..; every one ranks the knapsack below s0le at 5.155 / 5.762).
