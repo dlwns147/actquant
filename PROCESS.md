@@ -156,6 +156,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      reason) and Now says what resumes it. A paused experiment is open: cleanup never touches its copies or results.
    - calls that ended: Claude calls -> `cresult` their JSON receipt; Codex calls -> the `--output-last-message` .md
      (missing or empty = failed). Read only the produced .md.
+   - **Never end a wake unarmed**: with any gate, call, run or freed lane pending, the wake ends only after a
+     `watch.py --until` wait is running in the background and Now names the next event and what follows it (12-10:
+     three lanes idled 2 h 18 min because no wait was armed).
    - **GPU checker**: `python3 scripts/watch.py --lanes` at every check and before ending any wake, its output in
      the check line (idle lanes first). A project with GPUs and no probe (`NO GPU PROBE`) writes
      process/site_status.sh before anything else; "no idle lane" is never assumed without this output.
@@ -166,7 +169,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      fresh areas, the gate on all its candidates at once) rather than several small ones: every batch pays its
      packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
      batches in five days). Before a batch, write in Now the count it is paced by (distinct first tests ready or adopted, each assignable to
-     its own lane, vs our idle lanes; one question counts once); a batch started while that count covers the lanes is the waste this rule stops.
+     its own lane, vs our idle lanes; one question counts once, whatever lanes it holds; report adopted-awaiting-a-fact, in review, locked and launch-checked separately); a batch started while that count covers the lanes is the waste this rule stops.
    - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state, and filling it never
      means filler. "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through
      the process** (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the
@@ -225,7 +228,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      scripts/frontier_check.py` must pass) when it is older than about two weeks, when the user asks for the latest work, or when
      a scout, gate or the user names a method that beats a row. A batch's areas are chosen from frontier rows: write in `$B/areas.md` (before starting the batch) the goal, row (paper id) and open
      point each area comes from, and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
-     against it. A PI candidate (`--add`) passes the same check and names its row. A user direction, an underserved
+     against it. A row counts as covered only by a candidate whose first test could change that row's ranking or
+     best explanation (a batch named for a row that returns a question on another row leaves it uncovered); before
+     choosing areas, list per row assigned / proposed / adopted / first-tested from the batch records, and give rows
+     with no first test priority over rows already tested (12-10 review: a batch assigned dense W/KV search returned
+     state-codec questions, and the dense joint search stayed untested). A PI candidate (`--add`) passes the same check and names its row. A user direction, an underserved
      thesis or an observation the best account cannot explain extends the frontier survey to it (refresh with that
      goal) rather than being dropped; milestone blockers keep their direct path to a prereg. A rejected family still
      needs something new (above), whatever row it is filed under. scout_batch.sh exit 4 = refresh the frontier, then
@@ -538,6 +545,9 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
 ## Keeping up with the kit
 Nobody updates a project for you; the template only publishes. When the template clone has a commit newer than
 CLAUDE.md's `Kit:` line, open **UPGRADING.md in the template clone** (not a copy) and do what it says.
+Apply it in the same wake, before new scouting or launches: every row after `Kit:` in order (copy the named files,
+do what the row asks), then set `Kit:` to the clone's HEAD. `watch.py --lanes` prints `KIT BEHIND` on every wake
+until this is done.
 
 ## Problems with the kit itself
 Report every kit gap, at once: a kit file that misbehaves, and any helper script, workaround or standing rule you are

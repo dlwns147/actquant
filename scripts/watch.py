@@ -378,6 +378,24 @@ def reconcile():
     return 0
 
 
+def kit_behind() -> str:
+    """One line when the template clone has commits newer than CLAUDE.md's `Kit:` line, else ''."""
+    try:
+        m = re.search(r"Kit:\s*`?([0-9a-f]{7,40})", open("CLAUDE.md").read())
+        clone = sites().template_found()
+        if not (m and clone):
+            return ""
+        r = subprocess.run(["git", "-C", clone, "rev-list", "--count", f"{m.group(1)}..HEAD"],
+                           capture_output=True, text=True, timeout=20)
+        n = r.stdout.strip() if r.returncode == 0 else "?"
+    except Exception:                                  # noqa: BLE001
+        return ""
+    if n == "?" or int(n) > 0:
+        return (f"KIT BEHIND: {n} template commit(s) after {m.group(1)} -> apply UPGRADING.md rows after it "
+                f"({clone}/UPGRADING.md) now, then update Kit:")
+    return ""
+
+
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
     try:
@@ -393,6 +411,9 @@ def lanes() -> int:
         print(f"GPU PROBE FAILED ({probe}): {e}")
         return 1
     ls = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    kb = kit_behind()
+    if kb:
+        print(kb)
     idle = [ln for ln in ls if ln.startswith("idle")]
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:

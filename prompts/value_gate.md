@@ -60,6 +60,9 @@ Give two separate judgments:
   and decide; PARK only what needs data. A PARK states in `missing`: the one fact, its cheapest measurement, and the
   two different decisions its possible values would trigger; if every value leads to the same decision, or the
   answer is already known (a near-duplicate, a known remedy), it is REJECT, not PARK.
+A REJECT names its reason concretely: on novelty, quote the passage (or internal parent contrast) that settles this
+intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
+rule. A REJECT without one of these is not a reason the PI can act on.
 Most candidates in a typical batch are incremental or superficial; say so. The PI decides and records any override.
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
 format (searches / refs / papers) so they are filed:

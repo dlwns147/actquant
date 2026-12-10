@@ -11,6 +11,11 @@ association read as a mechanism; a peripheral application. Propose only question
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
 failure and it is tested against the strongest existing method at matched cost.
 
+**Counterexample test.** For every gap, build the strongest case in which the rival is true and your WIN rule still
+fires. If one survives, change the contrast or drop the gap. An allocator names a feasible equal-cost decision on
+which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
+a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
+
 **Anchoring test.** For every gap, say what removing each cited source would change in the question, the rival or
 the test. A paper or an observation that changes none of them is decoration: drop it from `source`. A gap with a
 single real source is fine; label it honestly.

@@ -75,3 +75,11 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 10.192} {'tok_s': 116.173, 'ms_step': 137.7256, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
 {'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 9.413} {'tok_s': 85.0302, 'ms_step': 188.1685, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.004}
 {'kv': '2', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 10.904} {}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill'} {'peak': 19.331, 'reserved': 20.68} {'tok_s': 1042.4855, 'unexplained_peak': 0.0005, 'sec': 974.4097}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 'fp32', 'phase': 'decode'} {'peak': 16.175} {'tok_s': 117.7084, 'ms_step': 135.9292, 'unexplained_rest': 0.0006, 'unexplained_peak': 0.0013}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 16.074, 'before': 15.783, 'after': 15.98} {}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 's8ef', 'phase': 'decode'} {'peak': 16.375} {'tok_s': 95.9779, 'ms_step': 166.705, 'unexplained_rest': 0.0005, 'unexplained_peak': 0.0013}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 'pace48', 'phase': 'decode'} {'peak': 15.6} {'tok_s': 73.5746, 'ms_step': 217.4665, 'unexplained_rest': 0.0006, 'unexplained_peak': 0.0024}
+{'kv': '2', 'batch': 16, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill'} {'peak': 16.904} {}
+{'kv': '2', 'batch': 16, 'phase': 'complete'} {} {}
+EXIT 0 1796870894

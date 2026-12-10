@@ -108,3 +108,6 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 's8ef', 'phase': 'decode'} {'peak': 10.192} {'tok_s': 112.401, 'ms_step': 142.3475, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.0021}
 {'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'decode'} {'peak': 9.413} {'tok_s': 80.7632, 'ms_step': 198.1101, 'unexplained_rest': 0.0009, 'unexplained_peak': 0.004}
 {'kv': 'prog', 'batch': 16, 'ctx': 65536, 'state': 'pace48', 'phase': 'prefill'} {'peak': 10.904} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 131072, 'state': 'fp32', 'phase': 'prefill_kv4_half'} {'peak': 17.321, 'reserved': 18.486} {'tok_s': 2787.5369, 'unexplained_peak': 0.0005, 'sec': 370.2882}
+{'kv': 'prog', 'batch': 16, 'ctx': 131072, 'state': 'pace48', 'phase': 'prefill_kv4_half'} {'peak': 15.437} {}
+{'kv': 'prog', 'batch': 16, 'ctx': 131072, 'state': 'fp32', 'phase': 'shrink'} {'peak': 14.997, 'before': 13.935, 'after': 9.874} {'sec': 1.4164}

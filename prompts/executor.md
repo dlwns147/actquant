@@ -23,7 +23,11 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    write `status: infeasible` with what fails and the smallest change that would fix it, and stop.
 2. Write only inside `experiments/{E}/` (code/, results/, jobs.jsonl, report.md) unless the prereg names project
    code to change; list every changed file outside it. Never edit the kit (PROCESS.md, prompts/, scripts/, hooks/).
-3. Read only the prereg, the files it names and the code you change. Write each step as a script in `code/` and run
+3. A launched job runs from files nobody edits while it runs: a repair goes into new files (a new script or a
+   copied code dir) used only by jobs launched after it; never edit a script, config or queue a running job reads
+   (12-09: in-run edits killed three chains). Before starting on a GPU, check with `watch.py --lanes` that it is ours
+   and idle.
+3a. Read only the prereg, the files it names and the code you change. Write each step as a script in `code/` and run
    it once. Send long output to files under `results/` and read only the parts you need.
 4. **Before launching any job**, append its line to `experiments/{E}/jobs.jsonl` (see templates/jobs.example.jsonl):
    run_id (`{E}-<what>`, also used as the SLURM job name or the remote run folder), where, gpus (a number),

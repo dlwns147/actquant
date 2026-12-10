@@ -9,3 +9,13 @@ START 1796870313 163f1ef530de GPUS=3
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 alloc fp 74.3s mem 40.9G nll 1.9499
 alloc pert0 77.2s mem 40.9G nll 1.9500
+alloc kvswap0 37.9s mem 40.9G nll 1.9424
+alloc pert1 80.7s mem 40.9G nll 1.9502
+alloc kvswap1 38.0s mem 40.9G nll 1.9421
+alloc pert2 77.3s mem 40.9G nll 1.9504
+alloc kvswap2 38.0s mem 40.9G nll 1.9422
+alloc pert3 77.3s mem 40.9G nll 1.9498
+alloc kvswap3 38.0s mem 40.9G nll 1.9421
+alloc pert4 77.2s mem 40.9G nll 1.9499
+alloc kvswap4 38.0s mem 40.9G nll 1.9425
+alloc pert5 77.0s mem 40.9G nll 1.9502
