@@ -33,3 +33,29 @@ QEFT CUDA kernel extension is not installed.
 [e93x] step 6000 active 64 queue 13 maxlen 12550 tok 384000 551 tok/s
 [e93x] step 6500 active 64 queue 13 maxlen 13050 tok 416000 549 tok/s
 [e93x] step 7000 active 64 queue 13 maxlen 13550 tok 448000 546 tok/s
+[e93x] step 7500 active 64 queue 13 maxlen 14050 tok 480000 543 tok/s
+[e93x] step 8000 active 64 queue 13 maxlen 14550 tok 512000 540 tok/s
+[e93x] step 8500 active 64 queue 13 maxlen 15050 tok 544000 536 tok/s
+[e93x] step 9000 active 64 queue 13 maxlen 15550 tok 576000 532 tok/s
+[e93x] step 9500 active 16 queue 0 maxlen 15442 tok 594320 522 tok/s
+[e93x] step 10000 active 15 queue 0 maxlen 14322 tok 602141 521 tok/s
+[e93x] step 10500 active 15 queue 0 maxlen 14822 tok 609641 519 tok/s
+[e93x] step 11000 active 15 queue 0 maxlen 15322 tok 617141 517 tok/s
+[e93x] step 11500 active 14 queue 0 maxlen 14466 tok 624584 515 tok/s
+[e93x] step 12000 active 14 queue 0 maxlen 14966 tok 631584 513 tok/s
+[e93x] step 12500 active 14 queue 0 maxlen 15466 tok 638584 511 tok/s
+[e93x] step 13000 active 13 queue 0 maxlen 10335 tok 645382 509 tok/s
+[e93x] step 13500 active 13 queue 0 maxlen 10835 tok 651882 507 tok/s
+[e93x] step 14000 active 13 queue 0 maxlen 11335 tok 658382 505 tok/s
+[e93x] step 14500 active 13 queue 0 maxlen 11835 tok 664882 502 tok/s
+[e93x] step 15000 active 13 queue 0 maxlen 12335 tok 671382 500 tok/s
+[e93x] step 15500 active 13 queue 0 maxlen 12835 tok 677882 498 tok/s
+[e93x] step 16000 active 13 queue 0 maxlen 13335 tok 684382 495 tok/s
+[e93x] step 16500 active 13 queue 0 maxlen 13835 tok 690882 493 tok/s
+[e93x] step 17000 active 13 queue 0 maxlen 14335 tok 697382 490 tok/s
+[e93x] step 17500 active 13 queue 0 maxlen 14835 tok 703882 488 tok/s
+[e93x] step 18000 active 13 queue 0 maxlen 15335 tok 710382 485 tok/s
+[e93x] endpoint: 18430 steps 715972 tokens 1483s
+[e91] dense grid5.155 all cell B n=80 B=64 1483s
+[e91] dense grid5.155 all finished 1773s
+EXIT 0 1796920986

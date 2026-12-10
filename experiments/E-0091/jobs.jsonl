@@ -63,3 +63,5 @@
 {"run_id": "E-0091-k9-knap", "event": "end", "status": "done", "rc": 0, "start": 1796919209, "end": 1796919840}
 {"run_id": "E-0091-h10-fp-g0", "event": "end", "status": "done", "rc": 0, "start": 1796919494, "end": 1796920176}
 {"run_id": "E-0091-h10-fp-g2", "event": "end", "status": "done", "rc": 0, "start": 1796919494, "end": 1796920213}
+{"run_id": "E-0091-k9-grid", "event": "end", "status": "done", "rc": 0, "start": 1796919209, "end": 1796920986}
+{"run_id":"E-0091-exec9-rows","event":"note","status":"done","what":"knap/grid rows finalized, 0 GPU-h"}
