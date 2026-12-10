@@ -19,3 +19,4 @@ alloc kvswap3 38.0s mem 40.9G nll 1.9421
 alloc pert4 77.2s mem 40.9G nll 1.9499
 alloc kvswap4 38.0s mem 40.9G nll 1.9425
 alloc pert5 77.0s mem 40.9G nll 1.9502
+alloc kvswap5 38.0s mem 40.9G nll 1.9422

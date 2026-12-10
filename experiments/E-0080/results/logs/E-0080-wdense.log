@@ -53,3 +53,28 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 {'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 8.564} {'tok_s': 47.7458, 'ms_step': 83.777, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0018}
 {'kv': '4', 'batch': 4, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 8.958} {}
 {'kv': '4', 'batch': 4, 'phase': 'complete'} {} {}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 14.67, 'reserved': 15.244} {'tok_s': 7774.4562, 'unexplained_peak': 0.0006, 'sec': 31.6112}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 11.238} {'tok_s': 497.9176, 'ms_step': 32.1338, 'unexplained_rest': 0.0008, 'unexplained_peak': 0.0017}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 11.422, 'before': 11.132, 'after': 11.328} {}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 11.54} {'tok_s': 382.9115, 'ms_step': 41.7851, 'unexplained_rest': 0.0008, 'unexplained_peak': 0.0016}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 10.727} {'tok_s': 180.4034, 'ms_step': 88.6901, 'unexplained_rest': 0.0008, 'unexplained_peak': 0.0033}
+{'kv': '4', 'batch': 16, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 12.306} {}
+{'kv': '4', 'batch': 16, 'phase': 'complete'} {} {}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:57,  7.39it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:02, 175.72it/s]Loading weights:  14%|█▍        | 60/426 [00:00<00:01, 200.58it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 233.56it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:01, 238.12it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 248.09it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:01, 249.46it/s]Loading weights:  46%|████▌     | 196/426 [00:00<00:00, 256.39it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 250.76it/s]Loading weights:  59%|█████▉    | 252/426 [00:01<00:00, 260.56it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 249.66it/s]Loading weights:  72%|███████▏  | 306/426 [00:01<00:00, 254.36it/s]Loading weights:  80%|███████▉  | 339/426 [00:01<00:00, 269.70it/s]Loading weights:  86%|████████▌ | 367/426 [00:01<00:00, 256.29it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 266.61it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 261.96it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 245.08it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 8.207, 'reserved': 8.254} {'tok_s': 6738.5376, 'unexplained_peak': 0.0011, 'sec': 2.2794}
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 7.992} {'tok_s': 31.2887, 'ms_step': 31.9604, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0012}
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 8.004, 'before': 7.986, 'after': 7.998} {}
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 's8ef', 'phase': 'decode'} {'peak': 8.011} {'tok_s': 26.6607, 'ms_step': 37.5084, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0012}
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 'pace48', 'phase': 'decode'} {'peak': 7.961} {'tok_s': 12.0972, 'ms_step': 82.6635, 'unexplained_rest': 0.0011, 'unexplained_peak': 0.0014}
+{'kv': '2', 'batch': 1, 'ctx': 16384, 'state': 'pace48', 'phase': 'prefill'} {'peak': 8.13} {}
+{'kv': '2', 'batch': 1, 'phase': 'complete'} {} {}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'prefill'} {'peak': 9.302, 'reserved': 9.453} {'tok_s': 7947.9829, 'unexplained_peak': 0.0009, 'sec': 7.7303}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 'fp32', 'phase': 'decode'} {'peak': 8.442} {'tok_s': 122.8739, 'ms_step': 32.5537, 'unexplained_rest': 0.001, 'unexplained_peak': 0.0014}
+{'kv': '2', 'batch': 4, 'ctx': 16384, 'state': 's8ef', 'phase': 'snapshot'} {'peak': 8.487, 'before': 8.415, 'after': 8.464} {}

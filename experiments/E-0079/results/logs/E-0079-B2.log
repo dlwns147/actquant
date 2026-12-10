@@ -12,3 +12,4 @@ B kv4 02:45:54
 CHECK {'kv2rows_at_2b_eq_kv2': True, 'read_noround_eq_fp_2048': True, 'read_noround_eq_fp_7680': True}
 B cleanstate 0 02:49:31
 B cleanstate 1024 02:50:31
+B cleanstate 2048 02:51:31

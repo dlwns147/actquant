@@ -16,7 +16,7 @@ Updated: 2026-12-09 20:20
   - E-0070 CLOSED HOLD (audit pass; C-0154 stays hypothesized) -> GPU 3: E-0082 (can a KV-exposure term change a state allocation?; exec_1).
   - E-0074 done: C-0157 parked (dev says protect SLOW heads). E-0075 done: C-0158 parked.
   - E-0076 done (W4 only, audit pass; W3-clip misses by 5 answers). GPUs 0,4,5: E-0081 (user: W4 with AWQ asym clipping; exec_1). PI-16 rejected.
-  - E-0078 done (progressive KV +.108 over KV2 at equal peak, exploratory) -> PI-14 rejected (progressive = published PM-KVQ; now the T-4 comparator). GPUs 1,2,6: E-0080 (T-4 blocker: measured peak with packed caches; exec_1). PI-15 rejected. E-0068 audit pass (memory = projection). GPU 7: E-0079 (C-0160 priced facts) RUNNING to ~03:30 -> read results/tables.md "Decision rule". C-0159 adopted (Q-017). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
+  - E-0078 done (progressive KV +.108 over KV2 at equal peak, exploratory) -> PI-14 rejected (progressive = published PM-KVQ; now the T-4 comparator). GPU 1: E-0083 (benchmark screening, user 12-10). GPUs 2,6: E-0080 running (measured peak). PI-15 rejected. E-0068 audit pass (memory = projection). GPU 7: E-0079 (C-0160 priced facts) RUNNING to ~03:30 -> read results/tables.md "Decision rule". C-0159 adopted (Q-017). Disk /SSD 98% (others' data); our E-0076 weights 40 GB.
 - Open claims under test: C-0154, C-0160 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 
