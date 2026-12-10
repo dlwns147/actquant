@@ -1,6 +1,6 @@
 # E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equal KV memory, Qwen3.5-4B (measurement)
 kind: measurement (no win / kill predictions; the table a stage-3 method must beat). Where: gs15 GPUs 0, 3, 7 then any
-freed lane; <= 36 GPU-h.
+freed lane; <= 45 GPU-h (E-0087: 66-75 GPU-s per item -> ~3.9 GPU-h per arm of 200).
 
 ## Why
 E-0087 (stage 1; no benchmark labelled USE). Hybrid 4B, cap 32K: MATH FP 87.5, KV2 55.0 (gap +32.5 [+17.5,+47.5]),
@@ -23,7 +23,8 @@ Phase B (tiers T_3 = uniform KV3 payload, T_2.5 = midpoint of KV2 and KV3 payloa
 slack reported; a pick equal to another arm is reused and counted once; no feasible distinct pick -> "infeasible"):
 1. Layer-wise KV sensitivity (KVTuner-style proxy, named so): per full-attention layer K / V bits in {2, 3, 4} ranked by
    a calibration sensitivity (E-0062-style short calibration), filled greedily to the tier.
-2. Mixed by E-0084's rule (KV4 on the layers E-0084 protected, KV2 elsewhere), scaled to the tier.
+2. E-0084's mixed map unchanged (KV4 on layers 27 and 31, KV2 on the other six full-attention layers; mean 2.5 b):
+   entered at T_2.5 only (it is that tier's payload up to slack); no extension rule at T_3.
 3. Progressive KV (E-0078 schedule, PM-KVQ-like transfer, no reproduction claim): KV4 for the first s generated tokens,
    then re-quantized to KV2; prompt reservation p = longest prompt of the 200 items; payload peak
    max(KV4(p+s), KV2(p+L)); s = latest admissible switch (multiple of the KV group); s >= L -> equals KV4 (reused);
@@ -42,3 +43,24 @@ Bonferroni over comparisons per tier (family .05). An arm "beats" another by >= 
 "holds" if every lower bound of (arm - other) > -.05. The best arm per tier is the stage-3 hurdle. If knapsack (arm 4)
 loses to any arm at a tier, its frozen-objective score of the winner is logged (ranking reversal -> objective is the
 stage-3 target). Capped runs score 0; infrastructure losses re-run, else unresolved pairs with both outcomes.
+
+## Revision after review 1
+- Cost (issue 1): before any phase-B evaluation the executor materializes every pick (K / V map per layer, payload,
+  slack) at both tiers, removes duplicates, and costs the distinct set at the measured GPU-s per item. If phase A plus
+  the distinct phase-B set exceeds 45 GPU-h, tier T_2.5 is dropped whole (decided from the cost table, before any
+  phase-B accuracy is seen); T_3 is never partial.
+- Diagnosis (issue 3): as E-0089 — every supported loss of arm 4 is diagnosed with that comparator's representability
+  (a progressive schedule is not representable in a static map: "space"), feasibility, and both frozen-objective scores
+  (strict reversal -> objective; better-scoring missed -> optimizer; ties by the frozen tie-break); mixed diagnoses kept.
+- Action (issue 4): this table selects a PROJECT baseline (hurdle) for the stage-3 contest; arms 1 and 3 are named
+  transfers of KVTuner / PM-KVQ ideas, not reproductions; no published-method performance is claimed. Stage-3 adoption
+  needs a common measured peak (packed, E-0080 path) including conversion workspace, recorded separately for arm 3.
+  The progressive path must re-quantize the retained prefix K / V and write new tokens at KV2 (checked in smoke).
+- Hurdle (issue 5): the hurdle at a tier = the set of arms (all distinct eligible arms at or under it) without a
+  supported loss there (a loss = some arm ahead by >= 5 points inclusive with the Bonferroni interval excluding 0). The
+  empirical leader is reported descriptively (ties: lower payload, then arm order), with no superiority claim. A call
+  is decisive only when every admissible completion of unresolved pairs gives it.
+- Scope (issue 6): conditional on W4 AWQ-only and PACE48. Joint W / KV allocation on the hybrid stays open except as
+  E-0076 bounds it (W3 under every quantizer loses .1-.6 on long thinking and saves 0.4 GiB of 24 at 128K x 16; W2
+  collapses), so no weight trade is in this table's menu.
+Review 1: issues 1-6 accepted as above (issue 2: original map, T_2.5 only).

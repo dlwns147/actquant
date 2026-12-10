@@ -46,9 +46,10 @@ stage-3 target). Capped runs score 0; infrastructure losses re-run, else unresol
 
 ## Revision after review 1
 - Cost (issue 1): before any phase-B evaluation the executor materializes every pick (K / V map per layer, payload,
-  slack) at both tiers, removes duplicates, and costs the distinct set at the measured GPU-s per item. If phase A plus
-  the distinct phase-B set exceeds 45 GPU-h, tier T_2.5 is dropped whole (decided from the cost table, before any
-  phase-B accuracy is seen); T_3 is never partial.
+  slack) at both tiers, removes duplicates, and costs the distinct set at the measured GPU-s per item. The union of all
+  distinct eligible configurations (phase A + phase B, both tiers) is costed once, calibration included. If it exceeds
+  45 GPU-h, every pick is kept and a common paired item count n < 200 (the first n of the frozen item order) is fixed
+  from the cost table for the phase-B arms before any phase-B accuracy is seen; phase-A arms are compared on those n.
 - Diagnosis (issue 3): as E-0089 — every supported loss of arm 4 is diagnosed with that comparator's representability
   (a progressive schedule is not representable in a static map: "space"), feasibility, and both frozen-objective scores
   (strict reversal -> objective; better-scoring missed -> optimizer; ties by the frozen tie-break); mixed diagnoses kept.
@@ -64,3 +65,6 @@ stage-3 target). Capped runs score 0; infrastructure losses re-run, else unresol
   E-0076 bounds it (W3 under every quantizer loses .1-.6 on long thinking and saves 0.4 GiB of 24 at 128K x 16; W2
   collapses), so no weight trade is in this table's menu.
 Review 1: issues 1-6 accepted as above (issue 2: original map, T_2.5 only).
+- Review 2 issue 2: accepted — at each tier the comparison family is ALL unordered pairs of distinct eligible
+  configurations at or under it (phase A included, after deduplication); the same family sets the Bonferroni divisor
+  and hurdle membership. Review 2 issue 1: accepted — union costed once, common n instead of dropping a tier.
