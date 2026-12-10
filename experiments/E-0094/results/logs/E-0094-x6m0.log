@@ -180,3 +180,4 @@ QEFT CUDA kernel extension is not installed.
 [e93x] step 84000 active 16 queue 19 maxlen 10479 tok 1344000 406 tok/s
 [e93x] step 84500 active 16 queue 17 maxlen 10979 tok 1352000 406 tok/s
 [e93x] step 85000 active 16 queue 17 maxlen 11479 tok 1360000 407 tok/s
+[e93x] step 85500 active 16 queue 16 maxlen 11979 tok 1368000 407 tok/s
