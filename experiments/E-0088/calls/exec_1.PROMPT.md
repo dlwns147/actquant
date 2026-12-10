@@ -214,7 +214,7 @@ seeds, KIVI KV4 exactly as E-0085's W4 + KV4 arm; only the weight path and, for 
 path of the project's dense AWQ table; with clipping on it must reproduce the historical clipped W4 weights (report max
 abs diff per checked layer; ~0 required before launch). Then reuse the same pre-clipping scales: awq-only (clip step
 off) and awq-gptq (then GPTQ as E-0068's hybrid W4 recipe; reuse that code). Sanity: wikitext NLL per build (as
-E-0086). Smoke a few items, then launch detached, one arm per GPU (2, 4, 5; jobs.jsonl lines first), E-0085 endpoint 1
+E-0086). Smoke a few items, then launch detached, one arm per GPU (2, 4, 5; jobs.jsonl lines first; arm 4 if the prereg needs it goes on the first GPU that frees, chained inside one job, never on a pid), E-0085 endpoint 1
 only (its 100 MATH items, thinking, 16K). finalize.sh: results/tables.md with the prereg's report and Use rows, using
 E-0085's fp16 and W4 + KV4 rows on the same items; it checks those references cover all 100 items (ids, prompt tokens,
 cap, seeds) and says which are missing (E-0085 may still be running at your hand-over: say so). report.md with run ids

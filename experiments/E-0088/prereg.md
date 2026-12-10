@@ -15,6 +15,10 @@ clipped W4 weights (max abs diff reported; required ~0 before launch); the arms 
 2. awq-gptq + KV4: the same scales, then GPTQ (E-0068's hybrid W4 recipe, same pileval calibration; the conclusion is
    about this recipe, not GPTQ calibrated on reasoning data).
 3. awq-only + KV16: weight-only gap to the 16-bit reference.
+4. Conditional clipping control: if the rebuilt clip-on weights differ from the historical table (max abs diff above one
+   fp16 ulp of the dequantized weight in any checked layer, or the build path cannot be found), a fourth arm, the rebuilt
+   clip-on + KV4, runs on the same items; "removing clipping" is then awq-only - rebuilt clip-on, and the historical
+   table stays only as the deployed candidate "clipped". The reproduction result is reported before launch.
 References reused from E-0085 on the same items and seeds: "fp16" (bfloat16 weights, 16-bit KV; called BF16 below);
 W4 + KV4 with the historical clipped table ("clipped"). The decision is applied only when both reference arms cover all
 100 items (finalize checks item ids, prompt tokens, cap and seeds; a missing row is re-run with E-0085's runner).
@@ -35,12 +39,18 @@ awq-gptq - awq-only (GPTQ effect), each arm - fp16. Seconds per item.
 Counts are correct answers on the same 100 paired items. A KV4 recipe is eligible if (its count - BF16's count) >= -5.
 - Provisional stage-2 dense base (development choice, not a fitness claim): the first eligible KV4 recipe in the order
   awq-only, clipped, awq-gptq (awq-only first because Q-020 unifies the recipe across models; clipped second as the
-  deployed table). None eligible -> the KV4 recipe with the highest count, and stage 2 reports the gap.
-- Fitness claim of the chosen recipe: paired 95% lower bound of (recipe - BF16) >= -.05 -> "fit"; upper bound < -.05
-  -> "unfit"; otherwise "unresolved at n=100". The same reading for the weight-only gap (arm 3 - BF16).
+  deployed table). None eligible -> the KV4 recipe with the highest count (ties broken by the same order), and stage 2 reports the gap.
+- Fitness claim of the chosen recipe: an exact paired interval for the accuracy difference (inverting the exact
+  conditional test on wins / losses given discordant pairs, ties kept in the denominator), simultaneous over the three
+  selectable KV4 recipes (Bonferroni, 98.33% each); lower bound >= -.05 -> "fit"; upper bound < -.05 -> "unfit";
+  otherwise "unresolved at n=100". The prespecified weight-only gap (arm 3 - BF16) uses the same exact interval at 95%.
 - Removing clipping: reported with its interval; a dense clipping claim only if the interval excludes 0, otherwise
   "unresolved at n=100" (a 5-point effect has half-width ~.07 here).
 - Review 1 issue 1: accepted — clipped arm in the eligibility order. Issue 2: accepted — arm 3 (awq-only KV16) added;
   KV4 recipes are selected only against each other and BF16 as a joint configuration. Issue 3: accepted — count rule for
   the provisional choice, interval rule for fitness. Issue 4: accepted — common build path reproducing the clipped
   table; complete matched references required.
+- Review 2 issue 1: accepted — exact paired interval, simultaneous over the three KV4 recipes. Issue 2: accepted in
+  part — no pre-lock probe (it costs a round for a build the executor does first anyway); instead the registered
+  conditional arm 4 makes the clipping contrast a same-path contrast whenever reproduction fails. Issue 3: accepted —
+  ties broken by the priority order.
