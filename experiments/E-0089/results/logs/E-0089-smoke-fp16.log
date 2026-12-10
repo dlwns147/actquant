@@ -13,3 +13,14 @@ QEFT CUDA kernel extension is not installed.
 [e85] step 2000 active 3 queue 0 maxlen 2251 tok 6000 124 tok/s
 [e85] step 2500 active 3 queue 0 maxlen 2751 tok 7500 124 tok/s
 [e85] step 3000 active 3 queue 0 maxlen 3251 tok 9000 124 tok/s
+[e85] step 3500 active 3 queue 0 maxlen 3751 tok 10500 123 tok/s
+[e85] step 4000 active 3 queue 0 maxlen 4251 tok 12000 122 tok/s
+[e85] step 4500 active 2 queue 0 maxlen 4673 tok 13028 116 tok/s
+[e85] step 5000 active 2 queue 0 maxlen 5173 tok 14028 111 tok/s
+[e85] step 5500 active 2 queue 0 maxlen 5673 tok 15028 107 tok/s
+[e85] step 6000 active 1 queue 0 maxlen 6173 tok 15697 101 tok/s
+[e85] step 6500 active 1 queue 0 maxlen 6673 tok 16197 94 tok/s
+[e85] step 7000 active 1 queue 0 maxlen 7173 tok 16697 89 tok/s
+[e85] endpoint: 7075 steps 16772 tokens 190s
+[e89] fp16 shard 0/1 finished 3 items 201s
+EXIT 0 1796894139

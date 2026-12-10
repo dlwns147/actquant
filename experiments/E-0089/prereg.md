@@ -28,12 +28,16 @@ distinct pick is marked "infeasible" or "same as arm k" (one run reused), never 
 3. Grid: the project's grid search, same space and objective.
 4. Layer-wise KV sensitivity (a KVTuner-style proxy, named so; not a reproduction of KVTuner): weights uniform W4 (W3
    where W4 cannot fit), per-layer K / V bits in {2, 3, 4} by a sensitivity ranking from the E-0062 calibration set.
-5. Weight-first: KV uniform (KV4 at T_hi, KV3 at T_mid, KV2 at T_lo), weight layers lowered W4 -> W3 by the same
-   calibration sensitivity until the tier is met; at T_hi / T_mid also the converse (weights raised is impossible:
-   W4 is the top), so arm 5 equals arm 1 there unless a W3 + higher-KV mix fits: then that mix.
-6. Progressive KV (E-0078's schedule, PM-KVQ-like; a Qwen3 transfer, no reproduction claim): W4, KV4 for the first
-   T_s generated tokens then the cache re-quantized to KV2, T_s set so the formula peak equals the tier.
-References: fp16 and uniform W4+KV2 on all 200 items (phase A).
+5. Weight-first: KV uniform (KV4 at T_hi, KV3 at T_mid, KV2 at T_lo), weight layers lowered W4 -> W3 in order of the
+   calibration sensitivity until the tier is met (literal zero-downgrade rule). At T_hi and T_mid this is the uniform
+   arm (reused, counted once); it is a distinct arm only at T_lo. No trade is claimed where picks coincide.
+6. Progressive KV (E-0078's schedule, PM-KVQ-like; a Qwen3 transfer, no reproduction claim): W4; KV4 for the first s
+   generated tokens, then the cache re-quantized to KV2. Prompt reservation p = the longest prompt among the 200 items,
+   rounded up to the KV group; L = 16,384. Formula peak = W4 + max(KV4(p+s), KV2(p+L)); s = the latest switch (a
+   multiple of the KV group) with that peak <= tier; slack reported. If s >= L the arm equals static W4+KV4 (reused);
+   if even s = 0 exceeds the tier the cell is "infeasible".
+References: fp16 and uniform W4+KV2 on all 200 items (phase A). W4+KV2 is also a member of the comparison family,
+diagnosis and hurdle at every tier it fits (its outputs reused, identical picks counted once).
 Weights: the project's dense AWQ table (clipped; E-0085 shows clipped W4+KV4 = fp16). KIVI KV as E-0085.
 
 ## Items and endpoint
@@ -57,11 +61,15 @@ prefers the other but search did not find it) -> optimizer.
 Comparisons per tier: each search (2, 3) vs every other arm at that tier; paired accuracy difference with a bootstrap
 interval, Bonferroni over the comparisons at that tier (family error .05 per tier). Capped runs score 0; runs lost to
 infrastructure are re-run, else reported as unresolved pairs with both possible outcomes.
-- A search "loses" at a tier if some arm beats it by >= 5 points with the interval excluding 0; its diagnosis class
-  names stage 3's target (objective / space / optimizer). Reported per search and tier; mixed outcomes stay separate.
+- A search "loses" at a tier to each arm that beats it by >= 5 points with the interval excluding 0. Each such
+  comparison is diagnosed with that comparator's own feasibility, representability and frozen-objective score; several
+  supported diagnoses are all kept. Equal objective scores are recorded as a tie and the frozen tie-break is checked
+  before an optimizer miss is named. Reported per search and tier; mixed outcomes stay separate.
 - A search "holds" at a tier only if every comparison's lower bound for (search - other) is > -.05.
 - If both searches hold at every tier, stage 3 targets tiers below T_lo. Otherwise unresolved cells are reported as
   such. The stage-3 hurdle is the best arm per tier among the project rules and arm 6 (named as a transfer).
 Review 1: issue 1 accepted (payload-controlled, said so); 2 accepted (tiers with trades, enumeration first); 3 accepted
 (diagnosis); 4 accepted in part (arm 4 renamed as a proxy; arm 6 progressive added as the long-CoT comparator transfer,
 no reproduction of PM-KVQ's calibration); 5 accepted (per search / tier rules, Bonferroni, capped = 0).
+Review 2: issues 1-4 accepted (W4+KV2 in every family it fits; per-comparison diagnosis with ties; arm 5 literal rule,
+distinct only at T_lo; arm 6 prompt reservation, latest admissible switch, reuse / infeasible rules).
