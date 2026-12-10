@@ -49,8 +49,8 @@ def main():
     from transformers import AutoTokenizer
     from hybridquant.eval import repeat_ratio
     tok = AutoTokenizer.from_pretrained(os.environ['M4B']); g = geom(); E = os.environ['E90']
-    its = json.load(open(f"{E}/results/items/{'smoke' if a.smoke else 'items'}.json")); need = len(its); p_res = max(len(tok.apply_chat_template([{'role': 'user', 'content': x['user']}], tokenize=True, add_generation_prompt=True, enable_thinking=True)) for x in its)
-    if hasattr(p_res, 'input_ids'): p_res = len(p_res.input_ids)
+    its = json.load(open(f"{E}/results/items/{'smoke' if a.smoke else 'items'}.json")); need = len(its)
+    p_res = max(len(tok(tok.apply_chat_template([{'role': 'user', 'content': x['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True)).input_ids) for x in its)   # prompt reservation p
     picks = json.load(open(f'{E}/results/picks/picks.json')) if os.path.exists(f'{E}/results/picks/picks.json') else dict(arms={}, tiers={})
     C, wall, info, short = collections.defaultdict(dict), collections.defaultdict(float), {}, []
     for fn in sorted(os.listdir(a.raw)):
