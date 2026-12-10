@@ -650,3 +650,19 @@ jobs.jsonl) and their logs; results/smoke/cputest94.log (cited in smoke.md).
 - P = 832 (max MATH-500 prompt 814, mean 94.2); reservation 17,216 tokens. 48 calibration candidates (MATH train, levels 3-5, pool 5,586, seed 94094): 0 text overlap with MATH-500; levels 14 / 11 / 23.
 - Bytes per layer at 17,216 tokens: W2 / W3 / W4 = 54.3 / 78.4 / 102.5 MB; K or V per sequence at 2 / 3 / 4 / 8 bits = 5.20 / 7.38 / 9.57 / 18.32 MB. Constant 2.33 GiB.
 - The weights resident in the engine are a dense bf16 fake-quant copy; peak - weights - formula KV is therefore reported as overhead(B) and the deployed peak = formula + overhead(B) (final94.py).
+
+## PI: audit_1 disposition and branch (iii) verdict (2026-12-11 09:00 KST)
+- audit_1 (Codex, blind; audit_1.md, full text audit_1_full.md): verdict hold, pass false.
+- Blocking D (memory feasibility under the registered measured non-weight peak): not blocking for the verdict, accepted as
+  a scope limit. The measured non-weight peaks come from the padded batch-invariant engine (MF 32 rows reserved at
+  17,216 tokens even at B 1, dequantized BF16 W), so they are not a deployment number; Q-036 / Q-038 replaced them with the
+  fitted function (weights + c + B x L x layout bytes) and the prereg revision already limits REPLACE / A2 to the modeled
+  budget. Every E-0094 claim says "modeled budget"; a deployment-peak claim at B 1 stays open (needs an unpadded B 1 engine).
+- Nonblocking V (scorer exactness 13/24 at the registered 0.001 bound, 47/48 under Q-034; 29/120 component-pair orders
+  reversed across 8 traces): accepted. The T1 gain is attributed to the implemented (simulated, teacher-forced) dNLL_long
+  scorer and the picks it produced, not to a decode-exact component cost.
+- Branch (iii) verdict: C-0161 HELD. T1: knap_long 77.0 vs knap 72.0 (+5.0, simultaneous [-0.7, +11.0]; gain mostly
+  termination, cap->correct 23 vs correct->cap 10; largest at level 4, 77 vs 67). T24a: -0.7 [-4.0, +2.7]; every arm 88.3-90.3
+  vs fp16 90.3, so T24a does not discriminate allocations. Machine rows print kill at the point estimate; the prereg's
+  interval rules govern. B (T1): full-trace recipe better than 1K prefix (+5.0, lb +0.3). T1 uniform = W2 everywhere: 0 %, all capped.
+- Open: T24c (Q-040, lane x8c4) is added by rule A as a third decision tier when it ends; E-0094 closes after it.
