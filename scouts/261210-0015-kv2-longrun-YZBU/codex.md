@@ -1,0 +1,54 @@
+```gaps
+gaps:
+  - title: "Does low-bit attention write the wrong history into the cache?"
+    root_question: "On long reasoning runs, does low-bit KV hurt final-answer accuracy more by changing what later tokens write into memory or by coarsening how those stored tokens are read?"
+    contribution: >-
+      If a two-bit cache built from four-bit attention reads beats a four-bit cache built from two-bit reads of the identical token history, increasing the precision of an existing cache cannot recover its main loss. Hybrid allocation methods would need to score how an early precision choice changes later writes.
+    source_type: "bridge (our observation x a paper's account)"
+    source: >-
+      Hybrid frontier row 1, arXiv:2611.38968, §4 and joint results: the model treats quantization at KV append and recurrent writeback as distinct error sources, and finds weak interaction on language-model loss. Removing it loses the published baseline and the reason to hold recurrent state fixed at the comparison boundary.
+      E-0077, observations.md line 59: on Qwen3.5-4B the reported KV4 advantage over KV2 is 27 points for problems still open at 8K, versus 14 points overall. Removing it loses the observed long-generation accuracy gap and the choice of intervention time. The subgroup difference alone establishes neither mechanism.
+      E-0069, line 52: after a transient layer-0 recurrent error ended, exchanging the attention rows written during that error removed 0.66 of its subsequent NLL effect; the reciprocal exchange carried 0.56. Removing it loses the project's direct evidence that a row can inherit an upstream error before its own encoding. Whether erroneous attention reads produce this effect on final answers is the open step.
+      arXiv:2607.28495, fixed-prefix experiment: live continuation and one-shot prefill of identical tokens disagreed on 166/200 BF16 suffixes. Removing it would permit a cheaper one-shot reconstruction that confounds the proposed intervention.
+    first_pass: "New in stage 2. The first-pass record-selection proposal was withdrawn."
+    thesis: "T-4, joint hybrid W/KV/state allocation. The result decides whether a KV allocation score must evaluate the cache produced during incremental decoding."
+    hypothesis: >-
+      Reading a two-bit history changes hidden activations and therefore the unrounded K/V vectors written at later positions. Some wrong intermediate reasoning state then survives even if those vectors receive four bits. Predict at least a 10 percentage-point advantage in completed correct answers for four-bit history reads followed by two-bit storage over the reciprocal construction.
+    rival: >-
+      Under a direct storage-error account, the decisive distortion occurs when the decoder attends to the archived vectors. Four-bit storage should give at least as much final-answer accuracy as two-bit storage on the same prefix, even when its vectors were originally produced under two-bit reads. This is a prediction of direct-error dominance; the joint paper does not itself report this crossed experiment.
+    estimand: >-
+      Paired difference in probability of a completed correct final answer by 16K generated tokens: P(correct | history read at 4 bits, archive encoded at 2) minus P(correct | history read at 2 bits, archive encoded at 4), among independently selected prefixes still open at 8K under a fixed KV2 policy.
+    poc: >-
+      Target 96 distinct Qwen3.5-4B development problems, one eligible KV2 prefix per problem, selected without seeing any continuation outcome. Replay the identical token IDs incrementally under KV2 and KV4, with the same calibrated W4 weights and fixed state codec. At each append, independently encode the pre-rounding K/V vectors at both widths. Preserve grouping, scales and recent-token windows. This produces four boundary caches without trying to reconstruct four-bit data from a two-bit code.
+      At 8K, give every arm the same KV2-run recurrent and convolution states, the same pending token, and KV2 for every subsequent write. Decode greedily to 16K. Check that the native KV2 arm reproduces uninterrupted decoding. Score one final answer per problem with a locked parser; an open trace at the cap scores zero. The two crossed arms decide the estimand. The two same-width arms show whether there is an accuracy gap left to explain at this boundary.
+      With 96 paired problems and 25% discordance, the approximate 95% half-width is 10 points; report the observed paired interval. Two incremental histories and four continuations require at most 4.72 million token steps excluding prompt prefill and prefix screening. At an assumed aggregate 30–50 token steps/s per GPU this is 26–44 GPU-h before overhead. The estimate assumes reusable eligible token histories. Time the actual backend and inventory those histories before committing to the 64 GPU-h cap.
+    win_kill: >-
+      Advance if the estimate is at least +10 points and its paired 95% lower bound exceeds zero. Ten points is a proposed practical threshold, about one third of E-0077's reported conditional gap. That outcome warrants comparing a plan scored on incrementally produced caches against the joint frontier baseline at equal measured peak, batch and sequence length. A negative upper bound favors spending precision on the archive that will be read. An upper bound below +10 rules out the proposed practically important advantage on these units. An interval spanning both zero and +10 is inconclusive. The diagnostic's shadow encodings are experimental controls and confer no deployment memory claim.
+```
+
+**First-pass disposition.** The proposed donor swap cannot distinguish recurrent control of a retrieval address from ordinary instruction following. The published swap already found that the KV donor supplied the value while the recurrent donor controlled compliance with an instruction on at least 99% of items. Making that instruction select a record gives the published account a route to the proposed positive result. The project’s audited E-0057 also found 96–100% malformed responses under aggressive recurrent writeback, with wrong-record errors near the full-precision level. E-0058 found that raising stored-key precision rescued 15 of 19 wrong records at 32K. Neither observation supplies the missing evidence for a recurrent address error. [Published swap and instruction controls, §§5.1–5.2](https://arxiv.org/html/2609.04434v1)
+
+**Unverified evidence.** The supplied E-0077 summary gives neither the eligible count nor the rule defining “still open” across arms. Its 27-point result therefore motivates the test but cannot serve as its expected effect size. The audit status of E-0069 and E-0077, availability of 96 reusable prefixes, and throughput on the charter backend were also unverified. If only fresh screening is possible, its measured cost must be added before judging feasibility.
+
+```searches
+searches:
+  - {query: "Qwen3.5 hybrid recurrent cache instruction swap address routing attention donor conditional retrieval query vector convolution cache", where: "arXiv, full text §§5.1–5.2", hits: ["arXiv:2609.04434 What Attention Recalls and Recurrence Controls in Hybrid Language Models"], open: "The published control account already permits the stage-one donor prediction."}
+  - {query: "KV cache quantization long reasoning switch precision re-prefill same reasoning prefix halfway trajectory recovery recompute quantized cache", where: "arXiv and ICLR proceedings", hits: ["arXiv:2505.18610 PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs", "arXiv:2611.41720 Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models"], open: "Progressive precision and replay over repaired prompt caches are established. Neither comparison independently crosses the precision of prior reads with the encoding of the resulting rows."}
+  - {query: "KV cache quantization reasoning trajectory divergence quantized prefixes replay same tokens clean KV inherited reasoning accuracy continuation", where: "arXiv", hits: ["arXiv:2607.28495 Stage-Replay Divergence Follows the KV Cache: Fixed-Prefix Precision Controls and Bidirectional Cache Transplantation", "arXiv:2608.01631 Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression"], open: "Whole-cache transplantation establishes that a boundary cache can carry a divergent continuation. It leaves the origin of the error within those rows unresolved."}
+  - {query: "after:2026-12-09 before:2026-12-11 KV cache reasoning quantization online offline cache write propagated error precision long reasoning", where: "Web, post-frontier-refresh check", hits: [], open: "No newer primary result resolving the crossed comparison was located."}
+refs:
+  - {id: "arXiv:2609.04434", title: "What Attention Recalls and Recurrence Controls in Hybrid Language Models", url: "https://arxiv.org/html/2609.04434v1", checked: "2026-12-10"}
+  - {id: "arXiv:2505.18610", title: "PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs", url: "https://proceedings.iclr.cc/paper_files/paper/2026/hash/afb8caec018d3c8f6ef8b81fa52386fe-Abstract-Conference.html", checked: "2026-12-10"}
+  - {id: "arXiv:2611.41720", title: "Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models", url: "https://arxiv.org/abs/2611.41720", checked: "2026-12-10"}
+  - {id: "arXiv:2607.28495", title: "Stage-Replay Divergence Follows the KV Cache: Fixed-Prefix Precision Controls and Bidirectional Cache Transplantation", url: "https://arxiv.org/abs/2607.28495", checked: "2026-12-10"}
+  - {id: "arXiv:2608.01631", title: "Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression", url: "https://arxiv.org/abs/2608.01631", checked: "2026-12-10"}
+papers:
+  - id: "arXiv:2607.28495"
+    title: "Stage-Replay Divergence Follows the KV Cache: Fixed-Prefix Precision Controls and Bidirectional Cache Transplantation"
+    date: "2026-07"
+    result: "Identical BF16 prefix tokens produced 166/200 different suffixes and 20/200 different correctness labels across cache constructions, with a net accuracy difference of one point. An incremental reconstruction matched the retained cache exactly on 12/12 tested rows."
+    assumption: "The suffix decoder and integer prefix tokens are held fixed in a Qwen2.5-derived system."
+    endpoint: "Paired suffix disagreement, final-answer correctness and donor-following after whole-cache transplantation."
+    open: "The transplant moves every boundary KV tensor together. It cannot distinguish a distorted pre-rounding vector from an inaccurate encoding of that vector."
+    contradicts: ""
+```
