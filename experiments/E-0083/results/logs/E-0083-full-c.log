@@ -43,3 +43,7 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 03:28:30 mrcr_32k 15 whole pre 20.73 dec 43.51 [('KV16', 0.99, 575, 'XkXx9LR9sq**Title: Behind the Curtain**\n'), ('KV4', 0.07, 623, 'XkXx9LR9sq**Title: Behind the Curtain**\n'), ('KV2', 0.07, 623, 'XkXx9LR9sq**Title: Behind the Curtain** ')]
 03:29:37 mrcr_32k 15 stream pre 29.31 dec 37.64 [('KV4', 0.07, 623, 'XkXx9LR9sq**Title: Behind the Curtain**\n'), ('KV2', 0.07, 623, 'XkXx9LR9sq**Title: Behind the Curtain** ')]
 03:30:31 mrcr_32k 16 whole pre 18.6 dec 35.18 [('KV16', 1.0, 529, 'S3gCOeyumzTitle: The Importance of Study'), ('KV4', 1.0, 529, 'S3gCOeyumzTitle: The Importance of Study'), ('KV2', 0.03, 471, 'S3gCOeyumzTitle: The Art and Science of ')]
+03:31:30 mrcr_32k 16 stream pre 26.85 dec 32.74 [('KV4', 1.0, 529, 'S3gCOeyumzTitle: The Importance of Study'), ('KV2', 0.95, 547, 'S3gCOeyumzTitle: The Importance of Study')]
+03:32:00 mrcr_32k 17 whole pre 19.7 dec 10.22 [('KV16', 1.0, 147, 'UkpXJEmQ59Subject: Reminder: Plans for T'), ('KV4', 1.0, 147, 'UkpXJEmQ59Subject: Reminder: Plans for T'), ('KV2', 0.0, 148, 'UkpXJJEmQ59Subject: Reminder: Plans for ')]
+03:32:43 mrcr_32k 17 stream pre 27.88 dec 14.36 [('KV4', 1.0, 147, 'UkpXJEmQ59Subject: Reminder: Plans for T'), ('KV2', 0.0, 236, 'UkpXJJEmQ59Subject: Reminder: Plans for ')]
+03:33:40 mrcr_32k 18 whole pre 19.43 dec 38.06 [('KV16', 0.16, 542, 'dTAZkDvMpU[Your Name]  \n[Your Address]  '), ('KV4', 0.16, 542, 'dTAZkDvMpU[Your Name]  \n[Your Address]  '), ('KV2', 0.17, 536, 'dTAZkDvMpU[Your Name]  \n[Your Address]  ')]

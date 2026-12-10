@@ -15,7 +15,7 @@ Updated: 2026-12-09 20:20
 - Runs (2026-12-10 03:20 UTC):
   - E-0081 done (clip-instead-of-GPTQ W4: -.107 on thinking; hybrid W4 stays) -> GPUs 0,2: E-0086 (clipping or GPTQ?; exec_1). GPU 1: E-0083 (screening, to ~07:30; autofinal).
   - GPU 3: E-0082 (KV-exposure state allocation, C-0154 follow-up, to ~04:40) -> decision rule in results/tables.md.
-  - GPUs 4,5: E-0084 (KV3 cell; exec_2 finalizer fix -> launch check). GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
+  - GPUs 4,5: E-0084 RUNNING (KV3 cell, since 03:34) -> finalize. GPUs 6,7: E-0085 (DENSE ladder, long generation / long input; exec_1).
 - Open claims under test: C-0154 (T-4). Parked today: C-0152, C-0153 (Q-016), C-0155, C-0156, C-0157, C-0158.
 - Kit issues to send: process/kit_issues_pending.md.
 

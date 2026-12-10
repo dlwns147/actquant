@@ -1,0 +1,1 @@
+--clip all, layers 0-3 vs E-0081 w4-awqclip: 25 linears, bit-identical 25, max abs diff 0
