@@ -74,3 +74,5 @@
 {"run_id": "E-0091-h11-kv2p", "event": "pid", "pid": 681309, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}
 {"run_id": "E-0091-h11-kv3", "event": "pid", "pid": 681318, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}
 {"run_id": "E-0091-h11-kv4", "event": "pid", "pid": 681327, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}
+{"run_id": "E-0091-h11-kv4", "event": "end", "status": "cancelled", "rc": null, "note": "PI: stopped while still waiting for a GPU (its candidates 2/3/4/7 busy); relaunched as E-0091-h11b-kv4 with GPU 6 first"}
+{"run_id": "E-0091-h11b-kv4", "exp": "E-0091", "event": "launch", "where": "local:gpu(6 first)", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "wait", "gpu_type": "RTXPro6000", "log": "experiments/E-0091/results/logs/E-0091-h11b-kv4.log", "cmd": "bash code/lane11.sh kv4 6 2 3 4 7", "status": "running", "note": "PI relaunch of h11-kv4 on idle GPU 6"}
