@@ -174,3 +174,28 @@ Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 end
 - Scoring: teacher-forced forward 0.41 s per 6K-token trace (lower bound; the decode-exact scorer is validated by the
   sanity check); 324 components x 48 traces ~ 2.1 GPU-h.
 - E-0091 (Q-030) reuses the arm-2 / arm-3 picks at T1.
+
+## Revision after review_3 and user D-060 (12-10 23:30 KST) — replaces the conflicting lines above
+- Space (D-060, Q-030r): the E-0089 space as is, incl. ThinK K / V channel pruning per layer and KIVI groups
+  32 / 64 / 128, W {2, 3, 4} per linear, K / V {2, 3, 4, 8}. Evaluation engine = engine93sp (E-0093 step 10: engine93s
+  + pruning + groups; must pass step-10 acceptance before any pick runs). Arm 4 / 5 score every option of the space,
+  pruning ratios included, with the same per-component dNLL (one forward per option, as the bit options).
+- Memory accounting (review_3 issue 2): the engines hold dequantized BF16 weights, so a measured CUDA peak does not
+  reflect packed W. The constraint is the registered HYBRID formula: deployed peak = formula W bytes (packed, scales
+  incl.) + measured non-weight peak on engine93sp at B (KV, scales, residual window, workspace). Tiers T1 / T24a / T24c
+  keep their numbers, re-derived with the non-weight term measured on engine93sp before any pick; REPLACE and A2 are
+  claims about allocations under this modeled budget, not about a measured end-to-end peak (said in every table).
+- Budget (review_3 issue 1): batch is a speed choice (bitwise batch-invariant engine), so every arm, T1 included, is
+  evaluated at the largest batch that fits. Before lock of the branch, the executor measures on engine93sp: s / item at
+  that batch with 16K caps (8 items per tier, one arm each), the scorer that passes the exactness check (full trace
+  and 1K prefix, incl. component switches), and the calibration generation. Arm count per tier: T1 arms 1-5, T24a /
+  T24c arms 1-6, + fp16 once (= 18, every arm distinct). Branches, first <= 40 GPU-h is run, else stop: (i) 3 tiers,
+  n = 500; (ii) 3 tiers, n = 300; (iii) T24a + T1, n = 300; (iv) T24a, n = 300. The measured numbers and the chosen
+  branch are written into report.md before the full run.
+- Rivals (review_3 issue 3): A's rival list is frozen as arms 1, 2, 3 at every tier and arm 6 at T24a / T24c. Arm 5 is
+  in B only (it does not enter A). A2 (best in family) is UNRESOLVED whenever any distinct rival of arms 1, 2, 3, 5, 6
+  is missing at that tier.
+- review_3: 1 accepted (per-tier arm counts, batch-invariant large-batch evaluation, measured scorer and rates, branch
+  list with stop); 2 accepted (hybrid formula registered; claims limited to the modeled budget); 3 accepted (A rival
+  list frozen; arm 5 in B only; A2 unresolved on a missing rival).
+- Reviewed: review_3 (fixes applied as specified; locked), sha256 cfc14586447dcbec2652a768cf674428e7114143886dc60d4ffc55031192d4bb
