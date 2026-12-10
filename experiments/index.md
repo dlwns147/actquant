@@ -83,6 +83,15 @@
 - E-0081 · done · E-0081 — does AWQ asymmetric clipping change the hybrid W4 baseline? (measurement) · ESTIMAND MISSING
 - E-0082 · done · E-0082 — can a KV-exposure term change a state-bit allocation? (C-0154 method follow-up, feasibilit… · ESTIMAND MISSING
 - E-0083 · running · E-0083 — which long-context benchmarks can tell hybrid compression recipes apart? (screening, devel… · ESTIMAND MISSING
-- E-0084 · running · E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) · ESTIMAND MISSING
-- E-0085 · running · E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and long input (measure… · ESTIMAND MISSING
-- E-0086 · running · E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking? (measurement) · ESTIMAND MISSING
+- E-0084 · done · E-0084 — the missing KV3 cell of the hybrid comparator ladder (measurement) · ESTIMAND MISSING
+- E-0085 · done · E-0085 — dense Qwen3-8B: the W / KV comparator ladder under long generation and long input (measure… · ESTIMAND MISSING
+- E-0086 · done · E-0086 — is it the clipping or the missing GPTQ that hurts W4 on long thinking? (measurement) · ESTIMAND MISSING
+- E-0087 · done · E-0087 — which long-reasoning benchmarks to use (Q-019 stage 1, measurement) · ESTIMAND MISSING
+- E-0088 · cancelled · E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the project AWQ clipping hurt, and does … · ESTIMAND MISSING
+- E-0089 · done · E-0089 — Q-019 stage 2 (dense): baseline table for long reasoning at equal memory, Qwen3-8B (measur… · ESTIMAND MISSING
+- E-0090 · partial · E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equal KV memory, Qwen3.5… · ESTIMAND MISSING
+- E-0091 · running · E-0091 — at long input (>= 16K), does the quantization damage grow with output length? (measurement… · ESTIMAND MISSING
+- E-0092 · running · E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV path (engineering feas… · ESTIMAND MISSING
+- E-0093 · running · E-0093 — do quantized results change with batch size, and why? (validity probe; user 2026-12-10) · ESTIMAND MISSING
+- E-0094 · running · E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knapsack / grid at equal … · ESTIMAND MISSING
+- E-0095 · running · E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Qwen3.5-4B property? · ESTIMAND MISSING

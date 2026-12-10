@@ -55,3 +55,4 @@ DTYPES {"weights_param": ["torch.bfloat16"], "kv_buffers": "bfloat16 (engine95 a
 [e95] step 19000 active 24 queue 95 maxlen 6194 tok 456000 496 tok/s
 [e95] step 19500 active 24 queue 93 maxlen 6694 tok 468000 495 tok/s
 [e95] step 20000 active 24 queue 91 maxlen 7194 tok 480000 495 tok/s
+[e95] step 20500 active 24 queue 85 maxlen 7464 tok 492000 494 tok/s
