@@ -1,4 +1,4 @@
-status: running        # full run: lanes A (q35_4b), B (q35_2b, q3_4b awqonly), par-C (q3_17b, GPU 0), par-D (q3_4b awqclipstd, GPU 7), guard; see "Parallel second models"
+status: done        # full run: lanes A (q35_4b), B (q35_2b, q3_4b awqonly), par-C (q3_17b, GPU 0), par-D (q3_4b awqclipstd, GPU 7), guard; see "Parallel second models"
 
 # Report E-0095
 Code hash (inside experiments/E-0095: find code -type f | sort | xargs sha256sum | sha256sum): d19c64cf6f4de4b72dbf91461dc12a3dc42b1fac781a4b55e5652e35a65365a3
@@ -98,3 +98,32 @@ Deleted: results/smoke/raw_hyb_run1 (smoke rows of the pre-dtype-log code, small
 
 ## Cleanup (exec_3)
 Removed the two /tmp gpu lock dirs. Left on purpose: results/smoke/par (cited above), the guard (runs until the two lane children exit; needed so lanes A/B never start their second models).
+
+## Finalize (call exec_4, 2026-12-10)
+- Cell check (code/count_check.py): all 16 (model, arm, endpoint) cells have 300 items (results/n_per_model.json), no duplicate ids. full-A / full-B rc 137 = guard kills after their last cell; finalize.sh run-id list now: full-A, full-B (done or the planned kill), par-C, par-D (done). finalize.sh ran, results/finalize.done written.
+- verdict.json (score.py, lock_ok true, problems []): verdict "promote"; win row acc_think qwen35_2b ours - awqonly = -0.083, CI [-0.14, -0.027], below -0.05: met (i.e. HARM on qwen35_2b).
+- Decision table (paired bootstrap, ours - awqonly, n 300):
+
+| model | endpoint | ours | awqonly | diff | 95% CI | ours-only / awqonly-only | decision |
+|---|---|---|---|---|---|---|---|
+| qwen35_4b | think | 0.810 | 0.767 | +0.043 | [+0.000, +0.090] | 31 / 18 | NO HARM |
+| qwen35_4b | nothink | 0.897 | 0.880 | +0.017 | [-0.010, +0.043] | 12 / 7 | - |
+| qwen35_2b | think | 0.353 | 0.437 | -0.083 | [-0.140, -0.027] | 29 / 54 | HARM |
+| qwen35_2b | nothink | 0.677 | 0.717 | -0.040 | [-0.090, +0.010] | 21 / 33 | - |
+| qwen3_4b | think | 0.930 | 0.930 | +0.000 | [-0.023, +0.023] | 6 / 6 | NO HARM |
+| qwen3_4b | nothink | 0.847 | 0.833 | +0.013 | [-0.020, +0.050] | 17 / 13 | - |
+| qwen3_1.7b | think | 0.873 | 0.887 | -0.013 | [-0.043, +0.017] | 8 / 12 | NO HARM |
+| qwen3_1.7b | nothink | 0.757 | 0.757 | +0.000 | [-0.043, +0.043] | 24 / 24 | - |
+
+  No model is "unresolved". Full table with tokens, margins, entropy, failure types: results/tables.md.
+- Failure split, think 16K (results/lenbins.md, by output-length bin): the loss on qwen35_2b is all cap / unfinished: ours capped 193/300 (0.643; 189 open think, 4 after think) vs awqonly 163/300 (0.543); wrong answers among finished 1 vs 6; accuracy among finished: ours 106/107, awqonly 131/137. qwen35_4b: capped 53 ours vs 62 awqonly; finished wrong 4 vs 8. Qwen3 dense models: no caps; wrong answers only (qwen3_4b 21 vs 21; qwen3_1.7b 38 vs 34); wrong answers concentrate in the 4000-16000 bins for both arms.
+- 2B floor-risk note: qwen35_2b think is near the floor in both arms (accuracy 0.35 / 0.44, cap 0.64 / 0.54, loop rate 0.23 / 0.17, median tokens 16384 for both); the arm difference there is a difference in how many items finish within 16K, not in answer correctness among finished. nothink 1K has cap 0.097 / 0.093 and diff -0.040 (CI includes 0).
+- Examples where the arms disagree (3+ per model, with margin / entropy): results/examples.md (ours capped, awqonly finished; for qwen35_4b e.g. idx 314: ours capped at 16384 with margin median 3.75, awqonly finished in 1330 tokens with margin median 9.75).
+- Blind audit packet: /SSD/actquant_rloop/E-0095/audit_packet (prereg, code, verdict.json with --blind redaction, per_unit, metrics, tables, examples, outputs, smoke.md; no report).
+- Gap: examples.md has 5 ours-capped / awqonly-finished items for qwen35_4b and qwen35_2b only; the qwen3_4b and qwen3_1.7b sections are empty because those models have no capped think items. The 3-examples-per-model request is NOT met for them; arm-disagreement items for them are in results/per_unit.jsonl (6 / 6 and 8 / 12 discordant items) but were not quoted.
+
+## Calls (exec_4)
+2026-12-10: verified cell counts, edited code/finalize.sh (run-id list), added code/count_check.py and code/lenbins.py, ran finalize.sh and score.py; files changed: code/finalize.sh, code/count_check.py, code/lenbins.py, results/{per_unit.jsonl,metrics.json,tables.md,lenbins.md,outputs.jsonl,examples.md,finalize.done}, verdict.json, report.md. Nothing outside experiments/E-0095 except the audit packet folder.
+
+## Cleanup (exec_4)
+Deleted code/__pycache__. Left on purpose: /SSD/actquant_rloop/E-0095/audit_packet (for the audit), /SSD/huggingface/actquant_E-0095/qweights (38 GB builds, delete when no more runs need them), triton cache, raw results (144 MB) cited by finalize.

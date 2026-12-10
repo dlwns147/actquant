@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"01a261a4-a9fe-7b83-a4cb-7759670c1375"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll check the size of PROMPT.md first, then read it and follow its instructions within your file-reading limits.","phase":"commentary"}}

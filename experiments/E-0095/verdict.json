@@ -1,0 +1,194 @@
+{
+ "verdict": "promote",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "acc_think",
+   "group": "qwen35_2b/ours",
+   "vs": "qwen35_2b/awqonly",
+   "direction": "below",
+   "threshold": -0.05,
+   "value": -0.08333333333333331,
+   "status": "met",
+   "n": {
+    "qwen35_2b/ours": 300,
+    "qwen35_2b/awqonly": 300
+   },
+   "paired": true,
+   "ci95": [
+    -0.14,
+    -0.026666666666666672
+   ],
+   "by": {
+    "model": {
+     "qwen35_2b": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.14666666666666667,
+       -0.026666666666666616
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     },
+     "qwen35_4b": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.14,
+       -0.023333333333333373
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     },
+     "qwen3_1.7b": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.14,
+       -0.026666666666666672
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     },
+     "qwen3_4b": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.1433333333333333,
+       -0.023333333333333373
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     }
+    },
+    "endpoint": {
+     "nothink": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.14,
+       -0.023333333333333317
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     },
+     "think": {
+      "value": -0.08333333333333331,
+      "ci95": [
+       -0.14,
+       -0.023333333333333373
+      ],
+      "n": {
+       "qwen35_2b/ours": 300,
+       "qwen35_2b/awqonly": 300
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "acc_think",
+   "group": "qwen3_4b/ours",
+   "vs": "qwen3_4b/awqonly",
+   "direction": "below",
+   "threshold": -0.05,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "qwen3_4b/ours": 300,
+    "qwen3_4b/awqonly": 300
+   },
+   "paired": true,
+   "ci95": [
+    -0.023333333333333317,
+    0.023333333333333317
+   ],
+   "by": {
+    "model": {
+     "qwen35_2b": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.023333333333333317
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     },
+     "qwen35_4b": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.023333333333333317
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     },
+     "qwen3_1.7b": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.023333333333333317
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     },
+     "qwen3_4b": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.020000000000000018
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     }
+    },
+    "endpoint": {
+     "nothink": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.023333333333333317
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     },
+     "think": {
+      "value": 0.0,
+      "ci95": [
+       -0.023333333333333317,
+       0.023333333333333317
+      ],
+      "n": {
+       "qwen3_4b/ours": 300,
+       "qwen3_4b/awqonly": 300
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "486d5d9b3b5333bedae8be3c248fbb0ed16e5bf7117a55c74002f9412047e22a",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
