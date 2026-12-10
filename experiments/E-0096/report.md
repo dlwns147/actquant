@@ -35,3 +35,13 @@ Pending the full run. Smoke only (4 items, cap 64): all arms capped inside open 
 
 ## Cleanup
 Deleted: scratch copies in the session scratchpad, results/smoke_ka (known-answer scratch). Left on purpose: /SSD/actquant_rloop/E-0096/smoke (smoke rows the smoke.md cites, small) and raw/ (the running lanes' output).
+
+## Probe p1 (descriptive, not part of the locked verdict; prereg untouched)
+Question: isolate weights vs rotation. Arm = W4 awqclipstd (E-0095 Qwen3.5-4B build, dequantized BF16 `w4.safetensors`) + KIVI KV4 WITHOUT rotation + PACE48 state, run through E-0090's HF-generate runner (HF path, NOT batch-invariant; E-0096's own kv4 uses the batch-invariant engine, so the E96-vs-p1 contrast mixes rotation and engine). Same 200 items, per-item seeds, cap 32,768, scorer (E-0087 `score`).
+- Code: `code/p1/hybrid96p1.py` = E-0090 `hybrid90.py` with one changed line (the `QW` assert: `w4-awqclipstd`), `code/p1/env.sh` (E-0090 env, QW switched), `code/p1/job.sh`, `code/p1/analyze.py` (table + paired bootstrap, writes `results/p1/p1_table.md`).
+- Smoke (2 items, cap 512, GPU 0, run `E-0096-p1smoke2`; first try `E-0096-p1smoke` failed rc 2, `$E96` unset, fixed in env.sh): rc 0, weights info build = awqclipstd path, kv bits 4 on all full-attention layers, 512 steps, 14.7 GiB peak. Not scored through score.py (descriptive probe).
+- Full run: job `E-0096-p1` on GPU 0 (see jobs.jsonl for pid), 4 shards x 50 items sequentially, rows -> `/SSD/actquant_rloop/E-0096/p1/raw/kv4_s<k>.jsonl`. E-0090 kv4 shards took ~1.1 h each, so ~4.5 h expected (cap 6 GPU-h; each shard `timeout 9000`). Shard files appear only when a shard finishes; a re-run skips finished shards.
+- To finish: `source code/p1/env.sh; python code/p1/analyze.py` once all 4 shards exist (EXIT line in `results/logs/E-0096-p1.log`).
+- Analyzer check on existing data: E-0090 kv4 reproduces acc 65.5, cap rate 32.0 (200 items). p1 numbers: pending.
+Status of p1: running (no results yet).
+- 2026-12-10 exec_p1: wrote code/p1/*, results/logs/E-0096-p1*.log, jobs.jsonl lines, this section; smoke done, full run launched. Nothing outside experiments/E-0096 changed except /SSD/actquant_rloop/E-0096/p1/ (smoke + raw rows). Smoke rows left on purpose (cited above, small).

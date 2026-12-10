@@ -1,0 +1,3 @@
+START 1796940885 163f1ef530de GPUS=0
+python: can't open file '/code/p1/hybrid96p1.py': [Errno 2] No such file or directory
+EXIT 2 1796940885
