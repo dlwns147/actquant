@@ -12,7 +12,7 @@ Updated: 2026-12-10 11:35
 - T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- Long-context (user 12-10): E-0091 LOCKED rev 5 = two cells (html_to_tsv 16-24K/2K; countdown ~6.5K/8K), dense 5 arms + hybrid 3; exec_2 on GPUs 5,6: timing pilot then n.
+- Long-context (user 12-10): E-0091 r5 STOPPED 11:50 (Q-026: dense fake quant 90 tok/s, hybrid reference kernels). Rev 6 = dense on engine93x packed + hybrid fast kernels (after E-0093 s6 / p3 on freed GPUs 5, 6).
 - E-0093 (user D-054/D-055): engine93 dense batch-invariant (bitwise B 1/8/24) PASS; step 6 engine93x (per-layer, 3-bit, varlen) CPU pass, GPU lane queued; hybrid fix + Q-023 check queued; exec_4: hybrid bitwise batch-invariant engine (user: most important).
 - D-055 (user): dense ALWAYS uses the KIVI packed kernel from now on -> E-0093 next round builds the batched packed dense engine (varlen, per-layer bits, batch-invariant).
 - D-053 (user): keep real generation, make it fast. E-0092 (vLLM) cancelled by D-055 (Q-024).
