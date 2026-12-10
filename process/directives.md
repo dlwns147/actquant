@@ -118,6 +118,8 @@
   - meaning: the KV codec stays KIVI at 2 / 3 / 4 bits for dense and hybrid (after a discussion of newer methods: rotation is hardware-costly; NVFP4 + offline scale folding is the later robustness check). Dense packed (3-bit pending E-0093 s6); hybrid fake until a hybrid packed path exists.
 - D-058 · 2026-12-10 · all · "그럼 KV 는 KIVI 2 3 4 + hardmard 로 설정하자"
   - meaning: KV codec for dense AND hybrid = KIVI at 2 / 3 / 4 bits on a Hadamard-rotated head_dim basis (K and V; V folded into W_v / W_o, K and Q rotated after RoPE; packed storage keeps rotated K / V). Dense engines already do this; hybrid must add it (E-0093 step 8). Hybrid results without rotation (E-0084, E-0087, E-0090) are a no-rotation reference, not the final setting.
+- D-059 · 2026-12-10 · all · "hybrid 모델 weight quant 는 아직도 AWQ (원본) GPTQ 쓰나? 앞으로 AWQ 는 우리의 actquant 식 AWQ asym clipping 을 말하는 거임"
+  - meaning: "AWQ" in this project = the actquant AWQ recipe with asymmetric clipping (q/k unclipped), for dense and hybrid. No GPTQ, no upstream AWQ. Supersedes Q-020 / Q-021 for new runs: hybrid W4 switches from AWQ-only to actquant clip (E-0086 measured clip -.097 [-.143,-.050] on 4B GSM8K think 16K; told the user). The w4-awqclipstd build was deleted 12-10 (disk): rebuild before the next hybrid run.
 - D-057 · 2026-12-10 · PI · "huggingface/Qwen/Qwen2.5-72B-Instruct huggingface/models/Tongyi-DeepResearch-30B-A3B huggingface/models (이건 확인해보고) 지워도 됨"
   - acted on: both deleted 12-10 (~193G freed, /SSD 97% -> 91%); huggingface/models held only Tongyi, removed. Note: search_tf5 key-token evaluator default was Qwen2.5-72B-Instruct; existing key_token/ outputs are kept, a new key-token run needs another evaluator or a re-download.
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
