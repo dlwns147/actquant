@@ -65,3 +65,12 @@
 {"run_id": "E-0091-h10-fp-g2", "event": "end", "status": "done", "rc": 0, "start": 1796919494, "end": 1796920213}
 {"run_id": "E-0091-k9-grid", "event": "end", "status": "done", "rc": 0, "start": 1796919209, "end": 1796920986}
 {"run_id":"E-0091-exec9-rows","event":"note","status":"done","what":"knap/grid rows finalized, 0 GPU-h"}
+{"run_id": "E-0091-h11-kv2p", "exp": "E-0091", "event": "launch", "where": "local:gpu2|3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2 3", "gpu_type": "RTXPro6000", "log": "experiments/E-0091/results/logs/E-0091-h11-kv2p.log", "cmd": "bash code/lane11.sh kv2p 2 3", "status": "running", "note": "waits for an empty GPU (and for E-0093 kv4 ready, kv4 only); smoke then full"}
+{"run_id": "E-0091-h11-kv2p", "event": "submitted", "pid": 681307, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv3", "exp": "E-0091", "event": "launch", "where": "local:gpu4|7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4 7", "gpu_type": "RTXPro6000", "log": "experiments/E-0091/results/logs/E-0091-h11-kv3.log", "cmd": "bash code/lane11.sh kv3 4 7", "status": "running", "note": "waits for an empty GPU (and for E-0093 kv4 ready, kv4 only); smoke then full"}
+{"run_id": "E-0091-h11-kv3", "event": "submitted", "pid": 681316, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv4", "exp": "E-0091", "event": "launch", "where": "local:gpu2|3|4|7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2 3 4 7", "gpu_type": "RTXPro6000", "log": "experiments/E-0091/results/logs/E-0091-h11-kv4.log", "cmd": "bash code/lane11.sh kv4 2 3 4 7", "status": "running", "note": "waits for an empty GPU (and for E-0093 kv4 ready, kv4 only); smoke then full"}
+{"run_id": "E-0091-h11-kv4", "event": "submitted", "pid": 681325, "host": "163f1ef530de"}
+{"run_id": "E-0091-h11-kv2p", "event": "pid", "pid": 681309, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}
+{"run_id": "E-0091-h11-kv3", "event": "pid", "pid": 681318, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}
+{"run_id": "E-0091-h11-kv4", "event": "pid", "pid": 681327, "host": "163f1ef530de", "note": "the lane bash itself (the earlier submitted pid was the setsid wrapper)"}

@@ -56,3 +56,4 @@
 {"run_id": "E-0095-full-B", "event": "end", "status": "failed", "rc": 137, "start": 1796915595, "end": 1796924602}
 {"run_id": "E-0095-par-D", "event": "end", "status": "done", "rc": 0, "start": 1796923958, "end": 1796925773}
 {"run_id": "E-0095-par-C", "event": "end", "status": "done", "rc": 0, "start": 1796923958, "end": 1796927018}
+{"run_id": "E-0095-full-A", "event": "end", "status": "failed", "rc": 137, "start": 1796914596, "end": 1796930040}
