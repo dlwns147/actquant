@@ -1,0 +1,149 @@
+{
+ "n_rest": {
+  "dense": {
+   "A": 16,
+   "B": 72
+  },
+  "hybrid": {
+   "A": 12,
+   "B": 72
+  }
+ },
+ "N_rest_available": {
+  "dense": {
+   "A": 44,
+   "B": 192
+  },
+  "hybrid": {
+   "A": 34,
+   "B": 192
+  }
+ },
+ "f": 0.3795623700342852,
+ "sec_per_item": {
+  "dense|A|fp16": 21.177532017230988,
+  "dense|A|w4kv4": 44.60037159919739,
+  "dense|A|w4kv2": 45.521123349666595,
+  "dense|A|knap5.155": 45.521123349666595,
+  "dense|A|grid5.155": 45.521123349666595,
+  "dense|B|fp16": 46.50903394818306,
+  "dense|B|w4kv4": 97.60395178198814,
+  "dense|B|w4kv2": 88.08697217702866,
+  "dense|B|knap5.155": 97.60395178198814,
+  "dense|B|grid5.155": 97.60395178198814,
+  "hybrid|A|fp": 27.792296230793,
+  "hybrid|A|kv4": 35.31293421983719,
+  "hybrid|A|kv2": 35.647386103868484,
+  "hybrid|B|fp": 37.45720586180687,
+  "hybrid|B|kv4": 49.89682087302208,
+  "hybrid|B|kv2": 48.52874666452408
+ },
+ "load_sec": {
+  "dense:fp16": 11.009146928787231,
+  "dense:w4kv4": 11.527770280838013,
+  "dense:w4kv2": 11.677519083023071,
+  "dense:knap5.155": 11.677519083023071,
+  "dense:grid5.155": 11.677519083023071,
+  "hybrid:fp": 3.9784886837005615,
+  "hybrid:kv4": 10.09389591217041,
+  "hybrid:kv2": 9.960535287857056
+ },
+ "missing_timing": [],
+ "P_full_gpu_h": 33.4705581371155,
+ "used_gpu_h": 0.8686355127890905,
+ "budget_gpu_h": 12.71822803848982,
+ "P_at_n_gpu_h": 12.516949967311488,
+ "unit_sec": {
+  "dense:fp16": 3698.5001034736633,
+  "dense:w4kv4": 7752.618244171143,
+  "dense:w4kv2": 7082.277489423752,
+  "dense:knap5.155": 7767.500020980835,
+  "dense:grid5.155": 7767.500020980835,
+  "hybrid:fp": 3034.404865503311,
+  "hybrid:kv4": 4026.4202094078064,
+  "hybrid:kv2": 3931.7989283800125
+ },
+ "unit_timeout": {
+  "dense:fp16": 6447,
+  "dense:w4kv4": 12528,
+  "dense:w4kv2": 11523,
+  "dense:knap5.155": 12551,
+  "dense:grid5.155": 12551,
+  "hybrid:fp": 5451,
+  "hybrid:kv4": 6939,
+  "hybrid:kv2": 6797
+ },
+ "rest_order": [
+  "dense:knap5.155",
+  "dense:grid5.155",
+  "dense:w4kv4",
+  "dense:w4kv2",
+  "hybrid:kv4",
+  "hybrid:kv2",
+  "dense:fp16",
+  "hybrid:fp"
+ ],
+ "assumed": [
+  [
+   "dense",
+   "A",
+   "knap5.155",
+   "max(w4kv4,w4kv2)"
+  ],
+  [
+   "dense",
+   "A",
+   "grid5.155",
+   "max(w4kv4,w4kv2)"
+  ],
+  [
+   "dense",
+   "B",
+   "knap5.155",
+   "max(w4kv4,w4kv2)"
+  ],
+  [
+   "dense",
+   "B",
+   "grid5.155",
+   "max(w4kv4,w4kv2)"
+  ],
+  [
+   "hybrid",
+   "A",
+   "fp",
+   "r5 discarded timing"
+  ],
+  [
+   "hybrid",
+   "B",
+   "fp",
+   "r5 discarded timing"
+  ],
+  [
+   "hybrid",
+   "A",
+   "kv2",
+   "r5 discarded timing"
+  ],
+  [
+   "hybrid",
+   "B",
+   "kv2",
+   "r5 discarded timing"
+  ],
+  [
+   "hybrid",
+   "A",
+   "kv4",
+   "r5 discarded timing"
+  ],
+  [
+   "hybrid",
+   "B",
+   "kv4",
+   "r5 discarded timing"
+  ]
+ ],
+ "written": "2026-12-10T14:08:47.088234"
+}

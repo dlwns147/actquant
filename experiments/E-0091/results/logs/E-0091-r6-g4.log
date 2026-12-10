@@ -94,3 +94,64 @@ QEFT CUDA kernel extension is not installed.
 [e93] step 3000 active 4 queue 0 maxlen 26743 tok 18001 51 tok/s
 [e93] endpoint: 3071 steps 18285 tokens 357s
 [e91] dense w4kv4 timing cell A n=8 B=8 357s
+[e93] step 500 active 8 queue 0 maxlen 7050 tok 4000 83 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 7550 tok 8000 91 tok/s
+[e93] step 1500 active 8 queue 0 maxlen 8050 tok 12000 95 tok/s
+[e93] step 2000 active 8 queue 0 maxlen 8550 tok 16000 96 tok/s
+[e93] step 2500 active 8 queue 0 maxlen 9050 tok 20000 98 tok/s
+[e93] step 3000 active 8 queue 0 maxlen 9550 tok 24000 92 tok/s
+[e93] step 3500 active 8 queue 0 maxlen 10050 tok 28000 87 tok/s
+[e93] step 4000 active 8 queue 0 maxlen 10550 tok 32000 85 tok/s
+[e93] step 4500 active 8 queue 0 maxlen 11050 tok 36000 84 tok/s
+[e93] step 5000 active 8 queue 0 maxlen 11550 tok 40000 85 tok/s
+[e93] step 5500 active 8 queue 0 maxlen 12050 tok 44000 86 tok/s
+[e93] step 6000 active 7 queue 0 maxlen 12550 tok 47947 87 tok/s
+[e93] step 6500 active 6 queue 0 maxlen 13050 tok 51034 87 tok/s
+[e93] step 7000 active 6 queue 0 maxlen 13550 tok 54034 87 tok/s
+[e93] step 7500 active 5 queue 0 maxlen 14050 tok 56862 86 tok/s
+[e93] step 8000 active 4 queue 0 maxlen 14550 tok 59218 85 tok/s
+[e93] step 8500 active 4 queue 0 maxlen 15050 tok 61218 84 tok/s
+[e93] step 9000 active 3 queue 0 maxlen 15550 tok 63064 82 tok/s
+[e93] endpoint: 9215 steps 63709 tokens 781s
+[e91] dense w4kv4 timing cell B n=8 B=8 781s
+[e91] dense w4kv4 timing finished 1150s
+[lane g4] 14:08:46 end dense:w4kv4 timing rc=0
+/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/plan6.py:55: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  unit_sec=unit, unit_timeout={u: int(1.5 * s + 900) for u, s in unit.items()}, rest_order=sorted(unit, key=lambda u: -unit[u]), assumed=[list(x) for x in ASSUMED], written=datetime.datetime.utcnow().isoformat())
+# E-0091 rev 6 plan (timing only; written 2026-12-10T14:08:47.088234 UTC)
+
+used so far (smoke + lanes) = 0.87 GPU-h; budget for the rest B = 0.9 x (15 - 0.87) = 12.72 GPU-h
+P_full (all remaining items, all arms) = 33.47 GPU-h (loads 0.023); f = 0.380
+
+| model | cell | items | timing | rest available N | rest n | sec/item per arm |
+|---|---|---|---|---|---|---|
+| dense | A | 52 | 8 | 44 | 16 | fp16 21.2, w4kv4 44.6, w4kv2 45.5, knap5.155 45.5, grid5.155 45.5 |
+| dense | B | 200 | 8 | 192 | 72 | fp16 46.5, w4kv4 97.6, w4kv2 88.1, knap5.155 97.6, grid5.155 97.6 |
+| hybrid | A | 42 | 8 | 34 | 12 | fp 27.8, kv4 35.3, kv2 35.6 |
+| hybrid | B | 200 | 8 | 192 | 72 | fp 37.5, kv4 49.9, kv2 48.5 |
+
+projected rest at n = 12.52 GPU-h; unit timeouts (s): {'dense:fp16': 6447, 'dense:w4kv4': 12528, 'dense:w4kv2': 11523, 'dense:knap5.155': 12551, 'dense:grid5.155': 12551, 'hybrid:fp': 5451, 'hybrid:kv4': 6939, 'hybrid:kv2': 6797}
+missing timing (filled with the slowest arm): []
+assumed (not measured in rev 6): [('dense', 'A', 'knap5.155', 'max(w4kv4,w4kv2)'), ('dense', 'A', 'grid5.155', 'max(w4kv4,w4kv2)'), ('dense', 'B', 'knap5.155', 'max(w4kv4,w4kv2)'), ('dense', 'B', 'grid5.155', 'max(w4kv4,w4kv2)'), ('hybrid', 'A', 'fp', 'r5 discarded timing'), ('hybrid', 'B', 'fp', 'r5 discarded timing'), ('hybrid', 'A', 'kv2', 'r5 discarded timing'), ('hybrid', 'B', 'kv2', 'r5 discarded timing'), ('hybrid', 'A', 'kv4', 'r5 discarded timing'), ('hybrid', 'B', 'kv4', 'r5 discarded timing')]
+[lane g4] 14:08:47 start dense:w4kv4 rest (timeout 12528)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91d.py", line 23, in <module>
+    n = json.load(open(f'{E91}/results/plan.json'))['n_rest']['dense']; its = [x for x in its if 8 <= x['order'] < 8 + n[x['cell']]]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/plan.json'
+[lane g4] 14:08:49 end dense:w4kv4 rest rc=1
+[lane g4] 14:08:49 start dense:w4kv2 rest (timeout 11523)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91d.py", line 23, in <module>
+    n = json.load(open(f'{E91}/results/plan.json'))['n_rest']['dense']; its = [x for x in its if 8 <= x['order'] < 8 + n[x['cell']]]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/plan.json'
+[lane g4] 14:08:50 end dense:w4kv2 rest rc=1
+[lane g4] 14:08:51 start dense:fp16 rest (timeout 6447)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0091/code/run91d.py", line 23, in <module>
+    n = json.load(open(f'{E91}/results/plan.json'))['n_rest']['dense']; its = [x for x in its if 8 <= x['order'] < 8 + n[x['cell']]]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/plan.json'
+[lane g4] 14:08:53 end dense:fp16 rest rc=1
+EXIT 1 1796911733

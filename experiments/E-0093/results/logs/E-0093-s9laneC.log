@@ -13,3 +13,65 @@ QEFT CUDA kernel extension is not installed.
 [acc] ref(e93x packed) test 2 len 60 done 235s
 [acc] ref(e93x packed) test 3 len 69 done 313s
 [acc] ref(e93x packed) test 4 len 80 done 396s
+[acc] ref(e93x packed) test 5 len 94 done 481s
+[acc] ref(e93x packed) test 6 len 136 done 561s
+[acc] ref(e93x packed) test 7 len 499 done 643s
+[e93x] step 500 active 1 queue 0 maxlen 532 tok 500 40 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1032 tok 1000 41 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 25s
+[e93x] step 500 active 1 queue 0 maxlen 550 tok 500 41 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1050 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 25s
+[e93x] step 500 active 1 queue 0 maxlen 559 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1059 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 568 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1068 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 579 tok 500 42 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1079 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 593 tok 500 40 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1093 tok 1000 41 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 25s
+[e93x] step 500 active 1 queue 0 maxlen 635 tok 500 41 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1135 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 24s
+[e93x] step 500 active 1 queue 0 maxlen 998 tok 500 41 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1498 tok 1000 42 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 25s
+[acc] mixB packed B=1 198s 8192 tokens
+[e93x] step 500 active 8 queue 0 maxlen 998 tok 4000 312 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1498 tok 8000 324 tok/s
+[e93x] endpoint: 1023 steps 8184 tokens 25s
+[acc] mixB packed B=8 25s 8192 tokens
+[e93x] step 500 active 24 queue 13 maxlen 716 tok 12000 793 tok/s
+[e93x] step 1000 active 17 queue 0 maxlen 1068 tok 22876 798 tok/s
+[e93x] step 1500 active 4 queue 0 maxlen 1214 tok 27483 678 tok/s
+[e93x] endpoint: 1807 steps 28026 tokens 48s
+[acc] mixB packed B=24 48s 28074 tokens
+[e93x] step 500 active 83 queue 0 maxlen 806 tok 56969 950 tok/s
+[e93x] step 1000 active 8 queue 0 maxlen 1306 tok 76311 937 tok/s
+[e93x] endpoint: 1215 steps 76741 tokens 86s
+[acc] mixB packed B=128 88s 76893 tokens
+[acc] mixB {"B1_vs_B8": true, "B1_vs_B24": true, "B1_vs_B128": true} [[13.953125, 0.9853515625], [6.51953125, 0.9912109375], [11.625, 0.9814453125], [4.7734375, 0.990234375], [9.078125, 0.9912109375], [7.75, 0.9921875], [13.4375, 0.982421875], [15.21484375, 0.9873046875]]
+[acc] done 1224s
+lane93s: accept mixB rc 0 2026-12-10T14:08:57+00:00
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2493  rotated 0.2493 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:00,  6.53it/s]Loading weights:   1%|          | 2/399 [00:00<01:13,  5.39it/s]Loading weights:   6%|▌         | 24/399 [00:00<00:05, 70.80it/s]Loading weights:  11%|█         | 44/399 [00:00<00:03, 108.66it/s]Loading weights:  15%|█▌        | 60/399 [00:00<00:03, 100.67it/s]Loading weights:  24%|██▎       | 94/399 [00:00<00:01, 158.89it/s]Loading weights:  29%|██▉       | 115/399 [00:00<00:01, 167.25it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:01, 158.78it/s]Loading weights:  38%|███▊      | 152/399 [00:01<00:01, 159.55it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 158.25it/s]Loading weights:  47%|████▋     | 186/399 [00:01<00:01, 154.40it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 156.26it/s]Loading weights:  55%|█████▍    | 219/399 [00:01<00:01, 156.01it/s]Loading weights:  59%|█████▉    | 237/399 [00:01<00:01, 159.11it/s]Loading weights:  65%|██████▍   | 258/399 [00:01<00:00, 173.15it/s]Loading weights:  69%|██████▉   | 276/399 [00:01<00:00, 163.57it/s]Loading weights:  76%|███████▌  | 302/399 [00:02<00:00, 184.59it/s]Loading weights:  81%|████████  | 323/399 [00:02<00:00, 191.10it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 177.94it/s]Loading weights:  91%|█████████ | 362/399 [00:02<00:00, 169.50it/s]Loading weights:  96%|█████████▌| 383/399 [00:02<00:00, 180.13it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 152.51it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 88.51it/s]pseudo weight quantization...: 19it [00:00, 94.95it/s]pseudo weight quantization...: 29it [00:00, 95.28it/s]pseudo weight quantization...: 36it [00:00, 94.01it/s]
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.02503865957260132, "tok_per_s": 958.5177645157221, "prefill_copy_s": 0.34804415702819824, "prof": {"gpu_ms_per_step": {"other": 6.02, "gemm": 13.99, "attn": 3.33}, "wall_ms_per_step": 25.03865957260132}, "peak_gib": 47.41815376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.03700745105743408, "tok_per_s": 648.518050128688, "prefill_copy_s": 1.2776129245758057, "prof": {"gpu_ms_per_step": {"other": 5.65, "gemm": 13.67, "attn": 15.14}, "wall_ms_per_step": 37.00745105743408}, "peak_gib": 47.44940376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 24, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.051068633794784546, "tok_per_s": 469.95578727330343, "prefill_copy_s": 2.511988878250122, "prof": {"gpu_ms_per_step": {"other": 5.64, "gemm": 13.67, "attn": 29.11}, "wall_ms_per_step": 51.068633794784546}, "peak_gib": 47.48065376281738}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 1024, "Tmax": 16640, "sec_per_step": 0.05051765590906143, "tok_per_s": 1266.8838022731813, "prefill_copy_s": 0.41456103324890137, "prof": {"gpu_ms_per_step": {"other": 12.45, "gemm": 27.6, "attn": 6.09}, "wall_ms_per_step": 50.51765590906143}, "peak_gib": 68.67070484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 8192, "Tmax": 16640, "sec_per_step": 0.08334337919950485, "tok_per_s": 767.9074284568993, "prefill_copy_s": 1.39186429977417, "prof": {"gpu_ms_per_step": {"other": 12.42, "gemm": 27.46, "attn": 37.95}, "wall_ms_per_step": 83.34337919950485}, "peak_gib": 68.73320484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 64, "ctx": 16384, "Tmax": 16640, "sec_per_step": 0.1193370372056961, "tok_per_s": 536.2962035808376, "prefill_copy_s": 2.621859312057495, "prof": {"gpu_ms_per_step": {"other": 12.43, "gemm": 27.45, "attn": 74.99}, "wall_ms_per_step": 119.3370372056961}, "peak_gib": 68.79570484161377}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 1024, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 8192, "Tmax": 16640, "error": "OOM"}
+[bench] {"engine": "e93s", "cfg": "mixB", "B": 128, "ctx": 16384, "Tmax": 16640, "error": "OOM"}
+lane93s: bench rc 0
+EXIT 0 1796911800

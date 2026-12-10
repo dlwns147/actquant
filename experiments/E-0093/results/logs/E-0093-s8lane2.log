@@ -98,3 +98,12 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e93h] calls 8000 1395s
 [acc8] EnginePK B=1 wall 1427s calls 8184
 [acc8] pk vs ref [(2, 6.1719), (26, 8.5625), (5, 6.4863), (187, 12.5781), (77, 13.9062), (35, 7.7344), (56, 11.8594), (1, 5.4375)]
+[e93h] calls 500 188s
+[e93h] calls 1000 363s
+[acc8] EnginePK B=8 wall 374s calls 1023
+[acc8] B 8 True
+[e93h] calls 500 265s
+[e93h] calls 1000 427s
+[acc8] EnginePK B=24 wall 459s calls 1189
+[acc8] B 24 True
+[e93h] calls 500 149s

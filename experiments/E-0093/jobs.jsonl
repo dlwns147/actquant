@@ -61,3 +61,4 @@
 {"run_id": "E-0093-s9laneC", "event": "submitted", "pid": 591781, "host": "163f1ef530de"}
 {"run_id": "E-0093-s8wf", "exp": "E-0093", "event": "launch", "launched": "2026-12-10T13:53:59+00:00", "where": "local:gpu-any-empty", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0|1|2|3|4|5|6|7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s8wf.log", "cmd": "bash $E93/code/lane93hp_wf.sh", "code_rev": "1bc4b8f93dccf368", "status": "running"}
 {"run_id": "E-0093-s8wf", "event": "submitted", "pid": 592748, "host": "163f1ef530de"}
+{"run_id": "E-0093-s9laneC", "status": "done", "rc": 0, "start": 1796910508, "end": 1796911800}

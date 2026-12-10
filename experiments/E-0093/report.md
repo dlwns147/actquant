@@ -1,6 +1,153 @@
-status: running        # call 5 (step 8): engine93hp = code/hyb93hp.py (packed W4 + packed Hadamard KIVI 2/4 + batch-invariant hybrid decode). PASSED: storage bit-identical to fq (tiny + Qwen3.5-4B); tiny model CPU + CUDA: packed = rotated fake within 0.03 logits with no divergence, bitwise B 1 = 8 = 24 (kv2p, kv4); CUDA graph captured + bitwise for kv4, capture FAILS under PACE48. Qwen3.5-4B packed vs fake diverges early, but the two use DIFFERENT W4 sets (E-0080 packed = AWQ+GPTQ, E-0090 fake = AWQ-only), so that gap is confounded; same-weights rerun queued (E-0093-s8wf). Lanes running: E-0093-s8lane2 (gpu2: B 8/24, graph, kv4, benches), E-0093-s8wf (after it). Packed KV3 and packed PACE state NOT done.
+status: running        # call 7 (step 9, speed): engine93s (code/engine93s.py) = new packed split-KV tensor-core kernel + CUDA graphs. Bitwise batch invariance PASS (mixA and mixB, B 1 / 8 / 24 / 128, 8 x 1024 steps). Logits differ from engine93x at the bf16-noise level (attributed to the kernel's accumulation order: old kernel in the new engine = bitwise engine93x). 16K speed vs engine93x: KV2 5.6 / 6.3 / 6.2x (B 24 / 64 / 128), KV4 5.3 / 5.8x, mixB 4.7 / 5.2x (B 24 / 64). Other E-0093 lanes (s7lane2, s8) are from earlier calls.
 
 # Report E-0093
+
+## Step 9 (speed) — call 7 (exec_7, user 12-10 "why is everything so slow")
+New files: `code/engine93s.py` (engine; subclass of engine93x.Engine, packed mode only; engine93x.py untouched), `code/kunit93s.py`, `code/sweep93s.py`, `code/bench93s.py`, `code/accept93s.py`, `code/attrib93s.py`, `code/table93s.py`, `code/lane93s.sh`. Results in `results/s9/`. GPU 5 only (GPU 6 turned out to be held by E-0095 awqclip95, see Jobs).
+
+### (a) Profile: where engine93x's decode step went
+torch.profiler GPU time per step vs wall time (`results/s9/bench_smoke.json`, B = 24, ctx 1K, w4kv2), plus kernel timing at 16K (`results/s9/kunit93s.log`):
+| | wall ms/step | GPU attn | GPU GEMM | GPU other | Python / launch (wall − GPU) |
+|---|---|---|---|---|---|
+| engine93x, B 24, 1K | 86.4 | 17.2 | 14.3 | 5.4 | ≈ 49 |
+| engine93s no graphs, B 24, 1K | 143.1 | 2.6 | 14.0 | 6.2 | ≈ 120 |
+| engine93s graphs, B 24, 1K | 24.7 | 2.6 | 14.0 | 6.0 | ≈ 2 |
+- At 16K the old attention kernel alone takes 8.25 ms per layer per 32-row slice (KV2), i.e. 297 ms per slice-step over 36 layers. It reads ≈ 36 GB/s, 2 % of the 1.6 TB/s bandwidth. That is the 16K slowness: at B = 64, 16K the step was 604 ms, of which ≈ 594 ms was attention.
+- Cause, found by sweeping (`results/s9/sweep93s.log`, `sweep93s_v2.log`): the kernel is latency-bound, not FLOP- or bandwidth-bound. Its packed K words were gathered one element at a time from channel-strided addresses, and its 16-row IEEE-FMA dots ran four times per tile. Time did not depend on the bit width (2 / 3 / 4 bits took the same time).
+- At short context the cost was Python: engine93x re-sliced 10 buffer lists per layer (≈ 13,000 tensor views per 32-row slice-step), plus ≈ 200 small launches per layer.
+
+### (b) New attention kernel `_attn_s` (engine93s.py)
+- **Split and combine unchanged in kind.** One CTA per (row, kv head, 512-token chunk at absolute positions). The BN-token loop starts at the chunk start, and a sequential combine runs over the row's own chunks (stored for G = 4 heads, not 16 padded rows). Nothing depends on B, other rows or T.
+- **Tensor-core dots with a hi / lo split** (bf16 MMA, fp32 accumulate):
+  - **Query tile.** One [16, D] query tile holds q (bf16, exact) | hi(qr) | lo(qr) | 0, where qr = q·H in fp32. ONE dot scores a mixed fp / packed key tile. The key tile is exact in bf16: raw K, or the dequantized code bf16(bf16(code·s)+mn).
+  - **P·V.** It is likewise ONE dot of the [16, BN] tile hi(p_fp) | lo(p_fp) | hi(p_q) | lo(p_q) against the mixed V tile.
+  - **GQA.** The 4 query heads of a KV head share each tile.
+- **Loads.**
+  - 2 / 4 / 8-bit K and V load whole packed words and unpack them in registers. K tile is [D, BN] with tokens fastest.
+  - Group-128 scales load once per tile (one group per channel).
+  - 3-bit stays a per-token gather (10 codes per word do not tile to a power of two).
+  - Tiles that lie wholly in the packed region skip the sink / ring loads.
+  - Base pointers are scalar int64, offsets int32.
+- **Tile choice (per layer, compile-time, from `sweep93s_pairs.log`).**
+  - BN = 64, 4 warps, 1 stage by default.
+  - BN = 128 for layers with a 3-bit K or V, unless K is 8-bit. A K-8 layer at BN 128 spills: 11.3 ms instead of 1.1 ms per layer. This was the cause of mixB's slow first bench, fixed after it (see below).
+- **Kernel test (`results/s9/kunit93s.json`, random packed buffers, 32 rows, lens 1 … 16.9K).**
+  - New vs old kernel: max abs diff 5e-6 … 2.6e-5 (relative to max |out|: 1.2e-6 … 6.8e-6) for (K, V) bits (2,2) (3,3) (4,4) (8,2) (2,8) (4,3). No NaN.
+  - Batch invariance: row alone vs in batch, and row with every other row's data / length / query changed, are **bitwise equal in all 6 bit pairs**.
+- **Kernel speed, one layer, 32 rows, 16K:**
+
+  | bits (K, V) | old kernel | new kernel | speedup | KV read |
+  |---|---|---|---|---|
+  | 2 / 2 | 8.25 ms | 0.78 ms | 10.6× | 388 GB/s |
+  | 4 / 4 | 8.62 ms | 0.93 ms | 9.2× | 610 GB/s |
+  | 3 / 3 | 8.01 ms | 1.24 ms | 6.4× | 351 GB/s |
+
+### (c) CUDA graphs
+- **What is captured.** One captured decode step per 32-row slice (static token / length buffers; attention over a fixed NCH = Tmax / 512 grid, and chunks beyond a row's length exit at once).
+- **Inside the graph.**
+  - Sink writes (torch.where on the old value).
+  - Ring writes.
+  - The per-step V quantization, on all MF rows. It is row-independent; positions a row does not use (pad rows, positions < sink) are never read.
+- **Outside the graph.** K group quantization runs eagerly after the replay, only for rows that reach a multiple of 128. Legal: layer l's new K group is first read at the next step.
+- **Buffers.** `alloc` rounds the row count up to a multiple of 32, so pad rows have storage.
+- **Result.** At B = 24, 1K the wall time drops 143 → 24.7 ms per step, with GPU time ≈ wall time.
+
+### (d) W4 weights: kept dequantized bf16 (not done)
+- A packed W4A16 GEMM would be a new kernel, and its split-K / tile choice would have to be pinned so MF-row results stay fixed. That is not done in this call.
+- After (b) + (c), GEMM is 13.7 ms of a 42 ms step at B 24, 16K, and 27–55 ms at B 64 / 128. This is the bf16 weights read once per 32-row slice (16 GB at about 1.2 TB/s).
+- A W4 GEMM would cut that read by about 4×. MF = 64 instead of 32 would halve it, but would break bitwise equality with engine93x's dense ops. It is the next lever, once attention at 16K is no longer dominant.
+
+### Acceptance
+- **Attribution (`results/s9/attrib93s.json`).** mixA, B = 1, a 300-token prompt, 96 steps forced to engine93x's tokens.
+  - engine93s's graph body with engine93x's OLD kernel equals engine93x **bitwise on 96 / 96 steps**. So graphs, padding, in-graph V quantization and deferred K quantization change nothing.
+  - With the new kernel: no step is bitwise equal after the prefill step. Max |logit diff| is 0.125 at the first decode step, 0.16–0.31 after, with argmax agreement 96 / 96.
+  - No graphs vs graphs (new kernel): bitwise equal on all steps.
+  - So the whole gap is the new kernel's accumulation order (≈ 1e-6 relative at the attention output), amplified by bf16 rounding through 36 layers.
+- **mixA (`results/s9/mixA_summary.json`, `mixA_steps.json`).** 8 MATH prompts (33 … 499 tokens), 1,024 greedy tokens each.
+  - Reference: engine93x packed at B = 1. Tested: engine93s, forced to the reference tokens. In the JSON, keys named "fake" mean the engine93x packed reference.
+  - **Batch invariance: B1 vs B8, B1 vs B24 and B1 vs B128 are bitwise equal on all 8 × 1,024 steps** (B = 24 / 128 with refilled fillers, rows finishing, moving and refilling).
+  - Gap of engine93s B = 1 to engine93x B = 1, per prompt:
+
+    | prompt length | 33 | 51 | 60 | 69 | 80 | 94 | 136 | 499 |
+    |---|---|---|---|---|---|---|---|---|
+    | max logit gap | 6.16 | 18.28 | 6.56 | 6.41 | 8.25 | 20.73 | 22.56 | 13.62 |
+    | median logit gap | 0.56 | 0.63 | 0.66 | 0.75 | 0.50 | 0.56 | 0.75 | 0.88 |
+    | argmax agree | 98.7 % | 99.0 % | 98.8 % | 99.4 % | 98.0 % | 98.2 % | 97.8 % | 97.6 % |
+
+    - Disagreements fall at near-ties: the reference's top-1 margin at the disagreeing steps is 0.0–0.75 in 117 of the 119 listed (the summary lists up to 20 per prompt); the largest is 2.0.
+    - **The same size as step 6's engine93x-vs-fake gap**: max 4.3–27.2, median 0.50–0.75, argmax 97.7–99.3 %.
+    - The max gaps come from steps after the KV codes have drifted: teacher forcing keeps the tokens, not the stored codes. Code flips at rounding boundaries then grow the gap.
+  - NaN: none in either path.
+- **mixB (3-bit layers and 8-bit layers; rerun after the tile fix, `results/s9/mixB_summary.json`).**
+  - **Bitwise B1 vs B8 / B24 / B128 on all 8 × 1,024 steps.**
+  - Gap to engine93x, per prompt:
+
+    | prompt length | 33 | 51 | 60 | 69 | 80 | 94 | 136 | 499 |
+    |---|---|---|---|---|---|---|---|---|
+    | max logit gap | 13.95 | 6.52 | 11.62 | 4.77 | 9.08 | 7.75 | 13.44 | 15.21 |
+    | median logit gap | 0.50 | 0.54 | 0.53 | 0.73 | 0.50 | 0.50 | 0.52 | 0.75 |
+    | argmax agree | 98.5 % | 99.1 % | 98.1 % | 99.0 % | 99.1 % | 99.2 % | 98.2 % | 98.7 % |
+
+  - Reference margins at the disagreements: 0–0.75.
+  - Step 6's engine93x-vs-fake gap for the same cfg: max 6.0–17.2, median 0.50–0.72, argmax 97.7–99.1 %.
+  - No NaN.
+
+### Speed (`results/s9/table.md`; Tmax = 16,640 buffers, 32 timed steps after 8 warm-up, GPU 5)
+| engine | cfg | B | ctx | tok/s | ms/step | GPU ms/step attn / gemm / other | KV GB/step | KV GB/s (attn) | e93x tok/s | x e93x | peak GiB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| e93s | w4kv2 | 24 | 1024 | 997 | 24.1 | 2.63 / 13.95 / 6.0 | 0.51 | 194 | 329 | 3.0 | 33.8 |
+| e93s | w4kv2 | 24 | 8192 | 740 | 32.4 | 10.74 / 13.76 / 5.63 | 4.08 | 380 | 181 | 4.1 | 33.8 |
+| e93s | w4kv2 | 24 | 16384 | 566 | 42.4 | 20.57 / 13.7 / 5.62 | 8.15 | 396 | 101 | 5.6 | 33.8 |
+| e93s | w4kv2 | 64 | 1024 | 1254 | 51.0 | 4.7 / 27.5 / 12.35 | 1.36 | 289 | 453 | 2.8 | 46.0 |
+| e93s | w4kv2 | 64 | 8192 | 899 | 71.2 | 26.49 / 27.54 / 12.36 | 10.87 | 410 | 197 | 4.6 | 46.0 |
+| e93s | w4kv2 | 64 | 16384 | 666 | 96.0 | 52.26 / 27.5 / 12.34 | 21.74 | 416 | 106 | 6.3 | 46.1 |
+| e93s | w4kv2 | 128 | 1024 | 1299 | 98.5 | 8.0 / 55.22 / 24.23 | 2.72 | 340 | 420 | 3.1 | 70.3 |
+| e93s | w4kv2 | 128 | 8192 | 885 | 144.6 | 51.84 / 54.97 / 23.63 | 21.74 | 419 | 201 | 4.4 | 70.4 |
+| e93s | w4kv2 | 128 | 16384 | 667 | 192.0 | 103.24 / 54.89 / 23.63 | 43.49 | 421 | 107 | 6.2 | 70.5 |
+| e93s | w4kv4 | 24 | 1024 | 943 | 25.4 | 2.76 / 13.77 / 5.77 | 0.96 | 349 | 345 | 2.7 | 48.4 |
+| e93s | w4kv4 | 24 | 8192 | 697 | 34.4 | 12.87 / 13.59 / 5.62 | 7.70 | 598 | 173 | 4.0 | 48.4 |
+| e93s | w4kv4 | 24 | 16384 | 515 | 46.6 | 24.76 / 13.59 / 5.62 | 15.40 | 622 | 97 | 5.3 | 48.4 |
+| e93s | w4kv4 | 64 | 1024 | 1229 | 52.1 | 5.18 / 27.65 / 12.65 | 2.57 | 496 | 465 | 2.6 | 69.8 |
+| e93s | w4kv4 | 64 | 8192 | 833 | 76.8 | 32.29 / 27.29 / 12.32 | 20.54 | 636 | 190 | 4.4 | 69.9 |
+| e93s | w4kv4 | 64 | 16384 | 594 | 107.8 | 64.04 / 27.3 / 12.31 | 41.07 | 641 | 102 | 5.8 | 69.9 |
+| e93s | w4kv4 | 128 | 1024 | OOM | | | | | | | |
+| e93s | w4kv4 | 128 | 8192 | OOM | | | | | | | |
+| e93s | w4kv4 | 128 | 16384 | OOM | | | | | | | |
+| e85 | w4kv2 | 24 | 1024 | 467 | 51.4 | - / 18.08 / 5.06 |  |  | 329 | 1.4 | 71.4 |
+| e85 | w4kv2 | 24 | 8192 | 407 | 59.0 | - / 47.33 / 4.77 |  |  | 181 | 2.2 | 73.1 |
+| e85 | w4kv2 | 24 | 16384 | 260 | 92.2 | - / 81.23 / 4.78 |  |  | 101 | 2.6 | 75.0 |
+| e85 | w4kv2 | 64 | 1024 | OOM | | | | | | | |
+| e85 | w4kv2 | 64 | 8192 | OOM | | | | | | | |
+| e85 | w4kv2 | 64 | 16384 | OOM | | | | | | | |
+| e93s | mixB | 24 | 1024 | 959 | 25.0 | 3.33 / 13.99 / 6.02 | 0.92 | 278 | 327 | 2.9 | 47.4 |
+| e93s | mixB | 24 | 8192 | 649 | 37.0 | 15.14 / 13.67 / 5.65 | 7.40 | 489 | 178 | 3.6 | 47.4 |
+| e93s | mixB | 24 | 16384 | 470 | 51.1 | 29.11 / 13.67 / 5.64 | 14.80 | 508 | 100 | 4.7 | 47.5 |
+| e93s | mixB | 64 | 1024 | 1267 | 50.5 | 6.09 / 27.6 / 12.45 | 2.47 | 405 | 386 | 3.3 | 68.7 |
+| e93s | mixB | 64 | 8192 | 768 | 83.3 | 37.95 / 27.46 / 12.42 | 19.73 | 520 | 194 | 4.0 | 68.7 |
+| e93s | mixB | 64 | 16384 | 536 | 119.3 | 74.99 / 27.45 / 12.43 | 39.46 | 526 | 103 | 5.2 | 68.8 |
+| e93s | mixB | 128 | 1024 | OOM | | | | | | | |
+| e93s | mixB | 128 | 8192 | OOM | | | | | | | |
+| e93s | mixB | 128 | 16384 | OOM | | | | | | | |
+
+(The mixB rows are from the rerun after the tile fix, `bench93s_mixB.json`. Before the fix, mixB got 248 / 267 tok/s at 16K, B 24 / 64, i.e. 2.5×, `bench93s.json`: K-8 / V-3 layers ran BN 128 and spilled.)
+- **Target ≥ 5× engine93x at 16K: met for KV2 (5.6 / 6.3 / 6.2× at B 24 / 64 / 128) and KV4 (5.3 / 5.8× at B 24 / 64). mixB (3-bit + 8-bit layers): 5.2× at B 64 but 4.7× at B 24, just below target.** The 3-bit layers still use the per-token gather (1.24 ms vs 0.78 ms per layer for KV2); a slot-space 3-bit tile is the next step there.**
+- Achieved KV bandwidth in attention is ≈ 400 GB/s for KV2 and ≈ 620–640 GB/s for KV4 at 8–16K, i.e. 25–40 % of 1.6 TB/s.
+- **vs engine85 fake (w4kv2):** engine93s is 566 vs 260 tok/s at B 24, 16K (2.2×), and 997 vs 467 at 1K. engine85 cannot run B = 64 at Tmax 16,640 (OOM; bf16 KV). engine93s runs B = 128 KV2 in 70 GB at 667 tok/s.
+- B = 128 with KV4 / mixB is OOM at a 16K cap, for both engines (KV memory; not a regression).
+- In the e85 rows of the table, the "x e93x" column is engine85 / engine93x. engine85's SDPA kernels are counted under "gemm" by the name classifier.
+
+### How to use it
+`import engine93s as S; X.set_kv_bits(model, kb, vb); eng = S.Engine(model); eng.alloc(B, Tmax); eng.run(items, cap, greedy, seed, on_done)`. Same API as engine93x.Engine in packed mode. `S.Engine(model, graphs=False)` gives the same bits without graphs.
+
+### Jobs (this call; GPU 5 only)
+- E-0093-s9kunit, s9sweep, s9attrib: foreground.
+- E-0093-s9laneA: pid 586477; mixA acceptance + bench; done, rc 0.
+- E-0093-s9laneB: on GPU 6, killed after 40 s by its pid, because GPU 6 was already held by E-0095 awqclip95 (pid 585868, 20 GB). Never co-locate.
+- E-0093-s9laneB2: never started, see the note in jobs.jsonl. Its waiter polled a zombie pid; it was killed.
+- E-0093-s9laneC: mixB acceptance + mixB bench after the tile fix; done, rc 0.
+- GPU-h this call: ≈ 1.3 (GPU 5: laneA 0.55, laneC 0.45, foreground tests / sweeps / attribution ≈ 0.3); cap 6.
+
+Code hash (sha256 of the sorted code/ file hashes; code/__pycache__/k93.cpython-312.pyc belongs to another lane and is included): `fff883859f2706489be712dc63f610e534cb2bc7295e73f2ca0743bdfe86a104`.
 
 ## Call 6 (fix round for call 4's lane E-0093-s7lane; GPU 1)
 - **Cause of the s7lane failure**: `hyb93b.py` exec'd engine93's kernel text; Triton refuses `@jit` from a string.
@@ -314,6 +461,16 @@ CUDA_VISIBLE_DEVICES=<g> bash -c "source experiments/E-0090/code/env.sh; python 
 GPU 5 (the only GPU assigned) was not empty at the check. It had 75.3 GB used by the three E-0093 acceptance jobs (pids 527326 / 527488 / 527406) **and E-0091's run5d smoke (pid 530355, started 10:49)**. The brief says to stop if E-0091 has started on GPU 5, so nothing was launched. Details and what unblocks it: `results/probes/p2.md` (an empty GPU for about 1 GPU-h).
 
 ## Calls
+- 2026-12-10 · call 7 (exec_7, step 9 speed).
+  - Wrote `code/engine93s.py`, `code/kunit93s.py`, `code/sweep93s.py`, `code/bench93s.py`, `code/accept93s.py`, `code/attrib93s.py`, `code/table93s.py` and `code/lane93s.sh`.
+  - Results: `results/s9/*`, logs `results/logs/E-0093-s9lane{A,B,B2,C}.log`; `jobs.jsonl` and `report.md` updated.
+  - Nothing outside experiments/E-0093 changed; engine93x.py is untouched.
+  - GPU-h ≈ 1.3 (GPU 5).
+  - The brief's rule text names E-0086; I followed "This call" (E-0093).
+  - `engine93s.py` was edited twice while lane A ran:
+    - an `oldk` attribution flag, off by default;
+    - the BN rule for K8 + 3-bit layers.
+    Lane A had already imported the module. Neither edit changes a mixA layer (mixA has no 3-bit layer). The mixB results come from lane C, on the final code.
 - 2026-12-10 · call 5 (exec_5, step 8): wrote `code/hyb93hp.py`, `code/accept93hp.py`, `code/bench93hp.py`, `code/lane93hp.sh`, `code/accept93hp_wf.py`, `code/lane93hp_wf.sh`, `code/k93.py`; edited `code/hyb93b.py` (Triton kernels imported from k93.py; s7lane had already failed); ran CPU tiny tests (`results/s8/tiny_cpu_{kv2p,kv4}.{json,log}`); launched detached lanes E-0093-s8lane (failed rc 2, Triton/exec), E-0093-s8lane2 and E-0093-s8wf (jobs.jsonl launch / submitted lines). Nothing outside experiments/E-0093 changed. GPU-h used by the end of this call ≈ 0.75 (s8lane2 on gpu2 since 13:18 UTC); lane estimate ≈ 3 in all, cap 4. Code hashes (16 hex) at launch: s8lane 618138833b956821, s8lane2 7feef7f2f8fbe993, s8wf 1bc4b8f93dccf368 (s8wf only added new files).
 - 2026-12-10 · call 4 (exec_4, step 7): wrote `code/hyb93b.py`, `code/accept93h.py`, `code/bench93h.py`, `code/run93h.py`, `code/lane93h.sh`; ran the CPU tests (`results/s7/*.json`, `results/logs/s7_*.log`); launched the detached lane E-0093-s7lane (jobs.jsonl launch / submitted / note lines). Nothing outside experiments/E-0093 changed. GPU-h used in this call: 0 (lane estimate ≈ 1). Code hash `88cdae9453478f0521e19c115acfbfc01638369749cdcd4dd20ca6cd851e5df3` (the lane's launch line says 31a15c82…; accept93h.py got a CPU-only branch and run93h.py was added before the lane reached python, recorded in a jobs.jsonl note line).
 - 2026-12-10 · call 3 (exec_3, step 6).
@@ -366,6 +523,11 @@ Per row (sequence length / pad count) and per tensor in the tables above. No gen
 - 2026-12-10 · call 6 (exec_6): fixed the Triton launch for head_dim 256 (`code/k93.py` num_stages=1), made `code/lane93h.sh` take its GPU from G_ASSIGNED, killed s7lane2 by pid, launched E-0093-s7lane3 on GPU 1; edited jobs.jsonl (append only), report.md.
 
 ## Cleanup
+- Call 7:
+  - Deleted: `code/__pycache__/accept93x_cfgs.cpython-312.pyc` (< 1 KB, written by my first table93s run) and the session scratchpad (pid files, report draft).
+  - `results/s9/bench_smoke.{json,log}` stay: they hold the (a) profile.
+  - Kept: `results/s9/*` (cited) and `/SSD/actquant_rloop/E-0093/triton` (Triton cache, used by other E-0093 lanes).
+  - No background process of this call remains: lanes A and C exited; lane B / B2 were killed by their pids.
 - Call 5: deleted nothing. `code/__pycache__` (2 files) was written by the lanes' imports and is left while they run (delete after they end); the E-0080 extension build cache `~/.cache/e80_packed` already existed and is shared). The CPU tiny kv4 48-token run was stopped by the background time limit; its log was overwritten by the 32-token rerun. Kept: `results/s8/*` (cited). Left running on purpose: E-0093-s8lane2 (pid 578054) and E-0093-s8wf (pid 592748, waits for s8lane2).
 - Call 4: deleted `code/__pycache__` (py_compile output, < 100 KB). The first CPU tiny run (full 2560-hidden tiny model, too slow) was killed by its pid; its log was overwritten by the rerun. Kept: results/s7 JSONs and logs (cited). Left running on purpose: E-0093-s7lane (waits for an empty GPU), E-0093-lane, E-0093-s6lane.
 - Call 3: deleted nothing. No temporary files were made: runs used PYTHONDONTWRITEBYTECODE, and the interpreter run wrote no cache. Kept the CPU test logs and JSONs (cited above). Left running on purpose: lane E-0093-s6lane (pid 538128). It holds no GPU until one is empty, and it writes `results/s6/`.
