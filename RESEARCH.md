@@ -37,8 +37,6 @@ Updated: 2026-12-09 20:20
 - E-0080: measured packed peak; KV saving real only with chunked prefill; progressive = KV2 at long input. E-0079: C-0160 dropped; KV3 costs 1/8 of KV2 on fixed text.
 - E-0074 (C-0157 parked): protect slow-tau heads (.16 over fast); weight-only tau suffices.
 - E-0076 (user W2/W3, 4B nothink): W2 collapses under every quantizer (0-.18); W3-AutoRound .84 vs W4 .867.
-- E-0075 (C-0158 parked): second-order error model predicts held-out loss no better than GGA diagonal.
-- E-0073 (C-0156 parked): stop-position score fails; whole-trace dNLL ranks cap rates (rho .77-.93).
 - E-0072 (C-0155 parked): uniform 6-7 b state collapses (rtn6 .05, weyl7 .39); anchored scale -> 0; mixed per-head
   4.75-6.4 b reaches fp — head allocation > average width.
 - Gates today: ~30 candidates, adopted C-0151, C-0153..C-0158 (+ merges); PM-KVQ / length-prediction / dense
