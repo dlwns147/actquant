@@ -112,3 +112,21 @@ Downloading setuptools (1.0MiB)
  Downloaded nvidia-cuda-cupti
  Downloaded transformers
  Downloaded numpy
+ Downloaded pynvvideocodec
+ Downloaded nccl-extensions
+ Downloaded z3-solver
+ Downloaded nvidia-cudnn-frontend
+ Downloaded nvidia-cuda-nvcc
+ Downloaded nvidia-nvjitlink
+ Downloaded tilelang
+ Downloaded llvmlite
+ Downloaded nvidia-curand
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-nvvm
+ Downloaded opencv-python-headless
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-cutlass-dsl-libs-cu13
+ Downloaded nvidia-cutlass-dsl-libs-cu12
+ Downloaded tokenspeed-triton
+ Downloaded flashinfer-python
+ Downloaded nvidia-cusparse

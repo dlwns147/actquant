@@ -32,20 +32,24 @@ part failed. Hybrid support is a separate step after dense.
   prefill and incremental decode in both; at one token before, at and after each K and V transition (residual flush,
   V pop), for a group spanning two pages and a mixed-bit layer map, the logical K / V slots read by attention are
   compared. Gate per arm: equal at storage precision (bitwise equal codes and scales, dequantized max abs <= 1 BF16 ulp).
-  The hook must be able to rewrite earlier physical slots of the right request; shown on one replayed request.
+  The replay runs two interleaved requests with staggered flushes under the timed configuration (same batching and
+  page-sharing policy); at each rewrite both requests' attention-visible slots match their own HF references,
+  including the request whose cache must stay unchanged.
 - Engine controls (issue 2): one frozen effective W4 weight set loaded by both engines (checked: same dequantized
   tensors). On the same forced token histories (FP traces, 50 prefixes, half of them past >= 2 flushes): per-token
   KL(HF || vLLM) over the vocabulary, mean per prefix, for KV16 (engine control), codec enabled, and a deliberately
   wrong codec (hook off on a KV2 arm). Pass: codec-enabled KL <= max(2 x KV16 control, KV16 control + 1e-3) and the
-  wrong codec separated from it (its KL >= 10 x the codec-enabled KL); if they overlap, the direct cache check decides.
+  wrong codec separated from it (its KL >= 10 x the codec-enabled KL); the KL ceiling applies to every enabled arm on its
+  own (above it = fail, even with an exact replay); the direct cache check only resolves the 10x separation criterion.
   Greedy first-divergence positions and the top-2 margin there are reported, not gated.
 - Long generation (issue 3): E-0085's 100 MATH ids, its prompt template, sampler (T .6, top-p .95, top-k 20), per-item
   seeds (engines cannot share RNG streams, so the comparison is distributional), 16K cap, same grader; W4+KV2 dense
-  in vLLM vs E-0085's HF rows. Paired by item: accuracy change and cap-rate change, each 95% bootstrap interval inside
-  [-5, +5] points (inclusive) -> pass; an interval crossing a margin -> undecided; correctness flips in both directions,
+  in vLLM vs E-0085's HF rows. Paired by item: accuracy change and cap-rate change, each a 95% interval from inverting a
+  finite-sample paired test on gains / losses / ties, both endpoints inside [-5, +5] points (inclusive) -> pass; an interval crossing a margin -> undecided; correctness flips in both directions,
   lengths and stop reasons reported.
 - Speed (issue 4): the same 100 items, same GPU type, same memory ceiling (the co-location cap), each engine at its
   best fitting batch; total GPU-s, generated tokens, lengths, cap hits. Adopt an arm only if its vLLM speed >= 3x the
   HF engine on this workload. Budget: if the full set does not fit 8 GPU-h, the first 50 ids for both engines.
 - Adoption: per arm, only when all four checks pass; otherwise the report names the failed one.
 Review 1: issues 1-4 accepted.
+Review 2: issues 1-3 accepted (finite-sample paired interval; per-arm KL ceiling not waivable; two-request replay).

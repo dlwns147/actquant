@@ -1,7 +1,7 @@
 # E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV path (engineering feasibility)
 kind: feasibility / engineering (no win / kill predictions). User 2026-12-10 (D-053): long output must be fast, without
 reducing generation. Where: separate venv on /SSD (vLLM is not installed; the project torch 2.11 / transformers 5.26
-env stays untouched); GPU time only for validation, co-located under a memory cap; <= 4 GPU-h.
+env stays untouched); GPU time only for validation, co-located under a memory cap; <= 8 GPU-h.
 
 ## Why
 Every long-generation arm costs ~4 GPU-h per 200 MATH items in the HF engine (E-0087: 66-75 GPU-s per item for the
@@ -26,3 +26,26 @@ Adopted as the evaluation engine for later runs (dense first) if: (a) KL at one 
 BF16 engine difference, (b) BF16 first-divergence no earlier than the HF engine's own seed-to-seed run-to-run noise
 allows, (c) W4+KV2 accuracy within the E-0085 paired interval, and speed-up >= 3x. Otherwise the report says which
 part failed. Hybrid support is a separate step after dense.
+
+## Revision after review 1 (replaces Steps 3-4 and Use where they differ)
+- Codec correctness (issue 1): the project HF KIVI codec is the numerical reference. Identical K / V inputs go through
+  prefill and incremental decode in both; at one token before, at and after each K and V transition (residual flush,
+  V pop), for a group spanning two pages and a mixed-bit layer map, the logical K / V slots read by attention are
+  compared. Gate per arm: equal at storage precision (bitwise equal codes and scales, dequantized max abs <= 1 BF16 ulp).
+  The hook must be able to rewrite earlier physical slots of the right request; shown on one replayed request.
+- Engine controls (issue 2): one frozen effective W4 weight set loaded by both engines (checked: same dequantized
+  tensors). On the same forced token histories (FP traces, 50 prefixes, half of them past >= 2 flushes): per-token
+  KL(HF || vLLM) over the vocabulary, mean per prefix, for KV16 (engine control), codec enabled, and a deliberately
+  wrong codec (hook off on a KV2 arm). Pass: codec-enabled KL <= max(2 x KV16 control, KV16 control + 1e-3) and the
+  wrong codec separated from it (its KL >= 10 x the codec-enabled KL); if they overlap, the direct cache check decides.
+  Greedy first-divergence positions and the top-2 margin there are reported, not gated.
+- Long generation (issue 3): E-0085's 100 MATH ids, its prompt template, sampler (T .6, top-p .95, top-k 20), per-item
+  seeds (engines cannot share RNG streams, so the comparison is distributional), 16K cap, same grader; W4+KV2 dense
+  in vLLM vs E-0085's HF rows. Paired by item: accuracy change and cap-rate change, each 95% bootstrap interval inside
+  [-5, +5] points (inclusive) -> pass; an interval crossing a margin -> undecided; correctness flips in both directions,
+  lengths and stop reasons reported.
+- Speed (issue 4): the same 100 items, same GPU type, same memory ceiling (the co-location cap), each engine at its
+  best fitting batch; total GPU-s, generated tokens, lengths, cap hits. Adopt an arm only if its vLLM speed >= 3x the
+  HF engine on this workload. Budget: if the full set does not fit 8 GPU-h, the first 50 ids for both engines.
+- Adoption: per arm, only when all four checks pass; otherwise the report names the failed one.
+Review 1: issues 1-4 accepted.
