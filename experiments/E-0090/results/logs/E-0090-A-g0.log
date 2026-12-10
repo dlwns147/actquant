@@ -91,3 +91,18 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e90] kv4 s2 step 0 1s unfinished 50
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e90] kv4 s2 step 2000 129s unfinished 50
+[e90] kv4 s2 step 4000 268s unfinished 49
+[e90] kv4 s2 step 6000 427s unfinished 46
+[e90] kv4 s2 step 8000 599s unfinished 44
+[e90] kv4 s2 step 10000 785s unfinished 43
+[e90] kv4 s2 step 12000 985s unfinished 43
+[e90] kv4 s2 step 14000 1200s unfinished 42
+[e90] kv4 s2 step 16000 1429s unfinished 41
+[e90] kv4 s2 step 18000 1674s unfinished 37
+[e90] kv4 s2 step 20000 1933s unfinished 35
+[e90] kv4 s2 step 22000 2209s unfinished 33
+[e90] kv4 s2 step 24000 2510s unfinished 32
+[e90] kv4 s2 step 26000 2815s unfinished 31
+[e90] kv4 s2 step 28000 3135s unfinished 28
+[e90] kv4 s2 step 30000 3471s unfinished 27

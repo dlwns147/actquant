@@ -47,3 +47,50 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 1it [00:00,  7.34it/s]pseudo weight quantization...: 11it [00:00, 54.57it/s]pseudo weight quantization...: 21it [00:00, 73.62it/s]pseudo weight quantization...: 31it [00:00, 81.88it/s]pseudo weight quantization...: 36it [00:00, 72.43it/s]
 [e91] dense w4kv2 timing ready 12s memory_bytes 6547314688 weights+other 15.3 GiB items 16
+[e93] step 500 active 8 queue 0 maxlen 24243 tok 4000 47 tok/s
+[e93] step 1000 active 7 queue 0 maxlen 24743 tok 7674 51 tok/s
+[e93] step 1500 active 6 queue 0 maxlen 25243 tok 10945 51 tok/s
+[e93] step 2000 active 5 queue 0 maxlen 25743 tok 13621 51 tok/s
+[e93] step 2500 active 5 queue 0 maxlen 26243 tok 16121 52 tok/s
+[e93] step 3000 active 5 queue 0 maxlen 26743 tok 18621 52 tok/s
+[e93] endpoint: 3071 steps 18976 tokens 364s
+[e91] dense w4kv2 timing cell A n=8 B=8 364s
+[e93] step 500 active 8 queue 0 maxlen 7050 tok 4000 92 tok/s
+[e93] step 1000 active 8 queue 0 maxlen 7550 tok 8000 100 tok/s
+[e93] step 1500 active 8 queue 0 maxlen 8050 tok 12000 103 tok/s
+[e93] step 2000 active 8 queue 0 maxlen 8550 tok 16000 104 tok/s
+[e93] step 2500 active 7 queue 0 maxlen 9050 tok 19538 103 tok/s
+[e93] step 3000 active 7 queue 0 maxlen 9550 tok 23038 102 tok/s
+[e93] step 3500 active 7 queue 0 maxlen 10050 tok 26538 101 tok/s
+[e93] step 4000 active 7 queue 0 maxlen 10550 tok 30038 101 tok/s
+[e93] step 4500 active 7 queue 0 maxlen 11050 tok 33538 100 tok/s
+[e93] step 5000 active 7 queue 0 maxlen 11550 tok 37038 100 tok/s
+[e93] step 5500 active 7 queue 0 maxlen 12050 tok 40538 99 tok/s
+[e93] step 6000 active 7 queue 0 maxlen 12550 tok 44038 99 tok/s
+[e93] step 6500 active 7 queue 0 maxlen 13050 tok 47538 98 tok/s
+[e93] step 7000 active 7 queue 0 maxlen 13550 tok 51038 98 tok/s
+[e93] step 7500 active 7 queue 0 maxlen 14050 tok 54538 97 tok/s
+[e93] step 8000 active 7 queue 0 maxlen 14550 tok 58038 96 tok/s
+[e93] step 8500 active 7 queue 0 maxlen 15050 tok 61538 96 tok/s
+[e93] step 9000 active 7 queue 0 maxlen 15550 tok 65038 95 tok/s
+[e93] endpoint: 9215 steps 66543 tokens 705s
+[e91] dense w4kv2 timing cell B n=8 B=8 705s
+[e91] dense w4kv2 timing finished 1081s
+[lane g4] 13:49:33 end dense:w4kv2 timing rc=0
+[lane g4] 13:49:33 start dense:w4kv4 timing (timeout 3600)
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2527  rotated 0.2499 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:08,  5.83it/s]Loading weights:   1%|          | 2/399 [00:00<01:22,  4.79it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:05, 68.26it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:04, 83.86it/s]Loading weights:  17%|█▋        | 67/399 [00:00<00:02, 138.06it/s]Loading weights:  21%|██        | 84/399 [00:00<00:02, 141.33it/s]Loading weights:  25%|██▌       | 101/399 [00:00<00:02, 147.94it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 171.09it/s]Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 175.80it/s]Loading weights:  41%|████      | 163/399 [00:01<00:01, 179.89it/s]Loading weights:  46%|████▌     | 182/399 [00:01<00:01, 166.41it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:01, 157.10it/s]Loading weights:  57%|█████▋    | 226/399 [00:01<00:01, 169.15it/s]Loading weights:  62%|██████▏   | 247/399 [00:01<00:00, 173.25it/s]Loading weights:  67%|██████▋   | 268/399 [00:01<00:00, 179.72it/s]Loading weights:  72%|███████▏  | 289/399 [00:01<00:00, 186.69it/s]Loading weights:  78%|███████▊  | 311/399 [00:02<00:00, 171.24it/s]Loading weights:  84%|████████▍ | 336/399 [00:02<00:00, 184.17it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 178.27it/s]Loading weights:  95%|█████████▌| 380/399 [00:02<00:00, 180.56it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 156.09it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 9it [00:00, 85.24it/s]pseudo weight quantization...: 20it [00:00, 94.05it/s]pseudo weight quantization...: 30it [00:00, 94.53it/s]pseudo weight quantization...: 36it [00:00, 92.19it/s]
+[e91] dense w4kv4 timing ready 12s memory_bytes 6846797824 weights+other 15.3 GiB items 16
+[e93] step 500 active 8 queue 0 maxlen 24243 tok 4000 47 tok/s
+[e93] step 1000 active 7 queue 0 maxlen 24743 tok 7782 53 tok/s
+[e93] step 1500 active 7 queue 0 maxlen 25243 tok 11282 55 tok/s
+[e93] step 2000 active 4 queue 0 maxlen 25743 tok 14001 54 tok/s
+[e93] step 2500 active 4 queue 0 maxlen 26243 tok 16001 53 tok/s
+[e93] step 3000 active 4 queue 0 maxlen 26743 tok 18001 51 tok/s
+[e93] endpoint: 3071 steps 18285 tokens 357s
+[e91] dense w4kv4 timing cell A n=8 B=8 357s
