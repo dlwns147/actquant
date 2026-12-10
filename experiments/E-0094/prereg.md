@@ -49,8 +49,11 @@ Run on engine93x (E-0093 step 6) on one empty GPU, <= 3 GPU-h:
   peak = formula + overhead(B); the ceiling of each tier is a measured-peak number, and every pick must fit it by
   measurement (a pick that does not fit is replaced by the next-best feasible solution of the same search, frozen rule).
 - Timing: teacher-forced scoring throughput (see Score) and generation s/item at B = 1 and B = 24 at 16K caps.
-- Budget gate: total = calibration + scoring + distinct evaluations x 500 items, from measured rates. If > 40 GPU-h,
-  the lock keeps R24 only (T24b, T24c) with its full rival family; if still > 40 GPU-h, n = 300 at every arm.
+- Budget gate: total = calibration + scoring + (distinct evaluations, counted conservatively as every arm distinct)
+  x n items, from measured rates. Branches tried in order, the total recomputed after each: (i) all tiers, n = 500;
+  (ii) R24 only (T24b, T24c), n = 500; (iii) R24 only, n = 300; (iv) T24c only, n = 300. The first branch <= 40 GPU-h
+  is locked; if none fits, stop before launch and report. The p1 numbers (reservation, widths, ceilings, trades,
+  feasible rivals per tier, rates, total per branch) are written into this prereg before the lock.
 
 ## Memory and tiers
 Two regimes, tiers frozen from p1 before any pick:
@@ -102,13 +105,22 @@ Identical picks are run once; two arms with the same pick are a demonstrated tie
 ```
 
 ## Decision rules (separate actions; review_1 issue 6)
-A. Superiority (primary) per tier: arm 4 vs each of arms 1, 2, 3, 6 (and 0 reported), paired bootstrap 95% interval,
-   Bonferroni over that tier's comparisons. WIN at a tier = arm 4 - arm 2 >= 5 points with lower bound > 0 AND lower
-   bound > -2 vs every other rival. LOSS at a tier = the upper bound of (arm 4 - arm 2) < +2. Otherwise UNRESOLVED.
-   Claim C-0161: supported if WIN at T24c or T1 and LOSS at none; killed if LOSS at both T24c and T1; else held.
-   The machine predictions mirror the point thresholds; the interval rule above governs.
-B. Length contrast (secondary, does not change A): arm 4 vs arm 5 per tier with the same interval rule (>= 3 points,
-   lower bound > 0 = "length helps"; upper bound < +2 = "length not needed"). A missing arm 5 leaves only B unresolved.
+Decision tiers and, per tier, the feasible applicable rivals are frozen from p1 before any pick (arm 6 applies only
+at R24; a rival infeasible at a tier is not applicable there). If no decision tier survives, stop.
+A. Objective replacement (primary; the action is "replace the old knapsack objective with dNLL_long"), per decision
+   tier, paired bootstrap 95% intervals, Bonferroni over that tier's comparisons:
+   REPLACE at a tier = (arm 4 - arm 2) >= 5 points with lower bound > 0, AND non-inferior to every other applicable
+   rival (lower bound of arm 4 - rival > -2 points). An applicable rival that was not measured blocks REPLACE at that
+   tier but not a LOSS. LOSS at a tier = upper bound of (arm 4 - arm 2) < +2. Otherwise UNRESOLVED.
+   C-0161: supported if REPLACE at >= 1 decision tier and LOSS at none; killed if LOSS at every decision tier (in the
+   R24-only branches, T24c alone decides when it is the only decision tier left); else held.
+A2. Best in family (separate, stronger): arm 4 "beats the feasible family" at a tier only if the simultaneous
+   (Bonferroni) lower bound of arm 4 - rival is > 0 for every distinct applicable rival. Reported per tier.
+   The machine predictions mirror the point thresholds; the interval rules above govern.
+B. Recipe contrast (secondary, does not change A): full-trace vs 1K-prefix scoring recipes, arm 4 vs arm 5 per tier
+   (>= 3 points with lower bound > 0 = "full-trace recipe better"; upper bound < +2 = "prefix recipe suffices"). It is
+   a decision between the two recipes only: target identity, reasoning phase, token count and history length change
+   together, so no history-length claim is made. A missing arm 5 leaves only B unresolved.
 C. Mechanism (reported, not a verdict): paired transitions vs arm 2 split into cap->correct, correct->cap, and
    wrong<->correct among answers finished in both; a gain is called "termination" only if cap->correct minus
    correct->cap is >= half of the net gain.
@@ -117,9 +129,10 @@ Identical picks = tie; missing cells = unresolved, named; the finalizer checks c
 5 items per arm where arms 4 and 2 disagree (results/examples.md).
 
 ## Sanity (review_1 issue 7)
-- Scorer exactness: on 4 fixed short traces that cross a K-group and the residual boundary, for 6 components, the
-  parallel teacher-forced dNLL equals the sum of reference-token log-prob differences from production decode logits
-  within 1e-3 nats per token; the fp16 path gives exactly 0.
+- Scorer exactness: on 4 fixed short traces that cross a K-group and the residual boundary, for 6 components, per
+  trace and component with m scored tokens at identical target positions:
+  abs(dNLL_parallel - sum(log p_fp16 - log p_quant)/m) <= 0.001 nats/token, where log p are the reference-token
+  log-probs from production decode logits; checked before any averaging. The fp16 path gives exactly 0.
 - Batch invariance: 8 items at B = 1 and B = 24 give identical tokens (engine93x).
 
 ## Cost
@@ -132,3 +145,7 @@ Measured in p1; gate above. Hybrid stage 3 is a separate prereg after E-0090 end
   transfer carried as a rival; no PM-KVQ superiority claim); 5 accepted (per-trace means with equal weights; length
   contrast demoted to a secondary action; termination split C); 6 accepted (separate actions, interval rules); 7
   accepted (numerical scorer check replaces the planted-order test).
+- review_2: 1 accepted (decision tiers / rivals frozen from p1; R24-only branch decisive; unmeasured rival blocks only
+  REPLACE); 2 accepted (A = objective replacement with non-inferiority; A2 = best in family with positive bounds); 3
+  accepted (B is a recipe decision, no history-length claim); 4 accepted (branch totals recomputed, stop if none fits,
+  p1 numbers written before lock); 5 accepted (per-token units and sign fixed).
