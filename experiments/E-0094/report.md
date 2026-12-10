@@ -1,6 +1,44 @@
-status: running     # exec_5: scores 36/36, jmarg 36/36, picks written (results/picks). Gate passes at branch (iii) (T24a + T1, n 300) at the measured sp3 rate; MATH-500 NOT launched: no E-0094 sp3 runner exists and arm 6 is unbuilt (exec_5 §4). PI decides.
+status: running     # exec_6: MATH-500 thinking (branch iii, n 300) launched on GPUs 0-4, 11 arms; arm 6 not run. Next call: wait for lanes, build tables (exec_6 below).
 
 # Report E-0094
+
+## exec_6 (2026-12-10 ~20:40-21:05 UTC): run94.py written and smoked; branch (iii) launched on arms 0-5
+GPU-h cap 34 (prereg <= 40). prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
+
+### 1. Q-038 deviations (recorded; all PI-approved in decision Q-038)
+1. Overhead fit: free-slope fit non_weight = c + 1,114,112 x kvlayout B/token (c = 1.165 GiB) instead of Q-036's fixed 32 x L slope. Tiers T1 6.173, T24a 18.456, T24c 14.101 GiB (cap 1.01x); T1 moved +0.79 GiB from the p1 value.
+2. Branch (iii) (T24a + T1, n 300) is the run branch: gate 33.2 GPU-h (36.3 with re-pricing) at the sp3 rate; engine93sw is +10-17 % faster, same branch. T24c is not run.
+3. Arm 6 (progressive KV) is unbuilt (E-0093 step 15). It is NOT run here; its T24a cell stays missing (prereg: an unmeasured rival blocks REPLACE and A2, not LOSS).
+4. Runner choices not fixed by the prereg: items = the first 300 of HuggingFaceH4/MATH-500 (positions 0-299, idx = position); sampler seed base 89000 (E-0089's), per-item rng [89000, idx] shared by all arms; physical batch 24 for every arm, T1 included (review_3: batch is a speed choice, engine batch-invariant; the T1 memory claim stays the logical-B 1 formula); fp16 at B 16 (bf16 KV 17K x 16 rows) on engine93x mode 'fp' (not the packed engine); fp16 and T1/T24a picks run on the same item set.
+
+### 2. Runner and smoke
+- `code/run94.py`: one arm per process, engine93sw (`E-0093/code/engine93sw.py`, read-only), pick from `results/picks/<tier>_<arm>.json`. Rows per item to `results/math/<arm>.jsonl`: answer, correct, ftype (correct / wrong_answer / no_boxed / stop_open_think / cap_open_think / cap_after_think), closed_think, hit_cap (= unfinished), n_tokens, gen_ids, margin / logprob / entropy summaries, level, subject. Resume by item id. Per arm to `results/math/arms.jsonl`: measured peak (max_memory_allocated incl. packed weights, not the registered hybrid number), kvlayout B/token, kv_packed, formula_gib of the pick.
+- Smoke (`results/smoke/smoke.md` "exec_6"): 4 items, B 1 vs B 8 on a pruned mixed pick: **gen_ids identical 4 / 4**; scorer known-answer cases all as expected. Code hash f44fa0ad2fc05ca43b051f35df131476941c351ed35dc7de48aa3fa3936511b0 (taken before the lane scripts; code/ unchanged after).
+
+### 3. Launched (`code/launch94m.sh`, lanes `code/lane94m.sh`, n 300, cap 16384, resume-safe: relaunch the same lane to continue)
+| run id | GPU | arms in order |
+|---|---|---|
+| E-0094-x6m1 | 1 | T24a_knap, T24a_knap_long, T1_knap_long |
+| E-0094-x6m2 | 2 | T24a_grid, T24a_knap_short, T1_knap_short |
+| E-0094-x6m3 | 3 | T24a_uniform, T1_knap  (slot for T24a_prog / arm 6 goes after these when it exists) |
+| E-0094-x6m4 | 4 | T1_uniform, T1_grid |
+| E-0094-x6m0 | 0 | fp16 (arm 0, B 16) |
+- 11 arms = fp16 + 5 x T1 + 5 x T24a. Early rates (first 2 min, short contexts): 470 (fp16), 580-630 (T24a), 930 (T24a_uniform), 1,100 (T1_uniform) tok/s; the gate assumed 397-464 at long context.
+- Expected end: ~1.5-2 h per arm, so lanes 1 and 2 (3 arms) about 5-6 h, lane 3 / 4 about 3-4 h, fp16 about 2-3 h (from 21:00 UTC); GPU-h about 17-20 for the 11 arms, inside the 34 cap. If a lane ends non-zero, relaunch `bash code/lane94m.sh <gpu> <remaining arms>` (finished items are skipped).
+- GPUs 5-7 are E-0091's and were not touched.
+
+### 4. How the next call builds the tables
+1. Check `jobs.jsonl` end lines for E-0094-x6m0..4 (rc 0) and `wc -l results/math/*.jsonl` = 300 per arm (11 files).
+2. Per tier and arm: accuracy, unfinished (hit_cap) rate split cap_open_think / cap_after_think, tokens, by level and subject; paired bootstrap on the common 300 ids for rules A (arm 4 vs 2, vs 1 and 3), B (4 vs 5), C (cap->correct / correct->cap transitions vs arm 2); write `results/per_unit.jsonl` (metric acc, group `<tier>/<arm>`, unit id, `by` level / subject) and run `scripts/score.py`. Margin / entropy summaries are already in the rows; gen_ids allow re-scoring.
+3. T24a arm 6 and the whole T24c tier are missing cells (named, not run): A2 is UNRESOLVED at T24a; REPLACE is blocked at T24a while arm 6 is unmeasured.
+4. Slot for arm 6: when E-0093 step 15 provides it, run `T24a_prog` with a pick file results/picks/T24a_prog.json (the same arch as the progressive schedule; run94 needs the progressive engine, not engine93sw).
+
+### Jobs (this call)
+E-0094-x6smoke (rc 0), E-0094-x6m0 .. x6m4 (running).
+### Calls / files (this call)
+- New: `code/run94.py`, `code/smoke94.sh`, `code/lane94m.sh`, `code/launch94m.sh`; edited `results/smoke/smoke.md` (appended), `jobs.jsonl`, `report.md`. Outputs: `results/smoke/run94/`, `results/math/`, `results/logs/E-0094-x6*.log`.
+- Cleanup: no temp files created outside results/; the smoke fp16 rows were deleted; GPU lock dirs are removed by each lane at its end.
+
 
 ## exec_5 (2026-12-10 ~18:00-19:00 UTC): picks written, gate computed, MATH-500 not launched
 GPU-h this call: about 0.35 (grid J, GPU 0, E-0094-x5grid, 56 pairs). prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
@@ -450,6 +488,7 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
    (E-0093 step 10 acceptance).
 
 ## Calls
+- 2026-12-10 exec_6: wrote run94.py, smoked (B1 = B8, scorer known answers), launched 5 lanes (11 arms, n 300). Files: code/{run94.py,smoke94.sh,lane94m.sh,launch94m.sh}, results/smoke/smoke.md, results/smoke/run94/, results/math/, jobs.jsonl, report.md.
 - 2026-12-10 · exec_5 (E-0094): picks + gate; see the exec_5 section (files listed there). No MATH-500 launch.
 - 2026-12-10 · exec_p1 (E-0094): see the p1 sections below.
 - 2026-12-10 · exec_1 (E-0094): wrote `code/{sim94,calib94,check94,score94,cputest94}.py` and `code/lane94c.sh`; ran

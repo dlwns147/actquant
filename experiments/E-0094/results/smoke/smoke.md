@@ -74,3 +74,12 @@ Code hash 46a95cdcda2b3cb3bc531551d3536d36db4919b72ee45324e1434d45927ad76d.
   agreement 91 / 120; identical full rankings in 0 / 8 traces.
 - Code hash 18bb9f103ed0aaa84a318c018067c896e70b951d2f4084ba8a99049f6fd5cb89. score.py / known-answer contrast: not run (no per_unit
   rows yet; the scorer is running).
+
+## exec_6: run94.py smoke (code hash f44fa0ad2fc05ca43b051f35df131476941c351ed35dc7de48aa3fa3936511b0, `find code -type f | sort | xargs sha256sum | sha256sum`)
+- Job E-0094-x6smoke (GPU 1, rc 0, `code/smoke94.sh`): T24a_knap_long (pruned K/V mixes, W2/3/4), 4 MATH-500 items (idx 0-3), cap 1200, engine93sw, sampler seed 89000.
+- **B 1 vs B 8 (logical B 4 rows used; B1 = 1 row): gen_ids identical for 4 / 4 items** (1200 tokens each; expected: identical, tolerance 0). Files `results/smoke/run94/T24a_knap_long_{B1,B8}.jsonl`, `arms.jsonl`.
+- Smoke speed: 53 tok/s at B 1; per-arm record: peak_gib_measured 9.98 (Tmax 1334), kvlayout 31,092 B/token, formula_gib 18.622 (written from the pick file).
+- Scorer (E-0074 `mathscore.score_ids`, EOT -> IM_END as finalize85), known-answer on synthetic ids with gold "7": `\boxed{7}` after `</think>` -> correct; `\boxed{8}` -> wrong_answer; no `</think>`, capped -> cap_open_think; `</think>` then no stop, capped -> cap_after_think. All four as expected.
+  The smoke items all hit the 1200 cap with an open think (cap_open_think x4): the scorer on real outputs is only exercised on that type; the other types were checked on the synthetic ids.
+- fp16 arm (engine93x mode 'fp', B 16): 2 items cap 150 ran (149 steps, rc 0) before launch; no identity test for fp16.
+- Not a registered-prereg smoke (score.py on per_unit.jsonl is the next call's job: run94 writes `results/math/<arm>.jsonl`, not per_unit.jsonl).

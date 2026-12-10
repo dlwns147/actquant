@@ -58,3 +58,16 @@
 {"run_id": "E-0094-x5grid", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x5grid.log", "cmd": "bash code/lane94k.sh 0", "status": "running"}
 {"run_id": "E-0094-x5grid", "event": "submitted", "pid": 686764, "host": "163f1ef530de"}
 {"run_id": "E-0094-x5grid", "status": "done", "rc": 0, "start": 1796934455, "end": 1796935589}
+{"run_id": "E-0094-x6smoke", "exp": "E-0094", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6smoke.log", "cmd": "bash code/smoke94.sh 1", "status": "running"}
+{"run_id": "E-0094-x6smoke", "event": "submitted", "pid": 690857, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6smoke", "status": "done", "rc": 0, "start": 1796935834, "end": 1796936039}
+{"run_id": "E-0094-x6m1", "exp": "E-0094", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m1.log", "cmd": "bash code/lane94m.sh 1 T24a_knap T24a_knap_long T1_knap_long", "status": "running"}
+{"run_id": "E-0094-x6m1", "event": "submitted", "pid": 691642, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m2", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m2.log", "cmd": "bash code/lane94m.sh 2 T24a_grid T24a_knap_short T1_knap_short", "status": "running"}
+{"run_id": "E-0094-x6m2", "event": "submitted", "pid": 691643, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m3", "exp": "E-0094", "event": "launch", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m3.log", "cmd": "bash code/lane94m.sh 3 T24a_uniform T1_knap", "status": "running"}
+{"run_id": "E-0094-x6m3", "event": "submitted", "pid": 691644, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m4", "exp": "E-0094", "event": "launch", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m4.log", "cmd": "bash code/lane94m.sh 4 T1_uniform T1_grid", "status": "running"}
+{"run_id": "E-0094-x6m4", "event": "submitted", "pid": 691645, "host": "163f1ef530de"}
+{"run_id": "E-0094-x6m0", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x6m0.log", "cmd": "bash code/lane94m.sh 0 fp16", "status": "running"}
+{"run_id": "E-0094-x6m0", "event": "submitted", "pid": 691646, "host": "163f1ef530de"}
