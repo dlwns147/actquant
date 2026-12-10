@@ -131,3 +131,8 @@ Downloading setuptools (1.0MiB)
  Downloaded flashinfer-python
  Downloaded nvidia-cusparse
  Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cusolver
+ Downloaded nvidia-cufft
+ Downloaded vllm
+ Downloaded nvidia-nccl-cu13
+ Downloaded triton

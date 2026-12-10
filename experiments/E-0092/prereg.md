@@ -53,3 +53,6 @@ part failed. Hybrid support is a separate step after dense.
 - Adoption: per arm, only when all four checks pass; otherwise the report names the failed one.
 Review 1: issues 1-4 accepted.
 Review 2: issues 1-3 accepted (finite-sample paired interval; per-arm KL ceiling not waivable; two-request replay).
+- Review 3 issue 1: accepted — the interval is the two-sided 95% ExactCIdiff PairedCI interval (inputs ordered gains, ties,
+  losses) for both metrics at either n, endpoints compared with the inclusive margins before rounding.
+- Reviewed: review_3 (its single issue applied verbatim as the reviewer specified; no further round), sha256 c764eaa0815c530adf493fbba56231eb46b9642ee8c3bd62fb2dce4b545f2886
