@@ -111,7 +111,7 @@ solve
 - 2026-12-10 · all · "긴 입력 하나 긴 출력 하나 태스크씩 돌리면 될거 같은데 그럼 비용이 얼마나 되는지 확인할 수 있나? 뭐 16K/2K 랑 8K/8K 정도?"
   - acted on: E-0091 revision 5 = two cells (html_to_tsv 16K/2K, countdown ~6.5K/8K).
 - 2026-12-10 · all · "긴출력은 다양하게 출력량도 고려해서 적당히 골라봐,  긴입력 태스크는 약간 출력있으면 좋겠는데"
-  - acted on: task-set proposal 12-10 11:30 (long output: several tasks spread over output length, not math only; long input: tasks with a few hundred to ~2K output tokens, not 20-token answers); lengths verified before adoption.
+  - acted on: E-0091 p3 (CPU lengths, results/probes/p3_tasks.md) -> proposal 12-10 11:30: long input = LongProc html_to_tsv 2k (116 items >= 16K, gold ~1.6K), LongBench v2 16-64K subset with thinking, LooGLE summarization (345 >= 16K, ~250 out); long output (rule-scored, spread) = LongProc path_traversal 2k (~1.4K), travel_planning 8k (~5.2K), countdown 8k (~7.7K), tom_tracking 8k (~8.2K), LiveCodeBench v6 + ZebraLogic large grids + AIME (reasoning, ~10K+, lengths to measure on GPU). Judge-scored sets (HELMET summ, LongWriter, HelloBench) left out (GPT-4o cost).
 
 ## 2b. Weak for this project
 <!-- proposed by the PI on 12-07 from the engine-era records; the user confirms or edits (decisions Q-002) -->

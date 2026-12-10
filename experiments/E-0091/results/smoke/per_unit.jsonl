@@ -1,184 +1,96 @@
-{"metric": "score", "group": "dense:fp16", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "vt|16384|s9109150|0", "value": 17, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "vt|16384|s9109150|0", "value": 0.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "vt|32768|s9109151|0", "value": 17, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "vt|32768|s9109151|0", "value": 0.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "mk3|16384|s9109160|0", "value": 37, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "mk3|16384|s9109160|0", "value": 0.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "mk3|32768|s9109161|0", "value": 38, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "mk3|32768|s9109161|0", "value": 0.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa1|16k|0", "value": 10, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa1|16k|0", "value": 0.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa1|32k|1", "value": 10, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa1|32k|1", "value": 0.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa2|16k|1", "value": 8, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa2|32k|0", "value": 8, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa3|16k|2", "value": 1.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa3|16k|2", "value": 1.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa3|16k|2", "value": 11, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "qa3|32k|0", "value": 11, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:fp16", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 486, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "dense:fp16", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "dense:fp16", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "dense:fp16", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 1024, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "dense:fp16", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "vt|16384|s9109150|0", "value": 17, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "vt|16384|s9109150|0", "value": 0.0, "by": {"model": "dense", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "vt|32768|s9109151|0", "value": 0.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "vt|32768|s9109151|0", "value": 60, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "dense", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "mk3|16384|s9109160|0", "value": 37, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "mk3|16384|s9109160|0", "value": 0.0, "by": {"model": "dense", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "mk3|32768|s9109161|0", "value": 38, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "mk3|32768|s9109161|0", "value": 0.0, "by": {"model": "dense", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa1|16k|0", "value": 10, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa1|16k|0", "value": 0.0, "by": {"model": "dense", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa1|32k|1", "value": 10, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa1|32k|1", "value": 0.0, "by": {"model": "dense", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa2|16k|1", "value": 20, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa2|16k|1", "value": 1.0, "by": {"model": "dense", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa2|32k|0", "value": 8, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa3|16k|2", "value": 11, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "qa3|32k|0", "value": 11, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "dense", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 486, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 1024, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "dense:knap5.155", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 1.0, "by": {"model": "dense", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "vt|16384|s9109150|0", "value": 16, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "vt|16384|s9109150|0", "value": 0.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "vt|32768|s9109151|0", "value": 0.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "vt|32768|s9109151|0", "value": 60, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "mk3|16384|s9109160|0", "value": 36, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "mk3|16384|s9109160|0", "value": 0.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "mk3|32768|s9109161|0", "value": 39, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "mk3|32768|s9109161|0", "value": 0.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa1|16k|0", "value": 14, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa1|16k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa1|32k|1", "value": 10, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa1|32k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa2|16k|1", "value": 8, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa2|32k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa2|32k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa2|32k|0", "value": 8, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa3|16k|2", "value": 11, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "qa3|32k|0", "value": 11, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 0.9411764705882353, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 0.9411764705882353, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 468, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "html_0.5k|16384|W308_0.5k_1", "value": 0.0, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "hybrid:fp", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score_raw", "group": "hybrid:fp", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "tokens", "group": "hybrid:fp", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 620, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "cap", "group": "hybrid:fp", "unit": "html_0.5k|16384|W54_0.5k_2", "value": 0.0, "by": {"model": "hybrid", "task": "html_0.5k", "L": 16384, "tier": "medium"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "vt|16384|s9109150|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "vt|16384|s9109150|0", "value": 16, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "vt|16384|s9109150|0", "value": 0.0, "by": {"model": "hybrid", "task": "vt", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "vt|32768|s9109151|0", "value": 1.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "vt|32768|s9109151|0", "value": 17, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "vt|32768|s9109151|0", "value": 0.0, "by": {"model": "hybrid", "task": "vt", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "mk3|16384|s9109160|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "mk3|16384|s9109160|0", "value": 36, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "mk3|16384|s9109160|0", "value": 0.0, "by": {"model": "hybrid", "task": "mk3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "mk3|32768|s9109161|0", "value": 1.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "mk3|32768|s9109161|0", "value": 39, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "mk3|32768|s9109161|0", "value": 0.0, "by": {"model": "hybrid", "task": "mk3", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa1|16k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa1|16k|0", "value": 14, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa1|16k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa1", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa1|32k|1", "value": 1.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa1|32k|1", "value": 11, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa1|32k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa1", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa2|16k|1", "value": 8, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa2|16k|1", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa2|32k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa2|32k|0", "value": 1.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa2|32k|0", "value": 8, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa2|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa2", "L": 32768, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa3|16k|2", "value": 1.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa3|16k|2", "value": 1.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa3|16k|2", "value": 11, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa3|16k|2", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 16384, "tier": "short"}}
-{"metric": "score", "group": "hybrid:kv4", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "score_raw", "group": "hybrid:kv4", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "tokens", "group": "hybrid:kv4", "unit": "qa3|32k|0", "value": 11, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
-{"metric": "cap", "group": "hybrid:kv4", "unit": "qa3|32k|0", "value": 0.0, "by": {"model": "hybrid", "task": "qa3", "L": 32768, "tier": "short"}}
+{"metric": "score", "group": "dense:fp16", "unit": "As|W111_2k_1_filtered", "value": 0.1904761904761905, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:fp16", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:fp16", "unit": "As|W111_2k_1_filtered", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:fp16", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:fp16", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:fp16", "unit": "As|W111_2k_1", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:fp16", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:fp16", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:fp16", "unit": "Bs05|66", "value": 436, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:fp16", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:fp16", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:fp16", "unit": "Bs05|27", "value": 548, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:grid5.155", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:grid5.155", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:grid5.155", "unit": "As|W111_2k_1_filtered", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:grid5.155", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:grid5.155", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:grid5.155", "unit": "As|W111_2k_1", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:grid5.155", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:grid5.155", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:grid5.155", "unit": "Bs05|66", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:grid5.155", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:grid5.155", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:grid5.155", "unit": "Bs05|27", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:knap5.155", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:knap5.155", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:knap5.155", "unit": "As|W111_2k_1_filtered", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:knap5.155", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:knap5.155", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:knap5.155", "unit": "As|W111_2k_1", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:knap5.155", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:knap5.155", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:knap5.155", "unit": "Bs05|27", "value": 39, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:knap5.155", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:knap5.155", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:knap5.155", "unit": "Bs05|66", "value": 40, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:w4kv2", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:w4kv2", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:w4kv2", "unit": "As|W111_2k_1_filtered", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:w4kv2", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:w4kv2", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:w4kv2", "unit": "As|W111_2k_1", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:w4kv2", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:w4kv2", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:w4kv2", "unit": "Bs05|66", "value": 428, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:w4kv2", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:w4kv2", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:w4kv2", "unit": "Bs05|27", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:w4kv4", "unit": "As|W111_2k_1_filtered", "value": 0.09090909090909093, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:w4kv4", "unit": "As|W111_2k_1_filtered", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:w4kv4", "unit": "As|W111_2k_1_filtered", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:w4kv4", "unit": "As|W111_2k_1", "value": 0.0273972602739726, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "finish", "group": "dense:w4kv4", "unit": "As|W111_2k_1", "value": 0.0, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "tokens", "group": "dense:w4kv4", "unit": "As|W111_2k_1", "value": 768, "split": "smoke", "by": {"model": "dense", "cell": "A"}}
+{"metric": "score", "group": "dense:w4kv4", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:w4kv4", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:w4kv4", "unit": "Bs05|66", "value": 420, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "dense:w4kv4", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "finish", "group": "dense:w4kv4", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "tokens", "group": "dense:w4kv4", "unit": "Bs05|27", "value": 536, "split": "smoke", "by": {"model": "dense", "cell": "B"}}
+{"metric": "score", "group": "hybrid:fp", "unit": "As|W237_2k_2", "value": 0.21538461538461542, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:fp", "unit": "As|W237_2k_2", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:fp", "unit": "As|W237_2k_2", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:fp", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:fp", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:fp", "unit": "As|W237_2k_2_filtered", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:fp", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:fp", "unit": "Bs05|27", "value": 1.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:fp", "unit": "Bs05|27", "value": 517, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "score", "group": "hybrid:fp", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:fp", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:fp", "unit": "Bs05|66", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "score", "group": "hybrid:kv2", "unit": "As|W237_2k_2", "value": 0.21212121212121213, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:kv2", "unit": "As|W237_2k_2", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:kv2", "unit": "As|W237_2k_2", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:kv2", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:kv2", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:kv2", "unit": "As|W237_2k_2_filtered", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:kv2", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:kv2", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:kv2", "unit": "Bs05|27", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "score", "group": "hybrid:kv2", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:kv2", "unit": "Bs05|66", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:kv2", "unit": "Bs05|66", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "score", "group": "hybrid:kv4", "unit": "As|W237_2k_2", "value": 0.21212121212121213, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:kv4", "unit": "As|W237_2k_2", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:kv4", "unit": "As|W237_2k_2", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:kv4", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "finish", "group": "hybrid:kv4", "unit": "As|W237_2k_2_filtered", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "tokens", "group": "hybrid:kv4", "unit": "As|W237_2k_2_filtered", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "A"}}
+{"metric": "score", "group": "hybrid:kv4", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:kv4", "unit": "Bs05|27", "value": 0.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:kv4", "unit": "Bs05|27", "value": 768, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "score", "group": "hybrid:kv4", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "finish", "group": "hybrid:kv4", "unit": "Bs05|66", "value": 1.0, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}
+{"metric": "tokens", "group": "hybrid:kv4", "unit": "Bs05|66", "value": 432, "split": "smoke", "by": {"model": "hybrid", "cell": "B"}}

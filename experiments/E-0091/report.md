@@ -160,3 +160,7 @@ status: running        # running | smoke_pending | ready | done | failed | infea
     nothing in revision 5 reads them)
   - /SSD/actquant_rloop/E-0091/raw_smoke (exec_1's, 192 KB, cited by its calls)
 - The stopped smoke processes are defunct entries: PID 1 does not reap them, and they hold no GPU memory.
+
+## Calls (p3 addendum)
+- 2026-12-10, exec p3 (CPU only, 0 GPU-h): task-set length probe. Wrote results/probes/p3_tasks.md and p3_stats3.json, code/p3_dl.py, p3_stats.py, p3_stats2.py, p3_stats3.py. No file outside experiments/E-0091 changed. report.md otherwise untouched (status unchanged).
+- p3 cleanup: deleted /SSD/actquant_rloop/E-0091/p3dl (about 0.96 GB of downloads). Left: nothing from p3.
