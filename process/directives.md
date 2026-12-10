@@ -110,6 +110,8 @@
   - meaning: evaluation must keep real free-running generation (no teacher-forced / truncated proxy as the evaluation); speed comes from the engine (vLLM fake-quant path, packed kernels, batching). Both long input and long output are in scope.
 - D-054 · 2026-12-10 · all · "아니 말했잖아 dense 쪽은 vllm 을 못쓴다고 우리 단계에서 이걸 해결 못하냐고" + "일단 진행해봐"
   - meaning: make our own HF / KIVI-packed engine batch-invariant (fixed split in packed attention, pad-free quantization, batch-invariant GEMM / norm / softmax), verified bitwise batch 1 vs N; dense evaluation then runs batched in our engine.
+- D-055 · 2026-12-10 · all · "패킹 커널 적용한거라 생각하셈 dense 는 이제 packing kernel 반드시 적용할거임"
+  - meaning: dense evaluation from now on runs the KIVI packed KV kernel (real packed cache, not fake quant); cost and batch estimates assume packing. Engine needs: batch, variable lengths, per-layer bits, batch invariance (E-0093), parity with fake quant (E-0048/E-0051 bit-exact at batch 1).
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-014 — moved to CHARTER 2a (12-08, kit fc5011e)
 - D-024 — moved to CHARTER 2a (12-08, kit fc5011e)

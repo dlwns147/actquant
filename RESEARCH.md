@@ -14,6 +14,7 @@ Updated: 2026-12-09 20:20
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - Long-context (user 12-10): E-0091 LOCKED rev 5 = two cells (html_to_tsv 16-24K/2K; countdown ~6.5K/8K), dense 5 arms + hybrid 3; exec_2 waits for GPUs 5,6 (E-0089 end ~11:30), timing pilot then n.
 - E-0093 (user): batch>1 changes values? step A code reading (padding in KIVI groups / state) running; if a bug, E-0085/89/90 fix + rerun. D-054: make our engine batch-invariant -> E-0093 exec_2 (brief written) starts when exec_1 (step A) ends.
+- D-055 (user): dense ALWAYS uses the KIVI packed kernel from now on -> E-0093 next round builds the batched packed dense engine (varlen, per-layer bits, batch-invariant).
 - D-053 (user): keep real generation; make it fast -> E-0092 vLLM fake-quant KV path (venv, review_1 + exec_1 build).
 - PLAN (told the user 12-10 09:25): gap = knapsack/grid objectives miss long-generation failure (unfinished thinking): dense picks -10/-17 at 5.155 GiB while W4+KV2 = fp16; hybrid KV2 / clipping fail only when long. Order: E-0089 dense table -> E-0087 benchmarks -> hybrid table -> stage 3 = long-generation-aware score (whole-trace dNLL, E-0073 rho .77-.93) inside knapsack vs knapsack / grid on MATH-500. Not doing: scouts, side checks, review loops on minor checks. Write the stage-3 prereg while E-0089 runs.
 - FOCUS (Q-019, user 12-10): ONE question — W + KV allocation for LONG REASONING at equal peak memory, dense 8B + hybrid
