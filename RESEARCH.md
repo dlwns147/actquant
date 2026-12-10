@@ -20,7 +20,7 @@ Updated: 2026-12-10 11:35
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0090 hybrid stage-2: phase A (fp/kv4/kv3/kv2 x200, GPUs 0,3,7, ends ~01:30-02:30 KST) = no-rotation reference; phase B STOPPED (Q-028, D-058 KIVI+Hadamard). Rotated hybrid table re-runs on engine93hp after E-0093 step 8 (exec_5, pid 553949).
+  - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
   - E-0089 DONE (dense, 200 MATH, 16K): fp16 93.0; W4KV4 91.0, KV3 90.0, KV2 89.5; @5.155 GiB knap 82.5 / grid 78.5 (loss = unfinished thinking; Q-025r stands). E-0094 LOCKED; calib done; Q-035 guard PASS (4 pairs, 1 trace; scorer error ~ median component dNLL: weak per-component signal, noted). Lanes: scorer x4score2 GPU 2 + x5score3/4/7 GPUs 3/4/7 (8/36 layers at 19:10 UTC); J marginals arms 2/3 GPU 6 (~20:00-20:30 UTC). Q-036 overhead = KV-independent part, logical B. exec_5: picks written (15, within +-1%), gate branch (iii) T24a+T1 n300 33 GPU-h; Q-038: free-slope c=1.165 GiB ok, arm 6 progressive built as E-0093 step 15 (exec_15 pid 690367); exec_6 (pid 690363) run94.py on engine93sw + launch arms 0-5 on GPUs 1-4.
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
