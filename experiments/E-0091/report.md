@@ -1,5 +1,33 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # rev 6 exec_3: dense uniform lane E-0091-r6-g4 running (timing -> plan6 -> rest); knap / grid and hybrid prepared, NOT launched
 
+# Report E-0091 (revision 6: engines only; the r5 sections below are history, their runs were discarded)
+
+## Rev 6 headline (exec_3, 2026-12-10)
+- **Ported:** `code/run91d.py` = run5d.py on engine93 (E-0093; `G.Engine(model, mode='fp' | 'packed')`: packed KIVI 2 / 4 + Hadamard K and V, batch-invariant, own-length rows; W4 = project AWQ table via `G.build_ev` / `arch_of`, unchanged). Same cells, items, seed-91092 order, caps, scorers (score5 / finalize5 unchanged). Env: `code/env_dense6.sh` (E-0093 env.sh). Rows go to `/SSD/actquant_rloop/E-0091/raw6`. K / V buffers are zeroed by engine93 itself.
+- **Smoke passed** (results/smoke/smoke.md): 3 arms x 4 items (2 per cell), 12 rows, 0 non-finite values, scorer chain through finalize5 -> per_unit / outputs / metrics / tables; sanity 1910 / 1910; known-answer gap expected +0.600 actual +0.600. `score.py --results results/smoke`: lock_ok, only problem "no predictions block" (measurement prereg, same as r5). The r5 smoke files are in results/smoke/r5_discarded and results/smoke/r5.
+- **What runs where:** one detached lane `E-0091-r6-g4` (GPU 4; jobs.jsonl) = `code/lane6.sh 1`: timing items (8 per cell, rerun on engine93) of fp16, w4kv2, w4kv4 in turn -> `code/plan6.py` fixes n from timing only (`results/plan6.json / plan6.md`; the whole-revision budget 15 GPU-h; knap / grid and hybrid arms are budgeted in it from labelled assumptions: knap / grid = slower of w4kv4 / w4kv2 per cell, hybrid = the discarded r5 hybrid90 timing as a reservation only) -> rest units of the 3 uniform arms (batch up to 32, memory-checked, 88 GiB cap). It never finalizes (the other arms are missing).
+- **GPU 2 was lost:** it was empty at the start (smoke ran on it) but another process took it (15.9 GB, not mine) before launch. I did not co-locate. A second lane can join any time with `bash code/launch.sh <gpu>` (shares the queues via claim files; joins the rest phase; no new timing).
+- **Timing so far (engine93, B = 8, GPU 4 alone):** fp16 cell A 8 items 170 s (r5 engine85: 218 s); cell B at ~190 tok/s (see plan6.md when written).
+
+## Prepared, NOT launched
+- **knap5.155 / grid5.155:** `code/launch_knap.sh` (+ `lane6k.sh`) refuses until `code/guard_s6.py` prints PASS. The guard needs E-0093 `results/s6/PASS` (a file nobody has written yet) AND the numeric reading of s6 (unit93x_cuda pass; mixA / mixB B 1 vs 8 / 24 / 128 bitwise; no NaN). The numeric part passes today; the marker file does not exist, so the guard blocks.
+- **Finding the PI must decide (not in the prereg's revision 6):** the two picks (E-0062 knap7, E-0023 grid344) are not plain per-layer bits. Knap7 K: 3 bit in 28 layers, 2 bit in 8; groups 32 / 64 / 128; ThinK pruning of K in 34 layers (16-64 channels) and of V in 13 layers; W 2 / 3 / 4 bit per linear. Grid344 is similar (K pruning 25 layers, V pruning 11, group 32 / 64). engine93x `packed` asserts no ThinK pruning and group 128, so they cannot run packed. `run91d.py` therefore uses engine93x mode `fake` (batch-invariant, engine85's fake-quant rule) for these two arms; this was NOT run or smoked. Prereg rev 6 only names the fallback "K / V in {2, 4, 8}" for a failing 3-bit; it does not cover pruning / groups. Smallest fix options: (a) accept `fake` mode for the picks (then they are not "packed" but the same quantization rule), (b) re-search with K / V in {2, 4, 8}, group 128, no pruning.
+- **Hybrid arms:** `code/run91h.py` (engine93hp: hyb93hp.EnginePK, W4 packed, KV 2 / 4, PACE48 fake per row; fp via hyb93b) is written but never run or smoked; it exits at once unless E-0093 `results/s8/PASS` exists. `code/launch_hybrid.sh` is a stub. E-0093 step 8 GPU acceptance has not reported; KV16 is not in EnginePK (fp arm uses hyb93b), PACE state is not packed.
+- r5 timing outputs stay on disk, labelled r5 and discarded: `/SSD/actquant_rloop/E-0091/raw5*` (not read by rev 6 except the hybrid reservation above).
+
+## How to continue (next call)
+1. When the lane ends (`E-0091-r6-g4` end line in jobs.jsonl; log results/logs/E-0091-r6-g4.log): the 3 uniform arms have rows in raw6/dense/{fp16,w4kv4,w4kv2}.jsonl for orders < 8 + n per cell (n in results/plan6.json). Re-running the lane's units is safe (resumable).
+2. After E-0093 writes s6 PASS and the PI settles the pruning / group question: `bash code/launch_knap.sh <gpus>`; after E-0093 step 8: smoke `run91h.py`, then hybrid timing / rest.
+3. `bash code/finalize.sh` (needs all 8 arms) then `python scripts/score.py experiments/E-0091 --out experiments/E-0091/verdict.json`.
+
+## Calls (rev 6)
+- 2026-12-10 exec_3: ported the dense runner to engine93, smoke, launched lane g4; prepared knap / grid / hybrid. Files changed (all inside experiments/E-0091): code/{run91d.py, run91h.py, env_dense6.sh, env_hybrid6.sh, guard_s6.py, plan6.py, lane6.sh, lane6k.sh, launch.sh (replaced), launch_knap.sh, launch_hybrid.sh, smoke6.sh, finalize.sh (r6)}; results/smoke/{smoke.md, per_unit.jsonl, outputs.jsonl, metrics.json, tables.md, score_smoke.out, sanity5.json, known5.json, r5_discarded/}; results/logs/E-0091-r6-*.log; jobs.jsonl; report.md. Outside: /SSD/actquant_rloop/E-0091/{raw6_smoke, raw6}. Nothing outside E-0091 changed.
+
+## Cleanup (rev 6)
+- Deleted: code/__pycache__; scratchpad known-answer temp folders. Left on purpose: raw6_smoke (cited), raw6 (the lane writes there), r5 raw folders (discarded, labelled).
+
+---
+## History: revision 5 report (discarded runs)
 # Report E-0091 (revision 5: cell A = html_to_tsv 2k at 16-24K input, cell B = countdown 8k with ~8K output)
 
 ## Headline for the PI (exec_2)

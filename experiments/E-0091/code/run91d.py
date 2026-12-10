@@ -37,7 +37,8 @@ tok = AutoTokenizer.from_pretrained('/SSD/huggingface/Qwen/Qwen3-8B'); enc = lam
 ev, cfg = G.build_ev(); arch = G.arch_of(a.arm, cfg['linear']); model = ev.sample(arch); ev.awq_tm.master = None; ev.awq_tm = None; torch.cuda.empty_cache()
 sys.path.insert(0, 'tests/rloop'); import e0013_frame as FR
 mem = FR.memory(FR.load_cfg(), arch) if a.arm != 'fp16' else None
-eng = G.Engine(model, mode='fp' if a.arm == 'fp16' else 'packed'); wgib = torch.cuda.memory_allocated() / 2 ** 30; t_load = time.time() - t0
+MODE = 'fp' if a.arm == 'fp16' else ('fake' if a.arm in ('knap5.155', 'grid5.155') else 'packed')   # the two picks use ThinK pruning + group 32 / 64 (engine93x packed asserts none): fake mode (batch-invariant, same rule as engine85); PI to confirm, see report
+eng = G.Engine(model, mode=MODE); wgib = torch.cuda.memory_allocated() / 2 ** 30; t_load = time.time() - t0
 print(f'[e91] dense {a.arm} {a.sel} ready {t_load:.0f}s memory_bytes {mem} weights+other {wgib:.1f} GiB items {len(its)}', flush=True)
 for x in its: x['ids'] = enc(x['prompt'])
 for cell in ('A', 'B'):

@@ -1,0 +1,23 @@
+{
+ "gap|dense|B|w4kv2:gap": {
+  "expected": 0.6,
+  "actual": 0.6,
+  "ok": true
+ },
+ "gap|dense|B|w4kv2:finish_gap": {
+  "expected": 0.3,
+  "actual": 0.3,
+  "ok": true
+ },
+ "gap|dense|A|w4kv2:gap": {
+  "expected": 0.0,
+  "actual": 0.0,
+  "ok": true
+ },
+ "gap|dense|B|w4kv2:n": {
+  "expected": 10,
+  "actual": 10,
+  "ok": true
+ },
+ "pilot_score_arm": 0.0
+}

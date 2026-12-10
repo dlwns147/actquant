@@ -29,3 +29,7 @@
 {"run_id": "E-0091-r6-smoke-g2", "event": "submitted", "pid": 580637, "host": "163f1ef530de"}
 {"run_id": "E-0091-r6-smoke-g4", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T13:15:35+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-r6-smoke-g4.log", "cmd": "rc=0; for x in w4kv4 w4kv2; do timeout 1500 python -u $E91/code/run91d.py --arm $x --out /SSD/actquant_rloop/E-0091/raw6_smoke --sel smoke --cap_override 768 --mem_gib 88 || rc=1; done; (exit $rc)", "code_rev": "81908ebf8a781245", "status": "running"}
 {"run_id": "E-0091-r6-smoke-g4", "event": "submitted", "pid": 580655, "host": "163f1ef530de"}
+{"run_id": "E-0091-r6-smoke-g2", "event": "end", "status": "done", "rc": 0, "start": 1796908535, "end": 1796908598}
+{"run_id": "E-0091-r6-smoke-g4", "event": "end", "status": "done", "rc": 0, "start": 1796908535, "end": 1796908802}
+{"run_id": "E-0091-r6-g4", "exp": "E-0091", "event": "launch", "launched": "2026-12-10T13:22:10+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0091/results/logs/E-0091-r6-g4.log", "cmd": "bash $E91/code/lane6.sh 1", "code_rev": "ecc8940f65f7442b", "status": "running"}
+{"run_id": "E-0091-r6-g4", "event": "submitted", "pid": 586141, "host": "163f1ef530de"}

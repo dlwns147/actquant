@@ -7,3 +7,11 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 1216.76it/s]
 [e91] dense fp16 smoke ready 11s memory_bytes None weights+other 15.3 GiB items 4
+[e93] step 500 active 2 queue 0 maxlen 16431 tok 1000 50 tok/s
+[e93] endpoint: 767 steps 1534 tokens 29s
+[e91] dense fp16 smoke cell A n=2 B=2 29s
+[e93] step 500 active 1 queue 0 maxlen 7049 tok 935 53 tok/s
+[e93] endpoint: 536 steps 971 tokens 19s
+[e91] dense fp16 smoke cell B n=2 B=2 19s
+[e91] dense fp16 smoke finished 59s
+EXIT 0 1796908598
