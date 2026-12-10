@@ -1,0 +1,248 @@
+{
+ "tiers": {
+  "T1": {
+   "A": "UNRESOLVED",
+   "A2": "does not beat family",
+   "B": {
+    "mean": 5.0,
+    "lo": 0.33333333333333337,
+    "hi": 9.666666666666666,
+    "tie": false,
+    "verdict": "full-trace recipe better"
+   },
+   "cmpA": {
+    "uniform": {
+     "mean": 77.0,
+     "lo": 71.0,
+     "hi": 82.66666666666667,
+     "tie": false
+    },
+    "knap": {
+     "mean": 5.0,
+     "lo": -0.6666666666666667,
+     "hi": 11.0,
+     "tie": false
+    },
+    "grid": {
+     "mean": 7.000000000000001,
+     "lo": 1.6666666666666667,
+     "hi": 12.666666666666668,
+     "tie": false
+    }
+   },
+   "cmpA2": {
+    "uniform": {
+     "mean": 77.0,
+     "lo": 70.83125000000001,
+     "hi": 83.0,
+     "tie": false
+    },
+    "knap": {
+     "mean": 5.0,
+     "lo": -1.0,
+     "hi": 11.0,
+     "tie": false
+    },
+    "grid": {
+     "mean": 7.000000000000001,
+     "lo": 1.3333333333333335,
+     "hi": 13.0,
+     "tie": false
+    },
+    "knap_short": {
+     "mean": 5.0,
+     "lo": -1.0,
+     "hi": 10.666666666666668,
+     "tie": false
+    }
+   },
+   "C": {
+    "uniform": {
+     "net_items": -216,
+     "c2c": 0,
+     "cc2": 216,
+     "w2c": 0,
+     "c2w": 0,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "grid": {
+     "net_items": -6,
+     "c2c": 16,
+     "cc2": 21,
+     "w2c": 6,
+     "c2w": 7,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "knap_long": {
+     "net_items": 15,
+     "c2c": 23,
+     "cc2": 10,
+     "w2c": 11,
+     "c2w": 9,
+     "termination_share": 0.8666666666666667,
+     "termination_flag": true
+    },
+    "knap_short": {
+     "net_items": 0,
+     "c2c": 18,
+     "cc2": 22,
+     "w2c": 9,
+     "c2w": 5,
+     "termination_share": null,
+     "termination_flag": false
+    }
+   },
+   "ties": {
+    "uniform": false,
+    "knap": false,
+    "grid": false,
+    "knap_short": false
+   }
+  },
+  "T24a": {
+   "A": "UNRESOLVED",
+   "A2": "does not beat family",
+   "B": {
+    "mean": -0.6666666666666667,
+    "lo": -3.3333333333333335,
+    "hi": 2.0,
+    "tie": false,
+    "verdict": "unresolved"
+   },
+   "cmpA": {
+    "uniform": {
+     "mean": -0.6666666666666667,
+     "lo": -4.0,
+     "hi": 2.666666666666667,
+     "tie": false
+    },
+    "knap": {
+     "mean": -0.6666666666666667,
+     "lo": -4.0,
+     "hi": 2.666666666666667,
+     "tie": false
+    },
+    "grid": {
+     "mean": 0.6666666666666667,
+     "lo": -2.666666666666667,
+     "hi": 4.0,
+     "tie": false
+    },
+    "prog": {
+     "mean": -1.3333333333333335,
+     "lo": -4.666666666666667,
+     "hi": 2.0,
+     "tie": false
+    }
+   },
+   "cmpA2": {
+    "uniform": {
+     "mean": -0.6666666666666667,
+     "lo": -4.001666666666665,
+     "hi": 2.666666666666667,
+     "tie": false
+    },
+    "knap": {
+     "mean": -0.6666666666666667,
+     "lo": -4.0,
+     "hi": 2.666666666666667,
+     "tie": false
+    },
+    "grid": {
+     "mean": 0.6666666666666667,
+     "lo": -2.666666666666667,
+     "hi": 4.333333333333334,
+     "tie": false
+    },
+    "knap_short": {
+     "mean": -0.6666666666666667,
+     "lo": -4.0,
+     "hi": 2.666666666666667,
+     "tie": false
+    },
+    "prog": {
+     "mean": -1.3333333333333335,
+     "lo": -4.666666666666667,
+     "hi": 2.0,
+     "tie": false
+    }
+   },
+   "C": {
+    "uniform": {
+     "net_items": 0,
+     "c2c": 5,
+     "cc2": 4,
+     "w2c": 0,
+     "c2w": 1,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "grid": {
+     "net_items": -4,
+     "c2c": 3,
+     "cc2": 7,
+     "w2c": 0,
+     "c2w": 0,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "knap_long": {
+     "net_items": -2,
+     "c2c": 6,
+     "cc2": 7,
+     "w2c": 1,
+     "c2w": 2,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "knap_short": {
+     "net_items": 0,
+     "c2c": 6,
+     "cc2": 8,
+     "w2c": 2,
+     "c2w": 0,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "prog": {
+     "net_items": 2,
+     "c2c": 7,
+     "cc2": 5,
+     "w2c": 1,
+     "c2w": 1,
+     "termination_share": 1.0,
+     "termination_flag": true
+    }
+   },
+   "ties": {
+    "uniform": false,
+    "knap": false,
+    "grid": false,
+    "knap_short": false,
+    "prog": false
+   }
+  }
+ },
+ "coverage": {
+  "fp16": 300,
+  "T1_uniform": 300,
+  "T1_knap": 300,
+  "T1_grid": 300,
+  "T1_knap_long": 300,
+  "T1_knap_short": 300,
+  "T24a_uniform": 300,
+  "T24a_knap": 300,
+  "T24a_grid": 300,
+  "T24a_knap_long": 300,
+  "T24a_knap_short": 300,
+  "T24a_prog": 300
+ },
+ "n": 300,
+ "A_by_tier": {
+  "T1": "UNRESOLVED",
+  "T24a": "UNRESOLVED"
+ },
+ "C-0161": "held"
+}

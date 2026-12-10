@@ -1,4 +1,58 @@
-status: running   # exec_7: arm 6 (T24a_prog, s = 11,776) launched on GPU 6 as E-0094-x7prog (n 300, resume-safe); exec_6 lanes (x6m0-4) as below. Next call: wait for x7prog and the lanes, build tables.
+status: done   # exec_8: branch (iii) finalized (tiers T1 + T24a, n 300); tables in results/final/tables.md; verdict.json written
+
+## exec_8 (2026-12-10, finalize branch (iii): T1 + T24a, n = 300)
+Note: the brief's template text says E-0086; this is E-0094. prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
+Inputs: 12 of 12 registered cells have 300 items (fp16, T1 x 5 arms, T24a x 6 arms); lane E-0094-x6m4 ended rc 0 (waited for T1_grid). T24c is not in branch (iii): all its cells are missing, by registration.
+Scorer: `mathscore.score_ids` (E-0074, same as finalize85 / run94 / E-0089), applied by run94 per row; no new matcher. Code: `code/final94x.py` (run once). Bootstrap: paired over items, 10,000 resamples, seed 94094, Bonferroni two-sided level 0.05/m with m = number of comparisons of the rule in the tier (A: 3 at T1, 4 at T24a; A2: 4 / 5; B: 1, plain 95%).
+Full tables (per tier x arm, by level, by subject, rules, transitions, memory): `results/final/tables.md`; cases with tails: `results/examples.md` (5 per tier, seeded random among items where arms 4 and 2 disagree); `results/per_unit.jsonl`, `results/outputs.jsonl`, `results/final/tiers.json`, `verdict.json`.
+
+### Accuracy / termination (n = 300; acc %, finished %, cap_open_think %)
+| arm | T1 | T24a |
+|---|---|---|
+| fp16 | 90.3 / 96.0 / 3.0 | same |
+| 1 uniform | 0.0 / 0.0 / 100.0 | 89.7 / 95.0 / 4.7 |
+| 2 knap | 72.0 / 81.0 / 18.3 | 89.7 / 94.3 / 5.7 |
+| 3 grid | 70.0 / 79.7 / 19.3 | 88.3 / 93.3 / 5.0 |
+| 4 knap_long | 77.0 / 87.0 / 11.3 | 89.0 / 94.3 / 4.3 |
+| 5 knap_short | 72.0 / 79.0 / 19.7 | 89.7 / 94.7 / 4.7 |
+| 6 prog | - | 90.3 / 95.7 / 4.3 |
+T1 uniform (W2, K8 / V8, pruned) emits 300 / 300 outputs of exactly 16,384 tokens with no answer (repetition; mean logprob -0.014, entropy 0.063): a collapsed cell, not a rival that finishes.
+
+### Rules (points; lower / upper bounds after Bonferroni)
+| tier | comparison | diff | lower | upper |
+|---|---|---|---|---|
+| T1 | A: 4 - 2 (m 3) | +5.0 | -0.7 | +11.0 |
+| T1 | A: 4 - 3 | +7.0 | +1.7 | +12.7 |
+| T1 | A: 4 - 1 | +77.0 | +71.0 | +82.7 |
+| T1 | A2: 4 - 5 (m 4) | +5.0 | -1.0 | +10.7 |
+| T1 | B: 4 - 5 (95%) | +5.0 | +0.3 | +9.7 |
+| T24a | A: 4 - 2 (m 4) | -0.7 | -4.0 | +2.7 |
+| T24a | A: 4 - 1 / 3 / 6 | -0.7 / +0.7 / -1.3 | -4.0 / -2.7 / -4.7 | +2.7 / +4.0 / +2.0 |
+| T24a | B: 4 - 5 (95%) | -0.7 | -3.3 | +2.0 |
+- Rule A: T1 UNRESOLVED (point +5.0 reaches the threshold, lower bound -0.7 is not > 0); T24a UNRESOLVED (upper +2.7 is not < +2). A2: not beating the family at either tier (T1: lower bounds vs 2 and 5 are < 0; T24a: all < 0). B: T1 "full-trace recipe better" (+5.0, lower +0.3 >= 0 but the point is >= 3); T24a unresolved.
+- Picks: knap_long differs from every other arm's pick at both tiers (checked on the pick files), so no ties.
+- C-0161 per rule A: **held** (no REPLACE, no LOSS at either decision tier). The machine rows in the prereg (`score.py`): win T1 met (+5.0 pts), win T24a not met (-0.7), kill T24a met at the point estimate (-0.7 < 0, CI [-3.3, +2.0]); score.py verdict "kill". The prereg states the interval rules govern the machine rows.
+- Rule C vs knap (items): T1 knap_long cap->correct 23, correct->cap 10, wrong<->correct among both-finished +11 / -9, net +15 items; (23 - 10) / 15 = 0.87 >= 0.5 (termination). T1 grid -2 net, knap_short 0 net, uniform -216 net. T24a knap_long: cap->correct 6, correct->cap 7, net -2 items (no gain to attribute); prog +2 net (cap->correct 7, correct->cap 5).
+
+### By level / subject / tokens (full tables in tables.md)
+- T1 knap_long vs knap by level (acc %, cap %): L1 93 / 85, L2 86 / 84, L3 88 / 81, L4 77 / 67, L5 56 / 56; cap-hit falls at L3-L5 (6 / 15 / 29 vs 8 / 26 / 36); L5 accuracy equal. By subject: Geometry 65 vs 50, Precalculus 69 vs 54, Prealgebra 90 vs 82, Counting 70 vs 74, Algebra 90 vs 89.
+- T24a: all arms within 88.3-90.3 overall; the level-5 row is 75-83, with prog 83 and grid 75. Differences are 1-4 items per cell, no breakdown cell shows a consistent gap for arm 4.
+- Tokens (mean / p50 / p90, finished): T1 knap 5280 / 4359 / 10165, knap_long 5400 / 4065 / 11330; T24a knap 4912 / 3674 / 10189, knap_long 4840 / 3528 / 9884; fp16 4645 / 3429 / 9413.
+- Signals: in the idx 142 T1 case knap_long loops on one sentence to the cap (margin median 12.62, entropy 0.046) while knap finishes at 13,082 tokens (margin 3.12, entropy 0.468); see examples.md for 5 cases per tier with tails.
+
+### Memory (modeled, Q-038 function; claims are about this budget, not a measured end-to-end peak)
+| tier | arm | modeled GiB | over tier % | fits x1.01 | measured peak GiB (engine, resident weights) |
+|---|---|---|---|---|---|
+| T1 (6.173) | uniform / knap / grid / knap_long / knap_short | 6.234 / 6.219 / 6.219 / 6.220 / 6.219 | +0.98 / +0.75 / +0.75 / +0.76 / +0.75 | all | 48.95 / 20.43 / 21.2 / 21.2 / 20.28 |
+| T24a (18.456) | uniform / knap / grid / knap_long / knap_short / prog | 18.622 / 18.614 / 18.271 / 18.622 / 18.622 / 18.612 | +0.90 / +0.86 / -1.00 / +0.90 / +0.90 / +0.85 | all | 32.94 / 30.78 / 30.32 / 31.46 / 31.57 / 18.59 |
+Arm 6 modeled value is the exec_7 s = 11,776 figure (`results/probes/prog_mem_11776.json`); its measured peak is from a different engine (engine93pg). T24a grid is 1.00 % under the tier, the others 0.85-0.90 % over.
+
+### Missing / caveats
+- T24c: not run (branch (iii)). fp16 ran at B 16 on engine93x 'fp'; the other arms at B 24 on engine93sw (arm 6 on engine93pg).
+- Per-item sampler seed shared across arms; one run per arm (no repeat seeds).
+
+### Cleanup
+Created `code/final94x.py` and the result files listed above; no temp files. Nothing deleted.
 
 ## exec_7 (2026-12-10, arm 6 progressive KV4 -> KV2 at T24a on engine93pg)
 Nothing outside experiments/E-0094 changed; prereg.md / prereg.lock untouched. (The brief's template text says E-0086; this is E-0094.)
@@ -521,6 +575,7 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
    (E-0093 step 10 acceptance).
 
 ## Calls
+- 2026-12-10 exec_8: finalized branch (iii) (CPU): wrote code/final94x.py; results/final/{tables.md,tiers.json}, results/{examples.md,per_unit.jsonl,outputs.jsonl}, verdict.json; edited report.md.
 - 2026-12-10 exec_6: wrote run94.py, smoked (B1 = B8, scorer known answers), launched 5 lanes (11 arms, n 300). Files: code/{run94.py,smoke94.sh,lane94m.sh,launch94m.sh}, results/smoke/smoke.md, results/smoke/run94/, results/math/, jobs.jsonl, report.md.
 - 2026-12-10 · exec_5 (E-0094): picks + gate; see the exec_5 section (files listed there). No MATH-500 launch.
 - 2026-12-10 · exec_p1 (E-0094): see the p1 sections below.
