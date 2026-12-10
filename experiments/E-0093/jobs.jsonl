@@ -154,3 +154,4 @@
 {"run_id": "E-0093-s15bench", "exp": "E-0093", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": [7], "gpu_type": "RTX PRO 6000 Blackwell", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0093/results/logs/E-0093-s15bench.log", "cmd": "bash code/lane93pg2.sh 7 bench", "code_rev": "8a73b13ccc61ddf28e171a738aa485a3d55e7c1d64e6fcd49a0bbe196229c9d6", "status": "running"}
 {"run_id": "E-0093-s15bench", "event": "submitted", "pid": 695334, "host": "163f1ef530de"}
 {"run_id": "E-0093-s15bench", "status": "done", "rc": 0, "start": 1796938294, "end": 1796938387}
+{"run_id": "E-0093-s15accept", "status": "done", "rc": 0, "start": 1796938294, "end": 1796940017}

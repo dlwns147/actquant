@@ -95,3 +95,24 @@ QEFT CUDA kernel extension is not installed.
 [e93x] step 500 active 1 queue 0 maxlen 569 tok 500 13 tok/s
 [e93x] step 1000 active 1 queue 0 maxlen 1069 tok 1000 13 tok/s
 [e93x] endpoint: 1023 steps 1023 tokens 81s
+[e93x] step 500 active 1 queue 0 maxlen 585 tok 500 13 tok/s
+[e93x] step 1000 active 1 queue 0 maxlen 1085 tok 1000 13 tok/s
+[e93x] endpoint: 1023 steps 1023 tokens 81s
+[acc] cmp {"B1_vs_B8": true, "B1_vs_B24": true, "B1_graph_vs_B1_nograph": true}
+[acc] gaps [[0, [7.25, 0.375], [12.65625, 1.1875], 1.0, 0.9827856025039123], [1, [14.171875, 0.3984375], [10.78125, 1.0], 1.0, 0.9906103286384976], [2, [6.578125, 0.375], [17.125, 1.25], 0.9948051948051948, 0.9906103286384976], [3, [17.75, 0.5], [16.4375, 1.5], 0.9896103896103896, 0.9765258215962441], [4, [5.58203125, 0.3828125], [13.748046875, 1.25], 0.9896103896103896, 0.9702660406885759], [5, [2.890625, 0.4921875], [6.03125, 1.1875], 0.987012987012987, 0.9702660406885759], [6, [5.015625, 0.375], [19.25, 1.1875], 1.0, 0.9890453834115805], [7, [3.40625, 0.375], [11.0, 1.25], 0.9896103896103896, 0.971830985915493]]
+[acc] done 1718s
+| check | expected | actual | tolerance | pass |
+|---|---|---|---|---|
+| known answer: pg with s >= L vs engine93sw, w4kv4, forced, B 1 | bitwise all steps | [(0, True, None), (1, True, None), (2, True, None), (7, True, None)] | bitwise | True |
+| (a) stored KV2 vs fake requant + later KV2, s = 0 | max |diff| 0 | {'k_maxabs': 0.0, 'v_maxabs': 0.0, 'k_exact_min': 1.0, 'v_exact_min': 0.9999999403953552, 'k_req': 1.0, 'v_req': 1.0, 'k_after': 1.0, 'v_after': 1.0, 'switched': 8} | 0 (exact) | True |
+| (a) stored KV2 vs fake requant + later KV2, s = 200 | max |diff| 0 | {'k_maxabs': 0.0, 'v_maxabs': 0.0, 'k_exact_min': 1.0, 'v_exact_min': 0.9999999403953552, 'k_req': 1.0, 'v_req': 1.0, 'k_after': 1.0, 'v_after': 1.0, 'switched': 8} | 0 (exact) | True |
+| (b) B1_vs_B8 | bitwise | [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0)] | bitwise | True |
+| (b) B1_vs_B24 | bitwise | [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0)] | bitwise | True |
+| (b) B1_graph_vs_B1_nograph | bitwise | [(0, 0), (1, 0)] | bitwise | True |
+| NaN steps in packed logits (B 1) | 0 | 0 | 0 | True |
+
+gaps (test, pre-switch max/median, post-switch max/median, argmax agree pre / post): [[0, [7.25, 0.375], [12.65625, 1.1875], 1.0, 0.9827856025039123], [1, [14.171875, 0.3984375], [10.78125, 1.0], 1.0, 0.9906103286384976], [2, [6.578125, 0.375], [17.125, 1.25], 0.9948051948051948, 0.9906103286384976], [3, [17.75, 0.5], [16.4375, 1.5], 0.9896103896103896, 0.9765258215962441], [4, [5.58203125, 0.3828125], [13.748046875, 1.25], 0.9896103896103896, 0.9702660406885759], [5, [2.890625, 0.4921875], [6.03125, 1.1875], 0.987012987012987, 0.9702660406885759], [6, [5.015625, 0.375], [19.25, 1.1875], 1.0, 0.9890453834115805], [7, [3.40625, 0.375], [11.0, 1.25], 0.9896103896103896, 0.971830985915493]]
+switches per B: {"1": 8, "8": 8, "24": 33}
+OVERALL: PASS
+lane93pg2: accept rc 0 2026-12-10T22:00:17+00:00
+EXIT 0 1796940017

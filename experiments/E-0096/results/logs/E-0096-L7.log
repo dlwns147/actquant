@@ -1,0 +1,19 @@
+START 1796939812 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:00, 386.96it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 300.66it/s]Loading weights:  27%|██▋       | 116/426 [00:00<00:01, 307.14it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 259.92it/s]Loading weights:  43%|████▎     | 183/426 [00:00<00:00, 286.07it/s]Loading weights:  50%|█████     | 213/426 [00:00<00:00, 281.93it/s]Loading weights:  60%|█████▉    | 255/426 [00:00<00:00, 317.48it/s]Loading weights:  71%|███████   | 301/426 [00:00<00:00, 358.70it/s]Loading weights:  80%|████████  | 342/426 [00:01<00:00, 364.15it/s]Loading weights:  90%|████████▉ | 383/426 [00:01<00:00, 356.60it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 335.38it/s]
+[e96-kv4] ready 8s model 2.99 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 200
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 63s
+[e93h] calls 1000 112s
+[e93h] calls 1500 161s
+[e93h] calls 2000 207s
+[e93h] calls 2500 250s
+[e93h] calls 3000 294s
+[e93h] calls 3500 337s
+[e93h] calls 4000 380s

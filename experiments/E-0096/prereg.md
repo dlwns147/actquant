@@ -54,3 +54,4 @@
 
 - Review 1 issue 1 (D, blocking: Holm over 3 arms raises the detectable difference to 10.7 > 10-point gap): accepted -
   FP minus KV4 is the sole primary contrast, KV3 / KV2 secondary rows.
+- Reviewed: review_2 (ok_to_lock true, no issues), sha256 d74b89ac5c24c4bd48e2461c3c1dff4359e98d7d14c1b1ab02f682f77e5aab81
