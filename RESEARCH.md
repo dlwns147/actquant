@@ -3,6 +3,7 @@
 Updated: 2026-12-10 11:35
 
 ## Now
+- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex consult RUNNING (scouts/261211-0610-goal-baselines.md) -> reply to user with my view + Codex's, then baseline-table prereg.
 - Method: kit 78d8888 (effort medium; executor sonnet default).
   Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
