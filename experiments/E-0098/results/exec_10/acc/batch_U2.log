@@ -1,0 +1,2 @@
+case U2 label U2 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+per-seq GiB 0.251171875 fits 256 Bmax 200

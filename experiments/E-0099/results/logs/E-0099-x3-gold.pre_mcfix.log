@@ -1,0 +1,44 @@
+START 1797016125 n3 GPUS=
+GPU none
+Loaded image: actquant:tf5-gs15
+/SSD/actquant_rloop/E-0099/data/helmet_data/pylib/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/tmp/nltk_data': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+  for msg in self.incr_download(
+/SSD/actquant_rloop/E-0099/data/helmet_data/pylib/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/tmp/nltk_data': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+  for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+[nltk_data] Downloading package punkt_tab to /tmp/nltk_data...
+[nltk_data]   Unzipping tokenizers/punkt_tab.zip.
+Downloaded punkt_tab on rank 0
+Generating synthetic samples: needle | 32768:   0%|          | 0/20 [00:00<?, ?it/s]Generating synthetic samples: needle | 32768:  15%|█▌        | 3/20 [00:00<00:00, 21.36it/s]Generating synthetic samples: needle | 32768:  30%|███       | 6/20 [00:00<00:00, 21.49it/s]Generating synthetic samples: needle | 32768:  45%|████▌     | 9/20 [00:00<00:00, 21.38it/s]Generating synthetic samples: needle | 32768:  60%|██████    | 12/20 [00:00<00:00, 21.36it/s]Generating synthetic samples: needle | 32768:  75%|███████▌  | 15/20 [00:00<00:00, 21.47it/s]Generating synthetic samples: needle | 32768:  90%|█████████ | 18/20 [00:00<00:00, 21.54it/s]Generating synthetic samples: needle | 32768: 100%|██████████| 20/20 [00:00<00:00, 21.48it/s]
+ru_mk3 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0, 'gold_below_1': []}
+Num noises: 10
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 1117.88it/s]
+Num noises: 1340
+  0%|          | 0/20 [00:00<?, ?it/s] 10%|█         | 2/20 [00:00<00:01, 15.12it/s] 20%|██        | 4/20 [00:00<00:01, 15.06it/s] 30%|███       | 6/20 [00:00<00:00, 15.11it/s] 40%|████      | 8/20 [00:00<00:00, 15.13it/s] 50%|█████     | 10/20 [00:00<00:00, 15.12it/s] 60%|██████    | 12/20 [00:00<00:00, 15.09it/s] 70%|███████   | 14/20 [00:00<00:00, 15.10it/s] 80%|████████  | 16/20 [00:01<00:00, 15.12it/s] 90%|█████████ | 18/20 [00:01<00:00, 15.12it/s]100%|██████████| 20/20 [00:01<00:00, 15.14it/s]100%|██████████| 20/20 [00:01<00:00, 15.12it/s]
+ru_vt {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.4, 'gold_below_1': []}
+Generating CWE Samples | 32768:   0%|          | 0/20 [00:00<?, ?it/s]Generating CWE Samples | 32768:   5%|▌         | 1/20 [00:00<00:02,  8.87it/s]Generating CWE Samples | 32768:  10%|█         | 2/20 [00:00<00:01,  9.07it/s]Generating CWE Samples | 32768:  15%|█▌        | 3/20 [00:00<00:01,  9.12it/s]Generating CWE Samples | 32768:  20%|██        | 4/20 [00:00<00:01,  9.18it/s]Generating CWE Samples | 32768:  25%|██▌       | 5/20 [00:00<00:01,  9.12it/s]Generating CWE Samples | 32768:  30%|███       | 6/20 [00:00<00:01,  9.17it/s]Generating CWE Samples | 32768:  35%|███▌      | 7/20 [00:00<00:01,  9.18it/s]Generating CWE Samples | 32768:  40%|████      | 8/20 [00:00<00:01,  9.24it/s]Generating CWE Samples | 32768:  45%|████▌     | 9/20 [00:00<00:01,  9.27it/s]Generating CWE Samples | 32768:  50%|█████     | 10/20 [00:01<00:01,  9.29it/s]Generating CWE Samples | 32768:  55%|█████▌    | 11/20 [00:01<00:00,  9.28it/s]Generating CWE Samples | 32768:  60%|██████    | 12/20 [00:01<00:00,  9.28it/s]Generating CWE Samples | 32768:  65%|██████▌   | 13/20 [00:01<00:00,  9.29it/s]Generating CWE Samples | 32768:  70%|███████   | 14/20 [00:01<00:00,  9.29it/s]Generating CWE Samples | 32768:  75%|███████▌  | 15/20 [00:01<00:00,  9.26it/s]Generating CWE Samples | 32768:  80%|████████  | 16/20 [00:01<00:00,  9.32it/s]Generating CWE Samples | 32768:  85%|████████▌ | 17/20 [00:01<00:00,  9.27it/s]Generating CWE Samples | 32768:  90%|█████████ | 18/20 [00:01<00:00,  9.29it/s]Generating CWE Samples | 32768:  95%|█████████▌| 19/20 [00:02<00:00,  9.31it/s]Generating CWE Samples | 32768: 100%|██████████| 20/20 [00:02<00:00,  9.30it/s]Generating CWE Samples | 32768: 100%|██████████| 20/20 [00:02<00:00,  9.25it/s]
+ru_cwe {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.45999999999999996, 'gold_below_1': []}
+Generating QA Samples | 32768:   0%|          | 0/20 [00:00<?, ?it/s]Generating QA Samples | 32768:   5%|▌         | 1/20 [00:00<00:06,  3.09it/s]Generating QA Samples | 32768:  10%|█         | 2/20 [00:00<00:04,  3.80it/s]Generating QA Samples | 32768:  15%|█▌        | 3/20 [00:00<00:04,  4.14it/s]Generating QA Samples | 32768:  20%|██        | 4/20 [00:01<00:04,  3.64it/s]Generating QA Samples | 32768:  25%|██▌       | 5/20 [00:01<00:03,  3.93it/s]Generating QA Samples | 32768:  30%|███       | 6/20 [00:01<00:03,  3.55it/s]Generating QA Samples | 32768:  35%|███▌      | 7/20 [00:01<00:03,  3.77it/s]Generating QA Samples | 32768:  40%|████      | 8/20 [00:02<00:03,  3.09it/s]Generating QA Samples | 32768:  45%|████▌     | 9/20 [00:02<00:03,  3.41it/s]Generating QA Samples | 32768:  50%|█████     | 10/20 [00:02<00:02,  4.24it/s]Generating QA Samples | 32768:  55%|█████▌    | 11/20 [00:02<00:02,  4.32it/s]Generating QA Samples | 32768:  60%|██████    | 12/20 [00:03<00:01,  4.37it/s]Generating QA Samples | 32768:  65%|██████▌   | 13/20 [00:03<00:01,  5.20it/s]Generating QA Samples | 32768:  70%|███████   | 14/20 [00:03<00:01,  3.66it/s]Generating QA Samples | 32768:  75%|███████▌  | 15/20 [00:03<00:01,  3.86it/s]Generating QA Samples | 32768:  80%|████████  | 16/20 [00:04<00:00,  4.04it/s]Generating QA Samples | 32768:  85%|████████▌ | 17/20 [00:04<00:00,  3.70it/s]Generating QA Samples | 32768:  90%|█████████ | 18/20 [00:04<00:00,  3.92it/s]Generating QA Samples | 32768:  95%|█████████▌| 19/20 [00:04<00:00,  4.09it/s]Generating QA Samples | 32768: 100%|██████████| 20/20 [00:05<00:00,  3.72it/s]Generating QA Samples | 32768: 100%|██████████| 20/20 [00:05<00:00,  3.84it/s]
+ru_qa2 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0, 'gold_below_1': []}
+dense he_banking77 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_clinic150 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_hotpotqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_infbench_mc {'n': 20, 'gold': 1.0, 'empty': 0.25, 'half': 0.0}
+dense he_infbench_qa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3296969696969697}
+dense he_msmarco {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 1.0}
+dense he_nq {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_popqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3}
+dense he_trec_coarse {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_trec_fine {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+dense he_triviaqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3}
+hybrid he_banking77 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_clinic150 {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_hotpotqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_infbench_mc {'n': 20, 'gold': 1.0, 'empty': 0.25, 'half': 0.0}
+hybrid he_infbench_qa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3296969696969697}
+hybrid he_msmarco {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 1.0}
+hybrid he_nq {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_popqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3}
+hybrid he_trec_coarse {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_trec_fine {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.0}
+hybrid he_triviaqa {'n': 20, 'gold': 1.0, 'empty': 0.0, 'half': 0.3}
+EXIT 0 1797017341

@@ -1,0 +1,162 @@
+{
+ "ru_mk3": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "ru_vt": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.4,
+  "gold_below_1": []
+ },
+ "ru_cwe": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.45999999999999996,
+  "gold_below_1": []
+ },
+ "ru_qa2": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "dense|he_banking77": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_clinic150": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_hotpotqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_infbench_mc": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.25,
+  "half": 0.0
+ },
+ "dense|he_infbench_qa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3296969696969697
+ },
+ "dense|he_msmarco": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 1.0
+ },
+ "dense|he_nq": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_popqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3
+ },
+ "dense|he_trec_coarse": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_trec_fine": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "dense|he_triviaqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3
+ },
+ "hybrid|he_banking77": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_clinic150": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_hotpotqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_infbench_mc": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.25,
+  "half": 0.0
+ },
+ "hybrid|he_infbench_qa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3296969696969697
+ },
+ "hybrid|he_msmarco": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 1.0
+ },
+ "hybrid|he_nq": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_popqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3
+ },
+ "hybrid|he_trec_coarse": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_trec_fine": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0
+ },
+ "hybrid|he_triviaqa": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.3
+ }
+}

@@ -1,0 +1,14 @@
+attn (16, 16, 2048) max abs vs fp64 ref 4.22e-06 extra empty splits bitwise True
+attn (8, 8, 3072) max abs vs fp64 ref 4.56e-06 extra empty splits bitwise True
+attn (4, 4, 4096) max abs vs fp64 ref 4.25e-06 extra empty splits bitwise True
+attn (3, 3, 4096) max abs vs fp64 ref 7.29e-06 extra empty splits bitwise True
+attn (2, 2, 4096) max abs vs fp64 ref 3.74e-06 extra empty splits bitwise True
+attn (2, 4, 4096) max abs vs fp64 ref 4.81e-06 extra empty splits bitwise True
+attn (3, 2, 4096) max abs vs fp64 ref 5.12e-06 extra empty splits bitwise True
+w4 {"N": 2560, "K": 2560, "max_abs": 0.03125, "max_rel": 0.0026315790601074696, "frac_bitwise": 0.998809814453125, "row_invariant": true}
+w4 {"N": 8192, "K": 2560, "max_abs": 0.0625, "max_rel": 0.0052083334885537624, "frac_bitwise": 0.6278781890869141, "row_invariant": true}
+w4 {"N": 1024, "K": 2560, "max_abs": 0.03125, "max_rel": 0.0023041474632918835, "frac_bitwise": 0.998779296875, "row_invariant": true}
+w4 {"N": 2560, "K": 4096, "max_abs": 0.0625, "max_rel": 0.004587155766785145, "frac_bitwise": 0.5990967154502869, "row_invariant": true}
+w4 {"N": 9216, "K": 2560, "max_abs": 0.0625, "max_rel": 0.0052083334885537624, "frac_bitwise": 0.628025472164154, "row_invariant": true}
+w4 {"N": 2560, "K": 9216, "max_abs": 0.0625, "max_rel": 0.0026881720405071974, "frac_bitwise": 0.9986572265625, "row_invariant": true}
+DONE

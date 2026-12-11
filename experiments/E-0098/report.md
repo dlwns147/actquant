@@ -391,3 +391,6 @@ Not measured. exec_7's Bmax records: peak 66.6 (A3), 66.4 (S2), 65.8 (S3, S4) Gi
 
 ## Cleanup (exec_9)
 - Deleted: gs15 /SSD/actquant_rloop/e98_x9_stage (transfer staging, twice). Left on purpose: gs15 /SSD/actquant_rloop/work/e98_code (running jobs use it; delete after the rows finish), /SSD/actquant_rloop/E-0098/x9 (smoke and row outputs).
+
+## exec_10 (2026-12-12): faster hybrid packed engine (engine98f) — in progress
+status (exec_10): **running** (profile job E-0098-x10-prof). The brief's generic rules name E-0086; only E-0098 is written.

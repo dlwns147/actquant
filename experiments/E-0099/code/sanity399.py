@@ -130,7 +130,10 @@ print('maxB done', time.time() - t0, res['B1_vs_maxB'], flush=True)
 tm = {}
 for lab, T_ in (('short4096', 4096), ('full34816', TO), (f'TL{TL}', TL)):
     if lab == 'full34816': tm[lab] = {i: base[i] for i in base}                  # same buffer as the B 1 reference, B differs: reuse B 8 below
-    g = gen(test, len(test), T_, NTOK); tm[lab] = {i: g[i] for i in g}
+    try: g = gen(test, len(test), T_, NTOK); tm[lab] = {i: g[i] for i in g}
+    except torch.OutOfMemoryError as e:                      # dense packed arms allocate rows in slices of 32: kv4 at Tmax 40,960 does not fit an A100-80GB (exec_2 finding 4)
+        tm.pop(lab, None); res.setdefault('tmax_oom', {})[lab] = str(e)[:120]; gc.collect(); torch.cuda.empty_cache()
+        if a.model == 'dense': eng.free()
 res['tmax'] = {lab: dict(first_diff_vs_full34816=[first_diff(tm[lab][i], tm['full34816'][i]) for i in tm[lab]]) for lab in tm}
 for lab in res['tmax']: res['tmax'][lab]['identical'] = sum(d is None for d in res['tmax'][lab]['first_diff_vs_full34816'])
 res['b1_vs_b8_same_buffer'] = dict(identical=sum(first_diff(base[i], tm['full34816'][i]) is None for i in base))

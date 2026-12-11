@@ -18,9 +18,12 @@ def helmet(task, x, text):
         r = {k: v for d in (r if isinstance(r, tuple) else [r]) for k, v in d.items()}; return float(r['NDCG@10'])
     if x['meta']['group'] == 'icl': return float(HU.calculate_metrics(HU.parse_output(text, 'label:'), a)['exact_match'])
     if t == 'infbench_mc':
-        m = HU.calculate_metrics(text, a); p = HU.parse_output(text)
-        em = max(m['exact_match'], HU.calculate_metrics(p, a)['exact_match']) if p is not None else m['exact_match']
-        return float(bool(em) or a[1].lower() in text.lower())
+        # exec_3 guard: HELMET's normalize_answer drops the article 'a', so the gold letter 'A' normalises to '' and an EMPTY (or 'the' / 'an') output scored 1 on every gold-A item
+        # (exec_2 gold test: empty 0.2-0.25). A normalised-empty candidate counts only if it is the gold letter itself.
+        if not text.strip(): return 0.0
+        def ok(c): return bool(HU.calculate_metrics(c, a)['exact_match']) and (HU.normalize_answer(c) != '' or c.strip().lower() == a[0].lower())
+        p = HU.parse_output(text)
+        return float(ok(text) or (p is not None and ok(p)) or a[1].lower() in text.lower())
     m = HU.calculate_metrics(text, a); p = HU.parse_output(text)
     if p is not None: m = {k: max(v, HU.calculate_metrics(p, a)[k]) for k, v in m.items()}
     return float(m['rougeL_f1' if t in ('narrativeqa', 'infbench_qa') else 'substring_exact_match'])

@@ -1,0 +1,16 @@
+START 1797017416 n113 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.25  rotated 0.2467 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:48,  3.65it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:04, 85.49it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:02, 128.77it/s]Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 156.11it/s]Loading weights:  25%|██▍       | 98/399 [00:00<00:01, 186.66it/s]Loading weights:  31%|███▏      | 125/399 [00:00<00:01, 206.49it/s]Loading weights:  37%|███▋      | 148/399 [00:00<00:01, 209.62it/s]Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 211.87it/s]Loading weights:  49%|████▉     | 197/399 [00:01<00:00, 222.89it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 232.67it/s]Loading weights:  62%|██████▏   | 248/399 [00:01<00:00, 216.71it/s]Loading weights:  68%|██████▊   | 273/399 [00:01<00:00, 224.09it/s]Loading weights:  75%|███████▌  | 300/399 [00:01<00:00, 230.76it/s]Loading weights:  81%|████████  | 324/399 [00:01<00:00, 229.92it/s]Loading weights:  87%|████████▋ | 348/399 [00:01<00:00, 226.49it/s]Loading weights:  94%|█████████▎| 374/399 [00:01<00:00, 235.21it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 201.23it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 56.91it/s]pseudo weight quantization...: 13it [00:00, 60.32it/s]pseudo weight quantization...: 20it [00:00, 61.11it/s]pseudo weight quantization...: 27it [00:00, 61.37it/s]pseudo weight quantization...: 34it [00:00, 61.19it/s]pseudo weight quantization...: 36it [00:00, 60.81it/s]
+dense_kv4_a100 {'model': 'dense', 'arm': 'kv4', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 12.524403810501099, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+B1 done 7.376083612442017
+maxB done 10.992250919342041 {'B': 4, 'first_diff': [None, None], 'identical': 2}
+tmax {'short4096': 2, 'full34816': 2}
+storage {'M': 8, 'n_layer_prompts': 72, 'masks_equal': True, 'masks_equal_old_rule_long': True, 'k_exact_min': 1.0, 'k_maxabs': 0.0, 'v_exact_min': 0.9999999403953552, 'v_maxabs': 0.0, 'pruned_zero_both': True, 'short_rows_pruned': 0, 'short_k_exact_min': None, 'short_v_exact_min': None, 'codes_vs_sp2_layer_prompts': 72, 'codes_vs_sp2_all_equal': True, 'codes_vs_sp2_k3_layer_prompts': 0, 'codes_vs_sp2_v3_layer_prompts': 0}
+SANITY {"B1_vs_maxB": {"B": 4, "first_diff": [null, null], "identical": 2}, "tmax": {"short4096": {"first_diff_vs_full34816": [null, null], "identical": 2}, "full34816": {"first_diff_vs_full34816": [null, null], "identical": 2}}, "b1_vs_b8_same_buffer": {"identical": 2}, "storage": true}
+EXIT 0 1797017462
