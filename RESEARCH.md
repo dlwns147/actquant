@@ -26,6 +26,7 @@ Updated: 2026-12-10 11:35
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
+- R: D-078 dynamic KV allocation gaps -> PoCs: batch scouts/261212-0544-R-D078-dynkv running.
 - (12-12 03:30) R: G-29 closed: batch scouts/261212-0303-R-G29-2553d1 gave 1 candidate (K1 KV precision by token source / conclusion rows): REJECT -> repair_1 -> PARK -> E-0101 feasibility (89 eligible, return) -> repair_2 -> REJECT strong; not adopted. Codex scout: no open gap (AvoKV-E, DropKV, TriAttention, CarrierKV cover its areas).
 - Repair round (kit 0bacc06) for candidates not adopted since 12-05 whose gate reason is not a cited passage: after the R: G-29 batch (call slots 6/6 on the login node); PI-19 PARK feasibility = E-0100 (running).
 

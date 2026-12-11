@@ -1,0 +1,9 @@
+claude=literature codex=observations | areas: KV cache quantization; dynamic; progressive; mixed-precision KV; eviction; batch; paged; PM-KVQ; ElasticKV; BreadthKV
+# Areas (R: D-078, user 12-12: "KV 동적 할당에 대한 Gap 찾고 PoC 해도 됨"; weights fixed W4; dense Qwen3-8B and hybrid Qwen3.5-4B)
+Goal: G-31 (a) dynamic KV allocation / quantization at equal measured runtime memory, long generation and long input.
+1. Shared-pool allocation across requests at batch >= 16 (ElasticKV 2609.33536, StateTier 2612.07603, vLLM paging): open = per-request budgets everywhere; no allocation that moves precision / bytes between concurrent requests by their state (length, remaining horizon, confidence), at whole-engine peak.
+2. Time-varying precision over a request's life (PM-KVQ 2505.18610 progressive, MiniKV, QEvict 2608.05326, Kitty 2511.18643, MixKVQ, SemKV 2608.28911, MultiAlloc 2610.18642, BreadthKV 2610.05685): open = schedules fixed in advance or by attention/recency; importance from accumulated drift or from the model's own uncertainty (margin / entropy) not used; demotion one-way; packed-kernel and metadata cost not charged.
+3. Prompt vs generated KV under one budget for long-input + long-output (BreadthKV exempts the prompt): open = the trade between prompt precision and decode-cache precision at a fixed peak.
+Scope: KV only (state fp32 on the hybrid unless E-0100 says otherwise); packed engines (batch-invariant, accuracy-gated), measured peak; MATH 32K long output, LongBench v2 / RULER / HELMET long input (E-0099 manifest).
+Our evidence: E-0097 (static allocations by four scores tie at 70-72% vs fp 85%; losses are termination), E-0078 (progressive 4->2 +10.8 over static KV2), E-0098 calibration (PM-KVQ best dNLL .00040 vs KVTuner .0038).
+WARN: observations.md copied unordered (the PI did not prepare scouts/261212-0544-R-D078-dynkv/observations.md)
