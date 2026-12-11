@@ -1,0 +1,5 @@
+```review
+ok_to_lock: false
+issues:
+  - {class: D, severity: blocking, flip: "A 5-point gain over knapsack can yield UNRESOLVED, as can a true tie that should support LOSS.", bound: "REPLACE starts at +5 points and LOSS requires an upper bound below +2. The gap is 3 points. At the preregistered 7.5-point half-width, an observed +5 gives an approximate interval of [−2.5, +12.5], and an observed tie gives [−7.5, +7.5]. Both miss the required bound even if every other comparison passes.", issue: "The registered 7.5-point detectable difference exceeds the 3-point win–kill gap. The uniform-to-FP deficit measures a different contrast and cannot establish precision for knap_long minus knapsack.", fix: "Redesign the primary decision around a paired contrast whose detectable difference is below its win–kill gap. If deployment accuracy remains the adoption criterion, derive the precision from paired item disagreements and demonstrate that it clears the 3-point gap before lock."}
+```
