@@ -50,3 +50,12 @@ No MATH arm was run. Per-component values per trace: results/smoke/test97.json; 
 ## Cleanup
 - Deleted: code/__pycache__, code/dbg97.py (debug script), /tmp/claude-0 job stdout files.
 - Left on purpose: results/logs/*.log, results/smoke/*, results/mem/mem97.json, jobs.jsonl lines (known, mem, scorer, scorer2, dbg). No GPU process of mine is running.
+
+## exec_3 (2026-12-11)
+**Calibration list built, smoke passed, fp calibration run launched (not waited for).**
+- `results/items/calib48.json` (+ `calib48_info.json`), built by `code/prep97c.py`: MATH **train** rows, level 3-5, boxed gold; eligible 5,536 after removing (whitespace-stripped problem text) MATH-500 (500), E-0090's 200, new200 (200), E-0094's 48 calibration candidates; `random.Random(97003).sample(eligible, 48)`. Overlap check of the picks with each excluded set: 0 / 0 / 0 / 0. Levels: L3 9, L4 11, L5 28. Subjects: algebra 7, count&prob 4, geometry 9, interm. algebra 9, number theory 7, prealgebra 8, precalculus 4. Item ids `mathtrain|<row>`, idx = 100000 + train row (per-item seed 64000 + idx, never equal to a test item's).
+- Smoke `E-0097-calib-smk` (GPU 1, exit 0): 1 item (mathtrain|133), cap 64, 64 tokens, row fields as run96 (gen_ids, margins, lps, ents). Smoke output deleted.
+- Run `E-0097-calib48-fp` (GPU 1, pid 727173, detached, resume-safe by item id): `code/run97.py --arm fp --sel all --items calib48.json`, cap 32,768, out `/SSD/actquant_rloop/E-0097/calib/fp.jsonl`, log `results/logs/E-0097-calib48-fp.log`; jobs.jsonl launch / submitted lines, end line written by the job. If it dies, rerun the same command.
+- No results yet (no traces read); not a registered-metric smoke.
+Calls: 2026-12-11 · exec_3: calib48 list, smoke, launched fp calibration run · changed: code/prep97c.py, results/items/calib48*.json, results/logs/*, jobs.jsonl, report.md.
+Cleanup: deleted /SSD/actquant_rloop/E-0097/calib_smoke (tiny). Left on purpose: calib/ (running job).
