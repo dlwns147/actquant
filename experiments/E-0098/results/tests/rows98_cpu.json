@@ -1,0 +1,51 @@
+{
+ "mckp_eq_reference_of_40": 40,
+ "pm_alloc_eq_bruteforce_of_10": 10,
+ "byte_model_pick4_peak_equal": true,
+ "uniform_peaks_vs_tiers": true,
+ "kvcap_eq_cap_minus_const": true,
+ "pm_schedule_F2": [
+  [
+   16,
+   6528
+  ],
+  [
+   8,
+   11605
+  ],
+  [
+   4,
+   20889
+  ],
+  [
+   2,
+   34816
+  ]
+ ],
+ "pm_schedule_ok": true,
+ "kvtuner_prune_pareto": true,
+ "kvtuner_groups": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ]
+ ],
+ "kvtuner_groups_cover": true,
+ "kvtuner_n_fitting_configs": 103,
+ "kvtuner_all_fit": true,
+ "ma_exchange_eq_reference_of_30": 30,
+ "seal_k2v2_bits_per_value_D128_paper_2.41": 2.40625,
+ "ok": true
+}

@@ -1,0 +1,102 @@
+"""E-0098 exec_2 step 4: teacher-forced mean dNLL of every memory-matched row on the 48 calibration traces (E-0097 calib48 fp traces; dNLL = mean over traces of the per-trace mean over ALL generated tokens of lp_fp - lp_row, nats / token,
+W4 awqclipstd weights, fp32 state; same rule and trace set as E-0097 results/scores/long_dnll.json) and the frozen challenger C (prereg: lowest dNLL among A2-A6 and S1-S4, ties -> fewer bytes).
+Rows are built from results/sens/sens.json (sens98.py) by the allocators of rows98.py. Written to results/freeze/: rows.json (every row: pick, bytes, dNLL, per-trace dNLL, generation path), search_a2.jsonl (KVTuner search), challenger.json (also copied to results/challenger.json).
+State rows S1-S4 are NOT scored here: they need the state codec inside the decode-exact path (see report "Needs engineering"); they are written as unscored and the rule is applied to the scored rows, the PI decides whether C waits for them.
+Usage: freeze98.py [--tiny] [--rows a2,a3,a4,a5,a6] [--limit n_traces] [--search-every k]; --tiny = CPU smoke on a random 16-layer model (8 attention layers) with random traces and a random sens.json."""
+import argparse, json, os, sys, time, random, itertools
+import torch
+import rows98 as R, score98 as S8
+ap = argparse.ArgumentParser(); ap.add_argument('--tiny', action='store_true'); ap.add_argument('--rows', default='a1,a2,a3,a4,a5,a6'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--search-every', type=int, default=4); ap.add_argument('--out', default=None); ap.add_argument('--max-cfgs', type=int, default=0); ap.add_argument('--sens', default=None); ap.add_argument('--merge', default='')
+a = ap.parse_args(); E98 = os.environ['E98']; OUT = a.out or (E98 + ('/results/freeze_tiny' if a.tiny else '/results/freeze')); os.makedirs(OUT, exist_ok=True)
+ROWS = set(a.rows.split(','))      # '--rows none' only re-applies the rule to the rows already on disk / merged
+
+def build():
+    if a.tiny:
+        import transformers as T
+        from transformers import AutoConfig
+        c = AutoConfig.from_pretrained(os.environ['M4B']); tc = c.text_config
+        tc.hidden_size = 128; tc.intermediate_size = 256; tc.num_hidden_layers = 16; tc.layer_types = (['linear_attention'] + ['full_attention']) * 8
+        tc.num_attention_heads = 4; tc.num_key_value_heads = 2; tc.head_dim = 64; tc.linear_num_key_heads = 2; tc.linear_num_value_heads = 4; tc.linear_key_head_dim = 32; tc.linear_value_head_dim = 32; tc.vocab_size = 300
+        torch.manual_seed(0); m = T.Qwen3_5ForCausalLM(tc).to(torch.bfloat16).eval()
+        for p in m.parameters(): p.data.normal_(0, 0.08); p.requires_grad_(False)
+        att = [i for i, t in enumerate(tc.layer_types) if t == 'full_attention']; rng = random.Random(0)
+        tr = [dict(id=f't{i}', L=70, ids=[rng.randrange(300) for _ in range(70 + n)], hit_cap=False) for i, n in enumerate((260, 330, 420))]
+        j = {str(jj): {str(w): dict(K=0.05 * (5 - w) * (1 + 0.1 * jj), V=0.03 * (5 - w) * (1 + 0.05 * jj)) for w in (2, 3, 4)} for jj in range(8)}
+        kvt = {str(jj): {f'{k},{v}': (0.5 + 0.1 * jj) * 0.5 ** k * 2 + (0.3 + 0.05 * jj) * 0.5 ** v for k in (2, 3, 4) for v in (2, 3, 4)} for jj in range(8)}
+        sens = dict(taylor=j, kvtuner_err=kvt, ma_curve=[2.0 / (1 + k) for k in range(9)], n_samples=0); return m, att, tr, sens
+    import sens98 as S, hyb93b as H
+    rows = [json.loads(l) for l in open('/SSD/actquant_rloop/E-0097/calib/fp.jsonl')]; its = {x['id']: x for x in json.load(open(os.environ['E97'] + '/results/items/calib48.json'))}
+    model, tok = S.load_model(); att = H.Engine(model).att; tr = []
+    for r in rows:
+        pid = tok(tok.apply_chat_template([{'role': 'user', 'content': its[r['id']]['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
+        assert len(pid) == r['prompt_len']; tr.append(dict(id=r['id'], L=len(pid), ids=pid + r['gen_ids'], hit_cap=r['hit_cap']))
+    return model, att, tr, json.load(open(a.sens or (E98 + '/results/sens/sens.json')))
+model, att, TR, SENS = build(); assert len(att) == R.NL, att
+if a.limit: TR = TR[:a.limit]
+print('traces', len(TR), 'att', att, flush=True)
+LPFP = {}
+def lpfp(i):
+    if i not in LPFP: LPFP[i] = S8.lp_pass_cfg(model, TR[i]['ids'], TR[i]['L'], {}).cpu()
+    return LPFP[i]
+def dnll(specs_of, idx=None, per=False):
+    idx = list(range(len(TR))) if idx is None else idx; d = []
+    for i in idx:
+        t = TR[i]; lp = S8.lp_pass_cfg(model, t['ids'], t['L'], specs_of(t)).cpu(); d.append(float((lpfp(i) - lp).mean()))
+    return (sum(d) / len(d), d) if per else sum(d) / len(d)
+st = lambda K, V: (lambda t: S8.specs_static(att, K, V))
+rows = json.load(open(OUT + '/rows.json')) if os.path.exists(OUT + '/rows.json') else {}; t00 = time.time()
+for d_ in [x for x in a.merge.split(',') if x]: rows.update(json.load(open(d_ + '/rows.json')))      # rows scored by other invocations (e.g. A6 on a second GPU)
+def done(name, **kw): rows[name] = kw; json.dump(rows, open(OUT + '/rows.json', 'w'), indent=1); print(name, {k: v for k, v in kw.items() if k in ('dnll', 'bytes_gib', 'pick')}, f'{time.time() - t00:.0f}s', flush=True)
+tay = SENS['taylor']; sens_w = lambda ws: [{w: tay[str(j)][str(w)]['K'] + tay[str(j)][str(w)]['V'] for w in ws} for j in range(R.NL)]
+p1 = json.load(open(R.X + '/picks/Tc_1_uniform.json')); p6 = json.load(open(R.X + '/picks/Tc_6_progressive.json'))
+if 'a1' in ROWS:
+    d, per = dnll(st(p1['K'], p1['V']), per=True); done('A1', pick=dict(K=p1['K'], V=p1['V']), bytes=R.peak(R.kvbytes(p1['K'], p1['V'])), bytes_gib=R.peak(R.kvbytes(p1['K'], p1['V'])) / R.GiB, dnll=d, per_trace=per, gen_path='packed engine97 (E-0097 arm 1)', candidate=False)
+if 'a4' in ROWS:
+    s = p6['s']; d, per = dnll(lambda t: S8.specs_chain(att, [[4, 2]] * R.NL, [[t['L'] + s]] * R.NL), per=True)
+    done('A4', pick=dict(s=s, T4=p6['T4']), bytes=p6['modeled_peak_bytes'], bytes_gib=p6['modeled_peak_gib'], dnll=d, per_trace=per, gen_path='packed engine97pg (E-0097 arm 6)', candidate=False, note='E-0078 progressive 4->2; switch after s generated tokens')
+if 'a2' in ROWS:
+    err = {j: {tuple(map(int, k.split(','))): v for k, v in SENS['kvtuner_err'][str(j)].items()} for j in range(R.NL)}
+    pr = R.kvtuner_prune(err); groups = R.kvtuner_cluster(err, pr, 4); cfgs = R.kvtuner_configs(groups, pr); sub = list(range(0, len(TR), a.search_every)); print('KVTuner: pruned', pr, 'groups', groups, 'fitting configs', len(cfgs), 'search traces', len(sub), flush=True)
+    if a.max_cfgs: cfgs = cfgs[::max(1, len(cfgs) // a.max_cfgs)][:a.max_cfgs]
+    cache = {}; fn = OUT + '/search_a2.jsonl'
+    if os.path.exists(fn): cache = {(tuple(r['K']), tuple(r['V'])): r['dnll_search'] for r in map(json.loads, open(fn))}
+    for K, V, by in cfgs:
+        if (tuple(K), tuple(V)) in cache: continue
+        d = dnll(st(K, V), sub); cache[(tuple(K), tuple(V))] = d; open(fn, 'a').write(json.dumps(dict(K=K, V=V, bytes=by, dnll_search=d, n_traces=len(sub))) + '\n')
+    best = min(cfgs, key=lambda c: (round(cache[(tuple(c[0]), tuple(c[1]))], 12), c[2])); K, V, by = best; d, per = dnll(st(K, V), per=True)
+    done('A2', pick=dict(K=K, V=V, groups=groups, pruned={j: pr[j] for j in range(R.NL)}), bytes=R.peak(by), bytes_gib=R.peak(by) / R.GiB, dnll=d, per_trace=per, search_dnll=cache[(tuple(K), tuple(V))], n_search_configs=len(cfgs), gen_path='packed engine97 (per-layer K / V widths)', candidate=True)
+if 'a3' in ROWS:
+    F, v, by = R.pm_kvq_alloc(sens_w((2, 4)), (2, 4)); sched = [R.pm_schedule(f) for f in F]
+    ws = [[w for w, _ in s_] for s_ in sched]; until = [[u for _, u in s_[:-1]] for s_ in sched]
+    d, per = dnll(lambda t: S8.specs_chain(att, ws, until), per=True)
+    done('A3', pick=dict(F=F, schedule={j: sched[j] for j in range(R.NL)}, sens_obj=v), bytes=R.peak(R.kvbytes(F, F)), bytes_gib=R.peak(R.kvbytes(F, F)) / R.GiB, dnll=d, per_trace=per, gen_path='QUALITY-ONLY fake path (aliased 16 -> 8 -> 4 -> F shrink is not a packed-engine layout; engine has no 8 / 16-bit pool)', candidate=True,
+         note='PM-KVQ minus: channel reparameterization with positional interpolation (engine uses the Hadamard rotation), INT16 first token (sink); window = engine ring; group 32 not 128')
+    pk = R.pm_packed_alloc(sens_w((2, 4)))
+    if pk is None: done('A3p', pick=None, infeasible=True, kv_budget_gib=R.KVCAP / R.GiB, candidate=False, gen_path='engine98pg (not built at this tier)')
+    else:
+        Fp, s, T4, by, vp = pk; d, per = dnll(lambda t: {att[j]: (dict(kind='static', bk=4, bv=4) if Fp[j] == 4 else dict(kind='chain', ws=[4, 2], until=[t['L'] + s])) for j in range(R.NL)}, per=True)
+        done('A3p', pick=dict(F=Fp, s=s, T4=T4, sens_obj=vp, aliased_pick_F=F, aliased_pick_packed_bytes_gib=(R.pm_packed_cost(F, None, [((1414 + s + 128 + 1023) // 1024) * 1024] * R.NL) + 105 * 2 ** 20) / R.GiB), bytes=R.peak(by), bytes_gib=R.peak(by) / R.GiB, dnll=d, per_trace=per,
+             gen_path='packed engine98pg (per-layer F; non-aliased buffers; GPU-untested)', candidate=True, note='PM-KVQ allocation re-solved with the packed byte model: layers with final width 2 also hold a 4-bit set')
+if 'a5' in ROWS:
+    best, cands = R.ma_alloc(sens_w((2, 3, 4)), SENS['ma_curve'], ks=(0, 1, 2, 4, 8)); bits, k = best['layer_bits'], best['k']
+    d, per = dnll(lambda t: {att[j]: dict(kind='keepma', bk=bits[j], bv=bits[j], kper=k) for j in range(R.NL)}, per=True)
+    done('A5', pick=dict(layer_bits=bits, k_per_group128=k, candidates=[{x: c[x] for x in ('k', 'layer_bits', 'layer_loss', 'outlier_loss', 'outlier_mb', 'kv_bytes', 'net_gain')} for c in cands]), bytes=R.peak(best['kv_bytes']), bytes_gib=R.peak(best['kv_bytes']) / R.GiB, dnll=d, per_trace=per,
+         gen_path='QUALITY-ONLY fake path (needs a sparse fp16 token store: not in engine97)', candidate=True, note='global k per layer and one 2-bit outlier curve (reference: per-layer k states and per-bit curves); repo defaults group 128, layer_weight 2.5, exchange objective')
+if 'a6' in ROWS:
+    fits = [c for c in R.seal_fit() if c['fits']]; best = None
+    if a.tiny: fits = fits[:1]
+    for c in fits:
+        K, V = c['K'], c['V']; sp = lambda t: {att[j]: dict(kind='seal', K=K, V=V) for j in range(R.NL)}
+        t0 = time.time(); d, per = dnll(sp, idx=list(range(min(len(TR), 2 if a.tiny else len(TR)))), per=True); c.update(dnll=d, per_trace=per, sec=time.time() - t0); print('seal', K, V, d, f'{c["sec"]:.0f}s', flush=True)
+        if best is None or (round(d, 12), c['kv_gib']) < (round(best['dnll'], 12), best['kv_gib']): best = c
+    done('A6', pick=dict(K=best['K'], V=best['V'], fitting=[{x: c[x] for x in c if x != 'per_trace'} for c in fits]), bytes=R.peak(best['kv_gib'] * R.GiB), bytes_gib=R.peak(best['kv_gib'] * R.GiB) / R.GiB, dnll=best['dnll'], per_trace=best['per_trace'],
+         gen_path='QUALITY-ONLY fake path (official sealkv_hf simulator; CUDA encoders need sm_90 for K2 / K4; reference Viterbi elsewhere)', candidate=True)
+cand = {k: v for k, v in rows.items() if v.get('candidate') and 'dnll' in v}
+if cand:
+    ch = min(cand, key=lambda k: (round(cand[k]['dnll'], 9), cand[k]['bytes'])); order = sorted(cand, key=lambda k: (round(cand[k]['dnll'], 9), cand[k]['bytes']))
+    out = dict(rule='lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)', challenger=ch, ranking=[(k, cand[k]['dnll'], cand[k]['bytes_gib']) for k in order], unscored=['S1_PACE48', 'S2_GGA_PW', 'S3_GGA44', 'S4_HybridQuant'],
+               note='state rows need the state codec inside the decode-exact path; C may change when they are scored', gen_path=cand[ch]['gen_path'], pick=cand[ch]['pick'], traces=len(TR), tiny=a.tiny, anchors={k: rows[k]['dnll'] for k in ('A1', 'A4', 'A3p') if k in rows and 'dnll' in rows[k]})
+    json.dump(out, open(OUT + '/challenger.json', 'w'), indent=1)
+    if not a.tiny: json.dump(out, open(E98 + '/results/challenger.json', 'w'), indent=1)
+    print(json.dumps(out, indent=1, default=str)[:2500])
+print('DONE', f'{time.time() - t00:.0f}s')

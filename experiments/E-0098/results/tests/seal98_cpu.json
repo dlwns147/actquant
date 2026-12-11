@@ -1,0 +1,12 @@
+{
+ "no_sealed_block_eq_rotated_fp_path": true,
+ "sec_k4v4_tiny": 16.89056897163391,
+ "sealed_differs_from_rotated_fp": true,
+ "dnll_k4v4": -0.001541267908536471,
+ "dnll_finite": true,
+ "viterbi_backend": {
+  "(4, 64)": "reference"
+ },
+ "quantizer_rotation_eq_matrices_seed0": true,
+ "ok": true
+}
