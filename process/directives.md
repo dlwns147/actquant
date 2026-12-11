@@ -131,3 +131,4 @@
 - engine-era 12-03 02:30 (2) / 03:45 / 12-04 08:15 breadth rules ("at least three / four competing metrics or methods per answer, split into threads, up to 3 PoCs per synthesis") — superseded by D-001 (the kit: scouts + value gate, no quota, idle lanes filled). Their aim (new search METRICS / METHODS over the W/KV/pruning space, theory-derived) is in CHARTER §1-2.
 - D-061 · 2026-12-10 · all · "hqq는 3비트 패킹을 잘 처리하지 않았나? 관련해서 3비트 패킹 잘한 거를 좀 찾아봐"
 - D-062 · 2026-12-11 · PI · "cluster 로 다시 옮기게 정리좀해봐" — prepare the move of the PI back to the cluster site (gsai-login-2, Slurm); runs on gs15 keep going and are checked / collected from there.
+- D-063 · 2026-12-11 · PI · "PI를 이제 정지해" — the gs15 PI session stops (no more wakes or launches); running gs15 jobs keep going; the next PI (cluster, D-062) resumes from process/handover_gs15_to_cluster.md.

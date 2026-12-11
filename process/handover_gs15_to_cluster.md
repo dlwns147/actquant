@@ -20,7 +20,7 @@
 | E-0097-Tc-3-new200 | 0 | new200 0/200 | same |
 | E-0097-Tc-6_progressive | 3 | e90 116/200, then new200 | same |
 | E-0098-freeze | 5 | A1-A5 calib dNLL; KVTuner search 84/150 | then S stages 3a-3d (report.md "## exec_3" Needs GPU; --merge results/freeze,results/freeze_a6) |
-| E-0098-s1-part | 7 | S1 vs picks on disk | rerun after E-0098-freeze for A2/A3/A5 |
+| E-0098-s1-part2 | 7 | S1 vs A1/A2/A4/A6 picks (batch 16; 32 OOMed) | rerun after E-0098-freeze for A3/A5 |
 | E-0098-a6-then-ssmoke | 6 | DONE 10:49 (results/freeze_a6) | merge into freeze (stage 4) |
 | E-0097-Tc-2-e90 (adopted pid 759510) + E-0097-Tc-2-new200 | 4 + 6 | arm 2 split 11:00 | same as other E-0097 arms |
 - To check from the cluster: `ssh gs15` then `docker exec -e IS_SANDBOX=1 163f1ef530de bash -lc 'cd /SSD/actquant_rloop/work/rloop && python3 scripts/watch.py --lanes'`
@@ -33,3 +33,4 @@
 2. E-0098: S stages after freeze + A6; then freeze C (stage 4), then 400-item generation rows (cap 100 GPU-h).
 3. E-0097: score when all arms x 400 end; audit.
 4. Next gated candidate: pressure-aware KV-only scheduler, state fp32, vs ElasticKV / StateTier (Q-046 open line).
+- PI stopped 2026-12-11 12:10 UTC (D-063): no watcher armed, no call running.

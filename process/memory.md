@@ -42,3 +42,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-10 18:50 UTC) kit upgraded to 78d8888: goal ids G-1..G-29 (process/goal_sources.md) are 1-2 digits; graveyard attempts stay G-0001 (4 digits): do not confuse.
 - Splitting a job by killing its chain bash leaves the shared log with an EXIT stamp: reconcile then ends the adopted orphan. Give the adopted run_id a log nothing else writes (e.g. its rows file). (12-11)
 - 12-11: gs15 job split pattern (kill chain bash, adopt python with its rows file as log, launch the second half on a free GPU) worked for E-0098 A0 and E-0097 arm 3.
+- Never kill by `pgrep -f`/`pkill -f` on a pattern that also appears in your own command line: it kills your shell (exit 144, 12-11 twice). List pids first in one call, kill by number in the next.
