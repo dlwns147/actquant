@@ -85,3 +85,4 @@
   LOSS = upper bound < +5, non-inferiority -3, precision from item disagreements.
 - review_2: 1 accepted (precision before lock): PI counted the parent's paired table (above); primary = one 95 % test,
   n = 400 (E-0090's 200 are not MATH-500, exec_2: keep them, add 200 from the same sampler); knap_short dropped (budget).
+- Reviewed: review_3 (ok_to_lock, no issues; locked 2026-12-11 02:26 UTC), sha256 6c060e1e766197d332423b335ecc0eb1b0d6985f8b8a88b44ac4a7f419c50e75

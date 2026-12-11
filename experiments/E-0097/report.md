@@ -42,3 +42,14 @@ What the PI must decide (smallest fixes): (a) the units are the 367 MATH-500 L3-
 
 Calls: 2026-12-11 · exec_2: verified item sets, no code or jobs · changed only this report.
 Cleanup: nothing created.
+
+## exec_2b (2026-12-11)
+**New items listed, smoke passed, two runs launched (not waited for).**
+- Item list `results/items/new200.json` (+ `new200_info.json`), built by `code/prep97.py` = continuation of E-0090 prep90's sampler: same pool (MATH test, level 3-5, boxed gold), same exclusions (MATH-500 texts, E-0078/85/87/89 idx + texts), plus E-0090's 200 and the 48 E-0094 calibration-candidate texts (calibration is MATH-train anyway); `random.Random(90091).sample(eligible=2642, 200)` (prep90: 90090, plain sample, no stratification, so the level mix is the pool's). Fields, `id = math|idx`, prompt SUF and per-item seed (64000 + idx, in the runner) as E-0090; assertion that E-0090's prompts are reproduced by the same rule.
+- Counts (new200 / E-0090's 200): L3 81 / 67, L4 53 / 54, L5 66 / 79. Subjects: algebra 40 / 47, count&prob 15 / 21, geometry 12 / 20, interm. algebra 44 / 38, number theory 26 / 22, prealgebra 35 / 35, precalculus 28 / 17.
+- Runner `code/run97.py` = run96.py copy; the only diff is `--items <json>` (default E-0090 items.json).
+- Smoke `E-0097-smk2` (GPU 0, exit 0): arms fp and kv3, 2 new items (math|9, math|23), cap 64, B 2, out `/SSD/actquant_rloop/E-0097/smoke/`: 2 rows per arm, ids / idx as the list, 64 tokens each (hit cap, as set), W4 check 0 differing linears (kv3). Not a registered-metric smoke; this call only generates traces.
+- Runs (detached, resume-safe by item id, out `/SSD/actquant_rloop/E-0097/raw/{fp,kv3}.jsonl`, cap 32768, batch from measured memory): `E-0097-new200-fp` GPU 0 pid 725431; `E-0097-new200-kv3` GPU 7 pid 725455; launch / submitted / end lines in jobs.jsonl. Code hash (code/, no __pycache__) 15ba8797f3d6f144 at launch.
+- If a run dies, rerun the same command (rows already written are kept).
+Calls: 2026-12-11 · exec_2b: built new200, run97.py, smoke, launched 2 runs · changed: code/prep97.py, code/run97.py, results/items/new200*.json, results/logs/*, jobs.jsonl, report.md.
+Cleanup: removed duplicate code/job97.sh (mine). Left on purpose: /SSD/actquant_rloop/E-0097/smoke (2 rows x 2 arms, cited above), raw/ (running jobs).

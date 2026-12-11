@@ -96,4 +96,4 @@
 - E-0094 · running · E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knapsack / grid at equal … · ESTIMAND MISSING
 - E-0095 · done · E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Qwen3.5-4B property? · ESTIMAND MISSING
 - E-0096 · - · Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking with KIVI + Hadamard a… · per KV arm, accuracy difference FP minus arm on the 200 E-0090 items (paired), and its change against
-- E-0097 · - · E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knapsack / grid / progressive for per-layer KV widths of Qwen3.5-4B · per tier, paired acc knap_long - knapsack (200 E-0090 items)
+- E-0097 · locked · E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knapsack / grid / progressive for per-layer KV widths of Qwen3.5-4B · per tier, paired acc knap_long - knapsack (200 E-0090 items)

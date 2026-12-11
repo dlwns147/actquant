@@ -1,0 +1,45 @@
+{
+ "seed": 90091,
+ "eligible": 2642,
+ "calib_texts_excluded": 48,
+ "excluded": {
+  "math500": 500,
+  "e78": 120,
+  "e85": 100,
+  "e87": 40,
+  "e89": 200,
+  "e90": 200
+ },
+ "new200": {
+  "levels": {
+   "Level 3": 81,
+   "Level 4": 53,
+   "Level 5": 66
+  },
+  "subjects": {
+   "algebra": 40,
+   "counting_and_probability": 15,
+   "geometry": 12,
+   "intermediate_algebra": 44,
+   "number_theory": 26,
+   "prealgebra": 35,
+   "precalculus": 28
+  }
+ },
+ "e90_200": {
+  "levels": {
+   "Level 3": 67,
+   "Level 4": 54,
+   "Level 5": 79
+  },
+  "subjects": {
+   "algebra": 47,
+   "counting_and_probability": 21,
+   "geometry": 20,
+   "intermediate_algebra": 38,
+   "number_theory": 22,
+   "prealgebra": 35,
+   "precalculus": 17
+  }
+ }
+}
