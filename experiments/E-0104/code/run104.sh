@@ -7,7 +7,7 @@ RAWC=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/raw
 ssh $SSHO $H "mkdir -p $D/raw100c $D/out"
 rsync -a -e "ssh $SSHO" $RAWC/ $H:$D/raw100c/
 scp $SSHO $X/code/classes104.py $H:$D/classes104.py
-ssh $SSHO $H "docker exec -u 1001 aqrl_main bash -c 'export USER=eco LOGNAME=eco HOME= TORCHINDUCTOR_CACHE_DIR=$D/cache; source /SSD/actquant_rloop/work/rloop/experiments/E-0098/code/env.sh; cd $D; python3 classes104.py $D/out --procs 16 --raw100 /SSD/actquant_rloop/E-0100/raw $D/raw100c'" 2>&1 | tail -5
+ssh $SSHO $H "docker exec -u 1001 aqrl_main bash -c 'export USER=eco LOGNAME=eco HOME=$D TORCHINDUCTOR_CACHE_DIR=$D/cache; source /SSD/actquant_rloop/work/rloop/experiments/E-0098/code/env.sh; cd $D; python3 classes104.py $D/out --procs 16 --raw100 /SSD/actquant_rloop/E-0100/raw $D/raw100c'" 2>&1 | tail -5
 mkdir -p $X/results
 for f in per_item.jsonl thresholds.json inventory.json; do scp $SSHO $H:$D/out/$f $X/results/$f; done
 python3 $X/code/tables104.py $X/results
