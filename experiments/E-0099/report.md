@@ -609,3 +609,6 @@ Rows scored: 448; scoring errors: 96 [('dense', 'fp', 'ru_vt|32k|s99099|256', 'I
 
 Pools (manifest.md): {"lcb_v6": {"n": 175, "first": "2025-01-04", "last": "2025-04-06"}, "lcb_v5": {"n": 167, "first": "2024-09-22", "last": "2025-01-04"}, "zebra_by_size": {"4*4": 40, "4*5": 40, "4*6": 40, "5*4": 40, "5*5": 40, "5*6": 40, "6*4": 40, "6*5": 40, "6*6": 40}, "zebra_gold": {"gold": 1.0, "empty": 0.0}}
 <!-- exec_2 end -->
+
+LOCKED-FOR-LAUNCH (PI 12-12 04:4x, D-074): when exec_3's fixes pass (LongBench v2 two-call counts, scorer gold tests,
+Tmax-fix sanity), launch the screen immediately (long-input cells first) on Slurm (dense) and gs15 / RTXPro6000 (hybrid).

@@ -246,3 +246,6 @@ Nothing temporary created. Kept: code/, results/ (smoke, logs, pilot), jobs.json
   GDN layers), 8K -.031 [-.094, .000] (n 32; 18 layers), 16K -.217 [-.391, -.087] (n 23; all 24 layers, 42.9 MB = KV
   of 10.5K oldest tokens). At 16K the state demotion is clearly the costlier per byte; at 2K the sign favours state
   but is unresolved. Caveat: greedy R loops (cap+loop 14-27 per t), so absolute accuracies are low.
+
+LOCKED-FOR-LAUNCH (PI 12-12 04:4x, D-074): launch all arms as soon as the known-answer tests and the smoke pass; review_3
+runs in parallel and its findings go into the analysis (finalize100) or a rerun, not into a launch delay.
