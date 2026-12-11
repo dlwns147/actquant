@@ -26,6 +26,8 @@ import packed98 as P
 
 KD = VD = 128
 M_PW = 8
+import os
+ENC_MODE = os.environ.get('E98G_ENC', 'exact')          # 'exact' (default: torch reductions, bitwise) | 'fused' (one kernel, other summation order)
 
 
 @triton.jit
@@ -43,7 +45,7 @@ def _codes(y, two, qmax):
 @triton.jit
 def _enc(X, SRC16, Wt, META, CODES, AUX, NB, NA, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr):
     pid = tl.program_id(0); r = pid // H; h = pid % H
-    b = tl.load(META + h * 3); co = tl.load(META + h * 3 + 1); ao = tl.load(META + h * 3 + 2)
+    b = tl.load(META + h * 4); co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
     kk = tl.arange(0, K); vv = tl.arange(0, V); off2 = kk[:, None] * V + vv[None, :]
     base = pid.to(tl.int64) * K * V
     abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co
@@ -85,9 +87,70 @@ def _enc(X, SRC16, Wt, META, CODES, AUX, NB, NA, H: tl.constexpr, K: tl.constexp
 
 
 @triton.jit
+def _rr_y0_c0(X, R, R2, base, r, h, b, slot, kk, vv, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr, N2):
+    """the torch-computed row factors (R [MF, H, K], R2 [MF, n2, K, V / 32]) -> x, r_full, y0, c0, qmax, two."""
+    two = b == 2
+    x = tl.load(X + base + kk[:, None] * V + vv[None, :])
+    rf = tl.load(R + (r * H + h).to(tl.int64) * K + kk)
+    s2 = tl.maximum(slot, 0)
+    rg = tl.load(R2 + ((r * N2 + s2).to(tl.int64) * K + kk[:, None]) * (V // 32) + (vv // 32)[None, :], mask=(kk[:, None] < K) & two, other=1.0)
+    rr = tl.where(two, rg, rf[:, None])
+    qmax = tl.where(two, 3.0, ((1 << (b - 1)) - 1).to(tl.float32))
+    y0 = tl.div_rn(x, rr)
+    c0 = _half(tl.max(tl.div_rn(tl.abs(y0), qmax), 0))
+    return x, rr, y0, c0, qmax, two
+
+
+@triton.jit
+def _enc_a(X, R, R2, Wt, META, P1, P2, N2, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr):
+    """products of statecodecs.fit_codes' LS refit: P1 = (ww * vv) * x, P2 = ww * vv^2 (summed over K by torch, as the codec does)."""
+    pid = tl.program_id(0); r = pid // H; h = pid % H
+    b = tl.load(META + h * 4); slot = tl.load(META + h * 4 + 3)
+    kk = tl.arange(0, K); vv = tl.arange(0, V); off2 = kk[:, None] * V + vv[None, :]; base = pid.to(tl.int64) * K * V
+    if b != 16:
+        x, rr, y0, c0, qmax, two = _rr_y0_c0(X, R, R2, base, r, h, b, slot, kk, vv, H, K, V, N2)
+        z = _codes(tl.div_rn(y0, c0[None, :]), two, qmax)
+        vq = rr * z; w = tl.load(Wt + h * K + kk); ww = (w * w)[:, None]
+        tl.store(P1 + base + off2, (ww * vq) * x); tl.store(P2 + base + off2, ww * (vq * vq))
+
+
+@triton.jit
+def _enc_b(X, SRC16, R, R2, NUM, DEN, META, CODES, AUX, NB, NA, N2, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr):
+    pid = tl.program_id(0); r = pid // H; h = pid % H
+    b = tl.load(META + h * 4); co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2); slot = tl.load(META + h * 4 + 3)
+    kk = tl.arange(0, K); vv = tl.arange(0, V); off2 = kk[:, None] * V + vv[None, :]; base = pid.to(tl.int64) * K * V
+    abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co
+    if b == 16:
+        tl.store(AUX + abase + off2, tl.load(SRC16 + base + off2).to(tl.float16))
+    else:
+        x, rr, y0, c0, qmax, two = _rr_y0_c0(X, R, R2, base, r, h, b, slot, kk, vv, H, K, V, N2)
+        num = tl.load(NUM + pid.to(tl.int64) * V + vv); den = tl.load(DEN + pid.to(tl.int64) * V + vv)
+        c = _half(tl.where(den > 0, tl.div_rn(num, tl.maximum(den, 1e-30)), c0))
+        z = _codes(tl.div_rn(y0, c[None, :]), two, qmax)
+        off = tl.where(two, (z + 3.0) * 0.5, z + qmax).to(tl.int64)
+        sh = (tl.arange(0, 4) * b).to(tl.int64)
+        word = tl.sum(tl.reshape(off, [K, V // 4, 4]) << sh[None, None, :], 2)
+        nbg = b // 2; RB = (V * b) // 8; g = tl.arange(0, V // 4)
+        for j in tl.static_range(4):
+            m = (kk[:, None] < K) & (g[None, :] < V // 4) & (j < nbg)
+            tl.store(CODES + cbase + kk[:, None] * RB + g[None, :] * nbg + j, ((word >> (8 * j)) & 255).to(tl.uint8), mask=m)
+        gi = tl.arange(0, V // 32)
+        rg = tl.load(R2 + ((r * N2 + tl.maximum(slot, 0)).to(tl.int64) * K + kk[:, None]) * (V // 32) + gi[None, :], mask=(kk[:, None] < K) & two, other=0.0)
+        tl.store(AUX + abase + kk[:, None] * (V // 32) + gi[None, :], rg.to(tl.float16), mask=(kk[:, None] < K) & two)
+        rf = tl.load(R + (r * H + h).to(tl.int64) * K + kk)
+        tl.store(AUX + abase + kk, rf.to(tl.float16), mask=(kk < K) & (b != 2))
+        nr = tl.where(two, K * V // 32, K)
+        tl.store(AUX + abase + nr + vv, c.to(tl.float16))
+
+
+def _thalf(x):
+    return x.clamp(2 ** -24, 65504).half().float()
+
+
+@triton.jit
 def _dec(CODES, AUX, META, OUT, OUTO, QP, QPS, QV, QVS, NB, NA, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr):
     pid = tl.program_id(0); r = pid // H; h = pid % H
-    b = tl.load(META + h * 3); co = tl.load(META + h * 3 + 1); ao = tl.load(META + h * 3 + 2)
+    b = tl.load(META + h * 4); co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
     kk = tl.arange(0, K); vv = tl.arange(0, V); off2 = kk[:, None] * V + vv[None, :]
     base = pid.to(tl.int64) * K * V
     abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co
@@ -139,10 +202,14 @@ class Layout:
     """static per-layer layout from the plan's head widths."""
     def __init__(s, bits, w, dev):
         s.bits = [int(b) for b in bits.tolist()]; s.H = len(s.bits); meta = []; co = ao = 0; s.heads = []
+        n2 = 0
         for b in s.bits:
             nb = 0 if b == 16 else KD * VD * b // 8
             na = KD * VD if b == 16 else (KD * VD // 32 if b == 2 else KD) + VD
-            meta.append([b, co, ao]); s.heads.append((b, co, ao, nb, na)); co += nb; ao += na
+            meta.append([b, co, ao, n2 if b == 2 else -1]); s.heads.append((b, co, ao, nb, na)); co += nb; ao += na; n2 += b == 2
+        s.n2 = n2
+        s.idx2 = torch.tensor([h for h, b in enumerate(s.bits) if b == 2], dtype=torch.long, device=dev)
+        bt = torch.tensor(s.bits, device=dev); s.wb = w.to(dev)[None, :, :, None]
         s.NB, s.NA = max(co, 1), ao
         s.meta = torch.tensor(meta, dtype=torch.int32, device=dev)
         s.w = w.to(dev).float().contiguous()
@@ -236,8 +303,19 @@ class FastStore(P.StateStore):
 
     # ---- codec kernels
     def enc(s, j, d, x, src16):
-        L = s.lay[j]; x = x.contiguous(); src16 = src16.contiguous()
-        _enc[(P.MF * L.H,)](x, src16, L.w, L.meta, d['codes'], d['aux'], L.NB, L.NA, H=L.H, K=KD, V=VD, num_warps=8, enable_fp_fusion=False)
+        L = s.lay[j]; x = x.contiguous(); src16 = src16.contiguous(); n = x.shape[0] * L.H
+        if ENC_MODE == 'fused':
+            _enc[(n,)](x, src16, L.w, L.meta, d['codes'], d['aux'], L.NB, L.NA, H=L.H, K=KD, V=VD, num_warps=8, enable_fp_fusion=False); return
+        # exact: the codec's three reductions in torch on the same shapes as statecodecs.fit_codes (bitwise), the rest in Triton
+        R = _thalf((x.abs().mean(-1, keepdim=True).clamp_min(1e-20) / L.wb).sqrt())                 # [B, H, K, 1]
+        if L.n2:
+            xs = x.index_select(1, L.idx2); xg = xs.reshape(*xs.shape[:-1], -1, 32)
+            R2 = _thalf((xg.abs().mean(-1).clamp_min(1e-20) / L.wb.index_select(1, L.idx2)).sqrt()).contiguous()   # [B, n2, K, V / 32]
+        else: R2 = R
+        R = R.contiguous(); P1 = torch.zeros_like(x); P2 = torch.zeros_like(x)
+        _enc_a[(n,)](x, R, R2, L.w, L.meta, P1, P2, max(L.n2, 1), H=L.H, K=KD, V=VD, num_warps=8, enable_fp_fusion=False)
+        num = P1.sum(-2, keepdim=True); den = P2.sum(-2, keepdim=True)
+        _enc_b[(n,)](x, src16, R, R2, num, den, L.meta, d['codes'], d['aux'], L.NB, L.NA, max(L.n2, 1), H=L.H, K=KD, V=VD, num_warps=8, enable_fp_fusion=False)
 
     def dec(s, j, d, out, outo=None):
         L = s.lay[j]; pw = 'qp' in d

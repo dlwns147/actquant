@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-12 06:04 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 06:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 103 · closed 93 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 13, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 31 · measured GPU-h 499829.9 · claims 164 · graveyard 171 · open decisions 40
+Experiments 104 · closed 93 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 13, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 32 · measured GPU-h 499832.4 · claims 164 · graveyard 171 · open decisions 40
 
 ## Decisions (newest first)
 
@@ -129,11 +129,12 @@ Experiments 103 · closed 93 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) tur… |  |  | – | – | – | – | – | 0 |
 | [E-0103](experiments/E-0103/) | E-0103 — PoC (PI-21): does a termination-hazard calibration score ran… |  |  | – | – | – | – | – | 0 |
 | [E-0102](experiments/E-0102/) | E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onse… |  |  | – | – | – | – | – | 0 |
-| [E-0100](experiments/E-0100/) | E-0100 — on a hybrid, is the accuracy cost per byte of compressing th… | per length bin b (the item's fp output length, E-0097 bins)… | small (one engine for all four arms; packed paths exist: KV3 / KV4 engine97 arena, GGA@44 packed98). | ✓ | ✓ | running | – | – | 33 (12 running) |
+| [E-0100](experiments/E-0100/) | E-0100 — on a hybrid, is the accuracy cost per byte of compressing th… | per length bin b (the item's fp output length, E-0097 bins)… | small (one engine for all four arms; packed paths exist: KV3 / KV4 engine97 arena, GGA@44 packed98). | ✓ | ✓ | running | – | – | 34 (12 running) |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… |  | small (scorer fixes; the Tmax fix in every engine; RULER scorer import fix; launch glue). | ✓ | – | done | – | – | 52 (2 running) |
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 65 (11 running) |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 69 (12 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
@@ -258,7 +259,7 @@ Goal: G-31 (a) dynamic KV allocation / quantization at equal measured runtime me
 Scope: KV only (state fp32 on the hybrid unless E-0100 says otherwise); packed engines (batch-invariant, accuracy-gated), measured peak; MATH 32K long output, LongBench v2 / RULER / HELMET long input (E-0099 manifest).
 Our evidence: E-0097 (static allocations by four scores tie at 70-72% vs fp 85%; losses are termination), E-0078 (progressive 4->2 +10.8 over static KV2), E-0098 calibration (PM-KVQ best dNLL .00040 vs KVTuner .0038).
 WARN: observations.md copied unordered (the PI did not prepare scouts/261212-0544-R-D078-dynkv/observations.md)) | [0 gaps](scouts/261212-0544-R-D078-dynkv/codex.md) | [1 gaps](scouts/261212-0544-R-D078-dynkv/claude.md) (bridge 1) | [codex](scouts/261212-0544-R-D078-dynkv/gate_codex.md): 0 / 0 / 0 / 0<br>[codex_r1](scouts/261212-0544-R-D078-dynkv/gate_codex_r1.md): 0 / 0 / 0 / 0<br>[codex_r2](scouts/261212-0544-R-D078-dynkv/gate_codex_r2.md): 0 / 0 / 0 / 0 | codex: ; codex_r1: ; codex_r2:  | 0 |
-| 261212-0441-survey-termination | – | – | – | – | 0 |
+| 261212-0441-survey-termination | [0 gaps](scouts/261212-0441-survey-termination/codex.md) | [0 gaps](scouts/261212-0441-survey-termination/claude.md) | – | – | 0 |
 | 261212-0433-pi-termination | – | – | [codex](scouts/261212-0433-pi-termination/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261212-0303-R-G29-2553d1 (codex=literature claude=observations | areas: KV cache; recurrent state; hybrid; PM-KVQ; KVTuner; MultiAlloc; HybridQuant; termination
 # Areas (R: G-29, user 2026-12-10 "hybrid model state kv joint 최적화, kv 동적 할당/양자화 에 대해 codex와 함께 gap 을 제안하고 진행해봐"; re-run as an ordinary batch under kit 0bacc06; weights fixed at W4)
@@ -333,12 +334,13 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0104](experiments/E-0104/) | E-0104 — measurement: how KV quantization (and state compression) turns long-th… | – | – | – | 0.00 |
 | [E-0103](experiments/E-0103/) | E-0103 — PoC (PI-21): does a termination-hazard calibration score rank KV alloc… | – | – | – | 0.00 |
 | [E-0102](experiments/E-0102/) | E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onset break KV… | – | – | – | 0.00 |
 | [E-0101](experiments/E-0101/) | E-0101 — feasibility (PARK missing fact) for K1 of batch 261212-0303-R-G29-2553… | done (fea… | – | – | 0.00 |
 | [E-0100](experiments/E-0100/) | E-0100 — on a hybrid, is the accuracy cost per byte of compressing the recurren… | – | – | – | 9.67 |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output tasks where th… | – | – | – | 7.32 |
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 45.82 |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 48.32 |
 | [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | kill | hold | pass (kill) | 55.85 |
 | [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | hold | hold | pass (hold) | 28.32 |
 | [E-0095](experiments/E-0095/) | E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Q… | done | promote | fail (hold) | 9.65 |

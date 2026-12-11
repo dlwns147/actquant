@@ -107,3 +107,4 @@
 {"run_id": "E-0100-S5-e90", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-S5-e90.log", "note": "PI dose arm (prereg addendum)", "status": "running"}
 {"run_id": "E-0100-S5-new200", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-S5-new200.log", "note": "PI dose arm (prereg addendum)", "status": "running"}
 {"run_id": "E-0100-S6-e90", "event": "end", "status": "failed", "rc": 1, "note": "S4_HybridQuant has no packed state path; replaced by S5 (GGA+PW)"}
+{"run_id": "E-0100-S6-new200", "event": "end", "status": "failed", "rc": 1, "note": "S4_HybridQuant has no packed state path; replaced by S5"}
