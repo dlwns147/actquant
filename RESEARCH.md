@@ -17,7 +17,6 @@ Updated: 2026-12-10 11:35
 - E-0097 LOCKED (C-0163): long_dnll (arm 4) done: unrelated to short_kl at w2/w3 (Spearman ~0) -> picks will differ; arm-6 pre-switch fixed. Running: new200 kv3 GPU 7 (81/200, slow); exec_6 all-KV2 fp-state uniform on 200 then new200 (GPUs 0/1). Q-043: tier frozen from E-0096 kv3 (Ta) and exec_6 kv2 (Tc) vs FP on the 200 -> then picks (arms 2,3,4,6) and runs.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - G-30: PI-18 / 18r / 18r2 not adopted (last: Codex PARK, Claude REJECT incremental: our knapsack vs our knapsack, no published rival). Joint KV+state now enters via the G-31 baseline table.
-- E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
 - FOCUS (Q-019, user 12-10): ONE question — W + KV allocation for LONG REASONING at equal peak memory, dense 8B + hybrid
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.
   Nothing else new starts before stage 2 ends; running jobs finish.
