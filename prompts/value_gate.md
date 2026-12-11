@@ -53,6 +53,10 @@ query in `searched`), and you search the web only for what it does not cover and
    same units by more than the noise.
 Judge the question, not the prose: a polished contribution sentence earns nothing by itself.
 
+For the value class name the field decision the question changes and the closest result that already decides it
+(passage, population, comparator, cost, outcome); a value claim without both is not a reason. Check that both
+outcomes are worth knowing (a win changes a practice; a valid loss retires a live option over a named scope).
+
 Give two separate judgments:
 - `class` = the value of the question if answered: strong | moderate | incremental | superficial. Value is what the
   answer changes — a method, allocation or deployment choice, or the conclusion of the strongest account on a charter
@@ -70,7 +74,8 @@ Give two separate judgments:
   answer is already known (a near-duplicate, a known remedy), it is REJECT, not PARK.
 A REJECT names its reason concretely: on novelty, quote the passage (or internal parent contrast) that settles this
 intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
-rule. A REJECT without one of these is not a reason the PI can act on.
+rule; for a method contest, the rival recipe or cost that would change which recipe is selected. A REJECT without one
+of these is not a reason anyone can act on.
 A design that tries to attribute a cause through one outcome score usually lets the rival satisfy WIN too: say so, and
 say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
 cheap measurement that first shows the candidate causes can be separated on these units.

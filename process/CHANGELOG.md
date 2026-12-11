@@ -132,3 +132,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-11: kit -> d92ee32 (no total budget); site_status.sh: gs15 GPU lanes (idle gs15:gpuN) + gs15 job.sh EXIT lines (logs < 2 days).
 - 2026-12-12: kit -> 11ecda5 (0bacc06: gate verdicts by rule, no PI override; author-scout repair of non-adopted candidates, <= 2 rounds; PARK feasibility checks at once; user gap requests as R: Queue batches). G-29 re-run as R: batch scouts/261212-0303-R-G29-2553d1.
 - 2026-12-12: kit -> 6085070 (history.py estimand fallback; slots.py call cap cores//3).
+- 2026-12-12: kit -> 39a5eb1 (cost.py spend log; method-contest framing: WIN = beat the strongest eligible recipe at matched cost, cause secondary; split-PARK rule; ideas->experiments trial: areas.md carries a measured baseline record per area, both outcomes worth knowing, executor design repair on archived units, pre-gate attack for causal candidates, dry batches rotate a seat).

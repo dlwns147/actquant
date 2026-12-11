@@ -40,6 +40,17 @@ Then a mechanism or model that predicts something the strongest published accoun
 endpoint (for a method: where and why it beats the strongest existing method at matched cost, as the charter defines
 cost), and the cheapest test that decides between them. Theory, empirical work and derived methods all count.
 
+**Start from measured damage.** `areas.md` (when present) gives per area the strongest recipe we measured on our
+units, its cost, its outcome, the damage it leaves and where. A method must say what it changes on those damaged
+units and why that could close a meaningful share of the deficit; a gap on an area with no measured damage says what
+the baseline run must show first. A theory goal the charter sets keeps its route (prediction before method).
+
+**Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
+the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
+endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
+needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
+same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
+
 Not a question (the gate rejects these): a knob, threshold, prompt or pipeline tweak; a subset, stratum, model or
 bit-width variant of an answered question; a re-measurement, more seeds, a larger run; defending an evaluation
 against artifacts, unless the artifact changes a published conclusion; an association or fitted exponent presented

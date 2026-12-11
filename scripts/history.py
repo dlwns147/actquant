@@ -263,41 +263,18 @@ def claims_index(root: Path) -> str:
 
 
 def spend(root: Path, hours: float = 24) -> str:
-    """Model spend of the calls whose receipts changed in the last `hours`: Claude $ (receipts' total_cost_usd) and
-    Codex tokens (turn.completed usage), by role. The PI session's own spend is not in any receipt."""
-    import time
-    cut, claude, codex = time.time() - hours * 3600, {}, {}
-    files = list(root.glob("experiments/*/calls/**/*.json*")) + list(root.glob("scouts/**/*.json*"))
-    for f in files:
-        try:
-            if f.stat().st_mtime < cut or f.stat().st_size > 200_000_000:
-                continue
-            text = f.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        n = f.name
-        role = ("scout" if "scouts" in f.parts and "gate" not in n else "gate" if "gate" in n else
-                "review" if "review" in str(f) else "audit" if "audit" in str(f) else
-                "executor" if "exec" in n else "other")
-        usd, tok = 0.0, 0
-        for ln in text.splitlines() if n.endswith(".jsonl") else [text]:
-            try:
-                x = json.loads(ln)
-            except ValueError:
-                continue
-            if isinstance(x, dict) and x.get("type") == "result" and x.get("total_cost_usd"):
-                usd = max(usd, float(x["total_cost_usd"]))         # a stream may repeat the final result
-            if isinstance(x, dict) and x.get("type") == "turn.completed":
-                u = x.get("usage") or {}
-                tok += int(u.get("input_tokens", 0)) + int(u.get("output_tokens", 0))
-        if usd:
-            claude[role] = claude.get(role, 0) + usd
-        if tok:
-            codex[role] = codex.get(role, 0) + tok
-    c = ", ".join(f"{k} ${v:.1f}" for k, v in sorted(claude.items(), key=lambda kv: -kv[1])) or "none"
-    x = ", ".join(f"{k} {v / 1e6:.1f}M" for k, v in sorted(codex.items(), key=lambda kv: -kv[1])) or "none"
-    return (f"spend, last {hours:.0f} h: Claude ${sum(claude.values()):.1f} ({c}); Codex "
-            f"{sum(codex.values()) / 1e6:.1f}M tokens ({x})")
+    """The hourly spend line from scripts/cost.py (calls, the PI session, Codex window), also appended to
+    process/spend.jsonl."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("kit_cost", Path(__file__).with_name("cost.py"))
+    c = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(c)
+    m = c.measure(root, hours)
+    out = c.line(m, root)
+    (root / "process").mkdir(exist_ok=True)
+    with open(root / "process" / "spend.jsonl", "a") as fh:
+        fh.write(json.dumps(m) + "\n")
+    return out
 
 
 def main(argv=None) -> int:

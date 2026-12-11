@@ -35,7 +35,7 @@ python3 scripts/packet.py "$B/pk_$L" CHARTER.md process/frontier.md >/dev/null &
 python3 scripts/packet.py "$B/pk_$O" CHARTER.md process/frontier.md "$B/observations.md" >/dev/null
 # a goal-scoped batch: the PI's $B/frontier.md (that goal's rows, rivals, disagreements) replaces the full frontier
 [ -s "$B/frontier.md" ] && for m in $L $O; do cp "$B/frontier.md" "$B/pk_$m/process/frontier.md"; done
-for m in $L $O; do cp prompts/scout.md "$B/pk_$m/PROMPT.md"; done
+for m in $L $O; do cp prompts/scout.md "$B/pk_$m/PROMPT.md"; [ -s "$B/areas.md" ] && cp "$B/areas.md" "$B/pk_$m/"; done
 echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
 echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"
 for m in $L $O; do echo "These areas bind: a gap outside them is discarded unread." >> "$B/pk_$m/PROMPT.md"; done

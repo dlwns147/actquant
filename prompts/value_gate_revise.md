@@ -9,5 +9,8 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
    setting); reuse the searches and records you already opened in this conversation, citing them.
 3. Any new reason the revision itself creates (a narrower claim that is now shown, a cheaper rival).
 
+On a value split between the gates, test the cited deciding result against this candidate's population,
+comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears
+value; unresolved stays PARK. Design objections keep their own verdict.
 Answer every objection in `objections.md` when it is there, not only yours. Be as strict as on a new candidate: judging it again in this conversation is no reason to pass it. End with the gate
 block in the same format as before, one row for this candidate, then a ```searches block for papers not yet filed.

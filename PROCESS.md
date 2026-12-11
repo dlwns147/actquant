@@ -221,8 +221,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      temporary files, caches, copies of closed experiments on other servers, task-only downloads); record the freed
      space in the check line. Storage over 90% of a disk or quota is handled before anything else is started.
    - `python scripts/issue.py list`; `git -C <template clone> pull` -> newer than `Kit:`? follow the clone's UPGRADING.md.
-   - `python scripts/history.py` (it also prints the model spend of the last 24 h by role: put it in the check
-     line; a role whose spend bought nothing for a day is the next thing to change); then commit and push the records (`git add -A; git diff --cached --quiet || git
+   - `python scripts/history.py` (it also prints the model spend of the last 24 h from scripts/cost.py — Claude calls by role, the PI
+     session's own spend, Codex fresh / cached tokens by role and the Codex plan window with its rise per hour, $ per
+     claim adopted and per experiment closed — and appends it to process/spend.jsonl: put it in the check line; a role
+     whose spend bought nothing for a day is the next thing to change; a Codex window that would fill before it resets
+     is reported to the user); then commit and push the records (`git add -A; git diff --cached --quiet || git
      commit -qm "records <time>"; git push -q` — pushes an earlier commit whose push failed too). Also right after a
      decision or a user instruction you would not want to lose with the session.
 3. Act (below), update the records, re-arm the wait, end the turn.
@@ -267,7 +270,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      "Disagreements" and the PI checks the cited passage before choosing areas from it; `literature.py add <answer>
      --batch <dir> --by codex|claude` files each reader's papers; `python3 scripts/frontier_check.py` must pass) when it is older than about two weeks, when the user asks for the latest work, or when
      a scout, gate or the user names a method that beats a row. A batch's areas are chosen from frontier rows: write in `$B/areas.md` (before starting the batch) the goal, row (paper id) and open
-     point each area comes from, and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
+     point each area comes from, and per area **the measured baseline record** copied from our records: the strongest
+     eligible recipe, its matched cost, its executed outcome on our units, the residual damage it leaves and where the
+     damaged units are (experiment id, results path); both scouts get it (12-12: all three adopted methods of a week died
+     at feasibility because the damage they would fix was not there). An area with no such measurement gets the
+     baseline run first (a prereg of type baseline: the strongest recipe on our units at matched cost, its failures
+     itemized), before method candidates; and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
      against it. A row counts as covered only by a candidate whose first test could change that row's ranking or
      best explanation (a batch named for a row that returns a question on another row leaves it uncovered); before
      choosing areas, list per row assigned / proposed / adopted / first-tested from the batch records, and give rows
@@ -311,7 +319,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    writes `$B/batch.done`.
    A failed role (`$B/<seat>.FAILED`) is retried as a new attempt file. No quota: a scout may return
    `gaps: []`; an empty first pass ends that seat without a stage 2.
-   **Dry batches.** Zero adoptions in three batches in a row: do not raise effort or rerun the same scouts. Read the
+   **Trial measure (12-12, six batches from the kit commit that added it):** per batch cohort, followed to closure:
+   reviewed experiments launched, results that changed a named choice or retired an option at matched cost, model
+   spend and GPU-hours per such result (RESEARCH.md Recent); never the supported fraction (it punishes informative
+   refutations).
+   **Dry batches.** Zero adoptions in three batches in a row: one scout seat of the next batch moves to another
+   charter area the user authorized (charter order, least recently scouted), the user's assigned search keeps the
+   other seat, and the check line tells the user. Do not raise effort or rerun the same scouts. Read the
    gates' reasons and act on the reason: descendants of one parent -> new areas; rival predictions that coincide ->
    keep the question, change the observable or the intervention; the same missing feasibility fact -> measure it
    first. When one pattern rejects most candidates, the directions are spent, not the field: say so in a decision
@@ -344,6 +358,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
    ```
+   **Pre-gate attack** for causal candidates only (a WIN or hypothesis that turns on which cause acts): before the
+   gate, the other scout seat's thread (`cxr` / `clr`, prompts/scout_repair.md with `objections.md` = "give one
+   concrete case where the rival cause produces the same result on these units") attacks once; the author answers
+   with a separating intervention or drops it. Method contests and first passes stay independent.
    **Re-gate of a revised candidate: continue the gate call that judged it, not a fresh batch.** A candidate
    revised for a gate's REJECT or `missing` (a design N+1, a recast, a narrowed claim) goes back to the same gate
    thread, which already holds the records it grepped and the papers it searched: write
@@ -368,9 +386,19 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      jsonl of that thread>" repair_N/PROMPT.md` (Claude scout: `clr` with its last .json; a PI or methods.md
      candidate: a fresh `cl` on a packet of CHARTER.md, process/frontier.md and the repair_N folder). The repaired
      section goes to the re-gate below (both gates that judged it; Claude also when Codex now rates it strong or
-     moderate). At most two repairs per candidate; then the verdict stands and it is not adopted. `dropped` from the
+     moderate). At most two repairs per candidate; then the verdict stands and it is not adopted. **Design repair with
+     data**: when both gates rate the question strong or moderate and the only remaining objection is a design one a
+     look at our units could settle (do the rival causes separate on some units, is there headroom), the next repair
+     slot goes to an executor (Sonnet, read-only on archived results, no new runs) that returns a unit-level contrast
+     or the documented reason to retire; a fresh measurement only through the split-PARK rule, at most 2 GPU-h, one per
+     question, every result logged, and the later prereg uses units the screen did not touch. `dropped` from the
      author, or `repair: settled` -> not adopted at once. Repairs run in the same wake as the gate answer, all
-     candidates of a batch in parallel. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
+     candidates of a batch in parallel. **Value split** (one gate strong / moderate, the other incremental): first both gates' threads re-gate it with
+     value_gate_revise.md and the other gate's deciding citation in `objections.md`; a shown duplicate retires it, a
+     decision left open clears value and the candidate goes on by its design verdicts. **Split PARK**: when one gate says PARK and the other REJECT, but both rate the
+     question strong or moderate and both name the same result that would clear every remaining objection and the one
+     that would retire it, run that cheapest check (records or derivation first; then a probe) and apply its result
+     as they named it; otherwise the split goes to repair. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
      MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running); a
      MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check, assigned at once (ready buffer, idle order)
      when the gate's `missing` names the one fact, its cheapest measurement and the two different decisions its

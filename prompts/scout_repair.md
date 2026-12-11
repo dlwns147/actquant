@@ -15,6 +15,10 @@ Develop the gap into a question and a method that answer all of them at once, no
    rule still fires. If one survives, change the contrast again.
 4. Search only for what the repair adds (a new component, operation or comparator), through today.
 
+When objections say a rival cause also satisfies WIN, recast a method as a method contest (stage 2's rule: beat the
+strongest eligible recipe at matched cost, which recipe each outcome selects, the cause as a secondary read) instead
+of defending the cause.
+
 If the objections show the question is already answered (a cited passage settles this intervention on these units,
 endpoint and cost) or nothing in the gap can carry a method or decisive test, say so: `dropped: <reason>`. That is
 a good answer; a reworded candidate that leaves an objection standing is not.

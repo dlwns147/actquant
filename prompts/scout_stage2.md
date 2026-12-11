@@ -21,6 +21,17 @@ mechanism with its own prediction and, where the charter allows methods, the met
 changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
 mechanisms or interventions and keep the stronger. A gap you cannot develop goes under `leads:`, not `gaps`.
 
+**Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
+the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
+endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
+needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
+same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
+
+**Both outcomes must be worth knowing.** Say: if the challenger wins, which practice changes; if a valid comparison
+rules out the minimum useful gain, which live option the field can retire, and over what scope. Name the minimum
+useful margin; an inconclusive interval is allowed and said so. A broken baseline or missing eligible units is a
+feasibility result, not a finding.
+
 **Anchoring test.** For every gap, say what removing each cited source would change in the question, the rival or
 the test. A paper or an observation that changes none of them is decoration: drop it from `source`. A gap with a
 single real source is fine; label it honestly.
