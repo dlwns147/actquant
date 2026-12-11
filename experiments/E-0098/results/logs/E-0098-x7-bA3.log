@@ -19,3 +19,7 @@ DONE
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+A3 B max 200 Tmax 34304 593s 345 tok/s peak 66.6 GiB slice_kv 7.51 identical to B max: tokens 8/8, top-2 logits 8/8
+A3 B 1 1 Tmax 34304 303s 27 tok/s peak 21.2 GiB slice_kv 7.51 identical to B max: tokens 8/8, top-2 logits 8/8
+DONE
+EXIT 0 1796998147

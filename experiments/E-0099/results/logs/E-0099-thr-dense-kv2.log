@@ -1,0 +1,15 @@
+START 1796999203 n106 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2549  rotated 0.2495 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:42,  9.24it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:03, 104.32it/s]Loading weights:  14%|█▍        | 57/399 [00:00<00:01, 174.48it/s]Loading weights:  21%|██        | 82/399 [00:00<00:01, 199.77it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 235.74it/s]Loading weights:  36%|███▌      | 142/399 [00:00<00:01, 248.34it/s]Loading weights:  43%|████▎     | 170/399 [00:00<00:00, 257.71it/s]Loading weights:  50%|█████     | 201/399 [00:00<00:00, 266.26it/s]Loading weights:  57%|█████▋    | 229/399 [00:01<00:00, 268.22it/s]Loading weights:  64%|██████▍   | 257/399 [00:01<00:00, 264.64it/s]Loading weights:  73%|███████▎  | 290/399 [00:01<00:00, 276.11it/s]Loading weights:  80%|███████▉  | 318/399 [00:01<00:00, 270.21it/s]Loading weights:  87%|████████▋ | 346/399 [00:01<00:00, 272.50it/s]Loading weights:  95%|█████████▍| 378/399 [00:01<00:00, 274.39it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 243.66it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.63it/s]pseudo weight quantization...: 13it [00:00, 60.36it/s]pseudo weight quantization...: 20it [00:00, 61.26it/s]pseudo weight quantization...: 27it [00:00, 61.43it/s]pseudo weight quantization...: 34it [00:00, 61.19it/s]pseudo weight quantization...: 36it [00:00, 60.91it/s]
+dense_kv2 {'engine': 'e93sw', 'kv_bytes_per_token': 20736.0, 'attn': 'sdpa', 'load_s': 11.261523723602295, 'model_gib': 5.742962837219238, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+[e93x] step 500 active 16 queue 0 maxlen 1891 tok 8000 372 tok/s
+[e93x] step 1000 active 16 queue 0 maxlen 2391 tok 16000 433 tok/s
+[e93x] step 1500 active 16 queue 0 maxlen 2891 tok 24000 452 tok/s
+[e93x] step 2000 active 16 queue 0 maxlen 3391 tok 32000 459 tok/s
+[e93x] step 2500 active 16 queue 0 maxlen 3891 tok 40000 460 tok/s

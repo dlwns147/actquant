@@ -1,0 +1,35 @@
+START 1796998722 n118 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2485  rotated 0.25 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:42,  9.27it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:03, 103.28it/s]Loading weights:  14%|█▍        | 57/399 [00:00<00:01, 173.56it/s]Loading weights:  21%|██        | 82/399 [00:00<00:01, 197.45it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 229.55it/s]Loading weights:  35%|███▍      | 139/399 [00:00<00:01, 233.50it/s]Loading weights:  43%|████▎     | 170/399 [00:00<00:00, 248.89it/s]Loading weights:  50%|████▉     | 199/399 [00:00<00:00, 260.62it/s]Loading weights:  57%|█████▋    | 226/399 [00:01<00:00, 254.15it/s]Loading weights:  65%|██████▍   | 258/399 [00:01<00:00, 258.33it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 271.06it/s]Loading weights:  81%|████████  | 323/399 [00:01<00:00, 269.87it/s]Loading weights:  89%|████████▉ | 356/399 [00:01<00:00, 271.55it/s]Loading weights:  97%|█████████▋| 388/399 [00:01<00:00, 278.10it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 239.17it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.29it/s]pseudo weight quantization...: 13it [00:00, 60.24it/s]pseudo weight quantization...: 20it [00:00, 60.99it/s]pseudo weight quantization...: 27it [00:00, 61.19it/s]pseudo weight quantization...: 34it [00:00, 61.08it/s]pseudo weight quantization...: 36it [00:00, 60.75it/s]
+dense_kv3 {'engine': 'e93sw', 'kv_bytes_per_token': 29952.0, 'attn': 'sdpa', 'load_s': 11.748645544052124, 'model_gib': 5.742962837219238, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+[e93x] step 500 active 16 queue 0 maxlen 1891 tok 8000 342 tok/s
+[e93x] step 1000 active 16 queue 0 maxlen 2391 tok 16000 395 tok/s
+[e93x] step 1500 active 16 queue 0 maxlen 2891 tok 24000 411 tok/s
+[e93x] step 2000 active 16 queue 0 maxlen 3391 tok 32000 416 tok/s
+[e93x] step 2500 active 16 queue 0 maxlen 3891 tok 40000 415 tok/s
+[e93x] step 3000 active 15 queue 0 maxlen 4391 tok 47724 410 tok/s
+[e93x] step 3500 active 15 queue 0 maxlen 4891 tok 55224 403 tok/s
+[e93x] step 4000 active 14 queue 0 maxlen 5391 tok 62588 395 tok/s
+[e93x] step 4500 active 14 queue 0 maxlen 5891 tok 69588 386 tok/s
+[e93x] step 5000 active 14 queue 0 maxlen 6391 tok 76588 378 tok/s
+[e93x] step 5500 active 12 queue 0 maxlen 6891 tok 82847 368 tok/s
+[e93x] step 6000 active 12 queue 0 maxlen 7391 tok 88847 359 tok/s
+[e93x] step 6500 active 12 queue 0 maxlen 7891 tok 94847 350 tok/s
+[e93x] step 7000 active 12 queue 0 maxlen 8391 tok 100847 342 tok/s
+[e93x] step 7500 active 11 queue 0 maxlen 8891 tok 106715 335 tok/s
+[e93x] step 8000 active 11 queue 0 maxlen 9391 tok 112215 327 tok/s
+[e93x] step 8500 active 11 queue 0 maxlen 9891 tok 117715 320 tok/s
+[e93x] step 9000 active 11 queue 0 maxlen 10391 tok 123215 313 tok/s
+[e93x] step 9500 active 11 queue 0 maxlen 10891 tok 128715 307 tok/s
+[e93x] step 10000 active 10 queue 0 maxlen 11391 tok 133940 301 tok/s
+[e93x] endpoint: 10239 steps 136330 tokens 457s
+BLOCK {"model": "dense", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "sec": 458.1353178024292, "sec_answer": 0.12053704261779785, "tokens": 136346, "peak_gib": 28.73954486846924, "kv_packed_bytes": {"per_token": 29952.0, "raw_per_row": 38928384.0, "Tmax": 11776}, "engine": "e93sw", "kv_bytes_per_token": 29952.0, "attn": "sdpa", "load_s": 11.748645544052124, "model_gib": 5.742962837219238, "gpu": "NVIDIA A100-SXM4-80GB"}
+[e93x] step 500 active 14 queue 0 maxlen 7050 tok 7368 163 tok/s
+[e93x] step 1000 active 13 queue 0 maxlen 7550 tok 14189 206 tok/s
+[e93x] step 1500 active 13 queue 0 maxlen 8050 tok 20689 222 tok/s

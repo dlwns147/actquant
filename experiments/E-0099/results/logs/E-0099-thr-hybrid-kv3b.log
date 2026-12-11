@@ -1,0 +1,49 @@
+START 1796998046 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 94/426 [00:00<00:00, 938.75it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 972.28it/s]Loading weights:  69%|██████▉   | 293/426 [00:00<00:00, 869.85it/s]Loading weights:  90%|████████▉ | 382/426 [00:00<00:00, 864.71it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 859.55it/s]
+hybrid_kv3 {'engine': 'e93hq', 'attn': 'sdpa', 'load_s': 4.564943075180054, 'model_gib': 2.985963821411133, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e93h] calls 500 35s
+[e93h] calls 1000 68s
+[e93h] calls 1500 101s
+[e93h] calls 2000 134s
+[e93h] calls 2500 167s
+[e93h] calls 3000 200s
+[e93h] calls 3500 233s
+[e93h] calls 4000 266s
+[e93h] calls 4500 299s
+[e93h] calls 5000 332s
+[e93h] calls 5500 364s
+[e93h] calls 6000 397s
+[e93h] calls 6500 429s
+[e93h] calls 7000 462s
+[e93h] calls 7500 495s
+[e93h] calls 8000 527s
+[e93h] calls 8500 559s
+[e93h] calls 9000 591s
+[e93h] calls 9500 623s
+[e93h] calls 10000 656s
+BLOCK {"model": "hybrid", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "sec": 671.1300902366638, "sec_answer": 0.10019159317016602, "tokens": 155787, "peak_gib": 8.044233322143555, "kv_packed_bytes": 3288334336, "engine": "e93hq", "attn": "sdpa", "load_s": 4.564943075180054, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+[e93h] calls 500 40s
+[e93h] calls 1000 72s
+[e93h] calls 1500 104s
+[e93h] calls 2000 136s
+[e93h] calls 2500 168s
+[e93h] calls 3000 200s
+[e93h] calls 3500 231s
+[e93h] calls 4000 263s
+[e93h] calls 4500 294s
+[e93h] calls 5000 326s
+[e93h] calls 5500 357s
+[e93h] calls 6000 389s
+[e93h] calls 6500 420s
+[e93h] calls 7000 452s
+[e93h] calls 7500 483s
+[e93h] calls 8000 514s
+[e93h] calls 8500 545s
+[e93h] calls 9000 577s

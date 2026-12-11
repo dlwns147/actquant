@@ -24,3 +24,44 @@ dense_fp {'engine': 'e93x-fp', 'attn': 'sdpa', 'load_s': 234.57685256004333, 'mo
 [e93x] step 6500 active 12 queue 0 maxlen 7891 tok 97064 224 tok/s
 [e93x] step 7000 active 12 queue 0 maxlen 8391 tok 103064 217 tok/s
 [e93x] step 7500 active 11 queue 0 maxlen 8891 tok 108778 210 tok/s
+[e93x] step 8000 active 10 queue 0 maxlen 9391 tok 114020 203 tok/s
+[e93x] step 8500 active 10 queue 0 maxlen 9891 tok 119020 197 tok/s
+[e93x] step 9000 active 10 queue 0 maxlen 10391 tok 124020 192 tok/s
+[e93x] step 9500 active 10 queue 0 maxlen 10891 tok 129020 186 tok/s
+[e93x] step 10000 active 10 queue 0 maxlen 11391 tok 134020 181 tok/s
+[e93x] endpoint: 10239 steps 136410 tokens 765s
+BLOCK {"model": "dense", "arm": "fp", "block": "lo_think", "B": 16, "n": 16, "sec": 765.4842190742493, "sec_answer": 0.10855293273925781, "tokens": 136426, "peak_gib": 41.49540376663208, "kv_packed_bytes": null, "engine": "e93x-fp", "attn": "sdpa", "load_s": 234.57685256004333, "model_gib": 15.287732124328613, "gpu": "NVIDIA A100-SXM4-80GB"}
+[e93x] step 500 active 16 queue 0 maxlen 7050 tok 8000 152 tok/s
+[e93x] step 1000 active 15 queue 0 maxlen 7550 tok 15794 160 tok/s
+[e93x] step 1500 active 15 queue 0 maxlen 8050 tok 23294 159 tok/s
+[e93x] step 2000 active 15 queue 0 maxlen 8550 tok 30794 156 tok/s
+[e93x] step 2500 active 12 queue 0 maxlen 9050 tok 37627 153 tok/s
+[e93x] step 3000 active 11 queue 0 maxlen 9550 tok 43148 149 tok/s
+[e93x] step 3500 active 6 queue 0 maxlen 10050 tok 46656 144 tok/s
+[e93x] step 4000 active 6 queue 0 maxlen 10550 tok 49656 139 tok/s
+[e93x] step 4500 active 6 queue 0 maxlen 11050 tok 52656 135 tok/s
+[e93x] step 5000 active 5 queue 0 maxlen 11550 tok 55198 131 tok/s
+[e93x] step 5500 active 5 queue 0 maxlen 12050 tok 57698 127 tok/s
+[e93x] step 6000 active 4 queue 0 maxlen 12550 tok 59895 124 tok/s
+[e93x] step 6500 active 4 queue 0 maxlen 13050 tok 61895 121 tok/s
+[e93x] step 7000 active 4 queue 0 maxlen 13550 tok 63895 118 tok/s
+[e93x] step 7500 active 3 queue 0 maxlen 14050 tok 65796 115 tok/s
+[e93x] step 8000 active 3 queue 0 maxlen 14550 tok 67296 113 tok/s
+[e93x] step 8500 active 2 queue 0 maxlen 15050 tok 68418 110 tok/s
+[e93x] step 9000 active 2 queue 0 maxlen 15550 tok 69418 107 tok/s
+[e93x] endpoint: 9215 steps 69848 tokens 659s
+BLOCK {"model": "dense", "arm": "fp", "block": "lo_proc", "B": 16, "n": 16, "sec": 659.8575372695923, "sec_answer": 0.05413055419921875, "tokens": 69864, "peak_gib": 51.71810293197632, "kv_packed_bytes": null, "engine": "e93x-fp", "attn": "sdpa", "load_s": 234.57685256004333, "model_gib": 15.287732124328613, "gpu": "NVIDIA A100-SXM4-80GB"}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0099/code/thr99.py", line 88, in <module>
+    B, pk = run(items, b != 'lo_think', cap_max, rec)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0099/code/thr99.py", line 57, in run
+    eng.alloc(B, max(len(i['ids']) for i in items) + cap_max)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 215, in alloc
+    s.K = [z() for _ in range(s.nl)]; s.V = [z() for _ in range(s.nl)]
+                                             ^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93x.py", line 214, in <lambda>
+    z = lambda: torch.zeros(B, 8, s.Tmax, 128, device=dev, dtype=torch.bfloat16)   # zeros: no NaN tail (E-0093 step B T3)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.30 GiB. GPU 0 has a total capacity of 79.27 GiB of which 1.19 GiB is free. Including non-PyTorch memory, this process has 78.07 GiB memory in use. Of the allocated memory 77.54 GiB is allocated by PyTorch, and 3.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT 1 1796998700

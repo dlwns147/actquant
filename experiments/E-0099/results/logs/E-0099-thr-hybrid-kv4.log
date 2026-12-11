@@ -49,3 +49,12 @@ BLOCK {"model": "hybrid", "arm": "kv4", "block": "lo_think", "B": 16, "n": 16, "
 [e93h] calls 8000 354s
 [e93h] calls 8500 376s
 [e93h] calls 9000 397s
+BLOCK {"model": "hybrid", "arm": "kv4", "block": "lo_proc", "B": 16, "n": 16, "sec": 406.6776428222656, "sec_answer": 0.08878326416015625, "tokens": 92466, "peak_gib": 16.66469144821167, "kv_packed_bytes": 5435817984, "engine": "e93hq", "attn": "sdpa", "load_s": 4.866317510604858, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+[e93h] calls 500 90s
+[e93h] calls 1000 121s
+[e93h] calls 1500 152s
+[e93h] calls 2000 183s
+[e93h] calls 2500 214s
+[e93h] calls 3000 245s
+BLOCK {"model": "hybrid", "arm": "kv4", "block": "li", "B": 16, "n": 16, "sec": 249.89952445030212, "sec_answer": 1.0675230026245117, "tokens": 13655, "peak_gib": 44.622440814971924, "kv_packed_bytes": 20535312384, "engine": "e93hq", "attn": "sdpa", "load_s": 4.866317510604858, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+EXIT 0 1796998046

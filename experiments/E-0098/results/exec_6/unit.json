@@ -259,6 +259,72 @@
     }
    },
    "sec": 501.93905687332153
+  },
+  "HQ8ef": {
+   "kv": "U3",
+   "state": "(8, True)",
+   "sec_per_step_ms": 61.16046402189467,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1856,
+    "max_abs_diff": 0.0,
+    "bitwise": true,
+    "changed_by_codec": 1.859375
+   },
+   "logp": {
+    "mean_abs": 0.01590533642085745,
+    "max_abs": 0.4868938642839602,
+    "dnll_engine": 0.001394991958739238,
+    "dnll_scorer": 0.003300447148143388
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 326.96394443511963
+  },
+  "HQ4": {
+   "kv": "U3",
+   "state": "(4, False)",
+   "sec_per_step_ms": 49.197829167048134,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1856,
+    "max_abs_diff": 0.0,
+    "bitwise": true,
+    "changed_by_codec": 1.86328125
+   },
+   "logp": {
+    "mean_abs": 0.2818246483128153,
+    "max_abs": 5.168050536416925,
+    "dnll_engine": 0.8114844384358813,
+    "dnll_scorer": 0.8376508720088472
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 265.43079710006714
   }
  },
  "floor": {

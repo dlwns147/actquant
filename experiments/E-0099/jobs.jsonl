@@ -61,3 +61,11 @@
 {"run_id": "E-0099-smoke-post", "event": "started", "node": "n1", "gpu_type": "none"}
 {"run_id": "E-0099-smoke-post", "event": "end", "status": "done", "rc": 0, "start": 1796997028, "end": 1796997038}
 {"run_id": "E-0099-thr-hybrid-fp", "event": "end", "status": "done", "rc": 0, "start": 1796996781, "end": 1796997654}
+{"run_id": "E-0099-thr-dense-kv4", "event": "started", "node": "n106", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-thr-hybrid-kv2", "event": "end", "status": "done", "rc": 0, "start": 1796996781, "end": 1796998039}
+{"run_id": "E-0099-thr-hybrid-kv4", "event": "end", "status": "done", "rc": 0, "start": 1796996781, "end": 1796998046}
+{"run_id": "E-0099-thr-hybrid-kv3b", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0099-thr-dense-fp", "event": "end", "status": "failed", "rc": 1, "start": 1796996800, "end": 1796998700}
+{"run_id": "E-0099-thr-dense-kv3", "event": "started", "node": "n118", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-thr-dense-kv4", "event": "end", "status": "failed", "rc": 1, "start": 1796998031, "end": 1796999190}
+{"run_id": "E-0099-thr-dense-kv2", "event": "started", "node": "n106", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}

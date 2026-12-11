@@ -1,0 +1,1 @@
+{"model": "hybrid", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "sec": 671.1300902366638, "sec_answer": 0.10019159317016602, "tokens": 155787, "peak_gib": 8.044233322143555, "kv_packed_bytes": 3288334336, "engine": "e93hq", "attn": "sdpa", "load_s": 4.564943075180054, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
