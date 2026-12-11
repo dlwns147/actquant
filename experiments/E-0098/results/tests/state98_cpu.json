@@ -1,0 +1,321 @@
+{
+ "passed": true,
+ "checks": {
+  "bfloat16/fp32_batched_eq_score98": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/fp32/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/fp32_stepped/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/stepped_floor_vs_chunk": {
+   "passed": true,
+   "mean_abs": [
+    0.0025753482182820637,
+    0.0013759824964735244,
+    0.0007231903076171875
+   ]
+  },
+  "bfloat16/S1_PACE48/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/S1_PACE48/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.02819834550221761,
+    0.02560669051276313,
+    0.03270889520645141
+   ]
+  },
+  "bfloat16/S2_GGA_PW/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/S2_GGA_PW/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.023195935885111492,
+    0.024281459384494358,
+    0.02373444676399231
+   ]
+  },
+  "bfloat16/S3_GGA44/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/S3_GGA44/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.05784916083017985,
+    0.05145291222466363,
+    0.06081480145454407
+   ]
+  },
+  "bfloat16/HQ/batched_eq_single": {
+   "passed": true,
+   "max_abs": 0.0
+  },
+  "bfloat16/HQ/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.04306830406188965,
+    0.01300702624850803,
+    0.031381181478500365
+   ]
+  },
+  "float32/fp32_batched_eq_score98": {
+   "passed": true,
+   "max_abs": 1.9073486328125e-06
+  },
+  "float32/fp32/batched_eq_single": {
+   "passed": true,
+   "max_abs": 1.9073486328125e-06
+  },
+  "float32/fp32_stepped/batched_eq_single": {
+   "passed": true,
+   "max_abs": 7.152557373046875e-06
+  },
+  "float32/stepped_floor_vs_chunk": {
+   "passed": true,
+   "mean_abs": [
+    0.00013679822285970052,
+    2.8313530815972223e-05,
+    1.5813112258911133e-05
+   ]
+  },
+  "fp32_stepped/op_rule_eq_own_decode": {
+   "passed": true,
+   "max_rel": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "float32/S1_PACE48/batched_eq_single": {
+   "passed": true,
+   "max_abs": 6.67572021484375e-06
+  },
+  "float32/S1_PACE48/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.02193060557047526,
+    0.01523169411553277,
+    0.02168699264526367
+   ]
+  },
+  "S1_PACE48/op_rule_eq_own_decode": {
+   "passed": true,
+   "max_rel": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "float32/S2_GGA_PW/batched_eq_single": {
+   "passed": true,
+   "max_abs": 1.1920928955078125e-05
+  },
+  "float32/S2_GGA_PW/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.018597002029418944,
+    0.018568070729573567,
+    0.017580443620681764
+   ]
+  },
+  "S2_GGA_PW/op_rule_eq_own_decode": {
+   "passed": true,
+   "max_rel": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "float32/S3_GGA44/batched_eq_single": {
+   "passed": true,
+   "max_abs": 2.09808349609375e-05
+  },
+  "float32/S3_GGA44/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.05713464895884196,
+    0.04675362375047472,
+    0.06871647357940674
+   ]
+  },
+  "S3_GGA44/op_rule_eq_own_decode": {
+   "passed": true,
+   "max_rel": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "float32/HQ/batched_eq_single": {
+   "passed": true,
+   "max_abs": 1.9073486328125e-06
+  },
+  "float32/HQ/codec_acts": {
+   "passed": true,
+   "mean_abs": [
+    0.05316803296407064,
+    0.0035807503594292535,
+    0.02752034306526184
+   ]
+  },
+  "HQ/op_rule_eq_own_decode": {
+   "passed": true,
+   "max_rel": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fp32_stepped/eq_hf_decode": {
+   "passed": true,
+   "mean_abs": [
+    8.551279703776041e-07,
+    8.424123128255208e-07,
+    9.584426879882811e-07
+   ],
+   "max_abs": [
+    3.337860107421875e-06,
+    2.86102294921875e-06,
+    3.814697265625e-06
+   ],
+   "head16_mean_abs": [
+    9.5367431640625e-07,
+    8.046627044677734e-07,
+    7.748603820800781e-07
+   ],
+   "head16_nocodec": [
+    7.748603820800781e-07,
+    9.834766387939453e-07,
+    7.152557373046875e-07
+   ],
+   "mean_abs_nocodec_vs_hf": [
+    9.504954020182292e-07,
+    9.483761257595486e-07,
+    9.739398956298828e-07
+   ]
+  },
+  "S1_PACE48/eq_hf_decode": {
+   "passed": true,
+   "mean_abs": [
+    2.5908152262369793e-06,
+    5.637274848090278e-06,
+    9.930133819580078e-07
+   ],
+   "max_abs": [
+    8.0108642578125e-05,
+    0.00011873245239257812,
+    1.1444091796875e-05
+   ],
+   "head16_mean_abs": [
+    1.0728836059570312e-06,
+    7.748603820800781e-07,
+    6.556510925292969e-07
+   ],
+   "head16_nocodec": [
+    0.008393526077270508,
+    0.007277190685272217,
+    0.01083323359489441
+   ],
+   "mean_abs_nocodec_vs_hf": [
+    0.00866596539815267,
+    0.009359831280178494,
+    0.008771066665649413
+   ]
+  },
+  "S2_GGA_PW/eq_hf_decode": {
+   "passed": true,
+   "mean_abs": [
+    4.7864913940429685e-05,
+    1.0463926527235242e-05,
+    0.00011210203170776367
+   ],
+   "max_abs": [
+    0.0008683204650878906,
+    0.00022840499877929688,
+    0.0024595260620117188
+   ],
+   "head16_mean_abs": [
+    1.7285346984863281e-06,
+    2.175569534301758e-06,
+    0.0003313422203063965
+   ],
+   "head16_nocodec": [
+    0.020446985960006714,
+    0.015368908643722534,
+    0.008091628551483154
+   ],
+   "mean_abs_nocodec_vs_hf": [
+    0.012857672373453775,
+    0.01272987789577908,
+    0.009243522882461547
+   ]
+  },
+  "S3_GGA44/eq_hf_decode": {
+   "passed": true,
+   "mean_abs": [
+    0.0022375965118408203,
+    0.000550646252102322,
+    0.0008756101131439209
+   ],
+   "max_abs": [
+    0.039469242095947266,
+    0.0060558319091796875,
+    0.0070171356201171875
+   ],
+   "head16_mean_abs": [
+    6.866455078125e-05,
+    3.9190053939819336e-05,
+    0.00010475516319274902
+   ],
+   "head16_nocodec": [
+    0.039012908935546875,
+    0.05266976356506348,
+    0.06305846571922302
+   ],
+   "mean_abs_nocodec_vs_hf": [
+    0.04757981300354004,
+    0.0471780088212755,
+    0.05935521721839905
+   ]
+  },
+  "HQ/eq_hf_decode": {
+   "passed": true,
+   "mean_abs": [
+    0.01046997865041097,
+    8.106231689453125e-06,
+    0.008687977790832519
+   ],
+   "max_abs": [
+    0.1164693832397461,
+    4.76837158203125e-05,
+    0.1346435546875
+   ],
+   "head16_mean_abs": [
+    8.046627044677734e-07,
+    1.7583370208740234e-06,
+    6.273388862609863e-06
+   ],
+   "head16_nocodec": [
+    0.061797529458999634,
+    0.00235062837600708,
+    0.016207411885261536
+   ],
+   "mean_abs_nocodec_vs_hf": [
+    0.0490044641494751,
+    0.0023155053456624347,
+    0.022970901727676393
+   ]
+  }
+ }
+}

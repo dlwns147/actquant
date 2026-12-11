@@ -113,3 +113,4 @@
 {"run_id": "E-0096-L6kv3-r", "event": "end", "status": "done", "rc": 0, "start": 1796965208, "end": 1796972913}
 {"run_id": "E-0096-p4-s0", "exp": "E-0096", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "E-0096-p4-s1", "event": "end", "status": "done", "rc": 0, "start": 1796961338, "end": 1796973851}
+{"run_id": "E-0096-L5kv2p-r", "event": "end", "status": "done", "rc": 0, "start": 1796961467, "end": 1796977736}

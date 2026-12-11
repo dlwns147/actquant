@@ -251,3 +251,27 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e93h] calls 118500 14873s
 [e93h] calls 119000 14931s
 [e93h] calls 119500 14990s
+[e93h] calls 120000 15048s
+[e93h] calls 120500 15107s
+[e93h] calls 121000 15165s
+[e93h] calls 121500 15224s
+[e93h] calls 122000 15283s
+[e93h] calls 122500 15341s
+[e93h] calls 123000 15400s
+[e93h] calls 123500 15458s
+[e93h] calls 124000 15517s
+[e93h] calls 124500 15575s
+[e93h] calls 125000 15634s
+[e93h] calls 125500 15692s
+[e93h] calls 126000 15751s
+[e93h] calls 126500 15809s
+[e93h] calls 127000 15867s
+[e93h] calls 127500 15925s
+[e93h] calls 128000 15983s
+[e93h] calls 128500 16042s
+[e93h] calls 129000 16100s
+[e93h] calls 129500 16160s
+[e93h] calls 130000 16224s
+[e96-kv2p] B=64 n=94 16249s peak 19.4 GiB err=None
+[e96-kv2p] finished 16263s
+EXIT 0 1796977736

@@ -1,0 +1,26 @@
+START 1796977829 163f1ef530de GPUS=5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 272.99it/s]Loading weights:  13%|█▎        | 56/426 [00:00<00:01, 276.08it/s]Loading weights:  20%|█▉        | 84/426 [00:00<00:01, 271.23it/s]Loading weights:  26%|██▋       | 112/426 [00:00<00:01, 270.01it/s]Loading weights:  33%|███▎      | 140/426 [00:00<00:01, 260.41it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:00, 264.23it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 260.54it/s]Loading weights:  52%|█████▏    | 222/426 [00:00<00:00, 260.67it/s]Loading weights:  58%|█████▊    | 249/426 [00:00<00:00, 262.73it/s]Loading weights:  65%|██████▍   | 276/426 [00:01<00:00, 255.85it/s]Loading weights:  72%|███████▏  | 305/426 [00:01<00:00, 264.51it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 253.41it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 259.21it/s]Loading weights:  92%|█████████▏| 392/426 [00:01<00:00, 270.65it/s]Loading weights:  99%|█████████▊| 420/426 [00:01<00:00, 257.01it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 262.94it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/sens98.py:54: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  _M['store'] = {}; return out, float(loss)
+sample 1 mathtrain|3199 start 432 loss 0.408 5s
+sample 2 mathtrain|1167 start 788 loss 0.427 9s
+sample 3 mathtrain|133 start 1722 loss 0.524 12s
+sample 4 mathtrain|1158 start 165 loss 0.446 16s
+sample 5 mathtrain|911 start 1060 loss 0.573 20s
+sample 6 mathtrain|2850 start 2094 loss 0.871 24s
+sample 7 mathtrain|2925 start 1990 loss 0.388 27s
+sample 8 mathtrain|2020 start 3317 loss 0.521 31s
+sample 9 mathtrain|5066 start 2484 loss 0.348 35s
+sample 10 mathtrain|1675 start 3904 loss 0.631 38s
+sample 11 mathtrain|4385 start 2933 loss 0.472 42s
+sample 12 mathtrain|2507 start 4779 loss 0.949 46s
+sample 13 mathtrain|5792 start 894 loss 0.746 50s
+sample 14 mathtrain|3136 start 8268 loss 0.619 53s
+sample 15 mathtrain|6559 start 285 loss 0.381 57s
+sample 16 mathtrain|5149 start 2308 loss 0.732 61s
+sample 17 mathtrain|4151 start 2289 loss 0.461 65s
+sample 18 mathtrain|1833 start 1553 loss 0.432 68s
+sample 19 mathtrain|5853 start 5065 loss 0.731 72s

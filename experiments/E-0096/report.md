@@ -1,4 +1,4 @@
-status: running
+status: done (score: verdict hold; FP-KV4 +10.5 [5.0,16.0]; audit_1 running)
 
 # Report E-0096 (hybrid stage-2 table, Qwen3.5-4B MATH thinking, KIVI + Hadamard, W4 awqclipstd)
 
