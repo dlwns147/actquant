@@ -59,3 +59,50 @@ No MATH arm was run. Per-component values per trace: results/smoke/test97.json; 
 - No results yet (no traces read); not a registered-metric smoke.
 Calls: 2026-12-11 · exec_3: calib48 list, smoke, launched fp calibration run · changed: code/prep97c.py, results/items/calib48*.json, results/logs/*, jobs.jsonl, report.md.
 Cleanup: deleted /SSD/actquant_rloop/E-0097/calib_smoke (tiny). Left on purpose: calib/ (running job).
+
+## exec_4 (2026-12-11): short-context sensitivity (arms 2 / 3) and progressive KV4->KV2 port (arm 6)
+Code hash of code/ at the end of this call: 9720093ffa495c62 (includes files by other sessions). My files: short97.py, short97_summ.py, engine97pg.py, known97pg.py, mem97pg.py. GPU 3 only (GPU-h used ~0.4).
+
+### 1. Short-context sensitivity (results/scores/short_kl.json, short_kl_summary.json; log E-0097-short-kl.log)
+Setup: WikiText-2 raw test split ('\n\n'-joined, Qwen tokenizer, 297,193 tokens, 145 windows of 2,048 available), 32 non-overlapping 2,048-token windows chosen by random.Random(970).sample (indices in the json), W4 awqclipstd packed, state fp32, the other layers fp KV. One component = attention layer j (0..7 = layers 3, 7, ..., 31) K or V at width w; whole window treated as decode (every query sees the KIVI-quantized prefix, last 32-63 tokens fp; score97 rule). KL(fp || quantized) from the bf16 logits, mean over 2,047 positions, then over 32 windows. 48 components (16 x {2,3,4}); per-window values stored.
+Mean KL (nats / token x 1e-3), rows = layer j 0..7:
+| j | K2 | V2 | K3 | V3 | K4 | V4 |
+|---|---|---|---|---|---|---|
+| 0 | 6.11 | 6.20 | 2.12 | 2.23 | 1.48 | 1.40 |
+| 1 | 5.03 | 3.84 | 1.72 | 1.26 | 0.89 | 0.84 |
+| 2 | 3.78 | 2.40 | 1.07 | 0.94 | 0.69 | 0.62 |
+| 3 | 2.49 | 1.99 | 0.87 | 0.82 | 0.57 | 0.57 |
+| 4 | 2.13 | 1.76 | 0.79 | 0.74 | 0.53 | 0.51 |
+| 5 | 1.59 | 0.97 | 0.65 | 0.52 | 0.45 | 0.42 |
+| 6 | 2.29 | 1.97 | 0.72 | 0.67 | 0.44 | 0.43 |
+| 7 | 1.69 | 4.91 | 0.56 | 0.80 | 0.32 | 0.42 |
+Ranking of layers (K + V summed), most sensitive first: w2: 0, 1, 7, 2, 3, 6, 4, 5; w3: 0, 1, 2, 3, 4, 6, 7, 5; w4: 0, 1, 2, 3, 4, 6, 5, 7. Max / min layer sum: 4.8 (w2), 3.7 (w3), 3.9 (w4); the top layer holds 25 / 26 / 27 % of the sum of the 8 layers. Spearman over the 16 components between widths: w2-w3 0.92, w3-w4 0.92, w2-w4 0.72. Layers 0 and 1 are the top two at w3 and w4 in 1,000 window-bootstraps (top component is in layer 0-1 in 100 %; 82 % at w2, where layer 7 V is third); mean Spearman of bootstrap vs full ranking 0.985 / 0.996 / 0.996.
+How flat: not flat in the mean (about 4-5x between layers), monotone-ish decreasing with depth except layer 7 V at w2 (4.9e-3, 3rd largest) and layer 5 (smallest at w2, w3). Heavy windows: layer 0 K / V at w2 range 0.0013-0.048 / 0.0015-0.058 per window; the single largest window carries 25 % / 29 % of the mean there (medians over windows: 0K 2.4e-3, 0V 2.5e-3 versus means 6.1e-3, 6.2e-3), so layer 0's lead at w2 rests on a few windows; at median the layers 0-4 and 6 lie within 2.3-3.1e-3 (K2) and layer 7 V is the largest V (4.8e-3). Per-window values: short_kl.json.
+Note: score97's own TF-vs-decode check (exec_1) covered 2,048-token traces and 8 components, not these windows.
+
+### 2. Arm 6: progressive KV4 -> KV2 on the hybrid (code/engine97pg.py)
+Port: engine93pg's rule on engine97's per-layer buffers, attention layers only (8). Row stores KV4 for its first s generated tokens; after the step in which its generated count reaches s, all packed positions [0, done) are re-quantized from the stored KV4 values: x4 = (deq4 @ H^T fp32 -> BF16), codes2 = Q2(rot(x4)); later positions are quantized from raw rotated values at 2 bits; ring (64) and state untouched.
+Deviation from engine93pg (stated in the file header): no arena aliasing. The E-0080 qk_packed / pv_packed kernels take a contiguous [rows, D, T*b/32] tensor, so the 4-bit and 2-bit layouts cannot be strided views of one buffer. Each attention layer holds a 4-bit set of capacity T4 = round-up-1024(p + s + 128) and a 2-bit set of capacity Tcap; both are allocated and charged; the 4-bit set stays allocated (dead) after a row's switch. s >= cap allocates no 2-bit set (T4 = Tcap = engine97 uniform KV4). Attention runs per phase over the rows of that phase and selects per row; a phase with no row is skipped.
+Known answers (results/smoke/known97pg.json, log E-0097-known-pg4.log; first runs pg / pg2 / pg3 were stopped or failed: see Calls):
+| known answer | expected | actual | result |
+|---|---|---|---|
+| (a) stored K / V after the switch vs fake quantizer: [0, d) = fq2(rot(bf16(fq4(Kraw) @ H^T))), later = fq2(Kraw); 2 prompts, s = 96, 300 steps, B 2; 8 layers x 2 rows | 0 differing values | 16 / 16 pairs, 320 tokens each (switch at done 128 and 96), k_diff 0, v_diff 0 | PASS |
+| (b) s = cap = 2,048: tokens + per-step max logits identical to engine97 uniform KV4, 8 items (lengths 2048, 1803, 2048 x 6) | identical | identical 8 / 8 | PASS |
+| (c) B 1 vs B 16, 8 items, cap 2,048, s = 512 (prompt reservation 1,414 -> T4 3,072 < Tcap 4,096; every row switches) | identical tokens and max logits | identical 8 / 8 (all hit the cap 2,048) | PASS |
+A first run of (a) differed in 5 of 327,680 K values of one (layer, row) because requant multiplied a non-contiguous float tensor (different matmul path); fixed with .contiguous(), then 0 differences. Context (not a registered test): with s = 512 the first generated token that differs from uniform KV4 (greedy, 8 items) is at position 26, 208, 248, 364, 547, 15, 461, 535 (items 0-7); items 0-4, 6, 7 diverge before the switch at 512. I did not isolate the cause; a candidate is the different fp32 split count of the T4 = 3,072 4-bit set vs uniform's Tcap = 4,096 (not tested).
+Memory (B 16, deployment reservation: prompt 1,414 + 32,768 -> Tcap 34,816; results/mem/mem97pg.json, log E-0097-mem-pg.log):
+| s | T4 | KV allocated GiB (4-bit set + 2-bit set + ring) | uniform KV4 / KV3 / KV2 for reference (mem97) |
+|---|---|---|---|
+| 1,024 | 3,072 | 3.69 | 5.34 / 4.28 / 3.22 |
+| 2,048 | 4,096 | 3.84 | |
+| 4,096 | 6,144 | 4.16 | |
+| 8,192 | 10,240 | 4.78 | |
+| 12,288 | 14,336 | 5.41 | |
+| 16,384 | 18,432 | 6.03 | |
+The progressive arm's KV bytes are KV4(T4) + KV2(Tcap): 0.156 GiB per 1,024 tokens of s (4-bit set) on top of 3.53 GiB for the 2-bit set at 34,816 (all per layer, 8 layers, 16 rows). A tier fit by memory function (weights + state + c + KV): s with KV bytes <= the tier's KV bytes (tier KV values are not recomputed here).
+Extra peak at the switch (B 16, 16 rows switching one after another, per layer and row, transient above allocated before): 21.1 MiB at done 864 (s 64) and 69.5 MiB at done 2,848 (s 2,048); one requant takes ~1 ms per layer and row. Chunks are 4,096 tokens, so the transient is bounded by the 4,096-token chunk (not measured above done 2,848). Whole-run peak with s 2,048 at B 16 (synthetic 832-token prompts, 2,051 steps): 7.75 GiB (KV alloc 3.84, state 0.77, weights 3.02 GiB). Charge on top of the memory function: transient <= ~0.07 GiB measured , the memory function itself must use KV4(T4) + KV2(Tcap).
+- 2026-12-11 · exec_4: item 1 short-context KL (job E-0097-short-kl, GPU 3), item 2 engine97pg + known answers (E-0097-known-pg, -pg2, -pg3 stopped / failed on bugs fixed in code, -pg4 passed) + memory (E-0097-mem-pg) · files: code/short97.py, short97_summ.py, engine97pg.py, known97pg.py, mem97pg.py, results/scores/short_kl.json, short_kl_summary.json, results/smoke/known97pg.json, results/mem/mem97pg.json, results/logs/E-0097-{short-kl,known-pg*,mem-pg}.log, jobs.jsonl, report.md; nothing outside the experiment folder
+
+### exec_4 Cleanup / open points
+- Deleted: code/__pycache__, results/smoke/known97pg_a.json (partial duplicate of known97pg.json), lock dir /SSD/actquant_rloop/E-0097-gpu3.lock. Left: all logs, jobs.jsonl lines (the stopped runs known-pg2 rc 143 and known-pg3 are intentional kills of my own pids).
+- Open: the progressive arm's tier fit (s) is not chosen here (no tier values frozen); the 4-bit set is not freed after the switch (memory charged both); the early divergence from uniform KV4 at s = 512 (above) is not explained; arm 6 was not run on MATH items.
