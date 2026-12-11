@@ -137,7 +137,21 @@ if test == 'batch':
     say('DONE')
 
 elif test == 'known':
-    kvcase = state is None; rec = dict(case=case, ntok=NTOK, wcheck=wck, items={})
+    # oracle inputs = the rotated K / V exactly as the engine computed them (same op and shape as the engine's rot(): the join's
+    # [nkv, L, D] call for the prompt, the ring update's [MF, nkv, 1, D] call per step); re-rotating them in another shape flips
+    # rare BF16 roundings (exec_10 first run: 5 / 12.1M values, all in A3's 16-bit stage), which is not a codec property.
+    def upd(s, k, v, *a, **kw):
+        if s.e.capture is not None: s.e.capture.setdefault(s.li, []).append((HP.rot(k)[0, :, 0].clone(), HP.rot(v)[0, :, 0].clone()))
+        return HP.PKLayer.update(s, k, v, *a, **kw)
+    P.ArenaLayer.update = upd
+    _join = EF.SliceF.join
+    def join(s, r, c1, L):
+        K = {i: HP.rot(c1.layers[i].keys[0]) for i in s.e.att}; V = {i: HP.rot(c1.layers[i].values[0]) for i in s.e.att}
+        _join(s, r, c1, L)
+        if s.e.capture is not None:
+            for i in s.e.att: s.e.capture[i] = [(K[i][:, p].clone(), V[i][:, p].clone()) for p in range(L)]
+    EF.SliceF.join = join
+    kvcase = state is None; rec = dict(case=case, ntok=NTOK, wcheck=wck, items={}, oracle='engine-rotated inputs')
     for x in order[:2]:
         eng, ctx = make(graph=False, capture=kvcase, check=True); it = items_of([x], NTOK); got = {}; info = {}
         smp = EF.Sampler('top2')
@@ -150,7 +164,7 @@ elif test == 'known':
         r = dict(n=len(got['gen']))
         if kvcase:
             sl = eng._slices[-1]; L = len(it[0]['ids']); n_end = len(eng.capture[att[0]]); Hm = HP.hadamard(eng.hd, eng.dev)
-            raw = {i: [((torch.stack([c[a] for c in eng.capture[i]], 1).float() @ Hm).to(torch.bfloat16)) for a in (0, 1)] for i in att}
+            raw = {i: [torch.stack([c[a] for c in eng.capture[i]], 1) for a in (0, 1)] for i in att}
             stub = types.SimpleNamespace(_target=eng._target)
             fsl = types.SimpleNamespace(done={}, stage=[{}], specs=[eng.specs_of(L)],
                                         cache=types.SimpleNamespace(layers={i: types.SimpleNamespace(keys=[raw[i][0].clone()], values=[raw[i][1].clone()]) for i in att}))

@@ -194,3 +194,4 @@
 {"run_id": "E-0098-s2-rows", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T18:50:04+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-s2-rows.log", "cmd": "python $E98/code/freeze98.py --rows s2 --batch-rows 16 --merge $E98/results/freeze,$E98/results/freeze_a6 --out $E98/results/freeze_s2", "code_rev": "dfdb37a1e16af1e8", "status": "running"}
 {"run_id": "E-0098-s2-rows", "event": "submitted", "pid": 875737, "host": "163f1ef530de"}
 {"run_id": "E-0098-s2-rows", "event": "end", "status": "done", "rc": 0, "start": 1797015004, "end": 1797015015}
+{"run_id": "E-0098-x9-c1..c7", "event": "end", "status": "failed", "rc": 143, "note": "PI 12-12 05:0x stopped all 7 exec_9 chains (D-075: PoCs first; E-0098 rows are re-run on the fast engine, D-072). Partial rows kept on gs15 /SSD/actquant_rloop/E-0098/x9/rows."}

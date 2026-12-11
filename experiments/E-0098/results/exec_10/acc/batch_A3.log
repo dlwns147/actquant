@@ -1,0 +1,2 @@
+case A3 label A3 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+per-seq GiB 0.284588623046875 fits 256 Bmax 200
