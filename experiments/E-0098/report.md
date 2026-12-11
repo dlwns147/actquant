@@ -348,3 +348,46 @@ S2 80/288 unique (main 64, shard2 16); S4 320/624 (main 224, shard0 96). No erro
 
 ## Cleanup (exec_8)
 Deleted: results/tmp (3 small scratch files, this call's). Left: the four shard jobs and their logs / shard files on gs15 (running; pull after they end), results/smoke/exec8. The three check jobs have ended. state_scores.jsonl.premerge will appear at merge time (delete after the freeze).
+
+## exec_9 (2026-12-12, gs15 clock): stage 4 gave C = A3; packed generation rows launched (7 detached chains, running)
+status (exec_9): **running** (run ids E-0098-x9-c1 … c7, gs15 GPUs 0 1 2 4 5 6 7, container aqrl_main, RTXPro6000). No row is finished and nothing is scored. The generic rules name E-0086; only E-0098 was written (E-0086 untouched). Code hash (cluster code/, *.py *.sh) `99fa33ffcb5d6664`; jobs.jsonl carries each job's own `code_rev` of the gs15 copy.
+
+### Inputs
+- Copied from the gs15 checkout into the cluster checkout: results/challenger.json, results/freeze_s{1,2,3,4}/rows.json. challenger.json: complete = true, **C = A3 (PM-KVQ)**, dNLL 0.000395; ranking A3, A6 (.001004), A2 (.003785), A5 (.003889), A3p, A4 (both .006165), S4, S2, S1, S3. A3's pick in freeze_gs15 / s1 / s2 / s3 rows.json equals challenger.json's pick.
+- Pending checks from exec_7, read now: B 1 vs max-B (B 200), 1,024 tokens, 8 items: **8/8 identical tokens for A3, S2, S3, S4** (results/exec_7/batch_*). The A3 ulp case: results/logs/E-0098-x7-smk.log has 18 `differ` lines at scales 1 … 0.001, every one `differ 0 / 4194304`; the earlier 4.8e-7 gap (1 of 2 items) was not reproduced there and its cause is not shown. A3 is therefore not claimed bitwise to the fake oracle on every item.
+- Code on gs15: a new copy of the cluster code/ at /SSD/actquant_rloop/work/e98_code/code (put in front of the gs15 checkout by code/env_x9.sh; the gs15 checkout's code/ is untouched). job9.sh = job.sh twin (launch line, START / EXIT stamps, end line, refuses a busy GPU).
+
+### Smoke (new rows, 2 items x 256 tokens, B 2, packed98; results/exec_9/smoke/, log E-0098-x9-smoke)
+All six ran, rc 0, attn sdpa, wcheck 0 differing weight values: A2 16 s, A5 16 s, A3 16 s, S2 93 s (6 tok/s), S3 53 s, S4 16 s; peak 11.2-12.4 GiB. All 12 rows hit the 256 cap (as expected at cap 256). Smoke is a run test, not a token-identity test: A2 / A5 packed paths were not compared with the scorer's fake values this call.
+
+### Rows (packed98.py, cap 32,768, per-item seeds SEED_BASE + idx as E-0097 / E-0096, B = largest multiple of 32 that fits, Tmax 34,304 for all rows; B came out 200 in every chain = all 200 items at once)
+| chain | GPU | row 1 | row 2 |
+|---|---|---|---|
+| c1 | 0 | A3 e90 (primary) | S3 GGA@44 e90 |
+| c2 | 1 | A3 new200 (primary) | S3 new200 |
+| c3 | 2 | A2 e90 | A5 new200 |
+| c4 | 4 | A2 new200 | S2 GGA+PW e90 |
+| c5 | 5 | A5 e90 | S2 new200 |
+| c6 | 6 | S4 e90 | |
+| c7 | 7 | S4 new200 | |
+Outputs: gs15 /SSD/actquant_rloop/E-0098/x9/rows/{e90,new200}/<row>.jsonl (+ timing_<row>.jsonl with B, Tmax, peak_gib, kv_bytes_per_seq, tok/s). Launch: code/launch9.sh (run from the cluster; ssh + docker exec aqrl_main).
+- A1 = E-0097 uniform KV2 rows (exist, not rerun). e90 / new200 = separate jobs and files.
+- S rows use the KV pairing the freeze chose: S2 and S3 = A3 KV + state method; **S4 = U2 + 16-bit state (no state quantization, no EF)**: the freeze picked "no state compression" for S4, so S4 is uniform KV2 on the arena engine (compare with A1 as a duplicate-type row).
+- A5 packed with k_per_group128 = 0 (no outlier tokens): a static per-layer 3/3/3/3/2/2/2/2 row. A2 = per-layer K / V from its pick. Not verified here that the packed A2 codec equals the scored one (exec_7 listed A2 under engine97 per-layer widths).
+- Not run: **A6** (packed layout 5.58 GiB > 3.83 GiB budget, exec_7), **S1** (no replay path, exec_7).
+- Slow rows: exec_7 B-max speed A3 345 tok/s, S4 187, S3 125, S2 78 (8 items x 1,024). Full 200-item rows at up to 32,768 tokens will take hours; S2 the longest (second in c4 / c5).
+
+### Whole-engine peak at the tier's B 16
+Not measured. exec_7's Bmax records: peak 66.6 (A3), 66.4 (S2), 65.8 (S3, S4) GiB at B 200; B 1: 21.2 / 20.9 / 20.8 / 20.9 GiB. Each row's timing file now records peak at B 200 and kv_bytes_per_seq; the engine allocates in slots of 32, so a B 16 reading still needs a halved allocation or a MF 16 run (build task, not done).
+
+### Finalize plan (not written yet; after all 14 row files are complete)
+1. Copy gs15 x9/rows/* to the cluster assets (or read in aqrl_main); items per row must be 200 + 200, no duplicates, no missing ids; rows with hit_cap kept (cap 32,768 scoring).
+2. A `finalize98.py` on the E-0097 finalize97.py pattern (E-0087 finalize87.score, cap 32,768, same repeat_ratio / length bins): sources T/fp, T/uniform (= A1, E-0097 kv2 rows e90s0 + e90s1 / new200), A0 w4fp rows (/SSD/actquant_rloop/E-0098/raw/A0_w4fp_*.jsonl), and the new rows A3, A2, A5, S2, S3, S4. Writes per_unit.jsonl (metric acc; group Tc/C = A3, Tc/A1, plus descriptive groups; by: level, length bin, finished vs capped, transitions vs A1), outputs.jsonl, metrics.json, verdict_record.json, tables.md, finalize.done.
+3. Primary: paired bootstrap 95 % CI (10k) of A3 - A1 on the 400 items; WIN if >= +5 points and lb > 0, KILL if ub < +5 (prereg rules). Other rows: paired CIs vs A1 and A0, Holm, descriptive.
+4. Then `python scripts/score.py experiments/E-0098 --out experiments/E-0098/verdict.json`.
+
+## Calls (exec_9)
+- 2026-12-12: copied challenger.json and freeze_s*/rows.json from gs15; read exec_7 pending checks; made gs15 code copy e98_code; ran smoke x9 (6 rows) and launched 7 chains. Changed (E-0098 only): code/{env_x9.sh, job9.sh, smoke9.sh, launch9.sh}; results/challenger.json, results/freeze_s{1,2,3,4}/rows.json, results/exec_9/smoke/, results/logs/E-0098-x9-smoke.log; jobs.jsonl (17 lines from gs15); this report. Nothing outside experiments/E-0098 changed.
+
+## Cleanup (exec_9)
+- Deleted: gs15 /SSD/actquant_rloop/e98_x9_stage (transfer staging, twice). Left on purpose: gs15 /SSD/actquant_rloop/work/e98_code (running jobs use it; delete after the rows finish), /SSD/actquant_rloop/E-0098/x9 (smoke and row outputs).
