@@ -50,6 +50,18 @@ def field(text: str, name: str) -> str:
     return re.sub(r"\s+#.*$", "", m.group(1)).strip() if m else ""
 
 
+def estimand(pre: str) -> str:
+    """`- Estimand:`; an engine-era prereg has none: its `- Question:` line, else its predictions' metrics, marked."""
+    e = field(pre, "Estimand")
+    if e:
+        return e
+    q = field(pre, "Question")
+    if q:
+        return f"(question) {q}"
+    ms = list(dict.fromkeys(re.findall(r"^\s*-?\s*metric:\s*(\S+)", pre, re.M)))
+    return f"(metrics) {', '.join(ms)}" if ms else ""
+
+
 def _num(d: Path) -> int:
     m = re.fullmatch(r"E-(\d+)", d.name)
     return int(m.group(1)) if m else -1
@@ -89,7 +101,7 @@ def experiment(ed: Path) -> dict:
     running = sum(1 for j in jobs if j.get("status") in ("running", "launched"))
     legacy = jload(ed / "closed.json")
     reviewed = bool(list(ed.glob("review*.md")))
-    return {"id": ed.name, "title": title, "reviewed": reviewed, "estimand": field(pre, "Estimand"), "code": field(pre, "Code change"),
+    return {"id": ed.name, "title": title, "reviewed": reviewed, "estimand": estimand(pre), "code": field(pre, "Code change"),
             "legacy_outcome": legacy.get("outcome", ""),
             "locked": (ed / "prereg.lock").exists(), "status": m.group(1) if m else "", "verdict": v.get("verdict", ""),
             "audit": audit, "gpu_h": gpu_h, "jobs": len(jobs), "running": running}

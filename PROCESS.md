@@ -108,7 +108,7 @@ Shell helpers used below live in `scripts/kit.sh` (no decisions): put `source sc
 call that uses them (functions do not survive between calls or a compaction). It sets `CLAUDE` from CLAUDE.md's site
 field and defines `cresult`, `track`, `cx`, `cl`, `clr`, `cxr` and `ex` (the executor launcher, step 5).
 Every model call goes through `slot` (scripts/slots.py, used by `cx`, `cl`, `clr`, `cxr`, `ex`): it starts when the
-machine can take it (this user's calls below cores/8, 2-8, and half of that per project; 1-min load below half the
+machine can take it (this user's calls below cores/3, 4-24, and half of that per project; 1-min load below half the
 cores; memory free) and waits otherwise, at low CPU and disk priority. There is no count limit per day or batch:
 start what the situation needs; the gate spaces it. `python3 scripts/slots.py status` shows the state.
 Background helpers that are not a call or a run (watch loops, queue drivers, pollers, syncs) start only with `bg <E|pi>

@@ -6,10 +6,12 @@ overload it. No configuration: the limits follow the machine.
   python3 scripts/slots.py status                one line: running calls (this project / machine), limits, load, memory
 
 A call may start when all hold:
-  - running calls of this user on the machine < cap = clamp(cores // 8, 2, 8)        (env RLOOP_MAX_CALLS)
+  - running calls of this user on the machine < cap = clamp(cores // 3, 4, 24)       (env RLOOP_MAX_CALLS)
   - running calls started from this project     < max(1, cap // 2)                 (env RLOOP_MAX_CALLS_PROJECT)
   - 1-minute load average                       < 0.5 x cores                      (env RLOOP_MAX_LOAD, a fraction)
   - available memory                            >= min(16 GB, 10% of total)
+A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each), so the load and memory checks,
+not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48.
 There is no limit on how many calls a project makes in a day; the gate only spaces them by what the machine can take.
 --touch keeps FILE's modification time fresh while waiting (a waiting executor's stream is not judged stalled).
 """
@@ -24,7 +26,7 @@ CACHE = os.path.expanduser("~/.cache/rloop/slots")
 
 def limits():
     cores = os.cpu_count() or 4
-    cap = int(os.environ.get("RLOOP_MAX_CALLS") or max(2, min(8, cores // 8)))
+    cap = int(os.environ.get("RLOOP_MAX_CALLS") or max(4, min(24, cores // 3)))
     pcap = int(os.environ.get("RLOOP_MAX_CALLS_PROJECT") or max(1, cap // 2))
     load = float(os.environ.get("RLOOP_MAX_LOAD") or 0.5) * cores
     return cores, cap, pcap, load
