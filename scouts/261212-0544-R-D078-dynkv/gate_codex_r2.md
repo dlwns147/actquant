@@ -1,0 +1,38 @@
+**K1 — REJECT as registered, strong question.** The revision resolves the two objections that drove the previous rejection. The remaining problem is narrower and can be fixed with an arm already in the experiment. **R-ctrl can match R-state on every item and the rule still declares a WIN for spending host bandwidth on BF16 replay.**
+
+| Earlier objection | Clause that answers it | Judgment |
+|---|---|---|
+| “Future-write precision alone can satisfy State WIN.” | “All replay arms continue with KV2 writes.” | Resolved. Future-write precision cannot explain the decisive R-state versus R-rows contrast. |
+| “Periodic row regeneration accounts for the entire fresh-item accuracy gain.” | “R-rows is the identical replay that keeps the old state.” WIN requires a positive paired lower bound and a gain of at least four points over R-rows. | Resolved. This measures the policy value of installing the replayed state. The first-refresh bitwise check is appropriate. Later rows can differ because the installation changed subsequent generation. |
+| “A small one-time rescue can also veto a winning periodic policy.” The branchable-unit count was unverified. | “The fresh-request contest is decisive on its own.” The selected-trace measurement is “descriptive, with no veto.” | Resolved. All 400 fresh items enter the decision regardless of their outcome. An unavailable trace or fewer than 80 branchable items now costs only the optional measurement. |
+| “The proposed KV8 store cannot provide the original 16-bit entries.” | “The host format is BF16 for every host-using arm,” with speculative top-64 fetching for SpeCache. | The format mismatch is resolved. The volume figures are estimates: 64 entries selected per step is not necessarily 64 newly transferred entries. Actual transferred bytes and throughput at batch 16 determine the resource comparison. [SpeCache §§3.3, 4.1](https://arxiv.org/html/2503.16163v1) |
+| A serving decision needs fresh correct answers, measured peak and replay cost. | WIN uses paired fresh-item accuracy, measured GPU peak including replay workspace, and throughput of at least 0.75× PM-KVQ. | The endpoints answer the deployment question. The 50 GPU-hour cost remains an estimate, and E-0097’s ±3.75-point interval belongs to its particular paired outcomes. Neither determines the result of this contest. |
+
+**The surviving rival is KV2-read replay itself.** Consider 400 paired items on which static KV2 scores 65%, PM-KVQ, SpeCache and R-rows each score 68%, and R-state and R-ctrl both score 74%. Suppose the two 74% arms rescue the same 24 additional items, with no reverse flips, and R-state meets the throughput floor. Every registered WIN condition passes. Yet the implementation that replays from KV2 rows and installs its state produces every additional correct answer. The perturbation flag also fires, but its only consequence is to withhold attribution of a *row* gain. The rule still endorses BF16 host replay. The two useful comparisons are already present: **R-state minus R-rows** measures the value of installation during BF16 replay, and **R-state minus R-ctrl** measures the value of using BF16 reads in the replay policy that installs state. No additional arm is needed to decide whether the host reads earn their cost.
+
+Two other decision rules matter. Requiring PM-KVQ and SpeCache to beat static KV2 *on the target workload* can void a genuine finding that a correctly implemented comparator transfers poorly. Validate implementation against its source behavior, then count its fresh-item result in either direction. Likewise, an upper bound below +2 points for R-state minus R-rows would bound the deployment benefit of installation at a 2K cadence. HybridQuant’s “committed once” passage describes the stored key error and allows subsequent attention reads to influence downstream state. The accuracy bound cannot establish that transport is absent. [PM-KVQ](https://arxiv.org/html/2505.18610v2) · [SpeCache](https://proceedings.mlr.press/v267/jie25a.html) · [HybridQuant §4.2](https://arxiv.org/html/2611.38968v1)
+
+The question remains distinct from the internal and published work. E-0070 measured transport from perturbed state into historical attention rows on teacher-forced documents. E-0078 established that a progressive schedule could beat static KV2. G-0171’s revival condition applies to E-0097’s killed allocator score. E-0102 concerns promotion at loop onset and has no recorded verdict. ReplaySSM’s method folds **previously buffered SSM inputs** into a checkpoint. Replaying those inputs preserves the attention outputs that originally produced them. DASC refreshes omitted state units for prefix reuse. Neither tests installing a state reconstructed from higher-precision attention reads during live generation. [ReplaySSM method and Figure 1](https://arxiv.org/html/2610.13778v1) · [DASC §§2–3](https://arxiv.org/html/2608.30386v1)
+
+```gate
+gate:
+- id: "K1"
+  verdict: REJECT
+  class: strong
+  pattern: "strawman-rival"
+  parent: ""
+  missing: ""
+  searched: "Reused the 2026-12-10 same-prefix re-prefill search, the 2026-12-12 host-replay and SpeCache top-k searches, and the filed 2026-12-09 ‘Direct lookup of the map's fixed-prefix transplantation and split read/update checkpoint studies’. On 2026-12-12 searched the added operation: ‘hybrid reasoning replay regenerated cache rows install reconstructed recurrent state higher precision state only ablation periodic decoding quantization before:2026-12-13’. Checked ReplaySSM’s checkpoint and buffered-input method."
+  nearest: "ReplaySSM, arXiv:2610.13778, Fig. 1 and checkpoint/buffer derivation; SpeCache, arXiv:2503.16163 §§3.3, 4.1; DASC, arXiv:2608.30386 §§2–3; PM-KVQ, arXiv:2505.18610. Internal: C-0154 / E-0070 audited hold, C-0159 / E-0078 exploratory, C-0163 / E-0097 audited kill and G-0171, E-0102 with no recorded verdict."
+  shown: "The revision separates periodic state installation from row regeneration on fresh answers, removes the selected-trace veto, and supplies a realizable 16-bit host format. Published methods establish checkpoint replay and selective fetching. The internal results establish reverse-direction transport and a progressive-schedule gain on different comparisons."
+  open: "Does installing the BF16-replayed state improve correct answers over both retaining the old state after the same replay and installing a state replayed with KV2 reads? Does the resulting policy beat progressive precision and selective fetching at the measured resource limits?"
+  reason: "R-ctrl can rescue exactly the same items as R-state while both beat R-rows, PM-KVQ and SpeCache. The registered WIN still recommends BF16 host replay when KV2-read replay earns the entire gain without needing that host copy. The perturbation flag leaves the deployment decision intact."
+  contribution: "A win over both replay alternatives and the serving comparators would justify using host bandwidth to reconstruct and install recurrent state on this hybrid workload. A tie with KV2-read replay would remove the demonstrated reason to spend that bandwidth."
+  repair: "Use the existing paired R-state versus R-ctrl result in the host-replay decision. Reserve the BF16 host recommendation for a demonstrated benefit over KV2-read replay as well as over R-rows and the serving comparators. Validate comparator implementations independently of their target ranking. Interpret a precise null as a bound on the tested policy’s accuracy gain."
+```
+
+```searches
+searches: []
+refs: []
+papers: []
+```
