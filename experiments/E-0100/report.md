@@ -242,3 +242,7 @@ Nothing temporary created. Kept: code/, results/ (smoke, logs, pilot), jobs.json
   resolve doses of 7-43 MB per sequence. Design direction for the lock round: whole-run allocations at matched GiB
   (KV codec vs state codec from token 0, recommended sampler), on many short-total-length items vs long-thinking items,
   so length enters as the task's total length and accuracy differences are of the size E-0096 p4 / E-0098 resolve.
+- PI 12-12 03:3x (greedy complete, all eligible traces): paired correct S - K: t 2K +.067 [-.067, +.222] (n 45; S = 4
+  GDN layers), 8K -.031 [-.094, .000] (n 32; 18 layers), 16K -.217 [-.391, -.087] (n 23; all 24 layers, 42.9 MB = KV
+  of 10.5K oldest tokens). At 16K the state demotion is clearly the costlier per byte; at 2K the sign favours state
+  but is unresolved. Caveat: greedy R loops (cap+loop 14-27 per t), so absolute accuracies are low.
