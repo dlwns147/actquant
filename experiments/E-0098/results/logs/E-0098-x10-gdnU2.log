@@ -19,3 +19,5 @@ per-seq GiB 0.251171875 fits 256 Bmax 200
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+U2 B1 done
+U2 Bmax B 200 Tmax 34304 396s 517 tok/s peak 68.7 GiB graph {'captured': 2, 'failed': None, 'replays': 2044} moves 0 fwd 2046 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]

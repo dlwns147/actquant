@@ -1,5 +1,0 @@
-5.26.0
-===  transformers.models.qwen3_5.modeling_qwen3_5
-transformers.models.qwen3_5.modeling_qwen3_5 module, class, method, function, traceback, frame, or code object was expected, got Func
-===  transformers.models.qwen3_next.modeling_qwen3_next
-transformers.models.qwen3_next.modeling_qwen3_next module, class, method, function, traceback, frame, or code object was expected, got Func

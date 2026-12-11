@@ -18,6 +18,9 @@ what changes is how a decode step is computed.
  5. Sampling for all rows at once (one [MF, V] call; row-local ops), one host transfer per step.
  6. Compaction: when the queue is empty, rows of the last non-empty slice move into free slots of earlier slices (a row's data is
     copied bitwise; every op is row-local and slot-independent), so the long tail runs on fewer forwards.
+ 7. Optional (env E98F_GDN=1; default OFF until its acceptance passes): rows without a state codec run the one-token GDN recurrence as
+    a fused Triton kernel (code/gdn98f.py). S2 / S3 always keep HF's function (their codec wraps the state).
+ W4 path: env E98F_W4 = 'tri' (default, packed GEMM) or 'deq' (engine93hq's deq + F.linear at MF rows).
 """
 import os
 os.environ.setdefault('E93_MF', '128')
@@ -422,7 +425,7 @@ def build(model, tok, att, label, kv_pick, state, capture=False, check=False, gr
     eng = EngineF(model, specs_of, state_store=st, capture=capture, graph=graph)
     if st: P.attach_state(eng, st)
     eng.gdn = 0
-    if st is None and os.environ.get('E98F_GDN', '1') == '1':          # 7. fused one-token gated delta rule (code/gdn98f.py); rows with a state codec keep HF's path
+    if st is None and os.environ.get('E98F_GDN', '0') == '1':          # 7. fused one-token gated delta rule (code/gdn98f.py); rows with a state codec keep HF's path
         import gdn98f
         eng.gdn = gdn98f.install(model, check=os.environ.get('E98F_GDN_CHECK') == '1')
     return eng, ctx

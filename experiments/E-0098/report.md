@@ -392,7 +392,87 @@ Not measured. exec_7's Bmax records: peak 66.6 (A3), 66.4 (S2), 65.8 (S3, S4) Gi
 ## Cleanup (exec_9)
 - Deleted: gs15 /SSD/actquant_rloop/e98_x9_stage (transfer staging, twice). Left on purpose: gs15 /SSD/actquant_rloop/work/e98_code (running jobs use it; delete after the rows finish), /SSD/actquant_rloop/E-0098/x9 (smoke and row outputs).
 
-## exec_10 (2026-12-12): faster hybrid packed engine (engine98f) — built and partly accepted; tests running
-status (exec_10): **running** (acceptance jobs on Slurm RTXPro6000; see "Still running"). No production row launched and no verdict item scored. The brief's generic rules name E-0086; only E-0098 is written.
+## exec_10 (2026-12-12): faster hybrid packed engine (engine98f) — built; invariance and oracle tests pass where run; 1.5x on A3, not 3x
+status (exec_10): **running** (acceptance jobs still on Slurm RTXPro6000: E-0098-x10-accS2, -accS3, -gdnU2, -unit2). No production row launched, no verdict item scored. Code hash (code/, no __pycache__) `652e6fae50cb2abe`. The brief's generic rules name E-0086; only E-0098 was written.
 
-(details below are updated at each milestone)
+### Read first
+1. **Speed target not met on A3.** At B 200 × 1,024 tokens: A3 **517 tok/s** (exec_7: 345, **1.50×**), U2 (= A1 = S4's configuration) **516** (exec_7 S4: 187, 2.76×). S2 / S3: not measured yet (their B 1 runs are still going; a 128-row S2 step takes ≥ 0.6 s).
+2. **Correctness holds where tested.** B 1 vs B 200: 8/8 tokens and 8/8 top-2 logits for A3 and U2. Rows moved between slices mid-run: 8/8. Short vs full Tmax: 8/8. CUDA graph vs eager: 8/8. Stored packed values == the codec oracle **bitwise** for A3, U2, A2, A5 (2 items each). S2 / S3 state: **0** mismatches.
+3. **Not tested yet:** fp and A0 (they need MF 64), S2 / S3 batch invariance, A3 on the final W4 kernel layout, and the fused GDN kernel. The commands are in code/accept10.sh.
+4. **The remaining cost is the base model at 128 rows**, not attention. After this call's changes, a 128-row step costs about 0.17-0.19 s for both A3 and U2. A graph does not change it (181 s graph vs 184 s eager for 1,023 steps), so the step is GPU-bound. Profile of that step: the first W4 GEMM layout took 52 % of GPU time, the fp32 GDN state math (HF torch fallback) about 26 %, and attention 3.9 %. The W4 kernel was repacked (codes [K/8, N], all 128 rows per tile), but U2's tok/s did not move (517 vs 516). So the next lever is not established: either the W4 profile share was inflated under the profiler, or the repack did not help. The unit2 job times both W4 paths per shape (results/exec_10/unit2/unit.json).
+
+### Profile of the current engine (packed98, MF 32, B 200, 48 tokens; results/exec_10/prof/prof_{A3,S2}*)
+| row | wall tok/s | forward per 32-row step | other host time | top GPU ops (2 profiled steps) |
+|---|---|---|---|---|
+| A3 | 225 | 65.8 ms | sampler 0.74 ms per row (7.1 s of 42.6 s); prefill ~13 s | W4 dequant `_deq_w4` 24 %; fp32 bmm of the 16-bit stage, one call per row and layer (`gemmSN`) 16 %; copies / `to` 13 %; softmax over 34,880 positions 8 % |
+| S2 | 65 | 331 ms | state decode 0.8 ms and encode 0.6 ms per layer call (24 s of 108 s forward) | elementwise mul / copy / add of the state codec ~60 %; 21k kernel launches and ~730 host syncs per step |
+Suspected cost (a), B > 32 run as 32-row slices: confirmed. (b), W4 unpack per step: 24 %. (c), state codec: dominant for S2. (d), eager launches: A3 was GPU-bound; S2 is launch- and sync-heavy (codec host syncs).
+
+### What engine98f changes (code/engine98f.py; storage, codecs and stage rules are packed98's, unchanged)
+- **MF 128** fixed rows per forward (env E93_MF). A0 / fp need MF 64: their BF16 KV is 1.14 GB per slot, so 128 slots do not fit.
+- **Attention:** two Triton kernels per layer for all rows. Per-row device metadata (K width, V width, stage capacity) lets each row's arena be read in its own layout (16 / 8 / 4 / 3 / 2 bit). The dequant is packed98's arithmetic, without FMA contraction.
+  - Split-K flash decoding over fixed absolute 1,024-position splits, each running only to the row's packed count. The combine runs in order 0, 1, … and adds the BF16 ring.
+  - An empty split is an exact no-op, so results do not depend on Tmax. Unit test: max abs 4-7e-6 vs an fp64 reference at every width; adding empty splits is bitwise.
+- **W4:** a Triton packed GEMM on MF-row decode inputs. Dequant in registers is engine93hq's bitwise formula; tl.dot accumulates in fp32; split-K partials are summed in a fixed order. Prefill keeps deq + F.linear.
+- **Other changes:** a CUDA graph over the decode forward (rows without a state codec; the recurrent / conv state dicts copy in place); one batched sampler call per step; compaction (when the queue is empty, rows of the last slice move into free slots of earlier ones). Exec_7's Tmax fix is kept: it is implied by the fixed splits.
+- **Optional, OFF by default:** fused one-token GDN recurrence (code/gdn98f.py, env E98F_GDN=1). Its first test patched 0 modules: in transformers 5.26 the function is module-level. install() now also patches the module-level name. Not yet run.
+- **Runner:** code/packed98f.py (packed98.main's output fields plus MF and Tmax per line).
+
+### Acceptance (results/exec_10/acc*/, summary results/exec_10/acceptance.json from code/cmp_x10.py)
+| test | A3 | U2 (= A1, S4) | A2 / A5 | S2 | S3 | fp / A0 |
+|---|---|---|---|---|---|---|
+| (1) B 1 vs B 200, 8 items × 1,024 | 8/8 tokens, 8/8 top-2 | 8/8, 8/8 | not in (1) | running | running | not run |
+| moved rows (mv: 192 fillers, cap 300, test items last; compaction moved them) | 8/8 (8 moves) | 8/8 | | | | |
+| (2) Tmax 2,560 vs 34,304 (B 8) | 8/8 | 8/8 | | | | |
+| graph vs eager (B 8) | 8/8 | 8/8 | | | | |
+| (3) stored == oracle (2 items × 700) | bitwise, 0 / 23.6M | bitwise | bitwise / bitwise | state 0 / 1.27e12, queue 0 | state 0 / 1.13e12 | not run |
+| (5) tok/s at B 200, peak | 517, 77.0 GiB | 516, 68.4 GiB (517, 68.7 on the repacked W4) | | pending | pending | |
+- (3) A3 first read 5 and 10 differing values (max 0.0078, all in the 16-bit stage). The cause was the test, not the codec: the oracle re-rotated the raw K / V in a different matmul shape than the engine. Fixed by using the engine's own rotated inputs; then bitwise. In these 700-token runs only stage 0 ran. The later stages' storage code is packed98's (tested in exec_7 with A3sq), and the kernel reading them passed the unit test at 8 / 4 / 2 bit.
+- (4) W4 GEMM vs F.linear on the dequantized weight, real decode inputs (A3, 3 steps × 8 rows): max rel 0.0035-0.0096 by linear type (o_proj 0.0091, GDN out_proj 0.0096), fraction bitwise 0.55-0.998. engine93sw's table reached 0.0074. So o_proj and out_proj are above engine93sw's largest observed value (these are 1-2 BF16 ulp of the row maximum). Random shapes: 0.0023-0.0052, and each row is invariant to the other rows.
+  - Tokens vs the current engine (exec_7 batch_A3_B1, same items, seeds, 1,024 tokens): 0/8 identical, first difference at tokens 131-345.
+- The acc/ A3 and U2 runs used the first W4 layout. acc_gdn/ is U2 on the repacked W4 with GDN **not** active (patched 0; the folder name is misleading). A3 on the repacked kernel is `accept10.sh a3`.
+
+### Launch (all rows, e90 + new200, same Tmax 34,304, cap 32,768, largest B; code/launch10.sh; not run)
+```
+cd experiments/E-0098
+bash code/launch10.sh plan                         # 18 (row, set) pairs, slowest first: S2, S3, A3, A2, A5, S4, A1, A0, fp
+bash code/launch10.sh push                         # once: code/ -> gs15 /SSD/actquant_rloop/work/e98f_code/code (exec_9 keeps e98_code)
+bash code/launch10.sh gs15 <GPU> <ROW> <SET>       # aqrl_main, job10.sh refuses a busy GPU
+bash code/launch10.sh slurm <ROW> <SET>            # Slurm RTXPro6000 (<= 4 at once)
+```
+- Outputs: /SSD/actquant_rloop/E-0098/x10/rows/<set>/<row>.jsonl. A0 / fp set E93_MF=64 themselves.
+- First finish accept10.sh (s2, s3, fp, a3). Keep E98F_GDN unset unless `accept10.sh gdn` passes. A different MF or GDN setting is a different engine for B-invariance purposes; record it.
+- Expected wall at ~517 tok/s for ~200 items × mean length: hours per row (exec_9 rows are 5-22 h at 78-345 tok/s), not minutes.
+
+### Still running at hand-over
+- E-0098-x10-accS2 / -accS3 (Slurm 1756144 / 1756145): B 1 runs. They started before the `_cur_slice` fix, so they will most likely OOM at Bmax after writing batch_S{2,3}_B1.json. Then run `bash code/accept10.sh s2` / `s3` (reuses B1).
+- E-0098-x10-gdnU2 (1756462): U2 mv / short / eager on the repacked W4 (no GDN).
+- E-0098-x10-unit2 (1756463, pending): kernel unit tests + W4 timing.
+- Read all with `python3 code/cmp_x10.py`.
+
+## Calls (exec_10)
+- 2026-12-12 exec_10:
+  - Profiled packed98 (A3, S2 at B 200). Built engine98f, with the fused attention, W4 GEMM, graph, batched sampler and compaction, plus an optional fused GDN.
+  - Ran the kernel unit test and the acceptance tests listed above on Slurm RTXPro6000 (jobs E-0098-x10-*).
+  - Files, all in E-0098:
+    - new in code/: engine98f.py, packed98f.py, gdn98f.py, test98f.py, prof98f.py, prof98f2.py, cmp_x10.py, launch10.sh, accept10.sh, env_x10.sh, job10.sh
+    - results/exec_10/ (prof/, unit/, acc/, acc_gdn/, acceptance.json), results/logs/E-0098-x10-*.log, jobs.jsonl lines, this report.
+  - No existing file changed; nothing outside E-0098; nothing pushed to gs15 (launch10.sh push not run).
+  - Mid-call fixes:
+    - engine98f `_cur_slice` leak: an OOM at Bmax in the first U2 / A3 runs.
+    - The A3 oracle input rotation.
+    - The W4 kernel repack.
+    - GDN install(), plus making GDN default off.
+  - These changes went into code files while jobs that had already imported them kept running. Each was written as .new and then mv'd.
+
+## Cleanup (exec_10)
+- Deleted:
+  - results/exec_10/hf_gdn_src.txt (a failed source dump, 1 KB)
+  - three temporary .new files under results/tmp (removed)
+  - code/__pycache__ (4 login-node .pyc files from syntax checks, 47 KB)
+- Nothing was created on gs15 or under /data-store1 (the Slurm containers are removed when each job ends).
+- Left on purpose, all cited above:
+  - the running jobs' outputs
+  - results/exec_10/prof/
+  - results/exec_10/unit/
+  - results/exec_10/acc*/
