@@ -1,0 +1,19 @@
+{
+ "fp32_state_bytes": 50331648,
+ "packed_state_bytes_S": [
+  7465984.0
+ ],
+ "packed_state_bytes_Sb": [
+  25165824.0
+ ],
+ "freed_bytes_S": 42865664,
+ "freed_bytes_Sb": 25165824,
+ "kv_freed_bytes_per_token_K": 2048,
+ "kv_arena_slice_gib_R_vs_K_at_Tcap34304_32rows": [
+  10.69,
+  8.56
+ ],
+ "kv_arena_freed_per_seq_measured_MiB": 68.15999999999997,
+ "kv_layout_freed_per_seq_at_Tcap34304_MiB": 67.0,
+ "note": "state freed = fp32 state (24 GDN layers x 2,097,152 B) - measured packed bytes per sequence (StateStore tensors, conv state excluded in all arms); K frees 2,048 B/token (layout; the arena allocates at Tcap so the allocator frees 2,048 B x Tcap per sequence regardless of the actual length)"
+}

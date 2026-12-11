@@ -1,0 +1,36 @@
+START 1797020932 n113 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2502  rotated 0.2512 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:14,  5.31it/s]Loading weights:   1%|          | 2/399 [00:00<01:04,  6.14it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:04, 85.38it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 159.64it/s]Loading weights:  20%|██        | 81/399 [00:00<00:01, 168.41it/s]Loading weights:  25%|██▌       | 100/399 [00:00<00:01, 160.38it/s]Loading weights:  31%|███▏      | 125/399 [00:00<00:01, 177.63it/s]Loading weights:  39%|███▉      | 155/399 [00:01<00:01, 209.75it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:00, 222.80it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:00, 244.89it/s]Loading weights:  60%|█████▉    | 239/399 [00:01<00:00, 194.25it/s]Loading weights:  67%|██████▋   | 268/399 [00:01<00:00, 213.62it/s]Loading weights:  73%|███████▎  | 292/399 [00:01<00:00, 218.50it/s]Loading weights:  79%|███████▉  | 316/399 [00:01<00:00, 216.03it/s]Loading weights:  85%|████████▍ | 339/399 [00:01<00:00, 197.52it/s]Loading weights:  92%|█████████▏| 367/399 [00:01<00:00, 214.84it/s]Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 211.33it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 187.15it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.72it/s]pseudo weight quantization...: 13it [00:00, 60.51it/s]pseudo weight quantization...: 20it [00:00, 61.28it/s]pseudo weight quantization...: 27it [00:00, 61.30it/s]pseudo weight quantization...: 34it [00:00, 61.14it/s]pseudo weight quantization...: 36it [00:00, 60.84it/s]
+dense_kv2_a100 {'model': 'dense', 'arm': 'kv2', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 12.344311714172363, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+LIMIT {
+ "model": "dense",
+ "arm": "kv2",
+ "tag": "a100",
+ "id": "lbv2|66ec5af0821e116aacb1ce41",
+ "n_in": 39927,
+ "Tmax": 40960,
+ "headroom": 9,
+ "n_gen": 1024,
+ "hit_cap": true,
+ "n_ans": 128,
+ "peak_gib": 52.666688442230225,
+ "gen_head": "To answer the question about the main differences and improvements between Android World and AITW, let's break it down step by step:\n\n---\n\n### Step 1: Understand the question\nThe question is asking for the **main differences and improvements** between **Android World** and **AITW**.",
+ "answer": "The correct answer is (C) Android World provides an interactive testing environment that allows models to be tested during the exploration process.<|im_end|>\n\n**Step-by-step reasoning:**\n\n- **Option A** mentions open-source models and training, but the text does not explicitly state that Android World uses open-source models or that it is more powerful than AITW. This is not clearly supported.\n  \n- **Option B** claims Android World expanded the testing scope to include more difficult tasks that can be networked and vary with the environment. While Android World does include more complex and dynamic tasks, the text does not emphasize \"networked\" or \"",
+ "pred": "C",
+ "gold": "C",
+ "wall_s": 52.38658571243286
+}
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2527  rotated 0.252 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:06,  3.15it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:04, 78.76it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:02, 123.73it/s]Loading weights:  18%|█▊        | 70/399 [00:00<00:02, 142.24it/s]Loading weights:  23%|██▎       | 92/399 [00:00<00:01, 164.31it/s]Loading weights:  29%|██▉       | 116/399 [00:00<00:01, 183.95it/s]Loading weights:  36%|███▌      | 142/399 [00:00<00:01, 202.87it/s]Loading weights:  41%|████      | 164/399 [00:01<00:01, 192.69it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:00, 208.34it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 237.65it/s]Loading weights:  62%|██████▏   | 249/399 [00:01<00:00, 215.48it/s]Loading weights:  70%|██████▉   | 279/399 [00:01<00:00, 223.48it/s]Loading weights:  76%|███████▌  | 302/399 [00:01<00:00, 217.97it/s]Loading weights:  82%|████████▏ | 328/399 [00:01<00:00, 227.75it/s]Loading weights:  88%|████████▊ | 352/399 [00:01<00:00, 201.92it/s]Loading weights:  95%|█████████▍| 379/399 [00:02<00:00, 215.42it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 190.20it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 950.22it/s]
+dense_fp_a100 {'model': 'dense', 'arm': 'fp', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 10.23684549331665, 'model_gib': 15.287732124328613, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}

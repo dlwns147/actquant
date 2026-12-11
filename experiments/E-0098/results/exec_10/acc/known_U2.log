@@ -1,0 +1,4 @@
+case U2 label U2 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+U2 math|40 {"n": 700, "kv": {"positions": 736, "engine_done": 736, "bitwise": true, "values": 12058624, "differ": 0, "max_abs_diff": 0.0, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
+U2 math|90 {"n": 700, "kv": {"positions": 704, "engine_done": 704, "bitwise": true, "values": 11534336, "differ": 0, "max_abs_diff": 0.0, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
+DONE

@@ -1,2 +1,9 @@
 case U2 label U2 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
 per-seq GiB 0.251171875 fits 256 Bmax 200
+U2 B1 done
+case U2 label U2 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+per-seq GiB 0.251171875 fits 256 Bmax 200
+U2 B1 reused from /SSD/actquant_rloop/work/rloop/experiments/E-0098/results/exec_10/acc/batch_U2_B1.json
+U2 B1 done
+U2 Bmax B 200 Tmax 34304 397s 516 tok/s peak 68.4 GiB graph {'captured': 2, 'failed': None, 'replays': 2044} moves 0 fwd 2046 identical to B1: tokens 8/8 top2 0/8 first_diff [None, None, None, None, None, None, None, None]
+U2 mv B 200 Tmax 34304 250s 264 tok/s peak 68.5 GiB graph {'captured': 2, 'failed': None, 'replays': 1320} moves 8 fwd 1322 identical to B1: tokens 8/8 top2 0/8 first_diff [None, None, None, None, None, None, None, None]

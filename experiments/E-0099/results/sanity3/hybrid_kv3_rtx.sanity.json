@@ -1,0 +1,110 @@
+{
+ "model": "hybrid",
+ "arm": "kv3",
+ "tag": "rtx",
+ "ntok": 1024,
+ "ntest": 8,
+ "bmax": 128,
+ "tref": 34816,
+ "info": {
+  "model": "hybrid",
+  "arm": "kv3",
+  "tag": "rtx",
+  "attn": "sdpa",
+  "load_s": 4.993175268173218,
+  "model_gib": 2.985963821411133,
+  "total_gib": 95.01031494140625,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "attn": "sdpa",
+ "items": [
+  "math|3580",
+  "math|3984",
+  "math|1377",
+  "math|3835",
+  "math|4588",
+  "math|1698",
+  "math|3222",
+  "math|3269"
+ ],
+ "len_tokens": [
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024
+ ],
+ "ended_early": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "B1_vs_maxB": {
+  "B": 128,
+  "first_diff": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "identical": 8
+ },
+ "tmax": {
+  "short4096": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  },
+  "full34816": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  },
+  "TL65536": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  }
+ },
+ "b1_vs_b8_same_buffer": {
+  "identical": 8
+ },
+ "wall_s": 1458.173758983612,
+ "peak_gib": 43.68602275848389
+}

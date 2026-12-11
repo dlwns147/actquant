@@ -1,0 +1,126 @@
+{
+ "rule": "FLIP = d<0 resolved in <4K and d>0 resolved in 16-32K; KV-ALWAYS = d>0 resolved in every length bin; else INCONCLUSIVE (resolved = Holm p<.05 and |d|>=MDD)",
+ "label": "INCONCLUSIVE",
+ "label_Sb": "INCONCLUSIVE",
+ "bins": {
+  "S": {
+   "<4K": {
+    "n": 2,
+    "d": -5.35877238784156,
+    "se": 4.164553530034217,
+    "lo95": -11.927681029033394,
+    "hi95": 0.0,
+    "p": 0.4695,
+    "cost_X": 50.0,
+    "cost_K": 50.0,
+    "mb_X": 42.865664,
+    "mb_K": 7.662592,
+    "total_len_mean": 3741.5,
+    "R_acc": 0.5,
+    "K_acc": 0.0,
+    "X_acc": 0.0,
+    "p_holm": 0.939,
+    "mdd": 12.839418320703334,
+    "lo_holm": -11.927681029033394,
+    "hi_holm": 0.0,
+    "resolved_neg": false,
+    "resolved_pos": false
+   },
+   "16-32K": {
+    "n": 2,
+    "d": 0.0,
+    "se": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0,
+    "p": 1.0,
+    "cost_X": 0.0,
+    "cost_K": 0.0,
+    "mb_X": 42.865664,
+    "mb_K": 37.506048,
+    "total_len_mean": 18313.5,
+    "R_acc": 0.0,
+    "K_acc": 0.0,
+    "X_acc": 0.0,
+    "p_holm": 1.0,
+    "mdd": 0.0,
+    "lo_holm": 0.0,
+    "hi_holm": 0.0,
+    "resolved_neg": false,
+    "resolved_pos": false
+   }
+  },
+  "Sb": {
+   "<4K": {
+    "n": 2,
+    "d": -4.53838564366231,
+    "se": 3.5864378287835375,
+    "lo95": -10.286907540674894,
+    "hi95": 0.0,
+    "p": 0.4545,
+    "cost_X": 50.0,
+    "cost_K": 50.0,
+    "mb_X": 25.165824,
+    "mb_K": 7.662592,
+    "total_len_mean": 3741.5,
+    "R_acc": 0.5,
+    "K_acc": 0.0,
+    "X_acc": 0.0,
+    "p_holm": 0.909,
+    "mdd": 11.057073761414348,
+    "lo_holm": -10.286907540674894,
+    "hi_holm": 0.0,
+    "resolved_neg": false,
+    "resolved_pos": false
+   },
+   "16-32K": {
+    "n": 2,
+    "d": 0.0,
+    "se": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0,
+    "p": 1.0,
+    "cost_X": 0.0,
+    "cost_K": 0.0,
+    "mb_X": 25.165824,
+    "mb_K": 37.506048,
+    "total_len_mean": 18313.5,
+    "R_acc": 0.0,
+    "K_acc": 0.0,
+    "X_acc": 0.0,
+    "p_holm": 1.0,
+    "mdd": 0.0,
+    "lo_holm": 0.0,
+    "hi_holm": 0.0,
+    "resolved_neg": false,
+    "resolved_pos": false
+   }
+  }
+ },
+ "pooled": {
+  "S": {
+   "cost_pts": 25.0,
+   "cost_per_mb": 0.5832173741668856
+  },
+  "Sb": {
+   "cost_pts": 25.0,
+   "cost_per_mb": 0.9934107462565104
+  },
+  "K": {
+   "cost_pts": 25.0,
+   "cost_per_mb_mean_len": 1.1069627068691905
+  }
+ },
+ "MB": {
+  "S": 42.865664,
+  "Sb": 25.165824,
+  "K_per_bin": {
+   "<4K": 7.662592,
+   "16-32K": 37.506048
+  },
+  "bytes_file": "/SSD/actquant_rloop/work/rloop/experiments/E-0100/results/bytes100.json"
+ },
+ "n_items": 4,
+ "smoke": true,
+ "detectable_note": "a bin side is resolved only if Holm p < .05 and |d| >= MDD (80% power, Holm level)",
+ "analyzer_sha256": "f166946102a496dad45a217e0e5ba2f9269af2e9150cb2fa6bf7bb37dec6bfc2"
+}

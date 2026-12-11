@@ -100,7 +100,7 @@ if test == 'batch':
 
     def go(name, use, B, Tmax, graph=True, caps=None):
         eng.use_graph = graph and eng.state_store is None; eng.graph_info = dict(captured=0, failed=None, replays=0); eng.stats = dict(moves=0, forwards=0)
-        eng._slices = []; g = {}; ntot = [0]
+        eng._slices = []; eng._cur_slice = None; g = {}; ntot = [0]
         if eng.state_store: eng.state_store.slices = []
         torch.cuda.empty_cache()
         it = items_of(use, NTOK)
@@ -124,17 +124,19 @@ if test == 'batch':
             f'identical to B1: tokens {rec.get("same_tokens")}/8 top2 {rec.get("same_top2")}/8 first_diff {rec.get("first_diff")}')
 
     B1 = {}
-    for x in order[:8]:                                  # B 1: each item alone (one slice, slot 0)
+    fb1 = f'{out}/batch_{case}_B1.json'
+    if os.path.exists(fb1): B1 = json.load(open(fb1))['items']; say(case, 'B1 reused from', fb1)      # a finished B1 run of the same code is not repeated
+    for x in (order[:8] if not B1 else []):                                  # B 1: each item alone (one slice, slot 0)
         eng._slices = []; it = items_of([x], NTOK)
         if eng.state_store: eng.state_store.slices = []
         with torch.no_grad(), rt.context(), ctx(): eng.run(it, 1, Tm(32768), smp, on_done=lambda y: B1.update({y['key']: dict(gen=list(y['_gen']), top=y['top'])}))
-    res['B1'] = dict(items=B1); json.dump(dict(case=case, run='B1', items=B1), open(f'{out}/batch_{case}_B1.json', 'w')); say(case, 'B1 done')
+    res['B1'] = dict(items=B1); json.dump(dict(case=case, run='B1', items=B1), open(fb1, 'w')); say(case, 'B1 done')
     go('Bmax', order[:Bmax], Bmax, Tm(32768))
     fill = order[8:8 + (Bmax - 8)]
     go('mv', fill + order[:8], Bmax, Tm(32768), caps=300)
     go('short', order[:8], 8, Tm(NTOK))
     if eng.state_store is None: go('eager', order[:8], 8, Tm(32768), graph=False)
-    say('DONE')
+    import gdn98f; say('gdn patched', getattr(eng, 'gdn', 0), json.dumps(gdn98f.STATS)); say('DONE')
 
 elif test == 'known':
     # oracle inputs = the rotated K / V exactly as the engine computed them (same op and shape as the engine's rot(): the join's
@@ -183,6 +185,12 @@ elif test == 'known':
         rec['items'][x['id']] = r; say(case, x['id'], json.dumps(r))
         if not kvcase: break
     json.dump(rec, open(f'{out}/known_{case}.json', 'w')); say('DONE')
+
+elif test == 'gdn':                                      # fused GDN kernel vs HF's own function on the same inputs (env E98F_GDN_CHECK=1)
+    import gdn98f
+    eng, ctx = make(graph=False); smp = EF.Sampler('top2')
+    with torch.no_grad(), rt.context(), ctx(): eng.run(items_of(order[:8], NTOK), 8, Tm(32768), smp)
+    rec = dict(case=case, patched=eng.gdn, ntok=NTOK, **gdn98f.STATS); json.dump(rec, open(f'{out}/gdn_{case}.json', 'w')); say('gdn', json.dumps(rec)); say('DONE')
 
 elif test == 'w4':
     eng, ctx = make(graph=False); recs = {}; names = {}

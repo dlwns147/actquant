@@ -1,0 +1,350 @@
+{
+ "A3": {
+  "Bmax": {
+   "B": 200,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 517.0,
+   "sec": 396,
+   "peak_gib": 77.0,
+   "graph": {
+    "captured": 2,
+    "failed": null,
+    "replays": 2044
+   },
+   "moves": 0,
+   "forwards": 2046,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "vs_old_engine_B1": {
+   "n": 8,
+   "tokens_same": 0,
+   "first_token_diff": [
+    307,
+    131,
+    345,
+    345,
+    168,
+    145,
+    143,
+    174
+   ]
+  },
+  "known": {
+   "math|40": {
+    "n": 700,
+    "kv": {
+     "positions": 736,
+     "engine_done": 736,
+     "bitwise": false,
+     "values": 12058624,
+     "differ": 5,
+     "max_abs_diff": 0.0078125,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "math|90": {
+    "n": 700,
+    "kv": {
+     "positions": 704,
+     "engine_done": 704,
+     "bitwise": false,
+     "values": 11534336,
+     "differ": 10,
+     "max_abs_diff": 0.0078125,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "known_oracle": "re-rotated (first run)"
+ },
+ "U2": {
+  "Bmax": {
+   "B": 200,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 516.1,
+   "sec": 397,
+   "peak_gib": 68.4,
+   "graph": {
+    "captured": 2,
+    "failed": null,
+    "replays": 2044
+   },
+   "moves": 0,
+   "forwards": 2046,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "known": {
+   "math|40": {
+    "n": 700,
+    "kv": {
+     "positions": 736,
+     "engine_done": 736,
+     "bitwise": true,
+     "values": 12058624,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "math|90": {
+    "n": 700,
+    "kv": {
+     "positions": 704,
+     "engine_done": 704,
+     "bitwise": true,
+     "values": 11534336,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "known_oracle": "engine-rotated inputs"
+ },
+ "A2": {
+  "known": {
+   "math|40": {
+    "n": 700,
+    "kv": {
+     "positions": 736,
+     "engine_done": 736,
+     "bitwise": true,
+     "values": 12058624,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "math|90": {
+    "n": 700,
+    "kv": {
+     "positions": 704,
+     "engine_done": 704,
+     "bitwise": true,
+     "values": 11534336,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "known_oracle": "engine-rotated inputs"
+ },
+ "A5": {
+  "known": {
+   "math|40": {
+    "n": 700,
+    "kv": {
+     "positions": 736,
+     "engine_done": 736,
+     "bitwise": true,
+     "values": 12058624,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "math|90": {
+    "n": 700,
+    "kv": {
+     "positions": 704,
+     "engine_done": 704,
+     "bitwise": true,
+     "values": 11534336,
+     "differ": 0,
+     "max_abs_diff": 0.0,
+     "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "known_oracle": "engine-rotated inputs"
+ },
+ "S2": {
+  "known": {
+   "math|40": {
+    "n": 700,
+    "state_mismatch": {
+     "state": 0,
+     "queue": 0,
+     "values": 1265853530112
+    }
+   }
+  },
+  "known_oracle": "re-rotated (first run)"
+ },
+ "S3": {
+  "known": {
+   "math|40": {
+    "n": 700,
+    "state_mismatch": {
+     "state": 0,
+     "queue": 0,
+     "values": 1125830885376
+    }
+   }
+  },
+  "known_oracle": "re-rotated (first run)"
+ },
+ "w4": {
+  "A3": {
+   "gdn.in_proj_qkv": {
+    "n": 72,
+    "max_abs": 0.125,
+    "max_rel": 0.007299270015209913,
+    "min_frac_bitwise": 0.6282501220703125
+   },
+   "gdn.in_proj_z": {
+    "n": 72,
+    "max_abs": 0.03125,
+    "max_rel": 0.005076142027974129,
+    "min_frac_bitwise": 0.998504638671875
+   },
+   "gdn.out_proj": {
+    "n": 72,
+    "max_abs": 0.015625,
+    "max_rel": 0.009615384973585606,
+    "min_frac_bitwise": 0.5892090201377869
+   },
+   "gate_proj": {
+    "n": 96,
+    "max_abs": 0.0625,
+    "max_rel": 0.007633587811142206,
+    "min_frac_bitwise": 0.624755859375
+   },
+   "up_proj": {
+    "n": 96,
+    "max_abs": 0.0625,
+    "max_rel": 0.007751937955617905,
+    "min_frac_bitwise": 0.6225721836090088
+   },
+   "down_proj": {
+    "n": 96,
+    "max_abs": 0.0078125,
+    "max_rel": 0.004065040498971939,
+    "min_frac_bitwise": 0.9981445670127869
+   },
+   "q_proj": {
+    "n": 24,
+    "max_abs": 0.125,
+    "max_rel": 0.007352941203862429,
+    "min_frac_bitwise": 0.6760101318359375
+   },
+   "k_proj": {
+    "n": 24,
+    "max_abs": 0.015625,
+    "max_rel": 0.003703703638166189,
+    "min_frac_bitwise": 0.9984130859375
+   },
+   "v_proj": {
+    "n": 24,
+    "max_abs": 0.0625,
+    "max_rel": 0.003546099178493023,
+    "min_frac_bitwise": 0.9984130859375
+   },
+   "o_proj": {
+    "n": 24,
+    "max_abs": 0.03125,
+    "max_rel": 0.00909090880304575,
+    "min_frac_bitwise": 0.546679675579071
+   }
+  }
+ }
+}

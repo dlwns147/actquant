@@ -1,0 +1,98 @@
+{
+ "model": "dense",
+ "arm": "kv4",
+ "tag": "a100",
+ "ntok": 1024,
+ "ntest": 8,
+ "bmax": 32,
+ "tref": 34816,
+ "info": {
+  "model": "dense",
+  "arm": "kv4",
+  "tag": "a100",
+  "attn": "sdpa",
+  "load_s": 12.30145525932312,
+  "model_gib": 5.742962837219238,
+  "total_gib": 79.2724609375,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+ },
+ "attn": "sdpa",
+ "items": [
+  "math|3580",
+  "math|3984",
+  "math|1377",
+  "math|3835",
+  "math|4588",
+  "math|1698",
+  "math|3222",
+  "math|3269"
+ ],
+ "storage": {
+  "kind": "dense: accept93sp3.storage_check (packed engine storage, dequantised, vs fake rule on the same raw K / V), forced decode steps M",
+  "M": 24,
+  "n_len": [
+   538,
+   307
+  ],
+  "summary": {
+   "M": 24,
+   "n_layer_prompts": 72,
+   "masks_equal": true,
+   "masks_equal_old_rule_long": true,
+   "k_exact_min": 1.0,
+   "k_maxabs": 0.0,
+   "v_exact_min": 0.9997119903564453,
+   "v_maxabs": 0.19921875,
+   "pruned_zero_both": true,
+   "short_rows_pruned": 0,
+   "short_k_exact_min": null,
+   "short_v_exact_min": null,
+   "codes_vs_sp2_layer_prompts": 72,
+   "codes_vs_sp2_all_equal": true,
+   "codes_vs_sp2_k3_layer_prompts": 0,
+   "codes_vs_sp2_v3_layer_prompts": 0
+  },
+  "v_mismatch": [
+   {
+    "test": 0,
+    "n": 538,
+    "N": 562,
+    "layer": 1,
+    "v_n": 444416,
+    "v_exact": 0.9997344613075256,
+    "v_maxabs": 0.005604743957519531
+   },
+   {
+    "test": 0,
+    "n": 538,
+    "N": 562,
+    "layer": 13,
+    "v_n": 444416,
+    "v_exact": 0.9997119903564453,
+    "v_maxabs": 0.01171875
+   },
+   {
+    "test": 0,
+    "n": 538,
+    "N": 562,
+    "layer": 27,
+    "v_n": 444416,
+    "v_exact": 0.9997119903564453,
+    "v_maxabs": 0.046875
+   },
+   {
+    "test": 0,
+    "n": 538,
+    "N": 562,
+    "layer": 28,
+    "v_n": 444416,
+    "v_exact": 0.9997142553329468,
+    "v_maxabs": 0.19921875
+   }
+  ],
+  "k_mismatch": [],
+  "all_zero": false
+ },
+ "wall_s": 16.510648488998413,
+ "peak_gib": 35.72630834579468
+}

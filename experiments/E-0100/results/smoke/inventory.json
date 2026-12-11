@@ -1,0 +1,62 @@
+{
+ "rows": {
+  "R/e90": {
+   "rows": 4,
+   "missing": 0
+  },
+  "R/new200": {
+   "missing": 0
+  },
+  "K/e90": {
+   "rows": 4,
+   "missing": 0
+  },
+  "K/new200": {
+   "missing": 0
+  },
+  "S/e90": {
+   "rows": 4,
+   "missing": 0
+  },
+  "S/new200": {
+   "missing": 0
+  },
+  "Sb/e90": {
+   "rows": 4,
+   "missing": 0
+  },
+  "Sb/new200": {
+   "missing": 0
+  }
+ },
+ "short": {},
+ "problems": {},
+ "B": {
+  "R": [
+   4
+  ],
+  "K": [
+   4
+  ],
+  "S": [
+   4
+  ],
+  "Sb": [
+   4
+  ]
+ },
+ "engines": {
+  "R": [
+   "p98-packed-R"
+  ],
+  "K": [
+   "p98-packed-K"
+  ],
+  "S": [
+   "p98-packed-S"
+  ],
+  "Sb": [
+   "p98-packed-Sb"
+  ]
+ }
+}

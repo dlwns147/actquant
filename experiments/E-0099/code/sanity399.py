@@ -120,25 +120,37 @@ def first_diff(p, q):
 
 res = dict(model=a.model, arm=a.arm, tag=a.tag, ntok=NTOK, ntest=NTEST, bmax=BMAX, tref=34816, info=info, attn=info['attn'], items=[x['id'] for x, _ in test])
 t0 = time.time()
+if os.environ.get('SANITY_LIMIT') == '1':     # longest eligible LongBench v2 item, reasoning cap 1,024, buffer = the model's limit (minimum headroom 9 dense / 6 hybrid tokens), then the answer call (4,096 buffer)
+    el = sorted(json.load(open(f'{ITEMS}/lbv2.json')), key=lambda x: -x['n_in']); x = el[0]; ids = enc(x)
+    assert len(ids) == x['n_in'], (len(ids), x['n_in'])
+    g = gen([(x, ids)], 1, TL, 1024)[0]
+    ans = dict(x, **T.lb_answer_prompt(x, tok.decode(g[:-1] if g and g[-1] in stops else g, skip_special_tokens=False)))
+    g2 = gen([(ans, enc(ans))], 1, 4096, 128)[0]
+    json.dump(dict(model=a.model, arm=a.arm, tag=a.tag, id=x['id'], n_in=len(ids), Tmax=TL, headroom=TL - len(ids) - 1024, n_gen=len(g), hit_cap=not (g and g[-1] in stops), n_ans=len(g2), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30,
+                   gen_head=tok.decode(g[:60]), answer=tok.decode(g2), pred=T.lb_extract(tok.decode(g2)), gold=x['gold'], wall_s=time.time() - t0), open(f'{OUT}/{name}.limit.json', 'w'), indent=1)
+    print('LIMIT', open(f'{OUT}/{name}.limit.json').read(), flush=True); sys.exit(0)
 base = {}
-for i, tt in enumerate(test): base[i] = gen([tt], 1, TO, NTOK)[0]            # B 1 reference, buffer TO
-res['len_tokens'] = [len(base[i]) for i in base]; res['ended_early'] = [len(base[i]) < NTOK for i in base]; print('B1 done', time.time() - t0, flush=True)
-fl = [fillers[j % len(fillers)] for j in range(max(0, BMAX - NTEST))]
-mix = gen(fl[:BMAX // 3] + test + fl[BMAX // 3:], BMAX, TO, NTOK); k0 = len(fl[:BMAX // 3])
-res['B1_vs_maxB'] = dict(B=BMAX, first_diff=[first_diff(base[i], mix[k0 + i]) for i in base]); res['B1_vs_maxB']['identical'] = sum(d is None for d in res['B1_vs_maxB']['first_diff'])
-print('maxB done', time.time() - t0, res['B1_vs_maxB'], flush=True)
-tm = {}
-for lab, T_ in (('short4096', 4096), ('full34816', TO), (f'TL{TL}', TL)):
-    if lab == 'full34816': tm[lab] = {i: base[i] for i in base}                  # same buffer as the B 1 reference, B differs: reuse B 8 below
-    try: g = gen(test, len(test), T_, NTOK); tm[lab] = {i: g[i] for i in g}
-    except torch.OutOfMemoryError as e:                      # dense packed arms allocate rows in slices of 32: kv4 at Tmax 40,960 does not fit an A100-80GB (exec_2 finding 4)
-        tm.pop(lab, None); res.setdefault('tmax_oom', {})[lab] = str(e)[:120]; gc.collect(); torch.cuda.empty_cache()
-        if a.model == 'dense': eng.free()
-res['tmax'] = {lab: dict(first_diff_vs_full34816=[first_diff(tm[lab][i], tm['full34816'][i]) for i in tm[lab]]) for lab in tm}
-for lab in res['tmax']: res['tmax'][lab]['identical'] = sum(d is None for d in res['tmax'][lab]['first_diff_vs_full34816'])
-res['b1_vs_b8_same_buffer'] = dict(identical=sum(first_diff(base[i], tm['full34816'][i]) is None for i in base))
-print('tmax', {k: v['identical'] for k, v in res['tmax'].items()}, flush=True)
-json.dump(dict(res, gens=dict(base={str(i): base[i] for i in base}, short={str(i): tm['short4096'][i] for i in tm['short4096']})), open(f'{OUT}/{name}.sanity.json', 'w'))
+ONLY_STORAGE = os.environ.get('SANITY_ONLY_STORAGE') == '1'
+if not ONLY_STORAGE:
+    for i, tt in enumerate(test): base[i] = gen([tt], 1, TO, NTOK)[0]            # B 1 reference, buffer TO
+    res['len_tokens'] = [len(base[i]) for i in base]; res['ended_early'] = [len(base[i]) < NTOK for i in base]; print('B1 done', time.time() - t0, flush=True)
+    fl = [fillers[j % len(fillers)] for j in range(max(0, BMAX - NTEST))]
+    mix = gen(fl[:BMAX // 3] + test + fl[BMAX // 3:], BMAX, TO, NTOK); k0 = len(fl[:BMAX // 3])
+    res['B1_vs_maxB'] = dict(B=BMAX, first_diff=[first_diff(base[i], mix[k0 + i]) for i in base]); res['B1_vs_maxB']['identical'] = sum(d is None for d in res['B1_vs_maxB']['first_diff'])
+    print('maxB done', time.time() - t0, res['B1_vs_maxB'], flush=True)
+    tm = {}
+    for lab, T_ in (('short4096', 4096), ('full34816', TO), (f'TL{TL}', TL)):
+        if lab == 'full34816': tm[lab] = {i: base[i] for i in base}                  # same buffer as the B 1 reference, B differs: reuse B 8 below
+        try: g = gen(test, len(test), T_, NTOK); tm[lab] = {i: g[i] for i in g}
+        except torch.OutOfMemoryError as e:                      # dense packed arms allocate rows in slices of 32: kv4 at Tmax 40,960 does not fit an A100-80GB (exec_2 finding 4)
+            tm.pop(lab, None); res.setdefault('tmax_oom', {})[lab] = str(e)[:120]; gc.collect(); torch.cuda.empty_cache()
+            if a.model == 'dense': eng.free()
+    res['tmax'] = {lab: dict(first_diff_vs_full34816=[first_diff(tm[lab][i], tm['full34816'][i]) for i in tm[lab]]) for lab in tm}
+    for lab in res['tmax']: res['tmax'][lab]['identical'] = sum(d is None for d in res['tmax'][lab]['first_diff_vs_full34816'])
+    res['b1_vs_b8_same_buffer'] = dict(identical=sum(first_diff(base[i], tm['full34816'][i]) is None for i in base))
+    print('tmax', {k: v['identical'] for k, v in res['tmax'].items()}, flush=True)
+    json.dump(dict(res, gens=dict(base={str(i): base[i] for i in base}, short={str(i): tm['short4096'][i] for i in tm['short4096']})), open(f'{OUT}/{name}.sanity.json', 'w'))
+
 
 # ---- (3) stored K / V vs the fake-quant oracle (kv4 / kv2)
 if a.arm in ('kv4', 'kv2'):
@@ -162,7 +174,10 @@ if a.arm in ('kv4', 'kv2'):
         import types, engine93sp3 as SP3, engine93x as X, engine93sp2 as SP2, fake93k3 as FK3
         s93 = open(os.environ['E93'] + '/code/accept93sp3.py').read()
         ns = dict(torch=torch, np=__import__('numpy'), X=X, SP3=types.SimpleNamespace(Engine=SW.Engine, unpack_words=SP3.unpack_words), SP2=SP2, FK3=FK3)
-        exec(s93[s93.index('def deq('):s93.index('ev, cfg = E85.build_ev()')], ns)
+        src3 = s93[s93.index('def deq('):s93.index('ev, cfg = E85.build_ev()')]
+        k_ = "d = (vpk.float() - vf.float()).abs()"; assert k_ in src3
+        src3 = src3.replace(k_, k_ + "; r['v_bad'] = [(int(h), int(t_)) for h, t_ in torch.nonzero(d.amax(-1) > 0).tolist()][:8]")   # exec_3 diagnostic: (head, position) of every differing V row
+        exec(src3, ns)
         M_ = 8 if a.smoke else 24; tests3 = [dict(ids=ids, test=j, idx=100000 + j, cap=M_) for j, (x, ids) in enumerate(tp)]
         fe = FK3.Engine(model); FKR = {}
         for t in tests3:
@@ -171,8 +186,10 @@ if a.arm in ('kv4', 'kv2'):
         del fe; torch.cuda.empty_cache()
         st = ns['storage_check'](model, tests3, FKR, M_)
         res['storage'] = dict(kind='dense: accept93sp3.storage_check (packed engine storage, dequantised, vs fake rule on the same raw K / V), forced decode steps M', M=M_, n_len=[len(t['ids']) for t in tests3],
-                              summary=st['summary'], all_zero=st['summary']['k_maxabs'] == 0.0 and st['summary']['v_maxabs'] == 0.0 if st['summary']['k_maxabs'] is not None else None)
+                              summary=st['summary'], v_mismatch=[{k: r[k] for k in ('test', 'n', 'N', 'layer', 'v_n', 'v_exact', 'v_maxabs', 'v_bad')} for r in st['per'] if r.get('v_maxabs', 0) > 0],
+                              k_mismatch=[{k: r[k] for k in ('test', 'n', 'N', 'layer', 'k_n', 'k_exact', 'k_maxabs')} for r in st['per'] if r.get('k_maxabs', 0) > 0], all_zero=st['summary']['k_maxabs'] == 0.0 and st['summary']['v_maxabs'] == 0.0 if st['summary']['k_maxabs'] is not None else None)
         print('storage', st['summary'], flush=True)
 res['wall_s'] = time.time() - t0; res['peak_gib'] = torch.cuda.max_memory_allocated() / 2 ** 30
-json.dump(res, open(f'{OUT}/{name}.sanity.json', 'w'), indent=1)
+json.dump(res, open(f'{OUT}/{name}.sanity{"_storage" if ONLY_STORAGE else ""}.json', 'w'), indent=1)
+if ONLY_STORAGE: sys.exit(0)
 print('SANITY', json.dumps({k: res[k] for k in ('B1_vs_maxB', 'tmax', 'b1_vs_b8_same_buffer') } | dict(storage=res.get('storage', {}).get('all_zero'))), flush=True)

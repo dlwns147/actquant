@@ -1,0 +1,72 @@
+{"metric": "acc", "group": "R", "unit": "math|104", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "R", "unit": "math|104", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "R", "unit": "math|104", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "R", "unit": "math|134", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "R", "unit": "math|134", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "R", "unit": "math|134", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "R", "unit": "math|244", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "R", "unit": "math|244", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "R", "unit": "math|244", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "R", "unit": "math|90", "value": 1, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "finished", "failure": "correct", "transition_vs_R": "correct->correct"}}
+{"metric": "cap", "group": "R", "unit": "math|90", "value": 0, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "finished", "failure": "correct", "transition_vs_R": "correct->correct"}}
+{"metric": "tokens", "group": "R", "unit": "math|90", "value": 2928, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "finished", "failure": "correct", "transition_vs_R": "correct->correct"}}
+{"metric": "acc", "group": "K", "unit": "math|104", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "K", "unit": "math|104", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "K", "unit": "math|104", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "K", "unit": "math|134", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "K", "unit": "math|134", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "K", "unit": "math|134", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "K", "unit": "math|244", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "K", "unit": "math|244", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "K", "unit": "math|244", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "K", "unit": "math|90", "value": 0, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_after_think", "transition_vs_R": "correct->capped"}}
+{"metric": "cap", "group": "K", "unit": "math|90", "value": 1, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_after_think", "transition_vs_R": "correct->capped"}}
+{"metric": "tokens", "group": "K", "unit": "math|90", "value": 4096, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_after_think", "transition_vs_R": "correct->capped"}}
+{"metric": "acc", "group": "S", "unit": "math|104", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "S", "unit": "math|104", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "S", "unit": "math|104", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "S", "unit": "math|134", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "S", "unit": "math|134", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "S", "unit": "math|134", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "S", "unit": "math|244", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "S", "unit": "math|244", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "S", "unit": "math|244", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "S", "unit": "math|90", "value": 0, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "cap", "group": "S", "unit": "math|90", "value": 1, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "tokens", "group": "S", "unit": "math|90", "value": 4096, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "acc", "group": "Sb", "unit": "math|104", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "Sb", "unit": "math|104", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "Sb", "unit": "math|104", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "Sb", "unit": "math|134", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "Sb", "unit": "math|134", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "Sb", "unit": "math|134", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "Sb", "unit": "math|244", "value": 0, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "cap", "group": "Sb", "unit": "math|244", "value": 1, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "tokens", "group": "Sb", "unit": "math|244", "value": 4096, "by": {"level": "Level 5", "part": "e90", "length_bin": "16-32K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "capped->capped"}}
+{"metric": "acc", "group": "Sb", "unit": "math|90", "value": 0, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "cap", "group": "Sb", "unit": "math|90", "value": 1, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "tokens", "group": "Sb", "unit": "math|90", "value": 4096, "by": {"level": "Level 3", "part": "e90", "length_bin": "<4K", "finished": "capped", "failure": "cap_open_think", "transition_vs_R": "correct->capped"}}
+{"metric": "d_per_mb", "group": "all_bins", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "shortest_bin", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "bin_<4K", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "all_bins", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "shortest_bin", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "bin_<4K", "unit": "math|104", "value": 0.0, "by": {"length_bin": "<4K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "all_bins", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "longest_bin", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "bin_16-32K", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "all_bins", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "longest_bin", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "bin_16-32K", "unit": "math|134", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "all_bins", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "longest_bin", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "bin_16-32K", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "all_bins", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "longest_bin", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "bin_16-32K", "unit": "math|244", "value": 0.0, "by": {"length_bin": "16-32K", "level": "Level 5", "part": "e90"}}
+{"metric": "d_per_mb", "group": "all_bins", "unit": "math|90", "value": -10.71754477568312, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}
+{"metric": "d_per_mb", "group": "shortest_bin", "unit": "math|90", "value": -10.71754477568312, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}
+{"metric": "d_per_mb", "group": "bin_<4K", "unit": "math|90", "value": -10.71754477568312, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "all_bins", "unit": "math|90", "value": -9.07677128732462, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "shortest_bin", "unit": "math|90", "value": -9.07677128732462, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}
+{"metric": "dSb_per_mb", "group": "bin_<4K", "unit": "math|90", "value": -9.07677128732462, "by": {"length_bin": "<4K", "level": "Level 3", "part": "e90"}}

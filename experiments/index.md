@@ -99,5 +99,7 @@
 - E-0097 · kill · E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knapsack / grid / progre… · at the decision tier, paired accuracy difference knap_long minus knapsack on 400 MATH level 3-5 items
 - E-0098 · running · E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3.5-4B long thinking … · per method, accuracy (and cap rate) on 400 MATH L3-5 items at the E-0097 decision tier Tc (equal measured
 - E-0099 · running · E-0099 — benchmark suite beyond MATH: long-input and long-output tasks where the KV width matters a… · ESTIMAND MISSING
-- E-0100 · running · E-0100 — does the cheaper component to demote per byte (recurrent state vs old KV) flip with sequen… · ESTIMAND MISSING
+- E-0100 · running · E-0100 — on a hybrid, is the accuracy cost per byte of compressing the recurrent state vs the KV ca… · per length bin b (the item's fp output length, E-0097 bins), the paired accuracy cost of three whole-run
 - E-0101 · done (feasibility) · E-0101 — feasibility (PARK missing fact) for K1 of batch 261212-0303-R-G29-2553d1: can a source-spl… · ESTIMAND MISSING
+- E-0102 · - · E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onset break KV2 repetition loops o… · ESTIMAND MISSING
+- E-0103 · - · E-0103 — PoC (PI-21): does a termination-hazard calibration score rank KV allocations by their cap … · ESTIMAND MISSING

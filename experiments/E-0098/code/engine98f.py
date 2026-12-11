@@ -389,6 +389,8 @@ class EngineF(P.EngineArena):
                     for r, (dst, r2) in zip(rows, free):
                         key = (id(src), r); tok = nxt.pop(key); s._move(src, r, dst, r2); nxt[(id(dst), r2)] = tok
             if log and steps % 500 == 0: log(f'[e98f] calls {steps} {time.time() - t0:.0f}s')
+        s._cur_slice = None                                   # exec_10 fix: the last slice (~32 GB at MF 128) stayed referenced after run()
+        if s.state_store is not None: s.state_store.cur = None
         return dict(calls=steps, wall=time.time() - t0, moves=s.stats['moves'])
 
 
@@ -409,6 +411,10 @@ def build(model, tok, att, label, kv_pick, state, capture=False, check=False, gr
         ctx = lambda: sq.apply(model, method)
     eng = EngineF(model, specs_of, state_store=st, capture=capture, graph=graph)
     if st: P.attach_state(eng, st)
+    eng.gdn = 0
+    if st is None and os.environ.get('E98F_GDN', '1') == '1':          # 7. fused one-token gated delta rule (code/gdn98f.py); rows with a state codec keep HF's path
+        import gdn98f
+        eng.gdn = gdn98f.install(model, check=os.environ.get('E98F_GDN_CHECK') == '1')
     return eng, ctx
 
 

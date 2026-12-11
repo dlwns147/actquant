@@ -1,0 +1,18 @@
+{
+ "model": "dense",
+ "arm": "kv2",
+ "tag": "a100",
+ "id": "lbv2|66ec5af0821e116aacb1ce41",
+ "n_in": 39927,
+ "Tmax": 40960,
+ "headroom": 9,
+ "n_gen": 1024,
+ "hit_cap": true,
+ "n_ans": 128,
+ "peak_gib": 52.666688442230225,
+ "gen_head": "To answer the question about the main differences and improvements between Android World and AITW, let's break it down step by step:\n\n---\n\n### Step 1: Understand the question\nThe question is asking for the **main differences and improvements** between **Android World** and **AITW**.",
+ "answer": "The correct answer is (C) Android World provides an interactive testing environment that allows models to be tested during the exploration process.<|im_end|>\n\n**Step-by-step reasoning:**\n\n- **Option A** mentions open-source models and training, but the text does not explicitly state that Android World uses open-source models or that it is more powerful than AITW. This is not clearly supported.\n  \n- **Option B** claims Android World expanded the testing scope to include more difficult tasks that can be networked and vary with the environment. While Android World does include more complex and dynamic tasks, the text does not emphasize \"networked\" or \"",
+ "pred": "C",
+ "gold": "C",
+ "wall_s": 52.38658571243286
+}
