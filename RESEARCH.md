@@ -12,7 +12,7 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
-- E-0096 LOCKED: fp, kv4 DONE (PI re-score: FP 87.5, kv4 77.0, FP-kv4 +10.5 [5.0,16.0], cap 20.5 vs 9.0 %: rotation does NOT remove the termination loss); kv2p GPU 5, kv3 GPU 6 (~06:00 UTC). NEXT: finalize call. p1 done; p2 (kv4 no-rot on engine) GPUs 2/4.
+- E-0096 LOCKED: fp, kv4 DONE (PI: FP 87.5, kv4 77.0, +10.5 [5,16]); kv2p GPU 5, kv3 GPU 6 running. NEXT: finalize call. p2 DONE: same W4 + KV4 no-rot: HF path 59.0 vs engine 78.5 (+19.5): earlier HF-path KV harm is mostly path-specific; rotation on engine -1.5 (none). p3 RUNNING (opus, GPUs 2/4): which path differs and which is KIVI-faithful.
 - E-0097 LOCKED (C-0163): exec_1 ready (per-layer engine97 exact, memory c 0.28 GiB +-0.024, scorer 0.0019 <= 0.002). Running: new200 fp GPU 0 / kv3 GPU 7; exec_3 calib48 fp GPU 1; exec_4 arm-2 short KL + arm-6 port GPU 3. NEXT: tier freeze when E-0096 kv2p/kv3 end (92/118 of 200), arm-4 scores on calib traces, picks.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
