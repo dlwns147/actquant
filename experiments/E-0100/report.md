@@ -276,3 +276,18 @@ status: **running**. Code hash (find code -type f | sort | xargs sha256sum | sha
 
 ### Cleanup (exec_3)
 Removed code/__pycache__. Kept on purpose: results/tests (tokens of the B tests, small), /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/smoke (smoke raw rows cited by smoke.md); raw/ is the running jobs' output.
+
+
+## exec_4 (2026-12-12): acceptance of all arms on engine98g — launched, NOT finished; no arm moved, old jobs untouched
+status (exec_4): **running** (5 detached acceptance jobs). Brief's generic rules name E-0086; only E-0100 was written.
+- Sb: the E-0098 x11 chain's result is partly in: Sb B1 done and Bmax (B 128, Tmax 34,304, 146 s, 900 tok/s) identical to B1 on tokens 8/8 and top-2 8/8; mv / short / eager still running there (gs15 GPU 7, chain E-0098-x11-acc). S3 and S2 (pairings with their own KV pick, not U4) passed B1 vs Bmax / mv / short / eager per exec_11 log (S3 38 min, S2 53 min); they do not cover the U4 + state pairings, so S and S5 are rerun here.
+- New code (E-0100/code only; E-0098 files unchanged): test100g.py (copy of test98g.py with arms100.ARMS as cases), test100f.py (copy of test98f.py, same), accept100.sh, run100g.py (arms100 + packed98g.main = production entry on engine98g), launch100g.sh (the move; **not run**).
+- Acceptance jobs (Slurm RTXPro6000, batch B1 vs Bmax / moved rows / short Tmax / graph vs eager on 8 items x 1,024, then stored == oracle on 2 items x 700): E-0100-acc-R 1757243, -K 1757244, -K2 1757245, -S 1757246, -S5 1757247; all started (n98-n101); logs results/logs/E-0100-acc-<arm>.log, outputs /SSD/actquant_rloop/E-0100/acc (host /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/acc). R / K / K2 have no state codec, so EG.build runs engine98f for them (fp32 state, no FastStore); KV oracle by test100f known.
+- Acceptance table: not yet (expected ~1 h). Speeds from the batch logs.
+- Next call: read the five logs + the x11 Sb result; if all pass, `bash code/launch100g.sh` (then stop gs15 K / K2 / S5 by pid, add end lines, point finalize100 at raw98g); if any fails, leave old jobs.
+- Not done: relaunch, finalize100 repoint. No old job stopped. GPUs 0-7 of gs15 had no free slot, so Slurm was used.
+
+### Calls (exec_4)
+- 2026-12-12 exec_4: wrote code/{test100g.py, test100f.py, accept100.sh, run100g.py, launch100g.sh}; submitted Slurm 1757243-47; jobs.jsonl lines; this section.
+### Cleanup (exec_4)
+Nothing to delete; the acceptance jobs write their own outputs (kept: cited above).
