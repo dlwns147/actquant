@@ -1,2 +1,44 @@
 START 1797001914 n98 GPUS=0
 GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 59/426 [00:00<00:00, 578.50it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:00, 692.82it/s]Loading weights:  53%|█████▎    | 226/426 [00:00<00:00, 749.51it/s]Loading weights:  73%|███████▎  | 310/426 [00:00<00:00, 777.01it/s]Loading weights:  93%|█████████▎| 396/426 [00:00<00:00, 804.10it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 765.54it/s]
+ready 5s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa layers 24 plan keys [0, 1, 2, 3]...
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  [R2 t2048] step 0 78s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [R2 t2048] step 500 99s
+  [R2 t2048] step 1000 119s
+  [R2 t2048] step 1500 140s
+  [R2 t2048] step 2000 160s
+  [R2 t2048] step 2500 181s
+  [R2 t2048] step 3000 201s
+  [R2 t2048] step 3500 222s
+  [R2 t2048] step 4000 243s
+[R2 t2048] slice 0 done {'prefill_s': 1.2604961395263672, 'decode_s': 246.39530491828918, 'steps': 4096, 'held_bytes_per_seq': 128583312.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R2 t2048] step 0 0s
+  [R2 t2048] step 500 21s
+  [R2 t2048] step 1000 41s
+  [R2 t2048] step 1500 62s
+  [R2 t2048] step 2000 82s
+  [R2 t2048] step 2500 103s
+  [R2 t2048] step 3000 123s
+  [R2 t2048] step 3500 144s
+  [R2 t2048] step 4000 164s
+[R2 t2048] slice 1 done {'prefill_s': 1.0560836791992188, 'decode_s': 168.27734661102295, 'steps': 4096, 'held_bytes_per_seq': 127526544.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R2 t2048] step 0 0s
+  [R2 t2048] step 500 21s
+  [R2 t2048] step 1000 41s
+  [R2 t2048] step 1500 62s
+  [R2 t2048] step 2000 83s
+  [R2 t2048] step 2500 103s
+  [R2 t2048] step 3000 124s
+  [R2 t2048] step 3500 144s
+  [R2 t2048] step 4000 165s
+[R2 t2048] slice 2 done {'prefill_s': 1.0236413478851318, 'decode_s': 168.97863745689392, 'steps': 4096, 'held_bytes_per_seq': 127526544.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R2 t16384] step 0 0s
+  [R2 t16384] step 500 24s

@@ -28,6 +28,12 @@ if a.model == 'dense':
         with W.capture() as cap: model = ev.sample(arch)
         ev.awq_tm.master = None; ev.awq_tm = None; W.attach(model, cap.rec, keep_fake=False); del cap; torch.cuda.empty_cache()
         SP.set_arch_kv(model, None); eng = SW.Engine(model)
+        # memory only: engine93s.alloc keeps s.Pl referencing the 128-wide buffers while engine93sp3.alloc builds their replacements (twice the KV memory at alloc);
+        # engine93sp3 rebuilds s.Pl itself at its end, so drop the stale references here (no shared file edited, no kernel or data change)
+        import engine93s as S93
+        _al = S93.Engine.alloc
+        def _alloc(self, B, Tmax): _al(self, B, Tmax); self.Pl = None
+        S93.Engine.alloc = _alloc
     stops = (151645, 151643)
 else:
     import engine97 as E97, arms68 as R, mathscore as M, hyb93b as H
@@ -102,15 +108,34 @@ def attempt(B, Tmax, src, cap):
     return oom, dict(B=B, Tmax=Tmax, sec=time.time() - t0, s_step=step, peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30, oom=oom)
 
 
-def maxB(Tmax, src, cap, kind):
-    oom, r1 = attempt(1, Tmax, src, 8); assert not oom, oom; oom, r2 = attempt(2, Tmax, src, 8); assert not oom, oom
-    slot = max(r2['peak_gib'] - r1['peak_gib'], 0.05)
-    B = max(1, min(128, int(1 + (TOTAL - 1.0 - r1['peak_gib']) / slot)))
+def maxB(Tmax, big, small, kind, tcap):
+    """largest B that holds B slots and prefills the longest prompt (search items: the longest prompt first and last, short prompts between, 8 new tokens),
+    then one timed run at that B (items = `big`, tcap new tokens). Packed dense buffers come in 32-row slices, so only multiples of 32 are tried there."""
+    def trial(B):
+        src = [big[0]] + [small[i % len(small)] for i in range(B - 2)] + ([big[0]] if B > 1 else [])
+        oom, r = attempt(B, Tmax, src, 8); log(dict(kind=f'try_{kind}', **r)); return (not oom), r['peak_gib']
+    if a.model == 'dense' and a.arm != 'fp':
+        best = 0
+        for B in (32, 64, 96, 128):
+            if not trial(B)[0]: break
+            best = B
+        assert best, 'OOM with 32 rows'
+    else:
+        ok, p1 = trial(1); assert ok, 'OOM at B 1'
+        best, pb, fail = 1, p1, 129; nxt = 4
+        while True:
+            ok, p = trial(nxt)
+            if ok: best, pb = nxt, p
+            else: fail = nxt
+            if best == 128 or fail - best <= max(1, best // 16): break
+            slot = (pb - p1) / (best - 1) if best > 1 else 0
+            guess = best + int((TOTAL - 1.0 - pb) / slot) if slot > 0.01 else 128
+            nxt = guess if best < guess < fail and fail == 129 else (best + fail) // 2
+            nxt = min(max(nxt, best + 1), 128, fail - 1)
     while True:
-        oom, r = attempt(B, Tmax, src, cap); log(dict(kind=f'try_{kind}', slot_gib=slot, **r))
-        if not oom: return B, r
-        assert B > 1, 'OOM at B 1'
-        B = max(1, B - max(1, B // 12))
+        oom, r = attempt(best, Tmax, big, tcap)
+        if not oom: return best, r
+        best -= 32 if a.model == 'dense' and a.arm != 'fp' else max(1, best // 16); assert best > 0
 
 
 long_src = sorted([(x, enc(x)) for x in pool('lbv2') + pool('ru_cwe')[:20]], key=lambda p: -len(p[1]))
@@ -128,8 +153,8 @@ elif a.smoke:
     oom, r = attempt(2, TL, long_src, 8); log(dict(kind='smoke_li', **r)); assert not oom
     BL = BO = 2
 else:
-    BL, r = maxB(TL, long_src[:4], 48, 'li'); log(dict(kind='max_li', **r))
-    BO, r = maxB(TO, math_src, 200, 'lo'); log(dict(kind='max_lo', **r))
+    BL, r = maxB(TL, long_src[:8], math_src, 'li', 48); log(dict(kind='max_li', **r))
+    BO, r = maxB(TO, math_src, math_src, 'lo', 200); log(dict(kind='max_lo', **r))
     if BO != 16:
         oom, r16 = attempt(min(16, BO), TO, math_src, 200); log(dict(kind='ref_lo', **r16))
 # --- Tmax dependence / GPU-type reference

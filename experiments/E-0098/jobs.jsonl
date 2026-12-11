@@ -115,3 +115,9 @@
 {"run_id": "E-0098-x6-unit2", "event": "end", "status": "done", "rc": 0, "start": 1796995078, "end": 1796998300}
 {"run_id": "E-0098-x7-bS4", "event": "end", "status": "done", "rc": 0, "start": 1796997107, "end": 1796999145}
 {"run_id": "E-0098-x7-bS3", "event": "end", "status": "done", "rc": 0, "start": 1796997107, "end": 1797000005}
+{"run_id": "E-0098-x7-bS2", "event": "end", "status": "done", "rc": 0, "start": 1796997107, "end": 1797002086}
+{"run_id": "E-0098-s1-part2", "event": "end", "status": "failed", "rc": 143, "start": 1796990461, "end": 1796994290}
+{"run_id": "E-0098-s1-part2", "event": "note", "note": "stopped by the cluster PI 12-11 13:2x UTC after 32 scored rows; superseded by E-0098-s1 (all A picks, resumes from state_scores.jsonl)"}
+{"run_id": "E-0098-s1", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T13:05:11+00:00", "where": "local:gpu7", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-s1.log", "cmd": "python $E98/code/freeze98.py --rows s1 --batch-rows 16 --merge $E98/results/freeze,$E98/results/freeze_a6 --out $E98/results/freeze_s1", "code_rev": "7e9396b2443ba8e8", "status": "running"}
+{"run_id": "E-0098-s1", "event": "submitted", "pid": 872515, "host": "163f1ef530de"}
+{"run_id": "E-0098-s1", "event": "end", "status": "done", "rc": 0, "start": 1796994311, "end": 1797002518}
