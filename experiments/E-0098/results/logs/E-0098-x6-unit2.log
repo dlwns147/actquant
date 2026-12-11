@@ -10,3 +10,4 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 floor {'mean_abs': 0.00601629657090425, 'max_abs': 0.14495205609684514, 'mean_signed': 0.0012537042602299912}
+A3_squeezed {"kv": "A3", "state": "None", "sec_per_step_ms": 35.5090954568651, "stored": {"positions": 1898, "quantized_positions": 1856, "max_abs_diff": 0.0, "bitwise": true, "changed_by_codec": 4.40625}, "logp": {"mean_abs": 0.013439303364632735, "max_abs": 0.3713298051685099, "dnll_engine": 0.004828231489976654, "dnll_scorer": 0.007235409034737132}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 183.1610622406006}

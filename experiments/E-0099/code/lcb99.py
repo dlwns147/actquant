@@ -39,7 +39,9 @@ if __name__ == '__main__':
     rows = {r['question_id']: r for r in map(json.loads, open(f'{D}/livecodebench_data/test6.jsonl'))}
     mode, arg, outf = sys.argv[1:4]; res = []
     if mode == 'gold':
-        for q in sorted(rows)[:int(arg)]:
+        kinds = {}
+        for q in sorted(rows): kinds.setdefault(bool(json.loads(rows[q]['metadata'] or '{}').get('func_name')), []).append(q)
+        for q in [q for v in kinds.values() for q in v[:int(arg) // len(kinds)]]:
             io_ = tests(rows[q]); code = gold_program(rows[q], io_)
             res.append(dict(id=f'lcb|{q}', kind='fn' if 'fn_name' in io_ else 'stdin', **run(code, io_), neg=run('def f(): pass\n', io_)['value']))
     else:

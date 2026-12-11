@@ -9,3 +9,5 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
+A1 1:full Tmax 34304 298s
+A1 16:full Tmax 34304 31s

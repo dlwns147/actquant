@@ -1,0 +1,9 @@
+Collecting flash-linear-attention
+  Downloading flash_linear_attention-0.6.1-py3-none-any.whl.metadata (45 kB)
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Downloading flash_linear_attention-0.6.1-py3-none-any.whl (422 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Installing collected packages: flash-linear-attention, einops
+
+Successfully installed einops-0.8.2 flash-linear-attention-0.6.1
