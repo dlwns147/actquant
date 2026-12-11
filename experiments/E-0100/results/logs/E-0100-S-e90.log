@@ -11,3 +11,4 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [e93h] calls 1500 462s peak 69.7 GiB
+[e93h] calls 3000 825s peak 69.7 GiB
