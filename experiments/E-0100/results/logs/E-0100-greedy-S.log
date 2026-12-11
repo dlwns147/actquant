@@ -145,3 +145,4 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [S t16384] step 3000 448s finished 1/23
   [S t16384] step 3500 523s finished 1/23
   [S t16384] step 4000 597s finished 1/23
+  [S t16384] step 4500 672s finished 1/23
