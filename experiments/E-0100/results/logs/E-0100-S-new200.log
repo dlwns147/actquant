@@ -12,3 +12,4 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
   return forward_call(*args, **kwargs)
 [e93h] calls 1500 463s peak 69.7 GiB
 [e93h] calls 3000 822s peak 69.7 GiB
+[e93h] calls 4500 1182s peak 69.7 GiB
