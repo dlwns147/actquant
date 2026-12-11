@@ -46,3 +46,7 @@
 {"run_id": "E-0096-p1s1", "exp": "E-0096", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "results/logs/E-0096-p1.log", "cmd": "(adopted orphan) hybrid96p1.py --arm kv4 --shard 1, from E-0096-p1", "code_rev": "same as E-0096-p1", "status": "running"}
 {"run_id": "E-0096-p1s1", "event": "submitted", "pid": 707591, "host": "163f1ef530de"}
 {"run_id": "E-0096-p1", "exp": "E-0096", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0096-L3fp", "event": "end", "status": "done", "rc": 0, "start": 1796942119, "end": 1796948915}
+{"run_id": "E-0096-p1s1", "exp": "E-0096", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0096-p1s2", "event": "end", "status": "done", "rc": 0, "start": 1796945115, "end": 1796949070}
+{"run_id": "E-0096-p1s3", "event": "end", "status": "done", "rc": 0, "start": 1796945115, "end": 1796949101}

@@ -92,3 +92,13 @@
 {"run_id": "E-0094-x6m4", "status": "done", "rc": 0, "start": 1796936101, "end": 1796945688}
 {"run_id": "E-0094-x8c4", "exp": "E-0094", "event": "launch", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c4.log", "cmd": "bash code/lane94m.sh 4 T24c_knap_long T24c_knap T24c_grid T24c_uniform T24c_knap_short", "note": "Q-040 T24c extension", "status": "running"}
 {"run_id": "E-0094-x8c4", "event": "submitted", "pid": 709166, "host": "163f1ef530de"}
+{"run_id": "E-0094-x8c4", "event": "note", "note": "PI 00:33 UTC: lane chain killed after T24c_knap_long; T24c_knap continues (python 710780) as E-0094-x8c4k; grid / uniform / knap_short moved to idle GPUs 0 / 1 / 3 (x8c0, x8c1, x8c3)"}
+{"run_id": "E-0094-x8c4k", "exp": "E-0094", "event": "launch", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c4.log", "cmd": "(adopted orphan) run94.py --arm T24c_knap", "status": "running"}
+{"run_id": "E-0094-x8c4k", "event": "submitted", "pid": 710780, "host": "163f1ef530de"}
+{"run_id": "E-0094-x8c0", "exp": "E-0094", "event": "launch", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c0.log", "cmd": "bash code/lane94m.sh 0 T24c_grid", "note": "Q-040 T24c", "status": "running"}
+{"run_id": "E-0094-x8c0", "event": "submitted", "pid": 711494, "host": "163f1ef530de"}
+{"run_id": "E-0094-x8c1", "exp": "E-0094", "event": "launch", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c1.log", "cmd": "bash code/lane94m.sh 1 T24c_uniform", "note": "Q-040 T24c", "status": "running"}
+{"run_id": "E-0094-x8c1", "event": "submitted", "pid": 711495, "host": "163f1ef530de"}
+{"run_id": "E-0094-x8c3", "exp": "E-0094", "event": "launch", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c3.log", "cmd": "bash code/lane94m.sh 3 T24c_knap_short", "note": "Q-040 T24c", "status": "running"}
+{"run_id": "E-0094-x8c3", "event": "submitted", "pid": 711496, "host": "163f1ef530de"}
+{"run_id": "E-0094-x8c4", "exp": "E-0094", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
