@@ -83,3 +83,6 @@
 {"run_id": "E-0097-Tc-6_progressive-smoke", "event": "end", "status": "done", "rc": 0, "start": 1796970916, "end": 1796970943}
 {"run_id": "E-0097-Tc-4_knap_long", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T06:35:50+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-Tc-4_knap_long.log", "cmd": "bash $E97/code/arm_chain.sh 4_knap_long", "code_rev": "d8fbb7a8333295af", "status": "running"}
 {"run_id": "E-0097-Tc-4_knap_long", "event": "submitted", "pid": 757192, "host": "163f1ef530de"}
+{"run_id": "E-0097-Tc-Tc_2_knap", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T07:08:25+00:00", "where": "local:gpu4", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-Tc-Tc_2_knap.log", "cmd": "bash $E97/code/arm_chain.sh Tc_2_knap", "code_rev": "d8fbb7a8333295af", "status": "running"}
+{"run_id": "E-0097-Tc-Tc_2_knap", "event": "submitted", "pid": 758830, "host": "163f1ef530de"}
+{"run_id": "E-0097-Tc-Tc_2_knap", "event": "end", "status": "failed", "rc": 1, "start": 1796972905, "end": 1796972909}
