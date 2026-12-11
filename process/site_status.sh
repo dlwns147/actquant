@@ -9,7 +9,7 @@ q=$(quota -w 2>/dev/null | awk 'NR>2 && $3+0>0 {u=$2; l=$3; gsub(/[^0-9]/,"",u);
 # one whose experiment's jobs.jsonl has no end line for it yet (watch.py wakes on it; pull.sh <E> brings the log back).
 g=$(timeout 60 ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ConnectTimeout=15 -o BatchMode=yes gs02-gs15 \
   'for f in /SSD/actquant_rloop/E-*/runs/*.rc; do [ -f "$f" ] || continue; e=${f#/SSD/actquant_rloop/}; echo "rc ${e%%/*} $(basename "$f" .rc) $(cat "$f")"; done
-   W=/SSD/actquant_rloop/work/rloop/experiments; for f in $(find $W/E-*/results/logs -name "*.log" -mtime -2 2>/dev/null | xargs -r grep -l "^EXIT "); do e=${f#$W/}; echo "rc ${e%%/*} $(basename "$f" .log) $(grep "^EXIT " "$f" | tail -1 | cut -d" " -f2)"; done
+   W=/SSD/actquant_rloop/work/rloop/experiments; for f in $(find $W/E-*/results/logs /SSD/actquant_rloop/E-*/logs -name "*.log" -mtime -2 2>/dev/null | xargs -r grep -l "^EXIT "); do e=${f#$W/}; e=${e#/SSD/actquant_rloop/}; echo "rc ${e%%/*} $(basename "$f" .log) $(grep "^EXIT " "$f" | tail -1 | cut -d" " -f2)"; done
    nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | while IFS=", " read -r i u m; do echo "gpu $i $u $m"; done
    echo "df $(df --output=pcent /SSD | tail -1 | tr -dc 0-9)"' 2>/dev/null)
 echo "$g" | while read -r kind e rid rc rest; do
