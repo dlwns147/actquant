@@ -2,7 +2,7 @@
 # D-035: commit the project records (rloop/, per .gitignore) to branch rloop-records of the actquant repo and push.
 # Uses a private index: the user's working branch, index and staged changes are never touched.
 set -e
-cd /home1/leesangjun/SJ/actquant
+cd /login2-data/leesangjun/SJ/actquant
 export GIT_INDEX_FILE=$(mktemp -u /tmp/aqrl_records_index.XXXX)
 trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 git add -A rloop 2>/dev/null

@@ -16,7 +16,7 @@ E-0029 is a CPU-only census of the stored E-0022 outputs. E-0022 compared 40 ran
 
 ## Commands (from the repository root)
 ```
-/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0029 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub/transformers wheels> && python3 -u tests/rloop/e0029_census.py --mode sanity --out /NAS/SJ/actquant/rloop/experiments/E-0029/results"
+/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0029 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub/transformers wheels> && python3 -u tests/rloop/e0029_census.py --mode sanity --out /NAS/SJ/actquant/rloop/experiments/E-0029/results"
 (same with --mode census)
 python3 experiments/E-0029/code/make_figures.py experiments/E-0029/results
 ```

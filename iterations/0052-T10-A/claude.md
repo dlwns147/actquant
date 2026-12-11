@@ -60,7 +60,7 @@ The J match shows the arms loaded are the archived configurations. [OBS:results_
 4. The CPU analysis (about 2 minutes) ran on the head node, not through the job command. This breaks the operations rule against work on the login node. It is minor and does not affect the results, but it is recorded.
 5. The permitted-pool upper bound was not computed. That is correct, because it belonged only to the PROMOTE branch.
 
-**Exec report against raw data.** The report's tables match `analysis.json` exactly. One small inaccuracy: the report lists `results/raw/` as present, but `RAW_MOVED.txt` says the 1.5 GB of arrays were moved to `/home/leesangjun/SSD/SJ/actquant_rloop/E-0019/attempt-1/raw`. [OBS:results_inbox/E-0019/attempts/attempt-1/results/RAW_MOVED.txt]
+**Exec report against raw data.** The report's tables match `analysis.json` exactly. One small inaccuracy: the report lists `results/raw/` as present, but `RAW_MOVED.txt` says the 1.5 GB of arrays were moved to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0019/attempt-1/raw`. [OBS:results_inbox/E-0019/attempts/attempt-1/results/RAW_MOVED.txt]
 
 ### Alternative explanations for the kill
 | Alternative | Strength | Why |

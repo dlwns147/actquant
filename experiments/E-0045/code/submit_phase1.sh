@@ -1,7 +1,7 @@
 #!/bin/bash
 # E-0045 phase 1: submit the image build (48 GB pool; RTXPro6000 is in ADMIN maintenance on 12-07) and the six per-GPU-type checks (afterok).
 set -eu
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; J=${E}/jobs.jsonl; L=${E}/results/logs; mkdir -p ${L} ${E}/results/check
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; J=${E}/jobs.jsonl; L=${E}/results/logs; mkdir -p ${L} ${E}/results/check
 REV=$(cd ${E} && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
 now() { date +%Y-%m-%dT%H:%M:%S; }
 stamp_wrap() {  # $1 run_id, $2 command -> the bash -c body with START / EXIT stamps and the end line
@@ -20,6 +20,6 @@ B=$LAST
 for t in RTXPro6000:normal L40S:normal RTX6000ADA:normal A6000:normal A100-80GB:add_hpgpu H200:add_hpgpu; do
 	p=${t%%:*}; q=${t#*:}
 	launch E-0045-check-${p} "$p" "-p $p -q $q" \
-		"bash /home1/leesangjun/sbatch/actquant/tf5_job.sh \"cd /NAS/SJ/actquant/search_tf5 && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0045/code/check_gpu.py /NAS/SJ/actquant/rloop/experiments/E-0045/results/check/${p}.json\"" \
+		"bash /login2-data/leesangjun/sbatch/actquant/tf5_job.sh \"cd /NAS/SJ/actquant/search_tf5 && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0045/code/check_gpu.py /NAS/SJ/actquant/rloop/experiments/E-0045/results/check/${p}.json\"" \
 		"--dependency=afterok:${B}"
 done

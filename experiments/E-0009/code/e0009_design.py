@@ -6,7 +6,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e0009_lib as L
 ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-S = '/home1/leesangjun/SJ/actquant/search/save/awq_table/'
+S = '/login2-data/leesangjun/SJ/actquant/search/save/awq_table/'
 ARMS = ['s0le', 'rjsdpick', 'sgappick', 'genomepick', 'cpfpick']
 
 # ---------------- 1. coverage gate (no divergence scores or verdicts are read) ----------------

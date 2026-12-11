@@ -11,7 +11,7 @@
 | A | KVq_lean | 30 | 5.1543 | 0.0007 |
 | B | W_lean | 8 | 5.7477 | 0.0143 |
 | B | KVq_lean | 21 | 5.7607 | 0.0013 |
-- One-item GPU smoke (`results/jobs/*smoke.log`; its rows are in `/home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl`): all three arms ran all three conditions at 15,943 tokens, and every expected field is present.
+- One-item GPU smoke (`results/jobs/*smoke.log`; its rows are in `/data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl`): all three arms ran all three conditions at 15,943 tokens, and every expected field is present.
   - fp16 answered verbosely on 2 of 3 conditions, so the parser scored them wrong (exact = 0). Sanity check (a) at 400 items and gate G0 will decide whether this matters. I did not change the locked probe.
 - Self-test of the analysis script (CPU, `results/logs/selftest_f.txt`): passed. A planted R−S of +0.15 met the win rows, and a planted null met the kill row.
 
@@ -28,7 +28,7 @@ Each job is `python -m rloop --root <rloop> job --exp E-0027 --name <arm> -- bas
 
 ## Deviations
 - None from the prereg so far.
-- The `--plan-only` run and the smoke run used `--smoke`/`--n 1`, with outputs in `/home/leesangjun/SSD/SJ/actquant_rloop/T14/`.
+- The `--plan-only` run and the smoke run used `--smoke`/`--n 1`, with outputs in `/data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/`.
 
 ## Final results (outcome I: gate G0 failed; the lean arms were not extended past the 30-item pilot)
 All jobs finished with rc 0 (`results/jobs.jsonl`). Gate output is in `results/logs/gate.json` and the diagnostic is in `results/logs/g0_diagnostic.txt`.

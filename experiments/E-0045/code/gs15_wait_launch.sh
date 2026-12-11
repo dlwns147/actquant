@@ -3,7 +3,7 @@
 # 5 min, one ssh call each), then push code/ + search_tf5 and launch E-0045-cd-gs15-tf5 (chunk_diag.py, new stack, both
 # models, 16K) with tools/gs15/run.sh; appends the launch / submitted lines to jobs.jsonl and exits.
 set -u
-P=/home1/leesangjun/SJ/actquant/rloop; E=E-0045; RID=E-0045-cd-gs15-tf5; J=$P/experiments/$E/jobs.jsonl
+P=/login2-data/leesangjun/SJ/actquant/rloop; E=E-0045; RID=E-0045-cd-gs15-tf5; J=$P/experiments/$E/jobs.jsonl
 EC=/NAS/SJ/actquant/rloop/experiments/$E
 CMD="rc=0; for m in llama qwen3; do LC_HF=/SSD/actquant_rloop/models python3 -u $EC/code/chunk_diag.py --model \$m --out $EC/results/chunkdiag/gs15_tf5 --inputs $EC/results/longctx/inputs || rc=1; done; (exit \$rc)"
 cd $P || exit 1

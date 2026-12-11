@@ -28,7 +28,7 @@ ap.add_argument('--shard', type=int, default=0); ap.add_argument('--nshard', typ
 ap.add_argument('--task', default=None); ap.add_argument('--res', default=None)
 a = ap.parse_args()
 T0 = time.time()
-EXP_HOST = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038'
+EXP_HOST = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0038'
 RES = a.res or (('/NAS/SJ/actquant/rloop/experiments/E-0038/results') if os.path.isdir('/NAS/SJ/actquant') else EXP_HOST + '/results')
 E22 = RES.replace('E-0038', 'E-0022')
 MP = '/SSD/huggingface/Qwen/Qwen3-8B'; AWQ = 'save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16'

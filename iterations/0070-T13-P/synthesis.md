@@ -86,9 +86,9 @@ Use measured paired score variability to estimate how many independent questions
 - Code change: new
 - Depends on: none
 - Size: Reuse the audited baseline summary for 100 independent paired question clusters per task across six tasks, two caps and one greedy run per allocation. The draft reports paired task standard deviations ranging from 0 to 30.2 percentage points in that comparison. Plan for a true two-point lead over a comparator at each cap, and bracket uncertainty about transfer to a new method by using the measured variance and twice that variance. No new observations are collected.
-- Inputs: `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json`, the verified path to the audited intact grid-versus-knapsack comparison summary.
+- Inputs: `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json`, the verified path to the audited intact grid-versus-knapsack comparison summary.
 - Start from: none
-- One-item command: `python3 -c 'import json; p="/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json"; r=json.load(open(p))["tasks"][0]; assert r["n_pairs"]==100 and 0<=r["paired_sd"]<=2; print(json.dumps({k:r[k] for k in ("budget","task","n_pairs","paired_sd")}))'`
+- One-item command: `python3 -c 'import json; p="/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json"; r=json.load(open(p))["tasks"][0]; assert r["n_pairs"]==100 and 0<=r["paired_sd"]<=2; print(json.dumps({k:r[k] for k in ("budget","task","n_pairs","paired_sd")}))'`
 - Expected fields: `budget`, `task`, `n_pairs`, `paired_sd`. The standard deviation is in score units on the 0–1 scale. Convert to percentage points for planning.
 - Question: Under the measured paired variance and a higher-variance scenario, how many paired clusters per task would a future trial need to reliably detect a true two-point lead at both caps against both intact baselines?
 

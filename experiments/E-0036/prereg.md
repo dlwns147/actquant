@@ -8,14 +8,14 @@
 - Depends on: none
 - Size: 16 gov_report documents (at least 8,256 tokens, shuffle seed 1), 36 layers, 64 continuation queries each, scored one by one with causal access. Choices are frozen on 8 documents and scored on 8. Per-layer error noise is expected at a few percent [SPEC], so the 10% win and 3% kill thresholds are separated by roughly 2 SE of a pooled cell. A 1,000-resample paired document bootstrap gives the interval.
 - Inputs (existence NOT verified from this shell; the one-item run lists each first, and a miss means outcome I):
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv`
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/`
-  - `/home1/leesangjun/SJ/actquant/search/config/qwen3.json`
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv`
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/`
+  - `/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json`
   - container-local `/SSD/huggingface/Qwen/Qwen3-8B`
   - HF dataset `launch/gov_report`, test split
   - the repository's modeled cache-byte function in `model/KIVICache.py`
 - Start from: `tests/rot_layer_probe.py`; new file `tests/rloop/thinkq_noise_probe.py`. It replays `KIVIFakeCache` (old-key slice for moments, sink alignment, full-precision recent keys and values, per-query causal access).
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz"`
 - Expected fields: per (doc, layer, kbits ∈ {2,3,4,16}, p ∈ {0,16,32,48,64}, final_mask ∈ {on, off}): `err`, `sig`, `bytes`; plus `sanity_fp_p0_err`, `parity_mask_match`, `parity_key_maxabs`, `parity_out_relerr` at the first and final scored positions.
 - Question (one sentence): Does a frozen joint bit-and-depth choice beat a depth-from-4-bit policy at the same byte cap, and lose that advantage when the final mask is off?
 

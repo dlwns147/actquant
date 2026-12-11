@@ -87,7 +87,7 @@ Non-blocking items addressed:
 ## Commands
 Run from the repository root.
 - `JOB` stands for `.venv/bin/python -m rloop --root <repo> job --exp E-0002`.
-- `CJ` stands for `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh`, which runs inside docker image `actquant:260518`.
+- `CJ` stands for `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh`, which runs inside docker image `actquant:260518`.
 - `PIP` stands for `pip install -q --no-deps` of the `huggingface_hub-0.30.2` and `transformers-4.51.3` wheels.
 ```
 JOB -- CJ 'PIP && python3 -u tests/rloop/e0002_score.py --rows finals:13 --limit 1 --out save/rloop_e0002/smoke_finals13.jsonl'   # smoke

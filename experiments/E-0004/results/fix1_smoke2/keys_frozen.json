@@ -1,7 +1,7 @@
 {
  "n_instances": 4329,
  "notes": {},
- "cluster_map": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json",
+ "cluster_map": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json",
  "rule": "HELMET: E-0001 round1 cluster_map hash -> family|normalized query (TREC coarse/fine share family trec); LongBench trec/triviaqa: family|normalized question (joins HELMET same-family questions); samsum: samsum|normalized dialogue; doc tasks (qasper qmsum multi_news lcc repobench-p): question within its source document; document key = sha256(context) for doc tasks only; HELMET has no single source document (KILT prompts hold many passages, json_kv synthetic) -> document sensitivity uses query key there",
  "keys": {
   "H:json_kv|c915373e0c7f379c36344e20f89d0a1b7b89923b832864f46f0c110c4abe85d8": [

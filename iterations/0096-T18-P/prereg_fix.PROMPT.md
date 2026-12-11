@@ -17,9 +17,9 @@ The engine cannot queue these preregistrations as written. Re-emit **every** `~~
 - Depends on: none
 - Size: 16 gov_report documents (8,192-token context) × 36 layers × 8 KV heads; 64 continuation and 64 copy query positions per document. The probe is split 8 / 8: depths and query moments come from documents 0-7, evaluation is on documents 8-15. Noise is estimated by a paired document bootstrap (expected a few percent per ratio [SPEC]), so the 10% layer threshold is about 2 SE. The layer-count thresholds (≥ 12 win, ≤ 3 kill of 36) are far apart. Win 1.15 and kill 1.03 on the mask ratio are separated by about 3 SE.
 - Inputs:
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, used for weights only)
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
-  - `/home1/leesangjun/SJ/actquant/search/config/qwen3.json`
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, used for weights only)
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
+  - `/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json`
   - container-local `/SSD/huggingface/Qwen/Qwen3-8B` (the path `tests/rot_layer_probe.py` uses; availability confirmed at the smoke test)
   - HF dataset `launch/gov_report` test split, as in `tests/rot_layer_probe.py`
 - Start from: `tests/rot_layer_probe.py` (evaluator setup, rotation enable, post-o_proj error). New file `tests/rloop/thinkq_probe.py` that:
@@ -30,7 +30,7 @@ The engine cannot queue these preregistrations as written. Re-emit **every** `~~
   5. builds the transferred mask from per-layer per-KV-head query second moments pooled on documents 0-7 (positions 8192-8256 of both sequences), combined with the new document's key second moments;
   6. evaluates attention causally over the available prefix for positions 8192-8256;
   7. also records a same-query oracle mask as an ungated ceiling.
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_thinkq_onecheck.npz"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_thinkq_onecheck.npz"`
 - Expected fields: per (doc, layer, query_set ∈ {cont, copy}, kbits ∈ {2, 3, 4, 16}, p ∈ {0, 16, 32, 48, 64}, mask ∈ {window, transferred, oracle}, final_mask ∈ {on, off}): `err` (squared post-o_proj output error vs unpruned FP16 K/V), `sig` (reference output energy); plus sanity scalars `sanity_fp_p0_err` and `parity_mask_match`, `parity_key_maxabs`, `parity_out_relerr`.
 - Question: Does pruning lower 2-bit key attention error through the final mask, and does a transferred-query mask beat the prompt-tail mask?
 

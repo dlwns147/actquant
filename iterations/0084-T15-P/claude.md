@@ -13,7 +13,7 @@ I preregistered one cheap L40S probe that separates all three: about 10 GPU-hour
 
 Confidence: the mechanism is textbook arithmetic and is reported in a verified paper. Whether it matters at Qwen3's target budgets is unknown, and the prior for a full ranking reversal is modest (about 25%).
 
-**Access caveat.** This session could not list `/home1/leesangjun/SJ/actquant/...` because the sandbox blocks it. The code paths and input paths below come from the project record and are **not verified** by me. The engine's input check must confirm them.
+**Access caveat.** This session could not list `/login2-data/leesangjun/SJ/actquant/...` because the sandbox blocks it. The code paths and input paths below come from the project record and are **not verified** by me. The engine's input check must confirm them.
 
 ---
 
@@ -138,7 +138,7 @@ arXiv:2502.15075,"Quantize What Counts: More for Keys, Less for Values","LLM KV 
 - Depends on: none
 - Size: 100 fresh synthetic json_kv-style prompts at 16,384 tokens, each scored in both conditions, so 100 independent paired items. No stored per-item SD exists for this contrast. For reference, on archived json_kv at 4.548 GiB the s0le and knapsack gold-span log-probabilities differ by about 4 nats (G-0143). Assuming a per-item SD of the double difference of at most 2 nats, the SE at n = 100 is about 0.2 nat, so the win threshold (1.0 nat, about 5 SE) and the kill threshold (0.25 nat) are separable. Pre-stated extension: if the SD over the first 10 items exceeds 3.5 nats, run 200 items instead (same rule).
 - Inputs (NOT verified by listing; the session sandbox could not read the repository):
-  - Qwen3-8B checkpoint and the AWQ table used by the arms under `/home1/leesangjun/SJ/actquant/search/save/awq_table/` (any arm's `archs.csv` loader);
+  - Qwen3-8B checkpoint and the AWQ table used by the arms under `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/` (any arm's `archs.csv` loader);
   - `search/model/KIVICache.py`, `search/model/kivi_utils.py`, `search/quant/kivi_utils/new_pack.py`, `search/model/kv_rotation.py`;
   - the json_kv prompt generator in `search/utils/helmet.py` (new seed, disjoint from all verdict manifests).
   - No archived results are read.
@@ -252,7 +252,7 @@ report mean shift per arm, double difference key_lean vs key_rich (bootstrap 95%
 - Code change: small (new CPU script under `tests/rloop/`; frozen task parsers reused)
 - Depends on: none
 - Size: all eligible archived units. These are the 1,602 failed json_kv outputs over 40 draws (C-0106), and the draw-only KILT cap hits (250 and 136 net-loss items at 5.155 and 5.762 GiB per the C-0107 recount). A census, not a sample; existence claims need only one verified case.
-- Inputs (path from the project record; NOT verified by listing in this session): E-0022 results directory `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/` (per-item generated outputs, prompts or prompt hashes), and the frozen HELMET scorers in `search/utils/helmet.py`.
+- Inputs (path from the project record; NOT verified by listing in this session): E-0022 results directory `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/` (per-item generated outputs, prompts or prompt hashes), and the frozen HELMET scorers in `search/utils/helmet.py`.
 - Start from: the C-0107 prompt-aligned recount script of E-0022, if present in `tests/rloop/`; otherwise new.
 - One-item command: none
 - Expected fields:

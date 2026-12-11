@@ -9,9 +9,9 @@ The script joins archived per-item outputs of three arms (FP16, knapsack, `s0le`
 
 Command (from the repository root, through the job recorder):
 ```
-/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0014 --gpus 0 \
-  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \
-  "python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/full_r1 10000"
+/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0014 --gpus 0 \
+  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh \
+  "python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/full_r1 10000"
 ```
 Figure: `python3 code/figs.py results/full_r1/results.json` (from the experiment directory).
 

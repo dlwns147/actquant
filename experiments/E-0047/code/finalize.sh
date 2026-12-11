@@ -3,7 +3,7 @@
 # (stdlib-only JSON pass, seconds), and write results/finalize.done with the run ids used. Refuses while a run is
 # missing its rows.
 set -u -o pipefail
-P=/home1/leesangjun/SJ/actquant/rloop; E=E-0047; R=$P/experiments/$E/results
+P=/login2-data/leesangjun/SJ/actquant/rloop; E=E-0047; R=$P/experiments/$E/results
 cd $P || exit 1
 bash tools/gs15/pull.sh $E || exit 1
 need=("$R/c0145_Qwen3.5-4B/sel_summary.json" "$R/c0145_Qwen3.5-4B/main_rows_a0of1.jsonl" "$R/c0145_Qwen3.5-4B/main_rows_b0of1.jsonl"

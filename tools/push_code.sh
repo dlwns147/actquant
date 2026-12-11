@@ -1,7 +1,7 @@
 #!/bin/bash
 # Push search_tf5 (the tf5-stack code, untracked in actquant) to branch search-tf5 with a private index (main untouched).
 set -e
-cd /home1/leesangjun/SJ/actquant
+cd /login2-data/leesangjun/SJ/actquant
 export GIT_INDEX_FILE=$(mktemp -u /tmp/aqrl_tf5_index.XXXX); trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 git add -A search_tf5 2>/dev/null
 TREE=$(git write-tree --prefix=search_tf5/)

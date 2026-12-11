@@ -5,7 +5,7 @@ The replay ran on one logged Qwen3-8B compression search (200 batches of 50 prop
 **Question.** Does allocation coverage (C-0126: pooled allocation-distance coverage improves gain recovery) recover at least 10 percentage points (pp) more of the available calibration gain than the strongest equal-count rival, in both the overall and the late (rounds 100–200) pooled slices, after any single-round deletion?
 
 ## What was run
-- **Runner:** `/home1/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py` (new file, outside the experiment directory). It is a CPU-only replay. Memory comes from `utils.func.compute_memory` with these settings: weight group 128, 16,384-token context, residual 128, ThinK residual 32, attention sink 8.
+- **Runner:** `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py` (new file, outside the experiment directory). It is a CPU-only replay. Memory comes from `utils.func.compute_memory` with these settings: weight group 128, 16,384-token context, residual 128, ThinK residual 32, attention sink 8.
 - **Policies, 25 of 50 rows per batch:**
   - `allocation_cover`: the claimed policy, greedy max-min normalized Hamming coverage across the caps each row fits.
   - `gib_cover`: the same algorithm with absolute GiB distance.
@@ -14,8 +14,8 @@ The replay ran on one logged Qwen3-8B compression search (200 batches of 50 prop
   - `score_rank`: ranks rows by the mean calibration score of the nearest earlier rows by Hamming distance.
 
   The comparison point is the full batch of 50. Recovered gain for one cap and round is (I − min(I, J_s))/I, where I is the entering incumbent score and J_s is the best feasible selected score. Pooled recovery is summed recovered gain divided by summed full-batch gain, × 100.
-- **Commands** (from `/home1/leesangjun/SJ/actquant/rloop`):
-  - Smoke: `python -m rloop job --exp E-0034 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/pooled_feasible_cover_replay.py --round 1"` → `results/smoke_round1/`
+- **Commands** (from `/login2-data/leesangjun/SJ/actquant/rloop`):
+  - Smoke: `python -m rloop job --exp E-0034 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/pooled_feasible_cover_replay.py --round 1"` → `results/smoke_round1/`
   - Full: the same command with `--all-rounds` → `results/` (Slurm job 1718273, rc 0, 232 s wall, 49.8 s of compute).
   - Post-processing: `python3 experiments/E-0034/code/finalize.py`, which reads `results/summary.json` and writes `metrics.json`, `per_unit.jsonl` and the figures.
 - **Environment:** Slurm `cpu-max10` partition, host n4, no GPU, git b6866a6. Input SHA-256 hashes are in `results/jobs.jsonl`.
@@ -64,7 +64,7 @@ Raw data:
 3. **Precheck unit count.** The precheck reports that each indicator has 1 unit, against "520" taken from the prereg's Size line. The prereg defines one search trace, and its indicators are single pooled values, so there is exactly one unit; 520 is the number of seed evaluations. I did not add artificial units. The per-deletion advantages are in `per_unit.jsonl`.
 
 ## Changed files outside the experiment
-- `/home1/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py` (new)
+- `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py` (new)
 
 ## Fix round 1 (precheck: indicators have 1 unit, Size line says 520)
 No rerun and no change to results. The registered design is one search trace (Size: "One independent search trace, with 520 seed evaluations and 200 batches"). Each of the three decision indicators is a single pooled value by the prereg's own definition, so 1 unit is the registered size. The 520 counts seed evaluations, which are sanity-checked (`seed_rows_520`: true) but are not units of the indicators. I did not pad `metrics.json` with artificial units. This is reported as deviation 3 above. The finer-grained evidence is in `results/per_unit.jsonl`: 39 overall and 13 late deletion rows, plus per-policy pooled recoveries.

@@ -1,4 +1,4 @@
-"""Verbatim copy of hqq/core/bitpack.py BitPack.pack_3bit_32 / unpack_3bit_32 (/home1/leesangjun/SJ/hqq, D-038 reference),
+"""Verbatim copy of hqq/core/bitpack.py BitPack.pack_3bit_32 / unpack_3bit_32 (/login2-data/leesangjun/SJ/hqq, D-038 reference),
 used only by the E-0051 unit test to check code/packed3.pack3 bit for bit."""
 import numpy as np
 import torch

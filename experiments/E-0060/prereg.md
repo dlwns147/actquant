@@ -7,7 +7,7 @@
   E-0051 showed decode-path changes alter 20-30% of generated json items at equal accuracy, so item-level ground truth may
   not transfer across stacks. Unchecked so far: only one gold log-prob was re-measured (L40S, CHARTER §4).
 - Parent: none (engineering; user 12-09 "transformer는 탐색 및 실험 결과들을 다시 찍어봐야 하나?", PI: anchor check first, D-052)
-- Premises: stored outputs exist under /home1/leesangjun/SJ/actquant/search/save/awq_table/*/m_helmet200_a100 and m_lb16k_a100
+- Premises: stored outputs exist under /login2-data/leesangjun/SJ/actquant/search/save/awq_table/*/m_helmet200_a100 and m_lb16k_a100
   on the login node (ssh ai_cluster_23, as E-0053 read them); configs as in experiments/E-0051/results/inputs/cfgs.json
 - Strongest comparator: n/a (engineering)
 - Estimand: per task x configuration, gs15 accuracy minus stored accuracy, and the per-item agreement rate (same correct / wrong)

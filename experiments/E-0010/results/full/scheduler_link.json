@@ -4,8 +4,8 @@
   "name": "20261203-045959_2677fe_cpu_job",
   "cmd": [
    "bash",
-   "/home1/leesangjun/sbatch/actquant/cpu_job.sh",
-   "python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full"
+   "/login2-data/leesangjun/sbatch/actquant/cpu_job.sh",
+   "python3 -u tests/rloop/e0010_panel_memory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full"
   ],
   "executor": "slurm",
   "gpus": 0,

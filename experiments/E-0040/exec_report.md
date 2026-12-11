@@ -13,7 +13,7 @@ earlier than the fastest comparator?
 
 ## What was run
 - Script (new, outside the experiment dir as the prereg's one-item command requires):
-  `/home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py` (identical copy: `code/deployment_cap_gain_replay.py`).
+  `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py` (identical copy: `code/deployment_cap_gain_replay.py`).
   Output post-processing: `code/make_outputs.py`. Input inspection: `code/inspect_inputs.py`.
 - Policies per round, all locked before the round's scores are revealed. Every policy sees the same prior rows, entering incumbents and forecast.
   The forecast is the mean score of the prior rows at minimum Hamming distance over per-layer settings.
@@ -31,12 +31,12 @@ earlier than the fastest comparator?
 - Timing: the cumulative number of shortlisted evaluations (Σ k) at the end of the first round whose shortlist contains a row at or below the target.
   The total replay cost is H = 4975 (Llama) and H = 5000 (Qwen) evaluations.
 
-## Commands (from `/home1/leesangjun/SJ/actquant/rloop`)
+## Commands (from `/login2-data/leesangjun/SJ/actquant/rloop`)
 ```
 python3 -m rloop --root . job --exp E-0040 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- \
-  bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive qwen-genome --round 1 --smoke"
+  bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive qwen-genome --round 1 --smoke"
 python3 -m rloop --root . job --exp E-0040 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- \
-  bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive all"
+  bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive all"
 python3 experiments/E-0040/code/make_outputs.py experiments/E-0040/results
 ```
 Environment: Slurm CPU partition, 0 GPUs. The full replay took 104.9 s of wall time (`results/summary.json` runtime_s).
@@ -99,5 +99,5 @@ Raw outputs: `results/hits_<archive>.csv` (hit flag, cumulative evaluations and 
    with `decision_withheld: 1`. The outcome matches the prereg's "uninformative cell → keep hypothesized" row.
 
 ## Files changed outside the experiment directory
-- `/home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py` (new)
-- `/home1/leesangjun/SJ/actquant/search/PROJECT.md` (one dated pointer line, as the operations directive requires)
+- `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py` (new)
+- `/login2-data/leesangjun/SJ/actquant/search/PROJECT.md` (one dated pointer line, as the operations directive requires)

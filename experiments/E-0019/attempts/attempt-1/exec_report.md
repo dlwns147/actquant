@@ -29,14 +29,14 @@ At 5.155 and 5.762 GiB, does the knapsack configuration have lower error than `s
   - Analysis: `code/analyze.py`.
   - Figures: `code/figs.py`.
 
-## Commands (from `/home1/leesangjun/SJ/actquant/rloop`)
+## Commands (from `/login2-data/leesangjun/SJ/actquant/rloop`)
 ```
 JOB="/usr/bin/python3 -m rloop --root $PWD job --exp E-0019"; E=$PWD/experiments/E-0019
 PIP="pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl"
 # smoke (1 held-out document, FP16 + knapsack 5.155):
-$JOB --name e0019smoke --slurm=--partition=L40S --slurm=--qos=normal -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "$PIP && python3 -u tests/rloop/e0019_probe.py --docset heldout --arms fp16,knap:5.155 --ndoc 1 --out $E/results/smoke --freeze $E/results/frozen_docs.json"
+$JOB --name e0019smoke --slurm=--partition=L40S --slurm=--qos=normal -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "$PIP && python3 -u tests/rloop/e0019_probe.py --docset heldout --arms fp16,knap:5.155 --ndoc 1 --out $E/results/smoke --freeze $E/results/frozen_docs.json"
 # full, DS in heldout selection:
-$JOB --name e0019_$DS --slurm=--partition=L40S --slurm=--qos=normal -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "$PIP && python3 -u tests/rloop/e0019_probe.py --docset $DS --arms fp16,knap:4.548,s0le:4.548,knap:5.155,s0le:5.155,knap:5.357,s0le:5.357,knap:5.762,s0le:5.762 --out $E/results/raw --freeze $E/results/frozen_docs.json"
+$JOB --name e0019_$DS --slurm=--partition=L40S --slurm=--qos=normal -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "$PIP && python3 -u tests/rloop/e0019_probe.py --docset $DS --arms fp16,knap:4.548,s0le:4.548,knap:5.155,s0le:5.155,knap:5.357,s0le:5.357,knap:5.762,s0le:5.762 --out $E/results/raw --freeze $E/results/frozen_docs.json"
 # analysis (CPU, ~2 min) and figures:
 python3 $E/code/analyze.py $E/results && python3 $E/code/figs.py $E/results
 ```

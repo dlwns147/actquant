@@ -10,7 +10,7 @@ Under the measured paired variance and a doubled-variance scenario, how many pai
   SE_b(n) = sqrt(sum_t s_bt^2 / (36 n)) and the smallest integer n with 2 / SE_b(n) >= z_0.9875 + z_0.95 (= 2.2414 + 1.6449). That condition is SE <= 0.5146 pp. Familywise one-sided alpha is 0.05, split over 4 contrasts, with miss probability 0.05 per contrast (union bound: at least 80% joint power).
 - Variance scenarios: the measured s^2 and 2·s^2. The archived grid-vs-knapsack variance at each cap is the planning reference for all four future contrasts (method vs grid and method vs knapsack at each cap).
 - Command, from the repository root:
-  `/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0024 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0024/code/size.py"`
+  `/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0024 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0024/code/size.py"`
 - Environment: SLURM CPU partition cpu-max10, python3 standard library (`statistics.NormalDist`) and matplotlib for the figure. GPU-hours: 0.
 
 ## Checks
@@ -47,4 +47,4 @@ Figure: `results/figures/sizing.png` (listed in `results/figures.yaml`).
 - This report does not check the counts against supply, because the prereg names no fresh-item manifest as an input.
 
 ## Changed files outside the experiment
-- `/home1/leesangjun/SJ/actquant/search/PROJECT.md`: one dated pointer line, as the standing operations directive requires.
+- `/login2-data/leesangjun/SJ/actquant/search/PROJECT.md`: one dated pointer line, as the standing operations directive requires.

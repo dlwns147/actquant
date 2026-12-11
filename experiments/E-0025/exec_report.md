@@ -5,7 +5,7 @@ E-0025 is a CPU-only re-analysis of outputs E-0022 had already stored. E-0022 wa
 **Question.** At 5.762 GiB, does picking a separate allocation per task give a held-out six-task advantage of at least 2 pp over picking one common allocation from the same pool?
 
 ## What was run
-- Code (new, outside the experiment dir per the directives): `/home1/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py`. Figures: `experiments/E-0025/code/make_figures.py`.
+- Code (new, outside the experiment dir per the directives): `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py`. Figures: `experiments/E-0025/code/make_figures.py`.
 - Inputs (read only): `E-0022/audit.json` (pass: true), `E-0022/results/panel/{panel_items.jsonl,prompt_sha256.json}` (600 rows: 6 tasks × 100 clusters), `E-0022/results/draws/draws_band_{5.155,5.762}.json` (20 draws each), and `E-0022/results/p1/{band_*_NN,knap7,knap13}.jsonl` (42 arms × 600 rows, all complete).
 - Checks applied to every arm before any score was read: no missing, duplicate or unexpected rows; arm identity (`cfg`) matches the manifest name; prompt hash matches the panel; the gold-answer hash matches the panel; the same scoring metric per task as knap13; scores lie in [0, 1]; a single `memory_bytes` per arm that equals the manifest and is ≤ the cap (5,535,139,102 B and 6,186,900,389 B); clusters are disjoint across tasks. All passed.
 - Split: key `task|cluster`, sorted by sha256(`T13-73|task|cluster`). The first 50 per task are selection and the remaining 50 are held-out. The same split is used for all arms and both caps.
@@ -13,7 +13,7 @@ E-0025 is a CPU-only re-analysis of outputs E-0022 had already stored. E-0022 wa
 - Interval: var = Σ_t s_t²/(36·50), where s_t² is the paired per-cluster variance. Welch–Satterthwaite df, two-sided 95% t interval. WIN if lower ≥ +2 pp, KILL if upper < +2 pp, otherwise HOLD.
 - Baselines: the common allocation is the rival. Intact knapsack (knap7 at 5.155 GiB, knap13 at 5.762 GiB) is a measured comparator only.
 
-Commands (run from the repository root; each wrapped as `python -m rloop job --exp E-0025 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`):
+Commands (run from the repository root; each wrapped as `python -m rloop job --exp E-0025 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`):
 1. One-item check and self-test: `python3 -u tests/rloop/task_tradeoff_split.py --selftest --out <E-0025>/results --smoke-pair <E-0023>/results/runs/grid344/grid344.jsonl <E-0023>/results/runs/knap7/knap7.jsonl --task json_kv --limit 1`
 2. Full run: `python3 -u tests/rloop/task_tradeoff_split.py --selftest --run --e22 <E-0022> --out <E-0025>/results`
 3. Figures: `python3 -u /NAS/SJ/actquant/rloop/experiments/E-0025/code/make_figures.py /NAS/SJ/actquant/rloop/experiments/E-0025/results`
@@ -73,5 +73,5 @@ I changed only `code/make_figures.py` and reran it. The figures and `results/fig
 In the results table above, the selection-half intervals are likewise descriptive only. The fixed-choice calculation does not give post-selection coverage for them.
 
 ## Changed files outside the experiment
-- `/home1/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py` (new)
-- `/home1/leesangjun/SJ/actquant/search/PROJECT.md` (one dated pointer line, as the directives require)
+- `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py` (new)
+- `/login2-data/leesangjun/SJ/actquant/search/PROJECT.md` (one dated pointer line, as the directives require)

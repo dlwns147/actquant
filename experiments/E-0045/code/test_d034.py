@@ -17,7 +17,7 @@ Q-006 YaRN (both venvs; 4.x documents the unchanged old-stack behaviour):
 import argparse, json, math, os, re, sys, traceback
 from types import SimpleNamespace
 
-SEARCH = '/home1/leesangjun/SJ/actquant/search_tf5'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search_tf5'
 sys.path.insert(0, SEARCH)
 ap = argparse.ArgumentParser(); ap.add_argument('--tag', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--tmp', required=True)
@@ -29,7 +29,7 @@ from transformers import AutoConfig, AutoModelForCausalLM
 torch.set_grad_enabled(False)
 TF5 = int(transformers.__version__.split('.')[0]) >= 5
 STACK = 'tf5' if TF5 else 'tf4'
-HF = '/home/leesangjun/SSD/huggingface'
+HF = '/data-store1/leesangjun/SSD/huggingface'
 MP = {'qwen3': f'{HF}/Qwen/Qwen3-8B', 'llama': f'{HF}/meta-llama/Llama-3.1-8B-Instruct'}
 R = {}
 

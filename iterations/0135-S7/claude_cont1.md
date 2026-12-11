@@ -22,7 +22,7 @@ deviations:
   - {what: "Cancelled submissions", registered: "n/a", ran: "Slurm jobs 1718751 and 1719454 cancelled while pending; engine adopted 1.25 GPU-h record for 1719454, mostly queue wait", affects_decision: false}
   - {what: "Analysis execution", registered: "job command", ran: "code/analyze.py ran locally on CPU (post-processing only)", affects_decision: false}
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
 summary: "Fixed probe (shared scoring/parity path) on 16 docs x 36 layers: held-out joint gain 0.545 mask on, 0.538 mask off (8 docs, 1 run); sanity a/b/c pass, 144/144 parity out_relerr 0; precheck OK."
 ```
 

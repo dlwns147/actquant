@@ -18,7 +18,7 @@
   - `tests/rloop/e0013_frame.py`
   - `/NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl` and `/NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl`
 - Start from: `tests/rloop/e0012_shuffle.py` (evaluator setup, `ev.sample(arch)`, cache-path forward under `torch.no_grad`). Replace `gen_prompt` with the UUID record generator. Replace the one-token `answer()` with greedy decoding of at most 48 new tokens plus a teacher-forced gold-span log-probability. Add `--arm fp16|W_lean|KVq_lean`.
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py --arm all --n 1 --smoke --check-inputs --out /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py --arm all --n 1 --smoke --check-inputs --out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"`
   - It must check input paths, then emit all three conditions for one seeded item in each of the three arms.
   - It asserts equal token length across conditions, slot offsets, and the parser on a known and a corrupted UUID.
   - It asserts that prompt plus up to 48 generated tokens fits 16,384 total tokens.

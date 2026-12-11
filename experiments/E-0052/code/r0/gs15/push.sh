@@ -4,8 +4,8 @@
 #   tree search | tree search_tf5     code tree(s) to send (default: search); save/, data_local/, out/, paper/, prev/,
 #                                     .git, __pycache__ and the kivi build/ / *.so / egg-info are left out (the image's kivi_gemv is used) (search_tf5/save stays a symlink to ../search/save)
 #   <path>                            a file or folder to send, written as the cluster or container sees it:
-#                                     /NAS/SJ/... or /home1/leesangjun/SJ/...      -> <E>/nas/...  (seen at /NAS/SJ/...)
-#                                     /SSD/... or /home/leesangjun/SSD/...         -> <E>/ssd/...  (seen at /SSD/..., read-only)
+#                                     /NAS/SJ/... or /login2-data/leesangjun/SJ/...      -> <E>/nas/...  (seen at /NAS/SJ/...)
+#                                     /SSD/... or /data-store1/leesangjun/SSD/...         -> <E>/ssd/...  (seen at /SSD/..., read-only)
 #                                     /SSD/huggingface/... is skipped (gs15 has its own copy, mounted read-only)
 #                                     search/save/... and /SSD/... inputs are kept once in /SSD/actquant_rloop/assets/
 #                                     (persistent, shared) and hard-linked into <E>/ (no second copy, no re-transfer)
@@ -38,12 +38,12 @@ for t in "${trees[@]}"; do
 done
 for p in "${inputs[@]}"; do
   case "$p" in
-    /SSD/huggingface/*|/home/leesangjun/SSD/huggingface/*) echo "skip $p (gs15 /SSD/huggingface)"; continue;;
+    /SSD/huggingface/*|/data-store1/leesangjun/SSD/huggingface/*) echo "skip $p (gs15 /SSD/huggingface)"; continue;;
     /NAS/SJ/*) rel=${p#/NAS/SJ/}; base=$SJ; dst=nas;;
-    /home1/leesangjun/SJ/*) rel=${p#/home1/leesangjun/SJ/}; base=$SJ; dst=nas;;
-    /SSD/*) rel=${p#/SSD/}; base=/home/leesangjun/SSD; dst=ssd;;
-    /home/leesangjun/SSD/*) rel=${p#/home/leesangjun/SSD/}; base=/home/leesangjun/SSD; dst=ssd;;
-    *) echo "input outside /NAS/SJ, /home1/leesangjun/SJ, /SSD: $p" >&2; exit 2;;
+    /login2-data/leesangjun/SJ/*) rel=${p#/login2-data/leesangjun/SJ/}; base=$SJ; dst=nas;;
+    /SSD/*) rel=${p#/SSD/}; base=/data-store1/leesangjun/SSD; dst=ssd;;
+    /data-store1/leesangjun/SSD/*) rel=${p#/data-store1/leesangjun/SSD/}; base=/data-store1/leesangjun/SSD; dst=ssd;;
+    *) echo "input outside /NAS/SJ, /login2-data/leesangjun/SJ, /SSD: $p" >&2; exit 2;;
   esac
   [ -e "$base/$rel" ] || { echo "missing input $base/$rel" >&2; exit 2; }
   if [ $dst = ssd ] || [[ "$rel" == actquant/search/save/* ]]; then

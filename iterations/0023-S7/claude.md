@@ -27,8 +27,8 @@ deviations:
   - "Knapsack archs.csv has no stored memory; its reported bytes are the project formula utils.func.compute_memory (n_token 16384, residual 128, sink 8)."
   - "FP16 exclusive-win counts not computed (no FP16 HELMET-200 / LongBench-16K outputs archived); stop diagnostic unresolved (no stop record in stored rows). Both marked inconclusive."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0010_panel_memory.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended per directives)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0010_panel_memory.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended per directives)
 summary: "Six-minus-eight panel-difference 95% interval covers 0 at both targets (5.155: -0.03 [-1.46,+1.38]; 5.762: -0.31 [-1.35,+0.74]); memory recount discrepancies all <0.13% of budget, 0 qualifying configurations."
 ```
 

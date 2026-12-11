@@ -21,7 +21,7 @@ deviations:
     ran: "top 8 edges with distinct endpoints; per edge the partner pair with the smallest canonical arch hash"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/t13_dependency_poc.py (new file)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/t13_dependency_poc.py (new file)
 summary: "Menu, fresh panel and all 1914 edge traces done (8 x 0.265 GPU-h); rank/objective/lock job running, then 12 A100 verdict jobs and analysis via code/driver.sh."
 ```
 

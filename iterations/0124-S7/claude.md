@@ -31,9 +31,9 @@ deviations:
     ran: "Guard failed (0 discordant pairs at every target cap), so no 0/1 written, as the prereg requires"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended before anchor)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended before anchor)
 summary: "0 matched pairs in 798 round-cap opportunities (Llama 199 rounds, Qwen3 200 rounds, caps 5.155 and 5.762 GiB): no within-cap child is one edit from either incumbent; sanity and integrity checks pass; decision indicators withheld (sparse-match outcome)"
 ```
 

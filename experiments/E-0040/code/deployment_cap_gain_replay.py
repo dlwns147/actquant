@@ -23,7 +23,7 @@ except Exception:
 sys.path.insert(0, '.')
 from utils.func import compute_memory
 
-ROOT = '/home1/leesangjun/SJ/actquant/search'
+ROOT = '/login2-data/leesangjun/SJ/actquant/search'
 ARCH = {
     'llama-moo4': dict(dir=f'{ROOT}/save/awq_table/bo3/Llama-3.1-8B-Instruct_eps_moo4_keep', cfg=f'{ROOT}/config/llama.json',
                        model='Llama-3.1-8B-Instruct', n_rounds_expected=199),
@@ -415,7 +415,7 @@ def main():
     ap.add_argument('--archive', default='all', choices=['all'] + list(ARCH))
     ap.add_argument('--round', type=int, default=None)
     ap.add_argument('--smoke', action='store_true')
-    ap.add_argument('--out', default='/home1/leesangjun/SJ/actquant/rloop/experiments/E-0040/results')
+    ap.add_argument('--out', default='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0040/results')
     a = ap.parse_args()
     out = os.path.join(a.out, f'smoke_{a.archive}_round{a.round}') if a.smoke else a.out
     os.makedirs(out, exist_ok=True)

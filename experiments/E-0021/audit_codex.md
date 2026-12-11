@@ -6,7 +6,7 @@ I inspected the regenerated image and its plotting script against the saved sele
 
 At 5.155 GiB, subtracting the selected architecture’s estimated memory from the cap gives 1,812,766 bytes of slack, while the archived pick exceeds the cap by 26,498,786 bytes. At 5.762 GiB, the corresponding values are 11,171,141 bytes of slack and a 25,903,195-byte overage. The 5.155 GiB replacement exceeds the cap by 308,194 bytes under the rotary-cache recount and by 6,053,858 bytes under the packed-word recount. Its feasibility therefore depends on the accounting convention. [OBS:experiment/results/selections.csv]
 
-The original Slurm log for job 1714686 records the replay command, passing known-answer tests, and the same metric counts as the saved results. The known-answer test chose 10,001 bytes under the historical rule and 9,999 bytes under the hard-cap rule for a 10,000-byte cap. The score-tie, exact-cap, and empty-set tests also passed. [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0021/results/jobs/20261204-031504_9bdde3_cpu_job.log] [OBS:experiment/results/jobs.jsonl]
+The original Slurm log for job 1714686 records the replay command, passing known-answer tests, and the same metric counts as the saved results. The known-answer test chose 10,001 bytes under the historical rule and 9,999 bytes under the hard-cap rule for a 10,000-byte cap. The score-tie, exact-cap, and empty-set tests also passed. [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0021/results/jobs/20261204-031504_9bdde3_cpu_job.log] [OBS:experiment/results/jobs.jsonl]
 
 ```verdict
 pass: true

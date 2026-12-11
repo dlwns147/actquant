@@ -1,7 +1,7 @@
 {
  "round": 1,
  "started": "2026-12-03T09:58:08",
- "script": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py",
+ "script": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py",
  "script_sha256": "69c59a5f71877fdfec90e2057901fcefd7b4b0f9ef0ee22a3dd237e2b33ba26d",
  "round0_script_sha256": "3dc4d9aaad5d414e0cf28dd69aaed192724c1482d5dbb8d4d860bdc65c583a2e",
  "slurm_job_id": null,

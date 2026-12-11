@@ -1,4 +1,4 @@
 # E-0045 longctx validation on gs15 (submit_longctx.sh gs15): the port tree only; models go to /SSD/actquant_rloop/models
 tree search_tf5
 # exec_8 chunk_diag.py: the 16K prompts (same ids as the grid)
-/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/inputs
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/inputs

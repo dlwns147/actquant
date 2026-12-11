@@ -1,7 +1,7 @@
 #!/bin/bash
 # launch_gs15.sh <run_id> <gpu_ids> "<python args after python3 -u /NAS/.../code/>" — jobs.jsonl launch line, run.sh, submitted line
 set -u
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 RID=$1; G=$2; ARGS=$3
 J=experiments/E-0048/jobs.jsonl
 REV=$(cd experiments/E-0048 && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)

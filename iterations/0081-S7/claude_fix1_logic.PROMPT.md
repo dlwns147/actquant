@@ -17,15 +17,15 @@ active_experiment: E-0025
 gpu_h_remaining: 1464.437
 human_language: en
 experiment_dir: experiments/E-0025
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0025 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0025
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/task_tradeoff_split.py
-  --selftest --smoke-pair /home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/runs/grid344/grid344.jsonl
-  /home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/runs/knap7/knap7.jsonl
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/task_tradeoff_split.py
+  --selftest --smoke-pair /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/runs/grid344/grid344.jsonl
+  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/runs/knap7/knap7.jsonl
   --task json_kv --limit 1"
 expected_fields: fixture_pass, task, cluster, input_sha256, both configuration names,
   original scores, paired difference in percentage points, generated-token counts

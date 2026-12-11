@@ -3,11 +3,11 @@
 # unstarted during the 12-07/08 cluster maintenance. Same commands, partitions and dependencies; run_id = old id + "-r2",
 # launch line carries "supersedes": <old run_id>.
 set -eu
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
 J=${E}/jobs.jsonl; L=${E}/results/logs; mkdir -p ${L} ${E}/results/check
 REV=$(cd ${E} && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
 WHEELS="pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl"
-OLDJ=/home1/leesangjun/sbatch/actquant/cpu_job.sh; NEWJ=/home1/leesangjun/sbatch/actquant/tf5_job.sh
+OLDJ=/login2-data/leesangjun/sbatch/actquant/cpu_job.sh; NEWJ=/login2-data/leesangjun/sbatch/actquant/tf5_job.sh
 now() { date +%Y-%m-%dT%H:%M:%S; }
 stamp_wrap() {
 	echo "s=\$(date +%s); echo START \$s \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; $2; rc=\$?; e=\$(date +%s); echo EXIT \$rc \$e; echo \"{\\\"run_id\\\": \\\"$1\\\", \\\"event\\\": \\\"end\\\", \\\"status\\\": \\\"\$([ \$rc = 0 ] && echo done || echo failed)\\\", \\\"rc\\\": \$rc, \\\"start\\\": \$s, \\\"end\\\": \$e}\" >> ${J}; exit \$rc"

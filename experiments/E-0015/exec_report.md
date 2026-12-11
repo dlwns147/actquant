@@ -43,10 +43,10 @@ Is the knapsack-minus-`s0le` shuffle-agreement difference in E-0012 carried by r
 
 ## Exact command (from the rloop repository root)
 ```
-.venv/bin/python -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0015 --gpus 0 \
+.venv/bin/python -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0015 --gpus 0 \
   --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- \
-  bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0015/code/e0015_decompose.py \
-  /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results /home1/leesangjun/SJ/actquant/rloop/experiments/E-0015/results"
+  bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0015/code/e0015_decompose.py \
+  /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0012/results /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0015/results"
 ```
 - **Run 1** (job `20261203-060718_b37044`, 85 s): the preregistered analysis.
 - **Run 2** (job `20261203-060941_739418`, 199 s): the same script plus one appended supplementary section. Its random draws come after all primary draws, and every primary entry of `decomposition.json` is identical to run 1, which is kept in `results/logs/decomposition_run1.json`.

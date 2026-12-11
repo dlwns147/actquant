@@ -12,7 +12,7 @@ results_dir: experiments/E-0037/results
 sanity_test_passed: false
 infeasible: false
 deviations: ["upstream layers use unquantized KV (clean per-layer inputs, quantized weights)", "16-bit treated as no quantization", "key group size 128 for all options", "byte cap = per-layer bytes of the 3-bit depth-0 option (undefined in prereg; taken from sibling E-0036)", "byte model from utils/func.py compute_memory (prereg named model/KIVICache.py, which has no such function)", "copy query = bigram (t-1,t) present in prompt", "window mask uses repo bf16 scorer; full/transferred use float32 moments", "one-item check submitted concurrently with full run because of queue wait; earlier pending attempt 1718800 cancelled"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new)"]
 summary: "Probe script written (was missing); one-item check (job 1718838) and full 16-doc run (job 1718839) submitted detached and pending; no results yet."
 ```
 

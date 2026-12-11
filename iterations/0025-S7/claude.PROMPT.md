@@ -228,8 +228,8 @@ experiment_queue:
   mine_pending: []
   room: 24
 experiment_dir: experiments/E-0012
-job_command: /home1/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root
-  /home1/leesangjun/SJ/actquant/rloop job --exp E-0012 --
+job_command: /login2-data/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root
+  /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0012 --
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
 ```

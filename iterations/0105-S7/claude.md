@@ -12,7 +12,7 @@ results_dir: experiments/E-0034/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["Smoke-test job wrapper was terminated by a 10-min shell timeout while the Slurm job sat in cpu_job.sh cleanup after the Python run had finished (6.6 s); its measured compute row may be missing from jobs.jsonl", "Uniform expectation computed as sum(w_k*(I-s_k))/I instead of (I-sum(w_k*s_k))/I after the smoke test, to remove a -2e-16 rounding artifact (mathematically identical)"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py (new)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py (new)"]
 summary: "Round-1 CPU smoke test passed all 22 sanity checks; full 200-round replay submitted detached as Slurm job 1718273."
 ```
 

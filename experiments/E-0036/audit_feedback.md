@@ -9,7 +9,7 @@ Last lines of the failed job log:
 ```
 RLOOP_PROVENANCE host=n86 cuda_visible=0 gpus=0, NVIDIA L40S
 __RLOOP_T0 1796359957
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1717990_28054: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz
 f33962fa5d164840dcc22a998d5c8bfab736e4835327f9a6344d03a9bcdd15b1
 [stage] /local-data/leesangjun/leesangjun_actquant_1717990_28054 (synced to /home1 every 10 min and at exit)

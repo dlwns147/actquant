@@ -4,7 +4,7 @@
 - Type: engineering + feasibility (PROCESS.md step 1, PARK -> feasibility). No result on either claim's contrast.
 - Gap: no code in this project runs a linear-attention / hybrid model, or quantizes a recurrent state; C-0145 and
   C-0146 (both gates PARK) need facts before a prereg.
-- Code change: new, in /home1/leesangjun/SJ/actquant/search_tf5 (model/tf5/hybrid/ or similar; 4.x files and
+- Code change: new, in /login2-data/leesangjun/SJ/actquant/search_tf5 (model/tf5/hybrid/ or similar; 4.x files and
   E-0045 / E-0048 files untouched; list every changed file).
 - Part A (stack): pick 1-2 hybrid models available in transformers 5.26 that fit one 96 GB GPU, preferring
   Qwen3.5-4B (GDN + attention; the gates' reference) and one Mamba-2 / attention hybrid if one fits (Nemotron-H /

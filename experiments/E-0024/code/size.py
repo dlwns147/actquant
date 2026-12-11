@@ -2,7 +2,7 @@
 import json, math, os, sys
 from statistics import NormalDist
 
-SRC = "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json"
+SRC = "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
 OUT = os.path.abspath(OUT)
 os.makedirs(os.path.join(OUT, "figures"), exist_ok=True)

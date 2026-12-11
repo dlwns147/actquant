@@ -1,6 +1,6 @@
 __RLOOP_T0 1796245152
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1702908_28333: python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/archive_e0012.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results && python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/analyze.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/e0012_inputs
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702908_28333: python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/archive_e0012.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0012/results /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results && python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/analyze.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/e0012_inputs
 4e2df8916df8e3120358acab5e871e74d3fbb36c71a1b5a5ff1fcd528508eefb
 [stage] /local-data/leesangjun/leesangjun_actquant_1702908_28333 (synced to /home1 every 10 min and at exit)
 207d6531b0eafbbbbe25f095a9c5b1313ca12c6f3a427cbab3f37c495979116a  manifest.json

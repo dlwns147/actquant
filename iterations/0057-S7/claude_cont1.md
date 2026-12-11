@@ -13,7 +13,7 @@ results_dir: experiments/E-0021/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["The first call's foreground job-command wrapper (sbatch --wait) was killed by the 10-min tool timeout during container cleanup of Slurm job 1714686; the engine later adopted the job (jobs.jsonl row: rc 0, 1027 s). That row records gpus 1 / gpu_h 0.285 by default, but the job ran on the CPU partition with --gpus 0 (actual GPU use 0).", "One-item check ran on the login node, as the prereg's one-item command specifies.", "Git provenance: picker script untracked, utils/func.py modified, config/qwen3.json untracked; the revision is identified only by current SHA-256 hashes (manifest + results/provenance_host.txt).", "Per the PI directives, added a one-line pointer to search/PROJECT.md."]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/grid_cap_replay.py (new)", "/home1/leesangjun/SJ/actquant/search/PROJECT.md (one-line pointer appended before anchor)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/grid_cap_replay.py (new)", "/login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one-line pointer appended before anchor)"]
 summary: "Historical grid rule reproduces 10/10 archived Qwen3-8B grid identities (scores and band counts too); 0/2 archived primary-cap picks fit memory<=cap, while the hard-cap rule finds eligible grid rows at all 12 caps (2/2 primary); 6 hard-cap picks become infeasible under at least one E-0010 recount convention."
 ```
 

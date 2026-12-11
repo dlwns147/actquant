@@ -1,6 +1,6 @@
 __RLOOP_T0 1796244069
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1702793_29289: python3 -u tests/rloop/e0002_analyze.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0002/results/analysis
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702793_29289: python3 -u tests/rloop/e0002_analyze.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0002/results/analysis
 4a5307a8b3bf535b1d37bd323b286b3298a3cbffb64a0a48ac3d4689eda0a5a1
 [stage] /local-data/leesangjun/leesangjun_actquant_1702793_29289 (synced to /home1 every 10 min and at exit)
 [fixtures] {"planted": {"pairwise_diff_maxerr": 2.4424906541753444e-15, "res_acc": 0.0, "kappa": 3.621132023271153e-31, "dauc_mean": 0.0, "passed": true}, "doubling": {"kappa": 1.0, "dauc_mean": 0.0, "offdiag_transitions": 0, "winners_same": true, "passed": true}, "binary_reversal": {"auc_before": 1.0, "auc_after": 0.0, "passed": true}, "all_passed": true}

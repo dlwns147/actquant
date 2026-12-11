@@ -11,9 +11,9 @@
 # Old per-run containers aqrl_<E>_<run_id> with files under /SSD/actquant_rloop/<E>/ (E-0050 / E-0051, before E-0052) are
 # still read by status / pull / clean (legacy branch); no new run starts that way.
 GS15_HOST=gs02-gs15
-GS15_SSH="ssh -F /home1/leesangjun/.ssh/origin.conf -o ConnectTimeout=20 -o BatchMode=yes"
+GS15_SSH="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ConnectTimeout=20 -o BatchMode=yes"
 # bulk transfers: no shared connection (a shared master starves the NLP pollers)
-GS15_RSYNC_SSH="ssh -F /home1/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=20 -o BatchMode=yes"
+GS15_RSYNC_SSH="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=20 -o BatchMode=yes"
 GS15_ROOT=/SSD/actquant_rloop        # legacy runs only (E-0050 / E-0051); D-042: nothing new goes there
 GS15_IMAGE_tf5=actquant:tf5-gs15     # torch 2.11.0 cu128, transformers 5.26.0, kivi_gemv sm_80..120 (docker/tf5/Dockerfile)
 GS15_IMAGE_tf4=actquant:tf4-gs15     # build_images.sh only; no tf4 runs (D-039 / D-040)
@@ -28,7 +28,7 @@ if [ -z "${GS15_IN_MAIN:-}" ]; then
   GS15_IN_MAIN=0
   [ -f /.dockerenv ] && ! command -v docker > /dev/null 2>&1 && [ -d $GS15_PROJ ] && GS15_IN_MAIN=1
 fi
-if [ "$GS15_IN_MAIN" = 1 ]; then PROJ=$GS15_PROJ; else PROJ=/home1/leesangjun/SJ/actquant/rloop; fi
+if [ "$GS15_IN_MAIN" = 1 ]; then PROJ=$GS15_PROJ; else PROJ=/login2-data/leesangjun/SJ/actquant/rloop; fi
 # onhost: bash script on stdin, run on the gs15 host (docker available). Not possible from inside aqrl_main.
 onhost() { if [ "$GS15_IN_MAIN" = 1 ]; then echo "onhost: not available inside $GS15_MAIN" >&2; return 9; fi
   $GS15_SSH $GS15_HOST bash -s "$@"; }

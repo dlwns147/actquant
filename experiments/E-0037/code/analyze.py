@@ -4,7 +4,7 @@ results/metrics.json, results/per_unit.jsonl, results/per_layer.csv, figures. CP
 import json, os, shutil, sys
 import numpy as np
 ED = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = f'{ED}/results'; RAW = f'{RES}/raw'
-SRCDIR = '/home1/leesangjun/SJ/actquant/search/save/rloop'
+SRCDIR = '/login2-data/leesangjun/SJ/actquant/search/save/rloop'
 os.makedirs(RAW, exist_ok=True); os.makedirs(f'{RES}/figures', exist_ok=True)
 for f in ('T18_mask_full.npz', 'T18_mask_onecheck.npz'):
     if os.path.exists(f'{SRCDIR}/{f}'): shutil.copy2(f'{SRCDIR}/{f}', f'{RAW}/{f}')

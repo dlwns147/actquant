@@ -1,6 +1,6 @@
 RLOOP_PROVENANCE host=n86 cuda_visible=0 gpus=0, NVIDIA L40S
 __RLOOP_T0 1796376180
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1721007_11272: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase trace --shard 2 --nshard 8
 0f63b1ea0f2108aa5fb922a5ee31c962a5861106efb964339279f278f666a74b
 [stage] /local-data/leesangjun/leesangjun_actquant_1721007_11272 (synced to /home1 every 10 min and at exit)

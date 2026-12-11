@@ -1,8 +1,8 @@
 pulled E-0045 results
 finalized 2026-12-08T11:47:54
-used /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/gs15_tf5_llama
-used /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/gs15_tf5_qwen3
-missing /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf4fa2_llama
-missing /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf5sdpa_llama
-missing /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf4fa2_qwen3
-missing /home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf5sdpa_qwen3
+used /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/gs15_tf5_llama
+used /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/gs15_tf5_qwen3
+missing /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf4fa2_llama
+missing /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf5sdpa_llama
+missing /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf4fa2_qwen3
+missing /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/longctx/L40S_tf5sdpa_qwen3

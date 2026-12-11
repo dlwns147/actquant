@@ -1,5 +1,5 @@
 {
-  "source": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json",
+  "source": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json",
   "known_answer": {
     "six_tasks_sd24_n96_se1": true,
     "double_var_doubles_exact_n": true,

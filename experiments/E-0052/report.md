@@ -38,7 +38,7 @@ Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): `fac8f1a20
   `dev 0 ... GPU-6ae98193-...`. That UUID is nvidia-smi index 4.
 - E-0052-acc-b (gpu_ids 0) printed: `device_count 1` and `GPU-59893505-...`, which is index 0.
 - Both ran as `uid 1001 gid 1001` with `cwd /NAS/SJ/actquant/rloop`.
-- Each saw only its own experiment's mirror at /NAS/SJ (`['E-0052']`), and /home1/leesangjun/SJ was the same tree.
+- Each saw only its own experiment's mirror at /NAS/SJ (`['E-0052']`), and /login2-data/leesangjun/SJ was the same tree.
 - `docker top aqrl_main` showed both runs' processes at the same time (accept.log lines 82-93).
 - **Bug found:** the runs did not write EXIT or .rc. The test commands ended with `exit N`, which is inlined into the run
   script and ends it before the stamps. The old run.sh has the same behaviour. Fix: `<cmd>` now runs in a subshell
@@ -118,5 +118,5 @@ Not applicable (engineering; no units, arms or score.py). Run outputs are quoted
 - The aqrl_main I created at 02:43 was removed and recreated by the PI at 17:50Z. I left the current aqrl_main alone
   (the PI's, D-041).
 - Deleted locally: experiments/E-0052/results/tmp/ (before/after snapshots, already in the logs). I made no files under
-  /home1/leesangjun or /home/leesangjun.
+  /login2-data/leesangjun or /data-store1/leesangjun.
 - Kept: code/ (the implementation and acceptance driver for the next round) and results/logs/ (evidence).

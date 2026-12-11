@@ -4,7 +4,7 @@
 # E-0050-full-s<k> there through launch.sh (jobs.jsonl lines written by launch.sh). If that GPU was taken by someone
 # else, the shard takes any GPU free_gpus.sh reports. Shard 1 also computes the ACC calibration.
 set -u
-P=/home1/leesangjun/SJ/actquant/rloop; cd $P || exit 1
+P=/login2-data/leesangjun/SJ/actquant/rloop; cd $P || exit 1
 source tools/gs15/common.sh
 SOCK=$P/experiments/E-0050/results/tmp/cm-%r@%h; mkdir -p $P/experiments/E-0050/results/tmp
 SSH="$GS15_SSH -o ControlMaster=auto -o ControlPath=$SOCK -o ControlPersist=120"

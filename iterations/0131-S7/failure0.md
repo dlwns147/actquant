@@ -3,7 +3,7 @@
 TypeError: Object of type bool is not JSON serializable
 
 ```
-python3: can't open file '/home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py': [Errno 2] No such file or directory
+python3: can't open file '/login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py': [Errno 2] No such file or directory
 script/cleanup.sh activated
 [stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1719682_6894
 leesangjun_actquant_1719682_6894
@@ -14,14 +14,14 @@ __RLOOP_T1 1796370003
 
 RLOOP_PROVENANCE host=n5 cuda_visible=all gpus=
 __RLOOP_T0 1796370553
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1720011_4372: cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive qwen-genome --round 1 --smoke
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1720011_4372: cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/deployment_cap_gain_replay.py --archive qwen-genome --round 1 --smoke
 5503558e06b00da144aa126b68a632e6384d5eb7a141bc666032352f361f1772
 [stage] /local-data/leesangjun/leesangjun_actquant_1720011_4372 (synced to /home1 every 10 min and at exit)
 Traceback (most recent call last):
-  File "/home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py", line 480, in <module>
+  File "/login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py", line 480, in <module>
     main()
-  File "/home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py", line 421, in main
+  File "/login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py", line 421, in main
     log('sanity tests: ' + json.dumps(st))
                            ^^^^^^^^^^^^^^
   File "/opt/conda/lib/python3.11/json/__init__.py", line 231, in dumps

@@ -5,7 +5,7 @@
 ```
 RLOOP_PROVENANCE host=n86 cuda_visible=0 gpus=0, NVIDIA L40S
 __RLOOP_T0 1796359656
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1717920_15461: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t17_passage_order.py --one-item --arm s0le --budget 5.155 --seed 95
 0ba650ce7b15e6e7af660a524a22f377e0cd0ec0cfe12e8559d69ca65ee2a46e
 [stage] /local-data/leesangjun/leesangjun_actquant_1717920_15461 (synced to /home1 every 10 min and at exit)

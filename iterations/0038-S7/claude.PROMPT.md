@@ -277,7 +277,7 @@ experiment_queue:
   room: 3
 targets: []
 experiment_dir: experiments/E-0013
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0013 --
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'

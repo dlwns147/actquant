@@ -26,7 +26,7 @@ deviations:
   - "Slurm jobs 1718751 and 1719454 (one-item submissions) were cancelled while pending."
   - "Analysis (code/analyze.py) runs locally on CPU (post-processing only)."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file; v3 shares the scoring and parity implementation)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file; v3 shares the scoring and parity implementation)
 summary: "Fix round 1: scoring now shares replay_cache/step_out (bf16 kernel, real V path) with parity; one-document check resubmitted detached as Slurm job 1719527; full run and analysis follow."
 ```
 

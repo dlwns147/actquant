@@ -13,7 +13,7 @@ deviations:
   - "The prereg says per-task SDs go up to 30.2 pp. The measured maximum is 30.13 pp (kilt_hotpotqa at 5.155 GiB)."
   - "The counts are not checked against the supply of fresh questions, because the prereg names no manifest for it."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "Using the per-task paired SDs from E-0023, a 2 pp lead with a familywise one-sided alpha of 0.05 over 4 contrasts and at least 80% joint power needs 423 clusters/task at 5.155 GiB and 221 at 5.762 GiB (measured variance), or 846 and 442 (doubled variance). Known-answer test and precheck passed."
 ```
 

@@ -34,7 +34,7 @@ deviations:
     ran: "smoke ran through the job command but its wrapper was killed by a client timeout while queued; Slurm job completed (log 20261204-165428_e1b55a_cpu_job.log) with no jobs.jsonl row (~0.01 GPU-h)"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/t13_dependency_poc.py (new file)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/t13_dependency_poc.py (new file)
 summary: "Smoke passed (plant error 7.8e-16, identity 0, bytes and counts equal, no split overlap, 2.4 s/edge, ~3.6 GPU-h projected); full chain (menu, panel, 8 trace shards, objective, lock, A100 verdict, bounds) started detached via code/driver.sh."
 ```
 

@@ -60,16 +60,16 @@ Your final message: one line (the status and the report path).
 ## Site notes
 # Site notes for executors (actquant, append to every executor brief)
 
-- Project root (records): /home1/leesangjun/SJ/actquant/rloop. Code and data: /home1/leesangjun/SJ/actquant/search
+- Project root (records): /login2-data/leesangjun/SJ/actquant/rloop. Code and data: /login2-data/leesangjun/SJ/actquant/search
   (read its CLAUDE.md section you need; probes `tests/*.py`, judges `tests/analysis/*.py`). Write new scripts in
   `experiments/<E>/code/` (or new files under search/tests/rloop/); never edit an existing probe or shared helper in
   place — a change to a shared file of search/ is a prereg change: report `blocked`.
 - GPUs: Slurm only (D-016); never ssh servers such as gs14.
 - You are on the shared login node: only edit files, submit / inspect jobs and read small outputs there. Every
   computation (GPU or CPU) runs as a Slurm job you submit yourself. No `python -m rloop` (the engine is gone).
-- Every job runs inside the actquant docker image through `/home1/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`
-  (cwd inside = /NAS/SJ/actquant/search; /home1/leesangjun is mounted at its own path, /home/leesangjun/SSD is /SSD;
-  /home1/leesangjun/SJ is also /NAS/SJ). Start every command with
+- Every job runs inside the actquant docker image through `/login2-data/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`
+  (cwd inside = /NAS/SJ/actquant/search; /login2-data/leesangjun is mounted at its own path, /data-store1/leesangjun/SSD is /SSD;
+  /login2-data/leesangjun/SJ is also /NAS/SJ). Start every command with
   `pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && `.
 - Partitions (D-017): list several so a job starts on the first free one. 48 GB pool: `-p L40S,RTX6000ADA,A6000 -q normal`.
   80 GB+ pool: `-p A100-80GB,H200 -q add_hpgpu` (one QOS per job, so the two pools are separate submissions; use the
@@ -77,7 +77,7 @@ Your final message: one line (the status and the report path).
   comparison run in DIFFERENT jobs, pin them to one GPU type (`-p <one type>`) and record gpu_type in jobs.jsonl;
   arms computed inside the same job may use any type.
 - GPU probe example (shown with L40S; use the pool list above): 
-  `sbatch -p L40S -q normal --gres=gpu:1 --cpus-per-task=4 --mem=64G -J aqrl_<run_id> -o /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/results/logs/<run_id>.log --wrap "bash -c 'echo START \$(date +%s) \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \"pip install ... && python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/code/x.py ...\"; rc=\$?; echo EXIT \$rc \$(date +%s); exit \$rc'"`
+  `sbatch -p L40S -q normal --gres=gpu:1 --cpus-per-task=4 --mem=64G -J aqrl_<run_id> -o /login2-data/leesangjun/SJ/actquant/rloop/experiments/<E>/results/logs/<run_id>.log --wrap "bash -c 'echo START \$(date +%s) \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh \"pip install ... && python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/<E>/code/x.py ...\"; rc=\$?; echo EXIT \$rc \$(date +%s); exit \$rc'"`
 - Benchmarks (HELMET / LongBench / RULER generations): `-p A100-80GB -q add_hpgpu --exclude=n65,n84,n49,n80,n60`
   (H200 also allowed), same GPU type within any comparison; LONGBENCH_MAXLEN=16384 on every LongBench run. Never
   RTXPro6000 (the image has no kernels there). A benchmark on any other GPU type needs the user's approval.
@@ -89,13 +89,13 @@ Your final message: one line (the status and the report path).
 - Never run `sacct`, `scontrol write batch_script`, `pkill -f` / `pgrep -f`, or `find /`. Kill only exact PIDs; cancel
   only job ids you created; never touch other jobs (dkrm*, rmc*, p12*, p1110*, gent_*, t1*, de*, rec_*, safety*,
   blkchk*, qt_*). After `scancel` of a RUNNING docker job, queue the ghost cleanup on its node:
-  `sbatch -J ghost_<node> -p <partition> -q <qos> -w <node> --gres=gpu:1 --cpus-per-task=1 --mem=4G -o /home1/leesangjun/out/actquant/cpu/ghost_<node>_%j.out --wrap "bash /home1/leesangjun/SJ/tools/rm_ghost_containers.sh"`.
+  `sbatch -J ghost_<node> -p <partition> -q <qos> -w <node> --gres=gpu:1 --cpus-per-task=1 --mem=4G -o /login2-data/leesangjun/out/actquant/cpu/ghost_<node>_%j.out --wrap "bash /login2-data/leesangjun/SJ/tools/rm_ghost_containers.sh"`.
 - Never read or print HF_TOKEN (read sbatch scripts only through `grep -v HF_TOKEN`); never read ~/.ssh, ~/.claude,
   ~/.codex/auth.json. Never edit a .sh / .py used by a running job in place (write .new, then mv). Jobs delete their
   own temporary files. No git commits.
 - Smoke-test every new probe on ONE item (one Slurm job) before the full run (12-02: an OOM and a missing no_grad
   cost two runs); torch.no_grad / inference_mode in every forward.
-- Disk: raw arrays and result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E>/` (in the
+- Disk: raw arrays and result files above ~50 MB go to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/<E>/` (in the
   container `/SSD/SJ/actquant_rloop/<E>/`) with a pointer file in results/.
 - Assets: Qwen3-8B 16K; the J archive `search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520
   configs with J); verdict outputs per arm under `search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`; logit
@@ -118,7 +118,7 @@ Your final message: one line (the status and the report path).
 - D-017 · 2026-12-07 · all · "왜 글고 L40S 만 대기하는 거임 A100-80GB H200 RTXPro6000 / L40S RTX6000ADA A6000 등도 묶어서 써도 되잖아"
 - D-019 · 2026-12-07 · all · "그걸로 컨테이너 만들고 KV 캐시 구현해봐 필요하면 codex랑 같이 설계나 만든거 리뷰해도 됨"
 - D-020 · 2026-12-07 · all · "추천으로 진행하고 코드 만들어, 그냥 트랜스포머 버전별로 나누든가 하든지"
-## GPUs: Slurm only (new image jobs through /home1/leesangjun/sbatch/actquant/tf5_job.sh once the build job has saved the image)
+## GPUs: Slurm only (new image jobs through /login2-data/leesangjun/sbatch/actquant/tf5_job.sh once the build job has saved the image)
 ## This call
 Phase 2: the port. Previous status line: `status: running` — build job slurm 1750136 and the six GPU-type checks
 1750137-1750142 were pending; results/design.md written. Read report.md, design.md and the Codex design review
@@ -130,11 +130,11 @@ experiments/E-0045/design_review_1.md (3 major corrections; apply all three):
 - masks: 5.26 SDPA masks are boolean (True = allowed); the packed GEMV decode path adds the mask to logits ->
   convert boolean masks to additive (0 / dtype-min) at the GEMV boundary; add the reviewer's unit test (one packed
   decode query, equal logits for a visible and a padded key: the padded key must get zero softmax weight).
-Do, in /home1/leesangjun/SJ/actquant/search_tf5 only (search/ is never edited): implement model/tf5/ for Qwen3 and
+Do, in /login2-data/leesangjun/SJ/actquant/search_tf5 only (search/ is never edited): implement model/tf5/ for Qwen3 and
 Llama (KIVI cache incl. residual length / attention sink / fake_quant call sites, ThinK pruning, KV rotation, HQQ
 cache) and the single version switch, keeping every 4.x file byte-identical (check with diff against search/ and
 record it). Unit tests that need no GPU may run in a scratch CPU venv (python3.12, torch CPU + transformers==5.26.0,
-under /home1/leesangjun/venvs/tf5cpu). Then, when the image exists (check slurm 1750136 / the tar), submit the
+under /login2-data/leesangjun/venvs/tf5cpu). Then, when the image exists (check slurm 1750136 / the tar), submit the
 prereg's regression jobs: old image vs new image on L40S (FP16 first, then the compressed configurations), and new
 image RTXPro6000 vs L40S — each a detached Slurm job with jobs.jsonl lines; a smoke of one window first. If the
 image is not built yet when the code is ready, end with status: smoke_pending naming the build job.

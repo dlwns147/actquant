@@ -30,7 +30,7 @@ deviations:
   - "Slurm job 1718751 (earlier one-item submission) was cancelled while pending; the engine adopted its record."
   - "Analysis (code/analyze.py) ran locally on CPU, not through the job command (post-processing only)."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file)
 summary: "16 docs x 36 layers ran; held-out joint gain 0.546 (mask on) and 0.539 (mask off) vs simple policy (3-bit depth 0 everywhere); sanity a, b (144 exact parity checks), c all pass."
 ```
 

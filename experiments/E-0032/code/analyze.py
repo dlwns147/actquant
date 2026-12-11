@@ -1,7 +1,7 @@
 """E-0032 analysis: concordance of long-arm passage-order M vs measured J against archived verdict macro; bootstrap (seed 95, 10000 draws)."""
 import json, glob, os, sys, itertools, collections
 import numpy as np
-SEARCH = '/home1/leesangjun/SJ/actquant/search'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'
 NB, DRAWS = 128, 10000
 FAM = {'Recall': ['H:json_kv'], 'RAG': ['H:kilt_nq', 'H:kilt_triviaqa', 'H:kilt_hotpotqa', 'H:kilt_popqa'], 'Re-rank': ['H:msmarco_rerank_psg'],
        'ICL': ['H:icl_trec_coarse', 'H:icl_trec_fine', 'H:icl_banking77', 'H:icl_clinic150'], 'SDQA': ['L:qasper'], 'Few-shot': ['L:trec', 'L:triviaqa', 'L:samsum'],
@@ -44,7 +44,7 @@ def items(c):
             k = CM['helmet_hash'][x['input_sha256']][1] if t[0] == 'H' else CM['lb_id'][x['_id']]   # underlying question cluster (KeyError = unmapped row -> abort)
             o[t][x['input_sha256']] = (100 * float(x['score']), x['generated_tokens']); CK[(t, x['input_sha256'])] = k
     return o
-CM = json.load(open('/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json')); CK = {}
+CM = json.load(open('/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json')); CK = {}
 for c in cfgs: c['items'] = items(c)
 budgets = sorted({c['budget'] for c in cfgs}, key=float)
 common = {}   # (budget, task) -> sorted list of shas

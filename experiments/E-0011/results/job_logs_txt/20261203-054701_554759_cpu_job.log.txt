@@ -1,6 +1,6 @@
 __RLOOP_T0 1796244422
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1702850_31973: python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/analyze.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results /home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/raw
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702850_31973: python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/code/analyze.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/raw
 36ff439e014d2dd1acbfc564f87f00c70452acb7d581b67aaab5c91b5a30c4ec
 [stage] /local-data/leesangjun/leesangjun_actquant_1702850_31973 (synced to /home1 every 10 min and at exit)
 known answers {'fp16_self_total_energy_max': 0.0, 'planted_inspan_proj_fraction_min': 0.9999999999999923, 'isotropic_mean_proj_fraction': 0.0012090876718300829, 'isotropic_expected_rank_over_d': 0.001220703125, 'isotropic_se': 2.747608252471596e-05, 'rank_min': 5, 'rank_mean': 5.0, 'passed': True}

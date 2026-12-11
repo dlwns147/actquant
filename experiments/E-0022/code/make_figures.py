@@ -2,7 +2,7 @@
     python3 code/make_figures.py"""
 import json, os
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results'
+R = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results'
 A = json.load(open(f'{R}/analysis/analysis.json')); M = json.load(open(f'{R}/metrics.json'))
 TASKS = ['json_kv', 'kilt_nq', 'kilt_triviaqa', 'kilt_hotpotqa', 'icl_banking77', 'icl_clinic150']
 BUD = ['5.155', '5.762']; PER = A['per_config']

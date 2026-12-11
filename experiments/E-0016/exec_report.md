@@ -35,10 +35,10 @@ Fix round 1 (audit feedback), run from the repository root through the job comma
 ```
 cp ../E-0012/results/summary.json ../E-0012/audit.json ../E-0012/prereg.md ../E-0012/prereg.lock \
    ../E-0012/code/e0012_analyze_fix1.py  results/upstream_E-0012/        # run inside experiments/E-0016
-/home1/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root /home1/leesangjun/SJ/actquant/rloop \
+/login2-data/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop \
   job --exp E-0016 --gpus 0 --name gate_verify \
   --slurm=--partition=cpu-max10,cpu-max16,cpu-max24 --slurm=--qos=nogpu -- \
-  python3 -u experiments/E-0016/code/verify_gate.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0016
+  python3 -u experiments/E-0016/code/verify_gate.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0016
 ```
 Job log: `results/jobs/20261203-062017_d13a25_gate_verify.log` (SLURM job 1703032, exit code 0, 0 GPU-h).
 

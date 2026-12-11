@@ -3,8 +3,8 @@
     python3 code/launch_scoring.py p2        # nominees (results/analysis/nominees.json) + their knapsacks on P2 (results/p2)
     add --dry to only print."""
 import json, os, subprocess, sys
-EXP = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022'; RES = EXP + '/results'; CRES = '/NAS/SJ/actquant/rloop/experiments/E-0022/results'
-SEARCH = '/home1/leesangjun/SJ/actquant/search'; ROOT = '/home1/leesangjun/SJ/actquant/rloop'
+EXP = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022'; RES = EXP + '/results'; CRES = '/NAS/SJ/actquant/rloop/experiments/E-0022/results'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'; ROOT = '/login2-data/leesangjun/SJ/actquant/rloop'
 KN = SEARCH + '/save/awq_table/2611101700_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_finals/archs.csv'
 phase = sys.argv[1]; dry = '--dry' in sys.argv
 N_ITEMS = {'p1': sum(1 for _ in open(RES + '/panel/panel_items.jsonl')), 'p2': sum(1 for _ in open(RES + '/panel2/panel_items.jsonl'))}
@@ -35,7 +35,7 @@ for j, (sub, panel, cs) in enumerate(jobs):
     m = 100   # ranks < 100 per task = the whole panel
     cmd = (f'{PIP} && python3 -u tests/rloop/e0013_score2.py --w_method awq --seed 0 --cfgs {CRES}/cfgs/{tag}.json '
            f'--panel {CRES}/{panel}/panel_items.jsonl --m {m} --out {CRES}/{sub}')
-    argv = ['/usr/bin/python3', '-m', 'rloop', '--root', ROOT, 'job', '--exp', 'E-0022', '--name', tag[:60]] + GPU + ['--', 'bash', '/home1/leesangjun/sbatch/actquant/cpu_job.sh', cmd]
+    argv = ['/usr/bin/python3', '-m', 'rloop', '--root', ROOT, 'job', '--exp', 'E-0022', '--name', tag[:60]] + GPU + ['--', 'bash', '/login2-data/leesangjun/sbatch/actquant/cpu_job.sh', cmd]
     print(tag, len(cs), flush=True)
     if not dry:
         subprocess.Popen(argv, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)

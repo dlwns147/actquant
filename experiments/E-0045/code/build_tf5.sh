@@ -1,10 +1,10 @@
 #!/bin/bash
 # E-0045 phase 1: build actquant:tf5-261207 from code/Dockerfile on a Slurm GPU node (docker on the node, like
-# sbatch/subset/img831.sh and sbatch/actquant/build_pro_image.sh), save it to /home/leesangjun/images/actquant_tf5_261207.tar.
+# sbatch/subset/img831.sh and sbatch/actquant/build_pro_image.sh), save it to /data-store1/leesangjun/images/actquant_tf5_261207.tar.
 # Usage (inside the sbatch --wrap with START / EXIT stamps): bash build_tf5.sh
 set -u
-TAG=actquant:tf5-261207; OUT=/home/leesangjun/images/actquant_tf5_261207.tar
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; SRC=/home1/leesangjun/SJ/actquant/search_tf5/quant/kivi_utils
+TAG=actquant:tf5-261207; OUT=/data-store1/leesangjun/images/actquant_tf5_261207.tar
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; SRC=/login2-data/leesangjun/SJ/actquant/search_tf5/quant/kivi_utils
 CTX=/tmp/aqrl_tf5_ctx_${SLURM_JOB_ID:-x}_${RANDOM}
 trap 'rm -rf ${CTX}' 0
 echo "node $(hostname) job ${SLURM_JOB_ID:-x} $(date)"; nvidia-smi --query-gpu=name,driver_version --format=csv,noheader

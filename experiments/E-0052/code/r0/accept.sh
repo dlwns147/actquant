@@ -1,7 +1,7 @@
 #!/bin/bash
 # E-0052 acceptance (1)-(4) of the single-container gs15 tools in code/gs15 (run from the project root).
 set -u
-P=/home1/leesangjun/SJ/actquant/rloop; X=$P/experiments/E-0052; T=$X/code/gs15; J=$X/jobs.jsonl
+P=/login2-data/leesangjun/SJ/actquant/rloop; X=$P/experiments/E-0052; T=$X/code/gs15; J=$X/jobs.jsonl
 source $T/common.sh; D=$GS15_ROOT/E-0052
 cd $P
 echo "== push code/ (no code tree: runs use TREE=rloop)"

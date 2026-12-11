@@ -7,7 +7,7 @@
 #   stack    tf4 = image actquant:tf4-gs15 (torch 2.7.1 cu128 + transformers 4.51.3, cwd /NAS/SJ/actquant/search) or
 #            tf5 = image actquant:tf5-gs15 (torch 2.11 cu128 + transformers 5.26.0, cwd /NAS/SJ/actquant/search_tf5);
 #            env TREE=<tree> overrides the cwd. Both images are built on gs15 by build_images.sh.
-#   cmd      bash, run from that cwd in a subshell (an `exit N` in it still leaves the EXIT stamp and the .rc). Cluster paths work: /NAS/SJ and /home1/leesangjun/SJ are the experiment's pushed
+#   cmd      bash, run from that cwd in a subshell (an `exit N` in it still leaves the EXIT stamp and the .rc). Cluster paths work: /NAS/SJ and /login2-data/leesangjun/SJ are the experiment's pushed
 #            mirror (push.sh), /SSD/huggingface is gs15's model store (read-only), /SSD/actquant_rloop/models our copies.
 # User eco_user (1001) for the workload (every file stays removable without root), HF offline. tf4 containers: 4 CPUs per
 # GPU; aqrl_main has no per-run CPU cap. aqrl_main runs: in-container pid in runs/<run_id>.pid, env AQRL_EXP / AQRL_RUN.
@@ -44,8 +44,8 @@ LAUNCH=$(cat <<EOF
 #!/bin/bash
 s=\$(date +%s)
 fail() { echo "launch failed: \$1"; echo "97 \$s \$(date +%s)" > $D/runs/$RID.rc; exit 97; }
-mkdir -p /NAS/SJ /home1/leesangjun/SJ || fail mkdir
-mount --bind $D/nas /NAS/SJ && mount --bind $D/nas /home1/leesangjun/SJ || fail "bind nas"
+mkdir -p /NAS/SJ /login2-data/leesangjun/SJ || fail mkdir
+mount --bind $D/nas /NAS/SJ && mount --bind $D/nas /login2-data/leesangjun/SJ || fail "bind nas"
 if [ -d $GS15_ROOT/models ]; then mount --bind $GS15_ROOT/models $GS15_ROOT/models && mount -o remount,bind,ro $GS15_ROOT/models || fail "bind models"; fi
 for x in $D/ssd/*/; do [ -d "\$x" ] || continue; t=/SSD/\$(basename "\$x"); mkdir -p "\$t" && mount --bind "\${x%/}" "\$t" && mount -o remount,bind,ro "\$t" || fail "bind \$t"; done
 exec setpriv --reuid ${GS15_UIDGID%:*} --regid ${GS15_UIDGID#*:} --clear-groups bash -c 'echo \$\$ > $D/runs/$RID.pid; exec bash $D/runs/$RID.sh > $LOGC 2>&1'
@@ -103,7 +103,7 @@ extra=""; for s in $D/ssd/*/; do [ -d "\$s" ] && extra="\$extra -v \${s%/}:/SSD/
 docker run -d --name $NAME --gpus '"device=$GPUS"' --cpus $((4 * N)) --ipc=host --user $GS15_UIDGID \
   -e HOME=$D/home -e USER=eco_user -e HF_HOME=$D/home/hf -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
   -e TRITON_CACHE_DIR=$D/home/triton -e TORCHINDUCTOR_CACHE_DIR=$D/home/inductor -e PYTHONUNBUFFERED=1 -e GS15_GPUS=$GPUS \
-  -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/home1/leesangjun/SJ \
+  -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/login2-data/leesangjun/SJ \
   -v /SSD/huggingface:/SSD/huggingface:ro \$models \$extra \
   $IMG bash -c "bash $D/runs/$RID.sh > $LOGC 2>&1" > /dev/null || exit 5
 echo "started \$(docker inspect -f '{{.State.Status}}' $NAME)"

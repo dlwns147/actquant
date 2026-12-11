@@ -2,7 +2,7 @@
 # finalize.sh — pull gs15 results, build results/per_unit.jsonl, metrics.json, outputs.jsonl from results/full/steps_*.jsonl;
 # writes results/finalize.done (run ids used) when every model has 16 configs x 32 prompts of arm new.
 set -eu
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 bash tools/gs15/pull.sh E-0048 > /dev/null
 cd experiments/E-0048
 python3 code/aggregate.py results/full results > results/aggregate.txt

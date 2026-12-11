@@ -113,7 +113,7 @@ flowchart LR
 - Code change: new (probe under `tests/rloop/`; it reuses the repository's quantized loader, KIVI cache and byte calculator)
 - Depends on: none
 - Size: up to 100 fresh synthetic json_kv prompts at 16,384 tokens, each scored for both allocations in both layouts, so 100 paired items. S needs two gaps of about 10 points each. The paired spread of an exact-match difference is unknown, so the first 10 items record it. Hold if the simultaneous interval stays wide after 100; extend to 200 items only if the first-10 spread predicts a decisive bound (pre-stated).
-- Inputs (not verified by listing; the engine must check): the Qwen3-8B checkpoint and AWQ table under `/home1/leesangjun/SJ/actquant/search/save/awq_table/`; `search/model/KIVICache.py`; `search/quant/kivi_utils/new_pack.py`; the json_kv generator in `search/utils/helmet.py` (new seed, disjoint from verdict manifests by value hash); `search/tests/rloop/t14_redund.py` as the runner pattern.
+- Inputs (not verified by listing; the engine must check): the Qwen3-8B checkpoint and AWQ table under `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/`; `search/model/KIVICache.py`; `search/quant/kivi_utils/new_pack.py`; the json_kv generator in `search/utils/helmet.py` (new seed, disjoint from verdict manifests by value hash); `search/tests/rloop/t14_redund.py` as the runner pattern.
 - Start from: `search/tests/rloop/t14_redund.py` (it scores complete lookup answers with the cache populated and the last prompt token held back); add the key-slot swap before the quantizer and restore afterwards.
 - One-item command: none (new code); the executor smoke-tests one item and writes the exact wrapped line into the exec report
 - Expected fields: per item × allocation × layout: `em`, `gen_tokens`, `gold_span_lp`, `first_wrong_token_logit_gap`, `exposure_ratio`; per allocation: `memory_gib`, config hash
@@ -206,7 +206,7 @@ report D_apart, D_together, S with simultaneous paired 95% bounds
 - Code change: small (new CPU script under `tests/rloop/`; frozen task parsers reused)
 - Depends on: none
 - Size: all eligible archived units, as a census over the forty E-0022 draw files and the panel manifest. A single verified case settles an existence claim, and a zero is bounded to eligible rows only.
-- Inputs (paths from the project record, not verified here): `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/panel/panel_items.jsonl`, the draw files under `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/p1`, `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/audit.json`, `search/tests/rloop/e0013_score2.py`, `search/utils/helmet.py`.
+- Inputs (paths from the project record, not verified here): `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/panel/panel_items.jsonl`, the draw files under `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/p1`, `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/audit.json`, `search/tests/rloop/e0013_score2.py`, `search/utils/helmet.py`.
 - Start from: the existing E-0022 prompt-aligned recount script and `e0013_score2.py` for scorer replay, if present; otherwise new.
 - One-item command: none
 - Expected fields: per json_kv failure `target_marker_found`, `foreign_suffix_record_id` or null, `tokenization_verified`; per cap hit `boundary` in {first newline, first sentence end, first 32 tokens}, `correct_at_boundary`, `scorer_replay_matches`, plus the scorer's monotonicity result

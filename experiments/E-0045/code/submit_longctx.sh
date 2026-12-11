@@ -10,11 +10,11 @@
 #                                  pushes code/ + search_tf5 (tools/gs15/push.sh), one free GPU per model (run.sh)
 # m in {llama (Llama-3.1-8B-Instruct), qwen3 (Qwen3-8B, YaRN 4.0 over 32,768 -> 131,072)}.
 set -eu
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
 J=${E}/jobs.jsonl; LG=${E}/results/logs; mkdir -p ${LG} ${E}/results/longctx
 REV=$(cd ${E} && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
 WHEELS="pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl"
-OLDJ=/home1/leesangjun/sbatch/actquant/cpu_job.sh; NEWJ=/home1/leesangjun/sbatch/actquant/tf5_job.sh
+OLDJ=/login2-data/leesangjun/sbatch/actquant/cpu_job.sh; NEWJ=/login2-data/leesangjun/sbatch/actquant/tf5_job.sh
 PY="python3 -u ${EC}/code/longctx_validate.py"
 INP=${EC}/results/longctx/inputs
 now() { date +%Y-%m-%dT%H:%M:%S; }
@@ -45,11 +45,11 @@ slurm|slurm-smoke)
 	done
 	;;
 gs15|gs15-smoke)
-	T=/home1/leesangjun/SJ/actquant/rloop/tools/gs15; source ${T}/common.sh
+	T=/login2-data/leesangjun/SJ/actquant/rloop/tools/gs15; source ${T}/common.sh
 	gs15 "docker image inspect ${GS15_IMAGE_tf5} > /dev/null 2>&1" || { echo "missing ${GS15_IMAGE_tf5} on gs15 (E-0046 builds it)"; exit 3; }
 	for mp in Qwen/Qwen3-8B meta-llama/Llama-3.1-8B-Instruct; do
 		gs15 "mkdir -p ${GS15_ROOT}/models/${mp}"
-		rsync -a --exclude=/original/ -e "${GS15_RSYNC_SSH}" /home/leesangjun/SSD/huggingface/${mp}/ ${GS15_HOST}:${GS15_ROOT}/models/${mp}/
+		rsync -a --exclude=/original/ -e "${GS15_RSYNC_SSH}" /data-store1/leesangjun/SSD/huggingface/${mp}/ ${GS15_HOST}:${GS15_ROOT}/models/${mp}/
 		echo "model ${mp} on gs15"
 	done
 	bash ${T}/push.sh E-0045

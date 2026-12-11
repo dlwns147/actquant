@@ -1,7 +1,7 @@
 """E-0032 analysis: concordance of long-arm passage-order M vs measured J against archived verdict macro; bootstrap (seed 95, 10000 draws)."""
 import json, glob, os, sys, itertools, collections
 import numpy as np
-SEARCH = '/home1/leesangjun/SJ/actquant/search'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'
 NB, DRAWS = 128, 10000
 FAM = {'Recall': ['H:json_kv'], 'RAG': ['H:kilt_nq', 'H:kilt_triviaqa', 'H:kilt_hotpotqa', 'H:kilt_popqa'], 'Re-rank': ['H:msmarco_rerank_psg'],
        'ICL': ['H:icl_trec_coarse', 'H:icl_trec_fine', 'H:icl_banking77', 'H:icl_clinic150'], 'SDQA': ['L:qasper'], 'Few-shot': ['L:trec', 'L:triviaqa', 'L:samsum'],

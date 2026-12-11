@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=aqrl_20261204-170521_b6e0f4_cpu_job
-#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0041/results/jobs/20261204-170521_b6e0f4_cpu_job.log
+#SBATCH --output=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0041/results/jobs/20261204-170521_b6e0f4_cpu_job.log
 #SBATCH --partition=L40S
 #SBATCH --qos=normal
 #SBATCH --cpus-per-task=4
@@ -8,10 +8,10 @@
 #SBATCH --partition=cpu-max10
 #SBATCH --qos=nogpu
 #SBATCH --mem=32G
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 echo "RLOOP_PROVENANCE host=$(hostname) cuda_visible=${CUDA_VISIBLE_DEVICES:-all} gpus=$(nvidia-smi --query-gpu=index,name --format=csv,noheader 2>/dev/null | grep -E "^[0-9]+, " | paste -sd";" -)"
 echo "__RLOOP_T0 $(date +%s)"
-bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_distance_diag.py'
+bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_distance_diag.py'
 rc=$?
 echo "__RLOOP_T1 $(date +%s)"
 exit $rc

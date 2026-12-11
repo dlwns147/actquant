@@ -7,7 +7,7 @@
   unstable attention map and an attempted fix that stored and subtracted the attention-map mean). 11-27 Qwen2.5 runs
   also died with 'CUDA error: unrecognized error code' (PROJECT.md 11-27 04:05). Packed decode is the memory-saving
   path for long context (D-028/029) and has never been validated on sm_120.
-- Code change: new. In /home1/leesangjun/SJ/actquant/search_tf5 only (quant/kivi_utils/csrc, gemv.py, matmul.py,
+- Code change: new. In /login2-data/leesangjun/SJ/actquant/search_tf5 only (quant/kivi_utils/csrc, gemv.py, matmul.py,
   new_pack.py, model/tf5/ call sites); search/ untouched; the 4.x path keeps working (dispatch as in E-0045).
 - Diagnosis first: on identical inputs, compare per layer and head the packed path against fake quant: dequantized
   K / V, attention logits (Q K^T scale), softmax weights, outputs; find where they diverge (logit range / overflow in

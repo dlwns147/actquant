@@ -1,5 +1,5 @@
 START 1796631938 n11 GPUS=
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0044
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0044
 [cpu_job] leesangjun_actquant_1749631_6672: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0044/code/test_parser.py
 e3f0e5dd7b5b11a6819f0e3fec0c8f135e80c83532545c0c2e56bf2b364e8441
 [stage] /local-data/leesangjun/leesangjun_actquant_1749631_6672 (synced to /home1 every 10 min and at exit)

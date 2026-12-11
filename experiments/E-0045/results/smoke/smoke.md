@@ -1,8 +1,8 @@
 # E-0045 smoke (phase 2) — PENDING on the cluster maintenance
 
 ## Sanity test 1 (done, CPU, no GPU needed): port equivalence old stack vs new stack
-- what: `code/port_equiv.py` run once in /home1/leesangjun/venvs/tf4cpu (torch 2.5.1+cpu, transformers 4.51.3 -> 4.x path) and once in
-  /home1/leesangjun/venvs/tf5cpu (torch 2.11.0+cpu, transformers 5.26.0 -> model/tf5 path), identical tiny random Qwen3 (3 layers,
+- what: `code/port_equiv.py` run once in /login2-data/leesangjun/venvs/tf4cpu (torch 2.5.1+cpu, transformers 4.51.3 -> 4.x path) and once in
+  /login2-data/leesangjun/venvs/tf5cpu (torch 2.11.0+cpu, transformers 5.26.0 -> model/tf5 path), identical tiny random Qwen3 (3 layers,
   head_dim 64, GQA 8/2) and Llama (llama3 rope) weights, fp32; KIVI fake cache + ThinK (K 16 dims, layers 0/2) + sink 8 + Hadamard
   rotation + head-granular bits (k layer 1 [2,4], v layer 2 [4,2]), R=32, g32; modes: FP no cache, prefill 236 + answer 64,
   stride 64 from 0, greedy generate 40 tokens (output_logits), cache-free quant_kv_output forward. `code/compare_equiv.py`.

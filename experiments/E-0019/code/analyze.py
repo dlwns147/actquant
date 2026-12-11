@@ -19,7 +19,7 @@ ARCH_J = {  # archived J at 5.155 on the 16 selection documents (sanity 4)
     's0le_J_eval': 0.04158782958984375,   # save/awq_table/2611231600_Qwen3-8B_..._s0le/archs.csv idx 3, column j (search J, vs dense teacher)
     'knap_J_ref': None,                   # filled from save/awq_table/2611220900_jr4k/Qwen3-8B (ctxfid J vs the FP16 reference pass)
 }
-SEARCH = '/home1/leesangjun/SJ/actquant/search'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'
 
 
 def load_arch_ref():

@@ -20,7 +20,7 @@ results_dir: experiments/E-0037/results
 sanity_test_passed: false
 infeasible: false
 deviations: ["upstream layers use unquantized KV (clean per-layer inputs, quantized weights)", "16-bit K treated as no quantization", "key group size 128 for all options", "byte cap = per-layer bytes of the 3-bit depth-0 option (undefined in prereg; taken from sibling E-0036)", "byte model from utils/func.py compute_memory", "copy query = bigram (t-1,t) present in prompt", "window mask uses repo bf16 scorer; full/transferred use float32 moments", "one-item check submitted concurrently with full run because of queue wait", "first attempt (jobs 1718838/1718839) failed parity output check because the probe used raw V while KIVIFakeCache round-trips 16-bit V through rotated fake_quant outside the residual window; probe now replays V as the cache does, raw-V error kept as err_rawv; first-attempt outputs archived in results/run1_rawV and superseded"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new; V-replay fix added)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new; V-replay fix added)"]
 summary: "First attempt failed parity (output relative error up to 0.061 vs 1e-3) because of a V-path mismatch with the cache; probe fixed to replay the cache's 16-bit V round-trip; one-item (1719150) and full 16-doc (1719151) reruns started detached."
 ```
 

@@ -16,7 +16,7 @@ results_dir: experiments/E-0035/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["Exact match uses a value parser (first run of >=6 lowercase hex chars after deleting record keys) instead of the smoke's whole-reply string equality, which scored a correct sentence-form reply as wrong; the literal comparison is still stored as smoke_text_match.", "Answer-boundary gold logit is read at the decode step that emits the parsed value's first character (step 0 when nothing parses); teacher-forced gold log-probability is computed after the model's own generated prefix up to that step.", "Two-phase execution: calibration jobs, then a CPU lock step (code/lock.py, run directly, not through the job wrapper), then dense jobs, so picks are locked before dense items are generated."]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py (new)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py (new)"]
 summary: "Calibration done (4 jobs rc=0, 8 allocs x 64 queries x 2 layouts); lock.json written (ordinary pick pool idx 3, skipped pick pool idx 5); 4 dense jobs (8 allocs x 128 queries) submitted to A100-80GB, pending."
 ```
 

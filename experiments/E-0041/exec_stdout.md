@@ -24,9 +24,9 @@ deviations:
     ran: "Guard failed (0 discordant pairs at every target cap); wrote 0 per trajectory with a note on each per_unit line; outcome row stays sparse-matches / keep hypothesized"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended before anchor)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one pointer line appended before anchor)
 summary: "per_unit.jsonl/metrics.json now numeric (0 = condition not established, guard failed); precheck passes; results unchanged: 0 matched pairs in 798 round-cap opportunities"
 ```
 

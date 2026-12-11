@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, os.getcwd())
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 NR = int(os.environ.get('E10_NR', 10000)); CH = 1000
-CMAP = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
+CMAP = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
 m = 'Qwen3-8B'; T = 'awq_kivi_think_w234k234v234_g128r128_sk8_t16384'
 S0 = f'save/awq_table/2611231600_{m}_{T}_s0le'; KN = f'save/awq_table/2611101700_{m}_{T}_finals'
 FAM = {'Recall': ['H:json_kv'], 'RAG': ['H:kilt_nq', 'H:kilt_triviaqa', 'H:kilt_hotpotqa', 'H:kilt_popqa'], 'Re-rank': ['H:msmarco_rerank_psg'],

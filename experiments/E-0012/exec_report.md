@@ -25,9 +25,9 @@ Is reference-free shuffle agreement higher for the knapsack at 5.155 and 5.762 G
 
 ## Commands (from the repository root; scripts run inside the search directory in the docker image)
 ```
-python -m rloop --root <rloop> job --exp E-0012 -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hf_hub wheel> <transformers-4.51.3 wheel> && python3 -u tests/rloop/e0012_shuffle.py --manifest_only --out <results>/manifest.json && python3 -u tests/rloop/e0012_shuffle.py --arm knap:5.155 --smoke --out <results>/smoke2/knap_5.155.jsonl"
+python -m rloop --root <rloop> job --exp E-0012 -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hf_hub wheel> <transformers-4.51.3 wheel> && python3 -u tests/rloop/e0012_shuffle.py --manifest_only --out <results>/manifest.json && python3 -u tests/rloop/e0012_shuffle.py --arm knap:5.155 --smoke --out <results>/smoke2/knap_5.155.jsonl"
 # for w in knap s0le, b in 4.548 5.155 5.357 5.762:
-python -m rloop --root <rloop> job --exp E-0012 -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/e0012_shuffle.py --arm $w:$b --out <results>/raw/${w}_$b.jsonl"
+python -m rloop --root <rloop> job --exp E-0012 -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/e0012_shuffle.py --arm $w:$b --out <results>/raw/${w}_$b.jsonl"
 python3 tests/rloop/e0012_analyze.py <results>     # CPU, seconds
 ```
 Environment: L40S (default partition), image actquant:260518, transformers 4.51.3, bf16, Qwen3-8B, KIVI residual 128 and attention sink 8, as in `tests/rename_probe.py`.
@@ -109,7 +109,7 @@ Some logs end with the docker message "rw layer snapshot not found". This comes 
 
 **Fix-round command** (CPU job, 0 GPU-h, Slurm 1702855, 50 s, rc = 0):
 ```
-python -m rloop --root <rloop> job --exp E-0012 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/e0012_reconcile_logs.py <results> && python3 -u tests/rloop/e0012_analyze_fix1.py <results>"
+python -m rloop --root <rloop> job --exp E-0012 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/e0012_reconcile_logs.py <results> && python3 -u tests/rloop/e0012_analyze_fix1.py <results>"
 ```
 
 **Files changed outside the experiment directory:**

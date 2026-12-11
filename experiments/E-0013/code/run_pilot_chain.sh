@@ -2,12 +2,12 @@
 # E-0013 attempt 3: panel prep (6 tasks in parallel CPU jobs) + pilot draws -> merge -> smoke (knap 5.155, 1 item/task) -> timing pilot (4 runs, m=10).
 # Run from anywhere; jobs go through the rloop job command.
 set -e
-cd /home1/leesangjun/SJ/actquant/rloop
-J="/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0013"
+cd /login2-data/leesangjun/SJ/actquant/rloop
+J="/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0013"
 CPU="--gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G"
 GPU="--gpus 1 --slurm=--partition=A100-80GB --slurm=--qos=add_hpgpu --slurm=--exclude=n65,n84,n49,n80,n60"
 PIP="pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl"
-CJ=/home1/leesangjun/sbatch/actquant/cpu_job.sh
+CJ=/login2-data/leesangjun/sbatch/actquant/cpu_job.sh
 R=/NAS/SJ/actquant/rloop/experiments/E-0013/results
 PIDS=()
 for t in json_kv kilt_nq kilt_triviaqa kilt_hotpotqa icl_banking77 icl_clinic150; do

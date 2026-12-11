@@ -6,7 +6,7 @@
 Does a one-edit repair of the larger-cap incumbent set more new tight-cap records than a one-edit mutation of the tight-cap incumbent, at equal child bytes and an equal number of evaluations?
 
 ## What was run
-- Runner (new): `/home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py`. It reuses the feature encoding and `compute_memory` call from `tests/rloop/pooled_feasible_cover_replay.py`.
+- Runner (new): `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_replay.py`. It reuses the feature encoding and `compute_memory` call from `tests/rloop/pooled_feasible_cover_replay.py`.
   - **Coordinates:** weight bits per (linear, layer); KV cache `(bits, group)` tuple per (k|v, layer); pruning dimension per (k|v, layer). That gives 352 coordinates for Llama and 396 for Qwen3.
   - **Bytes:** integer bytes from `compute_memory` at n_token=16384, residual 128, ThinK residual 32, sink 8, weight group 128.
   - **Caps:** the CSV `budget` column of the s0le `archs.csv`, compared exactly as bytes ≤ budget·2^30 using rational arithmetic.
@@ -16,15 +16,15 @@ Does a one-edit repair of the larger-cap incumbent set more new tight-cap record
   - **Exclusions:** children that qualify for both arms, allocations evaluated before the round, and repeats within the round.
   - **Pairing:** one exact-byte pair per round and cap, locked by lexicographic order of (hash_r, id_r, hash_d, id_d) before any current score is read.
   - **Scoring:** record = 1[J < entering tight-cap score]. Primary metric = per-trajectory sum of paired differences, reported for the full trace and for every single-round deletion.
-- Secondary diagnostic (new): `/home1/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py`. For each round it records the minimum and median edit distance of the round's proposals to both parents and to the nearest prior row. It does not use scores.
+- Secondary diagnostic (new): `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/cross_cap_repair_distance_diag.py`. For each round it records the minimum and median edit distance of the round's proposals to both parents and to the nearest prior row. It does not use scores.
 - Output builder: `code/make_outputs.py` writes metrics.json, per_unit.jsonl, secondary_counts.json and the figure.
 
-## Commands (from the repository root `/home1/leesangjun/SJ/actquant/rloop`)
+## Commands (from the repository root `/login2-data/leesangjun/SJ/actquant/rloop`)
 ```
-JOB="/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0041 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G --"
-$JOB bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_replay.py --archive qwen-genome --round 1 --smoke"
-$JOB bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_replay.py --archive both --all-rounds"
-$JOB bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_distance_diag.py"
+JOB="/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0041 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G --"
+$JOB bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_replay.py --archive qwen-genome --round 1 --smoke"
+$JOB bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_replay.py --archive both --all-rounds"
+$JOB bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/cross_cap_repair_distance_diag.py"
 python3 experiments/E-0041/code/make_outputs.py
 ```
 Jobs (`results/jobs.jsonl`):

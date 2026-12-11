@@ -1,5 +1,5 @@
 import json, csv
-R='/home1/leesangjun/SJ/actquant/search/save/awq_table'
+R='/login2-data/leesangjun/SJ/actquant/search/save/awq_table'
 for d in ['bo3/Llama-3.1-8B-Instruct_eps_moo4_keep','bo3/Qwen3-8B_elites_genome']:
     S=json.load(open(f'{R}/{d}/iter_200.stats')); H=json.load(open(f'{R}/{d}/iter_history.json'))
     print(d, list(S.keys()), {k:(type(v).__name__, (len(v) if hasattr(v,'__len__') else v)) for k,v in S.items() if k!='archive'})

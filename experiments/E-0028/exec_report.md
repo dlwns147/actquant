@@ -41,7 +41,7 @@ The probe is `search/tests/rloop/e0028_swap4.py` (new; copy in `code/`). Only th
   - key_lean: K2 V4 with 170 upgrades; 5.7567 GiB; config hash 4711eabc98d0270f.
 
 ## Commands
-- **Run chain.** Job 1720662, rc 0, 0.88 GPU-h on an L40S. The exact line is in `results/logs/fix3_chain_cmd.txt`, wrapped as `<job_command> bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "<pip wheels> && <chain>"`. The chain runs, in order:
+- **Run chain.** Job 1720662, rc 0, 0.88 GPU-h on an L40S. The exact line is in `results/logs/fix3_chain_cmd.txt`, wrapped as `<job_command> bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "<pip wheels> && <chain>"`. The chain runs, in order:
   1. `e0028_swap4.py --arm donors --n 100`
   2. for each arm, `--sanity` followed by `e0028_check.py`
   3. both arms on items 0–9 (apart, together)

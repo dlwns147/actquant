@@ -24,11 +24,11 @@ A HELMET-50 sensitivity frame (a deviation from the prereg; complete triples, 50
 - **Bounds.** Two-sided percentile bounds with Bonferroni correction over (eligible families) × 2 budgets × 4 contrasts: m = 24 in the primary frame and 32 in the HELMET-50 frame.
   - Non-interpolating order statistics are used. A replicate where a task in the frozen defined set has an undefined fraction counts as −∞ for the lower bound and +∞ for the upper bound.
 
-## Commands (repo root `/home1/leesangjun/SJ/actquant/rloop`)
+## Commands (repo root `/login2-data/leesangjun/SJ/actquant/rloop`)
 ```
-.venv/bin/python -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0014 --gpus 0 \
-  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \
-  "python3 -u tests/rloop/e0014_exclusive_wins.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/<smoke 200 | full 10000>"
+.venv/bin/python -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0014 --gpus 0 \
+  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh \
+  "python3 -u tests/rloop/e0014_exclusive_wins.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/<smoke 200 | full 10000>"
 python3 code/figs.py      # figure from results/full/results.json
 ```
 - **Smoke run, 200 replicates (`results/smoke/`).**

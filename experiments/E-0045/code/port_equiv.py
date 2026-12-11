@@ -9,7 +9,7 @@ forward. The first run (tf4) writes the weights; the second loads them.
 import argparse, json, os, sys, time
 from types import SimpleNamespace
 
-SEARCH = '/home1/leesangjun/SJ/actquant/search_tf5'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search_tf5'
 sys.path.insert(0, SEARCH)
 ap = argparse.ArgumentParser(); ap.add_argument('--stack', required=True); ap.add_argument('--out', required=True)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)

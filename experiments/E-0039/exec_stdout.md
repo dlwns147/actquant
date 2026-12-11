@@ -22,8 +22,8 @@ deviations:
     ran: "allowed; 1 of 8 repaired proposals restored one cache slot to its incumbent option; the certificate does not depend on it"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/t13_exchange_poc.py
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/t13_exchange_poc.py
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "Crash was the pre-run before the script existed; no code change needed. The registered one-item command now exits 0 (fixture passed, empty-support certificate, bounds 0.0/0.0 pp); the full certificate run is unchanged; precheck OK."
 ```
 

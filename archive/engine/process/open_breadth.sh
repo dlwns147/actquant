@@ -2,7 +2,7 @@
 # 12-04: S2 splits only the problems it finds (one per scan), so the breadth directive alone gave one thread per scan.
 # At the next restart window (>= 3 h after the 09:15 restart), open four PI threads that each ask for an
 # independent search-METHOD / search-METRIC gap class (the threads find and verify the gap themselves), then restart.
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 until [ $(date +%s) -ge $(date -d '2026-12-04 12:20' +%s) ]; do sleep 120; done
 P=$(python3 -c "import json;print(json.load(open('process/engine.json'))['pid'])")
 # wait up to 40 min for a moment without child model calls; then stop anyway (calls are resumed)

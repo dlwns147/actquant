@@ -5,7 +5,7 @@
 - Gap: Slurm queues were blocked by maintenance and are congested; gs15 (8x RTX PRO 6000 Blackwell 96 GB, shared) is
   allowed (D-023) but has no tooling for this project, no shared filesystem with the cluster, and a full docker disk.
 - Code change: new
-- Deliverables (project tools under /home1/leesangjun/SJ/actquant/rloop/tools/gs15/, used by every experiment):
+- Deliverables (project tools under /login2-data/leesangjun/SJ/actquant/rloop/tools/gs15/, used by every experiment):
   - `free_gpus.sh` — prints gs15 GPU ids with no process and < 1 GB used (one ssh call);
   - `push.sh <E>` — rsync experiments/<E>/code + inputs it lists, and the code tree it needs (search/ or search_tf5/,
     excluding save/ and data) to gs15:/SSD/actquant_rloop/; `pull.sh <E>` — results back into experiments/<E>/results/;

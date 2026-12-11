@@ -8,7 +8,7 @@ T5 review correction 2: TF5 HQQ cache: separate K / V quantizer args at prefill 
    residual (4-D) length + 1 >= R (4.x rule), never on the 5.x residual + incoming >= R rule.
 T6 kv_rotation / head_bits rebinding reaches the 5.x path (counts calls of the rebound fake_quant in one forward)."""
 import json, os, sys, traceback
-sys.path.insert(0, '/home1/leesangjun/SJ/actquant/search_tf5')
+sys.path.insert(0, '/login2-data/leesangjun/SJ/actquant/search_tf5')
 import torch
 torch.set_grad_enabled(False)
 R = {}

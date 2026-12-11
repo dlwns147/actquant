@@ -24,8 +24,8 @@ deviations:
   - {what: "seed boundary verification", registered: "verify append boundaries", ran: "also read each archive's own seed_stats file (not in prereg input list) to confirm 520 seed rows", affects_decision: false}
   - {what: "withheld decision indicators", registered: "omit win/kill indicators unless all four cells are informative", ran: "written as 0 with decision_withheld=1 because the engine requires values; Llama@5.762 target is in the seed set", affects_decision: false}
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "Replay of 199 Llama + 200 Qwen rounds; all checks passed; decision withheld (Llama 5.762 GiB target in seed set); cap_gain missed Llama@5.155 and Qwen@5.155 targets and tied the fastest rival at Qwen@5.762 (4425 evaluations, lead 0)."
 ```
 

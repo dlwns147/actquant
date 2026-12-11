@@ -52,9 +52,9 @@ deviations:
   - "One deterministic greedy run per arm; the three generator seeds are pooled into one set of base prompts."
   - "The shared discordance analysis against E-0011 geometry outputs was not run because those outputs do not exist yet."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0012_shuffle.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0012_analyze.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per directive)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0012_shuffle.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0012_analyze.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per directive)
 summary: "On 201 synthetic prompts x 4 answer-preserving orders, the knapsack minus s0le shuffle-agreement sign matched the archived winner at 1 of 4 budgets (opposite at 4.548, 5.155 and 5.357 GiB; +0.003 with a CI spanning zero at 5.762 GiB); no arm exceeded 0.98 agreement."
 ```
 

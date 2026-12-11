@@ -4,7 +4,7 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 
 - (12-11 14:00 KST) lesson: never present a PI decision as the user's instruction (Q-019's 'focus on one question / no new work' was the PI's reading of G-24; it shelved the user's G-29 without asking). Quote the user's words or say 'PI decision'.
 - (12-11 08:28 KST) lesson: ex 4th arg is a USD budget number (default 10), not a time; "2h" made the call exit at once.
-- (12-07) pointer: the user's paths like /home/leesangjun1/SJ/... mean /home1/leesangjun/SJ/...; the session opens at actquant/search (code repo), the project root is the sibling actquant/rloop.
+- (12-07) pointer: the user's paths like /data-store1/leesangjun1/SJ/... mean /login2-data/leesangjun/SJ/...; the session opens at actquant/search (code repo), the project root is the sibling actquant/rloop.
 - (12-08) lesson: hourly checks die with the session (watch.py runs in the session): on every resume recreate a session cron (hourly, minute 17) that runs the PI hourly check, and re-arm watch.py; 12-08 the session was down 12:46-22:20 and finished gs15 runs sat idle 9 h.
 - (12-08) lesson: never run docker prune / system-wide cleanup on shared servers (gs15, gs14): only our image tags, aqrl_* containers and /SSD/actquant_rloop.
 - (12-08) preference: the user wants short Korean progress notes every hour, and the template update applied when it changes.

@@ -10,7 +10,7 @@ Both counts fitting a verified fresh-item manifest would establish conditional f
 
 ### Independent recomputation
 
-E-0023 (audited intact grid-versus-knapsack comparison) supplied 100 paired question clusters per task at each cap and one greedy run per allocation. I recomputed from its source summary and matched its SHA-256 fingerprint to the production job record. The means below are grid minus knapsack. The standard deviations describe paired question-level score differences within that single run per allocation. Between-run spread is unestimated. [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json] [OBS:results_inbox/E-0024/results/jobs.jsonl]
+E-0023 (audited intact grid-versus-knapsack comparison) supplied 100 paired question clusters per task at each cap and one greedy run per allocation. I recomputed from its source summary and matched its SHA-256 fingerprint to the production job record. The means below are grid minus knapsack. The standard deviations describe paired question-level score differences within that single run per allocation. Between-run spread is unestimated. [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json] [OBS:results_inbox/E-0024/results/jobs.jsonl]
 
 | Task | 5.155 GiB mean ± paired SD (percentage points) | 5.762 GiB mean ± paired SD (percentage points) |
 |---|---:|---:|
@@ -38,7 +38,7 @@ The planted case independently gives exactly one percentage point of standard er
 
 ## Open questions
 
-The earlier fresh-key inventory contains 373 `json_kv`, 792 `kilt_nq`, 756 `kilt_triviaqa`, 753 `kilt_hotpotqa`, 2,375 `icl_banking77`, and 2,392 `icl_clinic150` keys. Even before removing later uses, `json_kv` is 50 short of 423, and all four `json_kv` and KILT tasks fall below 846. The earlier split records a reserved subset, while E-0023’s preparation manifest points to the separate six-task, 100-items-per-task panel. Reconcile the reserved keys against subsequent exposures and count eligible independent clusters before assigning a feasibility outcome. Once a method is locked, assess whether its paired variability against each rival fits the planning assumptions. [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/fresh/fresh_keys.json] [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/panel/split.json] [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/prep/manifest.json] [INFER]
+The earlier fresh-key inventory contains 373 `json_kv`, 792 `kilt_nq`, 756 `kilt_triviaqa`, 753 `kilt_hotpotqa`, 2,375 `icl_banking77`, and 2,392 `icl_clinic150` keys. Even before removing later uses, `json_kv` is 50 short of 423, and all four `json_kv` and KILT tasks fall below 846. The earlier split records a reserved subset, while E-0023’s preparation manifest points to the separate six-task, 100-items-per-task panel. Reconcile the reserved keys against subsequent exposures and count eligible independent clusters before assigning a feasibility outcome. Once a method is locked, assess whether its paired variability against each rival fits the planning assumptions. [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/fresh/fresh_keys.json] [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/panel/split.json] [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/prep/manifest.json] [INFER]
 
 ## Ranked shortlist
 

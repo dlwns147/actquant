@@ -9,7 +9,7 @@ structural scores, attention-output error, calibration-family price models (ridg
 Binding user rules: benchmark-agnostic search; no verdict data in calibration or selection; no heuristics or hand-tuned constants; one procedure
 for every model and length; judge with all budgets, all tasks, generated tokens and logits; don't suggest easy or incremental things.
 Raw data (read yourself): search/save/rule/all_budget_task_tokens.json ; search/save/tail/Qwen3-8B_verdict.jsonl ; search/tests/analysis/verdict_len.py ;
-search/save/rule/panel_rows.json ; /home1/leesangjun/out/actquant/cpu/ptrust_1686457.out ; /home1/leesangjun/out/actquant/cpu/orank_1686655.out ; search/save/logit/Qwen3-8B_a.jsonl
+search/save/rule/panel_rows.json ; /login2-data/leesangjun/out/actquant/cpu/ptrust_1686457.out ; /login2-data/leesangjun/out/actquant/cpu/orank_1686655.out ; search/save/logit/Qwen3-8B_a.jsonl
 Task: (1) a decision, with an argument from the data and from decision theory (value of information / power), on whether to keep searching for metrics,
 and what would make that search winnable; (2) HOW to find metrics: a process, not a list of readings, that would have avoided ~25 failures; one concrete
 first step in Observation / Research Gap / Hypothesis / Falsification / Minimal PoC form with a numeric prediction committed now; (3) recent related

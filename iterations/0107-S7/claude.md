@@ -1,6 +1,6 @@
 The run has not finished. The first one-item attempt failed only because the probe script did not exist yet. I wrote it, and the one-item check is now waiting in the Slurm queue as job 1718825.
 
-- **Probe:** I added one new file outside the experiment folder, `/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. It replays the real decode cache path layer by layer for every key-bits × prune-depth × final-mask setting, and runs sanity checks (a), (b) and (c).
+- **Probe:** I added one new file outside the experiment folder, `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. It replays the real decode cache path layer by layer for every key-bits × prune-depth × final-mask setting, and runs sanity checks (a), (b) and (c).
 - **Cancelled job:** I first submitted the one-item check in the foreground, but my call timed out while it was still queued. I cancelled that job (1718751, my own) before it ran and resubmitted it detached as 1718825, so its compute is recorded.
 - **Ready to run:** the full run (`experiments/E-0036/code/run_full.sh`) and the analysis (`experiments/E-0036/code/analyze.py`) start once the one-item check passes.
 - **Deviations so far:** the byte function named in the prereg is not in `model/KIVICache.py`; the identical model lives in `utils/func.py`, so I use that. The "16-bit" option stores keys without fake-quantization, and values stay at full precision. The joint and simple choices are fitted once with the final mask on, then scored with the mask on and off; a version refit with the mask off is reported as a secondary result.
@@ -18,7 +18,7 @@ deviations:
   - "Per-document gains (1 - err_joint/err_simple pooled over 36 layers) are the units in metrics.json and per_unit.jsonl; the ratio of sums over documents is also reported."
   - "A first foreground one-item submission (Slurm job 1718751) was cancelled while pending after the tool call timed out in the queue; it never ran."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new)
 summary: "Probe written (the first one-item attempt failed because the file was missing); one-item check queued as Slurm job 1718825; full run and analysis start after it passes."
 ```
 

@@ -2,7 +2,7 @@
 
 The run crashed. Fix the bug with the smallest change, rerun the sanity test, then rerun only what the bug affected. Do not change the method or the prereg.
 
-Error: FileNotFoundError: [Errno 2] No such file or directory: '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/provenance/helmet_HEAD_b6866a6.py'
+Error: FileNotFoundError: [Errno 2] No such file or directory: '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/provenance/helmet_HEAD_b6866a6.py'
 
 Last lines of the failed job log:
 
@@ -33,13 +33,13 @@ Map: 100%|██████████| 50/50 [00:13<00:00,  3.65 examples/s]
 [   26.5s] {"KA1_helmet": true, "KA1_longbench": true, "KA5": true}
 [   26.5s] === (2) run provenance
 Traceback (most recent call last):
-  File "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py", line 216, in <module>
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py", line 216, in <module>
     DEC = dict(helmet=dict(current=gen_block('utils/helmet.py'), head=gen_block(f'{PROVDIR}/helmet_HEAD_b6866a6.py'), current_mtime=mtime('utils/helmet.py')),
                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py", line 208, in gen_block
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/code/e0014_exclusive_wins_v2.py", line 208, in gen_block
     out = []; s = open(src).read()
                   ^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/provenance/helmet_HEAD_b6866a6.py'
+FileNotFoundError: [Errno 2] No such file or directory: '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0014/results/provenance/helmet_HEAD_b6866a6.py'
 script/cleanup.sh activated
 [stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1711283_28270
 leesangjun_actquant_1711283_28270

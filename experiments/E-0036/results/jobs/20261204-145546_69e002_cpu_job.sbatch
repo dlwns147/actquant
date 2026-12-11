@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=aqrl_20261204-145546_69e002_cpu_job
-#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0036/results/jobs/20261204-145546_69e002_cpu_job.log
+#SBATCH --output=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0036/results/jobs/20261204-145546_69e002_cpu_job.log
 #SBATCH --partition=L40S
 #SBATCH --gres=gpu:1
 #SBATCH --qos=normal
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 echo "RLOOP_PROVENANCE host=$(hostname) cuda_visible=${CUDA_VISIBLE_DEVICES:-all} gpus=$(nvidia-smi --query-gpu=index,name --format=csv,noheader 2>/dev/null | grep -E "^[0-9]+, " | paste -sd";" -)"
 echo "__RLOOP_T0 $(date +%s)"
-bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz'
+bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz'
 rc=$?
 echo "__RLOOP_T1 $(date +%s)"
 exit $rc

@@ -9,7 +9,7 @@ results_dir: experiments/E-0024/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["First SLURM submission (job 1715579) finished but its wrapper was killed by a tool timeout, so it has no jobs.jsonl row; reran the same deterministic command once in the foreground (recorded) and the outputs come from the rerun", "Prereg Size line says max SD 30.2 pp; measured max is 30.13 pp (kilt_hotpotqa, 5.155 GiB)", "Counts not checked against item supply because the prereg names no fresh-item manifest as an input"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per standing directive)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per standing directive)"]
 summary: "Using E-0023 paired SDs (6 tasks x 100 pairs, one greedy run per arm), a 2-pp lead across 4 one-sided contrasts (familywise alpha 0.05, 80% joint power) needs 423/221 clusters per task at 5.155/5.762 GiB with measured variance and 846/442 with doubled variance; macro SE at 100 per task is 1.058/0.765 pp; known-answer and validation checks passed."
 ```
 

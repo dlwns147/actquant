@@ -51,7 +51,7 @@ At the two exact historical labels, hard-cap selection also returned rows 202 an
 
 ### The same cap applied to every arm
 
-E-0010 (the audited memory recount of the intact knapsack and `s0le`, the project’s existing calibration-search pick) contains the baseline values requested in review. Joining its primary-budget records to E-0021 gives the following signed slack in **bytes**. The rotary-cache and inverse-frequency-only columns differ in which rotary-position data they count. The packed-word column uses the alternative cache-packing calculation. Each cell is for one fixed architecture. [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full/memory.csv] [OBS:results_inbox/E-0021/results/selections.csv]
+E-0010 (the audited memory recount of the intact knapsack and `s0le`, the project’s existing calibration-search pick) contains the baseline values requested in review. Joining its primary-budget records to E-0021 gives the following signed slack in **bytes**. The rotary-cache and inverse-frequency-only columns differ in which rotary-position data they count. The packed-word column uses the alternative cache-packing calculation. Each cell is for one fixed architecture. [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full/memory.csv] [OBS:results_inbox/E-0021/results/selections.csv]
 
 | Cap (GiB) | Arm | Repository | Rotary cache | Inverse frequency only | Packed word |
 |---|---|---:|---:|---:|---:|

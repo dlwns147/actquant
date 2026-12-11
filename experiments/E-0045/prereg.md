@@ -5,16 +5,16 @@
   (RTXPro6000 + new models) and whether new-stack numbers are comparable with the archived old-stack baselines.
 - Gap: actquant:260518 (torch 2.5.1+cu121, transformers 4.51.3) has no sm_120 kernels (RTXPro6000) and cannot load
   2026 models (qwen3_5, qwen4, gemma4, llama4 ... are only in transformers 5.x). actquant:261031pro (torch 2.7.1 on
-  RTXPro6000, built 10-31 / fixed 11-21 by /home1/leesangjun/sbatch/actquant/build_pro_{image,fix}.sh) is a reference.
+  RTXPro6000, built 10-31 / fixed 11-21 by /login2-data/leesangjun/sbatch/actquant/build_pro_{image,fix}.sh) is a reference.
 - Estimand: (1) image works per GPU type; (2) agreement of the ported KV path with the old stack on identical inputs.
 - Code change: new
 - Base: `pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel` (Docker Hub; CUDA 13 rejected: drivers 530-575 on part of the
   cluster) + `transformers==5.26.0` (+ the other requirements of search/ at versions that import under them; HQQ,
   accelerate, datasets, lm_eval as needed). Image tag `actquant:tf5-<yymmdd>`, saved to
-  `/home/leesangjun/images/actquant_tf5_<yymmdd>.tar`. Job wrapper: a NEW script
-  `/home1/leesangjun/sbatch/actquant/tf5_job.sh` made from cpu_job.sh by changing only IMAGE_NAME / IMAGE_FILE_NAME
+  `/data-store1/leesangjun/images/actquant_tf5_<yymmdd>.tar`. Job wrapper: a NEW script
+  `/login2-data/leesangjun/sbatch/actquant/tf5_job.sh` made from cpu_job.sh by changing only IMAGE_NAME / IMAGE_FILE_NAME
   (create it with sed; never print its contents: it may hold HF_TOKEN).
-- Code location: develop in a copy of search/ at `/home1/leesangjun/SJ/actquant/search_tf5` (rsync search/
+- Code location: develop in a copy of search/ at `/login2-data/leesangjun/SJ/actquant/search_tf5` (rsync search/
   excluding save/, data_local/, out/, csv/, prev/, paper/, __pycache__; symlink save -> ../search/save, read only).
   Layout by transformers version (D-020): the current 4.x modules stay byte-identical; the 5.x port lives beside
   them (e.g. `model/tf5/` for the per-architecture converters and cache classes) and one dispatch point

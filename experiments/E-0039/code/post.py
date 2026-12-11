@@ -1,6 +1,6 @@
 """E-0039 post-processing: metrics.json, per_unit.jsonl, figure (byte gap of exact compensation) from results/cert/result.json."""
 import json, os, sys, itertools
-sys.path.insert(0, '/home1/leesangjun/SJ/actquant/search/tests/rloop')
+sys.path.insert(0, '/login2-data/leesangjun/SJ/actquant/search/tests/rloop')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
 res = json.load(open(os.path.join(R, 'cert', 'result.json')))
@@ -15,7 +15,7 @@ with open(os.path.join(R, 'per_unit.jsonl'), 'w') as f:
 # figure: for each upgrade delta, the closest reachable sum of <=4 cache decreases (value relaxation, superset of slot-distinct sums)
 import csv, e0013_frame as F
 csv.field_size_limit(10 ** 9)
-cfg = F.load_cfg(); rows = list(csv.DictReader(open('/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv')))
+cfg = F.load_cfg(); rows = list(csv.DictReader(open('/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv')))
 inc = json.loads(next(r for r in rows if r['idx'] == res['incumbent']['idx'])['arch_json'])
 vals = set()
 for tg in 'kv':

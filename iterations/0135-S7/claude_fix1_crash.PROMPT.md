@@ -13,7 +13,7 @@ Last lines of the failed job log:
 ```
 RLOOP_PROVENANCE host=n86 cuda_visible=0 gpus=0, NVIDIA L40S
 __RLOOP_T0 1796359957
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1717990_28054: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz
 f33962fa5d164840dcc22a998d5c8bfab736e4835327f9a6344d03a9bcdd15b1
 [stage] /local-data/leesangjun/leesangjun_actquant_1717990_28054 (synced to /home1 every 10 min and at exit)
@@ -39,16 +39,16 @@ active_experiment: E-0036
 gpu_h_remaining: 1443.41
 human_language: en
 experiment_dir: experiments/E-0036
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0036 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0036
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
 start_from: tests/rot_layer_probe.py; new file tests/rloop/thinkq_noise_probe.py.
   It replays KIVIFakeCache (old-key slice for moments, sink alignment, full-precision
   recent keys and values, per-query causal access).
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
   --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl
   && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity
   --out save/rloop/T18_noise_onecheck.npz"

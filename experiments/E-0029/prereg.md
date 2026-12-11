@@ -7,7 +7,7 @@
 - Code change: small (new CPU script under `tests/rloop/`; frozen task parsers reused)
 - Depends on: none
 - Size: all eligible archived units, as a census over the forty E-0022 draw files and the panel manifest. A single verified case settles an existence claim, and a zero is bounded to eligible rows only.
-- Inputs (paths from the project record, not verified here): `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/panel/panel_items.jsonl`, the draw files under `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/p1`, `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/audit.json`, `search/tests/rloop/e0013_score2.py`, `search/utils/helmet.py`.
+- Inputs (paths from the project record, not verified here): `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/panel/panel_items.jsonl`, the draw files under `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results/p1`, `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/audit.json`, `search/tests/rloop/e0013_score2.py`, `search/utils/helmet.py`.
 - Start from: the existing E-0022 prompt-aligned recount script and `e0013_score2.py` for scorer replay, if present; otherwise new.
 - One-item command: none
 - Expected fields: per json_kv failure `target_marker_found`, `foreign_suffix_record_id` or null, `tokenization_verified`; per cap hit `boundary` in {first newline, first sentence end, first 32 tokens}, `correct_at_boundary`, `scorer_replay_matches`, plus the scorer's monotonicity result

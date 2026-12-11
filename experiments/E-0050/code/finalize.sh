@@ -3,7 +3,7 @@
 # present), build results/{per_unit,outputs}.jsonl, metrics.json, summary.md (stdlib only, seconds; runs on the login node)
 # and write results/finalize.done with the run ids used. Then: python scripts/score.py experiments/E-0050 --out experiments/E-0050/verdict.json
 set -u -o pipefail
-P=/home1/leesangjun/SJ/actquant/rloop; E=E-0050; R=$P/experiments/$E/results
+P=/login2-data/leesangjun/SJ/actquant/rloop; E=E-0050; R=$P/experiments/$E/results
 NSH=${NSH:?set NSH to the number of full shards (see jobs.jsonl E-0050-full-s*)}
 cd $P || exit 1
 bash tools/gs15/pull.sh $E || exit 1

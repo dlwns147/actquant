@@ -38,7 +38,7 @@ deviations:
   - "Within-task prompt clustering equals the archive row unit (the archive already deduplicates identical prompt hashes), so it is reported as the row design, not as a separate run."
   - "Knowledge-engine record and the PROJECT.md pointer are deferred until after the audit, as the prereg specifies."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py
 summary: "Archive reproduced exactly; joint query-clustered 95% lower endpoints of knapsack minus s0le are +0.054 at 5.155 GiB and +0.392 at 5.762 GiB (3 seeds x 10k replicates, sim-error bounds [+0.045,+0.066] and [+0.382,+0.403]); all sanity tests passed."
 ```
 

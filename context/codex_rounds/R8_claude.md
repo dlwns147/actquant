@@ -20,7 +20,7 @@ Prediction committed now: < 60 % with opposite-sign loadings at 4.548 (json_kv v
 - The vector route needs per-mechanism probes. Copy / needle / key-token objectives were closed as SCALAR metrics. They were never tested as Pareto coordinates, but they may simply not transfer either.
 - 40 selected configs at 4 budgets is a small, non-random sample for factor analysis. The factor share is noisy with 8-12 configs per budget, and I will report its bootstrap interval.
 
-## Data computed before reading Codex (tests/analysis/outcome_rank.py, /home1/leesangjun/out/actquant/cpu/orank_1686655.out; paired item noise; config bootstrap)
+## Data computed before reading Codex (tests/analysis/outcome_rank.py, /login2-data/leesangjun/out/actquant/cpu/orank_1686655.out; paired item noise; config bootstrap)
 | budget | configs | between-config var | paired noise | first-factor share (18 tasks) | what loads |
 |---|---|---|---|---|---|
 | 4.548 | 8 | 677 | 135 | 0.78 [0.67, 0.91] | json_kv alone (+), popqa (-); family space 0.91 = Recall |

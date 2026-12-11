@@ -4,10 +4,10 @@
 
 I reviewed six claims. C-0039 is the parent: at 5.155 and 5.762 GiB, the knapsack is supposed to have more total final-hidden-state error than `s0le` (the J-search pick) but less error along the directions that separate the answer token from its top competitors. The other five are children of that claim. C-0057, C-0058 and C-0059 ask which competitors the knapsack protects. C-0060 says confidence strata explain the effect. C-0062 says outlier positions or channels explain it.
 
-**Verdict: KILL all six.** The parent's own experiment has already run. E-0011 (projection of the decision-position error onto the gold-minus-competitor span) finished, and its executor report gives the registered metric as **0 of 2** target budgets [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/exec_report.md].
+**Verdict: KILL all six.** The parent's own experiment has already run. E-0011 (projection of the decision-position error onto the gold-minus-competitor span) finished, and its executor report gives the registered metric as **0 of 2** target budgets [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/exec_report.md].
 
 - **The premise fails.** The knapsack has *lower* total error than `s0le` at both targets, and its projected error ranks the arms the same way as total error.
-- **The archive agrees on prose.** The rank-1 version of the same quantity is the top-two gap error dm². It ranks the knapsack worse than `s0le` in every confidence quartile at both targets [OBS:/home1/leesangjun/SJ/actquant/search/save/spec/Qwen3-8B_H1q.jsonl].
+- **The archive agrees on prose.** The rank-1 version of the same quantity is the top-two gap error dm². It ranks the knapsack worse than `s0le` in every confidence quartile at both targets [OBS:/login2-data/leesangjun/SJ/actquant/search/save/spec/Qwen3-8B_H1q.jsonl].
 - **The children have nothing to explain.** All five assume a "higher total, lower projected" reversal on prose. That reversal was not observed anywhere, and E-0011 measured no prose positions at all.
 
 Confidence: high for C-0057 to C-0062. For C-0039 it is high but still needs the formal S8 audit of E-0011, which costs 0 GPU-h.
@@ -22,7 +22,7 @@ The iteration-31 synthesis treated E-0011 as "still running" and listed the arch
 
 ### 0.1 E-0011 result (executor report, not yet audited)
 
-**Setup.** E-0011 used 201 synthetic base prompts × 4 orders. Half are `cls` prompts (in-context word→letter classification) and half are `kv` prompts (retrieve a code word from 240 records). Measurements are taken at the single answer position of each prompt. The span is built from FP16's top 5 non-gold competitors against the **gold** token. Energies are squared norms of the post-RMSNorm hidden-state error, and 95% intervals come from a paired bootstrap over base prompts. All known-answer fixtures passed: FP16 against itself gives 0, planted in-span noise keeps fraction 1, and isotropic noise gives 0.00121 against the expected 5/4096 [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json].
+**Setup.** E-0011 used 201 synthetic base prompts × 4 orders. Half are `cls` prompts (in-context word→letter classification) and half are `kv` prompts (retrieve a code word from 240 records). Measurements are taken at the single answer position of each prompt. The span is built from FP16's top 5 non-gold competitors against the **gold** token. Energies are squared norms of the post-RMSNorm hidden-state error, and 95% intervals come from a paired bootstrap over base prompts. All known-answer fixtures passed: FP16 against itself gives 0, planted in-span noise keeps fraction 1, and isotropic noise gives 0.00121 against the expected 5/4096 [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json].
 
 | Budget (GiB) | Projected error, knapsack − s0le [95% CI] | Total error, knapsack − s0le [95% CI] | Archived verdict: knapsack − s0le |
 |---|---|---|---|
@@ -31,7 +31,7 @@ The iteration-31 synthesis treated E-0011 as "still running" and listed the arch
 | 5.357 (control) | −5.26 [−6.32, −4.28] | −80 [−125, −39] | −0.74 |
 | **5.762** | −0.33 [−0.74, +0.09] | **−31 [−57, −4]** | +1.06 |
 
-[OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json] [OBS:knowledge/claims.jsonl C-0001]
+[OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json] [OBS:knowledge/claims.jsonl C-0001]
 
 **By task family** (point estimates only, no intervals computed; descriptive):
 
@@ -44,7 +44,7 @@ The iteration-31 synthesis treated E-0011 as "still running" and listed the arch
 
 - In `cls`, where FP16 accuracy is 0.955, the knapsack has the higher total error that C-0039 assumes. But its projected error is *also* higher at both targets. That is the claim's own falsifier: "in-subspace error energy ranks the knapsack worse than s0le at either target budget."
 - In `kv`, the knapsack has lower error on both measures.
-- The pooled "knapsack lower projected error" at 5.155 therefore comes mostly from `kv`. FP16 is correct on only **0.144** of `kv` prompts, so for most of them the gold-minus-competitor span is not FP16's decision direction [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json] [INFER].
+- The pooled "knapsack lower projected error" at 5.155 therefore comes mostly from `kv`. FP16 is correct on only **0.144** of `kv` prompts, so for most of them the gold-minus-competitor span is not FP16's decision direction [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json] [INFER].
 
 ### 0.2 Archived top-two gap error on prose (the rank-1 case of C-0039)
 
@@ -57,7 +57,7 @@ The table gives dm², the squared change in the FP16 top-1 minus top-2 logit gap
 | 5.155 | 3.758 / 3.226 | **1.165** | 2.00 / 1.61 | 1.78 / 1.66 | 2.34 / 2.21 | 8.91 / 7.41 | 1.062 |
 | 5.762 | 1.734 / 1.506 | **1.152** | 0.83 / 0.72 | 0.79 / 0.66 | 0.94 / 0.92 | 4.38 / 3.72 | 1.033 |
 
-[OBS:/home1/leesangjun/SJ/actquant/search/save/spec/Qwen3-8B_H1q.jsonl] [OBS:context/PROJECT_recent.md (TR values 12-02 04:24)]
+[OBS:/login2-data/leesangjun/SJ/actquant/search/save/spec/Qwen3-8B_H1q.jsonl] [OBS:context/PROJECT_recent.md (TR values 12-02 04:24)]
 
 On prose, the knapsack's excess error along the top answer-discriminating direction is **larger** than its excess total error: about 16% versus about 6% at 5.155, and 15% versus 3% at 5.762. That is the opposite of C-0039 [INFER].
 
@@ -98,7 +98,7 @@ TR is also a quadratic form in the same error e: eᵀWᵀCWe, where C is the cen
 
 ### 1.3 Mechanism check: FATAL
 
-- **Decision positions (E-0011).** The premise "knapsack has larger total error" is false at both targets, with intervals excluding zero. Projected error ranks the arms the same way as total error, which is the claim's registered falsifier [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json].
+- **Decision positions (E-0011).** The premise "knapsack has larger total error" is false at both targets, with intervals excluding zero. Projected error ranks the arms the same way as total error, which is the claim's registered falsifier [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/summary.json].
 - **The `cls` family**, the only one where FP16's gold is FP16's actual decision, shows the other falsifier directly: the knapsack's projected error is worse at both targets [OBS:same].
 - **Prose (archive).** At rank 1, the knapsack's projected error is worse in every quartile, and its relative excess is larger than its total-error excess [OBS:Qwen3-8B_H1q.jsonl].
 
@@ -123,7 +123,7 @@ TR is also a quadratic form in the same error e: eᵀWᵀCWe, where C is the cen
 ## 2. C-0057: Current competitors receive extra protection
 
 - **Conditional premise unmet: FATAL.** The claim is explicitly conditional on "E-0011 establishing higher total error but lower own-competitor projected error for knapsack." E-0011 found lower total error at both targets [OBS:summary.json]. The claim is now vacuous.
-- **Design mismatch: FATAL for E-0018 as preregistered.** E-0018 (matched competitor substitution) assumes many prose prefixes per document, so that donors can come from the same document with the same leading token. E-0011 stores **one** decision position per prompt order. The probe and its arrays have shape [201, 4, 4096] [OBS:/home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py]. The only same-"document" donors are the other three orders of the same base prompt, which share the gold token and mostly share the competitor vocabulary (the same 24 letters or the same code-word list). After identical sets are excluded, donor coverage will be degenerate. "Same FP16 leading token" is also undefined where FP16 is wrong (86% of `kv` prompts) [INFER].
+- **Design mismatch: FATAL for E-0018 as preregistered.** E-0018 (matched competitor substitution) assumes many prose prefixes per document, so that donors can come from the same document with the same leading token. E-0011 stores **one** decision position per prompt order. The probe and its arrays have shape [201, 4, 4096] [OBS:/login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py]. The only same-"document" donors are the other three orders of the same base prompt, which share the gold token and mostly share the competitor vocabulary (the same 24 letters or the same code-word list). After identical sets are excluded, donor coverage will be degenerate. "Same FP16 leading token" is also undefined where FP16 is wrong (86% of `kv` prompts) [INFER].
 - **Closest prior work.** G-0084 (spectral S, repeated centred-logit error direction): structure in the error direction added nothing over a trace control [OBS:knowledge/graveyard.jsonl].
 
 **Cheapest invalidation.** Already met: E-0018's decision row 1 ("parent meets its falsifier at either budget → stop") applies.

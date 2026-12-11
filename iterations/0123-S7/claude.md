@@ -20,7 +20,7 @@ deviations:
   - {what: "hypervolume tie threshold", registered: "port of elite_search.py magnitude HVI (1% tie there)", ran: "tie 0, same as cap_gain's strict improvement; no tunable parameter", affects_decision: false}
   - {what: "seed boundary verification", registered: "verify append boundaries", ran: "also read the archive's own seed_stats file (not in the prereg input list) to confirm 520 seed rows", affects_decision: false}
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/deployment_cap_gain_replay.py
 summary: "Replay script written; one-item smoke run (qwen-genome round 1) produced all expected fields and all sanity tests passed; full two-archive replay submitted as Slurm job 1720138."
 ```
 

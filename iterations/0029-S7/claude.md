@@ -26,8 +26,8 @@ deviations:
   - "KA4 (second FP16 pass) only possible across hardware (H200, A5000); reported, not gated."
   - "The smoke-run wrapper hit the 10-minute tool limit while its SLURM job continued; the full run has a normal job record."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0014_exclusive_wins.py (new file)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line added, per directive)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0014_exclusive_wins.py (new file)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line added, per directive)
 summary: "No eligible family has positive bounds for fraction, count and correction at both 5.155 and 5.762 GiB; the C-0041 falsifier is not met; the C-0047 falsifier is met in the primary frame on near-empty HELMET families but not in the HELMET-50 frame; C-0048 not computable."
 ```
 

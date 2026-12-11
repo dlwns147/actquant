@@ -1,6 +1,6 @@
 __RLOOP_T0 1796241599
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1702478_16884: python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702478_16884: python3 -u tests/rloop/e0010_panel_memory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/full
 66cb00fe015380dd939773f900d27cf17a60da1618448d85d2a012fd9fe5fc02
 [stage] /local-data/leesangjun/leesangjun_actquant_1702478_16884 (synced to /home1 every 10 min and at exit)
 RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "1cd51d3a49d952b438b3a2d2fd5f70027855229b635b93ad61ab383e9f3ab779", "slurm_job_id": null, "host": "66cb00fe0153", "cwd": "/NAS/SJ/actquant/search", "NR": 10000, "seeds": [17, 31, 53], "run_nonce": "1243461f88eadc17", "job_id_note": "SLURM_JOB_ID is not exported into the docker container; the scheduler log links job id, container id (= host) and this run_nonce"}

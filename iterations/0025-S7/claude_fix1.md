@@ -28,9 +28,9 @@ deviations:
   - "Fix round 1: all bar-chart y-axes set to 0-1 (analysis script copied to e0012_analyze_fix1.py; statistics code unchanged, outputs byte-identical)."
   - "Fix round 1: job logs additionally copied as plain text to results/job_logs_txt/ and reconciled in results/job_log_reconciliation.json; no rerun of any GPU arm."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0012_analyze_fix1.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0012_reconcile_logs.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line appended)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0012_analyze_fix1.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0012_reconcile_logs.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line appended)
 summary: "Audit fixes: all 10 job logs present and reconciled (arch rows, prompt counts, exit status all consistent); figure redrawn with 0-1 axes; statistics byte-identical (registered metric still 1 of 4 budgets)."
 ```
 

@@ -51,8 +51,8 @@ deviations:
   - "D4: implementation choices left open by the prereg: HELMET rows keyed by prompt hash (C-0001 convention); LongBench resampling units are items while inventory clusters are document/query unions; exposure counted across all models and lengths; 'discordant' = any score difference; analytic MVN probability by 1e6-draw Monte Carlo with fixed sigma; gap CI by cluster bootstrap; TREC coarse+fine resampled as one group (directive fix 1); alignment checked before discordant() (directive fix 2)"
   - "D5: popqa light selection replication mismatched HELMET's loader (3/33 checks); popqa exposure keys at lengths other than 16K may be mis-keyed"
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0001_inventory.py
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0001_audit.py
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0001_inventory.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0001_audit.py
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "Ordered outcome I: grid has no HELMET-200 verdict outputs at any budget and no independent arm is complete vs both comparators on HELMET-200+LB16K; inventory finds 0 eligible fresh clusters in msmarco, TREC coarse/fine and all 8 LongBench tasks (B condition, superseded by I) and 373-2392 in json_kv/KILT RAG/banking77/clinic150; 850/850 archived HELMET files rescore exactly; exploratory HELMET-50 proxy gives delta80 1.39-1.76 and false-loss 0.03-0.05 (KA5 failed at 0.0513)."
 ```

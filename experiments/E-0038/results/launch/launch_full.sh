@@ -1,7 +1,7 @@
 #!/bin/bash
 # E-0038 full run: the four missing verdict tasks, one detached A100-80GB sbatch job each (rules 4-6).
 set -u
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0038
 EC=/NAS/SJ/actquant/rloop/experiments/E-0038
 REV=fe6efaac0d4cbc0f
 declare -A SUP=([json_kv]=de53b2 [kilt_triviaqa]=630ae8 [kilt_hotpotqa]=421134 [icl_clinic150]=d2dca2)

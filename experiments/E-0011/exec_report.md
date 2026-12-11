@@ -11,16 +11,16 @@ C-0039 (error projected onto answer-discriminating directions) predicts that at 
 - **Measurement.** The probe prefills all prompt tokens except the last, then decodes the last token through the arm's quantized/pruned KV cache. A forward hook captures the output of the final RMSNorm at that position, which is the input to lm_head. Comparing W·h against the model's logits gives a maximum relative error of 1.74e-3 over all nine arms (FP16 reference alone: 1.70e-3; `summary.json` keys `hook_rel_err_max_all_arms` and `hook_rel_err_max_fp16_reference`), which is bf16 rounding. Let delta = h_arm − h_FP16. Q is an orthonormal basis (QR) of the 5 vectors W_gold − W_c, where c ranges over FP16's top-5 non-gold tokens at that same prompt and order. This basis is shared by all arms. The energies are proj = ‖Qᵀdelta‖², total = ‖delta‖² and orth = total − proj. They are averaged over orders within a base prompt, then over prompts. 95 % CIs come from a paired bootstrap over base prompts (10,000 resamples).
 - **Baseline comparison.** Total squared error, as registered.
 
-## Exact commands (from the repository root `/home1/leesangjun/SJ/actquant/rloop`)
+## Exact commands (from the repository root `/login2-data/leesangjun/SJ/actquant/rloop`)
 ```
 JOB=".venv/bin/python -m rloop --root $PWD job --exp E-0011"
 # smoke (1 prompt):
-$JOB --slurm=--partition=L40S --slurm=--qos=normal -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj.py --arm knap:5.155 --smoke --out $PWD/experiments/E-0011/results/smoke"
+$JOB --slurm=--partition=L40S --slurm=--qos=normal -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj.py --arm knap:5.155 --smoke --out $PWD/experiments/E-0011/results/smoke"
 # main, one job per arm A in fp16 knap:{4.548,5.155,5.357,5.762} s0le:{4.548,5.155,5.357,5.762}:
-$JOB --slurm=--partition=L40S --slurm=--qos=normal -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/e0011_proj_v3.py --arm $A --out $PWD/experiments/E-0011/results/raw"
+$JOB --slurm=--partition=L40S --slurm=--qos=normal -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/e0011_proj_v3.py --arm $A --out $PWD/experiments/E-0011/results/raw"
 # analysis (CPU), as rerun in audit fix 1: freeze the E-0012 inputs, then analyse only the frozen copies:
 E=$PWD/experiments/E-0011
-$JOB --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u $E/code/archive_e0012.py $PWD/experiments/E-0012/results $E/results && python3 -u $E/code/analyze.py $E/results $E/results/e0012_inputs"
+$JOB --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u $E/code/archive_e0012.py $PWD/experiments/E-0012/results $E/results && python3 -u $E/code/analyze.py $E/results $E/results/e0012_inputs"
 # provenance bookkeeping (file copies and parsing only, run locally):
 python3 $E/code/provenance.py $E/results
 ```
@@ -134,7 +134,7 @@ The measured total in `results/jobs.jsonl` is 3.69 GPU-h: smoke test 0.082, fail
 **Reruns.** This round ran no GPU jobs. One CPU job (`20261203-055911_9f41fb_cpu_job`, Slurm `cpu-max10`, 69 s, 0 GPU-h) ran `archive_e0012.py` and then the revised `analyze.py`:
 ```
 JOB=".venv/bin/python -m rloop --root $PWD job --exp E-0011"; E=$PWD/experiments/E-0011
-$JOB --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u $E/code/archive_e0012.py $PWD/experiments/E-0012/results $E/results && python3 -u $E/code/analyze.py $E/results $E/results/e0012_inputs"
+$JOB --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u $E/code/archive_e0012.py $PWD/experiments/E-0012/results $E/results && python3 -u $E/code/analyze.py $E/results $E/results/e0012_inputs"
 python3 experiments/E-0011/code/provenance.py experiments/E-0011/results   # file bookkeeping only, run locally after all jobs
 ```
 The primary metric, all energy means, all energy confidence intervals, the known-answer fixtures and the figures are unchanged from round 0, because the same raw arrays and the same bootstrap seed were used. `provenance.py` performs file copies and parsing only, so it was run locally and not through the job command.

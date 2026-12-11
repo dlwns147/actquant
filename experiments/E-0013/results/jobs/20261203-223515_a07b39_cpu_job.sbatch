@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=aqrl_20261203-223515_a07b39_cpu_job
-#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/jobs/20261203-223515_a07b39_cpu_job.log
+#SBATCH --output=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0013/results/jobs/20261203-223515_a07b39_cpu_job.log
 #SBATCH --partition=L40S
 #SBATCH --gres=gpu:1
 #SBATCH --qos=normal
@@ -9,9 +9,9 @@
 #SBATCH --partition=A100-80GB
 #SBATCH --qos=add_hpgpu
 #SBATCH --exclude=n65,n84,n49,n80,n60
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 echo "__RLOOP_T0 $(date +%s)"
-bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0013_score2.py --w_method awq --seed 0 --cfgs knap:7 --panel /NAS/SJ/actquant/rloop/experiments/E-0013/results/panel/panel_items.jsonl --m 1 --out /NAS/SJ/actquant/rloop/experiments/E-0013/results/smoke'
+bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0013_score2.py --w_method awq --seed 0 --cfgs knap:7 --panel /NAS/SJ/actquant/rloop/experiments/E-0013/results/panel/panel_items.jsonl --m 1 --out /NAS/SJ/actquant/rloop/experiments/E-0013/results/smoke'
 rc=$?
 echo "__RLOOP_T1 $(date +%s)"
 exit $rc

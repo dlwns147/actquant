@@ -1,6 +1,6 @@
 RLOOP_PROVENANCE host=n4 cuda_visible=all gpus=
 __RLOOP_T0 1796386960
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1722262_30368: python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase analyze
 85bcf085ceb1972c84f047244e3eaebaaca25c4336ad4eff37138d54382dc5a8
 [stage] /local-data/leesangjun/leesangjun_actquant_1722262_30368 (synced to /home1 every 10 min and at exit)

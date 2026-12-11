@@ -7,7 +7,7 @@
 - Code change: none
 - Depends on: none
 - Size: One search procedure; the decision is a yes or no on the existence of a scoring expression, so no seeds are needed. Noise: none.
-- Inputs: /home1/leesangjun/SJ/actquant/search/search_mckp.py, /home1/leesangjun/SJ/actquant/search/second_search_new.py, /home1/leesangjun/SJ/actquant/search/baseline_search.py, and the run manifests under /home1/leesangjun/SJ/actquant/search/save/awq_table/ for the s0le search (not the knapsack arm). I could not list these from this session, so the engine's input check is the verification.
+- Inputs: /login2-data/leesangjun/SJ/actquant/search/search_mckp.py, /login2-data/leesangjun/SJ/actquant/search/second_search_new.py, /login2-data/leesangjun/SJ/actquant/search/baseline_search.py, and the run manifests under /login2-data/leesangjun/SJ/actquant/search/save/awq_table/ for the s0le search (not the knapsack arm). I could not list these from this session, so the engine's input check is the verification.
 - Start from: none
 - One-item command: none
 - Expected fields: per code path, `granularity` (layer | head | whole-model), the `scoring_expression` file and line, and `affected_option` (an example value-cache option it could reject, or null).

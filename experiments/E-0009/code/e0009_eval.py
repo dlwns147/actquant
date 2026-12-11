@@ -50,7 +50,7 @@ for b in range(a.B):
 lo, hi = np.nanquantile(bs, 0.05 / 8, axis=0), np.nanquantile(bs, 1 - 0.05 / 8, axis=0); names = [f'{k}_{bk}' for bk in BK for k in ('gain_over_mean', 'gain_over_raw')]
 iv = {n: dict(point=res[bk][k], lo=float(l), hi=float(h)) for n, l, h, (bk, k) in zip(names, lo, hi, [(bk, k) for bk in BK for k in ('gain_over_mean', 'gain_over_raw')])}
 # frozen s0le picks: widths at the frozen modules vs cutoffs (s0le = project's divergence-selected configuration)
-S0 = {r_['budget']: json.loads(r_['arch_json']) for r_ in csv.DictReader(open(glob.glob('/home1/leesangjun/SJ/actquant/search/save/awq_table/*Qwen3-8B*t16384_s0le')[0] + '/archs.csv'))}
+S0 = {r_['budget']: json.loads(r_['arch_json']) for r_ in csv.DictReader(open(glob.glob('/login2-data/leesangjun/SJ/actquant/search/save/awq_table/*Qwen3-8B*t16384_s0le')[0] + '/archs.csv'))}
 s0 = {}
 for bk in BK:
     w = L.widths(S0[bk]); m = models[bk]

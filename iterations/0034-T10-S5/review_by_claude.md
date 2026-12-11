@@ -5,7 +5,7 @@
 Both candidates reviewed the six focus claims. C-0039 predicts that, at 5.155 and 5.762 GiB, the knapsack allocation has more total final-hidden-state error than `s0le` (the allocation picked by the J search) but less error in the span of answer-minus-competitor unembedding differences. The other five are children of C-0039.
 
 - **Candidate A** works strictly from the bundle. It treats E-0011 (the parent projection experiment) as pending, which is what `STATE.yaml` says (`status: running`, `analyzed: false`). Its math is correct and careful. Its verdict is "REVISE the metric use, PROCEED with the test."
-- **Candidate B** reports E-0011 results and archived per-arm top-two-gap values, and on that basis votes KILL for all six claims. Those numbers come from files outside the bundle, and I could not open them: access to `/home1/leesangjun/...` was blocked in this session. B's own description of E-0011's design also conflicts with the bundle's description, and part of B's argument conflicts with B's own per-family table.
+- **Candidate B** reports E-0011 results and archived per-arm top-two-gap values, and on that basis votes KILL for all six claims. Those numbers come from files outside the bundle, and I could not open them: access to `/login2-data/leesangjun/...` was blocked in this session. B's own description of E-0011's design also conflicts with the bundle's description, and part of B's argument conflicts with B's own per-family table.
 
 I prefer B for the next step, with low-to-moderate confidence. If its numbers hold up, they settle most of the thread at zero GPU cost. But its "high confidence" is overstated, and the E-0011 audit has to come before any KILL is recorded.
 

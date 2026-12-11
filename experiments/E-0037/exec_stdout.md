@@ -14,7 +14,7 @@ results_dir: experiments/E-0037/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["upstream layers use unquantized KV (clean per-layer inputs, quantized weights)", "16-bit K treated as no quantization", "key group size 128 for all options", "byte cap = per-layer bytes of the 3-bit depth-0 option (undefined in prereg; taken from sibling E-0036)", "byte model from utils/func.py compute_memory", "copy query = bigram (t-1,t) present in prompt", "window mask uses repo bf16 scorer; full/transferred use float32 moments", "one-item check submitted concurrently with full run because of queue wait", "first attempt (jobs 1718838/1718839) failed parity output check (raw V vs cache's rotated 16-bit V round-trip); probe fixed to replay V as the cache serves it, raw-V error kept as err_rawv; first-attempt outputs archived in results/run1_rawV and superseded", "analyze.py: cast numpy int64 doc indices to int for JSON serialization (no numeric effect)", "switch_gain uses options frozen per layer on calibration docs 0-7 and scored on docs 8-15; it can be nonzero without an option switch, and here 0/36 layers switched"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new; V-replay fix added)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_mask_probe.py (new; V-replay fix added)"]
 summary: "Rerun passed all sanity checks (parity out relerr <= 2.2e-4); transfer_vs_full_ratio_cont p64_k2 = 0.998 (CI 0.983-1.015) vs win >=1.08 / kill <=1.03; switch_gain = 0.0059 (CI -0.016-0.028) vs >=0.05; 0/36 layers switched option."
 ```
 

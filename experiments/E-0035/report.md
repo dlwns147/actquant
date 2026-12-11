@@ -29,7 +29,7 @@ Two causes, from the outputs:
 Continued from the engine-era `exec_report.md` (12-04). All GPU phases ended earlier. exec_1 and exec_2 ran only the CPU analysis, in the foreground on the login node (about 10 s each, no model load, no GPU job).
 
 ## Milestones
-- [x] code written: runner `/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py` (new, 12-04),
+- [x] code written: runner `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py` (new, 12-04),
   `code/lock.py` (12-04), `code/run_phase.sh` (engine wrapper, 12-04, retired), `code/finalize.py` + `code/finalize.sh` (12-07)
 - [x] sanity test: A100 sanity rc 0 (`results/raw/sanity_summary.json`, `sanity_rows.jsonl`). It passed the zero-gap
   parity check (identical generated tokens, first gold-token logit within 0.001), the rotary and cache-slot checks and

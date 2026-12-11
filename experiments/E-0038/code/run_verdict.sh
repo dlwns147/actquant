@@ -10,7 +10,7 @@
 #     (the gs15 objective smoke showed a platform shift). A task whose outputs already exist with a done marker for the same
 #     cfgs.json sha256 is reused (resumable), never re-scored.
 #   Preconditions of scored_gs15 (checked before any generation): the HELMET copy E0038_HELMET_DIR (fix round 4: default
-#     /SSD/actquant_rloop/E-0038/HELMET, copied from the prereg's /home1/leesangjun/SJ/HELMET; code + the six tasks' 16K test/demo data)
+#     /SSD/actquant_rloop/E-0038/HELMET, copied from the prereg's /login2-data/leesangjun/SJ/HELMET; code + the six tasks' 16K test/demo data)
 #     holds every file the scorer opens, and the rebuilt panel has 221 clusters per task. Missing -> rc 3 VERDICT_BLOCKED, <out>/blocked.json.
 #   The scorer runs through code/score2_helmet.py (sets utils.helmet.HELMET_DIR to the copy; e0013_score2.py unchanged).
 #   E0038_M (smoke only, default 221): items per task (panel rank < M).

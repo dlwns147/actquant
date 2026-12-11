@@ -7,7 +7,7 @@ User's binding rules: benchmark-agnostic search; no verdict data in calibration 
 
 Raw data (read yourself):
 - search/save/rule/all_budget_task_tokens.json ; search/save/tail/Qwen3-8B_verdict.jsonl ; search/tests/analysis/verdict_len.py
-- search/save/rule/panel_rows.json (40 configs at 4 budgets with full verdicts) ; /home1/leesangjun/out/actquant/cpu/ptrust_1686457.out (panel per family, ln J)
+- search/save/rule/panel_rows.json (40 configs at 4 budgets with full verdicts) ; /login2-data/leesangjun/out/actquant/cpu/ptrust_1686457.out (panel per family, ln J)
 - search/save/logit/Qwen3-8B_a.jsonl (teacher-forced gold log-prob per item: fp16, s0le:0, finals:1 = knapsack at 4.548)
 - per-example generations under search/save/awq_table/2611231600_Qwen3-8B_*_s0le/ and 2611101700_*_finals/ (m_helmet200_a100, m_lb16k_a100)
 

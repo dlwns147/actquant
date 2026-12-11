@@ -14,7 +14,7 @@ F3 packed GEMV decode with flash_attention_2 + a left-padded 2-D mask (review it
 import argparse, json, os, sys, traceback
 from types import SimpleNamespace
 
-SEARCH = '/home1/leesangjun/SJ/actquant/search_tf5'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search_tf5'
 sys.path.insert(0, SEARCH)
 ap = argparse.ArgumentParser(); ap.add_argument('--stack', required=True); ap.add_argument('--tag', required=True)
 ap.add_argument('--out', required=True)
@@ -25,7 +25,7 @@ from transformers import Qwen3Config, LlamaConfig, AutoModelForCausalLM
 
 torch.set_grad_enabled(False)
 TF5 = int(transformers.__version__.split('.')[0]) >= 5
-WDIR = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/unit/equiv'  # E-0045 tiny weights (exec_2)
+WDIR = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/unit/equiv'  # E-0045 tiny weights (exec_2)
 N_LAYER = 3
 RES, ST = {}, {}
 

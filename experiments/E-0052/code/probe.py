@@ -7,4 +7,4 @@ for i in range(torch.cuda.device_count()):
 a = torch.randn(256, 256, device="cuda"); print("matmul", round(float((a @ a).abs().sum()), 1))
 print("uid", os.getuid(), "gid", os.getgid(), "cwd", os.getcwd())
 print("experiments seen at /NAS/SJ:", sorted(os.listdir("/NAS/SJ/actquant/rloop/experiments")))
-print("same tree at /home1/leesangjun/SJ:", os.path.samefile("/NAS/SJ/actquant/rloop", "/home1/leesangjun/SJ/actquant/rloop"))
+print("same tree at /login2-data/leesangjun/SJ:", os.path.samefile("/NAS/SJ/actquant/rloop", "/login2-data/leesangjun/SJ/actquant/rloop"))

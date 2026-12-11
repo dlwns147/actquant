@@ -3,8 +3,8 @@
 # results/longctx/finalize.done listing the run dirs used (finalize.partial while some are missing). Pairs: gs15 RTXPro6000 tf5 vs L40S tf4 FA2 (the FA2 reference) and
 # L40S tf5 sdpa vs L40S tf4 FA2 (same GPU, stack only), per model. Missing dirs are skipped and listed.
 set -u
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; L=$E/results/longctx; cd $E
-bash /home1/leesangjun/SJ/actquant/rloop/tools/gs15/pull.sh E-0045 || echo "pull failed"
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; L=$E/results/longctx; cd $E
+bash /login2-data/leesangjun/SJ/actquant/rloop/tools/gs15/pull.sh E-0045 || echo "pull failed"
 used=(); missing=()
 for m in llama qwen3; do
 	g=$L/gs15_tf5_$m; f=$L/L40S_tf4fa2_$m; s=$L/L40S_tf5sdpa_$m

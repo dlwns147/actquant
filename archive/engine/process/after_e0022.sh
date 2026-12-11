@@ -1,6 +1,6 @@
 #!/bin/bash
 # wait until E-0022 is no longer running, then ask main to re-scan and restart the engine when it has no child calls
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 while python3 -m rloop queue list 2>/dev/null | grep -q 'E-0022  running'; do sleep 120; done
 P=$(python3 -c "import json;print(json.load(open('process/engine.json'))['pid'])")
 while [ -n "$(ps --ppid $P -o pid=)" ]; do sleep 20; done

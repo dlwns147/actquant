@@ -21,8 +21,8 @@ Interpretation is left to S8. The prereg (`prereg.md`, `prereg.lock`) is unchang
 ## 2. Commands (all from the repository root, CPU only, 0 GPU)
 
 ```
-/home1/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0001 --gpus 0 \
-  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"
+/login2-data/leesangjun/SJ/actquant/rloop/.venv/bin/python -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0001 --gpus 0 \
+  --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"
 ```
 
 | job (SLURM id) | `<cmd>` | rc | wall s |

@@ -9,7 +9,7 @@ The four focus claims are about json_kv, the synthetic key-value retrieval task 
 
 The fourth, **C-0056**, says retrieval contributes too little at the target budgets to matter.
 
-I read the archived per-task table (`/home1/leesangjun/SJ/actquant/search/save/rule/all_budget_task_tokens.json`). At both target budgets json_kv is at ceiling, and its point difference favours s0le (the project's J-search pick), not the knapsack:
+I read the archived per-task table (`/login2-data/leesangjun/SJ/actquant/search/save/rule/all_budget_task_tokens.json`). At both target budgets json_kv is at ceiling, and its point difference favours s0le (the project's J-search pick), not the knapsack:
 - at 5.155 GiB, knapsack 98.5 vs s0le 99.5, difference −1.0 [−3.0, +0.5];
 - at 5.762 GiB, knapsack 99.0 vs s0le 99.5, difference −0.5 [−2.5, +1.0];
 - each on 200 items, paired 95 % intervals [OBS: save/rule/all_budget_task_tokens.json].

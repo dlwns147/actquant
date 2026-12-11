@@ -16,16 +16,16 @@ active_experiment: E-0041
 gpu_h_remaining: 1443.41
 human_language: en
 experiment_dir: experiments/E-0041
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0041 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0041
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
 start_from: Use the feature encoding and memory calculation in tests/rloop/pooled_feasible_cover_replay.py
   as implementation references. Build a separate runner for incumbent and one-edit
   matching.
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search
   && python3 -B -u tests/rloop/cross_cap_repair_replay.py --archive qwen-genome --round
   1 --smoke"
 expected_fields: Archive, round, adjacent caps, prior parent IDs and scores, eligible

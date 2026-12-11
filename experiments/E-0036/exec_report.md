@@ -22,7 +22,7 @@ The blocking issue: the scored replay used raw values and fp32 attention and o_p
 - Earlier code is kept as `code/thinkq_noise_probe.v1.py` and `code/thinkq_noise_probe.v2.py`. The v2 outputs are in `results/superseded_v2/` and are not used.
 
 ## What was run
-- Probe: `/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py` (new file, adapted from `tests/rot_layer_probe.py`).
+- Probe: `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py` (new file, adapted from `tests/rot_layer_probe.py`).
   - Grid: each document × layer × key bits ∈ {2,3,4,16} × depth ∈ {0,16,32,48,64} × final mask ∈ {on, off}.
   - For each grid point, it scores 64 continuation queries (positions 8192-8255) one at a time with causal access.
   - err = squared post-o_proj difference from the reference.
@@ -32,8 +32,8 @@ The blocking issue: the scored replay used raw values and fp32 attention and o_p
   - No 16-bit option fits.
 - One-document check, from the repository root (`one_item_command`): Slurm job 1719527, rc 0, 336 s.
 - Full run via `code/run_full.sh`: Slurm job 1719997, rc 0, 1349 s, 0.375 GPU-h on an L40S. Log: `results/jobs/20261204-164750_e99a83_cpu_job.log`.
-  `<job_command> bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps …huggingface_hub-0.30.2… …transformers-4.51.3… && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 16 --parity --out save/rloop/T18_noise.npz"`
-- Analysis (local, CPU): `python3 code/analyze.py --npz /home1/leesangjun/SJ/actquant/search/save/rloop/T18_noise.npz --res results`. It writes:
+  `<job_command> bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps …huggingface_hub-0.30.2… …transformers-4.51.3… && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 16 --parity --out save/rloop/T18_noise.npz"`
+- Analysis (local, CPU): `python3 code/analyze.py --npz /login2-data/leesangjun/SJ/actquant/search/save/rloop/T18_noise.npz --res results`. It writes:
   - `results/raw/T18_noise.npz` and `results/raw/err_table.csv`;
   - `results/summary.json`, `results/metrics.json` and `results/per_unit.jsonl`;
   - two figures and the log `results/logs/analyze.txt`.
@@ -79,4 +79,4 @@ Facts behind these numbers (`results/summary.json`):
 Total recorded in `results/jobs.jsonl`: 2.41 GPU-h (cap 3). This includes the 1.25 GPU-h adopted record for the cancelled job 1719454. The full run itself used 0.375 GPU-h.
 
 ## Changed files outside the experiment
-- `/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py` (new file; v3)
+- `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py` (new file; v3)

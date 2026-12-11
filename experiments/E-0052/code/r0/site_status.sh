@@ -8,7 +8,7 @@ q=$(quota -w 2>/dev/null | awk 'NR>2 && $3+0>0 {u=$2; l=$3; gsub(/[^0-9]/,"",u);
 # one whose experiment's jobs.jsonl has no end line for it yet (watch.py wakes on it; pull.sh <E> brings the log back).
 # Runs in the persistent container aqrl_main (E-0052) also leave runs/<run_id>.pid: one with no .rc whose process is gone
 # from aqrl_main (killed, container restarted) is printed as "end <run_id> EXIT lost ...".
-g=$(timeout 60 ssh -F /home1/leesangjun/.ssh/origin.conf -o ConnectTimeout=15 -o BatchMode=yes gs02-gs15 bash -s 2>/dev/null <<'REMOTE'
+g=$(timeout 60 ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ConnectTimeout=15 -o BatchMode=yes gs02-gs15 bash -s 2>/dev/null <<'REMOTE'
 for f in /SSD/actquant_rloop/E-*/runs/*.rc; do [ -f "$f" ] || continue; e=${f#/SSD/actquant_rloop/}; echo "rc ${e%%/*} $(basename "$f" .rc) $(cat "$f")"; done
 for f in /SSD/actquant_rloop/E-*/runs/*.pid; do [ -s "$f" ] || continue; [ -f "${f%.pid}.rc" ] && continue
   e=${f#/SSD/actquant_rloop/}; e=${e%%/*}; r=$(basename "$f" .pid); p=$(cat "$f")

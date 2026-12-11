@@ -143,9 +143,9 @@ active_experiment: E-0032
 gpu_h_remaining: 1443.41
 human_language: en
 experiment_dir: experiments/E-0032
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0032 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0032
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
@@ -154,7 +154,7 @@ start_from: tests/rloop/e0011_proj_v3.py for model construction and real prefill
   initialization. Use tests/analysis/verdict_len.py and tests/analysis/panel_trust.py
   for stored verdict ingestion and weights. Implement tests/rloop/t17_passage_order.py
   as a new entry point.
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
   --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl
   && python3 -u tests/rloop/t17_passage_order.py --one-item --arm s0le --budget 5.155
   --seed 95"

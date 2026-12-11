@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, os.getcwd())          # run from the search dir: utils.* importable
 
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-CMAP = sys.argv[2] if len(sys.argv) > 2 else '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
+CMAP = sys.argv[2] if len(sys.argv) > 2 else '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
 m = 'Qwen3-8B'; T = 'awq_kivi_think_w234k234v234_g128r128_sk8_t16384'
 S0 = f'save/awq_table/2611231600_{m}_{T}_s0le'; KN = f'save/awq_table/2611101700_{m}_{T}_finals'
 FAM = {'Recall': ['H:json_kv'], 'RAG': ['H:kilt_nq', 'H:kilt_triviaqa', 'H:kilt_hotpotqa', 'H:kilt_popqa'], 'Re-rank': ['H:msmarco_rerank_psg'],

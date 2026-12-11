@@ -36,10 +36,10 @@ deviations:
   - "Correctness is the fraction of 4 orders correct (generalizes the prereg's 2-order 0.5 rule); discordance uses agreement over all 6 order pairs."
   - "Audit fix 1: the discordance join reads SHA256-pinned archived copies of the E-0012 inputs, enforces unique keys and gold/flag consistency, and computes correctness from prediction ids vs E-0011 gold; a version using only E-0011's own predictions is reported alongside."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj.py (new, round 0)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v2.py (new, round 0)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py (new, round 0)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, round 0)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj.py (new, round 0)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v2.py (new, round 0)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py (new, round 0)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, round 0)
 summary: "Audit fix 1: logs restored as .log.txt copies with a job-by-job provenance table (orphan 03:55 smoke job 1701625 never ran, 0 GPU-h); E-0012 join inputs archived with hashes and fully reconciled (all checks pass); primary metric unchanged at 0/2, discordance gaps unchanged and reproduced from local predictions."
 ```
 

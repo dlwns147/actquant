@@ -11,10 +11,10 @@
 #   gs14.sh clean                remove our exited containers and /SSD/actquant_rloop/E-0048
 set -u -o pipefail
 H=gs02-gs14
-SSH="ssh -F /home1/leesangjun/.ssh/origin.conf -o ConnectTimeout=20 -o BatchMode=yes"
-RS="ssh -F /home1/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=20 -o BatchMode=yes"
+SSH="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ConnectTimeout=20 -o BatchMode=yes"
+RS="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=20 -o BatchMode=yes"
 E=E-0048; D=/SSD/actquant_rloop/$E; IMG=pytorch/all_set:2.6.0-cuda12.6-cudnn9-devel; U=1002:1002
-SRC=/home1/leesangjun/SJ/actquant/rloop/experiments/$E
+SRC=/login2-data/leesangjun/SJ/actquant/rloop/experiments/$E
 case "$1" in
 push)
   $SSH $H "mkdir -p $D/nas/actquant/rloop/experiments/$E/results/logs $D/home $D/runs" || exit 1
@@ -22,7 +22,7 @@ push)
   rsync -a -e "$RS" --delete --exclude=/save/ --exclude=/data_local/ --exclude=/out/ --exclude=/paper/ --exclude=/prev/ \
     --exclude=__pycache__ --exclude=/.git/ --exclude=/quant/kivi_utils/build/ --exclude='/quant/kivi_utils/*.so' \
     --exclude='/quant/kivi_utils/*.egg-info' --exclude='/*.log' \
-    /home1/leesangjun/SJ/actquant/search_tf5/ "$H:$D/nas/actquant/search_tf5/" || exit 1
+    /login2-data/leesangjun/SJ/actquant/search_tf5/ "$H:$D/nas/actquant/search_tf5/" || exit 1
   echo pushed ;;
 env)
   $SSH $H bash -s <<EOF
@@ -65,7 +65,7 @@ exit \$rc
 X
 docker run -d --name aqrl_${E}_$RID --gpus '"device=$G"' --cpus 4 --ipc=host --user $U \
   -e HOME=$D/home -e USER=eco_user -e LOGNAME=eco_user -e HF_HOME=$D/home/hf -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e TRITON_CACHE_DIR=$D/home/triton \
-  -e PYTHONUNBUFFERED=1 -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/home1/leesangjun/SJ -v /SSD/huggingface:/SSD/huggingface:ro \
+  -e PYTHONUNBUFFERED=1 -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/login2-data/leesangjun/SJ -v /SSD/huggingface:/SSD/huggingface:ro \
   --entrypoint bash $IMG -c "bash $D/runs/$RID.sh > $D/nas/actquant/rloop/experiments/$E/results/logs/$RID.log 2>&1" > /dev/null && echo started
 EOF
   ;;

@@ -27,8 +27,8 @@ deviations:
     ran: "allowed; 1 of 8 repaired proposals restored one cache slot to its incumbent option; the certificate does not depend on it"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/t13_exchange_poc.py
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/t13_exchange_poc.py
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "CPU certificate: 0 exact compensations of any of 76 one-bit weight upgrades by up to 4 of 1,380 byte-decreasing cache changes at the 5.762 GiB s0le incumbent (closest gaps 2,720/64/1,440 B); both arms keep the incumbent; macro_delta lower = upper = 0.0 pp exactly; fixture passed."
 ```
 

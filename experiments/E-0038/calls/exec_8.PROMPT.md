@@ -149,17 +149,17 @@ Your final message: one line (the status and the report path).
 - GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once. Total GPU-hour budget for this charter: 1500 GPU-h (`budget.gpu_h_cap`).
 - Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
 - Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
-- Code and data: `/home1/leesangjun/SJ/actquant/search`.
+- Code and data: `/login2-data/leesangjun/SJ/actquant/search`.
   - Probes: `tests/*.py`.
   - Judges: `tests/analysis/*.py`.
   - Archive: `save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520 configs with J).
   - Verdict outputs: as in §4.
   - Configs: `archs.csv` per arm directory.
 - Running a GPU job:
-  - Wrap the command in the docker job script: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/<probe>.py ..."`.
+  - Wrap the command in the docker job script: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/<probe>.py ..."`.
   - Submit it with sbatch as in `process/site_notes.md` (job name `aqrl_*`, START / EXIT log stamps, a jobs.jsonl line per run). It runs inside the search directory in the container. (12-07: the engine and `python -m rloop job` are gone.)
   - CPU analysis: `sbatch -p cpu-max10 -q nogpu --job-name=aqrl_<name> ... sbatch/actquant/cpu_job.sh python3 -u <script>`. Never heavy work on the login node. Every Slurm job of this project is named `aqrl_*`.
-  - Raw arrays and other result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
+  - Raw arrays and other result files above ~50 MB go to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
 - Every new probe gets a one-item smoke job (results/smoke/) before the full run, wrapped like every job. (12-04: E-0023's prose one-item line failed with rc 127.)
 - Smoke-test every new probe on ONE item before submitting. Two jobs were lost on 12-02 to an OOM and a missing no_grad.
 
@@ -179,10 +179,10 @@ Your final message: one line (the status and the report path).
 - D-019 · 2026-12-07 · all · "그걸로 컨테이너 만들고 KV 캐시 구현해봐 필요하면 codex랑 같이 설계나 만든거 리뷰해도 됨"
 - D-020 · 2026-12-07 · all · "추천으로 진행하고 코드 만들어, 그냥 트랜스포머 버전별로 나누든가 하든지"
 - D-021 · 2026-12-07 · all · "HQQ 캐시는 애초에 작동안하는 거임 나중에 고려해도 됨"
-- D-022 · 2026-12-07 · all · "@/home1/leesangjun 에서도 작업 마다 임시파일 같은거 지우도록"
-- D-023 · 2026-12-08 · all · "GS15 GPU 0~8 및 slurm 사용하면서 진행해, 진행할 때마다 임시 파일들: gs15 @/SSD , slurm @/home/leesangjun 등을 정리" (repeated with "slurm @/home1/leesangjun")
+- D-022 · 2026-12-07 · all · "@/login2-data/leesangjun 에서도 작업 마다 임시파일 같은거 지우도록"
+- D-023 · 2026-12-08 · all · "GS15 GPU 0~8 및 slurm 사용하면서 진행해, 진행할 때마다 임시 파일들: gs15 @/SSD , slurm @/data-store1/leesangjun 등을 정리" (repeated with "slurm @/login2-data/leesangjun")
 - D-025 · 2026-12-08 · all · "root 정리했으니 다시 도커 받아서 해" + "니가 만든거는 지우고"
-- D-026 · 2026-12-08 · all · "아니 /home1/leesangjun 에 actquant tar 처럼 docker 만들고 그거 계속 쓰면 되잖아" then "아니다 알아서 해라"
+- D-026 · 2026-12-08 · all · "아니 /login2-data/leesangjun 에 actquant tar 처럼 docker 만들고 그거 계속 쓰면 되잖아" then "아니다 알아서 해라"
 - D-027 · 2026-12-08 · all · "도커는 최대한 새스택에 맞추는 방향으로 진행해"
 - D-028 · 2026-12-08 · all · "blackwell mem efficient 를 반드시 구현해야함"
 - D-029 · 2026-12-08 · all · "blackwell mem efficient 를 반드시 구현해서 long context 되는지 확인"
@@ -207,7 +207,7 @@ Your final message: one line (the status and the report path).
 ## GPUs: 5 (gs15, container 163f1ef530de; check it is free before launch)
 ## This call
 Fix round 4 after launch_2 (experiments/E-0038/launch_2.md, ok_to_launch: false; previous status `ready`, hash 6f26b20f…). Read launch_2.md and fix:
-1. HELMET is absent on gs15. The prereg's source is the login node's /home1/leesangjun/SJ/HELMET/ (reachable: `ssh ai_cluster_23`, see /root/.ssh/config). Copy only what the scorer needs (code, configs, the six tasks' data) as ONE tar stream (`ssh ai_cluster_23 'tar -C /home1/leesangjun/SJ -cf - HELMET/<needed parts>' | tar -C /SSD/actquant_rloop/E-0038 -xf -`), never onto /NAS; point HELMET_DIR at it in the experiment's own files; then smoke the scored_gs15 path so a distinct lock reaches generation for both arms (1-2 items per task).
+1. HELMET is absent on gs15. The prereg's source is the login node's /login2-data/leesangjun/SJ/HELMET/ (reachable: `ssh ai_cluster_23`, see /root/.ssh/config). Copy only what the scorer needs (code, configs, the six tasks' data) as ONE tar stream (`ssh ai_cluster_23 'tar -C /login2-data/leesangjun/SJ -cf - HELMET/<needed parts>' | tar -C /SSD/actquant_rloop/E-0038 -xf -`), never onto /NAS; point HELMET_DIR at it in the experiment's own files; then smoke the scored_gs15 path so a distinct lock reaches generation for both arms (1-2 items per task).
 2. objective_tf5.py: the prereg registers the complete-window objective (prereg lines 13 and 76: "16 complete windows"); accumulate the divergence over all valid next-token positions of each window, not the last 512. If the 12-04 lock records used last-512, say so in report.md (deviation) — both arms are re-measured on gs15 anyway.
 3. jsd_tok: compute log m = logaddexp(logp, logq) - log 2 from log-probabilities; no 1e-7 floor; check identical distributions give 0.
 Re-run the smokes on GPU 5, new hash, report.md status ready, stop. Do not launch.

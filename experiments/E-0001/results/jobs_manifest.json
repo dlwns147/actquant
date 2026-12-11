@@ -4,7 +4,7 @@
   "job_id": "1692311",
   "rc": 1,
   "secs": 2890.0,
-  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
+  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
   "log": {
    "path": "results/jobs/20261202-133435_8db15f_e1smoke.log",
    "bytes": 27572,
@@ -26,7 +26,7 @@
   "job_id": "1694624",
   "rc": 0,
   "secs": 478.0,
-  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
+  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
   "log": {
    "path": "results/jobs/20261202-145836_6f4902_e1smoke2.log",
    "bytes": 29229,
@@ -48,7 +48,7 @@
   "job_id": "1694906",
   "rc": 0,
   "secs": 184.0,
-  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
+  "command": "SMOKE=1 python3 -u tests/rloop/e0001_inventory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke",
   "log": {
    "path": "results/jobs/20261202-153008_b96694_e1smoke3.log",
    "bytes": 28360,
@@ -86,7 +86,7 @@
   "job_id": "1694923",
   "rc": 0,
   "secs": 13262.0,
-  "command": "python3 -u tests/rloop/e0001_inventory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results",
+  "command": "python3 -u tests/rloop/e0001_inventory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results",
   "log": {
    "path": "results/jobs/20261202-153344_aa549d_e1inventory.log",
    "bytes": 1430711,
@@ -129,7 +129,7 @@
   "job_id": "1696719",
   "rc": 1,
   "secs": 1539.0,
-  "command": "python3 -u tests/rloop/e0001_audit.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --smoke --R 200",
+  "command": "python3 -u tests/rloop/e0001_audit.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --smoke --R 200",
   "log": {
    "path": "results/jobs/20261202-185320_59fd65_e1auditsmoke.log",
    "bytes": 1722,
@@ -151,7 +151,7 @@
   "job_id": "1697596",
   "rc": 0,
   "secs": 2290.0,
-  "command": "python3 -u tests/rloop/e0001_audit.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000",
+  "command": "python3 -u tests/rloop/e0001_audit.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000",
   "log": {
    "path": "results/jobs/20261202-201320_026845_e1audit.log",
    "bytes": 7547,
@@ -179,7 +179,7 @@
   "job_id": "1697437",
   "rc": 0,
   "secs": 3497.0,
-  "command": "python3 -u tests/rloop/e0001_audit.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --smoke --R 200",
+  "command": "python3 -u tests/rloop/e0001_audit.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --smoke --R 200",
   "log": {
    "path": "results/jobs/20261202-195308_faa54e_e1auditsmoke2.log",
    "bytes": 3076,
@@ -207,7 +207,7 @@
   "job_id": "1698196",
   "rc": 0,
   "secs": 1535.0,
-  "command": "SMOKE=1 SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2",
+  "command": "SMOKE=1 SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2",
   "log": {
    "path": "results/jobs/20261202-210338_e35789_cpu_job.log",
    "bytes": 28429,
@@ -229,7 +229,7 @@
   "job_id": "1698284",
   "rc": 0,
   "secs": 928.0,
-  "command": "SMOKE=1 SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2",
+  "command": "SMOKE=1 SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2",
   "log": {
    "path": "results/jobs/20261202-211444_b5d233_cpu_job.log",
    "bytes": 29006,
@@ -262,7 +262,7 @@
   "job_id": "1698285",
   "rc": 0,
   "secs": 982.0,
-  "command": "python3 -u tests/rloop/e0001_audit_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2_audit --smoke --R 200",
+  "command": "python3 -u tests/rloop/e0001_audit_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/smoke_v2_audit --smoke --R 200",
   "log": {
    "path": "results/jobs/20261202-211446_9542fc_cpu_job.log",
    "bytes": 3407,
@@ -290,7 +290,7 @@
   "job_id": "1698443",
   "rc": 0,
   "secs": 9355,
-  "command": "SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results",
+  "command": "SKIP_RESCORE=1 python3 -u tests/rloop/e0001_inventory_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results",
   "log": {
    "path": "results/jobs/20261202-212501_a613dd_cpu_job.log",
    "bytes": 1273910,
@@ -323,7 +323,7 @@
   "job_id": "1699935",
   "rc": 0,
   "secs": 2787.0,
-  "command": "python3 -u tests/rloop/e0001_audit_v2.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000",
+  "command": "python3 -u tests/rloop/e0001_audit_v2.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000",
   "log": {
    "path": "results/jobs/20261203-002222_b6ba20_cpu_job.log",
    "bytes": 7822,

@@ -1,5 +1,5 @@
 START 1796635412 n85 GPUS=0
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0038
 [cpu_job] leesangjun_actquant_1749970_12288: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase rank --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective --res /NAS/SJ/actquant/rloop/experiments/E-0038/results/smoke/obj_v2
 a42661c729ea5385b244af0bccf621ee69747f9e0f4320f77b19b37f340c4986
 [stage] /local-data/leesangjun/leesangjun_actquant_1749970_12288 (synced to /home1 every 10 min and at exit)

@@ -11,7 +11,7 @@ The full run is going: Slurm job 1719308, covering 16 documents and all 36 layer
 
 All expected fields are in the output file.
 
-The one change outside the experiment folder is the new probe, `/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. The version before the fixes is saved as `experiments/E-0036/code/thinkq_noise_probe.v1.py`. Details are in `experiments/E-0036/exec_report.md`.
+The one change outside the experiment folder is the new probe, `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. The version before the fixes is saved as `experiments/E-0036/code/thinkq_noise_probe.v1.py`. Details are in `experiments/E-0036/exec_report.md`.
 
 ```exec-report
 status: running
@@ -28,7 +28,7 @@ deviations:
   - "Per-document gains pooled over 36 layers are the units in metrics.json and per_unit.jsonl."
   - "Slurm job 1718751, an earlier foreground one-item submission, was cancelled while it was pending; the engine adopted its record."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file; parity replay fixed)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py (new file; parity replay fixed)
 summary: "One-item check passes sanity a, b (exact parity after replay fixes) and c; full 16-document run started detached as Slurm job 1719308."
 ```
 

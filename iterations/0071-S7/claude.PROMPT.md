@@ -140,13 +140,13 @@ active_experiment: E-0024
 gpu_h_remaining: 1490.505
 human_language: en
 experiment_dir: experiments/E-0024
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0024 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0024
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
-one_item_command: python3 -c 'import json; p="/home1/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json";
+one_item_command: python3 -c 'import json; p="/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0023/results/analysis/summary.json";
   r=json.load(open(p))["tasks"][0]; assert r["n_pairs"]==100 and 0<=r["paired_sd"]<=2;
   print(json.dumps({k:r[k] for k in ("budget","task","n_pairs","paired_sd")}))'
 expected_fields: budget, task, n_pairs, paired_sd. The standard deviation is in score

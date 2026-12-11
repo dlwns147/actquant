@@ -21,7 +21,7 @@ I am moderately confident this is the highest-value use of GPU time for this thr
   - `jkqk` (Dec 2, graveyard G-0144) noted in passing that changing q/k bits "also changed the AWQ scale tuple". So AWQ scales are known to be config-dependent, but their sensitivity to the calibration sample was never measured. `[OBS:knowledge/graveyard.jsonl]`
 - **Graveyard check.** No graveyard entry covers AWQ calibration-draw variance. Nothing is being revived.
 - **Literature.** RESEARCH.md lists two calibration-sensitivity studies (arXiv:2311.09755, arXiv:2405.20835), recorded as verified in an earlier iteration. I did not re-verify them this session, so they stay out of any refs block. Per that record, neither measures a paired allocation gap. `[OBS:RESEARCH.md]`
-- **Unknown:** the AWQ calibration setup in the codebase (source corpus, number of samples, sequence length, seed). I could not read `/home1/leesangjun/SJ/actquant/search` this session without approval. The cheapest check is to grep the AWQ entry point for the calibration loader and seed. This is a prerequisite for all three proposals, because "matched draw" means "same corpus and size, different seed (disjoint samples)".
+- **Unknown:** the AWQ calibration setup in the codebase (source corpus, number of samples, sequence length, seed). I could not read `/login2-data/leesangjun/SJ/actquant/search` this session without approval. The cheapest check is to grep the AWQ entry point for the calibration loader and seed. This is a prerequisite for all three proposals, because "matched draw" means "same corpus and size, different seed (disjoint samples)".
 
 ---
 

@@ -14,7 +14,7 @@ __RLOOP_T1 1796325333
 
 RLOOP_PROVENANCE host=n5 cuda_visible=all gpus=
 __RLOOP_T0 1796326697
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 [cpu_job] leesangjun_actquant_1715068_20398: python3 -u /NAS/SJ/actquant/rloop/experiments/E-0023/code/analyze.py --exp /NAS/SJ/actquant/rloop/experiments/E-0023 --known_only
 97b937d6055fc0187a86427df3cc9109f25c8345ccf497949ba2cceb09bd3096
 [stage] /local-data/leesangjun/leesangjun_actquant_1715068_20398 (synced to /home1 every 10 min and at exit)

@@ -43,10 +43,10 @@ deviations:
   - "FP16-vs-itself known answer implemented as a repeated FP16 forward pass of order 0 inside the FP16 job."
   - "Correctness is the fraction of 4 orders correct (generalizes the prereg's 2-order 0.5 rule); discordance uses agreement over all 6 order pairs."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v2.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per CHARTER operations rule)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v2.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0011_proj_v3.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line, per CHARTER operations rule)
 summary: "Registered metric 0/2: at 5.155 and 5.762 GiB the knapsack has lower projected AND lower orthogonal/total final-hidden-state error than s0le (201 prompts x 4 orders); all known-answer fixtures passed."
 ```
 

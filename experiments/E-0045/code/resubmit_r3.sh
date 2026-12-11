@@ -1,12 +1,12 @@
 #!/bin/bash
-# E-0045 exec_6 (2026-12-08): build-r2 1750588 was redundant (E-0046 tar /home/leesangjun/images/actquant_tf5_261208.tar,
+# E-0045 exec_6 (2026-12-08): build-r2 1750588 was redundant (E-0046 tar /data-store1/leesangjun/images/actquant_tf5_261208.tar,
 # tag actquant:tf5-gs15; tf5_job.sh now loads it) -> it and its dependents were cancelled. Same commands as resubmit_r2.sh,
 # without the build dependency: six checks (-r3), new-image smokes (-r3, afterok prep-r2 only), L40S tf5 long-context smoke (-r2).
 set -eu
-E=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
+E=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045; EC=/NAS/SJ/actquant/rloop/experiments/E-0045
 J=${E}/jobs.jsonl; L=${E}/results/logs; mkdir -p ${L} ${E}/results/check
 REV=$(cd ${E} && find code -type f | sort | xargs sha256sum | sha256sum | cut -c1-16)
-NEWJ=/home1/leesangjun/sbatch/actquant/tf5_job.sh; PREP=${PREP_JOB:-1750595}
+NEWJ=/login2-data/leesangjun/sbatch/actquant/tf5_job.sh; PREP=${PREP_JOB:-1750595}
 now() { date +%Y-%m-%dT%H:%M:%S; }
 stamp_wrap() {
 	echo "s=\$(date +%s); echo START \$s \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; $2; rc=\$?; e=\$(date +%s); echo EXIT \$rc \$e; echo \"{\\\"run_id\\\": \\\"$1\\\", \\\"event\\\": \\\"end\\\", \\\"status\\\": \\\"\$([ \$rc = 0 ] && echo done || echo failed)\\\", \\\"rc\\\": \$rc, \\\"start\\\": \$s, \\\"end\\\": \$e}\" >> ${J}; exit \$rc"

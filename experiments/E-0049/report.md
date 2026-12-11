@@ -522,10 +522,10 @@ Paired differences (mean, SE, lower95, n; negative = first arm better):
   - Left on purpose: results/calib/w.pt (393 KB), which the running jobs and any rerun need.
   - Also left: results/smoke/tf_bm, finalize_bm.log and the v2 copies, which smoke.md cites. The six running jobs write to results/tf_bm and results/logs.
   - The old code/launch.sh (gs15 tools path, exec_1) is kept as the record of the original full run.
-- exec_3: created only the temporary log results/tmp_smoke_fin.log (< 10 KB) and deleted it. Nothing on gs15, Slurm or under /home1/leesangjun. The v1 files are kept on purpose, because the audit cites the v1 contract.
+- exec_3: created only the temporary log results/tmp_smoke_fin.log (< 10 KB) and deleted it. Nothing on gs15, Slurm or under /login2-data/leesangjun. The v1 files are kept on purpose, because the audit cites the v1 contract.
 - exec_2 (2026-12-09) deleted:
   - with tools/gs15/clean.sh E-0049: gs15 /SSD/actquant_rloop/E-0049 (509 MB, which included HOME/.local with math_verify) and the containers aqrl_E-0049_E-0049-full-s0..s5
-- exec_2 created no temporary files; nothing on the Slurm side or in /home1/leesangjun.
+- exec_2 created no temporary files; nothing on the Slurm side or in /login2-data/leesangjun.
 - exec_1 had already deleted:
   - results/tmp
   - results/smoke_v1

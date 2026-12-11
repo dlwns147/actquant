@@ -25,10 +25,10 @@ import argparse, collections, copy, glob, hashlib, json, os, random, re, sys, ti
 from types import SimpleNamespace
 sys.path.insert(0, os.getcwd())
 ap = argparse.ArgumentParser(); ap.add_argument('--mode', choices=['sanity', 'census'], required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--tok', default='/home1/leesangjun/SJ/actquant/rloop/experiments/E-0029/configs/qwen3_8b_tokenizer')
+ap.add_argument('--tok', default='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0029/configs/qwen3_8b_tokenizer')
 ap.add_argument('--no_sweep', action='store_true')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-E22 = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0022/results'
+E22 = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0022/results'
 PANEL = E22 + '/panel/panel_items.jsonl'; MANIFEST = E22 + '/panel/prompt_sha256.json'; P1 = E22 + '/p1'
 L = 16384; t0 = time.time()
 import datasets, numpy as np

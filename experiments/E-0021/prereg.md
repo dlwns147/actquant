@@ -6,13 +6,13 @@
 - Target claims: C-0073 (archived grid comparator exceeds the memory cap)
 - Code change: small
 - Depends on: none
-- Inputs: Verified in this session. Relative paths start at `/home1/leesangjun/SJ/actquant/search`.
+- Inputs: Verified in this session. Relative paths start at `/login2-data/leesangjun/SJ/actquant/search`.
   - `save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats` contains the 520 ordered architectures and stored calibration scores.
   - `save/awq_table/2611030000_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_p2sel_moo4_keep/archs.csv` supplies the first ten historical budget strings.
   - `save/awq_table/2611230600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_grid/archs.csv` supplies the archived identities, scores and band counts.
   - `tests/analysis/rashomon_select.py` supplies the historical filter and tie rule.
   - `config/qwen3.json`, `utils/__init__.py` and `utils/func.py` supply the model dimensions and memory calculation.
-  - `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py` supplies the independent recount definitions and constants.
+  - `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py` supplies the independent recount definitions and constants.
 - Start from: Extract the grid branch into a new `tests/rloop/grid_cap_replay.py` runner and reuse the recount definitions without executing either historical script’s top-level workflow.
 - One-item command: `python3 -B tests/rloop/grid_cap_replay.py --budget 5.155 --out /tmp/grid_cap_smoke_5155` after implementing the wrapper. One item is one real budget enumerated over all 520 rows.
 - Expected fields: `budget_string`, `cap_bytes`, `rule`, `eligible_count`, `source_row`, `arch_sha256`, `stored_J`, `repo_bytes`, `recount_bytes_by_convention`, `slack_bytes`, `arch_matches_archive`, `score_matches_archive`, `band_count_matches_archive`.

@@ -1,14 +1,14 @@
 #!/bin/bash
 # E-0038 full run: every step through the rloop job command (measured compute). Runs detached; log in results/logs/driver.log.
 #   nohup setsid bash experiments/E-0038/code/driver.sh > /dev/null 2>&1 &
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 R=experiments/E-0038/results; mkdir -p $R/logs; LOG=$R/logs/driver.log
-J="/usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0038"
+J="/usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0038"
 CPU="--gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G"
 A100="--gpus 1 --slurm=--partition=A100-80GB --slurm=--qos=add_hpgpu --slurm=--exclude=n65,n84,n49,n80,n60"
 PIP="pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl"
 S="python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118"
-CJ=/home1/leesangjun/sbatch/actquant/cpu_job.sh
+CJ=/login2-data/leesangjun/sbatch/actquant/cpu_job.sh
 log() { echo "[$(date '+%m-%d %H:%M:%S')] $*" >> $LOG; }
 NSH=8; TASKS="json_kv kilt_nq kilt_triviaqa kilt_hotpotqa icl_banking77 icl_clinic150"
 

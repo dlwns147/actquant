@@ -140,16 +140,16 @@ active_experiment: E-0030
 gpu_h_remaining: 1462.879
 human_language: en
 experiment_dir: experiments/E-0030
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0030 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0030
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
 start_from: Reuse components, memory, and arch_key in e0013_frame.py and BandFrame.draw
   in e0013b_frame.py. Implement the census in a new tests/rloop/t13_profile_diagnostic.py.
   Select the unique s0le row by numeric budget.
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/t13_profile_diagnostic.py
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/t13_profile_diagnostic.py
   --cap 5.762 --smoke --out /tmp/t13_profile_diagnostic_smoke.json"
 expected_fields: Smoke runs the synthetic fixture, profiles corrected grid at 5.762
   GiB, and verifies one accepted sample. Emit cap and actual bytes, profile counts
@@ -161,7 +161,7 @@ one_item_prerun:
 
     __RLOOP_T0 1796360168
 
-    SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+    SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 
     [cpu_job] leesangjun_actquant_1718367_17471: python3 -u tests/rloop/t13_profile_diagnostic.py
     --cap 5.762 --smoke --out /tmp/t13_profile_diagnostic_smoke.json

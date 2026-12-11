@@ -12,10 +12,10 @@ tf5 only: P1 decision table, P3 backend log per phase, P4 the pinned (CUDA) path
 import argparse, json, os, sys
 from types import SimpleNamespace
 
-SEARCH = '/home1/leesangjun/SJ/actquant/search_tf5'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search_tf5'
 sys.path.insert(0, SEARCH)
 ap = argparse.ArgumentParser(); ap.add_argument('--stack', required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--weights', default='/home1/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/unit/equiv_fix1')
+ap.add_argument('--weights', default='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0045/results/unit/equiv_fix1')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 os.environ.setdefault('KV_STRIDE_KEEP', '1')
 import torch

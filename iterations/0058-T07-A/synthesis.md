@@ -39,7 +39,7 @@ The only deviation is total: the run did not happen. It is worth recording how t
 | Explanation | Strength | Cheapest check |
 |---|---|---|
 | (a) E-0013 only ever built the pilot-size panel (10 clusters per task, 60 items, the size used in its timing pilot, per C-0077), never the 100-cluster panel. | Strong. E-0013 stopped after its pilot [OBS:knowledge/claims.jsonl C-0077, C-0078]. | `ls` of `E-0013/results/panel/` and `E-0013/results/` (seconds, login node) |
-| (b) The panel exists but was moved to `/home/leesangjun/SSD/SJ/actquant_rloop/E-0013/` under the charter's rule that result files above about 50 MB go there with a pointer file. 600 items with 16K-token contexts are tens of MB. | Plausible [INFER] | `ls` of that SSD directory and a grep for a pointer file in `E-0013/results/` |
+| (b) The panel exists but was moved to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0013/` under the charter's rule that result files above about 50 MB go there with a pointer file. 600 items with 16K-token contexts are tens of MB. | Plausible [INFER] | `ls` of that SSD directory and a grep for a pointer file in `E-0013/results/` |
 | (c) The other listed inputs are also missing: `fresh_keys.json`, `cluster_map.json`, `split.json`, `frame.json`, `pilot/`. | Unknown. The engine reports the first missing path, and the design session never verified the others either. | The same `ls` |
 
 Explanation (c) matters most. If `split.json` or `fresh_keys.json` is missing, the panel cannot be rebuilt with the same reserved-cluster split. The redesign would then need to regenerate the fresh/reserved split first and say so, which costs CPU time only.

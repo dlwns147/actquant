@@ -7,7 +7,7 @@ aside: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
 # Report E-0038
 
 ## Fix round 4 (12-09, exec_8; launch_2.md ok_to_launch false): smokes passed, ready for the pre-launch check
-1. **HELMET on gs15.** I copied the prereg's source, /home1/leesangjun/SJ/HELMET (login node, `ssh ai_cluster_23`), as one tar stream to
+1. **HELMET on gs15.** I copied the prereg's source, /login2-data/leesangjun/SJ/HELMET (login node, `ssh ai_cluster_23`), as one tar stream to
    `/SSD/actquant_rloop/E-0038/HELMET` (1.3 GB, not on /NAS). The copy holds data.py, utils.py, arguments.py, model_utils.py, eval.py,
    scripts/, prompts/, configs/, pydeps/ and the six tasks' 16K files: json_kv test_k220; kilt nq / triviaqa / hotpotqa dev k105 plus
    train k3 demos; hf_offline banking77 and clinic150.
@@ -119,7 +119,7 @@ aside: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
   arch 00658932...) ONLY if the gs15 lock has identical picks AND that pick is the same arch hash; then analyze -> per_unit.jsonl,
   outputs.jsonl, metrics.json, bounds, finalize.done, score.py -> verdict.json. Otherwise it exits rc 2 `VERDICT_NEEDED`
   without finalize.done. **Known blocker for that branch:** the verdict scorer (`e0013_score2.py`) needs HELMET data
-  (`utils/helmet.py HELMET_DIR=/NAS/SJ/HELMET`) and it is absent on gs15 (`/NAS/SJ/HELMET` and `/home1/leesangjun/SJ/HELMET`
+  (`utils/helmet.py HELMET_DIR=/NAS/SJ/HELMET`) and it is absent on gs15 (`/NAS/SJ/HELMET` and `/login2-data/leesangjun/SJ/HELMET`
   missing), so a new pick could not be verdict-scored here until HELMET is restored.
 - Old Slurm smokes: E-0038-smoke-obj-v2b and -v3 already carry "abandoned" end lines; every run in jobs.jsonl has an end line.
 
@@ -155,7 +155,7 @@ aside: results/obj_tf5/objective.jsonl and results/lock_tf5/ do not exist yet.
   v2b was purged unstarted in the cluster maintenance (end line "abandoned"); resubmitted 12-08 as E-0038-smoke-obj-v3
   (slurm 1750571, L40S, --exclude=n85), same command, same wrap (diff = run_id only), code hash 79d5cdb9… unchanged.
 - **Next call (after the smoke passes)**, all with existing code (`code/launch.sh`, code hash 79d5cdb9…):
-  1. `EXCL=--exclude=n85 bash code/launch.sh E-0038-obj-v2 l40s 1 "bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \"pip install -q --no-deps <2 wheels> && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective --res /NAS/SJ/actquant/rloop/experiments/E-0038/results/obj_v2 && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase lock --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results\""`
+  1. `EXCL=--exclude=n85 bash code/launch.sh E-0038-obj-v2 l40s 1 "bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh \"pip install -q --no-deps <2 wheels> && python3 -u tests/rloop/t13_dependency_poc.py --cap 5.762 --seed 118 --phase objective --res /NAS/SJ/actquant/rloop/experiments/E-0038/results/obj_v2 && python3 -u /NAS/SJ/actquant/rloop/experiments/E-0038/code/rerank_v2.py --phase lock --seed 118 --res /NAS/SJ/actquant/rloop/experiments/E-0038/results\""`
      (3 endpoints, ~2 min objective + model load; writes `results/obj_v2/objective/objective.jsonl`, `results/lock_v2/{lock,cfgs}.json`;
      old `results/lock/` kept).
   2. If `lock_v2.identical_picks`: re-run `code/finalize.sh` + score.py, status done. Otherwise: new verdict wrapper for

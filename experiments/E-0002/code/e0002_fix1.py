@@ -19,7 +19,7 @@ from scipy.optimize import milp, LinearConstraint, Bounds
 
 E = os.path.abspath(sys.argv[1]); R = f'{E}/results'; A = f'{R}/analysis'
 NB = int(sys.argv[sys.argv.index('--nb') + 1]) if '--nb' in sys.argv else 10000
-SEARCH = '/home1/leesangjun/SJ/actquant/search'
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'
 TASK = 'icl_trec_coarse'; C = 6; PAIRS = list(itertools.combinations(range(C), 2)); MARGIN = 0.02; KMAX = 0.10
 TAGS = ['fp16', 'finals:7', 'finals:13', 's0le:3', 's0le:6']; fn = lambda t: t.replace(':', '_')
 T_ = 'awq_kivi_think_w234k234v234_g128r128_sk8_t16384'

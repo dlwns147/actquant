@@ -140,9 +140,9 @@ active_experiment: E-0027
 gpu_h_remaining: 1490.236
 human_language: en
 experiment_dir: experiments/E-0027
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0027 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0027
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
@@ -151,10 +151,10 @@ start_from: tests/rloop/t14_redund.py (UUID generator, three conditions, greedy 
   Change memory_of and build_arm to take (cap, low weight bits, high weight bits)
   from --rung. Add --plan-only, which writes plan.json and exits before any model
   load. Create the output directory unconditionally.
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
   --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl
   && python3 -u tests/rloop/t14_redund.py --arm all --rung A --n 1 --smoke --check-inputs
-  --plan-out /home/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json --out /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"
+  --plan-out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json --out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"
 expected_fields: plan.json (written before any model load) holds, per rung and arm,
   the K/V bits, the raised-layer indices, arch_mem_bytes, GiB, slack to the cap and
   arch_hash. Each row holds arm, rung, cond, item_id, n_tok, slot_offsets, gold_lp_span,
@@ -163,11 +163,11 @@ one_item_prerun:
   rc: 2
   log: experiments/E-0027/results/jobs/20261204-095701_349639_one_item.log
   tail: "RLOOP_PROVENANCE host=n86 cuda_visible=0 gpus=0, NVIDIA L40S\n__RLOOP_T0\
-    \ 1796345837\nSLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop\n[cpu_job]\
+    \ 1796345837\nSLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop\n[cpu_job]\
     \ leesangjun_actquant_1716391_30564: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl\
     \ /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py\
-    \ --arm all --rung A --n 1 --smoke --check-inputs --plan-out /home/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json\
-    \ --out /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl\na827da4915560c4fc5598252febbb838f0570e6590fdd8ff4e341962b0f3b7fa\n\
+    \ --arm all --rung A --n 1 --smoke --check-inputs --plan-out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json\
+    \ --out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl\na827da4915560c4fc5598252febbb838f0570e6590fdd8ff4e341962b0f3b7fa\n\
     [stage] /local-data/leesangjun/leesangjun_actquant_1716391_30564 (synced to /home1\
     \ every 10 min and at exit)\nDEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg\
     \ is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement\
@@ -178,7 +178,7 @@ one_item_prerun:
     \ Use the --root-user-action option if you know what you are doing and want to\
     \ suppress this warning.\nusage: t14_redund.py [-h] --arm ARM --out OUT [--n N]\
     \ [--smoke]\n                     [--check-inputs]\nt14_redund.py: error: unrecognized\
-    \ arguments: --rung A --plan-out /home/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json\n\
+    \ arguments: --rung A --plan-out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/plan.json\n\
     script/cleanup.sh activated\n[stage] moved to /home1 and removed /local-data/leesangjun/leesangjun_actquant_1716391_30564\n\
     leesangjun_actquant_1716391_30564\nleesangjun_actquant_1716391_30564\nTotal reclaimed\
     \ space: 0B\nTotal reclaimed space: 0B\n__RLOOP_T1 1796346017"

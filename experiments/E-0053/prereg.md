@@ -9,7 +9,7 @@
 - Hypothesis: none tested (feasibility)
 - Rival mechanism: none tested (feasibility)
 - Code change: new
-- Inputs: stored FP16 / knapsack / s0le outputs of HELMET ICL + TREC coarse at 5.155 and 5.762 GiB (Qwen3-8B 16K) on the login node (ssh ai_cluster_23; E-0014 / E-0022 / E-0002 folders under /home1/leesangjun/SJ/actquant/rloop/experiments and the engine archive), E-0002 report / audit; Qwen3-8B at /SSD/huggingface/Qwen/Qwen3-8B; the knapsack and s0le configs (as unchanged comparators only)
+- Inputs: stored FP16 / knapsack / s0le outputs of HELMET ICL + TREC coarse at 5.155 and 5.762 GiB (Qwen3-8B 16K) on the login node (ssh ai_cluster_23; E-0014 / E-0022 / E-0002 folders under /login2-data/leesangjun/SJ/actquant/rloop/experiments and the engine archive), E-0002 report / audit; Qwen3-8B at /SSD/huggingface/Qwen/Qwen3-8B; the knapsack and s0le configs (as unchanged comparators only)
 - Units: one verdict item (question) per task
 - Units per arm: all stored items
 - Pairing: paired

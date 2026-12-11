@@ -2,7 +2,7 @@
 Fix round 1: quantized arms from results/rows_v1/ (frozen FP16 donors, prereg selector; native rows carried over from rows/), fp16 from rows/.
 Reads results/rows_v1/{key_rich,key_lean}.jsonl + results/rows/fp16.jsonl; writes results/{summary.json,metrics.json,per_unit.jsonl,per_item.csv,figures/*,figures.yaml}."""
 import json, collections, statistics as st, random, os, csv, sys
-E = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0028/'; R = E + 'results/'
+E = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0028/'; R = E + 'results/'
 RV = (sys.argv[1] if len(sys.argv) > 1 else 'rows_v3') + '/'   # fix round 3: rows_v3 = destination-aware donors (e0028_swap4)
 d = collections.defaultdict(dict)
 for a in ['key_rich', 'key_lean', 'fp16']:

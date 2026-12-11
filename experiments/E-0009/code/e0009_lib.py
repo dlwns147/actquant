@@ -3,7 +3,7 @@ threshold (hinge) model discovery with leave-one-configuration-out (LOO) error, 
 Prereg: rloop/experiments/E-0009/prereg.md (hash-locked)."""
 import itertools, json, numpy as np
 
-CFG = json.load(open('/home1/leesangjun/SJ/actquant/search/config/qwen3.json'))['Qwen3-8B']
+CFG = json.load(open('/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json'))['Qwen3-8B']
 LIN = CFG['linear']; NL = CFG['n_block']; HD = int(CFG['head_dim']); THINK_RES = 32
 N_TOK, RES, SINK = 16384, 128, 8
 BUDGETS = [4.548, 4.750, 4.953, 5.155, 5.357, 5.560, 5.762, 5.964, 6.166, 6.368]

@@ -4,7 +4,7 @@ E-0035 tests whether calibrating with an 8,192-position gap in the rotary positi
 compression allocation than ordinary calibration. The calibration phase is complete and both picks are locked. The four
 dense-phase jobs (128 queries from seed 12097, 8 allocations) have been submitted to A100-80GB.
 
-- Runner: `/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py` (new file, outside the experiment dir; reuses
+- Runner: `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py` (new file, outside the experiment dir; reuses
   the prereg smoke's pool, prompt and forward code). Submit wrapper: `code/run_phase.sh <sanity|cal|dense> <allocs>`.
 - A100 sanity: `results/raw/sanity_summary.json`, `results/raw/sanity_rows.jsonl`, frozen pool `results/raw/pool.json`
   (hashes identical to the engine smoke).

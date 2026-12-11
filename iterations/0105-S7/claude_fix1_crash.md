@@ -14,7 +14,7 @@ results_dir: experiments/E-0034/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["Smoke-test wrapper was stopped by a 10-min shell timeout during cpu_job.sh cleanup (the Python run had finished in 6.6 s); the engine adopted the job as gpus 1 / 0.243 gpu_h, but it ran on the CPU partition with no GPU", "Uniform expectation computed as sum(w_k*(I-s_k))/I instead of (I-sum(w_k*s_k))/I after the smoke test, to remove a -2e-16 rounding artifact (mathematically identical)", "Precheck flags 1 unit per indicator vs 520 from the Size line; the prereg defines a single search trace with single pooled indicators (520 = seed evaluations), so no artificial units were added and the run was not repeated"]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py (new)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/pooled_feasible_cover_replay.py (new)"]
 summary: "No rerun: results unchanged (allocation_cover trails score_rank by -35.4 pp overall and -76.8 pp late; overall_no_advantage=1, both margin indicators=0). The unit-count flag is reported as a deviation because the registered design has one trace and one value per indicator."
 ```
 

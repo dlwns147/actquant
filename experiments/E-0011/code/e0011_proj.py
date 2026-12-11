@@ -8,7 +8,7 @@ competitor ids and the lm_head rows of gold+competitors, plus a repeat of order 
     python tests/rloop/e0011_proj.py --arm knap:5.155 --out DIR [--smoke]"""
 import argparse, csv, hashlib, json, os, random, sys, time
 ap = argparse.ArgumentParser(); ap.add_argument('--arm', required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--smoke', action='store_true'); ap.add_argument('--manifest', default='/home1/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/manifest.json')
+ap.add_argument('--smoke', action='store_true'); ap.add_argument('--manifest', default='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0012/results/manifest.json')
 a = ap.parse_args()
 CATS = {
  'animal': 'dog cat horse cow sheep goat tiger lion bear wolf fox rabbit deer monkey zebra camel donkey mouse elephant giraffe'.split(),

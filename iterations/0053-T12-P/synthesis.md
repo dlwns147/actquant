@@ -1,4 +1,4 @@
-The saved Qwen3-8B grid picker admits configurations between 100% and 100.5% of each nominal memory budget. I verified that the source, the 520 scored candidates, and all ten archived selections are available. [OBS:/home1/leesangjun/SJ/actquant/search/tests/analysis/rashomon_select.py] [OBS:/home1/leesangjun/SJ/actquant/search/save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats] I propose one zero-GPU replay to check historical provenance and independently lock grid picks under the hard cap. Which budgets have eligible replacements and how those replacements score remain unknown. [INFER]
+The saved Qwen3-8B grid picker admits configurations between 100% and 100.5% of each nominal memory budget. I verified that the source, the 520 scored candidates, and all ten archived selections are available. [OBS:/login2-data/leesangjun/SJ/actquant/search/tests/analysis/rashomon_select.py] [OBS:/login2-data/leesangjun/SJ/actquant/search/save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats] I propose one zero-GPU replay to check historical provenance and independently lock grid picks under the hard cap. Which budgets have eligible replacements and how those replacements score remain unknown. [INFER]
 
 ## Gate response
 
@@ -35,7 +35,7 @@ The saved Qwen3-8B grid picker admits configurations between 100% and 100.5% of 
 
 The ledger reports that the single archived grid pick at 5.155 GiB uses 5.179679 GiB, and the single pick at 5.762 GiB uses 5.786124 GiB, under repository accounting at 16,384 tokens. The overspends are 0.024679 and 0.024124 GiB, respectively. These are recorded accounting values, pending a replay of the archive. [OBS:knowledge/claims.jsonl]
 
-Both the draft and review support replaying the historical rule and changing only eligibility for the repaired comparator. E-0010 (the audited memory recount of the knapsack baseline and the existing search pick, `s0le`) is the nearest prior attempt. Its recount conventions are useful controls for checking whether a fixed architecture changes eligibility under different packing and cache accounting. [OBS:draft.md] [OBS:review.md] [OBS:/home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py]
+Both the draft and review support replaying the historical rule and changing only eligibility for the repaired comparator. E-0010 (the audited memory recount of the knapsack baseline and the existing search pick, `s0le`) is the nearest prior attempt. Its recount conventions are useful controls for checking whether a fixed architecture changes eligibility under different packing and cache accounting. [OBS:draft.md] [OBS:review.md] [OBS:/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py]
 
 The review favors queuing scoring immediately. The queue requires an assigned experiment ID for a dependency, and the current queue contains no replay ticket. The replay must also establish target availability before an executor can budget scoring. Once the manifest exists, use locked grid, knapsack and `s0le` configurations on identical prompts and hardware. Report paired grid-minus-knapsack and grid-minus-`s0le` estimates, per-task results, generations and logits, with fresh six-task and historical-panel results labeled separately. The grid-minus-knapsack sign measures relative quality. A future method must still clear both baselines. [OBS:PROMPT.md] [OBS:process/PROCESS.md] [OBS:process/directives.md] [INFER]
 
@@ -77,13 +77,13 @@ The draft’s proposed C-0080 (the lower-edge rule explains the grid picks) is o
 - Target claims: C-0073 (archived grid comparator exceeds the memory cap)
 - Code change: small
 - Depends on: none
-- Inputs: Verified in this session. Relative paths start at `/home1/leesangjun/SJ/actquant/search`.
+- Inputs: Verified in this session. Relative paths start at `/login2-data/leesangjun/SJ/actquant/search`.
   - `save/awq_table/rescored/Qwen3-8B_seed_grid512_gjsdlogkeep_reg/iter_0.stats` contains the 520 ordered architectures and stored calibration scores.
   - `save/awq_table/2611030000_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_p2sel_moo4_keep/archs.csv` supplies the first ten historical budget strings.
   - `save/awq_table/2611230600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_grid/archs.csv` supplies the archived identities, scores and band counts.
   - `tests/analysis/rashomon_select.py` supplies the historical filter and tie rule.
   - `config/qwen3.json`, `utils/__init__.py` and `utils/func.py` supply the model dimensions and memory calculation.
-  - `/home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py` supplies the independent recount definitions and constants.
+  - `/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/code/e0010_panel_memory.py` supplies the independent recount definitions and constants.
 - Start from: Extract the grid branch into a new `tests/rloop/grid_cap_replay.py` runner and reuse the recount definitions without executing either historical script’s top-level workflow.
 - One-item command: `python3 -B tests/rloop/grid_cap_replay.py --budget 5.155 --out /tmp/grid_cap_smoke_5155` after implementing the wrapper. One item is one real budget enumerated over all 520 rows.
 - Expected fields: `budget_string`, `cap_bytes`, `rule`, `eligible_count`, `source_row`, `arch_sha256`, `stored_J`, `repo_bytes`, `recount_bytes_by_convention`, `slack_bytes`, `arch_matches_archive`, `score_matches_archive`, `band_count_matches_archive`.

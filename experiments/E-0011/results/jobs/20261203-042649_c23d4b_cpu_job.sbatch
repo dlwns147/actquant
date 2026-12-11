@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=fl_20261203-042649_c23d4b_cpu_job
-#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/jobs/20261203-042649_c23d4b_cpu_job.log
+#SBATCH --output=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/jobs/20261203-042649_c23d4b_cpu_job.log
 #SBATCH --partition=L40S
 #SBATCH --gres=gpu:1
 #SBATCH --qos=normal
@@ -8,9 +8,9 @@
 #SBATCH --mem=64G
 #SBATCH --partition=L40S
 #SBATCH --qos=normal
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 echo "__RLOOP_T0 $(date +%s)"
-bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj.py --arm fp16 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/raw'
+bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0011_proj.py --arm fp16 --out /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0011/results/raw'
 rc=$?
 echo "__RLOOP_T1 $(date +%s)"
 exit $rc

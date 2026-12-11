@@ -1,11 +1,11 @@
 # Handover: gs15 container (163f1ef530de) -> cluster (gsai-login-2) — written 2026-12-11 10:50 UTC (D-062)
 
 ## State at hand-over
-- Records: branch rloop-records, pushed (github.com:dlwns147/actquant). Cluster checkout /home1/leesangjun/SJ/actquant/rloop
+- Records: branch rloop-records, pushed (github.com:dlwns147/actquant). Cluster checkout /login2-data/leesangjun/SJ/actquant/rloop
   (= /NAS/SJ/actquant/rloop seen from gs15) is STALE (on main, partly deleted): on arrival fetch and check out
   rloop-records (or clone fresh next to it); do not trust its files.
 - Code repo search_tf5: /SSD/actquant_rloop/work/search_tf5 on gs15 (branch search-tf5, clean except untracked .claude/, data_local/);
-  cluster copy /home1/leesangjun/SJ/actquant/search_tf5 is stale. Experiment code lives in rloop under experiments/E/code
+  cluster copy /login2-data/leesangjun/SJ/actquant/search_tf5 is stale. Experiment code lives in rloop under experiments/E/code
   (travels with git) but its env.sh files hard-code gs15 paths (/SSD/actquant_rloop/work/..., /SSD/huggingface): a Slurm run needs
   a ported env.sh first (executor call), not a path edit by the PI.
 - Raw rows, models, calibration traces: gs15 local SSD /SSD/actquant_rloop/{E-0096,E-0097,E-0098}/ and /SSD/huggingface; not on the NAS.

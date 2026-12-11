@@ -1,6 +1,6 @@
 __RLOOP_T0 1796237879
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1701650_26953: E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/smoke
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1701650_26953: E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0010/results/smoke
 771cd5719bd02438b2b00be1faf3607893e19f144342c4e7fb3c4bc1de1c0095
 [stage] /local-data/leesangjun/leesangjun_actquant_1701650_26953 (synced to /home1 every 10 min and at exit)
 RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0010_panel_memory.py", "script_sha256": "6dd3b02c451f766171c06f1ba9940938f839b1a32f3ef851f10bd345f6aba243", "slurm_job_id": null, "host": "771cd5719bd0", "cwd": "/NAS/SJ/actquant/search", "NR": 200, "seeds": [17, 31, 53]}

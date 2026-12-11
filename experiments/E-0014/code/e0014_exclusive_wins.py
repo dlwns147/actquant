@@ -32,7 +32,7 @@ BINS = [(0, 0.5), (0.5, 1), (1, 2), (2, math.inf)]
 HMET = {'json_kv': 'substring_exact_match', 'kilt_nq': 'substring_exact_match', 'kilt_triviaqa': 'substring_exact_match',
         'kilt_hotpotqa': 'substring_exact_match', 'kilt_popqa': 'substring_exact_match', 'msmarco_rerank_psg': 'NDCG@10',
         'icl_trec_coarse': 'exact_match', 'icl_trec_fine': 'exact_match', 'icl_banking77': 'exact_match', 'icl_clinic150': 'exact_match'}
-CMAP = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
+CMAP = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
 
 # ===================================================================== (0) freeze manifest
 def fpath(arm, b, hd, t):

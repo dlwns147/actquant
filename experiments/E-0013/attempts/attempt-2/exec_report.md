@@ -16,7 +16,7 @@ The archived knapsack run (`save/awq_table/2611101700_Qwen3-8B_..._finals/m_helm
 Command (from the repository root):
 ```
 python -m rloop --root <rloop> job --exp E-0013 --gpus 1 --slurm=--partition=A100-80GB --slurm=--qos=add_hpgpu --slurm=--exclude=n65,n84,n49,n80,n60 -- \
-  bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub 0.30.2 wheel> <transformers 4.51.3 wheel> && \
+  bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub 0.30.2 wheel> <transformers 4.51.3 wheel> && \
   python3 -u tests/rloop/e0013_score2.py --w_method awq --seed 0 --cfgs knap:7 --replay 20 --out /NAS/SJ/actquant/rloop/experiments/E-0013/results/replay_awq"
 ```
 SLURM job 1711331 on A100-80GB node n59. Its log is `results/jobs/20261203-190214_92e80f_cpu_job.log`.

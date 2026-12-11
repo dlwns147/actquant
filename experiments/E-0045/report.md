@@ -105,9 +105,9 @@ Phase 2 (exec_2): port under search_tf5/model/tf5 + the one version switch, CPU 
   datasets, hqq, pymoo==0.6.1.3, tqdm, scipy, sklearn, pandas, pyarrow, matplotlib, nltk, sentencepiece, tiktoken, protobuf; optional
   lm-eval / wonderwords / pydacefit; KIVI `kivi_gemv` extension built with TORCH_CUDA_ARCH_LIST=8.0;8.6;8.9;9.0;12.0, build log
   saved to `results/kivi_build.log`, `cuobjdump --list-elf` per-arch count in the build log), `code/build_tf5.sh` (docker build
-  --network host on the node, save `/home/leesangjun/images/actquant_tf5_261207.tar`, tag `actquant:tf5-261207`, pip freeze to
+  --network host on the node, save `/data-store1/leesangjun/images/actquant_tf5_261207.tar`, tag `actquant:tf5-261207`, pip freeze to
   `results/pip_freeze_tf5.txt`), `code/check_gpu.py` (A checks), `code/submit_phase1.sh`.
-- [x] `/home1/leesangjun/sbatch/actquant/tf5_job.sh` made from cpu_job.sh by sed (diff = IMAGE_NAME / IMAGE_FILE_NAME lines only; not printed).
+- [x] `/login2-data/leesangjun/sbatch/actquant/tf5_job.sh` made from cpu_job.sh by sed (diff = IMAGE_NAME / IMAGE_FILE_NAME lines only; not printed).
 - [x] build + six check jobs submitted (2026-12-07 ~19:5x), all PENDING at submit and at the end of this call (build: "ReqNodeNotAvail,
   May be reserved for other job" on the 48 GB pool; checks: Dependency).
 - code hash (`find code -type f | sort | xargs sha256sum | sha256sum`): at submit a8c426dca7527b3d (jobs.jsonl code_rev); after
@@ -309,20 +309,20 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
 - 2026-12-07 · exec_1 (phase 1): created search_tf5, Dockerfile + build/check/submit scripts, tf5_job.sh, submitted build + 6 checks,
   wrote design.md · files: experiments/E-0045/{report.md, jobs.jsonl, code/Dockerfile, code/build_tf5.sh, code/check_gpu.py,
   code/submit_phase1.sh, results/source_state.txt, results/design.md, results/tf5_src/ (transformers 5.26.0 wheel + unpacked)};
-  outside: /home1/leesangjun/SJ/actquant/search_tf5/ (new copy), /home1/leesangjun/sbatch/actquant/tf5_job.sh (new).
+  outside: /login2-data/leesangjun/SJ/actquant/search_tf5/ (new copy), /login2-data/leesangjun/sbatch/actquant/tf5_job.sh (new).
 - 2026-12-07 · exec_2 (phase 2): port + switch, CPU venvs and tests, (B) probe / submit / acceptance / finalize, smoke queued ·
   files: experiments/E-0045/{report.md, jobs.jsonl, code/port_equiv.py, code/compare_equiv.py, code/test_tf5_unit.py, code/prep_b.py,
   code/regress_b.py, code/submit_phase2.sh, code/acceptance.py, code/finalize.sh, results/unit/ (equiv/, unit_tf5.{json,log},
   diff_vs_search.txt), results/smoke/smoke.md, results/tf4_src/ (3 files unzipped from the 4.51.3 wheel for reading)};
   outside: search_tf5/model/replace.py (changed: the switch), search_tf5/model/replace_tf4.py (new, byte copy), search_tf5/model/tf5/
-  {__init__,attention,caches,convert,replace}.py (new); /home1/leesangjun/venvs/tf5cpu and tf4cpu (new scratch CPU venvs).
+  {__init__,attention,caches,convert,replace}.py (new); /login2-data/leesangjun/venvs/tf5cpu and tf4cpu (new scratch CPU venvs).
 
 - 2026-12-07 · exec_3 (code-review-1 fix round): fixed HQQ update signature, reset-position no-cache mask, flash 2-D GEMV mask;
   CPU tests before / after, unit tests and full equivalence re-run · files: experiments/E-0045/{report.md, code/test_fixes.py,
   code/compare_fixes.py, results/smoke/smoke.md, results/unit/fixes/ (tf4_ref, tf5_pre, tf5_post .pt/.json, compare_fixes.{json,txt},
   fix1.diff, prefix_src/), results/unit/fixes_tf{4_ref,5_pre,5_post}.log, results/unit/unit_tf5.json (overwritten by the re-run),
   results/unit/unit_tf5_{prefix,fix1}.json, results/unit/unit_tf5_fix1.log, results/unit/equiv_fix1/}; outside:
-  search_tf5/model/tf5/{attention,caches,convert}.py (changed), /home1/leesangjun/venvs/tf4cpu (scratch venv: + hqq 0.2.8.post1,
+  search_tf5/model/tf5/{attention,caches,convert}.py (changed), /login2-data/leesangjun/venvs/tf4cpu (scratch venv: + hqq 0.2.8.post1,
   einops, termcolor, --no-deps).
 - 2026-12-08 · exec_4 (resubmit only): the 12 purged jobs resubmitted as *-r2 (1750588-1750599), nothing else · files:
   experiments/E-0045/{report.md, jobs.jsonl (appended), code/resubmit_r2.sh (new)}. Cleanup: nothing temporary created.
@@ -332,7 +332,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   code/test_blackwell_policy.py, code/compare_blackwell.py, code/longctx_validate.py, code/compare_longctx.py,
   code/submit_longctx.sh, code/gs15_inputs.txt (all new), results/unit/blackwell/ (new), results/smoke/smoke.md (appended),
   results/longctx/ (empty, run outputs)}; outside: search_tf5/model/tf5/attention.py (changed, via .new + mv; the pending Slurm
-  smoke / check jobs of exec_4 read this tree at start, so they will run with the policy), /home1/leesangjun/venvs/tf4cpu
+  smoke / check jobs of exec_4 read this tree at start, so they will run with the policy), /login2-data/leesangjun/venvs/tf4cpu
   (scratch venv of exec_2: + scipy, needed by utils.func), process/helpers/E-0045-gs15smoke.log (helper log via kit.sh bg);
   gs15: /SSD/actquant_rloop/models/{Qwen/Qwen3-8B, meta-llama/Llama-3.1-8B-Instruct} (new, by the helper), /SSD/actquant_rloop/E-0045/
   (push.sh mirror, by the helper).
@@ -344,7 +344,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   jobs.jsonl (appended), code/check_gpu.py, code/longctx_validate.py, code/regress_b.py (changed via .new + mv), code/resubmit_r3.sh,
   code/finalize_longctx.sh (new), results/smoke/smoke.md (appended), results/smoke/longctx_gs15_llama{,_r2}/, results/smoke/longctx_gs15_qwen3/,
   results/longctx/ (inputs, search_tf5_sha_at_launch.txt, run outputs), results/logs/*.attempt1.log (renamed first-attempt logs)};
-  outside: /home1/leesangjun/sbatch/actquant/tf5_job.sh (lines 21-22 only: IMAGE_NAME="actquant:tf5-gs15",
+  outside: /login2-data/leesangjun/sbatch/actquant/tf5_job.sh (lines 21-22 only: IMAGE_NAME="actquant:tf5-gs15",
   IMAGE_FILE_NAME=".../actquant_tf5_261208.tar"); gs15: /SSD/actquant_rloop/E-0045 (push.sh mirror refreshed), containers
   aqrl_E-0045_* (below).
 
@@ -372,7 +372,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   and /SSD/actquant_rloop/E-0045 (494 MB mirror, outputs pulled); scratch launcher script in the session scratchpad.
 - Left on purpose: gs14 /SSD/actquant_rloop (empty dir, owner eco_user; /SSD is root-owned, it was created through a throwaway
   container so eco_user can write there; it is the gs14 work location the site notes name; removing it needs root / docker again);
-  gs15 /SSD/actquant_rloop/models (as exec_7: delete when E-0045 closes); /home1/leesangjun/venvs/tf4cpu, tf5cpu (as before);
+  gs15 /SSD/actquant_rloop/models (as exec_7: delete when E-0045 closes); /login2-data/leesangjun/venvs/tf4cpu, tf5cpu (as before);
   results/chunkdiag/tiny_*/step0_*.pt (25 MB total with the rest of chunkdiag; the old-vs-new bitwise comparison reads them). Helper
   E-0045/gs15cd (pid 2433630) exited after the launch.
 
@@ -382,7 +382,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   aqrl_E-0045_E-0045-lc-gs15-tf5-llama and -tf5-qwen3-r2, /SSD/actquant_rloop/E-0045 (504 MB code / output mirror; results already
   pulled into results/longctx/).
 - Left on purpose: gs15 /SSD/actquant_rloop/models (Qwen3-8B, Llama-3.1-8B-Instruct, ~31 GB; a gs15 re-run of E-0045 after the FA2
-  comparison may need them; delete when E-0045 closes); /home1/leesangjun/venvs/tf4cpu, tf5cpu (scratch CPU venvs of this
+  comparison may need them; delete when E-0045 closes); /login2-data/leesangjun/venvs/tf4cpu, tf5cpu (scratch CPU venvs of this
   experiment; delete when it closes); search_tf5 __pycache__ entries refreshed by the test imports (the directories existed before);
   all pending Slurm jobs listed in the status block (their outputs are what the next call needs).
 
@@ -395,7 +395,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   (code mirror the running jobs read; `tools/gs15/clean.sh E-0045` after finalize_longctx.sh pulled the results);
   /SSD/actquant_rloop/models (Qwen3-8B, Llama-3.1-8B-Instruct, ~31 GB; needed until the grid ends, delete when E-0045 closes);
   smoke outputs results/smoke/longctx_gs15_{llama,llama_r2,qwen3}/ (cited in smoke.md; attempt-2 dir kept as evidence of the
-  chunk-layout failure); /home1/leesangjun/venvs/tf4cpu, tf5cpu (scratch CPU venvs of this experiment; delete when it closes).
+  chunk-layout failure); /login2-data/leesangjun/venvs/tf4cpu, tf5cpu (scratch CPU venvs of this experiment; delete when it closes).
   The exec_5 helper E-0045/gs15smoke (pid 1674373) has ended.
 
 ## Cleanup (exec_5)
@@ -404,7 +404,7 @@ slurm branch of submit_longctx.sh, written by .new + mv; push.sh sends code/ whe
   of the .new file).
 - Left on purpose: gs15 model copies in /SSD/actquant_rloop/models (~31 GB; needed by the gs15 smoke and full runs of this
   experiment; delete when E-0045 closes, per site notes); gs15 /SSD/actquant_rloop/E-0045 (code mirror for the runs; tools/gs15/
-  clean.sh E-0045 after the results are pulled); /home1/leesangjun/venvs/tf4cpu and tf5cpu (scratch CPU venvs of exec_2, used by
+  clean.sh E-0045 after the results are pulled); /login2-data/leesangjun/venvs/tf4cpu and tf5cpu (scratch CPU venvs of exec_2, used by
   the CPU tests of this experiment; delete when E-0045 closes); helper E-0045/gs15smoke (ends by itself after launching the smoke,
   hard limit 13:50); results/unit/blackwell/{tf4,tf5}.pt (12 MB, the captured calls / logits behind compare.json).
 

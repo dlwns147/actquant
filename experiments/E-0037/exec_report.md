@@ -29,8 +29,8 @@
 
 ## Commands (from the repository root, through the job command)
 ```
-<job_command> bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub wheel> <transformers wheel> && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_mask_onecheck.npz"
-<job_command> bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 16 --out save/rloop/T18_mask_full.npz"
+<job_command> bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps <hub wheel> <transformers wheel> && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_mask_onecheck.npz"
+<job_command> bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install ... && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 16 --out save/rloop/T18_mask_full.npz"
 python3 code/analyze.py      # after both finish
 ```
 

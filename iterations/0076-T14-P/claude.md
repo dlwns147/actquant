@@ -146,7 +146,7 @@ arXiv:2608.07915,"SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spect
   - Replace `gen_prompt` with the UUID record generator.
   - Replace `answer()` with (a) the teacher-forced gold-span log-probability after the prompt, prefilling the prompt through the cache path, and (b) greedy decoding of at most 48 new tokens.
   - Add `--arm` values `fp16`, `W_lean`, `KVq_lean`, `P_lean`, `knap:5.762`, `s0le:5.762`, `plant_iid`, `plant_shared`.
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py --arm KVq_lean --n 1 --smoke --out /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke_KVq.jsonl"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py --arm KVq_lean --n 1 --smoke --out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke_KVq.jsonl"`
 - Expected fields: per item and condition: `cond`, `n_tok` (16,000–16,384), `gold_lp_span`, `gold_lp_first`, `pred_text`, `exact`, `prefix_correct_chars`, `arch_mem_bytes`, `arch_hash`.
 - Question: at matched 5.762 GiB memory, does a second identical gold copy remove a larger share of gold-answer damage for a cache-lean allocation than for a weight-lean one?
 

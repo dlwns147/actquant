@@ -4,7 +4,7 @@ I fixed the T18 design from iteration 96, which was never queued. The earlier pr
 
 I now split the work into two independent preregistrations, one per claim. C-0125 is the null, so it gets no win or kill rows of its own. It is read from the two outcomes together. C-0123 is the noise-deletion hypothesis and C-0124 is the transferred-query-mask hypothesis. I also added the cheapest rival to transfer: the same document's own full-prompt queries. No claims are added, so the thread stays at exactly 3 untested hypotheses.
 
-Nothing in this thread is backed by an audited experiment yet. Both mechanisms are reasoning only. I could not open the `/home1/leesangjun/...` input paths from this shell, so their existence is unverified (see Open questions).
+Nothing in this thread is backed by an audited experiment yet. Both mechanisms are reasoning only. I could not open the `/login2-data/leesangjun/...` input paths from this shell, so their existence is unverified (see Open questions).
 
 ## Analysis
 
@@ -45,7 +45,7 @@ Neither is proposed as a claim yet, because of the cap on untested hypotheses. T
 
 ## Open questions
 
-- **Input paths.** Whether the paths under `/home1/leesangjun/SJ/actquant/search/` exist is unverified from this shell. The one-item run (the executor's first step) must list the s0le `archs.csv` and the AWQ table before anything else. If one is missing, the outcome is inconclusive.
+- **Input paths.** Whether the paths under `/login2-data/leesangjun/SJ/actquant/search/` exist is unverified from this shell. The one-item run (the executor's first step) must list the s0le `archs.csv` and the AWQ table before anything else. If one is missing, the outcome is inconclusive.
 - **s0le pruning counts.** The two counts conflict because they refer to different budgets: 26 of 36 layers at maximum pruning at 4.548 GiB, against 18 and 9 layers at the target budgets 5.155 and 5.762 GiB. Only 5 and 2 of those layers use 2-bit keys at the target budgets. The 3-bit strict count is recorded as the relevance check.
 - **Effect at deployed bit widths.** The effect may be real at 2 bits and irrelevant where the search picks its configurations. The cheapest check is the 3-bit count in prereg A.
 
@@ -155,9 +155,9 @@ escalate_reason: ""
 - Depends on: none
 - Size: 16 gov_report documents (at least 8,256 tokens, shuffle seed 1) × 36 layers × 8 KV heads; 64 continuation and 64 copy query positions per document. Depth is chosen on documents 0-7 and counts are taken on documents 8-15. The strict criterion needs a 10% error gain from a frozen depth. A per-layer error ratio is a paired sum over 8 documents × 2 query sets; I expect its noise to be a few percent [SPEC], so 10% is about 2 SE. The win count (at least 12 of 36) and kill count (at most 3) are far apart, and a 1,000-resample paired document bootstrap reports the count's stability.
 - Inputs (existence NOT verified from this shell; the one-item run must list each before anything else, and the outcome is inconclusive if one is missing):
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, weights only)
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
-  - `/home1/leesangjun/SJ/actquant/search/config/qwen3.json`
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, weights only)
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
+  - `/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json`
   - container-local `/SSD/huggingface/Qwen/Qwen3-8B`
   - HF dataset `launch/gov_report`, test split
 - Start from: `tests/rot_layer_probe.py` (evaluator setup, rotation enable, post-o_proj error). New file `tests/rloop/thinkq_noise_probe.py`:
@@ -166,7 +166,7 @@ escalate_reason: ""
   3. emulate K as in `KIVIFakeCache._update_prefill` (mask, rotated `fake_quant` with sink alignment and tail, mask again) with V in FP16, and add a `final_mask=off` variant that reuses the dequantized keys;
   4. use the ThinK prompt-tail mask (last 32 prompt queries) at every depth;
   5. attend causally over the available prefix for positions 8192-8256.
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_noise_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_noise_onecheck.npz"`
 - Expected fields: per (doc, layer, query_set ∈ {cont, copy}, kbits ∈ {2, 3, 4, 16}, p ∈ {0, 16, 32, 48, 64}, final_mask ∈ {on, off}): `err` (squared post-o_proj error vs unpruned FP16 K/V) and `sig` (reference output energy); plus `sanity_fp_p0_err`, `parity_mask_match`, `parity_key_maxabs` and `parity_out_relerr`.
 - Question (one sentence): At 2-bit keys, does a frozen moderate prune depth lower attention error through the final mask, and not at 4-bit keys?
 
@@ -257,9 +257,9 @@ depth from docs 0-7 at b=2; n_layers_strict on docs 8-15; bootstrap; sanity (a)-
 - Depends on: none
 - Size: 16 gov_report documents (at least 8,256 tokens, shuffle seed 1) × 36 layers × 8 KV heads; 64 continuation and 64 copy query positions per document. Query moments are pooled on documents 0-7 and errors evaluated on documents 8-15. The statistic is the median over layers of err(prompt-tail) / err(transferred) at p = 64 and 2-bit keys. Per-layer ratio noise is expected at a few percent per layer [SPEC] and the median over 36 layers is tighter; the win threshold 1.15 and the kill threshold 1.03 are separated by roughly 3 SE of the median [SPEC]. A 1,000-resample paired document bootstrap gives the interval.
 - Inputs (existence NOT verified from this shell; the one-item run must list each before anything else, and the outcome is inconclusive if one is missing):
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, weights only)
-  - `/home1/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
-  - `/home1/leesangjun/SJ/actquant/search/config/qwen3.json`
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv` (s0le arch at 5.155, weights only)
+  - `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/Qwen3-8B_w234_g128_pileval128x512_asym_bf16/` (AWQ table)
+  - `/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json`
   - container-local `/SSD/huggingface/Qwen/Qwen3-8B`
   - HF dataset `launch/gov_report`, test split
 - Start from: `tests/rot_layer_probe.py` (evaluator setup, rotation enable, post-o_proj error). New file `tests/rloop/thinkq_mask_probe.py`:
@@ -268,7 +268,7 @@ depth from docs 0-7 at b=2; n_layers_strict on docs 8-15; bootstrap; sanity (a)-
   3. emulate K as `KIVIFakeCache._update_prefill` with the final mask on, V in FP16;
   4. score each key channel by mean(q_d²) × mean(k_d²) with the document's own key moments and a query moment from one of four sources: `window` (last 32 prompt queries, ThinK), `transferred` (positions 8192-8256 of both sequences, pooled over documents 0-7), `full` (all 8,192 prompt queries of the same document), and `oracle` (the evaluated queries themselves, ungated ceiling);
   5. attend causally over the available prefix for positions 8192-8256.
-- One-item command: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_mask_onecheck.npz"`
+- One-item command: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/thinkq_mask_probe.py --n_doc 1 --layers 0 17 35 --parity --out save/rloop/T18_mask_onecheck.npz"`
 - Expected fields: per (doc, layer, query_set ∈ {cont, copy}, kbits ∈ {2, 4}, p ∈ {16, 32, 48, 64}, mask ∈ {window, transferred, full, oracle}): `err`, `sig`; plus `sanity_fp_p0_err`, `parity_mask_match`, `parity_key_maxabs`, `parity_out_relerr`, and the pooled per-layer query moments (saved as a pointer file if over 50 MB).
 - Question (one sentence): Does a mask built from transferred query statistics give lower held-out attention error than ThinK's prompt-tail mask at the same prune depth?
 

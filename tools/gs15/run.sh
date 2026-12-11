@@ -5,7 +5,7 @@
 #   stack    tf4 = image actquant:tf4-gs15 (torch 2.7.1 cu128 + transformers 4.51.3, cwd /NAS/SJ/actquant/search) or
 #            tf5 = image actquant:tf5-gs15 (torch 2.11 cu128 + transformers 5.26.0, cwd /NAS/SJ/actquant/search_tf5);
 #            env TREE=<tree> overrides the cwd. Both images are built on gs15 by build_images.sh.
-#   cmd      bash, run from that cwd. Cluster paths work: /NAS/SJ and /home1/leesangjun/SJ are the experiment's pushed
+#   cmd      bash, run from that cwd. Cluster paths work: /NAS/SJ and /login2-data/leesangjun/SJ are the experiment's pushed
 #            mirror (push.sh), /SSD/huggingface is gs15's model store (read-only), /SSD/actquant_rloop/models our copies.
 # User eco_user (1001) inside the container (every file stays removable without root), 4 CPUs per GPU, HF offline.
 # The run log is experiments/<E>/results/logs/<run_id>.log (pull.sh brings it back); it starts with
@@ -51,7 +51,7 @@ extra=""; for s in $D/ssd/*/; do [ -d "\$s" ] && extra="\$extra -v \${s%/}:/SSD/
 docker run -d --name $NAME --gpus '"device=$GPUS"' --cpus $((4 * N)) --ipc=host --user $GS15_UIDGID \
   -e HOME=$D/home -e USER=eco_user -e HF_HOME=$D/home/hf -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
   -e TRITON_CACHE_DIR=$D/home/triton -e TORCHINDUCTOR_CACHE_DIR=$D/home/inductor -e PYTHONUNBUFFERED=1 -e GS15_GPUS=$GPUS \
-  -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/home1/leesangjun/SJ \
+  -v $D:$D -v $D/nas:/NAS/SJ -v $D/nas:/login2-data/leesangjun/SJ \
   -v /SSD/huggingface:/SSD/huggingface:ro \$models \$extra \
   $IMG bash -c "bash $D/runs/$RID.sh > $LOGC 2>&1" > /dev/null || exit 5
 echo "started \$(docker inspect -f '{{.State.Status}}' $NAME)"

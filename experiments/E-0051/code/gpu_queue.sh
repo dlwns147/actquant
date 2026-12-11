@@ -5,7 +5,7 @@
 # checks runs/E-0051-smoke.rc (one ssh call); when it exists it pulls the results (pull.sh) and appends the end line.
 # It launches nothing else (the full run waits for the next executor call to check the smoke).
 set -u
-P=/home1/leesangjun/SJ/actquant/rloop
+P=/login2-data/leesangjun/SJ/actquant/rloop
 cd $P || exit 1
 source tools/gs15/common.sh
 E=E-0051; RID=E-0051-smoke; J=$P/experiments/$E/jobs.jsonl

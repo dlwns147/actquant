@@ -1,5 +1,5 @@
 import json,sys
-R='/home1/leesangjun/SJ/actquant/search/save/awq_table/bo3/'
+R='/login2-data/leesangjun/SJ/actquant/search/save/awq_table/bo3/'
 for d in ['Llama-3.1-8B-Instruct_eps_moo4_keep','Qwen3-8B_elites_genome']:
     H=json.load(open(R+d+'/iter_history.json')); S=json.load(open(R+d+'/iter_200.stats'))
     print(d, type(H), len(H), list(H)[:5], list(H)[-3:])

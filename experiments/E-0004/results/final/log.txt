@@ -1,4 +1,4 @@
-RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py", "script_sha256": "b25d1c31fb1a08cf3f1b5f9e9927e6870b76af2555a207548840d14a89098ba0", "slurm_job_id": null, "host": "4bf54a84b44a", "cwd": "/NAS/SJ/actquant/search", "argv": ["tests/rloop/e0004_cluster_boot.py", "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final"], "out_dir": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final", "NR": 10000}
+RUN MANIFEST {"script": "/NAS/SJ/actquant/search/tests/rloop/e0004_cluster_boot.py", "script_sha256": "b25d1c31fb1a08cf3f1b5f9e9927e6870b76af2555a207548840d14a89098ba0", "slurm_job_id": null, "host": "4bf54a84b44a", "cwd": "/NAS/SJ/actquant/search", "argv": ["tests/rloop/e0004_cluster_boot.py", "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final"], "out_dir": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final", "NR": 10000}
 === (1) sanity tests
 {
  "KA1_singleton_row_eq_query": true,

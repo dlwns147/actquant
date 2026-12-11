@@ -1,7 +1,7 @@
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
 [cd] {"model": "llama", "tf5": true, "torch": "2.11.0+cpu", "transformers": "5.26.0", "gpu": "cpu", "attn_implementation": "sdpa", "P": 16320, "RBIG": 16384, "rotary_attention_scaling": 1.0, "kv_stride_keep": "1(default)"}
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
+/login2-data/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
 [cd] {"name": "fp_full", "error": null, "exact": false, "vs_fp_full": {"top1_equal": true, "max_abs_dlogit": 0.0, "jsd_step0": 0.0, "first_divergence": null}, "prefill_s": 15.293683052062988} lp0=-10.810876846313477 m0=0.009676873683929443
@@ -23,7 +23,7 @@
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
 [cd] {"model": "qwen3", "tf5": true, "torch": "2.11.0+cpu", "transformers": "5.26.0", "gpu": "cpu", "attn_implementation": "sdpa", "P": 16320, "RBIG": 16384, "rotary_attention_scaling": 1.0, "kv_stride_keep": "1(default)"}
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
-/home1/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+/login2-data/leesangjun/venvs/tf5cpu/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [cd] {"name": "fp_full", "error": null, "exact": false, "vs_fp_full": {"top1_equal": true, "max_abs_dlogit": 0.0, "jsd_step0": 0.0, "first_divergence": null}, "prefill_s": 14.584871053695679} lp0=-11.057872772216797 m0=0.001453101634979248
 [cd] {"name": "fp_chunked", "error": null, "exact": false, "vs_fp_full": {"top1_equal": true, "max_abs_dlogit": 2.980232238769531e-07, "jsd_step0": 8.961208972870654e-16, "first_divergence": null}, "prefill_s": 2.3277087211608887} lp0=-11.057872772216797 m0=0.001453101634979248

@@ -1,5 +1,5 @@
 START 1796632520 n57 GPUS=0
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0038
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0038
 [cpu_job] leesangjun_actquant_1749618_15484: export HF_DATASETS_TRUST_REMOTE_CODE=1 && pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0013_score2.py --cfgs /NAS/SJ/actquant/rloop/experiments/E-0038/results/lock/cfg_0.json --panel /NAS/SJ/actquant/rloop/experiments/E-0038/results/panel/panel_items.jsonl --m 221 --tasks icl_clinic150 --out /NAS/SJ/actquant/rloop/experiments/E-0038/results/verdict/icl_clinic150
 7fb33883be70f929af945e21637532f1da77887ec93b7684e47fa4b696008d36
 [stage] /local-data/leesangjun/leesangjun_actquant_1749618_15484 (synced to /home1 every 10 min and at exit)

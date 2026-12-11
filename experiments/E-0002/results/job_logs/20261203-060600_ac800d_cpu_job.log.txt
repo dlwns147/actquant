@@ -1,6 +1,6 @@
 __RLOOP_T0 1796245562
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1702952_13621: python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/E-0002/code/e0002_fix1.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0002
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1702952_13621: python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0002/code/e0002_fix1.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0002
 2667b9aca577d17095f3bf56c0579fbc291f1b2474ee14383187487c63f58aca
 [stage] /local-data/leesangjun/leesangjun_actquant_1702952_13621 (synced to /home1 every 10 min and at exit)
 [provenance] {"s0le:3": {"n_in_combined": 175, "n_in_split": 175, "identical_records_in_order": true}, "s0le:6": {"n_in_combined": 175, "n_in_split": 175, "identical_records_in_order": true}}

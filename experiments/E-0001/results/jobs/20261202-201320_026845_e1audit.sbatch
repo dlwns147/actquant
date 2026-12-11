@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=fl_20261202-201320_026845_e1audit
-#SBATCH --output=/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/jobs/20261202-201320_026845_e1audit.log
+#SBATCH --output=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/jobs/20261202-201320_026845_e1audit.log
 #SBATCH --partition=L40S
 #SBATCH --qos=normal
 #SBATCH --cpus-per-task=4
@@ -8,9 +8,9 @@
 #SBATCH --partition=cpu-max10
 #SBATCH --qos=nogpu
 #SBATCH --mem=32G
-cd /home1/leesangjun/SJ/actquant/rloop
+cd /login2-data/leesangjun/SJ/actquant/rloop
 echo "__RLOOP_T0 $(date +%s)"
-bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'python3 -u tests/rloop/e0001_audit.py /home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000'
+bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'python3 -u tests/rloop/e0001_audit.py /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results --R 2000'
 rc=$?
 echo "__RLOOP_T1 $(date +%s)"
 exit $rc

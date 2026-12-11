@@ -9,7 +9,7 @@ q=$(quota -w 2>/dev/null | awk 'NR>2 && $3+0>0 {u=$2; l=$3; gsub(/[^0-9]/,"",u);
 #   legacy per-run containers (E-0050 / E-0051): /SSD/actquant_rloop/<E>/runs/<run_id>.rc.
 # Prints "end <run_id> EXIT <rc>" for each run that this project's experiments/<E>/jobs.jsonl knows and has no end line
 # for yet (watch.py wakes on it; pull.sh <E> brings the log back).
-g=$(timeout 60 ssh -F /home1/leesangjun/.ssh/origin.conf -o ConnectTimeout=15 -o BatchMode=yes gs02-gs15 bash -s 2>/dev/null <<'REMOTE'
+g=$(timeout 60 ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ConnectTimeout=15 -o BatchMode=yes gs02-gs15 bash -s 2>/dev/null <<'REMOTE'
 for f in /SSD/actquant_rloop/E-*/runs/*.rc; do [ -f "$f" ] || continue; e=${f#/SSD/actquant_rloop/}; echo "rc ${e%%/*} $(basename "$f" .rc) $(cat "$f")"; done
 docker exec -i aqrl_main bash -s <<'MAIN'
 for f in /NAS/SJ/actquant/rloop/experiments/E-*/results/logs/*.rc; do [ -f "$f" ] || continue; e=${f#/NAS/SJ/actquant/rloop/experiments/}; echo "rc ${e%%/*} $(basename "$f" .rc) $(cat "$f")"; done

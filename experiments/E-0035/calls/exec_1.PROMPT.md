@@ -60,18 +60,18 @@ Your final message: one line (the status and the report path).
 ## Site notes
 # Site notes for executors (actquant, append to every executor brief)
 
-- Project root (records): /home1/leesangjun/SJ/actquant/rloop. Code and data: /home1/leesangjun/SJ/actquant/search
+- Project root (records): /login2-data/leesangjun/SJ/actquant/rloop. Code and data: /login2-data/leesangjun/SJ/actquant/search
   (read its CLAUDE.md section you need; probes `tests/*.py`, judges `tests/analysis/*.py`). Write new scripts in
   `experiments/<E>/code/` (or new files under search/tests/rloop/); never edit an existing probe or shared helper in
   place — a change to a shared file of search/ is a prereg change: report `blocked`.
 - You are on the shared login node: only edit files, submit / inspect jobs and read small outputs there. Every
   computation (GPU or CPU) runs as a Slurm job you submit yourself. No `python -m rloop` (the engine is gone).
-- Every job runs inside the actquant docker image through `/home1/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`
-  (cwd inside = /NAS/SJ/actquant/search; /home1/leesangjun is mounted at its own path, /home/leesangjun/SSD is /SSD;
-  /home1/leesangjun/SJ is also /NAS/SJ). Start every command with
+- Every job runs inside the actquant docker image through `/login2-data/leesangjun/sbatch/actquant/cpu_job.sh "<cmd>"`
+  (cwd inside = /NAS/SJ/actquant/search; /login2-data/leesangjun is mounted at its own path, /data-store1/leesangjun/SSD is /SSD;
+  /login2-data/leesangjun/SJ is also /NAS/SJ). Start every command with
   `pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && `.
 - GPU probe (one L40S): 
-  `sbatch -p L40S -q normal --gres=gpu:1 --cpus-per-task=4 --mem=64G -J aqrl_<run_id> -o /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/results/logs/<run_id>.log --wrap "bash -c 'echo START \$(date +%s) \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; bash /home1/leesangjun/sbatch/actquant/cpu_job.sh \"pip install ... && python3 -u /home1/leesangjun/SJ/actquant/rloop/experiments/<E>/code/x.py ...\"; rc=\$?; echo EXIT \$rc \$(date +%s); exit \$rc'"`
+  `sbatch -p L40S -q normal --gres=gpu:1 --cpus-per-task=4 --mem=64G -J aqrl_<run_id> -o /login2-data/leesangjun/SJ/actquant/rloop/experiments/<E>/results/logs/<run_id>.log --wrap "bash -c 'echo START \$(date +%s) \$(hostname) GPUS=\$CUDA_VISIBLE_DEVICES; bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh \"pip install ... && python3 -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/<E>/code/x.py ...\"; rc=\$?; echo EXIT \$rc \$(date +%s); exit \$rc'"`
 - Benchmarks (HELMET / LongBench / RULER generations): `-p A100-80GB -q add_hpgpu --exclude=n65,n84,n49,n80,n60`
   (H200 also allowed), same GPU type within any comparison; LONGBENCH_MAXLEN=16384 on every LongBench run. Never
   RTXPro6000 (the image has no kernels there). A benchmark on any other GPU type needs the user's approval.
@@ -83,13 +83,13 @@ Your final message: one line (the status and the report path).
 - Never run `sacct`, `scontrol write batch_script`, `pkill -f` / `pgrep -f`, or `find /`. Kill only exact PIDs; cancel
   only job ids you created; never touch other jobs (dkrm*, rmc*, p12*, p1110*, gent_*, t1*, de*, rec_*, safety*,
   blkchk*, qt_*). After `scancel` of a RUNNING docker job, queue the ghost cleanup on its node:
-  `sbatch -J ghost_<node> -p <partition> -q <qos> -w <node> --gres=gpu:1 --cpus-per-task=1 --mem=4G -o /home1/leesangjun/out/actquant/cpu/ghost_<node>_%j.out --wrap "bash /home1/leesangjun/SJ/tools/rm_ghost_containers.sh"`.
+  `sbatch -J ghost_<node> -p <partition> -q <qos> -w <node> --gres=gpu:1 --cpus-per-task=1 --mem=4G -o /login2-data/leesangjun/out/actquant/cpu/ghost_<node>_%j.out --wrap "bash /login2-data/leesangjun/SJ/tools/rm_ghost_containers.sh"`.
 - Never read or print HF_TOKEN (read sbatch scripts only through `grep -v HF_TOKEN`); never read ~/.ssh, ~/.claude,
   ~/.codex/auth.json. Never edit a .sh / .py used by a running job in place (write .new, then mv). Jobs delete their
   own temporary files. No git commits.
 - Smoke-test every new probe on ONE item (one Slurm job) before the full run (12-02: an OOM and a missing no_grad
   cost two runs); torch.no_grad / inference_mode in every forward.
-- Disk: raw arrays and result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E>/` (in the
+- Disk: raw arrays and result files above ~50 MB go to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/<E>/` (in the
   container `/SSD/SJ/actquant_rloop/<E>/`) with a pointer file in results/.
 - Assets: Qwen3-8B 16K; the J archive `search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520
   configs with J); verdict outputs per arm under `search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`; logit
@@ -138,17 +138,17 @@ Your final message: one line (the status and the report path).
 - GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once. Total GPU-hour budget for this charter: 1500 GPU-h (`budget.gpu_h_cap`).
 - Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
 - Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
-- Code and data: `/home1/leesangjun/SJ/actquant/search`.
+- Code and data: `/login2-data/leesangjun/SJ/actquant/search`.
   - Probes: `tests/*.py`.
   - Judges: `tests/analysis/*.py`.
   - Archive: `save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats` (10,520 configs with J).
   - Verdict outputs: as in §4.
   - Configs: `archs.csv` per arm directory.
 - Running a GPU job:
-  - Wrap the command in the docker job script: `bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/<probe>.py ..."`.
+  - Wrap the command in the docker job script: `bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/<probe>.py ..."`.
   - Submit it with sbatch as in `process/site_notes.md` (job name `aqrl_*`, START / EXIT log stamps, a jobs.jsonl line per run). It runs inside the search directory in the container. (12-07: the engine and `python -m rloop job` are gone.)
   - CPU analysis: `sbatch -p cpu-max10 -q nogpu --job-name=aqrl_<name> ... sbatch/actquant/cpu_job.sh python3 -u <script>`. Never heavy work on the login node. Every Slurm job of this project is named `aqrl_*`.
-  - Raw arrays and other result files above ~50 MB go to `/home/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
+  - Raw arrays and other result files above ~50 MB go to `/data-store1/leesangjun/SSD/SJ/actquant_rloop/<E-id>/` with a pointer file in `results/`; experiment folders are copied into every model call.
 - Every new probe gets a one-item smoke job (results/smoke/) before the full run, wrapped like every job. (12-04: E-0023's prose one-item line failed with rc 127.)
 - Smoke-test every new probe on ONE item before submitting. Two jobs were lost on 12-02 to an OOM and a missing no_grad.
 
@@ -173,7 +173,7 @@ site notes). State: the engine report is `experiments/E-0035/exec_report.md` (re
 follows after the dense phase"). All 12 engine runs have ended (experiments/E-0035/jobs.jsonl, converted: one_item,
 sanity, cal_0_1..6_7, dense_0_1..6_7, all rc 0 except two superseded sanity runs). Raw outputs:
 `experiments/E-0035/results/raw/{cal_*,dense_*}.jsonl`, `lock.json`, `pool.json`. Code: `code/run_phase.sh`
-(engine wrapper — do not reuse it), `code/lock.py`, and `/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py`
+(engine wrapper — do not reuse it), `code/lock.py`, and `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py`
 (its analysis path; never edit it in place: copy to code/ if it must change, and say why).
 Do now: start `experiments/E-0035/report.md` from templates/report.md, carrying the facts of exec_report.md
 (continued, not reset). Then write `code/finalize.sh` that turns the dense / calibration raw outputs into

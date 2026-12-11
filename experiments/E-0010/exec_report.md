@@ -24,7 +24,7 @@ The single blocking issue raised by the audit of the round-1 outputs (`audit_fee
      - **`dedup` (published replay):** one row per prompt hash. It serves as the known-answer replay and as a sensitivity check.
    - **Pairing is clean.** Paired row ids agree on prompt hash in every case; there are no unmatched rows and no hash mismatches.
 2. **Memory eligibility is marked unresolved, and the original caps were recovered (blocking issue 2).** Details are in "Memory recount" below.
-3. **Scheduler logs are restored and linked (blocking issue 3).** The round-0 logs (jobs 1701618, 1701650, 1701676) were on disk but excluded by the repository rule `*.log` in `/home1/leesangjun/SJ/actquant/.gitignore`.
+3. **Scheduler logs are restored and linked (blocking issue 3).** The round-0 logs (jobs 1701618, 1701650, 1701676) were on disk but excluded by the repository rule `*.log` in `/login2-data/leesangjun/SJ/actquant/.gitignore`.
    - Every log in `results/jobs/` now also has a `.log.txt` copy.
    - The measured run was repeated as job 1702478. Its manifest carries a `run_nonce`, and `results/full/scheduler_link.json` checks the chain: the job id in the log matches `jobs.jsonl`, the container id in the log equals the manifest `host`, and the nonce appears in the log.
    - `slurm_job_id` in the manifest is still null, because `sbatch/actquant/cpu_job.sh` does not export `SLURM_JOB_ID` into the docker container.
@@ -42,7 +42,7 @@ The non-blocking audit items were also addressed:
 - **Script.** `code/e0010_panel_memory.py` is a byte-identical copy of `search/tests/rloop/e0010_panel_memory.py`, sha256 `1cd51d3a…3ab779`, matching the run manifest. The figure script is `code/figs.py`.
 - **Commands.** Both were run from the repository root through the job wrapper on the CPU partition (0 GPUs, Slurm record in `results/jobs.jsonl`):
   - Smoke test, NR = 200 replicates, job 1702468, rc 0, 64 s:
-    `python -m rloop --root … job --exp E-0010 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py <results/smoke_r1>"`
+    `python -m rloop --root … job --exp E-0010 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "E10_NR=200 python3 -u tests/rloop/e0010_panel_memory.py <results/smoke_r1>"`
   - Full run, job 1702478, rc 0, 262 s: the same command without `E10_NR`, writing to `<results/full>`.
   - Figures: `python3 code/figs.py` (from `experiments/E-0010`).
   - An earlier round-1 smoke attempt (job 1702426, rc 3) aborted at the known-answer gate. That is what revealed the dedup/all-rows difference above.

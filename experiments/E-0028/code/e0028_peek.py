@@ -1,5 +1,5 @@
 import json,collections,statistics as st
-R='/home1/leesangjun/SJ/actquant/rloop/experiments/E-0028/results/rows/'
+R='/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0028/results/rows/'
 d=collections.defaultdict(dict)
 for a in ['key_rich','key_lean','fp16']:
     for l in open(R+a+'.jsonl'):

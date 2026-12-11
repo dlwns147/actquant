@@ -1,7 +1,7 @@
 The crash is already fixed, so I changed nothing and reran nothing.
 
 - **Cause:** the failed job (1717990) was the engine's pre-run one-item check at 13:21. It ran before `tests/rloop/thinkq_noise_probe.py` existed, so Python couldn't open the file.
-- **Current state:** the probe now exists at `/home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. Every later job in `results/jobs.jsonl` ended with exit code 0, including the one-document check (1719527) and the full 16-document run (1719997).
+- **Current state:** the probe now exists at `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py`. Every later job in `results/jobs.jsonl` ended with exit code 0, including the one-document check (1719527) and the full 16-document run (1719997).
 - **Missing NAS copy:** the file does not exist under `/NAS/SJ/actquant/search/...`, the path in the error message. Those later jobs still found and ran it, so this doesn't block anything.
 - **Results:** the results in `exec_report.md` come from the passing run and are unchanged.
 - **Sanity checks and precheck:** the sanity checks passed, and I ran the engine's precheck on those results earlier and it reported OK. I did not rerun it this round.
@@ -22,7 +22,7 @@ deviations:
   - {what: "Cancelled submissions", registered: "n/a", ran: "Slurm jobs 1718751 and 1719454 cancelled while pending; engine adopted 1.25 GPU-h record for 1719454, mostly queue wait", affects_decision: false}
   - {what: "Analysis execution", registered: "job command", ran: "code/analyze.py ran locally on CPU (post-processing only)", affects_decision: false}
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
 summary: "Reported crash is the early one-item job 1717990 (probe file not yet written, rc 2); file now exists and all later jobs, including the full run 1719997, exited 0; no rerun needed, results unchanged (joint gain 0.545 mask on, 0.538 mask off)."
 ```
 

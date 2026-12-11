@@ -140,9 +140,9 @@ active_experiment: E-0026
 gpu_h_remaining: 1490.32
 human_language: en
 experiment_dir: experiments/E-0026
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0026 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0026
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
@@ -150,10 +150,10 @@ start_from: tests/rloop/e0012_shuffle.py (evaluator setup, ev.sample(arch), cach
   forward under torch.no_grad). Replace gen_prompt with the UUID record generator.
   Replace the one-token answer() with greedy decoding of at most 48 new tokens plus
   a teacher-forced gold-span log-probability. Add --arm fp16|W_lean|KVq_lean.
-one_item_command: bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
+one_item_command: bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "pip install -q
   --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl
   && python3 -u tests/rloop/t14_redund.py --arm all --n 1 --smoke --check-inputs --out
-  /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"
+  /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl"
 expected_fields: arm, cond, item_id, n_tok, slot_offsets, gold_lp_span, pred_text,
   exact, prefix_correct_chars, arch_mem_bytes, arch_hash, prompt_hash.
 one_item_prerun:
@@ -163,11 +163,11 @@ one_item_prerun:
 
     __RLOOP_T0 1796344995
 
-    SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
+    SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
 
     [cpu_job] leesangjun_actquant_1716311_22507: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl
     /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/t14_redund.py
-    --arm all --n 1 --smoke --check-inputs --out /home/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl
+    --arm all --n 1 --smoke --check-inputs --out /data-store1/leesangjun/SSD/SJ/actquant_rloop/T14/smoke.jsonl
 
     9cfea14d8d42eebfba1614b26d58e53ecc0b7f01a77338754c6427c0cb00d44f
 

@@ -7,7 +7,7 @@
 - Code change: new
 - Depends on: none
 - Size: One independent search trajectory, with 520 seed evaluations and 200 batches of 50 proposals. The pooled overall and late slices contain 38 and 12 productive rounds, respectively. The largest round supplies 20.5% and 20.6% of the available gain in those slices. Exact integration of the uniform rival removes simulation noise. Deleting one whole round measures sensitivity against the 10-percentage-point win margin and zero-point kill threshold. Between-search variation is unknown.
-- Inputs: `/home1/leesangjun/SJ/actquant/search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats`, `/home1/leesangjun/SJ/actquant/search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_history.json`, `/home1/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv`, `/home1/leesangjun/SJ/actquant/search/config/qwen3.json`, `/home1/leesangjun/SJ/actquant/search/utils/__init__.py`, `/home1/leesangjun/SJ/actquant/search/utils/func.py`, `/home1/leesangjun/sbatch/actquant/cpu_job.sh`
+- Inputs: `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_200.stats`, `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/bo3/Qwen3-8B_eps_moo4_keep/iter_history.json`, `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/2611231600_Qwen3-8B_awq_kivi_think_w234k234v234_g128r128_sk8_t16384_s0le/archs.csv`, `/login2-data/leesangjun/SJ/actquant/search/config/qwen3.json`, `/login2-data/leesangjun/SJ/actquant/search/utils/__init__.py`, `/login2-data/leesangjun/SJ/actquant/search/utils/func.py`, `/login2-data/leesangjun/sbatch/actquant/cpu_job.sh`
 - Start from: Use `tests/analysis/pick_convergence.py` as the implementation reference for round boundaries and hard caps. Build `tests/rloop/pooled_feasible_cover_replay.py` and import `compute_memory` from `utils.func`.
 - One-item command: none
 - Expected fields: Round index, cap in GiB, entering score, full-batch best score, policy, selected row IDs for deterministic policies, evaluation count, recovered gain and sanity status.
@@ -57,7 +57,7 @@ Write raw recovery advantages and the three decision indicators to `results/metr
 - **CPU smoke test.** Build the runner first. From the experiment engine root, set `RLOOP_TICKET` to the newly assigned ticket ID and run the first real round with the planted checks. Use the same runner with `--all-rounds` for the full replay after the smoke test passes.
 
 ```bash
-python -m rloop job --exp "$RLOOP_TICKET" --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "cd /home1/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/pooled_feasible_cover_replay.py --round 1"
+python -m rloop job --exp "$RLOOP_TICKET" --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "cd /login2-data/leesangjun/SJ/actquant/search && python3 -B -u tests/rloop/pooled_feasible_cover_replay.py --round 1"
 ```
 
 ## Metrics

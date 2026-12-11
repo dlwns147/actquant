@@ -39,10 +39,10 @@ deviations:
     ran: "no judge items; 1 eligible pair (5.762 GiB), 0 at 5.155 GiB"
     affects_decision: true
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_common.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_screen.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_judge.py (new)
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_common.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_screen.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_judge.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md (one dated pointer line)
 summary: "Known-answer test failed: 8-bit vs 2-bit value cache in the 9 read layers gives lookup EM 0.92 vs 0.90 (+0.02, CI -0.02..0.06, 100 items; required >= 0.20) although gold-row value error is 7.8e-5 vs 0.248; only 1 eligible disagreeing pair (5.762 GiB, none at 5.155); judge not run."
 ```
 

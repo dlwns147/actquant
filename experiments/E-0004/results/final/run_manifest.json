@@ -6,8 +6,8 @@
  "cwd": "/NAS/SJ/actquant/search",
  "argv": [
   "tests/rloop/e0004_cluster_boot.py",
-  "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final"
+  "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final"
  ],
- "out_dir": "/home1/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final",
+ "out_dir": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0004/results/final",
  "NR": 10000
 }

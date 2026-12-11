@@ -19,8 +19,8 @@ deviations:
   - "The engine's first run of the one-item command failed (rc 2) because the script did not exist yet; rerun after writing it."
   - "Fix round 1: figures only. Selection-half points have no intervals and are labelled descriptive; +2 pp criterion drawn only at the primary cap; zero line labelled as a sign reference. No numbers changed."
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py
-  - /home1/leesangjun/SJ/actquant/search/PROJECT.md
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/task_tradeoff_split.py
+  - /login2-data/leesangjun/SJ/actquant/search/PROJECT.md
 summary: "Held-out task-specific minus common at 5.762 GiB = -3.00 pp, 95% [-6.26, +0.26] (n=50 clusters/task) -> KILL; 5.155 GiB +0.33 pp [-3.44, +4.11]; fix round 1 corrected figure labelling only."
 ```
 

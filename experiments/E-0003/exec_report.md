@@ -18,7 +18,7 @@ E-0003 asks whether three new stage-2 search seeds (1, 2, 3) on Qwen3-8B choose 
 - Baseline: the archived seed 0, replayed twice. Treatment: new seeds 1, 2 and 3. Each run covers round 1 only, the only round whose proposals do not depend on unmeasured scores.
 - Command (from the repo root, through the job command; the cpu_job wrapper runs inside docker image actquant:260518 from `search/`). S is the seed and NAME the output name:
   ```
-  <job_command> bash /home1/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0003_replay.py --seed S --rounds 1 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0003/results/NAME.json'
+  <job_command> bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh 'pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0003_replay.py --seed S --rounds 1 --out /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0003/results/NAME.json'
   ```
 - Environment: SLURM, partition L40S, 1× NVIDIA L40S per job, 4 CPUs, 64 GB RAM.
 - Bookkeeping added in this revision: `python3 code/provenance_and_cost.py` (run from `experiments/E-0003`). It reads only the logs, `jobs.jsonl` and fixed constants, and needs no GPU or model. It was run directly rather than through the job command, so its compute (under 1 CPU-second) is not ledgered. It writes `results/provenance.json` and `results/cost_sensitivity.json`.

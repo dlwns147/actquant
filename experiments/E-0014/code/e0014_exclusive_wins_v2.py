@@ -63,12 +63,12 @@ SCORER_RANGE = {'substring_exact_match': 'binary {0,1}', 'exact_match': 'binary 
 def scorer_of(t): return HMET[t[2:]] if t[0] == 'H' else LBMET[t[2:]]
 def binary_by_definition(t): return SCORER_RANGE[scorer_of(t)].startswith('binary')
 def fraction_capable(t): return SCORER_RANGE[scorer_of(t)].startswith('fractional')
-CMAP = '/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
+CMAP = '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'
 PANEL_SETTING = {('m_helmet50_a100', t): (50, 50) for t in ('kilt_nq', 'kilt_triviaqa', 'kilt_hotpotqa', 'kilt_popqa')}
 PANEL_SETTING.update({('m_helmet50_a100', t): (50, 0) for t in ('json_kv', 'icl_trec_coarse', 'icl_trec_fine', 'icl_banking77', 'icl_clinic150')})
 PANEL_SETTING[('m_helmet50_a100', 'msmarco_rerank_psg')] = (100, 50)
 PANEL_SETTING.update({('m_helmet200_a100', t[2:]): (200, 200) for t in TASKS if t[0] == 'H'})
-LOGDIR = '/home1/leesangjun/out/actquant/correlation_eval'
+LOGDIR = '/login2-data/leesangjun/out/actquant/correlation_eval'
 TOKP = '/SSD/huggingface/Qwen/Qwen3-8B'
 SEC_FILES = sorted(glob.glob('save/rloop_e0002/*.jsonl') + glob.glob('save/rename/*.jsonl') + glob.glob('save/rename/*.json') + glob.glob('save/logit/*.jsonl'))
 

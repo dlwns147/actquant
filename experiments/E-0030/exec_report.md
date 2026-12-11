@@ -4,7 +4,7 @@ E-0030 (profile-rarity census) ran on SLURM CPU. Under uniform placement in each
 
 Question: how often is a sampled allocation's count profile at least as rare (multinomial multiplicity <=) as each reference profile?
 
-Code (outside experiment dir): `/home1/leesangjun/SJ/actquant/search/tests/rloop/t13_profile_diagnostic.py` (reuses `components`, `memory`, `arch_key` from `e0013_frame.py`, `BandFrame` from `e0013b_frame.py`).
+Code (outside experiment dir): `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t13_profile_diagnostic.py` (reuses `components`, `memory`, `arch_key` from `e0013_frame.py`, `BandFrame` from `e0013b_frame.py`).
 
 Commands (job command, SLURM CPU, run from repo root of search):
 - smoke: `cpu_job.sh "python3 -u tests/rloop/t13_profile_diagnostic.py --cap 5.762 --smoke --out results/smoke.json"`

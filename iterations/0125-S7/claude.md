@@ -30,9 +30,9 @@ deviations:
     ran: "smoke job 1719783 cancelled while pending (A100 queue ~150 jobs); judge pool:0 and fp16_aligned on judge item 0 run first inside job 1719885, which stops on failure"
     affects_decision: false
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_common.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_screen.py (new)
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/e0043_judge.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_common.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_screen.py (new)
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/e0043_judge.py (new)
 summary: "Stage-1 A100 job 1719885 queued (one-item checks, both value screens on 2x16 calibration windows, verification gate, pair freeze, 2-vs-8-bit known-answer pair); judge runs follow after the known-answer test passes."
 ```
 

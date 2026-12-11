@@ -4,7 +4,7 @@ E-0035 (skipped-position calibration test) is partway through: the sanity checks
 - **Allocation pool:** 118 allocations fit within 16 MiB below the 5.762 GiB cap. The eight largest are frozen in `results/raw/pool.json`, with the same hashes as the engine smoke test.
 - **Cost:** about 11.4 GPU-hours and 2.9 wall-clock hours for the full run in the worst case. The caps are 24 GPU-hours and 6 hours. Measured use so far is about 0.08 GPU-hours.
 - **Parser change (deviation):** the smoke test compared the whole reply to the answer, so a correct reply like "The value for `r11897-0-0` is `9a1ab565a3167a76`." was scored wrong. The new runner takes the first run of six or more lowercase hex characters, ignoring record keys, and scores exact match on that. The old whole-reply comparison is still stored for every row.
-- **New file outside the experiment folder:** the runner, `/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py`.
+- **New file outside the experiment folder:** the runner, `/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py`.
 - **Next:** when the calibration jobs finish, `code/lock.py` records both rankings and picks in `lock.json`. Only then do the dense-phase jobs start; they refuse to run without a lock file whose hash checks out.
 
 ```exec-report
@@ -14,7 +14,7 @@ results_dir: experiments/E-0035/results
 sanity_test_passed: true
 infeasible: false
 deviations: ["Exact match uses a value parser (first run of >=6 lowercase hex chars after deleting record keys) instead of the smoke's whole-reply string equality, which scored a correct sentence-form reply as wrong; the literal comparison is still stored as smoke_text_match.", "Answer-boundary gold logit is read at the decode step that emits the parsed value's first character (step 0 when nothing parses); teacher-forced gold log-probability is computed after the model's own generated prefix up to that step.", "Two-phase execution: calibration jobs, then a CPU lock step, then dense jobs, so picks are locked before dense items are generated."]
-changed_files_outside_experiment: ["/home1/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py (new)"]
+changed_files_outside_experiment: ["/login2-data/leesangjun/SJ/actquant/search/tests/rloop/t19_gap.py (new)"]
 summary: "A100 sanity passed (zero-gap parity exact, rotary/cache checks true, projection 11.4 GPU-h / 2.9 h wall); 4 calibration jobs (8 allocations x 64 queries x 2 layouts) queued on A100-80GB; dense phase waits for lock.json."
 ```
 

@@ -79,9 +79,9 @@ For lines 3–6 it also verifies that the log's RUN MANIFEST `out_dir` and `argv
 
 ## Commands (repository root, job command, CPU, 0 GPUs)
 ```
-.venv/bin/python -m rloop --root /home1/leesangjun/SJ/actquant/rloop job --exp E-0004 --gpus 0 \
+.venv/bin/python -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop job --exp E-0004 --gpus 0 \
   --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- \
-  bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/e0004_cluster_boot.py <out_dir>"
+  bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u tests/rloop/e0004_cluster_boot.py <out_dir>"
 # smoke runs: prefix E4_NR=200; out_dir = results/{smoke,fix1_smoke,fix1_smoke2}
 # full runs:  results/full (round 0), results/fix1_full (fix round), results/final (re-run for job record)
 python3 experiments/E-0004/code/e0004_figures.py experiments/E-0004/results fix1_full

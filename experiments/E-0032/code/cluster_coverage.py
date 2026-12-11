@@ -1,7 +1,7 @@
 """Coverage of E-0001's question-cluster map (round1) over E-0032's retained verdict rows (HELMET by input_sha256, LongBench by _id)."""
 import json, collections, sys
-SEARCH = '/home1/leesangjun/SJ/actquant/search'
-CM = json.load(open('/home1/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'))
+SEARCH = '/login2-data/leesangjun/SJ/actquant/search'
+CM = json.load(open('/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0001/results/round1/cluster_map.json'))
 man = json.load(open('results/manifest.json'))['eligible']
 TASKS = ['H:json_kv','H:kilt_nq','H:kilt_triviaqa','H:kilt_hotpotqa','H:kilt_popqa','H:msmarco_rerank_psg','H:icl_trec_coarse','H:icl_trec_fine','H:icl_banking77','H:icl_clinic150','L:qasper','L:trec','L:triviaqa','L:samsum','L:qmsum','L:multi_news','L:lcc','L:repobench-p']
 cov = collections.defaultdict(lambda: [0, 0]); hashes_per_id = collections.defaultdict(set); keys = collections.defaultdict(set)

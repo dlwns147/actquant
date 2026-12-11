@@ -1,6 +1,6 @@
 __RLOOP_T0 1796233873
-SLURM_SUBMIT_DIR=/home1/leesangjun/SJ/actquant/rloop
-[cpu_job] leesangjun_actquant_1700950_4926: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0003_replay.py --seed 0 --rounds 1 --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0003/results/replay_s0_r1_rep.json
+SLURM_SUBMIT_DIR=/login2-data/leesangjun/SJ/actquant/rloop
+[cpu_job] leesangjun_actquant_1700950_4926: pip install -q --no-deps /NAS/SJ/wheels/huggingface_hub-0.30.2-py3-none-any.whl /NAS/SJ/wheels/transformers-4.51.3-py3-none-any.whl && python3 -u tests/rloop/e0003_replay.py --seed 0 --rounds 1 --out /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0003/results/replay_s0_r1_rep.json
 b5f5bb038dd8a06f655f33fe7d24f2ca4ebcc6eae8dc84f8ee4b594af08f82dd
 [stage] /local-data/leesangjun/leesangjun_actquant_1700950_4926 (synced to /home1 every 10 min and at exit)
 DEPRECATION: Loading egg at /opt/conda/lib/python3.11/site-packages/hqq_aten-0.0.0-py3.11-linux-x86_64.egg is deprecated. pip 24.3 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330

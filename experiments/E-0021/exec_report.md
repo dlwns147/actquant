@@ -21,10 +21,10 @@ input-integrity checks and the manifest verification passed.
 - Memory conventions per pick: repository formula (`get_net_info`), and E-0010 recounts `recount_rotary_cache`, `recount_inv_freq_only`, `recount_kivi_word`.
 - One deterministic enumeration; zero random seeds; 0 GPU-hours.
 
-## Commands (from `/home1/leesangjun/SJ/actquant/search`)
+## Commands (from `/login2-data/leesangjun/SJ/actquant/search`)
 1. One item (foreground, login node): `python3 -B tests/rloop/grid_cap_replay.py --budget 5.155 --out /tmp/grid_cap_smoke_5155` → `results/one_item_5155.json`, `results/one_item_stdout.txt`. All 13 expected fields present.
 2. Full run (through the job command, CPU partition, docker image via `cpu_job.sh`):
-   `python -m rloop --root .../rloop job --exp E-0021 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /home1/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u -B tests/rloop/grid_cap_replay.py --out /home1/leesangjun/SJ/actquant/rloop/experiments/E-0021/results"` (Slurm job 1714686).
+   `python -m rloop --root .../rloop job --exp E-0021 --gpus 0 --slurm=--partition=cpu-max10 --slurm=--qos=nogpu --slurm=--mem=32G -- bash /login2-data/leesangjun/sbatch/actquant/cpu_job.sh "python3 -u -B tests/rloop/grid_cap_replay.py --out /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0021/results"` (Slurm job 1714686).
 3. Figure: `python3 code/fig_grid_caps.py` (from the experiment dir).
 
 ## Sanity / known-answer tests (all passed; `results/grid_cap_manifest.json` → `fixtures`)

@@ -1,8 +1,8 @@
 status: done        # running | smoke_pending | done | failed | infeasible | blocked
 
-done (exec_3, 12-08 11:13): image export E-0046-save-tf5 ended rc 0 (26 min, ~16 MB/s): /home/leesangjun/images/actquant_tf5_261208.tar
+done (exec_3, 12-08 11:13): image export E-0046-save-tf5 ended rc 0 (26 min, ~16 MB/s): /data-store1/leesangjun/images/actquant_tf5_261208.tar
 (24,944,723,456 B, 38 tar entries, manifest RepoTags actquant:tf5-gs15, config sha256:f3d5d721…54a) and the symlink
-/home1/leesangjun/actquant_tf5_261208.tar -> it, next to actquant_260518.tar. Image actquant:tf5-gs15 built on gs15 (fix: `import torch` before `kivi_gemv`). Acceptance: (1) PASS,
+/login2-data/leesangjun/actquant_tf5_261208.tar -> it, next to actquant_260518.tar. Image actquant:tf5-gs15 built on gs15 (fix: `import torch` before `kivi_gemv`). Acceptance: (1) PASS,
 (2) dropped (D-027), (3) **FAIL as written** — 7 of 8 checks pass, `kivi_cuda_gemv` fails because check_gpu.py's test
 shape (IC=768) is outside the legacy g64 kernel's layout contract; the same kernel passes on sm_120 at IC=1024 / 4096 and
 at IC=768 with padded scales (diagnostic below), (4) PASS, (5) PASS.
@@ -90,8 +90,8 @@ copy has the same bug; it has not been built yet: E-0045 status smoke_pending). 
 | run_id | where | log | state |
 |---|---|---|---|
 | E-0046-save-tf5 | login node, kit bg helper pid 1639802 (2 h limit), ssh stream from gs15 (ControlMaster off) | results/logs/E-0046-save-tf5.log | ended EXIT 0 at 11:13 (end line in jobs.jsonl) |
-Pass = EXIT 0, /home/leesangjun/images/actquant_tf5_261208.tar present (tar lists manifest.json), symlink
-/home1/leesangjun/actquant_tf5_261208.tar -> it. On failure the script deletes its .part file.
+Pass = EXIT 0, /data-store1/leesangjun/images/actquant_tf5_261208.tar present (tar lists manifest.json), symlink
+/login2-data/leesangjun/actquant_tf5_261208.tar -> it. On failure the script deletes its .part file.
 
 ## Calls
 <!-- one line per executor call: date · what it did · files changed -->
@@ -111,7 +111,7 @@ Pass = EXIT 0, /home/leesangjun/images/actquant_tf5_261208.tar present (tar list
 - tools/gs15/push.sh — also excludes .git and the tree's old kivi .so / egg-info (the image's kivi_gemv is used)
 - tools/gs15/clean.sh — comment only
 - process/site_status.sh — gs15 lines (written in exec_1, unchanged now)
-- /home/leesangjun/images/actquant_tf5_261208.tar + symlink /home1/leesangjun/actquant_tf5_261208.tar — written by E-0046-save-tf5 (D-026), 24.9 GB
+- /data-store1/leesangjun/images/actquant_tf5_261208.tar + symlink /login2-data/leesangjun/actquant_tf5_261208.tar — written by E-0046-save-tf5 (D-026), 24.9 GB
 
 ## Breakdown and outputs
 n/a (engineering; see Acceptance results — per-check values and the IC breakdown of the failing kernel check)

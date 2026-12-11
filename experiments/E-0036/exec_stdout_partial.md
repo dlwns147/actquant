@@ -20,7 +20,7 @@ deviations:
   - {what: "Cancelled submissions", registered: "n/a", ran: "Slurm jobs 1718751 and 1719454 were cancelled while pending", affects_decision: false}
   - {what: "Analysis execution", registered: "job command", ran: "code/analyze.py runs locally on CPU (post-processing only)", affects_decision: false}
 changed_files_outside_experiment:
-  - /home1/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
+  - /login2-data/leesangjun/SJ/actquant/search/tests/rloop/thinkq_noise_probe.py
 summary: "Fixed probe passed the one-document check (job 1719527, rc 0; 12/12 parity checks out_relerr 0, sanity a and c pass); full 16-document run started detached as Slurm job 1719997."
 ```
 

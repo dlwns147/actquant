@@ -143,13 +143,13 @@ active_experiment: E-0043
 gpu_h_remaining: 1443.41
 human_language: en
 experiment_dir: experiments/E-0043
-job_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+job_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   job --exp E-0043 --
-precheck_command: /usr/bin/python3 -m rloop --root /home1/leesangjun/SJ/actquant/rloop
+precheck_command: /usr/bin/python3 -m rloop --root /login2-data/leesangjun/SJ/actquant/rloop
   precheck --exp E-0043
 executor: 'SLURM: the job command submits with `sbatch --wait` and blocks until the
   job ends; pass `--gpus N` (before `--`) to request GPUs.'
-start_from: tests probe scripts under /home1/leesangjun/SJ/actquant/search/tests (the
+start_from: tests probe scripts under /login2-data/leesangjun/SJ/actquant/search/tests (the
   executor picks the one that scores a full config with logits); add hooks that record
   A_h, the value error and W_O^h per layer.
 one_item_command: python3 -u tests/<probe>.py --config <one archive config> --n 1

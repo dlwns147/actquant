@@ -253,7 +253,7 @@ None of these deviations changes what the two win/kill rows compare. Rows 2 and 
   - exec_2:
     - gs15 /SSD/actquant_rloop/E-0047 (490 MB, after pulling everything)
     - containers aqrl_E-0047_E-0047-full-qa and -full-qb (via tools/gs15/clean.sh)
-    - No temp files were created on the Slurm side or in /home1/leesangjun.
+    - No temp files were created on the Slurm side or in /login2-data/leesangjun.
 - Left on purpose:
   - gs15 /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B (8.8 GB). No other experiment's prereg names it.
     - C-0146's win row means its decisive prereg follows on this model, and C-0145 is not closed.
