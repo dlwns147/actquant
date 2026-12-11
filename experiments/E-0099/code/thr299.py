@@ -13,6 +13,7 @@ TL = a.TL or (40960 if a.model == 'dense' else 65536); TO = 34816   # long-input
 BLOCKS = dict(li=dict(lbv2=4, ru_mk3=3, ru_vt=3, ru_cwe=3, ru_qa2=3), he_rag=dict(he_nq=4, he_triviaqa=4, he_hotpotqa=4, he_popqa=4),
               he_rricl=dict(he_msmarco=6, he_trec_coarse=2, he_trec_fine=2, he_banking77=2, he_clinic150=2, he_nlu=2), he_qa=dict(he_narrativeqa=6, he_infbench_qa=5, he_infbench_mc=5))
 def pool(t):
+    if not os.path.exists(f'{ITEMS}/{t}.json'): print('MISSING items', t, flush=True); return []
     el = json.load(open(f'{ITEMS}/{t}.json')); j = [x for x in el if x.get('split') == 'judge']
     return [dict(x, task=t) for x in (j or el)]
 from transformers import AutoTokenizer
@@ -178,6 +179,7 @@ for b in a.blocks.split(','):
     cnt = BLOCKS[b]
     xs = []
     for t, n in cnt.items(): xs += [x for x in pool(t) if x['n_in'] + x['cap'] <= TL][-(1 if a.smoke else n):]
+    if not xs: continue
     for i, x in enumerate(xs): x['idx'] = i
     got = {}; nl = b in ('he_rag', 'he_rricl'); st = NL if nl else stops
     def rec(x, g, mg, lp, en, sp, sd):

@@ -1,4 +1,4 @@
-status: running        # exec_1 probe: pilot jobs E-0100-pilot-R/K/S (Slurm 1754201-3) still running when written
+status: running        # exec_2 greedy pilot: E-0100-greedy-R / K / S (Slurm 1754570-2) still running; NO greedy result read yet
 
 # Report E-0100
 
@@ -40,7 +40,31 @@ Agreement = both think-closed with equivalent boxed answers (or both none), or b
 Preliminary cost from the sanity run (384 steps, t = 2K): 41 ms per 32-row step for R and K, 62 ms for S with 4 layers, i.e. about 5-8 GPU-s per 4,096-token continuation. S with 24 layers will be slower; the pilot block gives measured values and the full-design cost.
 
 ## exec_2
-Pre-lock probe round 2: greedy, run to completion. No full run. Jobs E-0100-greedy-R / K / S (Slurm RTXPro6000), running.
+Pre-lock probe round 2: greedy, run to completion. No full run. **No greedy result exists yet**: this call ends with the three
+jobs running (code hash at launch bfa70783eb4e5813, sdpa, W4 packed, Slurm RTXPro6000).
+
+**Jobs** (each runs t = 2K, then 16K, then 8K): E-0100-greedy-R (1754570, n99), -K (1754571, n99), -S (1754572, n98).
+About 7 minutes after submission all three were in the first 2K slice, with no errors. Projected worst case (every slice runs to the cap):
+R and K about 1.5 h each, S about 2.7 h; about 5.7 GPU-h plus 0.07 for the sanity job (limit 6).
+
+**Setup**
+- argmax decoding, 1 continuation per trace (greedy samples would be copies), stop at <|im_end|> or 32,768 total tokens
+  (prompt + prefix + continuation); Tmax 33,792 for every arm and t; byte doses as exec_1 (results/smoke/bytes.json).
+- Units: 2K all 45, 16K all 23, **8K 32 of 33** (one slice; the longest-reference trace is left out to stay within 6 GPU-h).
+- Rows are ordered by reference length, identically in every arm; B = 32 (one slice; unused rows are padding).
+- Sanity PASS (results/smoke/smoke_greedy.md): greedy R repeats bitwise, same-format switch equals R, slot position changes
+  nothing, GGA decode equals the reference. Checked on one node (n99); S runs on n98 (same GPU type and driver string
+  expected), and R-vs-R equality across nodes was not tested.
+
+**Reading the results**: each job runs analyze100.py when it ends, which refreshes the block below and
+results/pilot_summary.md (greedy first, then the sampled pilot with R2). It is complete when "Rows per arm / t" shows 45 / 23 / 32
+for all of R, K, S (its "/33" at 8K is the eligible count). Raw: results/greedy/. If all three jobs have end lines but the
+block is stale: `bash code/sjob.sh E-0100-ana-greedy cpu "python /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/analyze100.py"`.
+Per-arm GPU-h in the block covers finished slices only (decode + prefill); job wall time is in jobs.jsonl.
+
+**For the lock round**: greedy removes seed noise, but the design has no floor for how often an arbitrarily small
+perturbation also changes the answer under greedy decoding. Disagreement with R alone therefore does not measure harm;
+read it with the paired correctness difference and the two flip directions (R right -> arm wrong vs the reverse).
 
 <!-- pilot:begin -->
 (filled by code/analyze100.py at the end of each greedy job)
@@ -48,6 +72,13 @@ Pre-lock probe round 2: greedy, run to completion. No full run. Jobs E-0100-gree
 
 ## Calls
 - 2026-12-11/12 exec_1: wrote code/{probe100.py, analyze100.py, slurm100.sbatch, sjob.sh}, results/, jobs.jsonl, report.md. Ran sanity (1754185, done), an analysis check on the first slice (CPU 1754224, done) and launched 3 pilot jobs (still running; expected to end within about 40 minutes of this call's end, not verified). No file outside experiments/E-0100 changed; E-0098 files were imported or copied, not edited.
+
+- 2026-12-12 exec_2: changed code/probe100.py (modes gsanity, greedy) and code/analyze100.py (R2, greedy section, bootstrap CIs,
+  atomic report write; the "full design" cost line no longer counts R2 in R+K+S); added results/smoke/{smoke_greedy.md,
+  gsanity.json}, results/greedy/, logs, jobs.jsonl lines; moved the marked block to "## exec_2" in report.md. Ran
+  E-0100-gsanity (1754524), E-0100-anacheck2 (1754568, stand-in data); launched E-0100-greedy-R / K / S. Nothing under
+  experiments/E-0100 was committed. A stray `cat >` of mine hung and created an empty file
+  /login2-data/leesangjun/SJ/login-scratch; I killed that process (exact PID) and removed the file.
 
 ## Deviations from the prereg
 - Prefix is a batch-1 prefill of the fp trace's first t tokens (exact KV, chunk state kernel), then packed to KV4. It is not decoded token by token in R's format. Shared by all arms.
@@ -66,6 +97,8 @@ Pre-lock probe round 2: greedy, run to completion. No full run. Jobs E-0100-gree
 - No launch.sh / finalize.sh and no score.py smoke (probe only).
 
 ## Cleanup
+exec_2: removed results/tmp/ (stand-in files and their script) and the stray empty file above. Kept: code/, results/, logs; the
+three running jobs use code/ (do not edit it in place until they end). gs15 not used.
 Nothing temporary created. Kept: code/, results/ (smoke, logs, pilot), jobs.jsonl; the three running jobs use code/.
 - PI 12-12 00:1x: added arm R2 (= R format, seed offset 7919) to probe100.py and launched E-0100-pilot-R2: the noise floor (R vs R at another seed) the agreement metric needs; analyze100.py does not read R2 yet.
 - PI 12-12 00:3x (sampled pilot read, string-equal answers for R2): disagreement with R at t 2K / 16K: K .115 / .135,

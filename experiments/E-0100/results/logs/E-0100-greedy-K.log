@@ -16,3 +16,14 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [K t2048] step 1500 158s finished 1/32
   [K t2048] step 2000 185s finished 1/32
   [K t2048] step 2500 211s finished 1/32
+  [K t2048] step 3000 237s finished 1/32
+  [K t2048] step 3500 263s finished 3/32
+  [K t2048] step 4000 290s finished 4/32
+  [K t2048] step 4500 316s finished 4/32
+  [K t2048] step 5000 342s finished 4/32
+  [K t2048] step 5500 368s finished 4/32
+  [K t2048] step 6000 395s finished 4/32
+  [K t2048] step 6500 421s finished 5/32
+  [K t2048] step 7000 447s finished 5/32
+  [K t2048] step 7500 473s finished 5/32
+  [K t2048] step 8000 500s finished 5/32
