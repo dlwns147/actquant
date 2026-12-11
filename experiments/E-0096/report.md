@@ -136,3 +136,31 @@ Status of p4: **running**. Cost this call: ~0.1 GPU-h (check + smoke); the run i
 ## Cleanup (p4 call)
 Deleted: nothing. Left on purpose: /SSD/actquant_rloop/E-0096/p4/smoke (small, cited), results/p4/check_state.json, the running job's raw dir.
 - 2026-12-11 exec_p4: wrote code/p4/{norot.py,check_state.py,run96p4.py,launch.sh,analyze.py}, results/p4/{check_state.json,smoke.md}, results/logs/E-0096-p4{check,smoke,-run}.log, jobs.jsonl lines, this section; launched E-0096-p4-run on GPU 2. Nothing outside experiments/E-0096 and /SSD/actquant_rloop/E-0096/p4/ changed.
+
+## Probe p5 (descriptive, NOT part of the locked verdict; prereg untouched) — status: running (handed over)
+Question: which state codecs of the T-4 menu avoid the +0.018 nats/token that PACE48 adds on long fp traces (p3)?
+
+### Codecs found (files read)
+| codec | where | bits / element |
+|---|---|---|
+| fp32 state | reference (no `sq.apply`) | 32 |
+| PACE48 (+ int8 k/v buffer) | `E-0068/code/arms68.py:calibrate_pace` -> `E-0064/code/arms.py:pace48_int8buf` (StateQuant `pace48`, E-0054 clone) | 6.44 (RESEARCH.md T-4 menu; E-0054 Table 2 cell) |
+| GGA@44 | `E-0067/code/statecodecs.py:GGACodec` (RTN codes), plan `E-0067/results/gga_plan.pt` | 4.75 (T-4 menu); the run records `E-0067 bytes_formula` value in the .pt (`bpv`) |
+| GGA@44 + PW-S8 | `statecodecs.make_arm('gga+pw-rtn')` | 5.78 (T-4 menu); `bpv` recorded |
+| uniform 8-bit | no project-own codec. Nearest: StateQuant `presets.rtn(bits=8, axis='k', group=32)` (per-token RTN, library); E-0072 `arms72.py` has only rtn/weyl 6 and 7 bit (E-0072: collapse) | `bits_per_value(128,128)` recorded |
+No uniform-8 codec of the project's own exists; `rtn8` (library) is run as the uniform 8-bit entry.
+
+### Method
+`code/p5/tf5.py` = `code/p3/tf3.py` (HF batch 1, teacher-forced fp traces 91 / 309 / 407 / 427, W4 awqclipstd, Sess90 KIVI-4 when `--kv kv4`) with `--state {fp,pace,gga,gpw,rtn8}` and `--kv {fp,kv4}` (state context = `sq.apply(model, method)`, same as p3's `rt.context()`). KV fp = BF16 cache. `code/p5/analyze5.py` -> `results/p5/p5_table.md`: dNLL vs the p3 bf16 `fp` reference and vs the same-KV fp32-state run, token-weighted, 512-token block bootstrap, bins 0-2K/2-4K/4-8K/8K+, share dNLL>1, per trace. The KV4 rows for fp32 and PACE48 state are the p3 `hf_one_fp` / `hf_one_pace` runs (same code, not re-run).
+
+### Smoke (results/p5/smoke, trace 91, first 300 tokens, GPU 4; run E-0096-p5smoke rc 0)
+Ran gga/kv fp, rtn8/kv4, fp32/kv fp end to end (mean NLL 0.2451 / 0.2116 / 0.2152 on 300 tokens); .pt files written. Not a verdict run.
+
+### Run status
+- E-0096-p5-r1: 7 workers OOM'd at start (14-15 GiB each, GPU 4); killed by exact pid; end line `failed` in jobs.jsonl; outputs deleted.
+- **E-0096-p5-r1b** (GPU 4, 5 parallel workers, 20 runs = 5 state codecs x 4 traces, KV fp), launched ~2026-12-11 (START stamp in `results/logs/E-0096-p5-r1b.log`). Expected ~1.5-2 h (3 GPU-h cap; GGA is ~2x slower per token than fp32 state in the smoke).
+- Still to do after r1b: (1) `bash code/p5/finalize5.sh` -> `results/p5/p5_table.md`; (2) KV4 round for the best non-PACE codec: `bash code/p5/lane5q.sh E-0096-p5-r2 4 $PWD/results/p5/full 5 <state>,kv4,91 <state>,kv4,309 <state>,kv4,407 <state>,kv4,427` (GPU 4 only when free), then finalize5.sh again. No results yet; no claims.
+
+### Cleanup (p5 call)
+Deleted: results/p5/full of the failed r1 (killed). Left on purpose: results/p5/smoke (cited), the running job's results/p5/full.
+- 2026-12-11 exec_p5: wrote code/p5/{tf5.py,lane5.sh,lane5q.sh,launch5.sh,analyze5.py,finalize5.sh}, results/p5/smoke, results/logs/E-0096-p5{smoke,-r1,-r1b}.log, jobs.jsonl lines, this section. Nothing outside experiments/E-0096 changed.
