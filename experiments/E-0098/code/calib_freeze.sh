@@ -2,7 +2,7 @@
 # E-0098 calibration + challenger freeze (needs GPUs: NOT run in exec_2). Run from experiments/E-0098 after `source code/env.sh`. Never starts a job by itself: launch each stage with code/job.sh on a GPU the PI assigned.
 #   stage 1 (1 GPU, ~1.5 GPU-h est.)  bash code/job.sh E-0098-sens  <gpu> 'python $E98/code/sens98.py 0'                      -> results/sens/sens.json   (48 samples x 2,048 tokens: Taylor sensitivity, KVTuner pair errors, MultiAlloc token curve)
 #   stage 2 (1 GPU, ~6-10 GPU-h est.) bash code/job.sh E-0098-freeze <gpu> 'python $E98/code/freeze98.py --rows a1,a2,a3,a4,a5 --search-every 4'  -> results/freeze/{rows.json,search_a2.jsonl}
-#   stage 2b (1 GPU, ~3 GPU-h est., may run in parallel on a second GPU)  bash code/job.sh E-0098-freeze-a6 <gpu2> 'python $E98/code/freeze98.py --rows a6 --out $E98/results/freeze_a6'
+#   stage 2b (1 GPU, exec_4: report.md "## exec_4" / "Needs GPU")  bash code/job.sh E-0098-freeze-a6 <gpu2> 'python $E98/code/freeze98.py --rows a6 --seal-cfgs "2,4;3,3;4,2" --out $E98/results/freeze_a6'
 #   --- state rows S1-S4 (exec_3, state98.py). They need the A rows on disk: run after stages 2 and 2b. GPU-h are ESTIMATES: attention per row from the E-0098-freeze log (static ~4-6 s, chain ~12 s per trace); the token loop is UNMEASURED
 #   (assumed 1-3 ms per token per recurrent layer at 16 rows, 24 layers). Total ~13-30 GPU-h: above what is left of the 12 GPU-h engineering budget. Run stage 3s first and re-estimate.
 #   stage 3s smoke (1 GPU, ~0.7 GPU-h)   A=$E98/results/freeze,$E98/results/freeze_a6

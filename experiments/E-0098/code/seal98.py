@@ -13,13 +13,13 @@ def _consts(cb, K):
 
 def _forward(W, cbv, S, P, M, a, back=None):
     """a [N, S] -> costs after all columns; back [T, N, S] uint8 receives the chosen h."""
-    N, T = W.shape
+    N, T = W.shape; idx = torch.arange(P, dtype=torch.uint8, device=W.device).view(1, P, 1, 1); top = torch.tensor(P, dtype=torch.uint8, device=W.device)
     for i, d in enumerate(range(T - 1, -1, -1)):
         c = torch.sub(W[:, d, None, None, None], cbv[None]); c.mul_(c).add_(a.view(N, P, M, 1))
         if back is None: a = c.amin(1).reshape(N, S)
         else:
             # lowest h on exact ties, as trellis_ref (torch.min / argmin do not promise it on CUDA)
-            m = c.amin(1, keepdim=True); h = (c == m).to(torch.uint8).argmax(1); back[i] = h.reshape(N, S).to(torch.uint8); a = m.reshape(N, S)
+            m = c.amin(1, keepdim=True); back[i] = torch.where(c == m, idx, top).amin(1).reshape(N, S); a = m.reshape(N, S)
     return a
 
 def _backward(W, cb, S, P, a):

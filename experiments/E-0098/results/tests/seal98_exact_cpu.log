@@ -1,14 +1,22 @@
-Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 661/723 [00:00<00:00, 6572.94it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6678.34it/s]
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 567/723 [00:00<00:00, 5647.83it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5608.48it/s]
 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
-captured 3 (1, 4, 384, 256)
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 2, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 4.8125, 'redo': 2, 'cuts_ref': 256, 'sec_seal98': 0.7700514793395996, 'sec_ref': 58.132179975509644}
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 3, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.7291666666666665, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.5067455768585205, 'sec_ref': 22.770922660827637}
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 4, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.7916666666666665, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.30465269088745117, 'sec_ref': 9.958648681640625}
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 2, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 5.8125, 'redo': 7, 'cuts_ref': 256, 'sec_seal98': 1.114250659942627, 'sec_ref': 57.77782988548279}
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 3, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.75, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.47010278701782227, 'sec_ref': 22.417263746261597}
-{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 4, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.6458333333333335, 'redo': 1, 'cuts_ref': 64, 'sec_seal98': 0.2874593734741211, 'sec_ref': 9.378328561782837}
-captured 3 (1, 4, 384, 256)
-{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 2, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 5.052083333333333, 'redo': 2, 'cuts_ref': 256, 'sec_seal98': 0.9173853397369385, 'sec_ref': 57.70876121520996}
-{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 3, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.6354166666666665, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.5054047107696533, 'sec_ref': 21.52046537399292}
-{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 4, 'rows': 96, 'n_symbols': 12288, 'n_diff': 0, 'cuts_per_row': 2.5104166666666665, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.2958395481109619, 'sec_ref': 9.691606283187866}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 2, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 5.609375, 'redo': 3, 'cuts_ref': 256, 'sec_seal98': 0.17397785186767578, 'sec_ref': 37.253061056137085}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 3, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.859375, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.150986909866333, 'sec_ref': 15.89667010307312}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'k', 'K': 4, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.859375, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.13737106323242188, 'sec_ref': 6.62439751625061}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 2, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 5.046875, 'redo': 1, 'cuts_ref': 256, 'sec_seal98': 0.22687554359436035, 'sec_ref': 35.88811635971069}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 3, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.53125, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.14545464515686035, 'sec_ref': 14.920585632324219}
+{'prompt': 'mathtrain|1331', 'layer': 3, 'part': 'v', 'K': 4, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.296875, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.11950993537902832, 'sec_ref': 6.592835187911987}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 2, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 6.15625, 'redo': 2, 'cuts_ref': 256, 'sec_seal98': 0.24957990646362305, 'sec_ref': 36.539944648742676}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 3, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.515625, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.14391183853149414, 'sec_ref': 14.876633882522583}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'k', 'K': 4, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.65625, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.1358945369720459, 'sec_ref': 6.775267124176025}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'v', 'K': 2, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 5.15625, 'redo': 2, 'cuts_ref': 256, 'sec_seal98': 0.22269296646118164, 'sec_ref': 37.2480103969574}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'v', 'K': 3, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 3.3125, 'redo': 0, 'cuts_ref': 128, 'sec_seal98': 0.15681695938110352, 'sec_ref': 15.611369132995605}
+{'prompt': 'mathtrain|3199', 'layer': 3, 'part': 'v', 'K': 4, 'rows': 64, 'n_symbols': 8192, 'n_diff': 0, 'cuts_per_row': 2.5, 'redo': 0, 'cuts_ref': 64, 'sec_seal98': 0.13513445854187012, 'sec_ref': 6.808777093887329}
+ties 2 40 0
+ties 3 40 0
+ties 4 40 0
+2 4 True
+3 3 True
+4 2 True
+ok True

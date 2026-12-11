@@ -25,7 +25,6 @@ for r in rows:
     try:
         with torch.no_grad(): model(input_ids=torch.tensor([(pid + r['gen_ids'])[:384]]), use_cache=False)
     except Stop: pass
-    print('captured', got['layer'], tuple(got['k'].shape), flush=True)
     for part in ('k', 'v'):
         x = got[part].to(torch.bfloat16).float()[:, :, 128:]; B, H, n, D = x.shape; bl = x.reshape(B, H, n // 16, 16, D)
         xn = rotate((bl - bl.mean(3, keepdim=True)).reshape(B, H, n, D), seed=0); xn = xn * (2.0 / xn.std(-1, keepdim=True, unbiased=False).clamp_min(1e-12))
@@ -37,6 +36,12 @@ for r in rows:
             res['cells'].append(c); print(c, flush=True)
 ALL_ATTENTION_FUNCTIONS['sdpa'] = prev
 del model
+# rows built to hit exact cost ties (zeros, constants, 3-level and codebook-valued rows)
+g_ = torch.Generator().manual_seed(1); cb16 = cb.to(torch.float16)
+deg = torch.cat([torch.zeros(2, 128), torch.full((2, 128), 2.0), torch.randint(-1, 2, (24, 128), generator=g_) * 2.0, cb16.float()[torch.randint(0, 1024, (12, 128), generator=g_)]]).to(torch.float16)
+for K in (2, 3, 4):
+    a = seal98.quantize(deg, cb16, K, 128); b = torch.cat([trellis_ref.quantize(deg[i:i + 8], cb16, K, 128) for i in range(0, len(deg), 8)]); res[f'tiny_tie_rows_n_diff0_K{K}'] = int((a != b).sum()) == 0
+    print('ties', K, len(deg), int((a != b).sum()), flush=True)
 from transformers import AutoConfig
 torch.manual_seed(0); c = AutoConfig.from_pretrained(os.environ['M4B']); tc = c.text_config
 tc.hidden_size = 128; tc.intermediate_size = 256; tc.num_hidden_layers = 8; tc.layer_types = ['linear_attention'] * 3 + ['full_attention'] + ['linear_attention'] * 3 + ['full_attention']

@@ -9,7 +9,7 @@ import argparse, json, os, sys, time, random, itertools
 import torch
 import rows98 as R, score98 as S8
 ap = argparse.ArgumentParser(); ap.add_argument('--tiny', action='store_true'); ap.add_argument('--rows', default='a1,a2,a3,a4,a5,a6'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--search-every', type=int, default=4); ap.add_argument('--out', default=None); ap.add_argument('--max-cfgs', type=int, default=0); ap.add_argument('--sens', default=None); ap.add_argument('--merge', default=''); ap.add_argument('--batch-rows', type=int, default=16); ap.add_argument('--allow-missing', action='store_true')
-a = ap.parse_args(); E98 = os.environ['E98']; OUT = a.out or (E98 + ('/results/freeze_tiny' if a.tiny else '/results/freeze')); os.makedirs(OUT, exist_ok=True)
+ap.add_argument('--seal-cfgs', default=''); a = ap.parse_args(); E98 = os.environ['E98']; OUT = a.out or (E98 + ('/results/freeze_tiny' if a.tiny else '/results/freeze')); os.makedirs(OUT, exist_ok=True)
 ROWS = set(a.rows.split(','))      # '--rows none' only re-applies the rule to the rows already on disk / merged
 
 TOK = None
@@ -91,13 +91,23 @@ if 'a5' in ROWS:
          gen_path='QUALITY-ONLY fake path (needs a sparse fp16 token store: not in engine97)', candidate=True, note='global k per layer and one 2-bit outlier curve (reference: per-layer k states and per-bit curves); repo defaults group 128, layer_weight 2.5, exchange objective')
 if 'a6' in ROWS:
     fits = [c for c in R.seal_fit() if c['fits']]; best = None
-    if a.tiny: fits = fits[:1]
+    if a.seal_cfgs: want_ = [tuple(map(int, x.split(','))) for x in a.seal_cfgs.split(';')]; fits = [c for c in fits if (c['K'], c['V']) in want_]; assert len(fits) == len(want_), ('--seal-cfgs: a width pair does not fit Tc', want_)
+    elif a.tiny: fits = fits[:1]
+    fn6 = OUT + '/seal_scores.jsonl'; c6 = {(r['K'], r['V'], r['id'], r['n']): r['dnll'] for r in map(json.loads, open(fn6))} if os.path.exists(fn6) else {}
+    def seal_per(K, V, idx):      # per-trace dNLL, cached: a killed job resumes
+        sp = lambda t: {att[j]: dict(kind='seal', K=K, V=V, **(dict(T=64) if a.tiny else {})) for j in range(R.NL)}      # tiny head_dim 64
+        for i in idx:
+            key = (K, V, TR[i]['id'], len(TR[i]['ids']))
+            if key not in c6:
+                t0 = time.time(); c6[key] = dnll(sp, [i]); open(fn6, 'a').write(json.dumps(dict(K=K, V=V, id=key[2], n=key[3], dnll=c6[key], sec=time.time() - t0)) + '\n'); print('seal', K, V, key[2], key[3], 'tokens', c6[key], f'{time.time() - t0:.0f}s', flush=True)
+        return [c6[(K, V, TR[i]['id'], len(TR[i]['ids']))] for i in idx]
+    full = list(range(min(len(TR), 2) if a.tiny else len(TR))); sub6 = full[::a.search_every] if a.seal_cfgs else full      # --seal-cfgs: pick on every k-th trace (as A2), the winner on all
     for c in fits:
-        K, V = c['K'], c['V']; sp = lambda t: {att[j]: dict(kind='seal', K=K, V=V) for j in range(R.NL)}
-        t0 = time.time(); d, per = dnll(sp, idx=list(range(min(len(TR), 2 if a.tiny else len(TR)))), per=True); c.update(dnll=d, per_trace=per, sec=time.time() - t0); print('seal', K, V, d, f'{c["sec"]:.0f}s', flush=True)
-        if best is None or (round(d, 12), c['kv_gib']) < (round(best['dnll'], 12), best['kv_gib']): best = c
-    done('A6', pick=dict(K=best['K'], V=best['V'], fitting=[{x: c[x] for x in c if x != 'per_trace'} for c in fits]), bytes=R.peak(best['kv_gib'] * R.GiB), bytes_gib=R.peak(best['kv_gib'] * R.GiB) / R.GiB, dnll=best['dnll'], per_trace=best['per_trace'],
-         gen_path='QUALITY-ONLY fake path (official sealkv_hf simulator; CUDA encoders need sm_90 for K2 / K4; reference Viterbi elsewhere)', candidate=True)
+        per = seal_per(c['K'], c['V'], sub6); c.update(dnll_search=sum(per) / len(per), n_search_traces=len(sub6))
+        if best is None or (round(c['dnll_search'], 12), c['kv_gib']) < (round(best['dnll_search'], 12), best['kv_gib']): best = c
+    per = seal_per(best['K'], best['V'], full); d = sum(per) / len(per)
+    done('A6', pick=dict(K=best['K'], V=best['V'], fitting=fits), bytes=R.peak(best['kv_gib'] * R.GiB), bytes_gib=R.peak(best['kv_gib'] * R.GiB) / R.GiB, dnll=d, per_trace=per,
+         gen_path='QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)', candidate=True)
 # ---- state rows S1-S4 (state98.py)
 STATE_ROWS = dict(s1='S1_PACE48', s2='S2_GGA_PW', s3='S3_GGA44', s4='S4_HybridQuant'); PAIR_KV = ('A2', 'A3', 'A3p', 'A4', 'A5', 'A6')
 def state_score(state, label, pick, hq, jobs_out):

@@ -129,3 +129,50 @@ Deleted: this call's scratchpad files (debug scripts, test logs, a temp freeze f
 - Accepted. A4 as a challenger candidate is correct (prereg: C among A2-A6 and S1-S4); exec_2's exclusion was an error.
 - Note: from sens.json A3p = A4 (all F 2, s 1,408) and A5 = a static per-layer pick with k = 0 (buildable packed; label it packed if frozen).
 - Budget (Q-047): calibration scoring may use up to 30 GPU-h (prereg engineering cap 12 GPU-h); reason: the S rows are the G-31 (b) half of the table and our GPUs are otherwise on lower-value queues. Order on free GPUs: stage 3s smoke -> 3a-3c (parallel) -> 3d. The generation cap (100 GPU-h) is unchanged.
+
+## exec_4 (2026-12-11): A6 SealKV on sm_120 — fixed in PyTorch, CPU-verified; GPU run not done
+status (exec_4): **needs GPU** (none assigned). No job launched, no verdict item read. Code hash (`find code -type f | grep -v __pycache__ | sort | xargs sha256sum | sha256sum`): `4810f565cd29f066`.
+The brief's generic header names E-0086; its "This call" section names E-0098. Only E-0098 was touched.
+
+**Cause.** The repo's CUDA encoders are built for sm_90a by default (`sealkv/kernels/_build.py`), so there is no kernel image on sm_120. The stock PyTorch reference (`sealkv.trellis_ref`) is not usable at trace scale: one DP per cut state (256 at K2), a Python loop over states, about 134 MB of backpointers per 128-value row at K2, and about 1M rows per trace and per part (K or V).
+
+**Fix.** `code/seal98.py`: exact tail-biting Viterbi in plain PyTorch with the reference's column order, fp32 sums and tie rules. A forward and a backward pass give a lower bound per cut state; only cuts that can still win are solved. `score98._seal_quantizers` now routes the simulator to it (`SEAL98_BACKEND=repo` restores the repo's choice). `third_party/` is unchanged.
+An sm_120 build of the repo encoders (`SEALKV_GENCODE` allows it) was **not tried**: it cannot be checked on CPU and has no K3 encoder.
+
+**CPU proof** (`code/test_seal98_exact.py` -> `results/tests/seal98_exact_cpu.{json,log}`, ok = true):
+| check | result |
+|---|---|
+| 2 calibration traces (mathtrain 1331, 3199; first 384 tokens), real Qwen3.5-4B layer-3 K and V, K bits 2 / 3 / 4, 64 rows per cell, vs `trellis_ref` | 12 / 12 cells, 0 of 98,304 symbols differ |
+| 40 rows built to hit exact cost ties, bits 2 / 3 / 4 | 0 differ |
+| tiny random model, teacher-forced lp, K2V4 / K3V3 / K4V2, seal98 vs reference backend | bitwise equal |
+| exec_2's `test_seal98.py` | ok = true (its recorded json restored to exec_2's version) |
+
+Cut states solved per row: K2 5.0-6.2 (reference 256), K3 2.4-3.3 (128), K4 2.3-2.9 (64). CPU time on the same rows, first test run: 0.8-1.1 s vs 58 s (K2), 0.5 vs 22 s (K3), 0.3 vs 10 s (K4).
+Limits: layer 3 and short prefixes only; **CUDA execution is untested**; the match is to `trellis_ref`, **not** to the repo's served CUDA encoder (a two-pass fp16 search), which could not be run, so A6 quality may differ slightly from the served codec.
+
+**freeze98.py (A6 block only).** New `--seal-cfgs`: pick the width pair on every 4th trace (as A2), then score the winner on all traces. Per-trace values are cached in `<out>/seal_scores.jsonl`, so a killed job resumes. Tiny CPU run of the block and its resume passed (tiny now uses T = 64; with the 128-token sink and 256-token window its short traces barely seal anything, so its values mean nothing). `calib_freeze.sh` stage 2b line updated.
+
+**Smallest run compatible with the registered rule.** exec_2's "12 traces, <= 3 configs" is not enough by itself: C is chosen on dNLL over the 48 traces, and an A6 row with fewer is listed as partial, so `challenger.json` is never frozen. (`--limit 12` would also take the first 12 traces, mean 4.6K tokens against 15.8K overall.)
+- Configs: K2V4, K3V3, K4V2 (3.690 GiB each). These are the widest pairs that fit; K2V2, K2V3 and K3V2 are left out on the assumption that fewer bits do not score better.
+- Passes: 3 configs x 12 traces (every 4th), then the winner on the other 36 = 72 trace passes.
+- Cost, **estimated, not measured**: about 1e14 candidate evaluations; at an assumed 2-5e10 /s plus the model passes, **about 0.7-1.5 GPU-h**. In general GPU-h = 1e14 / (evals/s) / 3600 + 0.1.
+- Extra cost outside this run: S1-S3 pairings with A6 re-encode per (state, trace), 144 more encodes, about 1.2-3.6 GPU-h on the same assumption. Q-047 allows 30 GPU-h for calibration scoring.
+
+## Needs GPU
+One free GPU, from the project root, in `experiments/E-0098`.
+1. Smoke (about 0.1 GPU-h): CPU-vs-CUDA code equality, throughput, then 3 configs on 1 trace (2,047 tokens).
+```
+bash code/job.sh E-0098-freeze-a6b-smoke <gpu> 'python $E98/code/check_seal98_gpu.py && python $E98/code/freeze98.py --rows a6 --limit 1 --seal-cfgs "2,4;3,3;4,2" --out $E98/results/freeze_a6_smoke'
+```
+Go on only if every line says `codes_equal_cpu True`. Re-estimate from `evals/s`; below 1e10 the run is 3 GPU-h or more.
+2. Full:
+```
+bash code/job.sh E-0098-freeze-a6b <gpu> 'python $E98/code/freeze98.py --rows a6 --seal-cfgs "2,4;3,3;4,2" --out $E98/results/freeze_a6'
+```
+Stage 4 (`--merge .../freeze_a6`) is unchanged.
+
+## Calls (exec_4)
+- 2026-12-11 exec_4: fixed the A6 path for sm_120 on CPU. New: code/seal98.py, code/test_seal98_exact.py, code/check_seal98_gpu.py, results/tests/seal98_exact_cpu.{json,log}. Changed: code/score98.py (seal glue, `import os`), code/freeze98.py (`--seal-cfgs`, A6 block), code/calib_freeze.sh (one comment line), report.md. Nothing outside experiments/E-0098. E-0098-freeze was running during these edits: freeze98.py was replaced by rename, but score98.py was edited in place (the running process had already imported it).
+
+## Cleanup (exec_4)
+Deleted: this call's scratchpad files (bound probe script, edit script, tiny A6 output; < 1 MB). Left: the tests and logs above; `~/.cache/sealkv/torch_extensions` (sm_90a build from the failed E-0098-freeze-a6 job, not made by this call).
