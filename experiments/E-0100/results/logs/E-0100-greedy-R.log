@@ -133,3 +133,47 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [R t2048] step 28500 1453s finished 0/13
   [R t2048] step 29000 1478s finished 0/13
   [R t2048] step 29500 1504s finished 0/13
+  [R t2048] step 30000 1529s finished 0/13
+  [R t2048] step 30500 1555s finished 0/13
+[R t2048] slice 1 done {'prefill_s': 2.910881280899048, 'decode_s': 1566.00288271904, 'steps': 30720, 'held_bytes_per_seq': 400466704.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t16384] step 0 0s finished 0/23
+  [R t16384] step 500 26s finished 0/23
+  [R t16384] step 1000 51s finished 1/23
+  [R t16384] step 1500 77s finished 2/23
+  [R t16384] step 2000 102s finished 2/23
+  [R t16384] step 2500 128s finished 2/23
+  [R t16384] step 3000 153s finished 3/23
+  [R t16384] step 3500 179s finished 4/23
+  [R t16384] step 4000 205s finished 4/23
+  [R t16384] step 4500 230s finished 4/23
+  [R t16384] step 5000 256s finished 4/23
+  [R t16384] step 5500 281s finished 4/23
+  [R t16384] step 6000 307s finished 5/23
+  [R t16384] step 6500 333s finished 5/23
+  [R t16384] step 7000 358s finished 5/23
+  [R t16384] step 7500 384s finished 5/23
+  [R t16384] step 8000 409s finished 5/23
+  [R t16384] step 8500 435s finished 5/23
+  [R t16384] step 9000 460s finished 5/23
+  [R t16384] step 9500 486s finished 5/23
+  [R t16384] step 10000 512s finished 5/23
+  [R t16384] step 10500 537s finished 6/23
+  [R t16384] step 11000 563s finished 6/23
+  [R t16384] step 11500 588s finished 6/23
+  [R t16384] step 12000 614s finished 6/23
+  [R t16384] step 12500 639s finished 6/23
+  [R t16384] step 13000 665s finished 6/23
+  [R t16384] step 13500 691s finished 6/23
+  [R t16384] step 14000 716s finished 6/23
+  [R t16384] step 14500 742s finished 6/23
+  [R t16384] step 15000 767s finished 6/23
+  [R t16384] step 15500 793s finished 6/23
+  [R t16384] step 16000 818s finished 6/23
+[R t16384] slice 0 done {'prefill_s': 33.71037149429321, 'decode_s': 837.9954679012299, 'steps': 16384, 'held_bytes_per_seq': 400777104.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t8192] step 0 0s finished 0/32
+  [R t8192] step 500 26s finished 0/32
+  [R t8192] step 1000 51s finished 2/32
+  [R t8192] step 1500 77s finished 2/32
+  [R t8192] step 2000 102s finished 2/32
+  [R t8192] step 2500 128s finished 2/32
+  [R t8192] step 3000 154s finished 3/32

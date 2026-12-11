@@ -103,3 +103,37 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [S t2048] step 13500 911s finished 0/13
   [S t2048] step 14000 945s finished 0/13
   [S t2048] step 14500 979s finished 0/13
+  [S t2048] step 15000 1012s finished 0/13
+  [S t2048] step 15500 1046s finished 0/13
+  [S t2048] step 16000 1080s finished 0/13
+  [S t2048] step 16500 1113s finished 0/13
+  [S t2048] step 17000 1147s finished 0/13
+  [S t2048] step 17500 1181s finished 0/13
+  [S t2048] step 18000 1215s finished 0/13
+  [S t2048] step 18500 1249s finished 0/13
+  [S t2048] step 19000 1282s finished 0/13
+  [S t2048] step 19500 1316s finished 0/13
+  [S t2048] step 20000 1350s finished 0/13
+  [S t2048] step 20500 1384s finished 0/13
+  [S t2048] step 21000 1418s finished 0/13
+  [S t2048] step 21500 1452s finished 0/13
+  [S t2048] step 22000 1485s finished 0/13
+  [S t2048] step 22500 1519s finished 0/13
+  [S t2048] step 23000 1553s finished 0/13
+  [S t2048] step 23500 1587s finished 0/13
+  [S t2048] step 24000 1621s finished 0/13
+  [S t2048] step 24500 1655s finished 0/13
+  [S t2048] step 25000 1689s finished 0/13
+  [S t2048] step 25500 1722s finished 0/13
+  [S t2048] step 26000 1756s finished 0/13
+  [S t2048] step 26500 1790s finished 0/13
+  [S t2048] step 27000 1824s finished 0/13
+  [S t2048] step 27500 1858s finished 0/13
+  [S t2048] step 28000 1891s finished 0/13
+  [S t2048] step 28500 1925s finished 0/13
+  [S t2048] step 29000 1959s finished 0/13
+  [S t2048] step 29500 1993s finished 0/13
+  [S t2048] step 30000 2026s finished 0/13
+  [S t2048] step 30500 2060s finished 0/13
+[S t2048] slice 1 done {'prefill_s': 2.8623337745666504, 'decode_s': 2074.956170797348, 'steps': 30720, 'held_bytes_per_seq': 393323088.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [S t16384] step 0 0s finished 0/23

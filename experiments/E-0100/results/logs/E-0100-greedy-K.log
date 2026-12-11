@@ -129,3 +129,48 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [K t2048] step 26500 1389s finished 0/13
   [K t2048] step 27000 1416s finished 0/13
   [K t2048] step 27500 1442s finished 0/13
+  [K t2048] step 28000 1468s finished 0/13
+  [K t2048] step 28500 1494s finished 0/13
+  [K t2048] step 29000 1520s finished 0/13
+  [K t2048] step 29500 1547s finished 0/13
+  [K t2048] step 30000 1573s finished 0/13
+  [K t2048] step 30500 1599s finished 0/13
+[K t2048] slice 1 done {'prefill_s': 2.9959638118743896, 'decode_s': 1610.4682884216309, 'steps': 30720, 'held_bytes_per_seq': 393257744.0, 'kv_bytes_per_seq': 340918272.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t16384] step 0 0s finished 0/23
+  [K t16384] step 500 25s finished 0/23
+  [K t16384] step 1000 51s finished 1/23
+  [K t16384] step 1500 76s finished 2/23
+  [K t16384] step 2000 102s finished 3/23
+  [K t16384] step 2500 127s finished 3/23
+  [K t16384] step 3000 152s finished 4/23
+  [K t16384] step 3500 178s finished 4/23
+  [K t16384] step 4000 203s finished 4/23
+  [K t16384] step 4500 228s finished 4/23
+  [K t16384] step 5000 254s finished 5/23
+  [K t16384] step 5500 279s finished 5/23
+  [K t16384] step 6000 305s finished 5/23
+  [K t16384] step 6500 330s finished 6/23
+  [K t16384] step 7000 355s finished 6/23
+  [K t16384] step 7500 381s finished 6/23
+  [K t16384] step 8000 406s finished 6/23
+  [K t16384] step 8500 432s finished 6/23
+  [K t16384] step 9000 457s finished 6/23
+  [K t16384] step 9500 482s finished 6/23
+  [K t16384] step 10000 508s finished 6/23
+  [K t16384] step 10500 533s finished 6/23
+  [K t16384] step 11000 558s finished 6/23
+  [K t16384] step 11500 584s finished 6/23
+  [K t16384] step 12000 609s finished 6/23
+  [K t16384] step 12500 635s finished 6/23
+  [K t16384] step 13000 660s finished 6/23
+  [K t16384] step 13500 685s finished 6/23
+  [K t16384] step 14000 711s finished 6/23
+  [K t16384] step 14500 736s finished 6/23
+  [K t16384] step 15000 762s finished 6/23
+  [K t16384] step 15500 787s finished 6/23
+  [K t16384] step 16000 812s finished 6/23
+[K t16384] slice 0 done {'prefill_s': 33.957913875579834, 'decode_s': 831.7511734962463, 'steps': 16384, 'held_bytes_per_seq': 357916560.0, 'kv_bytes_per_seq': 305266688.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t8192] step 0 0s finished 0/32
+  [K t8192] step 500 25s finished 0/32
+  [K t8192] step 1000 51s finished 1/32
+  [K t8192] step 1500 76s finished 1/32
