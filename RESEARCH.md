@@ -12,7 +12,8 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
-- E-0096 LOCKED (review_2; primary FP-KV4): fp DONE; kv2p GPU 5, kv3 GPU 6, kv4 GPU 7 (chains killed, done = raw outputs). NEXT: finalize call. Probe p1 DONE (results/p1/p1_table.md; no-rot HF kv4 59.0 vs E90 65.5). Probe p2 RUNNING (runs E-0096-p2-s0/s1, GPUs 2/4, 3 h; then code/p2/analyze.py; fp engine 87.5 = HF 87.0): kv4 no-rotation on the engine, separates rotation from generation path.
+- E-0096 LOCKED: fp, kv4 DONE (PI re-score: FP 87.5, kv4 77.0, FP-kv4 +10.5 [5.0,16.0], cap 20.5 vs 9.0 %: rotation does NOT remove the termination loss); kv2p GPU 5, kv3 GPU 6 (~06:00 UTC). NEXT: finalize call. p1 done; p2 (kv4 no-rot on engine) GPUs 2/4.
+- E-0097 DRAFT (hybrid stage 3: knap_long vs knapsack/grid/progressive, per-layer KV widths, 4B): review_1 RUNNING (Codex); exec_1 engineering RUNNING (per-layer engine, memory fit, scorer known answers; GPUs 0/3/7).
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
 - E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
@@ -22,7 +23,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040 T24c: 4 arms done (prelim knap_long 88.0 vs knap 84.0, cap 4.3 vs 10.7 %); uniform (0 %, all cap) GPU 1 until ~04:00 UTC. NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). GPUs 0/3 idle from 01:20 (no gated question; E-0096 arms cannot be split). NEXT PI work = draft hybrid stage-3 prereg once E-0096 shows which KV widths still hurt with rotation (tight tier only, sink/ring priced).
+  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040 T24c: 4 arms done (prelim knap_long 88.0 vs knap 84.0, cap 4.3 vs 10.7 %); uniform (0 %, all cap) GPU 1 until ~04:00 UTC. NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). (tight tier only, sink/ring priced).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
