@@ -63,3 +63,4 @@
 - G-30 2026-12-11 [all, KST 13:40]: "내가 kv dynamic 할당이랑 hybrid model kv state joint 최적화를 하라하지 않았나" -> restates G-29; acted on: PI-18 (joint KV width x state codec x KV demotion step allocator) to the value gate 12-11.
 - G-31 2026-12-11 [all, KST 15:05]: "목표를 살짝 바꿔야 할거 같은데, W/KV 공동 최적화가 조금 현실적이지 않을 거라 생각이 듦 weight 는 그냥 최대한 최적으로 설정한 뒤에 거기에 맞춰서 KV 를 최적화 하는게 현실적인 deploy 라고 생각이 들어서, 그래서 KV  동적할당, hybrid model state kv joint 최적화를 목표로 하고 거기에 따라 baseline 을 다시 설정해야 할거 같은데 어떻게 생각하지? codex 랑 논의해도 됨" -> CHARTER 1.1 / 1.2 / 1.3 (weights fixed at the best quantizer; goal = dynamic KV allocation + hybrid KV+state joint optimization; baselines reset, Codex consulted 12-11)
 - 2026-12-11 (kit 099c50c, user words of 12-11 via the template): no total GPU-hour / $ budget; CHARTER 1500 GPU-h total and the "60 % spent" stop removed; per-experiment cap stays.
+- G-?? 2026-12-12 [all]: "4는 gap 이 뭔지 정확히 파악하고 그에 따라서 진행" -> survey knowledge/surveys/2026-12-12-termination-under-compression.md

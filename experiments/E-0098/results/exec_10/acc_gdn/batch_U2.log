@@ -3,3 +3,7 @@ per-seq GiB 0.251171875 fits 256 Bmax 200
 U2 B1 done
 U2 Bmax B 200 Tmax 34304 396s 517 tok/s peak 68.7 GiB graph {'captured': 2, 'failed': None, 'replays': 2044} moves 0 fwd 2046 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
 U2 mv B 200 Tmax 34304 249s 264 tok/s peak 68.7 GiB graph {'captured': 2, 'failed': None, 'replays': 1320} moves 8 fwd 1322 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+U2 short B 8 Tmax 2560 181s 45 tok/s peak 13.4 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+U2 eager B 8 Tmax 34304 184s 45 tok/s peak 36.6 GiB graph {'captured': 0, 'failed': None, 'replays': 0} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+gdn patched 0 {"fused": 0, "fallback": 0, "checked": 0, "max_abs_o": 0.0, "max_abs_S": 0.0}
+DONE

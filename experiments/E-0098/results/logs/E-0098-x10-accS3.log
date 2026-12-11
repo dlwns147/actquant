@@ -19,3 +19,24 @@ per-seq GiB 0.284588623046875 fits 256 Bmax 200
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+S3 B1 done
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test98f.py", line 132, in <module>
+    fb1 = f'{out}/batch_{case}_B1.json'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test98f.py", line 114, in go
+    if x['key'] not in keep: x['cap'] = caps
+                                           ^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 353, in run
+    b.set_meta(r2)
+           ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 221, in __init__
+    
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.60 GiB. GPU 0 has a total capacity of 95.01 GiB of which 354.38 MiB is free. Including non-PyTorch memory, this process has 94.66 GiB memory in use. Of the allocated memory 93.15 GiB is allocated by PyTorch, and 373.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT 1 1797023983

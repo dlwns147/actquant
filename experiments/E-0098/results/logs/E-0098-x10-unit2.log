@@ -1,2 +1,17 @@
 START 1797023864 n99 GPUS=0
 GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+attn (16, 16, 2048) max abs vs fp64 ref 4.22e-06 extra empty splits bitwise True
+attn (8, 8, 3072) max abs vs fp64 ref 4.56e-06 extra empty splits bitwise True
+attn (4, 4, 4096) max abs vs fp64 ref 4.25e-06 extra empty splits bitwise True
+attn (3, 3, 4096) max abs vs fp64 ref 7.29e-06 extra empty splits bitwise True
+attn (2, 2, 4096) max abs vs fp64 ref 3.74e-06 extra empty splits bitwise True
+attn (2, 4, 4096) max abs vs fp64 ref 4.81e-06 extra empty splits bitwise True
+attn (3, 2, 4096) max abs vs fp64 ref 5.12e-06 extra empty splits bitwise True
+w4 {"N": 2560, "K": 2560, "max_abs": 0.03125, "max_rel": 0.0026315790601074696, "frac_bitwise": 0.998809814453125, "row_invariant": true, "ms_w4mm": 0.04807040095329285, "ms_deq_linear": 0.05150560140609741}
+w4 {"N": 8192, "K": 2560, "max_abs": 0.0625, "max_rel": 0.0052083334885537624, "frac_bitwise": 0.6278781890869141, "row_invariant": true, "ms_w4mm": 0.1265328049659729, "ms_deq_linear": 0.10628960132598878}
+w4 {"N": 1024, "K": 2560, "max_abs": 0.03125, "max_rel": 0.0023041474632918835, "frac_bitwise": 0.998779296875, "row_invariant": true, "ms_w4mm": 0.04264799952507019, "ms_deq_linear": 0.034615999460220336}
+w4 {"N": 2560, "K": 4096, "max_abs": 0.0625, "max_rel": 0.004587155766785145, "frac_bitwise": 0.5990967154502869, "row_invariant": true, "ms_w4mm": 0.06811040043830871, "ms_deq_linear": 0.08363839983940125}
+w4 {"N": 9216, "K": 2560, "max_abs": 0.0625, "max_rel": 0.0052083334885537624, "frac_bitwise": 0.628025472164154, "row_invariant": true, "ms_w4mm": 0.15457760095596312, "ms_deq_linear": 0.11468319892883301}
+w4 {"N": 2560, "K": 9216, "max_abs": 0.0625, "max_rel": 0.0026881720405071974, "frac_bitwise": 0.9986572265625, "row_invariant": true, "ms_w4mm": 0.14072320461273194, "ms_deq_linear": 0.12684160470962524}
+DONE
+EXIT 0 1797023879
