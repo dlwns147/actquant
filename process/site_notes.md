@@ -1,6 +1,7 @@
 # Site notes for executors (actquant, append to every executor brief)
 
 ## gsai-login-2
+- SPEED RULE (D-077, user 12-12): every run uses the fastest ACCEPTED path: packed KV / state / W4 storage with fused kernels, CUDA graphs, and the largest batch that fits (D-070); a path is accepted only after stored == codec oracle, B1 vs max-B and short vs full Tmax token-identical, and accuracy-equivalent to the reference. Report tok/s and peak per run; a slow path is a defect to fix (E-0098 exec_10 fast hybrid engine).
 
 - Project root (records): /login2-data/leesangjun/SJ/actquant/rloop. Code and data: /login2-data/leesangjun/SJ/actquant/search
   (read its CLAUDE.md section you need; probes `tests/*.py`, judges `tests/analysis/*.py`). Write new scripts in

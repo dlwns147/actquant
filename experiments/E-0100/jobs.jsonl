@@ -60,3 +60,4 @@
 {"run_id": "E-0100-x3-smoke-S", "event": "submitted", "job_id": "1756177", "host": "gsai-login-2"}
 {"run_id": "E-0100-x3-smoke-Sb", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T04:39:47+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-x3-smoke-Sb.log", "cmd": "python -u /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/run100.py --row Sb --name Sb_e90_smoke --out /SSD/actquant_rloop/E-0100/smoke --sel smoke --items /SSD/actquant_rloop/work/rloop/experiments/E-0100/results/smoke/items4.json --nitems 4 --cap 4096", "code_rev": "051abce0c311c4f8", "status": "running"}
 {"run_id": "E-0100-x3-smoke-Sb", "event": "submitted", "job_id": "1756178", "host": "gsai-login-2"}
+{"run_id": "E-0100-x3-kat-S", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}

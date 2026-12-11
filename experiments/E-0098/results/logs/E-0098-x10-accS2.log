@@ -8,3 +8,14 @@ case S2 label A3 state S2_GGA_PW MF 128 attn sdpa wcheck {'n': 200, 'linears_dif
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+S2 math|40 {"n": 700, "state_mismatch": {"state": 0, "queue": 0, "values": 1265853530112}}
+DONE
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:00, 1023.77it/s]Loading weights:  49%|████▊     | 207/426 [00:00<00:00, 1020.78it/s]Loading weights:  73%|███████▎  | 310/426 [00:00<00:00, 1021.86it/s]Loading weights:  97%|█████████▋| 413/426 [00:00<00:00, 1007.71it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1005.42it/s]
+case S2 label A3 state S2_GGA_PW MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+per-seq GiB 0.284588623046875 fits 256 Bmax 200
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
