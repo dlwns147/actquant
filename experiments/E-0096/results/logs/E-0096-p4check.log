@@ -1,0 +1,45 @@
+START 1796961066 163f1ef530de GPUS=2
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 273.86it/s]Loading weights:  13%|█▎        | 56/426 [00:00<00:01, 276.29it/s]Loading weights:  20%|█▉        | 84/426 [00:00<00:01, 272.19it/s]Loading weights:  26%|██▋       | 112/426 [00:00<00:01, 270.55it/s]Loading weights:  33%|███▎      | 142/426 [00:00<00:01, 272.13it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:00, 269.45it/s]Loading weights:  46%|████▌     | 197/426 [00:00<00:00, 266.57it/s]Loading weights:  53%|█████▎    | 224/426 [00:00<00:00, 257.85it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 264.42it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 255.03it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 261.75it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 276.09it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 260.31it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 260.83it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 266.03it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297053 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{
+ "wcheck": "{'n': 200, 'linears_differ': 0, 'values_differ': 0}",
+ "rows": {
+  "0": {
+   "p4_vs_kv2p_setup": {
+    "layers": 24,
+    "bitwise_equal": true,
+    "max_abs": 0.0,
+    "n_layers_differ": 0
+   },
+   "p4_vs_fp32state": {
+    "layers": 24,
+    "bitwise_equal": false,
+    "max_abs": 5.46875,
+    "n_layers_differ": 24
+   },
+   "prompt_len": 70
+  },
+  "1": {
+   "p4_vs_kv2p_setup": {
+    "layers": 24,
+    "bitwise_equal": true,
+    "max_abs": 0.0,
+    "n_layers_differ": 0
+   },
+   "p4_vs_fp32state": {
+    "layers": 24,
+    "bitwise_equal": false,
+    "max_abs": 8.91796875,
+    "n_layers_differ": 24
+   },
+   "prompt_len": 59
+  }
+ }
+}
+EXIT 0 1796961084

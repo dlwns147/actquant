@@ -164,3 +164,8 @@ Ran gga/kv fp, rtn8/kv4, fp32/kv fp end to end (mean NLL 0.2451 / 0.2116 / 0.215
 ### Cleanup (p5 call)
 Deleted: results/p5/full of the failed r1 (killed). Left on purpose: results/p5/smoke (cited), the running job's results/p5/full.
 - 2026-12-11 exec_p5: wrote code/p5/{tf5.py,lane5.sh,lane5q.sh,launch5.sh,analyze5.py,finalize5.sh}, results/p5/smoke, results/logs/E-0096-p5{smoke,-r1,-r1b}.log, jobs.jsonl lines, this section. Nothing outside experiments/E-0096 changed.
+
+## PI: p4 reading (2026-12-11 07:36 UTC, results/p4/p4_table.md)
+- STATE codec at fixed engine path (kv4 no-rot): PACE48 - fp32 state = -19.0 [-25.5, -12.5] acc on 200, cap +19.0 [+12.5, +25.5], +3,723 tokens; finished-item accuracy unchanged (96.7 vs 96.3): the whole loss is unfinished thinking.
+- PATH at PACE48 (engine vs HF): +0.5 [-5.5, +6.5]: the p1-vs-p2 19.5-pt gap is entirely the state codec. Loss concentrates in L4 / L5 (81 -> 56, 73 -> 49).
+- A +0.018 nats/token teacher-forced state cost (p3/p5) maps to -19 points in 32K free generation: teacher-forced dNLL badly under-predicts long-generation harm.
