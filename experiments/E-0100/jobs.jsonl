@@ -41,3 +41,4 @@
 {"run_id": "E-0100-greedy-K", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-greedy-R", "event": "end", "status": "done", "rc": 0, "start": 1797003595, "end": 1797008982}
 {"run_id": "E-0100-greedy-K", "event": "end", "status": "done", "rc": 0, "start": 1797003595, "end": 1797009073}
+{"run_id": "E-0100-greedy-S", "event": "end", "status": "done", "rc": 0, "start": 1797003595, "end": 1797013400}

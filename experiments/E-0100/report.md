@@ -69,7 +69,7 @@ read it with the paired correctness difference and the two flip directions (R ri
 <!-- pilot:begin -->
 
 ## Greedy, run to completion (argmax; cap 32,768 total tokens; 1 continuation per trace; finished = <|im_end|> within the cap)
-Rows per arm / t: K t2048: 45/45, K t8192: 32/33, K t16384: 23/23, R t2048: 45/45, R t8192: 32/33, R t16384: 23/23, S t2048: 45/45
+Rows per arm / t: K t2048: 45/45, K t8192: 32/33, K t16384: 23/23, R t2048: 45/45, R t8192: 32/33, R t16384: 23/23, S t2048: 45/45, S t8192: 32/33, S t16384: 23/23
 
 **t = 2048** (45 of 45 eligible traces with R, K and S)
 | arm | correct | finished | think closed | mean new tokens | agrees with R | failure types |
@@ -95,9 +95,53 @@ Rows per arm / t: K t2048: 45/45, K t8192: 32/33, K t16384: 23/23, R t2048: 45/4
 - example S win: mathtrain|1167: R `None` (cap_open_think+loop, 30720 tok), S `(-\infty, \infty)` (correct, 3507 tok), first divergence 92, margin R 0.125 / S 0.125; S tail: "The set of all real numbers is written in interval notation as $(-\\infty, \\infty)$.\n\n\\boxed{(-\\infty, \\infty)}<|im_end|>"
 - example S same outcome: mathtrain|133: R `15` (correct, 7092 tok), S `15` (correct, 7747 tok), first divergence 35, margin R 0.000 / S 0.250; S tail: "_{old} = 4$$\n    Substituting back to find $x$:\n    $$x = 2(4) + 7 = 15$$\n\nThe value of $x$ is 15.\n\n\\boxed{15}<|im_end|>"
 
-**t = 8192**: no trace has all of R / K / S yet.
+**t = 8192** (32 of 33 eligible traces with R, K and S)
+| arm | correct | finished | think closed | mean new tokens | agrees with R | failure types |
+|---|---|---|---|---|---|---|
+| R | 0.188 | 0.188 | 0.188 | 20685 | - | {'cap_open_think': 3, 'cap_open_think+loop': 23, 'correct': 6} |
+| K | 0.125 | 0.156 | 0.156 | 21660 | 0.781 | {'cap_open_think': 5, 'cap_open_think+loop': 22, 'wrong_answer': 1, 'correct': 4} |
+| S | 0.094 | 0.094 | 0.094 | 22480 | 0.844 | {'cap_open_think+loop': 28, 'cap_open_think': 1, 'correct': 3} |
+- paired correct: K - R -0.062 [-0.219, +0.094], S - R -0.094 [-0.219, +0.031], S - K -0.031 [-0.094, +0.000]
+- paired finished: K - R -0.031 [-0.188, +0.125], S - R -0.094 [-0.219, +0.031], S - K -0.062 [-0.156, +0.000]
+- paired disagrees with R: S - K -0.062 [-0.156, +0.000]
+- K first divergence from R: 31/32 diverge; step min 2, q25 24, median 45, q75 104, max 245; bins <32: 11, 32-255: 20, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 0.125 / K 0.125, entropy R 1.42
+- K correctness flips vs R: R right -> K wrong 4, R wrong -> K right 2, both right 2, both wrong 24
+- S first divergence from R: 31/32 diverge; step min 7, q25 22, median 46, q75 86, max 182; bins <32: 10, 32-255: 21, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 0.125 / S 0.125, entropy R 1.21
+- S correctness flips vs R: R right -> S wrong 4, R wrong -> S right 1, both right 2, both wrong 25
+- by level (correct R/K/S; agrees K/S; finished R/K/S): Level 3: n 5, 0.20/0.20/0.00; 0.60/0.80; 0.20/0.20/0.00; Level 4: n 7, 0.14/0.00/0.00; 0.86/0.86; 0.14/0.00/0.00; Level 5: n 20, 0.20/0.15/0.15; 0.80/0.85; 0.20/0.20/0.15
+- by ref tokens left (correct R/K/S; agrees K/S; finished R/K/S): 4097-16384: n 15, 0.07/0.07/0.00; 0.87/0.93; 0.07/0.07/0.00; <=4096: n 8, 0.62/0.38/0.38; 0.38/0.50; 0.62/0.50/0.38; >16384: n 9, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00
+- by R finished (correct R/K/S; agrees K/S; finished R/K/S): False: n 26, 0.00/0.08/0.04; 0.88/0.96; 0.00/0.12/0.04; True: n 6, 1.00/0.33/0.33; 0.33/0.33; 1.00/0.33/0.33
+- by R correct (correct R/K/S; agrees K/S; finished R/K/S): False: n 26, 0.00/0.08/0.04; 0.88/0.96; 0.00/0.12/0.04; True: n 6, 1.00/0.33/0.33; 0.33/0.33; 1.00/0.33/0.33
+- example K loss: mathtrain|2507: R `\frac{7}{15}` (correct, 5359 tok), K `None` (cap_open_think, 24576 tok), first divergence 45, margin R 0.000 / K 0.375; K tail: "le get homesick\" implies distinctness.\n        *   If we assume the \"independent\" condition implies that the *selection*"
+- example K win: mathtrain|4385: R `None` (cap_open_think+loop, 24576 tok), K `\sqrt{185} - 4` (correct, 7025 tok), first divergence 101, margin R 0.125 / K 0.000; K tail: "\n5.  **Conclusion:**\n    The smallest possible value of $|z - w|$ is $\\sqrt{185} - 4$.\n\n\\boxed{\\sqrt{185} - 4}<|im_end|>"
+- example K same outcome: mathtrain|5149: R `5` (correct, 552 tok), K `5` (correct, 725 tok), first divergence 7, margin R 0.500 / K 0.125; K tail: " counting numbers are: 6, 7, 14, 21, and 42.\n\n**7. Count the solutions:**\nThere are 5 such numbers.\n\n\\boxed{5}<|im_end|>"
+- example S loss: mathtrain|2507: R `\frac{7}{15}` (correct, 5359 tok), S `None` (cap_open_think, 24576 tok), first divergence 14, margin R 0.125 / S 0.250; S tail: "e.g. \"If A quits, B cannot\"), then $P(A \\cap B) = 0$.\n    *   Then the probability of \"Two people get homesick\" would be"
+- example S win: mathtrain|4385: R `None` (cap_open_think+loop, 24576 tok), S `\sqrt{185} - 4` (correct, 5014 tok), first divergence 47, margin R 1.500 / S 0.000; S tail: "tions are equalities, so they are on the boundary.\n    The result is $\\sqrt{185} - 4$.\n\n\\boxed{\\sqrt{185} - 4}<|im_end|>"
+- example S same outcome: mathtrain|5149: R `5` (correct, 552 tok), S `5` (correct, 838 tok), first divergence 23, margin R 0.375 / S 0.125; S tail: "47 \\div 14 = 3$ remainder $5$\n*   $47 \\div 21 = 2$ remainder $5$\n*   $47 \\div 42 = 1$ remainder $5$\n\n\\boxed{5}<|im_end|>"
 
-**t = 16384**: no trace has all of R / K / S yet.
+**t = 16384** (23 of 23 eligible traces with R, K and S)
+| arm | correct | finished | think closed | mean new tokens | agrees with R | failure types |
+|---|---|---|---|---|---|---|
+| R | 0.217 | 0.261 | 0.261 | 13167 | - | {'cap_open_think+loop': 14, 'cap_open_think': 3, 'wrong_answer': 1, 'correct': 5} |
+| K | 0.217 | 0.261 | 0.261 | 12897 | 0.913 | {'cap_open_think+loop': 17, 'wrong_answer': 1, 'correct': 5} |
+| S | 0.000 | 0.043 | 0.043 | 15708 | 0.783 | {'cap_open_think+loop': 19, 'wrong_answer': 1, 'cap_open_think': 3} |
+- paired correct: K - R +0.000 [-0.130, +0.130], S - R -0.217 [-0.391, -0.043], S - K -0.217 [-0.391, -0.087]
+- paired finished: K - R +0.000 [-0.130, +0.130], S - R -0.217 [-0.391, -0.043], S - K -0.217 [-0.391, -0.087]
+- paired disagrees with R: S - K +0.130 [-0.043, +0.304]
+- K first divergence from R: 23/23 diverge; step min 2, q25 33, median 61, q75 99, max 464; bins <32: 6, 32-255: 15, 256-1023: 2, >=1024: 0; at that step median top-2 margin R 0.125 / K 0.125, entropy R 1.52
+- K correctness flips vs R: R right -> K wrong 1, R wrong -> K right 1, both right 4, both wrong 17
+- S first divergence from R: 23/23 diverge; step min 2, q25 14, median 31, q75 50, max 196; bins <32: 12, 32-255: 11, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 0.125 / S 0.375, entropy R 1.06
+- S correctness flips vs R: R right -> S wrong 5, R wrong -> S right 0, both right 0, both wrong 18
+- by level (correct R/K/S; agrees K/S; finished R/K/S): Level 3: n 3, 0.33/0.33/0.00; 1.00/0.67; 0.33/0.33/0.00; Level 4: n 5, 0.20/0.20/0.00; 1.00/0.80; 0.20/0.20/0.00; Level 5: n 15, 0.20/0.20/0.00; 0.87/0.80; 0.27/0.27/0.07
+- by ref tokens left (correct R/K/S; agrees K/S; finished R/K/S): 4097-16384: n 10, 0.20/0.20/0.00; 1.00/0.80; 0.20/0.20/0.00; <=4096: n 8, 0.38/0.38/0.00; 0.75/0.62; 0.50/0.50/0.12; >16384: n 5, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00
+- by R finished (correct R/K/S; agrees K/S; finished R/K/S): False: n 17, 0.00/0.06/0.00; 0.94/1.00; 0.00/0.06/0.00; True: n 6, 0.83/0.67/0.00; 0.83/0.17; 1.00/0.83/0.17
+- by R correct (correct R/K/S; agrees K/S; finished R/K/S): False: n 18, 0.00/0.06/0.00; 0.94/1.00; 0.06/0.11/0.06; True: n 5, 1.00/0.80/0.00; 0.80/0.00; 1.00/0.80/0.00
+- example K loss: mathtrain|4410: R `16398` (correct, 3462 tok), K `None` (cap_open_think+loop, 16384 tok), first divergence 2, margin R 0.000 / K 0.125; K tail: " 2^k$.\n    *   Then $2^i + 2^l > 2^k + 2^j$?\n    *   $2^i - 2^k = 2^j - 2^l$.\n    *   L"
+- example K win: mathtrain|5075: R `None` (cap_open_think, 16384 tok), K `33` (correct, 1383 tok), first divergence 233, margin R 0.000 / K 0.125; K tail: "values for $d$ are 10, 11, and 12.\nThe sum of all possible values of $d$ is:\n$$10 + 11 + 12 = 33$$\n\n\\boxed{33}<|im_end|>"
+- example K same outcome: mathtrain|4002: R `\frac{80}{9}` (correct, 1003 tok), K `\frac{80}{9}` (correct, 1994 tok), first divergence 13, margin R 0.000 / K 0.125; K tail: "ated, so no larger solutions exist.\nThus, the largest real number $x$ is $\\frac{80}{9}$.\n\n\\boxed{\\frac{80}{9}}<|im_end|>"
+- example S loss: mathtrain|4002: R `\frac{80}{9}` (correct, 1003 tok), S `None` (cap_open_think+loop, 16384 tok), first divergence 13, margin R 0.000 / S 0.125; S tail: "ait, $f(x)$ is continuous on $(n, n+1)$.\nSo it takes all values in $(n/(n+1), 1]$.\nWait, $f(x)$ is continuous on $(n, n+"
+- example S win: none
+- example S same outcome: none
 
 **Greedy cost** (decode + prefill of finished slices)
 - K t=2048: 0.92 GPU-h, 2 slices, steps [30720, 30720], 54 ms per 32-row step
@@ -107,7 +151,9 @@ Rows per arm / t: K t2048: 45/45, K t8192: 32/33, K t16384: 23/23, R t2048: 45/4
 - R t=8192: 0.36 GPU-h, 1 slices, steps [24576], 51 ms per 32-row step
 - R t=16384: 0.24 GPU-h, 1 slices, steps [16384], 51 ms per 32-row step
 - S t=2048: 1.17 GPU-h, 2 slices, steps [30720, 30720], 69 ms per 32-row step
-- total 4.18 GPU-h
+- S t=8192: 0.85 GPU-h, 1 slices, steps [24576], 124 ms per 32-row step
+- S t=16384: 0.69 GPU-h, 1 slices, steps [16384], 149 ms per 32-row step
+- total 5.72 GPU-h
 
 ## Sampled pilot (exec_1 + R2; 4,096 tokens)
 Continuations with all 3 arms: 192 (planned 576); incomplete: 0.
