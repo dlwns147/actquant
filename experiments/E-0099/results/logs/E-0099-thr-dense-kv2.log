@@ -17,3 +17,12 @@ dense_kv2 {'engine': 'e93sw', 'kv_bytes_per_token': 20736.0, 'attn': 'sdpa', 'lo
 [e93x] step 3500 active 15 queue 0 maxlen 4891 tok 55192 450 tok/s
 [e93x] step 4000 active 15 queue 0 maxlen 5391 tok 62692 443 tok/s
 [e93x] step 4500 active 13 queue 0 maxlen 5891 tok 69842 435 tok/s
+[e93x] step 5000 active 11 queue 0 maxlen 6391 tok 75926 423 tok/s
+[e93x] step 5500 active 11 queue 0 maxlen 6891 tok 81426 411 tok/s
+[e93x] step 6000 active 11 queue 0 maxlen 7391 tok 86926 400 tok/s
+[e93x] step 6500 active 11 queue 0 maxlen 7891 tok 92426 390 tok/s
+[e93x] step 7000 active 11 queue 0 maxlen 8391 tok 97926 382 tok/s
+[e93x] step 7500 active 11 queue 0 maxlen 8891 tok 103426 373 tok/s
+[e93x] step 8000 active 11 queue 0 maxlen 9391 tok 108926 366 tok/s
+[e93x] step 8500 active 11 queue 0 maxlen 9891 tok 114426 359 tok/s
+[e93x] step 9000 active 11 queue 0 maxlen 10391 tok 119926 352 tok/s
