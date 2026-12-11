@@ -69,3 +69,52 @@ Status of p2: **running** (run ids E-0096-p2-s0, E-0096-p2-s1). Code hash (code/
 ## Cleanup (p2 call)
 Deleted: nothing. Left on purpose: /SSD/actquant_rloop/E-0096/p2/smoke (36 KB, cited), results/p2/check_kv.log / .json (cited).
 - 2026-12-11 exec_p2: wrote code/p2/{norot.py,run96p2.py,check_kv.py,launch.sh,analyze.py}, results/p2/*, results/logs/E-0096-p2smoke.log, E-0096-p2-s{0,1}.log, jobs.jsonl lines, this section; launched E-0096-p2-s0/-s1 on GPUs 2 and 4. Nothing outside experiments/E-0096 changed except /SSD/actquant_rloop/E-0096/p2/ (smoke + raw rows).
+
+## Probe p3 (descriptive, NOT part of the locked verdict; prereg untouched)
+Question: what differs between the quantized HF generate path (E-0090 hybrid90 / p1) and the packed engine (engine93hq, p2 with rotation off) that could
+explain p1 59.0 % / 38 % cap vs kv4norot 78.5 % / 18.5 %, and which path implements KIVI as published.
+
+### 1. Difference table (from the code; files read: p1 `code/p1/hybrid96p1.py`, E-0090 `e61.py`, E-0068 `arms68.py`, `common59.fq_asym`, StateQuant `patch.py`; engine `run96.py` / `p2/run96p2.py`, E-0093 `engine93hq.py`, `hyb93hp.py`, `hyb93b.py`, E-0080 `packed80.quant_pack/unpack`)
+| piece | HF path (p1 = E-0090 hybrid90 kv4 rule) | engine (E-0096 kv4 / p2 kv4norot) | same? |
+|---|---|---|---|
+| **GDN recurrent state** | **PACE-4/8** (`ArmRuntime(model, 'a4', pace)`, hybrid96p1.py `rt = ... 'a0' if fp else 'a4'`; statequant pace48: state rounded every 8 decode tokens / 256 prefill tokens, int8 k/v decode buffer, calibrated on the W4 model) | **fp32, no quantizer** (run96.py `pace_on = a.arm == 'kv2p'`, `rt = ArmRuntime(model, 'a0', None)` for kv4 / kv3; p2 is a copy) | **NO** |
+| PACE position counter | one counter per layer for the whole padded batch (padded positions counted) | (kv2p only) per-row own token count (`_DevPos`) | n/a for kv4 |
+| W4 weights | $QW/w4.safetensors (awqclipstd, dequantized BF16; gates in_proj_a/b BF16) via e61.WeightSets | packed awqclipstd (W4Q) dequantized per forward; W4Swap.check vs the same e61 fake set: 200 linears, 0 values differ (p2 log, and p3 runs) | yes (bitwise) |
+| K quantizer | e61 `fq_masked`: per channel, groups of 32 tokens, asym min-max RTN, fp32 math, BF16 out; pad positions excluded from min/max | E-0080 `quant_pack`: same arithmetic; mx/mn stored BF16 (exact: they are BF16 inputs), dequant fp32 -> BF16; p2 check_kv: codes and dequantized K equal fq_asym bitwise | yes |
+| V quantizer | `fq_asym` per token, groups of 32 channels | same (p2 check_kv bitwise) | yes |
+| bits | 4 (K and V), all 8 full-attention layers | 4, all 8 | yes |
+| residual window | after every forward call, quantize [done, target) with target = floor((n - 32) / 32) * 32: the last 32-63 tokens BF16 in the cache | same `_target` rule (e61 KV_G = KV_R = 32); window in a BF16 ring of 64 slots | yes |
+| when quantized / re-quantized | once per group, after the call that completes it (prefill: everything up to target(L) after the prompt call); never re-quantized (kv4: no prog) | once per group, at join (prefill) and after each decode step | yes |
+| K group alignment | groups at PADDED absolute positions (batch 50, left padding): an item's groups are shifted by its pad count, its first group partly pad (masked) | groups at the row's own positions 0, 32, 64, ... | differs (padding only) |
+| K rotation | none | E96 kv4: Hadamard; p2 kv4norot: none | p2 vs p1: yes |
+| RoPE | K cached after RoPE (HF cache), quantized post-RoPE | post-RoPE (k reaches the cache layer after RoPE) | yes |
+| decode attention arithmetic | HF sdpa on the BF16 fake-quant cache, padding mask, batch 50 | fp32 q.K over dequantized BF16 values, one fp32 softmax over packed + ring, fp32 P.V, fixed split order | differs (numerics) |
+| prefill | one padded batch-50 call (sdpa + GDN with left pads) | batch-1 call per item | differs (padding) |
+| logits / sampler | fp32 logits from BF16 lm_head; E-0064 seeded sampler (same seeds, warpers, inverse CDF) | same | yes (p2 part 2) |
+| conv state | BF16 | BF16 | yes |
+
+So with the same W4, KIVI-4 and no rotation, the two runs differ in (i) the GDN state rule: **p1 / E-0090 kv4 = W4 + KIVI4 + PACE48; E-0096 kv4 / p2 kv4norot = W4 + KIVI4 + fp32 state**, (ii) left padding (batch prefill, K group alignment, PACE counter), (iii) attention arithmetic. The p2 "PATH" contrast (+19.5 acc, -19.5 cap) therefore contains the state rule.
+
+KIVI as published (Liu et al. 2024): K per channel and V per token, group size G (32 in the paper), a full-precision residual of the most recent R tokens (R = 128 in the paper's main setting; G and R quoted from memory of the paper, not re-checked against the text in this call), K quantized group-wise once R tokens accumulate, V streamed per token. Both paths implement the same project variant of it (e61 rule): K per channel / V per token, G = 32, a 32-63-token BF16 window, K and V both quantized in complete 32-token blocks after each call. Neither uses R = 128; neither re-quantizes. On the KV quantizer itself the two are the same rule (bitwise-equal codes, p2 check_kv); the HF path adds pad-shifted K groups in batched runs. Neither path is more KIVI-faithful than the other on the KV cache; the state rule (PACE48) is not part of KIVI.
+
+### 2. Measurement (teacher forcing; `code/p3/tf3.py`, `code/p3/analyze3.py`)
+Traces: the first 4 rows in items.json order of E-0096's fp arm (/SSD/actquant_rloop/E-0096/raw/fp.jsonl) with 8,000-16,000 generated tokens that stopped: idx 91 (14,919 tokens), 309 (8,944), 407 (13,847), 427 (15,247). Variants (per-token NLL of the trace token, top-1, margin; held K / V of the 8 full-attention layers at own positions 100 / 1000 / 3000 / 6000 / 8000):
+`fp` (HF BF16, one chunked teacher-forced pass), `hf_pad_pace` (= p1 rule: W4 + KIVI4 + PACE48, the 4 traces left-padded in one generate batch), `hf_pad_fp` (state -> fp32), `hf_one_pace` (padding -> batch 1), `hf_one_fp` (both), `eng_fp` (= p2 kv4norot rule), `eng_pace` (engine with PACE48, as E-0096 kv2p does it). Each switch moves one HF piece toward the engine (and eng_pace moves the engine's state toward HF). The batch-4 padding is smaller than E-0090's batch 50.
+
+**Smoke (first 300 generated tokens per trace, results/p3/smoke/p3_table.md, results/p3/smoke.md):** mean dNLL vs fp, token-weighted over 4 x 300 tokens: hf_pad_pace +0.0176, hf_one_pace +0.0166, eng_pace +0.0171 (PACE48 variants) vs hf_pad_fp +0.0151, hf_one_fp +0.0139, eng_fp +0.0141 (fp32 state). Per trace, hf_one_fp and eng_fp agree within 0.0015 nats (0.2162 / 0.2162, 0.2025 / 0.2040, 0.2696 / 0.2693, 0.1194 / 0.1190). Held K / V relative error vs fp at own position 100: PACE48 variants K 0.18-0.29 / V 0.13-0.38 per layer vs fp32-state variants K 0.15-0.25 / V 0.13-0.35 (layer 3 K 0.22 vs 0.15, V 0.30 vs 0.21); HF and engine with the same state rule are within 0.003-0.008 of each other per layer. At 300 tokens the state rule separates the variants and padding / path do not; the long-trace result is the full run below.
+
+**Full run (whole traces): RUNNING at the end of this call.** Jobs `E-0096-p3-a` (GPU 2: eng_fp, hf_pad_pace, fp, hf_one_pace x 4 traces) and `E-0096-p3-b` (GPU 4: eng_pace, hf_pad_fp, hf_one_fp x 4 traces), launched 03:12 UTC by `code/p3/launch3.sh` (jobs.jsonl lines, pids there; per-process logs results/p3/full/<variant>.log). Engine progress at 03:18 UTC: 3,000 of 15,247 calls (eng_fp), ~5.5 calls/s with all 13 processes running -> eng_fp ends ~03:55-04:05 UTC, eng_pace (slower) and the batch-1 HF variants later; whole run ~1 h expected. A helper (`bg E-0096 p3-finalize 3`, pid 737015, log process/helpers/E-0096-p3-finalize.log, ends by 06:17) waits for both end lines and runs `analyze3.py results/p3/full` -> **results/p3/full/p3_table.md** (sections A NLL per variant x trace x position bin with 512-token block bootstrap, B / B2 / B3 held K / V error per layer, per position, and between variants) and p3_summary.json. If the helper did not run: `source code/env.sh; python code/p3/analyze3.py results/p3/full`. Not yet done: reading the full table into this section (which switch closes the NLL gap at 8-16K tokens), the output examples.
+
+### 3. Which earlier results used the HF path (from each experiment's code)
+- **E-0090**: all arms HF generate (`hybrid90.py`, batch 50, left padded). fp = BF16 + fp32 state (a0). kv4 / kv3 / kv2 and the phase-B spec arms = W4 AWQ-only + KIVI (e61) + **PACE48** state (a4).
+- **p1 (E-0096 code/p1)**: HF path = hybrid90 with the awqclipstd weights; kv4 = W4 + KIVI4 + **PACE48**.
+- **E-0095**: HF generate (`gsm95.py`, arms95 = arms68 a0 runtime), weights only: no KIVI, no PACE (KV and state BF16 / native). The state and KV pieces above do not apply.
+- **E-0091**: the reported hybrid arms are engine rows: fp = hyb93b.Engine (`run91hf.py`, lane10), W4 arms = engine93hq (`run91hq.py`, lane11: kv4 / kv3 fp32 state, kv2p PACE48). The HF path (`hybrid91.py`, `run5h.py`, PACE48 on kv arms) ran only in the smoke `E-0091-smoke-hybrid-g3` and the r5 rows, which the E-0091 report lists as discarded.
+- **E-0096 main table**: engine; kv4 / kv3 fp32 state, kv2p PACE48; fp hyb93b.
+So every E-0090 / p1 "W4 + KVb" number includes PACE48 state quantization, and E-0096 kv4 / kv3 and p2 kv4norot do not.
+
+Status of p3: **running** (E-0096-p3-a, E-0096-p3-b; analysis by the p3-finalize helper). Cost so far: smoke ~0.1 GPU-h; full run ~2 x 1 h = ~2 GPU-h expected (cap 4).
+
+## Cleanup (p3 call)
+Deleted: nothing yet. Left on purpose: results/p3/smoke/ and results/p3/smoke2/ (cited by smoke.md, 2.1 MB + 0.4 MB), the running jobs' results/p3/full/, the p3-finalize helper (needed to write the table).
+- 2026-12-11 exec_p3: wrote code/p3/{tf3.py, analyze3.py, lane3.sh, launch3.sh, finalize3.sh}, results/p3/{smoke.md, smoke/, smoke2/}, results/logs/E-0096-p3*.log, jobs.jsonl lines, this section; ran smoke jobs E-0096-p3smoke-a/-b/smoke2 (GPUs 2, 4), launched E-0096-p3-a/-b, started helper E-0096/p3-finalize. Outside experiments/E-0096: process/helpers.txt and process/helpers/E-0096-p3-finalize.log (written by kit.sh bg).
