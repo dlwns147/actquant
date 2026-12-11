@@ -34,3 +34,4 @@
 3. E-0097: score when all arms x 400 end; audit.
 4. Next gated candidate: pressure-aware KV-only scheduler, state fp32, vs ElasticKV / StateTier (Q-046 open line).
 - PI stopped 2026-12-11 12:10 UTC (D-063): no watcher armed, no call running.
+- Arriving (PROCESS.md "Moving"): on gsai-login-2 pull the template clone and this repo (rloop-records), run `bash hooks/session-start.sh .`, then continue RESEARCH.md Now. watch.py there will show the gs15 runs as `away`: bring each end line over (commit + push from gs15, pull) and `--ok` it.

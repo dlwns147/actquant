@@ -1,0 +1,7 @@
+START 1796972905 163f1ef530de GPUS=4
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/run97m.py", line 24, in <module>
+    PK = json.load(open(a.pick)) if a.pick else None   # exec_7: arm pick = per-layer (K, V) widths from the pick file; arm pg = progressive KV4->KV2 with s from the pick file (prompt reservation 1,414 as in the memory function)
+                   ^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/picks/Tc_Tc_2_knap.json'
+EXIT 1 1796972909

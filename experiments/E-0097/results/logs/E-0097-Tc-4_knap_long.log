@@ -43,3 +43,89 @@ START 1796970950 163f1ef530de GPUS=1
 [e93h] calls 48000 5155s
 [e93h] calls 49500 5306s
 [e93h] calls 51000 5461s
+[e93h] calls 52500 5620s
+[e93h] calls 54000 5774s
+[e93h] calls 55500 5933s
+[e93h] calls 57000 6092s
+[e93h] calls 58500 6245s
+[e93h] calls 60000 6400s
+[e93h] calls 61500 6554s
+[e93h] calls 63000 6710s
+[e93h] calls 64500 6856s
+[e93h] calls 66000 7001s
+[e93h] calls 67500 7145s
+[e93h] calls 69000 7288s
+[e93h] calls 70500 7432s
+[e93h] calls 72000 7576s
+[e93h] calls 73500 7718s
+[e93h] calls 75000 7861s
+[e93h] calls 76500 8003s
+[e93h] calls 78000 8145s
+[e93h] calls 79500 8286s
+[e93h] calls 81000 8427s
+[e93h] calls 82500 8567s
+[e93h] calls 84000 8708s
+[e93h] calls 85500 8848s
+[e93h] calls 87000 8988s
+[e93h] calls 88500 9128s
+[e93h] calls 90000 9266s
+[e93h] calls 91500 9405s
+[e93h] calls 93000 9542s
+[e93h] calls 94500 9679s
+[e93h] calls 96000 9818s
+[e93h] calls 97500 9965s
+[e93h] calls 99000 10106s
+[e93h] calls 100500 10242s
+[e93h] calls 102000 10378s
+[e93h] calls 103500 10514s
+[e93h] calls 105000 10650s
+[e93h] calls 106500 10785s
+[e93h] calls 108000 10920s
+[e93h] calls 109500 11055s
+[e93h] calls 111000 11191s
+[e93h] calls 112500 11326s
+[e93h] calls 114000 11460s
+[e93h] calls 115500 11593s
+[e93h] calls 117000 11726s
+[e93h] calls 118500 11859s
+[e93h] calls 120000 11992s
+[e93h] calls 121500 12188s
+[e93h] calls 123000 12320s
+[e93h] calls 124500 12452s
+[e93h] calls 126000 12584s
+[e93h] calls 127500 12716s
+[e93h] calls 129000 12848s
+[e93h] calls 130500 12980s
+[e93h] calls 132000 13112s
+[e93h] calls 133500 13243s
+[e93h] calls 135000 13375s
+[e93h] calls 136500 13507s
+[e93h] calls 138000 13638s
+[e93h] calls 139500 13769s
+[e93h] calls 141000 13900s
+[e93h] calls 142500 14031s
+[e93h] calls 144000 14162s
+[e93h] calls 145500 14293s
+[e93h] calls 147000 14423s
+[e93h] calls 148500 14553s
+[e96-pick] B=192 n=200 18221s peak 58.3 GiB err=None
+[e96-pick] finished 18229s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 258.59it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:01, 259.23it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:01, 255.49it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 259.72it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 258.02it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 270.11it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 281.10it/s]Loading weights:  53%|█████▎    | 227/426 [00:00<00:00, 261.85it/s]Loading weights:  60%|█████▉    | 254/426 [00:00<00:00, 263.11it/s]Loading weights:  67%|██████▋   | 286/426 [00:01<00:00, 276.12it/s]Loading weights:  74%|███████▎  | 314/426 [00:01<00:00, 258.10it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 265.08it/s]Loading weights:  87%|████████▋ | 372/426 [00:01<00:00, 259.00it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 260.63it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 263.77it/s]
+[e96-pick] ready 8s model 2.99 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 200
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 1500 177s
+[e93h] calls 3000 337s
+[e93h] calls 4500 497s
+[e93h] calls 6000 658s
+[e93h] calls 7500 818s
+[e93h] calls 9000 979s
+[e93h] calls 10500 1140s
+[e93h] calls 12000 1300s
+[e93h] calls 13500 1462s

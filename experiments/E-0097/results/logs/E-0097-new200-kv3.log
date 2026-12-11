@@ -130,3 +130,18 @@ START 1796955755 163f1ef530de GPUS=7
 [e93h] calls 181500 20424s
 [e93h] calls 183000 20583s
 [e93h] calls 184500 20740s
+[e93h] calls 186000 20900s
+[e93h] calls 187500 21060s
+[e93h] calls 189000 21219s
+[e93h] calls 190500 21377s
+[e93h] calls 192000 21536s
+[e93h] calls 193500 21696s
+[e93h] calls 195000 21854s
+[e93h] calls 196500 22010s
+[e93h] calls 198000 22158s
+[e93h] calls 199500 22303s
+[e93h] calls 201000 22448s
+[e93h] calls 201500 22497s
+[e96-kv3] B=192 n=200 22501s peak 62.4 GiB err=None
+[e96-kv3] finished 22509s
+EXIT 0 1796978270

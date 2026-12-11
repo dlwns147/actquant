@@ -1,0 +1,136 @@
+START 1796972968 163f1ef530de GPUS=4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 29/426 [00:00<00:01, 288.92it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 289.08it/s]Loading weights:  20%|██        | 87/426 [00:00<00:01, 271.28it/s]Loading weights:  27%|██▋       | 115/426 [00:00<00:01, 244.87it/s]Loading weights:  33%|███▎      | 140/426 [00:00<00:01, 245.73it/s]Loading weights:  39%|███▊      | 165/426 [00:00<00:01, 232.31it/s]Loading weights:  44%|████▍     | 189/426 [00:00<00:01, 232.25it/s]Loading weights:  50%|█████     | 213/426 [00:00<00:00, 229.07it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 233.59it/s]Loading weights:  62%|██████▏   | 265/426 [00:01<00:00, 234.46it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 242.96it/s]Loading weights:  74%|███████▍  | 317/426 [00:01<00:00, 240.05it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 247.87it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 235.68it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 236.48it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 236.54it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 242.75it/s]
+[e96-pick] ready 7s model 2.99 GiB wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} items 200
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e93h] calls 1500 176s
+[e93h] calls 3000 337s
+[e93h] calls 4500 497s
+[e93h] calls 6000 657s
+[e93h] calls 7500 818s
+[e93h] calls 9000 980s
+[e93h] calls 10500 1142s
+[e93h] calls 12000 1303s
+[e93h] calls 13500 1464s
+[e93h] calls 15000 1624s
+[e93h] calls 16500 1784s
+[e93h] calls 18000 1944s
+[e93h] calls 19500 2102s
+[e93h] calls 21000 2261s
+[e93h] calls 22500 2418s
+[e93h] calls 24000 2575s
+[e93h] calls 25500 2730s
+[e93h] calls 27000 2885s
+[e93h] calls 28500 3039s
+[e93h] calls 30000 3192s
+[e93h] calls 31500 3344s
+[e93h] calls 33000 3496s
+[e93h] calls 34500 3647s
+[e93h] calls 36000 3798s
+[e93h] calls 37500 3948s
+[e93h] calls 39000 4098s
+[e93h] calls 40500 4247s
+[e93h] calls 42000 4396s
+[e93h] calls 43500 4544s
+[e93h] calls 45000 4693s
+[e93h] calls 46500 4840s
+[e93h] calls 48000 4986s
+[e93h] calls 49500 5131s
+[e93h] calls 51000 5275s
+[e93h] calls 52500 5419s
+[e93h] calls 54000 5563s
+[e93h] calls 55500 5707s
+[e93h] calls 57000 5851s
+[e93h] calls 58500 5995s
+[e93h] calls 60000 6138s
+[e93h] calls 61500 6281s
+[e93h] calls 63000 6424s
+[e93h] calls 64500 6567s
+[e93h] calls 66000 6710s
+[e93h] calls 67500 6852s
+[e93h] calls 69000 6995s
+[e93h] calls 70500 7137s
+[e93h] calls 72000 7279s
+[e93h] calls 73500 7421s
+[e93h] calls 75000 7563s
+[e93h] calls 76500 7704s
+[e93h] calls 78000 7846s
+[e93h] calls 79500 7987s
+[e93h] calls 81000 8129s
+[e93h] calls 82500 8270s
+[e93h] calls 84000 8411s
+[e93h] calls 85500 8552s
+[e93h] calls 87000 8693s
+[e93h] calls 88500 8833s
+[e93h] calls 90000 8974s
+[e93h] calls 91500 9114s
+[e93h] calls 93000 9255s
+[e93h] calls 94500 9395s
+[e93h] calls 96000 9535s
+[e93h] calls 97500 9675s
+[e93h] calls 99000 9814s
+[e93h] calls 100500 9952s
+[e93h] calls 102000 10092s
+[e93h] calls 103500 10233s
+[e93h] calls 105000 10371s
+[e93h] calls 106500 10509s
+[e93h] calls 108000 10647s
+[e93h] calls 109500 10785s
+[e93h] calls 111000 10921s
+[e93h] calls 112500 11058s
+[e93h] calls 114000 11195s
+[e93h] calls 115500 11331s
+[e93h] calls 117000 11468s
+[e93h] calls 118500 11604s
+[e93h] calls 120000 11741s
+[e93h] calls 121500 11877s
+[e93h] calls 123000 12013s
+[e93h] calls 124500 12149s
+[e93h] calls 126000 12285s
+[e93h] calls 127500 12421s
+[e93h] calls 129000 12556s
+[e93h] calls 130500 12691s
+[e93h] calls 132000 12825s
+[e93h] calls 133500 12959s
+[e93h] calls 135000 13093s
+[e93h] calls 136500 13227s
+[e93h] calls 138000 13360s
+[e93h] calls 139500 13494s
+[e93h] calls 141000 13627s
+[e93h] calls 142500 13760s
+Terminated
+EXIT 143 1796986790
+[e93h] calls 144000 13892s
+[e93h] calls 145500 14024s
+[e93h] calls 147000 14156s
+[e93h] calls 148500 14287s
+[e93h] calls 150000 14418s
+[e93h] calls 151500 14549s
+[e93h] calls 153000 14680s
+[e93h] calls 154500 14810s
+[e93h] calls 156000 14940s
+[e93h] calls 157500 15070s
+[e93h] calls 159000 15199s
+[e93h] calls 160500 15329s
+[e93h] calls 162000 15458s
+[e93h] calls 163500 15588s
+[e93h] calls 165000 15717s
+[e93h] calls 166500 15846s
+[e93h] calls 168000 15975s
+[e93h] calls 169500 16104s
+[e93h] calls 171000 16233s
+[e93h] calls 172500 16362s
+[e93h] calls 174000 16491s
+[e93h] calls 175500 16619s
+[e93h] calls 177000 16747s
+[e93h] calls 178500 16875s
+[e93h] calls 180000 17002s
+[e93h] calls 181500 17130s
+[e93h] calls 183000 17257s
+[e93h] calls 184500 17384s
+[e93h] calls 186000 17511s
+[e93h] calls 187500 17637s
