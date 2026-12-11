@@ -8,3 +8,7 @@ QEFT CUDA kernel extension is not installed.
 [awq_table] FP16 master (12.9 GB) on GPU
 pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 36it [00:00, 941.34it/s]
 dense_fp_a100 {'model': 'dense', 'arm': 'fp', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 10.214189291000366, 'model_gib': 15.287732124328613, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+B1 done 409.469358921051
+maxB done 462.4188663959503 {'B': 13, 'first_diff': [None, None, None, None, None, None, None, None], 'identical': 8}
+tmax {'short4096': 8, 'full34816': 8, 'TL40960': 8}
+SANITY {"B1_vs_maxB": {"B": 13, "first_diff": [null, null, null, null, null, null, null, null], "identical": 8}, "tmax": {"short4096": {"first_diff_vs_full34816": [null, null, null, null, null, null, null, null], "identical": 8}, "full34816": {"first_diff_vs_full34816": [null, null, null, null, null, null, null, null], "identical": 8}, "TL40960": {"first_diff_vs_full34816": [null, null, null, null, null, null, null, null], "identical": 8}}, "b1_vs_b8_same_buffer": {"identical": 8}, "storage": null}

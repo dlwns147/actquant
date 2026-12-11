@@ -612,3 +612,5 @@ Pools (manifest.md): {"lcb_v6": {"n": 175, "first": "2025-01-04", "last": "2025-
 
 LOCKED-FOR-LAUNCH (PI 12-12 04:4x, D-074): when exec_3's fixes pass (LongBench v2 two-call counts, scorer gold tests,
 Tmax-fix sanity), launch the screen immediately (long-input cells first) on Slurm (dense) and gs15 / RTXPro6000 (hybrid).
+- PI 12-12 04:5x (D-076): the LOCKED-FOR-LAUNCH note above is WITHDRAWN: E-0099 runs only when E-0100 needs it. exec_3's
+  fixes are kept; no screen launch.

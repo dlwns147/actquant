@@ -1,0 +1,110 @@
+{
+ "model": "dense",
+ "arm": "fp",
+ "tag": "a100",
+ "ntok": 1024,
+ "ntest": 8,
+ "bmax": 13,
+ "tref": 34816,
+ "info": {
+  "model": "dense",
+  "arm": "fp",
+  "tag": "a100",
+  "attn": "sdpa",
+  "load_s": 10.214189291000366,
+  "model_gib": 15.287732124328613,
+  "total_gib": 79.2724609375,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+ },
+ "attn": "sdpa",
+ "items": [
+  "math|3580",
+  "math|3984",
+  "math|1377",
+  "math|3835",
+  "math|4588",
+  "math|1698",
+  "math|3222",
+  "math|3269"
+ ],
+ "len_tokens": [
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024,
+  1024
+ ],
+ "ended_early": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "B1_vs_maxB": {
+  "B": 13,
+  "first_diff": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "identical": 8
+ },
+ "tmax": {
+  "short4096": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  },
+  "full34816": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  },
+  "TL40960": {
+   "first_diff_vs_full34816": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identical": 8
+  }
+ },
+ "b1_vs_b8_same_buffer": {
+  "identical": 8
+ },
+ "wall_s": 619.4881925582886,
+ "peak_gib": 77.53633546829224
+}
