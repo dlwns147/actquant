@@ -3,7 +3,7 @@
 Updated: 2026-12-10 11:35
 
 ## Now
-- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice: scouts/261211-0610-goal-baselines.md. E-0098 LOCKED (C-0164) after review_4; next: engineering calls for published baselines (A2-A6, S1-S4); A0 run E-0098-A0-w4fp GPU 6 (exec_1 done). KEY (p5): KIVI-4 adds ~0 teacher-forced over W4 -> FP-KV4 gap may be the weights; E-0098 exec_1 runs anchor A0 = W4 + fp KV + fp32 state on 400 items (GPU 6) -> attribution first. E-0097: tier Tc (Q-045); picks all distinct; arm 4 GPU 1, arm 2 GPU 4 running; arms 3 / 6 to launch as GPUs free: `bash experiments/E-0097/code/launch_arm.sh <pickkey> <gpu>`.
+- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice: scouts/261211-0610-goal-baselines.md. E-0098 LOCKED (C-0164) after review_4; exec_2 RUNNING (CPU ports A2-A6, S4 + calib freeze script; GPU steps reported as Needs GPU); A0 run E-0098-A0-w4fp GPU 6 (exec_1 done). KEY (p5): KIVI-4 adds ~0 teacher-forced over W4 -> FP-KV4 gap may be the weights; E-0098 exec_1 runs anchor A0 = W4 + fp KV + fp32 state on 400 items (GPU 6) -> attribution first. E-0097: tier Tc (Q-045); picks all distinct; arm 4 GPU 1, arm 2 GPU 4 running; arms 3 / 6 to launch as GPUs free: `bash experiments/E-0097/code/launch_arm.sh <pickkey> <gpu>`.
 - Method: kit 78d8888 (effort medium; executor sonnet default).
   Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
