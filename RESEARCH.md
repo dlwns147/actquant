@@ -6,7 +6,7 @@ Updated: 2026-12-10 11:35
 - GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice: scouts/261211-0610-goal-baselines.md. E-0098 LOCKED (C-0164) after review_4; exec_2 RUNNING (CPU ports A2-A6, S4 + calib freeze script; GPU steps reported as Needs GPU); A0 run E-0098-A0-w4fp GPU 6 (exec_1 done). KEY (p5): KIVI-4 adds ~0 teacher-forced over W4 -> FP-KV4 gap may be the weights; E-0098 exec_1 runs anchor A0 = W4 + fp KV + fp32 state on 400 items (GPU 6) -> attribution first. E-0097: tier Tc (Q-045); picks all distinct; arm 4 GPU 1, arm 2 GPU 4 running; arm 3 GPU 2 (07:21); arm 6 to launch on next free GPU; E-0096 p4-s0 done, p4-s1 GPU 3 -> code/p4/analyze.py call: `bash experiments/E-0097/code/launch_arm.sh <pickkey> <gpu>`.
 - Method: kit 78d8888 (effort medium; executor sonnet default).
   Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
-  RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
+  RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. No pid-chained jobs.
 - User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015; Q-018: at least half of freed lanes go to dense; PI-17 and PI-17r rejected, no dense run yet). Primary eval = long input + long output (user 12-10); T-1 per-benchmark score; hybrid baselines =
   related work; Korean replies; checks <= 30 min; never wait for the user.
 - T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
