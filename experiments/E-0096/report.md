@@ -45,3 +45,27 @@ Question: isolate weights vs rotation. Arm = W4 awqclipstd (E-0095 Qwen3.5-4B bu
 - Analyzer check on existing data: E-0090 kv4 reproduces acc 65.5, cap rate 32.0 (200 items). p1 numbers: pending.
 Status of p1: running (no results yet).
 - 2026-12-10 exec_p1: wrote code/p1/*, results/logs/E-0096-p1*.log, jobs.jsonl lines, this section; smoke done, full run launched. Nothing outside experiments/E-0096 changed except /SSD/actquant_rloop/E-0096/p1/ (smoke + raw rows). Smoke rows left on purpose (cited above, small).
+
+## Probe p2 (descriptive, NOT part of the locked verdict; prereg untouched)
+Question: p1 kv4 (HF path, no rotation) vs E96 kv4 (engine, rotation) mixes path and rotation. Arm **kv4norot** = E-0096's kv4 arm (same items, sampler, seeds, cap 32,768, scorer, engine93hq.EnginePKQ, W4 packed awqclipstd, graph off) with the Hadamard rotation off.
+- Switch: engine93hq has none; `code/p2/norot.py` replaces `hyb93hp.hadamard` by the identity (the only source of the rotation: `rot()`, `EnginePK.attend`, `EnginePKQ.attend`, `PKSliceQ.join` all call it), so rot(x) = x bitwise, q@I = q, o@I^T = o. `code/p2/run96p2.py` = copy of run96.py (kv4 only) with `import norot` and `--shard k/n`; diff against run96.py is 3 lines (see file). E-0093 / run96.py untouched.
+- K/V check (`code/p2/check_kv.py`, `results/p2/check_kv.json`, GPU 2, 2 prompts, first and last attention layer, prefill-join path and 96 decode steps through the ring pack path): stored 4-bit codes vs e61.fq_asym-style min-max RTN codes of the raw unrotated K (groups of 32 tokens per channel) and V (32 channels per token), recomputed independently: **0 mismatches in 131,072 + 131,072 (row 0) and 98,304 + 98,304 (row 1) codes per layer; dequantised K/V bitwise equal to fq_asym output (max abs diff 0.0)**; rot(x)==x bitwise: True.
+- Smoke: run `E-0096-p2smoke` (GPU 2, 2 items, cap 512), rc 0, 2 rows, peak 5.2 GiB (rows /SSD/actquant_rloop/E-0096/p2/smoke).
+- Full run launched (shards by item position j%2; B from memory, resume-safe by item id, `timeout 10800` each = cap 6 GPU-h): **E-0096-p2-s0 (GPU 2)** and **E-0096-p2-s1 (GPU 4)**, logs results/logs/E-0096-p2-s{0,1}.log, rows -> /SSD/actquant_rloop/E-0096/p2/raw/kv4_s{0,1}.jsonl (rows are written as items finish). Both were running at the end of this call; I did not wait. Rerun the same `code/p2/launch.sh` command per shard to resume (job.sh refuses a busy GPU; launch.sh itself re-launches both).
+- To finish: `source code/env.sh; python code/p2/analyze.py` (writes results/p2/p2_table.md; uses only items finished in every kv4-family arm that has rows, prints n; E96 kv4 had 154 / 200 rows at the last run, so numbers below on it are early-finisher biased).
+
+### Part 2: fp, E96 engine vs E90 HF generate (CPU, 200 common items; results/p2/p2_table.md)
+| arm | acc | cap rate | mean tokens |
+|---|---|---|---|
+| E90 fp (HF generate, batch 50, left padded) | 87.0 | 9.5 | 12522 |
+| E96 fp (batch-invariant engine) | 87.5 | 9.0 | 12858 |
+Paired E96 - E90: acc +0.5 [-3.5, +5.0], cap -0.5 [-4.5, +3.5], tokens +336 [-484, +1167]. Identical full sequences 1 / 200; first differing token median 198 (10% 37, 90% 604) (BF16 numerics differ, so the sampled paths diverge early); correctness differs on 19 items (10 vs 9). No path effect at fp on the score.
+Same sampler / temperature / seeds: yes. E-0090 hybrid90.py:77 `rec = SeededSampler([x['idx'] for x in batch])`, applied as the last logits processor at hybrid90.py:89 (`do_sample=False`, the processor forces the drawn token); E-0068 sampler.py:20-21 `SEED_BASE = 64000`, `TEMP, TOPK, TOPP, MINP = 1.0, 20, 0.95, 0.0`, :52 per-item `torch.Generator().manual_seed(SEED_BASE + i)`, :62-68 reference warpers, softmax, float64 uniform, `inverse_cdf`. E-0096 run96.py: `gen=torch.Generator().manual_seed(SEED_BASE + int(x['idx']))`, `reference_warpers()`, `torch.rand(1, generator=g, dtype=torch.float64)`, `inverse_cdf` (run96.py `choose`), imported from the same sampler.py. Differences: HF is batch 50 left-padded with one prompt-padded forward; the engine is batch-invariant with a batch-1 prefill; stop handling (HF truncates at <|im_end|> after the batch ends; engine stops the item), the same cap.
+
+### Part 1/3 results so far (kv4 family, common items n = 154; kv4norot has no rows yet)
+p1 - E90 (weights): acc -6.5 [-13.6, +0.6], tokens +1605; E96 kv4 - p1 (path + rotation): acc +23.4 [+16.9, +29.9], cap -22.7 [-29.2, -16.2] (n = 154, biased to E96's early finishers). The path-only and rotation-only contrasts need kv4norot.
+Status of p2: **running** (run ids E-0096-p2-s0, E-0096-p2-s1). Code hash (code/ now, no .pyc): 9d11e599b9243da6.
+
+## Cleanup (p2 call)
+Deleted: nothing. Left on purpose: /SSD/actquant_rloop/E-0096/p2/smoke (36 KB, cited), results/p2/check_kv.log / .json (cited).
+- 2026-12-11 exec_p2: wrote code/p2/{norot.py,run96p2.py,check_kv.py,launch.sh,analyze.py}, results/p2/*, results/logs/E-0096-p2smoke.log, E-0096-p2-s{0,1}.log, jobs.jsonl lines, this section; launched E-0096-p2-s0/-s1 on GPUs 2 and 4. Nothing outside experiments/E-0096 changed except /SSD/actquant_rloop/E-0096/p2/ (smoke + raw rows).
