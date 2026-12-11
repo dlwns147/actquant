@@ -37,4 +37,12 @@ if not listing:
     if not os.path.exists(out):
         with tarfile.open(f'{D}/longproc_data/repo.tar.gz') as t: t.extractall(out + '.tmp', filter='data')
         os.rename(out + '.tmp/' + os.listdir(out + '.tmp')[0], out); os.rmdir(out + '.tmp')
+    for name, repo, files in (('longbench_v2_code', 'THUDM/LongBench', ['pred.py', 'prompts/0shot_cot.txt', 'prompts/0shot_cot_ans.txt', 'prompts/0shot.txt']),
+                              ('livecodebench_code', 'LiveCodeBench/LiveCodeBench', ['lcb_runner/evaluation/testing_util.py', 'lcb_runner/evaluation/compute_code_generation_metrics.py', 'lcb_runner/prompts/code_generation.py', 'lcb_runner/utils/extraction_utils.py']),
+                              ('zeroeval_code', 'WildEval/ZeroEval', ['src/evaluation/zebra_grid_eval.py', 'src/evaluation/eval_utils.py', 'src/templates/ZEBRA_GRID.py'])):
+        try: r2 = js(f'https://api.github.com/repos/{repo}/commits/main')['sha']
+        except Exception as e: print('FAIL', name, repr(e)); continue
+        for p in files:
+            try: save(name, p, f'https://raw.githubusercontent.com/{repo}/{r2}/{p}', r2, 'github:' + repo)
+            except Exception as e: print('FAIL', name, p, repr(e))
     json.dump(rec, open(f'{X}/results/probes/data_sources.json', 'w'), indent=1); print('ok longproc', rev)
