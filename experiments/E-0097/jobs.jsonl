@@ -112,3 +112,4 @@
 {"run_id": "E-0097-Tc-6_progressive", "event": "end", "status": "done", "rc": 0, "start": 1796974468, "end": 1797003525}
 {"run_id": "E-0097-Tc-3-new200", "event": "end", "status": "done", "rc": 0, "start": 1796985733, "end": 1797003752}
 {"run_id": "E-0097-Tc-2-new200", "event": "end", "status": "done", "rc": 0, "start": 1796986791, "end": 1797004445}
+{"run_id": "E-0097-Tc-4_knap_long", "event": "end", "status": "done", "rc": 0, "start": 1796970950, "end": 1797007830}

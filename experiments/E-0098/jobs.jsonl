@@ -138,3 +138,4 @@
 {"run_id": "E-0098-s2-shard1", "event": "submitted", "pid": 873825, "host": "163f1ef530de"}
 {"run_id": "E-0098-s2-shard2", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T16:45:59+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-s2-shard2.log", "cmd": "python $E98/code/freeze98s.py --rows s2 --batch-rows 16 --merge $E98/results/freeze,$E98/results/freeze_a6 --out $E98/results/freeze_s2 --shard 2/3", "code_rev": "7d030a3afd776eac", "status": "running"}
 {"run_id": "E-0098-s2-shard2", "event": "submitted", "pid": 873917, "host": "163f1ef530de"}
+{"run_id": "E-0098-s3", "event": "end", "status": "done", "rc": 0, "start": 1796992372, "end": 1797007999}
