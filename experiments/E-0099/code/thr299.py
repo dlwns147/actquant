@@ -119,7 +119,7 @@ def maxB(Tmax, big, small, kind, tcap):
         for B in (32, 64, 96, 128):
             if not trial(B)[0]: break
             best = B
-        assert best, 'OOM with 32 rows'
+        if not best: return 0, None
     else:
         ok, p1 = trial(1); assert ok, 'OOM at B 1'
         best, pb, fail = 1, p1, 129; nxt = 4
@@ -153,7 +153,12 @@ elif a.smoke:
     oom, r = attempt(2, TL, long_src, 8); log(dict(kind='smoke_li', **r)); assert not oom
     BL = BO = 2
 else:
-    BL, r = maxB(TL, long_src[:8], math_src, 'li', 48); log(dict(kind='max_li', **r))
+    BL, r = maxB(TL, long_src[:8], math_src, 'li', 48)
+    if not BL:
+        log(dict(kind='li_infeasible', Tmax=TL, note='32 rows + prefill of the longest prompt do not fit; fallback Tmax 33280, longer lbv2 items left out'))
+        TL = 33280; long_src = [p for p in long_src if len(p[1]) <= TL - 1024]
+        BL, r = maxB(TL, long_src[:8], math_src, 'li', 48); assert BL, 'no fit at 33280'
+    log(dict(kind='max_li', **r))
     BO, r = maxB(TO, math_src, math_src, 'lo', 200); log(dict(kind='max_lo', **r))
     if BO != 16:
         oom, r16 = attempt(min(16, BO), TO, math_src, 200); log(dict(kind='ref_lo', **r16))
@@ -172,7 +177,7 @@ if chk:
 for b in a.blocks.split(','):
     cnt = BLOCKS[b]
     xs = []
-    for t, n in cnt.items(): xs += pool(t)[-(1 if a.smoke else n):]
+    for t, n in cnt.items(): xs += [x for x in pool(t) if x['n_in'] + x['cap'] <= TL][-(1 if a.smoke else n):]
     for i, x in enumerate(xs): x['idx'] = i
     got = {}; nl = b in ('he_rag', 'he_rricl'); st = NL if nl else stops
     def rec(x, g, mg, lp, en, sp, sd):

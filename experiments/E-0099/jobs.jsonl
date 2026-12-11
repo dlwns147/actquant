@@ -114,3 +114,7 @@
 {"run_id": "E-0099-x2-li-hybrid2", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "ghost_x2", "event": "submitted", "job_id": "1754445", "host": "gsai-login-2", "note": "container cleanup after scancel of 1754275"}
 {"run_id": "E-0099-x2-li-dense-a100", "event": "started", "node": "n114", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-x2-helmet3", "event": "end", "status": "failed", "note": "cancelled by exec_2: 600 questions x 6 depth variants too slow; resubmitted with 200 questions"}
+{"run_id": "E-0099-x2-helmet4", "exp": "E-0099", "event": "launch", "launched": "2026-12-12T00:25:01+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0099/results/logs/E-0099-x2-helmet4.log", "cmd": "source ../E-0098/code/env.sh && python3 -u code/helmet99.py", "code_rev": "95aa86931b087b06", "status": "running"}
+{"run_id": "E-0099-x2-helmet4", "event": "submitted", "job_id": "1754482", "host": "gsai-login-2"}
+{"run_id": "E-0099-x2-helmet4", "event": "started", "node": "n1", "gpu_type": "none"}

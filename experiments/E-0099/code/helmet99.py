@@ -81,7 +81,7 @@ def ld(name, *a, **k):
         out = {x: d[x] for x in d}; out['train'] = Rows(d['train']); return out
     return d
 HD.load_dataset = ld
-N = 600   # per task (screen <= 200 + judge >= 2x); ICL test items by HELMET's own balanced sampler
+N = 600   # ICL / LongQA items; RAG and re-rank: 200 questions by HELMET's sampler, every gold-depth variant kept
 TASKS = {}
 for t, (name, f, demo) in RAG.items(): TASKS[t] = dict(name=name, path=f'{D}/data/kilt/{f}.jsonl', demo=f'{D}/data/kilt/{demo}.jsonl', shots=2, gen=20, nl=True, chat=False, metric='substring_exact_match', group='rag')
 TASKS['msmarco'] = dict(name='msmarco_rerank_psg', path=f'{D}/data/msmarco/test_reranking_data_k285_dep3.jsonl', demo=f'{D}/data/msmarco/test_reranking_data_k10_dep3.jsonl', shots=2, gen=200, nl=True, chat=False, metric='NDCG@10', group='rerank')
@@ -109,10 +109,10 @@ os.makedirs(OUT, exist_ok=True)
 for t, c in TASKS.items():
     try:
         random.seed(42)
-        args = types.SimpleNamespace(max_test_samples=N, shots=c['shots'], seed=42)
+        args = types.SimpleNamespace(max_test_samples=200 if c['group'] in ('rag', 'rerank') else N, shots=c['shots'], seed=42)
         d = HD.load_data(args, c['name'], c.get('path'), c.get('demo'))
         ds = d['data']
-        if len(ds) > N: ds = ds.select(random.Random(99099).sample(range(len(ds)), N))
+        if len(ds) > N and c['group'] not in ('rag', 'rerank'): ds = ds.select(random.Random(99099).sample(range(len(ds)), N))
         rows = list(ds)
         for m, tok in toks.items():
             out, seen = [], collections.Counter()

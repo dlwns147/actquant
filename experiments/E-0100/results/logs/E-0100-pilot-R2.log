@@ -42,3 +42,32 @@ ready 5s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
 [R2 t2048] slice 2 done {'prefill_s': 1.0236413478851318, 'decode_s': 168.97863745689392, 'steps': 4096, 'held_bytes_per_seq': 127526544.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
   [R2 t16384] step 0 0s
   [R2 t16384] step 500 24s
+  [R2 t16384] step 1000 47s
+  [R2 t16384] step 1500 71s
+  [R2 t16384] step 2000 94s
+  [R2 t16384] step 2500 118s
+  [R2 t16384] step 3000 142s
+  [R2 t16384] step 3500 165s
+  [R2 t16384] step 4000 189s
+[R2 t16384] slice 0 done {'prefill_s': 6.2046051025390625, 'decode_s': 193.13107633590698, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R2 t16384] step 0 0s
+  [R2 t16384] step 500 24s
+  [R2 t16384] step 1000 47s
+  [R2 t16384] step 1500 71s
+  [R2 t16384] step 2000 95s
+  [R2 t16384] step 2500 119s
+  [R2 t16384] step 3000 142s
+  [R2 t16384] step 3500 166s
+  [R2 t16384] step 4000 190s
+[R2 t16384] slice 1 done {'prefill_s': 6.1629087924957275, 'decode_s': 194.24093294143677, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R2 t16384] step 0 0s
+  [R2 t16384] step 500 24s
+  [R2 t16384] step 1000 47s
+  [R2 t16384] step 1500 71s
+  [R2 t16384] step 2000 95s
+  [R2 t16384] step 2500 118s
+  [R2 t16384] step 3000 142s
+  [R2 t16384] step 3500 165s
+  [R2 t16384] step 4000 189s
+[R2 t16384] slice 2 done {'prefill_s': 6.158131122589111, 'decode_s': 193.5591104030609, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+EXIT 0 1797003114
