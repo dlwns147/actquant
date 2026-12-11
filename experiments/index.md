@@ -100,3 +100,4 @@
 - E-0098 · running · E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3.5-4B long thinking … · per method, accuracy (and cap rate) on 400 MATH L3-5 items at the E-0097 decision tier Tc (equal measured
 - E-0099 · running · E-0099 — benchmark suite beyond MATH: long-input and long-output tasks that separate KV settings at… · per (model, task): FP accuracy and cap rate; the paired gaps FP - W4KV4, W4KV4 - W4KV3, W4KV3 - W4KV2,
 - E-0100 · running · E-0100 — does the cheaper component to demote per byte (recurrent state vs old KV) flip with sequen… · ESTIMAND MISSING
+- E-0101 · done (feasibility) · E-0101 — feasibility (PARK missing fact) for K1 of batch 261212-0303-R-G29-2553d1: can a source-spl… · ESTIMAND MISSING
