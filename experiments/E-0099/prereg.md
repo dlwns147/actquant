@@ -1,82 +1,80 @@
-# E-0099 — benchmark suite beyond MATH: long-input and long-output tasks that separate KV settings at fixed W4, dense Qwen3-8B and hybrid Qwen3.5-4B (measurement)
+# E-0099 — benchmark suite beyond MATH: long-input and long-output tasks where the KV width matters at fixed W4, dense Qwen3-8B and hybrid Qwen3.5-4B (measurement, revision 2)
 
-kind: measurement (task screen; no method claim). User 12-11: "벤치마크도 수학만 보는게 아니라 다양하게 보자고 했었는데? dense 의 경우 긴 입력 / 긴 출력 나눠서 봐야 하고" (G-21, G-26, G-27).
+kind: measurement (task screen; no method claim). User 12-11 (D-066 / D-067 / D-068 / D-069): the suite is not MATH only;
+long input and long output are chosen and reported separately per model; long output includes MATH, spread over output
+lengths with run time considered; long input = LongBench v2 + RULER hard + HELMET judge-free tasks.
+Revision 2 answers review_1 (7 blocking issues) with the probe facts of exec_1 / exec_2 (report.md, results/probes/).
 
 - Id: E-0099
-- Gap: every G-31 verdict so far (E-0089 / E-0094 dense, E-0090 / E-0097 / E-0098 hybrid) is MATH thinking: short input,
-  long output. The long-input regime (CHARTER 1.2: >= 16K input, G-25) has only E-0091's descriptive cells (n 16-80),
-  and no task other than MATH has been shown to separate W4+KV4 / KV3 / KV2 with a resolvable paired gap. A method
-  contest judged on MATH alone cannot claim "long-generation benchmarks" (CHARTER 1.1, 7).
-- Parent: E-0087 (stage-1 task choice: MATH kept; GPQA / AIME capped on 4B), E-0091 (html_to_tsv 2k and countdown 8k
-  cells, dense + hybrid, descriptive), E-0091 p3 (task lengths, results/probes/p3_tasks.md). This run widens E-0087's
-  screen to the G-27 list and gives each task the noise numbers a verdict needs.
-- Premises: E-0091 dense (engine93sp3 packed, fp16 / W4KV4 / W4KV2): html_to_tsv 2k n 16 .417 / .401 / .167;
-  countdown 8k n 72 .472 / .333 / .056 (cap .444 / .625 / .792). Hybrid FP html_to_tsv 2k n 20 .418, countdown 8k n 80
-  .525 (cap 50%). E-0087 / E-0090: hybrid MATH 32K FP 87.5, KV2 55.0. E-0093: dense engine93sw / hybrid engine93hq
-  packed paths batch-invariant bitwise at B 1/8/24 (exec_5 of E-0098 found a B 2 vs B 192 token split for the hybrid
-  engine: here every arm of one task runs at the same B and composition). None audited (measurements).
-- Strongest comparator: none (task screen). The arms are the uniform settings every later method must beat or explain.
-- Published reference numbers: per task, the benchmark's published FP number for the nearest model (Qwen3-8B /
-  Qwen3.5-4B thinking where reported; LongProc paper Table 2 for its tasks; LongBench v2 leaderboard; LiveCodeBench
-  v6 board); our FP row is compared to it with the setting difference written out. Not a reproduction criterion.
+- Gap: every G-31 verdict so far is MATH thinking (short input, long output); no other task has been shown to separate
+  KV widths at fixed W4 with a resolvable paired gap, and the long-input regime has only E-0091's descriptive cells.
+- Parent: E-0087 (MATH kept), E-0091 (html_to_tsv 2k, countdown 8k cells), exec_1 / exec_2 probes of this experiment.
+- Premises: E-0091 dense countdown 8k W4KV4 .333 vs W4KV2 .056 (n 72); E-0097 hybrid MATH 32K fp 85.2, uniform KV2 66.0;
+  E-0098 A0 (W4 + bf16 KV) vs KV3 / KV2 on 400 MATH: about -3 / -12.5 points. exec_2: packed engines batch-invariant,
+  token-identical across Tmax only after the softmax-length fix (applied to every engine used here, see Sanity).
+- Strongest comparator: none (task screen); the arms are the uniform settings every later method must beat.
+- Published reference numbers: per task, the benchmark's published FP number for the nearest model and setting
+  (LongProc Fig. 3, LongBench v2 board, LiveCodeBench board, ZebraLogic board, HELMET tables), reported next to our FP
+  row with the setting differences written out; not a reproduction criterion.
 - Gate lines: none (user-requested measurement).
-- Estimand: per (model, task): FP accuracy and cap rate; the paired gaps FP - W4KV4, W4KV4 - W4KV3, W4KV3 - W4KV2,
-  W4KV4 - W4KV2 with paired bootstrap 95% CI, and the discordance rate of each pair; GPU-s per item.
-- Hypothesis: long-output tasks with exact rule scorers (countdown, path_traversal, tom_tracking, travel_planning)
-  separate KV2 from KV4 as MATH does (E-0091 countdown: -.277 dense); long-input tasks separate them less at KV4 / KV3
-  and only through copy-fidelity failures (html_to_tsv: wrong cells copied).
-- Rival mechanism: the KV2 loss on long-output tasks is termination / looping (cap rate) rather than wrong content; then
-  accuracy-given-finish is flat across arms while cap rate carries the whole gap. Read by the finished / capped split.
-- Code change: new (task loaders and rule scorers for the tasks not yet in the repo; engine glue).
-- Inputs: LongProc data + scorers (github princeton-pli/LongProc; html_to_tsv 2k, path_traversal 2k, tom_tracking 8k,
-  countdown 8k, travel_planning 8k), LongBench v2 (THUDM/LongBench-v2, CoT setting), LooGLE longdep_qa (bigai-nlco/LooGLE),
-  LiveCodeBench v6 (175 problems, local test runner), ZebraLogic grid mode (sizes 5x5-6x6), AIME 2025; E-0091
-  probe files; dense engine93sw (E-0093 code) with the AWQ table W4 (G-13, Q-020 recipe); hybrid engine93hq (E-0093)
-  with W4 awqclipstd (E-0095). The executor downloads missing data once (utils/fetch_offline_data.py pattern) and
-  records sha256 of every data file.
-- Tasks and cells (input / output):
-  - Long input (>= 16K in, some output): LI1 LongProc html_to_tsv 2k (items with input >= 16K, gold ~1.6K out);
-    LI2 LongBench v2 CoT, items 16K-64K after the chat template (MC letter after <= 2K reasoning; Qwen3-8B context
-    32K, items over 32K - 3K are dropped for dense and recorded); LI3 LooGLE longdep_qa MC, items >= 16K.
-  - Long output (short input, output spread): LO1 path_traversal 2k (~1.4K), LO2 travel_planning 8k (~5.2K),
-    LO3 countdown 8k (~7.7K), LO4 tom_tracking 8k (~8.2K), LO5 LiveCodeBench v6 (thinking), LO6 ZebraLogic 5x5-6x6
-    (thinking), LO7 AIME 2025 (thinking, 30 items: report only, too few for a gap).
-  - Thinking mode for LI2, LO5-LO7 (cap 32,768 dense / 32,768 hybrid); LongProc tasks with the benchmark's own
-    generation length (3072 / 9216) and non-thinking, as LongProc specifies. Items are fixed by seed 99099, disjoint
-    from every item E-0087..E-0098 used.
-- Units: one item (one sampled generation per item with a per-item seed shared by all arms).
-- Units per arm: 100 per (model, task) cell (fewer where the task has fewer eligible items: LO7 30, LI1 dense = all
-  eligible >= 16K items up to 100).
-- Pairing: paired.
-- Arms (per model; W4 fixed as G-31): A_fp = BF16 weights + BF16 KV (+ fp32 state, hybrid); B4 = W4 + KIVI-4;
-  B3 = W4 + KIVI-3; B2 = W4 + KIVI-2 (all packed, Hadamard as E-0096; hybrid state fp32); B42 = W4 + progressive
-  KIVI 4->2 (E-0078 / engine93pg schedule). Hybrid runs use the reference GDN path unless exec_6 of E-0098 shows
-  flash-linear-attention matches it (then fla for every hybrid arm of this experiment, never mixed).
-- Scorer: each task's official rule scorer (LongProc evaluate per task; LongBench v2 letter match; LooGLE option
-  match; LiveCodeBench pass@1 on its tests in a sandboxed CPU job; ZebraLogic cell-exact puzzle accuracy; AIME integer
-  match). Capped generations score 0.
-- Breakdown: task, input-length bin (16-24K / 24-32K / > 32K for LI), output-length bin, finished vs capped,
-  difficulty / level field where the task has one, failure type (loop, format, wrong copy, wrong answer).
-- Recorded: per unit generated text, token counts, first-cap position, per-token top-1 / top-2 margin, entropy and
-  chosen-token log-prob (as E-0096), measured peak memory per job, GPU-s per item.
-- Sanity test: (1) each scorer on the benchmark's own gold outputs scores 1.0 (or its documented ceiling) on 20 items;
-  (2) dense A_fp on 8 items reproduces E-0091's html_to_tsv / countdown FP tokens bitwise where the item overlaps (else
-  the B1 vs B8 identity check on 8 items); (3) the packed B4 / B2 stored K/V equals fake quant (E-0093 acceptance) on
-  2 items per task.
-- Sample size: at n = 100 a paired tie with discordance d has 95% half-width 1.96 sqrt(d / 100): d = 0.20 -> 8.8 pts,
-  d = 0.10 -> 6.2 pts. The screen only has to find tasks whose FP - B2 gap is resolvable (E-0091 dense countdown -.277
-  at n 72; hybrid MATH +32.5) and to measure d for each pair, which sizes later verdict cells.
-- Test: paired bootstrap 95% CI (10k) per pair and cell; no Holm (descriptive), every interval reported.
-- Selection rule (registered, applied after all cells end; this is what the screen decides): a task is KEPT for the
-  G-31 method contests of a model when (a) A_fp cap rate <= 30%, (b) the FP - B2 gap has a 95% lower bound > 0, and
-  (c) the B4 - B2 discordance >= 10%. Per model the suite = all kept long-input tasks + all kept long-output tasks,
-  with at least one of each; if a regime keeps none, its task with the largest FP - B2 lower bound is kept and
-  labelled weak. The suite and each kept task's measured d go into process/frontier.md and the next preregs.
-- Threshold basis: 30% cap = E-0087's GPQA / AIME exclusion level; 10% discordance = the level at which n = 400 resolves
-  a 5-pt difference (E-0098 sample-size note).
-- Budget: <= 64 GPU-h (experiment cap): dense ~35 GPU-h (10 cells x 5 arms x 100 items), hybrid ~25 GPU-h; executor
-  $ cap 40. Shards by item block; all arms of one (model, task, block) in ONE job so they share GPU type and batch.
-- Where: dense on Slurm A100-80GB / H200 / H200-ZT / B200-ZT / RTXPro6000 (D-064; one GPU type per (task, block)
-  job; recorded); hybrid on gs15 free GPUs, then Slurm RTXPro6000 (E-0098 exec_5: H200 does not reproduce hybrid).
-- Actions: the selection rule's output is the benchmark suite of every later G-31 contest (dense and hybrid); a model
-  where no long-input task is kept gets a long-input redesign question (longer inputs, RULER-class tasks) to the user.
+- Estimand (selection, review_1 #1): per (model, cell), the paired mean difference of the OFFICIAL per-item score
+  (partial credit kept where the official scorer gives it; truncated outputs scored exactly as the official code does,
+  manifest "truncated output" column) between W4+KIVI-4 and W4+KIVI-2: D(cell) = mean(s_B4 - s_B2), with a 95% interval
+  from a bootstrap that resamples SOURCE DOCUMENTS (contests for LiveCodeBench, puzzles for ZebraLogic, documents for
+  LongBench v2 / HELMET, generated instances for RULER / LongProc / MATH items) (review_1 #3, #4). FP and B3 rows are
+  reported (capability, cap rate, B4 - B3, B3 - B2) and do not enter the selection.
+- Hypothesis: long-output cells with exact rule scorers (countdown, travel, MATH, LiveCodeBench, ZebraLogic) have
+  D > 0 resolvably; long-input cells separate less, through retrieval / copy failures.
+- Rival mechanism: the B2 loss on long-output cells is termination only (cap / loop) with unchanged content; read by
+  the paired decomposition below (review_1 #6), not by finished-only accuracy.
+- Code change: small (scorer fixes; the Tmax fix in every engine; RULER scorer import fix; launch glue).
+- Inputs: results/probes/manifest.{json,md} (seeded disjoint screen / judging splits by source document; items used by
+  E-0087..E-0098 excluded; probe items removed from judging), results/probes/{throughput.md,throughput2.json,helmet.json,
+  gold_tests.json,data_sources.json} (sha256 of every data file).
+- Cells (screen split; n = min(100, screen pool); thinking where marked; caps per model so that prompt + cap fits the
+  context and the measured Tmax, from the manifest):
+  - Long output: MATH L3-5 (thinking, cap 32,768); LiveCodeBench v5+v6 (thinking, 32,768; split by contest);
+    ZebraLogic 4x4-6x6 (thinking, 32,768); LongProc countdown 8k (cap 9,216; pool 120 -> screen 40); LongProc
+    travel_planning 8k (9,216; screen 79). path_traversal 2k is dropped (FP 0/5 at its cap, exec_2 #6).
+  - Long input: LongBench v2 official two-call CoT (reasoning 1,024 + answer 128; dense items whose template length +
+    1,152 fits 40,960; hybrid up to 64K); RULER hard at 32K (multikey NIAH-3, variable tracking, cwe, qa_2); HELMET at
+    32K: RAG (NQ, TriviaQA, HotpotQA, PopQA; substring EM), re-rank (MS MARCO, NDCG@10), ICL (TREC coarse / fine,
+    Banking77, Clinic150; accuracy), LongQA (InfBench QA rougeL, InfBench MC accuracy). NLU and NarrativeQA are out
+    (data unavailable offline, exec_2); html_to_tsv is out (D-068).
+- Units: one item; clusters = source documents as above. Units per arm: n per cell above.
+- Pairing: paired (same items, same per-item seeds; non-thinking cells greedy as the official harness, thinking cells
+  the model's recommended sampler).
+- Arms (per model): FP = BF16 weights + BF16 KV (+ fp32 state on the hybrid); B4 / B3 / B2 = W4 (dense: AWQ table
+  recipe; hybrid: awqclipstd) + packed KIVI-4 / 3 / 2 with Hadamard (fp32 state on the hybrid). The progressive arm is
+  removed (review_1 #7). All arms of one (model, cell) run in ONE job on one GPU type with the same Tmax; batch = the
+  largest that fits per arm (D-070; engines batch-invariant).
+- Scorer: official per-item scorers as wired in code/tasks99.py, lcb99.py, helmet99.py (gold tests in gold_tests.json:
+  gold 1, empty 0); RULER string match after fixing the scorer import error seen in exec_2 (96 rows).
+- Breakdown: cell, input-length bin, output-length bin, level / size / contest where present, and the paired
+  decomposition of D into items both finished / only B4 finished / only B2 finished / both capped, with each group's
+  contribution and failure types (loop, format, wrong copy, wrong answer).
+- Recorded: per item generated text, token counts, cap position, per-token top-1 / top-2 margin, entropy, chosen
+  log-prob (as E-0096), measured peak memory per job, GPU-s per item.
+- Sanity test: (1) every scorer on gold outputs = its ceiling, empty = 0 (gold_tests.json, re-run after the fixes);
+  (2) each engine: B1 vs max-B and short vs full Tmax token-identical on 8 items per model (the Tmax fix applied);
+  (3) packed B4 / B2 stored K/V = fake-quant oracle on 2 items per model.
+- Sample size: per cell, D's interval half-width from the paired per-item SD (clustered); for binary scores near a tie
+  with discordance d at n = 100, 1.96 sqrt(d/100) = 8.8 points at d = .20, 6.2 at .10; partial-credit cells use their
+  measured paired SD. Cells whose eligible screen pool is below 60 (countdown 40, LiveCodeBench / ZebraLogic by contest
+  clusters) report an interval only and are KEPT only if the rule below holds anyway.
+- Test: per cell, document-clustered paired bootstrap 95% CI (10k) of D; Holm across the cells of one model and regime.
+- Selection rule (applied after all cells end): a cell is KEPT for the G-31 contests of a model when D's Holm-adjusted
+  lower bound > m = 3 points (equality fails) AND FP cap rate <= 30% AND FP mean score > the cell's chance level + 10
+  points. A cell whose B2 - B4 is resolved positive is reported as a reversal and not kept. Per model and regime the
+  suite = the kept cells; an EMPTY regime is a result (review_1 #2): no fallback cell is forced in; the empty regime goes
+  to the user as a redesign question (longer inputs / tighter tier / other tasks).
+- Threshold basis: m = 3 points = the smallest KV-width effect a later method contest at n = 400 resolves (E-0098
+  sample-size note); 30% cap = E-0087's exclusion level; chance + 10 keeps cells where FP can do the task.
+- Budget: <= 64 GPU-h (exec_2 pricing at B 16 with thinking censored to 32,768: n = 100 on all cells about 52 GPU-h;
+  max batch lowers it); executor $ cap 40. Order: long-input cells first (cheap), then long-output.
+- Where: dense on Slurm `-p A100-80GB,H200 -q add_hpgpu` / `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt` (one GPU type per
+  job, recorded; dense LongBench v2 items above the A100 KV4 fit go to H200, exec_2 #4); hybrid on gs15 free GPUs and
+  Slurm RTXPro6000 only.
+- Actions: kept cells (+ their measured paired SD) become the suite of every later G-31 contest for that model, with
+  the judging split held out; an empty regime -> user question; a cell with D resolved but FP cap > 30% -> reported as
+  a cap-limited cell, not kept.
