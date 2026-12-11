@@ -655,15 +655,18 @@
   "note": "interval rules A/A2/B/C of the prereg govern; the machine win/kill rows mirror point thresholds only",
   "A_by_tier": {
    "T1": "UNRESOLVED",
-   "T24a": "UNRESOLVED"
+   "T24a": "UNRESOLVED",
+   "T24c": "UNRESOLVED"
   },
   "A2_by_tier": {
    "T1": "does not beat family",
-   "T24a": "does not beat family"
+   "T24a": "does not beat family",
+   "T24c": "does not beat family"
   },
   "B_by_tier": {
    "T1": "full-trace recipe better",
-   "T24a": "unresolved"
+   "T24a": "unresolved",
+   "T24c": "unresolved"
   },
   "C_vs_knap": {
    "T1": {
@@ -714,12 +717,122 @@
      "cc2": 5,
      "termination": true
     }
+   },
+   "T24c": {
+    "uniform": {
+     "c2c": 0,
+     "cc2": 252,
+     "termination": false
+    },
+    "grid": {
+     "c2c": 10,
+     "cc2": 6,
+     "termination": true
+    },
+    "knap_long": {
+     "c2c": 15,
+     "cc2": 3,
+     "termination": true
+    },
+    "knap_short": {
+     "c2c": 9,
+     "cc2": 5,
+     "termination": true
+    }
    }
   },
   "C-0161": "held",
   "missing_cells": [
-   "T24c (all arms): not in branch (iii)"
+   "T24c arm 6: infeasible (exec_9), not applicable"
   ],
-  "coverage": "12 of 12 registered branch-(iii) cells at n=300"
+  "coverage": "17 of 17 registered cells at n=300 (fp16, T1 x5, T24a x6, T24c x5)",
+  "branch_iii_block_exec8": {
+   "A_by_tier": {
+    "T1": "UNRESOLVED",
+    "T24a": "UNRESOLVED"
+   },
+   "A2_by_tier": {
+    "T1": "does not beat family",
+    "T24a": "does not beat family"
+   },
+   "B_by_tier": {
+    "T1": "full-trace recipe better",
+    "T24a": "unresolved"
+   },
+   "C_vs_knap": {
+    "T1": {
+     "uniform": {
+      "c2c": 0,
+      "cc2": 216,
+      "termination": false
+     },
+     "grid": {
+      "c2c": 16,
+      "cc2": 21,
+      "termination": false
+     },
+     "knap_long": {
+      "c2c": 23,
+      "cc2": 10,
+      "termination": true
+     },
+     "knap_short": {
+      "c2c": 18,
+      "cc2": 22,
+      "termination": false
+     }
+    },
+    "T24a": {
+     "uniform": {
+      "c2c": 5,
+      "cc2": 4,
+      "termination": false
+     },
+     "grid": {
+      "c2c": 3,
+      "cc2": 7,
+      "termination": false
+     },
+     "knap_long": {
+      "c2c": 6,
+      "cc2": 7,
+      "termination": false
+     },
+     "knap_short": {
+      "c2c": 6,
+      "cc2": 8,
+      "termination": false
+     },
+     "prog": {
+      "c2c": 7,
+      "cc2": 5,
+      "termination": true
+     }
+    }
+   },
+   "C-0161": "held"
+  },
+  "C-0161_branch_iii_only": "held",
+  "C-0161_basis": "rule A over decision tiers T1, T24a, T24c (exec_11); branch-(iii)-only (T1, T24a) status held",
+  "T24c_cmpA": {
+   "uniform": {
+    "mean": 88.0,
+    "lo": 83.33333333333334,
+    "hi": 92.0,
+    "tie": false
+   },
+   "knap": {
+    "mean": 4.0,
+    "lo": 0.0,
+    "hi": 8.0,
+    "tie": false
+   },
+   "grid": {
+    "mean": 1.6666666666666667,
+    "lo": -2.0,
+    "hi": 5.666666666666666,
+    "tie": false
+   }
+  }
  }
 }

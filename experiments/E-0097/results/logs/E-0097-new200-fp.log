@@ -13,3 +13,9 @@ START 1796955755 163f1ef530de GPUS=0
 [e93h] calls 1000 73s
 [e93h] calls 1500 108s
 [e93h] calls 2000 143s
+[e93h] calls 2500 179s
+[e93h] calls 3000 214s
+[e93h] calls 3500 249s
+[e93h] calls 4000 285s
+[e93h] calls 4500 320s
+[e93h] calls 5000 355s

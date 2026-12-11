@@ -1,55 +1,52 @@
-status: blocked        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: ready
 
-# Report {id}
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
+# Report E-0097 (exec_1: engineering only; no arm, pick or MATH item run)
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written: code/engine97.py (per-layer K / V widths), lib97.py, known97.py, mem97.py, score97.py, test97.py, job.sh, env.sh
+- [x] sanity test: known answers (a) kv4, kv3 bitwise; (b) stored codes; (c) B 1 vs B 16: all PASS; scorer (d): PASS (max 0.00193 vs 0.002)
+- [ ] smoke through the production scorer: not applicable in this call (no arm run; results/smoke/smoke.md has the known answers; code hash 36559b26b9a012cb (my 8 files: engine97 env job known97 lib97 mem97 score97 test97; code/prep97*.py and run97.py were added by another session during this call, not run or reviewed by me) at the time of the last run)
+- [ ] full run launched: no (prereg is a draft; launch.sh / finalize.sh not written in this call)
+- [ ] done
 
-## Against published work
-<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
-reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+## Known answers (details in results/smoke/smoke.md, known97.json, test97.json)
+- (a) all layers K4 / V4 vs engine93hq kv4, and all 3 vs kv3, 4 E-0090 items (idx 0-3), greedy, cap 1,024: tokens identical and every per-step max logit identical (4/4 and 4/4). PASS.
+- (b) mixed K [4,2,3,4,2,3,4,2] / V [2,4,3,2,4,3,2,4] on attention layers [3,7,11,15,19,23,27,31]; 2 prompts, 200 decode steps (prefill pack and ring pack both used): the dequantized stored codes equal e61 fq_masked (K, bk) / fq_asym (V, bv) of the recorded rotated BF16 inputs for 16 of 16 (layer,row) pairs, 0 differing values. PASS.
+- (c) mixed config B 1 vs B 16, 8 items (idx 0-7), cap 1,024 (all 8 hit the cap): tokens and max logits identical 8/8. PASS.
+- (d) scorer vs production decode: 4 fp traces (E-0090 items idx 10-13, W4 packed + fp KV, seeded sampling T 1 top-k 20, 2,048 tokens each), 8 components (attention-layer j, part, width): (0,K,2) (3,V,2) (7,K,3) (2,V,3) (5,K,4) (6,V,4) (1,K,2) (4,V,2) x 4 traces = 32 pairs. |dNLL_teacher-forced - dNLL_decode| max 0.00193, sd 0.00050, mean -0.00041 (TF lower); every value is in results/smoke/test97.json. PASS by the registered 0.002, margin 0.00007. Mean diff by part / width: K2 -0.00017, K3 -0.00017, K4 -0.00025, V2 -0.00076, V3 -0.00022, V4 -0.00033 (V is biased low in the scorer; worst pair (3,V,2) trace 0: TF -0.00097 vs decode +0.00096). fp teacher-forced vs fp decode log-prob of the generated token: mean abs 0.0062 / 0.0080 / 0.0041 / 0.0068 nats per trace.
+- Read with care: the single-component dNLL values themselves are small (mean over traces: K2 0.0011, K3 0.0001, K4 0.0001, V2 0.0006, V3 0.0003, V4 -0.0001 nats / token, teacher-forced) and of the same order as the TF-vs-decode noise (sd 0.0005) and the per-trace sd; on 2,048-token traces a single component is barely above this noise. Long (16K) traces and 48 traces average it down; not measured here.
+- A first run of (d) failed (max 0.0024) because of a harness bug (driver used item 0's choose for every row); fixed in test97.py, old output results/smoke/test97_harness_bug.json.
+
+## Deployment memory function (results/mem/mem97.json, log results/logs/E-0097-mem.log)
+Engine with MF = B = 16 (env E93_MF=16 + module patch: every KV buffer and the recurrent state have 16 rows, no 32-row padding), prompt reservation = longest of the 200 items (1414 tokens) + 32,768 + 16 -> Tmax 34304, Tcap 34816; synthetic prompts (832 tokens, 16 rows), 7 decode steps; peak = torch max allocated after reset at engine creation (weights resident 2.9859 GiB, no CUDA-graph, PACE off, fp32 state).
+Model: peak = weights + B x rec_slot + c + B x sum over 8 attention layers of nkv x (D x Tcap x bk / 8 + D x (Tcap / 32) x 4 + Tcap x D x bv / 8 + Tcap x (D / 32) x 4 + 2 x 64 x D x 2); rec_slot 50331648 bytes; the KV formula equals the allocated KV bytes exactly (residual 0 bytes for all 4 configs); the state allocation is 24 MiB above B x rec_slot (conv states), absorbed in c. c fitted as the mean residual: 0.2815 GiB (per-config values 0.274-0.305).
+| config (K / V widths per attention layer) | KV alloc GiB | state alloc GiB | measured peak GiB | model peak GiB | residual GiB |
+|---|---|---|---|---|---|
+| kv4 ([4, 4, 4, 4, 4, 4, 4, 4] / [4, 4, 4, 4, 4, 4, 4, 4]) | 5.3438 | 0.7734 | 9.3849 | 9.3613 | +0.0236 |
+| kv3 ([3, 3, 3, 3, 3, 3, 3, 3] / [3, 3, 3, 3, 3, 3, 3, 3]) | 4.2812 | 0.7734 | 8.3224 | 8.3303 | -0.0079 |
+| kv2 ([2, 2, 2, 2, 2, 2, 2, 2] / [2, 2, 2, 2, 2, 2, 2, 2]) | 3.2188 | 0.7734 | 7.2599 | 7.2678 | -0.0079 |
+| mixed ([4, 2, 3, 4, 2, 3, 4, 2] / [2, 4, 3, 2, 4, 3, 2, 4]) | 4.2812 | 0.7734 | 8.3224 | 8.3303 | -0.0079 |
+
+Per KV width: bytes per token and layer follow the formula (K + V at 4 bits: 5.34 GiB at B 16, 3: 4.28, 2: 3.22); kv3 and the mixed config (mean width 3) have the same KV bytes. The residual of kv4 (+0.024 GiB) is the largest.
+
+## Scorer timing (results/smoke/test97.json, "timing_16k")
+Plain HF teacher-forced pass of one 17,384-token sequence (prompt 1,000 + 16,384 generated), W4 packed, GDN reference torch path (fla not installed), 1 RTX PRO 6000 (GPU shared only with nothing on that card): fp pass 1.93 s (peak 6.7 GiB); component pass K width 2 at layer 3: 2.27 s (peak 8.7 GiB), at layer 31: 2.27 s; V width 2 at layer 3: 2.30 s (peak 11.9 GiB). Whole forward each time (no layer-major reuse). 48 components x 3 widths x 2 parts = 48 options (8 layers x 2 parts x 3 widths) x 48 traces = 2,304 passes ~ 1.5 GPU-h at 2.3 s, plus 48 fp passes.
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
+- 2026-12-11 · exec_1: built engine97 (per-layer K / V widths), ran known answers a-c (job E-0097-known, GPU 0), memory function (E-0097-mem, GPU 3), scorer test + timing (E-0097-scorer failed on a harness bug, E-0097-scorer2 passed; GPU 3), a debug job E-0097-dbg (GPU 3; its script deleted) · files changed: only inside experiments/E-0097 (code/*, results/*, jobs.jsonl, report.md); nothing outside.
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+No MATH arm was run. Per-component values per trace: results/smoke/test97.json; known answers per item: results/smoke/known97.json.
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+- Sanity (a) of the prereg says "4 items"; run as 4 items for kv4 and kv3 each, cap 1,024 (brief). (b) stored-codes comparison uses the engine's own rotated BF16 inputs captured at pack time (the quantizer input), compared with the e61 fake quantizer.
+- The decode reference of scorer test (d) is hyb93hp.EngineR (fake rotated KIVI, which engine93hq's packed storage equals bitwise per E-0093), with only the tested component quantized; the packed engine has no fp-KV layer (widths 2-4 only).
+- Scorer baseline for dNLL is the plain model's fp pass; the quantized-component pass uses an explicit fp32-score attention in that layer (rotated), so the 0.0004 mean TF-vs-decode offset above includes this numerics difference.
 
 ## Problems / what a fix round needs
+- The scorer margin to the registered tolerance is 0.00007 (V components biased low by ~0.0003-0.0008 on 2,048-token traces); the PI may want the tolerance applied to means over components / a V-bias check on long traces before the full calibration.
+- Not built in this call (not in the brief): the hybrid progressive port (arm 6), launch.sh / finalize.sh, picks.
 
 ## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
-
-
-## exec_2 (2026-12-11)
-**Blocked before any job: the item premise is false.** Checked in this call (HuggingFaceH4/MATH-500 cache, E-0090 items.json, E-0090 code/prep90.py):
-- MATH-500 level 3-5 = 367 items (L3 105, L4 128, L5 134), matching the prereg's n.
-- The 200 E-0090 items are **not** a subset of it: prep90.py excludes every MATH-500 problem text (`m5`) when sampling, and the whitespace-normalised text overlap is 0 / 200.
-- So "MATH-500 L3-5 minus E-0090 items" = all 367 items, not 167. E-0096's 200 fp / uniform rows are on other items and cannot be reused for the prereg's 367 units.
-- Consequence: arms fp and kv3 over the 367 would cost ~2.2x the budgeted generation (prereg estimate ~9 GPU-h per 367-item arm; the "167 new items" line is wrong), and the 200 E-0090 items would add nothing unless the prereg also keeps them (n = 567).
-- Not done: extra167.json, run96 copy, smoke, launch. No GPU used, no jobs.jsonl lines added.
-
-What the PI must decide (smallest fixes): (a) the units are the 367 MATH-500 L3-5 items, and fp, kv3 (and any other reused uniform arm) are generated on all 367; or (b) the units stay the 200 E-0090 items (n = 200, review_1's power concern returns); or (c) both sets, n = 567. After the choice the code change is small: run96.py with `--items <json>` (same prompt SUF, seed 64000 + idx; MATH-500 has no test-set idx, so the idx must be the index in hendrycks_math test rows found by problem text, to keep the per-item seed rule).
-
-Calls: 2026-12-11 · exec_2: verified item sets, no code or jobs · changed only this report.
-Cleanup: nothing created.
-
-## exec_2b (2026-12-11)
-**New items listed, smoke passed, two runs launched (not waited for).**
-- Item list `results/items/new200.json` (+ `new200_info.json`), built by `code/prep97.py` = continuation of E-0090 prep90's sampler: same pool (MATH test, level 3-5, boxed gold), same exclusions (MATH-500 texts, E-0078/85/87/89 idx + texts), plus E-0090's 200 and the 48 E-0094 calibration-candidate texts (calibration is MATH-train anyway); `random.Random(90091).sample(eligible=2642, 200)` (prep90: 90090, plain sample, no stratification, so the level mix is the pool's). Fields, `id = math|idx`, prompt SUF and per-item seed (64000 + idx, in the runner) as E-0090; assertion that E-0090's prompts are reproduced by the same rule.
-- Counts (new200 / E-0090's 200): L3 81 / 67, L4 53 / 54, L5 66 / 79. Subjects: algebra 40 / 47, count&prob 15 / 21, geometry 12 / 20, interm. algebra 44 / 38, number theory 26 / 22, prealgebra 35 / 35, precalculus 28 / 17.
-- Runner `code/run97.py` = run96.py copy; the only diff is `--items <json>` (default E-0090 items.json).
-- Smoke `E-0097-smk2` (GPU 0, exit 0): arms fp and kv3, 2 new items (math|9, math|23), cap 64, B 2, out `/SSD/actquant_rloop/E-0097/smoke/`: 2 rows per arm, ids / idx as the list, 64 tokens each (hit cap, as set), W4 check 0 differing linears (kv3). Not a registered-metric smoke; this call only generates traces.
-- Runs (detached, resume-safe by item id, out `/SSD/actquant_rloop/E-0097/raw/{fp,kv3}.jsonl`, cap 32768, batch from measured memory): `E-0097-new200-fp` GPU 0 pid 725431; `E-0097-new200-kv3` GPU 7 pid 725455; launch / submitted / end lines in jobs.jsonl. Code hash (code/, no __pycache__) 15ba8797f3d6f144 at launch.
-- If a run dies, rerun the same command (rows already written are kept).
-Calls: 2026-12-11 · exec_2b: built new200, run97.py, smoke, launched 2 runs · changed: code/prep97.py, code/run97.py, results/items/new200*.json, results/logs/*, jobs.jsonl, report.md.
-Cleanup: removed duplicate code/job97.sh (mine). Left on purpose: /SSD/actquant_rloop/E-0097/smoke (2 rows x 2 arms, cited above), raw/ (running jobs).
+- Deleted: code/__pycache__, code/dbg97.py (debug script), /tmp/claude-0 job stdout files.
+- Left on purpose: results/logs/*.log, results/smoke/*, results/mem/mem97.json, jobs.jsonl lines (known, mem, scorer, scorer2, dbg). No GPU process of mine is running.

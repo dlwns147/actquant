@@ -223,6 +223,107 @@
     "knap_short": false,
     "prog": false
    }
+  },
+  "T24c": {
+   "A": "UNRESOLVED",
+   "A2": "does not beat family",
+   "B": {
+    "mean": 1.6666666666666667,
+    "lo": -1.3333333333333335,
+    "hi": 4.666666666666667,
+    "tie": false,
+    "verdict": "unresolved"
+   },
+   "cmpA": {
+    "uniform": {
+     "mean": 88.0,
+     "lo": 83.33333333333334,
+     "hi": 92.0,
+     "tie": false
+    },
+    "knap": {
+     "mean": 4.0,
+     "lo": 0.0,
+     "hi": 8.0,
+     "tie": false
+    },
+    "grid": {
+     "mean": 1.6666666666666667,
+     "lo": -2.0,
+     "hi": 5.666666666666666,
+     "tie": false
+    }
+   },
+   "cmpA2": {
+    "uniform": {
+     "mean": 88.0,
+     "lo": 83.0,
+     "hi": 92.33333333333333,
+     "tie": false
+    },
+    "knap": {
+     "mean": 4.0,
+     "lo": 0.0,
+     "hi": 8.333333333333332,
+     "tie": false
+    },
+    "grid": {
+     "mean": 1.6666666666666667,
+     "lo": -2.3333333333333335,
+     "hi": 5.666666666666666,
+     "tie": false
+    },
+    "knap_short": {
+     "mean": 1.6666666666666667,
+     "lo": -2.0,
+     "hi": 5.666666666666666,
+     "tie": false
+    }
+   },
+   "C": {
+    "uniform": {
+     "net_items": -252,
+     "c2c": 0,
+     "cc2": 252,
+     "w2c": 0,
+     "c2w": 0,
+     "termination_share": null,
+     "termination_flag": false
+    },
+    "grid": {
+     "net_items": 7,
+     "c2c": 10,
+     "cc2": 6,
+     "w2c": 5,
+     "c2w": 2,
+     "termination_share": 0.5714285714285714,
+     "termination_flag": true
+    },
+    "knap_long": {
+     "net_items": 12,
+     "c2c": 15,
+     "cc2": 3,
+     "w2c": 4,
+     "c2w": 4,
+     "termination_share": 1.0,
+     "termination_flag": true
+    },
+    "knap_short": {
+     "net_items": 7,
+     "c2c": 9,
+     "cc2": 5,
+     "w2c": 5,
+     "c2w": 2,
+     "termination_share": 0.5714285714285714,
+     "termination_flag": true
+    }
+   },
+   "ties": {
+    "uniform": false,
+    "knap": false,
+    "grid": false,
+    "knap_short": false
+   }
   }
  },
  "coverage": {
@@ -237,12 +338,19 @@
   "T24a_grid": 300,
   "T24a_knap_long": 300,
   "T24a_knap_short": 300,
-  "T24a_prog": 300
+  "T24a_prog": 300,
+  "T24c_uniform": 300,
+  "T24c_knap": 300,
+  "T24c_grid": 300,
+  "T24c_knap_long": 300,
+  "T24c_knap_short": 300
  },
  "n": 300,
  "A_by_tier": {
   "T1": "UNRESOLVED",
-  "T24a": "UNRESOLVED"
+  "T24a": "UNRESOLVED",
+  "T24c": "UNRESOLVED"
  },
- "C-0161": "held"
+ "C-0161": "held",
+ "C-0161_branch_iii_only": "held"
 }

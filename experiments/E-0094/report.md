@@ -1,4 +1,48 @@
-status: done   # exec_8: branch (iii) finalized (tiers T1 + T24a, n 300); tables in results/final/tables.md; verdict.json written
+status: done   # exec_11: T24c added (3 decision tiers); tables in results/final/tables.md; verdict.json updated
+
+
+## exec_11 (2026-12-11, T24c tier block; CPU only)
+Note: the brief's template text says E-0086; this is E-0094. prereg.md / prereg.lock untouched. Code: `code/final94y.py` (copy of final94x.py; adds T24c, the exec_10 deployment-peak columns, 3-tier C-0161 with the branch-(iii)-only status). Run once more than needed: a first run of the unpatched copy rewrote the exec_8 outputs identically before the patch; the final run overwrote them. Stdout: `results/final/exec11_stdout.txt`.
+Inputs: all 5 T24c arm files have 300 rows (checked: coverage table, 17 of 17 cells, common ids 300). T24c arm 6 is infeasible (exec_9): not applicable, not missing. Rivals at T24c: A over arms 1, 2, 3 (m = 3); A2 over arms 1, 2, 3, 5 (m = 4); B arm 4 vs 5 (95%); arm 5 in B / A2 only. Bootstrap as exec_8 (10,000, seed 94094). Tier = 14.1005 GiB, cap x1.01 = 14.242.
+
+### T24c accuracy / termination (n = 300; acc %, finished %, cap_open_think %)
+| arm | acc | finished | cap_open_think | tokens mean/p50/p90 (finished) |
+|---|---|---|---|---|
+| 1 uniform | 0.0 | 0.0 | 100.0 | n/a (300 of 300 outputs at the 16,384 cap) |
+| 2 knap | 84.0 | 89.3 | 9.3 | 5059 / 3682 / 10822 |
+| 3 grid | 86.3 | 91.0 | 8.3 | 5180 / 3904 / 11370 |
+| 4 knap_long | 88.0 | 95.7 | 4.3 | 4963 / 3543 / 10203 |
+| 5 knap_short | 86.3 | 91.3 | 8.7 | 4781 / 3664 / 9906 |
+(fp16 90.3 / 96.0 / 3.0.)
+
+### Rules at T24c (points; Bonferroni bounds)
+- A (m 3): 4 - 2 = +4.0 [0.0, +8.0]; 4 - 3 = +1.7 [-2.0, +5.7]; 4 - 1 = +88.0 [+83.3, +92.0]. Point +4.0 is below 5 and the lower bound is 0.0 (not > 0): not REPLACE; upper +8.0 >= 2: not LOSS. **Rule A: UNRESOLVED.** (Unadjusted 95% for 4 - 2: +4.0 [+0.7, +7.3].)
+- A2 (m 4): 4 - 2 [0.0, +8.3], 4 - 3 [-2.3, +5.7], 4 - 5 +1.7 [-2.0, +5.7]: does not beat the family. B: +1.7 [-1.3, +4.7]: unresolved. No identical picks.
+- C vs knap (items): knap_long net +4.0 pts (+12 items): cap->correct 15, correct->cap 3, wrong<->correct both finished +4 / -4, (15 - 3) / 12 = 1.00: termination. grid +2.3 (10 / 6, share 0.57), knap_short +2.3 (9 / 5, 0.57), uniform -84 (0 / 252).
+- By level (acc %, cap-hit %), knap_long vs knap: L1 96 (4) vs 93 (4); L2 93 (0) vs 93 (0); L3 94 (0) vs 92 (2); L4 85 (5) vs 81 (14); L5 79 (11) vs 69 (26). By subject (acc, cap): Algebra 97 (1) vs 96 (4); Counting 96 (0) vs 78 (17); Geometry 81 (12) vs 73 (23); Intermediate Algebra 79 (11) vs 72 (21); Number Theory 86 (3) vs 86 (3); Prealgebra 92 (2) vs 92 (6); Precalculus 80 (3) vs 77 (9). knap_long cap-hit is lower in 6 of 7 subjects and equal in 1; the gain sits in L4 / L5 and in Counting, Geometry, Intermediate Algebra (n 23 / 26 / 57).
+- Disagreements arm 4 vs 2: 26 (knap_long only correct 19, knap only 7); 5 shown with tails in `results/examples.md` (T24c section).
+
+### C-0161 (rule A over all decision tiers)
+Per tier: T1 UNRESOLVED, T24a UNRESOLVED, T24c UNRESOLVED. **C-0161 over T1 + T24a + T24c: held** (no REPLACE, no LOSS at any tier). Branch-(iii)-only status (T1 + T24a): held. Unchanged by T24c.
+
+### Memory at T24c (modeled, Q-038 function; exec_10 deployment peak engine94dep)
+| arm | modeled GiB | over tier % | fits x1.01 (modeled) | deployment peak alloc GiB | slack to cap | fits (alloc) |
+|---|---|---|---|---|---|---|
+| uniform | 14.234 | +0.95 | yes | 14.534 | -0.292 | no |
+| knap | 14.226 | +0.89 | yes | 14.506 | -0.264 | no |
+| grid | 14.234 | +0.95 | yes | 14.515 | -0.273 | no |
+| knap_long | 14.226 | +0.89 | yes | 14.511 | -0.270 | no |
+| knap_short | 14.222 | +0.86 | yes | 14.506 | -0.264 | no |
+All five exceed the cap by 0.26-0.29 GiB at the deployment peak (exec_10); claims stay "modeled budget". All tables also carry the T1 / T24a deployment columns (tables.md section 6).
+
+### Caveats
+- fp16 ran at B 16, the other arms at B 24; one run per arm; shared per-item sampler seed.
+
+### Files changed
+`code/final94y.py` (new), `results/final/{tables.md,tiers.json,exec11_stdout.txt}`, `results/examples.md`, `results/per_unit.jsonl`, `results/outputs.jsonl`, `verdict.json` (exec_8 block kept under `prereg_rules.branch_iii_block_exec8`; T24c and 3-tier C-0161 added), `report.md`. Nothing outside experiments/E-0094.
+
+### Cleanup
+Nothing deleted; no temp files left (a score.py probe wrote nothing).
 
 ## exec_8 (2026-12-10, finalize branch (iii): T1 + T24a, n = 300)
 Note: the brief's template text says E-0086; this is E-0094. prereg.md / prereg.lock untouched. Nothing outside experiments/E-0094 changed.
@@ -575,6 +619,7 @@ The prompt's rules name E-0086. I followed its "This call" section (E-0094). pre
    (E-0093 step 10 acceptance).
 
 ## Calls
+- 2026-12-11 exec_11: added T24c (CPU): code/final94y.py; results/final/*, results/{examples.md,per_unit.jsonl,outputs.jsonl}, verdict.json, report.md.
 - 2026-12-10 exec_8: finalized branch (iii) (CPU): wrote code/final94x.py; results/final/{tables.md,tiers.json}, results/{examples.md,per_unit.jsonl,outputs.jsonl}, verdict.json; edited report.md.
 - 2026-12-10 exec_6: wrote run94.py, smoked (B1 = B8, scorer known answers), launched 5 lanes (11 arms, n 300). Files: code/{run94.py,smoke94.sh,lane94m.sh,launch94m.sh}, results/smoke/smoke.md, results/smoke/run94/, results/math/, jobs.jsonl, report.md.
 - 2026-12-10 · exec_5 (E-0094): picks + gate; see the exec_5 section (files listed there). No MATH-500 launch.

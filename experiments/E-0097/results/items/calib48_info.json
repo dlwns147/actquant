@@ -1,0 +1,31 @@
+{
+ "seed": 97003,
+ "train_rows": 7500,
+ "eligible": 5536,
+ "excluded": {
+  "math500": 500,
+  "e90": 200,
+  "new200": 200,
+  "e94calib": 48
+ },
+ "levels": {
+  "Level 3": 9,
+  "Level 4": 11,
+  "Level 5": 28
+ },
+ "subjects": {
+  "algebra": 7,
+  "counting_and_probability": 4,
+  "geometry": 9,
+  "intermediate_algebra": 9,
+  "number_theory": 7,
+  "prealgebra": 8,
+  "precalculus": 4
+ },
+ "overlap_check": {
+  "math500": 0,
+  "e90": 0,
+  "new200": 0,
+  "e94calib": 0
+ }
+}
