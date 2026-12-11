@@ -212,3 +212,13 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [R t8192] step 19500 998s finished 6/32
   [R t8192] step 20000 1024s finished 6/32
   [R t8192] step 20500 1049s finished 6/32
+  [R t8192] step 21000 1075s finished 6/32
+  [R t8192] step 21500 1100s finished 6/32
+  [R t8192] step 22000 1126s finished 6/32
+  [R t8192] step 22500 1151s finished 6/32
+  [R t8192] step 23000 1177s finished 6/32
+  [R t8192] step 23500 1203s finished 6/32
+  [R t8192] step 24000 1228s finished 6/32
+  [R t8192] step 24500 1254s finished 6/32
+[R t8192] slice 0 done {'prefill_s': 21.649802207946777, 'decode_s': 1257.5146799087524, 'steps': 24576, 'held_bytes_per_seq': 401025424.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
+EXIT 0 1797008982
