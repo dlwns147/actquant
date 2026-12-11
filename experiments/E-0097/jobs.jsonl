@@ -44,3 +44,27 @@
 {"run_id": "E-0097-mem-pg", "event": "submitted", "pid": 731103, "host": "163f1ef530de"}
 {"run_id": "E-0097-mem-pg", "event": "end", "status": "done", "rc": 0, "start": 1796958215, "end": 1796958351}
 {"run_id": "E-0097-calib48-fp", "event": "end", "status": "done", "rc": 0, "start": 1796956092, "end": 1796958441}
+{"run_id": "E-0097-long-smoke", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T03:08:35+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-long-smoke.log", "cmd": "python3 -u $E97/code/long97.py 0 1", "code_rev": "1ffbd8c0415b9d94", "status": "running"}
+{"run_id": "E-0097-long-smoke", "event": "submitted", "pid": 732411, "host": "163f1ef530de"}
+{"run_id": "E-0097-long-smoke", "event": "end", "status": "done", "rc": 0, "start": 1796958515, "end": 1796958539}
+{"run_id": "E-0097-long-s0", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T03:09:11+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-long-s0.log", "cmd": "python3 -u $E97/code/long97.py 0", "code_rev": "1ffbd8c0415b9d94", "status": "running"}
+{"run_id": "E-0097-long-s0", "event": "submitted", "pid": 732681, "host": "163f1ef530de"}
+{"run_id": "E-0097-long-s1", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T03:09:11+00:00", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-long-s1.log", "cmd": "python3 -u $E97/code/long97.py 1", "code_rev": "1ffbd8c0415b9d94", "status": "running"}
+{"run_id": "E-0097-long-s1", "event": "submitted", "pid": 732707, "host": "163f1ef530de"}
+{"run_id": "E-0097-long-s0", "event": "end", "status": "done", "rc": 0, "start": 1796958551, "end": 1796961134}
+{"run_id": "E-0097-known-pg5", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T03:52:49+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-known-pg5.log", "cmd": "python3 -u $E97/code/known97pg2.py", "code_rev": "ea4a6372f3a49261", "status": "running"}
+{"run_id": "E-0097-known-pg5", "event": "submitted", "pid": 739273, "host": "163f1ef530de"}
+{"run_id": "E-0097-long-s1", "event": "end", "status": "done", "rc": 0, "start": 1796958551, "end": 1796961275}
+{"run_id": "E-0097-known-pg5", "event": "end", "status": "done", "rc": 0, "start": 1796961169, "end": 1796961528}
+{"run_id": "E-0097-known-pg6", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T03:58:56+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-known-pg6.log", "cmd": "python3 -u $E97/code/known97pg.py", "code_rev": "ea4a6372f3a49261", "status": "running"}
+{"run_id": "E-0097-known-pg6", "event": "submitted", "pid": 740554, "host": "163f1ef530de"}
+{"run_id": "E-0097-new200-fp", "event": "end", "status": "done", "rc": 0, "start": 1796955755, "end": 1796962407}
+{"run_id": "E-0097-known-pg6", "event": "end", "status": "done", "rc": 0, "start": 1796961536, "end": 1796962807}
+{"run_id": "E-0097-k2-known", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T04:22:29+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-k2-known.log", "cmd": "python3 -u $E97/code/known97k2.py && python -u $E97/code/run97.py --arm kv2 --out /SSD/actquant_rloop/E-0097/smoke --sel smoke --nitems 2 --cap 64 --B 2 --items $E97/results/items/new200.json", "code_rev": "2d35129e3efa962c", "status": "running"}
+{"run_id": "E-0097-k2-known", "event": "submitted", "pid": 745588, "host": "163f1ef530de"}
+{"run_id": "E-0097-k2-known", "event": "end", "status": "done", "rc": 0, "start": 1796962949, "end": 1796963089}
+{"run_id": "E-0097-kv2-s0", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T04:25:07+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-kv2-s0.log", "cmd": "bash $E97/code/kv2_chain.sh 0", "code_rev": "c73a7d1be269e2a4", "status": "running"}
+{"run_id": "E-0097-kv2-s0", "event": "submitted", "pid": 746138, "host": "163f1ef530de"}
+{"run_id": "E-0097-kv2-s1", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T04:25:08+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-kv2-s1.log", "cmd": "bash $E97/code/kv2_chain.sh 1", "code_rev": "c73a7d1be269e2a4", "status": "running"}
+{"run_id": "E-0097-kv2-s1", "event": "submitted", "pid": 746163, "host": "163f1ef530de"}
+{"run_id": "E-0097-new200-kv3", "event": "note", "note": "PI 04:28 UTC: exec_6 edited code/run97.py (added arm kv2, --shard) while this run was live; the running process had already loaded the old file; its rows come from the launch-time code (hash 15ba8797f3d6f144)."}

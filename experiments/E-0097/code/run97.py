@@ -6,19 +6,21 @@ Arms: fp = hyb93b.Engine BF16 (weights, KV, fp32 state); kv4 / kv3 / kv2p = engi
 Rows -> <out>/<arm>.jsonl (resume by item id); timing/layout -> <out>/timing_<arm>_<part>.jsonl. B from measured memory, halved on OOM (resume)."""
 import argparse, json, os, time, gc
 import torch
-p = argparse.ArgumentParser(); p.add_argument('--out', required=True); p.add_argument('--arm', required=True, choices=['fp', 'kv4', 'kv3', 'kv2p'])
+p = argparse.ArgumentParser(); p.add_argument('--out', required=True); p.add_argument('--arm', required=True, choices=['fp', 'kv4', 'kv3', 'kv2p', 'kv2'])
 p.add_argument('--sel', required=True, choices=['smoke', 'all']); p.add_argument('--B', type=int, default=0); p.add_argument('--cap', type=int, default=32768)
-p.add_argument('--mem_gib', type=float, default=88.0); p.add_argument('--tag', default=''); p.add_argument('--items', default=''); p.add_argument('--nitems', type=int, default=0); a = p.parse_args()
+p.add_argument('--mem_gib', type=float, default=88.0); p.add_argument('--tag', default=''); p.add_argument('--items', default=''); p.add_argument('--nitems', type=int, default=0); p.add_argument('--shard', default=''); a = p.parse_args()
 assert a.sel == 'smoke' or a.cap == 32768
 torch.cuda.set_per_process_memory_fraction(min(1.0, a.mem_gib * 2 ** 30 / torch.cuda.get_device_properties(0).total_memory))
+import engine97 as E97
 import arms68 as R, mathscore as M, hyb93b as H
 from sampler import SEED_BASE, reference_warpers, inverse_cdf
 E90 = '/SSD/actquant_rloop/work/rloop/experiments/E-0090'; t00 = time.time()
 its = json.load(open(a.items or f'{E90}/results/items/items.json'))
 if a.sel == 'smoke': its = its[:(a.nitems or 4)]
 elif a.nitems: its = its[:a.nitems]
+if a.shard: _k, _n = map(int, a.shard.split('/')); its = [x for j, x in enumerate(its) if j % _n == _k]   # exec_6: item j goes to shard j mod n
 os.makedirs(a.out, exist_ok=True); fn = f'{a.out}/{a.arm}{a.tag}.jsonl'
-fp = a.arm == 'fp'; bits = {'kv4': 4, 'kv3': 3, 'kv2p': 2}.get(a.arm); pace_on = a.arm == 'kv2p'
+fp = a.arm == 'fp'; bits = {'kv4': 4, 'kv3': 3, 'kv2p': 2, 'kv2': 2}.get(a.arm); pace_on = a.arm == 'kv2p'
 model, tok = R.load_model(os.environ['M4B']); tok.padding_side = 'left'; assert tok.pad_token_id == M.EOT and tok.eos_token_id == M.IM_END
 ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
 if fp:
@@ -63,7 +65,7 @@ for k in range(1):
             B = a.B or max(1, min(len(items), int((a.mem_gib - model_gib - 8) / (slot * 1.25) // 1)))
             if B > 32: B = B // 32 * 32
         Bu = min(B, len(items)); tg = time.time(); torch.cuda.reset_peak_memory_stats(); err = None
-        eng = H.Engine(model, kvb=None, pace_on=False) if fp else Q.EnginePKQ(model, kvb={i: bits for i in att}, pace_on=pace_on, graph=False, pace=pace)
+        eng = H.Engine(model, kvb=None, pace_on=False) if fp else E97.EnginePKQ97(model, kvb={i: (2, 2) for i in att}, pace_on=False, graph=False, pace=None) if a.arm == 'kv2' else Q.EnginePKQ(model, kvb={i: bits for i in att}, pace_on=pace_on, graph=False, pace=pace)
         if fp: eng.pad_id = M.EOT
         def on_done(it, Bu=Bu):
             x, g = it['x'], it['_gen']; stop = bool(g) and g[-1] == M.IM_END
