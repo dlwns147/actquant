@@ -5,7 +5,9 @@ Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEAR
 ## Now
 - PRIORITY (D-076 / D-075, user 12-12): PoC on topic 3 = E-0100 (hybrid Qwen3.5-4B: accuracy cost per MB of
   compressing the running state vs the KV cache, by generation-length bin; novelty check: open, related.md).
-  Running: R / S / Sb on Slurm RTXPro6000 (1756407-12); K, K2 on gs15 GPUs 0,1 / 2,4; S5 on gs15 5,6. Raw on gs15
+  Running: R / S / Sb on Slurm RTXPro6000 (1756407-12); K, K2 on gs15 GPUs 0,1 / 2,4; S5 on gs15 5,6. Progress 07:30 (finished rows of 200 per part): R ~90, K ~70, K2 ~65, Sb ~60, S ~20, S5 ~12 (old exec_7 engine;
+  S / S5 slow). Plan: if engine98g (exec_11) passes acceptance and S / S5 ETA > 8 h, re-run ALL six arms on engine98g
+  (one engine for the comparison). Raw on gs15
   /SSD/actquant_rloop/E-0100/raw -> copy to cluster raw before finalize (code/finalize.sh, then score.py).
 - Topic 4 (termination): survey running (scouts/261212-0441-survey-termination, Codex + Claude); E-0102 / E-0103 paused.
   PI-20 REJECT / PI-21 MERGE into C-0156 (RTAQ 2611.37751, 2612.11997, 2612.12635 cover much of it).
