@@ -1,40 +1,33 @@
 # RESEARCH.md — actquant rloop (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-10 11:35
+Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEARCH.pre1212.md)
 
 ## Now
-- PRIORITY (D-076, overnight 12-12): E-0100 PoC RUNNING (R / S / Sb on Slurm RTXPro6000 1756407-12; K, K2, S5 on gs15 GPUs 0,1 / 2,4 / 5,6, raw gs15:/SSD/actquant_rloop/E-0100/raw -> copy to cluster raw before finalize; finalize = code/finalize.sh then score.py); topic 4 (termination) = literature survey first (scouts/261212-0441-survey-termination, Codex + Claude readers), E-0102 / E-0103 paused; E-0098 / E-0099 only as E-0100 needs (exec_10 fast engine kept). E-0098 x9 chains stopped.
-- E-0098 stage 4 FROZEN 12-12 03:50: C = A3 (PM-KVQ, dNLL .000395; ranking A3, A6, A2, A5, A3p, A4, S4, S2, S1, S3); exec_9 LAUNCHED (04:0x) 7 chains on gs15 GPUs 0,1,2,4,5,6,7 (x9-c1..c7): A3 e90/new200 (primary), A2, A5, S2, S3, S4 (=U2+16-bit state); finalize98 after all 14 row files; was: launching 400-item packed rows (A3 primary vs A1 = E-0097 uniform KV2; A2, A5, S2-S4 descriptive; A6 infeasible, S1 replay not built) on gs15 then Slurm RTXPro6000.
-- E-0097 scored (exec_8): Tc, 400 items: fp 85.2, uniform KV2 66.0, knap 71.8, grid 72.2, knap_long 71.8, progressive 70.2; primary knap_long - knap 0.0 [-3.75, +3.75] -> locked text rule LOSS (score.py hold: kill row is point < 0); audit_1 PASS -> KILL (C-0163 refuted, graveyard).
-- Lanes 12-11 23:3x: gs15 8/8 (E-0097 arms new200; E-0098 S1 DONE 12-12 00:21 (288 rows), S2-S4 running; GPU 7 free: reserved for E-0100 once locked). Slurm: A100/H200 2/4 (E-0099 throughput), RTXPro6000 3/4 (E-0098 x7 tests, E-0099 hybrid kv3, E-0100 exec_1 next), ZT 0/4: no gated dense work until E-0099 locks; next scout batch (dense gaps 1-3, hybrid 4-5) after the E-0098 table, machine call slots 6/6 busy at times.
-- E-0099 (D-066) review_1 ok_to_lock false (7 blocking: KEEP rule must use B4-B2 gap, no forced fallback, partial-credit scores, LooGLE format, length/budget feasibility, cap decomposition, cost); user task choice 12-11 (long out: MATH, LCB v6, ZebraLogic, countdown 8k, travel 8k, path 2k; long in: LongBench v2 CoT + RULER-hard 32K only, D-068); exec_1 probes (manifest, scorers, throughput) running, then prereg rewrite + review_2. Was: suite screen beyond MATH, dense + hybrid, long input (html_to_tsv 2k, LongBench v2 CoT, LooGLE) vs long output (LongProc path/travel/countdown/tom, LiveCodeBench v6, ZebraLogic, AIME25), arms FP/KV4/KV3/KV2/prog at W4, n 100; dense on Slurm 80GB+.
-- PI ON CLUSTER since 12-11 21:3x KST (gsai-login-2; D-064 compute order gs15 > A100-80GB/H200/H200-ZT/B200/RTXPro6000 > 48 GB). E-0098 exec_5 DONE (Slurm port: RTXPro6000 bitwise = gs15, H200 not; assets copied; tokens depend on batch size, B2 vs B192). S1 (all A picks) GPU 7, S2-S4 GPUs 2/4/5 on gs15. exec_6 stopped (fake arms vs D-055); exec_7 done: packed A3/S2/S3/S4 built (stored==fake; B1 vs Bmax tests pending: run code/cmp_x7.py when x7-b* end, read x7-smk ulp counts); A6 SealKV infeasible in budget (5.58 vs 3.83 GiB), S1 PACE48 packed needs a replay build; batch-invariant B1/16/192 confirmed, the split was buffer length Tmax (softmax length / split count) -> fixed in E-0098 engine97 copies; fla 0.6.1: no speedup, not bitwise -> not used. C leader on A rows: A3 (quality-only). Earlier: PI STOPPED on gs15 (D-063, 12-11 21:10 KST); moving to cluster (D-062): next PI starts from process/handover_gs15_to_cluster.md. gs15 jobs keep going (E-0097 arms 2/3/4/6, E-0098-freeze GPU 5, E-0098-s1-part2 GPU 7); no call running. Next: when freeze ends, rerun S1 command (adds A3/A5), then S2-S4, stage 4 freeze, 400-item rows; E-0097 scoring when all arms x 400 end.
-- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice: scouts/261211-0610-goal-baselines.md. E-0098 LOCKED (C-0164) after review_4; exec_2 DONE (ports; A3/A5/A6 quality-only; HybridQuant recipe and KV4 infeasible at Tc); exec_3 DONE (state-row scorer; Q-047 30 GPU-h); NEXT FREE GPU -> A6 smoke (report '## exec_4' Needs GPU, 0.1 GPU-h) + S stage 3s smoke (calib_freeze.sh), then A6 full, 3a-3c parallel, 3d;  freeze98 A1-A5 GPU 5 (08:47); A6 fixed by exec_4 (exact torch Viterbi); A0 DONE 400; PI-19 PARK (Q-046: StateTier / ElasticKV; open: KV-only pressure scheduler, state fp32); KEY (A0, 400): W4 costs ~6.8 pts, KV3 ~3, KV2 ~12.5 (report 'PI: A0'): KV headroom at fixed W4 lies below 3 bits. GPU 7: E-0098-s1-part (S1 vs A1/A4/A6 picks; rerun after freeze for A2/A3/A5). GPU 6: E-0098-a6-then-ssmoke (A6 smoke ok; S 3s smoke ok: batch = single bitwise, 4.4x) -> A6 DONE (results/freeze_a6); E-0097 arms 2 and 3 split (new200 on GPUs 6 / 0); S 3a-3d after freeze + A6 end (need A picks). E-0097: tier Tc (Q-045); picks all distinct; arm 4 GPU 1, arm 2 GPU 4 running; arm 3 GPU 2 (07:21); arm 6 GPU 3 (07:34). E-0096 p4 DONE: PACE48 state -19.0 [-25.5,-12.5] at fixed path, all cap (TF dNLL under-predicts magnitude; E-0098 rule kept, see its report): `bash experiments/E-0097/code/launch_arm.sh <pickkey> <gpu>`.
-- Method: kit 39a5eb1 (effort medium; executor sonnet default).
-  Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
-  RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. No pid-chained jobs.
-- User 12-09: T-4 hybrid W/KV/state first, dense W+KV in parallel (Q-015; Q-018: at least half of freed lanes go to dense; PI-17 and PI-17r rejected, no dense run yet). Primary eval = long input + long output (user 12-10); T-1 per-benchmark score; hybrid baselines =
-  related work; Korean replies; checks <= 30 min; never wait for the user.
-- T-4 menu (user 19:55 / 20:00): W4 only (E-0076: W2 and W3 out), KV {2,3,4} (KIVI); state = per-head
-  MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
-  (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
-- E-0097 LOCKED (C-0163): long_dnll (arm 4) done: unrelated to short_kl at w2/w3 (Spearman ~0) -> picks will differ; arm-6 pre-switch fixed. Running: new200 kv3 GPU 7 (81/200, slow); exec_6 all-KV2 fp-state uniform on 200 then new200 (GPUs 0/1). Q-043: tier frozen from E-0096 kv3 (Ta) and exec_6 kv2 (Tc) vs FP on the 200 -> then picks (arms 2,3,4,6) and runs.
-- G-30: PI-18 / 18r / 18r2 not adopted (last: Codex PARK, Claude REJECT incremental: our knapsack vs our knapsack, no published rival). Joint KV+state now enters via the G-31 baseline table.
-  Nothing else new starts before stage 2 ends; running jobs finish.
-- Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
-  - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-- Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
+- PRIORITY (D-076 / D-075, user 12-12): PoC on topic 3 = E-0100 (hybrid Qwen3.5-4B: accuracy cost per MB of
+  compressing the running state vs the KV cache, by generation-length bin; novelty check: open, related.md).
+  Running: R / S / Sb on Slurm RTXPro6000 (1756407-12); K, K2 on gs15 GPUs 0,1 / 2,4; S5 on gs15 5,6. Raw on gs15
+  /SSD/actquant_rloop/E-0100/raw -> copy to cluster raw before finalize (code/finalize.sh, then score.py).
+- Topic 4 (termination): survey running (scouts/261212-0441-survey-termination, Codex + Claude); E-0102 / E-0103 paused.
+  PI-20 REJECT / PI-21 MERGE into C-0156 (RTAQ 2611.37751, 2612.11997, 2612.12635 cover much of it).
+- E-0098 (baseline): C = A3 PM-KVQ frozen 03:50; x9 generation chains stopped (D-075); rows re-run later on the fast
+  engine (exec_10: A3 / U2 accepted, 1.5x; S2 / S3 acceptance running). E-0099 (benchmark screen): pre-lock fixes done,
+  not launched (only if E-0100 needs it).
+- E-0097 CLOSED kill (audited): Tc 400 MATH: fp 85.2, KV2 66.0, knap 71.8, grid 72.2, knap_long 71.8, progressive 70.2;
+  losses are termination (capped <-> correct swaps).
+- Rules in force: D-074 launch at smoke, reviews in parallel; D-077 speed (packed + kernels + max batch, accuracy-gated);
+  Korean replies; gs15 first then Slurm (D-064). Method: kit 39a5eb1 (effort medium; executor sonnet default).
+- Open decisions: Q-001-3, Q-005, Q-007 (none blocks).
 
 ## Queue
-- Kit 947e38b: re-run repair with the method-contest recast on this week's candidates REJECTED as strawman-rival / association-as-mechanism (12-12: R: G-29 K1, PI-20, R: D-078 K1) - after E-0100 results.
-- Kit dd7f045 trial (6 batches from 12-12): every batch areas.md carries per area the measured baseline record (strongest recipe on our units, cost, outcome, residual damage, where); measure per cohort: experiments launched, results that changed a choice / retired an option, spend and GPU-h per such result. Baselines on our units: E-0097 (Tc MATH 400: fp 85.2, KV2 66.0, knap 71.8, grid 72.2, progressive 70.2), E-0098 calibration (PM-KVQ best), E-0100 (running).
-- (12-12 06:00) R: D-078 closed: batch scouts/261212-0544-R-D078-dynkv: Codex scout no open gap (withdrew neighbour-harm: ThinKV); K1 (non-termination carrier / prevention vs repair) REJECT x3 after two repairs (ReplaySSM, SpeCache, DASC, PM-KVQ). Not adopted. Next dynamic-KV gap search from E-0100 results.
-- (12-12 03:30) R: G-29 closed: batch scouts/261212-0303-R-G29-2553d1 gave 1 candidate (K1 KV precision by token source / conclusion rows): REJECT -> repair_1 -> PARK -> E-0101 feasibility (89 eligible, return) -> repair_2 -> REJECT strong; not adopted. Codex scout: no open gap (AvoKV-E, DropKV, TriAttention, CarrierKV cover its areas).
-- Repair round (kit 0bacc06) for candidates not adopted since 12-05 whose gate reason is not a cited passage: after the R: G-29 batch (call slots 6/6 on the login node); PI-19 PARK feasibility = E-0100 (running).
+- Kit dd7f045 trial (6 batches from 12-12): areas.md carries a measured baseline record per area; measure per cohort.
+  Baselines on our units: E-0097 (above), E-0098 calibration (PM-KVQ best), E-0100 (running).
+- Kit 947e38b: repair with the method-contest recast for this week's strawman-rival REJECTs (R: G-29 K1, PI-20,
+  R: D-078 K1) after E-0100 results; repair round (kit 0bacc06) for older non-adopted candidates.
+- R: G-29 and R: D-078 closed 12-12 (no candidate adopted; Codex scouts found no open gap). Next gap search starts
+  from E-0100's measured per-MB costs.
 
 ## Recent
-- E-0096 CLOSED (audit_1 pass, HOLD): hybrid 4B W4 32K MATH: FP 87.5, KV4 77.0 (+10.5 [5,16]), KV3 78.5, KV2+PACE48 52.5; loss = unfinished thinking on 16-32K items; PACE48 state -19, path 0, rotation -1.5, KIVI-4 TF ~0.
-- E-0094 CLOSED (audit_2 pass, HOLD): dense 8B MATH-500 think 16K, modeled budget: knap_long - knapsack +5.0 (T1, lb -0.7), +4.0 (T24c, lb 0.0), -0.7 (T24a, saturated); gain = termination; C-0161 held.
-- E-0087 stage 1: hybrid MATH 32K FP 87.5 vs KV2 55 (median 11K vs 22K tokens); GPQA/AIME capped on 4B; dense MATH too easy at 32K, AIME 73 vs 60. -> hybrid MATH 32K (E-0090), dense MATH (E-0089).
-- E-0085 (dense 8B, MATH think 16K, n=100): fp16 84 = W4+KV4/3/2 (84-85); knapsack@5.155 74, grid@5.155 67 (cap 17/22%). Dense KV2 free; TF baselines' picks fail long reasoning. E-0088 cancelled (Q-021).
-- E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.
+- E-0101 feasibility (K1 source-split): 89 eligible long-input reasoning items (hybrid), 0 dense -> returned.
+- E-0096 CLOSED (audit pass, HOLD): hybrid 4B W4 32K MATH: FP 87.5, KV4 77.0, KV3 78.5, KV2+PACE48 52.5.
+- E-0094 CLOSED (audit pass, HOLD): dense 8B MATH-500 16K: knap_long - knapsack +5.0 T1, +4.0 T24c.
+- E-0087: hybrid MATH 32K FP 87.5 vs KV2 55 (median 11K vs 22K tokens); dense MATH too easy at 32K.
