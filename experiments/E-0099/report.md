@@ -2,7 +2,7 @@ status: running
 
 # Report E-0099 (pre-lock probes; the prereg is not locked and no screen was run)
 
-**State.** Data, scorers and manifest are done. The throughput jobs are detached and still running. Job E-0099-post-table appends the throughput table and cost projection to the END of this page when they finish (jobs.jsonl: E-0099-thr-{dense,hybrid}-{fp,kv4,kv2}, -thr-dense-kv3, -thr-hybrid-kv3b, -post-prep, -post-lcb, -post-table). If no table appears, check post-lcb (it runs only if post-prep succeeded).
+**State (exec_2 is the newest section, near the end).** exec_1: data, scorers and manifest are done. The throughput jobs are detached and still running. Job E-0099-post-table appends the throughput table and cost projection to the END of this page when they finish (jobs.jsonl: E-0099-thr-{dense,hybrid}-{fp,kv4,kv2}, -thr-dense-kv3, -thr-hybrid-kv3b, -post-prep, -post-lcb, -post-table). If no table appears, check post-lcb (it runs only if post-prep succeeded).
 
 ## Read before rewriting the prereg
 1. **Newer user directives than this brief.** process/directives.md gained D-067..D-070 during this call. D-068 drops html_to_tsv. D-069 adds HELMET judge-free (RAG, re-rank, ICL, LongQA) at 32K, and asks for long-output tasks by length tier with run time. D-070 asks for the largest batch memory allows. I followed the brief: html_to_tsv is still included (projection also given without it), **HELMET is not fetched, wired or priced**, and throughput is measured at B 16 only.
@@ -240,3 +240,44 @@ Per (model, arm): three blocks of 16 items at B 16: thinking (math 6, lcb 5, zeb
 - hybrid kv3 math|2646 score 0.0 cap n=10240 margin_med 6.12 ent 0.359: `" - 4\\Delta = 25 - 4(-23) = 117 \\neq 0$.\n    So $\\lambda_1 \\neq \\lambda_2$.\n    Also $\\tau \\neq 0$, so $\\lambda_1 \\neq -\\lambda_2$.\n    So the eigenvalues of $M^"`
 - hybrid kv2 math|3514 score 1.0 finished_correct n=1617 margin_med 9.88 ent 0.192: `"e last step back to the first, we get the base 5 number:\n$$2034_5$$\n\nTo find the sum of the digits, we add the digits obtained:\n$$2 + 0 + 3 + 4 = 9$$\n\n\\boxed{9}"`
 - hybrid kv2 math|2886 score 0.0 cap n=10240 margin_med 7.88 ent 0.292: `"tep 3: $5x^2 / x^2 = 5$.\n    $5 D'(x) = 5x^2 - 20$.\n    $(5x^2 + 4x + 1) - (5x^2 - 20) = 4x + 21$.\n    So $Q(x) = (x^2 + x + 5) D'(x) + (4x + 21)$.\n    \n    Now"`
+
+## exec_2 (2026-12-11/12): max batch, HELMET, larger pools. Detached jobs still running; no screen was run
+**State.** Not finished. Dense FP / KV3 / KV2 on A100 and hybrid FP / KV4 are measured. Everything else is queued as a dependency chain, and the tables are appended below by job E-0099-x2-post (again by -post-h200). If a table is missing: `bash code/sjob.sh <new id> cpu "source ../E-0098/code/env.sh && PYTHONPATH=code:$PYTHONPATH python3 -u code/post299.py"` (safe to re-run).
+Run ids (jobs.jsonl): E-0099-x2-helmet4 (1754482) -> -manifest (1754652) -> -he-dense (1754654), -he-hybrid (1754655) -> -post (1754656) -> -post-h200 (1754657). Also -li-hybrid2 (1754442), -li-dense-h200 (1754444), -li-dense-a100-kv4 (1754653).
+Check before using the tables: helmet4's log ends `DONE []` (an `error|<task>` cell in results/probes/helmet.json means that task was not built, and the probe skips it); each -he job's smoke passed.
+
+### Findings that affect the prereg
+1. **Hybrid KV4 tokens depend on the buffer length.** 8 math items, B 8, Tmax 4,096 vs 34,816: **1/8 identical** (first differing step 31-378). Hybrid FP 8/8; dense FP / KV3 / KV2 8/8. The engine is E-0093's engine93hq (not fixed; E-0098 fixed only its engine97 copies). KV3 uses the same engine: see its row in the max-batch table. So the screen must give every arm one Tmax per cell, or engine93hq needs the E-0098 fix in a copy (not done here).
+2. **Packed dense allocates rows in slices of 32**, so B 1-32 costs the same memory. engine93s.alloc also keeps the replaced 128-wide buffers alive during alloc (twice the KV memory). thr299.py drops that reference at run time (memory only; no shared file edited). **A screen runner needs the same patch**, or long-input packed arms run out of memory.
+3. **Max batch measured so far** (long input / long output): dense A100 FP 9 / 13, KV3 32 / 32, KV2 32 / 64 (Tmax 40,960 / 34,816); hybrid RTXPro6000 FP 32 / 64, KV4 95 / 128 (Tmax 65,536 / 34,816; 128 is the search ceiling).
+4. **Dense KV4 does not fit on A100-80GB at Tmax 40,960** (32 rows + prefill of a 39.9K prompt). The rerun records a fallback to Tmax 33,280, which leaves out LongBench v2 items above about 32K. Either run dense LongBench v2 on H200 for all arms, or cap the cell's prompt length for all arms.
+5. **LongProc ships no instance generators** (repo at 673ec4c23087: data, evaluators, demo builders only). The ">= 300 items by LongProc's own generators" step is infeasible. I wrote no substitute. Pools stay countdown 8k 120 unused, travel 8k 239, path 2k 200.
+6. **path_2k (exec_1 rows):** dense FP 0/5 correct, 4/5 capped at 3,072; hybrid FP 0/5, 3/5 capped; hybrid KV3 1/5, KV4 and KV2 0/5. Not usable as a screen cell at this cap (FP at floor); the post table lists all 8.
+7. **NarrativeQA's official HELMET metric is a GPT-4 judge**; it is scored here with rougeL_f1.
+
+### HELMET
+- Source: github princeton-nlp/HELMET@aeadacc6593e (tarball sha256 118c98bc2b94088b...), data hf princeton-nlp/HELMET@dddb209d data.tar.gz (sha256 checked against the LFS id; 10 files kept; per-file sha256 in results/probes/helmet.json). Built with HELMET's own data.py at the official 32768 entries of configs/*_short.yaml, per-model truncation as model_utils.
+- Changes from the official run: Llama-2 tokenizer from NousResearch/Llama-2-7b-hf (meta-llama is gated); RAG / re-rank 200 questions (every gold-depth variant) instead of 100; ICL / LongQA up to 600 items; chat tasks with enable_thinking=False and no system message; newline stop = any token containing a newline.
+- Exclusions: none of E-0087..E-0098 used these items (no HELMET item files found there). The project's older 200-item HELMET verdict panel draws from the same files; **item-level overlap was not computed**.
+
+### Pools
+- LiveCodeBench: v5 (test5.jsonl) added to v6, split by contest. Release windows and counts are written by the manifest job (manifest.md header). v5 gold test: 20/20 gold programs score 1, 0 empty programs score above 0, kinds {'fn': 10, 'stdin': 10}.
+- ZebraLogic widened to 4x4-6x6; counts per size and a 4x4 gold test are in the manifest header.
+
+### Deviations
+- Dense max-batch / long-input full runs were launched after the dense smoke **failed** (alloc OOM) and the code was fixed, without a repeat smoke. FP / KV3 / KV2 then completed.
+- The HELMET probe smoke runs inside the -he jobs just before the full run; I did not inspect it first.
+- Foreground waiting exceeded the 20-minute guide (about an hour).
+- Max-batch search: B items = longest prompt first and last, short prompts between; step time from a second run at that B.
+- Long-output cells are not re-run: exec_1 time at B 16, decode part rescaled by the measured step-time ratio.
+- Failed or cancelled runs: x2-smoke-dense (OOM), x2-helmet (HF offline), x2-helmet2 (read-only cache), x2-helmet3 (too slow), x2-li-hybrid (search underestimated B), x2-li-dense-a100 (rc 1: KV4 only).
+- Brief template defect again: the rules name experiments/E-0086 and include a stray exec_4 SealKV paragraph. I wrote only in E-0099 and ignored that paragraph.
+- ZT / B200 not used. GPU time so far about 1.5 GPU-h of 8 (hybrid2 still running).
+
+### Calls
+- 2026-12-11/12 · exec_2 · files changed (all in E-0099): code/{tasks99.py (lcb v5, zebra 4-6), lcb99.py (reads v6 + v5, LCB_V)}; new code/{helmet99.py, manifest299.py, thr299.py, thr2.sh, he2.sh, post299.py}; report.md; jobs.jsonl; results/{logs, probes/thr2, probes/helmet.json, probes/sandbox/gold_lcb_v5.json, smoke/}. Nothing outside E-0099 in the project. Code hash now 205b0b469c178f2b3abbb943a3260358bc1cf819460a601ed36276fc1208a9ec.
+
+### Cleanup
+- Deleted: HELMET repo tarball; partial hybrid rows of the cancelled job; one scratch script.
+- Left on purpose (under /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0099/): data/helmet_data (repo, 10 data files, pylib) and livecodebench test5.jsonl for the screen; items/; triton/ (used by queued jobs, delete after -post-h200); tmp_hf/ (HF cache of helmet4, which removes it when it finishes; delete if it is still there after the job).
+- Left: ghost-cleanup logs /login2-data/leesangjun/out/actquant/cpu/ghost_x2_*.out and ghost_n2_*.out (a few bytes, jobs 1754445 / 1754481).

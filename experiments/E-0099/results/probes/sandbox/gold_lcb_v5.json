@@ -1,0 +1,162 @@
+[
+ {
+  "id": "lcb|3487",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 44,
+  "n_pass": 44,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3502",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3562",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3566",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3587",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3588",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3591",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3593",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 43,
+  "n_pass": 43,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3594",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 43,
+  "n_pass": 43,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|3603",
+  "kind": "fn",
+  "value": 1.0,
+  "n_tests": 42,
+  "n_pass": 42,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_a",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 19,
+  "n_pass": 19,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_b",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 25,
+  "n_pass": 25,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_c",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 30,
+  "n_pass": 30,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_d",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 44,
+  "n_pass": 44,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_e",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 44,
+  "n_pass": 44,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_f",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 43,
+  "n_pass": 43,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc374_g",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 43,
+  "n_pass": 43,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc375_a",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 23,
+  "n_pass": 23,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc375_b",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 14,
+  "n_pass": 14,
+  "neg": 0.0
+ },
+ {
+  "id": "lcb|abc375_c",
+  "kind": "stdin",
+  "value": 1.0,
+  "n_tests": 36,
+  "n_pass": 36,
+  "neg": 0.0
+ }
+]
