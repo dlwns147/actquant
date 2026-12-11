@@ -109,3 +109,4 @@
 {"run_id": "E-0097-Tc-2-e90", "event": "submitted", "pid": 759510, "host": "163f1ef530de"}
 {"run_id": "E-0097-Tc-2-new200", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T10:59:51+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-Tc-2-new200.log", "cmd": "python -u $E97/code/run97m.py --arm pick --pick $E97/results/picks/Tc_2_knap_short_kl.json --name Tc_2_knap_short_kl --out /SSD/actquant_rloop/E-0097/raw --sel all --items $E97/results/items/new200.json --tag _new200", "code_rev": "d8fbb7a8333295af", "status": "running"}
 {"run_id": "E-0097-Tc-2-new200", "event": "submitted", "pid": 867856, "host": "163f1ef530de"}
+{"run_id": "E-0097-Tc-6_progressive", "event": "end", "status": "done", "rc": 0, "start": 1796974468, "end": 1797003525}

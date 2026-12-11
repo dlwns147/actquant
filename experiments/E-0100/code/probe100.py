@@ -1,7 +1,8 @@
 """E-0100 exec_1 pre-lock probe: prefix replay + mid-trace switch of KV (oldest n2 tokens KV4 -> KV2) or of the recurrent state (chosen GDN layers fp32 -> GGA@44).
 KV: engine97 packed layout split in two segments per attention layer: [0, n2) at b2 bits, [n2, Tcap) at 4 bits (same kernels; partial pv sums concatenated then summed once).
 State: selected layers are held between steps only as packed GGA@44 codes (E-0067 plan, E-0098 packed98 encode / decode), decoded one layer at a time.
-usage: probe100.py sanity|pilot [--arm R|K|S] [--t 2048,16384]"""
+usage: probe100.py sanity|pilot|gsanity|greedy [--arm R|K|S] [--t 2048,16384]
+greedy (exec_2): argmax decoding, one continuation per eligible trace, run to <|im_end|> or TOTAL tokens (prompt + prefix + continuation), one Tmax for every arm and t."""
 import argparse, json, os, sys, time, gc
 from types import SimpleNamespace
 import numpy as np
@@ -23,6 +24,7 @@ E97 = '/SSD/actquant_rloop/work/rloop/experiments/E-0097'
 GEN, NS, KVTOK = 4096, 8, 4096          # continuation length, samples per trace, bytes freed per token by KV4 -> KV2 (8 layers x 4 heads x 256 x 2 x 2 bit)
 up = lambda x, m: (x + m - 1) // m * m
 tcap_of = lambda t: up(t + GEN + 64, 1024)
+TOTAL = 32768; GTCAP = up(TOTAL + 64, 1024)
 
 
 class SplitLayer(HP.PKLayer):
@@ -209,12 +211,12 @@ def prefill(eng, rt, tr, t):
     with torch.no_grad(), rt.context(): return eng.prefill(ids)
 
 
-def run_slice(eng, rt, base, rows, t, arm, d, nstep, same=False, check=False):
+def run_slice(eng, rt, base, rows, t, arm, d, nstep, same=False, check=False, greedy=False, npad=0, tcap=None):
     """rows = [(trace, sample)] x 32. arm R / K / S (same=True: same-format switch). -> toks [32, nstep], marg, ent, info."""
     gc.collect(); torch.cuda.empty_cache(); t0 = time.time()
     eng.n2, eng.b2 = (1024, 4) if same else ((d['n2'], 2) if arm == 'K' else (0, 2))
     m0 = torch.cuda.memory_allocated()
-    sl = SplitSlice(eng, tcap_of(t))
+    sl = SplitSlice(eng, tcap or tcap_of(t))
     st = None
     if same: st = State(eng.model, eng, range(24), 'identity', base, False)
     elif arm == 'S': st = State(eng.model, eng, d['layers'], 'gga', base, check)
@@ -229,17 +231,18 @@ def run_slice(eng, rt, base, rows, t, arm, d, nstep, same=False, check=False):
         if st: st.switch(sl)
     eng.state = st
     gc.collect(); torch.cuda.empty_cache(); held = torch.cuda.memory_allocated() - m0
-    u = torch.stack([torch.rand(nstep, generator=torch.Generator().manual_seed(SEED_BASE + 1000003 * t + 16 * tr['idx'] + k + (7919 if arm == 'R2' else 0)), dtype=torch.float64) for tr, k in rows]).to(eng.dev)
+    u = None if greedy else torch.stack([torch.rand(nstep, generator=torch.Generator().manual_seed(SEED_BASE + 1000003 * t + 16 * tr['idx'] + k + (7919 if arm == 'R2' else 0)), dtype=torch.float64) for tr, k in rows]).to(eng.dev)
     toks = torch.zeros(MF, nstep, dtype=torch.long); marg = torch.zeros(MF, nstep, device=eng.dev); ent = torch.zeros_like(marg)
     warp = reference_warpers(); lg = torch.stack(first); fin = torch.zeros(MF, dtype=torch.bool); t1 = time.time()
+    if npad: fin[MF - npad:] = True                      # padding rows never hold the loop open
     with torch.no_grad(), rt.context():
         for n in range(nstep):
             lg = lg.float(); lp = torch.log_softmax(lg, -1); tv = torch.topk(lg, 2, -1).values
             marg[:, n] = tv[:, 0] - tv[:, 1]; ent[:, n] = -(lp.exp() * lp).sum(-1)
-            j = inverse_cdf(torch.softmax(warp(None, lg), -1), u[:, n]).cpu(); toks[:, n] = j; fin |= j == M.IM_END
+            j = (lg.argmax(-1) if greedy else inverse_cdf(torch.softmax(warp(None, lg), -1), u[:, n])).cpu(); toks[:, n] = j; fin |= j == M.IM_END
             if n == nstep - 1 or bool(fin.all()): break
             lg = eng.step(sl, j)
-            if n % 500 == 0: print(f'  [{arm} t{t}] step {n} {time.time() - t1:.0f}s', flush=True)
+            if n % 500 == 0: print(f'  [{arm} t{t}] step {n} {time.time() - t1:.0f}s finished {int(fin[:MF - npad].sum())}/{MF - npad}', flush=True)
     info = dict(prefill_s=t1 - t0, decode_s=time.time() - t1, steps=n + 1, held_bytes_per_seq=held / MF, kv_bytes_per_seq=sum(sl.cache.layers[i].nbytes() for i in eng.att) / MF,
                 gga_mismatch=st.mism if st else 0, gga_values=st.nval if st else 0)
     if st: st.remove()
@@ -310,6 +313,43 @@ def main():
         json.dump(res, open(f'{out}/sanity.json', 'w'), indent=1)
         ok = res['same']['rows_differ_from_R'] == 0 and res['same']['margins_equal_R'] and res['R_again']['rows_differ_from_R'] == 0 and all(v[0] == 0 for v in res['kv2_stored_vs_reference'].values()) and res['S']['gga_mismatch'] == 0
         print('SANITY', 'PASS' if ok else 'FAIL', flush=True); sys.exit(0 if ok else 1)
+
+    if a.mode == 'gsanity':
+        out = f'{X}/results/smoke'; B = json.load(open(f'{out}/bytes.json')); t = 2048; d = B['design'][str(t)]; NST = 256
+        sel = [elig[t][i] for i in (0, 11, 22, 33)]; rows = [(tr, 0) for _ in range(8) for tr in sel]   # each trace in 8 slots
+        res = dict(wcheck=wck, attn=impl, t=t, steps=NST, tcap=GTCAP); runs = {}
+        for name, kw in (('R', {}), ('R_again', {}), ('same', dict(same=True)), ('K', {}), ('S', dict(check=True))):
+            tk, mg, en, info, sl = run_slice(eng, rt, base, rows, t, name if name in ('K', 'S') else 'R', d, NST, greedy=True, tcap=GTCAP, **kw); del sl
+            runs[name] = (tk, mg, en)
+            R = runs['R']
+            res[name] = dict(rows_differ_from_R=int((tk != R[0]).any(1).sum()), margins_equal_R=bool(np.array_equal(mg, R[1])),
+                             rows_differ_across_slots=int(sum((tk[r] != tk[r % 4]).any() for r in range(MF))), **info)
+            print(name, json.dumps(res[name]), flush=True)
+        json.dump(res, open(f'{out}/gsanity.json', 'w'), indent=1)
+        ok = all(res[n]['rows_differ_from_R'] == 0 and res[n]['margins_equal_R'] for n in ('R_again', 'same')) and res['S']['gga_mismatch'] == 0 and res['K']['rows_differ_from_R'] > 0 and res['S']['rows_differ_from_R'] > 0
+        print('GSANITY', 'PASS' if ok else 'FAIL', flush=True); sys.exit(0 if ok else 1)
+
+    if a.mode == 'greedy':
+        out = f'{X}/results/greedy'; os.makedirs(out, exist_ok=True)
+        B = json.load(open(f'{X}/results/smoke/bytes.json'))
+        for t in map(int, a.t.split(',')):
+            d = B['design'][str(t)]; el = sorted(elig[t], key=lambda x: (x['length'], x['idx']))   # similar reference lengths share a slice; same layout in every arm
+            if t == 8192: el = el[:MF]      # 8K: one slice only (32 of 33; the longest-reference trace dropped) to stay within the 6 GPU-h of exec_2
+            for s0 in range(0, len(el), MF):
+                real = el[s0:s0 + MF]; npad = MF - len(real); rr = [(tr, 0) for tr in real] + [(real[0], 0)] * npad
+                tk, mg, en, info, sl = run_slice(eng, rt, base, rr, t, a.arm, d, TOTAL - t, greedy=True, npad=npad, tcap=GTCAP); del sl
+                tag = f'{a.arm}_t{t}_s{s0 // MF}'; np.savez_compressed(f'{out}/{tag}.npz', marg=mg[:len(real)], ent=en[:len(real)])
+                with open(f'{out}/{a.arm}_t{t}.jsonl', 'a') as f:
+                    for r, tr in enumerate(real):
+                        g = tk[r].tolist(); finished = M.IM_END in g; g = g[:g.index(M.IM_END) + 1] if finished else g
+                        pre = tr['gen'][:t - len(tr['prompt'])]; sc = M.score_ids(pre + g, tr['gold'], 10 ** 9, tok.decode)
+                        f.write(json.dumps(dict(arm=a.arm, t=t, id=tr['id'], idx=tr['idx'], level=tr['level'], ref_left=tr['length'] - t, n=len(g), finished=finished, gen_ids=g,
+                                                think_closed=sc['think_closed'], think_in_prefix=M.THINK_END in pre, answer=sc['answer'], correct=sc['correct'], ftype=sc['ftype'],
+                                                tail=tok.decode(g[-60:]), npz=tag + '.npz', row=r)) + '\n')
+                with open(f'{out}/timing_{a.arm}.jsonl', 'a') as f:
+                    f.write(json.dumps(dict(arm=a.arm, t=t, slice=s0 // MF, B=MF, real_rows=len(real), attn=impl, **info)) + '\n')
+                print(f'[{a.arm} t{t}] slice {s0 // MF} done {info}', flush=True)
+        return
 
     out = f'{X}/results/pilot'; os.makedirs(out, exist_ok=True)
     B = json.load(open(f'{X}/results/smoke/bytes.json'))

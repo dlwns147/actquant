@@ -1,0 +1,71 @@
+{
+ "wcheck": {
+  "n": 200,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "attn": "sdpa",
+ "t": 2048,
+ "steps": 256,
+ "tcap": 33792,
+ "R": {
+  "rows_differ_from_R": 0,
+  "margins_equal_R": true,
+  "rows_differ_across_slots": 0,
+  "prefill_s": 6.532449245452881,
+  "decode_s": 88.74609613418579,
+  "steps": 256,
+  "held_bytes_per_seq": 402082192.0,
+  "kv_bytes_per_seq": 348127232.0,
+  "gga_mismatch": 0,
+  "gga_values": 0
+ },
+ "R_again": {
+  "rows_differ_from_R": 0,
+  "margins_equal_R": true,
+  "rows_differ_across_slots": 0,
+  "prefill_s": 6.202529191970825,
+  "decode_s": 12.972990989685059,
+  "steps": 256,
+  "held_bytes_per_seq": 401025424.0,
+  "kv_bytes_per_seq": 348127232.0,
+  "gga_mismatch": 0,
+  "gga_values": 0
+ },
+ "same": {
+  "rows_differ_from_R": 0,
+  "margins_equal_R": true,
+  "rows_differ_across_slots": 0,
+  "prefill_s": 6.23254132270813,
+  "decode_s": 14.309979438781738,
+  "steps": 256,
+  "held_bytes_per_seq": 401025424.0,
+  "kv_bytes_per_seq": 348127232.0,
+  "gga_mismatch": 0,
+  "gga_values": 0
+ },
+ "K": {
+  "rows_differ_from_R": 32,
+  "margins_equal_R": false,
+  "rows_differ_across_slots": 0,
+  "prefill_s": 6.32437539100647,
+  "decode_s": 13.34796404838562,
+  "steps": 256,
+  "held_bytes_per_seq": 393816464.0,
+  "kv_bytes_per_seq": 340918272.0,
+  "gga_mismatch": 0,
+  "gga_values": 0
+ },
+ "S": {
+  "rows_differ_from_R": 32,
+  "margins_equal_R": false,
+  "rows_differ_across_slots": 0,
+  "prefill_s": 6.243891477584839,
+  "decode_s": 18.389606952667236,
+  "steps": 256,
+  "held_bytes_per_seq": 393881808.0,
+  "kv_bytes_per_seq": 348127232.0,
+  "gga_mismatch": 0,
+  "gga_values": 17179869184
+ }
+}

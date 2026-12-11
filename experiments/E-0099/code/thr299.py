@@ -6,10 +6,10 @@ sys.path.insert(0, os.getcwd())
 import torch
 import tasks99 as T
 ap = argparse.ArgumentParser(); ap.add_argument('--model', required=True); ap.add_argument('--arm', required=True); ap.add_argument('--tag', required=True)
-ap.add_argument('--blocks', default='li,he_rag,he_rricl,he_qa'); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--B', type=int, default=0); ap.add_argument('--diag', action='store_true'); a = ap.parse_args()
+ap.add_argument('--blocks', default='li,he_rag,he_rricl,he_qa'); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--B', type=int, default=0); ap.add_argument('--diag', action='store_true'); ap.add_argument('--TL', type=int, default=0); a = ap.parse_args()
 E = f'{T.X}/E-0099'; OUT = f'{E}/results/{"smoke/x2" if a.smoke else "probes/thr2"}'; os.makedirs(OUT, exist_ok=True); name = f'{a.model}_{a.arm}_{a.tag}'
 ITEMS = f'/SSD/actquant_rloop/E-0099/items/{a.model}'
-TL = 40960 if a.model == 'dense' else 65536; TO = 34816   # long-input / long-output buffer, one value for every arm
+TL = a.TL or (40960 if a.model == 'dense' else 65536); TO = 34816   # long-input / long-output buffer, one value for every arm
 BLOCKS = dict(li=dict(lbv2=4, ru_mk3=3, ru_vt=3, ru_cwe=3, ru_qa2=3), he_rag=dict(he_nq=4, he_triviaqa=4, he_hotpotqa=4, he_popqa=4),
               he_rricl=dict(he_msmarco=6, he_trec_coarse=2, he_trec_fine=2, he_banking77=2, he_clinic150=2, he_nlu=2), he_qa=dict(he_narrativeqa=6, he_infbench_qa=5, he_infbench_mc=5))
 def pool(t):
@@ -138,7 +138,7 @@ def maxB(Tmax, big, small, kind, tcap):
         best -= 32 if a.model == 'dense' and a.arm != 'fp' else max(1, best // 16); assert best > 0
 
 
-long_src = sorted([(x, enc(x)) for x in pool('lbv2') + pool('ru_cwe')[:20]], key=lambda p: -len(p[1]))
+long_src = [] if a.B else sorted([(x, enc(x)) for x in pool('lbv2') + pool('ru_cwe')[:20]], key=lambda p: -len(p[1]))
 long_src = [p for p in long_src if len(p[1]) <= TL - 1024]
 math_src = [(x, enc(x)) for x in pool('math')[-64:]]
 if a.diag:

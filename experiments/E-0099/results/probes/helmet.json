@@ -1,0 +1,216 @@
+{
+ "source": {
+  "hf_data": "princeton-nlp/HELMET",
+  "revision": "dddb209d03e38f1f0faf76d6d05ef4ccf96240ee",
+  "code": "github:princeton-nlp/HELMET@aeadacc6593e",
+  "tar": "data.tar.gz",
+  "files": {
+   "data/kilt/nq-dev-multikilt_1000_k220_dep6.jsonl": {
+    "sha256": "ce4ef2b74c1b75f681de7aea336e83f51d11593e3395735460af3536007236b2",
+    "bytes": 809107263
+   },
+   "data/kilt/nq-train-multikilt_1000_k3_dep6.jsonl": {
+    "sha256": "78ce24e766fa40bb7aa784e41393d67cdf8efef088668c0818554c2da9614bae",
+    "bytes": 16700823
+   },
+   "data/kilt/triviaqa-dev-multikilt_1000_k220_dep6.jsonl": {
+    "sha256": "0ee64f3eee1713cca3c7a313625cde8a3c107f81b70445ac909e5a8ad88573c8",
+    "bytes": 792942030
+   },
+   "data/kilt/triviaqa-train-multikilt_1000_k3_dep6.jsonl": {
+    "sha256": "84bc6fd9542dd94b8a4977cf06d80db85d2b438bb91c125fc79550beda189c7b",
+    "bytes": 19634055
+   },
+   "data/kilt/hotpotqa-dev-multikilt_1000_k220_dep3.jsonl": {
+    "sha256": "5a1eded5e46e46129512c156f4b9f981edaac48d713e3c418ed80f0880400d71",
+    "bytes": 385984305
+   },
+   "data/kilt/hotpotqa-train-multikilt_1000_k3_dep3.jsonl": {
+    "sha256": "52bab6190ea5aca655e2816fbbc2388205e8e2a0a6b2ba86551d882bc016cdcc",
+    "bytes": 17247261
+   },
+   "data/kilt/popqa_test_1000_k220_dep6.jsonl": {
+    "sha256": "f56424322e1587313f7ec3f4ddb64c06dd4a846d6ccffe829a70d483c5976544",
+    "bytes": 207538959
+   },
+   "data/kilt/popqa_test_1000_k3_dep6.jsonl": {
+    "sha256": "b5af0ba509cd0e44764c7907dc98a9d75761e939b28343c6ad05a0a2a2b8ab30",
+    "bytes": 1950963
+   },
+   "data/msmarco/test_reranking_data_k285_dep3.jsonl": {
+    "sha256": "04afda0cb192254a0e75f69d753e50a34ed74738c67c988368d1b317d2814f3b",
+    "bytes": 13687051
+   },
+   "data/msmarco/test_reranking_data_k10_dep3.jsonl": {
+    "sha256": "05e872b2ad2c8fdfb36e82665d1724cbc130ce992d99d765145df76dc2d6ac1f",
+    "bytes": 502290
+   }
+  },
+  "tar_sha256": "9d693981aa3c065b8b2ff82ddf946141cdc4ece4524f18bff6f3fbd2a86982d9",
+  "lcb_test5": {
+   "sha256": "7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214",
+   "bytes": 557699297
+  }
+ },
+ "tasks": {
+  "nq": {
+   "name": "kilt_nq",
+   "path": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/nq-dev-multikilt_1000_k220_dep6.jsonl",
+   "demo": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/nq-train-multikilt_1000_k3_dep6.jsonl",
+   "shots": 2,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "substring_exact_match",
+   "group": "rag"
+  },
+  "triviaqa": {
+   "name": "kilt_triviaqa",
+   "path": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/triviaqa-dev-multikilt_1000_k220_dep6.jsonl",
+   "demo": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/triviaqa-train-multikilt_1000_k3_dep6.jsonl",
+   "shots": 2,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "substring_exact_match",
+   "group": "rag"
+  },
+  "hotpotqa": {
+   "name": "kilt_hotpotqa",
+   "path": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/hotpotqa-dev-multikilt_1000_k220_dep3.jsonl",
+   "demo": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/hotpotqa-train-multikilt_1000_k3_dep3.jsonl",
+   "shots": 2,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "substring_exact_match",
+   "group": "rag"
+  },
+  "popqa": {
+   "name": "kilt_popqa_3",
+   "path": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/popqa_test_1000_k220_dep6.jsonl",
+   "demo": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/kilt/popqa_test_1000_k3_dep6.jsonl",
+   "shots": 2,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "substring_exact_match",
+   "group": "rag"
+  },
+  "msmarco": {
+   "name": "msmarco_rerank_psg",
+   "path": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/msmarco/test_reranking_data_k285_dep3.jsonl",
+   "demo": "/SSD/actquant_rloop/E-0099/data/helmet_data/data/msmarco/test_reranking_data_k10_dep3.jsonl",
+   "shots": 2,
+   "gen": 200,
+   "nl": true,
+   "chat": false,
+   "metric": "NDCG@10",
+   "group": "rerank"
+  },
+  "trec_coarse": {
+   "name": "icl_trec_coarse_1600shot_balance",
+   "shots": 0,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "exact_match",
+   "group": "icl"
+  },
+  "trec_fine": {
+   "name": "icl_trec_fine_1600shot_balance",
+   "shots": 0,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "exact_match",
+   "group": "icl"
+  },
+  "banking77": {
+   "name": "icl_banking77_1450shot_balance",
+   "shots": 0,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "exact_match",
+   "group": "icl"
+  },
+  "clinic150": {
+   "name": "icl_clinic150_1750shot_balance",
+   "shots": 0,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "exact_match",
+   "group": "icl"
+  },
+  "nlu": {
+   "name": "icl_nlu_2040shot_balance",
+   "shots": 0,
+   "gen": 20,
+   "nl": true,
+   "chat": false,
+   "metric": "exact_match",
+   "group": "icl"
+  },
+  "narrativeqa": {
+   "name": "narrativeqa_32468",
+   "shots": 2,
+   "gen": 100,
+   "nl": false,
+   "chat": true,
+   "metric": "rougeL_f1",
+   "group": "longqa"
+  },
+  "infbench_qa": {
+   "name": "infbench_qa_eng_32558",
+   "shots": 2,
+   "gen": 10,
+   "nl": false,
+   "chat": true,
+   "metric": "rougeL_f1",
+   "group": "longqa"
+  },
+  "infbench_mc": {
+   "name": "infbench_choice_eng_32558",
+   "shots": 2,
+   "gen": 10,
+   "nl": false,
+   "chat": true,
+   "metric": "exact_match",
+   "group": "longqa"
+  }
+ },
+ "cells": {
+  "dense|he_nq": {
+   "config": "kilt_nq",
+   "metric": "substring_exact_match",
+   "n": 1200,
+   "docs": 200,
+   "truncated": 18,
+   "in_min": 24542,
+   "in_med": 28222,
+   "in_max": 32749,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_nq": {
+   "config": "kilt_nq",
+   "metric": "substring_exact_match",
+   "n": 1200,
+   "docs": 200,
+   "truncated": 18,
+   "in_min": 24844,
+   "in_med": 28500,
+   "in_max": 32748,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  }
+ }
+}

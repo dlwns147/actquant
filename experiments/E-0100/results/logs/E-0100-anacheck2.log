@@ -1,0 +1,101 @@
+START 1797003563 n2 GPUS=
+GPU none
+
+## Greedy, run to completion (argmax; cap 32,768 total tokens; 1 continuation per trace; finished = <|im_end|> within the cap)
+Rows per arm / t: K t2048: 12/45, K t16384: 12/23, R t2048: 12/45, R t16384: 12/23, S t2048: 12/45, S t16384: 12/23
+
+**t = 2048** (12 of 45 eligible traces with R, K and S)
+| arm | correct | finished | think closed | mean new tokens | agrees with R | failure types |
+|---|---|---|---|---|---|---|
+| R | 0.083 | 0.000 | 0.167 | 4059 | - | {'cap_open_think': 10, 'cap_after_think': 1, 'correct': 1} |
+| K | 0.083 | 0.000 | 0.167 | 4048 | 0.750 | {'correct': 1, 'cap_open_think': 10, 'cap_after_think': 1} |
+| S | 0.083 | 0.000 | 0.167 | 4076 | 0.833 | {'cap_after_think': 1, 'cap_open_think': 10, 'correct': 1} |
+- paired correct: K - R +0.000 [-0.250, +0.250], S - R +0.000 [+0.000, +0.000], S - K +0.000 [-0.250, +0.250]
+- paired finished: K - R +0.000 [+0.000, +0.000], S - R +0.000 [+0.000, +0.000], S - K +0.000 [+0.000, +0.000]
+- paired disagrees with R: S - K -0.083 [-0.250, +0.000]
+- K first divergence from R: 12/12 diverge; step min 2, q25 11, median 24, q75 60, max 172; bins <32: 7, 32-255: 5, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 0.375 / K 0.375, entropy R 1.40
+- K correctness flips vs R: R right -> K wrong 1, R wrong -> K right 1, both right 0, both wrong 10
+- S first divergence from R: 12/12 diverge; step min 4, q25 16, median 58, q75 114, max 270; bins <32: 4, 32-255: 7, 256-1023: 1, >=1024: 0; at that step median top-2 margin R 0.875 / S 0.750, entropy R 1.78
+- S correctness flips vs R: R right -> S wrong 0, R wrong -> S right 0, both right 1, both wrong 11
+- by level (correct R/K/S; agrees K/S; finished R/K/S): Level 3: n 2, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00; Level 4: n 3, 0.33/0.00/0.33; 0.67/1.00; 0.00/0.00/0.00; Level 5: n 7, 0.00/0.14/0.00; 0.71/0.71; 0.00/0.00/0.00
+- by ref tokens left (correct R/K/S; agrees K/S; finished R/K/S): 4097-16384: n 3, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00; <=4096: n 3, 0.33/0.33/0.33; 0.00/0.33; 0.00/0.00/0.00; >16384: n 6, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00
+- by R finished (correct R/K/S; agrees K/S; finished R/K/S): False: n 12, 0.08/0.08/0.08; 0.75/0.83; 0.00/0.00/0.00
+- by R correct (correct R/K/S; agrees K/S; finished R/K/S): False: n 11, 0.00/0.09/0.00; 0.82/0.82; 0.00/0.00/0.00; True: n 1, 1.00/0.00/1.00; 0.00/1.00; 0.00/0.00/0.00
+- example K loss: mathtrain|6559: R `88` (correct, 3649 tok), K `None` (cap_after_think, 4096 tok), first divergence 160, margin R 0.375 / K 0.500; K tail: "x"
+- example K win: mathtrain|133: R `None` (cap_open_think, 4096 tok), K `15` (correct, 3522 tok), first divergence 7, margin R 0.250 / K 0.125; K tail: "x"
+- example K same outcome: none
+- example S loss: none
+- example S win: none
+- example S same outcome: mathtrain|6559: R `88` (correct, 3649 tok), S `88` (correct, 3855 tok), first divergence 160, margin R 0.375 / S 0.250; S tail: "x"
+
+**t = 16384** (12 of 23 eligible traces with R, K and S)
+| arm | correct | finished | think closed | mean new tokens | agrees with R | failure types |
+|---|---|---|---|---|---|---|
+| R | 0.083 | 0.000 | 0.333 | 3604 | - | {'cap_open_think': 8, 'wrong_answer': 1, 'correct': 1, 'cap_after_think': 2} |
+| K | 0.000 | 0.000 | 0.250 | 3811 | 0.667 | {'cap_open_think': 9, 'wrong_answer': 1, 'cap_after_think': 2} |
+| S | 0.083 | 0.000 | 0.167 | 3810 | 0.833 | {'cap_open_think': 10, 'wrong_answer': 1, 'correct': 1} |
+- paired correct: K - R -0.083 [-0.250, +0.000], S - R +0.000 [+0.000, +0.000], S - K +0.083 [+0.000, +0.250]
+- paired finished: K - R +0.000 [+0.000, +0.000], S - R +0.000 [+0.000, +0.000], S - K +0.000 [+0.000, +0.000]
+- paired disagrees with R: S - K -0.167 [-0.417, +0.000]
+- K first divergence from R: 12/12 diverge; step min 1, q25 18, median 44, q75 86, max 179; bins <32: 5, 32-255: 7, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 1.062 / K 1.250, entropy R 0.74
+- K correctness flips vs R: R right -> K wrong 1, R wrong -> K right 0, both right 0, both wrong 11
+- S first divergence from R: 12/12 diverge; step min 3, q25 9, median 16, q75 30, max 114; bins <32: 9, 32-255: 3, 256-1023: 0, >=1024: 0; at that step median top-2 margin R 0.812 / S 1.438, entropy R 0.73
+- S correctness flips vs R: R right -> S wrong 0, R wrong -> S right 0, both right 1, both wrong 11
+- by level (correct R/K/S; agrees K/S; finished R/K/S): Level 3: n 2, 0.00/0.00/0.00; 0.50/0.50; 0.00/0.00/0.00; Level 4: n 2, 0.50/0.00/0.50; 0.50/1.00; 0.00/0.00/0.00; Level 5: n 8, 0.00/0.00/0.00; 0.75/0.88; 0.00/0.00/0.00
+- by ref tokens left (correct R/K/S; agrees K/S; finished R/K/S): 4097-16384: n 5, 0.00/0.00/0.00; 0.80/0.80; 0.00/0.00/0.00; <=4096: n 4, 0.25/0.00/0.25; 0.25/0.75; 0.00/0.00/0.00; >16384: n 3, 0.00/0.00/0.00; 1.00/1.00; 0.00/0.00/0.00
+- by R finished (correct R/K/S; agrees K/S; finished R/K/S): False: n 12, 0.08/0.00/0.08; 0.67/0.83; 0.00/0.00/0.00
+- by R correct (correct R/K/S; agrees K/S; finished R/K/S): False: n 11, 0.00/0.00/0.00; 0.73/0.82; 0.00/0.00/0.00; True: n 1, 1.00/0.00/1.00; 0.00/1.00; 0.00/0.00/0.00
+- example K loss: mathtrain|4002: R `\frac{80}{9}` (correct, 1579 tok), K `None` (cap_after_think, 4096 tok), first divergence 41, margin R 0.125 / K 0.000; K tail: "x"
+- example K win: none
+- example K same outcome: none
+- example S loss: none
+- example S win: none
+- example S same outcome: mathtrain|4002: R `\frac{80}{9}` (correct, 1579 tok), S `\frac{80}{9}` (correct, 3856 tok), first divergence 15, margin R 1.000 / S 1.500; S tail: "x"
+
+## Sampled pilot (exec_1 + R2; 4,096 tokens)
+Continuations with all 3 arms: 192 (planned 576); incomplete: 0.
+
+**t = 2048** (12 traces, 96 continuations per arm)
+- disagreement with R: K 0.115, S 0.094; d = S - K mean -0.021, trace SD 0.049
+- implied 95% half-width at eligible n = 45: 0.014 unadjusted, 0.017 at Holm's first step (alpha/3); SD x1.25 (80% upper bound at 12 traces): 0.022
+- per trace (level, ref tokens left, K, S): 133 (L5, 2184, 0.38, 0.25); 2925 (L5, 3330, 0.75, 0.75); 4385 (L5, 7400, 0.00, 0.00); 6559 (L4, 1147, 0.25, 0.12); 1833 (L3, 11654, 0.00, 0.00); 3447 (L5, 15035, 0.00, 0.00); 2558 (L5, 16512, 0.00, 0.00); 3871 (L3, 19005, 0.00, 0.00); 5345 (L5, 20411, 0.00, 0.00); 4075 (L4, 29353, 0.00, 0.00); 3070 (L5, 30974, 0.00, 0.00); 5568 (L4, 28002, 0.00, 0.00)
+- seed-noise floor R2 (R at another seed) disagreement with R 0.146; paired K - R2 -0.031 [-0.083, +0.000], S - R2 -0.052 [-0.125, +0.000]
+- R: think closed within cap 0.156, correct 0.115, mean tokens 3876, types {'cap_open_think': 81, 'cap_after_think': 4, 'correct': 11}
+- K: think closed within cap 0.135, correct 0.115, mean tokens 3849, types {'correct': 11, 'cap_open_think': 83, 'cap_after_think': 2}; diverged 96/96, first-divergence step median 26 (q25 14, q75 50), top-2 margin there median arm 0.72 / R 0.75, entropy 1.51
+- S: think closed within cap 0.115, correct 0.104, mean tokens 3887, types {'cap_after_think': 1, 'cap_open_think': 85, 'correct': 10}; diverged 96/96, first-divergence step median 42 (q25 24, q75 92), top-2 margin there median arm 0.81 / R 0.88, entropy 1.60
+- by level: Level 3: n 16, K 0.000, S 0.000; Level 4: n 24, K 0.083, S 0.042; Level 5: n 56, K 0.161, S 0.143
+- by ref tokens left: <=4096: n 24, K 0.458, S 0.375; >4096: n 72, K 0.000, S 0.000
+- by R closed: False: n 81, K 0.037, S 0.025; True: n 15, K 0.533, S 0.467
+- example K agrees: mathtrain|2925 sample 4: R answer `26` (correct, 2763 tok), K `26` (correct, 2395 tok), first divergence 36, margin 0.38
+- example K disagrees: mathtrain|133 sample 5: R answer `None` (cap_after_think, 4096 tok), K `None` (cap_open_think, 4096 tok), first divergence 50, margin 1.50
+- example S agrees: mathtrain|2925 sample 2: R answer `26` (correct, 2386 tok), S `26` (correct, 2508 tok), first divergence 63, margin 3.12
+- example S disagrees: mathtrain|133 sample 5: R answer `None` (cap_after_think, 4096 tok), S `None` (cap_open_think, 4096 tok), first divergence 50, margin 2.00
+
+**t = 16384** (12 traces, 96 continuations per arm)
+- disagreement with R: K 0.135, S 0.115; d = S - K mean -0.021, trace SD 0.129
+- implied 95% half-width at eligible n = 23: 0.053 unadjusted, 0.064 at Holm's first step (alpha/3); SD x1.25 (80% upper bound at 12 traces): 0.080
+- per trace (level, ref tokens left, K, S): 3447 (L5, 699, 0.00, 0.00); 4002 (L4, 1403, 0.38, 0.38); 5075 (L5, 2219, 0.50, 0.12); 2631 (L5, 4363, 0.00, 0.12); 4738 (L4, 5692, 0.00, 0.00); 6791 (L5, 1870, 0.25, 0.38); 5277 (L5, 11646, 0.00, 0.00); 7068 (L3, 5538, 0.50, 0.38); 3016 (L5, 16586, 0.00, 0.00); 3370 (L3, 16551, 0.00, 0.00); 5508 (L5, 13620, 0.00, 0.00); 5902 (L5, 16594, 0.00, 0.00)
+- seed-noise floor R2 (R at another seed) disagreement with R 0.177; paired K - R2 -0.042 [-0.094, +0.000], S - R2 -0.062 [-0.167, +0.021]
+- R: think closed within cap 0.240, correct 0.115, mean tokens 3614, types {'wrong_answer': 8, 'correct': 11, 'cap_after_think': 4, 'cap_open_think': 73}
+- K: think closed within cap 0.250, correct 0.115, mean tokens 3613, types {'wrong_answer': 8, 'cap_after_think': 5, 'correct': 11, 'cap_open_think': 72}; diverged 96/96, first-divergence step median 36 (q25 18, q75 67), top-2 margin there median arm 0.62 / R 0.62, entropy 1.42
+- S: think closed within cap 0.198, correct 0.104, mean tokens 3681, types {'wrong_answer': 7, 'cap_after_think': 2, 'correct': 10, 'cap_open_think': 77}; diverged 96/96, first-divergence step median 26 (q25 16, q75 42), top-2 margin there median arm 0.88 / R 0.75, entropy 1.28
+- by level: Level 3: n 16, K 0.250, S 0.188; Level 4: n 16, K 0.188, S 0.188; Level 5: n 64, K 0.094, S 0.078
+- by ref tokens left: <=4096: n 32, K 0.281, S 0.219; >4096: n 64, K 0.062, S 0.062
+- by R closed: False: n 73, K 0.082, S 0.041; True: n 23, K 0.304, S 0.348
+- example K agrees: mathtrain|3447 sample 0: R answer `x \ge 8` (wrong_answer, 711 tok), K `x \ge 8` (wrong_answer, 675 tok), first divergence 30, margin 0.75
+- example K disagrees: mathtrain|4002 sample 0: R answer `\frac{80}{9}` (correct, 1579 tok), K `None` (cap_after_think, 4096 tok), first divergence 41, margin 0.00
+- example S agrees: mathtrain|3447 sample 0: R answer `x \ge 8` (wrong_answer, 711 tok), S `x \ge 8` (wrong_answer, 899 tok), first divergence 25, margin 1.25
+- example S disagrees: mathtrain|4002 sample 2: R answer `\frac{80}{9}` (correct, 1667 tok), S `None` (cap_open_think, 4096 tok), first divergence 14, margin 0.25
+
+**Cost** (RTXPro6000, one 32-row slice at a time)
+- K t=2048: 6.2 GPU-s per continuation (48 ms/step, mean steps 4096), held cache bytes per seq 115.8 MiB
+- K t=16384: 6.2 GPU-s per continuation (47 ms/step, mean steps 4096), held cache bytes per seq 220.7 MiB
+- R t=2048: 6.1 GPU-s per continuation (47 ms/step, mean steps 4096), held cache bytes per seq 122.6 MiB
+- R t=16384: 6.3 GPU-s per continuation (47 ms/step, mean steps 4096), held cache bytes per seq 261.6 MiB
+- R2 t=2048: 6.1 GPU-s per continuation (47 ms/step, mean steps 4096), held cache bytes per seq 122.6 MiB
+- R2 t=16384: 6.2 GPU-s per continuation (47 ms/step, mean steps 4096), held cache bytes per seq 261.6 MiB
+- S t=2048: 8.2 GPU-s per continuation (64 ms/step, mean steps 4096), held cache bytes per seq 115.8 MiB
+- S t=16384: 19.0 GPU-s per continuation (147 ms/step, mean steps 4096), held cache bytes per seq 220.7 MiB
+- full design at eligible n (101 trace x t units x 8 samples): R+K+S = 7.2 GPU-h; the 5 registered arms (+S6, Sb, costed at S's rate) = 13.3 GPU-h
+
+EXIT 0 1797003571
