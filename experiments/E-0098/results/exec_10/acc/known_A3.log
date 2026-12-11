@@ -1,1 +1,2 @@
 case A3 label A3 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+A3 math|40 {"n": 700, "kv": {"positions": 736, "engine_done": 736, "bitwise": false, "values": 12058624, "differ": 5, "max_abs_diff": 0.0078125, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
