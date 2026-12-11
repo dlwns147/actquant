@@ -185,3 +185,7 @@ Deleted: this call's scratchpad files (bound probe script, edit script, tiny A6 
 ## PI: stage 3s smoke read (2026-12-11 10:37 UTC)
 - GPU batched (16-row cap, 6 rows) vs single-row S2 scores: identical dnll on the 3 shared keys (bitwise). Speed: 3.9 ms per layer-step per batch; 6 rows in 245 s vs 181 s per single row (~4.4x). Peak 14.7 GiB -> raise --batch-rows allowed (rows scale ~linearly; limit ~45 GiB).
 - S stages 3a-3d need the A picks (--merge results/freeze, results/freeze_a6): launch when E-0098-freeze (A2 search 84/150 at 10:36) and the A6 run end.
+
+## PI: A0 on new200 (2026-12-11 11:55 UTC; PI re-score, E-0097 fp / kv3 / kv2 rows)
+- new200: FP 83.0, A0 77.5, KV3 72.5, KV2 (fp32 state) 67.0. FP - A0 +5.5 [+0.5, +10.5]; A0 - KV3 +5.0 [0.0, +10.0]; A0 - KV2 +10.5 [+5.5, +16.0].
+- Over both halves (400): W4 costs ~6.8 points; KV3 ~3 (1.0 on E-0090's 200, 5.0 on new200: item-set dependent); KV2 ~12.5. The KV headroom at Tc is ~12.5 points above uniform KV2.
