@@ -10,3 +10,16 @@ START 1796970950 163f1ef530de GPUS=1
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 [e93h] calls 1500 179s
+[e93h] calls 3000 341s
+[e93h] calls 4500 503s
+[e93h] calls 6000 665s
+[e93h] calls 7500 827s
+[e93h] calls 9000 990s
+[e93h] calls 10500 1152s
+[e93h] calls 12000 1314s
+[e93h] calls 13500 1476s
+[e93h] calls 15000 1639s
+[e93h] calls 16500 1801s
+[e93h] calls 18000 1962s
+[e93h] calls 19500 2123s
+[e93h] calls 21000 2283s
