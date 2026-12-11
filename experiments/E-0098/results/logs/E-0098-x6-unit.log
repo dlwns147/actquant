@@ -1,2 +1,10 @@
 START 1796994692 n99 GPUS=0
 GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loaded image: actquant:tf5-gs15
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test_gen98.py", line 9, in <module>
+    import score98 as S8, state98 as S98, gen98 as G, lib97
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/gen98.py", line 54, in <module>
+    class FSlice(H.Slice):
+TypeError: function() argument 'code' must be code, not str
+EXIT 1 1796995068

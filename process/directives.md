@@ -137,3 +137,4 @@
 - D-066 · 2026-12-11 · all · "벤치마크도 수학만 보는게 아니라 다양하게 보자고 했었는데? dense 의 경우 긴 입력 / 긴 출력 나눠서 봐야 하고" — the benchmark suite is not MATH only: per model, long-input and long-output tasks are chosen and reported separately (dense especially); E-0099 screens them.
 - D-067 · 2026-12-11 · all · "긴출력은 수학을 포함해서 골라보고, 긴입력을 추천해봐" — long output includes MATH (PI pick: MATH, LiveCodeBench v6, ZebraLogic, countdown 8k, travel_planning 8k, path_traversal 2k); long input recommended: html_to_tsv 2k, LongBench v2 CoT, RULER-hard 32K.
 - D-068 · 2026-12-11 · all · "긴 입력을 LongBenchv2 랑 RULER hard로 일단 해보자" — E-0099 long input = LongBench v2 (CoT) + RULER hard (32K) only; html_to_tsv 2k dropped for now.
+- D-069 · 2026-12-11 · all · "일단 그렇게 3개하고, 긴 출력은 실행 시간 까지 고려해서 다양한 범위로 제안해봐" — E-0099 long input = LongBench v2 CoT + RULER-hard 32K + HELMET judge-free (RAG, re-rank, ICL, LongQA) 32K; long output proposed by output-length tier with run time.

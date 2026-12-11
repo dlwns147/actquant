@@ -1,0 +1,6 @@
+ok longbench_v2 dict_keys(['data.json'])
+ok livecodebench dict_keys(['test6.jsonl'])
+ok zebralogic dict_keys(['grid_mode/test-00000-of-00001.parquet'])
+ok zebralogic_wildeval dict_keys(['grid_mode/test-00000-of-00001.parquet'])
+ok math dict_keys(['algebra/test-00000-of-00001.parquet', 'counting_and_probability/test-00000-of-00001.parquet', 'geometry/test-00000-of-00001.parquet', 'intermediate_algebra/test-00000-of-00001.parquet', 'number_theory/test-00000-of-00001.parquet', 'prealgebra/test-00000-of-00001.parquet', 'precalculus/test-00000-of-00001.parquet'])
+ok math500 dict_keys(['test.jsonl'])

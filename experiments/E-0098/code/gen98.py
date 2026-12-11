@@ -51,7 +51,7 @@ class FLayer(H.SlotLayer):
         return s.keys, s.values
 
 
-class FSlice(H.Slice):
+class FSlice(HP._OrigSlice):              # H.Slice itself is hyb93hp's factory hook
     def __init__(s, eng, Tmax):
         import arms as A
         s.e = eng; s.cache = A.make_cache(eng.model); s.lens = torch.zeros(MF, dtype=torch.long); s.done = {}
