@@ -96,7 +96,9 @@ Work from the project root (the folder with CHARTER.md); every command below ass
    templates/site_status.example.sh (watch.py runs this machine's probe, else process/site_status.sh).
 2. Build CLAUDE.md from templates/CLAUDE.md (kit sections as they are, the `project:` fields filled).
 3. The hook needs no per-project install: `python3 <template clone>/scripts/install_hook.py` once per machine adds
-   the kit's user-level SessionStart hook (hooks/kit-hook.sh). It finds the project from the session's folder (the
+   the kit's user-level SessionStart hook (hooks/kit-hook.sh) and, where crontab exists, a cron line for
+   scripts/wake.py: every 15 min, a project with no live watch whose session sat idle 45 min gets one PI turn
+   (`claude -p --continue`: the hourly check, no background watch); `"wake": false` in kit.json turns it off. It finds the project from the session's folder (the
    root, one root up to three folders below, or the root named in a `.kit-root` file of the session folder) and
    prints its Resume at startup and after every compaction; it
    stays silent in `claude -p` calls and packet folders.
@@ -111,7 +113,8 @@ cores; memory free) and waits otherwise, at low CPU and disk priority. There is 
 start what the situation needs; the gate spaces it. `python3 scripts/slots.py status` shows the state.
 Background helpers that are not a call or a run (watch loops, queue drivers, pollers, syncs) start only with `bg <E|pi>
 <name> <hours> <cmd...>` (kit.sh): registered in process/helpers.txt and ended by `timeout` after <hours>; watch.py
-ends a helper when its experiment closes and wakes on an unregistered process of the project older than 2 h (end it,
+ends a helper when its experiment closes (an outcomes row, no live call naming it and no live run of it; a local
+run lives while any process of its process group or session does) and wakes on an unregistered process of the project older than 2 h (end it,
 or restart it with `bg`). Nobody leaves a loop running that no record owns.
 Remote checks (GPU state, job alive, log tail) reuse one ssh connection per server: the hook adds ControlMaster /
 ControlPersist to ~/.ssh/config and every ~/.ssh/*.conf with hosts (configs passed with `ssh -F`); a config kept
@@ -183,6 +186,14 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
      batches in five days). Before a batch, write in Now the count it is paced by (distinct first tests ready or adopted, each assignable to
      its own lane, vs our idle lanes; one question counts once, whatever lanes it holds; report adopted-awaiting-a-fact, in review, locked and launch-checked separately); a batch started while that count covers the lanes is the waste this rule stops.
+   - **where GPU work runs** (user 12-11): two kinds of compute. **Dedicated** (servers or GPUs held for us: ssh
+     servers, local GPUs) is used first: a ready run goes to a free dedicated lane before anything else. **Shared**
+     (a queue others use too: Slurm and the like) is used as fully as its limits allow, at the same time: keep our
+     jobs queued there up to the per-user / partition limit in sites.md (`Shared queue:`), so the queue wait runs
+     in parallel with the dedicated lanes instead of after them. A queue slot of ours with no job queued or running
+     is an idle lane (`--lanes` prints `idle shared:<queue> (k of N)`). A run that has waited in the queue longer
+     than it would take on a dedicated lane soon to free may move there (cancel the queued job first, one end line).
+     Both kinds take only gated work (the order below); never filler to hold a queue place.
    - **our idle GPUs** (any lane idle in `--lanes`): an idle lane is never an accepted state, and filling it never
      means filler. "Keep the GPUs busy" (from the user or this rule) asks for **more important questions taken through
      the process** (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the
@@ -329,6 +340,19 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
    ```
+   **Re-gate of a revised candidate: continue the gate call that judged it, not a fresh batch.** A candidate
+   revised for a gate's REJECT or `missing` (a design N+1, a recast, a narrowed claim) goes back to the same gate
+   thread, which already holds the records it grepped and the papers it searched: write
+   `$B/gate_codex/revise_N/candidate.md` (the revised `## K<n>` section, the old one's id, and a 3-line diff: what
+   changed, which reason it answers) and `cp prompts/value_gate_revise.md $B/gate_codex/revise_N/PROMPT.md`, then
+   `cxr "$PWD/$B/gate_codex" "$PWD/$B/regate_N.md" "$PWD/$B/regate_N.jsonl" "$PWD/$B/<last jsonl of this thread>"
+   revise_N/PROMPT.md`; the Claude gate, when it judged the candidate, the same way with `clr ... revise_N/PROMPT.md`
+   (each still blind to the other). Record it in the original batch's dispositions.md. A fresh batch only for a new
+   question or when the thread's batch is older than 7 days (12-11: 78 qtopics batches in 48 h, most of them 1-4
+   re-gated revisions, each redoing the same literature search: scouts + gates were 82% of its Codex input).
+   **PI candidates join the next batch.** A PI candidate goes into the gate of the batch already being built or due
+   this wake (`candidates.py $B --add pi.md`); a batch of its own only when no gate runs this wake and the candidate
+   would start a free lane.
    - **Adopt** by the two gates' `class`: only when both say strong or moderate (0-3; zero is a normal result). When
      they split (one strong / moderate, the other incremental / superficial), read both reasons and decide; write
      which reason wins in dispositions.md. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
@@ -369,7 +393,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    D=experiments/$E; mkdir "$D" && mkdir -p "$D/calls" "$D/code" "$D/results" && sed -e "s/{id}/$E/" -e "s/{title}/<short title>/" templates/prereg.md > "$D/prereg.md"
    ```
    (`mkdir "$D"` fails if the id is taken: take the next.) Fill every line of the prereg, including `Where`: the
-   GPUs you assign (ssh GPUs never shared by two running experiments; SLURM allocates its own); write the same
+   GPUs you assign (dedicated first, the shared queue in parallel: "where GPU work runs"; ssh GPUs never shared by
+   two running experiments; SLURM allocates its own); write the same
    assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
 3. **Review** (Codex): first `python3 scripts/literature.py slice --areas "<comparator and rival paper ids / names>" --out
    $D/related.md` (the literature rows the comparison rests on; reused by the audit), then
@@ -377,7 +402,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
    `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
    write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
-   accepted | rejected — why`). A review with no issues is a valid pass. **Any change to the arms, baselines,
+   accepted — <the body clause that closes it> | partial — <what remains> | rejected — why`). Fix in the body:
+   edit the equation, threshold, comparator and action where the executor and scorer read them, and move the
+   superseded wording to the revision history; never a note that says "where the text below differs, this rules". A review with no issues is a valid pass. **Any change to the arms, baselines,
    estimand, verdict rule, thresholds or action after a review — including a fix the reviewer proposed — is
    reviewed again** (N+1, with the reviewed version as `prereg.prev.md` in the packet): the next round checks the
    change, and the version you lock is the one a review saw (`- Reviewed: review_N, sha256 <hash>` in the prereg).
@@ -407,7 +434,18 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    **Cross-review** (when you want the other model's read of a scout list, a design or an analysis): packet with the
    answer as `other.md` and the records it relies on, `cp prompts/cross_review.md <packet>/PROMPT.md`, `cx`; same
    disposition rule.
-4. **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`. A locked prereg is never edited. A change **before any
+4. **Fix check, then lock.** When the version to lock is not the one the last review passed (`ok_to_lock: true`),
+   run the fix check first: `mkdir -p $D/calls/fixcheck_N && cp $D/review_N.md $D/calls/fixcheck_N/ && cp
+   $D/prereg.md $D/calls/fixcheck_N/ && cp <the version review_N saw> $D/calls/fixcheck_N/prereg.prev.md && sed
+   "s/{E}/$E/g" prompts/fix_check.md > $D/calls/fixcheck_N/PROMPT.md`, `cxl "$PWD/$D/calls/fixcheck_N"
+   "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.jsonl"` (Codex, effort low, no search: it checks each issue's
+   counterexample against the body clause, not the design again). Any `partial`, `log-only`, `missing` or
+   `conflict`: fix the body (or reject with a reason) and run it again. Then add `- Fix-checked: fixcheck_N, sha256
+   <hash>` and lock (12-10: in six sampled experiments every final lock followed fixes no review saw, and 7 of 19
+   accepted issues were fixed only in part — a margin widened instead of the one asked for, a guard in place of the
+   endpoint, a metric renamed with its solve undefined). A substantive change the review did not ask for (new arm,
+   estimand, verdict rule) still goes to review N+1.
+   **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`. A locked prereg is never edited. A change **before any
    data**: `(cd $D && cp prereg.md prereg.rN.md && mv prereg.lock prereg.rN.lock)`, edit, add `- Revision N: date, what, why`, review again, lock again. A change
    **after data**: a new experiment with `- Revises: E-old`.
 5. **Execute.** Who does it:
@@ -445,8 +483,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      `sed "s/{E}/$E/g" prompts/launch_check.md > $D/calls/launch_N/PROMPT.md`, (the packet carries
      `results/smoke/manifest.md`, the executor's map of where each registered quantity is computed; the checker
      verifies it and still opens the files), `cxl` (light: effort low, no search) to `$D/launch_N.md`; after a
-     failed check, again once the fix (code, smoke, configuration or prereg) is in, with the previous `launch_N.md`
-     in the packet: the check covers what changed; an unchanged passing check is not repeated. It traces
+     failed check, again once the fix (code, smoke, configuration or prereg) is in, by continuing the same call:
+     write `$D/calls/launch_1/recheck_N/PROMPT.md` (the `diff` of code/ and prereg since that check, the new smoke
+     lines, the issues the last check raised; "check each raised issue and every changed function; do not re-trace
+     unchanged code"), copy the changed files into `$D/calls/launch_1/` and `cxlr "$PWD/$D/calls/launch_1"
+     "$PWD/$D/launch_N.md" "$PWD/$D/calls/launch_N.jsonl" "$PWD/$D/calls/<last jsonl of this thread>"
+     recheck_N/PROMPT.md`; an unchanged passing check is not repeated (12-11: subset ran 29 full launch checks in 48 h,
+     385k input each, up to launch_5 for one experiment). It traces
      each registered quantity, sign and operand order through the code to the smoke rows (12-09: a reversed sign
      passed five design reviews and cost a second full run). `ok_to_launch: true` for the hash in smoke.md -> you
      run `bash $D/code/launch.sh` (registered jobs whose code passed its smoke) and set `status: running`; false ->
@@ -457,7 +500,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
 6. **Score**, when every run of E has an end line: retried shards count by their latest successful run (a retry has
    its own run_id and `"supersedes": "<old run_id>"`; failed attempts stay). Then `bash $D/code/finalize.sh` unless
    `results/finalize.done` names the current set of end lines (finalize.sh writes it when it succeeds), and
-   `python scripts/score.py $D --out $D/verdict.json`. A `problems` list means the result is not
+   `python scripts/score.py $D --out $D/verdict.json`. A verdict rule score.py rows cannot express (per-subgroup
+   regions, adjusted bounds, an ordered action over several regions) is named in the prereg as such: the locked
+   analyzer in `$D/code` writes `results/verdict_record.json` (each input number, each gate met or not, the action)
+   and is the verdict of record; score.py still runs on the rows it can express and its `hold` there is not a
+   finding; the auditor recomputes the analyzer's verdict from the retained inputs. The reviewer rejects a prereg
+   that leaves this unsaid. A `problems` list means the result is not
    decisive: data problems go to an executor fix round; `"lock_ok": false` is yours (was the prereg edited? restore it
    or revise as in step 4). For detached runs, you set report.md `status: done` with the score line.
 7. **Audit** (Codex, blind):
@@ -477,7 +525,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    Never in the packet: report.md, the PI's notes, RESEARCH.md, earlier verdicts or audits (a re-audit gets only its own previous audit); `--blind` also blanks
    verdict values printed inside logs and nested results (check its `redacted` counts). A failed audit: fix
    (executor), re-score, re-audit (N+1). An outcome keeps a failed validity audit visible (`"audit": "fail: <why>"`)
-   wherever it is cited.
+   wherever it is cited. report.md answers every finding of every audit by number: `- Audit N finding k: rerun |
+   corrected estimate <old -> new> | scope narrowed <how> | caveat <the sensitivity, with its number> | rejected —
+   why`; a finding that moves an estimate keeps that number next to the verdict.
 8. **Close** — checklist from the records. A scored experiment is closed only with a passing audit, a final
    report.md status (done / failed / infeasible), its "Breakdown and outputs" filled for every registered level and
    "Against published work" filled from the audit's `published` lines (its scope carried into the claim and methods.md);

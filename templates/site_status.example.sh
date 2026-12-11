@@ -16,6 +16,9 @@ for lane in $OURS; do
   [ "${util:-0}" -lt 5 ] && [ "${mem:-0}" -lt 1000 ] && echo "idle $lane (no job)"
   [ "${util:-0}" -lt 5 ] && [ "${mem:-0}" -ge 1000 ] && echo "idle $lane (memory held, 0% use: hung?)"
 done
+# Shared queue (Slurm): our jobs queued + running vs the limit in sites.md "Shared queue:"; free slots are idle lanes.
+# for qn in "p1 4" "p2 2"; do set -- $qn; k=$(squeue -h -u "$USER" -p "$1" 2>/dev/null | wc -l)
+#   [ "$k" -lt "$2" ] && echo "idle shared:$1 ($k of $2)"; done
 # Storage: a full disk or user quota makes every job and record write fail (12-07: the home quota hit its limit and
 # the kit's own inbox could not write). Warn before it is full (here: the user quota of the project's filesystem).
 q=$(quota -w 2>/dev/null | awk 'NR>2 && $3+0>0 {u=$2; l=$3; gsub(/[^0-9]/,"",u); gsub(/[^0-9]/,"",l); if (u/l > 0.9) printf "%s %.0f%%\n", $1, 100*u/l}')

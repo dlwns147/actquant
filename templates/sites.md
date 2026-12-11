@@ -8,7 +8,9 @@ the first one also match, e.g. a container's id). Only machine facts here; resea
 - Session opened at: /home/user/proj
 - Project root: /home/user/proj
 - Claude binary: auto
-- Compute: Slurm partitions p1, p2 (48 GB cards); our GPUs on server-b: 4-7 (via ssh); never another GPU
+- Compute: dedicated: our GPUs on server-b: 4-7 (via ssh), used first; shared: Slurm partitions p1, p2 (48 GB
+  cards); never another GPU
+- Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)
 - Template clone: /home/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## login-a"

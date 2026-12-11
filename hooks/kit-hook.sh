@@ -28,14 +28,20 @@ done
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)   # the template clone's hook is always the newest one
 [ -n "${KIT_SSH_DIR:-$HOME/.ssh}" ] && python3 "$KIT/../scripts/install_hook.py" --ssh-only --quiet \
   --ssh-dir "${KIT_SSH_DIR:-$HOME/.ssh}" >/dev/null 2>&1   # machine setting: reuse ssh connections (idempotent)
+reg() {                                            # register for scripts/wake.py (cron wake after a lost watch)
+  d=${KIT_WAKE_DIR:-$HOME/.cache/rloop/wake}; mkdir -p "$d" 2>/dev/null &&
+    { grep -vxF "$(printf '%s\t%s' "$1" "$cwd")" "$d/roots.txt" 2>/dev/null; printf '%s\t%s\n' "$1" "$cwd"; } > "$d/roots.tmp" &&
+    mv "$d/roots.tmp" "$d/roots.txt"
+}
+[ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --cron-only >/dev/null 2>&1   # cron wake line (idempotent)
 if [ -f "$cwd/.kit-root" ]; then                   # a pointer: the project root is elsewhere (e.g. a sibling folder)
   r=$(head -1 "$cwd/.kit-root" | tr -d '\r'); case "$r" in /*) ;; *) r="$cwd/$r";; esac
   r=$(cd "$r" 2>/dev/null && pwd)
-  [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && exec bash "$KIT/session-start.sh" "$r" --with-rules
+  [ -n "$r" ] && [ -f "$r/CHARTER.md" ] && { reg "$r"; exec bash "$KIT/session-start.sh" "$r" --with-rules; }
   echo "# .kit-root in $cwd does not name a project root (a folder with CHARTER.md)"; exit 0
 fi
 if [ -f "$cwd/CHARTER.md" ] && [ -f "$cwd/hooks/session-start.sh" ]; then
-  exec bash "$KIT/session-start.sh" "$cwd"
+  reg "$cwd"; exec bash "$KIT/session-start.sh" "$cwd"
 fi
 roots=$(timeout 4 find "$cwd" -maxdepth 4 \( -name '.*' -o -name node_modules -o -name archive -o -name reference \
   -o -name experiments -o -name data -o -name results -o -name scouts -o -name knowledge \) -prune \
@@ -43,7 +49,7 @@ roots=$(timeout 4 find "$cwd" -maxdepth 4 \( -name '.*' -o -name node_modules -o
   while read -r r; do [ -f "$r/CHARTER.md" ] && echo "$r"; done)
 n=$(printf '%s' "$roots" | grep -c .)
 if [ "$n" = 1 ]; then
-  exec bash "$KIT/session-start.sh" "$roots" --with-rules
+  reg "$roots"; exec bash "$KIT/session-start.sh" "$roots" --with-rules
 elif [ "$n" -gt 1 ]; then
   echo "# Research projects below this folder (open the one you work on, or run its hooks/session-start.sh):"
   printf '%s\n' "$roots" | head -10 | sed 's/^/- /'

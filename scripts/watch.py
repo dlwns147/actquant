@@ -80,6 +80,51 @@ def alive(pid: str) -> bool:
     return st[st.rfind(")") + 2:][:1] not in ("Z", "X")
 
 
+def group_alive(pid: str) -> bool:
+    """A local run is alive while its pid or any process of its process group / session lives (a wrapper that exits
+    leaves its child running: 261211-0529)."""
+    if alive(pid):
+        return True
+    if not pid.isdigit():
+        return False
+    for d in glob.glob("/proc/[0-9]*"):
+        try:
+            st = open(d + "/stat").read().rsplit(")", 1)[1].split()
+        except OSError:
+            continue
+        if st[0] not in ("Z", "X") and pid in (st[2], st[3]):
+            return True
+    return False
+
+
+def ended(pid: str) -> bool:
+    """Ended, checked twice 2 s apart, so a pid read mid-change is not reported as ended."""
+    if alive(pid):
+        return False
+    time.sleep(2)
+    return not alive(pid)
+
+
+def open_exps() -> set:
+    """Experiments a live call names or a run not ended belongs to: never closed, even with an outcomes row (a later
+    probe of the same experiment can run: 261211-0935)."""
+    out = set()
+    f = Path("process/calls_running.txt")
+    for ln in (f.read_text().splitlines() if f.exists() else []):
+        p = ln.split()
+        if len(p) > 1 and ours(pidhost(p[0])[1]) and alive(pidhost(p[0])[0]):
+            out |= set(re.findall(r"E-\d+", p[1]))
+    for exp, _, x, _ in open_runs():
+        pid = str(x.get("pid", ""))
+        if pid.isdigit() and ours(x.get("host")) and not str(x.get("where", "")).startswith("ssh") and group_alive(pid):
+            out.add(exp)
+    return out
+
+
+def closed_exps() -> set:
+    return {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")} - open_exps()
+
+
 def pidhost(tok: str):
     """'1234@gs14' -> ('1234', 'gs14'); a bare pid (older lines) belongs to this machine."""
     pid, _, host = str(tok).partition("@")
@@ -213,7 +258,7 @@ def snapshot(cfg) -> dict:
             c[f"away:call {name}"] = (f"call {name} runs on {host}, not on this machine ({HOST}) -> check it there or, "
                                       f"if that site is left, follow PROCESS.md 'Moving to another site'")
             continue
-        if not alive(pid):
+        if ended(pid):
             c[f"end:call {name}"] = f"call {name} (pid {pid}) ended -> read {out or 'its output'}, then remove its line"
         elif "exec" in name:
             busy |= set(re.findall(r"E-\d+", name))
@@ -221,7 +266,7 @@ def snapshot(cfg) -> dict:
             a = age_min(out)
             if a is not None and a > cfg["stall_min"]:
                 c[f"stall:call {name}"] = f"call {name} (pid {pid}) stalled: {out} unchanged for {a:.0f} min"
-    closed = {o.get("exp") for o in jsonl("knowledge/outcomes.jsonl")}
+    closed = closed_exps()
     known = helpers(closed, c) | {int(pidhost(ln.split()[0])[0]) for ln in (open("process/calls_running.txt").read().splitlines()
                                   if os.path.exists("process/calls_running.txt") else [])
                                   if ln[:1].isdigit() and pidhost(ln.split()[0])[0].isdigit() and ours(pidhost(ln.split()[0])[1])}
@@ -258,7 +303,7 @@ def snapshot(cfg) -> dict:
                 c[f"end:job {rid}"] = f"run {exp} {rid} (slurm {sid[rid]}) left the queue with no end line -> reconcile"
         elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not ours(x.get("host")):
             c[f"away:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) runs on {x.get('host')}, not here -> check it there"
-        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not alive(str(x["pid"])):
+        elif x.get("pid") and not str(x.get("where", "")).startswith("ssh") and not group_alive(str(x["pid"])):
             c[f"end:job {rid}"] = f"run {exp} {rid} (pid {x['pid']}) is gone with no end line -> watch.py --reconcile"
         elif x.get("pid") and not str(x.get("where", "")).startswith("ssh"):
             state = "RUNNING"
@@ -360,7 +405,10 @@ def reconcile():
         if rid in ids:
             gone = q is not None and ids[rid] not in q
         elif str(x.get("pid", "")).isdigit() and not w.startswith("ssh"):
-            gone = ours(x.get("host")) and not alive(str(x["pid"]))
+            gone = ours(x.get("host")) and not group_alive(str(x["pid"]))
+            a = age_min(x["log"]) if gone and x.get("log") else None
+            if a is not None and a < 10:              # its log still grows: something of the run lives on
+                gone = False
         else:
             gone = False
         if not gone and not le:

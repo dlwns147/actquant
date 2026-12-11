@@ -1,0 +1,4 @@
+26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61  /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B/model.safetensors-00001-of-00002.safetensors
+cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188  /SSD/actquant_rloop/models/Qwen/Qwen3.5-4B/model.safetensors-00002-of-00002.safetensors
+954d9a14e14001545a6267deaefe248025de6792182356528001b1c9d7c8e3a8  /SSD/huggingface/actquant_E-0095/qweights/q35_4b/w4-awqclipstd/w4.safetensors
+595df89405ef04f68340955d1541ed39e9941fd99a58bf7961a3ad8cfcda103a  /SSD/huggingface/actquant_E-0093/w4-awqclipstd-packed.safetensors

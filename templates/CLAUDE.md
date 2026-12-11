@@ -31,7 +31,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
    turn with one wait armed, at most 30 minutes ahead: `python3 scripts/watch.py --until <next check>` (background). A failed,
    stalled or blocked call or run, or an idle lane, is handled in the wake that reports it. Before arming it, run the
    GPU checker `python3 scripts/watch.py --lanes`: an idle lane gets important new questions through the gate to their first tests at once, never filler runs. Keep
-   several preregs written ahead with their reviews running in parallel, so a freed lane starts at once.
+   several preregs written ahead with their reviews running in parallel, so a freed lane starts at once. Dedicated
+   servers first; keep the shared queue (Slurm) filled to its limit at the same time (PROCESS.md "where GPU work runs").
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md

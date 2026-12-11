@@ -71,11 +71,15 @@ cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMP
   --model opus --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
-  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read stage2/PROMPT.md and follow it." --resume "$sid" --model opus --effort medium \
+  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model opus --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
 cxr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
-  "$tid" "Read stage2/PROMPT.md and follow it." < /dev/null > "$3") && cxok "$2"; }
+  "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
+# cxlr: resume a finished Codex call light (effort low, no search): re-checks that only need what changed
+cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
+  -m gpt-6.2-astra -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
+  "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
 # ex <E> <N> [model=sonnet] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns

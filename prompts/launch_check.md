@@ -14,6 +14,9 @@ the one score.py reads. For each reproduction or equal-budget arm, match the sou
 configuration and one emitted smoke row, including what sets the comparison (resident dtype, persistent buffers,
 bytes against the budget); an unmatched arm is a local variant and must be named so.
 
+Check that `prereg.md` has a `- Fix-checked: fixcheck_N` line, or a `- Reviewed: review_N` line whose review ended
+`ok_to_lock: true`; neither is a discrepancy (`fix: run the fix check`).
+
 Report only discrepancies that would change a verdict or make it unreadable (wrong sign or operand order, a quantity
 other than the registered one, missing arms or units, a different scorer, a smoke that cannot show the formula's
 direction). No style, no requests for more data. End with exactly one block:

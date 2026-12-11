@@ -20,6 +20,10 @@ extra baselines that stand for no rival account, robustness or wording no decisi
 hard on what could change the verdict or the value of the research.
 
 For each candidate, make the strongest case **against** it, then decide:
+**Reuse searches first.** Before any web search, grep `knowledge/literature/searches.jsonl` and `map.jsonl` for the
+component and its other names: a dated search there from the last 7 days that covers it is reused (cite its date and
+query in `searched`), and you search the web only for what it does not cover and for work newer than it.
+
 1. **Novelty check, done before any PASS / MERGE / PARK**: search recent work through today on the component and on
    the proposed operation under other names; open the closest paper's method section or appendix (and its code,
    release or issues when the overlap turns on implementation); grep our claims, outcomes and graveyard by mechanism

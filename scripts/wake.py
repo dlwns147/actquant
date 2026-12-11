@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Wake a PI session whose watch died (issue 261211-0448: a Claude Code restart kills the armed background watch and
+nothing re-arms it; the resumed session slept 11 h with idle GPUs). Makes no decision: it only starts a PI turn.
+
+  python3 scripts/wake.py tick [--idle-min 45] [--dry]      run by cron every 15 min (install_hook.py adds the line)
+  python3 scripts/wake.py list                              registered projects and their state
+
+Projects register themselves: the user-level hook (hooks/kit-hook.sh) appends "<root>\t<session folder>" to
+~/.cache/rloop/wake/roots.txt at every interactive session start. A tick wakes a project only when all hold:
+  - no live watch.py or issue.py wait runs in its root (the session's own wake still works);
+  - its newest session transcript (~/.claude/projects/<folder>/*.jsonl) is older than --idle-min (nobody works);
+  - no wake turn of it still runs; kit.json does not say "wake": false.
+It then starts `claude -p --continue <PROMPT>` in the session folder (detached, log in ~/.cache/rloop/wake/), so the
+turn has the PI's context. The turn does the hourly check and ends; the next tick comes from cron.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+DIR = Path(os.environ.get("KIT_WAKE_DIR", Path.home() / ".cache" / "rloop" / "wake"))
+PROMPT = ("Wake (scripts/wake.py, from cron): no watch ran for this project and the session was idle for "
+          "{idle} min, so its background watch died (client restart?). Do the hourly check now (PROCESS.md) and act "
+          "on what it finds (ended runs, idle lanes, inbox). Do not arm a background watch: this turn ends and nothing "
+          "reads it; the next wake comes from cron while no interactive session runs a watch.")
+
+
+def roots() -> dict:
+    """{root: session folder}, the last registration of each root wins."""
+    out = {}
+    f = DIR / "roots.txt"
+    for ln in (f.read_text().splitlines() if f.exists() else []):
+        r, _, cwd = ln.partition("\t")
+        if r and os.path.isfile(os.path.join(r, "CHARTER.md")):
+            out[r] = cwd or r
+    return out
+
+
+def cwds() -> list[tuple[int, list[str], str]]:
+    out, uid = [], os.getuid()
+    for d in glob.glob("/proc/[0-9]*"):
+        try:
+            if os.stat(d).st_uid != uid:
+                continue
+            argv = open(d + "/cmdline", "rb").read().decode(errors="replace").split("\0")[:-1]
+            out.append((int(d[6:]), argv, os.readlink(d + "/cwd")))
+        except (OSError, ValueError):
+            continue
+    return out
+
+
+def watching(root: str, ps) -> bool:
+    """A live watch.py / issue.py wait whose working folder is the root (or below it)."""
+    for _, argv, cwd in ps:
+        a = " ".join(argv)
+        if ("watch.py" in a or ("issue.py" in a and "wait" in argv)) and "--now" not in argv \
+                and (cwd == root or cwd.startswith(root + "/")):
+            return True
+    return False
+
+
+def idle_min(cwd: str):
+    """Minutes since the newest transcript of sessions opened at cwd changed (None: no transcript)."""
+    d = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", cwd)
+    ts = [p.stat().st_mtime for p in d.glob("*.jsonl")] if d.is_dir() else []
+    return (time.time() - max(ts)) / 60 if ts else None
+
+
+def slug(root: str) -> str:
+    return root.strip("/").replace("/", "_")
+
+
+def running(root: str) -> bool:
+    f = DIR / f"{slug(root)}.pid"
+    try:
+        pid = int(f.read_text().split()[0])
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError, IndexError):
+        return False
+
+
+def enabled(root: str) -> bool:
+    try:
+        return json.loads(Path(root, "kit.json").read_text()).get("wake", True) is not False
+    except (OSError, ValueError):
+        return True
+
+
+def claude() -> str:
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kit_sites", Path(__file__).with_name("sites.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m.claude_found()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def state(root, cwd, ps, idle):
+    if not enabled(root):
+        return "off (kit.json wake: false)"
+    if watching(root, ps):
+        return "watched"
+    if running(root):
+        return "wake turn running"
+    m = idle_min(cwd)
+    if m is not None and m < idle:
+        return f"active ({m:.0f} min ago)"
+    return "wake"
+
+
+def tick(idle: int, dry: bool) -> int:
+    ps = cwds()
+    for root, cwd in roots().items():
+        s = state(root, cwd, ps, idle)
+        if s != "wake":
+            continue
+        exe = claude()
+        if not exe:
+            print(f"{root}: no claude binary found")
+            continue
+        if dry:
+            print(f"{root}: would wake in {cwd}")
+            continue
+        DIR.mkdir(parents=True, exist_ok=True)
+        log = open(DIR / f"{slug(root)}.log", "a")
+        log.write(f"\n=== wake {time.strftime('%Y-%m-%d %H:%M:%S')} in {cwd}\n")
+        log.flush()
+        p = subprocess.Popen([exe, "-p", "--continue", PROMPT.format(idle=idle)], cwd=cwd, stdout=log,
+                             stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        (DIR / f"{slug(root)}.pid").write_text(f"{p.pid}\n")
+        print(f"{root}: woke (pid {p.pid})")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["tick", "list"])
+    ap.add_argument("--idle-min", type=int, default=45)
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args(argv)
+    if a.cmd == "list":
+        ps = cwds()
+        for root, cwd in roots().items():
+            print(f"{root} ({cwd}): {state(root, cwd, ps, a.idle_min)}")
+        return 0
+    return tick(a.idle_min, a.dry)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

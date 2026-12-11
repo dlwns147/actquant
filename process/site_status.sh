@@ -25,4 +25,8 @@ PY
     df) [ -n "$e" ] && [ "$e" -gt 97 ] && echo "stall gs15 /SSD ${e}% used (over 97%): clean.sh closed experiments, drop unused models" ;;
   esac
 done
+# Shared queue (Slurm, D-064): our aqrl_ jobs queued + running per pool vs sites.md "Shared queue:" (4 each).
+for qn in "A100-80GB,H200 4" "H200-ZT,H200-PCIe-ZT,B200-ZT 4" "RTXPro6000 4"; do set -- $qn
+  k=$(squeue -h -u "$USER" -p "$1" -o %j 2>/dev/null | grep -c '^aqrl_')
+  [ "$k" -lt "$2" ] && echo "idle shared:$1 ($k of $2)"; done
 exit 0

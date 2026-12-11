@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-11 08:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-11 21:38 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 98 · closed 91 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 12 · measured GPU-h 499725.6 · claims 164 · graveyard 170 · open decisions 39
+Experiments 98 · closed 91 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 13 · measured GPU-h 499746.0 · claims 164 · graveyard 170 · open decisions 40
 
 ## Decisions (newest first)
 
@@ -127,8 +127,8 @@ Experiments 98 · closed 91 (? 1, abandoned 9, done 43, done (engineering; accep
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 5 (3 running) |
-| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsa… | at the decision tier, paired accuracy difference knap_long … | new (per-layer K / V widths in engine93hq; hybrid long-trace scorer; hybrid progressive port). | ✓ | ✓ | running | – | – | 33 (5 running) |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 14 (3 running) |
+| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsa… | at the decision tier, paired accuracy difference knap_long … | new (per-layer K / V widths in engine93hq; hybrid long-trace scorer; hybrid progressive port). | ✓ | ✓ | running | – | – | 37 (6 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
@@ -244,6 +244,10 @@ Graveyard entries with a revive condition (check whether it is now met): G-0147 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | 261211-0820-pi-kvstate-shift | – | – | [codex](scouts/261211-0820-pi-kvstate-shift/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261211-0610-goal-baselines.out | – | – | – | – | 0 |
+| 261211-0610-goal-baselines.md | – | – | – | – | 0 |
+| 261211-0610-goal-baselines.jsonl | – | – | – | – | 0 |
+| 261211-0610-goal-baselines.err | – | – | – | – | 0 |
 | 261211-0610-goal-baselines | – | – | – | – | 0 |
 | 261211-0440-pi-jointkvstate3 | – | – | [claude](scouts/261211-0440-pi-jointkvstate3/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261211-0440-pi-jointkvstate3/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
 | 261211-0440-pi-jointkvstate2 | – | – | [codex](scouts/261211-0440-pi-jointkvstate2/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
@@ -300,12 +304,8 @@ Scope: KV + state only (weights fixed at W4 or BF16); Qwen3.5-4B / 2B hybrid and
 | 261209-1950-pi-statemodel2-k7iI | – | – | [claude](scouts/261209-1950-pi-statemodel2-k7iI/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1950-pi-statemodel2-k7iI/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 | 261209-1940-pi-statemodel-WeNd | – | – | [claude](scouts/261209-1940-pi-statemodel-WeNd/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1940-pi-statemodel-WeNd/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 | 261209-1935-task-mech-JWio (claude=literature codex=observations | areas: math; agent; needle; retrieval) | [0 gaps](scouts/261209-1935-task-mech-JWio/codex.md) (bridge 1) | [2 gaps](scouts/261209-1935-task-mech-JWio/claude.md) (bridge 1, lit-lit 1) | [claude](scouts/261209-1935-task-mech-JWio/gate_claude.md): 1 / 0 / 0 / 1<br>[codex](scouts/261209-1935-task-mech-JWio/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
-| 261209-1930-calib-pos-pS6X (codex=literature claude=observations | areas: calibration; rope; position; loop; sink) | [0 gaps](scouts/261209-1930-calib-pos-pS6X/codex.md) | [2 gaps](scouts/261209-1930-calib-pos-pS6X/claude.md) (bridge 2) | [claude](scouts/261209-1930-calib-pos-pS6X/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1930-calib-pos-pS6X/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
-| 261209-1920-prune-lowrank-3M8k (claude=literature codex=observations | areas: pruning; low-rank; eviction; sparsity; reasoning) | [0 gaps](scouts/261209-1920-prune-lowrank-3M8k/codex.md) (bridge 1) | [1 gaps](scouts/261209-1920-prune-lowrank-3M8k/claude.md) (bridge 1) | [claude](scouts/261209-1920-prune-lowrank-3M8k/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1920-prune-lowrank-3M8k/gate_codex.md): 0 / 0 / 1 / 1 | claude: incremental 1; codex: strong 2; split 1 | 0 |
-| 261209-1900-pi-gaps-2qZR | – | – | [claude](scouts/261209-1900-pi-gaps-2qZR/gate_claude.md): 0 / 0 / 1 / 0<br>[codex](scouts/261209-1900-pi-gaps-2qZR/gate_codex.md): 0 / 0 / 1 / 2 | claude: moderate 1; codex: strong 1, incremental 2; split 0 | 0 |
-| 261209-1810-t1-score-dAsX (codex=literature claude=observations | areas: rotation; outlier; flips; proxy; evaluation) | [0 gaps](scouts/261209-1810-t1-score-dAsX/codex.md) (bridge 1) | [2 gaps](scouts/261209-1810-t1-score-dAsX/claude.md) (bridge 2) | [claude](scouts/261209-1810-t1-score-dAsX/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261209-1810-t1-score-dAsX/gate_codex.md): 0 / 0 / 1 / 2 | claude: moderate 1; codex: strong 2, incremental 1; split 0 | 0 |
 
-Last 30 batches: 23 gate verdicts, 1 PASS, 1 candidates the two gates split on, 0 adopted.
+Last 30 batches: 11 gate verdicts, 1 PASS, 0 candidates the two gates split on, 0 adopted.
 
 Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
@@ -313,8 +313,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 0.06 |
-| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | – | – | – | 14.26 |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 7.10 |
+| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | – | – | – | 27.63 |
 | [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | hold | hold | pass (hold) | 28.32 |
 | [E-0095](experiments/E-0095/) | E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Q… | done | promote | fail (hold) | 9.65 |
 | [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knaps… | hold | kill | pass (hold) | 499189.05 |
@@ -349,7 +349,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0065](experiments/E-0065/) | E-0065 — feasibility check for C-0152 (KV2 Jensen softmax bias vs accumulated e… | done | none | – | 1.07 |
 | [E-0064](experiments/E-0064/) | Preregistration — E-0064: zero-byte Weyl-dithered rounding vs error feedback fo… | hold | hold | pass (hold) | 20.48 |
 | [E-0063](experiments/E-0063/) | E-0063 — feasibility check for C-0151 (zero-byte unbiased rounding vs error fee… | done | none | – | 0.95 |
-| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.87 |
+| [E-0062](experiments/E-0062/) | E-0062 — Engineering: T-1 ground truth on the gs15 stack — the E-0022 Qwen3-8B … | done | none | pass (unscorable) | 13.86 |
 | [E-0061](experiments/E-0061/) | E-0061 — Engineering: hybrid W x KV space on Qwen3.5-2B per benchmark, state fi… | done | none | pass (unscorable) | 8.57 |
 | [E-0060](experiments/E-0060/) | E-0060 — Engineering: do the stored engine-era Transformer outputs reproduce on… | done | none | pass (unscorable) | 3.26 |
 | [E-0059](experiments/E-0059/) | E-0059 — Feasibility: pre-attention spike writers vs output-Fisher weight resto… | done | none | – | 0.82 |
@@ -369,48 +369,48 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 | [E-0045](experiments/E-0045/) | E-0045 — Engineering: actquant image on torch 2.11 / CUDA 12.8 / transformers 5… | – | – | – | 0.30 |
 | [E-0044](experiments/E-0044/) | E-0044 — Feasibility: copy-divergence events and key-restore ceilings for C-0144 | kill | invalid | pass (kill) | 2.33 |
 | [E-0043](experiments/E-0043/) | Preregistration — E-B: Matched-memory disagreement between independent-head and… | infeasible | none | fail | 1.63 |
-| [E-0042](experiments/E-0042/) | Preregistration — E-A: Is any per-head value screen active in the non-knapsack … | done | none | pass | 0.00 |
+| [E-0042](experiments/E-0042/) | Preregistration — E-A: Is any per-head value screen active in the non-knapsack … | done | none | ? | 0.00 |
 | [E-0041](experiments/E-0041/) | Preregistration — One-edit repair from the next larger cap | hold | hold | pass | 0.05 |
-| [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | pass | 0.04 |
-| [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | pass | 0.05 |
+| [E-0040](experiments/E-0040/) | Preregistration — Batch gain at deployment caps | hold | hold | ? | 0.04 |
+| [E-0039](experiments/E-0039/) | Preregistration — Compound exchanges versus greedy cap-fill | kill | kill | ? | 0.05 |
 | [E-0038](experiments/E-0038/) | Preregistration — Dependency-guided placements versus matched placements | kill | kill | pass (kill) | 11.58 |
 | [E-0037](experiments/E-0037/) | Preregistration — Transferred query moments versus the same document's full-pro… | kill | kill | pass | 0.72 |
-| [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | pass | 2.41 |
+| [E-0036](experiments/E-0036/) | Preregistration — Final-mask noise deletion as an allocation choice (C-0123) | hold | hold | ? | 2.41 |
 | [E-0035](experiments/E-0035/) | Preregistration — E-0035: Skipped-position calibration transfer | hold | kill | fail (hold) | 9.00 |
 | [E-0034](experiments/E-0034/) | Preregistration — Pooled recovery from half-batch compression search | failed | none | ? | 0.24 |
 | [E-0033](experiments/E-0033/) | Preregistration — Skipped-position calibration versus ordinary short calibration | infeasible | none | fail | 0.00 |
-| [E-0032](experiments/E-0032/) | Preregistration — Long-context passage-order ranking against measured prose div… | hold | hold | pass | 34.23 |
+| [E-0032](experiments/E-0032/) | Preregistration — Long-context passage-order ranking against measured prose div… | hold | hold | ? | 34.23 |
 | [E-0031](experiments/E-0031/) | Preregistration — Recovering feasible batch improvements at half cost | infeasible | none | fail | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Are incumbent precision profiles rare under placement samplin… | done | none | pass | 0.75 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-T15b: Archive census of lookup splices and early-correct ca… | done | none | pass | 0.26 |
 | [E-0028](experiments/E-0028/) | Preregistration — E-T15a: Packing-swap reversal screen for one allocation pair | hold | hold | pass | 7.91 |
 | [E-0027](experiments/E-0027/) | Preregistration — Does a second gold copy reverse a cache-lean vs weight-lean r… | failed | none | ? | 6.23 |
 | [E-0026](experiments/E-0026/) | Preregistration — Does a second gold copy reverse a cache-lean vs weight-lean r… | infeasible | none | fail | 0.08 |
-| [E-0025](experiments/E-0025/) | Preregistration — Do task-specific allocation gains transfer? | kill | kill | pass | 0.03 |
+| [E-0025](experiments/E-0025/) | Preregistration — Do task-specific allocation gains transfer? | kill | kill | ? | 0.03 |
 | [E-0024](experiments/E-0024/) | Preregistration — Size a locked comparison at the two target caps | done | none | pass | 0.19 |
-| [E-0023](experiments/E-0023/) | Preregistration — Paired scoring of hard-cap grid and knapsack | done | none | pass | 5.39 |
+| [E-0023](experiments/E-0023/) | Preregistration — Paired scoring of hard-cap grid and knapsack | done | none | ? | 5.39 |
 | [E-0022](experiments/E-0022/) | Preregistration — Band-uniform random allocations versus the knapsack on two se… | kill | kill | pass | 26.39 |
 | [E-0021](experiments/E-0021/) | Preregistration — Replay the grid and lock hard-cap comparators | win | promote | pass | 0.29 |
 | [E-0020](experiments/E-0020/) | Preregistration — E-new: Band-uniform memory-feasible sample versus knapsack on… | infeasible | none | fail | 0.00 |
 | [E-0019](experiments/E-0019/) | Preregistration — Does decision-subspace error rank the knapsack correctly on 4… | abandoned | – | – | 0.00 |
 | [E-0018](experiments/E-0018/) | Preregistration — Does the current prefix’s competitor set matter? | infeasible | – | fail | 0.00 |
 | [E-0017](experiments/E-0017/) | Preregistration — Shuffle agreement versus verdict across a uniform configurati… | abandoned | – | – | 0.00 |
-| [E-0016](experiments/E-0016/) | Preregistration — Shuffle stability on archived discordant verdict items | done | – | pass | 0.00 |
+| [E-0016](experiments/E-0016/) | Preregistration — Shuffle stability on archived discordant verdict items | done | – | ? | 0.00 |
 | [E-0015](experiments/E-0015/) | Preregistration — Agreement decomposition of E-0012 shuffle outputs | done | – | pass | 0.00 |
 | [E-0014](experiments/E-0014/) | Preregistration — E-TBD: Exclusive-win decomposition by FP16 correctness (knaps… | abandoned | – | – | 0.00 |
 | [E-0013](experiments/E-0013/) | Preregistration — E-new: Uniform feasible sample versus knapsack on a frozen fr… | failed | – | – | 0.96 |
-| [E-0012](experiments/E-0012/) | Preregistration — Answer stability under answer-preserving shuffles | done | – | pass | 1.36 |
-| [E-0011](experiments/E-0011/) | Preregistration — Answer-direction error at matched decision positions | done | – | pass | 3.69 |
-| [E-0010](experiments/E-0010/) | Preregistration — Historical panel portability and memory eligibility | done | – | pass | 0.00 |
-| [E-0009](experiments/E-0009/) | Preregistration — Can a module cutoff predict errors at fixed precision? | failed | – | fail | 0.30 |
+| [E-0012](experiments/E-0012/) | Preregistration — Answer stability under answer-preserving shuffles | done | – | ? | 1.36 |
+| [E-0011](experiments/E-0011/) | Preregistration — Answer-direction error at matched decision positions | done | – | ? | 3.69 |
+| [E-0010](experiments/E-0010/) | Preregistration — Historical panel portability and memory eligibility | done | – | ? | 0.00 |
+| [E-0009](experiments/E-0009/) | Preregistration — Can a module cutoff predict errors at fixed precision? | failed | – | ? | 0.30 |
 | [E-0008](experiments/E-0008/) | Preregistration — TREC coarse six-class ordering diagnostic (C-0025) | abandoned | – | – | 0.00 |
 | [E-0007](experiments/E-0007/) | Preregistration — E-0002 witnessed-exposure archive audit (PopQA trace + bounde… | abandoned | – | – | 0.00 |
 | [E-0006](experiments/E-0006/) | Preregistration — E-TBD (engine assigns id): Calibration-draw replication of th… | abandoned | – | – | 0.00 |
 | [E-0005](experiments/E-0005/) | Preregistration — Opposing key/weight precision audit and predictor comparison … | abandoned | – | – | 0.00 |
-| [E-0004](experiments/E-0004/) | Preregistration — Jointly resampling repeated evaluation questions | done | – | pass | 0.00 |
-| [E-0003](experiments/E-0003/) | Preregistration — Full-budget seed replay in the fixed Qwen3 stage-2 space | done | – | pass | 0.25 |
-| [E-0002](experiments/E-0002/) | Preregistration — Held-out class offsets on archived TREC coarse questions | failed | – | fail | 2.78 |
-| [E-0001](experiments/E-0001/) | Preregistration — E-TBD: Fresh-item inventory, historical replay audit and join… | abandoned | – | fail | 0.00 |
+| [E-0004](experiments/E-0004/) | Preregistration — Jointly resampling repeated evaluation questions | done | – | ? | 0.00 |
+| [E-0003](experiments/E-0003/) | Preregistration — Full-budget seed replay in the fixed Qwen3 stage-2 space | done | – | ? | 0.25 |
+| [E-0002](experiments/E-0002/) | Preregistration — Held-out class offsets on archived TREC coarse questions | failed | – | ? | 2.78 |
+| [E-0001](experiments/E-0001/) | Preregistration — E-TBD: Fresh-item inventory, historical replay audit and join… | abandoned | – | ? | 0.00 |
 
 ## Graveyard (newest first)
 

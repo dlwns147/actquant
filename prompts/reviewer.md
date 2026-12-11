@@ -58,7 +58,8 @@ Find what would make this run unable to decide, or decide wrongly:
 - the rival mechanism predicts the same outcome on these units (the run cannot separate them);
 - win / kill thresholds without a basis in the noise at this size, or a PROMOTE that cannot be reached;
 - a baseline that is not compute- and tuning-matched; leakage between fit and evaluation units;
-- a scorer that is not the production path; inputs that may not exist;
+- a scorer that is not the production path (a verdict rule score.py rows cannot express without the prereg naming
+  the locked analyzer and its `results/verdict_record.json` as the verdict of record); inputs that may not exist;
 - the same estimand as an earlier experiment (experiments/index.md);
 - both outcomes leading to the same action, or neither outcome moving the thesis the prereg names;
 - relevance (class R): the arms, models, formats, data and settings are not the ones the cited gap's papers and

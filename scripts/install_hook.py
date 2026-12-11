@@ -12,10 +12,16 @@ start, so it needs no step of its own): ~/.ssh/config and every ~/.ssh/*.conf wi
 `ssh -F`) get a marked `Host *` block with ControlMaster auto / ControlPersist 30m, unless they set ControlMaster
 already. Why: every poll of a remote GPU through jump hosts opened a new multi-hop connection; dozens per minute put
 the login node at load 18 (12-07). With reuse a check costs ~0.15 s and ~0.004 s CPU.
+
+It also adds one crontab line (marked "# rloop-wake"; `--no-cron` skips it, --uninstall removes it) that runs
+scripts/wake.py tick every 15 min: a project whose watch died with its client and whose session sat idle gets a PI
+turn (issue 261211-0448). Where crontab is missing (most containers) it says so and goes on.
 """
 import argparse
 import json
+import os
 import shutil
+import subprocess
 from pathlib import Path
 
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
@@ -49,6 +55,25 @@ def ssh_reuse(d: Path, quiet=False, undo=False):
             print(f"ssh connection reuse added to {f}")
 
 
+CRON_MARK = "# rloop-wake"
+
+
+def cron(undo=False, quiet=False):
+    if not shutil.which("crontab"):
+        if not quiet:
+            print("no crontab on this machine: no cron wake (scripts/wake.py) here")
+        return
+    r = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
+    old = [ln for ln in (r.stdout.splitlines() if r.returncode == 0 else []) if CRON_MARK not in ln]
+    wake = Path(__file__).resolve().with_name("wake.py")
+    log = Path.home() / ".cache" / "rloop" / "wake" / "cron.log"
+    new = old + ([] if undo else [f"*/15 * * * * PATH={os.environ.get('PATH', '/usr/bin:/bin')} mkdir -p {log.parent} && "
+                                  f"python3 {wake} tick >> {log} 2>&1 {CRON_MARK}"])
+    subprocess.run(["crontab", "-"], input="".join(x + "\n" for x in new), text=True, check=False)
+    if not quiet:
+        print(("removed" if undo else "installed") + " cron wake (every 15 min: scripts/wake.py tick)")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--settings", default=str(Path.home() / ".claude" / "settings.json"))
@@ -56,10 +81,17 @@ def main(argv=None) -> int:
     ap.add_argument("--ssh-only", action="store_true")
     ap.add_argument("--ssh-dir", default=str(Path.home() / ".ssh"))
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--no-cron", action="store_true")
+    ap.add_argument("--cron-only", action="store_true", help="the hook runs this at each session start (idempotent)")
     a = ap.parse_args(argv)
+    if a.cron_only:
+        cron(quiet=True)
+        return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
     if a.ssh_only:
         return 0
+    if not a.no_cron:
+        cron(a.uninstall, a.quiet)
     p = Path(a.settings).expanduser()
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
     groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])

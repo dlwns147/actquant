@@ -1,0 +1,4 @@
+{"key": "fp32|mathtrain|3199|2546|cda8099bdaf5", "dnll": 0.0007790628182473354}
+{"key": "fp32|mathtrain|1331|2047|cda8099bdaf5", "dnll": 0.0008489083637515611}
+{"key": "fp32_stepped|mathtrain|3199|2546|cda8099bdaf5", "dnll": 0.00043511119500584504}
+{"key": "fp32_stepped|mathtrain|1331|2047|cda8099bdaf5", "dnll": 0.00032931249354571803}

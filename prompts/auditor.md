@@ -16,7 +16,8 @@ failure types, real examples) and the model's signals (logits, margins, probabil
 them. A claim holds only where the breakdown supports it; say where it fails.
 
 1. **Recompute the verdict** from `results/per_unit.jsonl` and the prereg's win / kill rows (score.py states the
-   rule). Give each row's value and its uncertainty, and whether the margin is inside the noise. Check that
+   rule). When the prereg names a verdict rule score.py cannot express, recompute it from the retained inputs as
+   the prereg states it and compare with `results/verdict_record.json` gate by gate. Give each row's value and its uncertainty, and whether the margin is inside the noise. Check that
    the aggregate in metrics.json and any figure agree with per_unit.jsonl; if the rows cannot be scored, say
    `unscorable` and why. Recompute each row per level of the prereg's `Breakdown` factors (the `by` fields;
    score.py reports them) and read the recorded outputs and signals: a verdict carried by one level, or outputs that
