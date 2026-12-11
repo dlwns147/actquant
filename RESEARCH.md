@@ -25,6 +25,7 @@ Updated: 2026-12-10 11:35
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
+- Repair round (kit 0bacc06) for candidates not adopted since 12-05 whose gate reason is not a cited passage: after the R: G-29 batch (call slots 6/6 on the login node); PI-19 PARK feasibility = E-0100 (running).
 - R: G-29 hybrid KV+state joint / dynamic KV gaps -> methods (kit 0bacc06): batch scouts/261212-0303-R-G29-2553d1 running; closes when each gap is tested or not adopted after repair.
 
 ## Recent
