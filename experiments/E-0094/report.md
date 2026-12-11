@@ -666,3 +666,13 @@ jobs.jsonl) and their logs; results/smoke/cputest94.log (cited in smoke.md).
   vs fp16 90.3, so T24a does not discriminate allocations. Machine rows print kill at the point estimate; the prereg's
   interval rules govern. B (T1): full-trace recipe better than 1K prefix (+5.0, lb +0.3). T1 uniform = W2 everywhere: 0 %, all capped.
 - Open: T24c (Q-040, lane x8c4) is added by rule A as a third decision tier when it ends; E-0094 closes after it.
+
+## exec_9 (2026-12-11, arm 6 at T24c): INFEASIBLE
+Nothing outside experiments/E-0094 changed; prereg.md / prereg.lock untouched.
+- T24c = 14.1005 GiB, cap 1.01x = 14.2415 GiB. Charge per Q-039: W4 uniform + CONST + c = 6.930 GiB, plus 24 rows x KV bytes (schedule max(KV4(p+s), KV2(p+L))), plus measured extra.
+- Measured at s = 0 (KV2 right after prefill, the cheapest schedule), B 24, p 832, L 16,384, engine93pg (`results/probes/prog_mem_T24c_s0.json`, `prog_s_T24c.json`; run E-0094-x9mem, GPU 2): non-weight peak 10.406 GB, 24 x KV formula 8.568 GB (8.0 GiB), extra 0.548 GiB, deployed **15.457 GiB (+9.62 % over T24c)**, slack **-1.215 GiB**. Does not fit; every s > 0 costs more (s = 11,776 at T24a: 18.61).
+- Cause: arm 6's weights are W4 uniform (6.93 GiB), while the T24c tier (below W4+KV2 deployed) is met by the other arms through W2/W3 weights; W4 + KV2 over 16,384 tokens x 24 rows alone is 15.46 GiB.
+- Per the prereg rule: cell "infeasible". `results/picks/T24c_prog.json` has status infeasible. No smoke, no run. (Only W4 uniform was considered, as at T24a; a lower-bit-weight arm 6 is a different arm and was not built.)
+- Effect on Q-040: the unmeasured rival is now measured as infeasible at T24c; whether this unblocks REPLACE at T24c is the PI's call.
+- Calls: exec_9 edited `code/lane94p.sh` (MEMOUT env for the mem output file), added `results/picks/T24c_prog.json`, `results/probes/prog_mem_T24c_s0.json`, `results/probes/prog_s_T24c.json`, `results/logs/E-0094-x9mem.log`, `results/smoke/prog_mem/` (engine output dir, not cited); edited `jobs.jsonl`, `report.md`.
+- Cleanup: GPU 2 lock removed by the lane; no processes left. Left: probe json and log (cited).

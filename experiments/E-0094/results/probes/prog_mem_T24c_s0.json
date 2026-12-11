@@ -1,0 +1,23 @@
+[
+ {
+  "s": 0,
+  "B": 24,
+  "base_before_alloc": 6166459392,
+  "peak_alloc": 16572705792,
+  "non_weight": 10406246400,
+  "arena": 8599633920,
+  "alloc_after": 9868936192,
+  "formula_kv_total": 8567783424.0,
+  "formula": {
+   "kv4_per_token": 39168.0,
+   "kv2_per_token": 20736.0,
+   "kv4_ps": 32587776.0,
+   "kv2_pL": 356990976.0,
+   "max": 356990976.0
+  },
+  "switch_rows": 1,
+  "phases": [
+   1
+  ]
+ }
+]

@@ -7,7 +7,7 @@ mkdir $R/logs/gpu$G.lock 2>/dev/null || { echo "GPU $G locked"; exit 4; }
 trap "rmdir $R/logs/gpu$G.lock" EXIT
 export CUDA_VISIBLE_DEVICES=$G; source $E93/code/env.sh; export PYTHONPATH=$E94/code:$PYTHONPATH; cd $TF5
 case $MODE in
-  mem) mkdir -p $R/probes; python -u $E94/code/run94pg.py --arm T24a_prog --out $R/smoke/prog_mem --s 0 --slist $S --memonly $R/probes/prog_mem.json ;;
+  mem) mkdir -p $R/probes; python -u $E94/code/run94pg.py --arm T24a_prog --out $R/smoke/prog_mem --s 0 --slist $S --memonly $R/probes/${MEMOUT:-prog_mem.json} ;;
   smoke1) mkdir -p $R/smoke/prog; python -u $E94/code/run94pg.py --arm T24a_prog --out $R/smoke/prog --s $S --smoke 4 --B 1 --tag _B1 --cap 600 ;;
   smoke8) mkdir -p $R/smoke/prog; python -u $E94/code/run94pg.py --arm T24a_prog --out $R/smoke/prog --s $S --smoke 4 --B 8 --tag _B8 --cap 600 ;;
   run) mkdir -p $R/math; python -u $E94/code/run94pg.py --arm T24a_prog --out $R/math --n 300 --B 24 --cap 16384 --s $S ;;
