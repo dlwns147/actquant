@@ -1,0 +1,1 @@
+- K1 = PI-18: Codex REJECT strong (strawman-rival: rivals lacked per-layer progressive KV or a competitive state policy). Reformulated as PI-18r with the gate's open line as the arms -> scouts/261211-0440-pi-jointkvstate2.
