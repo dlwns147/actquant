@@ -70,3 +70,11 @@
 {"run_id": "E-0099-thr-dense-kv4", "event": "end", "status": "failed", "rc": 1, "start": 1796998031, "end": 1796999190}
 {"run_id": "E-0099-thr-dense-kv2", "event": "started", "node": "n106", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
 {"run_id": "E-0099-thr-dense-kv3", "event": "end", "status": "failed", "rc": 1, "start": 1796998722, "end": 1796999623}
+{"run_id": "E-0099-thr-hybrid-kv3b", "event": "end", "status": "done", "rc": 0, "start": 1796998046, "end": 1796999810}
+{"run_id": "E-0099-thr-dense-kv2", "event": "end", "status": "done", "rc": 0, "start": 1796999203, "end": 1797000261}
+{"run_id": "E-0099-post-prep", "event": "started", "node": "n2", "gpu_type": "none"}
+{"run_id": "E-0099-post-prep", "event": "end", "status": "done", "rc": 0, "start": 1797000261, "end": 1797000263}
+{"run_id": "E-0099-post-lcb", "event": "started", "node": "n2", "gpu_type": "none"}
+{"run_id": "E-0099-post-lcb", "event": "end", "status": "done", "rc": 0, "start": 1797000264, "end": 1797000274}
+{"run_id": "E-0099-post-table", "event": "started", "node": "n2", "gpu_type": "none"}
+{"run_id": "E-0099-post-table", "event": "end", "status": "done", "rc": 0, "start": 1797000274, "end": 1797000291}

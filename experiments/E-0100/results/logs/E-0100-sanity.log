@@ -1,0 +1,25 @@
+START 1796999814 n99 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 60/426 [00:00<00:00, 578.99it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:00, 878.31it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 827.55it/s]Loading weights:  81%|████████  | 345/426 [00:00<00:00, 836.35it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 828.98it/s]
+ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa layers 24 plan keys [0, 1, 2, 3]...
+{"2048": {"t": 2048, "B": 8388608, "pi_rule": {"k": 5, "S_bytes": 8882944, "K_n2": 2048, "K_bytes": 8388608}, "k": 4, "layers": [3, 9, 15, 21], "S_bytes": 7143680, "n2": 1760, "K_bytes": 7208960, "mismatch": 0.009138147285432718}, "8192": {"t": 8192, "B": 33554432, "pi_rule": {"k": 19, "S_bytes": 33950464, "K_n2": 8192, "K_bytes": 33554432}, "k": 18, "layers": [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23], "S_bytes": 32121856, "n2": 7840, "K_bytes": 32112640, "mismatch": -0.0002869074564060059}, "16384": {"t": 16384, "B": 42865664, "pi_rule": {"k": 24, "S_bytes": 42865664, "K_n2": 10496, "K_bytes": 42991616}, "k": 24, "layers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "S_bytes": 42865664, "n2": 10464, "K_bytes": 42860544, "mismatch": -0.00011944291822937818}}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  [R t2048] step 0 76s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [R t2048] step 0 0s
+  [R t2048] step 0 0s
+  [K t2048] step 0 0s
+  [S t2048] step 0 0s
+R {"rows_differ_from_R": 0, "margins_equal_R": true, "ent_equal_R": true, "prefill_s": 1.2018334865570068, "decode_s": 91.52442622184753, "steps": 384, "held_bytes_per_seq": 128583312.0, "kv_bytes_per_seq": 75497472.0, "gga_mismatch": 0, "gga_values": 0}
+R_again {"rows_differ_from_R": 0, "margins_equal_R": true, "ent_equal_R": true, "prefill_s": 1.019160509109497, "decode_s": 15.806307315826416, "steps": 384, "held_bytes_per_seq": 127526544.0, "kv_bytes_per_seq": 75497472.0, "gga_mismatch": 0, "gga_values": 0}
+same {"rows_differ_from_R": 0, "margins_equal_R": true, "ent_equal_R": true, "prefill_s": 1.0795447826385498, "decode_s": 17.75992727279663, "steps": 384, "held_bytes_per_seq": 127526544.0, "kv_bytes_per_seq": 75497472.0, "gga_mismatch": 0, "gga_values": 0}
+K {"rows_differ_from_R": 32, "margins_equal_R": false, "ent_equal_R": false, "prefill_s": 1.20292067527771, "decode_s": 16.292293071746826, "steps": 384, "held_bytes_per_seq": 120317584.0, "kv_bytes_per_seq": 68288512.0, "gga_mismatch": 0, "gga_values": 0}
+S {"rows_differ_from_R": 32, "margins_equal_R": false, "ent_equal_R": false, "prefill_s": 1.0445241928100586, "decode_s": 23.863598108291626, "steps": 384, "held_bytes_per_seq": 120382928.0, "kv_bytes_per_seq": 75497472.0, "gga_mismatch": 0, "gga_values": 25769803776}
+SANITY PASS
+EXIT 0 1796999996

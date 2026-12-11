@@ -1,0 +1,11 @@
+START 1797000264 n2 GPUS=
+GPU none
+n 5 mean 0.0
+n 5 mean 0.0
+n 5 mean 0.2
+n 5 mean 0.2
+n 5 mean 0.2
+n 5 mean 0.2
+n 5 mean 0.0
+n 5 mean 0.2
+EXIT 0 1797000274

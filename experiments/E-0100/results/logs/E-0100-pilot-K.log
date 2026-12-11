@@ -1,0 +1,30 @@
+START 1797000009 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 67/426 [00:00<00:00, 654.82it/s]Loading weights:  40%|████      | 171/426 [00:00<00:00, 868.39it/s]Loading weights:  65%|██████▌   | 277/426 [00:00<00:00, 952.35it/s]Loading weights:  89%|████████▊ | 378/426 [00:00<00:00, 965.27it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 941.21it/s]
+ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa layers 24 plan keys [0, 1, 2, 3]...
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  [K t2048] step 0 75s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [K t2048] step 500 96s
+  [K t2048] step 1000 117s
+  [K t2048] step 1500 139s
+  [K t2048] step 2000 160s
+  [K t2048] step 2500 181s
+  [K t2048] step 3000 202s
+  [K t2048] step 3500 223s
+  [K t2048] step 4000 244s
+[K t2048] slice 0 done {'prefill_s': 1.3787636756896973, 'decode_s': 248.38495898246765, 'steps': 4096, 'held_bytes_per_seq': 121374352.0, 'kv_bytes_per_seq': 68288512.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t2048] step 0 0s
+  [K t2048] step 500 21s
+  [K t2048] step 1000 43s
+  [K t2048] step 1500 64s
+  [K t2048] step 2000 85s
+  [K t2048] step 2500 106s
+  [K t2048] step 3000 128s
+  [K t2048] step 3500 149s
