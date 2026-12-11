@@ -1,4 +1,4 @@
-status: running
+status: done  (exec_3: pre-lock fixes only; no screen run; one open item: dense stored-V check, see "## exec_3")
 
 # Report E-0099 (pre-lock probes; the prereg is not locked and no screen was run)
 
@@ -614,3 +614,58 @@ LOCKED-FOR-LAUNCH (PI 12-12 04:4x, D-074): when exec_3's fixes pass (LongBench v
 Tmax-fix sanity), launch the screen immediately (long-input cells first) on Slurm (dense) and gs15 / RTXPro6000 (hybrid).
 - PI 12-12 04:5x (D-076): the LOCKED-FOR-LAUNCH note above is WITHDRAWN: E-0099 runs only when E-0100 needs it. exec_3's
   fixes are kept; no screen launch.
+
+
+## exec_3 (2026-12-12): LongBench v2 two-call eligibility, RULER / HELMET scorers, Tmax fix + sanity. No screen run, no launch.sh / finalize.sh (not asked for in this call).
+Code hash after the call: `f099333535d1ae88`. smoke.md: results/smoke/smoke.md. Jobs (jobs.jsonl): E-0099-x3-manifest, -gold, -gold2 (CPU); -smoke-dense, -smoke-dense2, -smoke-hybrid, -san-dense, -san-hybrid, -store-dense, -store-dense2, -limit-dense, -limit-hybrid (GPU; about 2 GPU-h in total).
+The brief and the generic rules name `experiments/E-0086` (a finished experiment) and carry a stray "exec_4 SealKV" paragraph; I wrote only in E-0099 and ignored it.
+
+### 1. LongBench v2 under the official two-call template (review_2)
+Rule applied before the document split (code/manifest399.py, job E-0099-x3-manifest; rows rewritten in results/probes/manifest.{json,md}, previous copies in /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0099/manifest.pre_exec3.*): items with >= 16,384 template tokens; call 1 = official 0shot_cot prompt + 1,024 reasoning tokens; call 2 = official 0shot_cot_ans prompt (question + choices + a 1,024-token reasoning, **document omitted by the template**) + 128 answer tokens; each call is its own sequence and must fit the model's context (dense 40,960; hybrid 65,536). headroom = limit - max(n1 + 1,024, n2 + 1,024 + 128). Split re-drawn by document (seed 99099, screen = documents up to 1/3 of the items, judge = the rest).
+
+| model | limit | items >= 16K | eligible | screen items / docs | judge items / docs | judge / screen | min headroom (call 1 / call 2) | longest call-2 prompt (with 1,024-token reasoning) | exec_2 manifest: eligible / screen / judge |
+|---|---|---|---|---|---|---|---|---|---|
+| dense | 40,960 | 280 | 104 | 34 / 33 | 70 / 70 | 2.06 | 9 (screen, n1 39,927) / 38,887 | 1,945 | 104 / 34 / 70 |
+| hybrid | 65,536 | 285 | 159 | 53 / 53 | 106 / 105 | 2.00 | 6 (judge, n1 64,506) / 63,455 | 1,953 | 159 / 53 / 106 |
+
+- **The eligible sets and the splits did not change** (0 ids dropped, 0 added, same documents per split): the second call has no document, so it needs at most 1,953 tokens of context, and call 1 already carried the 1,024 reservation in exec_2. min headroom is nonnegative for both models (verified in the script).
+- The reviewer's number comes from adding both reservations to the call-1 prompt (n1 + 1,152). Under that single-sequence arithmetic one item per model would be dropped (dense: lbv2|66ec5af0821e116aacb1ce41, screen, 39,927; hybrid: lbv2|66ec1aef821e116aacb1aa1a, judge, 64,506): 103 and 158 eligible. The official harness does not run that way; if the PI wants the stricter rule the dense screen is 33 items.
+- Dense items that also fit the measured A100 KV4 buffer (Tmax 33,280): 89 eligible, 26 of the 34 screen items. The H200 KV4 fit is still unmeasured (jobs E-0099-x2-li-dense-h200 and -post-h200 are still queued); the dense LongBench v2 cell therefore needs H200 for the 8 screen items above 32,256 tokens.
+- Limit test (results/sanity3/*.limit.json): the longest eligible item of each model ran both calls at Tmax = limit (headroom 9 / 6 tokens), 1,024 reasoning tokens (cap hit) and the 128-token answer call at buffer 4,096: dense fp and kv2 (A100), hybrid kv2 and kv4 (RTXPro6000); all four extracted answer C = gold C. Peak memory dense kv2 52.7 GiB, fp 30.4; hybrid kv2 30.6, kv4 38.6.
+
+### 2. Scorers
+- RULER ImportError: `common_utils` does `from data import get_tokenizer`; the HELMET repo's `data.py` (same module name, loaded by helmet99 / the he jobs) shadowed search_tf5/utils/data.py. Fixed in code/tasks99.py (`ruler_common()`: imports common_utils once with the RULER `data` bound, restores `data` afterwards; used by `score` and `load`). The 96 exec_2 rows (8 groups x 12; dense and hybrid, ru_mk3 / ru_vt / ru_cwe / ru_qa2) carry `score: null`; job E-0099-x2-post-h200 re-scores from the stored texts with the new code when it runs.
+- Gold tests (code/gold399.py, results/probes/gold_tests3.json; a process that loads the HELMET `data` module first, 20 items per cell): RULER mk3 / vt / cwe / qa2: gold 1.0, empty 0.0 (half-gold 0.0 / 0.40 / 0.46 / 0.0). HELMET, both models, 11 cells (nq, triviaqa, hotpotqa, popqa, msmarco, trec_coarse, trec_fine, banking77, clinic150, infbench_qa, infbench_mc): gold 1.0 and empty 0.0 in all 22. No scorer errors.
+- **New defect found and fixed: HELMET `infbench_mc` scored an empty output 1 on every gold-A item** (empty = 0.25 on these 20 items, 0.20 in exec_2's helmet.json): `normalize_answer` removes the article "a", so the gold letter "A" normalises to "" and equals the normalised empty prediction. Prediction "the" / "an" has the same effect. Guard in code/post299.py `helmet()` (the function scoring every he_* row): an empty output scores 0, and a candidate whose normalised form is empty counts only if it is the gold letter itself. Gold stays 1.0, empty 0.0, half 0.0. Rows already scored with the old function (exec_2 he_infbench_mc rows, 5 per arm) are re-scored when post299 runs again.
+
+### 3. Tmax fix and sanity
+- Hybrid engine (engine93hq, used by kv4 / kv3): code/engine93hq.py is a copy of E-0093's with E-0098's fix: softmax length and the value split count fixed at max(34,816, Tcap) in the 3-bit path, and a copy of hyb93hp's 2/4-bit `attend` (`_attend_b`) with the same fix. kv2 uses E-0098's engine97 (already fixed). hyb93hp / hyb93b and E-0093 files are untouched. Because the thr299 / sanity scripts put code/ first on PYTHONPATH, E-0098's engine97 imports this copy as `engine93hq`. Tmax above 34,816 still changes the softmax length (Tf = Tcap), so the arms of one comparison must share one Tmax (as in the prereg); the table shows token identity 34,816 vs 65,536 anyway on these 8 items.
+- Dense engines (engine93sw / sp3 family, kv): no code change. In the split-K kernel each row only visits its own chunks and `_combine_s` loops over the row's own chunk count, so Tmax changes addresses, not values; the table is the empirical check. (exec_2 earlier: dense 8/8 identical.)
+- Before the fix (exec_2, 600 tokens): hybrid kv4 1/8, kv3 3/8 identical short vs full buffer. After: 8/8 in every cell below.
+
+Sanity (code/sanity399.py via sanity3.sh; 8 math items from the judge pool, greedy, 1,024 tokens, no stop tokens; B 1 = each item alone; max-B = the measured long-output max batch of exec_2 with filler items; GPU: dense A100-80GB, hybrid RTXPro6000; attention backend sdpa on all; results/sanity3/):
+
+| model | GPU | arm | attn | max-B | B1 = max-B | Tmax 4,096 = 34,816 | B1 = B8 (34,816) | Tmax 34,816 = long-input Tmax | B1 = B8 | items ended before 1,024 | peak GiB | min | stored K/V vs oracle (2 items) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dense | a100 | fp | sdpa | 13 | 8/8 | 8/8 | 8/8 | TL40960: 8/8 | 8/8 | 0 | 77.5 | 10 | - |
+| dense | a100 | kv2 | sdpa | 64 | 8/8 | 8/8 | 8/8 | TL40960: 8/8 | 8/8 | 0 | 63.5 | 7 | K maxabs 0.0, V maxabs 0.1015625 (V exact min 0.999712), masks equal True |
+| dense | a100 | kv3 | sdpa | 32 | 8/8 | 8/8 | 8/8 | TL40960: 8/8 | 8/8 | 0 | 63.4 | 7 | - |
+| dense | a100 | kv4 | sdpa | 32 | 8/8 | 8/8 | 8/8 | OOM at TL40960 | 8/8 | 0 | 78.2 | 6 | K maxabs 0.0, V maxabs 0.19921875 (V exact min 0.999712), masks equal True |
+| hybrid | rtx | fp | sdpa | 64 | 8/8 | 8/8 | 8/8 | TL65536: 8/8 | 8/8 | 0 | 79.2 | 6 | - |
+| hybrid | rtx | kv2 | sdpa | 128 | 8/8 | 8/8 | 8/8 | TL65536: 8/8 | 8/8 | 0 | 35.2 | 12 | K/V rows differing: 0/0 (2 items x 8 attn layers) |
+| hybrid | rtx | kv3 | sdpa | 128 | 8/8 | 8/8 | 8/8 | TL65536: 8/8 | 8/8 | 0 | 43.7 | 24 | - |
+| hybrid | rtx | kv4 | sdpa | 128 | 8/8 | 8/8 | 8/8 | TL65536: 8/8 | 8/8 | 0 | 52.2 | 14 | K/V rows differing: 0/0 (2 items x 8 attn layers) |
+
+- B 1 vs max-B, Tmax short vs full: **8/8 token-identical in all 8 (model, arm) cells** (64 / 64 item pairs for each comparison). No item ended before 1,024 tokens.
+- Dense kv4 at Tmax 40,960 does not fit an A100-80GB (OOM in decode with 32-row slices, exec_2 finding 4): not run for that column.
+- **Stored K / V vs the fake-quant oracle (2 items per model: the 2 longest of the 64 math judge items under each model's tokenizer; dense 538 and 307 tokens, hybrid 567 and 325):**
+  - Hybrid kv4 and kv2 (accept93hq (a1) method on the real prefill K / V of 2 items, all 8 attention layers: pack -> unpack through the engine's own codec vs e61 fq_masked / fq_asym): 0 differing K values and 0 differing V values. This checks the pack / unpack codec on real K / V, not a buffer read back from a running engine.
+  - Dense kv4 and kv2 (accept93sp3's `storage_check`, executed unchanged from its source, with the packed engine = engine93sw, M = 24 forced decode steps; items of 538 and 307 prompt tokens): stored K identical in all 72 layer-item pairs (maxabs 0.0, masks equal). **Stored V is not identical:** exactly one V row (one KV head x one position, 128 values) differs in 4 of 72 pairs for kv4 (layers 1, 13, 27, 28; positions 59, 73, 109, 91; maxabs 0.0056 / 0.0117 / 0.0469 / 0.1992) and in 2 of 72 for kv2 (layers 1, 28; positions 59, 91; maxabs 0.0068 / 0.1016); all on the 538-token item, none on the 307-token item; positions are inside the first 128 tokens. Repeating the check gave the same rows (results/sanity3/dense_kv{4,2}_a100.sanity_storage.json, first run in first_storage/). I did not find the cause; the rows are the same layers and positions for kv4 and kv2 (layers 1 and 28).
+  So the prereg's sanity line (3) is **met for the hybrid and for dense K, not met for dense V at tolerance 0**: 6 rows of 2 x 36 layers x 8 heads x about 500 positions. Generated tokens are batch- and Tmax-invariant regardless (table); what the 6 rows change in the outputs was not measured.
+
+### Calls
+- 2026-12-12 · exec_3 · new: code/{manifest399.py, gold399.py, sanity399.py, sanity3.sh, engine93hq.py}; changed: code/tasks99.py (`ruler_common`, used in `score` and `load`), code/post299.py (infbench_mc guard); rewritten: results/probes/manifest.{json,md} (lbv2 rows only; other cells unchanged), report.md, jobs.jsonl, results/smoke/smoke.md (exec_1 content kept, exec_3 appended); new: results/probes/gold_tests3.json (+ .pre_mcfix.json), results/sanity3/, results/smoke/x3/, results/logs/E-0099-x3-*. Items files /SSD/actquant_rloop/E-0099/items/{dense,hybrid}/lbv2.json rewritten (same item set and splits as before, plus n2 / headroom fields). Nothing outside E-0099.
+
+### Cleanup
+- Deleted: scratch debug script and a temporary copy of the old smoke.md (scratchpad).
+- Left on purpose: results/sanity3/first_storage/ (first storage run, cited), results/probes/gold_tests3.pre_mcfix.json and results/logs/E-0099-x3-gold.pre_mcfix.log (the run that showed the infbench_mc empty = 0.25), results/logs/E-0099-x3-store-dense.v1.log. Still present from exec_2 (not mine): /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0099/{tmp_hf, triton, items, data}; triton is used by queued jobs, tmp_hf is the HF cache of helmet4 (finished; delete it).

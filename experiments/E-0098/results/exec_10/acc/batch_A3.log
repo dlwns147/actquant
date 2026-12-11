@@ -7,3 +7,4 @@ A3 B1 reused from /SSD/actquant_rloop/work/rloop/experiments/E-0098/results/exec
 A3 B1 done
 A3 Bmax B 200 Tmax 34304 396s 517 tok/s peak 77.0 GiB graph {'captured': 2, 'failed': None, 'replays': 2044} moves 0 fwd 2046 identical to B1: tokens 8/8 top2 0/8 first_diff [None, None, None, None, None, None, None, None]
 A3 mv B 200 Tmax 34304 248s 265 tok/s peak 77.0 GiB graph {'captured': 2, 'failed': None, 'replays': 1320} moves 8 fwd 1322 identical to B1: tokens 8/8 top2 0/8 first_diff [None, None, None, None, None, None, None, None]
+A3 short B 8 Tmax 2560 181s 45 tok/s peak 22.9 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 0/8 first_diff [None, None, None, None, None, None, None, None]

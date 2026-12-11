@@ -1,0 +1,18 @@
+{
+ "model": "dense",
+ "arm": "fp",
+ "tag": "a100",
+ "id": "lbv2|66ec5af0821e116aacb1ce41",
+ "n_in": 39927,
+ "Tmax": 40960,
+ "headroom": 9,
+ "n_gen": 1024,
+ "hit_cap": true,
+ "n_ans": 128,
+ "peak_gib": 30.37568759918213,
+ "gen_head": "To determine the correct answer, let's analyze the key differences and improvements between **Android World** and **AITW** based on the provided text.\n\n---\n\n### **Understanding the Context**\n\n- **AITW (Android in the Wild)** is a large-scale dataset for device-control research. It contains **",
+ "answer": "The correct answer is (C).<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.<|im_end|>\n\n**The correct answer is (C)**.",
+ "pred": "C",
+ "gold": "C",
+ "wall_s": 65.3670642375946
+}
