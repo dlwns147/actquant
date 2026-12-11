@@ -9,7 +9,7 @@ the rest BF16; prompt queries (p < L) see everything fp. Spec per attention laye
   seal    K, V, sink, window, block   SealKV (2612.02036) reference simulator (sealkv_hf.TrellisQuantizer, block-mean path): sink positions and the last `window` positions fp, sealed blocks of 16 coded once; attention in the codec's own RHT basis.
 Visible-stored set for seal: sink <= j < block * ((p + 1 - window) // block).
 """
-import sys, torch
+import os, sys, torch
 import hyb93hp as HP
 from e61 import fq_masked, fq_asym
 SEALKV_REPO = '/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/third_party/sealkv_ref'    # copy of the official Apache-2.0 repo Dao-AILab/sealkv-kv-quant-inference (sealkv/, sealkv_hf/), commit as cloned 2026-12-11
@@ -38,7 +38,11 @@ def _install():
 
 def _seal_quantizers(sp, D):
     if SEALKV_REPO not in sys.path: sys.path.insert(0, SEALKV_REPO)
+    import sealkv_hf.quantizer as SQ, seal98
     from sealkv_hf.quantizer import TrellisQuantizer, SimConfig
+    if not hasattr(SQ, '_quantize_repo'): SQ._quantize_repo = SQ._quantize
+    # exec_4: the repo's CUDA encoders have no sm_120 kernel; seal98.quantize = trellis_ref's symbols on any device. SEAL98_BACKEND=repo restores the repo's own choice.
+    SQ._quantize = SQ._quantize_repo if os.environ.get('SEAL98_BACKEND') == 'repo' else seal98.quantize
     return {r: TrellisQuantizer(SimConfig(K=sp[r], T=sp.get('T', 128), block_mean_size=sp.get('block', 16)), head_dim=D) for r in ('K', 'V')}
 
 def _variants(sp, q, k, v, T, L, dev, Hm):

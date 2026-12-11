@@ -316,6 +316,12 @@
     0.0023155053456624347,
     0.022970901727676393
    ]
+  },
+  "seal/fp32_batched_eq_score98": {
+   "passed": true
+  },
+  "seal/S1_PACE48/batched_eq_single": {
+   "passed": true
   }
  }
 }

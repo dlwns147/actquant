@@ -73,3 +73,59 @@ Deleted: scratchpad clones of the five public repos and the fetched paper texts 
 - C waits for the S rows (prereg rule covers A2-A6 and S1-S4); exec_3 writes the batched state-row scorer on CPU now.
 - Risk noted, rule kept: E-0096 p4 shows teacher-forced dNLL under-predicts free-generation harm in magnitude (PACE48 +0.018 nats/token vs -19 points). Magnitude under-prediction does not by itself show mis-ranking (p5 TF order of state codecs is the same order as their bits); the registered freeze stays; the report will show each row's TF dNLL next to its accuracy so a mis-rank is visible.
 - Quality-only rows (A3 aliased, A5, A6) need a fake-path generation run if frozen as C; the C - A1 contrast is then labelled quality-only, as the prereg says.
+
+## exec_3 (2026-12-11): batched scorer for state rows S1-S4 — written and CPU-tested; GPU scoring not run
+status (exec_3): **ready for the GPU stages** (after the A rows are on disk). No S row has a real dNLL yet; no verdict item read; no GPU used.
+The brief's generic header names E-0086; the call section names E-0098. Only E-0098 was touched.
+No smoke per_unit.jsonl / score.py check in this call (calibration scorer only, no verdict units).
+
+### What was built
+| file | content |
+|---|---|
+| code/state98.py (new) | `lp_batch`: (trace, KV config) rows in one forward. Only the token-by-token state recurrence is batched; attention (score98 KV path), Linear / MLP, causal conv and prompt prefill run per row at the row's own length. Codec objects and schedules of E-0096 tf5.py (PACE48, GGA@44, GGA+PW) and HybridQuant RTN g128 ± error feedback (rows of one batch may differ) |
+| code/freeze98.py | `--rows s1,s2,s3,s4,floor`, `--batch-rows`, `--allow-missing` (smoke only); per-trace cache `<out>/state_scores.jsonl` (resumes) |
+| code/calib_freeze.sh | stages 3s, 3a-3d, 4 with commands and GPU-h estimates |
+| code/test_state98.py, code/test_pairs98.py (new) | CPU known answers -> results/tests/{state98_cpu,pairs98_cpu}.json |
+
+Pairing rule as scored: S1-S3 × {uniform KV3, A2, A3, A3p, A4, A5, A6 picks that fit the freed bytes}; S4 = the 13 HybridQuant cells of rows98 that fit Tc. Every pairing is chosen by the same dNLL (ties -> fewer bytes). Identical specs are scored once. S4 uses the engine's KIVI KV codec, not HybridQuant's per-token g128 KV; its 16-bit-state cell is the no-codec fp32 path.
+
+### CPU results (tiny random Qwen3.5-style model; both test files PASS)
+- Batched = single-trace: **bitwise** on the BF16 model (the real model's dtype) for fp32, stepped, PACE48, GGA+PW, GGA@44, HQ, with 3 unequal lengths and mixed KV specs. On an FP32 model max |dlogp| 2.1e-5 (tolerance 5e-5): elementwise CPU kernels round differently at SIMD / scalar-tail boundaries, which move with batch shape. **GPU batch invariance is not measured** (stage 3s).
+- No-codec row = A1-type static path: `fp32` = `score98.lp_pass_cfg` bitwise (BF16); in the tiny freeze run cell U2+S16 equals row A1 exactly. `kv_specs` rebuilt from the picks reproduces rows A2, A3, A3p, A4, A5 per trace bitwise.
+- Codec rule: with identical recurrent inputs, the batched driver = the codec's own ops called one row and one token at a time: difference 0.0 (stepped, PACE48, GGA+PW, GGA@44, HQ).
+- Against HF generate with forced tokens (tf5.py's path, FP32, fp KV): first 16 decoded tokens differ by <= 3.4e-4 mean |dlogp| (no codec: 2e-3 to 6e-2). Over the full 90-200 tokens the gap grows to <= 1.1e-2 (HQ with error feedback; its codec effect there 2e-2 to 5e-2), because rounding amplifies the float noise between per-step and whole-sequence attention. These thresholds were set after seeing the values; the exact check is the line above.
+- SealKV pairing: batched = single bitwise (head_dim 64, K4V4, traces of ~100 tokens).
+- test_score98 passes. test_rows98 now fails at import (`multialloc`): exec_2's cleanup deleted the cloned repo it compares against; rows98.py is unchanged.
+
+### Facts the PI should see
+- **freeze98 change to an exec_2 decision:** A4 was `candidate=False`; the locked prereg takes C "among the memory-matched rows A2-A6 and S1-S4", so it is now `True`. One flag to revert if exec_2's exclusion was intended.
+- `results/challenger.json` is now written only when A2-A6 and S1-S4 are all scored on all 48 traces; before that `<out>/challenger.json` has `complete: false` and lists what is missing.
+- `--rows none` (the final rule step) no longer loads the model, so it runs on CPU.
+- From results/sens/sens.json (CPU allocation only): A3p = all layers F 2, s 1408, the same configuration as A4. A5 picks k = 0 kept tokens, layer bits [3,3,3,3,2,2,2,2]: no sparse token store, so its "quality-only" gen_path label in freeze98 does not apply to this pick (label not changed).
+- The S rows are stepped with the recurrent kernel, the A rows use the chunk kernel. `--rows floor` measures this gap on the real model (tiny BF16: 6e-4 nats mean).
+- A6 scored on 12 traces (exec_2's plan) would leave the freeze incomplete: the rule needs 48.
+- Concurrency: E-0098-freeze (GPU 5, launched ~08:44) started while this call was editing freeze98.py; my last edit (08:48, the `--rows none` branch) came after it. Python had compiled the script at start, so the run is unaffected; its code is the version with the state rows and A4 as candidate. exec_4 changed score98.py (seal encoder, 08:59); the state and pairing tests were rerun after that.
+
+### Needs GPU (commands in code/calib_freeze.sh; GPU-h are estimates, token loop unmeasured)
+`A=$E98/results/freeze,$E98/results/freeze_a6`
+| stage | command (via `bash code/job.sh <run_id> <gpu> '...'`) | GPU-h |
+|---|---|---|
+| 3s smoke | `python $E98/code/freeze98.py --rows floor,s2 --limit 2 --batch-rows 16 --merge $A --out $E98/results/freeze_s_smoke16`, then `--rows s2 --limit 1 --batch-rows 1 ... --out $E98/results/freeze_s_smoke1` (compare shared keys; read ms per layer-step and peak GiB) | ~0.7 |
+| 3a-3c | `... --rows s1 --batch-rows 16 --merge $A --out $E98/results/freeze_s1` (same for s2, s3) | 3-7 each |
+| 3d | `... --rows s4 --batch-rows 16 --out $E98/results/freeze_s4` | 5-12 |
+| 4 (CPU) | `... --rows none --merge $E98/results/freeze_a6,$E98/results/freeze_s1,...,$E98/results/freeze_s4` | 0 |
+
+**Budget: the S stages total ~13-30 GPU-h, more than what is left of the 12 GPU-h engineering budget** (the running A freeze alone takes a few). PI decision needed after stage 3s gives the real step time. The four S jobs can run on separate GPUs.
+
+Code hash at the end of exec_3 (`__pycache__` excluded; includes exec_4's in-progress files): `d3c454a2f96fbdc8`. exec_3 files: state98.py 186db7c80e69f0e9, freeze98.py e1c0b8f369f4346f, test_state98.py bd66a1a97be91140, test_pairs98.py eb549131ffaa5268, calib_freeze.sh d5279abf4ed3bdc2.
+
+## Calls (exec_3)
+- 2026-12-11 exec_3: batched state-row scorer, CPU tests. Created code/{state98,test_state98,test_pairs98}.py, results/tests/{state98_cpu,pairs98_cpu}.json, results/freeze_tiny_state/*; edited code/freeze98.py, code/calib_freeze.sh, report.md; test_score98 rerun rewrote its results file unchanged. Nothing outside experiments/E-0098.
+
+## Cleanup (exec_3)
+Deleted: this call's scratchpad files (debug scripts, test logs, a temp freeze folder, < 0.1 MB). Stopped my own test process (pids 859440 / 859441, a seal check too slow on CPU). Left on purpose: results/freeze_tiny_state (44 KB, cited), results/tests. code/__pycache__ not removed (not created by me; other jobs run from this folder). Running jobs and exec_4's files untouched.
+
+## PI: exec_3 disposition (2026-12-11 09:08 UTC)
+- Accepted. A4 as a challenger candidate is correct (prereg: C among A2-A6 and S1-S4); exec_2's exclusion was an error.
+- Note: from sens.json A3p = A4 (all F 2, s 1,408) and A5 = a static per-layer pick with k = 0 (buildable packed; label it packed if frozen).
+- Budget (Q-047): calibration scoring may use up to 30 GPU-h (prereg engineering cap 12 GPU-h); reason: the S rows are the G-31 (b) half of the table and our GPUs are otherwise on lower-value queues. Order on free GPUs: stage 3s smoke -> 3a-3c (parallel) -> 3d. The generation cap (100 GPU-h) is unchanged.
