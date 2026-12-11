@@ -137,3 +137,11 @@
 {"run_id": "E-0099-x2-lcbgold-v5", "event": "end", "status": "done", "rc": 0, "start": 1797004118, "end": 1797004151}
 {"run_id": "ghost_x2", "exp": "E-0099", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "ghost_x2", "event": "end", "status": "done", "rc": 0, "note": "ghost-container cleanup job (exec_2), left the queue; reconciled by PI"}
+{"run_id": "E-0099-x2-li-dense-a100-kv4", "event": "started", "node": "n118", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-x2-li-dense-a100-kv4", "event": "end", "status": "done", "rc": 0, "start": 1797005303, "end": 1797005819}
+{"run_id": "E-0099-x2-li-hybrid2", "event": "end", "status": "done", "rc": 0, "start": 1797002120, "end": 1797006080}
+{"run_id": "E-0099-x2-helmet4", "event": "end", "status": "failed", "rc": 1, "start": 1797002702, "end": 1797006176}
+{"run_id": "E-0099-x2-manifest", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0099-x2-manifest", "event": "end", "status": "done", "rc": 0, "start": 1797006177, "end": 1797006236}
+{"run_id": "E-0099-x2-he-dense", "event": "started", "node": "n117", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-x2-he-hybrid", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}

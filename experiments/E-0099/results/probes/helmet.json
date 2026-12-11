@@ -271,6 +271,248 @@
     "empty": 0.0,
     "half": 0.0
    }
+  },
+  "dense|he_popqa": {
+   "config": "kilt_popqa_3",
+   "metric": "substring_exact_match",
+   "n": 882,
+   "docs": 147,
+   "truncated": 6,
+   "in_min": 19166,
+   "in_med": 25244,
+   "in_max": 32748,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.3
+   }
+  },
+  "hybrid|he_popqa": {
+   "config": "kilt_popqa_3",
+   "metric": "substring_exact_match",
+   "n": 882,
+   "docs": 147,
+   "truncated": 6,
+   "in_min": 19126,
+   "in_med": 25457,
+   "in_max": 32748,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.3
+   }
+  },
+  "dense|he_msmarco": {
+   "config": "msmarco_rerank_psg",
+   "metric": "NDCG@10",
+   "n": 123,
+   "docs": 41,
+   "truncated": 0,
+   "in_min": 22611,
+   "in_med": 27413,
+   "in_max": 32555,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 1.0
+   }
+  },
+  "hybrid|he_msmarco": {
+   "config": "msmarco_rerank_psg",
+   "metric": "NDCG@10",
+   "n": 123,
+   "docs": 41,
+   "truncated": 1,
+   "in_min": 22814,
+   "in_med": 27622,
+   "in_max": 32568,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 1.0
+   }
+  },
+  "dense|he_trec_coarse": {
+   "config": "icl_trec_coarse_1600shot_balance",
+   "metric": "exact_match",
+   "n": 500,
+   "docs": 500,
+   "truncated": 0,
+   "in_min": 25450,
+   "in_med": 25985,
+   "in_max": 26370,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_trec_coarse": {
+   "config": "icl_trec_coarse_1600shot_balance",
+   "metric": "exact_match",
+   "n": 500,
+   "docs": 500,
+   "truncated": 0,
+   "in_min": 27008,
+   "in_med": 27533,
+   "in_max": 27913,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "dense|he_trec_fine": {
+   "config": "icl_trec_fine_1600shot_balance",
+   "metric": "exact_match",
+   "n": 500,
+   "docs": 500,
+   "truncated": 0,
+   "in_min": 27081,
+   "in_med": 27473,
+   "in_max": 27818,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_trec_fine": {
+   "config": "icl_trec_fine_1600shot_balance",
+   "metric": "exact_match",
+   "n": 500,
+   "docs": 500,
+   "truncated": 0,
+   "in_min": 28647,
+   "in_med": 29035,
+   "in_max": 29378,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "dense|he_banking77": {
+   "config": "icl_banking77_1450shot_balance",
+   "metric": "exact_match",
+   "n": 600,
+   "docs": 600,
+   "truncated": 0,
+   "in_min": 27084,
+   "in_med": 27857,
+   "in_max": 28822,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_banking77": {
+   "config": "icl_banking77_1450shot_balance",
+   "metric": "exact_match",
+   "n": 600,
+   "docs": 600,
+   "truncated": 0,
+   "in_min": 28334,
+   "in_med": 29106,
+   "in_max": 30075,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "dense|he_clinic150": {
+   "config": "icl_clinic150_1750shot_balance",
+   "metric": "exact_match",
+   "n": 600,
+   "docs": 600,
+   "truncated": 0,
+   "in_min": 28403,
+   "in_med": 28765,
+   "in_max": 29041,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_clinic150": {
+   "config": "icl_clinic150_1750shot_balance",
+   "metric": "exact_match",
+   "n": 600,
+   "docs": 600,
+   "truncated": 0,
+   "in_min": 28389,
+   "in_med": 28741,
+   "in_max": 29025,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "error|nlu": "DatasetNotFoundError(\"Dataset 'xingkunliuxtracta/nlu_evaluation_data' doesn't exist on the Hub or cannot be accessed.\")",
+  "error|narrativeqa": "HfUriError(\"Invalid HF URI 'hf://datasets/narrativeqa@2e643e7363944af1c33a652d1c87320d0871c4e4/.huggingface.yaml'. Repository id must be 'namespace/name', got 'narrativeqa'.\")",
+  "dense|he_infbench_qa": {
+   "config": "infbench_qa_eng_32558",
+   "metric": "rougeL_f1",
+   "n": 351,
+   "docs": 69,
+   "truncated": 0,
+   "in_min": 27818,
+   "in_med": 29113,
+   "in_max": 30635,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.280530303030303
+   }
+  },
+  "hybrid|he_infbench_qa": {
+   "config": "infbench_qa_eng_32558",
+   "metric": "rougeL_f1",
+   "n": 351,
+   "docs": 69,
+   "truncated": 0,
+   "in_min": 28197,
+   "in_med": 29433,
+   "in_max": 30774,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.280530303030303
+   }
+  },
+  "dense|he_infbench_mc": {
+   "config": "infbench_choice_eng_32558",
+   "metric": "exact_match",
+   "n": 229,
+   "docs": 58,
+   "truncated": 0,
+   "in_min": 27427,
+   "in_med": 29193,
+   "in_max": 30740,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.2,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_infbench_mc": {
+   "config": "infbench_choice_eng_32558",
+   "metric": "exact_match",
+   "n": 229,
+   "docs": 58,
+   "truncated": 0,
+   "in_min": 27416,
+   "in_med": 29527,
+   "in_max": 30883,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.2,
+    "half": 0.0
+   }
   }
  }
 }

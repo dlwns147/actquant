@@ -1,0 +1,22 @@
+START 1797005303 n118 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2515  rotated 0.25 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:25,  4.66it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:03, 106.52it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:01, 178.12it/s]Loading weights:  21%|██        | 83/399 [00:00<00:01, 198.70it/s]Loading weights:  29%|██▉       | 115/399 [00:00<00:01, 231.41it/s]Loading weights:  37%|███▋      | 147/399 [00:00<00:01, 251.88it/s]Loading weights:  44%|████▎     | 174/399 [00:00<00:00, 255.86it/s]Loading weights:  51%|█████     | 202/399 [00:00<00:00, 256.68it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:00, 270.79it/s]Loading weights:  66%|██████▌   | 263/399 [00:01<00:00, 267.75it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 267.45it/s]Loading weights:  81%|████████  | 322/399 [00:01<00:00, 271.80it/s]Loading weights:  88%|████████▊ | 350/399 [00:01<00:00, 271.63it/s]Loading weights:  95%|█████████▍| 379/399 [00:01<00:00, 269.91it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 241.08it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.76it/s]pseudo weight quantization...: 13it [00:00, 60.65it/s]pseudo weight quantization...: 20it [00:00, 61.37it/s]pseudo weight quantization...: 27it [00:00, 58.50it/s]pseudo weight quantization...: 33it [00:00, 44.37it/s]pseudo weight quantization...: 36it [00:00, 50.91it/s]
+dense_kv4_a100 {'model': 'dense', 'arm': 'kv4', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 11.955825567245483, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+REC {"kind": "try_li", "B": 32, "Tmax": 40960, "sec": 23.802770137786865, "s_step": null, "peak_gib": 77.85302829742432, "oom": "CUDA out of memory. Tried to allocate 640.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 548.19 MiB is free. Including non-PyTorch memory, this proces"}
+REC {"kind": "li_infeasible", "Tmax": 40960, "note": "32 rows + prefill of the longest prompt do not fit; fallback Tmax 33280, longer lbv2 items left out"}
+REC {"kind": "try_li", "B": 32, "Tmax": 33280, "sec": 22.412657022476196, "s_step": 0.043682098388671875, "peak_gib": 66.52097511291504, "oom": false}
+REC {"kind": "try_li", "B": 64, "Tmax": 33280, "sec": 1.9144561290740967, "s_step": null, "peak_gib": 76.20244312286377, "oom": "CUDA out of memory. Tried to allocate 1.02 GiB. GPU 0 has a total capacity of 79.27 GiB of which 1006.19 MiB is free. Including non-PyTorch memory, this process"}
+REC {"kind": "max_li", "B": 32, "Tmax": 33280, "sec": 228.48926973342896, "s_step": 0.18599820137023926, "peak_gib": 66.55222511291504, "oom": false}
+REC {"kind": "try_lo", "B": 32, "Tmax": 34816, "sec": 6.584209442138672, "s_step": 0.027565956115722656, "peak_gib": 69.27588081359863, "oom": false}
+REC {"kind": "try_lo", "B": 64, "Tmax": 34816, "sec": 2.0447113513946533, "s_step": null, "peak_gib": 76.32648944854736, "oom": "CUDA out of memory. Tried to allocate 1.06 GiB. GPU 0 has a total capacity of 79.27 GiB of which 866.19 MiB is free. Including non-PyTorch memory, this process "}
+REC {"kind": "max_lo", "B": 32, "Tmax": 34816, "sec": 12.855402946472168, "s_step": 0.028567075729370117, "peak_gib": 69.30713081359863, "oom": false}
+REC {"kind": "ref_lo", "B": 16, "Tmax": 34816, "sec": 9.961558818817139, "s_step": 0.02790212631225586, "peak_gib": 69.33247184753418, "oom": false}
+REC {"kind": "tmax", "identical": 8, "n": 8, "first_diff": {"math|3269": null, "math|3222": null, "math|1698": null, "math|4588": null, "math|3835": null, "math|1377": null, "math|3984": null, "math|3580": null}}
+REC {"kind": "block", "block": "li", "B": 16, "maxB_li": 32, "n": 16, "sec": 145.66912269592285, "sec_answer": 3.038119077682495, "tokens": 3668, "peak_gib": 66.73381614685059}
+EXIT 0 1797005819

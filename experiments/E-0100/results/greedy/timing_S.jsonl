@@ -1,0 +1,1 @@
+{"arm": "S", "t": 2048, "slice": 0, "B": 32, "real_rows": 32, "attn": "sdpa", "prefill_s": 6.397201061248779, "decode_s": 2145.203141927719, "steps": 30720, "held_bytes_per_seq": 394938576.0, "kv_bytes_per_seq": 348127232.0, "gga_mismatch": 0, "gga_values": 0}

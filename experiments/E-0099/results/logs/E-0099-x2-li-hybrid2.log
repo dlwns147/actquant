@@ -70,3 +70,33 @@ REC {"kind": "try_li", "B": 1, "Tmax": 65536, "sec": 9.170436382293701, "s_step"
 REC {"kind": "try_li", "B": 4, "Tmax": 65536, "sec": 15.808194160461426, "s_step": 0.14518451690673828, "peak_gib": 36.183528423309326, "oom": false}
 REC {"kind": "try_li", "B": 116, "Tmax": 65536, "sec": 25.118051528930664, "s_step": 0.6010394096374512, "peak_gib": 89.01168918609619, "oom": false}
 REC {"kind": "try_li", "B": 126, "Tmax": 65536, "sec": 25.592512130737305, "s_step": 0.6043229103088379, "peak_gib": 89.01168918609619, "oom": false}
+REC {"kind": "max_li", "B": 126, "Tmax": 65536, "sec": 856.0317385196686, "s_step": 0.6655216217041016, "peak_gib": 89.01168918609619, "oom": false}
+REC {"kind": "try_lo", "B": 1, "Tmax": 34816, "sec": 1.130103349685669, "s_step": 0.09198784828186035, "peak_gib": 13.357859134674072, "oom": false}
+REC {"kind": "try_lo", "B": 4, "Tmax": 34816, "sec": 1.2861933708190918, "s_step": 0.0926370620727539, "peak_gib": 13.357859134674072, "oom": false}
+REC {"kind": "try_lo", "B": 128, "Tmax": 34816, "sec": 9.944374799728394, "s_step": 0.39305925369262695, "peak_gib": 43.68602275848389, "oom": false}
+REC {"kind": "max_lo", "B": 128, "Tmax": 34816, "sec": 85.416006565094, "s_step": 0.3927500247955322, "peak_gib": 43.68602275848389, "oom": false}
+REC {"kind": "ref_lo", "B": 16, "Tmax": 34816, "sec": 20.25645136833191, "s_step": 0.09506011009216309, "peak_gib": 13.357859134674072, "oom": false}
+REC {"kind": "tmax", "identical": 3, "n": 8, "first_diff": {"math|3580": null, "math|3984": null, "math|1377": 357, "math|3835": 302, "math|4588": null, "math|1698": 74, "math|3222": 52, "math|3269": 448}}
+REC {"kind": "block", "block": "li", "B": 16, "maxB_li": 126, "n": 16, "sec": 208.5328724384308, "sec_answer": 5.905428647994995, "tokens": 3203, "peak_gib": 33.413148403167725}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 46/426 [00:00<00:00, 459.78it/s]Loading weights:  31%|███       | 132/426 [00:00<00:00, 685.19it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 729.24it/s]Loading weights:  69%|██████▉   | 294/426 [00:00<00:00, 764.15it/s]Loading weights:  87%|████████▋ | 371/426 [00:00<00:00, 741.94it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 733.36it/s]
+hybrid_kv2_rtx {'model': 'hybrid', 'arm': 'kv2', 'tag': 'rtx', 'attn': 'sdpa', 'load_s': 5.427628993988037, 'model_gib': 2.985963821411133, 'total_gib': 95.01031494140625, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+REC {"kind": "try_li", "B": 1, "Tmax": 65536, "sec": 8.319689273834229, "s_step": 0.05597114562988281, "peak_gib": 30.63639783859253, "oom": false}
+REC {"kind": "try_li", "B": 4, "Tmax": 65536, "sec": 15.144102811813354, "s_step": 0.05637550354003906, "peak_gib": 32.183528423309326, "oom": false}
+REC {"kind": "try_li", "B": 123, "Tmax": 65536, "sec": 22.824384212493896, "s_step": 0.24608802795410156, "peak_gib": 73.01168918609619, "oom": false}
+REC {"kind": "max_li", "B": 123, "Tmax": 65536, "sec": 817.3017029762268, "s_step": 0.25388264656066895, "peak_gib": 73.01168918609619, "oom": false}
+REC {"kind": "try_lo", "B": 1, "Tmax": 34816, "sec": 0.794975757598877, "s_step": 0.04564690589904785, "peak_gib": 11.232859134674072, "oom": false}
+REC {"kind": "try_lo", "B": 4, "Tmax": 34816, "sec": 0.9411377906799316, "s_step": 0.0463564395904541, "peak_gib": 11.232859134674072, "oom": false}
+REC {"kind": "try_lo", "B": 128, "Tmax": 34816, "sec": 8.516617059707642, "s_step": 0.20682287216186523, "peak_gib": 35.18602275848389, "oom": false}
+REC {"kind": "max_lo", "B": 128, "Tmax": 34816, "sec": 48.130277156829834, "s_step": 0.2062218189239502, "peak_gib": 35.18602275848389, "oom": false}
+REC {"kind": "ref_lo", "B": 16, "Tmax": 34816, "sec": 10.938470840454102, "s_step": 0.04849886894226074, "peak_gib": 11.232859134674072, "oom": false}
+REC {"kind": "tmax", "identical": 8, "n": 8, "first_diff": {"math|3580": null, "math|3984": null, "math|1377": null, "math|3835": null, "math|4588": null, "math|1698": null, "math|3222": null, "math|3269": null}}
+REC {"kind": "block", "block": "li", "B": 16, "maxB_li": 123, "n": 16, "sec": 111.7630443572998, "sec_answer": 0.9713044166564941, "tokens": 3453, "peak_gib": 29.413148403167725}
+EXIT 0 1797006080
