@@ -1,0 +1,18 @@
+START 1797000915 n118 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2515  rotated 0.252 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:43,  9.16it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:03, 99.83it/s]Loading weights:  14%|█▎        | 54/399 [00:00<00:02, 162.52it/s]Loading weights:  21%|██        | 82/399 [00:00<00:01, 197.20it/s]Loading weights:  28%|██▊       | 111/399 [00:00<00:01, 225.81it/s]Loading weights:  34%|███▍      | 136/399 [00:00<00:01, 233.24it/s]Loading weights:  42%|████▏     | 169/399 [00:00<00:00, 249.41it/s]Loading weights:  50%|████▉     | 198/399 [00:00<00:00, 260.69it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:00, 260.66it/s]Loading weights:  64%|██████▍   | 255/399 [00:01<00:00, 272.16it/s]Loading weights:  71%|███████   | 283/399 [00:01<00:00, 262.73it/s]Loading weights:  78%|███████▊  | 313/399 [00:01<00:00, 266.24it/s]Loading weights:  86%|████████▋ | 345/399 [00:01<00:00, 274.61it/s]Loading weights:  93%|█████████▎| 373/399 [00:01<00:00, 270.46it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 237.26it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.56it/s]pseudo weight quantization...: 13it [00:00, 60.66it/s]pseudo weight quantization...: 20it [00:00, 61.29it/s]pseudo weight quantization...: 27it [00:00, 61.42it/s]pseudo weight quantization...: 34it [00:00, 61.17it/s]pseudo weight quantization...: 36it [00:00, 60.90it/s]
+dense_kv3_a100 {'model': 'dense', 'arm': 'kv3', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 11.656185865402222, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+REC {"kind": "smoke_li", "B": 2, "Tmax": 40960, "sec": 1.3082528114318848, "s_step": null, "peak_gib": 78.27470111846924, "oom": "CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 112.19 MiB is free. Including non-PyTorch memory, this proces"}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0099/code/thr299.py", line 119, in <module>
+    oom, r = attempt(2, TL, long_src, 8); log(dict(kind='smoke_li', **r)); assert not oom
+                                                                                  ^^^^^^^
+AssertionError
+ARM kv3 FAILED
+EXIT 1 1797000937

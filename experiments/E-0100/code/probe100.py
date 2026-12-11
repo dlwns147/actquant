@@ -229,7 +229,7 @@ def run_slice(eng, rt, base, rows, t, arm, d, nstep, same=False, check=False):
         if st: st.switch(sl)
     eng.state = st
     gc.collect(); torch.cuda.empty_cache(); held = torch.cuda.memory_allocated() - m0
-    u = torch.stack([torch.rand(nstep, generator=torch.Generator().manual_seed(SEED_BASE + 1000003 * t + 16 * tr['idx'] + k), dtype=torch.float64) for tr, k in rows]).to(eng.dev)
+    u = torch.stack([torch.rand(nstep, generator=torch.Generator().manual_seed(SEED_BASE + 1000003 * t + 16 * tr['idx'] + k + (7919 if arm == 'R2' else 0)), dtype=torch.float64) for tr, k in rows]).to(eng.dev)
     toks = torch.zeros(MF, nstep, dtype=torch.long); marg = torch.zeros(MF, nstep, device=eng.dev); ent = torch.zeros_like(marg)
     warp = reference_warpers(); lg = torch.stack(first); fin = torch.zeros(MF, dtype=torch.bool); t1 = time.time()
     with torch.no_grad(), rt.context():

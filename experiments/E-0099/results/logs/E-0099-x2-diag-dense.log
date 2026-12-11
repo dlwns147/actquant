@@ -1,0 +1,22 @@
+START 1797001727 n119 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2507  rotated 0.2505 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:50,  7.89it/s]Loading weights:   1%|          | 2/399 [00:00<00:58,  6.77it/s]Loading weights:   8%|▊         | 32/399 [00:00<00:03, 112.70it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 163.65it/s]Loading weights:  21%|██        | 82/399 [00:00<00:01, 184.53it/s]Loading weights:  27%|██▋       | 106/399 [00:00<00:01, 202.02it/s]Loading weights:  34%|███▍      | 135/399 [00:00<00:01, 224.26it/s]Loading weights:  40%|████      | 160/399 [00:00<00:01, 224.33it/s]Loading weights:  48%|████▊     | 190/399 [00:01<00:00, 241.79it/s]Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 239.77it/s]Loading weights:  62%|██████▏   | 246/399 [00:01<00:00, 259.62it/s]Loading weights:  68%|██████▊   | 273/399 [00:01<00:00, 252.12it/s]Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 258.78it/s]Loading weights:  82%|████████▏ | 328/399 [00:01<00:00, 255.38it/s]Loading weights:  89%|████████▉ | 356/399 [00:01<00:00, 259.27it/s]Loading weights:  96%|█████████▌| 383/399 [00:01<00:00, 257.21it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 219.99it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 6it [00:00, 57.56it/s]pseudo weight quantization...: 13it [00:00, 60.17it/s]pseudo weight quantization...: 20it [00:00, 61.05it/s]pseudo weight quantization...: 27it [00:00, 61.16it/s]pseudo weight quantization...: 34it [00:00, 60.96it/s]pseudo weight quantization...: 36it [00:00, 60.66it/s]
+dense_kv3_a100 {'model': 'dense', 'arm': 'kv3', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 11.789945840835571, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/../E-0099/code/thr299.py", line 94, in attempt
+    step = run(items, B, Tmax, cap, ())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/../E-0099/code/thr299.py", line 58, in run
+    eng.alloc(B, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93sp3.py", line 258, in alloc
+    P['Vq'][l] = torch.zeros(Bp, 8, T, wpv(dv, vb), **i32)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 152.19 MiB is free. Including non-PyTorch memory, this process has 79.12 GiB memory in use. Of the allocated memory 78.27 GiB is allocated by PyTorch, and 326.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+REC {"kind": "diag", "n_in": 8192, "B": 1, "Tmax": 40960, "sec": 1.3142614364624023, "s_step": null, "peak_gib": 78.27470111846924, "oom": "CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 152.19 MiB is free. Including non-PyTorch memory, this proces"}
+EXIT 0 1797001749

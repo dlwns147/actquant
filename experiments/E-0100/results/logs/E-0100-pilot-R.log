@@ -29,3 +29,45 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [R t2048] step 3000 124s
   [R t2048] step 3500 144s
   [R t2048] step 4000 165s
+[R t2048] slice 1 done {'prefill_s': 1.0406193733215332, 'decode_s': 168.86741638183594, 'steps': 4096, 'held_bytes_per_seq': 127526544.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t2048] step 0 0s
+  [R t2048] step 500 21s
+  [R t2048] step 1000 41s
+  [R t2048] step 1500 62s
+  [R t2048] step 2000 83s
+  [R t2048] step 2500 104s
+  [R t2048] step 3000 124s
+  [R t2048] step 3500 145s
+  [R t2048] step 4000 166s
+[R t2048] slice 2 done {'prefill_s': 1.0362496376037598, 'decode_s': 169.60782718658447, 'steps': 4096, 'held_bytes_per_seq': 127526544.0, 'kv_bytes_per_seq': 75497472.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t16384] step 0 0s
+  [R t16384] step 500 24s
+  [R t16384] step 1000 47s
+  [R t16384] step 1500 71s
+  [R t16384] step 2000 95s
+  [R t16384] step 2500 118s
+  [R t16384] step 3000 142s
+  [R t16384] step 3500 166s
+  [R t16384] step 4000 189s
+[R t16384] slice 0 done {'prefill_s': 6.213975667953491, 'decode_s': 193.79660034179688, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t16384] step 0 0s
+  [R t16384] step 500 24s
+  [R t16384] step 1000 48s
+  [R t16384] step 1500 71s
+  [R t16384] step 2000 95s
+  [R t16384] step 2500 119s
+  [R t16384] step 3000 143s
+  [R t16384] step 3500 167s
+  [R t16384] step 4000 191s
+[R t16384] slice 1 done {'prefill_s': 6.193361043930054, 'decode_s': 194.95634293556213, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [R t16384] step 0 0s
+  [R t16384] step 500 24s
+  [R t16384] step 1000 47s
+  [R t16384] step 1500 71s
+  [R t16384] step 2000 95s
+  [R t16384] step 2500 119s
+  [R t16384] step 3000 142s
+  [R t16384] step 3500 166s
+  [R t16384] step 4000 190s
+[R t16384] slice 2 done {'prefill_s': 6.1928393840789795, 'decode_s': 194.25934290885925, 'steps': 4096, 'held_bytes_per_seq': 274327184.0, 'kv_bytes_per_seq': 222298112.0, 'gga_mismatch': 0, 'gga_values': 0}
+EXIT 0 1797001210

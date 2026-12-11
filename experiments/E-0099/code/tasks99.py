@@ -40,7 +40,7 @@ def load(task, model_path=None, n_ruler=300):
                     out.append(dict(id=f'math|{i}', doc=f'math|{i}', gold=g, problem=r['problem'], meta=dict(level=r['level'], subject=s), **msg(r['problem'] + SUF, True)))
                 i += 1
     elif task == 'lcb':
-        for l in open(f'{D}/livecodebench_data/test6.jsonl'):
+        for l in (l for v in (6, 5) for l in open(f'{D}/livecodebench_data/test{v}.jsonl')):
             r = json.loads(l)
             q = f"### Question:\n{r['question_content']}\n\n"
             if r['starter_code']:
@@ -55,7 +55,7 @@ def load(task, model_path=None, n_ruler=300):
         tpl = open(f'{D}/zeroeval_code_data/src/templates/ZEBRA_GRID.py').read().split('ZEBRA_GRID = """', 1)[1].rsplit('"""', 1)[0]
         for r in pq.read_table(f'{D}/zebralogic_wildeval_data/grid_mode/test-00000-of-00001.parquet').to_pylist():
             n, m = map(int, r['size'].split('*'))
-            if n not in (5, 6) or m not in (5, 6): continue
+            if n not in (4, 5, 6) or m not in (4, 5, 6): continue
             head = r['solution']['header']; rows = r['solution']['rows']
             jt = json.dumps(dict(reasoning='___', solution={f'House {i + 1}': {c: '___' for c in head[1:]} for i in range(n)}), indent=4)
             out.append(dict(id=f'zebra|{r["id"]}', doc=f'zebra|{r["id"]}', gold=dict(header=head, rows=rows), meta=dict(size=r['size']), **msg(tpl.replace('{puzzle}', r['puzzle']).replace('{json_template}', jt), True)))

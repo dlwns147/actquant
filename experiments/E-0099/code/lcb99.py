@@ -36,7 +36,8 @@ def gold_program(r, io_):
     tab = {i.strip(): o for i, o in zip(io_['inputs'], io_['outputs'])}
     return f"import sys, json\nsys.stdout.write(json.loads({json.dumps(json.dumps(tab))})[sys.stdin.read().strip()])\n"
 if __name__ == '__main__':
-    rows = {r['question_id']: r for r in map(json.loads, open(f'{D}/livecodebench_data/test6.jsonl'))}
+    vs = [int(v) for v in os.environ.get('LCB_V', '6,5').split(',')]
+    rows = {r['question_id']: r for v in vs for r in map(json.loads, open(f'{D}/livecodebench_data/test{v}.jsonl'))}
     mode, arg, outf = sys.argv[1:4]; res = []
     if mode == 'gold':
         kinds = {}

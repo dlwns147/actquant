@@ -28,3 +28,46 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [K t2048] step 2500 106s
   [K t2048] step 3000 128s
   [K t2048] step 3500 149s
+  [K t2048] step 4000 170s
+[K t2048] slice 1 done {'prefill_s': 1.181304931640625, 'decode_s': 174.03492999076843, 'steps': 4096, 'held_bytes_per_seq': 120317584.0, 'kv_bytes_per_seq': 68288512.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t2048] step 0 0s
+  [K t2048] step 500 21s
+  [K t2048] step 1000 42s
+  [K t2048] step 1500 63s
+  [K t2048] step 2000 85s
+  [K t2048] step 2500 106s
+  [K t2048] step 3000 127s
+  [K t2048] step 3500 148s
+  [K t2048] step 4000 169s
+[K t2048] slice 2 done {'prefill_s': 1.1645927429199219, 'decode_s': 173.2405743598938, 'steps': 4096, 'held_bytes_per_seq': 120317584.0, 'kv_bytes_per_seq': 68288512.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t16384] step 0 0s
+  [K t16384] step 500 24s
+  [K t16384] step 1000 47s
+  [K t16384] step 1500 71s
+  [K t16384] step 2000 95s
+  [K t16384] step 2500 118s
+  [K t16384] step 3000 142s
+  [K t16384] step 3500 166s
+  [K t16384] step 4000 189s
+[K t16384] slice 0 done {'prefill_s': 6.598982095718384, 'decode_s': 193.84098482131958, 'steps': 4096, 'held_bytes_per_seq': 231466640.0, 'kv_bytes_per_seq': 179437568.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t16384] step 0 0s
+  [K t16384] step 500 23s
+  [K t16384] step 1000 47s
+  [K t16384] step 1500 70s
+  [K t16384] step 2000 94s
+  [K t16384] step 2500 117s
+  [K t16384] step 3000 141s
+  [K t16384] step 3500 164s
+  [K t16384] step 4000 188s
+[K t16384] slice 1 done {'prefill_s': 6.61010217666626, 'decode_s': 192.1453607082367, 'steps': 4096, 'held_bytes_per_seq': 231466640.0, 'kv_bytes_per_seq': 179437568.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [K t16384] step 0 0s
+  [K t16384] step 500 23s
+  [K t16384] step 1000 47s
+  [K t16384] step 1500 70s
+  [K t16384] step 2000 94s
+  [K t16384] step 2500 117s
+  [K t16384] step 3000 141s
+  [K t16384] step 3500 164s
+  [K t16384] step 4000 188s
+[K t16384] slice 2 done {'prefill_s': 6.616706371307373, 'decode_s': 191.88578867912292, 'steps': 4096, 'held_bytes_per_seq': 231466640.0, 'kv_bytes_per_seq': 179437568.0, 'gga_mismatch': 0, 'gga_values': 0}
+EXIT 0 1797001219
