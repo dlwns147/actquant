@@ -21,7 +21,8 @@
 | E-0097-Tc-6_progressive | 3 | e90 116/200, then new200 | same |
 | E-0098-freeze | 5 | A1-A5 calib dNLL; KVTuner search 84/150 | then S stages 3a-3d (report.md "## exec_3" Needs GPU; --merge results/freeze,results/freeze_a6) |
 | E-0098-A0-new200 | 7 | new200 of anchor A0 | PI re-score FP-A0 / A0-KV on 400 |
-| E-0098-a6-then-ssmoke | 6 | S smoke done; A6 SealKV calib running | merge into freeze (stage 4) |
+| E-0098-a6-then-ssmoke | 6 | DONE 10:49 (results/freeze_a6) | merge into freeze (stage 4) |
+| E-0097-Tc-2-e90 (adopted pid 759510) + E-0097-Tc-2-new200 | 4 + 6 | arm 2 split 11:00 | same as other E-0097 arms |
 - To check from the cluster: `ssh gs15` then `docker exec -e IS_SANDBOX=1 163f1ef530de bash -lc 'cd /SSD/actquant_rloop/work/rloop && python3 scripts/watch.py --lanes'`
   (or run the PI there for the duration). Their end lines and results land in the gs15 checkout: commit + push them from gs15
   (`git add -A experiments/E-0097 experiments/E-0098 && git commit && git push`), then pull on the cluster.

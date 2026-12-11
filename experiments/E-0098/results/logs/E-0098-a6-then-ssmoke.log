@@ -245,3 +245,77 @@ seal 3 3 mathtrain|3871 21053 tokens 0.0012843656778936208 29s
 seal 3 3 mathtrain|4738 22076 tokens 0.0007295510930364588 31s
 seal 3 3 mathtrain|5345 22459 tokens 0.00033616418301871137 32s
 seal 3 3 mathtrain|6791 18254 tokens 0.0007737186541577949 24s
+seal 3 3 mathtrain|5277 28030 tokens 0.0011806799158157258 43s
+seal 3 3 mathtrain|4075 31401 tokens 0.0011319634742407922 48s
+seal 3 3 mathtrain|7068 21922 tokens 0.000534162711930161 31s
+seal 3 3 mathtrain|3016 32970 tokens 0.0013208261878074716 52s
+seal 3 3 mathtrain|3070 33022 tokens 0.0004757136775539882 52s
+seal 3 3 mathtrain|3370 32935 tokens 0.0009569950429134224 52s
+seal 3 3 mathtrain|5508 30004 tokens 0.0016600130286288243 46s
+seal 3 3 mathtrain|5568 30050 tokens 0.0013750910154510384 46s
+seal 3 3 mathtrain|5902 32978 tokens 0.0010605658513272134 52s
+A6 {'pick': {'K': 3, 'V': 3, 'fitting': [{'K': 2, 'V': 4, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.0027648016976429264, 'n_search_traces': 12}, {'K': 3, 'V': 3, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.0009580192601707279, 'n_search_traces': 12}, {'K': 4, 'V': 2, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.0012567179078197303, 'n_search_traces': 12}]}, 'bytes_gib': 7.739429473876953, 'dnll': 0.0010044792415210269} 1533s
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "A6",
+ "ranking": [
+  [
+   "A6",
+   0.0010044792415210269,
+   7.739429473876953
+  ]
+ ],
+ "unscored": [
+  "A2",
+  "A3",
+  "A3p",
+  "A4",
+  "A5",
+  "S1_PACE48",
+  "S2_GGA_PW",
+  "S3_GGA44",
+  "S4_HybridQuant"
+ ],
+ "partial_trace_rows": [],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+ "pick": {
+  "K": 3,
+  "V": 3,
+  "fitting": [
+   {
+    "K": 2,
+    "V": 4,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0027648016976429264,
+    "n_search_traces": 12
+   },
+   {
+    "K": 3,
+    "V": 3,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0009580192601707279,
+    "n_search_traces": 12
+   },
+   {
+    "K": 4,
+    "V": 2,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0012567179078197303,
+    "n_search_traces": 12
+   }
+  ]
+ },
+ "traces": 48,
+ "tiny": false,
+ "anchors": {}
+}
+DONE 1533s
+EXIT 0 1796986155
