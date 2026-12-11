@@ -585,6 +585,18 @@
   "candidate": true,
   "note": "global k per layer and one 2-bit outlier curve (reference: per-layer k states and per-bit curves); repo defaults group 128, layer_weight 2.5, exchange objective"
  },
+ "floor_stepped": {
+  "dnll": 0.0017466215079573577,
+  "dnll_chunk": 0.0011189492114813693,
+  "mean_gap": 0.0006276722964759883,
+  "max_abs_gap": 0.001877604831348766,
+  "per_trace": [
+   0.0060296278733473554,
+   -0.0038047133070049865,
+   0.003014949957529704
+  ],
+  "candidate": false
+ },
  "S1_PACE48": {
   "pick": {
    "pairing": "A3p",

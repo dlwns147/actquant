@@ -128,3 +128,21 @@ START 1796973206 163f1ef530de GPUS=6
 [e93h] calls 59500 5379s
 [e93h] calls 60000 5425s
 [e93h] calls 60500 5471s
+[e93h] calls 61000 5516s
+[e93h] calls 61500 5561s
+[e93h] calls 62000 5606s
+[e93h] calls 62500 5651s
+[e93h] calls 63000 5696s
+[e93h] calls 63500 5741s
+[e93h] calls 64000 5785s
+[e93h] calls 64500 5829s
+[e93h] calls 65000 5873s
+[e93h] calls 65500 5916s
+[e93h] calls 66000 5959s
+[e93h] calls 66500 6001s
+[e93h] calls 67000 6045s
+[e93h] calls 67500 6088s
+[e93h] calls 68000 6132s
+[e93h] calls 68500 6175s
+Terminated
+EXIT 143 1796979393

@@ -36,7 +36,9 @@ def build():
         pid = tok(tok.apply_chat_template([{'role': 'user', 'content': its[r['id']]['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
         assert len(pid) == r['prompt_len']; tr.append(dict(id=r['id'], L=len(pid), ids=pid + r['gen_ids'], hit_cap=r['hit_cap']))
     return model, att, tr, json.load(open(a.sens or (E98 + '/results/sens/sens.json')))
-model, att, TR, SENS = build(); assert len(att) == R.NL, att
+if ROWS == {'none'} and not a.tiny: model, att, TR, SENS = None, list(range(R.NL)), [None] * 48, json.load(open(a.sens or (E98 + '/results/sens/sens.json')))      # rule only: no model, no GPU
+else: model, att, TR, SENS = build()
+assert len(att) == R.NL, att
 if a.limit: TR = TR[:a.limit]
 print('traces', len(TR), 'att', att, flush=True)
 LPFP = {}
@@ -127,10 +129,12 @@ def state_run(jobs, cache, fn):
             ms = 1e3 * S98.STATS['step_s'] / max(1, S98.STATS['layer_steps'])
             print(f'  {state} batch {n + 1}/{len(groups)}: {len(g)} rows, {time.time() - t0:.0f}s, token loop {S98.STATS["step_s"]:.0f}s ({ms:.2f} ms per layer-step){mem}', flush=True)
 want = [STATE_ROWS[k] for k in ('s1', 's2', 's3', 's4') if k in ROWS]
-if want:
+if want or 'floor' in ROWS:
     import hashlib, state98 as S98
     fn = OUT + '/state_scores.jsonl'; cache = {r['key']: r['dnll'] for r in map(json.loads, open(fn))} if os.path.exists(fn) else {}
     jobs, plan = {}, {}
+    if 'floor' in ROWS:      # uniform KV3, no state codec: chunk kernel vs token-stepped recurrence (the float gap every codec row carries and the A rows do not)
+        for st_ in ('fp32', 'fp32_stepped'): plan['floor/' + st_] = state_score(st_, 'U3', None, None, jobs)
     for name in want:
         if name == 'S4_HybridQuant':
             plan[name] = []
@@ -144,6 +148,9 @@ if want:
         plan[name] = [dict(label=k, kv_pick=pk, bytes=R.CONST - R.STATE_FP32 + R.state_bytes(name) + kv, keys=state_score(name, k, pk, None, jobs)) for k, pk, kv in cands if kv <= budget + 1]
         plan[name + '/skipped'] = dict(no_fit=[k for k, _, kv in cands if kv > budget + 1], missing=missing)
     state_run(jobs, cache, fn)
+    if 'floor' in ROWS:
+        pc, ps = [cache[k] for k in plan['floor/fp32']], [cache[k] for k in plan['floor/fp32_stepped']]; dd = [y - x for x, y in zip(pc, ps)]
+        done('floor_stepped', dnll=sum(ps) / len(ps), dnll_chunk=sum(pc) / len(pc), mean_gap=sum(dd) / len(dd), max_abs_gap=max(map(abs, dd)), per_trace=ps, candidate=False)
     for name in want:
         pairs = []
         for p in plan[name]:
