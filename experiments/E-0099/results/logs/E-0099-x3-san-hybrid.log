@@ -11,3 +11,4 @@ hybrid_fp_rtx {'model': 'hybrid', 'arm': 'fp', 'tag': 'rtx', 'attn': 'sdpa', 'lo
 /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
   return forward_call(*args, **kwargs)
 B1 done 203.3175663948059
+maxB done 267.71654200553894 {'B': 64, 'first_diff': [None, None, None, None, None, None, None, None], 'identical': 8}

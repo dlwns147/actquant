@@ -249,3 +249,7 @@ Nothing temporary created. Kept: code/, results/ (smoke, logs, pilot), jobs.json
 
 LOCKED-FOR-LAUNCH (PI 12-12 04:4x, D-074): launch all arms as soon as the known-answer tests and the smoke pass; review_3
 runs in parallel and its findings go into the analysis (finalize100) or a rerun, not into a launch delay.
+- PI 12-12 04:5x: review_3 ok_to_lock false (1 issue: per-bin eligible counts, measured packed savings per arm and the
+  detectable d(b) under Holm not established). Per D-074 the launch is not held: exec_3 measures the bytes per arm;
+  finalize100 must report per-bin n, measured MB per arm and the per-bin detectable d with Holm, and the verdict counts
+  as INCONCLUSIVE where the detectable d exceeds the observed one.
