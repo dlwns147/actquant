@@ -1,0 +1,5 @@
+{"run_id": "E-0098-A0-smoke", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T07:11:44+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-A0-smoke.log", "cmd": "bash $E98/code/arm_chain.sh smoke", "code_rev": "778f835d1e59e3f2", "status": "running"}
+{"run_id": "E-0098-A0-smoke", "event": "submitted", "pid": 760342, "host": "163f1ef530de"}
+{"run_id": "E-0098-A0-smoke", "event": "end", "status": "done", "rc": 0, "start": 1796973104, "end": 1796973130}
+{"run_id": "E-0098-A0-w4fp", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T07:13:26+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-A0-w4fp.log", "cmd": "bash $E98/code/arm_chain.sh full", "code_rev": "778f835d1e59e3f2", "status": "running"}
+{"run_id": "E-0098-A0-w4fp", "event": "submitted", "pid": 760575, "host": "163f1ef530de"}

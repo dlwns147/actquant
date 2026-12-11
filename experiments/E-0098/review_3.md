@@ -1,0 +1,5 @@
+```review
+ok_to_lock: false
+issues:
+  - {class: D, severity: blocking, flip: "The new discordance cutoff sends both a decisive challenger win and a decisive kill to UNRESOLVED, requiring both rivals to be carried.", bound: "On 400 pairs, 90 correct only for C and 30 correct only for A1 give 30% discordance and a +15-point gain. The approximate paired 95% interval is +9.8 to +20.2 points, entirely above +5. Reversing the counts gives −20.2 to −9.8 points, ruling out a worthwhile challenger gain. The cutoff overrides both decisions.", issue: "The 26% calculation answers how precisely a tie can be estimated. At an observed difference d and discordance q, the approximate half-width is 1.96 × sqrt((q − d²)/400). Discordance alone cannot tell whether the observed interval resolves the decision.", fix: "Remove the discordance override. Apply the registered win and kill predicates to the observed gain and its paired bootstrap interval at every discordance. Carry both rivals when neither predicate holds."}
+```

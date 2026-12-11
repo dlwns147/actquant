@@ -43,8 +43,9 @@
 - Sample size (review_2 probe, PI counts 12-11, challenger vs UNIFORM rows): hybrid E-0090 200 items, KV3 vs KV2
   (fp32 state): 36 / 9 only-correct (discordance 22.5 %), KV4 vs KV2 31 / 7 (19.0 %), KV4 vs KV3 14 / 17 (15.5 %); dense
   E-0094 T24a, every arm vs uniform: 3.3-5.3 %. At n = 400 a tie with 22.5 % discordance has half-width 1.96 x
-  sqrt(0.225 / 400) = 4.6 < 5 (resolvable); +5 gives lb ~ +0.4. If the realized discordance exceeds 26 % (tie half-width
-  > 5), the primary is reported UNRESOLVED and both rivals are carried (the registered third action).
+  sqrt(0.225 / 400) = 4.6 < 5 (resolvable); +5 gives lb ~ +0.4. No discordance override: the win and kill
+  predicates are applied to the observed gain and its paired bootstrap interval at every discordance; when neither holds,
+  both rivals are carried (the registered third action).
 - Test: paired bootstrap 95 % CI (10k) for C - A1; the other rows are descriptive (paired CIs vs A1 and A0, Holm over
   rows, no decision).
 - Threshold basis: 5 points = the smallest gain worth carrying a published method as the rival (about a quarter of the
@@ -63,3 +64,4 @@
 ## Review log
 - review_1: 1 accepted: one challenger frozen on calibration-trace dNLL (disjoint), one primary contrast vs A1, win >= 5 / kill ub < +5 resolvable at n = 400 (E-0094 discordance), unresolved -> carry both; other rows descriptive.
 - review_2: 1 accepted: discordance measured against uniform rows (hybrid KV widths 15.5-22.5 %, dense 3-5 %); resolvable up to 26 %, else carry both.
+- review_3: 1 accepted: discordance override removed; win / kill predicates on the observed interval at every discordance, else carry both.
