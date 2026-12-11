@@ -26,3 +26,90 @@ fp32_stepped: 2 (trace, pairing) rows in 1 batches
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
   fp32_stepped batch 1/1: 2 rows, 22s, token loop 22s (0.36 ms per layer-step), peak 14.7 GiB
 S2_GGA_PW: 8 (trace, pairing) rows in 1 batches
+  S2_GGA_PW batch 1/1: 8 rows, 388s, token loop 378s (6.28 ms per layer-step), peak 14.7 GiB
+floor_stepped {'dnll': 0.00038221184427578153} 413s
+S2_GGA_PW {'pick': {'pairing': 'A6', 'kv_pick': {'K': 4, 'V': 2, 'fitting': [{'K': 2, 'V': 4, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.0034657615766574817, 'n_search_traces': 1}, {'K': 3, 'V': 3, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.001389727004067819, 'n_search_traces': 1}, {'K': 4, 'V': 2, 'kv_gib': 3.6904239654541016, 'fits': True, 'slack_gib': 0.13756608963012695, 'dnll_search': 0.001255028822760824, 'n_search_traces': 1}]}, 'state': 'S2_GGA_PW'}, 'bytes_gib': 7.124851348876954, 'dnll': 0.008239731331518363} 413s
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "A6",
+ "ranking": [
+  [
+   "A6",
+   0.001255028822760824,
+   7.739429473876953
+  ],
+  [
+   "A2",
+   0.0037850661117557714,
+   7.865411758422852
+  ],
+  [
+   "A4",
+   0.006165451680184765,
+   7.839563369750977
+  ],
+  [
+   "S2_GGA_PW",
+   0.008239731331518363,
+   7.124851348876954
+  ]
+ ],
+ "unscored": [
+  "A3",
+  "A3p",
+  "A5",
+  "S1_PACE48",
+  "S3_GGA44",
+  "S4_HybridQuant",
+  "S2_GGA_PW: pairings ['A3', 'A3p', 'A5']"
+ ],
+ "partial_trace_rows": [
+  "A4",
+  "A2",
+  "A6",
+  "S2_GGA_PW"
+ ],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+ "pick": {
+  "K": 4,
+  "V": 2,
+  "fitting": [
+   {
+    "K": 2,
+    "V": 4,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0034657615766574817,
+    "n_search_traces": 1
+   },
+   {
+    "K": 3,
+    "V": 3,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001389727004067819,
+    "n_search_traces": 1
+   },
+   {
+    "K": 4,
+    "V": 2,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001255028822760824,
+    "n_search_traces": 1
+   }
+  ]
+ },
+ "traces": 2,
+ "tiny": false,
+ "anchors": {
+  "A1": 0.007713887683042655
+ }
+}
+DONE 413s
+EXIT 0 1796992820

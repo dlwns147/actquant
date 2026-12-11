@@ -155,3 +155,4 @@
 {"run_id": "E-0093-s15bench", "event": "submitted", "pid": 695334, "host": "163f1ef530de"}
 {"run_id": "E-0093-s15bench", "status": "done", "rc": 0, "start": 1796938294, "end": 1796938387}
 {"run_id": "E-0093-s15accept", "status": "done", "rc": 0, "start": 1796938294, "end": 1796940017}
+{"run_id": "test_hybrid93_cpu", "event": "end", "status": "done", "rc": 0, "note": "reconciled 12-11 from the gs15 log (EXIT 0)"}

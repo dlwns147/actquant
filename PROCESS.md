@@ -311,7 +311,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    keep the question, change the observable or the intervention; the same missing feasibility fact -> measure it
    first. When one pattern rejects most candidates, the directions are spent, not the field: say so in a decision
    row for the user (name what the scope excludes that the rejections point to, e.g. methods in an explanation-only
-   charter). The row pauses only the spent directions: other authorized work and the idle-lane order go on. **Per-experiment cap** is the user's number in the charter; never invent or tighten it (a
+   charter). The row pauses only the spent directions: other authorized work and the idle-lane order go on. There is **no total budget** (user 12-11): no charter-wide GPU-hour or $ total, no "x % of the budget spent" stop; a charter line of that kind (left from the old engine) is removed. **Per-experiment cap** is the user's number in the charter; never invent or tighten it (a
    quote like "not much GPU" is not a number: ask once). A strong question whose decisive test exceeds the cap is a
    decision row with its cost, never closed as infeasible.
    - **Value gate** (fresh calls, blind to each other: Codex on **every** candidate, Claude as below): both lists, and any

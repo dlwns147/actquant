@@ -136,3 +136,4 @@
 {"run_id": "E-0068-nothink-a1to6-g0", "event": "supersedes", "supersedes": "E-0068-nothink-a4"}
 {"run_id": "E-0068-nothink-a1to6-g0", "event": "supersedes", "supersedes": "E-0068-nothink-a5"}
 {"run_id": "E-0068-nothink-a1to6-g0", "event": "supersedes", "supersedes": "E-0068-nothink-a6"}
+{"run_id": "E-0068-sanity.try1", "event": "end", "status": "done", "rc": 0, "note": "reconciled 12-11 from the gs15 log (EXIT 0)"}

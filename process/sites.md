@@ -7,7 +7,7 @@ facts here; research state stays in the other files. -->
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5
 - Claude binary: auto
 - Compute (D-064): dedicated first = gs15 via ssh (8x RTX PRO 6000 Blackwell; only GPUs free at launch; default ssh
-  server); shared = Slurm (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, 1500 total), used at
+  server); shared = Slurm (jobs aqrl_*, pools in site notes; no sacct; 64 GPU-h per experiment, no total), used at
   the same time; gs14 (8x L40S) kernel tests only; never other servers
 - Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
   pool, filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;

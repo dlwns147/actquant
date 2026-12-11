@@ -129,3 +129,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-10 09:20 UTC kit 3550548 -> d64872c: PROCESS.md, prompts/value_gate.md, templates/claude_settings.json; .claude/settings.json env CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000 (rows d65078b, b5a8be8).
 - 2026-12-10 10:00 cleanup: deleted /SSD/huggingface/actquant_E-0081 (w4-awqclip) and actquant_E-0086/qweights/w4-awqclipstd (~14 GB; both experiments closed, audited; no running job reads them).
 - 2026-12-11: kit 78d8888 -> 4511a4d (fix_check, value_gate_revise, wake.py cron, watch.py local-run liveness, dedicated-first + shared queue filled); CLAUDE.md rebuilt; sites.md Compute dedicated/shared + Shared queue; site_status.sh shared-queue lanes.
+- 2026-12-11: kit -> d92ee32 (no total budget); site_status.sh: gs15 GPU lanes (idle gs15:gpuN) + gs15 job.sh EXIT lines (logs < 2 days).

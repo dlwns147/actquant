@@ -81,7 +81,7 @@ Moved: every user research direction is folded into section 1 and kept verbatim,
   - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
   - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.
   - The queues are congested (hundreds pending), so expect hours of waiting.
-- GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once. Total GPU-hour budget for this charter: 1500 GPU-h (`budget.gpu_h_cap`).
+- GPUs are plentiful (PI, 12-03): many Slurm GPUs may be used at once.
 - Max GPU-hours per single experiment: 64. Anything larger needs PI approval (blocking escalation).
 - Breadth is expected: run several independent hypotheses / PoCs in parallel threads (`split`), each with its own minimal PoC, instead of one serial chain. A pending diagnostic never blocks GPU PoCs of other threads.
 - Code and data: `/login2-data/leesangjun/SJ/actquant/search`.
@@ -128,7 +128,6 @@ A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric a
 Results are reported per task with tokens and logits. A mechanism supported by an audited experiment, together with a PoC that passes its preregistered criterion, closes the charter's first phase.
 
 ## 8. Direction-level kill criteria
-- 60 % of the GPU budget spent with zero supported hypotheses.
 - Or: a metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
 
 ## 9. Human checkpoints
