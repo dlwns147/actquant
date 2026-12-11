@@ -1,0 +1,17 @@
+START 1796996781 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:00, 413.41it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:00, 604.65it/s]Loading weights:  46%|████▌     | 196/426 [00:00<00:00, 680.38it/s]Loading weights:  62%|██████▏   | 264/426 [00:00<00:00, 680.11it/s]Loading weights:  80%|███████▉  | 339/426 [00:00<00:00, 701.99it/s]Loading weights:  97%|█████████▋| 413/426 [00:00<00:00, 709.37it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 679.80it/s]
+hybrid_kv3 {'engine': 'e93hq', 'attn': 'sdpa', 'load_s': 5.1708128452301025, 'model_gib': 2.985963821411133, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e93h] calls 500 36s
+[e93h] calls 1000 69s
+[e93h] calls 1500 101s
+[e93h] calls 2000 134s
+[e93h] calls 2500 167s
+[e93h] calls 3000 200s
+slurmstepd-n98: error: *** JOB 1753878 ON n98 CANCELLED AT 2026-12-11T22:49:56 ***

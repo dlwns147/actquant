@@ -5,7 +5,7 @@ import argparse, gc, json, os, sys, time
 sys.path.insert(0, os.getcwd())
 import torch
 import tasks99 as T
-ap = argparse.ArgumentParser(); ap.add_argument('--model', required=True); ap.add_argument('--arm', required=True); ap.add_argument('--B', type=int, default=16); ap.add_argument('--smoke', action='store_true'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--model', required=True); ap.add_argument('--arm', required=True); ap.add_argument('--B', type=int, default=16); ap.add_argument('--smoke', action='store_true'); ap.add_argument('--think_cap', type=int, default=10240); a = ap.parse_args()
 E = f'{T.X}/E-0099'; OUT = f'{E}/results/{"smoke" if a.smoke else "probes/thr"}'; os.makedirs(OUT, exist_ok=True); name = f'{a.model}_{a.arm}'
 ITEMS = f'/SSD/actquant_rloop/E-0099/items/{a.model}'
 BLOCKS = dict(lo_think=dict(math=6, lcb=5, zebra=5), lo_proc=dict(countdown_8k=6, travel_8k=5, path_2k=5), li=dict(html_2k=4, lbv2=4, ru_mk3=2, ru_vt=2, ru_cwe=2, ru_qa2=2))
@@ -15,6 +15,7 @@ for b, cnt in BLOCKS.items():
     for t, n in cnt.items():
         el = json.load(open(f'{ITEMS}/{t}.json')); pool = [x for x in el if x['split'] == 'judge']; pool = pool if len(pool) >= n else el
         for x in pool[-n:]: blocks[b].append(dict(x, task=t))
+blocks['lo_think'] = [dict(x, cap=min(x['cap'], a.think_cap)) for x in blocks['lo_think']]   # probe only: lengths censored here (registered cap 32768), <= 6 GPU-h
 if a.smoke: blocks = dict(li=[blocks['li'][0], blocks['li'][4]], lo_think=[dict(blocks['lo_think'][0], cap=256)])
 for i, x in enumerate(x for v in blocks.values() for x in v): x['idx'] = i
 from transformers import AutoTokenizer

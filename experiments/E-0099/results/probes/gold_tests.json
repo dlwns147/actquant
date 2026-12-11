@@ -1,0 +1,79 @@
+{
+ "math": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "zebra": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "countdown_8k": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "travel_8k": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "path_2k": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "html_2k": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.6518602065818524,
+  "gold_below_1": []
+ },
+ "lbv2": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "ru_mk3": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ },
+ "ru_vt": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.4,
+  "gold_below_1": []
+ },
+ "ru_cwe": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.45999999999999996,
+  "gold_below_1": []
+ },
+ "ru_qa2": {
+  "n": 20,
+  "gold": 1.0,
+  "empty": 0.0,
+  "half": 0.0,
+  "gold_below_1": []
+ }
+}

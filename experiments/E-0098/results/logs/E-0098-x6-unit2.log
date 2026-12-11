@@ -13,3 +13,32 @@ floor {'mean_abs': 0.00601629657090425, 'max_abs': 0.14495205609684514, 'mean_si
 A3_squeezed {"kv": "A3", "state": "None", "sec_per_step_ms": 35.5090954568651, "stored": {"positions": 1898, "quantized_positions": 1856, "max_abs_diff": 0.0, "bitwise": true, "changed_by_codec": 4.40625}, "logp": {"mean_abs": 0.013439303364632735, "max_abs": 0.3713298051685099, "dnll_engine": 0.004828231489976654, "dnll_scorer": 0.007235409034737132}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 183.1610622406006}
 A4 {"kv": "A4", "state": "None", "sec_per_step_ms": 35.49598044819302, "stored": {"positions": 1898, "quantized_positions": 1856, "max_abs_diff": 0.0, "bitwise": true, "changed_by_codec": 4.40625}, "logp": {"mean_abs": 0.010257441942852871, "max_abs": 0.2308387770444833, "dnll_engine": 0.000433692791775581, "dnll_scorer": 0.0017603551888535544}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 182.67757892608643}
 A2 {"kv": "A2", "state": "None", "sec_per_step_ms": 35.5732160144382, "stored": {"positions": 1898, "quantized_positions": 1856, "max_abs_diff": 0.001953125, "bitwise": false, "changed_by_codec": 1.859375}, "logp": {"mean_abs": 0.015677541000139628, "max_abs": 0.6350086561901866, "dnll_engine": 0.006447866083262107, "dnll_scorer": 0.008370570225407978}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 182.56683897972107}
+A6 {"kv": "A6", "state": "None", "sec_per_step_ms": 36.75811343722873, "stored": {"positions": 1898, "quantized_positions": 1504, "max_abs_diff": 0.298828125, "bitwise": false, "changed_by_codec": 2.5625}, "logp": {"mean_abs": 0.00821148736563431, "max_abs": 0.3053310912690044, "dnll_engine": 0.00029462099051712134, "dnll_scorer": 0.002496127259460243}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 191.86690831184387}
+U3 {"kv": "U3", "state": "None", "sec_per_step_ms": 35.825452937020195, "stored": {"positions": 1898, "quantized_positions": 1856, "max_abs_diff": 0.0, "bitwise": true, "changed_by_codec": 1.890625}, "logp": {"mean_abs": 0.011498704631418465, "max_abs": 0.3167612245121645, "dnll_engine": 0.002228321428880881, "dnll_scorer": 0.0022023082364785456}, "slots": {"mathtrain|1331": {"bitwise": true, "max_abs": 0.0}, "mathtrain|3199": {"bitwise": true, "max_abs": 0.0}, "mathtrain|1167": {"bitwise": true, "max_abs": 0.0}}, "sec": 183.83668041229248}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test_gen98.py", line 68, in <module>
+    eng, ctx = G.build(model, tok, att, label, pick, state, capture=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/gen98.py", line 225, in build
+    elif state is not None: method = S98.make_method(state, model, tok)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98.py", line 22, in make_method
+    return R.calibrate_pace(model, tok)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 93, in calibrate_pace
+    wt = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")["text"]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1125, in dataset_module_factory
+    raise ConnectionError(f"Couldn't reach '{path}' on the Hub ({e.__class__.__name__})") from e
+ConnectionError: Couldn't reach 'wikitext' on the Hub (OfflineModeIsEnabled)
+S1_PACE48 {"kv": "U3", "state": "S1_PACE48", "error": "ConnectionError(\"Couldn't reach 'wikitext' on the Hub (OfflineModeIsEnabled)\")", "sec": 0.4316568374633789}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)

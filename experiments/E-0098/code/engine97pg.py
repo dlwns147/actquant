@@ -96,7 +96,7 @@ class EnginePG97(E.EnginePKQ97):
         qf = qr.reshape(-1, D).contiguous()
         sc = Q.qk3(qf, Ly.kc, Ly.kx, Ly.km, scaling, R_) if Ly.bk == 3 else HP.H_ext().qk_packed(qf, Ly.kc, Ly.kx, Ly.km, Ly.bk, G, float(scaling))
         sc = torch.where((ar[None] < done[:, None])[:, None], sc.view(MF, Hh, -1), float('-inf')).view(MF * Hh, -1)
-        Tf = getattr(Ly, 'Tref', Ly.Tcap)
+        Tf = max(E.TREF, getattr(Ly, 'Tref', Ly.Tcap))      # E-0098 exec_7: invariant to Tmax
         if Tf > Ly.Tcap: sc = torch.cat([sc, torch.full((sc.shape[0], Tf - Ly.Tcap), float('-inf'), device=sc.device, dtype=sc.dtype)], -1)
         ws = (qr.view(MF, nkv, R_, D) @ Ly.wk.float().transpose(-1, -2)) * scaling
         j = torch.arange(W, device=q.device)

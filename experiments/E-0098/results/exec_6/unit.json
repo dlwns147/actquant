@@ -121,6 +121,78 @@
     }
    },
    "sec": 182.56683897972107
+  },
+  "A6": {
+   "kv": "A6",
+   "state": "None",
+   "sec_per_step_ms": 36.75811343722873,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1504,
+    "max_abs_diff": 0.298828125,
+    "bitwise": false,
+    "changed_by_codec": 2.5625
+   },
+   "logp": {
+    "mean_abs": 0.00821148736563431,
+    "max_abs": 0.3053310912690044,
+    "dnll_engine": 0.00029462099051712134,
+    "dnll_scorer": 0.002496127259460243
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 191.86690831184387
+  },
+  "U3": {
+   "kv": "U3",
+   "state": "None",
+   "sec_per_step_ms": 35.825452937020195,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1856,
+    "max_abs_diff": 0.0,
+    "bitwise": true,
+    "changed_by_codec": 1.890625
+   },
+   "logp": {
+    "mean_abs": 0.011498704631418465,
+    "max_abs": 0.3167612245121645,
+    "dnll_engine": 0.002228321428880881,
+    "dnll_scorer": 0.0022023082364785456
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 183.83668041229248
+  },
+  "S1_PACE48": {
+   "kv": "U3",
+   "state": "S1_PACE48",
+   "error": "ConnectionError(\"Couldn't reach 'wikitext' on the Hub (OfflineModeIsEnabled)\")",
+   "sec": 0.4316568374633789
   }
  },
  "floor": {

@@ -9,6 +9,7 @@ import engine93hq as Q
 from engine93hq import qpack, qunpack, qk3, pv3, unpack3, TRITON
 
 MF, W, G, SPLIT_T = HP.MF, HP.W, HP.G, HP.SPLIT_T
+TREF = 34816      # E-0098 exec_7: softmax length and split count of the packed attention are fixed (the production Tcap), whatever Tmax
 
 
 class PKLayer97(HP.PKLayer):
@@ -88,14 +89,18 @@ class EnginePKQ97(Q.EnginePKQ):
         j = torch.arange(W, device=q.device)
         wvalid = ((j[None] - done[:, None]) % W) <= (lens - done)[:, None]
         ws = torch.where(wvalid[:, None, None], ws, float('-inf')).reshape(MF * Hh, W)
+        Tf = max(TREF, Ly.Tcap)
+        if Tf > Ly.Tcap: sc = torch.cat([sc, sc.new_full((sc.shape[0], Tf - Ly.Tcap), float('-inf'))], -1)
         P = torch.softmax(torch.cat([sc, ws], -1), -1)
         if q.is_cuda:
-            o = (pv3(P, Ly.vc, Ly.vx, Ly.vm, R_, Ly.Tcap // SPLIT_T) if Ly.bv == 3 else
-                 HP.H_ext().pv_packed(P, Ly.vc, Ly.vx, Ly.vm, Ly.bv, G, Ly.Tcap // SPLIT_T)).sum(0)
+            part = (pv3(P, Ly.vc, Ly.vx, Ly.vm, R_, Ly.Tcap // SPLIT_T) if Ly.bv == 3 else
+                    HP.H_ext().pv_packed(P, Ly.vc, Ly.vx, Ly.vm, Ly.bv, G, Ly.Tcap // SPLIT_T))
+            if Tf > Ly.Tcap: part = torch.cat([part, part.new_zeros((Tf // SPLIT_T - part.shape[0],) + tuple(part.shape[1:]))], 0)
+            o = part.sum(0)
         else:
             Vd = HP.p80()['unpack'](Ly.vc, Ly.vx, Ly.vm, Ly.bv).float() if Ly.bv != 3 else unpack3(Ly.vc, Ly.vx, Ly.vm).float()
             o = (P[:, :Ly.Tcap].reshape(MF * nkv, R_, -1) @ Vd).reshape(MF * Hh, D)
-        o = o.view(MF, nkv, R_, D) + P[:, Ly.Tcap:].reshape(MF, nkv, R_, W) @ Ly.wv.float()
+        o = o.view(MF, nkv, R_, D) + P[:, Tf:].reshape(MF, nkv, R_, W) @ Ly.wv.float()
         return (o.reshape(MF, Hh, D) @ Hm.t()).to(q.dtype).unsqueeze(1)
 
 

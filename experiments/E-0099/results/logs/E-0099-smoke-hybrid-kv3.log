@@ -1,0 +1,21 @@
+START 1796996091 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 72/426 [00:00<00:00, 696.41it/s]Loading weights:  41%|████      | 173/426 [00:00<00:00, 872.28it/s]Loading weights:  65%|██████▌   | 278/426 [00:00<00:00, 947.39it/s]Loading weights:  90%|█████████ | 384/426 [00:00<00:00, 982.75it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 945.36it/s]
+hybrid_kv3 {'engine': 'e93hq', 'attn': 'sdpa', 'load_s': 9.850525856018066, 'model_gib': 2.985963821411133, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 64s
+[e93h] calls 1000 118s
+[e93h] calls 1500 171s
+[e93h] calls 2000 224s
+[e93h] calls 2500 277s
+[e93h] calls 3000 330s
+BLOCK {"model": "hybrid", "arm": "kv3", "block": "li", "B": 2, "n": 2, "sec": 338.18456172943115, "sec_answer": 0.847283124923706, "tokens": 3875, "peak_gib": 23.087461948394775, "kv_packed_bytes": 11341398016, "engine": "e93hq", "attn": "sdpa", "load_s": 9.850525856018066, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+BLOCK {"model": "hybrid", "arm": "kv3", "block": "lo_think", "B": 1, "n": 1, "sec": 9.53635859489441, "sec_answer": 0.0014865398406982422, "tokens": 256, "peak_gib": 7.207481384277344, "kv_packed_bytes": 335544320, "engine": "e93hq", "attn": "sdpa", "load_s": 9.850525856018066, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+EXIT 0 1796996455

@@ -1,0 +1,29 @@
+START 1796996781 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:01, 304.02it/s]Loading weights:  25%|██▍       | 106/426 [00:00<00:00, 546.06it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 651.16it/s]Loading weights:  61%|██████    | 258/426 [00:00<00:00, 678.42it/s]Loading weights:  78%|███████▊  | 332/426 [00:00<00:00, 697.31it/s]Loading weights:  96%|█████████▋| 411/426 [00:00<00:00, 727.36it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 669.29it/s]
+hybrid_fp {'engine': 'hyb93b-fp', 'attn': 'sdpa', 'load_s': 3.762183427810669, 'model_gib': 7.83384895324707, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 28s
+[e93h] calls 1000 47s
+[e93h] calls 1500 66s
+[e93h] calls 2000 84s
+[e93h] calls 2500 103s
+[e93h] calls 3000 121s
+[e93h] calls 3500 140s
+[e93h] calls 4000 159s
+[e93h] calls 4500 179s
+[e93h] calls 5000 198s
+[e93h] calls 5500 218s
+[e93h] calls 6000 238s
+[e93h] calls 6500 258s
+[e93h] calls 7000 278s
+[e93h] calls 7500 298s
+[e93h] calls 8000 319s
+[e93h] calls 8500 339s
