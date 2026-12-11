@@ -1,0 +1,35 @@
+{
+ "wcheck": "{'n': 200, 'linears_differ': 0, 'values_differ': 0}",
+ "rows": {
+  "0": {
+   "p4_vs_kv2p_setup": {
+    "layers": 24,
+    "bitwise_equal": true,
+    "max_abs": 0.0,
+    "n_layers_differ": 0
+   },
+   "p4_vs_fp32state": {
+    "layers": 24,
+    "bitwise_equal": false,
+    "max_abs": 5.46875,
+    "n_layers_differ": 24
+   },
+   "prompt_len": 70
+  },
+  "1": {
+   "p4_vs_kv2p_setup": {
+    "layers": 24,
+    "bitwise_equal": true,
+    "max_abs": 0.0,
+    "n_layers_differ": 0
+   },
+   "p4_vs_fp32state": {
+    "layers": 24,
+    "bitwise_equal": false,
+    "max_abs": 8.91796875,
+    "n_layers_differ": 24
+   },
+   "prompt_len": 59
+  }
+ }
+}

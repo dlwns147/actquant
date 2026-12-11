@@ -118,3 +118,21 @@ Status of p3: **running** (E-0096-p3-a, E-0096-p3-b; analysis by the p3-finalize
 ## Cleanup (p3 call)
 Deleted: nothing yet. Left on purpose: results/p3/smoke/ and results/p3/smoke2/ (cited by smoke.md, 2.1 MB + 0.4 MB), the running jobs' results/p3/full/, the p3-finalize helper (needed to write the table).
 - 2026-12-11 exec_p3: wrote code/p3/{tf3.py, analyze3.py, lane3.sh, launch3.sh, finalize3.sh}, results/p3/{smoke.md, smoke/, smoke2/}, results/logs/E-0096-p3*.log, jobs.jsonl lines, this section; ran smoke jobs E-0096-p3smoke-a/-b/smoke2 (GPUs 2, 4), launched E-0096-p3-a/-b, started helper E-0096/p3-finalize. Outside experiments/E-0096: process/helpers.txt and process/helpers/E-0096-p3-finalize.log (written by kit.sh bg).
+
+## Probe p4 (descriptive, NOT part of the locked verdict; prereg untouched)
+Question: p3 showed p1 / E-0090 used PACE48 state and p2 kv4norot fp32 state. Arm **kv4norot_pace** isolates the state codec at a fixed engine path.
+Arm: code/p4/run96p4.py = p2/run96p2.py (engine93hq awqclipstd W4, KIVI-4, rotation off via norot.py, same 200 items, sampler, seeds, cap 32,768, scorer; 2 shards) with one change, the PACE48 state done as run96.py does for kv2p:
+- run96.py:20 `pace_on = a.arm == 'kv2p'` -> p4 `pace_on = a.arm in ('kv2p', 'kv4')`
+- run96.py:29 `pace = R.calibrate_pace(model, tok)[0] if pace_on else None` (unchanged line, now on)
+- run96.py:33 `rt = R.ArmRuntime(model, 'a4' if pace_on else 'a0', pace)`, and :65 `Q.EnginePKQ(model, kvb=..., pace_on=pace_on, graph=False, pace=pace)` (unchanged lines, now on).
+Rows -> /SSD/actquant_rloop/E-0096/p4/raw/kv4_pace_s{0,1}.jsonl.
+
+Known answer (results/p4/check_state.json, results/p4/smoke.md): state after prefill, 2 prompts, p4 setup vs the kv2p setup (KIVI-2, Hadamard): **bitwise equal, 24/24 linear layers, both prompts**. Contrast p4 vs fp32-state engine: differs in 24/24 layers (max abs 5.47 / 8.92). Smoke: 2 items x 256 tokens ran without error. Prompts are short (70 / 59 tokens), so this checks the prefill-end state only, not the decode-time PACE rounding.
+
+Run: **E-0096-p4-run** (GPU 2, detached; shard 0/2 then 1/2 in one job, resume-safe: rerun `bash code/p4/launch.sh 2` on an empty GPU continues by item id; PI may start shard 1 elsewhere with run96p4.py --shard 1/2 --tag _s1). Not finished at the end of this call; no result yet.
+Analysis: `source code/env.sh; python code/p4/analyze.py` -> results/p4/p4_table.md (contrasts kv4norot_pace - kv4norot = STATE codec, kv4norot_pace - p1 = PATH at PACE48; paired, common items only, n printed; by level, subject, failure types, first differing token).
+Status of p4: **running**. Cost this call: ~0.1 GPU-h (check + smoke); the run itself ~1-3 GPU-h by p2's pace.
+
+## Cleanup (p4 call)
+Deleted: nothing. Left on purpose: /SSD/actquant_rloop/E-0096/p4/smoke (small, cited), results/p4/check_state.json, the running job's raw dir.
+- 2026-12-11 exec_p4: wrote code/p4/{norot.py,check_state.py,run96p4.py,launch.sh,analyze.py}, results/p4/{check_state.json,smoke.md}, results/logs/E-0096-p4{check,smoke,-run}.log, jobs.jsonl lines, this section; launched E-0096-p4-run on GPU 2. Nothing outside experiments/E-0096 and /SSD/actquant_rloop/E-0096/p4/ changed.
