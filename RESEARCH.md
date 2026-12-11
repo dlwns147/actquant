@@ -3,7 +3,7 @@
 Updated: 2026-12-10 11:35
 
 ## Now
-- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice DONE (scouts/261211-0610-goal-baselines.md: goal sound with changes; baselines a: PM-KVQ, MultiAlloc, KVTuner, RateQuant, SealKV; b: HybridQuant, GGA+PW, PACE; E-0097 / PI-18r2 rebaseline). E-0098 baseline-table prereg DRAFT, review_1 RUNNING (Codex). E-0097: Q-045 tier Tc (KV3 -6.8, KV2 -22.5 vs FP); exec_7 picks + arm 4 run GPU 1.
+- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice DONE (scouts/261211-0610-goal-baselines.md: goal sound with changes; baselines a: PM-KVQ, MultiAlloc, KVTuner, RateQuant, SealKV; b: HybridQuant, GGA+PW, PACE; E-0097 / PI-18r2 rebaseline). E-0098 baseline table: review_1 fixed (one challenger frozen on calib dNLL), review_2 RUNNING. E-0097: tier Tc (Q-045); picks all distinct; arm 4 running GPU 1 (E-0097-Tc-4_knap_long); arms 2 / 3 / 6 to launch as GPUs free: `bash experiments/E-0097/code/launch_arm.sh <pickkey> <gpu>`.
 - Method: kit 78d8888 (effort medium; executor sonnet default).
   Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
