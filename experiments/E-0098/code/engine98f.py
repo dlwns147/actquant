@@ -162,43 +162,53 @@ def attend_arena(qr, Ly, meta, done, lens, scaling, nsp):
 
 # ================================================================================================ W4 GEMM
 @triton.jit
-def _w4mm(X, C, SC, Z, SV, PO, M, N, K, KS, BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr):
-    pm = tl.program_id(0); pn = tl.program_id(1); ps = tl.program_id(2)
-    rm = pm * BM + tl.arange(0, BM); rn = pn * BN + tl.arange(0, BN); rk = tl.arange(0, BK)
-    acc = tl.zeros((BM, BN), dtype=tl.float32)
-    NG = K // 128
+def _w4mm(X, CT, SCT, ZT, SV, PO, N, K, KS, M: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr):
+    """program (n block, k split): all M rows. Codes / scales / zeros transposed ([K/8, N], [K/128, N]): loads coalesced along N."""
+    pn = tl.program_id(0); ps = tl.program_id(1)
+    rm = tl.arange(0, M); rn = pn * BN + tl.arange(0, BN); rk = tl.arange(0, BK)
+    acc = tl.zeros((M, BN), dtype=tl.float32)
     for kb in range(0, KS, BK):
         k0 = ps * KS + kb; kk = k0 + rk
-        x = tl.load(X + rm[:, None].to(tl.int64) * K + kk[None, :])
-        wd = tl.load(C + rn[None, :].to(tl.int64) * (K // 8) + (kk // 8)[:, None])
+        x = tl.load(X + rm[:, None] * K + kk[None, :])
+        wd = tl.load(CT + (kk // 8)[:, None].to(tl.int64) * N + rn[None, :])
         c = (wd >> ((kk % 8) * 4)[:, None]) & 15
         g = k0 // 128
-        sc = tl.load(SC + rn * NG + g); z = tl.load(Z + rn * NG + g).to(tl.float32); sv = tl.load(SV + kk)
+        sc = tl.load(SCT + g * N + rn); z = tl.load(ZT + g * N + rn).to(tl.float32); sv = tl.load(SV + kk)
         q = (c.to(tl.float32) - z[None, :]) * sc[None, :]
-        wq = tl.div_rn(q, sv[:, None]).to(tl.bfloat16)
+        wq = tl.div_rn(q, sv[:, None]).to(tl.bfloat16)                 # engine93hq's dequant, bitwise
         acc = tl.dot(x, wq, acc)
     tl.store(PO + (ps * M + rm[:, None]).to(tl.int64) * N + rn[None, :], acc)
 
 
 def w4cfg(N, K):
     S = 4 if (K // 128) % 4 == 0 else (2 if (K // 128) % 2 == 0 else 1)
-    return 64, 64, 128, S
+    return 64, 128, S
+
+
+def _tr(lin):
+    """transposed copies of the packed weight (same bits), made once per linear."""
+    if not hasattr(lin, '_ct'):
+        lin._ct = lin.codes.t().contiguous(); lin._sct = lin.scale.t().contiguous(); lin._zt = lin.zero.t().contiguous()
+    return lin._ct, lin._sct, lin._zt
 
 
 def w4mm(x, lin):
-    """x bf16 [MF, K] -> bf16 [MF, N] (engine93hq W4Linear layout)."""
-    M, K = x.shape; N = lin.out_features; BM, BN, BK, S = w4cfg(N, K)
-    assert M % BM == 0 and N % BN == 0 and K % (S * 128) == 0
+    """x bf16 [MF, K] -> bf16 [MF, N] (engine93hq W4Linear weights)."""
+    M, K = x.shape; N = lin.out_features; BN, BK, S = w4cfg(N, K)
+    assert N % BN == 0 and K % (S * BK) == 0 and M in (32, 64, 128, 256)
+    ct, sct, zt = _tr(lin)
     Pp = torch.empty(S, M, N, device=x.device, dtype=torch.float32)
-    _w4mm[(M // BM, N // BN, S)](x.contiguous(), lin.codes, lin.scale, lin.zero, lin.sv, Pp, M, N, K, K // S, BM=BM, BN=BN, BK=BK,
-                                 num_warps=4, num_stages=2, enable_fp_fusion=False)
+    _w4mm[(N // BN, S)](x.contiguous(), ct, sct, zt, lin.sv, Pp, N, K, K // S, M=M, BN=BN, BK=BK, num_warps=8, num_stages=2, enable_fp_fusion=False)
     o = Pp[0]
     for s in range(1, S): o = o + Pp[s]                     # fixed order
     return o.to(torch.bfloat16)
 
 
+W4MODE = os.environ.get('E98F_W4', 'tri')                   # 'tri' = packed GEMM above; 'deq' = engine93hq path (deq + F.linear) at MF rows
+
+
 def _w4_forward(self, x):
-    if ON['w4'] and x.numel() // x.shape[-1] == MF:
+    if ON['w4'] and W4MODE == 'tri' and x.numel() // x.shape[-1] == MF:
         return w4mm(x.reshape(MF, -1), self).view(*x.shape[:-1], self.out_features)
     return F.linear(x, self.dense())
 

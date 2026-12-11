@@ -1,1 +1,3 @@
 case U2 label U2 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+gdn {"case": "U2", "patched": 0, "ntok": 64, "fused": 0, "fallback": 0, "checked": 0, "max_abs_o": 0.0, "max_abs_S": 0.0}
+DONE
