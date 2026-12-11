@@ -1,0 +1,14 @@
+{"run_id": "E-0097-known", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T01:44:29+00:00", "where": "local:gpu0", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-known.log", "cmd": "python -u $E97/code/known97.py", "code_rev": "53ed4b848e946abe", "status": "running"}
+{"run_id": "E-0097-known", "event": "submitted", "pid": 720638, "host": "163f1ef530de"}
+{"run_id": "E-0097-mem", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T01:47:06+00:00", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-mem.log", "cmd": "E93_MF=16 python -u $E97/code/mem97.py", "code_rev": "093de39008b9448f", "status": "running"}
+{"run_id": "E-0097-mem", "event": "submitted", "pid": 720929, "host": "163f1ef530de"}
+{"run_id": "E-0097-mem", "event": "end", "status": "done", "rc": 0, "start": 1796953626, "end": 1796953652}
+{"run_id": "E-0097-scorer", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T01:48:52+00:00", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-scorer.log", "cmd": "python -u $E97/code/test97.py", "code_rev": "6fa753960ef33cd5", "status": "running"}
+{"run_id": "E-0097-scorer", "event": "submitted", "pid": 721230, "host": "163f1ef530de"}
+{"run_id": "E-0097-known", "event": "end", "status": "done", "rc": 0, "start": 1796953469, "end": 1796954227}
+{"run_id": "E-0097-scorer", "event": "end", "status": "done", "rc": 0, "start": 1796953732, "end": 1796954830}
+{"run_id": "E-0097-dbg", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T02:07:38+00:00", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-dbg.log", "cmd": "python -u $E97/code/dbg97.py", "code_rev": "9f4a0711621a6926", "status": "running"}
+{"run_id": "E-0097-dbg", "event": "submitted", "pid": 722460, "host": "163f1ef530de"}
+{"run_id": "E-0097-dbg", "event": "end", "status": "done", "rc": 0, "start": 1796954858, "end": 1796954934}
+{"run_id": "E-0097-scorer2", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T02:09:02+00:00", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-scorer2.log", "cmd": "python -u $E97/code/test97.py", "code_rev": "98dcee7e0daa197d", "status": "running"}
+{"run_id": "E-0097-scorer2", "event": "submitted", "pid": 722755, "host": "163f1ef530de"}

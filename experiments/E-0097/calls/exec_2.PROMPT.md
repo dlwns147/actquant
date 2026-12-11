@@ -209,11 +209,13 @@ Executor: sonnet — reuse an accepted runner on more items; small code change (
 touch its files), 1 E-0094, 2 / 4 E-0096 p2, 5 / 6 E-0096 locked lanes. Never co-locate. PID 1 never reaps. Never
 search from / or on /NAS.
 ## This call
-E-0097 exec_2: the prereg (DRAFT, review_2 running) extends E-0096's 200 E-0090 items to all MATH-500 level 3-5 items
-(367). Generate the reference arms on the 167 items not in E-0090's list, with E-0096's runner unchanged otherwise
-(run96.py: same engines, sampler, per-item seed rule, cap 32,768, prompt): 1. write the 167-item list
-(results/items/extra167.json; MATH-500 level 3-5 minus E-0090 items.json; check the count and that the seed rule gives
-these items their own seeds the same way); 2. a copy of run96.py with an --items option (or the smallest change); smoke
-2 items; 3. run arm fp on GPU 0 and arm kv3 on GPU 7 over the 167 items, detached, resume-safe, jobs.jsonl launch / end
-lines (pattern: E-0096 code/job.sh with this experiment's paths). Outputs under /SSD/actquant_rloop/E-0097/raw/.
-Do not wait for the runs. report.md "exec_2": list, smoke, run ids. Cap: 1 GPU-h for this call (the runs are separate).
+E-0097 exec_2 (second launch; your first launch found E-0090's 200 items are not MATH-500: report.md "exec_2"). The
+prereg (DRAFT, review_3 running) now uses 400 items: E-0090's 200 + 200 NEW items drawn by E-0090's own sampler
+(experiments/E-0090 prep90.py: same pool, same exclusions incl. MATH-500, level 3-5, same level mix rule), disjoint from
+the 200 and from any calibration item used by E-0094 / E-0097. 1. Write results/items/new200.json the way prep90 builds
+items.json (show the rule you used to extend it, e.g. a continuation of its sampler with a fixed new seed; counts by level
+and subject next to E-0090's); each item's idx / seed by the same rule as E-0090. 2. A copy of run96.py with an --items
+option (smallest change); smoke 2 items; 3. run arm fp on GPU 0 and arm kv3 on GPU 7 over the 200 new items, detached,
+resume-safe, jobs.jsonl launch / end lines (pattern: E-0096 code/job.sh with this experiment's paths). Outputs under
+/SSD/actquant_rloop/E-0097/raw/. Do not wait for the runs. report.md "exec_2b": list, smoke, run ids. Cap: 1 GPU-h for
+this call (the runs are separate).
