@@ -77,3 +77,6 @@ QEFT CUDA kernel extension is not installed.
 dense_kv2_a100 {'model': 'dense', 'arm': 'kv2', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 11.358707189559937, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
 REC {"kind": "try_li", "B": 32, "Tmax": 40960, "sec": 26.043832063674927, "s_step": 0.04155683517456055, "peak_gib": 52.315232276916504, "oom": false}
 REC {"kind": "try_li", "B": 64, "Tmax": 40960, "sec": 6.565389394760132, "s_step": null, "peak_gib": 77.60434293746948, "oom": "CUDA out of memory. Tried to allocate 920.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 832.19 MiB is free. Including non-PyTorch memory, this proces"}
+REC {"kind": "max_li", "B": 32, "Tmax": 40960, "sec": 273.00177359580994, "s_step": 0.19534754753112793, "peak_gib": 52.457444190979004, "oom": false}
+REC {"kind": "try_lo", "B": 32, "Tmax": 34816, "sec": 5.968034029006958, "s_step": 0.02746415138244629, "peak_gib": 40.58838081359863, "oom": false}
+REC {"kind": "try_lo", "B": 64, "Tmax": 34816, "sec": 10.539481163024902, "s_step": 0.055460453033447266, "peak_gib": 63.384860038757324, "oom": false}
