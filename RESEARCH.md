@@ -13,7 +13,7 @@ Updated: 2026-12-10 11:35
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
 - E-0096 LOCKED: fp, kv4 DONE (PI re-score: FP 87.5, kv4 77.0, FP-kv4 +10.5 [5.0,16.0], cap 20.5 vs 9.0 %: rotation does NOT remove the termination loss); kv2p GPU 5, kv3 GPU 6 (~06:00 UTC). NEXT: finalize call. p1 done; p2 (kv4 no-rot on engine) GPUs 2/4.
-- E-0097 LOCKED 02:26 (review_3; C-0163): hybrid stage 3, n 400, one decision tier. exec_1 engineering RUNNING (GPU 3); fp/kv3 on new200 running (E-0097-new200-fp GPU 0, -kv3 GPU 7). NEXT after exec_1: tier freeze from E-0096 final, calibration traces, scorer, picks.
+- E-0097 LOCKED 02:26 (review_3; C-0163): hybrid stage 3, n 400, one decision tier. exec_1 engineering RUNNING (GPU 3); fp/kv3 on new200 running (E-0097-new200-fp GPU 0, -kv3 GPU 7). exec_3 calib48 fp traces GPU 1. NEXT after exec_1: tier freeze from E-0096 final, calibration traces, scorer, picks.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
 - E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
@@ -23,7 +23,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040 T24c: 4 arms done (prelim knap_long 88.0 vs knap 84.0, cap 4.3 vs 10.7 %); uniform (0 %, all cap) GPU 1 until ~04:00 UTC. NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). (tight tier only, sink/ring priced).
+  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040 T24c: all 5 arms done (prelim knap_long 88.0 vs knap 84.0); exec_11 T24c finalize RUNNING (CPU) -> then close E-0094 (step 8). NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). (tight tier only, sink/ring priced).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
