@@ -10,3 +10,37 @@ per-seq GiB 0.383984375 fits 128 Bmax 128
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+R B1 done
+R Bmax B 128 Tmax 34304 132s 996 tok/s peak 55.4 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+R mv B 128 Tmax 34304 120s 369 tok/s peak 55.4 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+R short B 8 Tmax 2560 108s 76 tok/s peak 16.7 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+R eager B 8 Tmax 34304 111s 74 tok/s peak 55.3 GiB graph {'captured': 0, 'failed': None, 'replays': 0} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+DONE
+PART known R 1797032973
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 96/426 [00:00<00:00, 955.52it/s]Loading weights:  48%|████▊     | 204/426 [00:00<00:00, 1021.44it/s]Loading weights:  72%|███████▏  | 307/426 [00:00<00:00, 989.92it/s] Loading weights:  96%|█████████▌| 407/426 [00:00<00:00, 940.45it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 947.57it/s]
+case R label U4 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+R math|40 {"n": 700, "kv": {"positions": 736, "engine_done": 736, "bitwise": true, "values": 12058624, "differ": 0, "max_abs_diff": 0.0, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0100/code/test100f.py", line 170, in <module>
+    with torch.no_grad(), rt.context(), ctx(): eng.run(it, 1, Tm(32768), smp2, on_done=lambda y: got.update(gen=list(y['_gen'])))
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 366, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.66 GiB. GPU 0 has a total capacity of 95.01 GiB of which 2.58 GiB is free. Including non-PyTorch memory, this process has 92.42 GiB memory in use. Of the allocated memory 91.22 GiB is allocated by PyTorch, and 55.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+PART_END R 1797033055 rc 1
+EXIT 1 1797033055

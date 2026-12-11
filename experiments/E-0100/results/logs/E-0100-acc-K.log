@@ -10,3 +10,23 @@ per-seq GiB 0.317578125 fits 128 Bmax 128
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+K B1 done
+K Bmax B 128 Tmax 34304 127s 1032 tok/s peak 46.9 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+K mv B 128 Tmax 34304 117s 377 tok/s peak 46.9 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+K short B 8 Tmax 2560 107s 77 tok/s peak 15.9 GiB graph {'captured': 1, 'failed': None, 'replays': 1022} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+K eager B 8 Tmax 34304 109s 75 tok/s peak 46.8 GiB graph {'captured': 0, 'failed': None, 'replays': 0} moves 0 fwd 1023 identical to B1: tokens 8/8 top2 8/8 first_diff [None, None, None, None, None, None, None, None]
+DONE
+PART known K 1797032948
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:00, 628.30it/s]Loading weights:  32%|███▏      | 138/426 [00:00<00:00, 666.93it/s]Loading weights:  53%|█████▎    | 224/426 [00:00<00:00, 742.40it/s]Loading weights:  72%|███████▏  | 305/426 [00:00<00:00, 764.57it/s]Loading weights:  90%|████████▉ | 383/426 [00:00<00:00, 766.88it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 751.49it/s]
+case K label U3 state None MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+K math|40 {"n": 700, "kv": {"positions": 736, "engine_done": 736, "bitwise": true, "values": 12058624, "differ": 0, "max_abs_diff": 0.0, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
+K math|90 {"n": 700, "kv": {"positions": 704, "engine_done": 704, "bitwise": true, "values": 11534336, "differ": 0, "max_abs_diff": 0.0, "stages": [0, 0, 0, 0, 0, 0, 0, 0]}}
+DONE
+PART_END K 1797033103 rc 0
+EXIT 0 1797033103

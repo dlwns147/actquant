@@ -123,3 +123,12 @@
 {"run_id": "E-0100-acc-R", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-acc-S", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-acc-K", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-acc-R", "event": "end", "status": "failed", "rc": 1, "start": 1797031621, "end": 1797033055}
+{"run_id": "E-0100-acc-K", "event": "end", "status": "done", "rc": 0, "start": 1797031621, "end": 1797033103}
+{"run_id": "E-0100-acc-K2", "event": "end", "status": "done", "rc": 0, "start": 1797031621, "end": 1797033282}
+{"run_id": "E-0100-acc-R-known", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T08:57:45+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-acc-R-known.log", "cmd": "export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; python -u /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/test100f.py known R /SSD/actquant_rloop/E-0100/acc 700", "code_rev": "924264d89d31fb55", "status": "running"}
+{"run_id": "E-0100-acc-R-known", "event": "submitted", "job_id": "1757339", "host": "gsai-login-2"}
+{"run_id": "E-0100-acc-R-known", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-acc-R-known", "event": "end", "status": "failed", "rc": 143, "note": "PI cancelled before start: resubmitted with E93_MF=64 (R known OOM at MF 128)"}
+{"run_id": "E-0100-acc-R-known2", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T08:57:50+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-acc-R-known2.log", "cmd": "export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True E93_MF=64; python -u /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/test100f.py known R /SSD/actquant_rloop/E-0100/acc 700", "code_rev": "924264d89d31fb55", "status": "running"}
+{"run_id": "E-0100-acc-R-known2", "event": "submitted", "job_id": "1757340", "host": "gsai-login-2"}
