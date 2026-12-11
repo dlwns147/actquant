@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-12 02:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 02:33 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 100 · closed 92 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 17 · measured GPU-h 499798.7 · claims 164 · graveyard 171 · open decisions 40
+Experiments 100 · closed 92 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 15 · measured GPU-h 499801.7 · claims 164 · graveyard 171 · open decisions 40
 
 ## Decisions (newest first)
 
@@ -128,7 +128,7 @@ Experiments 100 · closed 92 (? 1, abandoned 9, done 43, done (engineering; acce
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0100](experiments/E-0100/) | E-0100 — does the cheaper component to demote per byte (recurrent sta… |  | small (prefix replay + mid-trace switch on the existing packed paths: engine97pg switch, packed98 S3 / S4). | ✓ | – | running | – | – | 11 (3 running) |
+| [E-0100](experiments/E-0100/) | E-0100 — does the cheaper component to demote per byte (recurrent sta… |  | small (prefix replay + mid-trace switch on the existing packed paths: engine97pg switch, packed98 S3 / S4). | ✓ | – | running | – | – | 11 (1 running) |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… | per (model, task): FP accuracy and cap rate; the paired gap… | new (task loaders and rule scorers for the tasks not yet in the repo; engine glue). | ✓ | – | running | – | – | 40 (2 running) |
 | [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 41 (6 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
@@ -315,7 +315,7 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0100](experiments/E-0100/) | E-0100 — does the cheaper component to demote per byte (recurrent state vs old … | – | – | – | 1.84 |
+| [E-0100](experiments/E-0100/) | E-0100 — does the cheaper component to demote per byte (recurrent state vs old … | – | – | – | 4.85 |
 | [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output tasks that sep… | – | – | – | 5.54 |
 | [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 24.19 |
 | [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | kill | hold | pass (kill) | 55.85 |

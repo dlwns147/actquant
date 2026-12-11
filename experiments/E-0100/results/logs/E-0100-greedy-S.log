@@ -161,3 +161,14 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [S t16384] step 11000 1644s finished 1/23
   [S t16384] step 11500 1719s finished 1/23
   [S t16384] step 12000 1794s finished 1/23
+  [S t16384] step 12500 1868s finished 1/23
+  [S t16384] step 13000 1943s finished 1/23
+  [S t16384] step 13500 2018s finished 1/23
+  [S t16384] step 14000 2092s finished 1/23
+  [S t16384] step 14500 2167s finished 1/23
+  [S t16384] step 15000 2242s finished 1/23
+  [S t16384] step 15500 2317s finished 1/23
+  [S t16384] step 16000 2392s finished 1/23
+[S t16384] slice 0 done {'prefill_s': 35.45336365699768, 'decode_s': 2449.33887052536, 'steps': 16384, 'held_bytes_per_seq': 357911824.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
+  [S t8192] step 0 0s finished 0/32
+  [S t8192] step 500 63s finished 0/32
