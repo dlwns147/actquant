@@ -799,3 +799,6 @@ Removed the GPU 2 lock folder `results/logs/gpu2.lock` (created here); no proces
   contrasts stay matched; grid has ~0.28 GiB and arm 6 ~0.66 GiB less real memory than them at T24a, so their contrasts
   against arm 4 favor arm 4 by that margin. Every E-0094 claim stays "modeled budget"; at B 24 the real overshoot is
   <= 1.8 % (D-056 tolerance +1 %), at B 1 none.
+
+## Status
+done (2026-12-11): HOLD, audit_2 pass; C-0161 held.

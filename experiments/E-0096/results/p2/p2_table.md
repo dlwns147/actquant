@@ -17,36 +17,39 @@ Paired E96 fp - E90 fp, n = 200 common items (95% bootstrap CI):
 
 ## B. kv4 family on items finished in every arm that has rows
 
-Arms with rows: E90 kv4 (AWQ-only, no rot, HF) (200), p1 kv4 (awqclipstd, no rot, HF) (200), E96 kv4 (awqclipstd, rot, engine) (154). Common items n = 154.
+Arms with rows: E90 kv4 (AWQ-only, no rot, HF) (200), p1 kv4 (awqclipstd, no rot, HF) (200), p2 kv4norot (awqclipstd, no rot, engine) (200), E96 kv4 (awqclipstd, rot, engine) (200). Common items n = 200.
 
 | arm | n | acc | cap rate | finished acc (post-treatment) | mean tokens |
 |---|---|---|---|---|---|
-| E90 kv4 (AWQ-only, no rot, HF) | 154 | 79.9 | 18.2 | 97.6 (n=126) | 15673 |
-| p1 kv4 (awqclipstd, no rot, HF) | 154 | 73.4 | 22.7 | 95.0 (n=119) | 17278 |
-| E96 kv4 (awqclipstd, rot, engine) | 154 | 96.8 | 0.0 | 96.8 (n=154) | 11138 |
+| E90 kv4 (AWQ-only, no rot, HF) | 200 | 65.5 | 32.0 | 97.8 (n=134) | 18800 |
+| p1 kv4 (awqclipstd, no rot, HF) | 200 | 59.0 | 38.0 | 95.2 (n=124) | 20301 |
+| p2 kv4norot (awqclipstd, no rot, engine) | 200 | 78.5 | 18.5 | 96.3 (n=163) | 16370 |
+| E96 kv4 (awqclipstd, rot, engine) | 200 | 77.0 | 20.5 | 96.9 (n=159) | 16079 |
 
 ### Paired contrasts (points, 95% bootstrap CI), n = common items
 
 | contrast | acc | cap rate | tokens |
 |---|---|---|---|
-| p1 - E90: weights (AWQ-only -> awqclipstd), HF, no rot | -6.5 [-13.6, +0.6] | +4.5 [-2.6, +11.7] | +1605 [+448, +2777] |
-| kv4norot - p1: PATH (HF generate -> engine), no rot, same weights | (arm has no rows yet) | | |
-| E96 kv4 - kv4norot: ROTATION on the engine | (arm has no rows yet) | | |
-| E96 kv4 - p1: path + rotation | +23.4 [+16.9, +29.9] | -22.7 [-29.2, -16.2] | -6141 [-7350, -4956] |
+| p1 - E90: weights (AWQ-only -> awqclipstd), HF, no rot | -6.5 [-12.5, -0.5] | +6.0 [+0.0, +12.0] | +1502 [+585, +2454] |
+| kv4norot - p1: PATH (HF generate -> engine), no rot, same weights | +19.5 [+13.5, +26.0] | -19.5 [-26.0, -13.5] | -3931 [-5051, -2766] |
+| E96 kv4 - kv4norot: ROTATION on the engine | -1.5 [-6.5, +3.5] | +2.0 [-3.0, +7.0] | -291 [-1376, +743] |
+| E96 kv4 - p1: path + rotation | +18.0 [+12.0, +24.0] | -17.5 [-23.5, -12.0] | -4223 [-5359, -3072] |
 
 ### By level (acc %, n; common items)
 
 | arm | L1 | L2 | L3 | L4 | L5 |
 |---|---|---|---|---|---|
-| E90 kv4 (AWQ-only, no rot, HF) | - | - | 85 (n=59) | 86 (n=43) | 69 (n=52) |
-| p1 kv4 (awqclipstd, no rot, HF) | - | - | 78 (n=59) | 67 (n=43) | 73 (n=52) |
-| E96 kv4 (awqclipstd, rot, engine) | - | - | 97 (n=59) | 93 (n=43) | 100 (n=52) |
+| E90 kv4 (AWQ-only, no rot, HF) | - | - | 79 (n=67) | 72 (n=54) | 49 (n=79) |
+| p1 kv4 (awqclipstd, no rot, HF) | - | - | 72 (n=67) | 57 (n=54) | 49 (n=79) |
+| p2 kv4norot (awqclipstd, no rot, engine) | - | - | 82 (n=67) | 81 (n=54) | 73 (n=79) |
+| E96 kv4 (awqclipstd, rot, engine) | - | - | 85 (n=67) | 76 (n=54) | 71 (n=79) |
 
 ### Failure types (common items)
 
-- E90 kv4 (AWQ-only, no rot, HF): {'correct': 123, 'cap_open_think': 27, 'wrong_answer': 3, 'cap_after_think': 1}
-- p1 kv4 (awqclipstd, no rot, HF): {'correct': 113, 'cap_open_think': 31, 'cap_after_think': 4, 'wrong_answer': 6}
-- E96 kv4 (awqclipstd, rot, engine): {'correct': 149, 'wrong_answer': 5}
+- E90 kv4 (AWQ-only, no rot, HF): {'correct': 131, 'cap_open_think': 61, 'cap_after_think': 3, 'stop_open_think': 2, 'wrong_answer': 3}
+- p1 kv4 (awqclipstd, no rot, HF): {'correct': 118, 'cap_open_think': 72, 'cap_after_think': 4, 'wrong_answer': 6}
+- p2 kv4norot (awqclipstd, no rot, engine): {'correct': 157, 'wrong_answer': 6, 'cap_open_think': 37}
+- E96 kv4 (awqclipstd, rot, engine): {'cap_open_think': 40, 'correct': 154, 'wrong_answer': 5, 'cap_after_think': 1}
 
 ### Arms on all their own rows (not paired; early-finisher bias for unfinished arms)
 
@@ -54,4 +57,5 @@ Arms with rows: E90 kv4 (AWQ-only, no rot, HF) (200), p1 kv4 (awqclipstd, no rot
 |---|---|---|---|---|---|
 | E90 kv4 (AWQ-only, no rot, HF) | 200 | 65.5 | 32.0 | 97.8 (n=134) | 18800 |
 | p1 kv4 (awqclipstd, no rot, HF) | 200 | 59.0 | 38.0 | 95.2 (n=124) | 20301 |
-| E96 kv4 (awqclipstd, rot, engine) | 154 | 96.8 | 0.0 | 96.8 (n=154) | 11138 |
+| p2 kv4norot (awqclipstd, no rot, engine) | 200 | 78.5 | 18.5 | 96.3 (n=163) | 16370 |
+| E96 kv4 (awqclipstd, rot, engine) | 200 | 77.0 | 20.5 | 96.9 (n=159) | 16079 |

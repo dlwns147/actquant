@@ -23,13 +23,13 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): all 3 tiers done; C-0161 HELD (T1 +5.0 lb -0.7; T24a -0.7; T24c +4.0 [0.0, +8.0]; gains = termination). audit_2 RUNNING (Codex, calls/audit_2). NEXT: read audit_2 -> close (step 8).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
 - (empty: every adopted claim is running or closed)
 
 ## Recent
+- E-0094 CLOSED (audit_2 pass, HOLD): dense 8B MATH-500 think 16K, modeled budget: knap_long - knapsack +5.0 (T1, lb -0.7), +4.0 (T24c, lb 0.0), -0.7 (T24a, saturated); gain = termination; C-0161 held.
 - E-0087 stage 1: hybrid MATH 32K FP 87.5 vs KV2 55 (median 11K vs 22K tokens); GPQA/AIME capped on 4B; dense MATH too easy at 32K, AIME 73 vs 60. -> hybrid MATH 32K (E-0090), dense MATH (E-0089).
 - E-0085 (dense 8B, MATH think 16K, n=100): fp16 84 = W4+KV4/3/2 (84-85); knapsack@5.155 74, grid@5.155 67 (cap 17/22%). Dense KV2 free; TF baselines' picks fail long reasoning. E-0088 cancelled (Q-021).
 - E-0086: on 4B long thinking, asymmetric clipping costs .10 (cap .26 vs .16); AWQ-only = GPTQ = BF16 -> Q-020 stage-2 recipe AWQ-only.

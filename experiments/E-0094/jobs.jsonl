@@ -129,3 +129,6 @@
 {"run_id": "E-0094-x10A", "status": "done", "rc": 0, "start": 1796949973, "end": 1796950120}
 {"run_id": "E-0094-x10B", "status": "done", "rc": 0, "start": 1796949973, "end": 1796950215}
 {"run_id": "E-0094-x8c4k", "exp": "E-0094", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0094-x8c3", "status": "done", "rc": 0, "start": 1796949089, "end": 1796951511}
+{"run_id": "E-0094-x8c0", "status": "done", "rc": 0, "start": 1796949089, "end": 1796951627}
+{"run_id": "E-0094-x8c1", "status": "done", "rc": 0, "start": 1796949089, "end": 1796955933}

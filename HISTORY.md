@@ -1,13 +1,15 @@
 # rloop — history
 
-Updated 2026-12-10 21:54 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-11 03:05 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 96 · closed 89 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 11, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 10 · measured GPU-h 515.7 · claims 162 · graveyard 170 · open decisions 31
+Experiments 97 · closed 90 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 12, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 9 · measured GPU-h 499692.5 · claims 163 · graveyard 170 · open decisions 34
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-11T03:10 | [E-0094](experiments/E-0094/) | **hold** | kill (mac… / hold (override) | Qwen3-8B MATH-500 n300 think 16K, modeled budget: knap_long - knapsack T1 +5.0 [-0.7,+10.7], T24a -0.7 [-4.0,+2.7] (all arms ~fp16 90.3: non-discriminating), T… |
+| 2026-12-10T22:05 | [E-0093](experiments/E-0093/) | **** |  /  | engine93pg progressive KV4->KV2: stored K/V exact vs fake before/after switch (36 layers x 8 prompts), s>=L == engine93sw bitwise, B 1/8/24 bitwise with rows s… |
 | 2026-12-10T22:00 | [E-0091](experiments/E-0091/) | **done** | none /  | Hybrid Qwen3.5-4B (engine93hq, KIVI+Hadamard, our AWQ W4) countdown 8k n=80 FP minus arm: W4+KV2+PACE48 +.338, W4+KV3 +.263, W4+KV4 +.287; 69-80% capped vs ~50… |
 | 2026-12-10T20:45 | [E-0095](experiments/E-0095/) | **done** | promote (… / hold | Audit: four-model table governs -> HOLD/claim pattern fails (2B HARM only). Blocking D: machine rows check only 2B and dense 4B. Nonblocking V: downstream reca… |
 | 2026-12-10T20:35 | [E-0095](experiments/E-0095/) | **done (audit…** | promote /  | Our AWQ (asym clip, q/k unclipped) minus AWQ-only, GSM8K n=300 think 16K: Qwen3.5-4B +0.043 NO HARM; Qwen3.5-2B -0.083 [-0.14,-0.027] HARM; Qwen3-4B 0.000 NO H… |
@@ -124,8 +126,8 @@ Experiments 96 · closed 89 (? 1, abandoned 9, done 43, done (engineering; accep
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long t… | per KV arm, accuracy difference FP minus arm on the 200 E-0… | small (runner wiring of engine93hq onto E-0090's MATH thinking protocol; executor sonnet). | ✓ | – | – | – | – | 4 |
-| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsac… |  | small (score + reuse of the E-0089 knapsack / grid code on engine93 packed) | ✓ | ✓ | running | – | – | 27 (5 running) |
+| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsa… | at the decision tier, paired accuracy difference knap_long … | new (per-layer K / V widths in engine93hq; hybrid long-trace scorer; hybrid progressive port). | ✓ | ✓ | ready | – | – | 16 (3 running) |
+| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long t… | PRIMARY (the only decision contrast): paired accuracy diffe… | small (runner wiring of engine93hq onto E-0090's MATH thinking protocol; executor sonnet). | ✓ | ✓ | running | – | – | 20 (2 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
 | [E-0083](experiments/E-0083/) | E-0083 — which long-context benchmarks can tell hybrid compression re… |  |  | – | ✓ | running | – | – | 5 |
@@ -136,6 +138,8 @@ Experiments 96 · closed 89 (? 1, abandoned 9, done 43, done (engineering; accep
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| | | | | (1 older ones not shown: knowledge/claims.jsonl) |
+| C-0163 | hypothesis | hypothesized | not gated | On a hybrid (Qwen3.5-4B), knapsack over per-attention-layer KV widths with a long-trace drift score beats sho… |
 | C-0161 | hypothesis | hypothesized | not gated | Knapsack with a long-trace drift score (whole-trace teacher-forced dNLL on 16K fp16 reasoning traces) beats t… |
 | C-0159 | hypothesis | parked | not gated | Progressive KV precision protects long reasoning through the written text, not the cache history |
 | C-0158 | hypothesis | parked | not gated | Loss-weighted second-order state-error model (cross-time covariance, erasure bias, scale feedback) beats GGA'… |
@@ -215,7 +219,6 @@ Experiments 96 · closed 89 (? 1, abandoned 9, done 43, done (engineering; accep
 | C-0015 | question | open | not gated | At fixed target-budget allocations, how much does the AWQ calibration draw change verdicts and how much does … |
 | C-0014 | question | open | not gated | What effects can the prospective joint verdict resolve against both baselines given eligible fresh items and … |
 | C-0012 | hypothesis | parked | incremental | R16-H1 answer-name preference: s0le's extra ICL errors follow the label STRING rather than the class. Predict… |
-| C-0011 | question | open | not gated | Does a knapsack-independent candidate pool contain a feasible config that beats both knapsack and grid at 5.1… |
 
 Graveyard entries with a revive condition (check whether it is now met): G-0147 (A self-consistency measure that is scored on the parsed answer span, is provabl…); G-0148 (Stored HELMET source identifiers reveal substantial question merges missed by t…); G-0149 (A metric or method thread needs to know whether compressed configurations beat …); G-0150 (The E-0014 audit passes (then mark C-0047 refuted per the locked rule), or an A…); G-0151 (A measurement at the benchmark context length (16K tokens) or at scored benchma…); G-0153 (A different, fully specified knapsack-independent generator (not the uniform pe…); G-0155 (Reopen the conclusion about the original locked choices only if an audited corr…); G-0157 (A different frozen boundary set, or a new run with longer response caps, gives …); G-0158 (A measurement at long decode horizons (queries at least 1,000 tokens past the p…); G-0160 (A prospective equal-cost selection trial design exists in which the co-attentio…); G-0161 (A design that fixes per-head output-projection alignment and varies only attent…); G-0162 (A new or planned search method adds per-head value-cache options (for example t…); G-0163 (the analysis shows the kill row misread the result); G-0164 (>= 10% excess wrong-record rate in some state-bit / length / record-count regim…); G-0165 (a direction-preserving allocation that matches GGA's byte budget AND its per-he…); G-0166 (a dependency score that changes the locked pick (different arch hash) at a cap …); G-0167 (a targeted key component (any subspace) that alone recovers >=0.5 of copy diver…); G-0168 (a regime (allocation / layer class, e.g. layer-23-like groups where weights 0.6…); G-0169 (a state codec that keeps answers well-formed (>= 90% parsable) at <= 4 bits and…); G-0170 (a free-running (not fixed-text) effect of early KV writes isolated from text at…)
 
@@ -225,7 +228,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0147 
 
 **refuted** (7): C-0031 Repeated queries narrow archived intervals; C-0134 Dependency-guided placement at fixed precision counts; C-0144 High-frequency positional key pairs carry the copy pointer; C-0145 Recurrent query blocks cause wrong-record retrieval; C-0146 Update-direction score for state-bit allocation; C-0148 Copy failures enter through retrieval heads' W_q/W_k, not their cache…; C-0162 On the tested Qwen panel, our AWQ clipping harm on long thinking recu…
 
-**hypothesized** (10): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0161 Knapsack with a long-trace drift score (whole-trace teacher-forced dN…
+**hypothesized** (11): C-0042 Answer stability under shuffling explains wins; C-0113 Key packing reverses allocation order; C-0121 Passage-order evidence predicts allocation rank; C-0122 Skipped positions improve length-transfer ranking; C-0125 No pruning-quantization coupling at tested settings; C-0126 Pooled allocation coverage improves gain recovery; C-0139 Batch gain at deployment caps; C-0140 One-edit repair from larger cap; C-0151 Zero-byte unbiased state rounding vs error feedback on GDN; C-0161 Knapsack with a long-trace drift score (whole-trace teacher-forced dN…; C-0163 On a hybrid (Qwen3.5-4B), knapsack over per-attention-layer KV widths…
 
 **observed** (50): C-0083 Archived advantage sits in graded partial-credit items; C-0084 Knapsack worse on every prose error reading; C-0085 Knapsack concentrates more error on competitor directions; C-0086 Primary grid feasibility depends on recount; C-0087 Hard-cap grid scores improve at two labels; C-0088 Hard-cap baselines have unresolved ordering; C-0092 Lookup first-token discordance is preamble-heavy; C-0095 Archived variance sets conditional trial size; C-0097 Qasper abstention by reference stratum; C-0102 3-bit weight base exceeds 5.155 GiB cap; C-0104 Band-uniform draws lose broadly to knapsack; C-0105 Per-task oracle over random pool still loses; C-0106 Random-draw json_kv failures are mostly near-miss copies; C-0107 Random draws ramble to token limit on KILT; C-0112 Selection gains shrink on held-out questions; C-0118 Splices make up 9% of lookup failures; C-0119 No correct answers before cap hits; C-0127 UUID exact-match scorer rejects fp16; C-0128 Uniform placements seldom reach incumbent profiles; C-0129 Full-prompt and transferred ThinK masks equally accurate; C-0130 2-bit keys never chosen under 3-bit cap; C-0131 Window ThinK mask worse at shallow depths; C-0132 Historical score rank beats allocation coverage; C-0133 Cap proximity recovers all archived gain; C-0143 Per-head value bits exist but unused
 
@@ -309,10 +312,11 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | – | – | – | 0.05 |
+| [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | – | – | – | 1.45 |
+| [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | – | – | – | 8.08 |
 | [E-0095](experiments/E-0095/) | E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Q… | done | promote | fail (hold) | 9.65 |
-| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knaps… | – | – | – | 22.25 |
-| [E-0093](experiments/E-0093/) | E-0093 — do quantized results change with batch size, and why? (validity probe;… | – | – | – | 24.11 |
+| [E-0094](experiments/E-0094/) | E-0094 — Q-019 stage 3 (dense): long-trace drift score inside knapsack vs knaps… | hold | kill | pass (hold) | 499189.05 |
+| [E-0093](experiments/E-0093/) | E-0093 — do quantized results change with batch size, and why? (validity probe;… | – | – | – | 24.59 |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-quant KV pa… | – | – | – | 0.00 |
 | [E-0091](experiments/E-0091/) | E-0091 — at long input (>= 16K), does the quantization damage grow with output … | done | none | – | 7.11 |
 | [E-0090](experiments/E-0090/) | E-0090 — Q-019 stage 2 (hybrid): KV allocation table for long reasoning at equa… | partial | – | – | 18.30 |

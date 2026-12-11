@@ -1,0 +1,186 @@
+START 1796949089 163f1ef530de GPUS=0
+lane GPU 0 arm T24c_grid at 2026-12-11T00:31:29+00:00
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /SSD/huggingface/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Fri Oct 16 17:59:34 2026).
+QEFT CUDA kernel extension is not installed.
+[kv_rotation] self_test ok; 2-bit channel quant MSE on gaussian data: plain 0.2495  rotated 0.2507 (gaussian data has no outliers, so ~equal is expected)
+[kv_rotation] ENABLED: Hadamard rotation around KV fake_quant in ['model.kivi_utils', 'model.KIVICache', 'model.llama_kivi', 'model.qwen2_kivi', 'model.mistral_kivi'] (+ quant.kivi_utils.new_pack); parts=kv (K=channel, V=token); basis=hadamard
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:23,  4.79it/s]Loading weights:   1%|          | 2/399 [00:00<01:23,  4.75it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:09, 38.71it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:05, 64.15it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:03, 99.59it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:03, 103.13it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 124.61it/s]Loading weights:  24%|██▍       | 95/399 [00:01<00:02, 122.28it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 135.79it/s]Loading weights:  32%|███▏      | 129/399 [00:01<00:02, 133.61it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 141.56it/s]Loading weights:  41%|████      | 162/399 [00:01<00:01, 137.55it/s]Loading weights:  45%|████▌     | 180/399 [00:01<00:01, 141.75it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 136.07it/s]Loading weights:  53%|█████▎    | 213/399 [00:01<00:01, 142.68it/s]Loading weights:  57%|█████▋    | 228/399 [00:02<00:01, 138.44it/s]Loading weights:  62%|██████▏   | 246/399 [00:02<00:01, 145.12it/s]Loading weights:  65%|██████▌   | 261/399 [00:02<00:00, 140.06it/s]Loading weights:  70%|██████▉   | 279/399 [00:02<00:00, 147.02it/s]Loading weights:  74%|███████▎  | 294/399 [00:02<00:00, 147.68it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 152.89it/s]Loading weights:  82%|████████▏ | 328/399 [00:02<00:00, 147.46it/s]Loading weights:  86%|████████▌ | 343/399 [00:02<00:00, 145.38it/s]Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 132.20it/s]Loading weights:  95%|█████████▍| 378/399 [00:03<00:00, 145.64it/s]Loading weights:  98%|█████████▊| 393/399 [00:03<00:00, 135.64it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 124.67it/s]
+[awq_table] FP16 master (12.9 GB) on GPU
+pseudo weight quantization...: 0it [00:00, ?it/s]pseudo weight quantization...: 8it [00:00, 71.32it/s]pseudo weight quantization...: 16it [00:00, 75.04it/s]pseudo weight quantization...: 25it [00:00, 77.59it/s]pseudo weight quantization...: 33it [00:00, 76.65it/s]pseudo weight quantization...: 36it [00:00, 76.39it/s]
+[e94] T24c_grid ready 10s engine e93sw kvlayout 19212.0 weights+other 5.7 GiB todo 300
+[e93x] step 500 active 24 queue 276 maxlen 861 tok 12000 682 tok/s
+[e93x] step 1000 active 24 queue 276 maxlen 1361 tok 24000 858 tok/s
+[e93x] step 1500 active 24 queue 274 maxlen 1861 tok 36000 920 tok/s
+[e93x] step 2000 active 24 queue 272 maxlen 2361 tok 48000 950 tok/s
+[e93x] step 2500 active 24 queue 272 maxlen 2861 tok 60000 967 tok/s
+[e93x] step 3000 active 24 queue 269 maxlen 3361 tok 72000 968 tok/s
+[e93x] step 3500 active 24 queue 268 maxlen 3733 tok 84000 970 tok/s
+[e93x] step 4000 active 24 queue 263 maxlen 4233 tok 96000 962 tok/s
+[e93x] step 4500 active 24 queue 260 maxlen 4733 tok 108000 961 tok/s
+[e93x] step 5000 active 24 queue 256 maxlen 5233 tok 120000 958 tok/s
+[e93x] step 5500 active 24 queue 256 maxlen 5733 tok 132000 958 tok/s
+[e93x] step 6000 active 24 queue 254 maxlen 6233 tok 144000 953 tok/s
+[e93x] step 6500 active 24 queue 252 maxlen 6733 tok 156000 948 tok/s
+[e93x] step 7000 active 24 queue 252 maxlen 7233 tok 168000 942 tok/s
+[e93x] step 7500 active 24 queue 248 maxlen 7733 tok 180000 934 tok/s
+[e93x] step 8000 active 24 queue 246 maxlen 8233 tok 192000 931 tok/s
+[e93x] step 8500 active 24 queue 244 maxlen 8733 tok 204000 925 tok/s
+[e93x] step 9000 active 24 queue 240 maxlen 9233 tok 216000 919 tok/s
+[e93x] step 9500 active 24 queue 238 maxlen 9733 tok 228000 914 tok/s
+[e93x] step 10000 active 24 queue 237 maxlen 10233 tok 240000 910 tok/s
+[e93x] step 10500 active 24 queue 233 maxlen 10672 tok 252000 904 tok/s
+[e93x] step 11000 active 24 queue 231 maxlen 11172 tok 264000 900 tok/s
+[e93x] step 11500 active 24 queue 228 maxlen 11672 tok 276000 895 tok/s
+[e93x] step 12000 active 24 queue 227 maxlen 12172 tok 288000 890 tok/s
+[e93x] step 12500 active 24 queue 227 maxlen 12672 tok 300000 885 tok/s
+[e93x] step 13000 active 24 queue 227 maxlen 13172 tok 312000 879 tok/s
+[e93x] step 13500 active 24 queue 223 maxlen 13672 tok 324000 872 tok/s
+[e93x] step 14000 active 24 queue 222 maxlen 14172 tok 336000 867 tok/s
+[e93x] step 14500 active 24 queue 222 maxlen 14672 tok 348000 862 tok/s
+[e93x] step 15000 active 24 queue 221 maxlen 15172 tok 360000 856 tok/s
+[e93x] step 15500 active 24 queue 219 maxlen 15672 tok 372000 849 tok/s
+[e93x] step 16000 active 24 queue 216 maxlen 16172 tok 384000 843 tok/s
+[e93x] step 16500 active 24 queue 212 maxlen 14898 tok 396000 838 tok/s
+[e93x] step 17000 active 24 queue 211 maxlen 15398 tok 408000 836 tok/s
+[e93x] step 17500 active 24 queue 210 maxlen 15898 tok 420000 834 tok/s
+[e93x] step 18000 active 24 queue 206 maxlen 16398 tok 432000 832 tok/s
+[e93x] step 18500 active 24 queue 204 maxlen 14998 tok 444000 831 tok/s
+[e93x] step 19000 active 24 queue 202 maxlen 15498 tok 456000 830 tok/s
+[e93x] step 19500 active 24 queue 198 maxlen 15998 tok 468000 829 tok/s
+[e93x] step 20000 active 24 queue 195 maxlen 15310 tok 480000 828 tok/s
+[e93x] step 20500 active 24 queue 193 maxlen 15665 tok 492000 828 tok/s
+[e93x] step 21000 active 24 queue 189 maxlen 16165 tok 504000 829 tok/s
+[e93x] step 21500 active 24 queue 187 maxlen 12363 tok 516000 830 tok/s
+[e93x] step 22000 active 24 queue 186 maxlen 12863 tok 528000 831 tok/s
+[e93x] step 22500 active 24 queue 185 maxlen 13363 tok 540000 831 tok/s
+[e93x] step 23000 active 24 queue 185 maxlen 13863 tok 552000 832 tok/s
+[e93x] step 23500 active 24 queue 182 maxlen 14363 tok 564000 831 tok/s
+[e93x] step 24000 active 24 queue 180 maxlen 14863 tok 576000 830 tok/s
+[e93x] step 24500 active 24 queue 178 maxlen 15363 tok 588000 830 tok/s
+[e93x] step 25000 active 24 queue 177 maxlen 15863 tok 600000 829 tok/s
+[e93x] step 25500 active 24 queue 173 maxlen 16363 tok 612000 827 tok/s
+[e93x] step 26000 active 24 queue 172 maxlen 16053 tok 624000 826 tok/s
+[e93x] step 26500 active 24 queue 169 maxlen 11219 tok 636000 825 tok/s
+[e93x] step 27000 active 24 queue 169 maxlen 11719 tok 648000 825 tok/s
+[e93x] step 27500 active 24 queue 169 maxlen 12219 tok 660000 824 tok/s
+[e93x] step 28000 active 24 queue 167 maxlen 12719 tok 672000 822 tok/s
+[e93x] step 28500 active 24 queue 166 maxlen 13219 tok 684000 821 tok/s
+[e93x] step 29000 active 24 queue 165 maxlen 13719 tok 696000 819 tok/s
+[e93x] step 29500 active 24 queue 164 maxlen 14219 tok 708000 817 tok/s
+[e93x] step 30000 active 24 queue 164 maxlen 14719 tok 720000 815 tok/s
+[e93x] step 30500 active 24 queue 163 maxlen 15219 tok 732000 812 tok/s
+[e93x] step 31000 active 24 queue 160 maxlen 15465 tok 744000 809 tok/s
+[e93x] step 31500 active 24 queue 157 maxlen 15965 tok 756000 807 tok/s
+[e93x] step 32000 active 24 queue 154 maxlen 16465 tok 768000 805 tok/s
+[e93x] step 32500 active 24 queue 151 maxlen 14020 tok 780000 805 tok/s
+[e93x] step 33000 active 24 queue 151 maxlen 14520 tok 792000 804 tok/s
+[e93x] step 33500 active 24 queue 150 maxlen 15020 tok 804000 804 tok/s
+[e93x] step 34000 active 24 queue 146 maxlen 15520 tok 816000 803 tok/s
+[e93x] step 34500 active 24 queue 144 maxlen 16020 tok 828000 802 tok/s
+[e93x] step 35000 active 24 queue 142 maxlen 15530 tok 840000 802 tok/s
+[e93x] step 35500 active 24 queue 141 maxlen 16030 tok 852000 802 tok/s
+[e93x] step 36000 active 24 queue 140 maxlen 15320 tok 864000 802 tok/s
+[e93x] step 36500 active 24 queue 139 maxlen 15820 tok 876000 801 tok/s
+[e93x] step 37000 active 24 queue 138 maxlen 16320 tok 888000 801 tok/s
+[e93x] step 37500 active 24 queue 137 maxlen 13905 tok 900000 801 tok/s
+[e93x] step 38000 active 24 queue 135 maxlen 14405 tok 912000 801 tok/s
+[e93x] step 38500 active 24 queue 133 maxlen 14905 tok 924000 800 tok/s
+[e93x] step 39000 active 24 queue 130 maxlen 15405 tok 936000 800 tok/s
+[e93x] step 39500 active 24 queue 128 maxlen 14108 tok 948000 800 tok/s
+[e93x] step 40000 active 24 queue 125 maxlen 14608 tok 960000 800 tok/s
+[e93x] step 40500 active 24 queue 121 maxlen 15108 tok 972000 800 tok/s
+[e93x] step 41000 active 24 queue 120 maxlen 15608 tok 984000 800 tok/s
+[e93x] step 41500 active 24 queue 119 maxlen 16108 tok 996000 801 tok/s
+[e93x] step 42000 active 24 queue 116 maxlen 10322 tok 1008000 801 tok/s
+[e93x] step 42500 active 24 queue 115 maxlen 10822 tok 1020000 801 tok/s
+[e93x] step 43000 active 24 queue 115 maxlen 11322 tok 1032000 802 tok/s
+[e93x] step 43500 active 24 queue 114 maxlen 11822 tok 1044000 801 tok/s
+[e93x] step 44000 active 24 queue 111 maxlen 12322 tok 1056000 801 tok/s
+[e93x] step 44500 active 24 queue 109 maxlen 12822 tok 1068000 801 tok/s
+[e93x] step 45000 active 24 queue 108 maxlen 13322 tok 1080000 801 tok/s
+[e93x] step 45500 active 24 queue 107 maxlen 11711 tok 1092000 800 tok/s
+[e93x] step 46000 active 24 queue 104 maxlen 12211 tok 1104000 800 tok/s
+[e93x] step 46500 active 24 queue 103 maxlen 12711 tok 1116000 800 tok/s
+[e93x] step 47000 active 24 queue 99 maxlen 13211 tok 1128000 800 tok/s
+[e93x] step 47500 active 24 queue 98 maxlen 13711 tok 1140000 800 tok/s
+[e93x] step 48000 active 24 queue 97 maxlen 14211 tok 1152000 799 tok/s
+[e93x] step 48500 active 24 queue 93 maxlen 14711 tok 1164000 799 tok/s
+[e93x] step 49000 active 24 queue 91 maxlen 15211 tok 1176000 798 tok/s
+[e93x] step 49500 active 24 queue 89 maxlen 15711 tok 1188000 798 tok/s
+[e93x] step 50000 active 24 queue 89 maxlen 16211 tok 1200000 798 tok/s
+[e93x] step 50500 active 24 queue 85 maxlen 16482 tok 1212000 797 tok/s
+[e93x] step 51000 active 24 queue 83 maxlen 13592 tok 1224000 797 tok/s
+[e93x] step 51500 active 24 queue 80 maxlen 14092 tok 1236000 797 tok/s
+[e93x] step 52000 active 24 queue 78 maxlen 14592 tok 1248000 797 tok/s
+[e93x] step 52500 active 24 queue 78 maxlen 15092 tok 1260000 797 tok/s
+[e93x] step 53000 active 24 queue 74 maxlen 15592 tok 1272000 796 tok/s
+[e93x] step 53500 active 24 queue 73 maxlen 16092 tok 1284000 796 tok/s
+[e93x] step 54000 active 24 queue 72 maxlen 15827 tok 1296000 796 tok/s
+[e93x] step 54500 active 24 queue 69 maxlen 16327 tok 1308000 795 tok/s
+[e93x] step 55000 active 24 queue 66 maxlen 16021 tok 1320000 795 tok/s
+[e93x] step 55500 active 24 queue 65 maxlen 15961 tok 1332000 795 tok/s
+[e93x] step 56000 active 24 queue 63 maxlen 14048 tok 1344000 795 tok/s
+[e93x] step 56500 active 24 queue 63 maxlen 14548 tok 1356000 795 tok/s
+[e93x] step 57000 active 24 queue 61 maxlen 15048 tok 1368000 795 tok/s
+[e93x] step 57500 active 24 queue 59 maxlen 15548 tok 1380000 795 tok/s
+[e93x] step 58000 active 24 queue 56 maxlen 12527 tok 1392000 795 tok/s
+[e93x] step 58500 active 24 queue 55 maxlen 13027 tok 1404000 796 tok/s
+[e93x] step 59000 active 24 queue 54 maxlen 13527 tok 1416000 796 tok/s
+[e93x] step 59500 active 24 queue 50 maxlen 14027 tok 1428000 796 tok/s
+[e93x] step 60000 active 24 queue 49 maxlen 14527 tok 1440000 796 tok/s
+[e93x] step 60500 active 24 queue 47 maxlen 15027 tok 1452000 796 tok/s
+[e93x] step 61000 active 24 queue 46 maxlen 15527 tok 1464000 796 tok/s
+[e93x] step 61500 active 24 queue 45 maxlen 16027 tok 1476000 796 tok/s
+[e93x] step 62000 active 24 queue 42 maxlen 13910 tok 1488000 795 tok/s
+[e93x] step 62500 active 24 queue 41 maxlen 14410 tok 1500000 795 tok/s
+[e93x] step 63000 active 24 queue 39 maxlen 14910 tok 1512000 795 tok/s
+[e93x] step 63500 active 24 queue 37 maxlen 15410 tok 1524000 795 tok/s
+[e93x] step 64000 active 24 queue 37 maxlen 15910 tok 1536000 794 tok/s
+[e93x] step 64500 active 24 queue 36 maxlen 16410 tok 1548000 794 tok/s
+[e93x] step 65000 active 24 queue 30 maxlen 14026 tok 1560000 793 tok/s
+[e93x] step 65500 active 24 queue 26 maxlen 14526 tok 1572000 793 tok/s
+[e93x] step 66000 active 24 queue 24 maxlen 15026 tok 1584000 793 tok/s
+[e93x] step 66500 active 24 queue 24 maxlen 15526 tok 1596000 794 tok/s
+[e93x] step 67000 active 24 queue 21 maxlen 16026 tok 1608000 794 tok/s
+[e93x] step 67500 active 24 queue 17 maxlen 15087 tok 1620000 793 tok/s
+[e93x] step 68000 active 24 queue 12 maxlen 15587 tok 1632000 794 tok/s
+[e93x] step 68500 active 24 queue 11 maxlen 16087 tok 1644000 794 tok/s
+[e93x] step 69000 active 24 queue 9 maxlen 11884 tok 1656000 794 tok/s
+[e93x] step 69500 active 24 queue 8 maxlen 12384 tok 1668000 795 tok/s
+[e93x] step 70000 active 24 queue 5 maxlen 12884 tok 1680000 795 tok/s
+[e93x] step 70500 active 24 queue 5 maxlen 13384 tok 1692000 795 tok/s
+[e93x] step 71000 active 24 queue 4 maxlen 13884 tok 1704000 796 tok/s
+[e93x] step 71500 active 24 queue 2 maxlen 14384 tok 1716000 796 tok/s
+[e93x] step 72000 active 24 queue 1 maxlen 14884 tok 1728000 796 tok/s
+[e93x] step 72500 active 24 queue 1 maxlen 15384 tok 1740000 796 tok/s
+[e93x] step 73000 active 23 queue 0 maxlen 15884 tok 1751638 796 tok/s
+[e93x] step 73500 active 21 queue 0 maxlen 16384 tok 1762887 795 tok/s
+[e93x] step 74000 active 18 queue 0 maxlen 16409 tok 1772663 794 tok/s
+[e93x] step 74500 active 17 queue 0 maxlen 11208 tok 1781234 793 tok/s
+[e93x] step 75000 active 16 queue 0 maxlen 11708 tok 1789554 792 tok/s
+[e93x] step 75500 active 15 queue 0 maxlen 12208 tok 1797244 790 tok/s
+[e93x] step 76000 active 12 queue 0 maxlen 12708 tok 1804047 789 tok/s
+[e93x] step 76500 active 11 queue 0 maxlen 13208 tok 1810033 786 tok/s
+[e93x] step 77000 active 8 queue 0 maxlen 12685 tok 1814760 784 tok/s
+[e93x] step 77500 active 8 queue 0 maxlen 13185 tok 1818760 782 tok/s
+[e93x] step 78000 active 8 queue 0 maxlen 13685 tok 1822760 779 tok/s
+[e93x] step 78500 active 8 queue 0 maxlen 14185 tok 1826760 776 tok/s
+[e93x] step 79000 active 7 queue 0 maxlen 11993 tok 1830585 774 tok/s
+[e93x] step 79500 active 6 queue 0 maxlen 12493 tok 1833758 771 tok/s
+[e93x] step 80000 active 6 queue 0 maxlen 12993 tok 1836758 769 tok/s
+[e93x] step 80500 active 5 queue 0 maxlen 13493 tok 1839458 766 tok/s
+[e93x] step 81000 active 4 queue 0 maxlen 13444 tok 1841582 763 tok/s
+[e93x] step 81500 active 4 queue 0 maxlen 13944 tok 1843582 760 tok/s
+[e93x] step 82000 active 4 queue 0 maxlen 14444 tok 1845582 758 tok/s
+[e93x] step 82500 active 4 queue 0 maxlen 14944 tok 1847582 755 tok/s
+[e93x] step 83000 active 4 queue 0 maxlen 15444 tok 1849582 752 tok/s
+[e93x] step 83500 active 4 queue 0 maxlen 15944 tok 1851582 749 tok/s
+[e93x] step 84000 active 4 queue 0 maxlen 16444 tok 1853582 747 tok/s
+[e93x] step 84500 active 2 queue 0 maxlen 14014 tok 1854840 744 tok/s
+[e93x] step 85000 active 1 queue 0 maxlen 14514 tok 1855532 741 tok/s
+[e93x] step 85500 active 1 queue 0 maxlen 15014 tok 1856032 739 tok/s
+[e93x] endpoint: 85806 steps 1856338 tokens 2519s
+[e94] T24c_grid finished 300 items 2530s
+EXIT 0 1796951627
