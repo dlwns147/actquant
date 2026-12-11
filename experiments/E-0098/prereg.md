@@ -65,3 +65,4 @@
 - review_1: 1 accepted: one challenger frozen on calibration-trace dNLL (disjoint), one primary contrast vs A1, win >= 5 / kill ub < +5 resolvable at n = 400 (E-0094 discordance), unresolved -> carry both; other rows descriptive.
 - review_2: 1 accepted: discordance measured against uniform rows (hybrid KV widths 15.5-22.5 %, dense 3-5 %); resolvable up to 26 %, else carry both.
 - review_3: 1 accepted: discordance override removed; win / kill predicates on the observed interval at every discordance, else carry both.
+- Reviewed: review_4 (ok_to_lock, no issues; locked 2026-12-11 07:16 UTC)
