@@ -241,6 +241,36 @@
     "empty": 0.0,
     "half": 0.0
    }
+  },
+  "dense|he_hotpotqa": {
+   "config": "kilt_hotpotqa",
+   "metric": "substring_exact_match",
+   "n": 600,
+   "docs": 200,
+   "truncated": 15,
+   "in_min": 20464,
+   "in_med": 28287,
+   "in_max": 32749,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
+  },
+  "hybrid|he_hotpotqa": {
+   "config": "kilt_hotpotqa",
+   "metric": "substring_exact_match",
+   "n": 600,
+   "docs": 200,
+   "truncated": 12,
+   "in_min": 20695,
+   "in_med": 28603,
+   "in_max": 32748,
+   "gold_empty_half": {
+    "gold": 1.0,
+    "empty": 0.0,
+    "half": 0.0
+   }
   }
  }
 }

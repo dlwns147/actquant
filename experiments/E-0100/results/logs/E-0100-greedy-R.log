@@ -34,3 +34,11 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [R t2048] step 10500 615s finished 8/32
   [R t2048] step 11000 641s finished 8/32
   [R t2048] step 11500 666s finished 8/32
+  [R t2048] step 12000 692s finished 8/32
+  [R t2048] step 12500 717s finished 10/32
+  [R t2048] step 13000 743s finished 10/32
+  [R t2048] step 13500 768s finished 10/32
+  [R t2048] step 14000 794s finished 10/32
+  [R t2048] step 14500 819s finished 11/32
+  [R t2048] step 15000 845s finished 12/32
+  [R t2048] step 15500 870s finished 12/32
