@@ -1,0 +1,23 @@
+{
+ "arm": "T24a_knap",
+ "cap": 200,
+ "cases": [
+  {
+   "B": 1,
+   "item": 1,
+   "n_pad": 200,
+   "n_dep": 200,
+   "tokens_identical": false,
+   "margins_identical": false,
+   "lps_identical": false,
+   "first_margin_diff": 1,
+   "first_diff": 109
+  }
+ ],
+ "prompt_len": [
+  71,
+  134,
+  70,
+  37
+ ]
+}

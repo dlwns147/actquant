@@ -1,0 +1,64 @@
+{
+ "arm": "T1_knap_long",
+ "B": 1,
+ "arch_kv_bytes_per_token": 18200.0,
+ "weights": {
+  "packed_linears": 2559836160,
+  "fake_linears_kept": 0,
+  "other_params": 2489936384,
+  "total": 5049772544
+ },
+ "base_resident": 5083378688,
+ "runs": [
+  {
+   "kind": "dep",
+   "B": 1,
+   "base": 5088021504,
+   "after_alloc": 5462978048,
+   "peak_alloc": 6000288256,
+   "peak_reserved": 6916407296,
+   "end_alloc": 5586515456,
+   "proc_used_incl_ctx": 7847804928,
+   "kv": {
+    "packed_total": 316825600,
+    "raw_total": 38928384,
+    "per_token": 18200.0,
+    "raw_per_row": 38928384.0,
+    "rows": 1,
+    "Tmax": 17408
+   },
+   "tmax": 17408,
+   "phases": [
+    0
+   ]
+  },
+  {
+   "kind": "sw",
+   "B": 1,
+   "base": 5155130368,
+   "after_alloc": 16558460416,
+   "peak_alloc": 30162881536,
+   "peak_reserved": 30391926784,
+   "end_alloc": 16648443392,
+   "proc_used_incl_ctx": 24980815872,
+   "kv": {
+    "per_token": 18200.0,
+    "raw_per_row": 38928384.0,
+    "Tmax": 17408
+   },
+   "tmax": 17408,
+   "phases": [
+    0
+   ]
+  }
+ ],
+ "pick": {
+  "tier": "T1",
+  "B": 1,
+  "objective": 0.09725518825728874,
+  "deployed": 6678261248.000015,
+  "deployed_gib": 6.219615459442153,
+  "over_tier_pct": 0.7568575953034395,
+  "kvlayout_exact": true
+ }
+}

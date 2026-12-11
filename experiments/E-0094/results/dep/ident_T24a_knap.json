@@ -1,0 +1,36 @@
+{
+ "arm": "T24a_knap",
+ "cap": 300,
+ "cases": [
+  {
+   "B": 2,
+   "item": 0,
+   "n_pad": 300,
+   "n_dep": 300,
+   "tokens_identical": true,
+   "margins_identical": true,
+   "lps_identical": true,
+   "first_diff": null
+  },
+  {
+   "B": 2,
+   "item": 1,
+   "n_pad": 300,
+   "n_dep": 300,
+   "tokens_identical": false,
+   "margins_identical": false,
+   "lps_identical": false,
+   "first_diff": 109
+  },
+  {
+   "B": 1,
+   "item": 0,
+   "n_pad": 300,
+   "n_dep": 300,
+   "tokens_identical": true,
+   "margins_identical": true,
+   "lps_identical": true,
+   "first_diff": null
+  }
+ ]
+}

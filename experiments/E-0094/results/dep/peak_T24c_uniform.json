@@ -1,0 +1,64 @@
+{
+ "arm": "T24c_uniform",
+ "B": 24,
+ "arch_kv_bytes_per_token": 23184.0,
+ "weights": {
+  "packed_linears": 1899233280,
+  "fake_linears_kept": 0,
+  "other_params": 2489936384,
+  "total": 4389169664
+ },
+ "base_resident": 4422775808,
+ "runs": [
+  {
+   "kind": "dep",
+   "B": 24,
+   "base": 4427878400,
+   "after_alloc": 15068303872,
+   "peak_alloc": 15605614080,
+   "peak_reserved": 15785263104,
+   "end_alloc": 15191841280,
+   "proc_used_incl_ctx": 16259481600,
+   "kv": {
+    "packed_total": 9686089728,
+    "raw_total": 934281216,
+    "per_token": 23184.0,
+    "raw_per_row": 38928384.0,
+    "rows": 24,
+    "Tmax": 17408
+   },
+   "tmax": 17408,
+   "phases": [
+    0
+   ]
+  },
+  {
+   "kind": "sw",
+   "B": 24,
+   "base": 4494987264,
+   "after_alloc": 18675536384,
+   "peak_alloc": 35345141760,
+   "peak_reserved": 35508977664,
+   "end_alloc": 18765519360,
+   "proc_used_incl_ctx": 29711990784,
+   "kv": {
+    "per_token": 23184.0,
+    "raw_per_row": 38928384.0,
+    "Tmax": 17408
+   },
+   "tmax": 17408,
+   "phases": [
+    0
+   ]
+  }
+ ],
+ "pick": {
+  "tier": "T24c",
+  "B": 24,
+  "deployed": 15283585024.000015,
+  "rule": "W2 K(3, 128, 48) V(2, 32, 0)",
+  "deployed_gib": 14.233947753906264,
+  "over_tier_pct": 0.9461715142152993,
+  "kvlayout_exact": true
+ }
+}

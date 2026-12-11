@@ -1,0 +1,45 @@
+{
+ "arm": "T24a_prog",
+ "cap": 400,
+ "cases": [
+  {
+   "B": 2,
+   "item": 0,
+   "n_pad": 400,
+   "n_dep": 400,
+   "tokens_identical": true,
+   "margins_identical": true,
+   "lps_identical": true,
+   "first_margin_diff": null,
+   "first_diff": null
+  },
+  {
+   "B": 2,
+   "item": 1,
+   "n_pad": 400,
+   "n_dep": 400,
+   "tokens_identical": true,
+   "margins_identical": true,
+   "lps_identical": true,
+   "first_margin_diff": null,
+   "first_diff": null
+  },
+  {
+   "B": 1,
+   "item": 1,
+   "n_pad": 400,
+   "n_dep": 400,
+   "tokens_identical": true,
+   "margins_identical": true,
+   "lps_identical": true,
+   "first_margin_diff": null,
+   "first_diff": null
+  }
+ ],
+ "prompt_len": [
+  71,
+  134,
+  70,
+  37
+ ]
+}

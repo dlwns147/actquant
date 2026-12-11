@@ -676,3 +676,81 @@ Nothing outside experiments/E-0094 changed; prereg.md / prereg.lock untouched.
 - Effect on Q-040: the unmeasured rival is now measured as infeasible at T24c; whether this unblocks REPLACE at T24c is the PI's call.
 - Calls: exec_9 edited `code/lane94p.sh` (MEMOUT env for the mem output file), added `results/picks/T24c_prog.json`, `results/probes/prog_mem_T24c_s0.json`, `results/probes/prog_s_T24c.json`, `results/logs/E-0094-x9mem.log`, `results/smoke/prog_mem/` (engine output dir, not cited); edited `jobs.jsonl`, `report.md`.
 - Cleanup: GPU 2 lock removed by the lane; no processes left. Left: probe json and log (cited).
+
+## exec_10 (2026-12-11, deployment-peak check for audit_1 blocking D; GPU 2)
+Nothing outside experiments/E-0094 changed; prereg.md / prereg.lock untouched. (The brief's template text says E-0086; this is E-0094.) Lanes E-0094-x10A / x10B (both on GPU 2 at the same time; allocator statistics are per process) ended rc 0, 16 picks measured.
+
+### Method
+- Engine: the padded engines allocate every KV buffer for ceil(B / 32) x 32 rows and alloc through 128-wide transient buffers; engine93sw also clones 32 rows of Vq / Vs / Vm before graph capture. Code change = **a copy**, `code/engine94dep.py` (`Dep` = engine93sw, `DepPG` = engine93pg; the parent files are untouched): all KV buffers (Kq Ks Km Vq Vs Vm and the raw Ksk Krg Vsk Vrg) have B rows; alloc builds only the final buffers; the decode body reads / writes the B real rows and launches the attention kernel for B rows, the dense ops and packed-W GEMMs still run on 32 padded rows (same shapes); the warm-up backup keeps only the slots the body writes (B x 8 x width bytes per layer). Requires B <= 32.
+- Measure (`code/dep94.py`, `lane94depall.sh`): packed W (`k93w4.attach`, keep_fake False), alloc at Tmax 17,216 (rounded by the engine to a multiple of 512 = 17,408; arm 6 on engine93pg: 17,280), prefill P = 832 on row 0 copied to the B rows, 8 decode steps at lens RES - 24 - r (arm 6: first the s = 11,776 switch steps, then lens p + L - 20, as the exec_7 / exec_9 probe), synthetic tokens. Peak = `max_memory_allocated` after `reset_peak_memory_stats` taken before eng.alloc (weights resident); reserved = `max_memory_reserved`. Absolute values (weights included). The CUDA context (not in either number) is not counted. Env has `expandable_segments:True` (inherited from E-0089 env.sh). The padded engine (sw / pg) was measured in the same process for reference (last two columns of the second table).
+- Tier = deployed / (1 + over_tier_pct); cap = tier x 1.01. Modeled = `deployed_gib` of the pick (Q-038 function); arm 6 = the exec_7 s = 11,776 figure 18.6122 (it includes the measured 0.6445 GiB extra).
+
+### Token identity, padded engine vs the copy (`results/dep/ident*.json`, logs x10id*)
+- Final code: T24a_knap (ThinK masks, mixed bits), MATH-500 items 0-3 (prompt lengths 71 / 134 / 70 / 37), cap 400, sampler seeds 89000: B 2 items (0,1), (2,3) and B 1 item 1: 5 of 5 cases tokens, margins and log-probs bitwise identical (`ident5.json`). Arm 6 (T24a_prog, s = 128 so the switch happens inside the run), engine93pg vs `DepPG`, B 2 items (0,1) and B 1 item 1, cap 400: 3 of 3 identical (`ident_pg.json`).
+- Found on the way: a first version without any warm-up backup differed for item 1 (prompt 134 >= R, so ThinK masks are applied) at the first decode step (margin differs at index 1, token at index 109) for B 1 and B 2, and was identical for the prompts with n < R (`ident_T24a_knap.json`, `ident2_T24a_knap.json`). With graphs off (`ident3g0.json`) it was identical, with graphs on (`ident3g1.json`) not; with a full backup (`ident4.json`) and with the slot backup (`ident5.json`, final code) identical. So engine93sw's body is not idempotent for such rows; engine93pg does not back up (no pruning: identical, as above). The peak runs use the slot backup.
+
+### 1. Table: pick, B, modeled, measured peak, fit (GiB)
+| pick | B | engine | modeled GiB | peak alloc GiB | peak reserved GiB | tier x 1.01 | slack (alloc) | slack (reserved) | fits alloc / reserved | modeled fits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T1_uniform | 1 | dep | 6.234 | 5.609 | 5.889 | 6.235 | +0.626 | +0.346 | yes / yes | yes |
+| T1_knap | 1 | dep | 6.219 | 5.586 | 6.500 | 6.235 | +0.649 | -0.265 | yes / NO | yes |
+| T1_grid | 1 | dep | 6.219 | 5.587 | 6.582 | 6.235 | +0.648 | -0.347 | yes / NO | yes |
+| T1_knap_long | 1 | dep | 6.220 | 5.588 | 6.441 | 6.235 | +0.646 | -0.207 | yes / NO | yes |
+| T1_knap_short | 1 | dep | 6.219 | 5.586 | 6.455 | 6.235 | +0.648 | -0.220 | yes / NO | yes |
+| T24a_uniform | 24 | dep | 18.622 | 18.954 | 19.320 | 18.640 | -0.314 | -0.680 | NO / NO | yes |
+| T24a_knap | 24 | dep | 18.614 | 18.947 | 19.203 | 18.640 | -0.307 | -0.563 | NO / NO | yes |
+| T24a_grid | 24 | dep | 18.271 | 18.600 | 18.852 | 18.640 | +0.040 | -0.211 | yes / NO | yes |
+| T24a_knap_long | 24 | dep | 18.622 | 18.960 | 19.189 | 18.640 | -0.320 | -0.549 | NO / NO | yes |
+| T24a_knap_short | 24 | dep | 18.622 | 18.959 | 19.172 | 18.640 | -0.319 | -0.532 | NO / NO | yes |
+| T24a_prog | 24 | deppg | 18.612 | 18.300 | 19.396 | 18.640 | +0.340 | -0.756 | yes / NO | yes |
+| T24c_uniform | 24 | dep | 14.234 | 14.534 | 14.701 | 14.242 | -0.292 | -0.460 | NO / NO | yes |
+| T24c_knap | 24 | dep | 14.226 | 14.506 | 14.766 | 14.242 | -0.264 | -0.524 | NO / NO | yes |
+| T24c_grid | 24 | dep | 14.234 | 14.515 | 14.766 | 14.242 | -0.273 | -0.524 | NO / NO | yes |
+| T24c_knap_long | 24 | dep | 14.226 | 14.511 | 14.752 | 14.242 | -0.270 | -0.510 | NO / NO | yes |
+| T24c_knap_short | 24 | dep | 14.222 | 14.506 | 14.791 | 14.242 | -0.264 | -0.549 | NO / NO | yes |
+
+
+### 2. Gap measured peak (alloc) - modeled, split into weights / KV / other (GiB; measured KV = allocator bytes added by eng.alloc incl. raw sink / ring; other = peak - weights - KV; modeled other = c = 1.165)
+
+| pick | gap (alloc - modeled) | weights meas / mod / d | KV meas / mod / d | other meas / c / d | KV meas = packed + raw (Tmax) | padded-engine peak alloc / reserved (same process) |
+|---|---|---|---|---|---|---|
+| T1_uniform | -0.625 | 4.088 / 4.148 / -0.060 | 0.985 / 0.921 / +0.064 | 0.536 / 1.165 / -0.629 | 0.932 + 0.036 (17408) | 74.603 / 74.943 |
+| T1_knap | -0.634 | 4.723 / 4.784 / -0.060 | 0.327 / 0.271 / +0.056 | 0.535 / 1.165 / -0.629 | 0.274 + 0.036 (17408) | 28.456 / 28.721 |
+| T1_grid | -0.633 | 4.703 / 4.763 / -0.060 | 0.348 / 0.292 / +0.057 | 0.536 / 1.165 / -0.629 | 0.295 + 0.036 (17408) | 29.377 / 29.541 |
+| T1_knap_long | -0.631 | 4.703 / 4.763 / -0.060 | 0.349 / 0.292 / +0.057 | 0.536 / 1.165 / -0.629 | 0.295 + 0.036 (17408) | 28.091 / 28.305 |
+| T1_knap_short | -0.633 | 4.722 / 4.782 / -0.060 | 0.329 / 0.273 / +0.057 | 0.536 / 1.165 / -0.629 | 0.276 + 0.036 (17408) | 27.180 / 27.344 |
+| T24a_uniform | +0.332 | 5.705 / 5.765 / -0.060 | 12.712 / 11.692 / +1.020 | 0.537 / 1.165 / -0.628 | 11.822 + 0.870 (17408) | 41.259 / 41.615 |
+| T24a_knap | +0.333 | 5.679 / 5.739 / -0.060 | 12.731 / 11.710 / +1.021 | 0.537 / 1.165 / -0.627 | 11.841 + 0.870 (17408) | 41.025 / 41.361 |
+| T24a_grid | +0.329 | 5.679 / 5.739 / -0.060 | 12.384 / 11.367 / +1.017 | 0.537 / 1.165 / -0.627 | 11.494 + 0.870 (17408) | 40.031 / 40.326 |
+| T24a_knap_long | +0.338 | 5.433 / 5.493 / -0.060 | 12.989 / 11.964 / +1.025 | 0.538 / 1.165 / -0.627 | 12.098 + 0.870 (17408) | 40.226 / 40.666 |
+| T24a_knap_short | +0.337 | 5.493 / 5.553 / -0.060 | 12.928 / 11.904 / +1.024 | 0.538 / 1.165 / -0.627 | 12.037 + 0.870 (17408) | 40.537 / 40.900 |
+| T24a_prog | -0.312 | 5.705 / 5.765 / -0.060 | 11.986 / 11.038 / +0.948 | 0.609 / 1.165 / -0.556 | 11.094 + 0.870 (17280) | 18.621 / 19.580 |
+| T24c_uniform | +0.300 | 4.088 / 4.148 / -0.060 | 9.910 / 8.921 / +0.988 | 0.536 / 1.165 / -0.628 | 9.021 + 0.870 (17408) | 32.918 / 33.070 |
+| T24c_knap | +0.280 | 5.673 / 5.733 / -0.060 | 8.297 / 7.328 / +0.969 | 0.536 / 1.165 / -0.629 | 7.410 + 0.870 (17408) | 31.059 / 31.338 |
+| T24c_grid | +0.281 | 5.616 / 5.676 / -0.060 | 8.363 / 7.393 / +0.970 | 0.536 / 1.165 / -0.629 | 7.475 + 0.870 (17408) | 31.123 / 31.357 |
+| T24c_knap_long | +0.285 | 5.411 / 5.472 / -0.060 | 8.563 / 7.590 / +0.973 | 0.536 / 1.165 / -0.628 | 7.675 + 0.870 (17408) | 30.089 / 30.389 |
+| T24c_knap_short | +0.283 | 5.481 / 5.542 / -0.060 | 8.488 / 7.516 / +0.972 | 0.536 / 1.165 / -0.628 | 7.600 + 0.870 (17408) | 30.192 / 30.426 |
+
+Columns: "d" = measured - modeled; weights measured = packed linears + bf16 embed / lm_head / norms (`k93w4`/`engine93sw.weight_bytes`); modeled weights = modeled - KV - c (- extra for arm 6).
+
+### Facts
+- Fit by allocated peak (cap = tier x 1.01): T1 5 of 5 fit (slack +0.63 to +0.65); T24a 2 of 6 fit by allocated peak (grid +0.040; arm 6 +0.340 on engine93pg), the 4 others miss by 0.307-0.320; 7 of 16 fit in all; T24c 0 of 5 fit (miss by 0.264-0.292). By reserved peak: 1 of 16 fits (T1_uniform); the other 15 exceed by 0.21-0.76. Modeled values fit all 16 by construction (tier x 1.01).
+- The modeled-minus-measured gap is mostly KV: at B 24 measured KV is 0.95-1.03 GiB above B x 17,216 x kvlayout bytes: raw sink / ring buffers 0.870 GiB (24 x 38.9 MB, B-proportional; not in the per-token layout bytes, and c is a constant) plus the Tmax rounding 17,216 -> 17,408 (+1.1 % of the packed KV, about 0.1 GiB; the sum is within 0.02 GiB of the measured difference). Weights measured are 0.060 GiB below modeled for every pick (arm 6: the modeled figure's 0.6445 GiB extra is taken out first). Other measured 0.54 GiB vs c = 1.165 (c was fitted on the padded engine). At B 1 the raw buffers are 0.036 GiB and the measured peak is 0.63 GiB below modeled.
+- Padded-engine peaks measured in the same process with the same procedure (last column of table 2): 27.2-29.4 GiB (T1, B 1; T1_uniform 74.6), 40.0-41.3 (T24a sw picks), 30.1-32.9 (T24c), 18.62 / 19.58 reserved for arm 6 on engine93pg (exec_7 recorded 18.59). I did not split the difference to the copy's peak by cause beyond the changes listed in Method.
+- Arm 6 at T24a: peak alloc 18.300, reserved 19.396, cap 18.640; modeled slack was +0.028. T24c arm 6: not measured here (status infeasible, exec_9).
+- No claim about the CUDA context (~0.5 GiB typical, not counted), other batch sizes, or other prompts' lengths (synthetic tokens; the real runs reach lengths up to 17,216 only when generation hits the cap).
+
+### Calls
+- 2026-12-11 exec_10: wrote `code/engine94dep.py`, `code/dep94.py`, `code/lane94dep.sh`, `code/lane94depall.sh`, `code/table94dep.py`; ran identity checks (`results/dep/ident*.json`, logs `results/logs/E-0094-x10id*.log`) and the 16 peak runs (`results/dep/peak_*.json`, logs `E-0094-x10A.log`, `x10B.log`); table `results/dep/table.md` / `table.json`; edited `jobs.jsonl`, `report.md`. Peak files hold the raw numbers.
+
+### Cleanup
+Removed the GPU 2 lock folder `results/logs/gpu2.lock` (created here); no processes left on GPU 2. Left on purpose: `results/dep/` (120 KB, cited), logs, the diagnostic ident files (cited above, run on earlier code versions as stated).
+
+## PI: exec_10 reading (2026-12-11 09:55 KST)
+- Deployment peaks (engine94dep, KV sized to B, tokens identical to the padded engine): T1 5/5 picks fit (slack +0.63 GiB);
+  T24a 2/6 (grid +0.04, arm 6 +0.34; knap / knap_long / knap_short / uniform over by 0.31-0.32 GiB = ~1.7 %); T24c 0/5
+  (over by 0.26-0.29 GiB). Cause: the Q-038 function omits the raw sink / ring buffers, which grow with B (~0.87 GiB at
+  B 24). Consequence for the comparison: arms 1, 2, 4, 5 are over by nearly the same amount (within 0.02 GiB), so their
+  contrasts stay matched; grid has ~0.28 GiB and arm 6 ~0.66 GiB less real memory than them at T24a, so their contrasts
+  against arm 4 favor arm 4 by that margin. Every E-0094 claim stays "modeled budget"; at B 24 the real overshoot is
+  <= 1.8 % (D-056 tolerance +1 %), at B 1 none.
