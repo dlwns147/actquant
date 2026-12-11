@@ -1,0 +1,5 @@
+# Dispositions (PI candidates PI-20 / PI-21, batch 261212-0433-pi-termination)
+- Codex gate 12-12 05:42. Close work found: internal C-0156 / E-0073 (stop score, parked: cap-rate corr .37 / -.03 / .41 vs whole-trace dNLL .77 / .89 / .93), C-0163 / E-0097 (kill); published RTAQ arXiv:2611.37751 (termination-expert protection under MoE weight quantization), arXiv:2612.12635 (transition-point terminator analysis), arXiv:2612.11997 (causal loop detector + forced answer, 4-17 points recovery), PM-KVQ recent window, Kitty channel boost.
+- PI-21 (termination-hazard score): MERGE moderate into C-0156 (parked); its loop-entry term is the only distinct part.
+- PI-20 (loop-triggered KV promotion): REJECT moderate (strawman-rival: continuous recency protection / immediate answering at the alarm can match it; promotion cannot recover discarded bits).
+- Held (D-076): repairs and E-0102 / E-0103 wait for the termination survey (scouts/261212-0441-survey-termination), which decides whether a gap remains.

@@ -66,7 +66,12 @@ if test == 'unit':
         x2 = x.clone(); x2[1:] = torch.randn_like(x2[1:].float()).to(torch.bfloat16)
         inv = torch.equal(EF.w4mm(x2, lin)[0], got[0])
         d = (got.float() - ref.float()).abs()
-        r = dict(N=N, K=K, max_abs=float(d.max()), max_rel=float(d.max() / ref.float().abs().max()), frac_bitwise=float((got == ref).float().mean()), row_invariant=inv)
+        def tm_(f, n=20):
+            f(); torch.cuda.synchronize(); e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True); e0.record()
+            for _ in range(n): f()
+            e1.record(); torch.cuda.synchronize(); return e0.elapsed_time(e1) / n
+        r = dict(N=N, K=K, max_abs=float(d.max()), max_rel=float(d.max() / ref.float().abs().max()), frac_bitwise=float((got == ref).float().mean()), row_invariant=inv,
+                 ms_w4mm=tm_(lambda: EF.w4mm(x, lin)), ms_deq_linear=tm_(lambda: F.linear(x, lin.dense())))
         res['w4'].append(r); say('w4', json.dumps(r))
     json.dump(res, open(f'{out}/unit.json', 'w'), indent=1); say('DONE'); sys.exit(0)
 
