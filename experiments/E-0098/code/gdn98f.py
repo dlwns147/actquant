@@ -54,10 +54,18 @@ def make(orig, check=False):
 
 
 def install(model, check=False):
-    """patch every GatedDeltaNet module's recurrent_gated_delta_rule; returns the number patched."""
-    n = 0
+    """patch the one-token recurrence of every GatedDeltaNet: an instance attribute named *recurrent_gated_delta_rule* if the module has one,
+    else the module-level function of that name in the modeling file (looked up at call time). Returns the list of patched names."""
+    import sys
+    done = []
     for m in model.modules():
-        if type(m).__name__.endswith('GatedDeltaNet') and hasattr(m, 'recurrent_gated_delta_rule'):
-            if not hasattr(m, '_gdn_orig'): m._gdn_orig = m.recurrent_gated_delta_rule
-            m.recurrent_gated_delta_rule = make(m._gdn_orig, check); n += 1
-    return n
+        if not type(m).__name__.endswith('GatedDeltaNet'): continue
+        for a in list(vars(m)):
+            if 'recurrent_gated_delta_rule' in a and 'chunk' not in a and callable(getattr(m, a)):
+                if not hasattr(m, '_gdn_orig_' + a): setattr(m, '_gdn_orig_' + a, getattr(m, a))
+                setattr(m, a, make(getattr(m, '_gdn_orig_' + a), check)); done.append('attr:' + a)
+        mod = sys.modules[type(m).__module__]
+        for a in dir(mod):
+            if 'recurrent_gated_delta_rule' in a and 'chunk' not in a and not getattr(getattr(mod, a), '_gdn98f', False):
+                f = make(getattr(mod, a), check); f._gdn98f = True; setattr(mod, a, f); done.append(f'{mod.__name__}.{a}')
+    return sorted(set(done))
