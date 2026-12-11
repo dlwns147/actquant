@@ -14,3 +14,32 @@ Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/huggin
 [e93h] calls 500 56s
 [e93h] calls 1000 155s
 [e93h] calls 1500 374s
+[e93h] calls 2000 618s
+[e93h] calls 2500 864s
+[e93h] calls 3000 1075s
+[e93h] calls 3500 1277s
+[e93h] calls 4000 1420s
+[e93h] calls 4500 1514s
+[e93h] calls 5000 1593s
+[e93h] calls 5500 1673s
+[e93h] calls 6000 1754s
+[e93h] calls 6500 1836s
+[e93h] calls 7000 1918s
+[e93h] calls 7500 2004s
+[e93h] calls 8000 2054s
+[e93h] calls 8500 2104s
+[e93h] calls 9000 2153s
+[e93h] calls 9500 2203s
+[e93h] calls 10000 2252s
+[e93h] calls 10500 2302s
+[e93h] calls 11000 2352s
+[e93h] calls 11500 2401s
+[e93h] calls 12000 2451s
+[e93h] calls 12500 2500s
+[e93h] calls 13000 2550s
+[e93h] calls 13500 2600s
+[e93h] calls 14000 2649s
+[e93h] calls 14500 2699s
+[e93h] calls 15000 2748s
+[p3-eng_pace] engine {'calls': 15246, 'wall': 2772.336105823517} 2772s
+[p3-eng_pace] done 2780s mean nll [0.3613, 0.5012, 0.4818, 0.3935]

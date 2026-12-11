@@ -6,3 +6,6 @@
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [p3-fp] trace 91 118s
 [p3-fp] trace 309 165s
+[p3-fp] trace 407 299s
+[p3-fp] trace 427 332s
+[p3-fp] done 915s mean nll [0.3146, 0.4586, 0.4368, 0.3548]
