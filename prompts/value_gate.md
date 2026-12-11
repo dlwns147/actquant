@@ -74,11 +74,14 @@ rule. A REJECT without one of these is not a reason the PI can act on.
 A design that tries to attribute a cause through one outcome score usually lets the rival satisfy WIN too: say so, and
 say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
 cheap measurement that first shows the candidate causes can be separated on these units.
-Most candidates in a typical batch are incremental or superficial; say so. The PI decides and records any override.
+Most candidates in a typical batch are incremental or superficial; say so. Your line is applied as written: no one
+overrides it. A candidate you do not adopt goes back to its author for repair unless you write `repair: settled`
+(only when a cited passage or an internal parent already answers this intervention on these units, endpoint and
+cost); otherwise `repair` names what the author must change for you to rate it strong or moderate.
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
 format (searches / refs / papers) so they are filed:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "..."}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted"}
 ```
 `class`: strong | moderate | incremental | superficial.

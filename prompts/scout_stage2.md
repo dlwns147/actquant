@@ -16,6 +16,11 @@ fires. If one survives, change the contrast or drop the gap. An allocator names 
 which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
 a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
 
+**Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
+mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
+changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
+mechanisms or interventions and keep the stronger. A gap you cannot develop goes under `leads:`, not `gaps`.
+
 **Anchoring test.** For every gap, say what removing each cited source would change in the question, the rival or
 the test. A paper or an observation that changes none of them is decoration: drop it from `source`. A gap with a
 single real source is fine; label it honestly.

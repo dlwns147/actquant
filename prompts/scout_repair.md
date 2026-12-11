@@ -1,0 +1,28 @@
+# Repair of your gap after the value gate
+
+You proposed this gap earlier in this conversation (a PI candidate: you get it here for the first time). The value
+gate did not adopt it. `candidate.md` in this folder is the candidate as judged; `objections.md` holds **every**
+gate reason given so far, all rounds, both gates, quoted.
+
+Develop the gap into a question and a method that answer all of them at once, not only the last one:
+1. For each objection, say what it requires (a different contrast, a stronger comparator, a mechanism with its own
+   prediction, a missing feasibility fact and how to measure it, a different intervention).
+2. Keep the gap (the source, the tension, what is left open). Change the hypothesis, the method or the test: up to
+   two genuinely different mechanisms or interventions that follow from the gap; keep the stronger and say why the
+   other is weaker. A method is designed from the mechanism (what it changes and why that should beat the strongest
+   existing method at matched cost), not tuned.
+3. Run the counterexample test of stage 2 on the result: the strongest case in which the rival is true and your WIN
+   rule still fires. If one survives, change the contrast again.
+4. Search only for what the repair adds (a new component, operation or comparator), through today.
+
+If the objections show the question is already answered (a cited passage settles this intervention on these units,
+endpoint and cost) or nothing in the gap can carry a method or decisive test, say so: `dropped: <reason>`. That is
+a good answer; a reworded candidate that leaves an objection standing is not.
+
+## Output
+One `## K<n>` section, same id, in the `gaps` fields of stage 2 (title ... win_kill), then
+```repair
+repair:
+- {id: "K<n>", answers: ["objection (short) -> the clause that answers it", ...], changed: "what is new: mechanism / method / test", dropped: ""}
+```
+and a ```searches block for anything new you read.

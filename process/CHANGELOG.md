@@ -130,3 +130,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-10 10:00 cleanup: deleted /SSD/huggingface/actquant_E-0081 (w4-awqclip) and actquant_E-0086/qweights/w4-awqclipstd (~14 GB; both experiments closed, audited; no running job reads them).
 - 2026-12-11: kit 78d8888 -> 4511a4d (fix_check, value_gate_revise, wake.py cron, watch.py local-run liveness, dedicated-first + shared queue filled); CLAUDE.md rebuilt; sites.md Compute dedicated/shared + Shared queue; site_status.sh shared-queue lanes.
 - 2026-12-11: kit -> d92ee32 (no total budget); site_status.sh: gs15 GPU lanes (idle gs15:gpuN) + gs15 job.sh EXIT lines (logs < 2 days).
+- 2026-12-12: kit -> 11ecda5 (0bacc06: gate verdicts by rule, no PI override; author-scout repair of non-adopted candidates, <= 2 rounds; PARK feasibility checks at once; user gap requests as R: Queue batches). G-29 re-run as R: batch scouts/261212-0303-R-G29-2553d1.

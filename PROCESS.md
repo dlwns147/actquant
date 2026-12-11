@@ -241,7 +241,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      only an explicit "only X" / "stop Y" suspends one, and a bounded sequence restores the previous portfolio when it
      ends (12-09: "why are these three areas thin" was turned into "every batch from these three", and a "parallel"
      track got no run for 12 h). Then: a field-level question -> a thesis (the user asked for it; the row records it); a topic
-     or area -> the next batch's areas and a RESEARCH.md Queue item; a literature survey the user asks for -> every
+     or area -> the next batch's areas and a RESEARCH.md Queue item; **a request to find gaps or propose methods** (to
+     the PI or the kit) -> a Queue item `R: <goal_sources id> <words>` that names its batch; it runs as the next
+     ordinary batch (`$B/areas.md` names the request; its gaps go through the gate and repair below), never as a
+     notes file, a project-made script or a one-off PI batch, and it closes only when every gap it produced is
+     tested (an outcome) or finally not adopted after repair (12-12: three "why no method from these gaps" requests
+     were recorded as readings, followed by one-off batches and a notes file, and came back); a literature survey the user asks for -> every
      reader's PROMPT ends with the literature_reader.md searches-block instruction, `literature.py add` files each
      answer, the merged result (papers, equations, numbers, gaps, disagreements) goes to `knowledge/surveys/<date>-<topic>.md`
      with a link from its process/goal_sources.md entry, and the frontier rows it changes are updated (12-10: a user-requested
@@ -331,9 +336,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    Then the Claude gate, blind to Codex's answer, on the candidates Codex rated strong or moderate with a verdict
    other than REJECT (adoption needs both) and on every candidate Codex called MERGE (a MERGE is a factual claim about
    a parent; a second reader checks what the parent tested and whether it is open): `python3 scripts/candidates.py $B --claude`
-   copies those `## K<n>` sections, ids unchanged, into `$B/candidates_claude.md`; none -> no Claude call. A REJECT (any class) is not sent: the cautious
-   verdict wins, so no Claude answer could adopt it. Only when you read Codex's reason as wrong (a misread record, a
-   flaw that is not one) send it, and adopt it only through a decision row (override, below). On calibration batches (below) it judges every candidate.
+   copies those `## K<n>` sections, ids unchanged, into `$B/candidates_claude.md`; none -> no Claude call. A Codex REJECT
+   is not sent: it goes to repair (below) or ends as settled. On calibration batches (below) it judges every candidate.
    ```
    python scripts/packet.py $B/gate_claude CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
      knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
@@ -344,7 +348,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    revised for a gate's REJECT or `missing` (a design N+1, a recast, a narrowed claim) goes back to the same gate
    thread, which already holds the records it grepped and the papers it searched: write
    `$B/gate_codex/revise_N/candidate.md` (the revised `## K<n>` section, the old one's id, and a 3-line diff: what
-   changed, which reason it answers) and `cp prompts/value_gate_revise.md $B/gate_codex/revise_N/PROMPT.md`, then
+   changed, which reason it answers; after a repair, also `objections.md`) and `cp prompts/value_gate_revise.md $B/gate_codex/revise_N/PROMPT.md`, then
    `cxr "$PWD/$B/gate_codex" "$PWD/$B/regate_N.md" "$PWD/$B/regate_N.jsonl" "$PWD/$B/<last jsonl of this thread>"
    revise_N/PROMPT.md`; the Claude gate, when it judged the candidate, the same way with `clr ... revise_N/PROMPT.md`
    (each still blind to the other). Record it in the original batch's dispositions.md. A fresh batch only for a new
@@ -353,22 +357,32 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    **PI candidates join the next batch.** A PI candidate goes into the gate of the batch already being built or due
    this wake (`candidates.py $B --add pi.md`); a batch of its own only when no gate runs this wake and the candidate
    would start a free lane.
-   - **Adopt** by the two gates' `class`: only when both say strong or moderate (0-3; zero is a normal result). When
-     they split (one strong / moderate, the other incremental / superficial), read both reasons and decide; write
-     which reason wins in dispositions.md. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
+   - **The gates decide; the PI applies the rule and records it** (user 12-12: no PI judgment between a gap and its
+     verdict; no overrides). **Adopt** when both gates say strong or moderate with a verdict other than REJECT
+     (0-3; zero is normal). **Repair** every other candidate whose gate line does not say `repair: settled` (a cited
+     passage or parent already answers it): incremental, superficial, a split between the gates, a REJECT for design
+     or comparator, a PARK without its `missing` fact. Its **author** repairs it, not the PI: `keys.md` names the
+     source; write `$B/pk_<author>/repair_N/candidate.md` (the `## K<n>` section) and `objections.md` (every gate
+     reason so far, all rounds, both gates, quoted), `cp prompts/scout_repair.md $B/pk_<author>/repair_N/PROMPT.md`,
+     then `cxr "$PWD/$B/pk_codex" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl" "$PWD/$B/<last codex
+     jsonl of that thread>" repair_N/PROMPT.md` (Claude scout: `clr` with its last .json; a PI or methods.md
+     candidate: a fresh `cl` on a packet of CHARTER.md, process/frontier.md and the repair_N folder). The repaired
+     section goes to the re-gate below (both gates that judged it; Claude also when Codex now rates it strong or
+     moderate). At most two repairs per candidate; then the verdict stands and it is not adopted. `dropped` from the
+     author, or `repair: settled` -> not adopted at once. Repairs run in the same wake as the gate answer, all
+     candidates of a batch in parallel. Verdicts as follows (when they differ, take the more cautious). PASS -> a new claim;
      MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running); a
-     MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check, assigned only when the gate's
-     `missing` names the one fact, its cheapest measurement and the two different decisions its values would trigger
-     (quote them in dispositions.md; a PARK without them, or whose answer the PI can already name, is not run) (an
+     MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context); PARK -> first a feasibility check, assigned at once (ready buffer, idle order)
+     when the gate's `missing` names the one fact, its cheapest measurement and the two different decisions its
+     values would trigger (quote them in dispositions.md; a PARK without them goes to repair); its result applies the
+     decision the gate named for that value, as written (an
      executor call that counts eligible units and measures attainable precision on development data, no result on
      the question), then a prereg if it holds. A feasibility check with win / kill predictions is reviewed and audited
      like any experiment; a later prereg that rests on an unchecked feasibility number lists it under `Premises` and
      its review checks how it was produced (records cannot establish it -> test it first). A feasibility check that
      fails on our own tooling (a crash, a NaN, a too-coarse implementation) records the failed configuration and the
-     redesign or resource it needs; the question stays open, the claim is not parked for it. incremental / superficial -> not adopted
-     (if you think the class used feasibility or a wrong record, override with a decision row, as below). Overriding a verdict needs a decisions.jsonl row
-     (what the gate said, why you disagree) so the user sees it. Write `$B/dispositions.md`: K, source, both gates' verdict
-     and class, your decision, and for every candidate that advances the gates' `shown` and `open` lines (the claim
+     redesign or resource it needs, and an executor fixes the tooling in the next round; the question stays open, the claim is not parked for it.
+     Write `$B/dispositions.md`: K, source, both gates' verdict and class, repair rounds, the rule that applied, and for every candidate that advances the gates' `shown` and `open` lines (the claim
      carries them; `open` is the prereg's contribution and the prereg quotes both lines with the batch id, so its
      review sees them; a prereg whose question or intervention changed materially goes back to the value gate; papers the gates read go in with `literature.py add`). A
      gate's "published" / "already shown" is never dropped from the disposition. 12-09: a gate found the paper and

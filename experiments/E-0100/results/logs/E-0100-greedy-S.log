@@ -172,3 +172,32 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
 [S t16384] slice 0 done {'prefill_s': 35.45336365699768, 'decode_s': 2449.33887052536, 'steps': 16384, 'held_bytes_per_seq': 357911824.0, 'kv_bytes_per_seq': 348127232.0, 'gga_mismatch': 0, 'gga_values': 0}
   [S t8192] step 0 0s finished 0/32
   [S t8192] step 500 63s finished 0/32
+  [S t8192] step 1000 125s finished 2/32
+  [S t8192] step 1500 188s finished 2/32
+  [S t8192] step 2000 250s finished 2/32
+  [S t8192] step 2500 313s finished 2/32
+  [S t8192] step 3000 375s finished 2/32
+  [S t8192] step 3500 438s finished 2/32
+  [S t8192] step 4000 500s finished 2/32
+  [S t8192] step 4500 562s finished 2/32
+  [S t8192] step 5000 624s finished 2/32
+  [S t8192] step 5500 686s finished 3/32
+  [S t8192] step 6000 748s finished 3/32
+  [S t8192] step 6500 810s finished 3/32
+  [S t8192] step 7000 872s finished 3/32
+  [S t8192] step 7500 935s finished 3/32
+  [S t8192] step 8000 997s finished 3/32
+  [S t8192] step 8500 1059s finished 3/32
+  [S t8192] step 9000 1121s finished 3/32
+  [S t8192] step 9500 1183s finished 3/32
+  [S t8192] step 10000 1246s finished 3/32
+  [S t8192] step 10500 1308s finished 3/32
+  [S t8192] step 11000 1370s finished 3/32
+  [S t8192] step 11500 1432s finished 3/32
+  [S t8192] step 12000 1494s finished 3/32
+  [S t8192] step 12500 1556s finished 3/32
+  [S t8192] step 13000 1618s finished 3/32
+  [S t8192] step 13500 1680s finished 3/32
+  [S t8192] step 14000 1742s finished 3/32
+  [S t8192] step 14500 1804s finished 3/32
+  [S t8192] step 15000 1866s finished 3/32
