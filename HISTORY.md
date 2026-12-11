@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-11 21:38 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-11 22:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 98 · closed 91 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 13 · measured GPU-h 499746.0 · claims 164 · graveyard 170 · open decisions 40
+Experiments 99 · closed 91 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, failed 5, hold 13, infeasible 6, kill 10, partial 1, pass 1, win 1) · running jobs 14 · measured GPU-h 499750.0 · claims 164 · graveyard 170 · open decisions 40
 
 ## Decisions (newest first)
 
@@ -127,7 +127,8 @@ Experiments 98 · closed 91 (? 1, abandoned 9, done 43, done (engineering; accep
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 14 (3 running) |
+| [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output task… | per (model, task): FP accuracy and cap rate; the paired gap… | new (task loaders and rule scorers for the tasks not yet in the repo; engine glue). | ✓ | – | – | – | – | 0 |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state method… | per method, accuracy (and cap rate) on 400 MATH L3-5 items … | new (ports of published allocators / codecs into engine97; fake-path fallbacks). | ✓ | ✓ | running | – | – | 20 (4 running) |
 | [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsa… | at the decision tier, paired accuracy difference knap_long … | new (per-layer K / V widths in engine93hq; hybrid long-trace scorer; hybrid progressive port). | ✓ | ✓ | running | – | – | 37 (6 running) |
 | [E-0092](experiments/E-0092/) | E-0092 — fast real generation for quantized evaluation: a vLLM fake-q… |  |  | ✓ | ✓ | running | – | – | 0 |
 | [E-0088](experiments/E-0088/) | E-0088 — dense Qwen3-8B W4 recipe for long reasoning: does the projec… |  |  | ✓ | ✓ | cancelled | – | – | 0 |
@@ -313,7 +314,8 @@ Adopted claims by gate class: moderate 7, incremental 15, superficial 6
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 7.10 |
+| [E-0099](experiments/E-0099/) | E-0099 — benchmark suite beyond MATH: long-input and long-output tasks that sep… | – | – | – | 0.00 |
+| [E-0098](experiments/E-0098/) | E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3… | – | – | – | 11.17 |
 | [E-0097](experiments/E-0097/) | E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knap… | – | – | – | 27.63 |
 | [E-0096](experiments/E-0096/) | Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking wi… | hold | hold | pass (hold) | 28.32 |
 | [E-0095](experiments/E-0095/) | E-0095 — is the long-thinking harm of our AWQ clipping a hybrid property or a Q… | done | promote | fail (hold) | 9.65 |
