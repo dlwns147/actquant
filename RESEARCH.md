@@ -3,7 +3,7 @@
 Updated: 2026-12-10 11:35
 
 ## Now
-- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex consult RUNNING (scouts/261211-0610-goal-baselines.md) -> reply to user with my view + Codex's, then baseline-table prereg.
+- GOAL CHANGE (G-31, user 12-11 15:05 KST): W fixed at best quantizer; target = dynamic KV + hybrid KV+state joint; baselines reset. Codex advice DONE (scouts/261211-0610-goal-baselines.md: goal sound with changes; baselines a: PM-KVQ, MultiAlloc, KVTuner, RateQuant, SealKV; b: HybridQuant, GGA+PW, PACE; E-0097 / PI-18r2 rebaseline). NEXT: baseline-table prereg (E-0098) at fixed W4.
 - Method: kit 78d8888 (effort medium; executor sonnet default).
   Site container 163f1ef530de. Calls: export PATH=/root/bin:$PATH IS_SANDBOX=1
   RLOOP_MAX_CALLS_PROJECT=6; source scripts/kit.sh. PID 1 never reaps: no pid-chained jobs (process/memory.md).
@@ -16,7 +16,7 @@ Updated: 2026-12-10 11:35
 - E-0096 LOCKED: fp, kv4 DONE (PI: FP 87.5, kv4 77.0, +10.5 [5,16]); kv2p resumed GPU 5 after 6 h timeout at 106/200 (Q-042, cap 30 GPU-h); kv3 resumed GPU 6 (E-0096-L6kv3-r, 159/200). NEXT: finalize call. p2 DONE: HF+PACE48-state 59.0 vs engine+fp32-state 78.5 (+19.5; p3: KV codes identical across paths, so state codec and/or path); rotation on engine -1.5. p3 DONE: path adds nothing; PACE48 state adds +0.018 nats/token (KV4 alone +0.025) -> the p1-vs-p2 19.5-pt gap is the state codec (p4 confirms on accuracy). p5 run E-0096-p5-r1b GPU 4 (5 state codecs x 4 traces, KV fp): on end -> `bash experiments/E-0096/code/p5/finalize5.sh`, then KV4 round per report.md 'Probe p5 / Run status' (lane5q.sh r2, best non-PACE codec). p4 (exec_p4, GPU 2): engine kv4 no-rot WITH PACE48 state -> state codec at fixed path.
 - E-0097 LOCKED (C-0163): long_dnll (arm 4) done: unrelated to short_kl at w2/w3 (Spearman ~0) -> picks will differ; arm-6 pre-switch fixed. Running: new200 kv3 GPU 7 (81/200, slow); exec_6 all-KV2 fp-state uniform on 200 then new200 (GPUs 0/1). Q-043: tier frozen from E-0096 kv3 (Ta) and exec_6 kv2 (Tc) vs FP on the 200 -> then picks (arms 2,3,4,6) and runs.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
-- G-30 (user 12-11, restates G-29 joint KV+state / dynamic KV): PI-18, PI-18r REJECT strong (strawman rival). PI-18r2 = COND vs INDEP component scores in one exact-budget knapsack over KV width x demotion step x state codec, Codex PARK strong (missing: precision for distinct picks -> compute picks first, discordance from paired 32K decodes on held-out calibration items); Claude gate RUNNING (scouts/261211-0440-pi-jointkvstate3).
+- G-30: PI-18 / 18r / 18r2 not adopted (last: Codex PARK, Claude REJECT incremental: our knapsack vs our knapsack, no published rival). Joint KV+state now enters via the G-31 baseline table.
 - E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
 - FOCUS (Q-019, user 12-10): ONE question — W + KV allocation for LONG REASONING at equal peak memory, dense 8B + hybrid
   4B. Stage 1 benchmarks (E-0087, GPU 3) -> stage 2 one baseline table -> stage 3 method vs knapsack / grid on MATH-500.

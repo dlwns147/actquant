@@ -1,0 +1,40 @@
+I recommend rejecting K1, the only candidate in this batch, and rating it incremental. It compares the allocator scoring each axis with the other already quantized (conditional, COND) against the same allocator scoring each axis with the other at full precision (independent, INDEP). The main problems:
+
+**1. The comparator is a weak, in-house baseline.** Both arms use our own exact-budget knapsack and differ only in how each axis is scored. CHARTER §1.2 says hybrid baselines must be the strongest published hybrid methods, not knapsack or grid. The best methods in `process/frontier.md` are GGA+PW (2610.39931), PACE (2610.29545) and the HybridQuant KV4+state6+error-feedback recipe (2611.38968). A 4-point COND win would not show that it beats any of them at the measured peak. E-0096 and E-0097 already set up that comparison.
+
+**2. The charter rules this kind of question out.** CHARTER §3 excludes "Additivity / decomposition … analyses of the loss." Underneath, K1 tests whether the two axes add. Its own "loss" branch is phrased as "licenses splitting the problem as HybridQuant's near-additivity suggests."
+
+**3. The method isn't new, and the evidence points against it.**
+- Scoring with other components already quantized is an established idea. CLADO (2307.05657) models pairwise cross-layer error. CASA (2609.25916) refines with end-to-end loss.
+- HybridQuant §4.4 / §7.1 already measures this interaction at 512 tokens with paired intervals. At 4B (KV4, S6) it is +0.003 nats (no paired interval). The paper concludes "the two memories can be allocated almost independently."
+- K1 keeps the same scoring approach (loss increase on fixed full-precision traces, now 9–15K long). That scoring can't see the mechanism K1 proposes: errors compounding during free generation and leaving traces unfinished. So COND and INDEP should mostly pick the same configurations, which would end the test as a tie.
+
+**4. A cheaper explanation would also satisfy the win rule.** COND scores the calibration traces up to three extra times, so it gets more scoring compute than INDEP. Any change in picks, and any gain, could come from less noisy scores rather than from interaction. Ruling that out needs INDEP at matched cost (e.g. 144 calibration traces), and the candidate doesn't include it.
+
+**5. The deciding interaction measurement is already running and doesn't need a new claim.** E-0096 p5 measures state codecs with and without KIVI-4 on the same traces. If that interaction is small next to the gaps between component scores, the picks are identical and K1 is killed by construction. If it is large, the right move is a scorer revision inside E-0097 (parent: knap_long minus knapsack). I couldn't confirm whether E-0097 already scores KV with the state codec on: its design file isn't in this folder.
+
+```gate
+gate:
+- {id: "K1", verdict: REJECT, class: incremental, pattern: "knob; strawman-rival; split", parent: "E-0097 (running; estimand: paired accuracy knap_long minus knapsack on 400 MATH L3-5 at the decision tier); interaction read = E-0096 p5 (running)", missing: "", searched: "2026-12-11; 'hybrid linear attention KV cache recurrent state quantization joint mixed-precision allocation interaction'; 'mixed-precision quantization cross-layer dependency conditional sensitivity iterative re-profiling vs independent sensitivity knapsack'; internal grep of HISTORY, index, claims, graveyard, outcomes and literature for additiv / interaction / PI-18 / E-0096 / E-0097 / PACE", nearest: "arXiv:2611.38968 §4.4/§7.1: per-document additivity index with paired bootstrap; +0.003 nats at 4B (KV4,S6), no paired interval; 'the two memories can be allocated almost independently', at 512 tokens with the 4K/32K loss held fixed. arXiv:2307.05657 CLADO (pairwise cross-layer error terms + IQP); arXiv:2609.25916 CASA stage 2 (local search on end-to-end loss). Internal: E-0097 running (long-trace knapsack scorer); E-0096 p3 (PACE48 +0.018 nats with KV4 on, vs KV4 alone +0.025) and p5 (state codecs with and without KIVI-4, running); CHARTER §3 excludes additivity analyses; §1.2 says hybrid baselines are published methods, not knapsack", shown: "Teacher-forced KV x state interaction on Qwen3.5 is small at 512 tokens (HybridQuant). Scoring with dependencies taken into account is established for allocation (CLADO, CASA). E-0096 p3 already gives one conditional reading at 9-15K", open: "Only whether teacher-forced interaction at 9-15K traces is large enough to change the knapsack's picks. E-0096 p5 answers that without a new claim. Whether a joint allocator beats PACE48+KIVI or GGA+PW at matched measured peak is E-0096/E-0097's question, not this one's", reason: "Both arms are our own knapsack, differing only in the context each axis is scored in. The comparator is not frontier #1-3 (CHARTER §1.2: hybrid baselines are published methods), and the question is an additivity test the charter excludes (§3). Matched-cost rival that also meets WIN: COND spends up to 3x the scoring passes, so INDEP with 3x calibration traces (less score noise) would explain any change in picks or accuracy without interaction. Scoring on fixed full-precision traces cannot see the proposed mechanism (compounding in free generation, unfinished traces), and HybridQuant's measured interaction predicts identical picks, so the most likely outcome is a tie. Fold the p5 interaction read into E-0097's scorer if it is large; no separate claim", contribution: "If it wins: a hybrid allocator should score KV options with the chosen state codec on (and vice versa). This is coordinate-descent rescoring, already standard in mixed-precision allocation (CLADO, CASA); it does not show a win over any published hybrid method. If it loses: it repeats HybridQuant's near-additivity at a longer length."}
+```
+
+```searches
+searches:
+- {query: "hybrid linear attention KV cache recurrent state quantization joint mixed-precision allocation interaction", where: "web", found: ["arXiv:2611.38968", "arXiv:2609.38169 STEPQuant", "arXiv:2609.38166 LeapQuant", "arXiv:2611.01864"], conclusion: "Only HybridQuant measures KV x state interaction (teacher-forced, 512 tokens, small); it splits the budget from a grid, with no conditional allocator", date: "2026-12-11", by: "claude"}
+- {query: "mixed-precision quantization cross-layer dependency conditional sensitivity iterative re-profiling vs independent sensitivity knapsack", where: "web", found: ["arXiv:2307.05657 CLADO", "arXiv:2609.25916 CASA"], conclusion: "Allocation that accounts for dependencies between components is established (pairwise IQP; end-to-end local search); conditional rescoring is not new as a method", date: "2026-12-11", by: "claude"}
+refs:
+- {id: "arXiv:2307.05657", title: "Mixed-Precision Quantization with Cross-Layer Dependencies (CLADO)", url: "https://arxiv.org/abs/2307.05657", verified: true, checked_at: "2026-12-11"}
+- {id: "arXiv:2609.25916", title: "Beyond Scalar Sensitivity: Activation-Aware Mixed-Precision LLM Quantization with Cross-Layer Refinement", url: "https://arxiv.org/abs/2609.25916", verified: true, checked_at: "2026-12-11"}
+- {id: "arXiv:2609.38169", title: "STEPQuant: When and Where Errors Matter in Delta-Rule Recurrent State Quantization", url: "https://arxiv.org/pdf/2609.38169", verified: false, checked_at: "2026-12-11"}
+papers:
+- {id: "arXiv:2611.38968", read: "§4.4, §7.1 (additivity index; 512-token loss; 'allocated almost independently')"}
+- {id: "arXiv:2609.25916", read: "abstract only (stage 2: local search on end-to-end loss across layers)"}
+```
+
+Sources:
+- [Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs](https://arxiv.org/html/2611.38968v1)
+- [Mixed-Precision Quantization with Cross-Layer Dependencies](https://arxiv.org/abs/2307.05657v1)
+- [Beyond Scalar Sensitivity (CASA)](https://arxiv.org/pdf/2609.25916)
+- [STEPQuant](https://arxiv.org/pdf/2609.38169)
+- [LeapQuant](https://arxiv.org/pdf/2609.38166)
+- [Quantizing Recurrent Language Models Is Easier Than You Think](https://arxiv.org/pdf/2611.01864)
