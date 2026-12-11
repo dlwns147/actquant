@@ -1,0 +1,37 @@
+START 1796956618 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 279.26it/s]Loading weights:  14%|█▎        | 58/426 [00:00<00:01, 290.89it/s]Loading weights:  21%|██        | 88/426 [00:00<00:01, 278.07it/s]Loading weights:  27%|██▋       | 116/426 [00:00<00:01, 271.93it/s]Loading weights:  34%|███▍      | 144/426 [00:00<00:01, 266.87it/s]Loading weights:  40%|████      | 171/426 [00:00<00:00, 261.29it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 262.39it/s]Loading weights:  53%|█████▎    | 225/426 [00:00<00:00, 259.54it/s]Loading weights:  59%|█████▉    | 253/426 [00:00<00:00, 264.06it/s]Loading weights:  66%|██████▌   | 280/426 [00:01<00:00, 260.60it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 266.06it/s]Loading weights:  80%|████████  | 341/426 [00:01<00:00, 274.95it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 264.20it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 267.20it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 267.87it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/known97pg.py", line 31, in <module>
+    out = L.greedy_run(eng, rt, ids[:2], 2, 300)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/lib97.py", line 35, in greedy_run
+    with torch.no_grad(), rt.context(): eng.run(its, B, Tmax, choose, on_done=on_done)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93b.py", line 209, in run
+    lg = s.step(sl, toks); steps += 1
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/engine97pg.py", line 125, in step
+    for i in s.att: sl.cache.layers[i].requant_row(r, d)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/known97pg.py", line 27, in req
+    try: return oreq(self, r, done)
+                ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0097/code/engine97pg.py", line 47, in requant_row
+    for x in (b2.kc, b2.kx, b2.km, b2.vc, b2.vx, b2.vm): x[rows].zero_()
+              ^^^^^
+AttributeError: 'NoneType' object has no attribute 'kc'
+EXIT 1 1796956636

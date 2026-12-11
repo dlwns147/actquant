@@ -1,0 +1,30 @@
+{
+ "arm": 1,
+ "name": "uniform",
+ "K": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "V": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "modeled_peak_bytes": 7803693056.0,
+ "modeled_peak_gib": 7.267755508422852,
+ "cap_bytes": 8457859584.0,
+ "slack_bytes": 654166528.0,
+ "slack_gib": 0.6092400550842285,
+ "rule": "highest uniform width that fits: KV2"
+}

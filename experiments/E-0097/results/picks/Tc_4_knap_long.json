@@ -1,0 +1,55 @@
+{
+ "arm": 4,
+ "name": "knapsack on long_dnll",
+ "K": [
+  2,
+  3,
+  3,
+  3,
+  3,
+  2,
+  3,
+  2
+ ],
+ "V": [
+  2,
+  2,
+  3,
+  3,
+  3,
+  2,
+  3,
+  2
+ ],
+ "modeled_peak_bytes": 8445421568.0,
+ "modeled_peak_gib": 7.865411758422852,
+ "cap_bytes": 8457859584.0,
+ "slack_bytes": 12438016.0,
+ "slack_gib": 0.011583805084228516,
+ "objective": 0.0023498526072974596,
+ "cost": "results/scores/long_dnll.json mean dNLL, clamped at 0",
+ "unclamped_alt": {
+  "K": [
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2
+  ],
+  "V": [
+   2,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2
+  ],
+  "objective": 0.0023498526072974596,
+  "same_as_pick": true
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "B": 16,
+ "maxprompt": 1414,
+ "Tmax": 34304,
+ "alloc": [
+  {
+   "s": 1024,
+   "T4": 3072,
+   "Tcap": 34816,
+   "kv_gib": 3.6875,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 62914560,
+   "kv2_bytes_layer": 427819008
+  },
+  {
+   "s": 2048,
+   "T4": 4096,
+   "Tcap": 34816,
+   "kv_gib": 3.84375,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 83886080,
+   "kv2_bytes_layer": 427819008
+  },
+  {
+   "s": 4096,
+   "T4": 6144,
+   "Tcap": 34816,
+   "kv_gib": 4.15625,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 125829120,
+   "kv2_bytes_layer": 427819008
+  },
+  {
+   "s": 8192,
+   "T4": 10240,
+   "Tcap": 34816,
+   "kv_gib": 4.78125,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 209715200,
+   "kv2_bytes_layer": 427819008
+  },
+  {
+   "s": 12288,
+   "T4": 14336,
+   "Tcap": 34816,
+   "kv_gib": 5.40625,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 293601280,
+   "kv2_bytes_layer": 427819008
+  },
+  {
+   "s": 16384,
+   "T4": 18432,
+   "Tcap": 34816,
+   "kv_gib": 6.03125,
+   "state_gib": 0.0,
+   "kv4_bytes_layer": 377487360,
+   "kv2_bytes_layer": 427819008
+  }
+ ],
+ "switch": [
+  {
+   "s": 64,
+   "n_switch": 16,
+   "done": [
+    864
+   ],
+   "max_extra_peak_mib": 21.09375,
+   "mean_sec_per_layer_row": 0.0010840613394975662,
+   "run_peak_gib": 7.437795639038086,
+   "base_gib": 2.985963821411133,
+   "kv_alloc_gib": 3.53125,
+   "state_alloc_gib": 0.7734375,
+   "ev_first": [
+    {
+     "row": 0,
+     "done": 864,
+     "extra_peak_mib": 21.09375,
+     "sec": 0.01462697982788086
+    },
+    {
+     "row": 0,
+     "done": 864,
+     "extra_peak_mib": 21.09375,
+     "sec": 0.0010442733764648438
+    }
+   ]
+  },
+  {
+   "s": 2048,
+   "n_switch": 16,
+   "done": [
+    2848
+   ],
+   "max_extra_peak_mib": 69.53125,
+   "mean_sec_per_layer_row": 0.0009774025529623032,
+   "run_peak_gib": 7.750295639038086,
+   "base_gib": 3.017457962036133,
+   "kv_alloc_gib": 3.84375,
+   "state_alloc_gib": 0.7734375,
+   "ev_first": [
+    {
+     "row": 0,
+     "done": 2848,
+     "extra_peak_mib": 69.53125,
+     "sec": 0.0017218589782714844
+    },
+    {
+     "row": 0,
+     "done": 2848,
+     "extra_peak_mib": 69.53125,
+     "sec": 0.0010151863098144531
+    }
+   ]
+  }
+ ]
+}

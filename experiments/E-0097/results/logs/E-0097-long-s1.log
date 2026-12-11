@@ -1,0 +1,55 @@
+START 1796958551 163f1ef530de GPUS=3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:01, 356.25it/s]Loading weights:  17%|█▋        | 73/426 [00:00<00:01, 317.07it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 282.82it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 282.69it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 298.31it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 298.42it/s]Loading weights:  54%|█████▍    | 229/426 [00:00<00:00, 286.30it/s]Loading weights:  61%|██████    | 258/426 [00:00<00:00, 271.25it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 288.21it/s]Loading weights:  77%|███████▋  | 330/426 [00:01<00:00, 305.40it/s]Loading weights:  85%|████████▍ | 361/426 [00:01<00:00, 290.70it/s]Loading weights:  92%|█████████▏| 392/426 [00:01<00:00, 283.65it/s]Loading weights:  99%|█████████▉| 421/426 [00:01<00:00, 266.19it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 285.88it/s]
+shard 1 traces [(0, 1948), (16, 3130), (3, 4172), (5, 4503), (7, 5266), (8, 6416), (10, 7558), (20, 8696), (12, 9364), (21, 10366), (18, 11231), (19, 13633), (23, 17008), (26, 17726), (27, 18286), (29, 20244), (30, 20662), (39, 21867), (34, 22333), (45, 29926), (38, 31257), (41, 32768), (43, 32768), (47, 32768)] wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} done 0
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+trace 0 mathtrain|1331 len 1948 fp pass 0.7s mean lp_fp -0.25702503393657355
+trace 0 done 12s total peak GiB 14.73814582824707
+trace 16 mathtrain|6559 len 3130 fp pass 0.3s mean lp_fp -0.2372052715840612
+trace 16 done 28s total peak GiB 14.73814582824707
+trace 3 mathtrain|133 len 4172 fp pass 0.4s mean lp_fp -0.3063686782854473
+trace 3 done 50s total peak GiB 14.73814582824707
+trace 5 mathtrain|911 len 4503 fp pass 0.4s mean lp_fp -0.3118001477404264
+trace 5 done 72s total peak GiB 14.73814582824707
+trace 7 mathtrain|2925 len 5266 fp pass 0.5s mean lp_fp -0.2017029050520301
+trace 7 done 99s total peak GiB 14.73814582824707
+trace 8 mathtrain|2020 len 6416 fp pass 0.6s mean lp_fp -0.31021533598747
+trace 8 done 131s total peak GiB 14.73814582824707
+trace 10 mathtrain|1675 len 7558 fp pass 0.7s mean lp_fp -0.3788303639476409
+trace 10 done 169s total peak GiB 14.73814582824707
+trace 20 mathtrain|5853 len 8696 fp pass 0.8s mean lp_fp -0.3293374216453768
+trace 20 done 214s total peak GiB 14.73814582824707
+trace 12 mathtrain|4385 len 9364 fp pass 0.8s mean lp_fp -0.329360585686393
+trace 12 done 263s total peak GiB 14.73814582824707
+trace 21 mathtrain|5839 len 10366 fp pass 0.9s mean lp_fp -0.4084924420968431
+trace 21 done 318s total peak GiB 14.73814582824707
+trace 18 mathtrain|4151 len 11231 fp pass 1.0s mean lp_fp -0.3401024888481721
+trace 18 done 379s total peak GiB 14.73814582824707
+trace 19 mathtrain|1833 len 13633 fp pass 1.3s mean lp_fp -0.30874233750117813
+trace 19 done 460s total peak GiB 14.73814582824707
+trace 23 mathtrain|3447 len 17008 fp pass 1.8s mean lp_fp -0.34717325254891923
+trace 23 done 569s total peak GiB 14.73814582824707
+trace 26 mathtrain|4002 len 17726 fp pass 1.9s mean lp_fp -0.3285953849048157
+trace 26 done 685s total peak GiB 14.73814582824707
+trace 27 mathtrain|2558 len 18286 fp pass 1.9s mean lp_fp -0.3047730417929159
+trace 27 done 807s total peak GiB 14.73814582824707
+trace 29 mathtrain|4410 len 20244 fp pass 2.2s mean lp_fp -0.2641997688366934
+trace 29 done 945s total peak GiB 14.73814582824707
+trace 30 mathtrain|2631 len 20662 fp pass 2.3s mean lp_fp -0.42420618454579173
+trace 30 done 1089s total peak GiB 14.73814582824707
+trace 39 mathtrain|7068 len 21867 fp pass 2.4s mean lp_fp -0.2548533527907438
+trace 39 done 1245s total peak GiB 14.73814582824707
+trace 34 mathtrain|5345 len 22333 fp pass 2.5s mean lp_fp -0.3040626976169754
+trace 34 done 1405s total peak GiB 14.73814582824707
+trace 45 mathtrain|5508 len 29926 fp pass 3.6s mean lp_fp -0.46538178293708987
+trace 45 done 1644s total peak GiB 18.251051425933838
+trace 38 mathtrain|4075 len 31257 fp pass 3.8s mean lp_fp -0.3471024680040747
+trace 38 done 1897s total peak GiB 18.958878993988037
+trace 41 mathtrain|3016 len 32768 fp pass 4.0s mean lp_fp -0.376331772031326
+trace 41 done 2168s total peak GiB 19.753853797912598
+trace 43 mathtrain|3370 len 32768 fp pass 4.0s mean lp_fp -0.39416058532400466
+trace 43 done 2438s total peak GiB 19.753853797912598
+trace 47 mathtrain|5902 len 32768 fp pass 4.0s mean lp_fp -0.3785626919266142
+trace 47 done 2710s total peak GiB 19.757906913757324
+DONE
+EXIT 0 1796961275

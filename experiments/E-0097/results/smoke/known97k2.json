@@ -1,0 +1,34 @@
+{
+ "wcheck": {
+  "n": 200,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "items": [
+  {
+   "len_ref": 1024,
+   "len_new": 1024,
+   "tokens_equal": true,
+   "mx_equal": true
+  },
+  {
+   "len_ref": 1024,
+   "len_new": 1024,
+   "tokens_equal": true,
+   "mx_equal": true
+  },
+  {
+   "len_ref": 1024,
+   "len_new": 1024,
+   "tokens_equal": true,
+   "mx_equal": true
+  },
+  {
+   "len_ref": 1024,
+   "len_new": 1024,
+   "tokens_equal": true,
+   "mx_equal": true
+  }
+ ],
+ "passed": true
+}

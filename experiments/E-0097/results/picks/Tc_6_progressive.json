@@ -1,0 +1,18 @@
+{
+ "arm": 6,
+ "name": "progressive KV4->KV2",
+ "K": null,
+ "V": null,
+ "modeled_peak_bytes": 8417667072.0,
+ "modeled_peak_gib": 7.839563369750977,
+ "cap_bytes": 8457859584.0,
+ "slack_bytes": 40192512.0,
+ "slack_gib": 0.037432193756103516,
+ "s": 1408,
+ "T4": 3072,
+ "kv_bytes": 3959422976,
+ "extra_bytes_charged": 110657536.0,
+ "extra_basis": "max measured switch transient 69.53 MiB (mem97pg, B 16, done 2,848) + 36 MiB for the Tref pad scores (35 MB per layer, exec_5, transient, not measured)",
+ "next_s_does_not_fit": 1536,
+ "next_s_peak_gib": 7.995813369750977
+}

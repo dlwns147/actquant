@@ -1,4 +1,4 @@
-status: ready
+status: running
 
 # Report E-0097 (exec_1: engineering only; no arm, pick or MATH item run)
 
@@ -165,3 +165,24 @@ Memory numbers of exec_4 (results/mem/mem97pg.json) unchanged (allocation is the
 - Full runs (detached, 24 h, no timeout, resume-safe, GPUs 0 and 1): E-0097-kv2-s0 (pid 746138) and E-0097-kv2-s1 (pid 746163), each via code/kv2_chain.sh k: E-0090 items shard k/2 -> /SSD/actquant_rloop/E-0097/raw/kv2_e90s{k}.jsonl, then the first job to finish claims (mkdir kv2_new200.claim) and runs all 200 new200 items -> raw/kv2_new200.jsonl; the other ends. Code hash at launch c73a7d1be269e2a4. Status: running, nothing waited for. Results: none yet.
 - exec_6 Calls: 2026-12-11 · exec_6: added the kv2 arm and --shard, known answer, smoke, launched the two shards · files: code/run97.py (edited), code/known97k2.py, code/kv2_chain.sh, results/smoke/known97k2.json, results/logs/E-0097-{k2-known,kv2-s0,kv2-s1}.log, jobs.jsonl, report.md; outside: /SSD/actquant_rloop/E-0097/{smoke/kv2.jsonl, raw/kv2*}.
 - Cleanup: deleted code/__pycache__. Left: smoke rows (cited), logs, the two running jobs. GPU cost of this call ~0.1 GPU-h.
+
+## exec_7 (2026-12-11): decision tier Tc, picks, arm launcher, arm 4 launched
+Code hash of code/ at the end: d8fbb7a8333295af (includes files by other sessions). Files: code/picks97.py, run97m.py (copy of run97.py + arms pick / pg; run97.py untouched because kv2 jobs were live), arm_chain.sh, launch_arm.sh, results/tiers.json, results/picks/Tc_*.json.
+
+**Tier (Q-045), results/tiers.json.** Memory function of exec_1 (B 16, Tcap 34,816): peak = const 4.0490 GiB (weights + state + c) + KV; KV formula checked to 0 bytes against kv2 / kv3 / kv4 rows. Uniform KV2 peak 7.2678 GiB, KV3 8.3303 GiB; **Tc = 7.7990 GiB, cap with +1 % = 7.8770 GiB, KV budget 3.8280 GiB** (KV2 3.21875, KV3 4.28125).
+
+**Picks at Tc** (K / V width per attention layer j = 0..7; costs clamped at 0 as in E-0094 / search_mckp; knapsack = exact DP, 1 MiB unit, 16 modules x {2, 3, 4}; grid = 6,561 products of 4 groups of 2 layers (K widths 3^4 x V widths 3^4), best by the same objective; fitting ones counted):
+| arm | K | V | modeled peak GiB | slack GiB | objective |
+|---|---|---|---|---|---|
+| 1 uniform (KV2; KV3 does not fit) | 2 2 2 2 2 2 2 2 | 2 2 2 2 2 2 2 2 | 7.2678 | 0.609 | |
+| 2 knapsack short_kl | 3 3 3 3 2 2 3 2 | 3 3 3 2 2 2 2 3 | 7.8654 | 0.0116 | 2.384e-2 (KL) |
+| 3 grid short_kl | 3 3 3 3 2 2 2 2 | 3 3 2 2 2 2 3 3 | 7.7990 | 0.0780 | 2.557e-2 |
+| 4 knap_long long_dnll | 2 3 3 3 3 2 3 2 | 2 2 3 3 3 2 3 2 | 7.8654 | 0.0116 | 2.35e-3 (dNLL) |
+| 6 progressive KV4->KV2 | s = 1,408 (T4 3,072) | | 7.8396 | 0.0374 | |
+All four picks differ (no tie). Arm 4 with unclamped costs: identical pick. Arm 6: KV = KV4(T4) + KV2(Tcap) + ring (model reproduces the 6 measured allocations of mem97pg to 0 bytes) + extra charge 105.5 MiB (max measured switch transient 69.5 MiB at done 2,848, B 16 + 36 MiB for the Tref pad scores, ~35 MB per layer, exec_5, not measured); s = 1,536 would need T4 4,096 (KV 3.84 GiB + extra, peak above the cap), so 1,408 is the latest multiple of 128 that fits. Switch transients for larger done than 2,848 are not measured (chunk-bounded, exec_4). Arm 1 = uniform KV2 = the exec_6 kv2 rows (running); arm 0 = E-0096 fp rows + E-0097 new200 fp.
+Arm 4 picks layers 0, 5, 7 at K2 / V2 (V also 2 at layer 1), 3 at the rest (K 3: layers 1-4, 6; V 3: layers 2-4, 6); arm 2 spends width in layers 0-2 first (short_kl ranks layers 0, 1 top). Per-layer overlap of arm 4 with arm 2: the pick files are in results/picks/.
+
+**Launcher.** code/launch_arm.sh <pickkey> <gpu> [smoke] (keys 2_knap_short_kl, 3_grid_short_kl, 4_knap_long, 6_progressive; refuses a busy GPU; jobs.jsonl lines; chain: E-0090's 200 then new200, resume-safe, rows /SSD/actquant_rloop/E-0097/raw/Tc_<key>_{e90,new200}.jsonl, no timeout). Smoke (2 items, cap 256, B 2, GPU 1; rows /SSD/actquant_rloop/E-0097/smoke7/, logs results/logs/E-0097-Tc-<key>-smoke.log): all four arms exit 0, 2 rows each, 256 tokens, hit_cap (cap 256, no accuracy reading). Not tested in the smoke: the pg switch (s 1,408 > cap 256) on MATH items (known answers of exec_4 / 5 cover it), batch invariance of run97m beyond those.
+**Launched:** E-0097-Tc-4_knap_long (GPU 1, pid 757192, detached, chain over 400 items). Status: running; nothing waited for. Arms 2, 3, 6 are for the PI to launch as GPUs free (code/launch_arm.sh).
+- Calls: 2026-12-11 · exec_7: tiers.json, picks, run97m.py, arm_chain.sh, launch_arm.sh, 4 smokes, launch of arm 4 · changed: code/picks97.py, run97m.py, arm_chain.sh, launch_arm.sh, results/tiers.json, results/picks/*, results/logs/E-0097-Tc-*, jobs.jsonl, report.md; outside: /SSD/actquant_rloop/E-0097/{smoke7,raw/Tc_4*}.
+- Cleanup: deleted code/__pycache__, smoke7 timing files. Left: smoke7 rows (cited), logs, the running arm-4 job. GPU use this call ~0.1 GPU-h plus the running job.

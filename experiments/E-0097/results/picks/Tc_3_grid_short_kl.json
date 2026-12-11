@@ -1,0 +1,32 @@
+{
+ "arm": 3,
+ "name": "grid on short_kl",
+ "K": [
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  2
+ ],
+ "V": [
+  3,
+  3,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3
+ ],
+ "modeled_peak_bytes": 8374118400.0,
+ "modeled_peak_gib": 7.799005508422852,
+ "cap_bytes": 8457859584.0,
+ "slack_bytes": 83741184.0,
+ "slack_gib": 0.07799005508422852,
+ "objective": 0.025568193330230544,
+ "n_fitting_products": 423,
+ "cost": "short_kl, groups of 2 layers share (K width, V width)"
+}

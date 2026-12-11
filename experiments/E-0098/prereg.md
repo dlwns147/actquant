@@ -37,17 +37,25 @@
 - Recorded: tokens, margins, log-probs, entropies (as E-0096), picks / schedules, measured peaks.
 - Sanity test: each port reproduces its method on a known answer: a published example or the method's own reference
   code on 2 prompts (stored codes / bits equal); engine rows: B 1 vs B 16 identical tokens on 8 items.
-- Sample size: paired half-width vs A1 at n = 400 ~3-4 points for discordance 10-15 % (E-0094 counts); rows within that
-  of each other are reported as tied.
-- Test: paired bootstrap 95 % CI vs A1 and vs A0, Holm over rows.
-- Threshold basis: descriptive; a row "beats uniform" only with Holm lower bound > 0.
+- Primary decision (review_1): ONE challenger C, frozen before any evaluation item is decoded: among the memory-matched
+  rows A2-A6 and S1-S4, the one with the lowest teacher-forced mean dNLL on the 48 calibration traces (disjoint from the
+  400; E-0097 scorer), ties -> fewer bytes. Primary contrast C - A1 on the 400 items, one test at 95 %.
+- Sample size: E-0094 paired counts (PI 12-11): discordance 5.3-17.7 %, worst SD 0.417 -> half-width at n = 400 <= 4.1
+  points; an observed tie gives ub <= +4.1 < +5, an observed +5 gives lb >= +0.9.
+- Test: paired bootstrap 95 % CI (10k) for C - A1; the other rows are descriptive (paired CIs vs A1 and A0, Holm over
+  rows, no decision).
+- Threshold basis: 5 points = the smallest gain worth carrying a published method as the rival (about a quarter of the
+  A0 - A1 gap expected at Tc, 22.5 points for KV2 vs FP on 200 items).
 - Budget: engineering <= 12 GPU-h; generation ~5 GPU-h per 200 items -> ~10 rows x 10 = 100 GPU-h max, rows dropped in
   the order A5, S4, A6 if the cap binds (named in the report); executor $ 10-15 per call.
 - Where: local gs15 GPUs assigned per call.
-- Actions: the strongest feasible row at Tc becomes the rival of every G-31 method contest (dynamic KV, KV + state);
-  if no row beats A1, the rival is uniform KIVI and the headroom is A0 - A1.
+- Actions: WIN (C - A1 >= 5, lb > 0) -> C is the rival of every G-31 method contest; KILL (ub < +5) -> A1 (uniform KIVI)
+  is the rival, C reported as not better by a worthwhile margin; otherwise both C and A1 are carried as rivals.
 
 ```predictions
-- {role: win, metric: acc, group: Tc/A3, vs: Tc/A1, direction: above, threshold: 0.03}
-- {role: kill, metric: acc, group: Tc/A3, vs: Tc/A1, direction: below, threshold: 0.0}
+- {role: win, metric: acc, group: Tc/C, vs: Tc/A1, direction: above, threshold: 0.05}
+- {role: kill, metric: acc, group: Tc/C, vs: Tc/A1, direction: below, threshold: 0.0}
 ```
+
+## Review log
+- review_1: 1 accepted: one challenger frozen on calibration-trace dNLL (disjoint), one primary contrast vs A1, win >= 5 / kill ub < +5 resolvable at n = 400 (E-0094 discordance), unresolved -> carry both; other rows descriptive.

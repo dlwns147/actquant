@@ -1,0 +1,17 @@
+{
+ "tier": "Tc",
+ "decision": "Q-045",
+ "B": 16,
+ "Tcap": 34816,
+ "const_gib": 4.049005508422852,
+ "uniform_kv2_peak_gib": 7.267755508422852,
+ "uniform_kv3_peak_gib": 8.330255508422852,
+ "uniform_kv4_peak_gib": 9.392755508422852,
+ "Tc_gib": 7.799005508422852,
+ "Tc_bytes": 8374118400.0,
+ "cap_bytes_incl_1pct": 8457859584.0,
+ "cap_gib": 7.87699556350708,
+ "kv_budget_bytes": 4110273024.0,
+ "kv_budget_gib": 3.8279900550842285,
+ "how": "Tc = (peak(uniform KV2) + peak(uniform KV3)) / 2 with peak = CONST + KV bytes of the exec_1 memory function (results/mem/mem97.json, residuals 0 bytes for KV); cap = 1.01 x Tc (D-056); KV budget = cap - CONST (CONST = weights + state + c = peak(kv2) - KV(kv2))."
+}
