@@ -53,3 +53,7 @@ paired S - K at equal bytes: 2K +.067 [-.067,+.222], 8K -.031 [-.094,0], 16K -.2
 - {role: win, metric: d_per_mb, group: longest_bin, direction: above, threshold: 0.0}
 - {role: kill, metric: d_per_mb, group: all_bins, direction: above, threshold: 0.0}
 ```
+
+Addendum (PI 12-12 06:0x, before any of these arms ran; descriptive, not in the decision rule): dose arms K2 = W4 + KV2 +
+fp32 state (frees 4 KB / token) and S5 = W4 + KV4 + GGA+PW state (5.78 b; HybridQuant 6-bit has no packed state path, S6 failed at start), on gs15 GPUs that were idle, to give each
+length bin a second point per component (cost per MB vs MB freed).

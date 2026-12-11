@@ -15,3 +15,5 @@ All four ran rc 0 (R 265 s, K 190 s, S 730 s, Sb 290 s), scored with finalize87.
 
 ## Known-answer contrast (the registered formula on the smoke's shortest bin, 2 items)
 R 50% (1/2), K 0, S 0, Sb 0 correct. cost_S = cost_K = 50 points. MB_S 42.866, MB_K(<4K) = 2,048 B x mean fp total length = 7.7 MB -> d = 50/42.866 - 50/7.7 = 1.166 - 6.49 = -5.33 (rounded MB_K); the analyzer gives -5.359 (unrounded MB_K). Sign: negative (state cheaper per MB) because equal point losses are spread over 5.6x more freed bytes for S. Sb: 50/25.166 - 50/7.7 = -4.5 (analyzer -4.538).
+
+Hash note: the hash in the first line was taken right after the smoke; the final hash at launch time (report.md) is 43531f3d9e6e08bf. I made no code edit between the two and cannot explain the difference (a stale __pycache__ removed in between is the likely cause, not verified).

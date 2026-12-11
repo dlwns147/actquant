@@ -1,4 +1,4 @@
-status: running        # exec_2 greedy pilot: E-0100-greedy-R / K / S (Slurm 1754570-2) still running; NO greedy result read yet
+status: running        # exec_3: revision-3 arms R / K / S / Sb launched (8 Slurm jobs, 12-12); see "## exec_3"
 
 # Report E-0100
 
@@ -253,3 +253,26 @@ runs in parallel and its findings go into the analysis (finalize100) or a rerun,
   detectable d(b) under Holm not established). Per D-074 the launch is not held: exec_3 measures the bytes per arm;
   finalize100 must report per-bin n, measured MB per arm and the per-bin detectable d with Holm, and the verdict counts
   as INCONCLUSIVE where the detectable d exceeds the observed one.
+
+
+## exec_3 (2026-12-12): revision 3 arms built, tested, smoked and LAUNCHED (D-074; PI "LOCKED-FOR-LAUNCH" line above)
+status: **running**. Code hash (find code -type f | sort | xargs sha256sum | sha256sum, 16 hex) `43531f3d9e6e08bf`. Brief's generic rules name E-0086; only E-0100 was written. The brief's directives block also holds a stray "E-0100 exec_4 (SealKV fix)" paragraph that I did not act on.
+
+**Engine**: E-0098 exec_7 packed arena path (packed98.EngineArena, W4 awqclipstd packed, Hadamard KV, E-0090 kernels), because E-0098 "## exec_10" has no acceptance table yet ("in progress"). All four arms use the same engine, Tmax 34,304, cap 32,768, per-item seeds SEED_BASE + idx and the recommended sampler (packed98.main unchanged; code/run100.py only maps --row to the arms). Slurm RTXPro6000 (gs15's 8 GPUs were all held by E-0098 chains / others at build time), sdpa, wcheck 0 differing values.
+- R = U4 KV + fp32 state; K = U3 KV + fp32 state; S = U4 + GGA@44 packed state (S3_GGA44); Sb = U4 + bf16 packed state (new code/arms100.py Bf16Store: state held bf16 between steps, decoded to fp32 for the layer, re-rounded after it).
+
+**Known-answer tests and smoke**: all PASS, details in `results/smoke/smoke.md` (tests: results/tests/, logs results/logs/E-0100-x3-kat-*.log). Summary: stored packed KV == codec oracle bitwise (2 items x 4 arms); stored state == oracle, 0 mismatches (S, Sb); B 1 vs max-B tokens and top-2 logits 8/8 for each arm (max B R 160, K 192, S 160, Sb 160 at 1,024 tokens); smoke 4 items x 4 arms through finalize87.score (cap 4,096 in the smoke only); score.py on results/smoke shows values for every win / kill row; its only problem is "prereg.lock missing" (the PI's file). Known-answer contrast in smoke.md (d = -5.33 vs analyzer -5.36).
+
+**Bytes freed per sequence (measured, results/bytes100.json)**: S 42,865,664 B (fp32 state 50,331,648 -> 7,465,984 packed); Sb 25,165,824 B (bf16, 25,165,824 held); K 2,048 B / token (layout; arena slice R 10.69 vs K 8.56 GiB per 32 rows at Tcap 34,304 = 68.2 MiB / sequence vs 67.0 MiB by layout). Conv state and the bf16 ring are identical in all arms.
+
+**Jobs** (8 detached Slurm jobs, code/launch100.sh, run ids E-0100-{S,Sb,R,K}-{e90,new200}; slurm ids 1756407-1756414; raw rows /SSD/actquant_rloop/E-0100/raw/<arm>_<part>.jsonl = host /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/raw; jobs resume by item id). All started with no error; B 192 for the four checked at start (peak 72-77 GiB in the first 1,500 steps). Expected cost from the tests' tok/s (R / K 270, Sb 256, S 136 at max B): R / K about 2-3 GPU-h per part, Sb similar, S about 6 h per part (~30 GPU-h total, within the prereg's 40).
+
+**finalize** (code/finalize.sh -> code/finalize100.py, CPU job E-0100-finalize in the tf5 container; then `python scripts/score.py experiments/E-0100 --out experiments/E-0100/verdict.json`): per fp-length bin (<4K, 4-8K, 8-16K, 16-32K, cap) it reports n, R / K / S / Sb accuracy, cost_X in points, measured MB per arm (MB_K(b) = 2,048 B x mean total length of the bin), d(b) for S (registered) and Sb (secondary) with paired bootstrap 95% and Holm-level intervals, Holm p, MDD (80% power at the Holm level), pooled per-MB costs, failure types, transitions vs R. Per the PI's 04:5x note a bin side counts as resolved only when Holm p < .05 AND |d| >= MDD, else INCONCLUSIVE. FLIP / KV-ALWAYS use the 4 length bins (<4K shortest, 16-32K longest); the 35 fp-capped items are a fifth, reported bin (not an end of the rule). per_unit.jsonl groups: shortest_bin, longest_bin, all_bins (+ bin_<name>), metrics d_per_mb (S) and dSb_per_mb. Not run yet; finalize after all 8 end lines exist.
+
+**Not done / notes**: (1) PI addendum in prereg.md (K2 and S6 descriptive dose arms) is not in this call's brief and was not built. (2) prereg.lock does not exist, so score.py reports a hold on every call until the PI writes it. (3) D-070: B differs by arm (largest that fits, <= 200) while Tmax and cap are equal; tokens are B-independent (B 1 vs max-B 8/8 per arm). (4) gs15 had no free GPU; if one frees, a job can be rerun there by name only with the same arm / part (resume by id), but keep one GPU type within a comparison: all arms so far are RTXPro6000.
+
+### Calls (exec_3)
+- 2026-12-12 exec_3: wrote code/{arms100.py, run100.py, test100.py, finalize100.py, finalize.sh, launch100.sh}, results/{bytes100.json, tests/, smoke/ (smoke.md, items4*.json, per_unit.jsonl, outputs.jsonl, metrics.json, verdict_record.json, tables.md, inventory.json)}, jobs.jsonl lines, report.md. Ran kat jobs 1756169-72, smoke jobs 1756175-78, fin-smoke 1756285, launched 8 production jobs. No file outside experiments/E-0100 changed; E-0098 code is imported, not edited.
+
+### Cleanup (exec_3)
+Removed code/__pycache__. Kept on purpose: results/tests (tokens of the B tests, small), /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/smoke (smoke raw rows cited by smoke.md); raw/ is the running jobs' output.

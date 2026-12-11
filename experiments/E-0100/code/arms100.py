@@ -8,7 +8,8 @@ import torch
 import gen98 as G98
 import packed98 as P
 
-ARMS = {'R': ('U4', None, None), 'K': ('U3', None, None), 'S': ('U4', None, 'S3_GGA44'), 'Sb': ('U4', None, 'BF16')}
+ARMS = {'R': ('U4', None, None), 'K': ('U3', None, None), 'S': ('U4', None, 'S3_GGA44'), 'Sb': ('U4', None, 'BF16'),
+        'K2': ('U2', None, None), 'S5': ('U4', None, 'S2_GGA_PW')}   # PI 12-12 06:0x: dose arms (descriptive)
 
 
 class Bf16Store(P.StateStore):

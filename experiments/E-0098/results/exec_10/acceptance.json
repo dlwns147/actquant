@@ -28,6 +28,90 @@
     null
    ]
   },
+  "eager": {
+   "B": 8,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 44.6,
+   "sec": 184,
+   "peak_gib": 40.6,
+   "graph": {
+    "captured": 0,
+    "failed": null,
+    "replays": 0
+   },
+   "moves": 0,
+   "forwards": 1023,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "mv": {
+   "B": 200,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 265.0,
+   "sec": 248,
+   "peak_gib": 77.0,
+   "graph": {
+    "captured": 2,
+    "failed": null,
+    "replays": 1320
+   },
+   "moves": 8,
+   "forwards": 1322,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "short": {
+   "B": 8,
+   "MF": 128,
+   "Tmax": 2560,
+   "tok_per_s": 45.3,
+   "sec": 181,
+   "peak_gib": 22.9,
+   "graph": {
+    "captured": 1,
+    "failed": null,
+    "replays": 1022
+   },
+   "moves": 0,
+   "forwards": 1023,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
   "vs_old_engine_B1": {
    "n": 8,
    "tokens_same": 0,
@@ -48,10 +132,10 @@
     "kv": {
      "positions": 736,
      "engine_done": 736,
-     "bitwise": false,
+     "bitwise": true,
      "values": 12058624,
-     "differ": 5,
-     "max_abs_diff": 0.0078125,
+     "differ": 0,
+     "max_abs_diff": 0.0,
      "stages": [
       0,
       0,
@@ -69,10 +153,10 @@
     "kv": {
      "positions": 704,
      "engine_done": 704,
-     "bitwise": false,
+     "bitwise": true,
      "values": 11534336,
-     "differ": 10,
-     "max_abs_diff": 0.0078125,
+     "differ": 0,
+     "max_abs_diff": 0.0,
      "stages": [
       0,
       0,
@@ -86,7 +170,7 @@
     }
    }
   },
-  "known_oracle": "re-rotated (first run)"
+  "known_oracle": "engine-rotated inputs"
  },
  "U2": {
   "Bmax": {
@@ -103,6 +187,90 @@
    },
    "moves": 0,
    "forwards": 2046,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "eager": {
+   "B": 8,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 44.5,
+   "sec": 184,
+   "peak_gib": 36.3,
+   "graph": {
+    "captured": 0,
+    "failed": null,
+    "replays": 0
+   },
+   "moves": 0,
+   "forwards": 1023,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "mv": {
+   "B": 200,
+   "MF": 128,
+   "Tmax": 34304,
+   "tok_per_s": 263.7,
+   "sec": 250,
+   "peak_gib": 68.5,
+   "graph": {
+    "captured": 2,
+    "failed": null,
+    "replays": 1320
+   },
+   "moves": 8,
+   "forwards": 1322,
+   "tokens_same": 8,
+   "top2_same": 8,
+   "n": 8,
+   "first_token_diff": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "short": {
+   "B": 8,
+   "MF": 128,
+   "Tmax": 2560,
+   "tok_per_s": 45.2,
+   "sec": 181,
+   "peak_gib": 13.2,
+   "graph": {
+    "captured": 1,
+    "failed": null,
+    "replays": 1022
+   },
+   "moves": 0,
+   "forwards": 1023,
    "tokens_same": 8,
    "top2_same": 8,
    "n": 8,
