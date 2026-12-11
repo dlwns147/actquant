@@ -12,7 +12,7 @@ Updated: 2026-12-10 11:35
   MIXED codecs only {GGA@44 4.75, GGA+PW 5.78, PACE48 6.44 b} (E-0072: uniform 6-7 b collapses); protocol Q-014
   (non-thinking 1K + 4B thinking 16K); memory regime where KV/state matter: batch >= 16 at >= 16-32K, or >= 128K at batch 1.
 - E-0091 CLOSED (descriptive, no verdict): hybrid rotated W4+KV4 still -.287 on countdown 8k (cap 69-80% vs 50%); dense knap/grid frozen picks fail.
-- E-0096 LOCKED (review_2; primary FP-KV4): L5 kv2p GPU 5 (chain killed 22:40, no EXIT line: done = raw outputs), L3fp fp GPU 3 (moved 22:40), L7kv4b kv4 GPU 7 (chain killed), L6kv3 kv3 GPU 6 (moved 22:56), end ~05:00-07:00 UTC 12-11, cap 17 GPU-h (Q-039). NEXT: finalize call. Probe p1 shards 1/2/3 on GPUs 0/1/2 (split 23:28): awqclipstd + KV4 no rotation (HF path); then `python code/p1/analyze.py`.
+- E-0096 LOCKED (review_2; primary FP-KV4): fp DONE; kv2p GPU 5, kv3 GPU 6, kv4 GPU 7 (chains killed, done = raw outputs). NEXT: finalize call. Probe p1 DONE (results/p1/p1_table.md; no-rot HF kv4 59.0 vs E90 65.5). Probe p2 RUNNING (exec_p2, GPUs 2/4): kv4 no-rotation on the engine, separates rotation from generation path.
 - E-0095 CLOSED: audit HOLD; clip harm only on Qwen3.5-2B (-.083, cap hits), 3.5-4B +.043, dense none; C-0162 refuted (model-specific).
 - Gap scouts (user 00:10 KST): 2 batches + PI-15, 0 adopted; survey knowledge/surveys/2026-12-10-hybrid-kv-dynamic-kv-gaps.md; progressive = dynamic-KV comparator.
 - E-0093 engines: dense engine93sw (packed W GEMM, B-inv), sp3 pruning + bit-plane 3-bit; hybrid engine93hq (our AWQ, KV2/3/4 + Hadamard, kv4 476 tok/s B50); engine93pg progressive in acceptance.
