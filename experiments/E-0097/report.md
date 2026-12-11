@@ -106,3 +106,54 @@ Extra peak at the switch (B 16, 16 rows switching one after another, per layer a
 ### exec_4 Cleanup / open points
 - Deleted: code/__pycache__, results/smoke/known97pg_a.json (partial duplicate of known97pg.json), lock dir /SSD/actquant_rloop/E-0097-gpu3.lock. Left: all logs, jobs.jsonl lines (the stopped runs known-pg2 rc 143 and known-pg3 are intentional kills of my own pids).
 - Open: the progressive arm's tier fit (s) is not chosen here (no tier values frozen); the 4-bit set is not freed after the switch (memory charged both); the early divergence from uniform KV4 at s = 512 (above) is not explained; arm 6 was not run on MATH items.
+
+## exec_5 (2026-12-11): arm 4 objective (long dNLL on the 48 calibration traces) and arm 6 pre-switch equality
+Code hash of code/ at the end: ea4a6372f3a49261 (includes files by other sessions). GPUs 1 and 3 only; GPU-h about 2.3 (2 x 0.75 h scoring, 0.5 h known answers).
+
+### 1. Arm 4: per-component dNLL_long (results/scores/long_dnll.json, long_dnll_summary.json; code/long97.py, long97_summ.py; logs E-0097-long-s0, -s1; raw rows /SSD/actquant_rloop/E-0097/long/shard{0,1}.jsonl)
+Setup: the 48 fp calibration traces (calib/fp.jsonl; lengths 1,689-32,768, mean 15,665; 5 hit the cap and are kept at the cap), prompts rebuilt from calib48.json (length asserted equal to the stored prompt_len). score97 rule (teacher-forced, one attention layer's K or V at width w, rest as deployed: W4 awqclipstd packed, fp32 state, other KV fp), dNLL = mean over all generated tokens of lp_fp - lp_q, mean over the 48 traces with equal weights. 48 components x 48 traces = 2,304 passes, 0 failures. Shards split by trace (sorted by length, alternating). Pass time 0.2 s (1.7K tokens) to ~5 s (32K). A one-trace smoke (E-0097-long-smoke, trace 11, 48 components) ran first, deleted. Not run: the exec_1 tolerance check on traces this long (exec_1: V components are biased low by 0.0003-0.0008 on 2,048-token traces).
+Mean dNLL_long (nats / token x 1e-3), (SE over 48 traces):
+| j | K2 | V2 | K3 | V3 | K4 | V4 |
+|---|---|---|---|---|---|---|
+| 0 | 0.182 (0.039) | 0.107 (0.040) | 0.019 (0.030) | 0.017 (0.033) | -0.046 (0.032) | 0.035 (0.035) |
+| 1 | 0.430 (0.050) | 0.327 (0.047) | 0.067 (0.042) | 0.057 (0.035) | 0.071 (0.030) | 0.004 (0.026) |
+| 2 | 0.709 (0.063) | 0.548 (0.058) | 0.127 (0.032) | 0.049 (0.031) | 0.047 (0.031) | 0.038 (0.030) |
+| 3 | 1.002 (0.084) | 0.685 (0.072) | 0.160 (0.039) | 0.065 (0.033) | 0.041 (0.032) | 0.008 (0.029) |
+| 4 | 0.721 (0.067) | 0.386 (0.051) | 0.223 (0.042) | 0.031 (0.034) | 0.036 (0.027) | 0.016 (0.033) |
+| 5 | 0.328 (0.055) | 0.173 (0.042) | 0.083 (0.038) | 0.044 (0.029) | -0.007 (0.030) | -0.051 (0.032) |
+| 6 | 0.447 (0.060) | 0.377 (0.046) | 0.033 (0.029) | 0.061 (0.032) | 0.019 (0.023) | -0.010 (0.025) |
+| 7 | 0.143 (0.041) | 0.274 (0.070) | -0.001 (0.027) | 0.025 (0.032) | 0.002 (0.019) | -0.003 (0.024) |
+(j = attention layer 0..7 = model layers 3, 7, ..., 31.)
+- Ranking of layers (K + V summed, most sensitive first): w2: 3, 2, 4, 6, 1, 5, 7, 0; w3: 4, 3, 2, 5, 1, 6, 0, 7; w4: 2, 1, 4, 3, 6, 7, 0, 5. Top component: (3, K) at w2, (4, K) at w3, (1, K) at w4. Short-context ranking (short_kl) top layers: 0, 1 at w3 / w4; so the long ranking puts layers 0 and 7 last at w2 / w3, where short puts layer 0 first.
+- Flatness: layer sums x1e-3: w2 0.29-1.69 (max / min 5.8, top layer 24.7 % of the sum of 8), w3 0.025-0.255 (10.3, 24.0 %), w4 -0.058-0.085 (min negative, undefined; sum of 8 = 0.2). Components with negative mean: 0 (w2), 1 (w3), 5 (w4). Median per-component SE: 0.053 / 0.033 / 0.030 x1e-3. At w2 the spread between components (0.14-1.0) is 3-19 SEs; at w3 the top component 0.223 is 5 SEs, most others 0-3 SEs; at w4 every mean lies within 2.3 SEs of 0 (largest 0.071 with SE 0.030): w4 is at noise level, its ranking is not resolved.
+- Spearman, 16 components, long vs short_kl (rho, p): w2 -0.03 (0.91), w3 0.01 (0.97), w4 0.44 (0.09). Over the 8 layer sums: w2 -0.40 (0.32), w3 0.02 (0.96), w4 0.41 (0.32). The two objectives are unrelated at w2 and w3.
+- Stability (1,000 trace-bootstraps): top component = (3, K) in 995 / 1,000 at w2; (4, K) 875, (3, K) 116 at w3; (1, K) 509, (2, K) 151, (3, K) 127, (2, V) 77, (0, V) 77 at w4. Mean Spearman of bootstrap vs full ranking: 0.97 / 0.80 / 0.79.
+- Per-trace spread of the top components (is the lead carried by a few traces?):
+| comp | mean x1e-3 | median | fraction of traces > 0 | largest trace share of the sum | top-5 traces share | mean without 3 largest | mean capped (5) / finished (43) | Spearman with trace length |
+|---|---|---|---|---|---|---|---|---|
+| w2 (3, K) | 1.00 | 1.00 | 100 % | 6.5 % | 22.7 % | 0.90 | 0.95 / 1.01 | -0.12 |
+| w2 (4, K) | 0.72 | 0.75 | 93.8 % | 4.6 % | 20.9 % | 0.67 | 0.48 / 0.75 | -0.21 |
+| w2 (2, K) | 0.71 | 0.72 | 95.8 % | 5.9 % | 22.1 % | 0.65 | 0.96 / 0.68 | -0.24 |
+| w3 (4, K) | 0.22 | 0.18 | 77.1 % | 11.3 % | 39.2 % | 0.17 | 0.11 / 0.24 | -0.27 |
+| w3 (3, K) | 0.16 | 0.17 | 70.8 % | 9.0 % | 42.5 % | 0.13 | 0.11 / 0.17 | -0.25 |
+| w3 (2, K) | 0.13 | 0.11 | 72.9 % | 12.5 % | 46.7 % | 0.09 | 0.10 / 0.13 | -0.10 |
+| w4 (1, K) | 0.07 | 0.05 | 60.4 % | 15.4 % | 65.8 % | 0.04 | 0.01 / 0.08 | -0.16 |
+| w4 (2, K) | 0.05 | 0.06 | 62.5 % | 30.6 % | 106.7 % | 0.01 | -0.12 / 0.07 | -0.19 |
+At w2 the lead is spread over all traces (no trace above 8 % of any top-4 sum, 94-100 % of traces positive). At w3 it is moderately concentrated (top 5 traces 39-47 %). At w4 it is carried by a few traces (top-5 share 66 % to >100 %; after removing the 3 largest traces the means fall to 0.01-0.04). The per-trace dNLL decreases with trace length (Spearman -0.1 to -0.4 for the top components); capped traces (5) are not larger than finished ones for the top w2 / w3 components except (2, K) w2 (0.96 vs 0.68). Quarter-trace means are stored in the shard rows (not summarised here). No generated-output examples: the scorer does not generate (teacher-forced on fixed traces).
+
+### 2. Arm 6: divergence from uniform KV4 before the switch — cause and fix
+Cause found (tested): the 4-bit buffer's capacity T4 (3,072 at s 512) differs from the uniform engine's Tcap (4,096). The score row passed to softmax (length T4 + W instead of Tcap + W) and the PV split-sum (T4 / SPLIT_T partials instead of Tcap / SPLIT_T) change the fp32 reduction shape, so the phase-0 output differs in the last bits from uniform KV4 and greedy tokens diverge (first differing token at 26-547 before; the 7 early ones were all before s = 512).
+Fix (code/engine97pg.py, PKLayerPG97.Tref + _phase_attend): the 4-bit set pads its scores with -inf to Tref = Tcap before the softmax and pads the PV partials with zeros to Tcap / SPLIT_T before the sum(0); the packed buffers, their allocation and the charged memory are unchanged (transient only: [rows x Hh x Tcap] fp32 scores, 35 MB per layer at B 16, Tcap 34,816, not measured). The 2-bit set and s >= cap (T4 = Tcap, no padding) are unchanged.
+Known answers (results/smoke/known97pg2.json, log E-0097-known-pg5.log; exec_4 answers re-run on the patched code in results/smoke/known97pg.json, log E-0097-known-pg6.log; the exec_4 file kept as known97pg_exec4.json):
+| known answer | expected | actual | result |
+|---|---|---|---|
+| s = 512, 8 items, cap 2,048, B 8: first s generated tokens and per-step max logits equal uniform KV4 | identical | identical 8 / 8; first differing token (after the switch) at 542, 545, 576, 595, 547, 772, 555, 535 | PASS |
+| s = 1,024 (same) | identical | identical 8 / 8; first differing token 1,073, 1,149, 1,061, 1,157, 1,038, 1,049, 1,043, 1,140 | PASS |
+| (a) stored K / V after the switch vs fake quantizer | 0 differing values | 16 / 16 pairs, k_diff 0, v_diff 0 | PASS |
+| (b) s = cap: tokens + max logits identical to uniform KV4, 8 items | identical | identical 8 / 8 | PASS |
+| (c) B 1 vs B 16, s = 512, 8 items | identical | identical 8 / 8 | PASS |
+Memory numbers of exec_4 (results/mem/mem97pg.json) unchanged (allocation is the same). Arm 6 not run on MATH items; tier fit of s not chosen.
+
+### exec_5 Calls / Cleanup
+- 2026-12-11 · exec_5: arm-4 scoring (E-0097-long-smoke, -long-s0 GPU 1, -long-s1 GPU 3), arm-6 pre-switch test (E-0097-known-pg5) and exec_4 answers re-run (E-0097-known-pg6), GPU 1 · files: code/long97.py, long97_summ.py, known97pg2.py, engine97pg.py (edited: Tref padding), results/scores/long_dnll*.json, results/smoke/known97pg.json (overwritten by the rerun), known97pg2.json, known97pg_exec4.json (copy of the exec_4 file), results/logs/E-0097-{long-*,known-pg5,known-pg6}.log, jobs.jsonl, report.md; nothing outside the experiment folder except /SSD/actquant_rloop/E-0097/long/ (raw shard rows, 748 KB).
+- Deleted: code/__pycache__, the one-trace smoke rows. Left on purpose: /SSD/actquant_rloop/E-0097/long/ (per-trace quarters and short means used by nothing else yet), all logs. No process of mine is running.

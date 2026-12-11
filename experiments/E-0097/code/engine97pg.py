@@ -22,6 +22,7 @@ class PKLayerPG97(E.PKLayer97):
     def __init__(s, nkv, D, T4, Tcap, dev, phase, two=True):
         super().__init__(nkv, D, T4, 4, 4, dev)
         s.phase = phase; s.T4 = T4; s.TcapFull = Tcap; s.b2 = None
+        s.Tref = Tcap if two else T4      # exec_5: the 4-bit set's softmax / split-sum run at the uniform engine's Tcap shape (zero / -inf padded), so phase 0 == uniform KV4 bitwise
         if two:
             s.b2 = E.PKLayer97(nkv, D, Tcap, 2, 2, dev); s.b2.wk = s.wk; s.b2.wv = s.wv      # one ring
 
@@ -95,14 +96,18 @@ class EnginePG97(E.EnginePKQ97):
         qf = qr.reshape(-1, D).contiguous()
         sc = Q.qk3(qf, Ly.kc, Ly.kx, Ly.km, scaling, R_) if Ly.bk == 3 else HP.H_ext().qk_packed(qf, Ly.kc, Ly.kx, Ly.km, Ly.bk, G, float(scaling))
         sc = torch.where((ar[None] < done[:, None])[:, None], sc.view(MF, Hh, -1), float('-inf')).view(MF * Hh, -1)
+        Tf = getattr(Ly, 'Tref', Ly.Tcap)
+        if Tf > Ly.Tcap: sc = torch.cat([sc, torch.full((sc.shape[0], Tf - Ly.Tcap), float('-inf'), device=sc.device, dtype=sc.dtype)], -1)
         ws = (qr.view(MF, nkv, R_, D) @ Ly.wk.float().transpose(-1, -2)) * scaling
         j = torch.arange(W, device=q.device)
         wvalid = ((j[None] - done[:, None]) % W) <= (lens - done)[:, None]
         ws = torch.where(wvalid[:, None, None], ws, float('-inf')).reshape(MF * Hh, W)
         P = torch.softmax(torch.cat([sc, ws], -1), -1)
-        o = (Q.pv3(P, Ly.vc, Ly.vx, Ly.vm, R_, Ly.Tcap // SPLIT_T) if Ly.bv == 3 else
-             HP.H_ext().pv_packed(P, Ly.vc, Ly.vx, Ly.vm, Ly.bv, G, Ly.Tcap // SPLIT_T)).sum(0)
-        return o.view(MF, nkv, R_, D) + P[:, Ly.Tcap:].reshape(MF, nkv, R_, W) @ Ly.wv.float()
+        part = (Q.pv3(P, Ly.vc, Ly.vx, Ly.vm, R_, Ly.Tcap // SPLIT_T) if Ly.bv == 3 else
+                HP.H_ext().pv_packed(P, Ly.vc, Ly.vx, Ly.vm, Ly.bv, G, Ly.Tcap // SPLIT_T))
+        if Tf > Ly.Tcap: part = torch.cat([part, torch.zeros((Tf // SPLIT_T - part.shape[0],) + tuple(part.shape[1:]), device=part.device, dtype=part.dtype)], 0)
+        o = part.sum(0)
+        return o.view(MF, nkv, R_, D) + P[:, Tf:].reshape(MF, nkv, R_, W) @ Ly.wv.float()
 
     def attend(s, module, q, k, v, scaling):
         sl = s._cur_slice; Ly = sl.cache.layers[module.layer_idx]; lens = s._cur_lens; done = s._cur_done
