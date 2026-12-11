@@ -22,3 +22,4 @@
 {"run_id": "E-0098-A0-e90", "event": "note", "note": "reconcile end line is wrong: it read the EXIT 143 of the shared log written when the chain bash was killed; python 760581 still runs -> tracked as E-0098-A0-e90b with the rows file as its log"}
 {"run_id": "E-0098-A0-e90b", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T09:13:39+00:00", "where": "local:gpu6", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/E-0098/raw/A0_w4fp_e90.jsonl", "cmd": "adopted orphan run97m.py --arm w4fp --sel all --tag _e90", "code_rev": "778f835d1e59e3f2", "status": "running", "supersedes": "E-0098-A0-e90"}
 {"run_id": "E-0098-A0-e90b", "event": "submitted", "pid": 760581, "host": "163f1ef530de"}
+{"run_id": "E-0098-freeze", "event": "note", "note": "09:56 not stalled: KVTuner search writes results/freeze/search_a2.jsonl (48/150 configs in 53 min); log quiet by design"}
