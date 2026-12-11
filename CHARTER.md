@@ -128,7 +128,7 @@ A frozen procedure (benchmark-free not required since §2a 2026-12-09) (metric a
 Results are reported per task with tokens and logits. A mechanism supported by an audited experiment, together with a PoC that passes its preregistered criterion, closes the charter's first phase.
 
 ## 8. Direction-level kill criteria
-- Or: a metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
+- A metric-free uniform sample shows no knapsack-beating config at either target, AND no supported mechanism explains the knapsack's win. The direction then pivots to the search SPACE.
 
 ## 9. Human checkpoints
 - Blocking:
