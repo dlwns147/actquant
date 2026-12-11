@@ -209,3 +209,4 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [K t8192] step 18000 912s finished 5/32
   [K t8192] step 18500 938s finished 5/32
   [K t8192] step 19000 963s finished 5/32
+  [K t8192] step 19500 988s finished 5/32
