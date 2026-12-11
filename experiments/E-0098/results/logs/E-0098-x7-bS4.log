@@ -7,3 +7,26 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+A1e97 B 16 16 Tmax 34304 136s 121 tok/s peak 11.2 GiB slice_kv 6.44 identical to B 16: tokens 8/8, top-2 logits 8/8
+A1e97 B 16s 16 Tmax 2560 50s 328 tok/s peak 13.3 GiB slice_kv 0.62 identical to B 16: tokens 8/8, top-2 logits 8/8
+DONE
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 85/426 [00:00<00:00, 825.48it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:00, 809.96it/s]Loading weights:  59%|█████▊    | 250/426 [00:00<00:00, 809.19it/s]Loading weights:  78%|███████▊  | 332/426 [00:00<00:00, 801.66it/s]Loading weights:  98%|█████████▊| 416/426 [00:00<00:00, 810.66it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 812.04it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+U2 B 16 16 Tmax 34304 74s 222 tok/s peak 11.2 GiB slice_kv 6.44 identical to B 16: tokens 8/8, top-2 logits 8/8
+DONE
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:00, 799.42it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:00, 783.97it/s]Loading weights:  58%|█████▊    | 248/426 [00:00<00:00, 805.39it/s]Loading weights:  78%|███████▊  | 331/426 [00:00<00:00, 811.64it/s]Loading weights:  97%|█████████▋| 415/426 [00:00<00:00, 793.24it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 817.44it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.

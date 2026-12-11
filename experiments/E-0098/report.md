@@ -259,3 +259,66 @@ Code hash: 363da3c868ce7a4c.
 
 ## Cleanup (exec_5)
 Deleted: this call's scratchpad files (file manifests, < 1 MB); the ssh control connection was closed. Job containers are removed at job end. Kept: the copied assets (delete when E-0098 and its audit are done; search_tf5/save may be unneeded, but the smokes ran with it present), empty mount points under actquant_rloop/{work,models}, E-0091/triton (kernel cache).
+
+## exec_7 (2026-12-11): packed generation paths — A3, S2, S3, S4 built; A6 and S1 not; Tmax dependence fixed
+status (exec_7): **tests partly pending** (jobs E-0098-x7-bA3 / bS2 / bS3 / bS4 / smk). No full run launched, no verdict score computed. Code hash `10cb4241ebe4ff30`. The generic rules name E-0086; only E-0098 was written.
+
+### exec_6 jobs
+- batch-pk2 (done), packed A1 and A4, 8 items x 600 tokens: B 1 / 16 / 192 identical (8/8 tokens and top-2 logits). Buffers short (Tmax 2,048) vs full (34,304): **0/8 identical**; first logit difference at step 1-11, first token difference at step 62-409.
+- Cause: QK scores bitwise equal; softmax P is the first differing op (its length is Tcap + 64), then the value split-sum (2 vs 34 splits). The 4 probed calls differed in fp32 only (0 BF16 values), so the flips are rare BF16 roundings.
+- fla (done): flash-linear-attention 0.6.1 gives no speed gain (decode GDN 0.942 vs 0.943 ms per layer-step; chunk 2.37 vs 2.32 ms per layer per trace) and is not bitwise (max |dlogp| 0.229 chunk, 0.134 decode; mean 0.005-0.010). causal-conv1d: pip rc 0 and installed in the throw-away dir; the run's version record shows it as None, so whether it was used is not established.
+- unit2 (fake-path unit test of gen98) was still running at hand-over; left alone. With my four jobs this made 5 running, one over the brief's 4.
+
+### Tmax fix
+- code/engine97.py and code/engine97pg.py (E-0098's copies; they were identical to E-0097's, which are untouched): softmax length and split count are fixed at max(34,816, Tcap).
+- engine97 A1, 8 x 1,024, B 16: short vs full buffers 8/8 tokens and top-2 logits identical. Full-buffer tokens equal exec_6's (8/8 over 600), so production-length output is unchanged.
+- Not retested: A4 (engine97pg) short vs full. Tmax above 34,816 (longer prompts) changes the length again: keep one item set per comparison at one Tmax.
+
+### Packed paths (code/packed98.py; tests code/test_packed98.py; results/exec_7/)
+| row | stored form | stored == fake (2 items x 700; state rows 1 item) | B 1 vs max B |
+|---|---|---|---|
+| A3 PM-KVQ | per-slot byte arena per layer and role, laid out for the current stage (16 raw BF16 / 8 / 4 / 2 + BF16 max, min); requantized at stage changes | stage ends / 40 so all stages run. First run: bitwise on 2/2. After the capacity change: 1/2 bitwise, 1/2 max abs diff 4.8e-7 | pending |
+| S3 GGA@44 | per head 2/4/6/8-bit codes + fp16 row / column factors, pivot heads fp16 | 0 mismatched values | pending |
+| S2 GGA+PW | as S3 for O; queue FP8 e4m3 + fp32 scale | 0 mismatched (state and queue) | pending |
+| S4 HybridQuant (6 bit, no EF) | 6-bit codes + fp32 scale and zero per 128 | 0 mismatched | pending |
+- The A3 4.8e-7 gap is one BF16 ulp at a value near 1e-4. Which width causes it, and how many values differ, is **not yet measured** (code/ulp98.py, in job smk). Until then A3 is not claimed bitwise.
+- Arena engine with uniform KV2 vs engine97 A1: 8/8 identical tokens over 1,024 (B 16).
+- State is held only packed between steps; one layer at a time is decoded to fp32 for its forward.
+- KV for the state rows is any static or chain A pairing. The S picks are not frozen here, so the tests used U3. An A6 pairing and HybridQuant error feedback have no packed path (both assert).
+- A3 requantizes in the rotated basis, as the calibration scorer and gen98 do. engine97pg (A4) unrotates and re-rotates at its switch; this call did not compare A4's stored values with the scorer.
+
+### Memory
+| row | allocated layout (per sequence) | formula |
+|---|---|---|
+| A3 | KV at B 16: 3.753 GiB (arena + ring) | 3.750 GiB; KV budget 3.828 GiB |
+| S2 | state 9,088,000 B | 5.778 bit/value = 9.09 MB |
+| S3 | state 7,465,984 B | 4.747 bit/value = 7.47 MB |
+| S4 | state 10,223,616 B | 6 bit + 0.5 bit side data = 10.22 MB (compare with the hq_cells charge before ranking) |
+| fp32 state | 50,331,648 B | |
+- Measured whole-engine peak and tokens/s at max batch: **pending** (peak_gib, tok_per_s, slice_kv_gib in results/exec_7/batch_<case>_Bmax.json). The engine allocates slots in 32s, so a B 16 tier reading needs the allocation halved or a MF 16 run.
+- Reference speeds from this call (B 16, 8 items, full buffers, includes prefill): engine97 121 tok/s, arena U2 222 tok/s. Single sequential runs in one job (the first includes kernel warm-up): not a speed comparison.
+
+## exec_7 infeasible
+- **A6 SealKV (frozen pick K 3 / V 3)**: the frozen row was scored with the simulation codec (fp32 std per token and head, fp32 rotated mean of D values per 16-token block). A packed layout that reproduces it needs 5.578 GiB of KV at B 16, against the 3.828 GiB budget. The 3.690 GiB charged to the row assumes the paper's layout (BF16 scales, INT4 block means), which gives different values; the repo's served codec for it is K 4, D 128 only. So the choice is exact-but-over-tier or a different codec that has to be re-scored: a PI decision. No fake substitute built. gen98.py's A6 stays an oracle only.
+- **S1 PACE48 (not built)**: its codec rounds the state every 8 decode positions and keeps it fp32 in between. An exact packed form has to hold the boundary state plus the int8 k/v buffer (with the other update terms) and replay up to 7 steps per token. That replay path does not exist; it is a build task, not a proven impossibility.
+
+### Launch commands (not run; first require job smk to pass and the B 1 vs max-B lines to read 8/8)
+```
+cd experiments/E-0098; G='$E98/code/packed98.py'
+for R in A3 S2_GGA_PW S3_GGA44 S4_HybridQuant; do
+  J='$E98/results/freeze_gs15/rows.json'      # S rows: the real S freeze rows.json (not in this folder yet; tiny / smoke picks are not valid)
+  bash code/sjob.sh E-0098-gen-$R-e90 rtx "python -u $G --row $R --rows-json $J --out \$E98/results/rows_gen/e90 --sel all"
+  bash code/sjob.sh E-0098-gen-$R-new200 rtx "python -u $G --row $R --rows-json $J --out \$E98/results/rows_gen/new200 --sel all --items \$E97/results/items/new200.json"
+done      # at most 4 at once; --B 0 (default) = largest multiple of 32 that fits, capped at the item count
+```
+
+### To finish
+1. `python3 code/cmp_x7.py` once the four b* jobs end: each row's "Bmax vs B1" must read 8/8.
+2. results/logs/E-0098-x7-smk.log: the ulp counts per width and the two launcher smokes (A3, S4).
+
+## Calls (exec_7)
+- 2026-12-11: collected exec_6's batch and fla jobs; fixed Tmax dependence; wrote and tested packed paths. Changed code/engine97.py, code/engine97pg.py; added code/packed98.py, code/test_packed98.py, code/ulp98.py, code/cmp_x7.py; results/exec_7/; jobs.jsonl lines for E-0098-x7-*. Nothing outside E-0098 changed. Foreground waits ran to about 35 minutes, over the 20-minute guide.
+
+## Cleanup (exec_7)
+- Deleted: two comparison scripts in the session scratchpad (a few KB). Nothing created on gs15 or under /data-store1.
+- Left on purpose: results/exec_7/ and results/logs/E-0098-x7-* (cited; still being written), exec_6's files.

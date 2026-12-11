@@ -27,3 +27,36 @@ hybrid_fp {'engine': 'hyb93b-fp', 'attn': 'sdpa', 'load_s': 3.762183427810669, '
 [e93h] calls 7500 298s
 [e93h] calls 8000 319s
 [e93h] calls 8500 339s
+[e93h] calls 9000 360s
+[e93h] calls 9500 380s
+[e93h] calls 10000 400s
+BLOCK {"model": "hybrid", "arm": "fp", "block": "lo_think", "B": 16, "n": 16, "sec": 409.226037979126, "sec_answer": 0.09882521629333496, "tokens": 157294, "peak_gib": 21.329373359680176, "kv_packed_bytes": null, "engine": "hyb93b-fp", "attn": "sdpa", "load_s": 3.762183427810669, "model_gib": 7.83384895324707, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e93h] calls 500 29s
+[e93h] calls 1000 44s
+[e93h] calls 1500 60s
+[e93h] calls 2000 76s
+[e93h] calls 2500 92s
+[e93h] calls 3000 108s
+[e93h] calls 3500 123s
+[e93h] calls 4000 137s
+[e93h] calls 4500 152s
+[e93h] calls 5000 167s
+[e93h] calls 5500 182s
+[e93h] calls 6000 197s
+[e93h] calls 6500 211s
+[e93h] calls 7000 226s
+[e93h] calls 7500 240s
+[e93h] calls 8000 254s
+[e93h] calls 8500 268s
+[e93h] calls 9000 283s
+BLOCK {"model": "hybrid", "arm": "fp", "block": "lo_proc", "B": 16, "n": 16, "sec": 289.27748799324036, "sec_answer": 0.05969572067260742, "tokens": 92283, "peak_gib": 27.09044313430786, "kv_packed_bytes": null, "engine": "hyb93b-fp", "attn": "sdpa", "load_s": 3.762183427810669, "model_gib": 7.83384895324707, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+[e93h] calls 500 78s
+[e93h] calls 1000 98s
+[e93h] calls 1500 116s
+[e93h] calls 2000 130s
+[e93h] calls 2500 143s
+[e93h] calls 3000 156s
+BLOCK {"model": "hybrid", "arm": "fp", "block": "li", "B": 16, "n": 16, "sec": 159.5110330581665, "sec_answer": 0.9228663444519043, "tokens": 11555, "peak_gib": 84.73569250106812, "kv_packed_bytes": null, "engine": "hyb93b-fp", "attn": "sdpa", "load_s": 3.762183427810669, "model_gib": 7.83384895324707, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+EXIT 0 1796997654
