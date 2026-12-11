@@ -41,3 +41,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - (12-10 21:35 KST) lesson: E-0080 had already built a packed hybrid path (packed80) but E-0090 and E-0093 call 4 briefs did not name it, so the hybrid table ran on the slow fake HF path. Before any engine / eval brief, list the project's existing kernels for that model (outcomes.jsonl 'packed') and name them in the brief.
 - (12-10 18:50 UTC) kit upgraded to 78d8888: goal ids G-1..G-29 (process/goal_sources.md) are 1-2 digits; graveyard attempts stay G-0001 (4 digits): do not confuse.
 - Splitting a job by killing its chain bash leaves the shared log with an EXIT stamp: reconcile then ends the adopted orphan. Give the adopted run_id a log nothing else writes (e.g. its rows file). (12-11)
+- 12-11: gs15 job split pattern (kill chain bash, adopt python with its rows file as log, launch the second half on a free GPU) worked for E-0098 A0 and E-0097 arm 3.
