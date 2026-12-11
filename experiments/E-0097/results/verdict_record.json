@@ -1,0 +1,72 @@
+{
+ "rule": "REPLACE = (knap_long - knap) >= .05 and lo95 > 0 and Bonferroni-3 lo(knap_long - rival) > -.03 for uniform, grid, progressive; LOSS = hi95(knap_long - knap) < .05; else UNRESOLVED",
+ "label": "LOSS",
+ "primary": {
+  "n": 400,
+  "diff": 0.0,
+  "lo95": -0.0375,
+  "hi95": 0.0375,
+  "lo_bonf": -0.0475,
+  "hi_bonf": 0.045,
+  "a_only": 30,
+  "b_only": 30,
+  "both": 257,
+  "neither": 83
+ },
+ "rivals": {
+  "T/uniform": {
+   "n": 400,
+   "diff": 0.0575,
+   "lo95": 0.014937500000000057,
+   "hi95": 0.1,
+   "lo_bonf": 0.005,
+   "hi_bonf": 0.11,
+   "a_only": 52,
+   "b_only": 29,
+   "both": 235,
+   "neither": 84
+  },
+  "T/grid": {
+   "n": 400,
+   "diff": -0.005,
+   "lo95": -0.045,
+   "hi95": 0.0325,
+   "lo_bonf": -0.055,
+   "hi_bonf": 0.0425,
+   "a_only": 31,
+   "b_only": 33,
+   "both": 256,
+   "neither": 80
+  },
+  "T/progressive": {
+   "n": 400,
+   "diff": 0.015,
+   "lo95": -0.025,
+   "hi95": 0.055,
+   "lo_bonf": -0.035,
+   "hi_bonf": 0.0625,
+   "a_only": 36,
+   "b_only": 30,
+   "both": 251,
+   "neither": 83
+  }
+ },
+ "non_inferior": {
+  "T/uniform": true,
+  "T/grid": false,
+  "T/progressive": false
+ },
+ "mechanism_C_knap_to_knap_long": {
+  "correct->correct": 257,
+  "correct->capped": 28,
+  "capped->correct": 29,
+  "capped->capped": 59,
+  "finished_wrong->capped": 5,
+  "correct->finished_wrong": 2,
+  "finished_wrong->finished_wrong": 16,
+  "capped->finished_wrong": 3,
+  "finished_wrong->correct": 1
+ },
+ "smoke_units_per_part": 0,
+ "analyzer_sha256": "09232773f524cf7690860126cf3368c7dc1deaddfcd949e7441d85fea2667313"
+}

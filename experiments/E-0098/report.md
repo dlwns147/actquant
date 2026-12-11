@@ -322,3 +322,29 @@ done      # at most 4 at once; --B 0 (default) = largest multiple of 32 that fit
 ## Cleanup (exec_7)
 - Deleted: two comparison scripts in the session scratchpad (a few KB). Nothing created on gs15 or under /data-store1.
 - Left on purpose: results/exec_7/ and results/logs/E-0098-x7-* (cited; still being written), exec_6's files.
+
+## exec_8 (2026-12-11 UTC, gs15 clock): S2 / S4 sharded over idle gs15 GPUs — shards running
+status (exec_8): **running** (E-0098-s2-shard0/1/2 on GPUs 0/3/6, E-0098-s4-shard0 on GPU 7). The brief's generic rules name E-0086; only E-0098 was touched.
+
+**PI action needed to get any speed-up:** the running freeze98.py reads its cache once at start, so the main S2 / S4 jobs will recompute every batch the shards finish. The shards save wall time only if the main job is stopped once coverage is complete. I did not touch the main processes.
+1. Check (read-only, inside aqrl_main, in the gs15 E-0098 folder): `python3 code/merge98s.py s2 --status` (and `s4`). Full coverage = unique 288 of 288 (S2), 624 of 624 (S4); the shards of that stage have then ended or are skipping.
+2. At full coverage, stop that stage's main python only (its wrapper writes the end line): `docker exec aqrl_main kill 871636` (S2), `docker exec aqrl_main kill 871744` (S4). Confirm the PID still is that `freeze98.py --rows s2|s4` first. The main end line will read failed, rc 143.
+3. Merge (refuses until the main run and all its shards have end lines; a key with two values is an error, nothing written; keeps `.premerge`): `python3 code/merge98s.py s2`, `python3 code/merge98s.py s4`.
+4. Then write the S rows (the shards write no rows.json): rerun the main command of that stage through job.sh with a new run id, e.g. `python $E98/code/freeze98.py --rows s2 --batch-rows 16 --merge $E98/results/freeze,$E98/results/freeze_a6 --out $E98/results/freeze_s2` and `... --rows s4 --batch-rows 16 --out $E98/results/freeze_s4`. All keys are cached, so it only loads the model and applies the rule. Then stage 4 as in calib_freeze.sh.
+Without step 2, wait for the main jobs to end and do 3 (the duplicates then serve as a full cross-check) and 4 is not needed.
+
+### Files
+- code/freeze98s.py (new, sha256 09fa288f381c4f23): copy of freeze98.py with `--shard k/n` and `--check`. Batches come from the full job list, so they are **the same 16-row batches as the main run's** (S2 18, S4 3 fp32 + 36 HQ; the script asserts the main cache is a union of whole planned batches). Own batches highest index first; skips a batch already present in state_scores*.jsonl (re-read before each); writes only `<out>/state_scores.shard<k>.jsonl`.
+- code/merge98s.py (new, aa3f2cebcb449268). freeze98.py, state98.py, score98.py unchanged.
+
+### Invariance check (results/smoke/exec8/smoke.md)
+Batched vs alone bitwise equal: S2 2/2 rows, S4 3/3, plus one S4 row of 20,876 tokens against the main run's own value. Across processes / GPUs 16/16 (S2), 16/16 (S4), 3/3 (vs the stage-3s smoke). No S2 row was compared with a main-S2 value.
+
+### Progress at launch + ~10 min
+S2 80/288 unique (main 64, shard2 16); S4 320/624 (main 224, shard0 96). No errors in the shard logs. Rough S2 estimate from the main run's step time: ~2 h to full coverage, against ~4 h for the main job alone. S3 not sharded (not in the brief); it ended during this call (done, rc 0, 288 rows, rows.json written), so GPU 4 is free. GPU 1 became free during the call; not assigned, not used.
+
+## Calls (exec_8)
+- 2026-12-11 exec_8: sharded S2 / S4. Created code/{freeze98s,merge98s}.py (both checkouts), results/smoke/exec8/smoke.md and {inv_s2,inv_s4,inv_s4_main}.json (jsons also on gs15), results/logs/E-0098-x8-inv-*.log; appended jobs.jsonl (17 lines copied from gs15) and report.md. Nothing outside experiments/E-0098.
+
+## Cleanup (exec_8)
+Deleted: results/tmp (3 small scratch files, this call's). Left: the four shard jobs and their logs / shard files on gs15 (running; pull after they end), results/smoke/exec8. The three check jobs have ended. state_scores.jsonl.premerge will appear at merge time (delete after the freeze).

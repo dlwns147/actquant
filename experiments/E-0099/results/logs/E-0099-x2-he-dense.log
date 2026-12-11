@@ -63,3 +63,7 @@ QEFT CUDA kernel extension is not installed.
 dense_kv2_a100 {'model': 'dense', 'arm': 'kv2', 'tag': 'a100', 'attn': 'sdpa', 'load_s': 11.552788496017456, 'model_gib': 5.742962837219238, 'total_gib': 79.2724609375, 'gpu': 'NVIDIA A100-SXM4-80GB'}
 REC {"kind": "block", "block": "he_rag", "B": 16, "maxB_li": 32, "n": 16, "sec": 96.82460403442383, "sec_answer": 0.03459954261779785, "tokens": 47, "peak_gib": 43.45231246948242}
 MISSING items he_nlu
+REC {"kind": "block", "block": "he_rricl", "B": 14, "maxB_li": 32, "n": 14, "sec": 98.36579060554504, "sec_answer": 0.019284725189208984, "tokens": 1229, "peak_gib": 43.11466121673584}
+MISSING items he_narrativeqa
+REC {"kind": "block", "block": "he_qa", "B": 10, "maxB_li": 32, "n": 10, "sec": 65.10270166397095, "sec_answer": 0.003260374069213867, "tokens": 31, "peak_gib": 42.85477638244629}
+EXIT 0 1797008001

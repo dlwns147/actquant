@@ -1,0 +1,15 @@
+{
+ "state": "HQ",
+ "batch_rows": 16,
+ "n_batches": 36,
+ "rows": [
+  {
+   "key": "HQ|mathtrain|3871|21053|87694950b7b6",
+   "decode_tokens": 20876,
+   "main_batched": 0.11634613601484267,
+   "alone": 0.11634613601484267,
+   "equal": true,
+   "sec_alone": 241.50180578231812
+  }
+ ]
+}

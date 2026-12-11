@@ -1,0 +1,95 @@
+{
+ "rows": {
+  "T/fp/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/fp/new200": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/uniform/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/uniform/new200": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/knap/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/knap/new200": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/grid/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/grid/new200": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/knap_long/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/knap_long/new200": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/progressive/e90": {
+   "rows": 200,
+   "missing": 0
+  },
+  "T/progressive/new200": {
+   "rows": 200,
+   "missing": 0
+  }
+ },
+ "short": {},
+ "problems": {},
+ "B": {
+  "T/fp": [
+   32
+  ],
+  "T/uniform": [
+   96,
+   192
+  ],
+  "T/knap": [
+   192
+  ],
+  "T/grid": [
+   192
+  ],
+  "T/knap_long": [
+   192
+  ],
+  "T/progressive": [
+   192
+  ]
+ },
+ "engines": {
+  "T/fp": [
+   "e96-fp"
+  ],
+  "T/uniform": [
+   "e96-kv2"
+  ],
+  "T/knap": [
+   "e96-pick"
+  ],
+  "T/grid": [
+   "e96-pick"
+  ],
+  "T/knap_long": [
+   "e96-pick"
+  ],
+  "T/progressive": [
+   "e96-pg"
+  ]
+ }
+}

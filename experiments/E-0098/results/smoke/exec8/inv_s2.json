@@ -1,0 +1,46 @@
+{
+ "state": "S2_GGA_PW",
+ "batch_rows": 16,
+ "n_batches": 18,
+ "rows": [
+  {
+   "key": "S2_GGA_PW|mathtrain|6429|1749|7d364804c99d",
+   "pos_in_batch": 15,
+   "decode_tokens": 1689,
+   "batched": 0.012443714370332783,
+   "alone": 0.012443714370332783,
+   "equal": true,
+   "sec_alone": 163.23189783096313
+  },
+  {
+   "key": "S2_GGA_PW|mathtrain|3199|2546|583faa1a45b8",
+   "pos_in_batch": 0,
+   "decode_tokens": 2510,
+   "batched": 0.01101314300106263,
+   "alone": 0.01101314300106263,
+   "equal": true,
+   "sec_alone": 240.53403997421265
+  }
+ ],
+ "batch_index": 17,
+ "batch_size": 16,
+ "sec_batch": 267.2325921058655,
+ "batched": {
+  "S2_GGA_PW|mathtrain|3199|2546|583faa1a45b8": 0.01101314300106263,
+  "S2_GGA_PW|mathtrain|3199|2546|a5492dfc94f7": 0.007150857809980676,
+  "S2_GGA_PW|mathtrain|3199|2546|5c56f05525c6": 0.014279146646776219,
+  "S2_GGA_PW|mathtrain|3199|2546|7d364804c99d": 0.009376075781838255,
+  "S2_GGA_PW|mathtrain|1331|2047|cda8099bdaf5": 0.007924924058756172,
+  "S2_GGA_PW|mathtrain|1331|2047|cae6144e0cc5": 0.018685025178563814,
+  "S2_GGA_PW|mathtrain|1331|2047|583faa1a45b8": 0.007021947163219834,
+  "S2_GGA_PW|mathtrain|1331|2047|d5966fbdef45": 0.008180628242866698,
+  "S2_GGA_PW|mathtrain|1331|2047|5c56f05525c6": 0.011041848192530969,
+  "S2_GGA_PW|mathtrain|1331|2047|7d364804c99d": 0.011988149708764991,
+  "S2_GGA_PW|mathtrain|6429|1749|cda8099bdaf5": 0.011791078086570306,
+  "S2_GGA_PW|mathtrain|6429|1749|cae6144e0cc5": 0.013629021085135274,
+  "S2_GGA_PW|mathtrain|6429|1749|583faa1a45b8": 0.011534101537575378,
+  "S2_GGA_PW|mathtrain|6429|1749|f5a7f0447d17": 0.013320063302921525,
+  "S2_GGA_PW|mathtrain|6429|1749|5c56f05525c6": 0.012195032539932541,
+  "S2_GGA_PW|mathtrain|6429|1749|7d364804c99d": 0.012443714370332783
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "rule": "REPLACE = (knap_long - knap) >= .05 and lo95 > 0 and Bonferroni-3 lo(knap_long - rival) > -.03 for uniform, grid, progressive; LOSS = hi95(knap_long - knap) < .05; else UNRESOLVED",
+ "label": "LOSS",
+ "primary": {
+  "n": 4,
+  "diff": -0.25,
+  "lo95": -0.75,
+  "hi95": 0.0,
+  "lo_bonf": -0.75,
+  "hi_bonf": 0.0,
+  "a_only": 0,
+  "b_only": 1,
+  "both": 3,
+  "neither": 0
+ },
+ "rivals": {
+  "T/uniform": {
+   "n": 4,
+   "diff": -0.25,
+   "lo95": -0.75,
+   "hi95": 0.0,
+   "lo_bonf": -0.75,
+   "hi_bonf": 0.0,
+   "a_only": 0,
+   "b_only": 1,
+   "both": 3,
+   "neither": 0
+  },
+  "T/grid": {
+   "n": 4,
+   "diff": -0.25,
+   "lo95": -0.75,
+   "hi95": 0.0,
+   "lo_bonf": -0.75,
+   "hi_bonf": 0.0,
+   "a_only": 0,
+   "b_only": 1,
+   "both": 3,
+   "neither": 0
+  },
+  "T/progressive": {
+   "n": 4,
+   "diff": -0.25,
+   "lo95": -0.75,
+   "hi95": 0.0,
+   "lo_bonf": -0.75,
+   "hi_bonf": 0.0,
+   "a_only": 0,
+   "b_only": 1,
+   "both": 3,
+   "neither": 0
+  }
+ },
+ "non_inferior": {
+  "T/uniform": false,
+  "T/grid": false,
+  "T/progressive": false
+ },
+ "mechanism_C_knap_to_knap_long": {
+  "correct->capped": 1,
+  "correct->correct": 3
+ },
+ "smoke_units_per_part": 2,
+ "analyzer_sha256": "09232773f524cf7690860126cf3368c7dc1deaddfcd949e7441d85fea2667313"
+}

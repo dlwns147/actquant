@@ -146,3 +146,6 @@
 {"run_id": "E-0099-x2-he-dense", "event": "started", "node": "n117", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
 {"run_id": "E-0099-x2-he-hybrid", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0099-x2-he-hybrid", "event": "end", "status": "done", "rc": 0, "start": 1797006632, "end": 1797007315}
+{"run_id": "E-0099-x2-he-dense", "event": "end", "status": "done", "rc": 0, "start": 1797006476, "end": 1797008001}
+{"run_id": "E-0099-x2-post", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0099-x2-post", "event": "end", "status": "done", "rc": 0, "start": 1797008001, "end": 1797008033}

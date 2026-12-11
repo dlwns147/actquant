@@ -3,6 +3,7 @@
 Updated: 2026-12-10 11:35
 
 ## Now
+- E-0098 S3 DONE 01:55; S2 / S4 sharded (exec_8; shards GPUs 0/3/6/7): at full coverage (`python3 code/merge98s.py s2|s4 --status` in gs15 E-0098) kill main pid 871636 (S2) / 871744 (S4) after checking args, then merge98s.py + rerun the stage command for rows.json (report '## exec_8').
 - E-0097 all arms ENDED 12-12 01:51 (gs15); exec_8 finalize + score.py running, then audit.
 - Lanes 12-11 23:3x: gs15 8/8 (E-0097 arms new200; E-0098 S1 DONE 12-12 00:21 (288 rows), S2-S4 running; GPU 7 free: reserved for E-0100 once locked). Slurm: A100/H200 2/4 (E-0099 throughput), RTXPro6000 3/4 (E-0098 x7 tests, E-0099 hybrid kv3, E-0100 exec_1 next), ZT 0/4: no gated dense work until E-0099 locks; next scout batch (dense gaps 1-3, hybrid 4-5) after the E-0098 table, machine call slots 6/6 busy at times.
 - E-0099 (D-066) review_1 ok_to_lock false (7 blocking: KEEP rule must use B4-B2 gap, no forced fallback, partial-credit scores, LooGLE format, length/budget feasibility, cap decomposition, cost); user task choice 12-11 (long out: MATH, LCB v6, ZebraLogic, countdown 8k, travel 8k, path 2k; long in: LongBench v2 CoT + RULER-hard 32K only, D-068); exec_1 probes (manifest, scorers, throughput) running, then prereg rewrite + review_2. Was: suite screen beyond MATH, dense + hybrid, long input (html_to_tsv 2k, LongBench v2 CoT, LooGLE) vs long output (LongProc path/travel/countdown/tom, LiveCodeBench v6, ZebraLogic, AIME25), arms FP/KV4/KV3/KV2/prog at W4, n 100; dense on Slurm 80GB+.

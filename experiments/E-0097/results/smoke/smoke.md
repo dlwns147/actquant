@@ -12,3 +12,9 @@ Attention layers [3, 7, 11, 15, 19, 23, 27, 31]. Mixed config: K widths [4, 2, 3
 
 Known-answer contrast (scorer): the K width contrast on layer 3, width 2, mean over the 4 traces: dNLL_tf 0.00090, dNLL_decode 0.00128; V width 4 on layer 31: -0.00010 / 0.00023. Same sign and size by both routes; width 2 > width 4 as the formula predicts. (No registered win/kill difference exists at this call.)
 Note: a first run of test (d) had a harness bug (the driver used item 0's choose for every row; max diff 0.0024, fp TF-vs-decode mean abs lp 0.5-0.67 on rows 1-3). Fixed in test97.py (per-item dispatch); old output kept as test97_harness_bug.json.
+
+## exec_8: finalize smoke (production scorer, 2 items per part = 4 units per arm)
+- code hash 5bac8bd232bd5e24 (all of code/). `bash code/finalize.sh --smoke 2`; `python3 scripts/score.py experiments/E-0097 --results results/smoke`: verdict hold, problems [], units_short {'acc/T/knap_long': 4, 'acc/T/knap': 4} (expected for a smoke); win value -0.25 not met n {'T/knap_long': 4, 'T/knap': 4}; kill value -0.25 met n {'T/knap_long': 4, 'T/knap': 4}.
+- Sanity (expected / actual / tolerance): E-0090-200 fp accuracy 87.5 (E-0096 report) / 87.5 / 0.
+- Known-answer contrast: fp - uniform KV2 on E-0090's 200 = +22.5 points (PI re-score, decisions Q-045) / +22.5 (from the full run's metrics.json) / 0. Sign: positive, as group - rival predicts.
+- Decision-rule function: 4 synthetic interval cases asserted inside finalize97.py (REPLACE, UNRESOLVED by non-inferiority, LOSS, UNRESOLVED), all pass.

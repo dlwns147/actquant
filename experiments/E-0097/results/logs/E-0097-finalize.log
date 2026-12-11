@@ -1,0 +1,1 @@
+{"n": 400, "diff": 0.0, "lo95": -0.0375, "hi95": 0.0375, "lo_bonf": -0.0475, "hi_bonf": 0.045, "a_only": 30, "b_only": 30, "both": 257, "neither": 83} LOSS short {} problems {}

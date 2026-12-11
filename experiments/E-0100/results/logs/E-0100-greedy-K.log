@@ -174,3 +174,27 @@ ready 4s wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa la
   [K t8192] step 500 25s finished 0/32
   [K t8192] step 1000 51s finished 1/32
   [K t8192] step 1500 76s finished 1/32
+  [K t8192] step 2000 101s finished 1/32
+  [K t8192] step 2500 127s finished 2/32
+  [K t8192] step 3000 152s finished 2/32
+  [K t8192] step 3500 177s finished 2/32
+  [K t8192] step 4000 203s finished 2/32
+  [K t8192] step 4500 228s finished 2/32
+  [K t8192] step 5000 253s finished 2/32
+  [K t8192] step 5500 279s finished 2/32
+  [K t8192] step 6000 304s finished 2/32
+  [K t8192] step 6500 329s finished 2/32
+  [K t8192] step 7000 355s finished 2/32
+  [K t8192] step 7500 380s finished 4/32
+  [K t8192] step 8000 405s finished 4/32
+  [K t8192] step 8500 431s finished 4/32
+  [K t8192] step 9000 456s finished 4/32
+  [K t8192] step 9500 481s finished 4/32
+  [K t8192] step 10000 507s finished 4/32
+  [K t8192] step 10500 532s finished 4/32
+  [K t8192] step 11000 557s finished 4/32
+  [K t8192] step 11500 583s finished 4/32
+  [K t8192] step 12000 608s finished 4/32
+  [K t8192] step 12500 634s finished 5/32
+  [K t8192] step 13000 659s finished 5/32
+  [K t8192] step 13500 684s finished 5/32

@@ -1,4 +1,4 @@
-status: running
+status: done
 
 # Report E-0097 (exec_1: engineering only; no arm, pick or MATH item run)
 
@@ -186,3 +186,184 @@ Arm 4 picks layers 0, 5, 7 at K2 / V2 (V also 2 at layer 1), 3 at the rest (K 3:
 **Launched:** E-0097-Tc-4_knap_long (GPU 1, pid 757192, detached, chain over 400 items). Status: running; nothing waited for. Arms 2, 3, 6 are for the PI to launch as GPUs free (code/launch_arm.sh).
 - Calls: 2026-12-11 · exec_7: tiers.json, picks, run97m.py, arm_chain.sh, launch_arm.sh, 4 smokes, launch of arm 4 · changed: code/picks97.py, run97m.py, arm_chain.sh, launch_arm.sh, results/tiers.json, results/picks/*, results/logs/E-0097-Tc-*, jobs.jsonl, report.md; outside: /SSD/actquant_rloop/E-0097/{smoke7,raw/Tc_4*}.
 - Cleanup: deleted code/__pycache__, smoke7 timing files. Left: smoke7 rows (cited), logs, the running arm-4 job. GPU use this call ~0.1 GPU-h plus the running job.
+
+## exec_8 (finalize)
+All six Tc arms are complete (400 / 400 units each) and scored. **The two locked readings disagree: `scripts/score.py` returns `hold`; the prereg's text rule (results/verdict_record.json) returns `LOSS`.** Neither is chosen here.
+Code hash (all of code/): 5bac8bd232bd5e24; analyzer code/finalize97.py sha256 09232773f524cf76; run by `bash code/finalize.sh` (CPU on gs15 in aqrl_main, about 1 min, log results/logs/E-0097-finalize.log). prereg sha256 matches prereg.lock.
+
+### score.py (`python3 scripts/score.py experiments/E-0097`, full output in verdict.json)
+verdict **hold**; problems none; units_short none (400 required); paired.
+| row | value (knap_long - knap) | threshold | status | 95% (score.py, 2k) |
+|---|---|---|---|---|
+| win | 0.000 | above 0.05 | not met | [-0.040, +0.040] |
+| kill | 0.000 | below 0.0 | not met | [-0.0375, +0.040] |
+
+### Locked decision rules (results/verdict_record.json)
+- Primary knap_long - knap: **0.0 points, 95% [-3.75, +3.75]** (10k), discordant 30 / 30, both correct 257, neither 83.
+- REPLACE not met (difference < 5 and lower bound not > 0). LOSS met (upper bound 3.75 < 5). Label: **LOSS**.
+- Non-inferiority (Bonferroni-3 lower bound > -3): uniform +0.5 yes; grid -5.5 no; progressive -3.5 no.
+- Why they differ: the `predictions` kill row tests the point estimate (< 0.0, strict; it is exactly 0.0), while the text's LOSS tests the upper bound (< +5).
+- Mechanism C, item state knap -> knap_long: capped->correct 29, correct->capped 28, capped->capped 59, finished_wrong->capped 5, capped->finished_wrong 3, correct->finished_wrong 2, finished_wrong->correct 1.
+
+### Inventory (results/inventory.json)
+Per arm and part: 200 rows, 0 missing, 0 duplicate, 0 foreign ids, 0 gold / idx / cap mismatches, signal arrays as long as the tokens, same prompt length across arms. Timing records show err = null (no OOM).
+| arm (group) | pick (K / V, layers j 0..7) | rows used | B | B-16 peak GiB (memory function) | cap 7.877 (Tc +1%) | measured run peak GiB at run B (e90 / new200) |
+|---|---|---|---|---|---|---|
+| T/fp | fp | E-0096 fp (e90), E-0097-new200-fp | 32 | not bounded (reference) | - | 43.34 / 42.66 |
+| T/uniform | 2 all / 2 all | E-0097 kv2 (kv2_e90s0, s1, new200) | 96, 192 | 7.268 | fits | 26.63, 27.20 / 50.02 |
+| T/knap | 33332232 / 33322223 | Tc_2_knap_short_kl | 192 | 7.865 | fits | 58.33 / 56.98 |
+| T/grid | 33332222 / 33222233 | Tc_3_grid_short_kl | 192 | 7.799 | fits | 57.53 / 56.21 |
+| T/knap_long | 23333232 / 22333232 | Tc_4_knap_long | 192 | 7.865 | fits | 58.33 / 56.98 |
+| T/progressive | KV4->KV2, s 1,408 | Tc_6_progressive | 192 | 7.840 (incl. 0.103 switch charge) | fits | 56.78 / 55.65 |
+- The B-16 peaks are the memory function, not a B-16 measurement of these picks. The runs' allocated KV bytes per row (e90, Tcap 34,816) reproduce the function's KV term for uniform, knap, grid and knap_long; progressive allocates 7.737 before the switch charge. Run peaks are at B 32-192 and are not comparable with Tc.
+
+### Deviations and record gaps
+- Arm 1 is the E-0097 kv2 rows, not E-0096 rows (the brief says E-0096): E-0096 has no fp32-state KV2 (only kv2p, with PACE). Same as exec_7.
+- Buffer length / batch differ in places: uniform e90 shard 0 ran at Tmax 33,280, the other e90 runs at 34,304 (new200: 33,792); B 32 (fp), 96 (uniform e90), 192 (rest). exec_5 saw a capacity change alter greedy tokens (progressive 4-bit set); the effect on these accuracies is not measured.
+- Attention backend: not recorded per run; the loader read (arms68.load_model) passes `sdpa`; the packed engines use their own kernels.
+- jobs.jsonl has no end line for E-0097-Tc-4_knap_long (its gs15 log ends `EXIT 0 1797007830`), E-0097-Tc-2-e90 and E-0097-Tc-3-e90 (adopted orphans; 200 rows each; no such pid alive on the check). The project copy of the arm-4 log is not refreshed.
+- finalize ran as a foreground command, without its own jobs.jsonl line.
+- E-0096 kv3 / kv4 / kv2p and E-0097-new200-kv3 rows are not arms at Tc and were not scored.
+- The brief's template paths name experiments/E-0086; everything was written to E-0097.
+
+## Breakdown and outputs
+Full tables: results/tables.md; per item: results/outputs.jsonl (answers, failure type, tokens, repeat ratio, margins, entropy, log-prob, text head / tail); summaries: results/metrics.json.
+
+#### Arms (cap 32,768; capped = 0)
+
+| arm | n | acc | e90 | new200 | cap % | closed % | tokens mean / median | failure types | rep capped / finished | margin med | low-margin % | entropy | lp | tail1k margin / entropy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T/fp | 400 | 85.2 | 87.5 | 83.0 | 8.8 | 91.8 | 12638 / 8822 | {'correct': 341, 'wrong_answer': 24, 'cap_open_think': 33, 'cap_after_think': 2} | 0.327 / 0.183 | 7.27 | 7.5 | 0.348 | -0.285 | 9.67 / 0.244 |
+| T/uniform | 400 | 66.0 | 65.0 | 67.0 | 29.2 | 72.5 | 18485 / 16828 | {'correct': 264, 'wrong_answer': 19, 'cap_open_think': 110, 'cap_after_think': 7} | 0.358 / 0.205 | 6.28 | 8.1 | 0.386 | -0.314 | 8.40 / 0.279 |
+| T/knap | 400 | 71.8 | 74.5 | 69.0 | 22.8 | 79.0 | 16810 / 14218 | {'correct': 287, 'wrong_answer': 22, 'cap_open_think': 84, 'cap_after_think': 7} | 0.352 / 0.192 | 6.34 | 8.0 | 0.380 | -0.310 | 8.22 / 0.286 |
+| T/grid | 400 | 72.2 | 72.5 | 72.0 | 23.5 | 77.2 | 17324 / 15096 | {'correct': 289, 'wrong_answer': 17, 'cap_open_think': 91, 'cap_after_think': 3} | 0.353 / 0.194 | 6.19 | 8.2 | 0.388 | -0.316 | 8.19 / 0.288 |
+| T/knap_long | 400 | 71.8 | 74.0 | 69.5 | 23.0 | 78.5 | 16761 / 14134 | {'correct': 287, 'wrong_answer': 21, 'cap_open_think': 86, 'cap_after_think': 6} | 0.367 / 0.191 | 6.43 | 8.0 | 0.382 | -0.311 | 8.60 / 0.272 |
+| T/progressive | 400 | 70.2 | 68.5 | 72.0 | 25.2 | 75.2 | 17972 / 16456 | {'correct': 281, 'wrong_answer': 18, 'cap_open_think': 99, 'cap_after_think': 2} | 0.376 / 0.202 | 6.39 | 8.0 | 0.383 | -0.312 | 8.48 / 0.273 |
+
+#### Paired accuracy differences, points [95%] (row-only / other-only)
+
+| contrast | diff | Bonferroni-3 interval |
+|---|---|---|
+| T/knap_long - T/knap | +0.0 [-3.8, +3.8] (30/30, n 400) | [-4.8, +4.5] |
+| T/knap_long - T/uniform | +5.8 [+1.5, +10.0] (52/29, n 400) | [+0.5, +11.0] |
+| T/knap_long - T/grid | -0.5 [-4.5, +3.2] (31/33, n 400) | [-5.5, +4.2] |
+| T/knap_long - T/progressive | +1.5 [-2.5, +5.5] (36/30, n 400) | [-3.5, +6.2] |
+| T/knap_long - T/fp | -13.5 [-17.8, -9.2] (14/68, n 400) | [-18.8, -8.5] |
+| T/knap - T/uniform | +5.8 [+1.8, +9.8] (46/23, n 400) | [+0.8, +10.8] |
+| T/grid - T/knap | +0.5 [-3.5, +4.5] (34/32, n 400) | [-4.2, +5.2] |
+| T/progressive - T/knap | -1.5 [-5.5, +2.5] (30/36, n 400) | [-6.2, +3.5] |
+| T/fp - T/knap | +13.5 [+9.2, +17.8] (68/14, n 400) | [+8.5, +18.8] |
+| T/fp - T/uniform | +19.2 [+14.8, +23.8] (88/11, n 400) | [+13.8, +24.5] |
+| T/fp - T/progressive | +15.0 [+10.8, +19.2] (73/13, n 400) | [+10.0, +20.2] |
+| T/fp - T/grid | +13.0 [+9.0, +17.2] (65/13, n 400) | [+8.0, +18.2] |
+
+#### By level: acc / cap % per arm (n); paired knap_long minus
+
+| level | T/fp | T/uniform | T/knap | T/grid | T/knap_long | T/progressive | - knap | - uniform | - grid | - progressive | - fp |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Level 3 (n 148) | 90.5 / 4.1 | 75.0 / 20.3 | 83.1 / 12.2 | 79.7 / 14.9 | 81.1 / 14.2 | 79.7 / 15.5 | -2.0 [-8.1, +4.1] (10/13, n 148) | +6.1 [-1.4, +13.5] (20/11, n 148) | +1.4 [-5.4, +7.4] (13/11, n 148) | +1.4 [-4.7, +7.4] (12/10, n 148) | -9.5 [-16.2, -3.4] (5/19, n 148) |
+| Level 4 (n 107) | 81.3 / 10.3 | 67.3 / 25.2 | 70.1 / 21.5 | 65.4 / 29.0 | 66.4 / 26.2 | 65.4 / 28.0 | -3.7 [-11.2, +3.7] (6/10, n 107) | -0.9 [-9.3, +6.5] (9/10, n 107) | +0.9 [-7.5, +9.3] (11/10, n 107) | +0.9 [-7.5, +9.3] (11/10, n 107) | -15.0 [-23.4, -7.5] (3/19, n 107) |
+| Level 5 (n 145) | 82.8 / 12.4 | 55.9 / 41.4 | 61.4 / 34.5 | 69.7 / 28.3 | 66.2 / 29.7 | 64.1 / 33.1 | +4.8 [-1.4, +11.0] (14/7, n 145) | +10.3 [+3.4, +17.9] (23/8, n 145) | -3.4 [-9.0, +2.1] (7/12, n 145) | +2.1 [-4.1, +8.3] (13/10, n 145) | -16.6 [-24.1, -9.0] (6/30, n 145) |
+
+#### By part: acc / cap % per arm (n); paired knap_long minus
+
+| level | T/fp | T/uniform | T/knap | T/grid | T/knap_long | T/progressive | - knap | - uniform | - grid | - progressive | - fp |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| e90 (n 200) | 87.5 / 9.0 | 65.0 / 32.0 | 74.5 / 22.5 | 72.5 / 24.5 | 74.0 / 21.5 | 68.5 / 29.0 | -0.5 [-5.5, +4.5] (13/14, n 200) | +9.0 [+3.0, +15.5] (30/12, n 200) | +1.5 [-4.5, +7.5] (20/17, n 200) | +5.5 [-0.5, +11.5] (23/12, n 200) | -13.5 [-19.5, -7.5] (8/35, n 200) |
+| new200 (n 200) | 83.0 / 8.5 | 67.0 / 26.5 | 69.0 / 23.0 | 72.0 / 22.5 | 69.5 / 24.5 | 72.0 / 21.5 | +0.5 [-5.0, +6.0] (17/16, n 200) | +2.5 [-3.5, +8.5] (22/17, n 200) | -2.5 [-7.5, +2.5] (11/16, n 200) | -2.5 [-8.0, +3.0] (13/18, n 200) | -13.5 [-19.5, -7.5] (6/33, n 200) |
+
+#### By fp output length (item-level): acc / cap % per arm (n); paired knap_long minus
+
+| level | T/fp | T/uniform | T/knap | T/grid | T/knap_long | T/progressive | - knap | - uniform | - grid | - progressive | - fp |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| <4K (n 76) | 100.0 / 0.0 | 90.8 / 9.2 | 97.4 / 2.6 | 94.7 / 5.3 | 93.4 / 6.6 | 92.1 / 7.9 | -3.9 [-10.5, +2.6] (2/5, n 76) | +2.6 [-5.3, +10.5] (6/4, n 76) | -1.3 [-9.2, +6.6] (4/5, n 76) | +1.3 [-5.3, +7.9] (4/3, n 76) | -6.6 [-13.2, -1.3] (0/5, n 76) |
+| 4-8K (n 106) | 90.6 / 0.0 | 84.0 / 7.5 | 84.0 / 6.6 | 87.7 / 3.8 | 84.9 / 7.5 | 84.0 / 8.5 | +0.9 [-5.7, +7.5] (6/5, n 106) | +0.9 [-5.7, +7.5] (7/6, n 106) | -2.8 [-8.5, +2.8] (3/6, n 106) | +0.9 [-5.7, +7.5] (7/6, n 106) | -5.7 [-11.3, -0.9] (1/7, n 106) |
+| 8-16K (n 101) | 92.1 / 0.0 | 70.3 / 22.8 | 79.2 / 11.9 | 76.2 / 17.8 | 76.2 / 15.8 | 78.2 / 12.9 | -3.0 [-10.9, +4.0] (6/9, n 101) | +5.9 [-4.0, +15.8] (17/11, n 101) | +0.0 [-7.9, +7.9] (8/8, n 101) | -2.0 [-9.9, +5.9] (8/10, n 101) | -15.8 [-23.8, -8.9] (0/16, n 101) |
+| 16-32K (n 82) | 92.7 / 0.0 | 34.1 / 62.2 | 41.5 / 54.9 | 46.3 / 51.2 | 43.9 / 50.0 | 41.5 / 57.3 | +2.4 [-8.5, +13.4] (12/10, n 82) | +9.8 [-1.2, +20.7] (16/8, n 82) | -2.4 [-14.6, +9.8] (11/13, n 82) | +2.4 [-8.5, +13.4] (12/10, n 82) | -48.8 [-59.8, -37.8] (0/40, n 82) |
+| cap (n 35) | 0.0 / 100.0 | 20.0 / 80.0 | 28.6 / 71.4 | 25.7 / 74.3 | 37.1 / 62.9 | 25.7 / 74.3 | +8.6 [-2.9, +20.0] (4/1, n 35) | +17.1 [+5.7, +31.4] (6/0, n 35) | +11.4 [+0.0, +25.7] (5/1, n 35) | +11.4 [+0.0, +25.7] (5/1, n 35) | +37.1 [+20.0, +54.3] (13/0, n 35) |
+
+#### By each arm's own output length: n / acc
+
+| bin | T/fp | T/uniform | T/knap | T/grid | T/knap_long | T/progressive |
+|---|---|---|---|---|---|---|
+| <4K | 76 / 100.0 | 37 / 100.0 | 56 / 100.0 | 45 / 97.8 | 43 / 97.7 | 47 / 100.0 |
+| 4-8K | 106 / 90.6 | 83 / 97.6 | 83 / 96.4 | 90 / 96.7 | 88 / 97.7 | 79 / 92.4 |
+| 8-16K | 101 / 92.1 | 78 / 89.7 | 78 / 89.7 | 76 / 89.5 | 90 / 90.0 | 73 / 91.8 |
+| 16-32K | 82 / 92.7 | 85 / 89.4 | 92 / 88.0 | 95 / 94.7 | 87 / 89.7 | 100 / 94.0 |
+| cap | 35 / 0.0 | 117 / 0.0 | 91 / 0.0 | 94 / 0.0 | 92 / 0.0 | 101 / 0.0 |
+
+#### Finished vs capped (each arm's own): n / acc
+
+| | T/fp | T/uniform | T/knap | T/grid | T/knap_long | T/progressive |
+|---|---|---|---|---|---|---|
+| finished | 365 / 93.4 | 283 / 93.3 | 309 / 92.9 | 306 / 94.4 | 308 / 93.2 | 299 / 94.0 |
+| capped | 35 / 0.0 | 117 / 0.0 | 91 / 0.0 | 94 / 0.0 | 92 / 0.0 | 101 / 0.0 |
+
+#### Transitions other-arm state -> knap_long state (capped / correct / finished_wrong)
+
+| vs | transitions |
+|---|---|
+| T/knap | {'capped->capped': 59, 'capped->correct': 29, 'capped->finished_wrong': 3, 'correct->capped': 28, 'correct->correct': 257, 'correct->finished_wrong': 2, 'finished_wrong->capped': 5, 'finished_wrong->correct': 1, 'finished_wrong->finished_wrong': 16} |
+| T/uniform | {'capped->capped': 63, 'capped->correct': 51, 'capped->finished_wrong': 3, 'correct->capped': 25, 'correct->correct': 235, 'correct->finished_wrong': 4, 'finished_wrong->capped': 4, 'finished_wrong->correct': 1, 'finished_wrong->finished_wrong': 14} |
+| T/grid | {'capped->capped': 61, 'capped->correct': 30, 'capped->finished_wrong': 3, 'correct->capped': 30, 'correct->correct': 256, 'correct->finished_wrong': 3, 'finished_wrong->capped': 1, 'finished_wrong->correct': 1, 'finished_wrong->finished_wrong': 15} |
+| T/progressive | {'capped->capped': 61, 'capped->correct': 36, 'capped->finished_wrong': 4, 'correct->capped': 24, 'correct->correct': 251, 'correct->finished_wrong': 6, 'finished_wrong->capped': 7, 'finished_wrong->finished_wrong': 11} |
+| T/fp | {'capped->capped': 22, 'capped->correct': 13, 'correct->capped': 61, 'correct->correct': 273, 'correct->finished_wrong': 7, 'finished_wrong->capped': 9, 'finished_wrong->correct': 1, 'finished_wrong->finished_wrong': 14} |
+
+#### score.py per-level table (primary contrast)
+For length_bin, finished and failure, score.py takes as a level every item that has it in ANY arm, so those levels overlap and are not conditional readings. level, part and fp_length_bin are item-level.
+| factor | level | knap_long - knap (points) | 95% | n knap_long / knap |
+|---|---|---|---|---|
+| level | Level 3 | -2.0 | [-8.1, +4.7] | 148 / 148 |
+| level | Level 4 | -3.7 | [-11.2, +3.7] | 107 / 107 |
+| level | Level 5 | +4.8 | [-1.4, +11.0] | 145 / 145 |
+| part | e90 | -0.5 | [-5.5, +4.5] | 200 / 200 |
+| part | new200 | +0.5 | [-5.0, +6.5] | 200 / 200 |
+| length_bin | 16-32K | +2.9 | [-3.4, +9.2] | 206 / 206 |
+| length_bin | 4-8K | -1.0 | [-5.0, +3.0] | 202 / 202 |
+| length_bin | 8-16K | -2.7 | [-7.6, +1.8] | 224 / 224 |
+| length_bin | <4K | -3.5 | [-9.6, +1.8] | 114 / 114 |
+| length_bin | cap | +0.0 | [-7.3, +7.8] | 193 / 193 |
+| finished | capped | +0.0 | [-8.3, +7.3] | 193 / 193 |
+| finished | finished | +0.0 | [-3.9, +3.9] | 380 / 380 |
+| failure | cap_after_think | +0.0 | [-21.7, +26.1] | 23 / 23 |
+| failure | cap_open_think | +1.1 | [-5.9, +8.6] | 187 / 187 |
+| failure | correct | +0.0 | [-4.1, +4.1] | 363 / 363 |
+| failure | wrong_answer | -8.1 | [-21.6, +2.7] | 37 / 37 |
+| fp_length_bin | 16-32K | +2.4 | [-8.5, +13.4] | 82 / 82 |
+| fp_length_bin | 4-8K | +0.9 | [-5.7, +7.5] | 106 / 106 |
+| fp_length_bin | 8-16K | -3.0 | [-10.9, +4.0] | 101 / 101 |
+| fp_length_bin | <4K | -3.9 | [-11.8, +2.6] | 76 / 76 |
+| fp_length_bin | cap | +8.6 | [-2.9, +20.0] | 35 / 35 |
+
+### Where the primary reading does and does not hold
+- Upper bound < +5 holds overall and on e90 (+4.5); it does not hold on new200 (+6.0), at Level 5 (+11.0; Levels 3 and 4 are below, +4.1 and +3.7), or in the fp-length bins 4-8K (+7.5), 16-32K (+13.4) and cap (+20.0). Subsets have wider intervals.
+- Level 5: knap_long - knap +4.8 [-1.4, +11.0], while grid (69.7) is above knap_long (66.2). Levels 3 and 4: -2.0 and -3.7.
+- The "by knap output length" table in tables.md conditions on the comparator's own outcome (knap's capped items are all wrong for knap): a selection effect, not a gain.
+
+### Failure types and signals
+- Finished outputs are 92.9-94.4% correct in every KV arm (fp 93.4); the arms differ mainly in cap hits (fp 35, knap 91, knap_long 92, grid 94, progressive 101, uniform 117).
+- Capped outputs with repeat ratio > 0.5: fp 8 / 35, uniform 19 / 117, knap 16 / 91, grid 18 / 94, knap_long 19 / 92, progressive 22 / 101.
+- Median margin (6.19-6.43), low-margin share (8.0-8.2%) and entropy (0.380-0.388) are close among the KV arms; fp 7.27 / 7.5% / 0.348.
+
+### Examples (middle item of each discordant list; m = median margin, H = mean entropy, rep = repeat ratio)
+| arm vs knap | item | arm | knap |
+|---|---|---|---|
+| knap_long win | math\|3469 L4 | correct, 18,472 tok, m 5.38 H 0.408 rep 0.19: "...the residue modulo $13$ is $0$. \boxed{0}" | capped, 32,768, m 5.50 H 0.401 rep 0.32: "Wait, but wait. Wait, I listed $12^{-1}=12$. Wait, but wait." |
+| knap_long loss | math\|3242 L3 | capped, 32,768, m 7.00 H 0.339 rep 0.36: "So the period must include 0. Wait, if $d_{19}=0$..." | correct, 32,662, m 10.00 H 0.246: "...the 3rd digit $d_3$ is 2. \boxed{2}" |
+| uniform win | math\|3158 L3 | correct, 30,848, m 6.50: "\boxed{Sunday}" | capped, m 13.25 H 0.185 rep 0.68: "* Wait... * Wait... * Wait..." |
+| uniform loss | math\|319 L5 | capped, m 14.50 H 0.042 rep 0.92: "Wait. Wait. Wait." | correct, 5,092, m 6.62: "\boxed{8}" |
+| grid win | math\|2982 L4 | correct, 23,586, m 6.00: "\boxed{-\frac{1}{2}}" | scored wrong_answer, 24,019, m 5.38: "\boxed{-1/2}" |
+| grid loss | math\|3122 L5 | capped, m 6.75 rep 0.28: "Does this include 1 and the number itself?" | correct, 29,774: "\boxed{16592}" |
+| progressive win | math\|3279 L5 | correct, 31,342, m 4.25: "\boxed{152/225}" | cap_after_think, m 4.00 H 0.489 |
+| progressive loss | math\|3521 L5 | capped, m 7.12 rep 0.30: "* Wait, but wait." | correct, 14,673: "\boxed{981}" |
+| fp win | math\|3017 L3 | correct, 10,379: "\boxed{(A)}" | scored wrong_answer, 20,120: "\boxed{A}" (gold "\text{(A)}") |
+| fp loss | math\|40 L5 | capped, m 13.88 H 0.177 rep 0.74: "I'll write. Okay. I'll write." | correct, 3,271 |
+
+**Scorer flag for the audit: the registered scorer marks equivalent answers wrong.** I read the 22 knap `wrong_answer` rows by eye: all but 3 (math|974, math|2716, math|4391) look equivalent to gold (e.g. "-1/2" vs `-\frac{1}{2}`, "A" vs "(A)", "12x - 34" vs "-34 + 12x"); my judgment, not a registered check. The other arms' wrong_answer rows (fp 24, uniform 19, grid 17, knap_long 21, progressive 18) were not read. finalize87.score was applied unchanged to every arm and all numbers above use it.
+Post-hoc bound, not registered: counting every finished (not capped) output as correct, knap_long - knap = -0.25 points, 95% [-4.25, +3.75] (upper bound still < +5). This does not bound every possible re-scoring, and the absolute accuracies and the gaps to fp would move.
+
+### exec_8 Calls
+- 2026-12-12 · exec_8: wrote the analyzer, smoke (4 units per arm), full scoring of 6 x 400 rows, score.py · files changed: code/finalize97.py, code/finalize.sh, results/{per_unit.jsonl, outputs.jsonl, metrics.json, verdict_record.json, tables.md, inventory.json, finalize.done, logs/E-0097-finalize.log}, results/smoke/{smoke.md (appended), per_unit.jsonl, outputs.jsonl, metrics.json, verdict_record.json, tables.md, inventory.json}, verdict.json, report.md; nothing outside the experiment folder. No GPU used, no git commit.
+
+### exec_8 Cleanup
+- Deleted: the gs15 copy of finalize97.py and the gs15 temporary output folder final_tmp; one scratchpad file. Left on purpose: raw rows on gs15 (/SSD/actquant_rloop/E-0097/raw 1,015 MB, E-0096/raw 333 MB) for the audit; results/smoke/ (cited by smoke.md).

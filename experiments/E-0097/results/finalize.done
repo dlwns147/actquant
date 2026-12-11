@@ -1,0 +1,66 @@
+{
+ "run_ids": [
+  "E-0096-L5",
+  "E-0097-new200-fp",
+  "E-0097-kv2-s0",
+  "E-0097-kv2-s1",
+  "E-0097-Tc-2-e90",
+  "E-0097-Tc-2-new200",
+  "E-0097-Tc-3-e90",
+  "E-0097-Tc-3-new200",
+  "E-0097-Tc-4_knap_long",
+  "E-0097-Tc-6_progressive"
+ ],
+ "raw": {
+  "T/fp": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0096/raw/fp.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/fp.jsonl"
+   ]
+  },
+  "T/uniform": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0097/raw/kv2_e90s0.jsonl",
+    "/SSD/actquant_rloop/E-0097/raw/kv2_e90s1.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/kv2_new200.jsonl"
+   ]
+  },
+  "T/knap": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_2_knap_short_kl_e90.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_2_knap_short_kl_new200.jsonl"
+   ]
+  },
+  "T/grid": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_3_grid_short_kl_e90.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_3_grid_short_kl_new200.jsonl"
+   ]
+  },
+  "T/knap_long": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_4_knap_long_e90.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_4_knap_long_new200.jsonl"
+   ]
+  },
+  "T/progressive": {
+   "e90": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_6_progressive_e90.jsonl"
+   ],
+   "new200": [
+    "/SSD/actquant_rloop/E-0097/raw/Tc_6_progressive_new200.jsonl"
+   ]
+  }
+ },
+ "units_per_arm": 400
+}
