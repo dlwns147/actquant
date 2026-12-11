@@ -5,7 +5,7 @@
 
 ## 1. Goal
 ### 1.1 Main goal
-Find novel, theory-grounded search METHODS and search METRICS (J variants excluded) that beat grid search and knapsack search for mixed-precision allocation of long-context LLMs; success = better benchmark results than both baselines at equal memory (§7). Main topic: W / KV (/ state) quantization of hybrid linear-attention + full-attention models, thesis T-4 first (G-4, G-3).
+(G-31, 2026-12-11) Weights are fixed first at the best available quantizer (our AWQ W4, awqclipstd on Qwen3.5; the AWQ table on dense), as a deployment does; given those weights, find novel, theory-grounded methods that allocate the runtime memory that grows with batch x length: (a) dynamic KV allocation / quantization (per layer, per head, per token or over generation time) and (b) joint KV + recurrent-state optimization on hybrid linear-attention + full-attention models. Success = better long-generation benchmark results than the strongest published KV / state methods at equal measured runtime memory (§7). W / KV joint allocation is no longer the target (earlier verdicts E-0085..E-0094 stay as record).
 ### 1.2 Areas
 - Hybrid (T-4, first): W {2,3,4} b and attention-layer KV {2,3,4} b like the Transformer menu; recurrent-state width left to evidence, sub-4-bit state studied (G-8, G-9, G-10, G-18). Development model Qwen3.5-2B, verdicts on Qwen3.5-4B (G-6). Baselines are the strongest published hybrid / SSM quantization and allocation methods, not knapsack / grid (G-6). Per-component standard quantizers follow the literature (G-8, G-13); weights use a calibrated quantizer (AWQ/GPTQ; W2 via AWQ asym + clipping or AutoRound), RTN only as a reference (G-12, G-19, G-20). Analytic state-error model as an allocation metric (G-17); memory model over W / KV / state by seqlen and batch (G-11, G-14); progressive KV on a hybrid (G-16).
 - Dense W+KV joint allocation, in parallel with T-4: latest KV-cache research enters as search methods / metrics (G-15, G-16, G-22).
@@ -13,7 +13,7 @@ Find novel, theory-grounded search METHODS and search METRICS (J variants exclud
 - Long reasoning (Q-019): primary regime is long input (>= 16K, G-25) and long output, batch as a memory axis (G-23, G-24, G-28); long-input / long-output tasks chosen per G-26, G-27.
 ### 1.3 How work is chosen
 - T-4 and dense W+KV run side by side; freed lanes go to whichever has a gated question first, dense gets at least half until a dense verdict exists (G-15, G-22).
-- One question first: the most accurate W + KV allocation on long reasoning at equal peak memory; one benchmark set, then one baseline table, then one method contest; long-context and state-mechanism work waits (G-24, G-21).
+- (G-31) One ordered programme: benchmarks (E-0087 set), then one baseline table of published KV / state methods at fixed W, then method contests for (a) and (b); G-29 / G-30 requests are part of it (Q-044 lifted the old freeze).
 - No pivot away from the search-METHOD question (G-2).
 ### 1.4 Rules the user set for the research
 - A score counts when it captures, per benchmark, the mechanism that moves that benchmark's score, not when it fits benchmark data; benchmark-free is not required; fresh judging items stay held out (G-7).
