@@ -22,7 +22,7 @@ Updated: 2026-12-10 11:35
   Nothing else new starts before stage 2 ends; running jobs finish.
 - Runs (2026-12-10 04:14 UTC; all lanes busy; buffer 0 adopted-untested, 0 locked; dense-search batch gave 0, next dense question from E-0085):
   - E-0090 closed (phase A no-rotation reference: fp 87.0, kv4 65.5, kv3 62.5, kv2 48.5; loss = unfinished).
-  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040: T24c knap_long done; knap GPU 4, grid/uniform/knap_short GPUs 0/1/3 (split 00:33, ~01:30 UTC). NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). GPU 2 idle 00:55: no gated question; NEXT PI work = draft hybrid stage-3 prereg (tight tier only, sink/ring priced).
+  - E-0094 (stage 3): branch (iii) HELD after audit_1 (report.md 'PI: audit_1 disposition'): T1 knap_long 77.0 vs knap 72.0 (+5, simult. lb -0.7, termination); T24a non-discriminating (all ~fp16); claims = modeled budget. Q-040: T24c knap_long done; knap GPU 4, grid/uniform/knap_short GPUs 0/1/3 (split 00:33, ~01:30 UTC). NEXT: T24c -> rule A third tier -> close (step 8). exec_9: arm 6 infeasible at T24c (Q-041). exec_10: real B24 peaks ~0.3 GiB over for knap-type picks (sink/ring unpriced; report.md). NEXT PI work = draft hybrid stage-3 prereg (tight tier only, sink/ring priced).
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
