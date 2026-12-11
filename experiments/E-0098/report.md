@@ -176,3 +176,8 @@ Stage 4 (`--merge .../freeze_a6`) is unchanged.
 
 ## Cleanup (exec_4)
 Deleted: this call's scratchpad files (bound probe script, edit script, tiny A6 output; < 1 MB). Left: the tests and logs above; `~/.cache/sealkv/torch_extensions` (sm_90a build from the failed E-0098-freeze-a6 job, not made by this call).
+
+## PI: A0 anchor on E-0090's 200 items (2026-12-11 10:00 UTC; PI re-score with finalize87.score, vs E-0096 per_unit)
+- A0 (W4 awqclipstd + bf16 KV + fp32 state) 79.5 (cap 17.5 %). FP - A0 (W4 cost) +8.0 [+2.5, +13.5] (24 / 8); A0 - KV4 (KIVI-4 cost) +2.5 [-2.0, +7.0] (14 / 9); A0 - KV3 +1.0 [-4.5, +6.5].
+- By level FP / A0 / KV4: L3 91.0 / 88.1 / 85.1; L4 85.2 / 79.6 / 75.9; L5 86.1 / 72.2 / 70.9: the L5 loss is almost all weights.
+- Reading: of the 10.5-point FP - KV4 gap, ~8 is W4 and ~2.5 (CI spans 0) is KIVI-4; KV3 is within noise of A0. At fixed W4 the KV headroom is below 3 bits: KV2 fp-state 65.0 -> A0 79.5 = 14.5 points is the room an allocator at Tc can win back. new200 half still running (GPU 7).

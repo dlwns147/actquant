@@ -1,4 +1,5 @@
 # Observations no account explains (process/observations.md; PI; scouts read this, never the records)
+- 12-11 E-0098 A0 (W4 + bf16 KV + fp32 state) on E-0090 200: 79.5; FP-A0 +8.0 [2.5,13.5] (W4), A0-KV4 +2.5 [-2,7], A0-KV3 +1.0: the FP-KV4 gap is mostly weights; KV headroom at fixed W4 lies below 3 bits (A0-KV2 ~14.5).
 - 12-11 E-0096 scored (200 each): FP 87.5, KV4 77.0, KV3 78.5 (partial 82.2 was early-finisher bias; KV4<KV3 anomaly gone), KV2+PACE48 52.5 (cap 44.5); verdict hold.
 - 12-11 PI memory analysis (E-0097 byte model): at B16 x 32K, fp32 state 0.75 GiB vs KV2 3.22 / KV3 4.28 / KV4 5.34; state codecs free ~0.6 GiB for -19 pts (PACE48, p4) vs KV3->KV2 frees 1.06 GiB for ~-13.5 pts (KV3 78.5 full 200, KV2 fp-state 65.0): state compression is the worse trade per GiB at 32K (~32 vs ~13 pts/GiB); state = KV4 size at ~4.9K tokens.
 - 12-11 E-0096 p4: PACE48 state vs fp32 state at fixed engine path = -19.0 [-25.5,-12.5] acc, all via +19 cap (unfinished thinking); path +0.5 (none). +0.018 nats/token TF -> -19 pts free generation.
