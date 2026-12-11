@@ -1,0 +1,56 @@
+{
+ "ref": {
+  "libs": {
+   "flash-linear-attention": null,
+   "causal-conv1d": null,
+   "torch": "2.11.0+cu128",
+   "transformers": "5.26.0"
+  },
+  "ms": {
+   "chunk_per_layer_per_trace": 2.318829298019409,
+   "decode_gdn_module_per_layer_step_B32": 0.9427926008792566,
+   "decode_whole_step_B32": 44.57352873877014
+  },
+  "warn": null
+ },
+ "fla": {
+  "libs": {
+   "flash-linear-attention": "0.6.1",
+   "causal-conv1d": null,
+   "torch": "2.11.0+cu128",
+   "transformers": "5.26.0"
+  },
+  "ms": {
+   "chunk_per_layer_per_trace": 2.3699402809143066,
+   "decode_gdn_module_per_layer_step_B32": 0.9424231049753994,
+   "decode_whole_step_B32": 44.90281823083435
+  },
+  "warn": null
+ },
+ "traces": {
+  "chunk mathtrain|1331": {
+   "n": 600,
+   "max_abs_dlogp": 0.22864699363708496,
+   "mean_abs_dlogp": 0.005567437697631448,
+   "bitwise": false
+  },
+  "chunk mathtrain|3199": {
+   "n": 600,
+   "max_abs_dlogp": 0.19947195053100586,
+   "mean_abs_dlogp": 0.009585355189082148,
+   "bitwise": false
+  },
+  "decode mathtrain|1331": {
+   "n": 600,
+   "max_abs_dlogp": 0.12229479633853879,
+   "mean_abs_dlogp": 0.005283260459570655,
+   "bitwise": false
+  },
+  "decode mathtrain|3199": {
+   "n": 600,
+   "max_abs_dlogp": 0.13447752272675828,
+   "mean_abs_dlogp": 0.007268883280930146,
+   "bitwise": false
+  }
+ }
+}

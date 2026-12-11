@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:00, 1147.93it/s]Loading weights:  55%|█████▍    | 233/426 [00:00<00:00, 1082.47it/s]Loading weights:  80%|████████  | 342/426 [00:00<00:00, 1032.99it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1056.57it/s]
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{'flash-linear-attention': '0.6.1', 'causal-conv1d': None, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'} {'chunk_per_layer_per_trace': 2.3699402809143066, 'decode_gdn_module_per_layer_step_B32': 0.9424231049753994, 'decode_whole_step_B32': 44.90281823083435}

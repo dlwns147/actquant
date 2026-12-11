@@ -55,6 +55,72 @@
     }
    },
    "sec": 183.1610622406006
+  },
+  "A4": {
+   "kv": "A4",
+   "state": "None",
+   "sec_per_step_ms": 35.49598044819302,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1856,
+    "max_abs_diff": 0.0,
+    "bitwise": true,
+    "changed_by_codec": 4.40625
+   },
+   "logp": {
+    "mean_abs": 0.010257441942852871,
+    "max_abs": 0.2308387770444833,
+    "dnll_engine": 0.000433692791775581,
+    "dnll_scorer": 0.0017603551888535544
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 182.67757892608643
+  },
+  "A2": {
+   "kv": "A2",
+   "state": "None",
+   "sec_per_step_ms": 35.5732160144382,
+   "stored": {
+    "positions": 1898,
+    "quantized_positions": 1856,
+    "max_abs_diff": 0.001953125,
+    "bitwise": false,
+    "changed_by_codec": 1.859375
+   },
+   "logp": {
+    "mean_abs": 0.015677541000139628,
+    "max_abs": 0.6350086561901866,
+    "dnll_engine": 0.006447866083262107,
+    "dnll_scorer": 0.008370570225407978
+   },
+   "slots": {
+    "mathtrain|1331": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|3199": {
+     "bitwise": true,
+     "max_abs": 0.0
+    },
+    "mathtrain|1167": {
+     "bitwise": true,
+     "max_abs": 0.0
+    }
+   },
+   "sec": 182.56683897972107
   }
  },
  "floor": {

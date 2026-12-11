@@ -8,3 +8,9 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
 {'flash-linear-attention': None, 'causal-conv1d': None, 'torch': '2.11.0+cu128', 'transformers': '5.26.0'} {'chunk_per_layer_per_trace': 2.318829298019409, 'decode_gdn_module_per_layer_step_B32': 0.9427926008792566, 'decode_whole_step_B32': 44.57352873877014}
 pip fla rc 0
+pip causal-conv1d rc 0
+causal_conv1d causal_conv1d-1.7.0.dist-info causal_conv1d_cuda.cpython-312-x86_64-linux-gnu.so einops einops-0.8.2.dist-info fla flash_linear_attention-0.6.1.dist-info 
+fla run rc 0
+      1 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+      1 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+EXIT 0 1796995849

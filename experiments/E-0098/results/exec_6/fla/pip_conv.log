@@ -4,3 +4,10 @@ Collecting causal-conv1d
   Preparing metadata (pyproject.toml): finished with status 'done'
 Building wheels for collected packages: causal-conv1d
   Building wheel for causal-conv1d (pyproject.toml): started
+  Building wheel for causal-conv1d (pyproject.toml): still running...
+  Building wheel for causal-conv1d (pyproject.toml): finished with status 'done'
+  Created wheel for causal-conv1d: filename=causal_conv1d-1.7.0-cp312-cp312-linux_x86_64.whl size=173331987 sha256=25af0476682d8b08c8a97fbbb9bdf3d1ac1c665f620ad7cc247e520ea0229aeb
+  Stored in directory: /tmp/pip-ephem-wheel-cache-r_qpxyq1/wheels/6f/0b/1b/e063b1e314a5ff0783e450525921cb8f5c48fbb03639bad6ba
+Successfully built causal-conv1d
+Installing collected packages: causal-conv1d
+Successfully installed causal-conv1d-1.7.0
