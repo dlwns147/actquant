@@ -69,3 +69,4 @@
 {"run_id": "E-0099-thr-dense-kv3", "event": "started", "node": "n118", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
 {"run_id": "E-0099-thr-dense-kv4", "event": "end", "status": "failed", "rc": 1, "start": 1796998031, "end": 1796999190}
 {"run_id": "E-0099-thr-dense-kv2", "event": "started", "node": "n106", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
+{"run_id": "E-0099-thr-dense-kv3", "event": "end", "status": "failed", "rc": 1, "start": 1796998722, "end": 1796999623}

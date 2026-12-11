@@ -45,3 +45,19 @@ BLOCK {"model": "dense", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "s
 [e93x] step 6500 active 5 queue 0 maxlen 13050 tok 59667 190 tok/s
 [e93x] step 7000 active 5 queue 0 maxlen 13550 tok 62167 185 tok/s
 [e93x] step 7500 active 4 queue 0 maxlen 14050 tok 64178 180 tok/s
+[e93x] step 8000 active 4 queue 0 maxlen 14550 tok 66178 176 tok/s
+[e93x] step 8500 active 3 queue 0 maxlen 15050 tok 68038 172 tok/s
+[e93x] step 9000 active 3 queue 0 maxlen 15550 tok 69538 167 tok/s
+[e93x] endpoint: 9215 steps 70183 tokens 424s
+BLOCK {"model": "dense", "arm": "kv3", "block": "lo_proc", "B": 16, "n": 16, "sec": 424.41229248046875, "sec_answer": 0.05159807205200195, "tokens": 70199, "peak_gib": 36.41940784454346, "kv_packed_bytes": {"per_token": 29952.0, "raw_per_row": 38928384.0, "Tmax": 15872}, "engine": "e93sw", "kv_bytes_per_token": 29952.0, "attn": "sdpa", "load_s": 11.748645544052124, "model_gib": 5.742962837219238, "gpu": "NVIDIA A100-SXM4-80GB"}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0099/code/thr99.py", line 88, in <module>
+    B, pk = run(items, b != 'lo_think', cap_max, rec)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0099/code/thr99.py", line 57, in run
+    eng.alloc(B, max(len(i['ids']) for i in items) + cap_max)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93sp3.py", line 258, in alloc
+    P['Vq'][l] = torch.zeros(Bp, 8, T, wpv(dv, vb), **i32)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 498.00 MiB. GPU 0 has a total capacity of 79.27 GiB of which 230.19 MiB is free. Including non-PyTorch memory, this process has 79.04 GiB memory in use. Of the allocated memory 77.92 GiB is allocated by PyTorch, with 8.00 MiB allocated in private pools (e.g., CUDA Graphs), and 548.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+EXIT 1 1796999623

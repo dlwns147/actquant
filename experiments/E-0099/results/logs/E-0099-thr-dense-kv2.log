@@ -26,3 +26,7 @@ dense_kv2 {'engine': 'e93sw', 'kv_bytes_per_token': 20736.0, 'attn': 'sdpa', 'lo
 [e93x] step 8000 active 11 queue 0 maxlen 9391 tok 108926 366 tok/s
 [e93x] step 8500 active 11 queue 0 maxlen 9891 tok 114426 359 tok/s
 [e93x] step 9000 active 11 queue 0 maxlen 10391 tok 119926 352 tok/s
+[e93x] step 9500 active 11 queue 0 maxlen 10891 tok 125426 346 tok/s
+[e93x] step 10000 active 11 queue 0 maxlen 11391 tok 130926 340 tok/s
+[e93x] endpoint: 10239 steps 133555 tokens 396s
+BLOCK {"model": "dense", "arm": "kv2", "block": "lo_think", "B": 16, "n": 16, "sec": 396.35502886772156, "sec_answer": 0.12344717979431152, "tokens": 133571, "peak_gib": 21.46220111846924, "kv_packed_bytes": {"per_token": 20736.0, "raw_per_row": 38928384.0, "Tmax": 11776}, "engine": "e93sw", "kv_bytes_per_token": 20736.0, "attn": "sdpa", "load_s": 11.261523723602295, "model_gib": 5.742962837219238, "gpu": "NVIDIA A100-SXM4-80GB"}
