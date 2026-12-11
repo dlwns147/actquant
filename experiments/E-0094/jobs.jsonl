@@ -102,3 +102,30 @@
 {"run_id": "E-0094-x8c3", "exp": "E-0094", "event": "launch", "where": "local:gpu3", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x8c3.log", "cmd": "bash code/lane94m.sh 3 T24c_knap_short", "note": "Q-040 T24c", "status": "running"}
 {"run_id": "E-0094-x8c3", "event": "submitted", "pid": 711496, "host": "163f1ef530de"}
 {"run_id": "E-0094-x8c4", "exp": "E-0094", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0094-x9mem", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x9mem.log", "cmd": "bash code/lane94p.sh 2 mem 0 (MEMOUT=prog_mem_T24c_s0.json)", "note": "exec_9 s=0 memory at B24", "status": "running"}
+{"run_id": "E-0094-x9mem", "status": "done", "rc": 0, "start": 0, "end": 1796949238, "note": "log has stamps"}
+{"run_id": "E-0094-x10id1", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id1.log", "cmd": "bash code/lane94dep.sh E-0094-x10id1 <log> --arm T24a_knap --mode ident --out results/dep/ident_T24a_knap.json", "code_rev": "05b11ba1+dirty", "note": "exec_10 identity smoke padded vs Dep", "status": "running"}
+{"run_id": "E-0094-x10id1", "event": "submitted", "pid": 713207, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id1", "status": "done", "rc": 0, "start": 1796949583, "end": 1796949662}
+{"run_id": "E-0094-x10id2", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id2.log", "cmd": "lane94dep.sh --arm T24a_knap --mode ident --cases 1:1;2:1,2", "note": "exec_10 diagnose item 1 divergence", "status": "running"}
+{"run_id": "E-0094-x10id2", "event": "submitted", "pid": 713418, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id2", "status": "done", "rc": 0, "start": 1796949690, "end": 1796949743}
+{"run_id": "E-0094-x10id3g1", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id3g1.log", "cmd": "GRAPHS=1 lane94dep.sh --mode ident --cases 1:1", "note": "exec_10 diagnose", "status": "running"}
+{"run_id": "E-0094-x10id3g1", "event": "submitted", "pid": 713615, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id3g0", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id3g0.log", "cmd": "GRAPHS=0 lane94dep.sh --mode ident --cases 1:1", "note": "exec_10 diagnose", "status": "running"}
+{"run_id": "E-0094-x10id3g0", "event": "submitted", "pid": 713616, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id3g1", "status": "done", "rc": 0, "start": 1796949767, "end": 1796949798}
+{"run_id": "E-0094-x10id3g0", "status": "done", "rc": 0, "start": 1796949767, "end": 1796949815}
+{"run_id": "E-0094-x10id4", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id4.log", "cmd": "DEPBK=1 lane94dep.sh --mode ident --cases 1:1", "note": "exec_10 diagnose warm-up backup", "status": "running"}
+{"run_id": "E-0094-x10id4", "event": "submitted", "pid": 713959, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id4", "status": "done", "rc": 0, "start": 1796949840, "end": 1796949866}
+{"run_id": "E-0094-x10id5", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10id5.log", "cmd": "lane94dep.sh --mode ident --cases 1:1;2:0,1;1:0 (slot backup)", "note": "exec_10 identity with slot-level warm-up backup", "status": "running"}
+{"run_id": "E-0094-x10id5", "event": "submitted", "pid": 714140, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10id5", "status": "done", "rc": 0, "start": 1796949888, "end": 1796949953}
+{"run_id": "E-0094-x10A", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10A.log", "cmd": "bash code/lane94depall.sh E-0094-x10A peak:T1_uniform peak:T1_knap peak:T1_grid peak:T1_knap_long peak:T1_knap_short peak:T24c_uniform peak:T24c_grid", "note": "exec_10 deployment peak", "status": "running"}
+{"run_id": "E-0094-x10A", "event": "submitted", "pid": 714333, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10B", "exp": "E-0094", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "experiments/E-0094/results/logs/E-0094-x10B.log", "cmd": "bash code/lane94depall.sh E-0094-x10B identpg peak:T24a_prog peak:T24a_uniform peak:T24a_knap peak:T24a_grid peak:T24a_knap_long peak:T24a_knap_short peak:T24c_knap peak:T24c_knap_long peak:T24c_knap_short", "note": "exec_10 deployment peak", "status": "running"}
+{"run_id": "E-0094-x10B", "event": "submitted", "pid": 714334, "host": "163f1ef530de"}
+{"run_id": "E-0094-x10A", "status": "done", "rc": 0, "start": 1796949973, "end": 1796950120}
+{"run_id": "E-0094-x10B", "status": "done", "rc": 0, "start": 1796949973, "end": 1796950215}
+{"run_id": "E-0094-x8c4k", "exp": "E-0094", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
