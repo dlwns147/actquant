@@ -1,0 +1,1092 @@
+{
+ "A1": {
+  "pick": {
+   "K": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "V": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "bytes": 7803693056.0,
+  "bytes_gib": 7.267755508422852,
+  "dnll": 0.0004630958799755338,
+  "per_trace": [
+   0.004458035872532771,
+   -0.0033460999980117335,
+   0.0002773517654055641
+  ],
+  "gen_path": "packed engine97 (E-0097 arm 1)",
+  "candidate": false
+ },
+ "A4": {
+  "pick": {
+   "s": 1408,
+   "T4": 3072
+  },
+  "bytes": 8417667072.0,
+  "bytes_gib": 7.839563369750977,
+  "dnll": -0.0005521305592664273,
+  "per_trace": [
+   -0.0013510016294626089,
+   -0.00021524284825180515,
+   -9.014720008486793e-05
+  ],
+  "gen_path": "packed engine97pg (E-0097 arm 6)",
+  "candidate": true,
+  "note": "E-0078 progressive 4->2; switch after s generated tokens"
+ },
+ "A2": {
+  "pick": {
+   "K": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   "V": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "groups": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "pruned": {
+    "0": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "1": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "2": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "3": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "4": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "5": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "6": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "7": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   }
+  },
+  "bytes": 8017602560.0,
+  "bytes_gib": 7.466974258422852,
+  "dnll": 0.00014417771825198656,
+  "per_trace": [
+   0.0030998587608337402,
+   -0.0006738272580233487,
+   -0.001993498348054432
+  ],
+  "search_dnll": 0.0030998587608337402,
+  "n_search_configs": 4,
+  "gen_path": "packed engine97 (per-layer K / V widths)",
+  "candidate": true
+ },
+ "A3": {
+  "pick": {
+   "F": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "schedule": {
+    "0": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "1": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "2": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "3": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "4": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "5": [
+     [
+      16,
+      6528
+     ],
+     [
+      8,
+      11605
+     ],
+     [
+      4,
+      20889
+     ],
+     [
+      2,
+      34816
+     ]
+    ],
+    "6": [
+     [
+      16,
+      10880
+     ],
+     [
+      8,
+      19342
+     ],
+     [
+      4,
+      34816
+     ]
+    ],
+    "7": [
+     [
+      16,
+      10880
+     ],
+     [
+      8,
+      19342
+     ],
+     [
+      4,
+      34816
+     ]
+    ]
+   },
+   "sens_obj": 1.9770000000000003
+  },
+  "bytes": 8374118400.0,
+  "bytes_gib": 7.799005508422852,
+  "dnll": 0.00015425711972743376,
+  "per_trace": [
+   -0.0009370143596942608,
+   0.00044897469607266515,
+   0.000950811022803897
+  ],
+  "gen_path": "QUALITY-ONLY fake path (aliased 16 -> 8 -> 4 -> F shrink is not a packed-engine layout; engine has no 8 / 16-bit pool)",
+  "candidate": true,
+  "note": "PM-KVQ minus: channel reparameterization with positional interpolation (engine uses the Hadamard rotation), INT16 first token (sink); window = engine ring; group 32 not 128"
+ },
+ "A3p": {
+  "pick": {
+   "F": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "s": 1408,
+   "T4": 3072,
+   "sens_obj": 2.4660000000000006,
+   "aliased_pick_F": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "aliased_pick_packed_bytes_gib": 4.2041015625
+  },
+  "bytes": 8417110016.0,
+  "bytes_gib": 7.839044570922852,
+  "dnll": -0.0005521305592664273,
+  "per_trace": [
+   -0.0013510016294626089,
+   -0.00021524284825180515,
+   -9.014720008486793e-05
+  ],
+  "gen_path": "packed engine98pg (per-layer F; non-aliased buffers; GPU-untested)",
+  "candidate": true,
+  "note": "PM-KVQ allocation re-solved with the packed byte model: layers with final width 2 also hold a 4-bit set"
+ },
+ "A5": {
+  "pick": {
+   "layer_bits": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4
+   ],
+   "k_per_group128": 1,
+   "candidates": [
+    {
+     "k": 0,
+     "layer_bits": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4
+     ],
+     "layer_loss": 1.9770000000000003,
+     "outlier_loss": 2.0,
+     "outlier_mb": 0.0,
+     "kv_bytes": 4026531840,
+     "net_gain": 0.0
+    },
+    {
+     "k": 1,
+     "layer_bits": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      4
+     ],
+     "layer_loss": 2.0960000000000005,
+     "outlier_loss": 1.0,
+     "outlier_mb": 136.166015625,
+     "kv_bytes": 4026705920,
+     "net_gain": 0.016615541922289756
+    },
+    {
+     "k": 2,
+     "layer_bits": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+     ],
+     "layer_loss": 2.2150000000000007,
+     "outlier_loss": 0.6666666666666666,
+     "outlier_mb": 272.33203125,
+     "kv_bytes": 4026880000,
+     "net_gain": -0.3834355828220871
+    },
+    {
+     "k": 4,
+     "layer_bits": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "layer_loss": 2.4660000000000006,
+     "outlier_loss": 0.4,
+     "outlier_mb": 544.6640625,
+     "kv_bytes": 4027228160,
+     "net_gain": -1.5
+    }
+   ]
+  },
+  "bytes": 8374292480.0,
+  "bytes_gib": 7.799167633056641,
+  "dnll": 0.0017471503809165553,
+  "per_trace": [
+   0.005743930890009953,
+   -0.0019267140012798887,
+   0.001424234254019601
+  ],
+  "gen_path": "QUALITY-ONLY fake path (needs a sparse fp16 token store: not in engine97)",
+  "candidate": true,
+  "note": "global k per layer and one 2-bit outlier curve (reference: per-layer k states and per-bit curves); repo defaults group 128, layer_weight 2.5, exchange objective"
+ },
+ "S1_PACE48": {
+  "pick": {
+   "pairing": "A3p",
+   "kv_pick": {
+    "F": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "s": 1408,
+    "T4": 3072,
+    "sens_obj": 2.4660000000000006,
+    "aliased_pick_F": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4
+    ],
+    "aliased_pick_packed_bytes_gib": 4.2041015625
+   },
+   "state": "S1_PACE48"
+  },
+  "bytes": 7773808640.0,
+  "bytes_gib": 7.239923477172852,
+  "dnll": 2.4062057011981485e-05,
+  "per_trace": [
+   -0.0001715256617619441,
+   -0.0036091602209842566,
+   0.003852872053782145
+  ],
+  "candidate": true,
+  "pairs": [
+   {
+    "label": "U3",
+    "bytes": 8301242368.0,
+    "dnll": 0.003476949739249754
+   },
+   {
+    "label": "A2",
+    "bytes": 7374301184.0,
+    "dnll": 0.005565357925439597
+   },
+   {
+    "label": "A3",
+    "bytes": 7730817024.0,
+    "dnll": 0.0013586764476423404
+   },
+   {
+    "label": "A3p",
+    "bytes": 7773808640.0,
+    "dnll": 2.4062057011981485e-05
+   },
+   {
+    "label": "A4",
+    "bytes": 7774365696.0,
+    "dnll": 2.4062057011981485e-05
+   },
+   {
+    "label": "A5",
+    "bytes": 7730991104.0,
+    "dnll": 0.005217809059972146
+   }
+  ],
+  "pairs_no_fit": [],
+  "pairs_missing": [
+   "A6"
+  ],
+  "gen_path": "QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)",
+  "note": "state codec of E-0096 p5 tf5.py, decode-stepped"
+ },
+ "S2_GGA_PW": {
+  "pick": {
+   "pairing": "A3p",
+   "kv_pick": {
+    "F": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "s": 1408,
+    "T4": 3072,
+    "sens_obj": 2.4660000000000006,
+    "aliased_pick_F": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4
+    ],
+    "aliased_pick_packed_bytes_gib": 4.2041015625
+   },
+   "state": "S2_GGA_PW"
+  },
+  "bytes": 7757211779.0720005,
+  "bytes_gib": 7.224466445922852,
+  "dnll": 0.0003023804603637635,
+  "per_trace": [
+   -0.002775885508610652,
+   0.0010259772792006983,
+   0.002657049610501244
+  ],
+  "candidate": true,
+  "pairs": [
+   {
+    "label": "U3",
+    "bytes": 8284645507.0720005,
+    "dnll": 0.0030200432296703813
+   },
+   {
+    "label": "A2",
+    "bytes": 7357704323.0720005,
+    "dnll": 0.003716260114723364
+   },
+   {
+    "label": "A3",
+    "bytes": 7714220163.0720005,
+    "dnll": 0.001422638717932526
+   },
+   {
+    "label": "A3p",
+    "bytes": 7757211779.0720005,
+    "dnll": 0.0003023804603637635
+   },
+   {
+    "label": "A4",
+    "bytes": 7757768835.0720005,
+    "dnll": 0.0003023804603637635
+   },
+   {
+    "label": "A5",
+    "bytes": 7714394243.0720005,
+    "dnll": 0.003572105816220692
+   }
+  ],
+  "pairs_no_fit": [],
+  "pairs_missing": [
+   "A6"
+  ],
+  "gen_path": "QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)",
+  "note": "state codec of E-0096 p5 tf5.py, decode-stepped"
+ },
+ "S3_GGA44": {
+  "pick": {
+   "pairing": "A3",
+   "kv_pick": {
+    "F": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4
+    ],
+    "schedule": {
+     "0": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "1": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "2": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "3": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "4": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "5": [
+      [
+       16,
+       6528
+      ],
+      [
+       8,
+       11605
+      ],
+      [
+       4,
+       20889
+      ],
+      [
+       2,
+       34816
+      ]
+     ],
+     "6": [
+      [
+       16,
+       10880
+      ],
+      [
+       8,
+       19342
+      ],
+      [
+       4,
+       34816
+      ]
+     ],
+     "7": [
+      [
+       16,
+       10880
+      ],
+      [
+       8,
+       19342
+      ],
+      [
+       4,
+       34816
+      ]
+     ]
+    },
+    "sens_obj": 1.9770000000000003
+   },
+   "state": "S3_GGA44"
+  },
+  "bytes": 7688274198.528,
+  "bytes_gib": 7.1602633209228514,
+  "dnll": 0.0063132509577617036,
+  "per_trace": [
+   0.010110452541938195,
+   0.0078067230455803145,
+   0.0010225772857666016
+  ],
+  "candidate": true,
+  "pairs": [
+   {
+    "label": "U3",
+    "bytes": 8258699542.528,
+    "dnll": 0.009028263528175791
+   },
+   {
+    "label": "A2",
+    "bytes": 7331758358.528,
+    "dnll": 0.007824715552815375
+   },
+   {
+    "label": "A3",
+    "bytes": 7688274198.528,
+    "dnll": 0.0063132509577617036
+   },
+   {
+    "label": "A3p",
+    "bytes": 7731265814.528,
+    "dnll": 0.00736154778602584
+   },
+   {
+    "label": "A4",
+    "bytes": 7731822870.528,
+    "dnll": 0.00736154778602584
+   },
+   {
+    "label": "A5",
+    "bytes": 7688448278.528,
+    "dnll": 0.009944942701748121
+   }
+  ],
+  "pairs_no_fit": [],
+  "pairs_missing": [
+   "A6"
+  ],
+  "gen_path": "QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)",
+  "note": "state codec of E-0096 p5 tf5.py, decode-stepped"
+ },
+ "S4_HybridQuant": {
+  "pick": {
+   "pairing": "U3+S6",
+   "kv_pick": null,
+   "state": {
+    "bits": 6,
+    "ef": false
+   }
+  },
+  "bytes": 8296523776.0,
+  "bytes_gib": 7.726739883422852,
+  "dnll": -0.002841009679784361,
+  "per_trace": [
+   -0.0017587560873765212,
+   -0.007028219916603782,
+   0.00026394696462722053
+  ],
+  "candidate": true,
+  "pairs": [
+   {
+    "label": "U2+S16",
+    "state": {
+     "bits": 16,
+     "ef": false
+    },
+    "bytes": 7803693056.0,
+    "dnll": 0.0004630958799755338
+   },
+   {
+    "label": "U2+S8",
+    "state": {
+     "bits": 8,
+     "ef": false
+    },
+    "bytes": 7206004736.0,
+    "dnll": 0.00137524250437859
+   },
+   {
+    "label": "U2+S8ef",
+    "state": {
+     "bits": 8,
+     "ef": true
+    },
+    "bytes": 8011311104.0,
+    "dnll": 0.0011524248657751618
+   },
+   {
+    "label": "U2+S6",
+    "state": {
+     "bits": 6,
+     "ef": false
+    },
+    "bytes": 7155673088.0,
+    "dnll": -0.0024046811468395597
+   },
+   {
+    "label": "U2+S6ef",
+    "state": {
+     "bits": 6,
+     "ef": true
+    },
+    "bytes": 7960979456.0,
+    "dnll": 0.0011514608636920228
+   },
+   {
+    "label": "U2+S5",
+    "state": {
+     "bits": 5,
+     "ef": false
+    },
+    "bytes": 7130507264.0,
+    "dnll": 0.003627996433322418
+   },
+   {
+    "label": "U2+S5ef",
+    "state": {
+     "bits": 5,
+     "ef": true
+    },
+    "bytes": 7935813632.0,
+    "dnll": 0.005145696117499782
+   },
+   {
+    "label": "U2+S4",
+    "state": {
+     "bits": 4,
+     "ef": false
+    },
+    "bytes": 7105341440.0,
+    "dnll": 0.01062438863537687
+   },
+   {
+    "label": "U2+S4ef",
+    "state": {
+     "bits": 4,
+     "ef": true
+    },
+    "bytes": 7910647808.0,
+    "dnll": 0.003699876649727209
+   },
+   {
+    "label": "U3+S8",
+    "state": {
+     "bits": 8,
+     "ef": false
+    },
+    "bytes": 8346855424.0,
+    "dnll": 0.0009986686936784021
+   },
+   {
+    "label": "U3+S6",
+    "state": {
+     "bits": 6,
+     "ef": false
+    },
+    "bytes": 8296523776.0,
+    "dnll": -0.002841009679784361
+   },
+   {
+    "label": "U3+S5",
+    "state": {
+     "bits": 5,
+     "ef": false
+    },
+    "bytes": 8271357952.0,
+    "dnll": 0.004099353333135625
+   },
+   {
+    "label": "U3+S4",
+    "state": {
+     "bits": 4,
+     "ef": false
+    },
+    "bytes": 8246192128.0,
+    "dnll": 0.006507803680814984
+   }
+  ],
+  "pairs_no_fit": [],
+  "pairs_missing": [],
+  "gen_path": "QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)",
+  "note": "HybridQuant grid with the engine KIVI KV codec (not its per-token g128 KV)"
+ }
+}

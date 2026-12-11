@@ -24,3 +24,32 @@ sample 16 mathtrain|5149 start 2308 loss 0.732 61s
 sample 17 mathtrain|4151 start 2289 loss 0.461 65s
 sample 18 mathtrain|1833 start 1553 loss 0.432 68s
 sample 19 mathtrain|5853 start 5065 loss 0.731 72s
+sample 20 mathtrain|5839 start 4104 loss 0.717 76s
+sample 21 mathtrain|1522 start 8725 loss 0.527 80s
+sample 22 mathtrain|3447 start 11553 loss 0.712 83s
+sample 23 mathtrain|6720 start 4930 loss 0.682 87s
+sample 24 mathtrain|4005 start 14781 loss 0.569 91s
+sample 25 mathtrain|4002 start 2407 loss 0.495 94s
+sample 26 mathtrain|2558 start 5081 loss 0.517 98s
+sample 27 mathtrain|5075 start 3236 loss 0.587 102s
+sample 28 mathtrain|4410 start 2416 loss 0.387 106s
+sample 29 mathtrain|2631 start 10819 loss 0.76 109s
+sample 30 mathtrain|3871 start 15471 loss 0.75 113s
+sample 31 mathtrain|7238 start 9171 loss 0.533 117s
+sample 32 mathtrain|4738 start 3299 loss 0.399 121s
+sample 33 mathtrain|5345 start 11593 loss 0.709 124s
+sample 34 mathtrain|6791 start 7113 loss 0.355 128s
+sample 35 mathtrain|7015 start 10361 loss 0.502 132s
+sample 36 mathtrain|5277 start 20017 loss 0.677 136s
+sample 37 mathtrain|4075 start 20985 loss 0.712 139s
+sample 38 mathtrain|7068 start 6700 loss 0.349 143s
+sample 39 mathtrain|1801 start 18105 loss 0.485 147s
+sample 40 mathtrain|3016 start 15630 loss 0.634 150s
+sample 41 mathtrain|3070 start 14506 loss 0.655 154s
+sample 42 mathtrain|3370 start 28354 loss 0.772 158s
+sample 43 mathtrain|3808 start 17083 loss 0.588 162s
+sample 44 mathtrain|5508 start 8535 loss 0.701 165s
+sample 45 mathtrain|5568 start 2040 loss 0.593 169s
+sample 46 mathtrain|5902 start 26379 loss 0.608 173s
+DONE 46
+EXIT 0 1796978013

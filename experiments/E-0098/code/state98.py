@@ -49,8 +49,9 @@ def _install_attention():
 
 @contextlib.contextmanager
 def _per_row_modules(model, lens):
-    """Linear modules and the GDN causal conv (a functional call) on a batched sequence -> one call per row at the row's own length (the single-trace shapes)."""
-    B, Tm = len(lens), max(lens); mods = [m for m in model.modules() if isinstance(m, nn.Linear)]
+    """Linear / MLP modules and the GDN causal conv (a functional call) on a batched sequence -> one call per row at the row's own length (the single-trace shapes)."""
+    B, Tm = len(lens), max(lens)
+    mods = [m for m in model.modules() if isinstance(m, nn.Linear) or type(m).__name__.endswith('MLP')]      # the MLP as one module: its wide intermediate exists for one row at a time
     gdn = _gdn_module(model); conv0 = gdn.causal_conv1d_forward
     def conv(conv1d, x, cache, *a, **kw):                      # x [B, channels, T]
         assert cache is None and x.shape[0] == B and x.shape[2] == Tm

@@ -1,4 +1,4 @@
-status: done (score: verdict hold; FP-KV4 +10.5 [5.0,16.0]; audit_1 running)
+status: done (verdict hold; FP-KV4 +10.5 [5.0,16.0]; audit_1 pass)
 
 # Report E-0096 (hybrid stage-2 table, Qwen3.5-4B MATH thinking, KIVI + Hadamard, W4 awqclipstd)
 
@@ -27,7 +27,14 @@ Note: the executor prompt file (calls/exec_1.PROMPT.md) says "E-0086" in its gen
 Note: prereg.lock does not exist in experiments/E-0096 (score.py reports lock_ok false); not created by me.
 
 ## Breakdown and outputs
-Pending the full run. Smoke only (4 items, cap 64): all arms capped inside open thinking, as expected at cap 64.
+Full tables: results/tables.md (verdict.json checks[].by). n = 200 each: FP 87.5, KV4 77.0, KV3 78.5, KV2+PACE48 52.5; cap rate 9.0 / 20.5 / 19.5 / 44.5 %.
+- Level: FP - KV4 L3 +6.0, L4 +9.3, L5 +15.2 [5.1, 25.3]: harm grows with difficulty.
+- Length: FP - KV4 ~0 below 16K (<4K +1.7, 4-8K 0.0, 8-16K +2.9), +20.0 [10.5, 29.5] on items whose FP trace is 16-32K or capped: the loss is unfinished long thinking; finished-item accuracy 95-100 % in every arm.
+- Outputs: failure types dominated by cap_open_think (FP 17, KV4 40, KV3 36, KV2p 84); wrong_answer 4-7 in every arm.
+- Attribution (probes, descriptive): path +0.5 (p4), rotation -1.5 (p2), PACE48 state -19.0 (p4), KIVI-4 teacher-forced ~0 over W4 (p5). p5 KV4 round r2 dropped: E-0098 S rows (state codec x KV pick at Tc) cover it.
+
+## Against published work
+Audit published: [] (no matching published row: Qwen3.5-4B, 32K MATH thinking, W4+KIVI-4 is not a published setting).
 
 ## Calls
 - 2026-12-10 exec_1: wrote code/ (run96.py, job.sh, env.sh, smoke.sh, smoke_cmp.py, launch.sh, finalize.sh, finalize96.py), results/smoke/*, results/logs/*, jobs.jsonl, report.md; ran smoke, launched lanes L5 and L7. No file outside experiments/E-0096 changed except /SSD/actquant_rloop/E-0096/ (raw rows, smoke rows).

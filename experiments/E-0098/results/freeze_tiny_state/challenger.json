@@ -1,0 +1,74 @@
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "S4_HybridQuant",
+ "ranking": [
+  [
+   "S4_HybridQuant",
+   -0.002841009679784361,
+   7.726739883422852
+  ],
+  [
+   "A3p",
+   -0.0005521305592664273,
+   7.839044570922852
+  ],
+  [
+   "A4",
+   -0.0005521305592664273,
+   7.839563369750977
+  ],
+  [
+   "S1_PACE48",
+   2.4062057011981485e-05,
+   7.239923477172852
+  ],
+  [
+   "A2",
+   0.00014417771825198656,
+   7.466974258422852
+  ],
+  [
+   "A3",
+   0.00015425711972743376,
+   7.799005508422852
+  ],
+  [
+   "S2_GGA_PW",
+   0.0003023804603637635,
+   7.224466445922852
+  ],
+  [
+   "A5",
+   0.0017471503809165553,
+   7.799167633056641
+  ],
+  [
+   "S3_GGA44",
+   0.0063132509577617036,
+   7.1602633209228514
+  ]
+ ],
+ "unscored": [
+  "A6",
+  "S1_PACE48: pairings ['A6']",
+  "S2_GGA_PW: pairings ['A6']",
+  "S3_GGA44: pairings ['A6']"
+ ],
+ "partial_trace_rows": [],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)",
+ "pick": {
+  "pairing": "U3+S6",
+  "kv_pick": null,
+  "state": {
+   "bits": 6,
+   "ef": false
+  }
+ },
+ "traces": 3,
+ "tiny": true,
+ "anchors": {
+  "A1": 0.0004630958799755338
+ }
+}

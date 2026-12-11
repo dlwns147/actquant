@@ -1,17 +1,22 @@
 """E-0098 exec_2 step 4: teacher-forced mean dNLL of every memory-matched row on the 48 calibration traces (E-0097 calib48 fp traces; dNLL = mean over traces of the per-trace mean over ALL generated tokens of lp_fp - lp_row, nats / token,
 W4 awqclipstd weights, fp32 state; same rule and trace set as E-0097 results/scores/long_dnll.json) and the frozen challenger C (prereg: lowest dNLL among A2-A6 and S1-S4, ties -> fewer bytes).
 Rows are built from results/sens/sens.json (sens98.py) by the allocators of rows98.py. Written to results/freeze/: rows.json (every row: pick, bytes, dNLL, per-trace dNLL, generation path), search_a2.jsonl (KVTuner search), challenger.json (also copied to results/challenger.json).
-State rows S1-S4 are NOT scored here: they need the state codec inside the decode-exact path (see report "Needs engineering"); they are written as unscored and the rule is applied to the scored rows, the PI decides whether C waits for them.
-Usage: freeze98.py [--tiny] [--rows a2,a3,a4,a5,a6] [--limit n_traces] [--search-every k]; --tiny = CPU smoke on a random 16-layer model (8 attention layers) with random traces and a random sens.json."""
+State rows S1-S4 (exec_3, state98.py: decode-stepped state codec, several (trace, KV) rows per pass): S1-S3 are paired with uniform KV3 and every A2-A6 pick that fits the bytes the codec frees; S4 = the HybridQuant uniform (KV, state) cells that fit Tc.
+Each pairing is chosen by the same dNLL rule. The A rows must be on disk first (--merge). Per-(row, pairing, trace) values are cached in <out>/state_scores.jsonl (a killed job resumes).
+results/challenger.json is written only when every row is scored on every trace; before that <out>/challenger.json lists what is missing.
+Usage: freeze98.py [--tiny] [--rows a1..a6,s1..s4] [--limit n_traces] [--search-every k] [--batch-rows n] [--allow-missing]; --tiny = CPU smoke on a random 16-layer model (8 attention layers) with random traces and a random sens.json."""
 import argparse, json, os, sys, time, random, itertools
 import torch
 import rows98 as R, score98 as S8
-ap = argparse.ArgumentParser(); ap.add_argument('--tiny', action='store_true'); ap.add_argument('--rows', default='a1,a2,a3,a4,a5,a6'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--search-every', type=int, default=4); ap.add_argument('--out', default=None); ap.add_argument('--max-cfgs', type=int, default=0); ap.add_argument('--sens', default=None); ap.add_argument('--merge', default='')
+ap = argparse.ArgumentParser(); ap.add_argument('--tiny', action='store_true'); ap.add_argument('--rows', default='a1,a2,a3,a4,a5,a6'); ap.add_argument('--limit', type=int, default=0); ap.add_argument('--search-every', type=int, default=4); ap.add_argument('--out', default=None); ap.add_argument('--max-cfgs', type=int, default=0); ap.add_argument('--sens', default=None); ap.add_argument('--merge', default=''); ap.add_argument('--batch-rows', type=int, default=16); ap.add_argument('--allow-missing', action='store_true')
 a = ap.parse_args(); E98 = os.environ['E98']; OUT = a.out or (E98 + ('/results/freeze_tiny' if a.tiny else '/results/freeze')); os.makedirs(OUT, exist_ok=True)
 ROWS = set(a.rows.split(','))      # '--rows none' only re-applies the rule to the rows already on disk / merged
 
+TOK = None
 def build():
+    global TOK
     if a.tiny:
+        torch.set_num_threads(1)
         import transformers as T
         from transformers import AutoConfig
         c = AutoConfig.from_pretrained(os.environ['M4B']); tc = c.text_config
@@ -26,7 +31,7 @@ def build():
         sens = dict(taylor=j, kvtuner_err=kvt, ma_curve=[2.0 / (1 + k) for k in range(9)], n_samples=0); return m, att, tr, sens
     import sens98 as S, hyb93b as H
     rows = [json.loads(l) for l in open('/SSD/actquant_rloop/E-0097/calib/fp.jsonl')]; its = {x['id']: x for x in json.load(open(os.environ['E97'] + '/results/items/calib48.json'))}
-    model, tok = S.load_model(); att = H.Engine(model).att; tr = []
+    model, tok = S.load_model(); TOK = tok; att = H.Engine(model).att; tr = []
     for r in rows:
         pid = tok(tok.apply_chat_template([{'role': 'user', 'content': its[r['id']]['user']}], tokenize=False, add_generation_prompt=True, enable_thinking=True), add_special_tokens=False).input_ids
         assert len(pid) == r['prompt_len']; tr.append(dict(id=r['id'], L=len(pid), ids=pid + r['gen_ids'], hit_cap=r['hit_cap']))
@@ -53,7 +58,7 @@ if 'a1' in ROWS:
     d, per = dnll(st(p1['K'], p1['V']), per=True); done('A1', pick=dict(K=p1['K'], V=p1['V']), bytes=R.peak(R.kvbytes(p1['K'], p1['V'])), bytes_gib=R.peak(R.kvbytes(p1['K'], p1['V'])) / R.GiB, dnll=d, per_trace=per, gen_path='packed engine97 (E-0097 arm 1)', candidate=False)
 if 'a4' in ROWS:
     s = p6['s']; d, per = dnll(lambda t: S8.specs_chain(att, [[4, 2]] * R.NL, [[t['L'] + s]] * R.NL), per=True)
-    done('A4', pick=dict(s=s, T4=p6['T4']), bytes=p6['modeled_peak_bytes'], bytes_gib=p6['modeled_peak_gib'], dnll=d, per_trace=per, gen_path='packed engine97pg (E-0097 arm 6)', candidate=False, note='E-0078 progressive 4->2; switch after s generated tokens')
+    done('A4', pick=dict(s=s, T4=p6['T4']), bytes=p6['modeled_peak_bytes'], bytes_gib=p6['modeled_peak_gib'], dnll=d, per_trace=per, gen_path='packed engine97pg (E-0097 arm 6)', candidate=True, note='E-0078 progressive 4->2; switch after s generated tokens')
 if 'a2' in ROWS:
     err = {j: {tuple(map(int, k.split(','))): v for k, v in SENS['kvtuner_err'][str(j)].items()} for j in range(R.NL)}
     pr = R.kvtuner_prune(err); groups = R.kvtuner_cluster(err, pr, 4); cfgs = R.kvtuner_configs(groups, pr); sub = list(range(0, len(TR), a.search_every)); print('KVTuner: pruned', pr, 'groups', groups, 'fitting configs', len(cfgs), 'search traces', len(sub), flush=True)
@@ -91,12 +96,75 @@ if 'a6' in ROWS:
         if best is None or (round(d, 12), c['kv_gib']) < (round(best['dnll'], 12), best['kv_gib']): best = c
     done('A6', pick=dict(K=best['K'], V=best['V'], fitting=[{x: c[x] for x in c if x != 'per_trace'} for c in fits]), bytes=R.peak(best['kv_gib'] * R.GiB), bytes_gib=R.peak(best['kv_gib'] * R.GiB) / R.GiB, dnll=best['dnll'], per_trace=best['per_trace'],
          gen_path='QUALITY-ONLY fake path (official sealkv_hf simulator; CUDA encoders need sm_90 for K2 / K4; reference Viterbi elsewhere)', candidate=True)
+# ---- state rows S1-S4 (state98.py)
+STATE_ROWS = dict(s1='S1_PACE48', s2='S2_GGA_PW', s3='S3_GGA44', s4='S4_HybridQuant'); PAIR_KV = ('A2', 'A3', 'A3p', 'A4', 'A5', 'A6')
+def state_score(state, label, pick, hq, jobs_out):
+    """queue one pairing on every trace: jobs_out[state][cache key] = (trace index, row). The key hashes the row's specs, so identical pairings (e.g. A3p = A4) are scored once."""
+    keys = []; kvn = label.split('+')[0]
+    for i, t in enumerate(TR):
+        row = dict(ids=t['ids'], L=t['L'], specs=S98.kv_specs(kvn, pick, att, t['L']), hq=hq)
+        sig = hashlib.sha1(json.dumps([sorted(row['specs'].items()), hq, a.tiny], sort_keys=True).encode()).hexdigest()[:12]
+        key = f'{state}|{t["id"]}|{len(t["ids"])}|{sig}'; keys.append(key); jobs_out.setdefault(state, {})[key] = (i, row)
+    return keys
+def state_run(jobs, cache, fn):
+    for state, js in jobs.items():
+        todo = [(k, i, row) for k, (i, row) in js.items() if k not in cache]
+        if not todo: continue
+        method = None
+        if state.startswith('S'):
+            if a.tiny:
+                from test_state98 import synthetic
+                method = synthetic(model, sum(x != 'full_attention' for x in model.config.layer_types))[state]
+            else: method = S98.make_method(state, model, TOK)
+        for i in sorted({j[1] for j in todo}): lpfp(i)
+        groups = S98.batches([j[2] for j in todo], a.batch_rows); print(f'{state}: {len(todo)} (trace, pairing) rows in {len(groups)} batches', flush=True)
+        for n, g in enumerate(groups):
+            t0 = time.time(); S98.STATS.update(layer_steps=0, step_s=0.0)
+            lps = S98.lp_batch(model, [todo[x][2] for x in g], state, method)
+            for x, lp in zip(g, lps):
+                key, i, _ = todo[x]; cache[key] = float((lpfp(i) - lp).mean()); open(fn, 'a').write(json.dumps(dict(key=key, dnll=cache[key])) + '\n')
+            mem = f', peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB' if torch.cuda.is_available() else ''
+            ms = 1e3 * S98.STATS['step_s'] / max(1, S98.STATS['layer_steps'])
+            print(f'  {state} batch {n + 1}/{len(groups)}: {len(g)} rows, {time.time() - t0:.0f}s, token loop {S98.STATS["step_s"]:.0f}s ({ms:.2f} ms per layer-step){mem}', flush=True)
+want = [STATE_ROWS[k] for k in ('s1', 's2', 's3', 's4') if k in ROWS]
+if want:
+    import hashlib, state98 as S98
+    fn = OUT + '/state_scores.jsonl'; cache = {r['key']: r['dnll'] for r in map(json.loads, open(fn))} if os.path.exists(fn) else {}
+    jobs, plan = {}, {}
+    for name in want:
+        if name == 'S4_HybridQuant':
+            plan[name] = []
+            for c in [c for c in R.hq_cells() if c['fits']]:
+                state, hq = ('fp32', None) if c['state_bits'] == 16 else ('HQ', (c['state_bits'], c['ef'])); label = f'U{c["kv_bits"]}+S{c["state_bits"]}' + ('ef' if c['ef'] else '')
+                plan[name].append(dict(label=label, kv_pick=None, state=dict(bits=c['state_bits'], ef=c['ef']), bytes=c['peak_bytes'], keys=state_score(state, label, None, hq, jobs)))
+            continue
+        missing = [k for k in PAIR_KV if k not in rows]
+        if missing and not a.allow_missing: sys.exit(f'{name}: KV rows {missing} not on disk (score them first or --merge their folder; --allow-missing for a smoke only)')
+        budget = R.kv_budget_with_state(name); cands = [('U3', None, R.kvbytes([3] * R.NL, [3] * R.NL))] + [(k, rows[k]['pick'], rows[k]['bytes'] - R.CONST) for k in PAIR_KV if k in rows and rows[k].get('pick')]
+        plan[name] = [dict(label=k, kv_pick=pk, bytes=R.CONST - R.STATE_FP32 + R.state_bytes(name) + kv, keys=state_score(name, k, pk, None, jobs)) for k, pk, kv in cands if kv <= budget + 1]
+        plan[name + '/skipped'] = dict(no_fit=[k for k, _, kv in cands if kv > budget + 1], missing=missing)
+    state_run(jobs, cache, fn)
+    for name in want:
+        pairs = []
+        for p in plan[name]:
+            per = [cache[k] for k in p['keys']]; pairs.append(dict({x: p[x] for x in p if x != 'keys'}, dnll=sum(per) / len(per), per_trace=per))
+        best = min(pairs, key=lambda p: (round(p['dnll'], 9), p['bytes'])); sk = plan.get(name + '/skipped', dict(no_fit=[], missing=[]))
+        done(name, pick=dict(pairing=best['label'], kv_pick=best.get('kv_pick'), state=best.get('state', name)), bytes=best['bytes'], bytes_gib=best['bytes'] / R.GiB, dnll=best['dnll'], per_trace=best['per_trace'], candidate=True,
+             pairs=[{x: p[x] for x in p if x not in ('per_trace', 'kv_pick')} for p in pairs], pairs_no_fit=sk['no_fit'], pairs_missing=sk['missing'],
+             gen_path='QUALITY-ONLY unless the pairing and the codec exist in the packed engine (the engine keeps a fake-quantized state in fp32; state bytes are formula-charged)',
+             note='HybridQuant grid with the engine KIVI KV codec (not its per-token g128 KV)' if name == 'S4_HybridQuant' else 'state codec of E-0096 p5 tf5.py, decode-stepped')
 cand = {k: v for k, v in rows.items() if v.get('candidate') and 'dnll' in v}
 if cand:
     ch = min(cand, key=lambda k: (round(cand[k]['dnll'], 9), cand[k]['bytes'])); order = sorted(cand, key=lambda k: (round(cand[k]['dnll'], 9), cand[k]['bytes']))
-    out = dict(rule='lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)', challenger=ch, ranking=[(k, cand[k]['dnll'], cand[k]['bytes_gib']) for k in order], unscored=['S1_PACE48', 'S2_GGA_PW', 'S3_GGA44', 'S4_HybridQuant'],
-               note='state rows need the state codec inside the decode-exact path; C may change when they are scored', gen_path=cand[ch]['gen_path'], pick=cand[ch]['pick'], traces=len(TR), tiny=a.tiny, anchors={k: rows[k]['dnll'] for k in ('A1', 'A4', 'A3p') if k in rows and 'dnll' in rows[k]})
+    NEED = ('A2', 'A3', 'A3p', 'A4', 'A5', 'A6', 'S1_PACE48', 'S2_GGA_PW', 'S3_GGA44', 'S4_HybridQuant'); unscored = [k for k in NEED if k not in rows]
+    partial = [k for k, v in cand.items() if k != 'A6' and len(v['per_trace']) != len(TR) or k == 'A6' and len(v['per_trace']) != (min(len(TR), 2) if a.tiny else len(TR))]
+    for k, v in cand.items():
+        if not a.tiny and len(v['per_trace']) != 48 and k not in partial: partial.append(k)
+        if v.get('pairs_missing'): unscored.append(f'{k}: pairings {v["pairs_missing"]}')
+    complete = not unscored and not partial
+    out = dict(rule='lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)', challenger=ch, ranking=[(k, cand[k]['dnll'], cand[k]['bytes_gib']) for k in order], unscored=unscored, partial_trace_rows=partial, complete=complete,
+               note='C is frozen only when complete = true', gen_path=cand[ch]['gen_path'], pick=cand[ch]['pick'], traces=len(TR), tiny=a.tiny, anchors={k: rows[k]['dnll'] for k in ('A1',) if k in rows and 'dnll' in rows[k]})
     json.dump(out, open(OUT + '/challenger.json', 'w'), indent=1)
-    if not a.tiny: json.dump(out, open(E98 + '/results/challenger.json', 'w'), indent=1)
+    if complete and not a.tiny: json.dump(out, open(E98 + '/results/challenger.json', 'w'), indent=1)
     print(json.dumps(out, indent=1, default=str)[:2500])
 print('DONE', f'{time.time() - t00:.0f}s')

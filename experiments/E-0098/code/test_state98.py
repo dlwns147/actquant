@@ -10,20 +10,20 @@ import torch, transformers as T
 from transformers import AutoConfig, LogitsProcessorList
 import score98 as S8, state98 as S
 
-def tiny(dtype):
+def tiny(dtype, head_dim=64):
     c = AutoConfig.from_pretrained(os.environ['M4B']); tc = c.text_config
     tc.hidden_size = 128; tc.intermediate_size = 256; tc.num_hidden_layers = 6; tc.layer_types = ['linear_attention', 'full_attention'] * 3
-    tc.num_attention_heads = 4; tc.num_key_value_heads = 2; tc.head_dim = 64; tc.linear_num_key_heads = 2; tc.linear_num_value_heads = 4; tc.linear_key_head_dim = 32; tc.linear_value_head_dim = 32; tc.vocab_size = 300
+    tc.num_attention_heads = 4; tc.num_key_value_heads = 2; tc.head_dim = head_dim; tc.linear_num_key_heads = 2; tc.linear_num_value_heads = 4; tc.linear_key_head_dim = 32; tc.linear_value_head_dim = 32; tc.vocab_size = 300
     torch.manual_seed(0); m = T.Qwen3_5ForCausalLM(tc).to(dtype).eval()
     for p in m.parameters(): p.data.normal_(0, 0.08); p.requires_grad_(False)
     return m, [i for i, t in enumerate(tc.layer_types) if t == 'full_attention']
 
-def synthetic(model):
+def synthetic(model, n_gdn=3):
     """PACE48 calibrated on random ids; a random GGA plan (2 / 4 / 8-bit and fp16 pivot heads) in a temp file."""
     import statequant as sq, arms as A
     ids = torch.randint(0, 300, (2, 512), generator=torch.Generator().manual_seed(1))
     pace, _ = A.pace48_int8buf(model, ids)
-    plan = {li: (torch.tensor([2, 4, 8, 16]), torch.linspace(0.5, 1.5, 32).repeat(4, 1)) for li in range(3)}
+    plan = {li: (torch.tensor([2, 4, 8, 16]), torch.linspace(0.5, 1.5, 32).repeat(4, 1)) for li in range(n_gdn)}
     fn = tempfile.mktemp(suffix='.pt', dir=os.environ.get('TMPDIR')); torch.save(dict(bits=4, pivots=1, group=32, candidates=None, plan=plan), fn)
     meth = {'S1_PACE48': pace, 'S2_GGA_PW': S.make_method('S2_GGA_PW', plan=fn), 'S3_GGA44': S.make_method('S3_GGA44', plan=fn)}
     os.remove(fn); return meth
@@ -114,6 +114,12 @@ def main():
                 head = [float((a - c)[:16].abs().mean()) for a, c in zip(mine, hf)]; head_off = [float((a - c)[:16].abs().mean()) for a, c in zip(nc, hf)]
                 codec = st != 'fp32_stepped'
                 check(f'{st}/eq_hf_decode', max(head) < 1e-3 and (not codec or (all(x < 0.5 * y for x, y in zip(mean, off)) and all(x < 0.1 * y for x, y in zip(head, head_off)))), mean_abs=mean, max_abs=mx, head16_mean_abs=head, head16_nocodec=head_off, mean_abs_nocodec_vs_hf=off)
+    model, att = tiny(torch.bfloat16, head_dim=128); meth = synthetic(model)                  # SealKV (A6) pairing: its trellis needs head_dim 128 / 256
+    rows = [dict(r, specs={i: dict(S.kv_specs('A6', dict(K=2, V=2), att, r['L'])[i], sink=16, window=32) for i in att}) for r in (dict(ids=tr[1]['ids'][:100], L=40), dict(ids=tr[0]['ids'][:112], L=70))]      # short: the reference Viterbi is slow on CPU
+    single = [S8.lp_pass_cfg(model, r['ids'], r['L'], r['specs']) for r in rows]
+    check('seal/fp32_batched_eq_score98', all(torch.equal(a, b) for a, b in zip(S.lp_batch(model, rows), single)))
+    b = S.lp_batch(model, rows, 'S1_PACE48', meth['S1_PACE48']); one = [S.lp_batch(model, [r], 'S1_PACE48', meth['S1_PACE48'])[0] for r in rows]
+    check('seal/S1_PACE48/batched_eq_single', all(torch.equal(a, c) for a, c in zip(b, one)))
     os.makedirs(os.environ['E98'] + '/results/tests', exist_ok=True)
     json.dump(dict(passed=ok, checks=out), open(os.environ['E98'] + '/results/tests/state98_cpu.json', 'w'), indent=1)
     print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)

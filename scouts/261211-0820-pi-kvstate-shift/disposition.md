@@ -1,0 +1,5 @@
+# PI-19 disposition (2026-12-11 08:50 UTC)
+- Codex gate: K1 PARK, class strong, pattern strawman-rival. Nearest: StateTier 2612.07603 (elastic shared hybrid pool; fp32 running state; evicts checkpoint+KV by value per byte), ElasticKV 2609.33536 (shortage-driven KV pair demotion across a batch), HybridQuant 2611.38968.
+- Accepted. The broad "first runtime KV<->state reallocation" claim is taken; the open sub-question is whether demoting a RUNNING state ever beats pressure-aware KV-only reclamation (state fp32) at equal peak.
+- Prior on that sub-question is against it: our per-GiB costs at 32K are ~32 pts/GiB for state codecs (E-0096 p4) vs ~13 for KV3->KV2 (E-0096 / E-0097 exec_6). Claude gate not called (PARK is not adopted).
+- Not adopted. Follow-up (open line): the rival that matters for G-31 (a) is a pressure-aware KV-only scheduler with fp32 state (ElasticKV-like; E-0078 progressive +10.8 over static KV2, exploratory). A candidate built on that line must beat ElasticKV / StateTier-style policies, not a static split.
