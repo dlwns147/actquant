@@ -1,0 +1,3 @@
+case S2 label A3 state S2_GGA_PW fast True MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+S2 math|40 {"n": 64, "mism": {"state": 0, "state_values": 792723456, "state_max_abs": 0.0, "state_heads": 48384, "state_heads_differ": 0, "codes_differ": 0, "queue": 0, "queue_values": 7134511104, "join": 0, "join_values": 12582912, "steps": 1512}}
+DONE

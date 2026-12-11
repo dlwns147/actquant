@@ -336,8 +336,9 @@ class FastStore(P.StateStore):
         if s.fast_kind == 'BF16':
             SS = s._scratch(d['x'].shape[1]); SS.copy_(d['x'])
             o, Sout = cur(*args, **{**kw, 'initial_state': SS, 'output_final_state': True})
-            if s.check: s._cmp_bf16(Sout)
-            d['x'].copy_(Sout); return o, SS
+            d['x'].copy_(Sout)
+            if s.check: s._cmp_bf16(Sout, d['x'])
+            return o, SS
         carry = cur; assert isinstance(carry, SP._Carry), type(carry)
         kwn = carry._kwargs(args, kw); op, fam = carry.op, carry.fam; npos = len(args)
         kwn.pop(op.state_arg, None); kwn.pop(op.final_arg, None)
@@ -401,8 +402,10 @@ class FastStore(P.StateStore):
         dd = {k: v for k, v in d.items() if k in ('codes', 'aux')}
         return s.dec_rows(j, dd)
 
-    def _cmp_bf16(s, Sout):
-        s.mism['steps'] += 1; s.mism['state_values'] += Sout.numel()
+    def _cmp_bf16(s, Sout, xb):
+        act = [r for r in range(P.MF) if s.cur.items[r] is not None]
+        g, e = xb[act].float(), Sout[act].to(torch.bfloat16).float()          # independent fake value (E-0100 Bf16Store's check)
+        s.mism['steps'] += 1; s.mism['state_values'] += e.numel(); s.mism['state'] += int((g != e).sum())
 
     # ---- prefill -> store (batch-1 prompt-end codes of the torch codec, packed in the same layout; bitwise)
     def join(s, sl, r, c1):

@@ -1,0 +1,1 @@
+{"case": "S3", "B": 256, "ntok": 128, "enc_mode": "exact", "sec": 89.10095620155334, "tok_per_s": 287.31453725469333, "n_tokens": 25600, "calls": 254, "peak_gib": 68.87698316574097, "graph": {"captured": 2, "failed": null, "replays": 252}, "moves": 0}

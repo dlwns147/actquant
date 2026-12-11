@@ -1,0 +1,1 @@
+{"case": "Sb", "ntok": 64, "enc_mode": "exact", "items": {"math|40": {"n": 64, "mism": {"state": 0, "state_values": 101468602368, "state_max_abs": 0.0, "state_heads": 0, "state_heads_differ": 0, "codes_differ": 0, "queue": 0, "queue_values": 0, "join": 0, "join_values": 0, "steps": 1512}}}}

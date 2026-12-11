@@ -1,0 +1,3 @@
+case S2 label A3 state S2_GGA_PW fast True MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+speed {"case": "S2", "B": 256, "ntok": 128, "enc_mode": "exact", "sec": 108.02774858474731, "tok_per_s": 236.97615043709726, "n_tokens": 25600, "calls": 254, "peak_gib": 69.8846492767334, "graph": {"captured": 2, "failed": null, "replays": 252}, "moves": 0}
+DONE

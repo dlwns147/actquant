@@ -1,0 +1,1 @@
+{"case": "S2", "ntok": 64, "enc_mode": "exact", "items": {"math|40": {"n": 64, "mism": {"state": 0, "state_values": 792723456, "state_max_abs": 0.0, "state_heads": 48384, "state_heads_differ": 0, "codes_differ": 0, "queue": 0, "queue_values": 7134511104, "join": 0, "join_values": 12582912, "steps": 1512}}}}

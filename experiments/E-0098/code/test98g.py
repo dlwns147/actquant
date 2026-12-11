@@ -115,8 +115,10 @@ def items_of(use, cap):
 
 if test == 'batch':
     eng, ctx = make(); smp = EF.Sampler('top2'); keep = [x['id'] for x in order[:8]]; res = {}
-    per = P.seq_bytes(eng, P.up(Tm(32768), 1024)) + 0.05 * 2 ** 30
-    nfit = int((torch.cuda.mem_get_info()[0] - 10 * 2 ** 30) / per) // MF * MF
+    sb = eng.state_store.bytes_per_seq() if hasattr(eng.state_store, 'bytes_per_seq') else 0
+    if eng.state_store is not None: eng.state_store.slices = []
+    per = P.seq_bytes(eng, P.up(Tm(32768), 1024)) + 0.05 * 2 ** 30 + sb
+    nfit = int((torch.cuda.mem_get_info()[0] - 16 * 2 ** 30) / per) // MF * MF          # exec_11: + packed state bytes, 16 GiB margin (state scratch, graph pools)
     Bmax = min(200, nfit); say('per-seq GiB', per / 2 ** 30, 'fits', nfit, 'Bmax', Bmax)
 
     def go(name, use, B, Tmax, graph=True, caps=None):

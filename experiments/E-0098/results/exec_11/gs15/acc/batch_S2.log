@@ -1,0 +1,2 @@
+case S2 label A3 state S2_GGA_PW fast True MF 128 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0}
+per-seq GiB 0.29305248260498046 fits 128 Bmax 128

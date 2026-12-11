@@ -1,0 +1,6 @@
+START 1797024447 163f1ef530de GPUS=7
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98g_code/code/test98g.py", line 35, in <module>
+    import state98 as S98, statecodecs as C
+ModuleNotFoundError: No module named 'statecodecs'
+EXIT 1 1797024452

@@ -476,3 +476,77 @@ bash code/launch10.sh slurm <ROW> <SET>            # Slurm RTXPro6000 (<= 4 at o
   - results/exec_10/prof/
   - results/exec_10/unit/
   - results/exec_10/acc*/
+
+## exec_11 (2026-12-12): fast state codecs (S2, S3, Sb) on GPU without host syncs, under the CUDA graph — built and bitwise; acceptance chain running
+status (exec_11): **running** (detached acceptance chain E-0098-x11-acc on gs15 GPU 7, pid 883126 in aqrl_main; nothing on Slurm). No production row launched, no verdict item scored. Code hash at hand-over `e8490f7d2b9edb18` (smoke at `06457a8071787891`, differences listed in results/exec_11/smoke.md). The brief's generic rules name E-0086; only E-0098 was written.
+
+### Read first
+1. **Stored state == codec oracle, bitwise.** Unit test (24 layers × 128 rows × 32 heads, synthetic states): 0 of 1.61e9 values differ. In-model (S3 and S2, B 1, 64 tokens, check at every decode step and layer): 0 of 792.7M state values, PW queue 0 of 7.1e9, prefill join 0. The 2 items × 700 tokens version is part `known` of the running chain.
+2. **The single fused encode kernel was not accepted.** It is 5× faster than the exact one (0.65 vs 3.1 ms per layer call). But it differs from the torch codec in 1.66 % of heads (max 1 code step, relative 0.015 of the head max). The reason is that it sums the row mean and the LS column sums in another order before an fp16 rounding. **Default = 'exact'**: those three reductions stay torch ops on the codec's own shapes; everything else (division, rounding, refit products, packing) is Triton. The fused kernel stays available only as E98G_ENC=fused.
+3. **Speed.** Per layer call at 128 rows: encode 3.1 ms (torch fit + pack: 16.0 ms), decode 0.23 ms (torch unpack: 3.9 ms), PW decode with the queue sum 0.45 ms.
+   - End-to-end probe (B 256 × 128 tokens, 256 batch-1 prefills included): **S3 287 tok/s, S2 237 tok/s**, against exec_7's 125 / 78. That is 2.3× / 3.0× even though prefill dominates a 128-token run.
+   - The registered number (B max × 1,024 tokens) comes from the chain. The batch test picks B max = 128 (one full slice) for S2.
+4. **Not yet known:** B1 vs B max / moved rows / short Tmax / graph vs eager for S2, S3, Sb; tok/s at 1,024 tokens; and all of item 2 (fp / A0 at MF 64, A3 on the repacked W4, fused GDN). These are all queued in the chain.
+
+### What was built (new files; engine98f.py / packed98.py unchanged)
+- **code/state98f.py, FastStore** (kinds S3_GGA44, S2_GGA_PW, BF16 = E-0100's Sb).
+  - Storage: one flat buffer per layer and slice: codes uint8 [MF, NB] in pack_codes' layout; aux fp16 [MF, NA] for row / group-32 row factors, column factors and fp16 pivot heads; PW queue codes + fp32 scales [MF, 8, H, 128].
+  - Bytes per head equal packed98's. Per-head offsets are static from the frozen plan.
+  - **Decode:** one Triton launch per layer for all rows and heads. It unpacks and computes (r·c)·z, and for PW adds O + Σ p_j v_jᵀ in queue order (no FMA contraction).
+  - **Encode:** three torch reductions, then two Triton launches (products for the LS refit, then final codes + pack).
+  - **The decode op:** HF's torch_recurrent_gated_delta_rule for 1 token is wrapped. The state is decoded into one shared fp32 scratch, HF's own function runs on it unchanged, and the new state is encoded straight into the store.
+  - **S2:** PureWrite.prepare / output_delta / step is re-implemented with the same torch ops, but the queue is always 8 long: missing entries are zero pairs, which leave every value unchanged (x + 0 = x).
+  - So the Python path is identical every step, and no .item() / nonzero / tolist runs on the decode path.
+- **code/engine98g.py:** EngineF with the CUDA graph ON for FastStore rows. Compaction is allowed for them too, because the queue entries are per row and move with the row.
+- **code/test98g.py** (unit / known / batch / speed), **code/accept11.sh** (the chain), **code/smoke11.sh**, **code/x11.sh** (push / run / pull for gs15), **code/job11.sh**, **code/env_x11.sh**, **code/cmp_x11.py** (summary).
+- **code/gdn98f.py fixed** (item 2). In exec_10 every call fell back to HF, for two reasons: (a) Qwen3.5 has 16 key heads and 32 value heads, so the head check always failed; (b) HF passes cu_seqlens=None, so `not kw` was false. Now q / k are repeat_interleave'd as HF does, and None kwargs are dropped. Still OFF by default; its test is the chain's `gdn` part.
+
+### Acceptance (fills in when the chain ends: `bash code/x11.sh pull; python3 code/cmp_x11.py` → results/exec_11/acceptance.json)
+| test | S3 | S2 | Sb |
+|---|---|---|---|
+| stored == oracle (unit, 24 layers) | 0 / 1.61e9 (shared kernel) | + PW sum 0, FP8 0 | cast (copy_) |
+| stored == oracle in-model, 1 item × 64 (smoke) | 0 / 792.7M | 0 / 792.7M, queue 0 | not compared in the smoke |
+| same, 2 items × 700 | chain `known` | chain | chain (check now compares) |
+| B1 vs B max, mv, short, graph vs eager (8 × 1,024) | chain `s3` | chain `s2` | chain `sb` |
+| fast-store B1 vs old-store B1 (exec_10 acc/batch_S3_B1.json exists; S2's still running) | cmp_x11 | cmp_x11 | - |
+| tok/s at B max × 1,024 | chain | chain | chain |
+Item 2 (chain parts `a3`, `fp`, `gdn`; test98f, same code as exec_10 except gdn98f):
+- A3 batch on the repacked W4 → results/exec_11/gs15/acc_a3.
+- fp batch + known fp + known A0 at MF 64 → acc_fp.
+- GDN in-model check vs HF, then U2 and A3 batch with it → acc_gdn. GDN-on vs GDN-off token identity comes from cmp_x11 (U2 against exec_10 acc_gdn B1 = repacked W4 with GDN off; A3 against the chain's acc_a3 B1).
+
+### exec_10 jobs read in this call
+- E-0098-x10-accS3: B1 written (results/exec_10/acc/batch_S3_B1.json, old store); then OOM at B max, as predicted.
+- E-0098-x10-gdnU2: U2 on the repacked W4, GDN off: mv / short / eager 8/8 tokens and top-2. "gdn patched 0" because E98F_GDN was unset.
+- E-0098-x10-unit2, W4 timing at 128 rows: the Triton W4 GEMM is **slower** than deq + F.linear for every shape timed (e.g. N 9216 × K 2560: 0.155 vs 0.115 ms; 2560 × 9216: 0.141 vs 0.127 ms). This answers exec_10's open question: the repack did not help, and the W4 GEMM path is not the lever.
+- E-0098-x10-accS2 (Slurm 1756144) still running (old store, B1).
+
+### Which rows are ready for launch10.sh
+- **None is ready yet.**
+- S2 / S3 / Sb become ready when their chain parts show 8/8 for B1 vs B max / mv / short / eager.
+- Their runner is **code/packed98g.py**: packed98f with EG.build, row `Sb` = U4 KV + bf16 state, and a B formula that includes the state bytes. It is written but not smoke-run. Before launch10.sh uses it for S2 / S3 / Sb (swap packed98f.py → packed98g.py in its cmd()), run one `--sel smoke`.
+- A3 / U2 (A1, S4) passed in exec_10. A2 / A5 passed only the oracle test.
+- fp / A0: chain part `fp`.
+
+### Handover
+- At hand-over (gs15 clock 1797025668): the chain had been in part `s2` for 11 min (the B1 phase, GPU 7 at 99 %, 42 GiB). No acceptance result from the chain is on disk yet.
+- Chain: `bash code/x11.sh run E-0098-x11-acc 7 'bash $E98C/accept11.sh s2 s3 sb known a3 fp gdn'`, log gs15:/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-x11-acc.log (PART / PART_END lines). The end line goes to the gs15 copy of jobs.jsonl.
+- Expected run time: several hours (B1 = 8 items one at a time at 1,024 tokens, per case).
+- Then: `bash code/x11.sh pull && python3 code/cmp_x11.py`.
+
+## Calls (exec_11)
+- 2026-12-12 exec_11:
+  - Built the fast state stores (state98f.py, engine98g.py) and ran the unit test, the in-model smoke and the speed probe on gs15 GPU 7 (runs E-0098-x11-unit, -unit-b, -unit-c, -smoke).
+  - Launched the detached acceptance chain E-0098-x11-acc.
+  - New files in code/: state98f.py, engine98g.py, test98g.py, packed98g.py, accept11.sh, smoke11.sh, x11.sh, job11.sh, env_x11.sh, cmp_x11.py.
+  - Changed: code/gdn98f.py (GQA + None kwargs; written .new then mv; no running job imports it).
+  - Results: results/exec_11/ (smoke.md, gs15/unit, gs15/smoke, tmp removed); jobs.jsonl launch lines; this report.
+  - Outside E-0098 (gs15 only): /SSD/actquant_rloop/work/e98g_code/code (code copy), /SSD/actquant_rloop/E-0098/x11/ (outputs), logs and jobs.jsonl lines in the gs15 copy of E-0098.
+
+## Cleanup (exec_11)
+- Deleted: results/exec_11/tmp/ (HF source dump, 30 KB).
+- Kept on purpose:
+  - gs15 /SSD/actquant_rloop/work/e98g_code: the running chain uses it.
+  - gs15 /SSD/actquant_rloop/E-0098/x11: the outputs, pulled by x11.sh.
+  - results/exec_11/gs15/: cited above.
+- No Slurm job, no /data-store1 file created. The unit / smoke runs ended; GPU 7 holds only the chain.

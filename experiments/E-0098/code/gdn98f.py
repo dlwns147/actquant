@@ -30,8 +30,9 @@ def _gdn1(Qp, Kp, Vp, Gp, Bp, S, O, scale, H: tl.constexpr, DK: tl.constexpr, DV
 
 def make(orig, check=False):
     def fn(query, key, value, g, beta, initial_state=None, output_final_state=False, use_qk_l2norm_in_kernel=False, **kw):
-        B, T, Hh, DK = key.shape; DV = value.shape[-1]
-        ok = (T == 1 and initial_state is not None and initial_state.dtype == torch.float32 and query.shape[2] == Hh and value.shape[2] == Hh
+        kw = {k_: v_ for k_, v_ in kw.items() if v_ is not None}          # exec_11: HF passes cu_seqlens=None (exec_10: every call fell back)
+        B, T, Hk, DK = key.shape; Hh = value.shape[2]; DV = value.shape[-1]
+        ok = (T == 1 and initial_state is not None and initial_state.dtype == torch.float32 and query.shape[2] == Hk and Hh % Hk == 0
               and initial_state.is_contiguous() and not kw)
         if not ok:
             STATS['fallback'] += 1
@@ -39,6 +40,8 @@ def make(orig, check=False):
         ref = None
         if check:
             ref = orig(query, key, value, g=g, beta=beta, initial_state=initial_state.clone(), output_final_state=True, use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel)
+        if Hh != Hk:                                                       # exec_11: grouped value heads (Qwen3.5: 16 key / 32 value heads), as HF's function
+            query = query.repeat_interleave(Hh // Hk, dim=2); key = key.repeat_interleave(Hh // Hk, dim=2)
         q = query.reshape(B * Hh, DK).contiguous(); k = key.reshape(B * Hh, DK).contiguous(); v = value.reshape(B * Hh, DV).contiguous()
         o = torch.empty(B * Hh, DV, device=value.device, dtype=torch.float32)
         _gdn1[(B * Hh, DV // 32)](q, k, v, g.reshape(-1).contiguous(), beta.reshape(-1).contiguous(), initial_state, o, DK ** -0.5,
