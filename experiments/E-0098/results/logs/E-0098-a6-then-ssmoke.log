@@ -1,0 +1,222 @@
+START 1796983777 163f1ef530de GPUS=6
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 269.62it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 269.32it/s]Loading weights:  19%|█▉        | 82/426 [00:00<00:01, 267.79it/s]Loading weights:  26%|██▌       | 109/426 [00:00<00:01, 268.26it/s]Loading weights:  32%|███▏      | 136/426 [00:00<00:01, 267.05it/s]Loading weights:  39%|███▊      | 165/426 [00:00<00:00, 270.27it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 279.41it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 275.99it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 271.32it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 263.06it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 270.27it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 284.96it/s]Loading weights:  87%|████████▋ | 372/426 [00:01<00:00, 267.57it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 284.82it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 272.07it/s]
+traces 2 att [3, 7, 11, 15, 19, 23, 27, 31]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+fp32: 2 (trace, pairing) rows in 1 batches
+  fp32 batch 1/1: 2 rows, 1s, token loop 0s (0.00 ms per layer-step), peak 14.7 GiB
+fp32_stepped: 2 (trace, pairing) rows in 1 batches
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  fp32_stepped batch 1/1: 2 rows, 17s, token loop 16s (0.27 ms per layer-step), peak 14.7 GiB
+S2_GGA_PW: 6 (trace, pairing) rows in 1 batches
+  S2_GGA_PW batch 1/1: 6 rows, 245s, token loop 238s (3.94 ms per layer-step), peak 14.7 GiB
+floor_stepped {'dnll': 0.001488178806376526} 263s
+S2_GGA_PW {'pick': {'pairing': 'A4', 'kv_pick': {'s': 1408, 'T4': 3072}, 'state': 'S2_GGA_PW'}, 'bytes_gib': 7.224985244750977, 'dnll': 0.007665743026423687} 263s
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "A6",
+ "ranking": [
+  [
+   "A6",
+   0.001255028822760824,
+   7.739429473876953
+  ],
+  [
+   "A4",
+   0.006165451680184765,
+   7.839563369750977
+  ],
+  [
+   "S2_GGA_PW",
+   0.007665743026423687,
+   7.224985244750977
+  ]
+ ],
+ "unscored": [
+  "A2",
+  "A3",
+  "A3p",
+  "A5",
+  "S1_PACE48",
+  "S3_GGA44",
+  "S4_HybridQuant",
+  "S2_GGA_PW: pairings ['A2', 'A3', 'A3p', 'A5']"
+ ],
+ "partial_trace_rows": [
+  "A4",
+  "A6",
+  "S2_GGA_PW"
+ ],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+ "pick": {
+  "K": 4,
+  "V": 2,
+  "fitting": [
+   {
+    "K": 2,
+    "V": 4,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0034657615766574817,
+    "n_search_traces": 1
+   },
+   {
+    "K": 3,
+    "V": 3,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001389727004067819,
+    "n_search_traces": 1
+   },
+   {
+    "K": 4,
+    "V": 2,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001255028822760824,
+    "n_search_traces": 1
+   }
+  ]
+ },
+ "traces": 2,
+ "tiny": false,
+ "anchors": {
+  "A1": 0.007713887683042655
+ }
+}
+DONE 263s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 266.20it/s]Loading weights:  13%|█▎        | 56/426 [00:00<00:01, 273.47it/s]Loading weights:  20%|█▉        | 84/426 [00:00<00:01, 274.78it/s]Loading weights:  26%|██▋       | 112/426 [00:00<00:01, 274.91it/s]Loading weights:  33%|███▎      | 140/426 [00:00<00:01, 274.13it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:00, 266.72it/s]Loading weights:  46%|████▌     | 196/426 [00:00<00:00, 268.59it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 267.52it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 270.66it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 253.80it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 260.71it/s]Loading weights:  79%|███████▉  | 337/426 [00:01<00:00, 266.41it/s]Loading weights:  85%|████████▌ | 364/426 [00:01<00:00, 259.77it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 274.89it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 262.44it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 266.83it/s]
+traces 1 att [3, 7, 11, 15, 19, 23, 27, 31]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+S2_GGA_PW: 3 (trace, pairing) rows in 3 batches
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+  S2_GGA_PW batch 1/3: 1 rows, 181s, token loop 181s (3.87 ms per layer-step), peak 14.7 GiB
+  S2_GGA_PW batch 2/3: 1 rows, 181s, token loop 181s (3.88 ms per layer-step), peak 14.7 GiB
+  S2_GGA_PW batch 3/3: 1 rows, 184s, token loop 181s (3.88 ms per layer-step), peak 14.7 GiB
+S2_GGA_PW {'pick': {'pairing': 'U3', 'kv_pick': None, 'state': 'S2_GGA_PW'}, 'bytes_gib': 7.715677383422852, 'dnll': 0.007924924058756172} 548s
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "A6",
+ "ranking": [
+  [
+   "A6",
+   0.001255028822760824,
+   7.739429473876953
+  ],
+  [
+   "A4",
+   0.006165451680184765,
+   7.839563369750977
+  ],
+  [
+   "S2_GGA_PW",
+   0.007924924058756172,
+   7.715677383422852
+  ]
+ ],
+ "unscored": [
+  "A2",
+  "A3",
+  "A3p",
+  "A5",
+  "S1_PACE48",
+  "S3_GGA44",
+  "S4_HybridQuant",
+  "S2_GGA_PW: pairings ['A2', 'A3', 'A3p', 'A5']"
+ ],
+ "partial_trace_rows": [
+  "A4",
+  "A6",
+  "S2_GGA_PW"
+ ],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+ "pick": {
+  "K": 4,
+  "V": 2,
+  "fitting": [
+   {
+    "K": 2,
+    "V": 4,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0034657615766574817,
+    "n_search_traces": 1
+   },
+   {
+    "K": 3,
+    "V": 3,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001389727004067819,
+    "n_search_traces": 1
+   },
+   {
+    "K": 4,
+    "V": 2,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001255028822760824,
+    "n_search_traces": 1
+   }
+  ]
+ },
+ "traces": 1,
+ "tiny": false,
+ "anchors": {
+  "A1": 0.007713887683042655
+ }
+}
+DONE 548s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 256.97it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:01, 256.92it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 257.32it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 255.08it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 256.59it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 274.32it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 272.19it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 268.44it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 270.98it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 252.74it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 258.93it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 272.97it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 258.26it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 265.98it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 261.85it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 263.60it/s]
+traces 48 att [3, 7, 11, 15, 19, 23, 27, 31]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+seal 2 4 mathtrain|1331 2047 tokens 0.0034657615766574817 3s
+seal 2 4 mathtrain|1158 4469 tokens 0.00214430969967137 6s
+seal 2 4 mathtrain|2020 6487 tokens 0.0023697185712803896 9s
+seal 2 4 mathtrain|4385 9448 tokens 0.0026322092617665355 13s
+seal 2 4 mathtrain|6559 3195 tokens 0.002512761082405478 4s
+seal 2 4 mathtrain|5853 8938 tokens 0.002776162964086345 12s
+seal 2 4 mathtrain|6720 8605 tokens 0.0025410861640389397 12s
+seal 2 4 mathtrain|5075 18603 tokens 0.002948053502129347 29s
+seal 2 4 mathtrain|7238 11671 tokens 0.0030716872547330515 16s
+seal 2 4 mathtrain|7015 20380 tokens 0.0022263829656715933 32s
+seal 2 4 mathtrain|1801 32765 tokens 0.0027895366450468606 57s
+seal 2 4 mathtrain|3808 32848 tokens 0.003699950684227722 58s
+seal 3 3 mathtrain|1331 2047 tokens 0.001389727004067819 2s
+seal 3 3 mathtrain|1158 4469 tokens 0.0001553342331515365 5s
+seal 3 3 mathtrain|2020 6487 tokens 0.0003938987419167317 7s
+seal 3 3 mathtrain|4385 9448 tokens 0.0009779597860165741 10s
+seal 3 3 mathtrain|6559 3195 tokens 0.0005251714736833009 3s
+seal 3 3 mathtrain|5853 8938 tokens 0.0012892794743313014 10s
+seal 3 3 mathtrain|6720 8605 tokens 0.0007677076657376867 9s
+seal 3 3 mathtrain|5075 18603 tokens 0.0013259319375065412 23s
+seal 3 3 mathtrain|7238 11671 tokens 0.001561990492590773 13s
+seal 3 3 mathtrain|7015 20380 tokens 0.0008419361953794757 26s
+seal 3 3 mathtrain|1801 32765 tokens 0.0010636049453013874 47s
+seal 3 3 mathtrain|3808 32848 tokens 0.0012036891723656064 48s
+seal 4 2 mathtrain|1331 2047 tokens 0.001255028822760824 2s
+seal 4 2 mathtrain|1158 4469 tokens 0.0007403174703610083 6s
+seal 4 2 mathtrain|2020 6487 tokens 0.0011573157745062488 8s
+seal 4 2 mathtrain|4385 9448 tokens 0.0013464694614552886 12s
+seal 4 2 mathtrain|6559 3195 tokens 0.001806637976092359 4s
+seal 4 2 mathtrain|5853 8938 tokens 0.0016442978841868456 12s
+seal 4 2 mathtrain|6720 8605 tokens 0.0002662166242237026 11s
+seal 4 2 mathtrain|5075 18603 tokens 0.0008843953001957562 27s
+seal 4 2 mathtrain|7238 11671 tokens 0.0015518070023886172 15s
+seal 4 2 mathtrain|7015 20380 tokens 0.0013907896264455815 30s
+seal 4 2 mathtrain|1801 32765 tokens 0.001637175899836346 53s
+seal 4 2 mathtrain|3808 32848 tokens 0.001400163051384187 54s
+seal 3 3 mathtrain|3199 2546 tokens 0.0013371007132657003 3s
+seal 3 3 mathtrain|1167 3738 tokens 0.0009116550975859818 4s

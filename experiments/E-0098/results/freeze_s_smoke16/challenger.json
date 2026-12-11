@@ -1,0 +1,77 @@
+{
+ "rule": "lowest teacher-forced mean dNLL on the 48 calibration traces among the scored memory-matched rows, ties -> fewer bytes (prereg review_1)",
+ "challenger": "A6",
+ "ranking": [
+  [
+   "A6",
+   0.001255028822760824,
+   7.739429473876953
+  ],
+  [
+   "A4",
+   0.006165451680184765,
+   7.839563369750977
+  ],
+  [
+   "S2_GGA_PW",
+   0.007665743026423687,
+   7.224985244750977
+  ]
+ ],
+ "unscored": [
+  "A2",
+  "A3",
+  "A3p",
+  "A5",
+  "S1_PACE48",
+  "S3_GGA44",
+  "S4_HybridQuant",
+  "S2_GGA_PW: pairings ['A2', 'A3', 'A3p', 'A5']"
+ ],
+ "partial_trace_rows": [
+  "A4",
+  "A6",
+  "S2_GGA_PW"
+ ],
+ "complete": false,
+ "note": "C is frozen only when complete = true",
+ "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+ "pick": {
+  "K": 4,
+  "V": 2,
+  "fitting": [
+   {
+    "K": 2,
+    "V": 4,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.0034657615766574817,
+    "n_search_traces": 1
+   },
+   {
+    "K": 3,
+    "V": 3,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001389727004067819,
+    "n_search_traces": 1
+   },
+   {
+    "K": 4,
+    "V": 2,
+    "kv_gib": 3.6904239654541016,
+    "fits": true,
+    "slack_gib": 0.13756608963012695,
+    "dnll_search": 0.001255028822760824,
+    "n_search_traces": 1
+   }
+  ]
+ },
+ "traces": 2,
+ "tiny": false,
+ "anchors": {
+  "A1": 0.007713887683042655
+ }
+}

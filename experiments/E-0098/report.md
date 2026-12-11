@@ -181,3 +181,7 @@ Deleted: this call's scratchpad files (bound probe script, edit script, tiny A6 
 - A0 (W4 awqclipstd + bf16 KV + fp32 state) 79.5 (cap 17.5 %). FP - A0 (W4 cost) +8.0 [+2.5, +13.5] (24 / 8); A0 - KV4 (KIVI-4 cost) +2.5 [-2.0, +7.0] (14 / 9); A0 - KV3 +1.0 [-4.5, +6.5].
 - By level FP / A0 / KV4: L3 91.0 / 88.1 / 85.1; L4 85.2 / 79.6 / 75.9; L5 86.1 / 72.2 / 70.9: the L5 loss is almost all weights.
 - Reading: of the 10.5-point FP - KV4 gap, ~8 is W4 and ~2.5 (CI spans 0) is KIVI-4; KV3 is within noise of A0. At fixed W4 the KV headroom is below 3 bits: KV2 fp-state 65.0 -> A0 79.5 = 14.5 points is the room an allocator at Tc can win back. new200 half still running (GPU 7).
+
+## PI: stage 3s smoke read (2026-12-11 10:37 UTC)
+- GPU batched (16-row cap, 6 rows) vs single-row S2 scores: identical dnll on the 3 shared keys (bitwise). Speed: 3.9 ms per layer-step per batch; 6 rows in 245 s vs 181 s per single row (~4.4x). Peak 14.7 GiB -> raise --batch-rows allowed (rows scale ~linearly; limit ~45 GiB).
+- S stages 3a-3d need the A picks (--merge results/freeze, results/freeze_a6): launch when E-0098-freeze (A2 search 84/150 at 10:36) and the A6 run end.

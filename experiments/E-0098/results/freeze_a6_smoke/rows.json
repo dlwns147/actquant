@@ -1,0 +1,45 @@
+{
+ "A6": {
+  "pick": {
+   "K": 4,
+   "V": 2,
+   "fitting": [
+    {
+     "K": 2,
+     "V": 4,
+     "kv_gib": 3.6904239654541016,
+     "fits": true,
+     "slack_gib": 0.13756608963012695,
+     "dnll_search": 0.0034657615766574817,
+     "n_search_traces": 1
+    },
+    {
+     "K": 3,
+     "V": 3,
+     "kv_gib": 3.6904239654541016,
+     "fits": true,
+     "slack_gib": 0.13756608963012695,
+     "dnll_search": 0.001389727004067819,
+     "n_search_traces": 1
+    },
+    {
+     "K": 4,
+     "V": 2,
+     "kv_gib": 3.6904239654541016,
+     "fits": true,
+     "slack_gib": 0.13756608963012695,
+     "dnll_search": 0.001255028822760824,
+     "n_search_traces": 1
+    }
+   ]
+  },
+  "bytes": 8310149120.0,
+  "bytes_gib": 7.739429473876953,
+  "dnll": 0.001255028822760824,
+  "per_trace": [
+   0.001255028822760824
+  ],
+  "gen_path": "QUALITY-ONLY fake path (official sealkv_hf simulator; trellis search = seal98.quantize, exec_4: exact tail-biting Viterbi in PyTorch, symbols equal to sealkv.trellis_ref)",
+  "candidate": true
+ }
+}
