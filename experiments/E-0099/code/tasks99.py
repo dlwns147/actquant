@@ -75,7 +75,7 @@ def load(task, model_path=None, n_ruler=300):
                             meta=dict(domain=r['domain'], difficulty=r['difficulty'], length=r['length']), chars=len(r['context']), **msg(lb_fill(tpl, r).replace('$DOC$', r['context'].strip()), False)))
     else:
         import importlib
-        mod, fn, y = RULER_TASKS[task]; M = importlib.import_module(mod)
+        ruler_common(); mod, fn, y = RULER_TASKS[task]; M = importlib.import_module(mod)
         if mod == 'qa_utils': M.CACHE_DIR = RU
         random.seed(SEED)
         import numpy as np; np.random.seed(SEED)
@@ -84,6 +84,21 @@ def load(task, model_path=None, n_ruler=300):
         for j, d in enumerate(ds):
             out.append(dict(id=f'{task}|32k|s{SEED}|{j}', doc=f'{task}|{h(d["input"])}', gold=list(d['outputs']), cap=ruler_cap(y), meta=dict(max_length=d['max_length']), **msg(d['input'], False, prefix=d['gen_prefix'])))
     return out
+
+
+def ruler_common():
+    """RULER's common_utils does `from data import get_tokenizer`; the HELMET repo's data.py (same module name, loaded by helmet99) shadowed it (exec_2: ImportError, 96 rows).
+    Import common_utils once with search_tf5/utils/data.py bound to `data`, then restore whatever `data` was."""
+    if 'common_utils' in sys.modules and hasattr(sys.modules['common_utils'], 'get_tokenizer'): return sys.modules['common_utils']
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('data', os.path.dirname(RU) + '/data.py'); mod = importlib.util.module_from_spec(spec)
+    saved = sys.modules.get('data'); sys.modules['data'] = mod
+    try:
+        spec.loader.exec_module(mod); import common_utils
+    finally:
+        if saved is not None: sys.modules['data'] = saved
+        else: sys.modules.pop('data', None)
+    return common_utils
 
 
 def lb_fill(tpl, r):
@@ -142,7 +157,7 @@ def score(task, x, text, tok=None, ids=None, cap=None):
         return dict(value=float(m['f1' if task == 'html_2k' else 'accuracy']), **{k: float(v) for k, v in m.items()})
     if task == 'lbv2':
         a = lb_extract(text); return dict(value=float(a == x['gold']), pred=a)
-    import common_utils as C
+    C = ruler_common()
     f = C.process_results_part if task == 'ru_qa2' else C.process_results
     doc = dict(outputs=x['gold'], max_length=x['meta']['max_length'])
     return dict(value=float(f(doc, [text])[str(doc['max_length'])]))

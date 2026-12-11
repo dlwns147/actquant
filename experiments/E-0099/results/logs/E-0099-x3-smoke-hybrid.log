@@ -1,0 +1,45 @@
+START 1797016271 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:00, 594.59it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:00, 740.84it/s]Loading weights:  56%|█████▌    | 237/426 [00:00<00:00, 804.51it/s]Loading weights:  75%|███████▍  | 319/426 [00:00<00:00, 809.15it/s]Loading weights:  96%|█████████▌| 408/426 [00:00<00:00, 836.57it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 798.82it/s]
+hybrid_kv4_rtx {'model': 'hybrid', 'arm': 'kv4', 'tag': 'rtx', 'attn': 'sdpa', 'load_s': 9.257236957550049, 'model_gib': 2.985963821411133, 'total_gib': 95.01031494140625, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+B1 done 79.92276239395142
+maxB done 82.01546335220337 {'B': 4, 'first_diff': [None, None], 'identical': 2}
+tmax {'short4096': 2, 'full34816': 2, 'TL65536': 2}
+SANITY {"B1_vs_maxB": {"B": 4, "first_diff": [null, null], "identical": 2}, "tmax": {"short4096": {"first_diff_vs_full34816": [null, null], "identical": 2}, "full34816": {"first_diff_vs_full34816": [null, null], "identical": 2}, "TL65536": {"first_diff_vs_full34816": [null, null], "identical": 2}}, "b1_vs_b8_same_buffer": {"identical": 2}, "storage": true}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:00, 577.17it/s]Loading weights:  34%|███▍      | 146/426 [00:00<00:00, 724.77it/s]Loading weights:  55%|█████▍    | 233/426 [00:00<00:00, 782.04it/s]Loading weights:  73%|███████▎  | 312/426 [00:00<00:00, 766.07it/s]Loading weights:  96%|█████████▋| 411/426 [00:00<00:00, 836.70it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 786.90it/s]
+hybrid_kv2_rtx {'model': 'hybrid', 'arm': 'kv2', 'tag': 'rtx', 'attn': 'sdpa', 'load_s': 4.7094948291778564, 'model_gib': 2.985963821411133, 'total_gib': 95.01031494140625, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+B1 done 3.864262104034424
+maxB done 5.7791712284088135 {'B': 4, 'first_diff': [None, None], 'identical': 2}
+tmax {'short4096': 2, 'full34816': 2, 'TL65536': 2}
+SANITY {"B1_vs_maxB": {"B": 4, "first_diff": [null, null], "identical": 2}, "tmax": {"short4096": {"first_diff_vs_full34816": [null, null], "identical": 2}, "full34816": {"first_diff_vs_full34816": [null, null], "identical": 2}, "TL65536": {"first_diff_vs_full34816": [null, null], "identical": 2}}, "b1_vs_b8_same_buffer": {"identical": 2}, "storage": true}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:00, 640.84it/s]Loading weights:  38%|███▊      | 161/426 [00:00<00:00, 821.11it/s]Loading weights:  61%|██████    | 260/426 [00:00<00:00, 893.42it/s]Loading weights:  86%|████████▌ | 366/426 [00:00<00:00, 956.64it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 924.36it/s]
+hybrid_fp_rtx {'model': 'hybrid', 'arm': 'fp', 'tag': 'rtx', 'attn': 'sdpa', 'load_s': 3.1001710891723633, 'model_gib': 7.83384895324707, 'total_gib': 95.01031494140625, 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition'}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+B1 done 3.835407257080078
+maxB done 5.3171446323394775 {'B': 4, 'first_diff': [None, None], 'identical': 2}
+tmax {'short4096': 2, 'full34816': 2, 'TL65536': 2}
+SANITY {"B1_vs_maxB": {"B": 4, "first_diff": [null, null], "identical": 2}, "tmax": {"short4096": {"first_diff_vs_full34816": [null, null], "identical": 2}, "full34816": {"first_diff_vs_full34816": [null, null], "identical": 2}, "TL65536": {"first_diff_vs_full34816": [null, null], "identical": 2}}, "b1_vs_b8_same_buffer": {"identical": 2}, "storage": null}
+EXIT 0 1797016406

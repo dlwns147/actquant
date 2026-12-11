@@ -1,0 +1,68 @@
+{
+ "model": "hybrid",
+ "arm": "fp",
+ "tag": "rtx",
+ "ntok": 32,
+ "ntest": 2,
+ "bmax": 4,
+ "tref": 34816,
+ "info": {
+  "model": "hybrid",
+  "arm": "fp",
+  "tag": "rtx",
+  "attn": "sdpa",
+  "load_s": 3.1001710891723633,
+  "model_gib": 7.83384895324707,
+  "total_gib": 95.01031494140625,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "attn": "sdpa",
+ "items": [
+  "math|3580",
+  "math|3984"
+ ],
+ "len_tokens": [
+  32,
+  32
+ ],
+ "ended_early": [
+  false,
+  false
+ ],
+ "B1_vs_maxB": {
+  "B": 4,
+  "first_diff": [
+   null,
+   null
+  ],
+  "identical": 2
+ },
+ "tmax": {
+  "short4096": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  },
+  "full34816": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  },
+  "TL65536": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  }
+ },
+ "b1_vs_b8_same_buffer": {
+  "identical": 2
+ },
+ "wall_s": 10.001765727996826,
+ "peak_gib": 73.69498443603516
+}

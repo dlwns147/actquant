@@ -11,7 +11,7 @@
 | dense | travel_8k | 239 | 0 | 0 | 239 | 239 | 79 | 160 | 6001 | 6203 | 6343 | 0 | [9216] | [False] | 40960 | 0 |
 | dense | path_2k | 200 | 0 | 0 | 200 | 200 | 66 | 134 | 4548 | 4655 | 4749 | 0 | [3072] | [False] | 40960 | 0 |
 | dense | html_2k | 189 | 88 | 24 | 9 | 9 | 3 | 6 | 20772 | 26561 | 31071 | 0 | [3072] | [False] | 40960 | 9 |
-| dense | lbv2 | 503 | 0 | 176 | 104 | 103 | 34 | 70 | 16461 | 24941 | 39927 | 15 | [1024] | [False] | 40960 | 0 |
+| dense | lbv2 | 503 | 0 | 176 | 104 | 103 | 34 | 70 | 16461 | 24941 | 39927 | 15 | [1024, 128] | [False] | 40960 | 0 |
 | dense | ru_mk3 | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 32311 | 32476 | 32645 | 0 | [128] | [False] | 40960 | 0 |
 | dense | ru_vt | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 32657 | 32667 | 32673 | 0 | [30] | [False] | 40960 | 0 |
 | dense | ru_cwe | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 32178 | 32444 | 32697 | 0 | [120] | [False] | 40960 | 0 |
@@ -23,7 +23,7 @@
 | hybrid | travel_8k | 239 | 0 | 0 | 239 | 239 | 79 | 160 | 6286 | 6487 | 6622 | 0 | [9216] | [False] | 262144 | 0 |
 | hybrid | path_2k | 200 | 0 | 0 | 200 | 200 | 66 | 134 | 4720 | 4816 | 4895 | 0 | [3072] | [False] | 262144 | 0 |
 | hybrid | html_2k | 189 | 88 | 14 | 20 | 13 | 6 | 14 | 16732 | 35932 | 59353 | 10 | [3072] | [False] | 65536 | 14 |
-| hybrid | lbv2 | 503 | 0 | 126 | 159 | 158 | 53 | 106 | 16462 | 30177 | 64506 | 70 | [1024] | [False] | 65536 | 0 |
+| hybrid | lbv2 | 503 | 0 | 126 | 159 | 158 | 53 | 106 | 16462 | 30177 | 64506 | 70 | [1024, 128] | [False] | 65536 | 0 |
 | hybrid | ru_mk3 | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 30816 | 30967 | 31107 | 0 | [128] | [False] | 65536 | 0 |
 | hybrid | ru_vt | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 32507 | 32517 | 32528 | 0 | [30] | [False] | 65536 | 0 |
 | hybrid | ru_cwe | 300 | 0 | 0 | 300 | 300 | 100 | 200 | 32072 | 32377 | 32624 | 0 | [120] | [False] | 65536 | 0 |
@@ -50,3 +50,9 @@
 | hybrid | he_clinic150 | 600 | 0 | 0 | 600 | 600 | 200 | 400 | 28389 | 28741 | 29025 | 0 | [20] | [False] | 32768 | 0 |
 | hybrid | he_infbench_qa | 351 | 0 | 0 | 351 | 69 | 115 | 236 | 28197 | 29433 | 30774 | 0 | [10] | [False] | 32768 | 0 |
 | hybrid | he_infbench_mc | 229 | 0 | 0 | 229 | 58 | 76 | 153 | 27416 | 29527 | 30883 | 0 | [10] | [False] | 32768 | 0 |
+
+
+exec_3 (review_2): lbv2 rows rewritten with the two-call rule; details per model:
+
+- dense: {"n_ge16k": 280, "old_eligible": 104, "old_screen": 34, "old_judge": 70, "eligible_single_sequence_n1_plus_1152": 103, "min_headroom": 9, "min_headroom_call1": 9, "min_headroom_call2": 38887, "n2_max": 1945, "old_ids_dropped": [], "new_ids_added": [], "fits_a100_kv4_tmax_33280": 89, "screen_fits_a100_kv4": 26, "judge_ratio": 2.06, "verified_min_headroom_nonneg": true} screen_docs=33 judge_docs=70
+- hybrid: {"n_ge16k": 285, "old_eligible": 159, "old_screen": 53, "old_judge": 106, "eligible_single_sequence_n1_plus_1152": 158, "min_headroom": 6, "min_headroom_call1": 6, "min_headroom_call2": 63455, "n2_max": 1953, "old_ids_dropped": [], "new_ids_added": [], "fits_a100_kv4_tmax_33280": 88, "screen_fits_a100_kv4": 28, "judge_ratio": 2.0, "verified_min_headroom_nonneg": true} screen_docs=53 judge_docs=105

@@ -1,0 +1,95 @@
+{
+ "model": "dense",
+ "arm": "kv2",
+ "tag": "a100",
+ "ntok": 32,
+ "ntest": 2,
+ "bmax": 4,
+ "tref": 34816,
+ "info": {
+  "model": "dense",
+  "arm": "kv2",
+  "tag": "a100",
+  "attn": "sdpa",
+  "load_s": 11.46291708946228,
+  "model_gib": 5.742962837219238,
+  "total_gib": 79.2724609375,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+ },
+ "attn": "sdpa",
+ "items": [
+  "math|3580",
+  "math|3984"
+ ],
+ "len_tokens": [
+  32,
+  32
+ ],
+ "ended_early": [
+  false,
+  false
+ ],
+ "B1_vs_maxB": {
+  "B": 4,
+  "first_diff": [
+   null,
+   null
+  ],
+  "identical": 2
+ },
+ "tmax": {
+  "short4096": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  },
+  "full34816": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  },
+  "TL40960": {
+   "first_diff_vs_full34816": [
+    null,
+    null
+   ],
+   "identical": 2
+  }
+ },
+ "b1_vs_b8_same_buffer": {
+  "identical": 2
+ },
+ "storage": {
+  "kind": "dense: accept93sp3.storage_check (packed engine storage, dequantised, vs fake rule on the same raw K / V), forced decode steps M",
+  "M": 8,
+  "n_len": [
+   538,
+   307
+  ],
+  "summary": {
+   "M": 8,
+   "n_layer_prompts": 72,
+   "masks_equal": true,
+   "masks_equal_old_rule_long": true,
+   "k_exact_min": 1.0,
+   "k_maxabs": 0.0,
+   "v_exact_min": 0.9999999403953552,
+   "v_maxabs": 0.0,
+   "pruned_zero_both": true,
+   "short_rows_pruned": 0,
+   "short_k_exact_min": null,
+   "short_v_exact_min": null,
+   "codes_vs_sp2_layer_prompts": 72,
+   "codes_vs_sp2_all_equal": true,
+   "codes_vs_sp2_k3_layer_prompts": 0,
+   "codes_vs_sp2_v3_layer_prompts": 0
+  },
+  "all_zero": true
+ },
+ "wall_s": 24.922720193862915,
+ "peak_gib": 46.38333702087402
+}
