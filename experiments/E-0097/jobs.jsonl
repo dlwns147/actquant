@@ -68,3 +68,4 @@
 {"run_id": "E-0097-kv2-s1", "exp": "E-0097", "event": "launch", "launched": "2026-12-11T04:25:08+00:00", "where": "local:gpu1", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/logs/E-0097-kv2-s1.log", "cmd": "bash $E97/code/kv2_chain.sh 1", "code_rev": "c73a7d1be269e2a4", "status": "running"}
 {"run_id": "E-0097-kv2-s1", "event": "submitted", "pid": 746163, "host": "163f1ef530de"}
 {"run_id": "E-0097-new200-kv3", "event": "note", "note": "PI 04:28 UTC: exec_6 edited code/run97.py (added arm kv2, --shard) while this run was live; the running process had already loaded the old file; its rows come from the launch-time code (hash 15ba8797f3d6f144)."}
+{"run_id": "E-0097-kv2-s1", "event": "end", "status": "done", "rc": 0, "start": 1796963108, "end": 1796970485}
