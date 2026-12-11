@@ -62,3 +62,4 @@
 {"run_id": "E-0098-s3", "event": "submitted", "pid": 871652, "host": "163f1ef530de"}
 {"run_id": "E-0098-s4", "exp": "E-0098", "event": "launch", "launched": "2026-12-11T12:32:52+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-s4.log", "cmd": "python $E98/code/freeze98.py --rows s4 --batch-rows 16  --out $E98/results/freeze_s4", "code_rev": "7e9396b2443ba8e8", "status": "running"}
 {"run_id": "E-0098-s4", "event": "submitted", "pid": 871739, "host": "163f1ef530de"}
+{"run_id": "E-0098-slurm-stage4-test2", "event": "end", "status": "done", "rc": 0, "start": 1796993336, "end": 1796994095}

@@ -25,13 +25,16 @@ for t, v in out.items():
     for g in v['gen']: print('  ', g)
     for k in v['s']: print('   %-55s %.8f %.8f %+.2e' % (k['key'], k['gs15'], k['here'], k['diff']))
 
-# packed-KV generation paths (pick, pg) on RTXPro6000 vs the first 256 tokens of E-0097's finished gs15 rows (which ran at a larger batch size)
+# packed-KV generation paths (pick, pg) on RTXPro6000 vs (a) E-0097's gs15 smoke of the same command (B 2, cap 256) and (b) the first 256 tokens of its finished rows (B 192)
 rows = {}
-for n in ('Tc_4_knap_long', 'Tc_6_progressive'):
-    g = {r['id']: r for r in J(f'results/smoke/gs15_ref/{n}_2items.jsonl')}; rows[n] = []
-    for r in J(f'results/smoke/slurm_rtx_rows/{n}.jsonl'):
-        x = g[r['id']]; m = r['n_tokens']
-        e = dict(id=r['id'], level=r['level'], n=m, B_gs15=x['B'], B_here=r['B'], first_diff=next((i for i, (a, b) in enumerate(zip(x['gen_ids'], r['gen_ids'])) if a != b), None))
-        for k in ('margins', 'lps', 'ents'): e['max_abs_d_' + k] = max(abs(a - b) for a, b in zip(x[k][:m], r[k][:m]))
-        rows[n].append(e); print(n, e)
+for ref_name, suf in (('gs15_smoke_B2', '_smoke7'), ('gs15_full_rows_B192', '_2items')):
+    for n in ('Tc_4_knap_long', 'Tc_6_progressive'):
+        g = {r['id']: r for r in J(f'results/smoke/gs15_ref/{n}{suf}.jsonl')}
+        for r in J(f'results/smoke/slurm_rtx_rows/{n}.jsonl'):
+            x = g[r['id']]; m = r['n_tokens']
+            d = next((i for i, (a, b) in enumerate(zip(x['gen_ids'], r['gen_ids'])) if a != b), None); k_ = m if d is None else d + 1
+            e = dict(id=r['id'], level=r['level'], n=m, B_ref=x['B'], B_here=r['B'], first_diff=d)
+            for k in ('margins', 'lps', 'ents'): e['max_abs_d_' + k] = max(abs(a - b) for a, b in zip(x[k][:k_], r[k][:k_]))
+            if d is not None: e.update(ref_margin_at_diff=x['margins'][d], here_margin_at_diff=r['margins'][d])
+            rows.setdefault(ref_name + '/' + n, []).append(e); print('R', ref_name, n, e)
 out['rows_rtx'] = rows; json.dump(out, open('results/smoke/cluster_vs_gs15.json', 'w'), indent=1)

@@ -11,7 +11,9 @@ facts here; research state stays in the other files. -->
   the same time; gs14 (8x L40S) kernel tests only; never other servers
 - Shared queue: Slurm, per-user limits not readable (sacctmgr denied): keep up to 4 aqrl_ jobs queued or running per
   pool, filled with gated work: 80 GB+ `-p A100-80GB,H200 -q add_hpgpu`; `-p H200-ZT,H200-PCIe-ZT,B200-ZT -q zt`;
-  `-p RTXPro6000 -q normal` (tf5 image, after E-0098 exec_5 smoke); 48 GB pool only when nothing bigger fits
+  `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only
+  when nothing bigger fits. E-0098 exec_5: H200 does NOT reproduce gs15 (token splits at small margins, dNLL order flips):
+  any run compared with gs15 rows goes to RTXPro6000 only
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
   actquant_tf5_261208.tar); gs15 /SSD/actquant_rloop
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")

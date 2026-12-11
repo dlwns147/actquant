@@ -189,3 +189,73 @@ Deleted: this call's scratchpad files (bound probe script, edit script, tiny A6 
 ## PI: A0 on new200 (2026-12-11 11:55 UTC; PI re-score, E-0097 fp / kv3 / kv2 rows)
 - new200: FP 83.0, A0 77.5, KV3 72.5, KV2 (fp32 state) 67.0. FP - A0 +5.5 [+0.5, +10.5]; A0 - KV3 +5.0 [0.0, +10.0]; A0 - KV2 +10.5 [+5.5, +16.0].
 - Over both halves (400): W4 costs ~6.8 points; KV3 ~3 (1.0 on E-0090's 200, 5.0 on new200: item-set dependent); KV2 ~12.5. The KV headroom at Tc is ~12.5 points above uniform KV2.
+
+## exec_5 (2026-12-11): port to the cluster — runs on Slurm; RTXPro6000 reproduces gs15 bitwise, H200 does not
+status (exec_5): **port done and smoke-tested**; no full run launched, no new verdict item scored. The generic rules in the brief name E-0086; its title and "This call" name E-0098. Only E-0098 was written.
+
+### Read first
+1. **S1-S4 are already launched on gs15** (s1-part2, s2, s3, s4; no end line there at ~12:40 UTC). Do not start duplicates on Slurm.
+2. **Run calibration dNLL on RTXPro6000 only.** On H200 the S2 pairings of both traces change order. Trace 1331 reverses completely (gs15: cda < d596 < 5144; H200: 5144 < d596 < cda).
+3. **The current leader for C has no packed generation path.** Stage 4 on the A rows alone (CPU test, incomplete) gives A3 0.00040, A6 0.00100, A2 0.00379, A5 0.00389. A3 is labelled quality-only (fake path). S rows are not in this ranking.
+4. **Batch size.** The prereg arm line says B 16. A0 on gs15 ran at B 32 and the E-0097 rows (A1 / A4) at B 192 (auto). Packed-KV tokens at B 2 differ from the B 192 rows on 2 / 2 items (first difference at token 133-234), while B 2 against B 2 is identical. So tokens depend on batch size or batch composition. The registered "B 1 vs B 16 identical on 8 items" test was not run here.
+
+### How it runs
+- No measurement code changed and no env twins were needed. The env chain and the Python code hard-code gs15 paths, so the cluster folders are bind-mounted at those paths and `code/env.sh` runs unchanged inside the container.
+- New files: `code/env_cluster.sh` (host paths, mounts), `code/slurm98.sbatch` (tf5 image, 1 GPU, runs as the user, job name aqrl_E-0098-*), `code/sjob.sh` (jobs.jsonl lines + sbatch; pools `rtx` = RTXPro6000 / normal, `hp` = A100-80GB,H200,H200-ZT,H200-PCIe-ZT,B200-ZT / add_hpgpu, `cpu` = cpu-max10,cpu-max24 / nogpu), `code/smoke_cluster.sh`, `code/smoke_cluster_rows.sh`, `code/compare_cluster.py`, `code/picks/{A2,A5}.json`.
+- The site's `tf5_job.sh` was not used (it runs as root from the 4.x search folder), so slurm98.sbatch is the recipe.
+- `results/freeze_gs15/`: copy of gs15's finished A freeze (A1-A5). `results/freeze/` here is the older partial one (A1, A2, A4, identical values) and was not overwritten.
+- Kernels: both GPU types log the same PyTorch fallbacks as gs15 for causal_conv1d / gated delta rule. SealKV encoding was not run here. A100 and B200 were not tried.
+
+### Copied from gs15 (once, read-only there)
+| what | cluster path | size |
+|---|---|---|
+| Qwen3.5-4B | /data-store1/leesangjun/SSD/huggingface/Qwen/Qwen3.5-4B | 8.8 GB |
+| w4-awqclipstd | .../huggingface/actquant_E-0095 | 6.7 GB |
+| packed W4 file | .../huggingface/actquant_E-0093 | 1.8 GB |
+| search_tf5 snapshot (cluster repo is stale; left untouched) | .../SJ/actquant_rloop/E-0098/search_tf5 | 5.3 GB (4.7 GB is save/, symlinks dereferenced) |
+| hybridquant, StateQuant | .../actquant_rloop/E-0054 | 58 MB |
+| calib48 fp traces | .../actquant_rloop/E-0097/calib | 19 MB |
+| gga_plan.pt + a copy of E-0067/results | .../actquant_rloop/E-0067 | 13 MB |
+
+The four weight files match gs15 by sha256. Not copied: E-0096 / E-0097 / E-0098 raw outputs (needed for scoring, some still being written).
+
+### Smoke against gs15 (details: results/smoke/smoke.md, cluster_vs_gs15.json)
+| job (Slurm id) | GPU | wall | result |
+|---|---|---|---|
+| slurm-smoke-rtx (1753388) | RTXPro6000, n98 | 652 s | A0 tokens and signals identical; stage 3s 10 / 10 bitwise; peak 14.7 GiB; 2.69 ms per layer-step (gs15 3.94 with 6 rows, 8 rows here) |
+| slurm-smoke-hp (1753389) | H200 NVL, n121 | 894 s | A0 math\|40 same tokens, math\|90 differs from token 134; 0 / 10 dNLL equal; 6.28 ms per layer-step |
+| slurm-smoke-rows (1753466) | RTXPro6000, n98 | 112 s | pick and pg identical to gs15 smoke7 |
+| slurm-stage4-test2 (1753512) | CPU, n2 | - | rule step runs; complete = false |
+
+- By item, H200: math\|40 (Level 5) keeps all 256 tokens. math\|90 (Level 3) splits where the top-2 margin is small (gs15 0.25, H200 0.12): gs15 "...condition, but even numbers are integers, so this holds", H200 "...condition, but let's stick to the algebraic definition". Both items hit the 256 cap on both machines, so no correctness is read from them.
+- By row, H200 minus gs15 dNLL: no-codec rows are all lower (-5.3e-4 to -1.2e-3); S2 rows go both ways (-1.1e-3 to +4.2e-3). The floor_stepped value is 0.00038 against 0.00149.
+- 12 keys here against 10 on gs15: the cluster's A rows include one more pick (A2), so S2 has two more pairings.
+- Departures from "one smoke job": I ran RTXPro6000 and the hp pool side by side (both started at once), then a packed-KV smoke and a CPU rule test. One CPU submission was refused (cpu-max16 is not visible here; jobs.jsonl records it). About 0.46 GPU-h in all.
+
+### Commands for the PI (from experiments/E-0098 on gsai-login-2)
+```
+A='$E98/results/freeze_gs15,$E98/results/freeze_a6'
+# S1-S4: only for a stage that is NOT finishing on gs15. First stop it there and copy its results/freeze_sN/state_scores.jsonl here (the job resumes from it).
+for n in 2 3; do bash code/sjob.sh E-0098-s$n-slurm rtx "python \$E98/code/freeze98.py --rows s$n --batch-rows 16 --merge $A --out \$E98/results/freeze_s$n"; done
+bash code/sjob.sh E-0098-s4-slurm rtx 'python $E98/code/freeze98.py --rows s4 --batch-rows 16 --out $E98/results/freeze_s4'
+# S1 again after the A freeze, to add the A3 / A5 pairings (copy its state_scores.jsonl first)
+bash code/sjob.sh E-0098-s1-slurm rtx 'python $E98/code/freeze98.py --rows s1 --batch-rows 16 --merge $E98/results/freeze_gs15,$E98/results/freeze_a6 --out $E98/results/freeze_s1'
+# stage 4 (CPU), after all four state_scores / rows.json are here
+bash code/sjob.sh E-0098-stage4 cpu 'python $E98/code/freeze98.py --rows none --merge $E98/results/freeze_gs15,$E98/results/freeze_a6,$E98/results/freeze_s1,$E98/results/freeze_s2,$E98/results/freeze_s3,$E98/results/freeze_s4'
+# 400-item rows with a packed path (A2, A5), only after C is frozen. Outputs: /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/raw
+for r in A2 A5; do
+  bash code/sjob.sh E-0098-$r-e90 rtx "python \$E98/code/run97m.py --arm pick --pick \$E98/code/picks/$r.json --name $r --out /SSD/actquant_rloop/E-0098/raw --sel all --tag _e90"
+  bash code/sjob.sh E-0098-$r-new200 rtx "python \$E98/code/run97m.py --arm pick --pick \$E98/code/picks/$r.json --name $r --out /SSD/actquant_rloop/E-0098/raw --sel all --items \$E97/results/items/new200.json --tag _new200"
+done
+```
+- These match the gs15 chain, which sets no --B (auto). Add `--B 16` if the prereg's B 16 is to be followed (item 4).
+- A0 is done on gs15. A1 and A4 are E-0097 arms 1 and 6; A3p's pick equals A4's.
+- No generation command exists for A3, A6 or the S rows: run97m has no arm for them.
+
+Code hash: 363da3c868ce7a4c.
+
+## Calls (exec_5)
+- 2026-12-11 exec_5: ported E-0098 to Slurm and smoke-tested it. New: the code files listed above, results/freeze_gs15/, results/smoke/{gs15_ref,slurm_rtx,slurm_hp,slurm_rtx_rows,slurm_stage4}/, results/smoke/cluster_vs_gs15.json, results/logs/E-0098-slurm-*.log. Appended: results/smoke/smoke.md, jobs.jsonl, report.md. Outside the project: the copied assets above.
+
+## Cleanup (exec_5)
+Deleted: this call's scratchpad files (file manifests, < 1 MB); the ssh control connection was closed. Job containers are removed at job end. Kept: the copied assets (delete when E-0098 and its audit are done; search_tf5/save may be unneeded, but the smokes ran with it present), empty mount points under actquant_rloop/{work,models}, E-0091/triton (kernel cache).
