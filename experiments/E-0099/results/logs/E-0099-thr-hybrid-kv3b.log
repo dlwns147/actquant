@@ -47,3 +47,4 @@ BLOCK {"model": "hybrid", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "
 [e93h] calls 8000 514s
 [e93h] calls 8500 545s
 [e93h] calls 9000 577s
+BLOCK {"model": "hybrid", "arm": "kv3", "block": "lo_proc", "B": 16, "n": 16, "sec": 590.4108045101166, "sec_answer": 0.09001803398132324, "tokens": 100561, "peak_gib": 14.91469144821167, "kv_packed_bytes": 4362076160, "engine": "e93hq", "attn": "sdpa", "load_s": 4.564943075180054, "model_gib": 2.985963821411133, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}

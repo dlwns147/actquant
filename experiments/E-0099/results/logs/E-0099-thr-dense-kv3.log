@@ -33,3 +33,6 @@ BLOCK {"model": "dense", "arm": "kv3", "block": "lo_think", "B": 16, "n": 16, "s
 [e93x] step 500 active 14 queue 0 maxlen 7050 tok 7368 163 tok/s
 [e93x] step 1000 active 13 queue 0 maxlen 7550 tok 14189 206 tok/s
 [e93x] step 1500 active 13 queue 0 maxlen 8050 tok 20689 222 tok/s
+[e93x] step 2000 active 13 queue 0 maxlen 8550 tok 27189 231 tok/s
+[e93x] step 2500 active 11 queue 0 maxlen 9050 tok 33367 234 tok/s
+[e93x] step 3000 active 10 queue 0 maxlen 9550 tok 38586 232 tok/s
