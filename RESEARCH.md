@@ -25,8 +25,8 @@ Updated: 2026-12-10 11:35
 - Portfolio: last first tests E-0084..E-0093 all on Q-019 / user requests (benchmarks, dense+hybrid stage 2, long-context cells, engine, batch validity).
 
 ## Queue
+- (12-12 03:30) R: G-29 closed: batch scouts/261212-0303-R-G29-2553d1 gave 1 candidate (K1 KV precision by token source / conclusion rows): REJECT -> repair_1 -> PARK -> E-0101 feasibility (89 eligible, return) -> repair_2 -> REJECT strong; not adopted. Codex scout: no open gap (AvoKV-E, DropKV, TriAttention, CarrierKV cover its areas).
 - Repair round (kit 0bacc06) for candidates not adopted since 12-05 whose gate reason is not a cited passage: after the R: G-29 batch (call slots 6/6 on the login node); PI-19 PARK feasibility = E-0100 (running).
-- R: G-29 hybrid KV+state joint / dynamic KV gaps -> methods (kit 0bacc06): batch scouts/261212-0303-R-G29-2553d1 running; closes when each gap is tested or not adopted after repair.
 
 ## Recent
 - E-0096 CLOSED (audit_1 pass, HOLD): hybrid 4B W4 32K MATH: FP 87.5, KV4 77.0 (+10.5 [5,16]), KV3 78.5, KV2+PACE48 52.5; loss = unfinished thinking on 16-32K items; PACE48 state -19, path 0, rotation -1.5, KIVI-4 TF ~0.
