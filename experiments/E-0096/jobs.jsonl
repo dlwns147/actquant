@@ -88,3 +88,6 @@
 {"run_id": "E-0096-p4-s0", "exp": "E-0096", "event": "launch", "where": "local:gpu2", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "results/logs/E-0096-p4-run.log", "cmd": "(adopted orphan) run96p4.py shard 0/2", "status": "running"}
 {"run_id": "E-0096-p4-s0", "event": "submitted", "pid": 739099, "host": "163f1ef530de"}
 {"run_id": "E-0096-p4-run", "exp": "E-0096", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0096-L5kv2p", "exp": "E-0096", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0096-L5kv2p-r", "exp": "E-0096", "event": "launch", "launched": "2026-12-11T03:57:47+00:00", "where": "local:gpu5", "host": "163f1ef530de", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTXPro6000", "log": "/SSD/actquant_rloop/work/rloop/experiments/E-0096/results/logs/E-0096-L5kv2p-r.log", "cmd": "rc=0; timeout 43200 python -u $E96/code/run96.py --arm kv2p --out /SSD/actquant_rloop/E-0096/raw --sel all --mem_gib 88 || rc=1; (exit $rc)", "code_rev": "846e5bf00fd6b0d3", "status": "running"}
+{"run_id": "E-0096-L5kv2p-r", "event": "submitted", "pid": 740121, "host": "163f1ef530de"}
