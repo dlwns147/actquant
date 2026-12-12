@@ -91,6 +91,7 @@ Moved: every user research direction is folded into section 1 and kept verbatim,
 - Calibration is treated as passed. Every arm's verdict outputs are stored under `/login2-data/leesangjun/SJ/actquant/search/save/awq_table/*/m_helmet200_a100`, `m_lb16k_a100`, and logit passes under `search/save/logit/`. Re-measurement on L40S reproduced the stored gold log-probs (−6.06 vs −6.10).
 
 ## 5. Resources & Constraints
+- Cycle: 4 h (wall clock, submission to scored rows; longer studies staged, smallest decisive slice first)
 - Compute: SLURM.
   - Probes: L40S, QOS normal. The actquant docker image does NOT run on RTXPro6000.
   - Benchmarks: A100-80GB or H200, QOS add_hpgpu. Same GPU type within any comparison.

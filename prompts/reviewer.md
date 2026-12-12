@@ -38,7 +38,8 @@ finding its equal-cost tier had no trade).
 Also in round 1, test the setup: quote the source paper's evaluation setting and CHARTER 3b; give one plausible way
 the chosen tasks, subset, proxy, generation cap, matched budget or baseline recipe could reverse the decision, and
 settle it from existing rows or name the cheapest probe; state the independent eligible units, attainable precision
-and cost at the actual generation cap. "No material discrepancy" is a valid answer.
+and cost at the actual generation cap. "No material discrepancy" is a valid answer. A run whose wall clock exceeds
+the charter's Cycle (default 4 h) without staging is a blocking issue: name the smallest decisive first stage.
 
 Check what the prereg claims against the gate's `shown` / `open` lines it cites: a prereg claiming more
 than `open` (a method already shown, a broader claim than gated) is a V issue, blocking; if the claim or the

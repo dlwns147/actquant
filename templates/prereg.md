@@ -33,7 +33,8 @@
   test; independent arms: unpaired bootstrap CI; non-inferiority: one-sided 95% lower bound of the paired difference
   vs the margin; several comparisons: Holm. A custom test says why none of these fits
 - Threshold basis: where the win / kill margins come from (noise at this size, the smallest difference that matters)
-- Budget: GPU-hours cap; executor $ cap
+- Budget: GPU-hours cap; executor $ cap; wall clock to a readable result (<= the charter's Cycle) and, when this is
+  one stage of a longer study, the decision this stage makes and the next stage it opens
 - Where: SLURM partition / ssh host and the GPUs the PI assigned (CUDA_VISIBLE_DEVICES)
 - Actions: win -> what we do next; kill -> what we do next (different actions)
 

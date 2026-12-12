@@ -338,6 +338,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    charter). The row pauses only the spent directions: other authorized work and the idle-lane order go on. There is **no total budget** (user 12-11): no charter-wide GPU-hour or $ total, no "x % of the budget spent" stop; a charter line of that kind (left from the old engine) is removed. **Per-experiment cap** is the user's number in the charter; never invent or tighten it (a
    quote like "not much GPU" is not a number: ask once). A strong question whose decisive test exceeds the cap is a
    decision row with its cost, never closed as infeasible.
+   **Cycle time** (user 12-13): every run is designed to return a readable result within a few hours of wall clock
+   (default 4 h from submission to scored rows; the charter's `Cycle:` line overrides with a reason), so feedback
+   reaches the next design fast. A larger study is a sequence of such runs, each with its own decision (go on,
+   change, stop) written in the prereg before it starts: smallest decisive slice first (fewest units, tasks, arms and
+   shortest cap that still resolve the margin), then extensions only if it says so. Parallel lanes count: the wall
+   clock, not the GPU-hours, is what the cycle bounds.
    - **Value gate** (fresh calls, blind to each other: Codex on **every** candidate, Claude as below): both lists, and any
      idea-board claim or graveyard entry you want to take up. `python3 scripts/candidates.py $B [--add pi.md]` writes
      `$B/candidates.md` (each candidate as `## K<n>` with its gaps fields, random order, no scout name or rank) and the

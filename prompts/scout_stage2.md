@@ -60,7 +60,7 @@ gaps:
   hypothesis: "the mechanism / model and its quantitative prediction"
   rival: "the strongest published or simplest account, and its different prediction on the same units and endpoint"
   estimand: "the one quantity the PoC estimates"
-  poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours"
+  poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
   win_kill: "thresholds, their basis, and what each outcome changes"
 ```
 and the `searches` block of stage 1 for anything new you read in this stage (searches / refs / papers).
