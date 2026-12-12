@@ -14,6 +14,9 @@ the one score.py reads. For each reproduction or equal-budget arm, match the sou
 configuration and one emitted smoke row, including what sets the comparison (resident dtype, persistent buffers,
 bytes against the budget); an unmatched arm is a local variant and must be named so.
 
+When the prereg's `Runs on` names a target, check in the smoke rows and logs that the run actually executed there
+(the runtime's own report, not a config flag or a fallback path such as a simulator); anything else is a discrepancy.
+
 Check that `prereg.md` has a `- Fix-checked: fixcheck_N` line, or a `- Reviewed: review_N` line whose review ended
 `ok_to_lock: true`; neither is a discrepancy (`fix: run the fix check`).
 

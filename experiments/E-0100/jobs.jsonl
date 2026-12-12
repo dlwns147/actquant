@@ -325,3 +325,8 @@
 {"run_id": "E-0100-y2-K2Sb-e90b", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K2Sb-e90b.log", "status": "running"}
 {"run_id": "E-0100-y2-K3S5-e90b", "exp": "E-0100", "event": "launch", "where": "local:gs15:gpu2 (2nd process)", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K3S5-e90b.log", "status": "running"}
 {"run_id": "E-0100-y2-K3S5-e90b", "event": "end", "status": "cancelled", "note": "duplicate of the Slurm job E-0100-y-K3S5-e90b (its cancel had not taken); stopped to free GPU 2"}
+{"run_id": "E-0100-y-K3S5-new200a", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-y-K3S5-new200b", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-y-K3Sb-new200a", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-y-K3Sb-new200b", "event": "started", "node": "n98", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-y-K2S5-new200a", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}

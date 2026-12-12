@@ -51,7 +51,8 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    units through the production scorer, writing to `results/smoke/` (never mixed with the full run's files). It must
    write `results/smoke/per_unit.jsonl` (one line
    per unit and arm: {"metric", "group", "unit", "value"}, plus "split" when the prereg splits units, plus
-   `"by": {factor: level}` for every factor in the prereg's `Breakdown` line) and
+   `"by": {factor: level}` for every factor in the prereg's `Breakdown` line, plus `"ran_on"` when the prereg's
+   `Runs on` names a target: the value the runtime reports at run time, never the configured one) and
    `results/smoke/metrics.json`. Then check it with `python scripts/score.py experiments/{E} --results results/smoke`:
    every win / kill row must show a value and no `problems`. Record the output and the code hash (`find code -type f
    | sort | xargs sha256sum | sha256sum`, run inside `experiments/{E}`) in `results/smoke/smoke.md` (the auditor

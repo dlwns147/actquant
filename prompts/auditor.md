@@ -27,7 +27,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
    leakage between fit and evaluation units; matched baseline; the registered rival; every run in jobs.jsonl has an
    exit record that matches its log stamps (START / EXIT) or scheduler record; the lock is the prereg's sha256; every citation the prereg relies on exists with that title (check it;
    say which you could not check).
-   Also: the sanity test and the smoke record in results/smoke/ (did the full run use the smoked code?); every
+   Also: when the prereg's `Runs on` names a target, that every row ran there (runtime evidence); the sanity test and the smoke record in results/smoke/ (did the full run use the smoked code?); every
    deviation in code or results from the prereg that could change what the rows compare; figures under results/
    match the numbers.
 3. **Against published work**: from the prereg's `Published reference numbers`, `related.md` and the papers (search

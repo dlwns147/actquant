@@ -20,6 +20,8 @@
 - Units per arm: 200          # the scored units each predicted arm must have (independent units, never 1 aggregate row)
 - Pairing: paired             # paired (same units in both arms) | independent | single arm
 - Arms: ours, baseline (compute- and tuning-matched)
+- Runs on: any             # any | the required execution target (device, host): every per_unit row carries
+  `"ran_on"` read at run time from the runtime itself, never from config; score.py refuses rows that differ
 - Scorer: the production scoring path (file and function)
 - Breakdown: the factors every result is also read by (task, model, setting, constraint, ...): per_unit `by` fields
 - Recorded: per unit, what is kept beyond the score (generated outputs, token counts, logits / margins / probabilities)
