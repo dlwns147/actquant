@@ -153,3 +153,8 @@ per cell at reduced caps and are not estimates.
 - PI 12-12 23:2x: long-input lines (ruler / he16 / he32 / lbv2) now go to free gs15 GPUs first (code/drive_li106.sh + code/job106g.sh;
   E-0106 code, items, E-0099 code / probes and the HELMET pylib / repo copied to gs15), else Slurm rtx. gs15 rows land in gs15
   /SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw (pull back before analysis). Long-output lines are on H200 (15 jobs).
+- PI 12-12 23:5x (user: "kv state 나눠서 재지말고 joint 하게 재는게 낫지 않나?"): the design becomes a JOINT grid KV {4,3,2} x state {fp32,
+  GGA+PW} (K4 K3 K2 S5 K3S5 K2S5, + A0 reference) on both benches (MATH cap 16K = E-0100 g128 with K3S5 added as j4 / j4h; RULER 8/16/32K
+  with K3 and K3S5 added, queue106_ruler2.txt). Primary analysis per length bin: accuracy vs MEASURED total bytes per sequence (KV payload +
+  g128 scales + bf16 window + state codes / PW queue) for all six cells, the joint Pareto front, and which cell is optimal at each memory
+  budget; the per-lever steps are secondary reads of the same grid.

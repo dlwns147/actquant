@@ -9,8 +9,8 @@ for p in (f'{X}/E-0099/code', f'{HEL}/pylib', f'{HEL}/repo'):
 
 # arm -> (KV label of gen98.kv_specs / engine98i.build, kv_pick, state codec)
 ARMS = {'A0': ('U16', None, None), 'K4': ('U4', None, None), 'K3': ('U3', None, None), 'K2': ('U2', None, None),
-        'S5': ('U4', None, 'S2_GGA_PW'), 'K2S5': ('U2', None, 'S2_GGA_PW')}
-STEPS = [('A0', 'K4'), ('K4', 'K3'), ('K3', 'K2'), ('K4', 'S5'), ('K2', 'K2S5'), ('S5', 'K2S5')]
+        'S5': ('U4', None, 'S2_GGA_PW'), 'K3S5': ('U3', None, 'S2_GGA_PW'), 'K2S5': ('U2', None, 'S2_GGA_PW')}
+STEPS = [('A0', 'K4'), ('K4', 'K3'), ('K3', 'K2'), ('K4', 'S5'), ('K3', 'K3S5'), ('K2', 'K2S5'), ('S5', 'K3S5'), ('K3S5', 'K2S5')]
 
 LO = ['lcb', 'zebra', 'countdown_8k', 'travel_8k']                                  # long output (bin = generated length)
 RU = ['ru_mk3', 'ru_vt', 'ru_cwe', 'ru_qa2']; RU_L = [8192, 16384, 32768, 65536]; RU_N = 50

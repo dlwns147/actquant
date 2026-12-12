@@ -1,0 +1,6 @@
+E-0106-r-ru8k-K3|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3 --cells ru_mk3@8k,ru_vt@8k,ru_cwe@8k,ru_qa2@8k
+E-0106-r-ru8k-K3S5|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3S5 --cells ru_mk3@8k,ru_vt@8k,ru_cwe@8k,ru_qa2@8k
+E-0106-r-ru16k-K3|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3 --cells ru_mk3@16k,ru_vt@16k,ru_cwe@16k,ru_qa2@16k
+E-0106-r-ru16k-K3S5|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3S5 --cells ru_mk3@16k,ru_vt@16k,ru_cwe@16k,ru_qa2@16k
+E-0106-r-ru32k-K3|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3 --cells ru_mk3@32k,ru_vt@32k,ru_cwe@32k,ru_qa2@32k
+E-0106-r-ru32k-K3S5|rtx|E93_MF=8 E98_KVG=128 python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py --arm K3S5 --cells ru_mk3@32k,ru_vt@32k,ru_cwe@32k,ru_qa2@32k
