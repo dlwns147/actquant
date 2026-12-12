@@ -150,3 +150,6 @@ per cell at reduced caps and are not estimates.
 - PI 12-12 23:2x (D-086: output cap 16K, inputs <= 32K): stage-1 queue rebuilt as results/queue106_s1b.txt (E-0106-q-*, 35 jobs):
   lcb / zebra --capmax 16384, lp unchanged (cap 9,216), RULER 8K / 16K / 32K, HELMET 16K + 32K, LongBench v2 items <= 100,000 chars
   (lbv2@32k, 22 of 53; ~<= 32K tokens). 5 arms A0 K4 K2 S5 K2S5. Long output on H200 / H200-ZT, long input on RTXPro6000. E-0106-p-* cancelled.
+- PI 12-12 23:2x: long-input lines (ruler / he16 / he32 / lbv2) now go to free gs15 GPUs first (code/drive_li106.sh + code/job106g.sh;
+  E-0106 code, items, E-0099 code / probes and the HELMET pylib / repo copied to gs15), else Slurm rtx. gs15 rows land in gs15
+  /SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw (pull back before analysis). Long-output lines are on H200 (15 jobs).

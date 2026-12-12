@@ -1,0 +1,48 @@
+START 1797082840 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:00, 784.31it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:00, 704.90it/s]Loading weights:  54%|█████▍    | 230/426 [00:00<00:00, 706.06it/s]Loading weights:  72%|███████▏  | 307/426 [00:00<00:00, 721.44it/s]Loading weights:  90%|████████▉ | 383/426 [00:00<00:00, 730.45it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 725.18it/s]
+[e105-X1024] arm X t 1024 attn sdpa wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 B 63 Tmax 34304 graph True n 63 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e105] calls 500 26s tiers {64: 500} peak 59.0 GiB
+[e105] calls 1000 48s tiers {64: 1000} peak 59.0 GiB
+[e105] calls 1500 72s tiers {64: 1500} peak 59.0 GiB
+[e105] calls 2000 99s tiers {64: 2000} peak 59.0 GiB
+[e105] calls 2500 130s tiers {64: 2500} peak 59.0 GiB
+[e105] calls 3000 162s tiers {64: 3000} peak 59.0 GiB
+[e105] calls 3500 197s tiers {64: 3500} peak 59.0 GiB
+[e105] calls 4000 235s tiers {64: 4000} peak 59.0 GiB
+[e105] calls 4500 275s tiers {64: 4500} peak 59.0 GiB
+[e105] calls 5000 319s tiers {64: 5000} peak 59.0 GiB
+[e105] calls 5500 365s tiers {64: 5500} peak 59.0 GiB
+[e105] calls 6000 414s tiers {64: 6000} peak 59.0 GiB
+[e105] calls 6500 466s tiers {64: 6500} peak 59.0 GiB
+[e105] calls 7000 520s tiers {64: 7000} peak 59.0 GiB
+[e105] calls 7500 577s tiers {64: 7500} peak 59.0 GiB
+[e105] calls 8000 636s tiers {64: 8000} peak 59.0 GiB
+[e105] calls 8500 698s tiers {64: 8500} peak 59.0 GiB
+[e105] calls 9000 763s tiers {64: 9000} peak 59.0 GiB
+[e105] calls 9500 831s tiers {64: 9500} peak 59.0 GiB
+[e105] calls 10000 900s tiers {64: 10000} peak 59.0 GiB
+[e105] calls 10500 972s tiers {64: 10500} peak 59.0 GiB
+[e105] calls 11000 1047s tiers {64: 11000} peak 59.0 GiB
+[e105] calls 11500 1125s tiers {64: 11500} peak 59.0 GiB
+[e105] calls 12000 1205s tiers {64: 12000} peak 59.0 GiB
+[e105] calls 12500 1286s tiers {64: 12500} peak 59.0 GiB
+[e105] calls 13000 1369s tiers {64: 13000} peak 59.0 GiB
+[e105] calls 13500 1454s tiers {64: 13500} peak 59.0 GiB
+[e105] calls 14000 1542s tiers {64: 14000} peak 59.0 GiB
+[e105] calls 14500 1632s tiers {64: 14500} peak 59.0 GiB
+[e105] calls 15000 1724s tiers {64: 15000} peak 59.0 GiB
+[e105] calls 15500 1818s tiers {64: 15500} peak 59.0 GiB
+[e105] calls 16000 1912s tiers {64: 16000} peak 59.0 GiB
+[e105] calls 16500 2008s tiers {64: 16500} peak 59.0 GiB
+[e105] calls 17000 2103s tiers {64: 17000} peak 59.0 GiB
+[e105] calls 17500 2199s tiers {64: 17500} peak 59.0 GiB
+[e105] calls 18000 2296s tiers {64: 18000} peak 59.0 GiB
+[e105] calls 18500 2395s tiers {64: 18500} peak 59.0 GiB
+[e105] calls 19000 2493s tiers {64: 19000} peak 59.0 GiB
+slurmstepd-n98: error: *** JOB 1764407 ON n98 CANCELLED AT 2026-12-12T23:23:40 ***
