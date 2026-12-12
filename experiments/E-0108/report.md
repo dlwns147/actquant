@@ -1,30 +1,217 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: ready          # running | smoke_pending | ready | done | failed | infeasible | blocked
 
-# Report {id}
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
+# Report E-0108
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written (code/: run108.py, test108.py, oracle108.py, score108.py, joint108.py, tasks_tmpl.py, env108.sh, job108.sh, x108.sh; vllm98.py /
+      gdn98k.py / state98f.py = unchanged snapshot of E-0098 exec_17's runner modules, sha256 equal to E-0098/code and the gs15 e98v_code copy)
+- [x] sanity test: codec oracle on the long-prompt path (test108 + oracle108, 2 x ~7.9K-token RULER prompts + 320 forced tokens, arms K2S5 and K): PASS (below)
+- [x] smoke: 2 items x 12 cells x 7 arms (168 rows), scored by the official scorer; gold check 24 / 24 items gold = 1, empty = 0
+- [x] full run launched: E-0108-prod-{A0R, K, K2, S5, K3S5, K2S5} (gs15 GPUs 1, 2, 4, 5, 6, 7; all RTX PRO 6000 Blackwell)
+- [x] RULER production done (7 arms x 12 cells x 50 = 4,200 rows, all rc 0, 0 preempted); joint108 run on MATH (7 arms x 400, complete) + RULER
+- [ ] done (PI: per-layer allocation step is conditional, see "## exec_1" -> "Prereg condition for the allocation step")
 
 ## Against published work
-<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
-reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+<!-- PI, at close -->
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
+- 2026-12-13 · exec_1 · RULER 8K / 16K / 32K x 7 arms on the vLLM fake-quant runner (oracle test, smoke, production) + joint108 analysis of MATH and RULER · code/*, jobs.jsonl, results/, report.md
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+See "## exec_1".
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+- KV bytes: the prereg formula (bf16 window < 128 tokens, t = 128 floor(L / 128) coded) is used for every table. The runner actually holds
+  128-255 tokens in bf16 (t_pack / KIVI residual: t = 128 floor((L - 128) / 128)), i.e. up to 4.2 MB more per sequence at 2-4 bit. joint108
+  computes the Pareto front with both; they are reported side by side (identical fronts so far).
+- RULER prefill: the whole prompt in one step in every arm (enable_chunked_prefill False, max_num_batched_tokens = max_model_len 33,792), as
+  E-0106 run106's batch-1 prefill. Prompt queries attend to bf16 K / V and run the GDN in fp32; codes apply from the end of the prompt.
+  With vLLM's default chunked prefill, later prompt chunks would read earlier chunks' coded KV (KV arms) / be rejected (state arms).
+- RULER decoding = greedy, max_tokens = item cap, stop on <|im_end|> / eos, as run106 (not the MATH sampler).
+- MATH bins: A0's generated length of the same item; "cap" = A0 did not stop within 16,384 (A0 accuracy there is 0 by construction).
+- MATH rows = exec_17 production as is, including rows vLLM preempted (recompute: the request is prefilled again over prompt + generated
+  tokens, so a codec arm sees those tokens once at full precision). Preempted rows: A0 113, R 0, K 2, K2 44, S5 23, K3S5 13, K2S5 65 (of 400).
+  The preempted items are the long, hard ones (K3S5 0.26 on K2S5's 65 preempted items vs 0.73 on the rest). Preemption can only help a
+  codec arm, so K2S5's deficit is not caused by it; magnitudes on the long bins carry this caveat.
 
 ## Problems / what a fix round needs
+- RULER-hard at 8K-32K barely separates the arms: every arm is within 0.011 of A0 in every bin; all 7 arms give the same qa2 score; mk3 / vt
+  are 1.00 everywhere. Only cwe at 32K moves (K2 / K2S5 0.95 vs 0.99-1.00). The RULER fronts and "best cell per budget" are differences of
+  0.000-0.011 with bootstrap intervals spanning 0. They are byte orderings, not accuracy orderings. A long-input lever test needs harder cells
+  (64K items, HELMET / LongBench v2; E-0106 built them) or more items.
+- Not compared with E-0106's packed-engine RULER: E-0106 production was never launched, so there is no packed reference. A0 here is the
+  first A0 RULER measurement on these items.
 
 ## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
+- deleted: interim joint108 outputs on 6 arms (analysis/*_math6.*, *_6.*; superseded by the 7-arm runs), gs15 and local.
+- left: gs15 /SSD/actquant_rloop/E-0108/oracle/dump_*.pt (oracle dumps, ~0.3 GB; not pulled; delete at close), triton / vllm caches under
+  /SSD/actquant_rloop/E-0108 (reusable for the allocation step). Pulled to results/gs15/ (5.4 MB): prod / smoke rows (with gen_ids), scores,
+  logs, analysis, oracle108.jsonl, gs15 jobs.jsonl.
+
+## exec_1
+status (exec_1): **ready**. RULER 8K / 16K / 32K x 7 arms is complete on the vLLM fake-quant runner, which passed the codec oracle on long prompts.
+joint108 ran on the complete MATH (7 arms x 400) and RULER (7 x 600) rows.
+
+### Headline
+- **MATH: the best cell changes with length.** On the prereg-bytes Pareto front, K3S5 (KV 3 bit + GGA+PW state) is the cheapest good cell below
+  8K. At 8-16K, K3S5 falls to 0.658 and the front climbs through K (0.753) and R (0.849) to A0 (0.918). The paired gaps on the front:
+  K3S5 -> K +0.096 [-0.014, +0.205], K -> R +0.096 [+0.041, +0.164]. K2S5 is the cheapest cell but collapses with length (0.92 / 0.74 / 0.36):
+  K3S5 - K2S5 = +0.200 [+0.110, +0.290] at 4-8K and +0.301 [+0.178, +0.438] at 8-16K. Below 4K, nothing short of A0 beats K3S5
+  (A0 - K3S5 +0.039 [+0.010, +0.078]).
+- **RULER-hard 8K-32K does not discriminate.** Every arm is within 0.011 of A0 in every bin; the fronts are byte orderings. K2-based cells
+  lose 0.04-0.05 on cwe at 32K only. The memory side does change with length: at 16K / 32K the 4-bit-KV S5 costs more than K2 because KV dominates.
+- **Prereg condition for the allocation step:** "two cells on the front differ by lever (KV vs state) at the same length". On MATH 8-16K the
+  front K3S5 < K < R < A0 has a state-lever neighbour pair (K3S5 -> K, same KV bits; +0.096, CI includes 0) and a KV-lever pair (K -> R,
+  +0.096, CI excludes 0). At 4-8K, K3S5 -> K is the state lever (+0.020 [-0.030, +0.080]). Read literally, the condition holds on MATH (KV and
+  state levers both appear on the front at the same length). Whether the state-lever gap needs to be significant first is the PI's call. The
+  allocation step was NOT started in this call.
+
+### Codec oracle on the long-prompt path (test108 + oracle108; results/gs15/oracle/oracle108.jsonl)
+2 ru_mk3@8k prompts (7,916 / 7,918 tokens, whole prompt in one step) + 320 forced greedy tokens, arms K2S5 and K:
+| check | K2S5 | K |
+|---|---|---|
+| KV stored == e61 fq_masked / fq_asym of the raw rotated group (every 8th group dumped) | 0 / 33.5M values differ | 0 / 33.5M |
+| coded group set per layer == t_pack rule (all groups recorded) | 126 = 126 expected (120 prompt + 6 decode), 0 duplicates, 8 layers | same |
+| prompt groups coded at the prompt step, no continuation chunk | 120 / 120, chunked calls 0 | same |
+| prompt-end state == statecodecs.fit_codes (GDN layers 0 / 11 / 23) | 0 / 3.1M differ, queue empty | - |
+| decode state O' codes vs fit_codes (calls 1, 2, 3, 64, 300) | 14 / 864 heads with 1-code differences, max abs 5.5e-4 (ref max 7.0) = exec_17's known non-bitwise reduction order (13 / 1152 there) | - |
+| PW queue (p, v) == fp8_vec reference | 0 / 1.77M | - |
+
+### Smoke (results/gs15/smoke; 2 items x 12 cells x 7 arms)
+168 rows, 0 preempted, prompt token counts == E-0106 n_in on every row. Official scorer: gold text 1.000 and '' 0.000 on all 24 items.
+Per-cell timing: 32K, 2 items, ~3 s.
+
+### RULER production (results/gs15/prod; run ids E-0108-prod-*; ~7.5 min per arm, 32K cell of 50 items ~70 s)
+4,200 rows, all 7 arms rc 0, **0 preempted**, n_in == E-0106 on every row. Scorer gold check on all 600 items: gold 1.000, empty 0.000.
+Hit cap: 141 rows (cwe / qa2 mostly; the same official caps in every arm). Generated tokens identical to A0's (whole sequence) in
+R 168 / 200 per bin on average, K 157, S5 163, K3S5 155, K2 142, K2S5 141. So the codecs act, and RULER's scorer absorbs most of the changes
+(rows whose score differs from A0: R 3, K 6, K2 19, S5 1, K3S5 5, K2S5 19 of 600).
+
+### RULER (mk3, vt, cwe, qa2; bins = input length)
+
+| bin | n (paired) | A0 | R | K | K2 | S5 | K3S5 | K2S5 |
+|---|---|---|---|---|---|---|---|---|
+| 8K | 200 | 0.928 / 304.4 MB | 0.930 / 119.5 MB | 0.930 / 103.8 MB | 0.929 / 88.1 MB | 0.929 / 78.3 MB | 0.930 / 62.6 MB | 0.929 / 46.8 MB |
+| 16K | 200 | 0.905 / 569.0 MB | 0.905 / 189.4 MB | 0.903 / 157.1 MB | 0.899 / 124.8 MB | 0.905 / 148.2 MB | 0.903 / 115.9 MB | 0.902 / 83.6 MB |
+| 32K | 200 | 0.908 / 1096.0 MB | 0.908 / 329.3 MB | 0.909 / 264.1 MB | 0.898 / 198.8 MB | 0.908 / 288.1 MB | 0.909 / 222.8 MB | 0.898 / 157.6 MB |
+
+accuracy / mean MB per sequence (prereg bytes) over the paired items of the bin. Own-n accuracy (each arm all its rows in the bin):
+
+| bin | A0 | R | K | K2 | S5 | K3S5 | K2S5 |
+|---|---|---|---|---|---|---|---|
+| 8K | 0.928 (n 200) | 0.930 (n 200) | 0.930 (n 200) | 0.929 (n 200) | 0.929 (n 200) | 0.930 (n 200) | 0.929 (n 200) |
+| 16K | 0.905 (n 200) | 0.905 (n 200) | 0.903 (n 200) | 0.899 (n 200) | 0.905 (n 200) | 0.903 (n 200) | 0.901 (n 200) |
+| 32K | 0.908 (n 200) | 0.908 (n 200) | 0.909 (n 200) | 0.898 (n 200) | 0.908 (n 200) | 0.909 (n 200) | 0.898 (n 200) |
+
+| bin | Pareto front (prereg bytes, low -> high MB) | front with runner-held bytes | adjacent pairs on the front: acc(hi) - acc(lo) [95% paired bootstrap] |
+|---|---|---|---|
+| 8K | K2S5 < K3S5 | K2S5 < K3S5 | K3S5 - K2S5: +0.001 [+0.000, +0.002] (n 200) |
+| 16K | K2S5 < K3S5 < S5 | K2S5 < K3S5 < S5 | K3S5 - K2S5: +0.002 [-0.001, +0.004] (n 200); S5 - K3S5: +0.002 [+0.000, +0.005] (n 200) |
+| 32K | K2S5 < K2 < K3S5 < K | K2S5 < K2 < K3S5 < K | K2 - K2S5: +0.001 [-0.002, +0.003] (n 200); K3S5 - K2: +0.011 [-0.007, +0.029] (n 200); K - K3S5: +0.000 [+0.000, +0.001] (n 200) |
+
+best cell (highest paired accuracy with mean MB <= budget):
+
+| budget MB | 8K | 16K | 32K | changes with length? |
+|---|---|---|---|---|
+| 50 | K2S5 | - | - | no |
+| 60 | K2S5 | - | - | no |
+| 70 | K3S5 | - | - | no |
+| 80 | K3S5 | - | - | no |
+| 100 | K3S5 | K2S5 | - | yes |
+| 125 | K3S5 | K3S5 | - | no |
+| 150 | K3S5 | S5 | - | yes |
+| 200 | K3S5 | S5 | K2 | yes |
+| 250 | K3S5 | S5 | K3S5 | yes |
+| 300 | K3S5 | S5 | K | yes |
+| 400 | K3S5 | S5 | K | yes |
+| 500 | K3S5 | S5 | K | yes |
+| 750 | K3S5 | S5 | K | yes |
+| 1000 | K3S5 | S5 | K | yes |
+| 1500 | K3S5 | S5 | K | yes |
+
+
+RULER per task (own n):
+
+| task @ bin | A0 | R | K | K2 | S5 | K3S5 | K2S5 |
+|---|---|---|---|---|---|---|---|
+| ru_cwe @ 8K | 0.99 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_cwe @ 16K | 1.00 (50) | 1.00 (50) | 0.99 (50) | 0.98 (50) | 1.00 (50) | 0.99 (50) | 0.99 (50) |
+| ru_cwe @ 32K | 0.99 (50) | 0.99 (50) | 1.00 (50) | 0.95 (50) | 0.99 (50) | 1.00 (50) | 0.95 (50) |
+| ru_mk3 @ 8K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_mk3 @ 16K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_mk3 @ 32K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_qa2 @ 8K | 0.72 (50) | 0.72 (50) | 0.72 (50) | 0.72 (50) | 0.72 (50) | 0.72 (50) | 0.72 (50) |
+| ru_qa2 @ 16K | 0.62 (50) | 0.62 (50) | 0.62 (50) | 0.62 (50) | 0.62 (50) | 0.62 (50) | 0.62 (50) |
+| ru_qa2 @ 32K | 0.64 (50) | 0.64 (50) | 0.64 (50) | 0.64 (50) | 0.64 (50) | 0.64 (50) | 0.64 (50) |
+| ru_vt @ 8K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_vt @ 16K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+| ru_vt @ 32K | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) | 1.00 (50) |
+
+Figure: results/gs15/analysis/fig_ruler_ruler7.png
+
+### MATH (short200 + e90, cap 16,384; bins by A0 generated length)
+
+| bin | n (paired) | A0 | R | K | K2 | S5 | K3S5 | K2S5 |
+|---|---|---|---|---|---|---|---|---|
+| <4K | 102 | 1.000 / 127.1 MB | 0.931 / 91.7 MB | 0.912 / 83.0 MB | 0.941 / 76.5 MB | 0.961 / 44.1 MB | 0.961 / 34.5 MB | 0.922 / 32.8 MB |
+| 4-8K | 100 | 0.980 / 246.1 MB | 0.890 / 110.9 MB | 0.960 / 97.3 MB | 0.850 / 89.0 MB | 0.880 / 70.5 MB | 0.940 / 52.0 MB | 0.740 / 49.0 MB |
+| 8-16K | 73 | 0.918 / 414.1 MB | 0.849 / 140.1 MB | 0.753 / 120.2 MB | 0.534 / 110.2 MB | 0.630 / 110.9 MB | 0.658 / 82.8 MB | 0.356 / 71.8 MB |
+| cap | 125 | 0.000 / 591.6 MB | 0.216 / 180.1 MB | 0.192 / 152.2 MB | 0.088 / 124.2 MB | 0.168 / 138.5 MB | 0.168 / 110.3 MB | 0.152 / 79.5 MB |
+
+accuracy / mean MB per sequence (prereg bytes) over the paired items of the bin. Own-n accuracy (each arm all its rows in the bin):
+
+| bin | A0 | R | K | K2 | S5 | K3S5 | K2S5 |
+|---|---|---|---|---|---|---|---|
+| <4K | 1.000 (n 102) | 0.931 (n 102) | 0.912 (n 102) | 0.941 (n 102) | 0.961 (n 102) | 0.961 (n 102) | 0.922 (n 102) |
+| 4-8K | 0.980 (n 100) | 0.890 (n 100) | 0.960 (n 100) | 0.850 (n 100) | 0.880 (n 100) | 0.940 (n 100) | 0.740 (n 100) |
+| 8-16K | 0.918 (n 73) | 0.849 (n 73) | 0.753 (n 73) | 0.534 (n 73) | 0.630 (n 73) | 0.658 (n 73) | 0.356 (n 73) |
+| cap | 0.000 (n 125) | 0.216 (n 125) | 0.192 (n 125) | 0.088 (n 125) | 0.168 (n 125) | 0.168 (n 125) | 0.152 (n 125) |
+
+| bin | Pareto front (prereg bytes, low -> high MB) | front with runner-held bytes | adjacent pairs on the front: acc(hi) - acc(lo) [95% paired bootstrap] |
+|---|---|---|---|
+| <4K | K2S5 < K3S5 < A0 | K2S5 < K3S5 < A0 | K3S5 - K2S5: +0.039 [-0.010, +0.098] (n 102); A0 - K3S5: +0.039 [+0.010, +0.078] (n 102) |
+| 4-8K | K2S5 < K3S5 < K < A0 | K2S5 < K3S5 < K < A0 | K3S5 - K2S5: +0.200 [+0.110, +0.290] (n 100); K - K3S5: +0.020 [-0.030, +0.080] (n 100); A0 - K: +0.020 [+0.000, +0.050] (n 100) |
+| 8-16K | K2S5 < K3S5 < K < R < A0 | K2S5 < K3S5 < K < R < A0 | K3S5 - K2S5: +0.301 [+0.178, +0.438] (n 73); K - K3S5: +0.096 [-0.014, +0.205] (n 73); R - K: +0.096 [+0.041, +0.164] (n 73); A0 - R: +0.068 [-0.014, +0.151] (n 73) |
+| cap | K2S5 < K3S5 < K < R | K2S5 < K3S5 < K < R | K3S5 - K2S5: +0.016 [-0.040, +0.072] (n 125); K - K3S5: +0.024 [-0.048, +0.096] (n 125); R - K: +0.024 [-0.040, +0.088] (n 125) |
+
+best cell (highest paired accuracy with mean MB <= budget):
+
+| budget MB | <4K | 4-8K | 8-16K | cap | changes with length? |
+|---|---|---|---|---|---|
+| 40 | K3S5 | - | - | - | no |
+| 50 | K3S5 | K2S5 | - | - | yes |
+| 60 | K3S5 | K3S5 | - | - | no |
+| 70 | K3S5 | K3S5 | - | - | no |
+| 80 | K3S5 | K3S5 | K2S5 | K2S5 | yes |
+| 100 | K3S5 | K | K3S5 | K2S5 | yes |
+| 125 | K3S5 | K | K | K3S5 | yes |
+| 150 | A0 | K | R | K3S5 | yes |
+| 200 | A0 | K | R | R | yes |
+| 250 | A0 | A0 | R | R | yes |
+| 300 | A0 | A0 | R | R | yes |
+| 400 | A0 | A0 | R | R | yes |
+| 500 | A0 | A0 | A0 | R | yes |
+| 750 | A0 | A0 | A0 | R | yes |
+| 1000 | A0 | A0 | A0 | R | yes |
+| 1500 | A0 | A0 | A0 | R | yes |
+
+rows per arm: A0 400, R 400, K 400, K2 400, S5 400, K3S5 400, K2S5 400
+
+Figure: results/gs15/analysis/fig_math_math7.png (one line per bin = its Pareto front; points = all cells)
+
+### MATH notes
+- Rows: E-0098 exec_17 production (gs15 /SSD/actquant_rloop/E-0098/x17/prod, short200 + e90, cap 16,384). Scored with finalize87.score(row,
+  16384, tok); per-arm, per-set accuracies equal exec_17's score98v.json (A0 0.800 / 0.535, S5 0.780 / 0.485, K3S5 0.800 / 0.505).
+  Scores cached in results/gs15/analysis/math_scores.jsonl.
+- Mean MB per sequence uses each arm's own generated length (L = prompt + min(generated, 16,384)): arms that loop to the cap pay more bytes.
+  KV-only arms also carry the 50.3 MB fp32 state, so K2 (KV 2 bit, 110.2 MB at 8-16K) costs more than K3S5 (KV 3 bit + 9.1 MB state, 82.8 MB).
+- Runner-held bytes give the same fronts in every bin (MATH and RULER).
+
+### Commands (reproduce)
+- `bash code/x108.sh push`; oracle: `x108.sh run <id> <gpu> 'python $E108C/test108.py --arm K2S5 --out $X108/oracle'` then
+  `x108.sh cpu 'python .../oracle108.py <dump>'`
+- RULER: `x108.sh run E-0108-prod-<arm> <gpu> 'python $E108C/run108.py --arm <arm> --out $X108/prod'`; scoring:
+  `x108.sh cpu 'python .../score108.py $X108/prod --gold'`
+- analysis: `x108.sh cpu 'python .../joint108.py --math /SSD/actquant_rloop/E-0098/x17/prod --out $X108/analysis --tag _math7'` and
+  `... --ruler $X108/prod --tag _ruler7` (arms default = all 7).
+- code hash (code/, sha256 of sorted file hashes): 1426740288b13961
