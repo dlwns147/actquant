@@ -220,3 +220,5 @@
 {"run_id": "E-0100-g2-R-new200", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-g2-R-e90", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-g2-K2-e90", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-g2-K-new200", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797044333}
+{"run_id": "E-0100-g2-K-e90", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797044456}
