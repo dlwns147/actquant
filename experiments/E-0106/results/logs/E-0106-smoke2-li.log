@@ -655,3 +655,45 @@ ARMFAIL S5
 [e106 K2S5] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 33.6 GiB
 [e106 K2S5] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 3 tok/s peak 39.1 GiB
 [e106 K2S5] ru_qa2@64k n 2 main B 2 Tmax 65536 16s 2 tok/s peak 50.3 GiB
+[e106 K2S5] ru_mk3@32k-e99 n 2 main B 2 Tmax 31232 8s 9 tok/s peak 43.6 GiB
+[e106 K2S5] ru_vt@32k-e99 n 2 main B 2 Tmax 32768 8s 4 tok/s peak 45.6 GiB
+[e106 K2S5] ru_cwe@32k-e99 n 2 main B 2 Tmax 32768 9s 10 tok/s peak 47.2 GiB
+[e106 K2S5] ru_qa2@32k-e99 n 2 main B 2 Tmax 31744 7s 1 tok/s peak 48.6 GiB
+[e98i] calls 500 28s tiers {8: 1146} peak 50.5 GiB
+[e98i] calls 1000 50s tiers {8: 1646} peak 50.5 GiB
+[e106 K2S5] lbv2 n 2 main B 2 Tmax 33792 51s 40 tok/s peak 50.5 GiB | answer B 2 Tmax 1536 1s 20 tok/s peak 43.2 GiB
+[e106 K2S5] he_nq@16k n 2 main B 2 Tmax 14336 3s 4 tok/s peak 47.0 GiB
+[e106 K2S5] he_nq@32k n 2 main B 2 Tmax 30720 7s 2 tok/s peak 52.6 GiB
+[e106 K2S5] he_nq@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@64k.json), skipped
+[e106 K2S5] he_triviaqa@16k n 2 main B 2 Tmax 14848 3s 1 tok/s peak 49.5 GiB
+[e106 K2S5] he_triviaqa@32k n 2 main B 2 Tmax 31232 7s 1 tok/s peak 55.1 GiB
+[e106 K2S5] he_triviaqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@64k.json), skipped
+[e106 K2S5] he_hotpotqa@16k n 2 main B 2 Tmax 12800 3s 2 tok/s peak 51.4 GiB
+[e106 K2S5] he_hotpotqa@32k n 2 main B 2 Tmax 27648 6s 1 tok/s peak 56.4 GiB
+[e106 K2S5] he_hotpotqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@64k.json), skipped
+[e106 K2S5] he_popqa@16k n 2 main B 2 Tmax 12288 2s 2 tok/s peak 53.3 GiB
+[e106 K2S5] he_popqa@32k n 2 main B 2 Tmax 22016 5s 1 tok/s peak 56.9 GiB
+[e106 K2S5] he_popqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@64k.json), skipped
+[e106 K2S5] he_msmarco@16k n 2 main B 2 Tmax 14848 11s 38 tok/s peak 55.9 GiB
+[e106 K2S5] he_msmarco@32k n 2 main B 2 Tmax 31232 15s 26 tok/s peak 61.4 GiB
+[e106 K2S5] he_msmarco@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@64k.json), skipped
+[e106 K2S5] he_trec_coarse@16k n 2 main B 2 Tmax 14336 3s 2 tok/s peak 58.2 GiB
+[e106 K2S5] he_trec_coarse@32k n 2 main B 2 Tmax 27648 6s 1 tok/s peak 62.8 GiB
+[e106 K2S5] he_trec_coarse@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@64k.json), skipped
+[e106 K2S5] he_trec_fine@16k n 2 main B 2 Tmax 14848 3s 3 tok/s peak 60.6 GiB
+[e106 K2S5] he_trec_fine@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 65.5 GiB
+[e106 K2S5] he_trec_fine@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@64k.json), skipped
+[e106 K2S5] he_banking77@16k n 2 main B 2 Tmax 14848 3s 2 tok/s peak 62.8 GiB
+[e106 K2S5] he_banking77@32k n 2 main B 2 Tmax 29696 6s 1 tok/s peak 67.8 GiB
+[e106 K2S5] he_banking77@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@64k.json), skipped
+[e106 K2S5] he_clinic150@16k n 2 main B 2 Tmax 14848 3s 3 tok/s peak 65.0 GiB
+[e106 K2S5] he_clinic150@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 70.0 GiB
+[e106 K2S5] he_clinic150@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@64k.json), skipped
+[e106 K2S5] he_infbench_qa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@16k.json), skipped
+[e106 K2S5] he_infbench_qa@32k n 2 main B 2 Tmax 29696 6s 1 tok/s peak 71.5 GiB
+[e106 K2S5] he_infbench_qa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@64k.json), skipped
+[e106 K2S5] he_infbench_mc@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@16k.json), skipped
+[e106 K2S5] he_infbench_mc@32k n 2 main B 2 Tmax 30208 6s 1 tok/s peak 73.2 GiB
+[e106 K2S5] he_infbench_mc@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@64k.json), skipped
+[e106 K2S5] all done 343s
+EXIT 0 1797085172

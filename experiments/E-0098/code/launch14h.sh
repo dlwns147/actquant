@@ -14,10 +14,10 @@ RID=E-0100-${JV:-j2}-$arm-$set_; J=$E100/jobs.jsonl
 grep -q "\"run_id\": \"$RID\", \"exp\"" $J && { echo "$RID already launched"; exit 1; }
 REV=$(cd $E98 && find code -type f | grep -v __pycache__ | sort | xargs sha256sum | sha256sum | cut -c1-16)
 if [ $where = gs15 ]; then
-  CMD="E98_KVG=128 E93_MF=128 python -u \$E98C/run100j.py --row $arm --name ${arm}_$set_ --out /SSD/actquant_rloop/E-0100/raw98j --sel all $it"
+  CMD="E98I_ANYCAP=1 E98_KVG=128 E93_MF=128 python -u \$E98C/run100j.py --row $arm --name ${arm}_$set_ --out /SSD/actquant_rloop/E-0100/raw98j --sel all --cap ${CAP:-16384} $it"
   LOG=gs15:$X/E-0100/results/logs/$RID.log; WHERE=gs15:aqrl_main; HOST=gs15
 else
-  CMD="E98_KVG=128 E93_MF=128 python -u $X/E-0098/code/run100j.py --row $arm --name ${arm}_$set_ --out /SSD/actquant_rloop/E-0100/raw98j --sel all $it"
+  CMD="E98I_ANYCAP=1 E98_KVG=128 E93_MF=128 python -u $X/E-0098/code/run100j.py --row $arm --name ${arm}_$set_ --out /SSD/actquant_rloop/E-0100/raw98j --sel all --cap ${CAP:-16384} $it"
   LOG=$E100/results/logs/$RID.log; WHERE=slurm; HOST=$(hostname -s); gpu=slurm
   [ ! -e $LOG ] || { echo "$LOG exists"; exit 1; }
 fi

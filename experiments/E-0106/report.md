@@ -147,3 +147,6 @@ per cell at reduced caps and are not estimates.
   lbv2 on RTXPro6000, launched only after smoke2-li EXIT 0. code/stage1_106.sh + results/queue106_s1.txt, driver helper E-0106/drive-s1
   (<= 16 E-0106 jobs queued). Stage 2 (HELMET 16K / 64K, K3, more n) only for cells where stage 1 separates arms. Engineering follow-up:
   share one bf16 prefill across the KV-only arms (A0/K4/K3/K2 differ only after prefill; S5 / K2S5 share their own) -> ~3x on long input.
+- PI 12-12 23:2x (D-086: output cap 16K, inputs <= 32K): stage-1 queue rebuilt as results/queue106_s1b.txt (E-0106-q-*, 35 jobs):
+  lcb / zebra --capmax 16384, lp unchanged (cap 9,216), RULER 8K / 16K / 32K, HELMET 16K + 32K, LongBench v2 items <= 100,000 chars
+  (lbv2@32k, 22 of 53; ~<= 32K tokens). 5 arms A0 K4 K2 S5 K2S5. Long output on H200 / H200-ZT, long input on RTXPro6000. E-0106-p-* cancelled.
