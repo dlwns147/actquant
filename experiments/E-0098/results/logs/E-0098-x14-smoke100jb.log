@@ -1,0 +1,12 @@
+START 1797082259 163f1ef530de GPUS=0
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98j_code/code/run100j.py", line 8, in <module>
+    import arms100                      # patches gen98.resolve with E-0100's arms
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'arms100'
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98j_code/code/run100j.py", line 8, in <module>
+    import arms100                      # patches gen98.resolve with E-0100's arms
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'arms100'
+EXIT 1 1797082267

@@ -1,0 +1,33 @@
+START 1797083677 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 45/426 [00:00<00:00, 442.58it/s]Loading weights:  30%|██▉       | 126/426 [00:00<00:00, 641.86it/s]Loading weights:  48%|████▊     | 205/426 [00:00<00:00, 704.49it/s]Loading weights:  69%|██████▊   | 292/426 [00:00<00:00, 764.51it/s]Loading weights:  87%|████████▋ | 369/426 [00:00<00:00, 757.88it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 741.83it/s]
+MEM14 {"case": "U4", "kvg": 128, "W": 256, "G": 128, "MF": 128, "Tmax": 34304, "nkv": 4, "hd": 256, "base_gib": 9.62658977508545, "modeled_slice_gib": 37.125, "slice1_gib": 37.125014305114746, "slice2_gib": 37.125014305114746, "ak_shape": [128, 18939904], "av_shape": [128, 18939904], "wk_shape": [128, 4, 256, 256], "free_gib": 10.4515380859375}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:00, 394.05it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:00, 607.24it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 679.83it/s]Loading weights:  64%|██████▍   | 272/426 [00:00<00:00, 684.85it/s]Loading weights:  83%|████████▎ | 354/426 [00:00<00:00, 729.65it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 691.50it/s]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/mem14.py", line 14, in <module>
+    sl2 = eng.slice_cls(eng, Tmax); torch.cuda.synchronize(); a2 = torch.cuda.memory_allocated()
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.66 GiB. GPU 0 has a total capacity of 95.01 GiB of which 1.90 GiB is free. Including non-PyTorch memory, this process has 93.11 GiB memory in use. Of the allocated memory 92.44 GiB is allocated by PyTorch, and 8.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:01, 252.28it/s]Loading weights:  23%|██▎       | 99/426 [00:00<00:00, 527.82it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:00, 669.53it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 695.39it/s]Loading weights:  81%|████████  | 344/426 [00:00<00:00, 745.75it/s]Loading weights:  99%|█████████▉| 421/426 [00:00<00:00, 753.82it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 694.30it/s]
+MEM14 {"case": "U2", "kvg": 128, "W": 256, "G": 128, "MF": 128, "Tmax": 34304, "nkv": 4, "hd": 256, "base_gib": 9.62658977508545, "modeled_slice_gib": 20.125, "slice1_gib": 20.125014305114746, "slice2_gib": 20.125014305114746, "ak_shape": [128, 10027008], "av_shape": [128, 10027008], "wk_shape": [128, 4, 256, 256], "free_gib": 44.4359130859375}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 41/426 [00:00<00:00, 403.61it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:00, 607.73it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 671.44it/s]Loading weights:  63%|██████▎   | 267/426 [00:00<00:00, 688.92it/s]Loading weights:  81%|████████  | 346/426 [00:00<00:00, 715.78it/s]Loading weights: 100%|█████████▉| 424/426 [00:00<00:00, 733.19it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 694.17it/s]
+MEM14 {"case": "U2", "kvg": 32, "W": 64, "G": 32, "MF": 128, "Tmax": 34304, "nkv": 4, "hd": 256, "base_gib": 9.62658977508545, "modeled_slice_gib": 25.75, "slice1_gib": 25.750014305114746, "slice2_gib": 25.750014305114746, "ak_shape": [128, 13369344], "av_shape": [128, 13369344], "wk_shape": [128, 4, 64, 256], "free_gib": 33.1859130859375}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   8%|▊         | 33/426 [00:00<00:01, 308.16it/s]Loading weights:  26%|██▌       | 111/426 [00:00<00:00, 570.93it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 657.39it/s]Loading weights:  64%|██████▍   | 274/426 [00:00<00:00, 709.44it/s]Loading weights:  81%|████████  | 346/426 [00:00<00:00, 709.75it/s]Loading weights:  99%|█████████▉| 423/426 [00:00<00:00, 725.77it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 683.36it/s]
+[p98j-R_mem14] kvg 128 kv U4 state None wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa MF 128 B 128 Tmax 34304 graph True ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[p98j-R_mem14] finished 11s 1457 tok/s peak 53.6 GiB
+EXIT 1 1797083725

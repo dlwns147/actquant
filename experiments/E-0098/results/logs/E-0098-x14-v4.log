@@ -1,0 +1,103 @@
+START 1797083280 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+PART unit 1797083280
+engine98j KVG 128 ring W 256 P.G 128 EF.W 256 e61 KV_G 128
+codec (16, 16, 2048) {"values": 13631488, "differ": 0}
+attn (16, 16, 2048) max abs vs fp64 ref 2.29e-05 extra empty splits bitwise True
+codec (8, 8, 3072) {"values": 15728640, "differ": 0, "K_values_g32_oracle_differs": 772066, "K_values_row2": 1048576}
+attn (8, 8, 3072) max abs vs fp64 ref 2.15e-05 extra empty splits bitwise True
+codec (4, 4, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 955899, "K_values_row2": 1048576}
+attn (4, 4, 4096) max abs vs fp64 ref 1.48e-05 extra empty splits bitwise True
+codec (3, 3, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 963479, "K_values_row2": 1048576}
+attn (3, 3, 4096) max abs vs fp64 ref 2.58e-05 extra empty splits bitwise True
+codec (2, 2, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 953381, "K_values_row2": 1048576}
+attn (2, 2, 4096) max abs vs fp64 ref 2.04e-05 extra empty splits bitwise True
+codec (2, 4, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 954404, "K_values_row2": 1048576}
+attn (2, 4, 4096) max abs vs fp64 ref 2.08e-05 extra empty splits bitwise True
+codec (3, 2, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 959703, "K_values_row2": 1048576}
+attn (3, 2, 4096) max abs vs fp64 ref 2.10e-05 extra empty splits bitwise True
+DONE
+PART tf:U2 1797083286
+[t98j] engine98j KVG 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  21%|██        | 88/426 [00:00<00:00, 850.64it/s]Loading weights:  41%|████      | 174/426 [00:00<00:00, 835.61it/s]Loading weights:  61%|██████    | 258/426 [00:00<00:00, 805.81it/s]Loading weights:  81%|████████  | 344/426 [00:00<00:00, 815.40it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 794.99it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 806.47it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"case": "U2", "run": "B8", "agg": {"steps": 8192, "top1_agree": 0.9903564453125, "max_abs": 11.5703125, "mean_abs": 0.07486034091562033}, "sec": 18.44886064529419, "tiers": {"8": 1023}, "step_ms": {"8": 16.591548919677734}, "moves": 0, "graph": {"captured": 1, "failed": null, "replays": 1022}}
+{"case": "U2", "run": "mix", "agg": {"steps": 8192, "top1_agree": 0.990234375, "max_abs": 11.8125, "mean_abs": 0.0744573618285358}, "sec": 28.76703929901123, "tiers": {"8": 1791, "128": 255}, "step_ms": {"128": 32.52124786376953, "8": 17.546892166137695}, "moves": 8, "graph": {"captured": 3, "failed": null, "replays": 2043}}
+{"case": "U2", "B8_vs_mix": {"40": {"n": 1024, "max_abs": 11.90625, "mean_abs": 0.07930105924606323, "bitwise": false}, "90": {"n": 1024, "max_abs": 10.6875, "mean_abs": 0.07370904088020325, "bitwise": false}, "91": {"n": 1024, "max_abs": 7.0625, "mean_abs": 0.06454993784427643, "bitwise": false}, "99": {"n": 1024, "max_abs": 11.8203125, "mean_abs": 0.07406814396381378, "bitwise": false}, "104": {"n": 1024, "max_abs": 7.5703125, "mean_abs": 0.08061447739601135, "bitwise": false}, "134": {"n": 1024, "max_abs": 4.75, "mean_abs": 0.07124624401330948, "bitwise": false}, "143": {"n": 1024, "max_abs": 2.75, "mean_abs": 0.0674285888671875, "bitwise": false}, "244": {"n": 1024, "max_abs": 6.546875, "mean_abs": 0.08705651015043259, "bitwise": false}}}
+PART tf:U4 1797083341
+[t98j] engine98j KVG 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:00, 709.99it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:00, 811.47it/s]Loading weights:  59%|█████▉    | 251/426 [00:00<00:00, 814.36it/s]Loading weights:  78%|███████▊  | 333/426 [00:00<00:00, 814.12it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 839.88it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"case": "U4", "run": "B8", "agg": {"steps": 8192, "top1_agree": 0.9915771484375, "max_abs": 10.0400390625, "mean_abs": 0.036153020802885294}, "sec": 18.68031406402588, "tiers": {"8": 1023}, "step_ms": {"8": 16.837596893310547}, "moves": 0, "graph": {"captured": 1, "failed": null, "replays": 1022}}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/t98j.py", line 10, in <module>
+    runpy.run_path(script if os.path.isabs(script) else os.path.join(os.path.dirname(os.path.abspath(__file__)), script), run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/acc13.py", line 106, in <module>
+    info = run(items, B)
+           ^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/acc13.py", line 56, in run
+    with torch.no_grad(), rt.context(), ctx(): r = eng.run(items, B, 34304, choose)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 252, in join
+    EF.SliceF.join(s, r, c1, L)                            # looked up at call time (test98f's known test patches it)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 247, in join
+    super().join(r, c1, L)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 115, in join
+    Q._join_rec(s, r, c1)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 295, in _join_rec
+    if torch.is_tensor(x): d[k] = torch.zeros((MF,) + tuple(x.shape[1:]), dtype=x.dtype, device=x.device)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 222.38 MiB is free. Including non-PyTorch memory, this process has 94.79 GiB memory in use. Of the allocated memory 93.34 GiB is allocated by PyTorch, with 22.42 MiB allocated in private pools (e.g., CUDA Graphs), and 36.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+PART prof:1024 1797083368
+[t98j] engine98j KVG 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:01, 217.14it/s]Loading weights:  23%|██▎       | 99/426 [00:00<00:00, 517.89it/s]Loading weights:  42%|████▏     | 181/426 [00:00<00:00, 648.82it/s]Loading weights:  59%|█████▉    | 253/426 [00:00<00:00, 672.69it/s]Loading weights:  77%|███████▋  | 330/426 [00:00<00:00, 695.45it/s]Loading weights:  97%|█████████▋| 413/426 [00:00<00:00, 736.06it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 671.82it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"engine": "new", "case": "U2", "kv": "U2", "state": "None", "MF": 128, "L0": 1024, "phase": 24, "Tmax": 34304, "wall": 17.33059859275818, "prefill_s": 13.129029750823975, "calls": 143, "graph": {"captured": 5, "failed": null, "replays": 138}, "conf": {"W4": "cache", "TIER": true, "TMIN": 8, "GDN": true, "MF": 128, "ON": true, "TIERS": [128, 64, 32, 16, 8], "tier_ok": true, "w4cache": {"n": 200, "gib": 6.640625}, "gdn": ["transformers.models.qwen3_5.modeling_qwen3_5.torch_recurrent_gated_delta_rule"], "kvg": 128, "ring": 256}, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 36.6253023147583, "gdn_stats": {"fused": 240, "orig": 0}, "tiers": {"128": {"m": 128, "n": 20, "step_ms": 45.09425163269043, "host_ms": 0.22029876708984375, "tok_per_s": 2824.670044458475}, "64": {"m": 64, "n": 24, "step_ms": 31.666278839111328, "host_ms": 0.11730194091796875, "tok_per_s": 2013.588094095055}, "32": {"m": 32, "n": 24, "step_ms": 20.673751831054688, "host_ms": 0.06556510925292969, "tok_per_s": 1542.9630634462621}, "16": {"m": 16, "n": 24, "step_ms": 20.830631256103516, "host_ms": 0.040531158447265625, "tok_per_s": 766.5904822827899}, "8": {"m": 8, "n": 48, "step_ms": 19.779205322265625, "host_ms": 0.026702880859375, "tok_per_s": 403.91987673343607}}, "sampler_ms": {"128": 2.170562744140625, "64": 1.0368824005126953, "32": 0.6301403045654297, "16": 0.4794597625732422, "8": 0.4055500030517578}}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:00, 644.39it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:00, 735.70it/s]Loading weights:  53%|█████▎    | 226/426 [00:00<00:00, 753.73it/s]Loading weights:  72%|███████▏  | 307/426 [00:00<00:00, 775.41it/s]Loading weights:  92%|█████████▏| 392/426 [00:00<00:00, 795.28it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 769.10it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"engine": "new", "case": "U2", "kv": "U2", "state": "None", "MF": 128, "L0": 1024, "phase": 24, "Tmax": 34304, "wall": 17.64602780342102, "prefill_s": 13.08010482788086, "calls": 143, "graph": {"captured": 5, "failed": null, "replays": 138}, "conf": {"W4": "cache", "TIER": true, "TMIN": 8, "GDN": true, "MF": 128, "ON": true, "TIERS": [128, 64, 32, 16, 8], "tier_ok": true, "w4cache": {"n": 200, "gib": 6.640625}, "gdn": ["transformers.models.qwen3_5.modeling_qwen3_5.torch_recurrent_gated_delta_rule"]}, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 42.2503023147583, "gdn_stats": {"fused": 240, "orig": 0}, "tiers": {"128": {"m": 128, "n": 20, "step_ms": 47.0433235168457, "host_ms": 0.2410411834716797, "tok_per_s": 2707.107801067976}, "64": {"m": 64, "n": 24, "step_ms": 33.61225128173828, "host_ms": 0.13327598571777344, "tok_per_s": 1896.5342376713297}, "32": {"m": 32, "n": 24, "step_ms": 21.690845489501953, "host_ms": 0.0705718994140625, "tok_per_s": 1470.4763407285675}, "16": {"m": 16, "n": 24, "step_ms": 22.089719772338867, "host_ms": 0.04100799560546875, "tok_per_s": 722.9610988419068}, "8": {"m": 8, "n": 48, "step_ms": 21.001577377319336, "host_ms": 0.027894973754882812, "tok_per_s": 380.41848442247516}}, "sampler_ms": {"128": 2.2187232971191406, "64": 1.1141300201416016, "32": 0.6749629974365234, "16": 0.48851966857910156, "8": 0.4143714904785156}}
+PART prof:16384 1797083417
+[t98j] engine98j KVG 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  21%|██        | 89/426 [00:00<00:00, 861.86it/s]Loading weights:  41%|████▏     | 176/426 [00:00<00:00, 864.04it/s]Loading weights:  65%|██████▌   | 279/426 [00:00<00:00, 933.37it/s]Loading weights:  89%|████████▊ | 378/426 [00:00<00:00, 940.16it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 948.55it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"engine": "new", "case": "U2", "kv": "U2", "state": "None", "MF": 128, "L0": 16384, "phase": 24, "Tmax": 34304, "wall": 195.00942420959473, "prefill_s": 176.09655237197876, "calls": 143, "graph": {"captured": 5, "failed": null, "replays": 138}, "conf": {"W4": "cache", "TIER": true, "TMIN": 8, "GDN": true, "MF": 128, "ON": true, "TIERS": [128, 64, 32, 16, 8], "tier_ok": true, "w4cache": {"n": 200, "gib": 6.640625}, "gdn": ["transformers.models.qwen3_5.modeling_qwen3_5.torch_recurrent_gated_delta_rule"], "kvg": 128, "ring": 256}, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 39.95771598815918, "gdn_stats": {"fused": 240, "orig": 0}, "tiers": {"128": {"m": 128, "n": 20, "step_ms": 361.97924613952637, "host_ms": 0.2338886260986328, "tok_per_s": 353.3854249082754}, "64": {"m": 64, "n": 24, "step_ms": 188.22884559631348, "host_ms": 0.14281272888183594, "tok_per_s": 339.7521503824871}, "32": {"m": 32, "n": 24, "step_ms": 99.86424446105957, "host_ms": 0.06556510925292969, "tok_per_s": 320.22400313024144}, "16": {"m": 16, "n": 24, "step_ms": 59.088706970214844, "host_ms": 0.05340576171875, "tok_per_s": 270.53480609529953}, "8": {"m": 8, "n": 48, "step_ms": 36.22317314147949, "host_ms": 0.0324249267578125, "tok_per_s": 220.65557944853256}}, "sampler_ms": {"128": 2.221345901489258, "64": 1.2493133544921875, "32": 0.6465911865234375, "16": 0.6432533264160156, "8": 0.4630088806152344}}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:00, 927.49it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 933.36it/s]Loading weights:  72%|███████▏  | 306/426 [00:00<00:00, 1015.52it/s]Loading weights:  96%|█████████▌| 408/426 [00:00<00:00, 1017.10it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 991.24it/s] 
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"engine": "new", "case": "U2", "kv": "U2", "state": "None", "MF": 128, "L0": 16384, "phase": 24, "Tmax": 34304, "wall": 195.94138360023499, "prefill_s": 176.59047174453735, "calls": 143, "graph": {"captured": 5, "failed": null, "replays": 138}, "conf": {"W4": "cache", "TIER": true, "TMIN": 8, "GDN": true, "MF": 128, "ON": true, "TIERS": [128, 64, 32, 16, 8], "tier_ok": true, "w4cache": {"n": 200, "gib": 6.640625}, "gdn": ["transformers.models.qwen3_5.modeling_qwen3_5.torch_recurrent_gated_delta_rule"]}, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 45.58271598815918, "gdn_stats": {"fused": 240, "orig": 0}, "tiers": {"128": {"m": 128, "n": 20, "step_ms": 366.79530143737793, "host_ms": 0.26488304138183594, "tok_per_s": 348.7164292724624}, "64": {"m": 64, "n": 24, "step_ms": 191.66088104248047, "host_ms": 0.14328956604003906, "tok_per_s": 333.6711734500448}, "32": {"m": 32, "n": 24, "step_ms": 101.64737701416016, "host_ms": 0.08845329284667969, "tok_per_s": 314.53938019085473}, "16": {"m": 16, "n": 24, "step_ms": 60.47821044921875, "host_ms": 0.04696846008300781, "tok_per_s": 264.3527914882554}, "8": {"m": 8, "n": 48, "step_ms": 36.56339645385742, "host_ms": 0.026941299438476562, "tok_per_s": 218.63695421284802}}, "sampler_ms": {"128": 2.3851394653320312, "64": 1.2252330780029297, "32": 0.8807182312011719, "16": 0.5764961242675781, "8": 0.40912628173828125}}
+PART_END all 1797083821 rc 1
+EXIT 1 1797083822

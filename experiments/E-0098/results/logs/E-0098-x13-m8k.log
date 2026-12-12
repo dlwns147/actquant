@@ -68,3 +68,21 @@ PART m8k:ref:S2_GGA_PW 1797077900
 [e98f] calls 1500 407s peak 38.3 GiB
 [e98f] calls 2000 547s peak 38.3 GiB
 [e98f] calls 2500 690s peak 38.3 GiB
+[e98f] calls 3000 837s peak 38.3 GiB
+[e98f] calls 3500 987s peak 38.3 GiB
+[e98f] calls 4000 1140s peak 38.3 GiB
+[e98f] calls 4500 1295s peak 38.3 GiB
+[e98f] calls 5000 1451s peak 38.3 GiB
+[e98f] calls 5500 1608s peak 38.3 GiB
+[e98f] calls 6000 1766s peak 38.3 GiB
+[e98f] calls 6500 1925s peak 38.3 GiB
+[e98f] calls 7000 2082s peak 38.3 GiB
+[e98f] calls 7500 2240s peak 38.3 GiB
+[e98f] calls 8000 2399s peak 38.3 GiB
+[p98g-S2_GGA_PW] finished 2461s 267 tok/s peak 38.3 GiB
+PART_END m8k:ref:S2_GGA_PW 1797080368 rc_so_far 0
+PART m8kcmp 1797080368
+{"case": "U2", "cap": 8192, "n": 100, "acc_new": 0.38, "acc_ref": 0.35, "diff": 0.03, "ci95": [-0.04, 0.1], "new_only": 8, "ref_only": 5, "identical_tokens": 0, "mean_tokens_new": 7073.55, "mean_tokens_ref": 6841.03, "by_level": {"Level 3": {"n": 29, "new": 14, "ref": 17}, "Level 4": {"n": 27, "new": 11, "ref": 9}, "Level 5": {"n": 44, "new": 13, "ref": 9}}, "by_subject": {"algebra": {"n": 47, "new": 27, "ref": 25}, "geometry": {"n": 20, "new": 6, "ref": 7}, "counting_and_probability": {"n": 21, "new": 4, "ref": 3}, "intermediate_algebra": {"n": 12, "new": 1, "ref": 0}}, "ftypes": {"new": {"correct": 38, "wrong_answer": 1, "cap_open_think": 60, "cap_after_think": 1}, "ref": {"correct": 35, "cap_open_think": 62, "cap_after_think": 3}}}
+{"case": "S2", "cap": 8192, "n": 100, "acc_new": 0.37, "acc_ref": 0.46, "diff": -0.09, "ci95": [-0.17, -0.01], "new_only": 4, "ref_only": 13, "identical_tokens": 0, "mean_tokens_new": 6750.77, "mean_tokens_ref": 6571.72, "by_level": {"Level 4": {"n": 27, "new": 10, "ref": 17}, "Level 3": {"n": 29, "new": 16, "ref": 17}, "Level 5": {"n": 44, "new": 11, "ref": 12}}, "by_subject": {"algebra": {"n": 47, "new": 26, "ref": 27}, "geometry": {"n": 20, "new": 8, "ref": 11}, "counting_and_probability": {"n": 21, "new": 3, "ref": 7}, "intermediate_algebra": {"n": 12, "new": 0, "ref": 1}}, "ftypes": {"new": {"correct": 37, "no_boxed": 1, "wrong_answer": 1, "cap_open_think": 60, "cap_after_think": 1}, "ref": {"correct": 46, "cap_open_think": 53, "cap_after_think": 1}}}
+PART_END m8kcmp 1797080381 rc_so_far 0
+EXIT 0 1797080381

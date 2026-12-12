@@ -1,0 +1,8 @@
+START 1797089063 163f1ef530de GPUS=2
+(MainProcess pid=930046) INFO 12-12 15:24:34 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 17408, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 512, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': '/SSD/actquant_rloop/models/Qwen/Qwen3.5-4B'}
+(MainProcess pid=930046) INFO 12-12 15:24:51 [model.py:788] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=930046) INFO 12-12 15:24:51 [model.py:2434] Using max model len 17408
+(MainProcess pid=930046) INFO 12-12 15:24:58 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=930046) INFO 12-12 15:24:58 [vllm.py:936] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(MainProcess pid=930046) INFO 12-12 15:24:58 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(MainProcess pid=930046) INFO 12-12 15:24:58 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant

@@ -1,0 +1,36 @@
+START 1797088917 163f1ef530de GPUS=7
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 268.98it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 266.65it/s]Loading weights:  19%|█▉        | 82/426 [00:00<00:01, 254.77it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 246.60it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 247.82it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 269.51it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 265.43it/s]Loading weights:  53%|█████▎    | 224/426 [00:00<00:00, 268.31it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 270.12it/s]Loading weights:  66%|██████▌   | 280/426 [00:01<00:00, 258.38it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 266.78it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 275.10it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 249.96it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 254.94it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 240.84it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 256.55it/s]
+[p98t-S5] kvg 128 kv U4 state S2_GGA_PW MF 512 B 328 Tmax 18432 per_row 221 MiB free 80.4 GiB graph True conf {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': False, 'NW': 8, 'BT': 64, 'VEC': True} ready 8s
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98t_code/code/run98t.py", line 76, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/e98t_code/code/run98t.py", line 68, in main
+    res = sched98t.run(eng, items, B, Tmax, smp, on_done=on_done, window=a.window,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98t_code/code/sched98t.py", line 14, in run
+    sl = s.slice_cls(s, Tmax); q = list(items); nxt = {}; t0 = time.time(); steps = 0; ntok = 0; npre = 0; tpre = 0.0
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98t_code/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/e98t_code/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/e98t_code/code/packed98.py", line 101, in __init__
+    s.state = eng.state_store.new_slice() if eng.state_store else None
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98t_code/code/state98f.py", line 280, in new_slice
+    d = dict(codes=torch.zeros(P.MF, L.NB, dtype=torch.uint8, device=s.dev), aux=torch.zeros(P.MF, L.NA, dtype=torch.float16, device=s.dev))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 118.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 31.62 MiB is free. Including non-PyTorch memory, this process has 94.93 GiB memory in use. Of the allocated memory 94.30 GiB is allocated by PyTorch, and 6.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:23,  5.09it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:02, 140.63it/s]Loading weights:  15%|█▍        | 62/426 [00:00<00:01, 185.10it/s]Loading weights:  21%|██        | 90/426 [00:00<00:01, 214.72it/s]Loading weights:  27%|██▋       | 114/426 [00:00<00:01, 222.47it/s]Loading weights:  34%|███▎      | 143/426 [00:00<00:01, 240.20it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:01, 247.50it/s]Loading weights:  46%|████▌     | 197/426 [00:00<00:00, 251.41it/s]Loading weights:  53%|█████▎    | 224/426 [00:01<00:00, 251.46it/s]Loading weights:  59%|█████▉    | 252/426 [00:01<00:00, 257.87it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 247.47it/s]Loading weights:  72%|███████▏  | 305/426 [00:01<00:00, 249.09it/s]Loading weights:  80%|███████▉  | 340/426 [00:01<00:00, 268.73it/s]Loading weights:  86%|████████▌ | 367/426 [00:01<00:00, 253.40it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 261.40it/s]Loading weights: 100%|█████████▉| 425/426 [00:01<00:00, 259.47it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 235.58it/s]
+[p98t-S5] kvg 128 kv U4 state S2_GGA_PW MF 128 B 128 Tmax 18432 per_row 221 MiB free 83.6 GiB graph True conf {'ATT': 'j', 'HOST': False, 'MF': 128, 'kvg': 128, 'k': False, 'NW': 8, 'BT': 64, 'VEC': True} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 30s calls 19 live 128 pool 384 tok 2560 rate 85 tok/s prefill 128 (26s) tiers {128: 19} peak 32.9 GiB
+[e98t] 60s calls 179 live 128 pool 384 tok 23040 rate 682 tok/s prefill 128 (26s) tiers {128: 179} peak 32.9 GiB
+[e98t] 90s calls 339 live 128 pool 384 tok 43520 rate 680 tok/s prefill 128 (26s) tiers {128: 339} peak 32.9 GiB
+[e98t] 120s calls 498 live 128 pool 384 tok 63872 rate 676 tok/s prefill 128 (26s) tiers {128: 498} peak 32.9 GiB
+[e98t] 150s calls 654 live 128 pool 384 tok 83840 rate 663 tok/s prefill 128 (26s) tiers {128: 654} peak 32.9 GiB

@@ -1,0 +1,23 @@
+START 1797081778 163f1ef530de GPUS=0
+engine98j KVG 128 ring W 256 P.G 128 EF.W 256 e61 KV_G 128
+codec (16, 16, 2048) {"values": 13631488, "differ": 0}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98j_code/code/test14.py", line 53, in <module>
+    got = EJ.attend_arena_j(q, Ly, meta, dones.to(dev), lens.to(dev), sc, (Tcap + 1023) // 1024)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98j_code/code/engine98j.py", line 178, in attend_arena_j
+    _attn_combine_j[(MF_ * nkv,)](qf, MO, LO, OO, Ly.wk, Ly.wv, done, lens, out, float(scaling), nsp,
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 743, in run
+    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 482, in launch_metadata
+    self._init_handles()
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 456, in _init_handles
+    raise_(OutOfResources(self.metadata.shared, max_shared, "shared memory"))
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 448, in raise_
+    raise err
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 217088, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+EXIT 1 1797081797

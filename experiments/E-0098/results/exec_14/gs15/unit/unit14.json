@@ -1,0 +1,145 @@
+{
+ "codec": [
+  {
+   "stage": [
+    16,
+    16,
+    2048
+   ],
+   "values": 13631488,
+   "differ": 0
+  },
+  {
+   "stage": [
+    8,
+    8,
+    3072
+   ],
+   "values": 15728640,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 772066,
+   "K_values_row2": 1048576
+  },
+  {
+   "stage": [
+    4,
+    4,
+    4096
+   ],
+   "values": 17825792,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 955899,
+   "K_values_row2": 1048576
+  },
+  {
+   "stage": [
+    3,
+    3,
+    4096
+   ],
+   "values": 17825792,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 963479,
+   "K_values_row2": 1048576
+  },
+  {
+   "stage": [
+    2,
+    2,
+    4096
+   ],
+   "values": 17825792,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 953381,
+   "K_values_row2": 1048576
+  },
+  {
+   "stage": [
+    2,
+    4,
+    4096
+   ],
+   "values": 17825792,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 954404,
+   "K_values_row2": 1048576
+  },
+  {
+   "stage": [
+    3,
+    2,
+    4096
+   ],
+   "values": 17825792,
+   "differ": 0,
+   "K_values_g32_oracle_differs": 959703,
+   "K_values_row2": 1048576
+  }
+ ],
+ "attn": [
+  {
+   "stage": [
+    16,
+    16,
+    2048
+   ],
+   "max_abs_vs_fp64": 2.2854937472782666e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    8,
+    8,
+    3072
+   ],
+   "max_abs_vs_fp64": 2.1526932832749424e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    4,
+    4,
+    4096
+   ],
+   "max_abs_vs_fp64": 1.47985412692897e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    3,
+    3,
+    4096
+   ],
+   "max_abs_vs_fp64": 2.5770616185694095e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    2,
+    2,
+    4096
+   ],
+   "max_abs_vs_fp64": 2.039149172294863e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    2,
+    4,
+    4096
+   ],
+   "max_abs_vs_fp64": 2.0820874049087834e-05,
+   "extra_splits_bitwise": true
+  },
+  {
+   "stage": [
+    3,
+    2,
+    4096
+   ],
+   "max_abs_vs_fp64": 2.102891159028175e-05,
+   "extra_splits_bitwise": true
+  }
+ ],
+ "kvg": 128
+}

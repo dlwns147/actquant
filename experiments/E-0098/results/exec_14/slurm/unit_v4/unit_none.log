@@ -1,0 +1,16 @@
+engine98j KVG 128 ring W 256 P.G 128 EF.W 256 e61 KV_G 128
+codec (16, 16, 2048) {"values": 13631488, "differ": 0}
+attn (16, 16, 2048) max abs vs fp64 ref 2.29e-05 extra empty splits bitwise True
+codec (8, 8, 3072) {"values": 15728640, "differ": 0, "K_values_g32_oracle_differs": 772066, "K_values_row2": 1048576}
+attn (8, 8, 3072) max abs vs fp64 ref 2.15e-05 extra empty splits bitwise True
+codec (4, 4, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 955899, "K_values_row2": 1048576}
+attn (4, 4, 4096) max abs vs fp64 ref 1.48e-05 extra empty splits bitwise True
+codec (3, 3, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 963479, "K_values_row2": 1048576}
+attn (3, 3, 4096) max abs vs fp64 ref 2.58e-05 extra empty splits bitwise True
+codec (2, 2, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 953381, "K_values_row2": 1048576}
+attn (2, 2, 4096) max abs vs fp64 ref 2.04e-05 extra empty splits bitwise True
+codec (2, 4, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 954404, "K_values_row2": 1048576}
+attn (2, 4, 4096) max abs vs fp64 ref 2.08e-05 extra empty splits bitwise True
+codec (3, 2, 4096) {"values": 17825792, "differ": 0, "K_values_g32_oracle_differs": 959703, "K_values_row2": 1048576}
+attn (3, 2, 4096) max abs vs fp64 ref 2.10e-05 extra empty splits bitwise True
+DONE

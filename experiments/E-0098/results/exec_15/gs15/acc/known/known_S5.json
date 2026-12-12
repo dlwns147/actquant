@@ -1,0 +1,52 @@
+{
+ "test": "known",
+ "arm": "S5",
+ "kv": "U4",
+ "state": "S2_GGA_PW",
+ "ntok": 512,
+ "nit": 4,
+ "sec": 39.68892431259155,
+ "calls": 230,
+ "tiers": {
+  "8": 230
+ },
+ "e98": {
+  "on": true,
+  "ker": 4,
+  "nw": 4,
+  "cmp": false,
+  "fused_kind": "S2_GGA_PW"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "stats": {
+  "fused": 5520,
+  "old": 0
+ },
+ "lens": [
+  129,
+  111,
+  231,
+  64
+ ],
+ "mism": {
+  "state": 747441,
+  "state_values": 6681526272,
+  "state_max_abs": 1172889600.0,
+  "state_heads": 407808,
+  "state_heads_differ": 6149,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 2894069760,
+  "join": 0,
+  "join_values": 50331648,
+  "steps": 5520,
+  "code_step_max": 1.999507188796997,
+  "heads_le1step": 6105,
+  "heads_gt1step": 44
+ },
+ "cmp": null,
+ "texts": [
+  "The user wants to find the possible values of $m$ given that $2x^$ distinct is real roots$, the that the user wants to do.dis not\n2 is.real?? and.\" is.#:.\\\\:\"..=:\".\".\",\":#1:endendif:notney.end:12.dis.\\.=.q;.oendonedis).#\u3002\uff0c\uff0c :pend-,',' are:'\"nd'\" ifendno)\".k....cend'...c :=,\"",
+  "Here's a thinking process that leads to the solution:\n\n1.  **Represent:** Let $a$ and $b$ be be the two consecutive.conend find the correct step.2:) large:\n mend-.?.diff.0 difference.\\\\tend answer the=7.t..#\\tq! the:?\\ Let.2.all-concond.?.:? endz andreturn enday\uff1a-endt?\n\n</think> the:r)gt\uff1a':'\n<|im_end|>"
+ ]
+}

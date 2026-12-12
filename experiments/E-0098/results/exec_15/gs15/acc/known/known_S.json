@@ -1,0 +1,52 @@
+{
+ "test": "known",
+ "arm": "S",
+ "kv": "U4",
+ "state": "S3_GGA44",
+ "ntok": 512,
+ "nit": 4,
+ "sec": 36.09200692176819,
+ "calls": 300,
+ "tiers": {
+  "8": 300
+ },
+ "e98": {
+  "on": true,
+  "ker": 4,
+  "nw": 4,
+  "cmp": false,
+  "fused_kind": "S3_GGA44"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "stats": {
+  "fused": 7200,
+  "old": 0
+ },
+ "lens": [
+  75,
+  23,
+  301,
+  64
+ ],
+ "mism": {
+  "state": 713096,
+  "state_values": 5775556608,
+  "state_max_abs": 876705792.0,
+  "state_heads": 352512,
+  "state_heads_differ": 5747,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 0,
+  "join": 0,
+  "join_values": 50331648,
+  "steps": 7200,
+  "code_step_max": 1.9995088577270508,
+  "heads_le1step": 5710,
+  "heads_gt1step": 37
+ },
+ "cmp": null,
+ "texts": [
+  "The user wants to find the possible values of $m for which the quadratic is given.\nendardiff\". let for which1. quadratic.\nn quadratical is: ..dolthiff for the. :):]..d.?aiff all.diff. the: ::.: end\". and:for.disc::\n<|im_end|>",
+  "Here's a thinking process that leads to the solution: the explanation:\n\n1.\\.  \n\n1.<|im_end|>"
+ ]
+}

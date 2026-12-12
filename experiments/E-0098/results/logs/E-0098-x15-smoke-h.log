@@ -1,0 +1,530 @@
+START 1797086986 n111 GPUS=0
+GPU NVIDIA A100-SXM4-80GB, 610.57.04
+Loaded image: actquant:tf5-gs15
+PART known:S5:64:4 1797087196
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:03,  1.17it/s]Loading weights:   3%|▎         | 13/426 [00:00<00:23, 17.65it/s]Loading weights:   6%|▌         | 26/426 [00:01<00:11, 35.30it/s]Loading weights:   9%|▊         | 37/426 [00:01<00:08, 48.55it/s]Loading weights:  11%|█         | 47/426 [00:01<00:07, 49.27it/s]Loading weights:  15%|█▌        | 64/426 [00:01<00:05, 67.58it/s]Loading weights:  17%|█▋        | 74/426 [00:01<00:04, 71.50it/s]Loading weights:  19%|█▉        | 83/426 [00:01<00:04, 73.82it/s]Loading weights:  22%|██▏       | 94/426 [00:01<00:04, 77.58it/s]Loading weights:  24%|██▍       | 103/426 [00:02<00:04, 72.87it/s]Loading weights:  26%|██▌       | 111/426 [00:08<01:08,  4.57it/s]Loading weights:  27%|██▋       | 117/426 [00:12<01:38,  3.14it/s]Loading weights:  28%|██▊       | 121/426 [00:20<02:59,  1.70it/s]Loading weights:  30%|███       | 128/426 [00:26<03:15,  1.52it/s]Loading weights:  31%|███       | 131/426 [00:26<02:45,  1.78it/s]Loading weights:  31%|███       | 133/426 [00:27<02:39,  1.84it/s]Loading weights:  32%|███▏      | 135/426 [00:27<02:18,  2.10it/s]Loading weights:  33%|███▎      | 142/426 [00:27<01:20,  3.55it/s]Loading weights:  34%|███▍      | 144/426 [00:27<01:12,  3.90it/s]Loading weights:  34%|███▍      | 146/426 [00:27<01:07,  4.16it/s]Loading weights:  35%|███▍      | 148/426 [00:28<01:00,  4.60it/s]Loading weights:  36%|███▌      | 152/426 [00:28<00:42,  6.38it/s]Loading weights:  36%|███▌      | 154/426 [00:28<00:39,  6.91it/s]Loading weights:  37%|███▋      | 158/426 [00:28<00:27,  9.68it/s]Loading weights:  38%|███▊      | 160/426 [00:28<00:26,  9.86it/s]Loading weights:  38%|███▊      | 164/426 [00:29<00:25, 10.27it/s]Loading weights:  40%|███▉      | 170/426 [00:29<00:16, 15.91it/s]Loading weights:  41%|████      | 173/426 [00:29<00:21, 11.75it/s]Loading weights:  42%|████▏     | 181/426 [00:30<00:13, 18.78it/s]Loading weights:  43%|████▎     | 184/426 [00:30<00:13, 18.46it/s]Loading weights:  44%|████▍     | 187/426 [00:30<00:18, 12.93it/s]Loading weights:  46%|████▌     | 194/426 [00:30<00:12, 17.91it/s]Loading weights:  46%|████▋     | 198/426 [00:31<00:13, 17.11it/s]Loading weights:  47%|████▋     | 201/426 [00:31<00:17, 13.00it/s]Loading weights:  48%|████▊     | 205/426 [00:32<00:19, 11.35it/s]Loading weights:  49%|████▉     | 210/426 [00:32<00:14, 15.01it/s]Loading weights:  50%|█████     | 213/426 [00:32<00:15, 14.06it/s]Loading weights:  52%|█████▏    | 220/426 [00:32<00:13, 15.11it/s]Loading weights:  53%|█████▎    | 224/426 [00:33<00:13, 15.26it/s]Loading weights:  53%|█████▎    | 226/426 [00:33<00:14, 13.86it/s]Loading weights:  55%|█████▌    | 235/426 [00:33<00:09, 20.44it/s]Loading weights:  56%|█████▌    | 238/426 [00:33<00:09, 19.49it/s]Loading weights:  57%|█████▋    | 241/426 [00:33<00:09, 19.78it/s]Loading weights:  58%|█████▊    | 248/426 [00:34<00:06, 25.55it/s]Loading weights:  59%|█████▉    | 252/426 [00:34<00:09, 17.78it/s]Loading weights:  60%|█████▉    | 255/426 [00:34<00:08, 19.20it/s]Loading weights:  61%|██████    | 258/426 [00:34<00:11, 15.26it/s]Loading weights:  61%|██████    | 260/426 [00:35<00:11, 13.85it/s]Loading weights:  62%|██████▏   | 263/426 [00:35<00:10, 15.86it/s]Loading weights:  62%|██████▏   | 266/426 [00:35<00:09, 17.50it/s]Loading weights:  64%|██████▎   | 271/426 [00:35<00:06, 22.43it/s]Loading weights:  65%|██████▍   | 275/426 [00:35<00:08, 17.50it/s]Loading weights:  65%|██████▌   | 278/426 [00:36<00:08, 17.73it/s]Loading weights:  66%|██████▌   | 281/426 [00:36<00:08, 16.82it/s]Loading weights:  68%|██████▊   | 288/426 [00:36<00:05, 24.10it/s]Loading weights:  68%|██████▊   | 291/426 [00:36<00:06, 21.65it/s]Loading weights:  69%|██████▉   | 294/426 [00:36<00:07, 17.30it/s]Loading weights:  71%|███████   | 301/426 [00:36<00:05, 23.96it/s]Loading weights:  71%|███████▏  | 304/426 [00:37<00:05, 22.51it/s]Loading weights:  72%|███████▏  | 307/426 [00:37<00:05, 20.64it/s]Loading weights:  73%|███████▎  | 311/426 [00:37<00:06, 17.10it/s]Loading weights:  75%|███████▍  | 318/426 [00:37<00:04, 22.12it/s]Loading weights:  76%|███████▌  | 323/426 [00:38<00:04, 24.41it/s]Loading weights:  77%|███████▋  | 327/426 [00:38<00:03, 26.23it/s]Loading weights:  77%|███████▋  | 330/426 [00:38<00:05, 18.11it/s]Loading weights:  78%|███████▊  | 333/426 [00:38<00:06, 13.94it/s]Loading weights:  80%|███████▉  | 340/426 [00:39<00:04, 19.95it/s]Loading weights:  81%|████████  | 343/426 [00:39<00:04, 18.34it/s]Loading weights:  81%|████████  | 346/426 [00:39<00:06, 12.87it/s]Loading weights:  83%|████████▎ | 354/426 [00:39<00:03, 19.04it/s]Loading weights:  84%|████████▍ | 358/426 [00:40<00:03, 17.83it/s]Loading weights:  85%|████████▍ | 361/426 [00:40<00:04, 13.24it/s]Loading weights:  85%|████████▌ | 363/426 [00:40<00:05, 11.52it/s]Loading weights:  86%|████████▌ | 365/426 [00:41<00:05, 11.00it/s]Loading weights:  87%|████████▋ | 370/426 [00:41<00:03, 14.37it/s]Loading weights:  89%|████████▊ | 378/426 [00:41<00:02, 18.43it/s]Loading weights:  90%|████████▉ | 383/426 [00:42<00:02, 15.39it/s]Loading weights:  90%|█████████ | 385/426 [00:42<00:02, 15.51it/s]Loading weights:  92%|█████████▏| 393/426 [00:42<00:01, 22.62it/s]Loading weights:  93%|█████████▎| 396/426 [00:42<00:01, 20.44it/s]Loading weights:  94%|█████████▎| 399/426 [00:43<00:02, 13.31it/s]Loading weights:  96%|█████████▌| 407/426 [00:43<00:00, 21.00it/s]Loading weights:  96%|█████████▋| 411/426 [00:43<00:00, 17.27it/s]Loading weights:  97%|█████████▋| 414/426 [00:43<00:00, 16.23it/s]Loading weights:  98%|█████████▊| 417/426 [00:44<00:00, 13.90it/s]Loading weights:  99%|█████████▉| 421/426 [00:44<00:00, 16.30it/s]Loading weights: 100%|█████████▉| 424/426 [00:44<00:00, 18.01it/s]Loading weights: 100%|██████████| 426/426 [00:44<00:00,  9.61it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1114, in to
+    return cast(self, dtype, fp_downcast_rounding, bitcast, _semantic=_semantic)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1987, in cast
+    return _semantic.bitcast(input, dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/semantic.py", line 792, in bitcast
+    return self.tensor(self.builder.create_bitcast(input.handle, dst_ty.to_ir(self.builder)), dst_ty)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 712, in to_ir
+    return builder.get_block_ty(self.element_ty.to_ir(builder), self.shape)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 574, in to_ir
+    raise ValueError(f'type {self} not supported in this architecture. '
+ValueError: type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test15.py", line 30, in <module>
+    with torch.no_grad(), rt.context(), ctx(): r = eng.run(items, NIT, 4096, smp)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 375, in run
+    lg = s.step(sl, toks, m); steps += 1
+         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 308, in step
+    else: lg = s._fwd(v).clone()
+               ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 297, in _fwd
+    try: return s._forward(sl)
+                ^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 292, in _forward
+    return s.model(input_ids=v.toks_dev.view(m, 1), position_ids=v.lens_dev.view(m, 1), past_key_values=v.cache, use_cache=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 654, in forward
+    core_attn_out, last_recurrent_state = torch_recurrent_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98f.py", line 261, in fn
+    try: return s._decode_op(cur, args, kw)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 43, in _decode_op
+    return s._fused(args, kw)
+           ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 67, in _fused
+    GK._step_s[(m * Hh,)](qc, kc, vc, gc, bc, o, L.meta, L.w, d['codes'], d['aux'], L.NB, L.NA, *qa, XO, XS, AP, PK, DK ** -0.5,
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 720, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 849, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 21:16:
+    if L2:
+        q = q * (1.0 / tl.sqrt(tl.sum(q * q, 0) + 1e-6)); k = k * (1.0 / tl.sqrt(tl.sum(k * k, 0) + 1e-6))
+    q = q * scale
+    v = tl.load(Vp + pid * V + vv).to(tl.float32)
+    a = tl.exp(tl.load(Gp + pid).to(tl.float32)); beta = tl.load(Bp + pid).to(tl.float32)
+    w = tl.load(Wt + h * K + kk)
+    x = _dec_tile(CODES, AUX, cbase, abase, b, kk, vv, K, V)                        # S3: S;  S2: O
+    s = x
+    if M > 0:
+        for j in tl.static_range(M):                                                 # logical S = O + sum_j p_j v_j^T, queue order
+            qi = (r * M + j) * H + h
+            p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
+                ^
+type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+PART_END known:S5:64:4 1797087285 rc_so_far 1
+PART cmp:S5:64:4 1797087285
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▍         | 20/426 [00:00<00:02, 194.31it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:00, 419.62it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:00, 470.42it/s]Loading weights:  45%|████▌     | 193/426 [00:00<00:00, 512.97it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 537.29it/s]Loading weights:  72%|███████▏  | 306/426 [00:00<00:00, 531.67it/s]Loading weights:  85%|████████▌ | 364/426 [00:00<00:00, 540.00it/s]Loading weights:  99%|█████████▉| 422/426 [00:00<00:00, 547.20it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 514.59it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1114, in to
+    return cast(self, dtype, fp_downcast_rounding, bitcast, _semantic=_semantic)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1987, in cast
+    return _semantic.bitcast(input, dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/semantic.py", line 792, in bitcast
+    return self.tensor(self.builder.create_bitcast(input.handle, dst_ty.to_ir(self.builder)), dst_ty)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 712, in to_ir
+    return builder.get_block_ty(self.element_ty.to_ir(builder), self.shape)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 574, in to_ir
+    raise ValueError(f'type {self} not supported in this architecture. '
+ValueError: type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test15.py", line 30, in <module>
+    with torch.no_grad(), rt.context(), ctx(): r = eng.run(items, NIT, 4096, smp)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 375, in run
+    lg = s.step(sl, toks, m); steps += 1
+         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 308, in step
+    else: lg = s._fwd(v).clone()
+               ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 297, in _fwd
+    try: return s._forward(sl)
+                ^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 292, in _forward
+    return s.model(input_ids=v.toks_dev.view(m, 1), position_ids=v.lens_dev.view(m, 1), past_key_values=v.cache, use_cache=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 654, in forward
+    core_attn_out, last_recurrent_state = torch_recurrent_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98f.py", line 261, in fn
+    try: return s._decode_op(cur, args, kw)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 42, in _decode_op
+    if CMP_ON: return s._cmp_step(cur, args, kw)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 90, in _cmp_step
+    o0, _ = SF.FastStore._decode_op(s, cur, args, kw); o0 = o0.clone()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98f.py", line 356, in _decode_op
+    SO = s.SO; s.dec(j, d, SS, SO)                                        # SO = O, SS = O + sum_j p_j v_j^T (queue order)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 175, in _fs_dec
+    if pw: SF._dec[(n,)](d['codes'], d['aux'], L.meta, out, outo, d['qp'], d['qps'], d['qv'], d['qvs'], L.NB, L.NA, H=L.H, K=SF.KD, V=SF.VD, M=SF.M_PW, num_warps=8, enable_fp_fusion=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 720, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 849, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 32:16:
+        z = tl.where(two, code * 2 - 3, code - ((1 << (b - 1)) - 1).to(tl.float32))
+        rg = tl.load(AUX + abase + kk[:, None] * (V // 32) + (vv // 32)[None, :], mask=full & two, other=0.0).to(tl.float32)
+        rf = tl.load(AUX + abase + kk, mask=(kk < K) & (b != 2), other=0.0).to(tl.float32)
+        nr = tl.where(two, K * V // 32, K)
+        cc = tl.load(AUX + abase + nr + vv).to(tl.float32)
+        rr = tl.where(two, rg, rf[:, None])
+        x = (rr * cc[None, :]) * z
+    if M > 0:
+        tl.store(OUTO + base + off2, x)
+        for j in tl.static_range(M):
+            q = (r * M + j) * H + h
+            p = tl.load(QP + q * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + q)
+                ^
+type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+PART_END cmp:S5:64:4 1797087297 rc_so_far 1
+PART cmp:Sb:64:4 1797087297
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:45,  9.40it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:01, 346.37it/s]Loading weights:  27%|██▋       | 115/426 [00:00<00:00, 432.25it/s]Loading weights:  40%|███▉      | 170/426 [00:00<00:00, 454.14it/s]Loading weights:  54%|█████▍    | 231/426 [00:00<00:00, 507.68it/s]Loading weights:  67%|██████▋   | 284/426 [00:00<00:00, 513.14it/s]Loading weights:  80%|███████▉  | 340/426 [00:00<00:00, 527.13it/s]Loading weights:  92%|█████████▏| 393/426 [00:00<00:00, 522.62it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 476.64it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"test": "cmp", "arm": "Sb", "kv": "U4", "state": "BF16", "ntok": 64, "nit": 4, "sec": 21.797840356826782, "calls": 63, "tiers": {"8": 63}, "e98": {"on": true, "nw": 8, "cmp": true, "fused_kind": "BF16"}, "gpu": "NVIDIA A100-SXM4-80GB", "stats": {"fused": 1512, "old": 0}, "lens": [64, 64, 64, 64], "mism": {"state": 0, "state_values": 0, "state_max_abs": 0.0, "state_heads": 0, "state_heads_differ": 0, "codes_differ": 0, "queue": 0, "queue_values": 0, "join": 0, "join_values": 0, "steps": 0}, "cmp": {"calls": 1512, "o_values": 24772608, "o_differ": 1294, "o_max_abs": 0.0001220703125, "o_sum_abs": 0.000769118100436117, "o_ref_max": 0.6796875, "st_values": 3170893824, "st_differ": 25629, "st_max_abs": 0.001953125, "st_max_rel_head": 0.0022026430815458298, "heads": 193536, "heads_differ": 23148, "q_values": 0, "q_differ": 0, "q_max_abs": 0.0, "by_layer": {"0": {"calls": 63, "heads": 8064, "heads_differ": 990, "st_max_rel_head": 0.0006281406967900693, "o_max_abs": 1.52587890625e-05}, "1": {"calls": 63, "heads": 8064, "heads_differ": 643, "st_max_rel_head": 0.0007911392604000866, "o_max_abs": 4.76837158203125e-07}, "2": {"calls": 63, "heads": 8064, "heads_differ": 913, "st_max_rel_head": 0.00032051283051259816, "o_max_abs": 4.76837158203125e-07}, "3": {"calls": 63, "heads": 8064, "heads_differ": 811, "st_max_rel_head": 0.00035310734529048204, "o_max_abs": 7.62939453125e-06}, "4": {"calls": 63, "heads": 8064, "heads_differ": 958, "st_max_rel_head": 0.000584112131036818, "o_max_abs": 1.9073486328125e-06}, "5": {"calls": 63, "heads": 8064, "heads_differ": 942, "st_max_rel_head": 0.0006410256610251963, "o_max_abs": 3.814697265625e-06}, "6": {"calls": 63, "heads": 8064, "heads_differ": 900, "st_max_rel_head": 0.0006281406967900693, "o_max_abs": 9.5367431640625e-07}, "7": {"calls": 63, "heads": 8064, "heads_differ": 699, "st_max_rel_head": 0.000327225134242326, "o_max_abs": 1.9073486328125e-06}, "8": {"calls": 63, "heads": 8064, "heads_differ": 645, "st_max_rel_head": 0.000310945266392082, "o_max_abs": 9.5367431640625e-07}, "9": {"calls": 63, "heads": 8064, "heads_differ": 634, "st_max_rel_head": 0.000480769231216982, "o_max_abs": 4.76837158203125e-07}, "10": {"calls": 63, "heads": 8064, "heads_differ": 731, "st_max_rel_head": 0.0006281406967900693, "o_max_abs": 9.5367431640625e-07}, "11": {"calls": 63, "heads": 8064, "heads_differ": 725, "st_max_rel_head": 0.00041666667675599456, "o_max_abs": 1.9073486328125e-06}, "12": {"calls": 63, "heads": 8064, "heads_differ": 713, "st_max_rel_head": 0.00022321428696159273, "o_max_abs": 7.62939453125e-06}, "13": {"calls": 63, "heads": 8064, "heads_differ": 866, "st_max_rel_head": 0.0008620689623057842, "o_max_abs": 1.9073486328125e-06}, "14": {"calls": 63, "heads": 8064, "heads_differ": 760, "st_max_rel_head": 0.0009469697251915932, "o_max_abs": 3.814697265625e-06}, "15": {"calls": 63, "heads": 8064, "heads_differ": 912, "st_max_rel_head": 0.0003676470660138875, "o_max_abs": 7.62939453125e-06}, "16": {"calls": 63, "heads
+PART_END cmp:Sb:64:4 1797087330 rc_so_far 1
+PART cmp:S:64:4 1797087330
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:03, 135.02it/s]Loading weights:  16%|█▌        | 67/426 [00:00<00:00, 362.65it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:00, 435.91it/s]Loading weights:  42%|████▏     | 181/426 [00:00<00:00, 499.06it/s]Loading weights:  55%|█████▌    | 235/426 [00:00<00:00, 513.00it/s]Loading weights:  67%|██████▋   | 287/426 [00:00<00:00, 510.30it/s]Loading weights:  81%|████████  | 343/426 [00:00<00:00, 524.48it/s]Loading weights:  93%|█████████▎| 396/426 [00:00<00:00, 519.22it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 487.60it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"test": "cmp", "arm": "S", "kv": "U4", "state": "S3_GGA44", "ntok": 64, "nit": 4, "sec": 20.966408252716064, "calls": 63, "tiers": {"8": 63}, "e98": {"on": true, "nw": 8, "cmp": true, "fused_kind": "S3_GGA44"}, "gpu": "NVIDIA A100-SXM4-80GB", "stats": {"fused": 1512, "old": 0}, "lens": [64, 64, 64, 64], "mism": {"state": 0, "state_values": 0, "state_max_abs": 0.0, "state_heads": 0, "state_heads_differ": 0, "codes_differ": 0, "queue": 0, "queue_values": 0, "join": 0, "join_values": 0, "steps": 0}, "cmp": {"calls": 1512, "o_values": 24772608, "o_differ": 1569, "o_max_abs": 6.103515625e-05, "o_sum_abs": 0.0008417163620606516, "o_ref_max": 0.67578125, "st_values": 3170893824, "st_differ": 568500, "st_max_abs": 0.01931220293045044, "st_max_rel_head": 0.11093678325414658, "heads": 193536, "heads_differ": 6232, "q_values": 0, "q_differ": 0, "q_max_abs": 0.0, "by_layer": {"0": {"calls": 63, "heads": 8064, "heads_differ": 496, "st_max_rel_head": 0.004487510304898024, "o_max_abs": 7.62939453125e-06}, "1": {"calls": 63, "heads": 8064, "heads_differ": 270, "st_max_rel_head": 0.05890446901321411, "o_max_abs": 4.76837158203125e-07}, "2": {"calls": 63, "heads": 8064, "heads_differ": 426, "st_max_rel_head": 0.004530694801360369, "o_max_abs": 3.0517578125e-05}, "3": {"calls": 63, "heads": 8064, "heads_differ": 386, "st_max_rel_head": 0.009502978064119816, "o_max_abs": 1.9073486328125e-06}, "4": {"calls": 63, "heads": 8064, "heads_differ": 358, "st_max_rel_head": 0.013974719680845737, "o_max_abs": 9.5367431640625e-07}, "5": {"calls": 63, "heads": 8064, "heads_differ": 387, "st_max_rel_head": 0.0049094571731984615, "o_max_abs": 1.9073486328125e-06}, "6": {"calls": 63, "heads": 8064, "heads_differ": 193, "st_max_rel_head": 0.014701959677040577, "o_max_abs": 7.62939453125e-06}, "7": {"calls": 63, "heads": 8064, "heads_differ": 204, "st_max_rel_head": 0.007198300678282976, "o_max_abs": 3.814697265625e-06}, "8": {"calls": 63, "heads": 8064, "heads_differ": 259, "st_max_rel_head": 0.011292140930891037, "o_max_abs": 3.814697265625e-06}, "9": {"calls": 63, "heads": 8064, "heads_differ": 232, "st_max_rel_head": 0.01961868815124035, "o_max_abs": 3.814697265625e-06}, "10": {"calls": 63, "heads": 8064, "heads_differ": 208, "st_max_rel_head": 0.019411815330386162, "o_max_abs": 1.9073486328125e-06}, "11": {"calls": 63, "heads": 8064, "heads_differ": 243, "st_max_rel_head": 0.006578832399100065, "o_max_abs": 3.814697265625e-06}, "12": {"calls": 63, "heads": 8064, "heads_differ": 250, "st_max_rel_head": 0.023830430582165718, "o_max_abs": 9.5367431640625e-07}, "13": {"calls": 63, "heads": 8064, "heads_differ": 217, "st_max_rel_head": 0.021297650411725044, "o_max_abs": 3.814697265625e-06}, "14": {"calls": 63, "heads": 8064, "heads_differ": 174, "st_max_rel_head": 0.015786534175276756, "o_max_abs": 7.62939453125e-06}, "15": {"calls": 63, "heads": 8064, "heads_differ": 169, "st_max_rel_head": 0.04457426071166992, "o_max_abs": 7.62939453125e-06}, "16": {"calls": 63, "heads": 8064, "h
+PART_END cmp:S:64:4 1797087362 rc_so_far 1
+PART cmp:K2S5:64:4 1797087362
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:03, 109.85it/s]Loading weights:  17%|█▋        | 72/426 [00:00<00:00, 387.37it/s]Loading weights:  30%|███       | 128/426 [00:00<00:00, 462.37it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 501.40it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 510.66it/s]Loading weights:  71%|███████   | 302/426 [00:00<00:00, 543.80it/s]Loading weights:  84%|████████▍ | 357/426 [00:00<00:00, 543.14it/s]Loading weights:  97%|█████████▋| 413/426 [00:00<00:00, 542.82it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 504.13it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1114, in to
+    return cast(self, dtype, fp_downcast_rounding, bitcast, _semantic=_semantic)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1987, in cast
+    return _semantic.bitcast(input, dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/semantic.py", line 792, in bitcast
+    return self.tensor(self.builder.create_bitcast(input.handle, dst_ty.to_ir(self.builder)), dst_ty)
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 712, in to_ir
+    return builder.get_block_ty(self.element_ty.to_ir(builder), self.shape)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 574, in to_ir
+    raise ValueError(f'type {self} not supported in this architecture. '
+ValueError: type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/test15.py", line 30, in <module>
+    with torch.no_grad(), rt.context(), ctx(): r = eng.run(items, NIT, 4096, smp)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 375, in run
+    lg = s.step(sl, toks, m); steps += 1
+         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 308, in step
+    else: lg = s._fwd(v).clone()
+               ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 297, in _fwd
+    try: return s._forward(sl)
+                ^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 292, in _forward
+    return s.model(input_ids=v.toks_dev.view(m, 1), position_ids=v.lens_dev.view(m, 1), past_key_values=v.cache, use_cache=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 654, in forward
+    core_attn_out, last_recurrent_state = torch_recurrent_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98f.py", line 261, in fn
+    try: return s._decode_op(cur, args, kw)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 42, in _decode_op
+    if CMP_ON: return s._cmp_step(cur, args, kw)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98k.py", line 90, in _cmp_step
+    o0, _ = SF.FastStore._decode_op(s, cur, args, kw); o0 = o0.clone()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/state98f.py", line 356, in _decode_op
+    SO = s.SO; s.dec(j, d, SS, SO)                                        # SO = O, SS = O + sum_j p_j v_j^T (queue order)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 175, in _fs_dec
+    if pw: SF._dec[(n,)](d['codes'], d['aux'], L.meta, out, outo, d['qp'], d['qps'], d['qv'], d['qvs'], L.NB, L.NA, H=L.H, K=SF.KD, V=SF.VD, M=SF.M_PW, num_warps=8, enable_fp_fusion=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 720, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 849, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 32:16:
+        z = tl.where(two, code * 2 - 3, code - ((1 << (b - 1)) - 1).to(tl.float32))
+        rg = tl.load(AUX + abase + kk[:, None] * (V // 32) + (vv // 32)[None, :], mask=full & two, other=0.0).to(tl.float32)
+        rf = tl.load(AUX + abase + kk, mask=(kk < K) & (b != 2), other=0.0).to(tl.float32)
+        nr = tl.where(two, K * V // 32, K)
+        cc = tl.load(AUX + abase + nr + vv).to(tl.float32)
+        rr = tl.where(two, rg, rf[:, None])
+        x = (rr * cc[None, :]) * z
+    if M > 0:
+        tl.store(OUTO + base + off2, x)
+        for j in tl.static_range(M):
+            q = (r * M + j) * H + h
+            p = tl.load(QP + q * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + q)
+                ^
+type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')
+PART_END cmp:K2S5:64:4 1797087375 rc_so_far 1
+PART known:S:64:4 1797087375
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:01, 216.37it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:00, 413.02it/s]Loading weights:  31%|███       | 133/426 [00:00<00:00, 467.69it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 511.36it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 533.09it/s]Loading weights:  72%|███████▏  | 307/426 [00:00<00:00, 532.22it/s]Loading weights:  85%|████████▌ | 363/426 [00:00<00:00, 540.10it/s]Loading weights:  98%|█████████▊| 418/426 [00:00<00:00, 538.12it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 513.37it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"test": "known", "arm": "S", "kv": "U4", "state": "S3_GGA44", "ntok": 64, "nit": 4, "sec": 13.710867643356323, "calls": 63, "tiers": {"8": 63}, "e98": {"on": true, "nw": 8, "cmp": false, "fused_kind": "S3_GGA44"}, "gpu": "NVIDIA A100-SXM4-80GB", "stats": {"fused": 1512, "old": 0}, "lens": [64, 64, 64, 64], "mism": {"state": 555143, "state_values": 3170893824, "state_max_abs": 0.01931220293045044, "state_heads": 193536, "state_heads_differ": 4165, "codes_differ": 0, "queue": 0, "queue_values": 0, "join": 0, "join_values": 50331648, "steps": 1512}, "cmp": null}
+PART_END known:S:64:4 1797087400 rc_so_far 1
+EXIT 1 1797087400
