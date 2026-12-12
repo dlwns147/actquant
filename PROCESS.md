@@ -215,7 +215,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      (c) If first tests do not fill the lanes: **propose many** at once, in parallel with preparing ready experiments:
      a scout batch aimed at an open deliverable component or a field-level question it depends on, on areas not
      scouted in the last three batches, plus the PI's own new candidates, several per idle lane, through the gate to
-     their cheapest first test. When a search dries up, rotate to another authorized open question.
+     their cheapest first test; PI candidates join that two-scout batch rather than a batch of their own. When a
+     search dries up, rotate to another authorized open question.
      (d) A comparison or continuation only when it resolves a specific outstanding acceptance decision of a
      component or clears the continuation rule; never the last free lane for a long comparison while a first test is
      being prepared.
@@ -335,8 +336,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    literature slice (stops, nothing spent, when the slice has 0 papers; warns under 10), builds both packets, runs
    both scouts in two stages, files their searches with `literature.py add`, registers itself for watch.py and
    writes `$B/batch.done`.
-   A failed role (`$B/<seat>.FAILED`) is retried as a new attempt file. No quota: a scout may return
-   `gaps: []`; an empty first pass ends that seat without a stage 2.
+   A failed role (`$B/<seat>.FAILED`) is retried as a new attempt file. Each scout completes both stages, an empty
+   first pass included; an empty final answer carries its documented repair and alternative attempts.
+   `candidates.py` writes `$B/counts.json` (candidates per seat and added, outside the blind packet); no acceptance
+   quota applies.
    **Trial measure (12-12, six batches from the kit commit that added it):** per batch cohort, followed to closure:
    reviewed experiments launched, results that changed a named choice or retired an option at matched cost, model
    spend and GPU-hours per such result (RESEARCH.md Recent); never the supported fraction (it punishes informative
@@ -400,9 +403,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (each still blind to the other). Record it in the original batch's dispositions.md. A fresh batch only for a new
    question or when the thread's batch is older than 7 days (12-11: 78 qtopics batches in 48 h, most of them 1-4
    re-gated revisions, each redoing the same literature search: scouts + gates were 82% of its Codex input).
-   **PI candidates join the next batch.** A PI candidate goes into the gate of the batch already being built or due
-   this wake (`candidates.py $B --add pi.md`); a batch of its own only when no gate runs this wake and the candidate
-   would start a free lane.
+   **PI candidates join a two-scout batch.** A new PI candidate goes into the gate of the batch already being built
+   or due this wake (`candidates.py $B --add pi.md`). If none is due and the candidate could start a free lane, run
+   an independent Codex scout on the same frontier row first (`CODEX_ONLY=1 bash scripts/scout_batch.sh $B "<areas>"`;
+   Codex sees the scope and the ordinary sources, never the PI candidate) and gate every resulting gap with it; a
+   documented empty attempt lets the gate proceed. Repairs of already-gated candidates are exempt (`--repair`).
    - **The gates decide; the PI applies the rule and records it** (user 12-12: no PI judgment between a gap and its
      verdict; no overrides). **Adopt** when both gates say strong or moderate with a verdict other than REJECT
      (0-3; zero is normal). **Repair** every other candidate whose gate line does not say `repair: settled` (a cited

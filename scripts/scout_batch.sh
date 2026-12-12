@@ -41,15 +41,17 @@ echo "Your source: literature. Your areas: $A" >> "$B/pk_$L/PROMPT.md"
 echo "Your source: observations. Search the literature in: $A" >> "$B/pk_$O/PROMPT.md"
 for m in $L $O; do echo "These areas bind: a gap outside them is discarded unread." >> "$B/pk_$m/PROMPT.md"; done
 stage2() { mkdir -p "$B/pk_$1/stage2"; cp prompts/scout_stage2.md "$B/pk_$1/stage2/PROMPT.md"; cp "$2" "$B/pk_$1/stage2/"; }
-nogap() { printf '```gaps\ngaps: []\n```\nfirst pass empty: no stage 2\n' > "$B/$1.md"; }
 other() { [ "$L" = "$1" ] && echo "$B/observations.md" || echo "$B/literature.md"; }   # the batch's scoped copies
-( cxm "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" && if grep -q 'question:' "$B/codex_1.md"; then
-    stage2 codex "$(other codex)" && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl"
-  else nogap codex; fi ) & P1=$!
-( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" && if grep -q 'question:' "$B/claude_1.md"; then
-    stage2 claude "$(other claude)" && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json"
-  else nogap claude; fi ) & P2=$!
-wait $P1 || touch "$B/codex.FAILED"; wait $P2 || touch "$B/claude.FAILED"
+# both stages always run: an empty first pass still gets the second source (12-13: empty seats ended at stage 1)
+( cxm "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" &&
+    stage2 codex "$(other codex)" && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl" ) & P1=$!
+if [ -n "${CODEX_ONLY:-}" ]; then          # a PI candidate's independent Codex co-proposal (PROCESS.md)
+  printf '```gaps\ngaps: []\n```\nclaude seat not run (CODEX_ONLY)\n' > "$B/claude.md"; P2=
+else
+( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" &&
+    stage2 claude "$(other claude)" && clr "$PWD/$B/pk_claude" "$PWD/$B/claude.md" "$PWD/$B/claude.json" "$PWD/$B/claude_1.json" ) & P2=$!
+fi
+wait $P1 || touch "$B/codex.FAILED"; [ -z "$P2" ] || wait $P2 || touch "$B/claude.FAILED"
 [ -s "$B/codex.md" ] || touch "$B/codex.FAILED"; [ -s "$B/claude.md" ] || touch "$B/claude.FAILED"
 for m in codex claude; do for f in "$B/${m}_1.md" "$B/$m.md"; do
   [ -s "$f" ] && python3 scripts/literature.py add "$f" --batch "$B" --by $m; done; done

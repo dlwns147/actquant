@@ -15,6 +15,7 @@ other than REJECT, and every MERGE, ids unchanged (PROCESS.md "Value gate"). Pri
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import re
 import sys
@@ -41,10 +42,14 @@ def fields(d: dict) -> str:
     return "\n".join(out)
 
 
-def assemble(b: Path, add: list[str], force: bool, seed: int | None) -> int:
+def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: bool = False) -> int:
     if (b / "candidates.md").exists() and not force:
         raise SystemExit(f"{b}/candidates.md exists (a gate may have read it); --force to rebuild")
+    if add and not repair and not (b / "codex.md").exists():
+        raise SystemExit(f"{b}: a new PI candidate needs a completed Codex scout attempt in this batch (PROCESS.md 'PI "
+                         "candidates join a two-scout batch'); --repair for an already-gated candidate")
     items, skipped = [], []
+    count = {"codex": 0, "claude": 0, "added": 0}
     for seat in ("codex", "claude"):
         f = b / f"{seat}.md"
         y = block(f.read_text(errors="ignore"), "gaps") if f.exists() else None
@@ -53,10 +58,12 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None) -> int:
             continue
         for i, g in enumerate((y or {}).get("gaps") or [], 1):
             items.append((f"{seat} #{i}", fields(g) if isinstance(g, dict) else str(g)))
+            count[seat] += 1
     for a in add:
         for sec in re.split(r"(?m)^## ", Path(a).read_text())[1:]:
             head, _, body = sec.partition("\n")
             items.append((head.strip(), body.strip()))
+            count["added"] += 1
     random.Random(seed).shuffle(items)
     cand = [f"# Candidates (batch {b.name}; order random; source hidden)\n"]
     keys = [f"# Keys (batch {b.name}; never in a packet)\n"]
@@ -65,6 +72,9 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None) -> int:
         keys.append(f"K{k} = {src}")
     (b / "candidates.md").write_text("\n".join(cand))
     (b / "keys.md").write_text("\n".join(keys) + "\n")
+    status = {s: ("failed" if (b / f"{s}.FAILED").exists() else "missing" if s in skipped
+                  else "completed" if count[s] else "completed_empty") for s in ("codex", "claude")}
+    (b / "counts.json").write_text(json.dumps({**count, "status": status, "kind": "repair" if repair else "new"}) + "\n")
     print(f"{len(items)} candidates -> {b}/candidates.md, keys.md" + (f"; no gaps block: {', '.join(skipped)}" if skipped else ""))
     return 0
 
@@ -95,10 +105,11 @@ def main(argv=None) -> int:
     ap.add_argument("--add", action="append", default=[])
     ap.add_argument("--claude", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--repair", action="store_true", help="--add of already-gated candidates (no Codex attempt needed)")
     ap.add_argument("--seed", type=int)
     a = ap.parse_args(argv)
     b = Path(a.batch)
-    return claude_subset(b) if a.claude else assemble(b, a.add, a.force, a.seed)
+    return claude_subset(b) if a.claude else assemble(b, a.add, a.force, a.seed, a.repair)
 
 
 if __name__ == "__main__":

@@ -15,15 +15,20 @@ failure and it is tested against the strongest existing method at matched cost.
 fires. Write it out: one concrete outcome under the rival on the same eligible units, and evaluate every WIN clause
 against it; for a causal claim show which clause fails. For a method, state what each outcome selects: the strongest
 incumbent wins, a practical tie, an inconclusive interval; charge build and selection overhead to the recipe that
-incurs it. Check the eligible units can resolve the decision margin. If a counterexample survives, change the
-contrast or drop the gap. An allocator names a feasible equal-cost decision on
+incurs it. Check the eligible units can resolve the decision margin. If a counterexample survives, repair the strongest
+affected proposal before dropping it: a different intervention, a matched-cost method contest where justified, or a
+different prediction that excludes the counterexample; run the counterexample test again and record the attempted
+repair and any remaining failure. An allocator names a feasible equal-cost decision on
 which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
 a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
 
 **Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
 mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
 changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
-mechanisms or interventions and keep the stronger. A gap you cannot develop goes under `leads:`, not `gaps`.
+mechanisms or interventions and keep the stronger. Develop the strongest in-scope lead into a complete candidate
+whenever possible; if one specific feasibility fact is missing from an otherwise decisive design, name that fact, its
+cheapest check and the decision on either result in the candidate (the gates decide whether it merits PARK). Keep
+unresolved mechanisms, novelty failures and surviving counterexamples under `leads:`.
 
 **Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
 the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
@@ -48,7 +53,9 @@ the test. A paper or an observation that changes none of them is decoration: dro
 single real source is fine; label it honestly.
 
 ## Output
-Return **0-3** gaps; `gaps: []` is a good answer when nothing survives (say which first-pass entries died and why).
+Return **0-3** gaps; your objective is at least one defensible original proposal. Before returning `gaps: []`,
+attempt one substantive repair and develop one independent alternative from the second source; report both attempts
+and the specific reason each failed. Never invent evidence or submit a known-invalid contrast to meet this objective.
 If the decisive test needs more than the charter's per-experiment cap, say how much; the PI asks the user.
 ```gaps
 gaps:

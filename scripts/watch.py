@@ -97,6 +97,23 @@ def group_alive(pid: str) -> bool:
     return False
 
 
+def holder(path: str) -> str:
+    """A live process of ours whose command line names this output path (issue 261213-0452), else ""."""
+    base = os.path.abspath(path)
+    for d in os.listdir("/proc"):
+        if not d.isdigit() or int(d) == os.getpid():
+            continue
+        try:
+            if os.stat(f"/proc/{d}").st_uid != os.getuid():
+                continue
+            cmd = open(f"/proc/{d}/cmdline", "rb").read().replace(b"\0", b" ").decode(errors="replace")
+        except OSError:
+            continue
+        if (base in cmd or path in cmd) and "watch.py" not in cmd and not ended(d):
+            return d
+    return ""
+
+
 def ended(pid: str) -> bool:
     """Ended, checked twice 2 s apart, so a pid read mid-change is not reported as ended."""
     if alive(pid):
@@ -258,6 +275,8 @@ def snapshot(cfg) -> dict:
             c[f"away:call {name}"] = (f"call {name} runs on {host}, not on this machine ({HOST}) -> check it there or, "
                                       f"if that site is left, follow PROCESS.md 'Moving to another site'")
             continue
+        if ended(pid) and out and holder(out):   # a wrapper pid was tracked; the real call still holds its output path
+            pid = holder(out)
         if ended(pid):
             c[f"end:call {name}"] = f"call {name} (pid {pid}) ended -> read {out or 'its output'}, then remove its line"
         elif "exec" in name:
