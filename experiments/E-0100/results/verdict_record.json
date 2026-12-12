@@ -257,5 +257,5 @@
  "n_items": 400,
  "smoke": false,
  "detectable_note": "a bin side is resolved only if Holm p < .05 and |d| >= MDD (80% power, Holm level)",
- "analyzer_sha256": "f166946102a496dad45a217e0e5ba2f9269af2e9150cb2fa6bf7bb37dec6bfc2"
+ "analyzer_sha256": "dc9c94ddc8a499ec77b080f30ec4232b22867d07fcc8167bb639bfb35d5313c4"
 }

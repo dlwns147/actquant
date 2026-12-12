@@ -304,3 +304,10 @@ Nothing to delete; the acceptance jobs write their own outputs (kept: cited abov
   x total tokens): <4K S5 ~.04 pts/MB vs K2 ~.44; 16-32K S5 ~1.2 vs K ~.42, K2 ~.35 -> the order flips in the direction
   the prereg predicted; bf16 state is far costlier than the 5.78-b mixed codec (rounding bias, cf. 2611.12127). Decision
   waits for S and finalize100 (fp-length bins, bootstrap, Holm, MDD).
+- PI 12-12 17:4x FINAL (finalize100 on raw98g, fp-length bins, locked analyzer = verdict of record): INCONCLUSIVE for S
+  (GGA@44) and Sb (bf16); score.py 'kill' (point-estimate rows; not the registered rule). d(b) points per MB (state - KV):
+  S: <4K +.07 [-.51,+.46] unresolved; 4-8K +.84, 8-16K +1.64, 16-32K +1.12 resolved positive (KV cheaper); Sb: <4K -.18
+  [-.75,+.21] unresolved; 8-16K +1.81, 16-32K +1.55 resolved positive. Acc R .780, K (KV3) .762, Sb .542, S .350 (cap
+  63.5%). KV3 costs 1.75 points pooled; state codecs cost 24-43 points, almost all by unfinished thinking. NOTE: the PI
+  interim read 2 (S5 vs K2 by R-length bins, "flip") is NOT supported by the registered analysis; corrected here.
+  audit_1 running.

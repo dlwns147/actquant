@@ -2,88 +2,39 @@
  "rows": {
   "R/e90": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "R/new200": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "K/e90": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "K/new200": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "S/e90": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "S/new200": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "Sb/e90": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   },
   "Sb/new200": {
    "rows": 200,
-   "not_packed_engine": 200,
    "missing": 0
   }
  },
  "short": {},
- "problems": {
-  "R/e90": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "R/new200": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "K/e90": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "K/new200": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "S/e90": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "S/new200": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "Sb/e90": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  },
-  "Sb/new200": {
-   "rows": 200,
-   "not_packed_engine": 200,
-   "missing": 0
-  }
- },
+ "problems": {},
  "B": {
   "R": [
    128
