@@ -709,3 +709,107 @@ engine98i.py, acc13.py, prof13.py, cmp13.py, packed98i.py, run100i.py, t98i.py, 
   - gs15 e98i_code: the running chain imports it.
   - x13/ smoke outputs: cited above. smoke2/ holds smoke3's files, because the mv to smoke2_fail1 was denied (root-owned).
 - The exec_12 helper drive12 and its pending jobs (1761515 / 1761516) were not touched.
+
+## exec_14 (2026-12-12): engine98j = engine98i with KV group 128 (D-084). Accepted on (a) and (b) for U2; E-0100 re-measure launched (27 jobs, driver)
+status (exec_14): **running**. Code hash `9c2ebe2cbbdf3fe2`. The E-0100 re-measure has started: 8 Slurm RTXPro6000 jobs are queued (PENDING, Priority) and a driver submits the other 19. No verdict item was scored. No existing file was changed. The brief's generic rules name E-0098; only E-0098 and E-0100/jobs.jsonl were written.
+
+### Read first
+1. **What changed.** engine98j = engine98i with the KV codec at group size 128, switched by env `E98_KVG` (default 32 = engine98i unchanged).
+   - K: per channel, groups of 128 tokens. V: per token, groups of 128 channels (head_dim 256 -> 2 groups).
+   - Hadamard rotation kept. bf16 max / min per group, same quantisation arithmetic.
+   - KIVI residual at 128: packed target t(n) = ((n - 128) // 128) * 128, at join (prompt) and every step.
+   - The bf16 ring grows to W = 256, because it holds positions [t, n] with n - t <= 255.
+   - Everything else is engine98i's: W4 cache, tiers, fused GDN, FastStore S2 / S3 / Sb, sampler.
+2. **(a) stored == codec oracle: PASS, bitwise.**
+   - U2 and U4, 2 items x 700 tokens, every attention layer.
+   - Stored K / V == gen98.FakeEngine.quantize_row at g128, applied to the engine's own rotated K / V: 0 of 18.9M values differ per case.
+   - Re-packing the raw inputs reproduces the stored bytes (0 differ).
+   - The ring held up to 246 open tokens (> 128), so the W = 256 ring was exercised.
+   - Unit, 7 width layouts: put / get == fq oracle at g128 (0 differ). The g32 oracle differs on 73-92 % of the same values, so the group really changed.
+3. **(b) teacher-forced logits, packed-g128 vs fake-g128.** Fake = gen98.FakeEngine: bf16 slots overwritten by fq at g128, hyb93b attention, HF GDN. 8 items x 1,024 tokens, the packed engine forced to the fake's sampled tokens.
+   | case | run | top-1 agree | mean abs dlogit | max abs dlogit (top-1 id) | ref margin at the disagreements |
+   |---|---|---|---|---|---|
+   | U2 | B8 (tier 8) | **99.04 %** | 0.075 | 4.25 | all <= 0.375 (79 steps) |
+   | U2 | mix (120 fillers, tier 128 then 8) | **99.02 %** | 0.074 | 4.0 | all <= 0.5 (80 steps) |
+   | U4 | B8 | **99.16 %** | 0.036 | - | - |
+   | U4 | mix | not measured (OOM in the test harness, see 6) | | | |
+   - Per item (U2 B8): 98.5-99.5 %.
+   - The max over the 512 fixed tail ids is 11.6 (U2). The p99 abs is <= 0.55.
+   - Inside engine98j, B8 vs mix: mean 0.075, max 11.9 (not bitwise; cuBLAS depends on M).
+   - Scale reference (exec_13, g32, engine98i vs engine98g at 1,024 tokens, U2): top-1 98.9 / 98.7 %, mean 0.091, max top-1 6.0; B8 vs mix mean 0.093.
+   - The first v1 run (gs15) gave the same picture: U2 99.10 / 98.99 %, mean 0.075.
+4. **(c) speed, same node** (Slurm n101, RTXPro6000; prof13 new, U2, B = MF = 128, staggered caps; step ms / tok/s of the live rows):
+   | L0 | tier 128 | 64 | 32 | 16 | 8 | peak GiB |
+   |---|---|---|---|---|---|---|
+   | 1,024: g128 | **45.1 ms / 2,825** | 31.7 / 2,014 | 20.7 / 1,543 | 20.8 / 767 | **19.8 / 404** | 36.6 |
+   | 1,024: g32 (engine98i) | 47.0 / 2,707 | 33.6 / 1,897 | 21.7 / 1,470 | 22.1 / 723 | 21.0 / 380 | 42.3 |
+   | 16,384: g128 | 362.0 / 353 | 188.2 / 340 | 99.9 / 320 | 59.1 / 271 | 36.2 / 221 | 40.0 |
+   | 16,384: g32 | 366.8 / 349 | 191.7 / 334 | 101.6 / 315 | 60.5 / 264 | 36.6 / 219 | 45.6 |
+   - g128 is +4 % (128 rows) to +6 % (8 rows) tok/s at 1K context, and +1 % at 16K.
+   - Slice memory at Tmax 34,304: U2 20.1 GiB (g32 25.75), U4 37.1 GiB. The measured allocation equals the B formula's modeled bytes exactly.
+   - By the B formula (computed from these slice sizes with ~85 GiB free after build; U4 measured: B 128), B stays 256 (U2) / 128 (U4), the same as g32: the memory saving does not raise B for these arms.
+5. **The attention kernel went through 4 versions in this call.** Only v4 is in the code.
+   - v1: a serial two-pass loop over the 256-slot ring in the combine kernel. It cost ~15 ms per step at 128 rows: 63.7 vs 48.6 ms (gs15 GPU 0).
+   - v2 (ring as one more program of the split kernel) and v3 (separate ring kernel) did not compile: 116.8 KB shared memory > 101 KB.
+   - v4: a separate ring kernel with num_stages 1, 2 parallel parts of 128 positions per (row, kv head), then a merge kernel over ring parts + arena splits in a fixed order.
+   - Tests on v4: unit (attention within 2.6e-5 of fp64 at every width, extra empty splits bitwise), (b) U2 / U4 B8, speed, production-like R run.
+   - (a) and the K2Sb smoke ran on v1. Codec, arena layout, packing rule and ring are the same in v1 and v4, and (a) checks stored values, not attention.
+6. **Open: U4 mix in acc13 OOMs at g128** (twice: once while sharing GPU 0 with my smoke, once alone on n101). acc13 runs two engine.run calls in one process. Two 128-row U4 slices (2 x 37.1 GiB) + 9.6 GiB base reach 95 GiB.
+   - The production path is one run per process. A production-like run100j R (U4) on 130 short200 items x 128 tokens picked B 128 and peaked at 53.6 GiB: no OOM, graph captured, coherent text.
+   - The U4 B8-vs-mix batch-composition number is therefore missing. The U2 one is above.
+7. **(b) top-1 >= 99 % holds by a small margin** (U2 99.02-99.04 %). The disagreements are near-ties (ref margin <= 0.5).
+
+### Launched: E-0100 re-measure on engine98j (E-0100 owns the rows; lines in experiments/E-0100/jobs.jsonl, code_rev "e98j:<hash>")
+- Arms R K K2 S5 Sb K3S5 K2S5 K3Sb K2Sb x sets short200, e90, new200 = 27 jobs. One job per (arm, set). Run id `E-0100-j2-<ARM>-<SET>`.
+- Command: `E98_KVG=128 E93_MF=128 run100j.py --row <ARM> --name <ARM>_<SET> --out /SSD/actquant_rloop/E-0100/raw98j --sel all [--items ...]`, cap 32,768, largest B (packed98i formula), seeds as before.
+- Output: rows `/SSD/actquant_rloop/E-0100/raw98j/<ARM>_<SET>.jsonl` with engine `p98j-packed-<ARM>`, kvg 128, plus timing_*.jsonl.
+  - Slurm side: /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0100/raw98j/.
+  - gs15 side: /SSD/actquant_rloop/E-0100/raw98j/.
+  - short200.json was copied to the Slurm side.
+- Venue: driver `code/drive14.sh` (`kit.sh bg E-0098 drive14b 36`, pid 4116753 on gsai-login-2, ends by 12-14 10:55, log process/helpers/E-0098-drive14b.log).
+  - Order: short200, then e90, then new200.
+  - A gs15 GPU with no process and < 1 GiB first (job14e.sh, gs15 code copies e98j_code + e100j_code; nothing was free during this call). Otherwise Slurm RTXPro6000 while < 8 of our E-0100-j2 jobs are queued.
+  - Every launch writes its launch / submitted lines to E-0100/jobs.jsonl. Slurm end lines come from slurm100.sbatch. gs15 end lines go to the gs15 copy of E-0100/jobs.jsonl.
+- At hand-over: E-0100-j2-{R,K,K2,S5,Sb,K3S5,K2S5,K3Sb}-short200 = Slurm 1764621, 1764623-1764629, all PENDING (Priority).
+- ETA: queue-bound. A job's run time is not measured yet on engine98j. engine98g's E-0100 new200 jobs took ~3 h, and engine98j decodes ~2.5x faster than engine98g (exec_13). With 8 slots, 27 jobs is about 4 waves after the first start.
+- Cancelled (never started): E-0100-j-{R,K,K2,S5,Sb,K3S5,K2S5,K3Sb}-short200 (1764545-1764552). They were submitted with v1 code; I cancelled them while PENDING when v1 proved slower, and recorded them in E-0100/jobs.jsonl. The first driver (drive14, pid 4090203) was stopped by its pid.
+
+### Files
+- New in code/: engine98j.py, test14.py, acc14.py, t98j.py, accept14.sh, accept14b.sh, packed98j.py, run100j.py, launch14.sh, drive14.sh, x14.sh, job14.sh, job14e.sh, job14s.sh, env_x14.sh, smoke14.sh, mem14.py, mem14.sh.
+- No existing file changed. engine98j patches module globals in its own process only, and only when E98_KVG != 32:
+  - e61.KV_G / KV_R;
+  - G and W of hyb93hp, packed98, engine98f, engine93hq;
+  - hyb93hp._P80 (packed80 quant_pack / unpack exec'd at G);
+  - score98._fqK / _fqV / tg / t_pack;
+  - engine98i.attend_arena_i, engine98i.build.
+- Not switched: score98.spec_attn's inline 32 (the calibration scorer, not used in generation).
+- Results: results/exec_14/smoke.md (all test rows); results/exec_14/gs15/ (unit, known, v1 acc / prof, smoke100j); results/exec_14/slurm/ (unit_v4, acc_v4, prof_kvg128v4, prof_kvg32v4, mem14).
+- Logs: results/logs/E-0098-x14-*.log (Slurm and pulled gs15).
+
+## Calls (exec_14)
+- 2026-12-12 exec_14:
+  - Built engine98j, its tests and its runners.
+  - Ran unit / known / acc / prof on gs15 GPU 0: E-0098-x14-unitc, -acc, -smoke100jc.
+  - Failed or not started: -unit (GPU taken), -unitb (v1 combine shared memory), -smoke100j (no log; my error), -smoke100jb (stale gs15 E-0100 code), -smoke100jd (GPU taken).
+  - Ran on Slurm: E-0098-x14-v2 / -v3 (failed compiles, cancelled; ghost cleanup 1764575, 1764577), -v4, -mem.
+  - Launched the E-0100 re-measure through the driver.
+  - Changed: E-0098 code/ (new files only), jobs.jsonl, report.md, results/exec_14/; E-0100/jobs.jsonl (launch / submitted / cancelled lines).
+  - Outside the project: gs15 /SSD/actquant_rloop/work/e98j_code, /SSD/actquant_rloop/work/e100j_code (code copies), /SSD/actquant_rloop/E-0098/x14 (test outputs); /data-store1/.../E-0100/short200.json (copy).
+  - Side effect: my smoke on GPU 0 made the chain's tf:U4 mix part OOM (gs15, v1).
+
+## Cleanup (exec_14)
+- Deleted:
+  - /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x14 (153 MB: Slurm test outputs, after copying the non-.pt files to results/exec_14/slurm; the fake-reference .pt copies are still on gs15 x14/acc);
+  - the empty / failed v2-v3 result folders.
+- Kept on purpose:
+  - gs15 e98j_code + e100j_code: the driver's gs15 launches run from them. Delete them when the E-0100-j2 jobs end.
+  - gs15 /SSD/actquant_rloop/E-0098/x14: test outputs incl. ref_U2.pt / ref_U4.pt (~40 MB), needed to rerun the U4 mix with a fresh process.
+  - /data-store1/.../E-0100/short200.json: the Slurm jobs read it.
+  - results/tmp/ (ssh control socket of the driver; launch14s.sh if a retry happens): the driver removes launch14s.sh and closes the socket when it ends.
+- process/helpers.txt still lists the stopped first driver (pid 4090203, dead).
+
+- PI 12-12 23:1x (D-085, user "h200 써도 됨"; speed): stopped drive14 (pid 4116753/4116754). Re-dispatch of the 27 jobs:
+  short200 R / K2 / K2S5 on gs15 GPUs 0 / 6 / 7 as E-0100-j2g-* (Slurm j2 ids cancelled while pending); short200 K / S5 / Sb /
+  K3S5 stay on Slurm rtx (j2); K3Sb / K2Sb dropped (all sets). new200 x 7 arms on H200 / H200-ZT as E-0100-j2h-* (code/launch14h.sh).
+  e90 x 7 arms by code/drive14e.sh (gs15 first, then Slurm rtx, run ids j2). exec_14: do NOT relaunch new200 or short200.
+  Also: PI killed 3 gs15 jobs started from the pre-rework e98j_code copy and re-pushed code (x14.sh push).
