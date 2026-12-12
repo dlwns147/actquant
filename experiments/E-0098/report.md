@@ -1084,3 +1084,269 @@ E98_KVG=128 E98I_ANYCAP=1 E93_MF=128 python run100k.py --row S5 --out <dir> --se
   - spl-h2 (pending, above).
 - No job15 process is left on gs15.
 - PI 12-13 01:4x: exec_18 (8-bit state cells) stopped at start by the PI (user: "16도 잘안되는 걸 굳이 할이유는 없잖아"); nothing launched.
+
+## exec_17 (2026-12-13): vllm98 = stock vLLM 0.35 + fake KIVI-g128 KV and fake state codecs (D-088). Built, oracle-certified, all 7 arms run on short200 + e90 at cap 16,384. Per-GPU tok/s is 4.0-5.9K in a 5-minute window and 2.6-3.7K for a whole run, NOT 10K; stock vLLM itself does 5.9K / 2.8K
+status (exec_17): **done**. Code hash `2e25ac8136f86165`. No E-0100 production row was written; rows live under E-0098 x17 on gs15. No existing file was changed except report.md / jobs.jsonl; new files only under code/.
+
+### Read first
+1. **The runner works and reproduces the packed engine's values.**
+   - KV: bitwise equal to the codec oracle.
+   - State: prompt-end codes and the PW queue are bitwise; the decode codes differ by the known fused-encoder rounding.
+   - MATH accuracy is within noise of engine98j for R and K2 (the arms with complete packed rows).
+   - Stock vLLM runs it at about 6K tok/s per GPU at the start of the workload. The KV hooks cost about 1 %; the state codec costs about 32 %.
+2. **The 10,000 tok/s target is not reached, and stock vLLM does not reach it either.**
+   - On this workload and GPU (RTX PRO 6000, 400 MATH items, cap 16,384, 512 live rows), stock vLLM with bf16 KV and fp32 state (A0, no hooks) does 5.9K tok/s in the first 300 s and less afterwards.
+   - The step is memory bound. At 512 rows, the fp32 GDN state is 50 MB per row and is read and written every token (51 GB per step). The bf16 KV is 32 KB per token (67 GB per step at 4K mean context). At about 1.8 TB/s that is 65 ms or more per step, so 8K tok/s or less, falling as contexts grow.
+   - Fake quantization stores bf16 / fp32, so it cannot cut this traffic. Only packed storage can.
+3. **Whole-run averages are lower (2.6-3.7K) because the run's tail drains.**
+   - Few long items remain at the end.
+   - Preemptions (vLLM recompute) once the KV pool fills: 117 concurrent requests at full 18K length.
+   - A0's own full run hit 364 preemptions and averaged 2,844 tok/s, below R.
+
+### Throughput (tok/s per GPU; RTX PRO 6000, one arm per GPU, gs15; 400 items = short200 + e90, cap 16,384, max 512 live rows, PIECEWISE CUDA graphs, TRITON_ATTN)
+| arm | KV | state | first 300 s of the run | whole run: tokens / wall s / tok/s | preemptions |
+|---|---|---|---|---|---|
+| A0 | bf16 | fp32 | **5,898** (bench, same window) / 4,631 (production run, early preemptions) | 3.68M / 1,292 / 2,844 | 364 |
+| R | KV4 | fp32 | **5,840** (bench, FULL graphs) | 3.69M / 985 / **3,747** | 0 |
+| K | KV3 | fp32 | 5,840 | 3.75M / 1,005 / **3,729** | 3 |
+| K2 | KV2 | fp32 | 5,893 | 4.17M / 1,229 / **3,398** | 86 |
+| S5 | KV4 | S2_GGA_PW | 3,990 | 3.72M / 1,410 / **2,641** | 41 |
+| K3S5 | KV3 | S2_GGA_PW | 3,984 | 3.61M / 1,360 / **2,652** | 30 |
+| K2S5 | KV2 | S2_GGA_PW | 4,001 | 4.10M / 1,607 / **2,551** | 91 |
+- Same-window benches (300 s, `--max-sec 300`, fresh GPU each):
+  - A0: 5,898 tok/s with PIECEWISE graphs, 5,918 with FULL_AND_PIECEWISE.
+  - R: 5,840 with FULL_AND_PIECEWISE.
+  - S5: 3,984 with FULL_AND_PIECEWISE (3,990 with PIECEWISE in production).
+  - Graph mode does not matter here. The production rows use PIECEWISE, the mode the oracle test ran in.
+- The first 60 s is about 7.5K tok/s for KV arms (K2 7,477; A0 7,660) and 4.4K for state arms.
+- **The state arms are slower because of exec_15's fused codec step** (gdn98k `_p1` / `_p2`, one program per row x head x 32-column block).
+  - At 512 rows, those kernels plus the code gather / scatter cost about 5 ms per GDN layer.
+  - vLLM's own fp32 recurrent step is about 1 ms (it moves 2 MB per row and layer).
+  - So joint arms run at about 0.68x the KV-only arms, not "at least as fast". The codec kernel, not vLLM, is the limit.
+- Memory: the state codes live inside vLLM's own fp32 state slot (2 MiB per slot and layer; S5 uses about 0.4 MiB of it). The batch capacity is therefore the same as A0's, not larger: the fake path does not save memory.
+
+### Validation
+**(a) codec oracle** (2 items of short200, 1,024 tokens each; dumps taken inside vLLM, compared in the tf5 env with the project's codec functions):
+
+| check | arm | compared | values | differ |
+|---|---|---|---|---|
+| stored K / V vs `e61.fq_masked(K, b, 128, -2)` / `fq_asym(V, b, 128, -1)` of the raw rotated bf16 group | K2 (2-bit), S5 (KV4) | 112 groups (8 layers x 2 items x 7 groups) each | 29.4M each | **0** |
+| groups quantized vs the t_pack rule (position j coded at length 128 (j // 128) + 256; the prompt's j < tg(L) at join) | both | 14 per layer | - | **0** (14 = expected) |
+| prompt-end state codes vs `statecodecs.fit_codes(x)` (pivot heads x.half()), queue empty | S5 | layers 0 / 11 / 23 | 3.1M | **0** (on GPU; 500 on CPU, from reduction order) |
+| decode: stored codes (logical O' + sum p v^T) vs `fit_codes(pre-encode O')` + queue | S5 | 18 calls (3 layers x decode calls 1, 2, 3, 64, 300, 700) | 18.9M | 1,202 (13 of 1,152 heads, 1.1 %; max abs 0.0014 vs max 7.3) |
+| PW queue (p, v) vs statequant `fp8_vec(A p_j)`, `fp8_vec(beta k)`, shifted `fp8_vec(v)` | S5 | same calls | 2.36M | **0** |
+- exec_14 already showed engine98j's packed stored values equal `fq_masked` / `fq_asym` at g128 bitwise. So vLLM's fake KV values equal the packed engine's dequantized values.
+- The decode state codes come from the same gdn98k kernels engine98k stores with. Their 1-code differences vs `fit_codes` are that encoder's known reduction-order property (exec_11 / exec_15: 1.66 % of heads; accepted under D-081).
+
+**(b) MATH accuracy, cap 16,384** (finalize87.score; packed engine98j rows truncated at 16,384; paired by item, bootstrap 95 %):
+
+| arm | set | n vLLM | acc vLLM | n packed98j | acc packed | paired n | diff vLLM - packed [95% boot] | cap-hit vLLM / packed | mean tokens vLLM / packed | preempted rows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A0 | short200 | 200 | 0.800 | - | - | - | - | 0.180 / - | 7296 / - | 0 |
+| A0 | e90 | 200 | 0.535 | - | - | - | - | 0.445 / - | 11084 / - | 113 |
+| R | short200 | 200 | 0.805 | 200 | 0.805 | 200 | +0.000 [-0.055, +0.055] | 0.180 / 0.185 | 7331 / 7178 | 0 |
+| R | e90 | 200 | 0.560 | - | - | - | - | 0.430 / - | 11124 / - | 0 |
+| K | short200 | 200 | 0.810 | 200 | 0.780 | 200 | +0.030 [-0.025, +0.090] | 0.185 / 0.200 | 7447 / 7432 | 0 |
+| K | e90 | 200 | 0.530 | - | - | - | - | 0.450 / - | 11286 / - | 2 |
+| K2 | short200 | 200 | 0.720 | 200 | 0.730 | 200 | -0.010 [-0.065, +0.045] | 0.275 / 0.260 | 8472 / 7987 | 0 |
+| K2 | e90 | 200 | 0.435 | - | - | - | - | 0.565 / - | 12399 / - | 44 |
+| S5 | short200 | 200 | 0.780 | 146 | 0.986 | 146 | -0.041 [-0.082, -0.007] | 0.210 / 0.000 | 7235 / 3961 | 0 |
+| S5 | e90 | 200 | 0.485 | - | - | - | - | 0.495 / - | 11382 / - | 23 |
+| K3S5 | short200 | 200 | 0.800 | 13 | 1.000 | 13 | +0.000 [+0.000, +0.000] | 0.190 / 0.000 | 6960 / 1171 | 0 |
+| K3S5 | e90 | 200 | 0.505 | - | - | - | - | 0.475 / - | 11071 / - | 13 |
+| K2S5 | short200 | 200 | 0.695 | 120 | 0.992 | 120 | -0.067 [-0.117, -0.025] | 0.300 / 0.000 | 7956 / 3513 | 0 |
+| K2S5 | e90 | 200 | 0.370 | - | - | - | - | 0.630 / - | 12535 / - | 65 |
+
+- R and K2 are complete on both engines. Their paired differences are within noise: R +0.000 [-0.055, +0.055], K2 -0.010 [-0.065, +0.045].
+- **S5 / K2S5 / K3S5 packed rows are partial** (146 / 120 / 13 items), and they are the items the packed job finished FIRST. That subset selects short, mostly correct packed outputs, so the paired S5 diff (-0.041 [-0.082, -0.007]) is biased.
+  - On those same 146 items: packed S5 0.986, packed R 0.945, packed K2 0.890; vLLM S5 0.945, vLLM R 0.890, vLLM A0 0.918.
+  - So vLLM S5 equals packed R on the subset and is not below the vLLM KV arms.
+  - Same picture on the K2S5 subset (120 items): packed K2S5 0.992, packed R 0.942, packed K2 0.917; vLLM K2S5 0.925, vLLM K2 0.917, vLLM R 0.875.
+  - Read S5 against R once the packed S5 rows are complete.
+- vLLM arms among themselves, short200 (all 200): A0 0.800, R 0.805, K 0.810, K2 0.720, S5 0.780, K3S5 0.800, K2S5 0.695. On e90: A0 0.535, R 0.560, K 0.530, K2 0.435, S5 0.485, K3S5 0.505, K2S5 0.370.
+
+### How to run (gs15, container aqrl_main; `bash code/x17.sh push` first)
+- One arm, both sets:
+  `bash code/x17.sh run <run_id> <gpu> 'python $E98C/run98v.py --arm <A0|R|K|K2|S5|K3S5|K2S5|S|Sb> --sets short200,e90 --cap 16384 --out $X17/prod'`
+- One set: `--sets short200` or `--sets e90`. Rows go to `$X17/prod/<arm>_<set>.jsonl`, the timing to `timing_<arm>.jsonl`.
+- Re-running continues an unfinished file: done ids are skipped.
+- A chain of arms on one GPU: `bash $E98C/chain17.sh "R K K2"`. An arm already running elsewhere is skipped (lock file `<out>/<arm>.running`).
+- Throughput window only: add `--max-sec 300 --name <tag>`.
+- Oracle: `python $E98C/test98v.py --arm K2|S5 --out $X17/oracle` (vLLM venv). Then, in the tf5 env (`source .../E-0098/code/env.sh; cd $TF5`): `python $E98C/oracle98v.py $X17/oracle/dump_K2.pt $X17/oracle/dump_S5.pt` on a GPU.
+- Scores: `python $E98C/score98v.py $X17/prod /SSD/actquant_rloop/E-0100/raw98j` (tf5 env, CPU).
+- Weights: `/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16`, made by `code/vllm98ck.py`:
+  - the original Qwen3.5-4B checkpoint with the 200 decoder linears (8 x 4 attention, 24 x 3 GDN, 32 x 3 MLP) replaced by `$QW/w4.safetensors`;
+  - these are the bf16 awqclipstd weights the packed w4c path dequantizes to bitwise (engine93hq.W4Swap.check);
+  - in_proj_a / in_proj_b, norms, embeddings and conv stay original, as in the engine.
+- Env: `code/env_x17.sh` = exec_16's uv venv `/SSD/actquant_rloop/venvs/vllm`, vLLM 0.35.0, torch 2.14 cu130, triton 3.8. `VLLM_ENABLE_V1_MULTIPROCESSING=0`: the patches must live in the engine process.
+
+### Design (code/vllm98.py; `install(arm)` before `LLM(...)`)
+- **KV**
+  - `Attention.forward` rotates q / k / v by the 256-point Hadamard (x.float() @ H, then bf16) and rotates the output back. The paged cache therefore holds rotated K / V, as the engine's.
+  - The attention impl's `forward` is wrapped by two Triton launches over (request, kv head) that quantize in place, on the paged cache through the block table:
+    - before the attention, for decode rows: at position p = 128 (g + 2), group g is quantized;
+    - after it, for prefill rows: every group with 128 (g + 2) <= L - 1.
+  - Prompt queries see bf16 everywhere; a decode query at p sees j < tg(p) coded. This is engine98j's ring / packing schedule.
+  - Arithmetic = fq_asym (fp32, IEEE divide, round half even, no FMA).
+- **State**
+  - `QwenGatedDeltaNetAttention._forward_core` is wrapped. Its decode recurrence call (`fused_sigmoid_gating_delta_rule_update`) is replaced, for decode rows, by gdn98k `_p1` / `_p2` (S2_GGA_PW, S3_GGA44) or `_gdn1b` (BF16).
+  - The kernels run on the codes gathered by vLLM's state-slot index, with g / beta computed as HF does.
+  - At the end of each prefill, vLLM's fp32 prompt-end state is encoded with state98f `FastStore.enc` (exact mode = fit_codes), queue zero. That is engine join().
+  - The codes are written into that slot's own fp32 state bytes. vLLM never reads them as a state again, because the decode path is ours and chunked prefill is off for state arms; the runner raises if a continued prompt appears.
+  - vLLM stores the state as [H, V, K]; it is transposed to the codec's [H, K, V] at the prompt end.
+
+### What does not match the packed engine, and why
+- **Sampler.** vLLM's seeded sampling with the same distribution (temperature 1, top-k 20, top-p 0.95, min-p 0) and seed 64000 + idx per item. The E-0064 inverse-CDF random stream is not reproduced, so tokens differ even at equal logits.
+- **Arithmetic** (all D-081-type differences):
+  - vLLM fuses q/k/v and gate/up into single GEMMs and runs bf16 dense GEMMs, not the W4 kernel (same weight values, other summation order).
+  - Two extra bf16 roundings around the rotation: q after rotation, and the attention output before the inverse rotation.
+  - The Triton paged attention kernel.
+  - vLLM's FlashInfer chunked GDN prefill instead of HF's torch chunk (the codec is applied exactly to vLLM's prompt-end state).
+- **Decode state codes:** the fused encoder's 1-code differences on about 1 % of heads (as engine98k).
+- **Preemption (vLLM recompute)**, when the KV pool fills late in a run:
+  - KV arms: the re-prefill samples one token with an all-bf16 context.
+  - State arms: the re-prefilled generated tokens pass the GDN at full precision, i.e. the codec is skipped for them once.
+  - Rows carry `preempted`. short200 has 0 such rows for every arm; e90 has A0 113, K2 44, S5 23, K3S5 13, K2S5 65, K 2.
+- **Stops:** `<|im_end|>` and vLLM's eos.
+- **Attention backend: TRITON_ATTN.** The venv's FlashAttention-2 build fails on this driver (580, CUDA 13.0) with cudaErrorUnsupportedPtxVersion.
+- **No packed memory saving.** Batch capacity and memory traffic are bf16 KV / fp32-slot state.
+
+### Files
+- New in code/: vllm98.py, run98v.py, vllm98ck.py, test98v.py, oracle98v.py, score98v.py, chain17.sh, env_x17.sh, job17.sh, x17.sh. No existing file changed.
+- Results: results/exec_17/gs15/:
+  - prod/timing_*.jsonl and score98v.json;
+  - bench/ (300 s windows);
+  - oracle/oracle98v.jsonl;
+  - smoke/ and test_*.log;
+  - prod_*.log (the A0 / K / K3S5 logs lost their first lines: chain A's skip call reopened them).
+- Logs: results/logs/E-0098-x17-*.log.
+- Rows (not copied, about 30 MB per arm): gs15 /SSD/actquant_rloop/E-0098/x17/prod/<arm>_{short200,e90}.jsonl. Oracle dumps: x17/oracle/dump_{K2,S5}.pt.
+
+## Calls (exec_17)
+- 2026-12-13 exec_17:
+  - Exported the bf16 W4 checkpoint and built vllm98 and its runner. The smoke on gs15 GPU 5 revealed:
+    - the FlashAttention-2 PTX failure, so the backend is TRITON_ATTN;
+    - vLLM's [H, V, K] state layout (the first S5 smoke output was garbage; fixed);
+    - side-buffer OOM, so the codes now live in the state slot.
+  - Ran on gs15:
+    - E-0098-x17-chainA (GPU 5: R, K2; S5 and K2S5 failed at startup, then were rerun elsewhere);
+    - -chainB (GPU 2: oracle dumps, S5);
+    - -chainC (GPU 6: A0); -chainD (GPU 7: K3S5); -chainE (GPU 1: K); -chainF (GPU 0: K2S5);
+    - benches -benchA0fp / -benchRfp / -benchA0pw / -benchS5fp (GPUs 5 / 0 / 4 / 5).
+  - Changed: E-0098 code/ (new files), report.md, jobs.jsonl (launch lines), results/exec_17/.
+  - Outside the project: gs15 /SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16 (8.7 GB checkpoint), /SSD/actquant_rloop/work/e98v_code (code copy), /SSD/actquant_rloop/E-0098/x17 (rows, dumps, triton / vLLM caches).
+
+## Cleanup (exec_17)
+- Kept on purpose:
+  - the bf16 checkpoint and e98v_code: the runner needs both;
+  - x17/prod rows: the accuracy reads;
+  - x17/oracle dumps (about 300 MB): re-runnable proof.
+- Delete after use: x17/bench rows (partial 300 s windows, about 20 MB); x17/triton and x17/vllm_cache (rebuildable).
+- No process of mine is left running.
+
+## exec_19 (2026-12-13): engine98u = engine98t scheduler + attention + engine98k fused state codec. Runs every joint arm at MF 352–512. KV arms reach 5.7–6.3K tok/s early in the run; state arms reach only 3.6–3.8K. **Target ≥ 6,000 for every arm: NOT met.** Benches and acceptance are still running
+status (exec_19): **running** (6 chains on gs15 GPUs 1, 2, 4–7; see Hand-over). Code hash `6ab0bf756607d313` (sha256 of engine98u.py + run98u.py + gdn98u.py + t98u.py + test19.py + accept19.sh, first 16 hex). New files only. No production row was launched and no verdict item was scored.
+
+### Read first
+1. **The merge works.** engine98u imports engine98t with `E98T_K=1`, so FastStore rows become engine98k's FastStoreK (fused kernel v4, `_p1` / `_p2`). Every arm runs on one scheduler at the largest MF that fits:
+   - run98u computes the bytes per row: packed KV arenas + rings, plus the fp32 GDN state (0.05 GiB) **only for fp32-state arms**. State arms hold codes, about 9 MB per row. run98t had counted 0.05 GiB for every row.
+   - If MF rows do not fit, run98u re-executes itself once at the largest multiple of 32 that does fit.
+   - The unused second fp32 scratch `SO` is no longer allocated (−1 GiB at MF 512).
+   - **Why t-S5 OOMed at MF 512 in exec_16:** its U4 KV arena is 161 MiB per row at Tmax 18,432, so 512 rows need 85 GiB. The cause was the KV size, not the decode scratch. The shared pre-encode scratch is 1.03 GiB at MF 512.
+2. **Throughput.** Sustained tok/s, 512 MATH items (E-0090 + new200 + short200), cap 16,384, RTX PRO 6000. These are 30-s log intervals with the slice full. The 20-min window averages come from `bench98t.py table` once the jobs end.
+
+   | arm | KV / state | MF reached (per row) | peak GiB | engine98j (MF 128, exec_16) | engine98t (exec_16) | **engine98u** (intervals 1–3 at full slice) | vLLM fake, first 300 s (exec_17) | vLLM bf16 |
+   |---|---|---|---|---|---|---|---|---|
+   | R | U4 / fp32 | **352** (212 MiB) | 83.7 | — | — | **5,683 / 5,472 / 5,114** | 5,840 | 5,898 (300 s, A0); 3,429 whole 512-item run (PI) |
+   | K | U3 / fp32 | **416** (176 MiB) | 82.5 | — | — | **5,665 / 5,288 / 5,093** | 5,840 | |
+   | K2 | U2 / fp32 | **512** (140 MiB) | 81.3 | 2,327–2,688 (20-min avg 1,080) | 6,278 / 5,878 / 5,794 | **6,253 / 5,882 / 5,807** | 5,893 | |
+   | S5 | U4 / GGA+PW | **416** (170 MiB) | 82.2 | 682–689 (avg 542) | OOM at 512 | **3,630 / 3,496** (smoke, 150 s) | 3,990 | |
+   | K3S5 | U3 / GGA+PW | **512** (134 MiB) | 80.9 | — | — | **3,700 / 3,605 / 3,449** | 3,984 | |
+   | K2S5 | U2 / GGA+PW | **512** (98 MiB) | 62.9 | 689 (avg 545) | — | **3,785** (smoke, 150 s) | 4,001 | |
+
+   - The rate falls as contexts grow, from ~6.3K to ~4.7K for K2 at 300 s. The pool empties at once (512 items for 512 rows), so live rows also drain.
+   - KV arms equal engine98t and vLLM at the same point. **State arms are 0.6x the KV arms, not faster**, and slightly below vLLM fake (whose state step is the same gdn98k kernel).
+3. **Why the state arms are slow: the fused codec kernel, not memory traffic.**
+   - test19 replays one real in-model S5 decode call (exec_15 dump, layer 0) tiled to 512 rows. gdn98k v4 (`_p1` + `_p2`) takes **4.81 ms per GDN layer**, so 24 layers ≈ 115 ms per step. engine98j's fp32 fused GDN (exec_16 op table) is ~1.5 ms per layer, 35 ms per step.
+   - Step time from the rates: K2 ≈ 512 / 6,250 = 82 ms; K2S5 ≈ 512 / 3,785 = 135 ms.
+   - **Tried: drop the fp32 O′ block** that `_p1` writes and `_p2` reads (1 GiB each way per layer at 512 rows). This is gdn98u `_p1u` / `_p2u`: pass 2 recomputes its block from the old codes.
+     - Result: **slower** (5.28 vs 4.81 ms; 128 rows: 1.30 vs 1.20).
+     - It is also **not bitwise**: aux differs on 64 bytes of 47M from step 2 on. Codes, o and queue are equal.
+     - So it is **off** (`E98U_NOX=0` default). The kernel is latency / compute bound, not bandwidth bound.
+   - num_warps sweep at 512 rows (v4): 2 → 4.38 ms, **4 → 4.81 ms** (accepted), 8 → 5.76, 16 → 6.83. NW 2 would save ~10 ms per step (~8 %). It is untested for acceptance (reduction order may change), so it was not switched.
+   - Files: results/exec_19/gs15/test19/*.json.
+4. **What still separates the arms from 10K tok/s** (512 rows, 1–4K context):
+   - **State arms:**
+     - The codec kernel costs ~4.8 ms per layer against a ~0.25 ms bandwidth floor (9 MB × 512 rows read + write ≈ 9.4 GB per step, ~5 ms per step).
+     - A redesign is needed: one program per (row, head) holding the whole 128×128 tile in shared memory (v1 / v3 spilled registers on sm_120). The per-block recomputation of `A p_j` / `fp8` over the 8 queue entries is done 4x (once per column block) today.
+     - Expected gain: up to ~100 ms per step, which would put the state arms above the KV arms as planned.
+   - **KV arms (fp32 state):**
+     - The fp32 GDN state is 35 ms per step at 512 rows, about 15K tok/s on its own, and it is bandwidth bound.
+     - Attention grows with context (~8 ms per layer at 8K × 512).
+     - R / K are capped at MF 352 / 416 by the per-row Tmax KV arena, so paged KV is needed to reach 512 rows.
+   - **Prefill:** one item at a time, with HF's torch chunk-GDN fallback and torch causal-conv fallback (flash-linear-attention / causal_conv1d missing in the container). It takes 0.07 s per item for KV arms and **0.2 s per item for state arms** (512 prompts: 34 s vs 101–104 s). Not built in this call: batched / chunked GDN prefill.
+5. **Acceptance (D-081): running, no result yet.** All parts run on engine98u with the default kernel (v4, NW 4, NOX off), queued after the benches:
+   - (a) KV: test14 known U2 / U4, 2 items × 700 (GPU 4).
+   - (a) state: test15 known S5 / K2S5 / K3S5, check=True, 2 items × 512 (GPU 5).
+   - (b) acc13 new U2 / U4 (GPU 4), against exec_14's fake-g128 reference (engine98j: 99.04 / 99.16 %).
+   - (b) acc15 new S5 / K2S5 (GPU 6), against exec_15's engine98j reference (engine98k: 98.47 / 98.13 %).
+   - (c) run98u short200 items 0–99, cap 8,192: S5 / K2S5 / K3S5 (GPU 7) and R / K2 / K (GPU 2). Score these against the vLLM fake rows x17/prod/<arm>_short200.jsonl truncated at 8,192 (same items). The scorer is not written yet; score98v.py's pairing applies.
+   - Expectation: storage and kernels are engine98t's (KV, accepted bitwise in exec_16) and engine98k's (state, accepted in exec_15) unchanged, so (a) and (b) should reproduce those numbers. That is not verified until the jobs end.
+6. **Profile of one 512-row step per arm type:** queued on GPU 1 after the S5 bench. prof16 via t98u for U2 (fp32 state) and S2 (= U4 + S2_GGA_PW) at MF 512, L0 4,096: graph-on step table → x19/prof, CUDA op tables → x19/op/op_u_{U2,S2}_m512.txt. **Not measured yet.** The per-layer numbers in item 3 are from test19 and exec_16.
+
+### Hand-over (gs15 aqrl_main; outputs /SSD/actquant_rloop/E-0098/x19/; `bash code/x19.sh pull` → results/exec_19/gs15/)
+| run id | GPU | parts (sequential) | ETA from 12-13 launch |
+|---|---|---|---|
+| E-0098-x19-g4 | 4 | bench R (20 min) → known U2 U4 → tf U2 U4 | ~50 min |
+| E-0098-x19-g5 | 5 | bench K → sknown S5 K2S5 K3S5 | ~40 min |
+| E-0098-x19-g6 | 6 | bench K2 → tf S5 K2S5 | ~45 min |
+| E-0098-x19-g7 | 7 | bench K3S5 → m8k S5 K2S5 K3S5 | ~1.5 h |
+| E-0098-x19-g1 | 1 | bench S5 → prof / op U2 S2 at MF 512 | ~35 min |
+| E-0098-x19-g2 | 2 | bench K2S5 → m8k R K2 K | ~1.3 h |
+- Bench table: `python code/bench98t.py table results/exec_19/gs15/bench` (engine label dir `u`).
+- Acceptance outputs:
+  - x19/known/*.json, x19/sknown/known_<arm>.json (read with `python3 code/sum15.py`);
+  - x19/acc/new_U*.json, x19/acc_s/new_<arm>.json;
+  - x19/m8k/<arm>.jsonl.
+- Each chain writes its end line to the gs15 copy of jobs.jsonl.
+
+### How to run
+```
+bash code/x19.sh push
+bash code/x19.sh run <rid> <gpu> "python \$E98C/run98u.py --row <R|K|K2|S5|K3S5|K2S5|Sb> --out <dir> --items <f1,f2,..> --n 512 --cap 16384 [--window 1200] [--no-rows]"
+```
+- MF: E93_MF (default 512). The runner lowers it automatically (multiple of 32) when the rows do not fit.
+- Acceptance: `bash \$E98C/accept19.sh <out> known:U2 sknown:S5 tfkv:U2 tfs:S5 m8k:S5 ...`.
+- Kernel test / bench: `python \$E98C/test19.py /SSD/actquant_rloop/E-0098/x15/ab/first.pt <out.json> <rows> <num_warps>`.
+- Switches:
+  - E98U_NOX=1: no-O′ kernels, slower, not accepted;
+  - E98K_NW: fused codec num_warps (4 accepted);
+  - all E98T_* and E98K_* switches as before.
+- gs15 note: `/SSD/actquant_rloop/work` is root-owned. A new code dir must be created through `docker exec aqrl_main` (done for e98u_code, 777).
+
+### Files (new, code/)
+engine98u.py, run98u.py, gdn98u.py (`_p1u` / `_p2u`, opt-in), t98u.py, test19.py, accept19.sh, x19.sh, job19.sh, env_x19.sh.
+
+### Next call
+1. Pull, then read: the bench table, acceptance (a) / (b) / (c), and the op tables of the 512-row step.
+2. The state-arm floor is the codec kernel. Write a v5 `_step` with:
+   - one program per (row, head);
+   - the 128×128 tile in shared memory;
+   - the queue terms `A p_j` and fp8 computed once per head, not once per column block.
+   
+   Accept it with test19 (bitwise vs v4, or the codec oracle) and test15 known. Target: ≤ 1.5 ms per layer at 512 rows, which puts S5 / K2S5 above K2.
+3. Then: NW 2 acceptance (cheap, ~8 %); batched prefill for state arms (0.2 s per item); paged KV for R / K at 512 rows.
+
+## Calls (exec_19)
+- 2026-12-13 exec_19:
+  - Built engine98u and its runner, kernels and tests (new files only).
+  - gs15 runs:
+    - E-0098-x19-smoke-{S5,K2S5}: failed, empty --items.
+    - -smoke2-{S5,K2S5}, -test19, -test19nw: done.
+    - -g1, -g2, -g4, -g5, -g6, -g7: running.
+  - Changed: code/ (new files), jobs.jsonl, report.md, results/exec_19/.
+  - Outside the project: gs15 /SSD/actquant_rloop/work/e98u_code (code copy), /SSD/actquant_rloop/E-0098/x19 (outputs).
+
+## Cleanup (exec_19)
+- Nothing deleted. x19/smoke and x19/test19 are small. e98u_code must stay: the running chains import it.
+- The rsync push reports "failed to set times" on the root-owned dir (exit 23). The files are copied.

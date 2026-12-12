@@ -65,6 +65,20 @@ def math_bin(c):
     return '<4K' if n < 4096 else '4-8K' if n < 8192 else '8-16K'
 
 
+def zebra_rows(d):
+    """run108z + score108z rows: correct = cell_acc (primary), value = whole puzzle right; L = prompt + own generated length (<= cap); size = 'r*c'."""
+    R = {}
+    for l in open(f'{d}/zebra_scores.jsonl'):
+        r = json.loads(l); R.setdefault(r['arm'], {})[r['id']] = dict(correct=r['cell_acc'], value=r['value'], parsed=r['parsed'], stopped=not r['hit_cap'],
+                                                                      L=r['n_in'] + min(r['n_gen'], CAP), n_gen=min(r['n_gen'], CAP), size=r['size'], preempted=r['preempted'])
+    return R
+
+
+def zebra_size(s):
+    r, c = (int(t) for t in s.split('*')); n = r * c
+    return 'size<=12' if n <= 12 else 'size 13-20' if n <= 20 else 'size 21-25' if n <= 25 else 'size>=26'
+
+
 def ruler_rows(d):
     R = {}
     for l in open(f'{d}/scores.jsonl'):
@@ -141,7 +155,7 @@ def fig(bench, res, fn):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--math', default=''); ap.add_argument('--ruler', default=''); ap.add_argument('--out', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--math', default=''); ap.add_argument('--ruler', default=''); ap.add_argument('--helmet', default=''); ap.add_argument('--chainlog', default=''); ap.add_argument('--zebra', default=''); ap.add_argument('--out', required=True)
     ap.add_argument('--arms', default=','.join(ARMS)); ap.add_argument('--tag', default=''); a = ap.parse_args()
     arms = a.arms.split(','); os.makedirs(a.out, exist_ok=True); out, txt = {}, []
     if a.math:
@@ -162,6 +176,54 @@ def main():
             for b in ('8K', '16K', '32K'):
                 L.append(f'| {t} @ {b} | ' + ' | '.join((lambda v: f'{np.mean(v):.2f} ({len(v)})' if v else '-')(T[(t, b, x)]) for x in arms if x in R) + ' |')
         txt.append('\n'.join(L)); fig('RULER', res, f'{a.out}/fig_ruler{a.tag}.png')
+    if a.zebra:
+        R = zebra_rows(a.zebra); A0 = R['A0']; arms_z = [x for x in arms if x in R]
+        res = analyse(R, arms, lambda k, v: math_bin(A0[k]) if k in A0 else None, ['<4K', '4-8K', '8-16K', 'cap']); out['zebra_len'] = res
+        txt.append(md('ZebraLogic cell accuracy (100 puzzles, cap 16,384; bins by A0 generated length)', res, arms_z))
+        res2 = analyse(R, arms, lambda k, v: zebra_size(A0[k]['size']) if k in A0 else None, ['size<=12', 'size 13-20', 'size 21-25', 'size>=26']); out['zebra_size'] = res2
+        txt.append(md('ZebraLogic cell accuracy (bins by puzzle size = rows x columns)', res2, arms_z))
+        res3 = analyse(R, arms, lambda k, v: 'all', ['all']); out['zebra_all'] = res3
+        txt.append(md('ZebraLogic cell accuracy (all puzzles)', res3, arms_z))
+        V = collections.defaultdict(list); P = collections.defaultdict(list); C_ = collections.defaultdict(list)
+        for x in arms_z:
+            for k, v in R[x].items(): V[x].append(v['value']); P[x].append(v['parsed']); C_[x].append(not v['stopped'])
+        txt.append('whole-puzzle value / parsed / hit cap (own n):\n\n| arm | n | value | parsed | hit cap |\n|---|---|---|---|---|\n' +
+                   '\n'.join(f'| {x} | {len(V[x])} | {np.mean(V[x]):.3f} | {np.mean(P[x]):.2f} | {np.mean(C_[x]):.2f} |' for x in arms_z))
+        fig('ZebraLogic (length bins)', res, f'{a.out}/fig_zebra{a.tag}.png')
+    if a.helmet:
+        R = ruler_rows(a.helmet)
+        res = analyse(R, arms, lambda k, v: v['bin'], ['16K', '32K']); out['helmet'] = res
+        txt.append(md('HELMET (11 judge-free tasks pooled, each item weight 1; bins = input length; mixed metrics: EM / NDCG@10 / accuracy / rougeL)', res, [x for x in arms if x in R]))
+        T = collections.defaultdict(list)
+        for x in arms:
+            for k, v in R.get(x, {}).items(): T[(v['task'], v['bin'], x)].append(v['correct'])
+        SMALL = ('he_msmarco', 'he_infbench_mc'); ax_ = [x for x in arms if x in R]
+        L = ['', 'HELMET per task (own n; * = small-n task: MS MARCO n 39 at 16K, InfBench-MC n 76 at 16K, read as indicative only):', '',
+             '| task @ bin | ' + ' | '.join(ax_) + ' |', '|---|' + '---|' * len(ax_)]
+        for t in sorted({k[0] for k in T}):
+            for b in ('16K', '32K'):
+                L.append(f"| {t}{'*' if t in SMALL else ''} @ {b} | " + ' | '.join((lambda v: f'{np.mean(v):.3f} ({len(v)})' if v else '-')(T[(t, b, x)]) for x in ax_) + ' |')
+        # pooled without the two small-n tasks
+        R2 = {x: {k: v for k, v in R[x].items() if v['task'] not in SMALL} for x in ax_}
+        res2 = analyse(R2, arms, lambda k, v: v['bin'], ['16K', '32K']); out['helmet_no_small'] = res2
+        L += ['', md('HELMET pooled without the small-n tasks (MS MARCO, InfBench-MC)', res2, ax_)]
+        txt.append('\n'.join(L)); fig('HELMET', res, f'{a.out}/fig_helmet{a.tag}.png')
+    if a.chainlog and os.path.exists(a.chainlog):
+        st, dn = {}, {}
+        for l in open(a.chainlog):
+            p = l.split()
+            if len(p) == 4 and p[0] == 'ARM': st[(p[1], p[2])] = int(p[3])
+            if len(p) == 4 and p[0] == 'ARMDONE': dn[(p[1], p[2])] = int(p[3])
+        import time as _t
+        L = ['', 'HELMET chain wall time per arm and length (min):', '', '| arm | 16k | 32k |', '|---|---|---|']
+        for x in ARMS: L.append(f'| {x} | ' + ' | '.join((f'{(dn[(x, l)] - st[(x, l)]) / 60:.1f}' if (x, l) in dn else ('running' if (x, l) in st else '-')) for l in ('16k', '32k')) + ' |')
+        done = [dn[k] - st[k] for k in dn]; n_left = 14 - len(dn)
+        if done and n_left:
+            per = {l: [dn[k] - st[k] for k in dn if k[1] == l] for l in ('16k', '32k')}
+            rem = sum((np.mean(per[l]) if per[l] else (np.mean(per['16k']) * 2.2 if per['16k'] else 0)) for l in ('16k', '32k') for x in ARMS if (x, l) not in dn)
+            L.append(f"\nexpected end of the chain: {_t.strftime('%Y-%m-%d %H:%M', _t.localtime(max(list(st.values()) + list(dn.values())) + rem))} (latest event + mean time of finished runs of the same length; 32k before any finished = 2.2 x 16k)")
+        elif not n_left: L.append('\nchain finished: ' + _t.strftime('%Y-%m-%d %H:%M', _t.localtime(max(dn.values()))))
+        txt.append('\n'.join(L))
     open(f'{a.out}/joint108{a.tag}.md', 'w').write('\n\n'.join(txt) + '\n'); json.dump(out, open(f'{a.out}/joint108{a.tag}.json', 'w'), indent=1, default=str)
     print('\n\n'.join(txt))
 

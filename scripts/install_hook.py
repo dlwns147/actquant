@@ -75,11 +75,12 @@ def cron(undo=False, quiet=False):
 
 
 def no_push(path: Path) -> None:
-    """Agent push notifications off: many unattended sessions on one account would notify the user on every end."""
+    """Agent push and input-needed notifications off: many unattended sessions on one account would notify the user on every end."""
     try:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
-        if s.get("agentPushNotifEnabled") is not False:
-            s["agentPushNotifEnabled"] = False
+        keys = ("agentPushNotifEnabled", "inputNeededNotifEnabled")   # session-end pushes, "waiting for input" alerts
+        if any(s.get(k) is not False for k in keys):
+            s.update({k: False for k in keys})
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
     except (OSError, ValueError):

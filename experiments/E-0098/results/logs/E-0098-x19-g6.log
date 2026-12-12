@@ -1,0 +1,18 @@
+START 1797095350 163f1ef530de GPUS=6
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 253.34it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:01, 256.37it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 255.37it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 251.22it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 248.41it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:01, 247.00it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:00, 247.04it/s]Loading weights:  50%|████▉     | 211/426 [00:00<00:00, 245.72it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 256.43it/s]Loading weights:  62%|██████▏   | 266/426 [00:01<00:00, 255.82it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 253.04it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 255.06it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 254.38it/s]Loading weights:  89%|████████▉ | 379/426 [00:01<00:00, 274.04it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 265.42it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 252.97it/s]
+[p98u-K2] kvg 128 kv U2 state None MF 512 (asked 512) B 512 Tmax 18432 per_row 140.2 MiB scratch 0.00 GiB free 84.7 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 34s calls 1 live 512 pool 0 tok 1024 rate 30 tok/s prefill 512 (34s) tiers {512: 1} peak 81.3 GiB
+[e98t] 65s calls 368 live 512 pool 0 tok 188928 rate 6253 tok/s prefill 512 (34s) tiers {512: 368} peak 81.3 GiB
+[e98t] 95s calls 714 live 511 pool 0 tok 365851 rate 5882 tok/s prefill 512 (34s) tiers {512: 714} peak 81.3 GiB
+[e98t] 125s calls 1056 live 508 pool 0 tok 540519 rate 5807 tok/s prefill 512 (34s) tiers {512: 1056} peak 81.3 GiB
+[e98t] 155s calls 1381 live 503 pool 0 tok 704804 rate 5464 tok/s prefill 512 (34s) tiers {512: 1381} peak 81.3 GiB
+[e98t] 185s calls 1705 live 493 pool 0 tok 866493 rate 5389 tok/s prefill 512 (34s) tiers {512: 1705} peak 81.3 GiB
+[e98t] 215s calls 2016 live 483 pool 0 tok 1018830 rate 5078 tok/s prefill 512 (34s) tiers {512: 2016} peak 81.3 GiB
+[e98t] 245s calls 2329 live 478 pool 0 tok 1169395 rate 5013 tok/s prefill 512 (34s) tiers {512: 2329} peak 81.3 GiB
+[e98t] 275s calls 2629 live 471 pool 0 tok 1311762 rate 4741 tok/s prefill 512 (34s) tiers {512: 2629} peak 81.3 GiB
+[e98t] 305s calls 2929 live 464 pool 0 tok 1452069 rate 4671 tok/s prefill 512 (34s) tiers {512: 2929} peak 81.3 GiB

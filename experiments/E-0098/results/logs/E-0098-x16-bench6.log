@@ -11,3 +11,86 @@ START 1797088917 163f1ef530de GPUS=6
 [e98t] 94s calls 714 live 511 pool 0 tok 365851 rate 5878 tok/s prefill 512 (34s) tiers {512: 714} peak 81.3 GiB
 [e98t] 124s calls 1055 live 508 pool 0 tok 540011 rate 5794 tok/s prefill 512 (34s) tiers {512: 1055} peak 81.3 GiB
 [e98t] 155s calls 1380 live 504 pool 0 tok 704301 rate 5461 tok/s prefill 512 (34s) tiers {512: 1380} peak 81.3 GiB
+[e98t] 185s calls 1705 live 493 pool 0 tok 866493 rate 5391 tok/s prefill 512 (34s) tiers {512: 1705} peak 81.3 GiB
+[e98t] 215s calls 2016 live 483 pool 0 tok 1018830 rate 5074 tok/s prefill 512 (34s) tiers {512: 2016} peak 81.3 GiB
+[e98t] 245s calls 2329 live 478 pool 0 tok 1169395 rate 5008 tok/s prefill 512 (34s) tiers {512: 2329} peak 81.3 GiB
+[e98t] 275s calls 2629 live 471 pool 0 tok 1311762 rate 4731 tok/s prefill 512 (34s) tiers {512: 2629} peak 81.3 GiB
+[e98t] 305s calls 2929 live 464 pool 0 tok 1452069 rate 4662 tok/s prefill 512 (34s) tiers {512: 2929} peak 81.3 GiB
+[e98t] 335s calls 3226 live 460 pool 0 tok 1589217 rate 4557 tok/s prefill 512 (34s) tiers {512: 3226} peak 81.3 GiB
+[e98t] 365s calls 3514 live 454 pool 0 tok 1720487 rate 4373 tok/s prefill 512 (34s) tiers {512: 3514} peak 81.3 GiB
+[e98t] 395s calls 3797 live 449 pool 0 tok 1848289 rate 4247 tok/s prefill 512 (34s) tiers {512: 3797} peak 81.3 GiB
+[e98t] 425s calls 4080 live 444 pool 0 tok 1974869 rate 4210 tok/s prefill 512 (34s) tiers {512: 4080} peak 81.3 GiB
+[e98t] 455s calls 4359 live 440 pool 0 tok 2098209 rate 4104 tok/s prefill 512 (34s) tiers {512: 4359} peak 81.3 GiB
+[e98t] 485s calls 4635 live 429 pool 0 tok 2217993 rate 3982 tok/s prefill 512 (34s) tiers {512: 4635} peak 81.3 GiB
+[e98t] 515s calls 4908 live 420 pool 0 tok 2333675 rate 3849 tok/s prefill 512 (34s) tiers {512: 4908} peak 81.3 GiB
+[e98t] 545s calls 5179 live 411 pool 0 tok 2445911 rate 3735 tok/s prefill 512 (34s) tiers {512: 5179} peak 81.3 GiB
+[e98t] 576s calls 5446 live 404 pool 0 tok 2554985 rate 3627 tok/s prefill 512 (34s) tiers {512: 5446} peak 81.3 GiB
+[e98t] 606s calls 5713 live 397 pool 0 tok 2661734 rate 3549 tok/s prefill 512 (34s) tiers {512: 5713} peak 81.3 GiB
+[e98t] 636s calls 5978 live 391 pool 0 tok 2766340 rate 3479 tok/s prefill 512 (34s) tiers {512: 5978} peak 81.3 GiB
+[e98t] 666s calls 6242 live 385 pool 0 tok 2868859 rate 3406 tok/s prefill 512 (34s) tiers {512: 6242} peak 81.3 GiB
+[e98t] 696s calls 6503 live 379 pool 0 tok 2968682 rate 3326 tok/s prefill 512 (34s) tiers {512: 6503} peak 81.3 GiB
+[e98t] 726s calls 6762 live 372 pool 0 tok 3066272 rate 3248 tok/s prefill 512 (34s) tiers {512: 6762} peak 81.3 GiB
+[e98t] 756s calls 7021 live 363 pool 0 tok 3161597 rate 3168 tok/s prefill 512 (34s) tiers {512: 7021} peak 81.3 GiB
+[e98t] 786s calls 7279 live 360 pool 0 tok 3254727 rate 3097 tok/s prefill 512 (34s) tiers {512: 7279} peak 81.3 GiB
+[e98t] 816s calls 7535 live 353 pool 0 tok 3345710 rate 3023 tok/s prefill 512 (34s) tiers {512: 7535} peak 81.3 GiB
+[e98t] 846s calls 7789 live 348 pool 0 tok 3434718 rate 2966 tok/s prefill 512 (34s) tiers {512: 7789} peak 81.3 GiB
+[e98t] 876s calls 8042 live 344 pool 0 tok 3522205 rate 2914 tok/s prefill 512 (34s) tiers {512: 8042} peak 81.3 GiB
+[e98t] 906s calls 8294 live 339 pool 0 tok 3608255 rate 2862 tok/s prefill 512 (34s) tiers {512: 8294} peak 81.3 GiB
+[e98t] 936s calls 8544 live 333 pool 0 tok 3692119 rate 2795 tok/s prefill 512 (34s) tiers {512: 8544} peak 81.3 GiB
+[e98t] 966s calls 8794 live 326 pool 0 tok 3774568 rate 2741 tok/s prefill 512 (34s) tiers {512: 8794} peak 81.3 GiB
+[e98t] 996s calls 9043 live 321 pool 0 tok 3855374 rate 2692 tok/s prefill 512 (34s) tiers {512: 9043} peak 81.3 GiB
+[e98t] 1026s calls 9292 live 316 pool 0 tok 3934933 rate 2645 tok/s prefill 512 (34s) tiers {512: 9292} peak 81.3 GiB
+[e98t] 1056s calls 9540 live 312 pool 0 tok 4012780 rate 2588 tok/s prefill 512 (34s) tiers {512: 9540} peak 81.3 GiB
+[e98t] 1087s calls 9788 live 308 pool 0 tok 4089651 rate 2552 tok/s prefill 512 (34s) tiers {512: 9788} peak 81.3 GiB
+[e98t] 1117s calls 10034 live 305 pool 0 tok 4165082 rate 2510 tok/s prefill 512 (34s) tiers {512: 10034} peak 81.3 GiB
+[e98t] 1147s calls 10279 live 303 pool 0 tok 4239577 rate 2477 tok/s prefill 512 (34s) tiers {512: 10279} peak 81.3 GiB
+[e98t] 1177s calls 10522 live 300 pool 0 tok 4312783 rate 2439 tok/s prefill 512 (34s) tiers {512: 10522} peak 81.3 GiB
+[p98t-K2] finished 1200s 4368713 tok 3640 tok/s B 512 peak 81.3 GiB
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 266.59it/s]Loading weights:  13%|█▎        | 54/426 [00:00<00:01, 241.67it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:01, 248.13it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 240.68it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 236.06it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:01, 240.23it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 245.78it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 242.89it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 246.96it/s]Loading weights:  62%|██████▏   | 265/426 [00:01<00:00, 243.61it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 247.20it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 245.50it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 245.45it/s]Loading weights:  87%|████████▋ | 371/426 [00:01<00:00, 245.79it/s]Loading weights:  94%|█████████▎| 399/426 [00:01<00:00, 249.07it/s]Loading weights: 100%|█████████▉| 424/426 [00:01<00:00, 245.39it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 245.97it/s]
+[p98t-K2] kvg 128 kv U2 state None MF 128 B 128 Tmax 18432 per_row 140 MiB free 84.7 GiB graph True conf {'ATT': 'j', 'HOST': False, 'MF': 128, 'kvg': 128, 'k': False, 'NW': 8, 'BT': 64, 'VEC': True} ready 7s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 30s calls 545 live 128 pool 384 tok 69888 rate 2327 tok/s prefill 128 (9s) tiers {128: 545} peak 27.6 GiB
+[e98t] 60s calls 1175 live 128 pool 384 tok 150528 rate 2688 tok/s prefill 128 (9s) tiers {128: 1175} peak 27.6 GiB
+[e98t] 90s calls 1683 live 128 pool 384 tok 215552 rate 2163 tok/s prefill 128 (9s) tiers {128: 1683} peak 27.6 GiB
+[e98t] 120s calls 2115 live 128 pool 383 tok 270849 rate 1842 tok/s prefill 129 (9s) tiers {128: 2115} peak 27.6 GiB
+[e98t] 150s calls 2510 live 128 pool 382 tok 321410 rate 1683 tok/s prefill 130 (10s) tiers {128: 2510} peak 27.6 GiB
+[e98t] 180s calls 2870 live 128 pool 379 tok 367493 rate 1533 tok/s prefill 133 (10s) tiers {128: 2870} peak 27.6 GiB
+[e98t] 210s calls 3208 live 128 pool 378 tok 410758 rate 1441 tok/s prefill 134 (10s) tiers {128: 3208} peak 27.6 GiB
+[e98t] 240s calls 3525 live 128 pool 377 tok 451335 rate 1349 tok/s prefill 135 (10s) tiers {128: 3525} peak 27.6 GiB
+[e98t] 270s calls 3823 live 128 pool 371 tok 489485 rate 1268 tok/s prefill 141 (10s) tiers {128: 3823} peak 27.6 GiB
+[e98t] 301s calls 4115 live 128 pool 369 tok 526863 rate 1242 tok/s prefill 143 (10s) tiers {128: 4115} peak 27.6 GiB
+[e98t] 331s calls 4396 live 128 pool 368 tok 562832 rate 1196 tok/s prefill 144 (10s) tiers {128: 4396} peak 27.6 GiB
+[e98t] 361s calls 4665 live 128 pool 368 tok 597264 rate 1147 tok/s prefill 144 (10s) tiers {128: 4665} peak 27.6 GiB
+[e98t] 391s calls 4921 live 128 pool 368 tok 630032 rate 1089 tok/s prefill 144 (10s) tiers {128: 4921} peak 27.6 GiB
+[e98t] 421s calls 5167 live 128 pool 368 tok 661520 rate 1047 tok/s prefill 144 (10s) tiers {128: 5167} peak 27.6 GiB
+[e98t] 451s calls 5405 live 128 pool 367 tok 691985 rate 1014 tok/s prefill 145 (11s) tiers {128: 5405} peak 27.6 GiB
+[e98t] 481s calls 5637 live 128 pool 367 tok 721681 rate 986 tok/s prefill 145 (11s) tiers {128: 5637} peak 27.6 GiB
+[e98t] 511s calls 5860 live 128 pool 364 tok 750228 rate 948 tok/s prefill 148 (11s) tiers {128: 5860} peak 27.6 GiB
+[e98t] 541s calls 6080 live 128 pool 364 tok 778388 rate 934 tok/s prefill 148 (11s) tiers {128: 6080} peak 27.6 GiB
+[e98t] 571s calls 6294 live 128 pool 361 tok 805783 rate 913 tok/s prefill 151 (11s) tiers {128: 6294} peak 27.6 GiB
+[e98t] 601s calls 6506 live 128 pool 361 tok 832919 rate 902 tok/s prefill 151 (11s) tiers {128: 6506} peak 27.6 GiB
+[e98t] 631s calls 6713 live 128 pool 359 tok 859417 rate 881 tok/s prefill 153 (11s) tiers {128: 6713} peak 27.6 GiB
+[e98t] 661s calls 6916 live 128 pool 353 tok 885407 rate 866 tok/s prefill 159 (12s) tiers {128: 6916} peak 27.6 GiB
+[e98t] 691s calls 7121 live 128 pool 353 tok 911647 rate 873 tok/s prefill 159 (12s) tiers {128: 7121} peak 27.6 GiB
+[e98t] 721s calls 7322 live 128 pool 352 tok 937376 rate 856 tok/s prefill 160 (12s) tiers {128: 7322} peak 27.6 GiB
+[e98t] 752s calls 7519 live 128 pool 352 tok 962592 rate 838 tok/s prefill 160 (12s) tiers {128: 7519} peak 27.6 GiB
+[e98t] 782s calls 7712 live 128 pool 350 tok 987298 rate 822 tok/s prefill 162 (12s) tiers {128: 7712} peak 27.6 GiB
+[e98t] 812s calls 7903 live 128 pool 348 tok 1011748 rate 811 tok/s prefill 164 (12s) tiers {128: 7903} peak 27.6 GiB
+[e98t] 842s calls 8091 live 128 pool 345 tok 1035815 rate 802 tok/s prefill 167 (12s) tiers {128: 8091} peak 27.6 GiB
+[e98t] 872s calls 8278 live 128 pool 343 tok 1059753 rate 797 tok/s prefill 169 (12s) tiers {128: 8278} peak 27.6 GiB
+[e98t] 902s calls 8464 live 128 pool 343 tok 1083561 rate 793 tok/s prefill 169 (12s) tiers {128: 8464} peak 27.6 GiB
+[e98t] 932s calls 8647 live 128 pool 343 tok 1106985 rate 777 tok/s prefill 169 (12s) tiers {128: 8647} peak 27.6 GiB
+[e98t] 962s calls 8826 live 128 pool 343 tok 1129897 rate 761 tok/s prefill 169 (12s) tiers {128: 8826} peak 27.6 GiB
+[e98t] 992s calls 9000 live 128 pool 343 tok 1152169 rate 742 tok/s prefill 169 (12s) tiers {128: 9000} peak 27.6 GiB
+[e98t] 1022s calls 9171 live 128 pool 343 tok 1174057 rate 726 tok/s prefill 169 (12s) tiers {128: 9171} peak 27.6 GiB
+[e98t] 1052s calls 9340 live 128 pool 343 tok 1195689 rate 717 tok/s prefill 169 (12s) tiers {128: 9340} peak 27.6 GiB
+[e98t] 1082s calls 9505 live 128 pool 343 tok 1216809 rate 704 tok/s prefill 169 (12s) tiers {128: 9505} peak 27.6 GiB
+[e98t] 1112s calls 9668 live 128 pool 343 tok 1237673 rate 693 tok/s prefill 169 (12s) tiers {128: 9668} peak 27.6 GiB
+[e98t] 1143s calls 9828 live 128 pool 343 tok 1258153 rate 681 tok/s prefill 169 (12s) tiers {128: 9828} peak 27.6 GiB
+[e98t] 1173s calls 9985 live 128 pool 342 tok 1278250 rate 668 tok/s prefill 170 (12s) tiers {128: 9985} peak 27.6 GiB
+[p98t-K2] finished 1200s 1296429 tok 1080 tok/s B 128 peak 27.6 GiB
+EXIT 0 1797091345

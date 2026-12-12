@@ -11,13 +11,13 @@ ARMS = ['A0', 'R', 'K', 'K2', 'S5', 'K3S5', 'K2S5']
 
 def score_dir(d, gold=False):
     out, items, gl = [], {}, {}
-    for fn in sorted(glob.glob(f'{d}/ru_*/*.jsonl')):
+    for fn in sorted(glob.glob(f'{d}/ru_*/*.jsonl') + glob.glob(f'{d}/he_*/*.jsonl')):
         if os.path.basename(fn).startswith('timing'): continue
         cell = os.path.basename(os.path.dirname(fn))
-        if cell not in items: items[cell] = {x['id']: x for x in json.load(open(C.item_file(cell)))}
+        if cell not in items: fi = C.item_file(cell); fi = fi if os.path.exists(fi) else f'/SSD/actquant_rloop/E-0108/items_extra/{cell}.json'; items[cell] = {x['id']: x for x in json.load(open(fi))}
         for l in open(fn):
             r = json.loads(l); x = items[cell][r['id']]
-            s = C.score(cell, x, r['text'])['value']
+            sc = C.score(cell, x, r['text']); s = sc['value'] if isinstance(sc, dict) and 'value' in sc else sc
             out.append(dict(cell=cell, arm=r['arm'], id=r['id'], doc=r['doc'], score=s, n_in=r['n_in'], n_in_e106=r.get('n_in_e106'), n_gen=r['n_gen'],
                             hit_cap=r['hit_cap'], preempted=r['preempted']))
             if gold and (cell, r['id']) not in gl:

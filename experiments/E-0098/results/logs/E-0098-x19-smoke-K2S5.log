@@ -1,0 +1,6 @@
+START 1797095284 163f1ef530de GPUS=2
+usage: run98u.py [-h] --row ROW --out OUT [--items ITEMS] [--n N] [--cap CAP]
+                 [--window WINDOW] [--name NAME] [--B B] [--no-rows]
+                 [--no-graph]
+run98u.py: error: argument --items: expected one argument
+EXIT 2 1797095289

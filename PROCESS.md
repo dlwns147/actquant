@@ -222,7 +222,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **cleanup**: `bash process/site_cleanup.sh` when the project has one (templates/site_cleanup.example.sh: our
      temporary files, caches, copies of closed experiments on other servers, task-only downloads); record the freed
      space in the check line. Storage over 90% of a disk or quota is handled before anything else is started.
-   - `python scripts/issue.py list`; `git -C <template clone> pull` -> newer than `Kit:`? follow the clone's UPGRADING.md.
+   - `python scripts/issue.py list`; `git -C <template clone> pull && python3 <template clone>/scripts/install_hook.py --no-push-only` (user
+     notification settings off, applied without a restart) -> newer than `Kit:`? follow the clone's UPGRADING.md.
    - `python scripts/history.py` (it also prints the model spend of the last 24 h from scripts/cost.py — Claude calls by role, the PI
      session's own spend, Codex fresh / cached tokens by role and the Codex plan window with its rise per hour, $ per
      claim adopted and per experiment closed — and appends it to process/spend.jsonl: put it in the check line; a role
