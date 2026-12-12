@@ -26,7 +26,9 @@ from pathlib import Path
 
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
-BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
+# git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
+OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
+BLOCK = f"\n{MARK}\nHost * !github.com !ssh.github.com\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
 
 
 def ssh_reuse(d: Path, quiet=False, undo=False):
@@ -40,7 +42,10 @@ def ssh_reuse(d: Path, quiet=False, undo=False):
             continue
         if undo:
             if MARK in t:
-                f.write_text(t.replace(BLOCK, "").replace(MARK, ""))
+                f.write_text(t.replace(BLOCK, "").replace(OLD_BLOCK, "").replace(MARK, ""))
+            continue
+        if OLD_BLOCK in t:
+            f.write_text(t.replace(OLD_BLOCK, BLOCK))
             continue
         if f.name != "config" and "Host " not in t:
             continue
