@@ -291,3 +291,5 @@ status (exec_4): **running** (5 detached acceptance jobs). Brief's generic rules
 - 2026-12-12 exec_4: wrote code/{test100g.py, test100f.py, accept100.sh, run100g.py, launch100g.sh}; submitted Slurm 1757243-47; jobs.jsonl lines; this section.
 ### Cleanup (exec_4)
 Nothing to delete; the acceptance jobs write their own outputs (kept: cited above).
+- PI 12-12 10:4x: the S / S5 / Sb stored-state oracle that OOMed in E-0100-acc-S / -S5 is covered by E-0098's x11 chain
+  on the same FastStore code: S3 (= S), S2 (= S5), Sb, 2 items x 700 tokens, 0 of 8.8e9 values differ.

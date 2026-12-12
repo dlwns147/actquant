@@ -550,3 +550,11 @@ Item 2 (chain parts `a3`, `fp`, `gdn`; test98f, same code as exec_10 except gdn9
   - gs15 /SSD/actquant_rloop/E-0098/x11: the outputs, pulled by x11.sh.
   - results/exec_11/gs15/: cited above.
 - No Slurm job, no /data-store1 file created. The unit / smoke runs ended; GPU 7 holds only the chain.
+
+## PI read of the exec_11 chain (12-12 10:4x; chain E-0098-x11-acc ended rc 1)
+- PASS: stored state == codec oracle bitwise at every step, 2 items x 700 tokens: S3, S2 (incl. PW queue) and Sb (8.8e9
+  values, 0 differ); fp and A0 at MF 64: batch (B1 / Bmax / mv / short / eager) token-identical and KV known bitwise;
+  A3 on the repacked W4 kernel: batch token-identical.
+- The rc 1 is the optional fused GDN part: patched, but every call fell back to HF (fused 0, fallback 25,176), so it was
+  never exercised; E98F_GDN stays OFF. engine98g (default settings) is ACCEPTED for fp, A0, A1/U2, A2, A3, A5, S2, S3,
+  S4 (= U2), Sb rows.
