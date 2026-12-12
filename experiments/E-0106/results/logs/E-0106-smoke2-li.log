@@ -1,0 +1,657 @@
+START 1797083725 n98 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:00, 410.93it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:00, 625.29it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 704.18it/s]Loading weights:  65%|██████▌   | 279/426 [00:00<00:00, 733.85it/s]Loading weights:  84%|████████▍ | 358/426 [00:00<00:00, 751.59it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 726.33it/s]
+[e106 A0] e98i-g32 kv U16 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 A0] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 32 tok/s peak 14.0 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 A0] ru_mk3@16k n 2 main B 2 Tmax 15872 4s 21 tok/s peak 20.3 GiB
+[e106 A0] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 10 tok/s peak 32.2 GiB
+[e106 A0] ru_mk3@64k n 2 main B 2 Tmax 64000 16s 5 tok/s peak 56.3 GiB
+[e106 A0] ru_vt@8k n 2 main B 2 Tmax 8192 2s 20 tok/s peak 45.3 GiB
+[e106 A0] ru_vt@16k n 2 main B 2 Tmax 16384 3s 11 tok/s peak 51.8 GiB
+[e106 A0] ru_vt@32k n 2 main B 2 Tmax 32768 7s 5 tok/s peak 64.1 GiB
+[e106 A0] ru_vt@64k n 2 main B 2 Tmax 65536 15s 2 tok/s peak 88.4 GiB
+[e106 A0] ru_cwe@8k n 2 main B 2 Tmax 8192 2s 39 tok/s peak 77.1 GiB
+[e106 A0] ru_cwe@16k n 2 main B 2 Tmax 16384 4s 23 tok/s peak 83.5 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                            ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 182, in prefill
+    out = super().prefill(ids)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py", line 93, in prefill
+    out = s.model(input_ids=x, past_key_values=c1, use_cache=True, logits_to_keep=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 682, in forward
+    chunked_attn_out, chunked_last_recurrent_state = torch_chunk_gated_delta_rule(
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 646, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 432, in torch_chunk_gated_delta_rule
+    new_values = torch.linalg.solve_triangular(ut_system, v_beta, upper=False, unitriangular=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 440.38 MiB is free. Including non-PyTorch memory, this process has 94.57 GiB memory in use. Of the allocated memory 92.73 GiB is allocated by PyTorch, with 34.22 MiB allocated in private pools (e.g., CUDA Graphs), and 393.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL A0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 41/426 [00:00<00:00, 398.51it/s]Loading weights:  27%|██▋       | 116/426 [00:00<00:00, 602.46it/s]Loading weights:  44%|████▍     | 189/426 [00:00<00:00, 657.66it/s]Loading weights:  61%|██████▏   | 261/426 [00:00<00:00, 679.39it/s]Loading weights:  78%|███████▊  | 332/426 [00:00<00:00, 682.15it/s]Loading weights:  96%|█████████▌| 408/426 [00:00<00:00, 704.95it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 674.19it/s]
+[e106 K4] e98i-g32 kv U4 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K4] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 33 tok/s peak 12.6 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K4] ru_mk3@16k n 2 main B 2 Tmax 15872 3s 21 tok/s peak 16.2 GiB
+[e106 K4] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 11 tok/s peak 22.8 GiB
+[e106 K4] ru_mk3@64k n 2 main B 2 Tmax 64000 15s 5 tok/s peak 36.0 GiB
+[e106 K4] ru_vt@8k n 2 main B 2 Tmax 8192 2s 20 tok/s peak 23.7 GiB
+[e106 K4] ru_vt@16k n 2 main B 2 Tmax 16384 3s 11 tok/s peak 27.4 GiB
+[e106 K4] ru_vt@32k n 2 main B 2 Tmax 32768 7s 5 tok/s peak 34.2 GiB
+[e106 K4] ru_vt@64k n 2 main B 2 Tmax 65536 15s 2 tok/s peak 47.5 GiB
+[e106 K4] ru_cwe@8k n 2 main B 2 Tmax 8192 2s 40 tok/s peak 34.8 GiB
+[e106 K4] ru_cwe@16k n 2 main B 2 Tmax 16384 4s 24 tok/s peak 38.5 GiB
+[e106 K4] ru_cwe@32k n 2 main B 2 Tmax 33280 9s 18 tok/s peak 45.5 GiB
+[e106 K4] ru_cwe@64k n 2 main B 2 Tmax 66048 16s 6 tok/s peak 58.9 GiB
+[e106 K4] ru_qa2@8k n 2 main B 2 Tmax 7680 2s 16 tok/s peak 45.9 GiB
+[e106 K4] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 49.5 GiB
+[e106 K4] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 4 tok/s peak 56.5 GiB
+[e106 K4] ru_qa2@64k n 2 main B 2 Tmax 65536 15s 3 tok/s peak 69.6 GiB
+[e106 K4] ru_mk3@32k-e99 n 2 main B 2 Tmax 31232 7s 10 tok/s peak 64.6 GiB
+[e106 K4] ru_vt@32k-e99 n 2 main B 2 Tmax 32768 7s 5 tok/s peak 67.9 GiB
+[e106 K4] ru_cwe@32k-e99 n 2 main B 2 Tmax 32768 8s 12 tok/s peak 70.8 GiB
+[e106 K4] ru_qa2@32k-e99 n 2 main B 2 Tmax 31744 6s 1 tok/s peak 73.4 GiB
+[e98i] calls 500 20s tiers {8: 1146} peak 76.7 GiB
+[e98i] calls 1000 34s tiers {8: 1646} peak 76.7 GiB
+[e106 K4] lbv2 n 2 main B 2 Tmax 33792 35s 59 tok/s peak 76.7 GiB | answer B 2 Tmax 1536 0s 39 tok/s peak 69.8 GiB
+[e106 K4] he_nq@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@16k.json), skipped
+[e106 K4] he_nq@32k n 2 main B 2 Tmax 30720 6s 2 tok/s peak 79.6 GiB
+[e106 K4] he_nq@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@64k.json), skipped
+[e106 K4] he_triviaqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@16k.json), skipped
+[e106 K4] he_triviaqa@32k n 2 main B 2 Tmax 31232 6s 1 tok/s peak 82.6 GiB
+[e106 K4] he_triviaqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@64k.json), skipped
+[e106 K4] he_hotpotqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@16k.json), skipped
+[e106 K4] he_hotpotqa@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 84.3 GiB
+[e106 K4] he_hotpotqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@64k.json), skipped
+[e106 K4] he_popqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@16k.json), skipped
+[e106 K4] he_popqa@32k n 2 main B 2 Tmax 22016 4s 1 tok/s peak 85.1 GiB
+[e106 K4] he_popqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@64k.json), skipped
+[e106 K4] he_msmarco@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@16k.json), skipped
+[e106 K4] he_msmarco@32k n 2 main B 2 Tmax 31232 12s 35 tok/s peak 90.0 GiB
+[e106 K4] he_msmarco@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@64k.json), skipped
+[e106 K4] he_trec_coarse@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@16k.json), skipped
+[e106 K4] he_trec_coarse@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 91.9 GiB
+[e106 K4] he_trec_coarse@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@64k.json), skipped
+[e106 K4] he_trec_fine@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@16k.json), skipped
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                            ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 182, in prefill
+    out = super().prefill(ids)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py", line 93, in prefill
+    out = s.model(input_ids=x, past_key_values=c1, use_cache=True, logits_to_keep=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 682, in forward
+    chunked_attn_out, chunked_last_recurrent_state = torch_chunk_gated_delta_rule(
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 646, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 447, in torch_chunk_gated_delta_rule
+    core_attn_out = torch.zeros_like(new_values)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 454.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 132.38 MiB is free. Including non-PyTorch memory, this process has 94.87 GiB memory in use. Of the allocated memory 92.72 GiB is allocated by PyTorch, with 17.81 MiB allocated in private pools (e.g., CUDA Graphs), and 574.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL K4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:01, 351.43it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:00, 608.91it/s]Loading weights:  45%|████▌     | 193/426 [00:00<00:00, 663.85it/s]Loading weights:  64%|██████▍   | 272/426 [00:00<00:00, 708.91it/s]Loading weights:  81%|████████  | 346/426 [00:00<00:00, 710.81it/s]Loading weights:  99%|█████████▉| 423/426 [00:00<00:00, 725.77it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 689.71it/s]
+[e106 K3] e98i-g32 kv U3 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K3] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 34 tok/s peak 12.5 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K3] ru_mk3@16k n 2 main B 2 Tmax 15872 3s 22 tok/s peak 15.8 GiB
+[e106 K3] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 11 tok/s peak 21.9 GiB
+[e106 K3] ru_mk3@64k n 2 main B 2 Tmax 64000 15s 5 tok/s peak 34.1 GiB
+[e106 K3] ru_vt@8k n 2 main B 2 Tmax 8192 2s 20 tok/s peak 21.7 GiB
+[e106 K3] ru_vt@16k n 2 main B 2 Tmax 16384 3s 11 tok/s peak 25.1 GiB
+[e106 K3] ru_vt@32k n 2 main B 2 Tmax 32768 7s 5 tok/s peak 31.5 GiB
+[e106 K3] ru_vt@64k n 2 main B 2 Tmax 65536 15s 2 tok/s peak 43.8 GiB
+[e106 K3] ru_cwe@8k n 2 main B 2 Tmax 8192 2s 42 tok/s peak 31.0 GiB
+[e106 K3] ru_cwe@16k n 2 main B 2 Tmax 16384 4s 24 tok/s peak 34.4 GiB
+[e106 K3] ru_cwe@32k n 2 main B 2 Tmax 33280 9s 19 tok/s peak 40.9 GiB
+[e106 K3] ru_cwe@64k n 2 main B 2 Tmax 66048 16s 6 tok/s peak 53.2 GiB
+[e106 K3] ru_qa2@8k n 2 main B 2 Tmax 7680 2s 16 tok/s peak 40.2 GiB
+[e106 K3] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 43.5 GiB
+[e106 K3] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 4 tok/s peak 50.0 GiB
+[e106 K3] ru_qa2@64k n 2 main B 2 Tmax 65536 15s 3 tok/s peak 62.1 GiB
+[e106 K3] ru_mk3@32k-e99 n 2 main B 2 Tmax 31232 7s 11 tok/s peak 56.6 GiB
+[e106 K3] ru_vt@32k-e99 n 2 main B 2 Tmax 32768 7s 5 tok/s peak 59.4 GiB
+[e106 K3] ru_cwe@32k-e99 n 2 main B 2 Tmax 32768 7s 12 tok/s peak 61.8 GiB
+[e106 K3] ru_qa2@32k-e99 n 2 main B 2 Tmax 31744 6s 1 tok/s peak 64.0 GiB
+[e98i] calls 500 17s tiers {8: 1151} peak 66.8 GiB
+[e98i] calls 1000 27s tiers {8: 1651} peak 66.8 GiB
+[e106 K3] lbv2 n 2 main B 2 Tmax 33792 27s 59 tok/s peak 66.8 GiB | answer B 2 Tmax 1536 0s 43 tok/s peak 59.6 GiB
+[e106 K3] he_nq@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@16k.json), skipped
+[e106 K3] he_nq@32k n 2 main B 2 Tmax 30720 6s 2 tok/s peak 69.1 GiB
+[e106 K3] he_nq@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@64k.json), skipped
+[e106 K3] he_triviaqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@16k.json), skipped
+[e106 K3] he_triviaqa@32k n 2 main B 2 Tmax 31232 6s 1 tok/s peak 71.6 GiB
+[e106 K3] he_triviaqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@64k.json), skipped
+[e106 K3] he_hotpotqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@16k.json), skipped
+[e106 K3] he_hotpotqa@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 72.9 GiB
+[e106 K3] he_hotpotqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@64k.json), skipped
+[e106 K3] he_popqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@16k.json), skipped
+[e106 K3] he_popqa@32k n 2 main B 2 Tmax 22016 4s 1 tok/s peak 73.3 GiB
+[e106 K3] he_popqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@64k.json), skipped
+[e106 K3] he_msmarco@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@16k.json), skipped
+[e106 K3] he_msmarco@32k n 2 main B 2 Tmax 31232 11s 37 tok/s peak 77.8 GiB
+[e106 K3] he_msmarco@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@64k.json), skipped
+[e106 K3] he_trec_coarse@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@16k.json), skipped
+[e106 K3] he_trec_coarse@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 79.2 GiB
+[e106 K3] he_trec_coarse@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@64k.json), skipped
+[e106 K3] he_trec_fine@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@16k.json), skipped
+[e106 K3] he_trec_fine@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 81.8 GiB
+[e106 K3] he_trec_fine@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@64k.json), skipped
+[e106 K3] he_banking77@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@16k.json), skipped
+[e106 K3] he_banking77@32k n 2 main B 2 Tmax 29696 6s 1 tok/s peak 84.1 GiB
+[e106 K3] he_banking77@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@64k.json), skipped
+[e106 K3] he_clinic150@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@16k.json), skipped
+[e106 K3] he_clinic150@32k n 2 main B 2 Tmax 29184 6s 4 tok/s peak 86.3 GiB
+[e106 K3] he_clinic150@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@64k.json), skipped
+[e106 K3] he_infbench_qa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@16k.json), skipped
+[e106 K3] he_infbench_qa@32k n 2 main B 2 Tmax 29696 6s 2 tok/s peak 88.7 GiB
+[e106 K3] he_infbench_qa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@64k.json), skipped
+[e106 K3] he_infbench_mc@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@16k.json), skipped
+[e106 K3] he_infbench_mc@32k n 2 main B 2 Tmax 30208 6s 1 tok/s peak 91.1 GiB
+[e106 K3] he_infbench_mc@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@64k.json), skipped
+[e106 K3] all done 247s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 41/426 [00:00<00:01, 383.24it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:00, 606.60it/s]Loading weights:  47%|████▋     | 199/426 [00:00<00:00, 666.60it/s]Loading weights:  64%|██████▍   | 272/426 [00:00<00:00, 674.50it/s]Loading weights:  84%|████████▍ | 358/426 [00:00<00:00, 737.68it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 692.29it/s]
+[e106 K2] e98i-g32 kv U2 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K2] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 33 tok/s peak 12.4 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K2] ru_mk3@16k n 2 main B 2 Tmax 15872 3s 21 tok/s peak 15.5 GiB
+[e106 K2] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 11 tok/s peak 21.1 GiB
+[e106 K2] ru_mk3@64k n 2 main B 2 Tmax 64000 16s 5 tok/s peak 32.3 GiB
+[e106 K2] ru_vt@8k n 2 main B 2 Tmax 8192 2s 20 tok/s peak 19.7 GiB
+[e106 K2] ru_vt@16k n 2 main B 2 Tmax 16384 3s 11 tok/s peak 22.9 GiB
+[e106 K2] ru_vt@32k n 2 main B 2 Tmax 32768 7s 5 tok/s peak 28.8 GiB
+[e106 K2] ru_vt@64k n 2 main B 2 Tmax 65536 15s 2 tok/s peak 40.1 GiB
+[e106 K2] ru_cwe@8k n 2 main B 2 Tmax 8192 2s 41 tok/s peak 27.1 GiB
+[e106 K2] ru_cwe@16k n 2 main B 2 Tmax 16384 4s 24 tok/s peak 30.3 GiB
+[e106 K2] ru_cwe@32k n 2 main B 2 Tmax 33280 9s 17 tok/s peak 36.3 GiB
+[e106 K2] ru_cwe@64k n 2 main B 2 Tmax 66048 17s 6 tok/s peak 47.6 GiB
+[e106 K2] ru_qa2@8k n 2 main B 2 Tmax 7680 2s 15 tok/s peak 34.4 GiB
+[e106 K2] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 37.5 GiB
+[e106 K2] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 3 tok/s peak 43.5 GiB
+[e106 K2] ru_qa2@64k n 2 main B 2 Tmax 65536 15s 2 tok/s peak 54.6 GiB
+[e106 K2] ru_mk3@32k-e99 n 2 main B 2 Tmax 31232 7s 10 tok/s peak 48.6 GiB
+[e106 K2] ru_vt@32k-e99 n 2 main B 2 Tmax 32768 7s 5 tok/s peak 50.9 GiB
+[e106 K2] ru_cwe@32k-e99 n 2 main B 2 Tmax 32768 8s 11 tok/s peak 52.8 GiB
+[e106 K2] ru_qa2@32k-e99 n 2 main B 2 Tmax 31744 6s 1 tok/s peak 54.5 GiB
+[e98i] calls 500 19s tiers {8: 1126} peak 56.8 GiB
+[e98i] calls 1000 31s tiers {8: 1626} peak 56.8 GiB
+[e106 K2] lbv2 n 2 main B 2 Tmax 33792 32s 55 tok/s peak 56.8 GiB | answer B 2 Tmax 1536 0s 41 tok/s peak 49.7 GiB
+[e106 K2] he_nq@16k n 2 main B 2 Tmax 14336 2s 5 tok/s peak 53.9 GiB
+[e106 K2] he_nq@32k n 2 main B 2 Tmax 30720 6s 2 tok/s peak 59.7 GiB
+[e106 K2] he_nq@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@64k.json), skipped
+[e106 K2] he_triviaqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@16k.json), skipped
+[e106 K2] he_triviaqa@32k n 2 main B 2 Tmax 31232 6s 1 tok/s peak 61.8 GiB
+[e106 K2] he_triviaqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@64k.json), skipped
+[e106 K2] he_hotpotqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@16k.json), skipped
+[e106 K2] he_hotpotqa@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 62.6 GiB
+[e106 K2] he_hotpotqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@64k.json), skipped
+[e106 K2] he_popqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@16k.json), skipped
+[e106 K2] he_popqa@32k n 2 main B 2 Tmax 22016 4s 1 tok/s peak 62.7 GiB
+[e106 K2] he_popqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@64k.json), skipped
+[e106 K2] he_msmarco@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@16k.json), skipped
+[e106 K2] he_msmarco@32k n 2 main B 2 Tmax 31232 11s 33 tok/s peak 66.7 GiB
+[e106 K2] he_msmarco@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@64k.json), skipped
+[e106 K2] he_trec_coarse@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@16k.json), skipped
+[e106 K2] he_trec_coarse@32k n 2 main B 2 Tmax 27648 5s 1 tok/s peak 67.7 GiB
+[e106 K2] he_trec_coarse@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@64k.json), skipped
+[e106 K2] he_trec_fine@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@16k.json), skipped
+[e106 K2] he_trec_fine@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 69.8 GiB
+[e106 K2] he_trec_fine@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@64k.json), skipped
+[e106 K2] he_banking77@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@16k.json), skipped
+[e106 K2] he_banking77@32k n 2 main B 2 Tmax 29696 6s 1 tok/s peak 71.7 GiB
+[e106 K2] he_banking77@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@64k.json), skipped
+[e106 K2] he_clinic150@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@16k.json), skipped
+[e106 K2] he_clinic150@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 73.4 GiB
+[e106 K2] he_clinic150@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@64k.json), skipped
+[e106 K2] he_infbench_qa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@16k.json), skipped
+[e106 K2] he_infbench_qa@32k n 2 main B 2 Tmax 29696 6s 2 tok/s peak 75.3 GiB
+[e106 K2] he_infbench_qa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_qa@64k.json), skipped
+[e106 K2] he_infbench_mc@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@16k.json), skipped
+[e106 K2] he_infbench_mc@32k n 2 main B 2 Tmax 30208 6s 1 tok/s peak 77.2 GiB
+[e106 K2] he_infbench_mc@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_infbench_mc@64k.json), skipped
+[e106 K2] all done 257s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 266.12it/s]Loading weights:  23%|██▎       | 98/426 [00:00<00:00, 525.20it/s]Loading weights:  40%|████      | 172/426 [00:00<00:00, 618.63it/s]Loading weights:  57%|█████▋    | 244/426 [00:00<00:00, 653.36it/s]Loading weights:  74%|███████▍  | 316/426 [00:00<00:00, 675.96it/s]Loading weights:  92%|█████████▏| 394/426 [00:00<00:00, 698.06it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 654.57it/s]
+[e106 S5] e98i-g32 kv U4 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 S5] ru_mk3@8k n 2 main B 2 Tmax 8192 3s 23 tok/s peak 12.5 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 S5] ru_mk3@16k n 2 main B 2 Tmax 15872 4s 17 tok/s peak 15.8 GiB
+[e106 S5] ru_mk3@32k n 2 main B 2 Tmax 31232 8s 9 tok/s peak 22.1 GiB
+[e106 S5] ru_mk3@64k n 2 main B 2 Tmax 64000 17s 4 tok/s peak 35.0 GiB
+[e106 S5] ru_vt@8k n 2 main B 2 Tmax 8192 2s 15 tok/s peak 22.4 GiB
+[e106 S5] ru_vt@16k n 2 main B 2 Tmax 16384 4s 9 tok/s peak 25.7 GiB
+[e106 S5] ru_vt@32k n 2 main B 2 Tmax 32768 8s 4 tok/s peak 32.3 GiB
+[e106 S5] ru_vt@64k n 2 main B 2 Tmax 65536 16s 2 tok/s peak 45.3 GiB
+[e106 S5] ru_cwe@8k n 2 main B 2 Tmax 8192 3s 27 tok/s peak 32.3 GiB
+[e106 S5] ru_cwe@16k n 2 main B 2 Tmax 16384 5s 18 tok/s peak 35.6 GiB
+[e106 S5] ru_cwe@32k n 2 main B 2 Tmax 33280 12s 14 tok/s peak 42.3 GiB
+[e106 S5] ru_cwe@64k n 2 main B 2 Tmax 66048 18s 5 tok/s peak 55.4 GiB
+[e106 S5] ru_qa2@8k n 2 main B 2 Tmax 7680 2s 11 tok/s peak 42.2 GiB
+[e106 S5] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 45.6 GiB
+[e106 S5] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 3 tok/s peak 52.1 GiB
+[e106 S5] ru_qa2@64k n 2 main B 2 Tmax 65536 16s 2 tok/s peak 65.3 GiB
+[e106 S5] ru_mk3@32k-e99 n 2 main B 2 Tmax 31232 8s 9 tok/s peak 59.6 GiB
+[e106 S5] ru_vt@32k-e99 n 2 main B 2 Tmax 32768 8s 4 tok/s peak 62.6 GiB
+[e106 S5] ru_cwe@32k-e99 n 2 main B 2 Tmax 32768 9s 10 tok/s peak 65.1 GiB
+[e106 S5] ru_qa2@32k-e99 n 2 main B 2 Tmax 31744 7s 1 tok/s peak 67.5 GiB
+[e98i] calls 500 29s tiers {8: 1148} peak 70.5 GiB
+[e106 S5] lbv2 n 2 main B 2 Tmax 33792 41s 33 tok/s peak 70.5 GiB | answer B 2 Tmax 1536 1s 21 tok/s peak 63.2 GiB
+[e106 S5] he_nq@16k n 2 main B 2 Tmax 14336 3s 4 tok/s peak 67.5 GiB
+[e106 S5] he_nq@32k n 2 main B 2 Tmax 30720 7s 2 tok/s peak 74.0 GiB
+[e106 S5] he_nq@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_nq@64k.json), skipped
+[e106 S5] he_triviaqa@16k n 2 main B 2 Tmax 14848 3s 1 tok/s peak 71.4 GiB
+[e106 S5] he_triviaqa@32k n 2 main B 2 Tmax 31232 7s 1 tok/s peak 78.0 GiB
+[e106 S5] he_triviaqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_triviaqa@64k.json), skipped
+[e106 S5] he_hotpotqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@16k.json), skipped
+[e106 S5] he_hotpotqa@32k n 2 main B 2 Tmax 27648 6s 1 tok/s peak 79.3 GiB
+[e106 S5] he_hotpotqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_hotpotqa@64k.json), skipped
+[e106 S5] he_popqa@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@16k.json), skipped
+[e106 S5] he_popqa@32k n 2 main B 2 Tmax 22016 5s 1 tok/s peak 79.8 GiB
+[e106 S5] he_popqa@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_popqa@64k.json), skipped
+[e106 S5] he_msmarco@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@16k.json), skipped
+[e106 S5] he_msmarco@32k n 2 main B 2 Tmax 31232 15s 24 tok/s peak 84.5 GiB
+[e106 S5] he_msmarco@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_msmarco@64k.json), skipped
+[e106 S5] he_trec_coarse@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@16k.json), skipped
+[e106 S5] he_trec_coarse@32k n 2 main B 2 Tmax 27648 6s 1 tok/s peak 86.0 GiB
+[e106 S5] he_trec_coarse@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_coarse@64k.json), skipped
+[e106 S5] he_trec_fine@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@16k.json), skipped
+[e106 S5] he_trec_fine@32k n 2 main B 2 Tmax 29184 6s 1 tok/s peak 88.8 GiB
+[e106 S5] he_trec_fine@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_trec_fine@64k.json), skipped
+[e106 S5] he_banking77@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@16k.json), skipped
+[e106 S5] he_banking77@32k n 2 main B 2 Tmax 29696 6s 1 tok/s peak 91.3 GiB
+[e106 S5] he_banking77@64k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_banking77@64k.json), skipped
+[e106 S5] he_clinic150@16k: no items (/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/smoke/he_clinic150@16k.json), skipped
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                            ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 182, in prefill
+    out = super().prefill(ids)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py", line 93, in prefill
+    out = s.model(input_ids=x, past_key_values=c1, use_cache=True, logits_to_keep=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1833, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 682, in forward
+    chunked_attn_out, chunked_last_recurrent_state = torch_chunk_gated_delta_rule(
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0054/StateQuant/src/statequant/patch.py", line 121, in __call__
+    o, S = fam.call(op, self.orig, piece, keep, S, npos, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0054/StateQuant/src/statequant/families.py", line 180, in call
+    out = self._invoke(op, orig, kw, npos)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0054/StateQuant/src/statequant/families.py", line 172, in _invoke
+    return orig(*[kw.pop(n) for n in op.positional[:npos]], **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 646, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 450, in torch_chunk_gated_delta_rule
+    query = query * cum_decay.exp().unsqueeze(-1)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 450.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 132.38 MiB is free. Including non-PyTorch memory, this process has 94.87 GiB memory in use. Of the allocated memory 92.10 GiB is allocated by PyTorch, with 73.50 MiB allocated in private pools (e.g., CUDA Graphs), and 495.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL S5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:00, 405.25it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:00, 597.39it/s]Loading weights:  48%|████▊     | 204/426 [00:00<00:00, 709.47it/s]Loading weights:  68%|██████▊   | 288/426 [00:00<00:00, 757.41it/s]Loading weights:  85%|████████▌ | 364/426 [00:00<00:00, 751.20it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 729.03it/s]
+[e106 K2S5] e98i-g32 kv U2 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 8 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K2S5] ru_mk3@8k n 2 main B 2 Tmax 8192 3s 23 tok/s peak 12.3 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K2S5] ru_mk3@16k n 2 main B 2 Tmax 15872 4s 17 tok/s peak 15.1 GiB
+[e106 K2S5] ru_mk3@32k n 2 main B 2 Tmax 31232 8s 9 tok/s peak 20.4 GiB
+[e106 K2S5] ru_mk3@64k n 2 main B 2 Tmax 64000 17s 4 tok/s peak 31.3 GiB
+[e106 K2S5] ru_vt@8k n 2 main B 2 Tmax 8192 2s 15 tok/s peak 18.4 GiB
+[e106 K2S5] ru_vt@16k n 2 main B 2 Tmax 16384 4s 9 tok/s peak 21.3 GiB
+[e106 K2S5] ru_vt@32k n 2 main B 2 Tmax 32768 8s 4 tok/s peak 26.8 GiB
+[e106 K2S5] ru_vt@64k n 2 main B 2 Tmax 65536 16s 2 tok/s peak 37.8 GiB
+[e106 K2S5] ru_cwe@8k n 2 main B 2 Tmax 8192 3s 27 tok/s peak 24.6 GiB
+[e106 K2S5] ru_cwe@16k n 2 main B 2 Tmax 16384 5s 18 tok/s peak 27.4 GiB
+[e106 K2S5] ru_cwe@32k n 2 main B 2 Tmax 33280 12s 14 tok/s peak 33.1 GiB
+[e106 K2S5] ru_cwe@64k n 2 main B 2 Tmax 66048 18s 5 tok/s peak 44.2 GiB
+[e106 K2S5] ru_qa2@8k n 2 main B 2 Tmax 7680 2s 11 tok/s peak 30.7 GiB
+[e106 K2S5] ru_qa2@16k n 2 main B 2 Tmax 16384 3s 3 tok/s peak 33.6 GiB
+[e106 K2S5] ru_qa2@32k n 2 main B 2 Tmax 32256 7s 3 tok/s peak 39.1 GiB
+[e106 K2S5] ru_qa2@64k n 2 main B 2 Tmax 65536 16s 2 tok/s peak 50.3 GiB

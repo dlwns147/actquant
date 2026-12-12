@@ -1,0 +1,338 @@
+START 1797083006 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 63/426 [00:00<00:00, 616.90it/s]Loading weights:  38%|███▊      | 164/426 [00:00<00:00, 814.82it/s]Loading weights:  64%|██████▍   | 274/426 [00:00<00:00, 940.58it/s]Loading weights:  88%|████████▊ | 373/426 [00:00<00:00, 950.92it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 920.42it/s]
+[e106 A0] e98i-g32 kv U16 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 6s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 A0] ru_mk3@8k n 2 main B 2 Tmax 8192 3s 29 tok/s peak 50.1 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 344, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 95.01 GiB of which 1.20 GiB is free. Including non-PyTorch memory, this process has 93.80 GiB memory in use. Of the allocated memory 92.34 GiB is allocated by PyTorch, with 22.42 MiB allocated in private pools (e.g., CUDA Graphs), and 70.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL A0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:00, 596.88it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:00, 669.55it/s]Loading weights:  49%|████▉     | 210/426 [00:00<00:00, 710.37it/s]Loading weights:  71%|███████   | 302/426 [00:00<00:00, 792.58it/s]Loading weights:  90%|████████▉ | 382/426 [00:00<00:00, 787.01it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 752.15it/s]
+[e106 K4] e98i-g32 kv U4 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K4] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 31 tok/s peak 28.1 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K4] ru_mk3@16k n 2 main B 2 Tmax 15872 14s 5 tok/s peak 56.4 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                            ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 182, in prefill
+    out = super().prefill(ids)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py", line 93, in prefill
+    out = s.model(input_ids=x, past_key_values=c1, use_cache=True, logits_to_keep=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1785, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 625, in forward
+    mixed_qkv = causal_conv1d_forward(
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 317, in causal_conv1d_forward
+    hidden_states = causal_conv1d_fn(hidden_states, weight, conv1d.bias, activation=activation, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/kernels/_internals/layer/layer.py", line 856, in forward
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/hub_kernels.py", line 646, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 257, in causal_conv1d_fn
+    out = F.conv1d(
+          ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 486.00 MiB. GPU 0 has a total capacity of 95.01 GiB of which 320.38 MiB is free. Including non-PyTorch memory, this process has 94.69 GiB memory in use. Of the allocated memory 93.15 GiB is allocated by PyTorch, with 14.84 MiB allocated in private pools (e.g., CUDA Graphs), and 146.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL K4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  21%|██        | 90/426 [00:00<00:00, 835.68it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 910.01it/s]Loading weights:  66%|██████▋   | 283/426 [00:00<00:00, 929.01it/s]Loading weights:  90%|█████████ | 384/426 [00:00<00:00, 946.16it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 937.16it/s]
+[e106 K3] e98i-g32 kv U3 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K3] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 32 tok/s peak 26.1 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K3] ru_mk3@16k n 2 main B 2 Tmax 15872 3s 21 tok/s peak 50.4 GiB
+[e106 K3] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 11 tok/s peak 91.6 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 344, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.94 GiB. GPU 0 has a total capacity of 95.01 GiB of which 1.38 GiB is free. Including non-PyTorch memory, this process has 93.62 GiB memory in use. Of the allocated memory 92.05 GiB is allocated by PyTorch, with 27.27 MiB allocated in private pools (e.g., CUDA Graphs), and 170.04 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL K3
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:01, 367.73it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:00, 618.50it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:00, 683.88it/s]Loading weights:  65%|██████▍   | 276/426 [00:00<00:00, 735.64it/s]Loading weights:  84%|████████▎ | 356/426 [00:00<00:00, 749.93it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 716.62it/s]
+[e106 K2] e98i-g32 kv U2 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K2] ru_mk3@8k n 2 main B 2 Tmax 8192 2s 32 tok/s peak 24.1 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K2] ru_mk3@16k n 2 main B 2 Tmax 15872 4s 21 tok/s peak 44.4 GiB
+[e106 K2] ru_mk3@32k n 2 main B 2 Tmax 31232 7s 11 tok/s peak 77.9 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 344, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.95 GiB. GPU 0 has a total capacity of 95.01 GiB of which 2.26 GiB is free. Including non-PyTorch memory, this process has 92.74 GiB memory in use. Of the allocated memory 91.16 GiB is allocated by PyTorch, with 27.27 MiB allocated in private pools (e.g., CUDA Graphs), and 182.04 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL K2
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 24/426 [00:00<00:01, 239.75it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:00, 545.50it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 678.36it/s]Loading weights:  62%|██████▏   | 262/426 [00:00<00:00, 708.78it/s]Loading weights:  81%|████████  | 346/426 [00:00<00:00, 752.73it/s]Loading weights: 100%|█████████▉| 424/426 [00:00<00:00, 757.99it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 701.42it/s]
+[e106 S5] e98i-g32 kv U4 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 S5] ru_mk3@8k n 2 main B 2 Tmax 8192 3s 22 tok/s peak 23.3 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 S5] ru_mk3@16k n 2 main B 2 Tmax 15872 5s 16 tok/s peak 47.3 GiB
+[e106 S5] ru_mk3@32k n 2 main B 2 Tmax 31232 9s 9 tok/s peak 91.3 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 344, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.92 GiB. GPU 0 has a total capacity of 95.01 GiB of which 4.46 GiB is free. Including non-PyTorch memory, this process has 90.55 GiB memory in use. Of the allocated memory 88.75 GiB is allocated by PyTorch, with 73.27 MiB allocated in private pools (e.g., CUDA Graphs), and 334.38 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL S5
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 64/426 [00:00<00:00, 616.28it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:00, 741.92it/s]Loading weights:  53%|█████▎    | 225/426 [00:00<00:00, 736.86it/s]Loading weights:  73%|███████▎  | 312/426 [00:00<00:00, 786.01it/s]Loading weights:  96%|█████████▌| 410/426 [00:00<00:00, 854.86it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 796.20it/s]
+[e106 K2S5] e98i-g32 kv U2 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e106 K2S5] ru_mk3@8k n 2 main B 2 Tmax 8192 3s 22 tok/s peak 19.3 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e106 K2S5] ru_mk3@16k n 2 main B 2 Tmax 15872 5s 16 tok/s peak 35.3 GiB
+[e106 K2S5] ru_mk3@32k n 2 main B 2 Tmax 31232 8s 9 tok/s peak 63.8 GiB
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 134, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 103, in main
+    rec = gen_run(its, EI.Sampler('prod') if think else Greedy(), 'main')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0106/code/run106.py", line 75, in gen_run
+    with torch.no_grad(), rt.context(), ctx(): res = eng.run(its, B, Tmax, smp, log=lambda m: print(m, f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB', flush=True))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 344, in run
+    sls = [s.slice_cls(s, Tmax) for _ in range(nsl)]; q = list(items); nxt = {}; t0 = time.time(); steps = 0
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98i.py", line 247, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 234, in __init__
+    super().__init__(eng, Tmax)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 98, in __init__
+    for i in eng.att: s.cache.layers[i] = ArenaLayer(eng, i, s.Tcap)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98.py", line 48, in __init__
+    s.ak = torch.zeros(MF, up(s.nbk, 8), dtype=torch.uint8, device=eng.dev); s.av = torch.zeros(MF, up(s.nbv, 8), dtype=torch.uint8, device=eng.dev)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.95 GiB. GPU 0 has a total capacity of 95.01 GiB of which 1.33 GiB is free. Including non-PyTorch memory, this process has 93.67 GiB memory in use. Of the allocated memory 91.96 GiB is allocated by PyTorch, with 73.27 MiB allocated in private pools (e.g., CUDA Graphs), and 254.38 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+ARMFAIL K2S5
+EXIT 0 1797083136

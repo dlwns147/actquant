@@ -1,0 +1,36 @@
+START 1797082616 n5 GPUS=
+GPU none
+Loaded image: actquant:tf5-gs15
+zebra {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+countdown_8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+travel_8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_mk3@8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_mk3@16k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_mk3@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_mk3@64k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_vt@8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_vt@16k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_vt@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_vt@64k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_cwe@8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_cwe@16k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_cwe@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_cwe@64k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_qa2@8k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_qa2@16k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_qa2@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+ru_qa2@64k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_nq@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_triviaqa@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_hotpotqa@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_popqa@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_msmarco@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_trec_coarse@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_trec_fine@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_banking77@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_clinic150@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_infbench_qa@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+he_infbench_mc@32k {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+lbv2 {'n': 10, 'gold': 1.0, 'empty': 0.0, 'errors': []}
+NOT gold 1 / empty 0: []
+EXIT 0 1797083474

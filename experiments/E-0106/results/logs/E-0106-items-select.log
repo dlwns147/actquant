@@ -1,0 +1,149 @@
+START 1797082511 n1 GPUS=
+GPU none
+{
+ "lcb": {
+  "n": 100,
+  "docs": 24,
+  "smoke": [
+   "lcb|abc389_g",
+   "lcb|3705"
+  ],
+  "in_max": 1142
+ },
+ "zebra": {
+  "n": 100,
+  "docs": 100,
+  "smoke": [
+   "zebra|lgp-test-6x5-15",
+   "zebra|lgp-test-5x5-35"
+  ],
+  "in_max": 1568
+ },
+ "countdown_8k": {
+  "n": 40,
+  "docs": 40,
+  "smoke": [
+   "countdown_8k|14",
+   "countdown_8k|132"
+  ],
+  "in_max": 6754
+ },
+ "travel_8k": {
+  "n": 79,
+  "docs": 79,
+  "smoke": [
+   "travel_8k|149",
+   "travel_8k|124"
+  ],
+  "in_max": 6622
+ },
+ "lbv2": {
+  "n": 53,
+  "docs": 53,
+  "smoke": [
+   "lbv2|66ec0d51821e116aacb19b0f",
+   "lbv2|6703933bbb02136c067ccd78"
+  ],
+  "in_max": 62550
+ },
+ "he_nq@32k": {
+  "n": 100,
+  "docs": 17,
+  "smoke": [
+   "he_nq|1a076cc6349cf3ae|5",
+   "he_nq|1a076cc6349cf3ae|6"
+  ],
+  "in_max": 31831
+ },
+ "he_triviaqa@32k": {
+  "n": 100,
+  "docs": 17,
+  "smoke": [
+   "he_triviaqa|295c9bf4aaa10340|5",
+   "he_triviaqa|295c9bf4aaa10340|6"
+  ],
+  "in_max": 31273
+ },
+ "he_hotpotqa@32k": {
+  "n": 100,
+  "docs": 34,
+  "smoke": [
+   "he_hotpotqa|24abab6478b237e6|2",
+   "he_hotpotqa|24abab6478b237e6|3"
+  ],
+  "in_max": 31880
+ },
+ "he_popqa@32k": {
+  "n": 100,
+  "docs": 17,
+  "smoke": [
+   "he_popqa|399a9d38a543d7ab|5",
+   "he_popqa|399a9d38a543d7ab|6"
+  ],
+  "in_max": 28905
+ },
+ "he_msmarco@32k": {
+  "n": 39,
+  "docs": 13,
+  "smoke": [
+   "he_msmarco|32fc44ab385a6abb|2",
+   "he_msmarco|32fc44ab385a6abb|3"
+  ],
+  "in_max": 30143
+ },
+ "he_trec_coarse@32k": {
+  "n": 100,
+  "docs": 100,
+  "smoke": [
+   "he_trec_coarse|5e5b5e39eac09977|1",
+   "he_trec_coarse|2352014f0c2c9cef|1"
+  ],
+  "in_max": 27897
+ },
+ "he_trec_fine@32k": {
+  "n": 100,
+  "docs": 100,
+  "smoke": [
+   "he_trec_fine|5e5b5e39eac09977|1",
+   "he_trec_fine|2352014f0c2c9cef|1"
+  ],
+  "in_max": 29348
+ },
+ "he_banking77@32k": {
+  "n": 100,
+  "docs": 100,
+  "smoke": [
+   "he_banking77|92b1f3fb85dc6036|1",
+   "he_banking77|38d595927f5873f7|1"
+  ],
+  "in_max": 29835
+ },
+ "he_clinic150@32k": {
+  "n": 100,
+  "docs": 100,
+  "smoke": [
+   "he_clinic150|941cef009ef8dc04|1",
+   "he_clinic150|385ea4e4e4505407|1"
+  ],
+  "in_max": 29025
+ },
+ "he_infbench_qa@32k": {
+  "n": 100,
+  "docs": 20,
+  "smoke": [
+   "he_infbench_qa|bf284a382eceda44|1",
+   "he_infbench_qa|daef45fa435454dc|1"
+  ],
+  "in_max": 30434
+ },
+ "he_infbench_mc@32k": {
+  "n": 76,
+  "docs": 19,
+  "smoke": [
+   "he_infbench_mc|264b8d31929eedd5|1",
+   "he_infbench_mc|c34561dfb29aa567|1"
+  ],
+  "in_max": 30147
+ }
+}
+EXIT 0 1797082523

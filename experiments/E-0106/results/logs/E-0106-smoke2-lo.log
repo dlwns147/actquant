@@ -1,0 +1,135 @@
+START 1797084162 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:00, 513.98it/s]Loading weights:  31%|███       | 132/426 [00:00<00:00, 659.23it/s]Loading weights:  52%|█████▏    | 221/426 [00:00<00:00, 757.11it/s]Loading weights:  72%|███████▏  | 305/426 [00:00<00:00, 786.49it/s]Loading weights:  90%|█████████ | 384/426 [00:00<00:00, 779.12it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 745.36it/s]
+[e106 A0] e98i-g32 kv U16 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 32 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 11s tiers {8: 500} peak 13.5 GiB
+[e98i] calls 1000 23s tiers {8: 1000} peak 13.5 GiB
+[e106 A0] lcb n 2 main B 2 Tmax 2048 23s 88 tok/s peak 13.5 GiB
+[e98i] calls 500 11s tiers {8: 1523} peak 18.3 GiB
+[e98i] calls 1000 23s tiers {8: 2023} peak 18.3 GiB
+[e106 A0] zebra n 2 main B 2 Tmax 2560 23s 88 tok/s peak 18.3 GiB
+[e98i] calls 500 12s tiers {8: 2546} peak 29.3 GiB
+[e98i] calls 1000 23s tiers {8: 3046} peak 29.3 GiB
+[e106 A0] countdown_8k n 2 main B 2 Tmax 8192 24s 85 tok/s peak 29.3 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 12s tiers {8: 3569} peak 38.9 GiB
+[e98i] calls 1000 23s tiers {8: 4069} peak 38.9 GiB
+[e106 A0] travel_8k n 2 main B 2 Tmax 7680 24s 86 tok/s peak 38.9 GiB
+[e106 A0] all done 99s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 46/426 [00:00<00:00, 436.60it/s]Loading weights:  31%|███       | 133/426 [00:00<00:00, 677.84it/s]Loading weights:  50%|████▉     | 211/426 [00:00<00:00, 723.22it/s]Loading weights:  71%|███████   | 301/426 [00:00<00:00, 789.39it/s]Loading weights:  90%|████████▉ | 383/426 [00:00<00:00, 798.86it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 763.56it/s]
+[e106 K4] e98i-g32 kv U4 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 11s tiers {8: 500} peak 18.8 GiB
+[e98i] calls 1000 21s tiers {8: 1000} peak 18.8 GiB
+[e106 K4] lcb n 2 main B 2 Tmax 2048 22s 95 tok/s peak 18.8 GiB
+[e98i] calls 500 11s tiers {8: 1523} peak 29.2 GiB
+[e98i] calls 1000 22s tiers {8: 2023} peak 29.2 GiB
+[e106 K4] zebra n 2 main B 2 Tmax 2560 22s 91 tok/s peak 29.2 GiB
+[e98i] calls 500 11s tiers {8: 2546} peak 47.0 GiB
+[e98i] calls 1000 22s tiers {8: 3046} peak 47.0 GiB
+[e106 K4] countdown_8k n 2 main B 2 Tmax 8192 22s 93 tok/s peak 47.0 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 11s tiers {8: 3569} peak 63.4 GiB
+[e98i] calls 1000 22s tiers {8: 4069} peak 63.4 GiB
+[e106 K4] travel_8k n 2 main B 2 Tmax 7680 22s 92 tok/s peak 63.4 GiB
+[e106 K4] all done 93s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:01, 219.86it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:00, 542.15it/s]Loading weights:  43%|████▎     | 184/426 [00:00<00:00, 670.19it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 698.91it/s]Loading weights:  81%|████████  | 345/426 [00:00<00:00, 746.78it/s]Loading weights: 100%|█████████▉| 424/426 [00:00<00:00, 756.31it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 696.50it/s]
+[e106 K3] e98i-g32 kv U3 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 10s tiers {8: 500} peak 18.3 GiB
+[e98i] calls 1000 19s tiers {8: 1000} peak 18.3 GiB
+[e106 K3] lcb n 2 main B 2 Tmax 2048 19s 106 tok/s peak 18.3 GiB
+[e98i] calls 500 10s tiers {8: 1523} peak 27.9 GiB
+[e98i] calls 1000 19s tiers {8: 2023} peak 27.9 GiB
+[e106 K3] zebra n 2 main B 2 Tmax 2560 19s 106 tok/s peak 27.9 GiB
+[e98i] calls 500 10s tiers {8: 2546} peak 43.8 GiB
+[e98i] calls 1000 20s tiers {8: 3046} peak 43.8 GiB
+[e106 K3] countdown_8k n 2 main B 2 Tmax 8192 20s 102 tok/s peak 43.8 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 10s tiers {8: 3569} peak 58.2 GiB
+[e98i] calls 1000 19s tiers {8: 4069} peak 58.2 GiB
+[e106 K3] travel_8k n 2 main B 2 Tmax 7680 20s 104 tok/s peak 58.2 GiB
+[e106 K3] all done 83s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:43,  9.83it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:00, 460.68it/s]Loading weights:  37%|███▋      | 159/426 [00:00<00:00, 598.62it/s]Loading weights:  58%|█████▊    | 248/426 [00:00<00:00, 704.94it/s]Loading weights:  77%|███████▋  | 328/426 [00:00<00:00, 726.85it/s]Loading weights:  96%|█████████▋| 411/426 [00:00<00:00, 756.71it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 668.05it/s]
+[e106 K2] e98i-g32 kv U2 state None state_bytes 50331648 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 10s tiers {8: 500} peak 17.8 GiB
+[e98i] calls 1000 21s tiers {8: 1000} peak 17.8 GiB
+[e106 K2] lcb n 2 main B 2 Tmax 2048 21s 98 tok/s peak 17.8 GiB
+[e98i] calls 500 11s tiers {8: 1523} peak 26.7 GiB
+[e98i] calls 1000 21s tiers {8: 2023} peak 26.7 GiB
+[e106 K2] zebra n 2 main B 2 Tmax 2560 22s 93 tok/s peak 26.7 GiB
+[e98i] calls 500 11s tiers {8: 2546} peak 40.5 GiB
+[e98i] calls 1000 21s tiers {8: 3046} peak 40.5 GiB
+[e106 K2] countdown_8k n 2 main B 2 Tmax 8192 22s 95 tok/s peak 40.5 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 11s tiers {8: 3569} peak 52.9 GiB
+[e98i] calls 1000 21s tiers {8: 4069} peak 52.9 GiB
+[e106 K2] travel_8k n 2 main B 2 Tmax 7680 21s 96 tok/s peak 52.9 GiB
+[e106 K2] all done 91s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 67/426 [00:00<00:00, 664.68it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:00, 864.48it/s]Loading weights:  62%|██████▏   | 264/426 [00:00<00:00, 904.41it/s]Loading weights:  85%|████████▌ | 364/426 [00:00<00:00, 918.91it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 913.18it/s]
+[e106 S5] e98i-g32 kv U4 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 20s tiers {8: 500} peak 14.5 GiB
+[e98i] calls 1000 39s tiers {8: 1000} peak 14.5 GiB
+[e106 S5] lcb n 2 main B 2 Tmax 2048 40s 51 tok/s peak 14.5 GiB
+[e98i] calls 500 20s tiers {8: 1523} peak 20.0 GiB
+[e98i] calls 1000 40s tiers {8: 2023} peak 20.0 GiB
+[e106 S5] zebra n 2 main B 2 Tmax 2560 41s 50 tok/s peak 20.0 GiB
+[e98i] calls 500 21s tiers {8: 2546} peak 32.9 GiB
+[e98i] calls 1000 40s tiers {8: 3046} peak 32.9 GiB
+[e106 S5] countdown_8k n 2 main B 2 Tmax 8192 41s 50 tok/s peak 32.9 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 21s tiers {8: 3569} peak 44.5 GiB
+[e98i] calls 1000 40s tiers {8: 4069} peak 44.5 GiB
+[e106 S5] travel_8k n 2 main B 2 Tmax 7680 41s 50 tok/s peak 44.5 GiB
+[e106 S5] all done 167s
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:00, 498.80it/s]Loading weights:  37%|███▋      | 157/426 [00:00<00:00, 815.38it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 905.89it/s]Loading weights:  85%|████████▌ | 364/426 [00:00<00:00, 944.87it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 910.77it/s]
+[e106 K2S5] e98i-g32 kv U2 state S2_GGA_PW state_bytes 9088000 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} MF 128 ready 3s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 20s tiers {8: 500} peak 13.5 GiB
+[e98i] calls 1000 39s tiers {8: 1000} peak 13.5 GiB
+[e106 K2S5] lcb n 2 main B 2 Tmax 2048 39s 52 tok/s peak 13.5 GiB
+[e98i] calls 500 20s tiers {8: 1523} peak 17.5 GiB
+[e98i] calls 1000 39s tiers {8: 2023} peak 17.5 GiB
+[e106 K2S5] zebra n 2 main B 2 Tmax 2560 40s 51 tok/s peak 17.5 GiB
+[e98i] calls 500 20s tiers {8: 2546} peak 26.4 GiB
+[e98i] calls 1000 39s tiers {8: 3046} peak 26.4 GiB
+[e106 K2S5] countdown_8k n 2 main B 2 Tmax 8192 40s 51 tok/s peak 26.4 GiB
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98i] calls 500 20s tiers {8: 3569} peak 34.0 GiB
+[e98i] calls 1000 39s tiers {8: 4069} peak 34.0 GiB
+[e106 K2S5] travel_8k n 2 main B 2 Tmax 7680 40s 51 tok/s peak 34.0 GiB
+[e106 K2S5] all done 165s
+EXIT 0 1797084882
