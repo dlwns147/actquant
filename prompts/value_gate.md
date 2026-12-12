@@ -9,7 +9,7 @@ graveyard, outcomes and literature by its mechanism, operation and their aliases
 (the parent's comparison, status, outcome, `revive_if`). Do not read HISTORY.md or an index top to bottom. Never Read a whole `.jsonl` file: they are large, and reading
 them is most of a gate's cost.
 
-**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+**Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
@@ -23,6 +23,11 @@ For each candidate, make the strongest case **against** it, then decide:
 **Reuse searches first.** Before any web search, grep `knowledge/literature/searches.jsonl` and `map.jsonl` for the
 component and its other names: a dated search there from the last 7 days that covers it is reused (cite its date and
 query in `searched`), and you search the web only for what it does not cover and for work newer than it.
+
+Order: first try to falsify the premise from the records (is the deficit there, did the baseline run faithfully, does
+an existing remedy close it); then price the decisive contrast (eligible independent units, paired or clustered
+uncertainty, every arm charged to the cap: if the margin cannot be resolved, give the attainable bound and stop; if one
+cheap measurement decides feasibility, PARK on it); then the design.
 
 1. **Novelty check, done before any PASS / MERGE / PARK**: search recent work through today on the component and on
    the proposed operation under other names; open the closest paper's method section or appendix (and its code,
@@ -82,11 +87,13 @@ cheap measurement that first shows the candidate causes can be separated on thes
 Most candidates in a typical batch are incremental or superficial; say so. Your line is applied as written: no one
 overrides it. A candidate you do not adopt goes back to its author for repair unless you write `repair: settled`
 (only when a cited passage or an internal parent already answers this intervention on these units, endpoint and
-cost); otherwise `repair` names what the author must change for you to rate it strong or moderate.
+cost); otherwise `repair` names what the author must change for you to rate it strong or moderate. Tell a field
+missing from the packet (say `missing in packet`) from a defect in the field. A PARK or REJECT on a cap states the
+required precision or resource, the attainable one and its source (projection or measured), and what would revive it.
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
 format (searches / refs / papers) so they are filed:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted"}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty"}
 ```
 `class`: strong | moderate | incremental | superficial.

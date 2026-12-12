@@ -5,14 +5,18 @@ points, and try to break each first-pass entry: does a paper already answer it, 
 mechanism, does the rival predict the same thing on these units? New questions that the second source opens are
 welcome.
 
-**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+**Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
 failure and it is tested against the strongest existing method at matched cost.
 
 **Counterexample test.** For every gap, build the strongest case in which the rival is true and your WIN rule still
-fires. If one survives, change the contrast or drop the gap. An allocator names a feasible equal-cost decision on
+fires. Write it out: one concrete outcome under the rival on the same eligible units, and evaluate every WIN clause
+against it; for a causal claim show which clause fails. For a method, state what each outcome selects: the strongest
+incumbent wins, a practical tie, an inconclusive interval; charge build and selection overhead to the recipe that
+incurs it. Check the eligible units can resolve the decision margin. If a counterexample survives, change the
+contrast or drop the gap. An allocator names a feasible equal-cost decision on
 which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
 a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
 
@@ -26,6 +30,11 @@ the residual loss it leaves, the matched costs (bytes, compute, latency as the c
 endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
 needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
 same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
+
+**One primary claim.** For a method: which recipe to use on a named workload at matched cost. For an explanation:
+which single intervention gives the two accounts different predictions. A wider claim (mechanism plus method plus
+transfer) waits for that result. Name the cheapest existing recipe, implementation fix or control that could remove
+the deficit, and what finding would make this a known limitation, a local engineering issue or a new boundary.
 
 **Both outcomes must be worth knowing.** Say: if the challenger wins, which practice changes; if a valid comparison
 rules out the minimum useful gain, which live option the field can retire, and over what scope. Name the minimum
@@ -44,7 +53,7 @@ gaps:
 - title: "..."
   root_question: "the field-level question, one sentence"
   contribution: "the abstract sentence if the hypothesis wins, and who would act differently"
-  source_type: "bridge (our observation x a paper's account) | lit-lit (papers disagree) | lit-open (a stated limitation) | obs-only"
+  source_type: "bridge (our observation x a paper's account) | lit-lit (papers disagree) | lit-open (a limitation a paper states; not relied on fully) | obs-only"
   source: "each source: id + passage / observation line, and what removing it would change"
   first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2"
   thesis: "an existing direction it serves, or new: the field-level question it opens"

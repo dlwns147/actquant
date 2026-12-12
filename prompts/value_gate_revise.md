@@ -8,6 +8,13 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
 2. What the change makes new: search only for what the revision adds (a new component, operation, comparator or
    setting); reuse the searches and records you already opened in this conversation, citing them.
 3. Any new reason the revision itself creates (a narrower claim that is now shown, a cheaper rival).
+4. For each objection that decides your verdict, mark it `still open`, `created by this revision` or `present
+   earlier, first raised now`; for the last two quote the changed clause or the earlier clause that already exposed
+   it, and say which decision the counterexample reverses. Name the single objection that would still block if the
+   others were fixed.
+5. When `candidate.md` says this is the last repair and you rate the question strong or moderate: if a narrower claim
+   or decision rule on the same arms, units, endpoint and budget would meet every objection, write it verbatim in
+   `accept_if` (empty otherwise). It adds no arm, unit or run.
 
 On a value split between the gates, test the cited deciding result against this candidate's population,
 comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears

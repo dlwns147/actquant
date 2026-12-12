@@ -19,7 +19,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   replies to the user are in Korean, in plain words.
 - Executors, scouts, reviewers, auditors never see this file; briefs carry directives and site facts.
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
-- Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
+- Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas (easy tests are fine); no trivial review points
   (more seeds, runs, replication); never judge by the average alone (split by task, model, setting, constraint;
   read outputs, tokens, logits).
 - Models: top / medium at most by default; raise one call only with a reason. Codex never runs code.
@@ -56,6 +56,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 6aa03c9
+- Kit: 874281c
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

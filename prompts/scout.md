@@ -5,7 +5,7 @@ read and search the web. Your final message is the whole answer. You get the pro
 one source, later (in `stage2/`) the other, to challenge what you found. You never get the project's claims or
 theses: a separate gate checks your questions against them for duplicates.
 
-**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+**Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
@@ -32,7 +32,7 @@ under `leads:` (one line each), not into `gaps`, and `gaps: []` is a good answer
 ## What a gap is
 - two recent papers that disagree, or a result that contradicts the field's standard account;
 - a recent result whose explanation is assumed, not tested, and a rival explanation predicts something else;
-- a limitation or failure a recent paper reports and leaves unexplained;
+- a limitation or failure a recent paper reports and leaves unexplained, not relied on fully: a stated limitation is the authors' view, weigh it against what you can check;
 - an observation of ours that the best published account cannot explain;
 - a method whose design follows from an established mechanism (ours, audited, or published) or from a failure a recent
   paper reports, where the charter allows methods.
@@ -40,10 +40,17 @@ Then a mechanism or model that predicts something the strongest published accoun
 endpoint (for a method: where and why it beats the strongest existing method at matched cost, as the charter defines
 cost), and the cheapest test that decides between them. Theory, empirical work and derived methods all count.
 
-**Start from measured damage.** `areas.md` (when present) gives per area the strongest recipe we measured on our
-units, its cost, its outcome, the damage it leaves and where. A method must say what it changes on those damaged
-units and why that could close a meaningful share of the deficit; a gap on an area with no measured damage says what
-the baseline run must show first. A theory goal the charter sets keeps its route (prediction before method).
+**Start from an unresolved question that matters**, from any source: papers that disagree, a stated limitation, a
+prediction, or a failure we measured; say which source generated it. **Measured damage is required for a method
+whose value is repairing a deficit**: `areas.md` (when present) gives per area the strongest recipe we measured on our
+units, its cost, its outcome, the damage it leaves and where; such a method says what it changes on those damaged
+units and why that could close a meaningful share; with no measurement there, say what the baseline run must show
+first. **"An existing method fails here"** is a research gap only when (a) the baseline ran faithfully (released
+recipe or stated deviations, its tuning and calibration allowance, matched cost) and (b) it contradicts the paper on
+its own setting (reproduce the closest published row within a tolerance first), or it fails in a setting practitioners
+actually use that the paper did not test (cite why the setting matters), or an intervention separates the rival
+explanations on fresh units. First check that an existing remedy, an implementation fix or a simple control does not
+remove the deficit; otherwise it is a local engineering issue, not a gap. A theory goal the charter sets keeps its route (prediction before method).
 
 **Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
 the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
@@ -58,8 +65,10 @@ as a mechanism; a forecast that beats a strawman rival; a peripheral application
 to the same action.
 
 ## Output of stage 1
-Commit now, before you see the other source: 0-3 entries, ranked by what resolving the question changes. The
-charter's per-experiment cap is a feasibility limit, not a ranking term.
+Commit now, before you see the other source: 0-3 entries, ranked by what resolving the question changes; among
+those that clear the bar, the cheapest decisive test ranks first (an easy decisive test is preferred). State each root
+question in one sentence a practitioner could use to choose an action or revise an explanation, with the decision and
+the smallest difference that matters.
 ```first_pass
 first_pass:
 - {question: "the field-level question", source: "paper id + passage / observation line", rival: "the strongest published account and its prediction", test: "the intervention, units, endpoint, and what each outcome shows"}

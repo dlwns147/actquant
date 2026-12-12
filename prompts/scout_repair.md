@@ -4,6 +4,8 @@ You proposed this gap earlier in this conversation (a PI candidate: you get it h
 gate did not adopt it. `candidate.md` in this folder is the candidate as judged; `objections.md` holds **every**
 gate reason given so far, all rounds, both gates, quoted.
 
+First try a narrower conclusion on the same arms and units; add a comparator only when it could change the named
+decision. If the narrower question is already answered or the contrast exceeds the cap, answer `dropped`.
 Develop the gap into a question and a method that answer all of them at once, not only the last one:
 1. For each objection, say what it requires (a different contrast, a stronger comparator, a mechanism with its own
    prediction, a missing feasibility fact and how to measure it, a different intervention).
@@ -12,7 +14,9 @@ Develop the gap into a question and a method that answer all of them at once, no
    other is weaker. A method is designed from the mechanism (what it changes and why that should beat the strongest
    existing method at matched cost), not tuned.
 3. Run the counterexample test of stage 2 on the result: the strongest case in which the rival is true and your WIN
-   rule still fires. If one survives, change the contrast again.
+   rule still fires. If one survives, change the contrast again. Then apply WIN, KILL and inconclusive to every
+   eligible recipe, not only the last objection's example: a third recipe that serves both settings, a cheaper
+   qualified recipe, an interval crossing the margin; say what ships or retires in each case.
 4. Search only for what the repair adds (a new component, operation or comparator), through today.
 
 When objections say a rival cause also satisfies WIN, recast a method as a method contest (stage 2's rule: beat the
@@ -20,7 +24,10 @@ strongest eligible recipe at matched cost, which recipe each outcome selects, th
 of defending the cause.
 
 If the objections show the question is already answered (a cited passage settles this intervention on these units,
-endpoint and cost) or nothing in the gap can carry a method or decisive test, say so: `dropped: <reason>`. That is
+endpoint and cost) or nothing in the gap can carry a method or decisive test, say so: `dropped: <reason>`. For a drop on a cap or
+feasibility, give the required precision or resource, the attainable one and its source (another model, workload or
+an unverified record is a projection, say so) and what would revive it; for any drop, the strongest surviving
+alternative and what rules it out. That is
 a good answer; a reworded candidate that leaves an objection standing is not.
 
 ## Output

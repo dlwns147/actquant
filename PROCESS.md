@@ -13,7 +13,7 @@ Every prompt that proposes carries the first, every prompt that reviews carries 
 reviews or audits an experiment carries the third, word for word (the PI follows all three; `tests/test_kit.py`
 checks the prompts):
 
-**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+**Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
@@ -273,7 +273,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      point each area comes from, and per area **the measured baseline record** copied from our records: the strongest
      eligible recipe, its matched cost, its executed outcome on our units, the residual damage it leaves and where the
      damaged units are (experiment id, results path); both scouts get it (12-12: all three adopted methods of a week died
-     at feasibility because the damage they would fix was not there). An area with no such measurement gets the
+     at feasibility because the damage they would fix was not there). Required before adopting a method whose value is repairing a deficit (a
+     question from papers or a prediction may be scouted before it); for a claimed contradiction of a paper, the
+     record includes a reproduction of its closest row within a tolerance; for a new setting, why the setting matters.
+     A method area with no such measurement gets the
      baseline run first (a prereg of type baseline: the strongest recipe on our units at matched cost, its failures
      itemized), before method candidates; and rotate among the eligible open points; scouts and gates get frontier.md and judge every gap
      against it. A row counts as covered only by a candidate whose first test could change that row's ranking or
@@ -387,7 +390,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      candidate: a fresh `cls` on a packet of CHARTER.md, process/frontier.md and the repair_N folder; a Claude scout's
      repair: `clsr` on its thread — repairs run on Sonnet, the author's thread keeps its context). The repaired
      section goes to the re-gate below (both gates that judged it; Claude also when Codex now rates it strong or
-     moderate). At most two repairs per candidate; then the verdict stands and it is not adopted. **Design repair with
+     moderate). At most two repairs per candidate, counted only when the gate received
+     it: before the re-gate, check that the packet's `## K<n>` carries the author's estimand and WIN / KILL (a summary
+     only -> resend the section, same round). The last re-gate packet says `last repair`. Then the verdict stands and
+     it is not adopted, unless both gates rate the question strong or moderate and write `accept_if` (a narrower
+     claim or decision rule on the same arms, units, endpoint and budget): when both texts agree, or one gate confirms
+     the other's in one sol / Sonnet call, it is adopted with that text carried verbatim into the prereg; otherwise
+     the open question is recorded and it stops. **Design repair with
      data**: when both gates rate the question strong or moderate and the only remaining objection is a design one a
      look at our units could settle (do the rival causes separate on some units, is there headroom), the next repair
      slot goes to an executor (Sonnet, read-only on archived results, no new runs) that returns a unit-level contrast
