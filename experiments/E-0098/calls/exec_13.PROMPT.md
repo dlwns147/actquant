@@ -1,5 +1,5 @@
-# Executor: E-0098 exec_13 (make engine98h + w4c the production engine for new experiments; accept it)
-Executor: sonnet — wiring + acceptance of an engine whose kernels exist (exec_12)
+# Executor: E-0098 exec_13 (fastest engine, approximately guaranteed: w4c + row tiering + fused GDN + anything else)
+Executor: opus — new engine code whose acceptance is statistical, not bitwise
 Executor: opus — new code (kernels / engine) whose correctness a token-identity test must certify
 
 You implement and run one preregistered experiment, then stop. The PI reads only `experiments/E-0086/report.md`, so
@@ -292,22 +292,23 @@ Executor: E-0098 exec_4 (fix: A6 SealKV calibration scoring fails on our GPUs). 
   results stay guaranteed. Here "guaranteed" = every arm's generated tokens are BITWISE identical to engine98g (the
   accepted engine of E-0098 exec_11 / E-0100 exec_4) on the acceptance items, so new runs can be mixed with existing rows.
 
-- D-080 (user 12-12): use the cached-bf16 W4 GEMM (w4c) for new experiments; 0.013% of GEMM values differ from engine98g,
-  so w4c rows are never mixed with engine98g rows inside one comparison.
+- D-081 (user 12-12): "차이가 미세하게 나도 되니까 적당히 보장만 하고 최대한 실험 빠르게" — speed first; bitwise identity
+  NOT required. Acceptance = (a) stored KV / state == codec oracle; (b) teacher-forced logits vs engine98g on the same
+  inputs differ only slightly (report max / mean |dlogit| and top-1 agreement per row type); (c) a 100-item MATH smoke
+  (cap 8K) accuracy within noise of engine98g (paired, report the interval) for U2 and S2. Within the new engine, batch
+  results must not depend on batch composition beyond the same tolerance.
 
 ## GPUs
-gs15 GPU 2 may be shared (it runs an E-0100 shard; correctness tests only there); Slurm RTXPro6000 (code/sjob.sh rtx) up
-to 3 jobs for speed measurements (a GPU alone). Never touch running E-0100 / E-0098 jobs.
+gs15 GPU 2 may be shared (correctness tests only); Slurm RTXPro6000 (code/sjob.sh rtx) up to 4 jobs; gs15 GPUs that become
+free (< 1 GiB) are yours. Never touch running E-0100 / E-0098 production jobs.
 
 ## This call
-Read report.md "## exec_12" and "PI read of x12 unit". engine98h with E98H_W4C=1 E98H_PRE=1 at E93_MF=128 is the target.
-1. Production runner: packed98h.py (= packed98g + engine98h import first) and run100h.py (= run100g with packed98h), so
-   every arm of E-0098 (fp, A0, A1/U2, A2, A3, A5, S2, S3, Sb) and E-0100 (R, K, K2, S, Sb, S5, combos) runs on w4c.
-2. Acceptance WITHIN w4c at MF 128 (the bar the user set: accuracy-safe, fast): B1 vs max-B, moved rows, short vs full
-   Tmax, graph vs eager token-identical (8 items x 1,024) for U2, U3, U4, A3, S2, S3, Sb; stored KV / state == oracle on 2
-   items; W4 cache == kernel formula bitwise (exec_12's dense == tri check). Report tokens vs engine98g too (expected to
-   differ at near-ties) and a 48-item accuracy smoke vs the engine98g rows of the same items (U2, A3) as a sanity read.
-3. Speed: tok/s at max B and a 400-item 32K projection per row type, on a GPU alone.
-4. If acc12's row-count tiers (c32 / c16, W4C off; /SSD/actquant_rloop/E-0098/x12/acc/acc2.log on gs15) are
-   token-identical, also wire tiering into engine98g (bitwise path) and report its tail speed-up.
-Report "## exec_13" with the acceptance table and launch commands.
+Build engine98i = the fastest engine you can make on RTXPro6000, starting from exec_12's engine98h:
+1. w4c (cached bf16 W4, ~5x GEMM) for decode AND prefill.
+2. Row-count tiering as rows finish (128 -> 64 -> 32 -> 16 -> 8), compacting live rows; w4c is fine for this now.
+3. Fused one-token GDN recurrence (code/gdn98f.py, make it engage) and fused state codecs; CUDA graphs per tier.
+4. Larger per-forward row counts if memory allows and throughput rises (measure 128 vs 192 / 256).
+5. Anything else you find from a fresh profile (sampler, host syncs, prefill batching, attention kernels).
+Acceptance per D-081 for U2, U3, U4, A3, S2, S3, Sb. Measure tok/s at max B and the 400-item 32K wall-time projection
+per row type vs engine98g. Write packed98i.py / run100i.py runners for every E-0098 / E-0100 arm, and "## exec_13" with
+the acceptance table, speed-ups and launch commands. Do not launch production rows.
