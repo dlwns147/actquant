@@ -1,0 +1,7 @@
+START 1797064225 n2 GPUS=
+GPU none
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0100/code/finalize100.py", line 52
+    if x['engine'] not in ('p98-packed-' + g, 'p98g-packed-' + g) or x['path'] != 'packed'   # PI 12-12: engine98g rows (exec_4 move, accepted) carry 'p98g-': info['not_packed_engine'] += 1
+                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: expected ':'
+EXIT 1 1797064226

@@ -49,7 +49,7 @@ for g in ARMS:
             if x['gold'] != meta[i]['gold'] or x['idx'] != meta[i]['idx']: info['gold_or_idx_mismatch'] += 1
             if x['cap'] != cap: info['wrong_cap'] += 1
             if not (x['n_tokens'] == len(x['gen_ids']) == len(x['margins']) == len(x['lps']) == len(x['ents'])) or not x['gen_ids']: info['bad_signals'] += 1
-            if x['engine'] != 'p98-packed-' + g or x['path'] != 'packed': info['not_packed_engine'] += 1
+            if x['engine'] not in ('p98-packed-' + g, 'p98g-packed-' + g) or x['path'] != 'packed'   # PI 12-12: engine98g rows (exec_4 move, accepted) carry 'p98g-': info['not_packed_engine'] += 1
             r = score(x, cap, tok); m = np.array(x['margins']); e = np.array(x['ents']); l = np.array(x['lps'])
             C[g][i] = dict(id=i, group=g, part=p, level=x['level'], gold=x['gold'], answer=r['answer'], acc=int(r['correct']), ftype=r['ftype'], cap_hit=int(r['hit_cap']), closed=int(bool(r['think_closed'])),
                            n_tokens=x['n_tokens'], prompt_len=x['prompt_len'], rep=float(repeat_ratio(x['gen_ids'])), margin_median=float(np.median(m)), low_margin=float((m < .5).mean()), ent_mean=float(e.mean()),
