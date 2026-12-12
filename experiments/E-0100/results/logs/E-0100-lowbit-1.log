@@ -1,0 +1,14 @@
+START 1797064991 n2 GPUS=
+GPU none
+arms {'R': 0.78, 'K': 0.762, 'K2': 0.698, 'Sb': 0.542, 'S5': 0.652, 'S': 0.35}
+S5 at KV4 vs KV3->KV2 | <4K n 76 | cost_state -1.3 pts / 41.24 MB | cost_KV +1.3 pts / 5.6 MB | d -0.266 [-1.281, +0.671] pts/MB
+S5 at KV4 vs KV3->KV2 | 4-8K n 106 | cost_state +1.9 pts / 41.24 MB | cost_KV +5.7 pts / 12.5 MB | d -0.407 [-0.787, -0.080] pts/MB
+S5 at KV4 vs KV3->KV2 | 8-16K n 101 | cost_state +20.8 pts / 41.24 MB | cost_KV +9.9 pts / 23.9 MB | d +0.089 [-0.287, +0.472] pts/MB
+S5 at KV4 vs KV3->KV2 | 16-32K n 82 | cost_state +31.7 pts / 41.24 MB | cost_KV +9.8 pts / 47.6 MB | d +0.564 [+0.219, +0.927] pts/MB
+S5 at KV4 vs KV3->KV2 | cap n 35 | cost_state +8.6 pts / 41.24 MB | cost_KV +2.9 pts / 67.5 MB | d +0.166 [-0.239, +0.554] pts/MB
+Sb at KV4 vs KV3->KV2 | <4K n 76 | cost_state +1.3 pts / 25.17 MB | cost_KV +1.3 pts / 5.6 MB | d -0.181 [-1.217, +0.763] pts/MB
+Sb at KV4 vs KV3->KV2 | 4-8K n 106 | cost_state +8.5 pts / 25.17 MB | cost_KV +5.7 pts / 12.5 MB | d -0.115 [-0.522, +0.264] pts/MB
+Sb at KV4 vs KV3->KV2 | 8-16K n 101 | cost_state +46.5 pts / 25.17 MB | cost_KV +9.9 pts / 23.9 MB | d +1.434 [+0.909, +1.957] pts/MB
+Sb at KV4 vs KV3->KV2 | 16-32K n 82 | cost_state +41.5 pts / 25.17 MB | cost_KV +9.8 pts / 47.6 MB | d +1.442 [+0.963, +1.957] pts/MB
+Sb at KV4 vs KV3->KV2 | cap n 35 | cost_state +11.4 pts / 25.17 MB | cost_KV +2.9 pts / 67.5 MB | d +0.412 [-0.212, +1.093] pts/MB
+EXIT 0 1797065047
