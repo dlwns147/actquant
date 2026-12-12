@@ -1,0 +1,15 @@
+START 1797035742 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0100/code/run100g.py", line 4, in <module>
+    import packed98g
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/packed98g.py", line 6, in <module>
+    import engine98g as EG                       # exec_11: fast state stores (S2, S3, Sb); other rows = engine98f.build unchanged
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+EXIT 1 1797035746

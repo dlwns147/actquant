@@ -85,3 +85,20 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [e93h] calls 109500 12052s peak 72.2 GiB
 [e93h] calls 111000 12191s peak 72.2 GiB
 [e93h] calls 112500 12328s peak 72.2 GiB
+[e93h] calls 114000 12465s peak 72.2 GiB
+[e93h] calls 115500 12601s peak 72.2 GiB
+[e93h] calls 117000 12738s peak 72.2 GiB
+[e93h] calls 118500 12874s peak 72.2 GiB
+[e93h] calls 120000 13009s peak 72.2 GiB
+[e93h] calls 121500 13143s peak 72.2 GiB
+[e93h] calls 123000 13276s peak 72.2 GiB
+[e93h] calls 124500 13409s peak 72.2 GiB
+[e93h] calls 126000 13542s peak 72.2 GiB
+[e93h] calls 127500 13676s peak 72.2 GiB
+[e93h] calls 129000 13809s peak 72.2 GiB
+[e93h] calls 130500 13941s peak 72.2 GiB
+[e93h] calls 132000 14074s peak 72.2 GiB
+[e93h] calls 133500 14205s peak 72.2 GiB
+[e93h] calls 135000 14337s peak 72.2 GiB
+[e93h] calls 136500 14469s peak 72.2 GiB
+slurmstepd-n101: error: *** JOB 1756409 ON n101 CANCELLED AT 2026-12-12T09:32:37 ***
