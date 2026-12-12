@@ -1,0 +1,58 @@
+{
+ "/SSD/actquant_rloop/work/rloop/experiments/E-0067/results/gga_plan.pt": {
+  "hist": {
+   "2": 356,
+   "4": 154,
+   "6": 160,
+   "8": 66,
+   "16": 32
+  },
+  "state": {
+   "bytes": 7465984.0,
+   "bits_per_value": 4.746744791666667,
+   "heads": 768
+  },
+  "state_pw8": {
+   "bytes": 9088096.0,
+   "bits_per_value": 5.778055826822917,
+   "heads": 768
+  }
+ },
+ "/SSD/actquant_rloop/E-0109/gga_plan_b5.pt": {
+  "hist": {
+   "2": 198,
+   "4": 195,
+   "6": 168,
+   "8": 175,
+   "16": 32
+  },
+  "state": {
+   "bytes": 8917504.0,
+   "bits_per_value": 5.669596354166667,
+   "heads": 768
+  },
+  "state_pw8": {
+   "bytes": 10539616.0,
+   "bits_per_value": 6.700907389322917,
+   "heads": 768
+  }
+ },
+ "/SSD/actquant_rloop/E-0109/gga_plan_b6.pt": {
+  "hist": {
+   "4": 282,
+   "6": 204,
+   "8": 250,
+   "16": 32
+  },
+  "state": {
+   "bytes": 10338304.0,
+   "bits_per_value": 6.572916666666667,
+   "heads": 768
+  },
+  "state_pw8": {
+   "bytes": 11960416.0,
+   "bits_per_value": 7.604227701822917,
+   "heads": 768
+  }
+ }
+}
