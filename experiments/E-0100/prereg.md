@@ -57,3 +57,7 @@ paired S - K at equal bytes: 2K +.067 [-.067,+.222], 8K -.031 [-.094,0], 16K -.2
 Addendum (PI 12-12 06:0x, before any of these arms ran; descriptive, not in the decision rule): dose arms K2 = W4 + KV2 +
 fp32 state (frees 4 KB / token) and S5 = W4 + KV4 + GGA+PW state (5.78 b; HybridQuant 6-bit has no packed state path, S6 failed at start), on gs15 GPUs that were idle, to give each
 length bin a second point per component (cost per MB vs MB freed).
+
+Addendum 2 (PI 12-12 18:xx, user: "KV 를 2/3 으로 하고 state 랑 다시 분석"; descriptive, outside the locked rule): arms
+K3S5 (KV3 + GGA+PW), K3Sb (KV3 + bf16 state), K2S5 (KV2 + GGA+PW), K2Sb (KV2 + bf16 state) on engine98g, 400 items, to
+read the state cost and the KV3->KV2 cost per MB in the low-bit KV regime, by fp-length bin, and their additivity.
