@@ -1,2 +1,36 @@
 START 1797036087 n101 GPUS=0
 GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 46/426 [00:00<00:00, 400.60it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:00, 663.29it/s]Loading weights:  49%|████▉     | 210/426 [00:00<00:00, 701.63it/s]Loading weights:  67%|██████▋   | 284/426 [00:00<00:00, 711.54it/s]Loading weights:  85%|████████▍ | 361/426 [00:00<00:00, 728.86it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 708.68it/s]
+[p98g-R_new200] kv U4 state None wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa MF 128 B 128 Tmax 34304 graph True ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98f] calls 500 64s peak 55.1 GiB
+[e98f] calls 1000 127s peak 55.1 GiB
+[e98f] calls 1500 195s peak 55.1 GiB
+[e98f] calls 2000 269s peak 55.1 GiB
+[e98f] calls 2500 347s peak 55.1 GiB
+[e98f] calls 3000 430s peak 55.1 GiB
+[e98f] calls 3500 518s peak 55.1 GiB
+[e98f] calls 4000 610s peak 55.1 GiB
+[e98f] calls 4500 707s peak 55.1 GiB
+[e98f] calls 5000 808s peak 55.1 GiB
+[e98f] calls 5500 914s peak 55.1 GiB
+[e98f] calls 6000 1023s peak 55.1 GiB
+[e98f] calls 6500 1136s peak 55.1 GiB
+[e98f] calls 7000 1252s peak 55.1 GiB
+[e98f] calls 7500 1371s peak 55.1 GiB
+[e98f] calls 8000 1492s peak 55.1 GiB
+[e98f] calls 8500 1616s peak 55.1 GiB
+[e98f] calls 9000 1743s peak 55.1 GiB
+[e98f] calls 9500 1871s peak 55.1 GiB
+[e98f] calls 10000 2000s peak 55.1 GiB
+[e98f] calls 10500 2134s peak 55.1 GiB
+[e98f] calls 11000 2269s peak 55.1 GiB
+[e98f] calls 11500 2409s peak 55.1 GiB
+[e98f] calls 12000 2551s peak 55.1 GiB
+[e98f] calls 12500 2696s peak 55.1 GiB
+[e98f] calls 13000 2845s peak 55.1 GiB
