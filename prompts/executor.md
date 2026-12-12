@@ -56,7 +56,11 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    `results/smoke/metrics.json`. Then check it with `python scripts/score.py experiments/{E} --results results/smoke`:
    every win / kill row must show a value and no `problems`. Record the output and the code hash (`find code -type f
    | sort | xargs sha256sum | sha256sum`, run inside `experiments/{E}`) in `results/smoke/smoke.md` (the auditor
-   reads it) and in report.md. Add a **known-answer contrast** to smoke.md: one case where the arms' values differ
+   reads it) and in report.md. **Reference match**: for every distinct arm, run one unit
+   through the unmodified released implementation (or the suite's reference path) on the same backend next to ours,
+   and record in smoke.md for both: token ids of the rendered input, model revision, dtype / precision, stored bytes
+   per value against the budget, scorer output, and the runtime that served it; a mismatch is fixed before the full
+   run. Add a **known-answer contrast** to smoke.md: one case where the arms' values differ
    by a known amount, and the registered difference computed from it (its sign and size as the prereg's formula
    predicts). Run the review's decision cases (the prereg's round-1 counterexample cases) through the same
    finalize.sh and score.py that authorize the full-run action, including a missing or partial arm where it changes

@@ -33,11 +33,11 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Role | Who | Model / effort | Reads | Writes |
 |---|---|---|---|---|
 | PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
-| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
+| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.3-astra / medium; Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | Sonnet / low for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
-| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium for the full-run audit of a scored verdict; gpt-6.2-sol / medium (`cxm`) for other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
+| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium for the full-run audit of a scored verdict; gpt-6.2-sol / medium (`cxm`) for other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
 **Effort cap: medium.** Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a
 user-requested survey, a one-off review or cross-review, a script that calls `codex exec` or `claude -p`); mechanical
@@ -94,6 +94,8 @@ Work from the project root (the folder with CHARTER.md); every command below ass
    process/memory.md, templates/gitignore -> .gitignore (a git remote the next machine can clone); when runs go to
    servers the session cannot see, or the project owns fixed GPU lanes, write process/site_status.<site>.sh from
    templates/site_status.example.sh (watch.py runs this machine's probe, else process/site_status.sh).
+   Before the first prereg, the PI fills CHARTER 3b (the evaluation suite) from the papers' own evaluation settings
+   and the user's goals, and shows it to the user once; afterwards a user correction of a setting bumps its version.
 2. Build CLAUDE.md from templates/CLAUDE.md (kit sections as they are, the `project:` fields filled).
 3. The hook needs no per-project install: `python3 <template clone>/scripts/install_hook.py` once per machine adds
    the kit's user-level SessionStart hook (hooks/kit-hook.sh) and, where crontab exists, a cron line for
@@ -584,6 +586,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    wherever it is cited. report.md answers every finding of every audit by number: `- Audit N finding k: rerun |
    corrected estimate <old -> new> | scope narrowed <how> | caveat <the sensitivity, with its number> | rejected —
    why`; a finding that moves an estimate keeps that number next to the verdict.
+7b. **A setup correction** (a suite version bump, a fixed scorer, harness, arm or baseline): list the queued
+   runs, archived rows and claims that used the old setting, and record for each retain / relabel / rescore /
+   regenerate / retire with the reason (process/observations.md); a study importing rows checks their suite version.
+   When the defect is in a shared harness or a kind another project could repeat, report it to the kit
+   (`issue.py report`).
 8. **Close** — checklist from the records. A scored experiment is closed only with a passing audit, a final
    report.md status (done / failed / infeasible), its "Breakdown and outputs" filled for every registered level and
    "Against published work" filled from the audit's `published` lines (its scope carried into the claim and methods.md);
@@ -596,6 +603,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      anything they left without a reason is removed now; the outcome line records `"cleanup": "<freed, kept: why>"`;
    - no run of E whose last jobs.jsonl line is `running` (else wait, or end it: confirm the process / job is gone,
      then an end line `"status": "abandoned"`);
+   - a rerun, void or supersession for a setup reason adds to the outcome line `"rerun": {"trigger", "caught_by",
+     "stage", "jobs", "gpu_h_spent", "gpu_h_extra", "reusable"}` (unknown stays "unknown");
    - the outcome line has every field of templates/outcomes.example.jsonl (computed and auditor verdict, audit pass,
      evidence paths; `"audit": "not run: <why>"` when nothing was scored);
    - a claim becomes supported / refuted only when the evidence supports that claim in that direction and is an

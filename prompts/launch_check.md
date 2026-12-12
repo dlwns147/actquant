@@ -20,6 +20,10 @@ When the prereg's `Runs on` names a target, check in the smoke rows and logs tha
 Check that `prereg.md` has a `- Fix-checked: fixcheck_N` line, or a `- Reviewed: review_N` line whose review ended
 `ok_to_lock: true`; neither is a discrepancy (`fix: run the fix check`).
 
+Check the reference match in smoke.md: every arm has its reference row, and input tokens, model revision, precision,
+stored bytes, scorer output and runtime agree (or the difference is the registered one). Check the prereg's `Suite:`
+line: each deviation from CHARTER 3b is stated with a reason.
+
 Report only discrepancies that would change a verdict or make it unreadable (wrong sign or operand order, a quantity
 other than the registered one, missing arms or units, a different scorer, a smoke that cannot show the formula's
 direction). No style, no requests for more data. End with exactly one block:

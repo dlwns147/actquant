@@ -35,6 +35,10 @@ In round 1, also check the facts the whole design rests on (eligible units exist
 non-empty, the compared methods pick different configurations, the precision / kernel / peak is attainable): settle
 each from the records or flag it as a `probe` now, never in a later round (12-09: a design went six rounds before
 finding its equal-cost tier had no trade).
+Also in round 1, test the setup: quote the source paper's evaluation setting and CHARTER 3b; give one plausible way
+the chosen tasks, subset, proxy, generation cap, matched budget or baseline recipe could reverse the decision, and
+settle it from existing rows or name the cheapest probe; state the independent eligible units, attainable precision
+and cost at the actual generation cap. "No material discrepancy" is a valid answer.
 
 Check what the prereg claims against the gate's `shown` / `open` lines it cites: a prereg claiming more
 than `open` (a method already shown, a broader claim than gated) is a V issue, blocking; if the claim or the

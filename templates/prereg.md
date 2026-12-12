@@ -11,6 +11,7 @@
   setting (model, data, metric, tuning, compute or byte budget) and numbers, how our run matches or differs on each,
   the reproduction tolerance (our run of their method vs their number), and any proxy or missing published endpoint
 - Gate lines: the batch id and the gate's `shown` / `open` lines this prereg rests on (none for a non-gated run)
+- Suite: vN of CHARTER 3b, and each deviation from it with its reason (none)
 - Estimand: the one quantity this run estimates (used to find duplicates)
 - Hypothesis: what we expect and why
 - Rival mechanism: the competing explanation and the opposite prediction it makes on the same units
