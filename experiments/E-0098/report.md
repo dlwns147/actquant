@@ -827,3 +827,6 @@ status (exec_15): **running** (interim; final section below when the jobs end). 
   product (joint KV + state), so their target equals the KV-only target (>= 10,000 tok/s per GPU), not 5,000. GDN decode reads and writes
   the whole state every token anyway (fp32: 50.3 MB per row per step); a fused codec reads 9.1 MB of codes instead, so S5 / K2S5 should be
   AT LEAST as fast as fp32-state arms at large batch. Deadline for the engine: 12-13 02:30.
+- PI 12-13 00:4x: checked: gs15 venv /SSD/actquant_rloop/venvs/vllm has vLLM 0.35.0 installed; its registry maps Qwen3_5ForConditionalGeneration
+  (the 4B checkpoint's architecture) to vllm/model_executor/models/qwen3_5.py, built on Qwen3Next with QwenGatedDeltaNetAttention (GDN layers,
+  mamba-style state cache, MambaStateDtypeCalculator.gated_delta_net_state_dtype). So stock vLLM supports the hybrid: exec_17 hooks there.
