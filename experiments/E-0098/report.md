@@ -813,3 +813,6 @@ status (exec_14): **running**. Code hash `9c2ebe2cbbdf3fe2`. The E-0100 re-measu
   K3S5 stay on Slurm rtx (j2); K3Sb / K2Sb dropped (all sets). new200 x 7 arms on H200 / H200-ZT as E-0100-j2h-* (code/launch14h.sh).
   e90 x 7 arms by code/drive14e.sh (gs15 first, then Slurm rtx, run ids j2). exec_14: do NOT relaunch new200 or short200.
   Also: PI killed 3 gs15 jobs started from the pre-rework e98j_code copy and re-pushed code (x14.sh push).
+
+- PI note for exec_15 (12-12 23:5x): exec_11's single fused state-encode kernel (0.65 vs 3.1 ms per layer call, 5x) was rejected only for
+  not being bitwise (1.66 % of heads, max 1 code step). Under D-081 that is acceptable if the statistical acceptance passes: reuse it.
