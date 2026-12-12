@@ -75,3 +75,23 @@
 {"run_id": "E-0108-he64-smoke2-K2S5", "event": "submitted", "pid": 988185, "host": "163f1ef530de"}
 {"run_id": "E-0108-he64-smoke2-A0", "event": "end", "status": "done", "rc": 0, "start": 1797107587, "end": 1797107696}
 {"run_id": "E-0108-he64-smoke2-K2S5", "event": "end", "status": "done", "rc": 0, "start": 1797107647, "end": 1797107779}
+{"run_id": "E-0108-he64-A0", "event": "submitted", "pid": 989852, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-A0", "event": "end", "status": "failed", "rc": 1, "start": 1797107798, "end": 1797107916}
+{"run_id": "E-0108-he64-R", "event": "submitted", "pid": 990653, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-K", "event": "submitted", "pid": 991840, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-R", "event": "end", "status": "failed", "rc": 1, "start": 1797107918, "end": 1797108039}
+{"run_id": "E-0108-he64-K2", "event": "submitted", "pid": 992644, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-S5", "event": "submitted", "pid": 993240, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-S5", "event": "end", "status": "failed", "rc": 1, "start": 1797108265, "end": 1797108379}
+{"run_id": "E-0108-he64-S5-b", "event": "submitted", "pid": 995329, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-K3S5", "event": "submitted", "pid": 997260, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-K2S5", "event": "submitted", "pid": 999051, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-A0-b", "event": "submitted", "pid": 999393, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-R-b", "event": "submitted", "pid": 999731, "host": "163f1ef530de"}
+{"run_id": "E-0108-he64-K", "event": "end", "status": "done", "rc": 0, "start": 1797108039, "end": 1797111602}
+{"run_id": "E-0108-he64-K2", "event": "end", "status": "done", "rc": 0, "start": 1797108159, "end": 1797111739}
+{"run_id": "E-0108-he64-S5-b", "event": "end", "status": "done", "rc": 0, "start": 1797109126, "end": 1797112711}
+{"run_id": "E-0108-he64-K3S5", "event": "end", "status": "done", "rc": 0, "start": 1797109387, "end": 1797113006}
+{"run_id": "E-0108-he64-K2S5", "event": "end", "status": "done", "rc": 0, "start": 1797109936, "end": 1797113515}
+{"run_id": "E-0108-he64-A0-b", "event": "end", "status": "done", "rc": 0, "start": 1797110196, "end": 1797113646}
+{"run_id": "E-0108-he64-R-b", "event": "end", "status": "done", "rc": 0, "start": 1797110457, "end": 1797114024}

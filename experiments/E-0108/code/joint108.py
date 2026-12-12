@@ -192,7 +192,7 @@ def main():
         fig('ZebraLogic (length bins)', res, f'{a.out}/fig_zebra{a.tag}.png')
     if a.helmet:
         R = ruler_rows(a.helmet)
-        res = analyse(R, arms, lambda k, v: v['bin'], ['16K', '32K']); out['helmet'] = res
+        res = analyse(R, arms, lambda k, v: v['bin'], ['16K', '32K', '64K']); out['helmet'] = res
         txt.append(md('HELMET (11 judge-free tasks pooled, each item weight 1; bins = input length; mixed metrics: EM / NDCG@10 / accuracy / rougeL)', res, [x for x in arms if x in R]))
         T = collections.defaultdict(list)
         for x in arms:
@@ -205,7 +205,7 @@ def main():
                 L.append(f"| {t}{'*' if t in SMALL else ''} @ {b} | " + ' | '.join((lambda v: f'{np.mean(v):.3f} ({len(v)})' if v else '-')(T[(t, b, x)]) for x in ax_) + ' |')
         # pooled without the two small-n tasks
         R2 = {x: {k: v for k, v in R[x].items() if v['task'] not in SMALL} for x in ax_}
-        res2 = analyse(R2, arms, lambda k, v: v['bin'], ['16K', '32K']); out['helmet_no_small'] = res2
+        res2 = analyse(R2, arms, lambda k, v: v['bin'], ['16K', '32K', '64K']); out['helmet_no_small'] = res2
         L += ['', md('HELMET pooled without the small-n tasks (MS MARCO, InfBench-MC)', res2, ax_)]
         txt.append('\n'.join(L)); fig('HELMET', res, f'{a.out}/fig_helmet{a.tag}.png')
     if a.chainlog and os.path.exists(a.chainlog):

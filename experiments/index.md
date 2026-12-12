@@ -109,3 +109,4 @@
 - E-0107 · closed (shelved: user wants real benchmarks only) · E-0107 — fast screen: teacher-forced dNLL by output position (<=16K) on fixed R traces, 8 KV / state arms, validated against E-0100 generation per length bin · per-bin KV-vs-state order + rank rho
 - E-0108 · running · E-0108 — joint KV x state allocation by length (6-cell grid + A0) on vLLM fake quant: MATH 16K + RULER 8/16/32K · accuracy vs bytes per bin, Pareto, best cell per budget
 - E-0109 · running · E-0109 — quick: GGA+PW state at budgets 5 / 6 (3) on KV3 g128, vLLM fake, MATH e90 + ZebraLogic · accuracy vs bytes by length bin
+- E-0110 · running · E-0110 — PARK check: late fp32 -> GGA+PW state switch at the budget-binding token vs static K3S5 / KV3+fp32, MATH + ZebraLogic long items, vLLM fake · failures of the switch arm per budget
