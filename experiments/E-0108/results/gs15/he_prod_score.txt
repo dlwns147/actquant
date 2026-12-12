@@ -1,0 +1,14 @@
+| cell | A0 |
+|---|---|
+| he_banking77@16k | 0.50 (n 100) |
+| he_clinic150@16k | 0.42 (n 100) |
+| he_hotpotqa@16k | 0.57 (n 100) |
+| he_infbench_mc@16k | 0.45 (n 76) |
+| he_infbench_qa@16k | 0.28 (n 100) |
+| he_msmarco@16k | 0.63 (n 39) |
+| he_nq@16k | 0.61 (n 100) |
+| he_popqa@16k | 0.57 (n 100) |
+| he_trec_coarse@16k | 0.74 (n 100) |
+| he_trec_fine@16k | 0.55 (n 100) |
+| he_triviaqa@16k | 0.83 (n 100) |
+rows 1015; hit cap 62; preempted rows 0; n_in != E-0106 n_in: 0

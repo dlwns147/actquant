@@ -1,0 +1,6 @@
+START 1797095839 163f1ef530de GPUS=0
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e108_code/code/run108.py", line 40, in <module>
+    xs = json.load(open(f'{ITEMS}/{c}.json'))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/work/rloop/experiments/E-0106/results/raw/items/he_infbench_qa@16k.json'

@@ -1,0 +1,152 @@
+{
+ "helmet": {
+  "16K": {
+   "n_common": 1015,
+   "cells": {
+    "A0": {
+     "n": 1015,
+     "acc": 0.5569305268975706,
+     "MB": 512.9285127566503,
+     "MB_held": 512.9285127566503,
+     "n_own": 1015,
+     "acc_own": 0.5569305268975706,
+     "mean_L": 14117.335960591134,
+     "preempted": 0
+    }
+   },
+   "front": [
+    "A0"
+   ],
+   "front_held": [
+    "A0"
+   ],
+   "pairs": [],
+   "best": {
+    "15": null,
+    "20": null,
+    "25": null,
+    "30": null,
+    "40": null,
+    "50": null,
+    "60": null,
+    "70": null,
+    "80": null,
+    "100": null,
+    "125": null,
+    "150": null,
+    "200": null,
+    "250": null,
+    "300": null,
+    "400": null,
+    "500": null,
+    "750": "A0",
+    "1000": "A0",
+    "1500": "A0"
+   }
+  },
+  "32K": {
+   "n_common": 0,
+   "cells": {},
+   "front": [],
+   "front_held": [],
+   "pairs": [],
+   "best": {
+    "15": null,
+    "20": null,
+    "25": null,
+    "30": null,
+    "40": null,
+    "50": null,
+    "60": null,
+    "70": null,
+    "80": null,
+    "100": null,
+    "125": null,
+    "150": null,
+    "200": null,
+    "250": null,
+    "300": null,
+    "400": null,
+    "500": null,
+    "750": null,
+    "1000": null,
+    "1500": null
+   }
+  }
+ },
+ "helmet_no_small": {
+  "16K": {
+   "n_common": 900,
+   "cells": {
+    "A0": {
+     "n": 900,
+     "acc": 0.5629100608900379,
+     "MB": 511.8713309866667,
+     "MB_held": 511.8713309866667,
+     "n_own": 900,
+     "acc_own": 0.5629100608900379,
+     "mean_L": 14085.073333333334,
+     "preempted": 0
+    }
+   },
+   "front": [
+    "A0"
+   ],
+   "front_held": [
+    "A0"
+   ],
+   "pairs": [],
+   "best": {
+    "15": null,
+    "20": null,
+    "25": null,
+    "30": null,
+    "40": null,
+    "50": null,
+    "60": null,
+    "70": null,
+    "80": null,
+    "100": null,
+    "125": null,
+    "150": null,
+    "200": null,
+    "250": null,
+    "300": null,
+    "400": null,
+    "500": null,
+    "750": "A0",
+    "1000": "A0",
+    "1500": "A0"
+   }
+  },
+  "32K": {
+   "n_common": 0,
+   "cells": {},
+   "front": [],
+   "front_held": [],
+   "pairs": [],
+   "best": {
+    "15": null,
+    "20": null,
+    "25": null,
+    "30": null,
+    "40": null,
+    "50": null,
+    "60": null,
+    "70": null,
+    "80": null,
+    "100": null,
+    "125": null,
+    "150": null,
+    "200": null,
+    "250": null,
+    "300": null,
+    "400": null,
+    "500": null,
+    "750": null,
+    "1000": null,
+    "1500": null
+   }
+  }
+ }
+}

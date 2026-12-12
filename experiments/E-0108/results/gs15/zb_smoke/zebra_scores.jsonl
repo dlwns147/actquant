@@ -1,0 +1,4 @@
+{"arm": "A0", "id": "zebra|lgp-test-6x5-32", "size": "6*5", "value": 0.0, "cell_acc": 0.0, "parsed": false, "hit_cap": true, "n_in": 1361, "n_gen": 2048, "preempted": 0}
+{"arm": "A0", "id": "zebra|lgp-test-6x4-9", "size": "6*4", "value": 0.0, "cell_acc": 0.0, "parsed": false, "hit_cap": true, "n_in": 1126, "n_gen": 2048, "preempted": 0}
+{"arm": "K2S5", "id": "zebra|lgp-test-6x5-32", "size": "6*5", "value": 0.0, "cell_acc": 0.0, "parsed": false, "hit_cap": true, "n_in": 1361, "n_gen": 2048, "preempted": 0}
+{"arm": "K2S5", "id": "zebra|lgp-test-6x4-9", "size": "6*4", "value": 0.0, "cell_acc": 0.0, "parsed": false, "hit_cap": true, "n_in": 1126, "n_gen": 2048, "preempted": 0}

@@ -1,0 +1,5 @@
+START 1797100394 163f1ef530de GPUS=6
+[vllm98] patched FlashAttentionImpl
+[vllm98] patched TritonAttentionImpl
+[vllm98] patched FlashInferImpl
+[vllm98] patched QwenGatedDeltaNetAttention._forward_core
