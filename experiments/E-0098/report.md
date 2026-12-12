@@ -816,3 +816,14 @@ status (exec_14): **running**. Code hash `9c2ebe2cbbdf3fe2`. The E-0100 re-measu
 
 - PI note for exec_15 (12-12 23:5x): exec_11's single fused state-encode kernel (0.65 vs 3.1 ms per layer call, 5x) was rejected only for
   not being bitwise (1.66 % of heads, max 1 code step). Under D-081 that is acceptable if the statistical acceptance passes: reuse it.
+
+## exec_15 (2026-12-13): engine98k = engine98j + state codec fused into the GDN step — built; acceptance / speed / 8K-smoke jobs running
+status (exec_15): **running** (interim; final section below when the jobs end). No production row launched. No verdict item scored.
+- Built (new files only): code/gdn98k.py (kernels), engine98k.py, test15.py, acc15.py, prof15.py, bench15.py, packed98k.py, run100k.py, accept15.sh, x15.sh, job15.sh, env_x15.sh.
+- Kernel v4 (default, E98K_KER=4) is bitwise equal to v2 / v3 on synthetic inputs (bench3). H200, 128 rows, one GDN layer call: S5 1.28 ms, S 0.88 ms. For comparison: v1 1.79 ms; engine98j's encode alone 2.51 ms + decode 0.45 ms.
+- Jobs: E-0098-x15-acc (gs15 GPU 0), -speed (GPU 1), -m8k-k (GPU 2), -m8k-j (GPU 4); outputs gs15 /SSD/actquant_rloop/E-0098/x15/.
+
+- PI 12-13 00:3x (user: "state 압축은 왜 여전히 느린거임? 우린 joint 압축할건데? vllm 처리량을 2시간내로 해결해놔"): the state arms are the
+  product (joint KV + state), so their target equals the KV-only target (>= 10,000 tok/s per GPU), not 5,000. GDN decode reads and writes
+  the whole state every token anyway (fp32: 50.3 MB per row per step); a fused codec reads 9.1 MB of codes instead, so S5 / K2S5 should be
+  AT LEAST as fast as fp32-state arms at large batch. Deadline for the engine: 12-13 02:30.
