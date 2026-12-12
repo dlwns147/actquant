@@ -1,0 +1,59 @@
+{
+ "test": "known",
+ "arm": "K2S5",
+ "kv": "U2",
+ "state": "S2_GGA_PW",
+ "ntok": 48,
+ "nit": 2,
+ "sec": 74.97941255569458,
+ "calls": 47,
+ "tiers": {
+  "8": 47
+ },
+ "e98": {
+  "on": true,
+  "ker": 4,
+  "nw": 4,
+  "spl": false,
+  "splf": {
+   "256": 1,
+   "128": 1,
+   "64": 1,
+   "32": 1,
+   "16": 1,
+   "8": 1
+  },
+  "cmp": false,
+  "fused_kind": "S2_GGA_PW"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "stats": {
+  "fused": 1128,
+  "old": 0
+ },
+ "lens": [
+  48,
+  48
+ ],
+ "mism": {
+  "state": 141087,
+  "state_values": 1182793728,
+  "state_max_abs": 0.006201267242431641,
+  "state_heads": 72192,
+  "state_heads_differ": 1825,
+  "codes_differ": 0,
+  "queue": 11699320,
+  "queue_values": 591396864,
+  "join": 0,
+  "join_values": 25165824,
+  "steps": 1128,
+  "code_step_max": 1.9993544816970825,
+  "heads_le1step": 1146,
+  "heads_gt1step": 9
+ },
+ "cmp": null,
+ "texts": [
+  "The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.\n\n1.  **Identify the coefficients:**\n",
+  "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the sum of two consecutive positive even numbers given a specific condition about their squares.\n\n2.  **Ident"
+ ]
+}

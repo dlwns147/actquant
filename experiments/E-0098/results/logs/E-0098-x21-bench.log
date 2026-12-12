@@ -1,0 +1,64 @@
+START 1797104071 163f1ef530de GPUS=5
+eq v4nw2 {'o1': 128, 'o2': 11776, 'o3': 22144, 'codes': 2624, 'aux': 3968, 'qp': 3200, 'qps': 22848, 'qv': 0, 'qvs': 0}
+eq x0 {'o1': 0, 'o2': 0, 'o3': 0, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq cls {'o1': 64, 'o2': 0, 'o3': 0, 'codes': 0, 'aux': 2816, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq cls_nw2 {'o1': 128, 'o2': 11776, 'o3': 22272, 'codes': 4928, 'aux': 6272, 'qp': 3200, 'qps': 22848, 'qv': 0, 'qvs': 0}
+eq cls_hoist {'o1': 64, 'o2': 1694400, 'o3': 1750976, 'codes': 0, 'aux': 2816, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq cls_hoist_nw2 {'o1': 128, 'o2': 1691136, 'o3': 1758336, 'codes': 4928, 'aux': 6272, 'qp': 3200, 'qps': 10560, 'qv': 0, 'qvs': 0}
+eq cls_hoist_nw2_4 {'o1': 128, 'o2': 1694400, 'o3': 1750976, 'codes': 3136, 'aux': 5696, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+ms 128 {'v4': 1.2071, 'v4nw2': 1.1094, 'x0': 1.1954, 'cls': 0.7505, 'cls_nw2': 0.7481, 'cls_hoist': 0.7542, 'cls_hoist_nw2': 0.7409, 'cls_hoist_nw2_4': 0.7047, 'bytes_per_row': 547840, 'copy_floor': 0.0457}
+ms 416 {'v4': 3.9114, 'v4nw2': 3.5617, 'x0': 3.7847, 'cls': 2.2754, 'cls_nw2': 2.2196, 'cls_hoist': 2.3361, 'cls_hoist_nw2': 2.2629, 'cls_hoist_nw2_4': 2.221, 'bytes_per_row': 547840, 'copy_floor': 0.3113}
+ms 512 {'v4': 4.798, 'v4nw2': 4.3617, 'x0': 4.4431, 'cls': 2.7799, 'cls_nw2': 2.6795, 'cls_hoist': 2.908, 'cls_hoist_nw2': 2.8062, 'cls_hoist_nw2_4': 2.7783, 'bytes_per_row': 547840, 'copy_floor': 0.3838}
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/language/core.py", line 1101, in __getitem__
+    raise ValueError(f"unsupported tensor index: {sl}")
+ValueError: unsupported tensor index: constexpr[0]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98u_code/code/bench21.py", line 138, in <module>
+    A[f'{tag}:p1-no{sw}'] = timeit(lambda: run_x(E, d, p2=False, **base, **{sw: 0}))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/bench21.py", line 74, in timeit
+    for _ in range(3): fn()
+                       ^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/bench21.py", line 138, in <lambda>
+    A[f'{tag}:p1-no{sw}'] = timeit(lambda: run_x(E, d, p2=False, **base, **{sw: 0}))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/bench21.py", line 63, in run_x
+    GX._p1x[(R * nc, E['nbk'])](E['qc'], E['kc'], E['vc'], E['gc'], E['bc'], o, E['meta'], d['codes'], d['aux'], E['NB'], E['NA'], *qa, E['X'], E['ps'], E['qn'], E['qns'], E['cj'], hl, DK ** -0.5,
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 720, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 849, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 64:32:
+    st = st + k[:, None] * delta[None, :]
+    o = tl.sum(st * q[:, None], 0)
+    if PWT:
+        Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+        dl = tl.sum(cj[:, None] * Vb, 0)
+        o = o.to(tl.bfloat16).to(tl.float32) + dl
+        t = tl.sum(k[:, None] * x, 0)
+        om = a * (x - bk[:, None] * t[None, :])
+        v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
+        om = om + r0[:, None] * v0[None, :]
+    else:
+        om = st + r0[:, None] * cj[0]
+                                ^
+unsupported tensor index: constexpr[0]
+EXIT 1 1797104108

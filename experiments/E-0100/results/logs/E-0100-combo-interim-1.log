@@ -1,0 +1,4 @@
+START 1797080396 n1 GPUS=
+GPU none
+python: can't open file '/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/code/combo_interim.py': [Errno 2] No such file or directory
+EXIT 2 1797080397

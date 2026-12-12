@@ -245,3 +245,15 @@
 {"run_id": "E-0106-r-ru16k-K3S5", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
 {"run_id": "E-0106-r-ru32k-K3", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
 {"run_id": "E-0106-r-ru32k-K3S5", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-13 00:2x (D-087: benchmarks stopped; engine throughput first); rows kept"}
+{"run_id": "E-0108-he128cfg", "exp": "E-0106", "event": "launch", "launched": "2026-12-13T04:40:44+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0106/results/logs/E-0108-he128cfg.log", "cmd": "ls /SSD/actquant_rloop/E-0099/data/helmet_data/repo/configs | head -80; grep -h -E \"input_max_length|datasets|test_files|demo_files|generation_max\" /SSD/actquant_rloop/E-0099/data/helmet_data/repo/configs/{rag,icl,rerank,longqa}.yaml 2>&1 | head -80; ls /SSD/actquant_rloop/E-0099/data/helmet_data/repo/configs", "code_rev": "9d5fa278f50e5adf", "status": "running"}
+{"run_id": "E-0108-he128cfg", "event": "submitted", "job_id": "1765810", "host": "gsai-login-2"}
+{"run_id": "E-0108-he128cfg", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0108-he128cfg", "event": "end", "status": "done", "rc": 0, "start": 1797104446, "end": 1797104447}
+{"run_id": "E-0108-he64k128k-items", "exp": "E-0106", "event": "launch", "launched": "2026-12-13T04:41:02+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0106/results/logs/E-0108-he64k128k-items.log", "cmd": "python -u $C6/E-0106/code/items106.py helmet 65536,131072", "code_rev": "e2979438e4c2e2ba", "status": "running"}
+{"run_id": "E-0108-he64k128k-items", "event": "submitted", "job_id": "1765811", "host": "gsai-login-2"}
+{"run_id": "E-0108-he64k128k-items", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0108-he64k128k-items", "event": "end", "status": "failed", "rc": 2, "start": 1797104463, "end": 1797104464}
+{"run_id": "E-0108-he64k128k-items2", "exp": "E-0106", "event": "launch", "launched": "2026-12-13T04:42:09+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0106/results/logs/E-0108-he64k128k-items2.log", "cmd": "python -u /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/items106.py helmet 65536,131072", "code_rev": "e2979438e4c2e2ba", "status": "running"}
+{"run_id": "E-0108-he64k128k-items2", "event": "submitted", "job_id": "1765813", "host": "gsai-login-2"}
+{"run_id": "E-0108-he64k128k-items2", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0108-he64k128k-items2", "event": "end", "status": "done", "rc": 0, "start": 1797104530, "end": 1797110630}

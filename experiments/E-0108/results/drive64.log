@@ -1,0 +1,4 @@
+2026-12-13T05:36:38+09:00 GPU 0 -> E-0108-he64-A0: {"run_id": "E-0108-he64-A0", "event": "submitted", "pid": 989852, "host": "163f1ef530de"}
+2026-12-13T05:38:38+09:00 GPU 1 -> E-0108-he64-R: {"run_id": "E-0108-he64-R", "event": "submitted", "pid": 990653, "host": "163f1ef530de"}
+2026-12-13T05:40:39+09:00 GPU 2 -> E-0108-he64-K: {"run_id": "E-0108-he64-K", "event": "submitted", "pid": 991840, "host": "163f1ef530de"}
+2026-12-13T05:42:39+09:00 GPU 4 -> E-0108-he64-K2: {"run_id": "E-0108-he64-K2", "event": "submitted", "pid": 992644, "host": "163f1ef530de"}

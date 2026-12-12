@@ -1,0 +1,7 @@
+START 1797107456 163f1ef530de GPUS=0
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e108_code/code/run108.py", line 42, in <module>
+    xs = json.load(open(fi))
+                   ^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0108/items_extra/he_nq@64k.json'
+EXIT 1 1797107466

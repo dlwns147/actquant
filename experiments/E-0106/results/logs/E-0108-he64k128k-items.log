@@ -1,0 +1,4 @@
+START 1797104463 n1 GPUS=
+GPU none
+python: can't open file '/E-0106/code/items106.py': [Errno 2] No such file or directory
+EXIT 2 1797104464

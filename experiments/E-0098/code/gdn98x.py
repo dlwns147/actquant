@@ -148,8 +148,9 @@ def _p0x(Qp, Kp, Gp, Bp, META, QP, QPS, QN, QNS, CJ, HL, scale,
 def _p1x(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, NB, NA, QP, QPS, QV, QVS, X, PS, QN, QNS, CJ, HL, scale,
          H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
          L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, HOIST: tl.constexpr,
-         DEC: tl.constexpr, QAP: tl.constexpr, QLOOP: tl.constexpr, PWT: tl.constexpr, WX: tl.constexpr):
-    """gdn98k._p1 (CHECK = False) with the switches of the module doc."""
+         DEC: tl.constexpr, QAP: tl.constexpr, QLOOP: tl.constexpr, PWT: tl.constexpr, WX: tl.constexpr, W=None, ONE: tl.constexpr = False):
+    """gdn98k._p1 (CHECK = False) with the switches of the module doc. ONE (BC == 2 only): encode the block here (2-bit heads take their
+    row factor per 32-column group = per block, so no full-row sum and no X round trip; _p2x then runs with ENC = 2 = skip)."""
     r, h, pid = _ids(META, HL, H, NC, BC)
     cb = tl.program_id(1)
     if BC == 0:
@@ -208,7 +209,7 @@ def _p1x(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, NB, NA, QP, QPS, QV, QVS, X, P
         v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
         om = om + r0[:, None] * v0[None, :]
     else:
-        om = st + r0[:, None] * cj[0]
+        om = st + r0[:, None] * tl.sum(cj, 0)
     tl.store(O + pid * V + cc_, o.to(tl.bfloat16))
     if BC == 16:
         tl.store(AUX + abase + off2, st.to(tl.float16))
@@ -219,6 +220,8 @@ def _p1x(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, NB, NA, QP, QPS, QV, QVS, X, P
             if WX:
                 tl.store(X + xbase + off2, om)
             tl.store(PS + (pid.to(tl.int64) * (V // CB) + cb) * K + kk, tl.sum(tl.abs(om), 1))
+    elif ONE:
+        _enc_c(om, tl.load(W + h * K + kk), BC, om, CODES, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC)
     else:
         if WX:
             tl.store(X + xbase + off2, om)
@@ -239,7 +242,7 @@ def _p2x(Kp, Vp, Bp, META, Wt, CODES, AUX, NB, NA, QP, QPS, QV, QVS, X, PS, QN, 
     co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
     kk = tl.arange(0, K); cc_ = cb * CB + tl.arange(0, CB)
     abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co; xbase = pid.to(tl.int64) * K * V
-    if BC != 16:
+    if BC != 16 and ENC != 2:
         if b != 16:
             w = tl.load(Wt + h * K + kk)
             rs = tl.load(PS + (pid.to(tl.int64) * (V // CB)) * K + kk)

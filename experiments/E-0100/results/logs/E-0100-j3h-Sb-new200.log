@@ -1,0 +1,28 @@
+START 1797085279 n122 GPUS=0
+GPU NVIDIA H200, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 60/426 [00:00<00:00, 590.20it/s]Loading weights:  28%|██▊       | 120/426 [00:00<00:00, 575.48it/s]Loading weights:  42%|████▏     | 178/426 [00:00<00:00, 566.47it/s]Loading weights:  55%|█████▌    | 235/426 [00:00<00:00, 538.26it/s]Loading weights:  68%|██████▊   | 289/426 [00:00<00:00, 516.92it/s]Loading weights:  81%|████████  | 344/426 [00:00<00:00, 512.22it/s]Loading weights:  93%|█████████▎| 396/426 [00:00<00:00, 500.04it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 526.38it/s]
+[p98j-Sb_new200] kvg 128 kv U4 state BF16 wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa MF 128 B 200 Tmax 34304 graph True ready 5s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 84s tiers {128: 500} peak 91.3 GiB
+[e98i] calls 1000 102s tiers {128: 1000} peak 91.3 GiB
+[e98i] calls 1500 123s tiers {128: 1500} peak 91.3 GiB
+[e98i] calls 2000 148s tiers {128: 2000} peak 91.3 GiB
+[e98i] calls 2500 176s tiers {128: 2500} peak 91.3 GiB
+[e98i] calls 3000 207s tiers {128: 3000} peak 91.3 GiB
+[e98i] calls 3500 241s tiers {128: 3500} peak 91.3 GiB
+[e98i] calls 4000 278s tiers {128: 4000} peak 91.3 GiB
+[e98i] calls 4500 319s tiers {128: 4500} peak 91.3 GiB
+[e98i] calls 5000 361s tiers {128: 5000} peak 91.3 GiB
+[e98i] calls 5500 405s tiers {128: 5500} peak 91.3 GiB
+[e98i] calls 6000 453s tiers {128: 6000} peak 91.3 GiB
+[e98i] calls 6500 505s tiers {128: 6500} peak 91.3 GiB
+[e98i] calls 7000 558s tiers {128: 7000} peak 91.3 GiB
+[e98i] calls 7500 614s tiers {128: 7500} peak 91.3 GiB
+[e98i] calls 8000 672s tiers {128: 8000} peak 91.3 GiB
+[e98i] calls 8500 735s tiers {128: 8500} peak 91.3 GiB
+[e98i] calls 9000 799s tiers {128: 9000} peak 91.3 GiB
+slurmstepd-n122: error: *** JOB 1764786 ON n122 CANCELLED AT 2026-12-12T23:35:26 ***

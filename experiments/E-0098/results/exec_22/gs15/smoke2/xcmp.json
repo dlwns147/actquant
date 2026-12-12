@@ -1,0 +1,47 @@
+{
+ "stats": {
+  "x": 1128,
+  "fallback": 0
+ },
+ "xcmp": {
+  "calls": 1128,
+  "o_values": 9240576,
+  "o_differ": 167,
+  "o_max_abs": 7.62939453125e-06,
+  "bytes": {
+   "codes": 118,
+   "aux": 1833,
+   "qp": 9,
+   "qps": 11843,
+   "qv": 0,
+   "qvs": 0
+  },
+  "numel": {
+   "codes": 542113792,
+   "aux": 159688704,
+   "qp": 73924608,
+   "qps": 2310144,
+   "qv": 73924608,
+   "qvs": 2310144
+  },
+  "piv_aux_bytes": 1752,
+  "q_aux_bytes": 1884,
+  "q_v4_all": {
+   "queue": 0,
+   "queue_values": 591396864
+  },
+  "q_x_act": {
+   "queue": 1384972,
+   "queue_values": 147849216
+  },
+  "q_v4_act": {
+   "queue": 0,
+   "queue_values": 147849216
+  }
+ },
+ "info": {
+  "on": true,
+  "one": true,
+  "nw": 4
+ }
+}

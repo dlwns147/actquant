@@ -10,10 +10,10 @@ import common106 as C
 os.environ.pop('HF_TOKEN', None)
 SRC = C.HEL; LIB = f'{SRC}/pylib'; REPO = f'{SRC}/repo'; D = f'{C.RAW}/helmet_data'; TMP = f'{C.RAW}/tmp_hf'
 HREV = 'dddb209d03e38f1f0faf76d6d05ef4ccf96240ee'
-RAGK = {16384: 105, 32768: 220, 65536: 440}; MSK = {16384: 130, 32768: 285, 65536: 600}
-ICL = dict(trec_coarse={16384: 800, 32768: 1600, 65536: 3300}, trec_fine={16384: 800, 32768: 1600, 65536: 3200},
-           banking77={16384: 720, 32768: 1450, 65536: 2900}, clinic150={16384: 880, 32768: 1750, 65536: 3525})
-INF = {16384: 16174, 32768: 32558, 65536: 65326}
+RAGK = {16384: 105, 32768: 220, 65536: 440, 131072: 1000}; MSK = {16384: 130, 32768: 285, 65536: 600, 131072: 1000}   # 131072: HELMET rag.yaml / rerank.yaml (E-0108 exec_4)
+ICL = dict(trec_coarse={16384: 800, 32768: 1600, 65536: 3300, 131072: 6600}, trec_fine={16384: 800, 32768: 1600, 65536: 3200, 131072: 6400},
+           banking77={16384: 720, 32768: 1450, 65536: 2900, 131072: 5900}, clinic150={16384: 880, 32768: 1750, 65536: 3525, 131072: 7050})
+INF = {16384: 16174, 32768: 32558, 65536: 65326, 131072: 130862}
 RAG = dict(nq=('kilt_nq', 'nq-dev-multikilt_1000_k{k}_dep6', 'nq-train-multikilt_1000_k3_dep6'), triviaqa=('kilt_triviaqa', 'triviaqa-dev-multikilt_1000_k{k}_dep6', 'triviaqa-train-multikilt_1000_k3_dep6'),
            hotpotqa=('kilt_hotpotqa', 'hotpotqa-dev-multikilt_1000_k{k}_dep3', 'hotpotqa-train-multikilt_1000_k3_dep3'), popqa=('kilt_popqa_3', 'popqa_test_1000_k{k}_dep6', 'popqa_test_1000_k3_dep6'))
 N = 600

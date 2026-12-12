@@ -1467,3 +1467,282 @@ bash code/x20.sh pull; python code/bench98w.py table results/exec_20/gs15/bw res
 
 ## Cleanup (exec_20)
 - Nothing deleted. The two waiter processes exit after they launch, or after 3 h.
+
+## exec_21 (2026-12-13): state codec kernel. The 4.8 ms per GDN layer is mostly **run-time bit-width branching plus the fp32 O′ round trip**, not mixed precision. Splitting the launch by bit class plus a one-pass 2-bit encode gives **4.70 → 2.53 ms per layer at 512 rows (1.86x)**, and the stored codes are bitwise v4's. Projected K2S5 ≈ 6.1K tok/s. Not integrated into an engine yet; numerics-changing variants not built
+status (exec_21): **done (kernel level only)**. Code hash `34a08867d20b5e5c` (sha256 of gdn98x.py + bench21.py + diag21.py, first 16 hex). New files only; nothing imported by engine98u / vllm98 was touched. No production rows, no acceptance run (no new engine).
+
+### Read first
+1. **Decomposition.** test19-style: exec_15 dump (S5 layer 0), tiled to 512 rows, RTX PRO 6000, CUDA-event ms per layer call. The parts were found by switching one off at a time in a copy of v4. That copy (`x0`) is bitwise equal to v4 and runs at the same speed (4.76 vs 4.70–4.80 ms).
+
+   | part (512 rows) | v4 (`x0`) ms | class kernel (`cls`) ms |
+   |---|---|---|
+   | pass 1 total | 2.27 | 1.52 |
+   | − code unpack (incl. 6-bit straddle, fp16 pivots) | 0.59 | 0.38 |
+   | − A p_j / fp8 R_j / c_j (4x per head, once per column block) | 0.26 | ~0 |
+   | − logical S = O + Σ p_j v_jᵀ | 0.08 | 0.21 |
+   | − PW o-correction + O′ = A O + R₀v₀ᵀ | 0.33 | 0.25 |
+   | − store fp32 O′ block X + row sums | 0.07 | 0.19 |
+   | pass-1 skeleton (q/k/v loads, GDN step, o) | 0.29 | 0.32 |
+   | pass 2 total | 2.48 | 1.28 |
+   | − dual-axis scale fit + codes + pack + store | **1.74** | 0.55 |
+   | − PW queue shift | 0.02 | 0.07 |
+   | pass-2 skeleton (read X 1 GiB, row factor) | 0.69 | 0.65 |
+   | **full step** | **4.76** | **2.85** |
+   | bandwidth floor (copy of the 548 KB/row codes + aux + queue) | 0.38 | |
+
+   - The removal deltas do not add up exactly; they overlap.
+   - **Answer to "mixed precision or per-token re-round":** in v4 the cost is the re-round, i.e. the pass-2 fit (1.74 ms) plus unpack. It is inflated because `b` is read from META at run time: every element evaluates both the 2-bit (group factor, sign codes) and the n-bit (row factor, rint) branches, then selects.
+   - The mixed precision itself is not the cost. The same layout with every head 4-bit and no pivots ("uniform 4-bit" below) gives:
+
+     | uniform 4-bit (512 rows) | v4 | v4 NW 2 | class kernel | class kernel NW 2 |
+     |---|---|---|---|---|
+     | ms per layer | 3.99 | 3.67 | 3.51 | 3.30 |
+
+     That is slower than the real plan under the class kernel (2.78–2.85).
+   - Per class (class kernel, ms per head at 512 rows):
+
+     | width | ms per head | heads |
+     |---|---|---|
+     | 2-bit | 0.082 | 10 |
+     | 8-bit | 0.084 | 12 |
+     | 4-bit | 0.122 | 1 |
+     | 6-bit | 0.149 | 4 |
+     | fp16 pivot | 0.025 | 5 |
+
+     The sub-byte packing (4/6-bit, reshape-sum into words, then byte stores; for 6-bit, 3-byte straddled words) costs ~1.5–1.8x the 2/8-bit heads.
+2. **Variants: ms per layer.** The `eq` columns compare against v4 after 3 chained steps at 512 rows, bitwise.
+
+   | variant | 128 rows | 416 rows | 512 rows | eq vs v4 (512 rows, 3 steps) |
+   |---|---|---|---|---|
+   | v4 (accepted) | 1.21 | 3.91 | 4.70–4.80 | — |
+   | v4, num_warps 2 | 1.11 | 3.56 | 4.36 | **not bitwise**: codes 2,624 B, aux 3,968 B, qp 3,200 B, o 22K values by step 3 |
+   | `cls`: one launch per bit class, b constexpr | 0.75–0.76 | 2.28 | 2.78–2.85 | codes, qp, qps, qv, qvs **equal**; aux 2,816 B (fp16 pivot tiles only); o 64 values at step 1 only |
+   | `cls` + NW 2 | 0.75 | 2.22 | 2.68–2.75 | as v4 NW 2 |
+   | `cls` + hoisted queue terms (`_p0x`) | 0.75 | 2.34 | 2.91 | **wrong**: o differs massively from step 2. Slower anyway; dropped, bug not chased |
+   | **`cls1`** = `cls` + one-pass 2-bit encode | **0.70** | **2.06** | **2.53** | **identical to `cls`** (same 2,816 aux bytes, same 64 o values) |
+   | `cls1` + NW 2 | 0.74 | 2.14 | 2.59 | as NW 2 |
+
+   - **`cls1`:** 2-bit heads take their row factor per 32-column group, which is exactly one column block. So pass 1 encodes them in place: no X store, no X read, no pass-2 fit. Pass 2 only shifts their queue.
+   - **Where `cls` differs from v4** (diag, 8 rows, 1 step):
+     - 1–2 fp16 values in each of the 5 pivot heads' stored tiles;
+     - one o value in one 8-bit head.
+     - Quantized heads' codes and factors are **bitwise v4**.
+     - The pivot / o differences are GDN column-sum reduction order: the specialised kernel compiles another reduction layout. This is the "reduction-order difference" class of D-081.
+   - **NW 2 alone moves codes on quantized heads.** At 8 rows: a 6-bit head (3 code bytes) and a 4-bit head factor.
+3. **Codec oracle.**
+   - Method: 8 dump rows, 3 chained steps. The pre-encode O′ (X after pass 1) is re-encoded with `statecodecs.fit_codes` (E-0067, = step_quant.fit). It is compared with the stored codes / factors, decoded in torch from the layout. Non-pivot heads only, 216 head-rows per step.
+
+     | variant | heads with a code diff (step 1 / 2 / 3) | codes differing (of 3.54M) | max diff (code steps) |
+     |---|---|---|---|
+     | v4 (control) | 0 / 1 / 1 | 0 / 5 / 2 | 0.97 |
+     | `cls` | 0 / 1 / 1 | 0 / 5 / 2 | 0.97 (identical to v4) |
+     | v4 NW 2 | 0 / 1 / 1 | 0 / 5 / 2 | 0.97 |
+     | `cls` NW 2 | 0 / 0 / 1 | 0 / 0 / 2 | 0.97 |
+
+     All within ≤ 1 code step. **No oracle regression vs v4.** v4 itself differs from the torch oracle by 1 code on 1 head (known reduction-order effect, exec_15).
+   - `cls1`: the harness reads X, which `cls1` no longer writes for 2-bit heads, so its oracle rows are invalid: stale X gives "4,247 steps". `cls1` is certified **transitively**: its stored state is bitwise `cls`'s (eq table).
+   - Not run: test15 known (engine oracle over 2 items × 512 tokens). That needs an engine that calls gdn98x; none was built.
+4. **Projected step and tok/s.**
+   - Method: exec_19's early-run rates minus 24 GDN layers × the measured ms saved per layer. This is linear subtraction, not measured end-to-end.
+   - Baselines (exec_19 rates):
+     - S5 at MF 416: 3,630 tok/s → 114.6 ms per step;
+     - K3S5 at 512 rows: 3,700 → 138.4 ms;
+     - K2S5 at 512 rows: 3,785 → 135.3 ms.
+
+   | arm (rows) | v4 | v4 NW 2 | `cls` | **`cls1`** |
+   |---|---|---|---|---|
+   | S5 (416) | 114.6 ms / 3,630 | 106.2 / 3,917 | 75.5 / 5,508 | **70.2 / 5,927** |
+   | K3S5 (512) | 138.4 / 3,700 | 128.1 / 3,996 | 93.4 / 5,480 | **86.4 / 5,926** |
+   | K2S5 (512) | 135.3 / 3,785 | 125.0 / 4,095 | 90.3 / 5,669 | **83.3 / 6,148** |
+
+   K2 (fp32 state) is ~82 ms per step. With `cls1` the state arms reach about K2 parity. They are not above it: 2.53 ms per layer is still 6.6x the 0.38 ms copy floor.
+5. **Not built in this call:**
+   - (a) re-round only at the PW flush;
+   - (b) reuse scales between re-rounds;
+   - (c) a {2, 4, 8} menu re-planned by GGA's DP.
+
+   None of them was built, and no teacher-forced top-1 was run. What the data says for each:
+   - (a) A non-flush step would still pay pass-1 skeleton + unpack + PW terms (~1.0–1.3 ms at 512 rows). The pass-2 fit it saves is 0.55 ms under `cls1`, much less than the 1.74 ms it costs v4. Its value shrank once the branch cost was removed.
+   - (c) Under the class kernel, 6-bit is the most expensive width (0.149 vs 0.082–0.084 ms per head). Replacing the 4 six-bit heads by 8-bit (layout-only upper bound on time) would save ≲ 0.25 ms per layer. That is a small gain for a numerics change.
+
+### Next call
+1. **Integrate `cls1`** (default candidate: value-identical to v4 on quantized heads; pivot tiles differ by reduction order):
+   - Build engine98x / state98x as a takeover of engine98k's `_fused` (KER 5: per-class `_p1x` / `_p2x` launches; class head lists precomputed per layer from `L.meta`).
+   - Then accept it with test15 known (codec oracle) and acc15 teacher-forced top-1 on S5 / K2S5 (pivot fp16 ulps → a D-081 check is needed, not assumed).
+   - Then bench K2S5 / K3S5 / S5 against exec_19's rates.
+2. **Next kernel targets at 512 rows** (cls1 2.53 ms):
+   - The X round trip for 4/6/8-bit heads (~0.6 ms): fuse pass 1 + pass 2 per (row, head) with a non-unrolled column loop, so X is re-read from L2.
+   - 6-bit straddled packing (~0.27 ms): store as a 16 + 8-bit pair, or 3-byte vector stores.
+   - The pass-1 skeleton (~0.3 ms).
+3. NW 2 changes codes on quantized heads (a 6-bit head, at 8 rows). Do not switch it without its own acceptance. On `cls1` it is slower anyway (2.59 vs 2.53).
+
+### Files
+- code/:
+  - gdn98x.py: `_p1x`, `_p2x`, `_p0x`, with switches BC / HOIST / ONE / ablation flags;
+  - bench21.py: eq, ms, ablation;
+  - diag21.py: diag, oracle, ablation, per class, uni4, ms2, eq2.
+- results/exec_21/gs15/diag21.json, one21.json.
+- Logs: results/logs/E-0098-x21-{bench,diag,one}.log. The bench json was not written (crash); its eq / ms lines are in the log.
+
+## Calls (exec_21)
+- 2026-12-13 exec_21: gs15 GPU 5, all three runs:
+  - E-0098-x21-bench: eq + ms done, then crashed in the ablation stage (Triton index on a constexpr; fixed).
+  - E-0098-x21-diag: done.
+  - E-0098-x21-one: done.
+- Changed: code/ (3 new files), jobs.jsonl, report.md, results/exec_21/, results/logs/E-0098-x21-*.log.
+- Outside the project: gs15 /SSD/actquant_rloop/work/e98u_code/code (3 files added, nothing else pushed), /SSD/actquant_rloop/E-0098/x21.
+
+## Cleanup (exec_21)
+- Nothing deleted. All x21 outputs are small json.
+
+## exec_22 (2026-12-13): engine98x = engine98u + exec_21's class kernel (`cls1`). State arms gain **+19–21 %** (K2S5 at 512 rows: 3,781 → 4,580 tok/s; K3S5: 3,700 → 4,486; S5 at 416: 3,642 → 4,332), but they are **still below the KV arms** (K2 6,253, K 5,696, R 5,685). D-081: (a) codes_differ 0, but the PW queue's fp8 scales differ from v4's on ~1 % of live queue values; (b) K2S5 top-1 **97.99 % B8 (2 of 8,192 steps short of 98 %)** / 98.24 % mix; (c) 8K MATH smoke within engine98u's spread. **Not accepted yet.** The S5 600-s window, S5 / K3S5 acceptance, the NW 2 oracle and the engine98u op tables are still running
+status (exec_22): **running** (E-0098-x22-acc2, -xs5, -prof2 on gs15; see Hand-over). Code hash `1c22777a1b9e4554` (sha256 of engine98x.py + t98x.py + run98x.py + accept22.sh + x22.sh + q22.sh + bench22.py + score22.py, first 16 hex). New files only; nothing that other code imports was edited (gdn98x.py is imported as is). No production rows.
+
+### Read first
+1. **engine98x** (code/engine98x.py) imports engine98u, then replaces `FastStoreK._fused` for PW state rows (S5 / K3S5 / K2S5, KER 4):
+   - Per layer, heads are grouped by bit width. The class head lists are built from `Layout.bits` at build time, so the step has no host sync.
+   - Pass 1 launches `gdn98x._p1x` once per class with b as a constexpr. 2-bit heads encode in place (`ONE`).
+   - Pass 2 launches `_p2x` once per class. For 2-bit heads it only shifts the queue.
+   - S3 / Sb rows and the KV arms fall through to engine98u unchanged (Sb uses `_gdn1b` and was never on the codec kernel, so it is not affected).
+   - Switches: `E98X=0` gives engine98u exactly; `E98X_ONE=0` gives `cls`; `E98X_NW` (default 4).
+   - Stored layout is unchanged.
+2. **Throughput** (item 3). bench98t workload: 512 MATH items, cap 16,384, **600-s window**, one gs15 RTX PRO 6000 per run, largest MF that fits (`python code/bench22.py results/exec_22/gs15/bench results/exec_19/gs15/bench/u`).
+   - At MF 512 the pool empties at once and live rows drain, so the comparable number is the first 3 intervals with ≥ 95 % of the slice live. The 600-s window rate also includes the one-at-a-time prefill, which takes 100 s for state arms and 33 s for KV arms.
+
+   | arm | KV / state | engine | MF | peak GiB | first 3 intervals (tok/s) | ms / step | 600-s window tok/s | source |
+   |---|---|---|---|---|---|---|---|---|
+   | R | U4 / fp32 | engine98u | 352 | 83.7 | 5,685 / 5,395 / 5,119 | 65.3 | 4,173 | x22 (x19: 5,683 / 5,472 / 5,114) |
+   | K | U3 / fp32 | engine98u | 416 | 82.5 | 5,696 / 5,333 / 5,138 | 77.3 | 4,176 | x22 (x19: 5,665 …) |
+   | K2 | U2 / fp32 | engine98u | 512 | 81.3 | 6,253 / 5,882 / 5,807 | 85.4 | 4,430 | x19 (the x22 rerun was dropped: GPU 2 / 4 were taken by other jobs) |
+   | S5 | U4 / GGA+PW | engine98u | 416 | 82.2 | 3,642 / 3,500 / 3,446 | 117.9 | 2,702 | x22 (x19: 3,634 …) |
+   | S5 | | **engine98x** | 416 | 82.2 | **4,332 / 4,116 / 4,080** | **99.7** | (window running) | x22-xs5, read from its log at write-up (`'x': {'on': True}` in its conf line) |
+   | K3S5 | U3 / GGA+PW | engine98u | 512 | 80.9 | 3,709 / 3,604 / 3,450 | 142.7 | 2,595 | x22 (x19: 3,700 …) |
+   | K3S5 | | **engine98x** | 512 | 80.9 | **4,486 / 4,169 / 4,088** | **120.6** | 2,918 | x22 |
+   | K2S5 | U2 / GGA+PW | engine98u | 512 | 62.9 | 3,781 / 3,684 / 3,587 | 139.0 | 2,703 | x19 |
+   | K2S5 | | **engine98x** | 512 | 62.9 | **4,580 / 4,344 / 4,265** | **116.4** | 3,122 | x22 |
+   | K2S5 | | engine98x NW 2 | 512 | 62.9 | 4,538 / 4,319 / 4,240 | 117.2 | (2,647) | x22: **no gain**, as exec_21 measured (`cls1` NW 2 2.59 vs 2.53 ms) |
+
+   - Memory and MF are unchanged: the class kernel uses the same scratch.
+   - engine98u reruns of R / K / S5 / K3S5 reproduce exec_19 to within 1 %.
+   - Per step, the gain is 139 → 116 ms (K2S5), 143 → 121 ms (K3S5) and 118 → 100 ms (S5 at 416 rows), about −18 to −23 ms. exec_21 projected −52 ms (83 ms per step) from the layer-0 dump. The in-engine codec costs more than that kernel bench (item 4).
+3. **Acceptance (D-081), engine98x, NW 4.**
+   - (a) **Codec oracle** (test15 known through t98x, check=True, 2 items, K2S5).
+
+     Method: at every GDN call, v4 (`_p1` CHECK + `_p2`) runs on a clone of the store. That gives the pre-encode O′, the pivot S and the queue terms `A p_j` / `beta k` of the same input. The class kernel then runs on the real store. Its codes are checked against `statecodecs.fit_codes(O′)` and its queue against `fp8_vec`, and the store is compared bitwise with the v4 clone.
+
+     | run | tokens | codes_differ | state heads differing (≤ 1 step / > 1 step) | join | queue values ≠ fp8 oracle (live rows) | v4 control, same inputs | bitwise vs v4 clone (live rows) |
+     |---|---|---|---|---|---|---|---|
+     | smoke2 | 2 × 48 | 0 | 1,825 / 72,192 (1,146 / 9) | 0 | 1,384,972 / 147.8M (0.94 %) | 0 | codes 118 B, qp 9 B, **qps 11,843 B**, aux 1,833 B (pivot 1,752), o 167 values (max 7.6e-6) |
+     | sknown | 2 × 256 | 0 | 9,107 / 391,680 (6,265 / 50) | 0 | 8,135,588 / 802.2M (1.01 %) | 0 | codes 532 B / 2.9 GB, qp 78 B, **qps 69,522 B / 12.5 MB**, aux 8,542 B (pivot 6,928), o 1,007 values (max 6.1e-5) |
+
+     - The code and state counters match engine98u's accepted run (exec_19 K2S5: codes_differ 0, 1.6 % heads differing, code_step_max 2.0, 0.7 % of differing heads > 1 step). Here: 2.3 %, 2.0, 0.8 %.
+     - **New: the PW queue.** The fp8 codes of the queue are almost bitwise v4's (qp 78 bytes of 401M). The **fp8 scales** (qps) differ on ~0.5 % of their bytes. Every value of an entry whose scale moved then counts as differing.
+     - This is the pattern of a reduction-order difference in `A p_j = a (P − bk (k·P))` or in `|beta k|`, compiled into a different layout by the class kernel. That is the same class as the pivot fp16 ulps exec_21 found.
+     - The **size of the scale differences was not measured**, so this is an inference, not shown.
+     - The older engines had queue 0 because the oracle there read the kernel's own `A p_j`. That is not possible here: `_p1x` has no CHECK output.
+   - (b) **Teacher-forced top-1** (acc15 new K2S5, 8 items × 1,024, forced to exec_15's engine98j reference tokens, same reference as engine98u's acceptance):
+     - engine98x: **B8 97.99 %** (8,027 / 8,192), mix 98.24 %. Mean |Δlogit| 0.199, the same as engine98u.
+     - engine98u: B8 98.28 %, mix 98.22 %.
+     - **B8 misses 98 % by 2 steps.** It is −0.29 pt vs engine98u, which is 24 steps. No x-vs-u teacher-forced run was made (it would need an engine98u reference file), so this is not a direct x-vs-u number.
+     - tfs S5 is still running in E-0098-x22-acc2.
+   - (c) **8K MATH smoke** (short200 items 0–99, cap 8,192, paired to the vLLM fake rows x17/prod truncated at 8,192, same items; `score22.py`; 95 % bootstrap):
+
+     | arm | engine98x acc | engine98u acc (x19) | vLLM fake | engine98x − vLLM | engine98u − vLLM |
+     |---|---|---|---|---|---|
+     | S5 | 0.760 | 0.750 | 0.650 | +0.110 [+0.040, +0.180] | +0.100 [+0.020, +0.190] |
+     | K3S5 | 0.680 | 0.690 | 0.690 | −0.010 [−0.090, +0.070] | +0.000 [−0.070, +0.070] |
+     | K2S5 | running (end of acc2) | 0.630 | 0.610 | | +0.020 |
+
+     - K3S5 is within noise of vLLM.
+     - S5 is above vLLM on **both** engines, with the CI excluding 0. That is a sampling difference between the packed engine and vLLM on these 100 items, not an engine98x effect: x and u differ by 1 item.
+   - **Verdict so far: not accepted.**
+     - (b) K2S5 B8 is at 97.99 %, and (a) has a new queue-scale difference.
+     - Both look like reduction order, and accuracy is unchanged in (c), but D-081 asks for ≥ 98 % and the queue size is unmeasured.
+   - Two ways to settle it:
+     - measure the relative size of the qps differences, and run teacher-forced x vs an engine98u reference;
+     - or make `_p1x` compute `A p_j` / `beta k` in v4's reduction layout, so the queue is bitwise v4's.
+4. **Next floor (item 4).** The state arms are **not** ≥ the KV arms: K2S5 116 ms per step vs K2 85 ms at 512 rows.
+   - Op table of one 512-row step: prof16 through t98x, case S2 (= S5's U4 KV + GGA+PW), MF 512, synthetic L0 2,048, graph off, run alone on GPU 7.
+   - Total GPU time 126.9 ms:
+
+     | rank | op | ms per step | share | per layer |
+     |---|---|---|---|---|
+     | 1 | `_p1x` (codec pass 1, 102 class launches) | **42.8** | 34 % | 1.78 ms × 24 GDN layers |
+     | 2 | `_p2x` (codec pass 2) | **26.6** | 21 % | 1.11 ms |
+     | 3 | `_attn_split_t` (packed U4 attention, 8 layers) | **26.4** | 21 % | 3.3 ms |
+     | 4 | aten::mm (weights) | 16.8 | 13 % | |
+     | | cat 2.5, `_attn_ring_t` 2.2, depthwise conv 2.0, copies ~4.6 | | | |
+
+   - So the codec is 69.4 ms per step = **2.89 ms per layer in the engine**, against 2.53 ms in exec_21's layer-0 dump bench.
+     - Pass 1 is heavier in the engine: 1.78 vs 1.52 ms.
+     - The layer plans differ: other layers have more 4 / 6-bit heads, which exec_21 measured at 1.5–1.8x the cost of 2 / 8-bit heads per head.
+   - For comparison, the KV arm's fp32 `_gdn1` is 35 ms per step (exec_19 U2 table), so the codec still costs ~2x the fp32 state step.
+   - engine98u U4 / S2 op tables at the same settings are queued in E-0098-x22-prof2, for an x-vs-u op diff.
+   - Next kernel targets, unchanged from exec_21:
+     - the X round trip for 4/6/8-bit heads (pass 2 reads 1 GiB back at 512 rows);
+     - 6-bit packing;
+     - the pass-1 skeleton;
+     - after those, attention for U4 arms.
+5. **Bug found and fixed: run98x re-exec.** run98u re-executes itself at a smaller MF when 512 rows do not fit, via `os.execv(sys.argv)`. Under runpy, `sys.argv[0]` is run98u.py, so the restart dropped engine98x.
+   - S5 is the only state arm that re-executes (MF 416), so the first "engine98x" S5 bench (3,640 tok/s) **ran engine98u**. It has no `x` in its conf line, and it is kept only as an engine98u reproduction (`results/exec_22/gs15/bench/x/timing_S5_reexec_was_u.jsonl`).
+   - run98x.py now wraps `os.execv` to restart itself.
+   - The S5 bench was rerun on engine98x (E-0098-x22-xs5), and its conf line shows engine98x on.
+   - The m8k S5 run (MF 512, B 100) did not re-execute and is engine98x (`'x': {'on': True, ...}` in its conf line).
+
+### Hand-over (gs15 aqrl_main; outputs /SSD/actquant_rloop/E-0098/x22/; `bash code/x22.sh pull` → results/exec_22/gs15/)
+| run id | GPU | parts | state at write-up |
+|---|---|---|---|
+| E-0098-x22-acc2 | 0 | smoke2 ✓ → sknown K2S5 ✓ → tfs K2S5 ✓ → sknown K2S5 with E98X_NW=2 (→ sknown_nw2/) → tfs S5 → sknown S5 → sknown K3S5 → m8k K2S5 | NW 2 oracle running |
+| E-0098-x22-xs5 | 1 | engine98x S5 bench, 600 s, re-exec fix | running; first intervals are in the table; window ends ~06:15 KST |
+| E-0098-x22-prof2 | 7 | op tables: x S2 ✓ → u U4 → u S2 (x22/op/{x,u}) | running |
+- Read:
+  - `python3 code/bench22.py results/exec_22/gs15/bench results/exec_19/gs15/bench/u`;
+  - sknown/known_<arm>.json plus sknown/xcmp_<arm>.json (bitwise vs v4 and the queue controls);
+  - acc_s/new_<arm>.json;
+  - in the container: `python score22.py <out.json> u=/SSD/actquant_rloop/E-0098/x19/m8k x=/SSD/actquant_rloop/E-0098/x22/m8k`.
+- The end lines go to the gs15 copy of jobs.jsonl.
+- Waiter logs: x22/wait_{acc,xs5,prof}.txt. All waiters have launched and exited.
+
+### How to run
+```
+bash code/x22.sh push
+bash code/x22.sh run <rid> <gpu> "E93_MF=512 python -u \$E98C/run98x.py --row <S5|K3S5|K2S5> --name <arm> --out <dir> --items <f1,f2,..> --n 512 --cap 16384 --window 600 --no-rows"
+bash code/x22.sh run <rid> <gpu> "bash \$E98C/accept22.sh <out> sknown:K2S5 tfs:K2S5 m8k:K2S5"     # NTOK (default 256), SFX, E98X_NW from env
+```
+- **Caution:** two wait20.sh waiters with overlapping candidate GPUs can both launch on the same GPU within seconds, because the `< 1 GiB` check passes before either one allocates. That happened here (acc2 and the first prof on GPU 0; prof killed by pid).
+- Give each waiter disjoint GPUs, or one waiter per queue.
+
+### Files (new, code/)
+engine98x.py, run98x.py, t98x.py, accept22.sh, x22.sh, q22.sh, bench22.py, score22.py.
+
+### Next call
+1. Pull, then fill in:
+   - the S5 engine98x 600-s window rate (xs5);
+   - tfs S5 and sknown S5 / K3S5;
+   - the NW 2 oracle (not worth adopting anyway: no speed gain);
+   - m8k K2S5;
+   - the engine98u op tables (prof2).
+2. Settle the queue-scale difference:
+   - (i) measure |Δqps| / qps on the sknown run (e.g. dump the two stores at the first differing call);
+   - (ii) or give `_p1x` v4's reduction layout for `A p_j` (compute the [M, K] term like v4: same tile shape, same `tl.sum` axis) and `_p2x` v4's `beta k` l2 norm. Then re-run sknown, expecting queue 0, and tfs.
+
+   Accept engine98x only once (b) is ≥ 98 % on both S5 and K2S5.
+3. Speed: the codec is still 2.9 ms per layer in the engine (69 ms per step), so the state arms remain 0.73x K2. The next kernel steps are in item 4.
+
+## Calls (exec_22)
+- 2026-12-13 exec_22. gs15 runs:
+  - E-0098-x22-smoke: done.
+  - E-0098-x22-smoke2: not started (GPU 2 taken).
+  - E-0098-x22-g0, -g1, -g5, -g6, -g7: done.
+  - E-0098-x22-acc: not started (GPU 4 taken).
+  - E-0098-x22-acc2: running.
+  - E-0098-x22-prof: killed (shared GPU 0).
+  - E-0098-x22-prof2, -xs5: running.
+- Changed: code/ (8 new files), jobs.jsonl, report.md, results/exec_22/.
+- Outside the project: gs15 /SSD/actquant_rloop/work/e98u_code/code (8 files added; nothing else changed), /SSD/actquant_rloop/E-0098/x22.
+
+## Cleanup (exec_22)
+- Nothing deleted.
+- The local launcher helpers (scratchpad launch_*.sh) have ended. Two were killed by pid before they launched anything.
+- The gs15 waiters have exited after launching.
+- x22/smoke is small.

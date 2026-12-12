@@ -1,0 +1,11 @@
+START 1797107516 163f1ef530de GPUS=1
+[vllm98] patched FlashAttentionImpl
+[vllm98] patched TritonAttentionImpl
+[vllm98] patched FlashInferImpl
+[vllm98] patched QwenGatedDeltaNetAttention._forward_core
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e108_code/code/run108.py", line 42, in <module>
+    xs = json.load(open(fi))
+                   ^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0108/items_extra/he_nq@64k.json'
+EXIT 1 1797107528
