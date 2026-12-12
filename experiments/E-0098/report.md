@@ -830,3 +830,118 @@ status (exec_15): **running** (interim; final section below when the jobs end). 
 - PI 12-13 00:4x: checked: gs15 venv /SSD/actquant_rloop/venvs/vllm has vLLM 0.35.0 installed; its registry maps Qwen3_5ForConditionalGeneration
   (the 4B checkpoint's architecture) to vllm/model_executor/models/qwen3_5.py, built on Qwen3Next with QwenGatedDeltaNetAttention (GDN layers,
   mamba-style state cache, MambaStateDtypeCalculator.gated_delta_net_state_dtype). So stock vLLM supports the hybrid: exec_17 hooks there.
+
+## exec_16 (2026-12-13): engine98t (throughput engine) built; attention 8-11x faster; K2 at 512 live rows ~5.5-6.3K tok/s early in the run; benches + acceptance running
+status (exec_16): **running**. Code hash `6e0da700387539fa`. No production row was launched and no verdict item was scored. Only new files were added under code/. exec_15's files were not edited, and engine98k is **not** used: E98T_K=1 would import it, but it is off in every run below.
+
+### Read first
+1. **Where a decode step goes (engine98j, U2 g128, gs15 RTX PRO 6000):**
+   - Graph-on step times (prof16, L0 1,024):
+
+     | rows | 512 | 256 | 128 | 64 | 32 | 16 | 8 |
+     |---|---|---|---|---|---|---|---|
+     | step ms | **134.6** | 72.4 | 42.9 | 30.5 | 20.7 | 20.5 | 19.8 |
+     | tok/s | **3,766** | 3,499 | 2,956 | 2,085 | 1,535 | 776 | 402 |
+
+     Host time between steps is 1.4 ms at 512 rows. The host is not the problem.
+   - CUDA op tables (graph off, one step):
+
+     | op | 512 rows, ctx 1K | 128 rows, ctx 8K |
+     |---|---|---|
+     | attention split (`_attn_split_j`) | **66.3 ms (49 %)** | **161.1 ms (87 %)** |
+     | fused GDN (`_gdn1`, fp32 state) | 35.1 ms (26 %) | 8.1 ms (4 %) |
+     | W4 linears (cuBLAS bf16) | ~17.3 ms (13 %) | 9.6 ms (5 %) |
+     | ring kernel | 4.6 ms | 1.2 ms |
+     | conv1d / cat / copies | ~8 ms | ~3 ms |
+
+     Files: results/exec_16/gs15/op/op_new_U2_m*.txt. The 8K table is gs15 container /op8k/op_new_U2_m128.txt (written outside x16 by a launcher slip; numbers above).
+   - Conclusion: attention was the bottleneck at every context length. At 512 rows the fp32 GDN state comes next. It is already at memory bandwidth: 512 rows x ~1 GiB read + write per layer in ~1.4 ms.
+2. **Attention fix (engine98t, test16.py on a synthetic packed g128 arena).** Two changes, both in engine98t (E98T_ATT=tc, E98T_VEC=1, NW 8, BT 64):
+   - **VEC unpack** (most of the gain): K / V codes are unpacked from one 32-bit word load per 16 (2-bit) or 8 (4-bit) codes, and the scales are loaded once per 128-group. Before, every code had its own load and its own scale gather.
+   - **tf32 dots** (2.3-2.6x on their own): the QK and PV dots run on tensor cores. The dequantised K / V are bf16, so they are exact in tf32; q and p are rounded to tf32.
+
+   Results, one layer:
+
+   | rows x ctx (bits) | engine98j ms | engine98t ms | x | rel err vs j |
+   |---|---|---|---|---|
+   | 512 x 1K (2) | 9.24 | 1.17 | 7.9 | 7e-4 |
+   | 512 x 4K (2) | 47.7 | 4.21 | 11.3 | 7e-4 |
+   | 512 x 8K (2) | 84.5 | 7.96 | 10.6 | 6e-4 |
+   | 512 x 8K (4) | 85.5 | 9.07 | 9.4 | 6e-4 |
+   | 256 x 8K (3) | 29.2 | 4.87 | 6.0 | 6e-4 |
+   | 128 x 16K (2) | 42.5 | 4.00 | 10.6 | 6e-4 |
+
+   - 3-bit runs through tf32 + hoisted K scale only, not VEC.
+   - Full grid: results/exec_16/gs15/att16v2.json.
+3. **Throughput so far, sustained in the 20-min bench (512 MATH items, cap 16,384):**
+   - t-K2 (engine98t, MF 512, B 512, Tmax 18,432, peak 81.3 GiB). Log intervals from 64 s to 155 s, with the 512 rows mostly live: **6,278 / 5,878 / 5,794 / 5,461 tok/s**. The rate falls as context grows, and the first 34 s were the prefill of 512 items.
+   - j-S5 (engine98j kernels, MF 128): **680 tok/s**.
+   - Final numbers come from `python code/bench98t.py table <pulled bench dir>` when the jobs end.
+   - Against the target, K2 is **not at 10,000**. The ceiling is set by the bandwidth of the fp32 GDN state: about 35 ms per step at 512 rows, so even with zero other cost the limit is ~15K tok/s. Attention also grows with context: ~8 ms per layer at 8K x 512, ~64 ms per step.
+   - Getting to 10K needs one of: the GDN state in bf16 (2x less traffic; a numerics decision for the PI, with E-0100 consequences), more rows (paged KV; the arena is per-row Tmax), or both. The state arms with a fused codec (exec_15) read 9 MB instead of 50 MB per row, so they should beat fp32 at large B, as the PI note says.
+4. **Acceptance (D-081):**
+   - (a) known U2 and U4 on engine98t: **PASS, bitwise**. Stored K / V == g128 oracle, 2 items x 700, every attention layer, bytes identical.
+   - (b) teacher-forced (acc13 new via t98t, against exec_14's fake-g128 reference, where engine98j scored U2 99.04 % / U4 99.16 %): running.
+   - (c) 100-item cap-8K smoke (run98t K2 / R on short200 items 0-99, to be scored against raw98j K2 / R short200 truncated at 8,192): queued in the same chain.
+5. **Design actually built** (engine98t.py, sched98t.py, run98t.py, bench98t.py, test16.py, prof16.py, t98t.py, accept16.sh, vllm16.py, x16.sh, job16.sh, wait16.sh, env_x16.sh):
+   - **Scheduler:** one process holds the whole pool, in one slice of MF rows (E93_MF up to 512). Tmax = longest prompt + cap (18,432 at cap 16K, not 34,304). B = the most rows that fit, capped at MF. Every freed row is refilled immediately. Once the pool is empty, rows are compacted into tiers (512 / 256 / ... / 8), with one CUDA graph per tier. An optional `--window` stops a bench run after that many seconds.
+   - **Host:** the sampler reads its results with one .tolist(), and the step builds the done / lens vectors with tensor ops (the MF-long Python loops are gone).
+   - **Not built:**
+     - Paged / growing KV. The arena layout is per row (channel-major, T-strided), so paging needs a new layout plus kernel indexing.
+     - Chunked / batched prefill. Prefill stays one item at a time, ~66 ms per MATH prompt; HF's PyTorch reference chunk-GDN is used because flash-linear-attention is missing in the container.
+     - Whole-step graphs for the state arms at MF 512. t-S5 at MF 512 **OOMed**: FastStore's fp32 decode scratch is MF x H x 128 x 128 per layer and is not in the B formula. It was re-queued at MF 256.
+6. **vLLM reference:** vLLM 0.35.0 installed with uv into /SSD/actquant_rloop/venvs/vllm (torch 2.14 cu130). python -m venv failed (no ensurepip); no system changes were made. The bf16 run on the same 512 items (vllm16.py, max_num_seqs 512) is queued on GPU 2. Not measured yet.
+
+### Jobs at hand-over (gs15 aqrl_main; outputs /SSD/actquant_rloop/E-0098/x16/; `bash code/x16.sh pull` -> results/exec_16/gs15/)
+| run id | GPU | parts (sequential) | output |
+|---|---|---|---|
+| E-0098-x16-accept | 2 | known U2 U4 (done, PASS) -> tf U2 U4 -> m8k K2 R | x16/known, x16/acc/{new_*}, x16/m8k/{K2,R}.jsonl |
+| E-0098-x16-bench6 | 6 | t-K2 (MF 512) -> j-K2 (MF 128) | x16/bench/{t,j}/timing_K2.jsonl |
+| E-0098-x16-bench7 | 7 | t-S5 (MF 512: OOM, rc 1) -> j-S5 -> j-K2S5 | x16/bench/j/timing_{S5,K2S5}.jsonl |
+| E-0098-x16-vllm, then -bench2 | 2, after accept (waiter wait16.sh, pid 929091 -> 929333 in aqrl_main; log x16/wait16_gpu2.log) | vLLM bf16 -> t-R (MF 512) -> t-S5_MF256 -> t-K2S5_MF256 -> j-R | x16/vllm16.json, x16/bench/{t,j}/ |
+
+- E-0098-x16-bench5 never started: GPU 5 was taken by another job.
+- The first waiter (pid 928915, `$E98C` lost in quoting) was killed by its pid before it launched anything. So was the second (929091), so that the state arms could be re-queued at MF 256.
+- ETA: each bench part is 20 min + ~1.5 min load / prefill. bench7 ends in ~65 min. The GPU-2 queue ends ~2 h after accept ends.
+
+### How to run
+```
+bash code/x16.sh push
+bash code/x16.sh run <rid> <gpu> "E93_MF=512 python \$E98C/run98t.py --row K2 --out <dir> --items <f1,f2> --n 512 --cap 16384 [--window 1200] [--no-rows]"
+```
+- Arms: R = K4, K2, S5, K2S5. State arms: E93_MF=256 until the B formula counts the FastStore scratch.
+- `E98T=0` gives the engine98j kernels and host path on the same scheduler.
+- Bench commands: `python code/bench98t.py cmds <out>`. Table: `python code/bench98t.py table <out>`.
+
+### Next call
+1. Pull, then read:
+   - the bench table vs vLLM;
+   - acc (b): top-1 vs the fake reference, next to engine98j's 99.04 / 99.16 %;
+   - m8k (c): score K2 / R against raw98j short200 at 8,192.
+2. For 10K tok/s, in order:
+   - (i) S5 / K2S5 on engine98k's fused codec at MF 256-512. Count the scratch in B, or drop it once the codec is fused.
+   - (ii) A PI decision on bf16 GDN state for the KV-only arms (it halves the 35 ms).
+   - (iii) Batched prefill (fla kernels or a batched chunk GDN).
+   - (iv) Paged KV for B > 512 at cap 16K.
+
+## Calls (exec_16)
+- 2026-12-13 exec_16:
+  - Built engine98t and its runners / tests (new files only).
+  - gs15 runs: E-0098-x16-{prof512,op512,op128L8k}, never started (rc 127: code dir missing at push); -{prof512b,op512b,op128L8kb} (200 items only, partly informative; outputs written to container /prof, /op, /op8k); -prof512c, -op512c, -att, -att2, -smoke (all done); -accept, -bench6, -bench7 (running); -bench5 (not started); -vllm / -bench2 (queued by wait16.sh).
+  - Changed: code/ (new files), jobs.jsonl, report.md, results/exec_16/.
+  - Outside the project:
+    - gs15 /SSD/actquant_rloop/work/e98t_code (code copy);
+    - /SSD/actquant_rloop/E-0098/x16 (outputs);
+    - /SSD/actquant_rloop/venvs/vllm (vLLM venv, ~10 GB).
+
+## Cleanup (exec_16)
+- Nothing deleted.
+- Left on purpose: e98t_code (the running jobs import it) and the vLLM venv (the reference run).
+- Stray outputs of the b-runs in gs15 container /prof, /op, /op8k (root-owned): small, safe to delete.
+- PI 12-13 00:5x (user: "vllm 에 packing 은 되나?"): vLLM 0.35 (gs15 venv) ships PACKED low-bit KV caches: kv_cache_dtype fp8*, int4/int8/fp8
+  _per_token_head, nvfp4, turboquant_{k8v4, 4bit_nc, k3v4_nc, 3bit_nc} (Hadamard), octave_k3v4 / k3v3, ultraquant_4bit (FP4 + group-32
+  scales, rotated K; a subclass of the TurboQuant backend overriding only store / decode). config/cache.py keeps a mutable mirror for
+  CUSTOM KV dtypes. No 2-bit format and no KIVI per-channel-K g128. Recurrent (mamba / GDN) state: only float32 / float16 / bfloat16
+  (mamba_ssm_cache_dtype), no low-bit packed state. Plan: exec_17 fake-quant runner first (accuracy); then packed KIVI g128 2/3/4 as a
+  custom vLLM KV backend (UltraQuant pattern) and a packed GDN state cache, instead of finishing our own scheduler (exec_16 ends after its
+  profile + design notes; no further engine98t calls unless the vLLM route fails).
