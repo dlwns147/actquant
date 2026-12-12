@@ -215,3 +215,52 @@ Figure: results/gs15/analysis/fig_math_math7.png (one line per bin = its Pareto 
 - analysis: `x108.sh cpu 'python .../joint108.py --math /SSD/actquant_rloop/E-0098/x17/prod --out $X108/analysis --tag _math7'` and
   `... --ruler $X108/prod --tag _ruler7` (arms default = all 7).
 - code hash (code/, sha256 of sorted file hashes): 1426740288b13961
+
+## exec_2 — HELMET 16K / 32K on the vLLM fake-quant runner (7 arms, GPU 0 of gs15)
+
+Status: **production chain running, not finished** (run id `E-0108-he-chain`, gs15:aqrl_main, GPU 0 only, one detached loop: 16K cells for A0 R K K2 S5 K3S5 K2S5, then 32K).
+Started 12-13 02:27 KST (epoch 1797096469). A0 16K took 8.6 min (11 tasks, 1,015 items); 32K is about 2x longer, so about 27 min per arm
+-> **expected end about 05:40 KST (12-13)**, i.e. about 3.2 h from launch (the fake-codec arms may run slower; `joint108.py --chainlog` recomputes it).
+Log: gs15 /SSD/actquant_rloop/E-0108/logs/E-0108-he-chain.log (ARM / ARMDONE lines with epoch times), rows: /SSD/actquant_rloop/E-0108/he_prod/<cell>/<arm>.jsonl,
+per-cell timing: he_prod/<cell>/timing_<arm>.jsonl. jobs.jsonl has launch / submitted lines for `E-0108-he-smoke` (done, rc 0) and `E-0108-he-chain`; the end line is written by the job on gs15 and copied by `x108.sh pull`.
+
+### What changed (code/, RULER behaviour unchanged)
+- `run108.py --bench helmet --lens 16k,32k`: cells he_{nq, triviaqa, hotpotqa, popqa, msmarco, trec_coarse, trec_fine, banking77, clinic150, infbench_qa, infbench_mc}@{16k,32k}
+  (E-0106 items: 100 per cell; MS MARCO 39 at 16K, InfBench-MC 76 at 16K). Prompt = the item's `prompt` (no chat template, as E-0106 run106), greedy, item cap.
+  Newline stop (rag / icl / rerank): vLLM allows <= 128 `stop_token_ids` and there are 201 newline tokens, so the run decodes to the item cap and the row is cut after the first
+  newline token (greedy, so the same prefix as run106's stop; the scorer also takes the first line for these groups). `n_gen` / `hit_cap` are counted on the cut row.
+- gs15's copy of the E-0106 items lacks he_infbench_{qa,mc}@16k (the directory is not writable from the host account): copied to /SSD/actquant_rloop/E-0108/items_extra, run108 / score108 fall back to it.
+- `score108.py`: scores he_* rows with E-0106 common106.score (HELMET official metric). `joint108.py --helmet <dir> [--chainlog <log>]`: bins 16K / 32K, pooled (all items weight 1; mixed metrics)
+  and pooled without the small-n tasks, per-task table with MS MARCO and InfBench-MC marked `*` (small n), per-arm wall time and expected end.
+
+### Smoke (2 items per cell x A0, K2S5; both lengths; 44 items per arm)
+- Both arms ran all 22 cells, 0 preempted, n_in equals E-0106's n_in on every row. Scorer gold check on the 44 items: gold scores 1.000 (min 1), empty text scores 0.000 (max 0).
+- The two arms agree cell by cell except MS MARCO (0.27 / 0.17 and 0.20 / 0.00 at n 2: noise at this n).
+
+### Interim (A0 only, 16K, from he_prod): accuracy per task (not saturated, unlike RULER-hard)
+banking77 0.50, clinic150 0.42, hotpotqa 0.57, infbench_mc 0.45 (n 76), infbench_qa 0.28 (rougeL), msmarco 0.63 (n 39, NDCG@10), nq 0.61, popqa 0.57, trec_coarse 0.74, trec_fine 0.55, triviaqa 0.83.
+62 of 1,015 rows hit the cap. No arm comparison exists yet; nothing is concluded.
+
+### Next (not done in this call)
+After the chain ends: `bash code/x108.sh cpu 'python /SSD/actquant_rloop/work/e108_code/code/score108.py /SSD/actquant_rloop/E-0108/he_prod --gold'` then
+`... joint108.py --helmet /SSD/actquant_rloop/E-0108/he_prod --out /SSD/actquant_rloop/E-0108/analysis --tag _he7 --chainlog /SSD/actquant_rloop/E-0108/logs/E-0108-he-chain.log`, then `x108.sh pull`.
+Interim output (A0 only): gs15 /SSD/actquant_rloop/E-0108/analysis/joint108_he_interim.md.
+
+## exec_3 (ZebraLogic, vLLM fake quant, 7 arms, one GPU) — production chain still running
+- New files (nothing existing changed): code/run108z.py (zebra.json, 100 puzzles; chat template with thinking on; T 1 / top-p .95 / top-k 20, seed 64000 + idx;
+  cap 16,384 instead of the item's 32,768; one llm.generate per arm, 32 seqs), code/score108z.py (tasks99.zebra_score on the text after `</think>`:
+  value, cell_acc, parsed, hit_cap, n_gen), joint108.py `--zebra <dir>` (bins by A0 generated length and by puzzle size r*c; cell_acc is the score; Pareto front,
+  best cell per budget, paired bootstrap for front neighbours; also whole-puzzle value / parsed / hit-cap table).
+- Smoke (E-0108-zb-smoke, GPU 5, 2 puzzles x A0 and K2S5, cap 2,048): both arms ran, all 4 rows hit the cap and score 0 (parsed False). Scorer check on all 100 items:
+  gold table = 1.000 (value and cell_acc), empty text = 0.000.
+- Production: run id **E-0108-zb-prod**, gs15 GPU 6 (GPUs 1/2/4/5/6/7 were all > 1 GiB at start; 6 was the first free one; first two launch attempts hit "GPU has a process"
+  races and were rolled back out of jobs.jsonl). Arm order A0 R K K2 S5 K3S5 K2S5; rows gs15 /SSD/actquant_rloop/E-0108/zebra_prod/zebra/<arm>.jsonl, log
+  /SSD/actquant_rloop/E-0108/logs/E-0108-zb-prod.log, end line in gs15 /SSD/actquant_rloop/E-0108/jobs.jsonl.
+- Wall so far: A0 725 s generate (100 items, 1.31 M generated tokens, 0 preempted), started 02:32. Smoke showed K2S5 ~1.5x A0 per token, so I expect ~15-20 min per
+  fake-quant arm and the chain to end about 04:45-05:15 KST (not measured; check the log for `[run108z] <arm>:` lines, each gives sec).
+- First result (A0 only, E-0108 analysis/joint108_zebra_partial.*): cell_acc 0.619, whole puzzle 0.600, parsed 0.62, 38 / 100 hit the cap. By puzzle size (r*c): 13-20 cells
+  0.961 (n 28), 21-25 0.771 (35), >= 26 0.216 (37). Bins by A0 length: 4-8K n 8, 8-16K n 54, cap n 38; no puzzle < 4K.
+  Caveat: the "cap" bin is defined by A0 failing to stop, so A0 is 0.000 there by construction and the other arms' value in that bin is not comparable to A0's; the size bins have no such selection.
+- Not done: the other 6 arms, and so the Pareto fronts / bootstraps / budget table (the joint108 code ran only on A0, so those parts are untested with several arms; the MATH/RULER paths share the same `analyse`).
+- To finish: `bash code/x108.sh cpu 'python $E108C/score108z.py $X108/zebra_prod && python $E108C/joint108.py --zebra $X108/zebra_prod --out $X108/analysis --tag _zebra'`
+  (cpu uses a plain tf5 env: give the full path /SSD/actquant_rloop/work/e108_code/code/ since E108C is not set there), then `x108.sh pull`.
