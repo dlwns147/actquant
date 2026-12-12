@@ -31,7 +31,9 @@ endpoint, and which recipe each outcome selects. The proposed cause is a seconda
 needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
 same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
 
-**One primary claim.** For a method: which recipe to use on a named workload at matched cost. For an explanation:
+**One primary claim.** For a method: the existing limit it would overcome, the design principle that predicts the
+gain, and the strongest eligible alternative at matched cost; which practice a win changes and which live research
+option a loss retires. Choosing among existing configurations alone is incremental. For an explanation:
 which single intervention gives the two accounts different predictions. A wider claim (mechanism plus method plus
 transfer) waits for that result. Name the cheapest existing recipe, implementation fix or control that could remove
 the deficit, and what finding would make this a known limitation, a local engineering issue or a new boundary.
@@ -58,10 +60,11 @@ gaps:
   first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2"
   thesis: "an existing direction it serves, or new: the field-level question it opens"
   hypothesis: "the mechanism / model and its quantitative prediction"
-  rival: "the strongest published or simplest account, and its different prediction on the same units and endpoint"
+  rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes"
   estimand: "the one quantity the PoC estimates"
   poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
-  win_kill: "thresholds, their basis, and what each outcome changes"
+  win_kill: "thresholds, their basis, and the exact choice that differs after WIN versus KILL (if the decisive comparison is deferred to a later test, why this one must come first)"
+  arithmetic: "cost (bytes / FLOPs / bits per value) of each arm and the paired precision on the proposed units; every borrowed effect size labelled with its source intervention and population"
 ```
 and the `searches` block of stage 1 for anything new you read in this stage (searches / refs / papers).
 Say which evidence you could not verify.

@@ -65,8 +65,10 @@ as a mechanism; a forecast that beats a strawman rival; a peripheral application
 to the same action.
 
 ## Output of stage 1
-Commit now, before you see the other source: 0-3 entries, ranked by what resolving the question changes; among
-those that clear the bar, the cheapest decisive test ranks first (an easy decisive test is preferred). State each root
+Commit now, before you see the other source: 0-3 entries, ranked by the consequence of resolving the question; cost only
+breaks ties. A literature source first derives a question from a disputed assumption or an unresolved limit of the
+strongest published work; an observation source from a result the strongest account cannot explain. Choose the
+cheapest decisive test for each question afterward (an easy decisive test of an important question is welcome). State each root
 question in one sentence a practitioner could use to choose an action or revise an explanation, with the decision and
 the smallest difference that matters.
 ```first_pass

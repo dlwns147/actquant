@@ -12,9 +12,11 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
    earlier, first raised now`; for the last two quote the changed clause or the earlier clause that already exposed
    it, and say which decision the counterexample reverses. Name the single objection that would still block if the
    others were fixed.
-5. When `candidate.md` says this is the last repair and you rate the question strong or moderate: if a narrower claim
-   or decision rule on the same arms, units, endpoint and budget would meet every objection, write it verbatim in
-   `accept_if` (empty otherwise). It adds no arm, unit or run.
+5. When `candidate.md` says this is the last repair and you rate the question strong or moderate: if a correction that
+   preserves the field decision and its decisive rival, on the same arms, units, endpoint and budget, would meet every
+   objection, write it verbatim in `accept_if` (empty otherwise). It adds no arm, unit or run. Compare the surviving
+   question with the original candidate: a changed question is rated on its own contribution under the ordinary value
+   rubric; if only a choice among existing configurations survives, rate it incremental and leave `accept_if` empty.
 
 On a value split between the gates, test the cited deciding result against this candidate's population,
 comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears

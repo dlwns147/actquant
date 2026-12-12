@@ -94,7 +94,10 @@ def experiment(ed: Path) -> dict:
         try:
             if j.get("gpu_h") is not None:
                 return float(j["gpu_h"])
-            return float(j.get("gpus") or 0) * (float(j["end"]) - float(j["start"])) / 3600
+            s, e = float(j["start"]), float(j["end"])
+            if not 0 <= e - s <= 30 * 86400:    # a missing start written as 0 against an epoch end, or a clock error
+                return 0.0
+            return float(j.get("gpus") or 0) * (e - s) / 3600
         except (KeyError, TypeError, ValueError):
             return 0.0
     gpu_h = sum(gh(j) for j in jobs)

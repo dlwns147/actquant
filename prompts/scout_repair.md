@@ -4,8 +4,11 @@ You proposed this gap earlier in this conversation (a PI candidate: you get it h
 gate did not adopt it. `candidate.md` in this folder is the candidate as judged; `objections.md` holds **every**
 gate reason given so far, all rounds, both gates, quoted.
 
-First try a narrower conclusion on the same arms and units; add a comparator only when it could change the named
-decision. If the narrower question is already answered or the contrast exceeds the cap, answer `dropped`.
+First state the original field decision and the rival that makes it consequential, then find the cheapest contrast
+that still resolves that decision. Before removing a rival, show why it is ineligible, pricing the use of an available
+result (a released artifact or published row) separately from recreating it. If the decision changes, mark the
+replacement as a new question (it is valued afresh, not as this candidate). Answer `dropped` if no valid contrast or
+decisive first stage fits the cap.
 Develop the gap into a question and a method that answer all of them at once, not only the last one:
 1. For each objection, say what it requires (a different contrast, a stronger comparator, a mechanism with its own
    prediction, a missing feasibility fact and how to measure it, a different intervention).

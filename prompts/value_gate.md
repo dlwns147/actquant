@@ -62,6 +62,10 @@ For the value class name the field decision the question changes and the closest
 (passage, population, comparator, cost, outcome); a value claim without both is not a reason. Check that both
 outcomes are worth knowing (a win changes a practice; a valid loss retires a live option over a named scope).
 
+A method must name the existing limit it would overcome, the design principle that predicts the gain, and the
+strongest eligible alternative at matched cost, and say which practice a win changes and which live research option a
+loss retires. Choosing among existing configurations alone is incremental.
+
 Give two separate judgments:
 - `class` = the value of the question if answered: strong | moderate | incremental | superficial. Value is what the
   answer changes — a method, allocation or deployment choice, or the conclusion of the strongest account on a charter
@@ -69,7 +73,7 @@ Give two separate judgments:
   method unchanged is at most moderate unless the charter makes that understanding a goal. Judge it as of
   now from the question alone: never lower it for feasibility, sizing or an unfinished design (those go to
   `verdict`).
-- `verdict` = what to do with it: PASS (ready to test), MERGE (the question is real but belongs to a named parent:
+- `verdict` = what to do with it: PASS (ready to test: no feasibility condition left; a conditional PASS is PARK), MERGE (the question is real but belongs to a named parent:
   test it as an arm or revision of the parent; name the parent's estimand and status and say what of the candidate
   the parent already tested — a term or prediction the parent did not test is not a MERGE), PARK (valuable, but name the missing feasibility fact: eligible
   units, attainable precision, a reader / scorer that must exist), REJECT. If the missing fact can be settled from
@@ -81,6 +85,15 @@ A REJECT names its reason concretely: on novelty, quote the passage (or internal
 intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
 rule; for a method contest, the rival recipe or cost that would change which recipe is selected. A REJECT without one
 of these is not a reason anyone can act on.
+**Verdict order** (12-13 audit: one gate parked 61 of 77, the other passed its own model's candidates with open
+conditions and rejected the other model's on miscomputed precision). Apply in order: REJECT if the proposed WIN can
+occur under the strongest rival or cannot change the named decision; MERGE if a named parent already owns the same
+decisive contrast; PARK only if the contrast is valid and one inexpensive measurement decides whether to run it (a
+missing comparator or a broken design is REJECT with `repair`, not PARK); PASS only when no mandatory condition remains.
+**Evidence standard.** A REJECT by derivation shows the implication with its assumptions. A REJECT on precision uses
+the proposed sampling units and the paired variance, read from existing unit-level records when they exist (do the
+arithmetic on those rows, not an extrapolation from another sample size). A related paper, a low prior, or an
+unfavourable result on different units is not enough to REJECT. Judge the same standard whoever the author seems to be.
 A design that tries to attribute a cause through one outcome score usually lets the rival satisfy WIN too: say so, and
 say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
 cheap measurement that first shows the candidate causes can be separated on these units.

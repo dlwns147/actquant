@@ -182,8 +182,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      process/site_status.sh before anything else; "no idle lane" is never assumed without this output.
    - **ready buffer**: keep several preregs written ahead (about one per lane of ours) and run their reviews in
      parallel, never one after another, so a lane that frees takes a locked experiment at once instead of waiting
-     for a write-review round. Scouting is paced by this buffer: when adopted-but-untested questions and locked
-     preregs together cover our lanes, start no new batch; when they fall short, start **one larger batch** (several
+     for a write-review round. Scouting is paced by **distinct untested new questions or mechanisms with a viable first test** (qualified PARK
+     checks included); locked comparisons, continuations, added arms and milestone work do not count toward it. When
+     that count falls below our research lanes, start **one larger batch** and prepare PI candidates in parallel, even
+     if comparisons are ready; one larger batch (several
      fresh areas, the gate on all its candidates at once) rather than several small ones: every batch pays its
      packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
      batches in five days). Before a batch, write in Now the count it is paced by (distinct first tests ready or adopted, each assignable to
@@ -201,18 +203,28 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      the process** (scouts, value gate, prereg, review) to their first tests; never runs picked because they fit the
      lane (sweeps, extra settings, re-measurements, tooling or measurement fixes with no claim behind them, tests the
      gate would rate incremental). Before starting a run on an idle lane, name in Now the claim or thesis it moves;
-     a run that moves none is not started. Start, in this order,
-     (a) a locked experiment ready to run, then the next step of an unlocked milestone (its blocker's prereg, an integration, the milestone evaluation; "Project track"); (b) the comparison or feasibility check of an adopted method (`solution`) and the PoC or feasibility check of an adopted question; (c) a feasibility
-     check of a question both gates rated strong / moderate and that was parked or held for a design defect, once a
-     redesign fixes the recorded defect and the priced-PARK fields hold (one missing fact, its cheapest measurement,
-     two different decisions); (d) **propose many**: a scout batch on areas not scouted in the last three
-     batches plus the PI's own new candidates, several per idle lane, through the gate to their cheapest first test
-     on those lanes. A family the gate rejected (the same parent or mechanism) goes back only with something new
+     a run that moves none is not started. Before assigning a lane (a probe or an already-locked run too), record in
+     Now: the experiment, its priority letter below, the current goal source and deliverable component (CHARTER 1.1),
+     the nearest tested parent, what remains unknown, and the different actions its outcomes would cause; check
+     existing results first. A lock establishes readiness only, not priority.
+     (a) An explicit current user assignment, or a necessary next step of a user-approved unlocked milestone
+     ("Project track").
+     (b) The cheapest informative **first test of a new important question or mechanism** that passed the value gate
+     (prefer distinct questions before giving one several lanes), qualified PARK checks included (value gate,
+     "Continuations and PARK").
+     (c) If first tests do not fill the lanes: **propose many** at once, in parallel with preparing ready experiments:
+     a scout batch aimed at an open deliverable component or a field-level question it depends on, on areas not
+     scouted in the last three batches, plus the PI's own new candidates, several per idle lane, through the gate to
+     their cheapest first test. When a search dries up, rotate to another authorized open question.
+     (d) A comparison or continuation only when it resolves a specific outstanding acceptance decision of a
+     component or clears the continuation rule; never the last free lane for a long comparison while a first test is
+     being prepared.
+     If no eligible work exists, record the blocker, the active search or design work and the next wake: GPU
+     utilization never relaxes eligibility. A family the gate rejected (the same parent or mechanism) goes back only with something new
      named in the candidate: an observation, a contradicting paper or a different intervention; an idle lane alone
      never reopens it, nor a parked one (this holds for every batch, not only idle-lane ones: a scout area or PI
      candidate that is a rejected family with nothing new is not sent to the gate). Never more seeds or units of a test that ran, never a
-     candidate the gate did not pass. **A batch that adopts nothing is not a stop**: while a lane is idle, the next
-     (d) starts in the same wake, on different areas (a new area needs no new observation, but every
+     candidate the gate did not pass. While a lane is idle, the next (c) starts in the same wake, on different areas (a new area needs no new observation, but every
      candidate is still screened by parent and mechanism, whatever the area) or with a different source (field-level questions from the charter, recent papers of the last
      weeks, our unexplained observations), and the next batch's candidates are prepared while a gate runs; the PI never waits idle
      on one gate. "Blocked on: no gated candidate" is not a state to wait in. When a lane still cannot be filled,
@@ -329,9 +341,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    reviewed experiments launched, results that changed a named choice or retired an option at matched cost, model
    spend and GPU-hours per such result (RESEARCH.md Recent); never the supported fraction (it punishes informative
    refutations).
-   **Dry batches.** Zero adoptions in three batches in a row: one scout seat of the next batch moves to another
-   charter area the user authorized (charter order, least recently scouted), the user's assigned search keeps the
-   other seat, and the check line tells the user. Do not raise effort or rerun the same scouts. Read the
+   **Dry batches.** After two consecutive batches on one component yield neither an adoption nor an actionable
+   PARK, stop repeating that search: in the same wake move the scouts to another authorized component or field-level
+   question; the PI diagnoses the failed search and resumes it only with a substantively different question,
+   intervention, derivation or new evidence; if none exists, report the missing input to the user (decision row).
+   Independent work goes on. Do not raise effort or rerun the same scouts. Read the
    gates' reasons and act on the reason: descendants of one parent -> new areas; rival predictions that coincide ->
    keep the question, change the observable or the intervention; the same missing feasibility fact -> measure it
    first. When one pattern rejects most candidates, the directions are spent, not the field: say so in a decision
@@ -399,11 +413,13 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      candidate: a fresh `cls` on a packet of CHARTER.md, process/frontier.md and the repair_N folder; a Claude scout's
      repair: `clsr` on its thread — repairs run on Sonnet, the author's thread keeps its context). The repaired
      section goes to the re-gate below (both gates that judged it; Claude also when Codex now rates it strong or
-     moderate). At most two repairs per candidate, counted only when the gate received
+     moderate). One repair per candidate (a second only when the author brings new evidence: an observation, a
+     measurement or a paper the first round lacked), counted only when the gate received
      it: before the re-gate, check that the packet's `## K<n>` carries the author's estimand and WIN / KILL (a summary
      only -> resend the section, same round). The last re-gate packet says `last repair`. Then the verdict stands and
-     it is not adopted, unless both gates rate the question strong or moderate and write `accept_if` (a narrower
-     claim or decision rule on the same arms, units, endpoint and budget): when both texts agree, or one gate confirms
+     it is not adopted, unless both gates rate the question strong or moderate and write `accept_if` (a correction
+     that preserves the field decision and its decisive rival on the same arms, units, endpoint and budget, verified
+     by both gates including any confirmation; a surviving choice among existing configurations is incremental): when both texts agree, or one gate confirms
      the other's in one sol / Sonnet call, it is adopted with that text carried verbatim into the prereg; otherwise
      the open question is recorded and it stops. **Design repair with
      data**: when both gates rate the question strong or moderate and the only remaining objection is a design one a
@@ -444,6 +460,16 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      new claim with `"revives": "G-.."` and the old claim ids as parents. A new thesis -> theses.md + the decision row.
    - the scouts' and readers' `searches` blocks are filed by `scripts/literature.py add` (searches.jsonl, refs.jsonl,
      map.jsonl), already in the batch command above.
+   - **Continuations and PARK** (12-13: subset ran a registered next band and an audit follow-up with `Gate lines:
+     none`; rloop took a MERGE as the parent's next step). A registered next step, an audit recommendation, a MERGE,
+     an adopted parent, a prior lock or a general user direction confers no GPU time by itself. For further GPU work,
+     give both gates the nearest completed comparison and its result; both must rate the remaining contribution
+     strong or moderate and name the decision existing evidence cannot settle. A MERGE that adds no GPU work needs no
+     separate gate. Explicit bounded user assignments and user-approved milestone acceptance tests keep their
+     exceptions. **PARK**: check records and derivations first; then one development measurement per underlying
+     question, at most 2 GPU-h on one lane, only when both gates agree on the missing fact and the two different
+     actions; apply the recorded decision at once. A further measurement needs new evidence and a fresh gate. Tests
+     with WIN / KILL predictions are still reviewed and audited.
    - **Calibration**, every 4th batch (written with that batch's dispositions, not later): put 4 candidates of recent batches (2 adopted, 2 rejected, shuffled, verdicts
      hidden) in one decisions.jsonl row asking the user to rate them strong / moderate / incremental / superficial.
      It never blocks. Where the user and the gate disagree, add the pattern to CHARTER.md's "Weak for this project"
@@ -457,7 +483,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    GPUs you assign (dedicated first, the shared queue in parallel: "where GPU work runs"; ssh GPUs never shared by
    two running experiments; SLURM allocates its own); write the same
    assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
-3. **Review** (Codex): first `python3 scripts/literature.py slice --areas "<comparator and rival paper ids / names>" --out
+3. **Review** (Codex): before any review, the PI fills the prereg's decision table itself (every outcome region ->
+   its action, the boundary cases, the reachable outcome under the rival) and checks it against its own rules: a
+   review is not where the design is finished (12-13: first-round pass 6 / 78 and 11 / 79). If every reachable
+   outcome leads to the same next experiment or action, do not run it (unless the measurement itself is a required
+   deliverable); check first whether existing evidence already determines the action. Then first `python3 scripts/literature.py slice --areas "<comparator and rival paper ids / names>" --out
    $D/related.md` (the literature rows the comparison rests on; reused by the audit), then
    `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/related.md $D/code CHARTER.md process/frontier.md process/theses.md experiments/index.md`
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
@@ -528,6 +558,11 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **You, directly**, only for work that changes no code and no data: submitting registered jobs whose code
      exists and passed its smoke, re-running `finalize.sh` / `score.py`, `scancel`, filling end lines. You still
      append the jobs.jsonl lines and never read raw logs.
+   - **Reuse before new code.** Experiments of one family (same arms or scorer, another setting) run one shared,
+     versioned launcher / analyzer (`code/` of the first, or a shared folder the prereg names by commit): a new
+     experiment passes parameters, not a re-written analyzer; submit / collect / re-score / report of such runs are
+     scripts, and an executor is called only for new logic or a failure (12-13: executors were 45% of Claude spend,
+     mostly re-implementing near-identical analyzers).
    - **An executor** for everything that writes or fixes code, data, data loaders or shared helpers, and for every
      failure diagnosis. If you find a bug yourself, you do not fix it: it goes into a fix-round brief, or a prereg
      revision when the registered procedure itself must change (a sandbox comparison, 12-06: the PI that fixed code
