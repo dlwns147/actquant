@@ -293,3 +293,7 @@ status (exec_4): **running** (5 detached acceptance jobs). Brief's generic rules
 Nothing to delete; the acceptance jobs write their own outputs (kept: cited above).
 - PI 12-12 10:4x: the S / S5 / Sb stored-state oracle that OOMed in E-0100-acc-S / -S5 is covered by E-0098's x11 chain
   on the same FastStore code: S3 (= S), S2 (= S5), Sb, 2 items x 700 tokens, 0 of 8.8e9 values differ.
+- PI interim read 12-12 13:3x (engine98g, code/interim_kv.py, bins by R's OWN length, so the cap bin is 0 for R by
+  construction; descriptive): acc / cap: R .780 / .175, K (KV3) .762 / .195, K2 (KV2) .698 / .250; by R-length bin
+  (n): <4K (56) R .964 K .964 K2 .911; 4-8K (84) .976 / .940 / .881; 8-16K (94) .926 / .915 / .872; 16-32K (96) .927 /
+  .719 / .583; R-capped (70) 0 / .243 / .229. KV loss concentrates in long items.
