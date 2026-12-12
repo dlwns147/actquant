@@ -2,7 +2,7 @@
 
 kind: measurement + allocation (D-089: "kv state 공동 최적화 까지만 하고 보자"). Suite: v1 (CHARTER 3b); deviation: runtime = stock vLLM 0.35
 with fake quantization at the packed codec's values (D-088), memory = codec bytes.
-- Grid: KV g128 {4, 3, 2} x state {fp32, GGA+PW} = R, K, K2, S5, K3S5, K2S5, plus A0 (bf16 KV, fp32 state).
+- Grid: KV g128 {4, 3, 2} x state {fp32, 8-bit HybridQuant RTN g128 no EF (E-0098 exec_18: K4S8 K3S8 K2S8), GGA+PW} = 9 cells, plus A0 (bf16 KV, fp32 state).
 - MATH: E-0098 exec_17 production rows (gs15 /SSD/actquant_rloop/E-0098/x17/prod, short200 + e90, cap 16,384).
 - RULER-hard: multikey NIAH-3, variable tracking, cwe, qa_2 at 8K / 16K / 32K (E-0106 items, 50 per task and length), all 7 arms.
 - Bytes per sequence at length L: KV = L x 8 attention layers x (K + V) x head bytes at b bits + g128 scale / zero + bf16 window
