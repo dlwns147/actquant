@@ -311,3 +311,15 @@
 {"run_id": "E-0100-y-K3S5-e90a", "event": "end", "status": "cancelled", "note": "moved to gs15 GPU 7"}
 {"run_id": "E-0100-y2-K3S5-e90a", "exp": "E-0100", "event": "launch", "where": "local:gs15:gpu7", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K3S5-e90a.log", "status": "running"}
 {"run_id": "E-0100-y-K3S5-e90b", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0100-y-K3Sb-e90a", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y-K3Sb-e90b", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y-K2S5-e90a", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y-K2S5-e90b", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y-K2Sb-e90a", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y-K2Sb-e90b", "event": "end", "status": "cancelled", "note": "moved to gs15"}
+{"run_id": "E-0100-y2-K3Sb-e90a", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K3Sb-e90a.log", "status": "running"}
+{"run_id": "E-0100-y2-K3Sb-e90b", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K3Sb-e90b.log", "status": "running"}
+{"run_id": "E-0100-y2-K2S5-e90a", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K2S5-e90a.log", "status": "running"}
+{"run_id": "E-0100-y2-K2S5-e90b", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K2S5-e90b.log", "status": "running"}
+{"run_id": "E-0100-y2-K2Sb-e90a", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K2Sb-e90a.log", "status": "running"}
+{"run_id": "E-0100-y2-K2Sb-e90b", "exp": "E-0100", "event": "launch", "where": "local:gs15", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0100/logs/E-0100-y2-K2Sb-e90b.log", "status": "running"}
