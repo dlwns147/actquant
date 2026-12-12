@@ -3,6 +3,7 @@
 Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEARCH.pre1212.md)
 
 ## Now
+- 12-12 21:5x (user: gap/hypothesis from the E-0100 length crossover): batch scouts/261212-2153-pi-lenswitch, L1 = length-scheduled state->KV memory handoff (method), L2 = does an unbiased state codec (SR / dither / error feedback, 2611.12127, 2611.38968) remove the crossover; value gates (Codex + Claude) running; E-0105 = L1 Stage A (state promoted to fp32 after t tokens: recoverable?) exec_1 building on engine98i (D-074).
 - E-0100 CLOSED 12-12 17:45 (audit pass, HOLD/INCONCLUSIVE): state compression costs 24-43 points vs KV3 1.8; KV cheaper per MB above 4K, <4K unresolved (KV cheaper with reserved slot bytes) -> hybrid work = KV-only with fp32 state (Q-046 line). Next: gap / PoC from E-0100 + E-0104 (long generation, unfinished thinking).
 - Topic 4 (termination): survey running (scouts/261212-0441-survey-termination, Codex + Claude); E-0102 / E-0103 paused.
   PI-20 REJECT / PI-21 MERGE into C-0156 (RTAQ 2611.37751, 2612.11997, 2612.12635 cover much of it).

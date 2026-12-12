@@ -104,3 +104,4 @@
 - E-0102 · - · E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onset break KV2 repetition loops o… · ESTIMAND MISSING
 - E-0103 · - · E-0103 — PoC (PI-21): does a termination-hazard calibration score rank KV allocations by their cap … · ESTIMAND MISSING
 - E-0104 · done_exec_1 · E-0104 — measurement: how KV quantization (and state compression) turns long-thinking items into ca… · ESTIMAND MISSING
+- E-0105 · running · E-0105 — PoC (Stage A of L1, batch 261212-2153-pi-lenswitch): is recurrent-state compression damage recoverable by promoting the state to fp32 mid-generation? · recovery share at t=1K/4K/8K on R-correct & S5-capped items, net of re-seed control
