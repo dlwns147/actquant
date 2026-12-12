@@ -4,7 +4,7 @@
 #   bash code/drive_li106.sh <queue>
 X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0106; J=$X/jobs.jsonl; Q=$1
 SSH="ssh -n -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=auto -o ControlPath=$X/results/cm106 -o ControlPersist=15m gs02-gs15"
-grep -E '^E-0106-q-(ruler|he16|he32|lbv2)-' $Q | while IFS='|' read -r RID POOL CMD; do
+grep -E '^E-0106-' $Q | while IFS='|' read -r RID POOL CMD; do
   [ -e $X/results/logs/$RID.log ] && { echo "skip $RID"; continue; }
   while true; do
     free=$($SSH "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits" 2>/dev/null | awk -F', ' '$2 < 1024 {print $1}' | head -1)
