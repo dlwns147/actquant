@@ -630,3 +630,13 @@ status (exec_12): **smoke_pending**. The profile / unit jobs have waited in the 
 ## Cleanup (exec_12)
 - Nothing temporary was created: syntax checks used ast.parse, so no .pyc files; prof12.py.new was mv'd into place.
 - Left on purpose: the pending jobs and the drive12 helper, both needed for the results above.
+
+## PI read of x12 unit (12-12 19:0x, gs15 GPU 2, prof12.py unit; real W4 weights, every linear)
+- Current engine98g W4 kernel is ROW-INVARIANT: rows at M 16 / 32 / 64 equal the same rows at MF 128 (0 of 144.7M values
+  differ) -> row-count tiering is bitwise-possible for the GEMM part; full-model tier test running (acc12: ref MF128 vs
+  c32 / c16 with W4C off, U2 / A3 / S2; gs15 GPU 2, /SSD/actquant_rloop/E-0098/x12/acc).
+- Cached-bf16 W4 (w4c) is NOT bitwise: 18,472 of 144.7M values differ (dense == tri cache, so the cache itself equals the
+  kernel formula; the difference is the GEMM accumulation) and it is not row-invariant (16,123 differ across M).
+- W4 GEMM ms per step (all layers): current 42.9 (MF128) / 32.8 (64) / 28.9 (32) / 28.7 (16); w4c 8.2 / 5.8 / 4.4 / 4.0;
+  F.linear 5.3. w4c would cut the GEMM ~5x but changes tokens: usable only for a fresh experiment whose arms all run on it
+  after its own acceptance (stored == oracle, batch / Tmax invariance at fixed MF), never mixed with engine98g rows.
