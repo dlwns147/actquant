@@ -1,0 +1,124 @@
+[
+ {
+  "case": "U2",
+  "B": 8,
+  "w4c": false,
+  "graph": true,
+  "profile": false,
+  "ntok": 48,
+  "wall": 4.741103649139404,
+  "steps": 47,
+  "step_ms_mean": 36.308106921968005,
+  "step_ms_min": 35.932302474975586,
+  "choose_ms_mean": 2.866821086153071,
+  "peak_gib": 14.73814582824707,
+  "graph_info": {
+   "captured": 1,
+   "failed": null,
+   "replays": 46
+  }
+ },
+ {
+  "case": "U2",
+  "B": 8,
+  "w4c": true,
+  "graph": true,
+  "profile": false,
+  "ntok": 48,
+  "wall": 2.3792500495910645,
+  "steps": 47,
+  "step_ms_mean": 24.155673526582262,
+  "step_ms_min": 23.853302001953125,
+  "choose_ms_mean": 2.78647909773157,
+  "peak_gib": 19.94192886352539,
+  "graph_info": {
+   "captured": 1,
+   "failed": null,
+   "replays": 46
+  },
+  "tokens_identical_items": 7,
+  "items": 8,
+  "first_diff": {
+   "3": 44
+  }
+ },
+ {
+  "case": "U2",
+  "B": 8,
+  "w4c": false,
+  "graph": false,
+  "profile": true,
+  "ntok": 48,
+  "wall": 4.065584182739258,
+  "steps": 47,
+  "step_ms_mean": 38.16776616232736,
+  "step_ms_min": 37.37950325012207,
+  "choose_ms_mean": 2.8174785857504987,
+  "peak_gib": 27.92632007598877,
+  "graph_info": {
+   "captured": 0,
+   "failed": null,
+   "replays": 0
+  }
+ },
+ {
+  "case": "A3",
+  "B": 8,
+  "w4c": false,
+  "graph": true,
+  "profile": false,
+  "ntok": 48,
+  "wall": 2.374497890472412,
+  "steps": 47,
+  "step_ms_mean": 36.02585906074161,
+  "step_ms_min": 35.80522537231445,
+  "choose_ms_mean": 2.8213744467877326,
+  "peak_gib": 22.38628101348877,
+  "graph_info": {
+   "captured": 1,
+   "failed": null,
+   "replays": 46
+  }
+ },
+ {
+  "case": "A3",
+  "B": 8,
+  "w4c": true,
+  "graph": true,
+  "profile": false,
+  "ntok": 48,
+  "wall": 1.8666834831237793,
+  "steps": 47,
+  "step_ms_mean": 24.18204148610433,
+  "step_ms_min": 23.996591567993164,
+  "choose_ms_mean": 2.799789956275453,
+  "peak_gib": 38.1414852142334,
+  "graph_info": {
+   "captured": 1,
+   "failed": null,
+   "replays": 46
+  },
+  "tokens_identical_items": 8,
+  "items": 8,
+  "first_diff": {}
+ },
+ {
+  "case": "A3",
+  "B": 8,
+  "w4c": false,
+  "graph": false,
+  "profile": true,
+  "ntok": 48,
+  "wall": 4.5971879959106445,
+  "steps": 47,
+  "step_ms_mean": 38.53516351609003,
+  "step_ms_min": 37.94503211975098,
+  "choose_ms_mean": 2.831788773232318,
+  "peak_gib": 47.19521236419678,
+  "graph_info": {
+   "captured": 0,
+   "failed": null,
+   "replays": 0
+  }
+ }
+]

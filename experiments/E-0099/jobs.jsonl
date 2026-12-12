@@ -197,3 +197,5 @@
 {"run_id": "E-0099-x3-limit-dense", "event": "started", "node": "n113", "gpu_type": "NVIDIA A100-SXM4-80GB, 610.57.04"}
 {"run_id": "E-0099-x3-limit-dense", "event": "end", "status": "done", "rc": 0, "start": 1797020932, "end": 1797021081}
 {"run_id": "E-0099-x3-limit-hybrid", "event": "end", "status": "done", "rc": 0, "start": 1797020914, "end": 1797021151}
+{"run_id": "E-0099-x2-li-dense-h200", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
+{"run_id": "E-0099-x2-post-h200", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}

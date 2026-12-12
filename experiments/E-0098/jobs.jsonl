@@ -267,3 +267,20 @@
 {"run_id": "E-0098-x13-acc-B200", "event": "submitted", "job_id": "1762691", "host": "gsai-login-2"}
 {"run_id": "E-0098-x13-acc-H200", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T20:32:31+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "A100-80GB,H200,H200-ZT,H200-PCIe-ZT,B200-ZT", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098/results/logs/E-0098-x13-acc-H200.log", "cmd": "export E98C=$E98/code; O=/SSD/actquant_rloop/E-0098/x13/acc_H200; bash $E98/code/accept13.sh $O tf:U2 tf:A3 tf:S2 known:U2 known:S2 cmpacc", "code_rev": "5dac56c795628392", "status": "running"}
 {"run_id": "E-0098-x13-acc-H200", "event": "submitted", "job_id": "1762692", "host": "gsai-login-2"}
+{"run_id": "E-0098-x12-prof", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-prof32", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-prof32", "event": "end", "status": "done", "rc": 0, "start": 1797075172, "end": 1797075201}
+{"run_id": "E-0098-x13-m8k", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-prof", "event": "end", "status": "failed", "rc": 1, "start": 1797075172, "end": 1797075205}
+{"run_id": "E-0098-x13-profA", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-accA", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T20:34:45+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098/results/logs/E-0098-x12-accA.log", "cmd": "bash $E98/code/accept12.sh $E98/results/exec_12/acc 1024 U2 A3 U3", "code_rev": "5dac56c795628392", "status": "running"}
+{"run_id": "E-0098-x12-accA", "event": "submitted", "job_id": "1762943", "host": "gsai-login-2"}
+{"run_id": "E-0098-x12-accB", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T20:34:45+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098/results/logs/E-0098-x12-accB.log", "cmd": "bash $E98/code/accept12.sh $E98/results/exec_12/acc 1024 U4 Sb", "code_rev": "5dac56c795628392", "status": "running"}
+{"run_id": "E-0098-x12-accB", "event": "submitted", "job_id": "1762944", "host": "gsai-login-2"}
+{"run_id": "E-0098-x12-accC", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T20:34:45+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098/results/logs/E-0098-x12-accC.log", "cmd": "bash $E98/code/accept12.sh $E98/results/exec_12/acc 1024 S2 S3", "code_rev": "5dac56c795628392", "status": "running"}
+{"run_id": "E-0098-x12-accC", "event": "submitted", "job_id": "1762945", "host": "gsai-login-2"}
+{"run_id": "E-0098-x13-profB", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-accA", "event": "started", "node": "n100", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
+{"run_id": "E-0098-x12-accA", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
+{"run_id": "E-0098-x12-accB", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
+{"run_id": "E-0098-x12-accC", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}

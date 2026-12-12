@@ -1,0 +1,24 @@
+START 1797075172 n101 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  11%|█         | 46/426 [00:00<00:00, 453.87it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:00, 597.13it/s]Loading weights:  45%|████▍     | 191/426 [00:00<00:00, 655.69it/s]Loading weights:  61%|██████    | 258/426 [00:00<00:00, 657.62it/s]Loading weights:  78%|███████▊  | 332/426 [00:00<00:00, 686.97it/s]Loading weights:  96%|█████████▌| 410/426 [00:00<00:00, 718.19it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 670.60it/s]
+loaded {"wcheck": {"n": 200, "linears_differ": 0, "values_differ": 0}, "MF": 32, "cfg": {"W4C": false, "PRE": false, "SRC": "dense", "MF": 32}, "attn": "sdpa", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"case": "U2", "B": 8, "w4c": false, "graph": true, "profile": false, "ntok": 48, "wall": 4.741103649139404, "steps": 47, "step_ms_mean": 36.308106921968005, "step_ms_min": 35.932302474975586, "choose_ms_mean": 2.866821086153071, "peak_gib": 14.73814582824707, "graph_info": {"captured": 1, "failed": null, "replays": 46}}
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"case": "U2", "B": 8, "w4c": true, "graph": true, "profile": false, "ntok": 48, "wall": 2.3792500495910645, "steps": 47, "step_ms_mean": 24.155673526582262, "step_ms_min": 23.853302001953125, "choose_ms_mean": 2.78647909773157, "peak_gib": 19.94192886352539, "graph_info": {"captured": 1, "failed": null, "replays": 46}, "tokens_identical_items": 7, "items": 8, "first_diff": {"3": 44}}
+/usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+{"case": "U2", "B": 8, "w4c": false, "graph": false, "profile": true, "ntok": 48, "wall": 4.065584182739258, "steps": 47, "step_ms_mean": 38.16776616232736, "step_ms_min": 37.37950325012207, "choose_ms_mean": 2.8174785857504987, "peak_gib": 27.92632007598877, "graph_info": {"captured": 0, "failed": null, "replays": 0}}
+{"case": "A3", "B": 8, "w4c": false, "graph": true, "profile": false, "ntok": 48, "wall": 2.374497890472412, "steps": 47, "step_ms_mean": 36.02585906074161, "step_ms_min": 35.80522537231445, "choose_ms_mean": 2.8213744467877326, "peak_gib": 22.38628101348877, "graph_info": {"captured": 1, "failed": null, "replays": 46}}
+{"case": "A3", "B": 8, "w4c": true, "graph": true, "profile": false, "ntok": 48, "wall": 1.8666834831237793, "steps": 47, "step_ms_mean": 24.18204148610433, "step_ms_min": 23.996591567993164, "choose_ms_mean": 2.799789956275453, "peak_gib": 38.1414852142334, "graph_info": {"captured": 1, "failed": null, "replays": 46}, "tokens_identical_items": 8, "items": 8, "first_diff": {}}
+{"case": "A3", "B": 8, "w4c": false, "graph": false, "profile": true, "ntok": 48, "wall": 4.5971879959106445, "steps": 47, "step_ms_mean": 38.53516351609003, "step_ms_min": 37.94503211975098, "choose_ms_mean": 2.831788773232318, "peak_gib": 47.19521236419678, "graph_info": {"captured": 0, "failed": null, "replays": 0}}
+DONE
+EXIT 0 1797075201
