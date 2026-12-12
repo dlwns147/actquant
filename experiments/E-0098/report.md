@@ -558,3 +558,75 @@ Item 2 (chain parts `a3`, `fp`, `gdn`; test98f, same code as exec_10 except gdn9
 - The rc 1 is the optional fused GDN part: patched, but every call fell back to HF (fused 0, fallback 25,176), so it was
   never exercised; E98F_GDN stays OFF. engine98g (default settings) is ACCEPTED for fp, A0, A1/U2, A2, A3, A5, S2, S3,
   S4 (= U2), Sb rows.
+
+## exec_12 (2026-12-12): cut wall time with tokens bitwise identical to engine98g. Built and queued; nothing measured yet
+status (exec_12): **smoke_pending**. The profile / unit jobs have waited in the Slurm RTXPro6000 queue for more than 25 min (`Priority`, behind E-0100's own pending jobs). gs15 GPU 7 was busy (46 GiB) the whole call. No production row was launched and no verdict item was scored. Code hash at hand-over `9451c796041f1c76`. The three queued jobs recorded `code_rev` at submit time; prof12.py was then changed before any job started: it now also saves tokens and signals. The brief's generic rules name E-0086. As in exec_10 / exec_11, only E-0098 was written.
+
+### Read first
+1. **No measurement exists yet.** Items 1-5 of the brief are implemented as code and queued. None of them has run.
+2. **Main candidate cut: cache the W4 weight once in bf16.** This is code/w4c12.py and code/engine98h.py.
+   - exec_10's profile puts the W4 GEMM at 52 % of GPU time. exec_10's unit2 timing found the in-register Triton GEMM slower than deq + F.linear.
+   - engine98g's `_w4mm` recomputes bf16(div_rn((c - z)·sc, sv)) for every weight element in every decode step, whatever the row count.
+   - `w4c` keeps `_w4mm`'s tiling unchanged: BN 64, BK 128, the same split S, num_warps 8, num_stages 2, partials summed in a fixed order. It only loads the weight tile from a bf16 cache. So every tl.dot gets the same operand bits **if** the cache equals the in-kernel dequant.
+   - The cache is `lin.dense()`, the prefill weight (`E98H_SRC=dense`), or a Triton copy of the kernel formula (`tri`). The unit test checks both against engine98g bitwise, for every W4 linear.
+   - Memory cost is about the bf16 size of the W4 weights (Qwen3.5-4B: ~7 GB, measured by the unit). B beyond one 128-row slice adds no throughput per forward, so a 96 GB card has room.
+   - `E98H_PRE=1` also uses the same cached tensor for prefill: the same values and strides go to F.linear.
+3. **Row-count tiering (item 2) is tested first as numerics, not as a mechanism.** acc12 runs the whole engine at fixed `E93_MF` = 64 / 32 / 16, with the w4c kernel, which accepts M = 16. Its tokens and top-2 values are compared with engine98g at MF 128 on the same 8 items × 1,024.
+   - If every tier is bitwise, all ops (torch norms, GDN torch math, cuBLAS lm_head, sampler) are row-count invariant at these sizes. Then the next step is the engine change: move the live rows into a smaller-MF slice as rows finish. MF is a module constant of hyb93b / packed98 today, so that is a separate build.
+   - If a tier differs, the first differing step and its top-1 gap say so. Tiering then stays off, as the brief requires.
+   - prof32 (MF 32, 8 live rows) against prof (MF 128, 8 live rows) gives the upper bound of the tail speed-up.
+4. **Fused GDN (item 3): left OFF; not bitwise by construction.**
+   - code/gdn98f.py sums with tl.sum trees. HF's torch path uses torch reductions in another order (its own docstring: "Not bitwise equal to the fallback").
+   - A bitwise version would have to reproduce torch's reduce-kernel order. That was not attempted. Its accuracy effect was not measured in this call.
+
+### What was built (new files only; no existing file changed)
+- **code/w4c12.py.** Kernels:
+  - `_deqT`: the kernel formula, written once, [N, K].
+  - `_w4c`: `_w4mm` with the weight tile loaded.
+  - `w4m`: engine98g's kernel at any M, used for the row-invariance test.
+- **code/engine98h.py.** engine98g plus switches `E98H_W4C`, `E98H_PRE`, `E98H_SRC`. All are off by default, which is engine98g exactly. Import it first, as engine98g.
+- **code/prof12.py.**
+  - `unit`, per W4 linear (real weights, x ~ N(0,1), MF rows):
+    - w4c (dense and tri caches) vs engine98g `w4mm`: values differing;
+    - dense() vs the kernel formula;
+    - row invariance at M 16 / 32 / 64 vs the same rows at MF, for the current kernel and for w4c;
+    - kernel ms per shape at M 16-128 (current / w4c / F.linear) and the per-step sum;
+    - cache bytes.
+  - `prof`, for A3, U2 and S2 at 128 and at 8 live rows (MF fixed):
+    - step ms with the graph on, W4C off and on;
+    - tokens, margins and lp compared item by item;
+    - a torch.profiler CUDA table, graph off, 2 steps.
+- **code/acc12.py, code/accept12.sh, code/cmp12.py.** The acceptance test:
+  - Cases: U2, U3, U4, A3, S2 (GGA+PW), S3 (GGA@44), Sb.
+  - Each case: 8 items × 1,024, B 8, graph on, production seeds, top-2 recorded.
+  - Tags: `ref` = engine98g; `w4c` (MF 128 + cache + prefill cache); `t64` / `t32` / `t16`.
+  - cmp12 writes results/exec_12/acc/acceptance12.json: tokens identical, top-2 identical, first difference, max |Δ top-1|, step ms, speed-up.
+- **code/drive12.sh.** Queue driver. It was started with `kit.sh bg E-0098 drive12 12`: pid 3460211 on gsai-login-2, ends by 12-13 06:32, log process/helpers/E-0098-drive12.log. When the three profile jobs have left the queue (at most 3 RTXPro6000 jobs at once, per the brief), it submits E-0098-x12-accA (U2, A3, U3), -accB (U4, Sb) and -accC (S2, S3) through code/sjob.sh, with jobs.jsonl lines.
+
+### Jobs at hand-over (all Slurm RTXPro6000, PENDING)
+| run id | job | what | output |
+|---|---|---|---|
+| E-0098-x12-unit | 1761514 | W4 unit (item 1 kernel part, cut 2) | results/exec_12/unit/unit12.json, unit.log |
+| E-0098-x12-prof | 1761515 | profile A3 / U2 / S2 at 128 and 8 live rows, MF 128, W4C off / on | results/exec_12/prof/ (prof12_*.json, prof_*_cuda.txt, toks_*.json) |
+| E-0098-x12-prof32 | 1761516 | U2 / A3 at 8 live rows, MF 32 | results/exec_12/prof32/ |
+| E-0098-x12-acc{A,B,C} | submitted later by drive12 | acceptance, 7 cases × 5 tags | results/exec_12/acc/ |
+
+### Next call reads
+1. unit.log `TOTAL`: `w4c_dense_differ` / `w4c_tri_differ` must be 0. `PER_STEP_MS` gives the W4 time per step, current vs cached.
+2. prof `step_ms_mean` (W4C 0 vs 1) and `tokens_identical_items` at 48 tokens; prof_*_cuda.txt for where the rest goes.
+   - The tail bound is toks_*_B8_MF128_w4c0 vs prof32 toks_*_B8_MF32_w4c1. The comparison is for both tokens and margins, and gives the step ms.
+3. `python3 code/cmp12.py results/exec_12/acc`: a cut is enabled only for the cases whose tag shows 8/8 tokens and 8/8 top-2.
+4. If w4c passes, the production command is packed98g with `E98H_W4C=1 E98H_PRE=1`, importing engine98h instead of engine98g. That runner swap is not written yet: packed98g imports engine98g. A 400-item projection = (ref step ms / w4c step ms) applied to the 2.5-7 h rows. That is not computed, because no step time is measured yet.
+
+## Calls (exec_12)
+- 2026-12-12 exec_12:
+  - Built the cached-weight W4 path, the profiler / unit test, the acceptance chain and the queue driver.
+  - Submitted E-0098-x12-unit / -prof / -prof32 (Slurm 1761514-1761516) and started helper drive12.
+  - New files in code/: w4c12.py, engine98h.py, prof12.py, acc12.py, accept12.sh, cmp12.py, drive12.sh.
+  - Also changed: jobs.jsonl (launch / submitted lines) and this report.
+  - Outside E-0098: process/helpers.txt and process/helpers/E-0098-drive12.log, both written by kit.sh bg.
+  - No existing code changed; nothing pushed to gs15.
+
+## Cleanup (exec_12)
+- Nothing temporary was created: syntax checks used ast.parse, so no .pyc files; prof12.py.new was mv'd into place.
+- Left on purpose: the pending jobs and the drive12 helper, both needed for the results above.

@@ -243,3 +243,5 @@
 {"run_id": "E-0098-x12-prof", "event": "submitted", "job_id": "1761515", "host": "gsai-login-2"}
 {"run_id": "E-0098-x12-prof32", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T18:11:18+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "RTXPro6000", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098/results/logs/E-0098-x12-prof32.log", "cmd": "E93_MF=32 python -u $E98/code/prof12.py prof $E98/results/exec_12/prof32 U2,A3 48 8", "code_rev": "88746a57983c5811", "status": "running"}
 {"run_id": "E-0098-x12-prof32", "event": "submitted", "job_id": "1761516", "host": "gsai-login-2"}
+{"run_id": "E-0098-x12-unit", "event": "end", "status": "cancelled", "note": "PI moved to gs15 GPU 2 (co-located, correctness-only test)"}
+{"run_id": "E-0098-x12-unit-gs15", "exp": "E-0098", "event": "launch", "where": "local:gs15:gpu2 (co-located)", "host": "163f1ef530de", "log": "gs15:/SSD/actquant_rloop/E-0098/x12/unit.log", "status": "running"}
