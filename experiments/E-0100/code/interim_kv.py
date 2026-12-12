@@ -12,7 +12,7 @@ def load(a):
         for l in open(f'{R}/{a}_{p}.jsonl'):
             r=json.loads(l); s=F.score(r,32768,tok); d[r['id']]=(int(s['correct']), int(r['hit_cap']), r['n_tokens'])
     return d
-A={a:load(a) for a in ['R','K','K2']}
+A={a:load(a) for a in sys.argv[1:] or ['R','K','K2']}
 ids=sorted(A['R'])
 b=lambda n: '<4K' if n<4096 else '4-8K' if n<8192 else '8-16K' if n<16384 else '16-32K' if n<32768 else 'cap'
 for a in A: print(a,'n',len(A[a]),'acc %.3f cap %.3f medlen %d'%(sum(A[a][i][0] for i in ids)/len(ids), sum(A[a][i][1] for i in ids)/len(ids), sorted(A[a][i][2] for i in ids)[len(ids)//2]))
