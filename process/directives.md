@@ -1,7 +1,7 @@
 # Directives (from the user)
 
 > Every instruction the user gives, recorded before acting on it. Active ones first; a new one that replaces an old
-> one says so and the old one moves to Retired. Scope: PI (the session), exec (executor briefs), audit, all.
+> one says so and the old one moves to Retired. Scope: PI, exec, audit, scout, gate, all (all includes scout and gate).
 > D-002..D-014 were carried over from the engine-era file (archive/engine/process/directives_engine.md) on 12-07;
 > their wording is as recorded there (the engine era did not keep the user's words verbatim).
 > Consolidated 12-13 (kit 0547b93): one current set first; every original entry kept verbatim (backup: process/directives.pre0547b93.md).
@@ -10,16 +10,16 @@
 ## Active
 
 ### Current set (PI readings)
-- Reply/work: replies in Korean, plain words (D-050, D-075); never hold work for the user's answer, decide with the best-supported default and record it (D-052).
-- Cadence: progress + kit pull hourly, GPU/result check every <= 30 min, records pushed hourly to rloop-records via tools/push_records.sh (D-015, D-035, D-049).
-- GPUs: keep them busy with gated questions (D-046, D-047); order gs15 first, then Slurm A100-80GB / H200 / H200-ZT / B200 / RTXPro6000, ~48 GB cards only if needed (D-064); H200 allowed (D-085); within one experiment an item set runs all arms on one GPU type (D-083, D-085); gs14 only for kernel tests (D-033); measurements use every free gs15 GPU, one arm per GPU, engine work takes GPUs as they free (D-090 + correction).
-- Cleanup/assets: every task removes its temp files (gs15 /SSD, Slurm /login2-data and /data-store1) (D-022, D-023); models go to /SSD/huggingface (D-051).
-- Ops/security: D-011 rules stay (never RTXPro6000 on Slurm is superseded by D-064; no sacct, pkill -f / pgrep -f, find /; kill exact PIDs; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit files of running jobs; 4 CPUs per GPU; no --time); 64 GPU-h per experiment (D-013); smoke every probe on one item first (D-010); gs15 runs inside aqrl_main (mounts /NAS, /SSD; IS_SANDBOX=1), tf5 image is THE image (D-027, D-039, D-041, D-044); KIVI uses sdpa / FA2 only, never eager (D-030).
-- Research rules: hypotheses from named observations + a stated theory, verified against literature, nearest previous attempt named, knapsack only a baseline (D-002, D-003, D-008); never judge by the average: per-task results, tokens, logits (D-004); no J-variant metrics, no benchmark data in calibration, no racing (D-005); memory is a hard bound, stage-2 budget 50 x 200 (D-006); retrospective upper bound before any selector (D-009); results also pointed in search/PROJECT.md (D-012).
-- Speed: fastest accepted path, packed + fused kernels + largest batch that fits (D-070, D-077); acceptance = stored values match the codec oracle, small logit differences, accuracy within noise of the reference, bitwise identity not required (D-081); rerun needed experiments on the fast engine from scratch (D-082); generation stays real free-running, never shortened (D-053); equal-memory tolerance: +1% of the tier counts as at the tier, overshoot reported (D-056).
-- Method/scope: research on stock vLLM with fake quant (codec-exact KV + state), memory from codec bytes; the packed engine only for measured-memory claims (D-088); throughput priority, vLLM-class engine, target >= 10,000 tok/s per RTX PRO 6000 (D-087; CHARTER D3 states the acceptance); scope until review = KV x state joint optimization, then stop and review with the user, no new directions (D-089); PoCs before baselines/benchmarks (D-075, D-076).
-- Codec/settings: KV = KIVI 2 / 3 / 4 bits with Hadamard (D-057, D-058), group 128 (D-084); in our method "AWQ" = the actquant asym-clip recipe, baselines named explicitly (D-059); flash-linear-attention allowed, no kernel-path mixing inside a comparison (D-065); dense packed engine supports ThinK pruning and groups 32 / 64 / 128 (D-060, paused by D-089).
-- Benchmarks (Suite v1, CHARTER 3b): long output = MATH + ZebraLogic, cap 16,384 tokens, bins <4K / 4-8K / 8-16K / capped; long input = RULER-hard (HELMET) 8K / 16K / 32K, <= 32K only; long input and long output reported separately; MATH-only is not enough (D-066, D-067, D-068, D-069, D-086).
+- Reply/work: Korean, plain words (D-050, D-075); never wait for the user, decide with the best-supported default and record it (D-052).
+- Cadence: hourly progress + kit pull + push of records to rloop-records (D-015, D-035); GPU/result check <= 30 min (D-049).
+- GPUs: keep busy with gated questions (D-046, D-047); gs15 first, then Slurm A100-80GB / H200 / H200-ZT / B200 / RTXPro6000, ~48 GB cards only if needed (D-064, D-085); one item set = one GPU type for all its arms (D-083, D-085); gs14 only kernel tests (D-033); measurements use every free gs15 GPU, one arm per GPU, engine work takes GPUs as they free (D-090 + correction).
+- Cleanup/assets: every task removes temp files (gs15 /SSD, Slurm /login2-data, /data-store1) (D-022, D-023); models to /SSD/huggingface (D-051).
+- Ops: D-011 stays except "never RTXPro6000" (superseded by D-064): no sacct / pkill -f / pgrep -f / find /; kill exact PIDs; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit files of running jobs; 4 CPUs per GPU; no --time; 64 GPU-h per experiment (D-013); smoke every probe on one item (D-010); gs15 runs in aqrl_main (/NAS, /SSD, IS_SANDBOX=1), one tf5 image (D-027, D-039, D-041, D-044); KIVI = sdpa / FA2 only (D-030); HQQ cache unused (D-021); results also in search/PROJECT.md (D-012).
+- Research: hypotheses from named observations + stated theory, literature-verified, nearest previous attempt named, knapsack baseline only (D-002, D-003, D-008); never judge by the average: per task, tokens, logits (D-004); no J metrics, no benchmark data in calibration, no racing (D-005); memory a hard bound, stage-2 50 x 200 (D-006); retrospective upper bound before any selector (D-009).
+- Speed: fastest accepted path, packed + fused kernels + largest batch (D-070, D-077); acceptance = codec-oracle match, small logit diff, accuracy within noise, not bitwise (D-081); rerun on the fast engine (D-082); launch at smoke, reviews in parallel (D-074); generation never shortened (D-053); +1% of a memory tier counts as at the tier (D-056).
+- Method/scope: research on vLLM fake quant (codec-exact KV + state), memory from codec bytes; packed engine for measured memory (D-088); dense keeps its own batch-invariant packed engine (D-054, D-055); vLLM-class throughput (D-087; CHARTER D3 sets the number); scope = KV x state joint only, then review with the user, no new directions, gap/PoC work paused (D-089, D-078); PoCs before baselines (D-075, D-076).
+- Codec: KIVI 2/3/4 + Hadamard (D-057, D-058), g128 (D-084); "AWQ" = actquant asym-clip, baselines named (D-059); flash-linear-attention ok, no kernel-path mixing in a comparison (D-065); ThinK pruning, g32/64/128 on dense, paused (D-060).
+- Benchmarks (CHARTER 3b): long output MATH (+ ZebraLogic, D-066/D-067) cap 16,384, bins <4K/4-8K/8-16K/capped; long input RULER-hard <= 32K; reported separately; MATH alone not enough (D-066..D-069, D-086).
 
 ### Verbatim active entries
 - D-002 · 2026-12-02 · all · "Observation, Research Gap and Hypothesis are the MOST important part. Verify every gap against literature found in this session. Derive hypotheses from named observations + a stated theory, not post hoc from a losing cell."
@@ -76,6 +76,16 @@
 - D-089 · 2026-12-13 01:2x · all · "kv state 공동 최적화 까지만 하고 보자"
 - D-090 · 2026-12-13 02:1x · all · "긴출력 긴입력 vllm fake quant 기준으로 kv state joint 측정해, GPU 1개로 그리고 kv state 엔진 최적화 계속 진행하고"
 - D-090 correction · 2026-12-13 02:5x · all · "돌리라고, 내가 GPU 1개만 쓰라했나?"
+- D-021 · 2026-12-07 · all · "HQQ 캐시는 애초에 작동안하는 거임 나중에 고려해도 됨"
+  - PI reading: HQQ KV cache is not used; may be reconsidered later (still true).
+- D-054 · 2026-12-10 · all · "아니 말했잖아 dense 쪽은 vllm 을 못쓴다고 우리 단계에서 이걸 해결 못하냐고" + "일단 진행해봐"
+  - PI reading: dense cannot use vLLM, so our own engine must be batch-invariant; D-088 replaces this only for hybrid research runs (vLLM fake quant); for dense it stays until the user says otherwise (D-060 pruning, paused by D-089).
+- D-055 · 2026-12-10 · all · "패킹 커널 적용한거라 생각하셈 dense 는 이제 packing kernel 반드시 적용할거임"
+  - PI reading: dense measured-memory runs use the packed KIVI kernel; D-088 reverses it only for research iteration (fake quant, codec-exact); the packed engine stays for measured-memory claims.
+- D-074 · 2026-12-12 · all · "왜 빠르게 실험 돌릴수 있는데 그걸 계속 반영하지 않는 거지?"
+  - PI reading: launch at code + smoke, reviews / gates in parallel and their fixes go to the next run, never block idle GPUs; use the fastest accepted engine (D-077, D-081). Also a PROCESS.md rule.
+- D-078 · 2026-12-12 · all · "실험 결과 보고 필요하면 Gap 과 PoC 더 진행하고 또는 KV 동적 할당에 대한 Gap 찾고 PoC 해도 됨"
+  - PI reading: after E-0100, gap + PoC work (incl. the dynamic-KV-allocation gap) is authorised; D-089 holds new directions until the review, so it is paused, not withdrawn.
 
 ## Retired
 - D-001 · 2026-12-07 · PI · "@/data-store1/leesangjun1/SJ/actquant/search 에서 @/data-store1/leesangjun1/SJ/ai-research-loop-template 을 업데이트하고 프로세스를 진행해" — done (migration to the template kit).
@@ -84,7 +94,6 @@
 - D-018 · 2026-12-07 · PI · "걍 이번에 도커 컨테이너 새로 만들자 RTXPro6000도 쓰고 최신 모델도 쓰게, dockerhub pytorch 컨테이너 추천해" — done (tf5 image).
 - D-019 · 2026-12-07 · all · "그걸로 컨테이너 만들고 KV 캐시 구현해봐 필요하면 codex랑 같이 설계나 만든거 리뷰해도 됨" — done (E-0045).
 - D-020 · 2026-12-07 · all · "추천으로 진행하고 코드 만들어, 그냥 트랜스포머 버전별로 나누든가 하든지" — done (E-0045).
-- D-021 · 2026-12-07 · all · "HQQ 캐시는 애초에 작동안하는 거임 나중에 고려해도 됨" — HQQ KV cache not used (still true; no action needed).
 - D-025 · 2026-12-08 · all · "root 정리했으니 다시 도커 받아서 해" + "니가 만든거는 지우고" — done 12-08.
 - D-026 · 2026-12-08 · all · "아니 /login2-data/leesangjun 에 actquant tar 처럼 docker 만들고 그거 계속 쓰면 되잖아" then "아니다 알아서 해라" — superseded by D-027.
 - D-028 · 2026-12-08 · all · "blackwell mem efficient 를 반드시 구현해야함" — done (E-0045).
@@ -96,24 +105,18 @@
 - D-037 · 2026-12-09 · all · "2 3 4 비트를 확인하셈 pruning 도 가능하면 넣어서 하고" — done (E-0051).
 - D-038 · 2026-12-09 · all · "3비트 패킹 hqq 참고해서 구현하면 안되나?" — done (E-0051).
 - D-040 · 2026-12-09 · all · "slurm 이 점검이라 gs15 에서 진행할거임 정리 해봐" + "slurm 이 점검이라 gs15 aqrl_main docker 에서 진행할거임 정리 해봐" — Slurm maintenance over; superseded by D-064.
-- D-041 (second) · 2026-12-09 · all · "slrum 에서 진행되던 @/NAS/SJ/actquant/search 를 여기서 진행, 1시간마다 진행상황 확인 및 템플릿 업데이트" — venue superseded by D-062 / D-063 (cluster PI).
+- D-041b · 2026-12-09 · all · (second entry that had the id D-041; renamed 12-13) "slrum 에서 진행되던 @/NAS/SJ/actquant/search 를 여기서 진행, 1시간마다 진행상황 확인 및 템플릿 업데이트" — venue superseded by D-062 / D-063 (cluster PI).
 - D-042 · 2026-12-09 · all · "/SSD/actquant_rloop 도 지우셈" — superseded by D-051 / D-043 narrowing, done.
 - D-043 · 2026-12-09 · all · "그니까 뭘 복사하고있었는데? 모델 같은 거는 SSD 에 받으라고" — superseded by D-051.
 - D-045 · 2026-12-09 · all · "NAS 가 불안정하니 천천히 진행" + "최대한 빨리 진행해" — venue-specific, superseded by D-062.
 - D-053 · see Active (kept live: generation is never shortened).
-- D-054 · 2026-12-10 · all · "아니 말했잖아 dense 쪽은 vllm 을 못쓴다고 우리 단계에서 이걸 해결 못하냐고" + "일단 진행해봐"
-  - meaning: make our own HF / KIVI-packed engine batch-invariant; superseded by D-088 (research on vLLM fake quant).
-- D-055 · 2026-12-10 · all · "패킹 커널 적용한거라 생각하셈 dense 는 이제 packing kernel 반드시 적용할거임"
-  - meaning: dense evaluation runs the packed KIVI kernel; superseded by D-088 (fake quant for research, packed for measured memory).
-- D-057 (second) · 2026-12-10 · PI · "huggingface/Qwen/Qwen2.5-72B-Instruct huggingface/models/Tongyi-DeepResearch-30B-A3B huggingface/models (이건 확인해보고) 지워도 됨" — done 12-10.
+- D-057b · 2026-12-10 · PI · "huggingface/Qwen/Qwen2.5-72B-Instruct huggingface/models/Tongyi-DeepResearch-30B-A3B huggingface/models (이건 확인해보고) 지워도 됨" — done 12-10.
 - D-061 · 2026-12-10 · all · "hqq는 3비트 패킹을 잘 처리하지 않았나? 관련해서 3비트 패킹 잘한 거를 좀 찾아봐" — done.
 - D-062 · 2026-12-11 · PI · "cluster 로 다시 옮기게 정리좀해봐" — done (PI on gsai-login-2).
 - D-063 · 2026-12-11 · PI · "PI를 이제 정지해" — gs15 PI stopped; resumed on the cluster.
 - D-071 · 2026-12-11 · all · "이부분 테스트 해봐" — done (E-0100 feasibility).
 - D-072 · 2026-12-12 · all · "적용하고 다시 다 재는게 더 빠르지 않음?" — superseded by D-082 / D-087 / D-088.
 - D-073 · 2026-12-12 · all · "3은 중요하니까 좀 빨리 시작하셈 이거에 대한 PoC 가 중요하다고" — done (E-0100 closed).
-- D-074 · 2026-12-12 · all · "왜 빠르게 실험 돌릴수 있는데 그걸 계속 반영하지 않는 거지?" — launch at smoke, reviews in parallel; now a PROCESS.md rule (kit).
-- D-078 · 2026-12-12 · all · "실험 결과 보고 필요하면 Gap 과 PoC 더 진행하고 또는 KV 동적 할당에 대한 Gap 찾고 PoC 해도 됨" — superseded in scope by D-089.
 - D-079 · 2026-12-12 · all · "최대한 성능 보장한채로 실험 시간을 줄일 방법을 찾으라고" — superseded by D-081.
 - D-080 · 2026-12-12 · all · "0.013% 다르면 걍해도 되잖아" — superseded by D-081 / D-082 (engine98i).
 - D-007 — moved to CHARTER 2a (12-08, kit fc5011e)
