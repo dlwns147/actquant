@@ -222,3 +222,10 @@
 {"run_id": "E-0100-g2-K2-e90", "event": "started", "node": "n101", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04"}
 {"run_id": "E-0100-g2-K-new200", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797044333}
 {"run_id": "E-0100-g2-K-e90", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797044456}
+{"run_id": "E-0100-g2-R-e90", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797046885}
+{"run_id": "E-0100-g2-R-new200", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797047033}
+{"run_id": "E-0100-g2-K2-new200", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797047581}
+{"run_id": "E-0100-g2-K2-e90", "event": "end", "status": "done", "rc": 0, "start": 1797036087, "end": 1797047795}
+{"run_id": "E-0100-interim-kv", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T13:16:03+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-interim-kv.log", "cmd": "python -u /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/interim_kv.py", "code_rev": "aedee425d745d4f4", "status": "running"}
+{"run_id": "E-0100-interim-kv", "event": "submitted", "job_id": "1758966", "host": "gsai-login-2"}
+{"run_id": "E-0100-interim-kv", "event": "started", "node": "n1", "gpu_type": "none"}
