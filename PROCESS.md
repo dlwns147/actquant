@@ -33,11 +33,11 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Role | Who | Model / effort | Reads | Writes |
 |---|---|---|---|---|
 | PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
-| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
+| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
-| Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-astra / medium | a review packet | `experiments/E/review_N.md` |
-| Executor | `claude -p`, a fresh call per brief | Sonnet / medium by default; Opus / medium only for the hard new code named in step 5; $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
-| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
+| Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
+| Executor | `claude -p`, a fresh call per brief | Haiku / medium for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
+| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium for the full-run audit of a scored verdict; gpt-6.2-sol / medium (`cxm`) for other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
 **Effort cap: medium.** Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a
 user-requested survey, a one-off review or cross-review, a script that calls `codex exec` or `claude -p`); mechanical
@@ -264,7 +264,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      the methods that work best now on its metric at matched cost, with numbers, what limits each, and what no method
      does yet. Refresh it (two independent literature readers in frontier mode, Codex and Claude, each blind to the other: one
      packet = CHARTER.md + process/frontier.md when present + templates/frontier.md, the PROMPT ending in "frontier";
-     `cx <dir> <dir>/codex.md <dir>/codex.jsonl` and `cl <dir> <dir>/claude.md <dir>/claude.json` in parallel; the PI
+     `cxs <dir> <dir>/codex.md <dir>/codex.jsonl` and `cls <dir> <dir>/claude.md <dir>/claude.json` in parallel; the PI
      merges the two ```frontier blocks into process/frontier.md — a row either reader supports with a cited number
      stays; where they disagree on a rank-1 method, a number or a limit, the row lists both with their sources under
      "Disagreements" and the PI checks the cited passage before choosing areas from it; `literature.py add <answer>
@@ -298,7 +298,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
        by `python scripts/literature.py add` from every scout and reader answer. `literature.py slice` writes the
        rows of a batch's areas into the packet. When it prints few papers (< 10) or a newest month older than about
        two months, refresh that area first with one **Codex** literature reader (prompts/literature_reader.md;
-       packet = charter + the slice; `cx`), then file its answer with `literature.py add`.
+       packet = charter + the slice; `cxs`: sol, low, live search), then file its answer with `literature.py add`.
    - **Scouts**, blind to each other and to you, in **two stages** (prompts/scout.md, then prompts/scout_stage2.md
      by resuming the same session): one scout starts from the literature slice of its areas, the other from the
      observations, and each commits its first pass before stage 2 hands it the other source. Neither ever gets the
@@ -382,9 +382,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      or comparator, a PARK without its `missing` fact. Its **author** repairs it, not the PI: `keys.md` names the
      source; write `$B/pk_<author>/repair_N/candidate.md` (the `## K<n>` section) and `objections.md` (every gate
      reason so far, all rounds, both gates, quoted), `cp prompts/scout_repair.md $B/pk_<author>/repair_N/PROMPT.md`,
-     then `cxr "$PWD/$B/pk_codex" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl" "$PWD/$B/<last codex
-     jsonl of that thread>" repair_N/PROMPT.md` (Claude scout: `clr` with its last .json; a PI or methods.md
-     candidate: a fresh `cl` on a packet of CHARTER.md, process/frontier.md and the repair_N folder). The repaired
+     then `cxmr "$PWD/$B/pk_codex" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl" "$PWD/$B/<last codex
+     jsonl of that thread>" repair_N/PROMPT.md` (Claude scout: `clsr` with its last .json; a PI or methods.md
+     candidate: a fresh `cls` on a packet of CHARTER.md, process/frontier.md and the repair_N folder; a Claude scout's
+     repair: `clsr` on its thread — repairs run on Sonnet, the author's thread keeps its context). The repaired
      section goes to the re-gate below (both gates that judged it; Claude also when Codex now rates it strong or
      moderate). At most two repairs per candidate; then the verdict stands and it is not adopted. **Design repair with
      data**: when both gates rate the question strong or moderate and the only remaining objection is a design one a
@@ -442,7 +443,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    $D/related.md` (the literature rows the comparison rests on; reused by the audit), then
    `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/related.md $D/code CHARTER.md process/frontier.md process/theses.md experiments/index.md`
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
-   `cx "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"`. Fix each blocking issue, or
+   `cxm "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"` (sol medium). Fix each blocking issue, or
    write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
    accepted — <the body clause that closes it> | partial — <what remains> | rejected — why`). Fix in the body:
    edit the equation, threshold, comparator and action where the executor and scorer read them, and move the
@@ -499,11 +500,15 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      revision when the registered procedure itself must change (a sandbox comparison, 12-06: the PI that fixed code
      itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as
      `blocked` and it went through a revision and a review).
-   - Model (the PI decides per call by this level, and writes `Executor: sonnet | opus — why` in the brief):
-     **Sonnet** / medium for run-and-report calls (submit, wait, score, report), probes, fix rounds, `small` code
-     and new code whose correctness a smoke or known-answer test checks; **Opus** / medium only for new code that
-     such a test cannot check — a new algorithm or estimator, numerics, concurrency, or a change to a shared helper
-     other experiments read. `ex` defaults to sonnet; pass `opus` explicitly.
+   - Model by importance, three tiers (user 12-12; the brief's line `Executor: haiku | sonnet | opus — <reason>` decides):
+     **Haiku** / medium for calls that write no code: submit a smoked job, collect finished results, re-score, fill
+     report.md from results, cleanup;
+     **Sonnet** / medium for probes, settings / memory fixes, a crash with a traceback, `small` code and new code
+     whose correctness a smoke or known-answer test checks;
+     **Opus** / medium only with one of three reasons written after the dash: `new code` that such a test cannot
+     check (a new algorithm or estimator, numerics, concurrency, a shared helper other experiments read), `same
+     failure` (a Sonnet fix round already failed on it once), or `audit finding` (a logic finding of an audit).
+     `ex` runs Sonnet unless the brief carries the Opus line; `ex $E N haiku <cap>` for the no-code calls.
    The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
    name the files to read or change (prereg lines, code paths, the helper that failed), and for a fix round quote
    the previous report's status line and the failing step, so the call starts where the last one stopped:
@@ -512,9 +517,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
      echo "## Directives for executors"; awk '/^## Retired/{exit} {print}' process/directives.md | grep -E '· (exec|all) ·';
      echo "## GPUs: <assigned>"; echo "## This call"; echo "<files to read / change; for a fix round: previous status line and failing step>"; } > $D/calls/exec_1.PROMPT.md
-   source scripts/kit.sh; ex $E 1 opus 10        # background, streams to calls/exec_1.jsonl, registered for the wait
+   source scripts/kit.sh; ex $E 1 sonnet 10      # background, streams to calls/exec_1.jsonl, registered for the wait
    ```
-   (Sonnet calls: `ex $E N sonnet <cap>`.) When it ends, `cresult $D/calls/exec_N.jsonl /dev/null` (exit 1 = an
+   (Opus calls: `ex $E N opus <cap>` with the brief's reason line.) When it ends, `cresult $D/calls/exec_N.jsonl /dev/null` (exit 1 = an
    error or a budget stop: record it in Now) and read only `report.md`; no report.md -> the call ended early: next
    brief says so. A call that stops writing to its stream for 20 minutes wakes you as stalled: one look at the last
    lines of the stream, then end it by pid and start the next call with what it was doing.
@@ -556,7 +561,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    python scripts/packet.py $P CHARTER.md process/frontier.md $D/related.md $D/prereg.md $D/prereg.lock $D/code $D/results $D/jobs.jsonl scripts/score.py \
      --exclude 'verdict*.json' --blind
    sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/audit_template.md
-   cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"
+   cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"    # the full-run audit of a scored verdict (astra); any other audit or a re-audit: cxm (sol)
    ```
    Audit what a decision rests on: an experiment with win / kill rows, or a number a later prereg, a claim or a
    deployment choice will cite. A run with neither (a build, a probe, a feasibility count nobody cites yet) gets

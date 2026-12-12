@@ -63,7 +63,15 @@ def receipts(root: Path, cut: float):
             f = Path(dp) / fn
             try:
                 st = f.stat()
-                if st.st_mtime < cut or st.st_size > 200_000_000:
+                t = st.st_mtime
+                rel = f.relative_to(root).parts
+                m = re.match(r"(\d{6})-(\d{4})", rel[1]) if len(rel) > 2 and rel[0] == "scouts" else None
+                if m:                          # a batch's name is its start: survives a copy that resets mtimes
+                    try:
+                        t = min(t, dt.datetime.strptime(m.group(1) + m.group(2), "%y%m%d%H%M").timestamp())
+                    except ValueError:
+                        pass
+                if t < cut or st.st_size > 200_000_000:
                     continue
                 text = f.read_text(encoding="utf-8", errors="replace")
             except OSError:

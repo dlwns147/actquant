@@ -64,27 +64,43 @@ cx() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-ast
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
 # ("sandbox failed", "paste PROMPT.md") must never pass as an answer.
 cxok() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
-# cxl: a light Codex call (effort low, no web search) for mechanical checks (launch checks)
-cxl() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-astra -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+# cxl: a light Codex call (gpt-6.2-sol, effort low, no web search) for mechanical checks (fix, launch, decision checks)
+# cxm / cxmr: gpt-6.2-sol medium with live search, fresh / resumed (prereg reviews, non-decisive audits and re-audits,
+# scout repairs). astra (cx / cxr) stays only where a result is fixed: scouts, value gates, the decisive audit. The old
+# engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
+cxm() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxmr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
+  -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
+  "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
+# cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
+cls() { CL_MODEL=sonnet cl "$@"; }
+clsr() { CL_MODEL=sonnet clr "$@"; }
+# cxs: a light Codex call with live search (gpt-6.2-sol, low) for literature and frontier readers (user 12-12)
+cxs() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
+cxl() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"disabled\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 RO="--setting-sources user --max-budget-usd 5 --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format json"
 cl() { slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines. Read only files in this folder." \
-  --model opus --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
+  --model "${CL_MODEL:-opus}" --effort medium $RO < /dev/null > "$3") && cresult "$3" "$2"; }
 # resume a finished read-only call with a new message (stage 2 of a scout): same folder, cache reused
 clr() { sid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["session_id"])' "$4"); slot; (cd "$1" && \
-  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model opus --effort medium \
+  FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read ${5:-stage2/PROMPT.md} and follow it." --resume "$sid" --model "${CL_MODEL:-opus}" --effort medium \
   $RO < /dev/null > "$3") && cresult "$3" "$2"; }
 cxr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-astra -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 # cxlr: resume a finished Codex call light (effort low, no search): re-checks that only need what changed
 cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"disabled\" \
-  -m gpt-6.2-astra -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
+  -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
 # ex <E> <N> [model=sonnet] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} pid
+  # Opus only with the brief's reason line (PROCESS step 5: new code no test can check, or the same failure twice /
+  # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).
+  if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(new code|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
+    echo "ex: no 'Executor: opus — new code ... | same failure ... | audit finding ...' line in the brief: running sonnet" >&2; M=sonnet; fi
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"
