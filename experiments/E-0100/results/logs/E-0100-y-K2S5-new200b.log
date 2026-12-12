@@ -1,0 +1,13 @@
+START 1797072041 n99 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:00, 712.62it/s]Loading weights:  41%|████      | 173/426 [00:00<00:00, 855.70it/s]Loading weights:  62%|██████▏   | 264/426 [00:00<00:00, 869.12it/s]Loading weights:  84%|████████▍ | 357/426 [00:00<00:00, 867.34it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 866.00it/s]
+[p98g-K2S5_new200b] kv U2 state S2_GGA_PW wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa MF 128 B 100 Tmax 34304 graph True ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98f] calls 500 140s peak 34.0 GiB
+[e98f] calls 1000 270s peak 34.0 GiB
+[e98f] calls 1500 403s peak 34.0 GiB
