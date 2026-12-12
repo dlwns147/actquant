@@ -284,3 +284,8 @@
 {"run_id": "E-0098-x12-accA", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
 {"run_id": "E-0098-x12-accB", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
 {"run_id": "E-0098-x12-accC", "event": "end", "status": "cancelled", "note": "PI 12-12 20:4x: obsolete (bitwise tier test superseded by D-081 / E-0099 deprioritised, D-076)"}
+{"run_id": "E-0098-x13-acc", "event": "end", "status": "failed", "rc": 1, "note": "tf:U4, tf:Sb, known:Sb OOM at MF 128 in the test harness (ref + new resident); all other parts done: KV/state oracle bitwise for U2 A3 S2 S3; top1 vs 98g 97.8-99.3%"}
+{"run_id": "E-0098-x13-acc-mf64", "exp": "E-0098", "event": "launch", "launched": "2026-12-12T20:58:00+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/work/rloop/experiments/E-0098/results/logs/E-0098-x13-acc-mf64.log", "cmd": "E93_MF=64 expandable_segments; bash $E98C/accept13.sh /SSD/actquant_rloop/E-0098/x13 tf:U4 tf:Sb known:Sb cmpacc", "status": "running"}
+{"run_id": "E-0098-x13-acc-mf64", "event": "end", "status": "done", "rc": 0, "note": "U4 top1 99.3%, Sb top1 99.1-99.2%, Sb state oracle bitwise: engine98i accepted on RTXPro6000 (D-081)"}
+{"run_id": "E-0098-x13-profA", "event": "end", "status": "done", "rc": 0, "start": 1797075205, "end": 1797077449}
+{"run_id": "E-0098-x13-profB", "event": "end", "status": "done", "rc": 0, "start": 1797075531, "end": 1797077551}

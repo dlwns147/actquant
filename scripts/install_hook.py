@@ -74,8 +74,21 @@ def cron(undo=False, quiet=False):
         print(("removed" if undo else "installed") + " cron wake (every 15 min: scripts/wake.py tick)")
 
 
+def no_push(path: Path) -> None:
+    """Agent push notifications off: many unattended sessions on one account would notify the user on every end."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        if s.get("agentPushNotifEnabled") is not False:
+            s["agentPushNotifEnabled"] = False
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+    except (OSError, ValueError):
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--no-push-only", action="store_true", help="only turn agent push notifications off")
     ap.add_argument("--settings", default=str(Path.home() / ".claude" / "settings.json"))
     ap.add_argument("--uninstall", action="store_true")
     ap.add_argument("--ssh-only", action="store_true")
@@ -93,6 +106,9 @@ def main(argv=None) -> int:
     if not a.no_cron:
         cron(a.uninstall, a.quiet)
     p = Path(a.settings).expanduser()
+    if a.no_push_only:
+        no_push(p)
+        return 0
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
     groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
     mine = lambda h: "kit-hook.sh" in h.get("command", "")
@@ -100,6 +116,7 @@ def main(argv=None) -> int:
         g["hooks"] = [h for h in g.get("hooks", []) if not mine(h)]
     groups[:] = [g for g in groups if g.get("hooks")]
     if not a.uninstall:
+        s["agentPushNotifEnabled"] = False
         groups.append({"hooks": [{"type": "command", "command": f"bash {HOOK}", "timeout": 30}]})
     if not groups:
         del s["hooks"]["SessionStart"]

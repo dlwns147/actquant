@@ -59,3 +59,19 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
 [e98f] calls 24500 4628s peak 43.9 GiB
 [e98f] calls 25000 4743s peak 43.9 GiB
 [e98f] calls 25500 4857s peak 43.9 GiB
+[e98f] calls 26000 4972s peak 43.9 GiB
+[e98f] calls 26500 5087s peak 43.9 GiB
+[e98f] calls 27000 5201s peak 43.9 GiB
+[e98f] calls 27500 5317s peak 43.9 GiB
+[e98f] calls 28000 5430s peak 43.9 GiB
+[e98f] calls 28500 5542s peak 43.9 GiB
+[e98f] calls 29000 5656s peak 43.9 GiB
+[e98f] calls 29500 5770s peak 43.9 GiB
+[e98f] calls 30000 5885s peak 43.9 GiB
+[e98f] calls 30500 6000s peak 43.9 GiB
+[e98f] calls 31000 6115s peak 43.9 GiB
+[e98f] calls 31500 6232s peak 43.9 GiB
+[e98f] calls 32000 6349s peak 43.9 GiB
+[e98f] calls 32500 6467s peak 43.9 GiB
+[p98g-K3Sb_new200a] finished 6531s 312 tok/s peak 43.9 GiB
+EXIT 0 1797077226
