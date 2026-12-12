@@ -1,6 +1,7 @@
 """E-0098 exec_15 wall-time projection for the E-0100 600-item set (short200 + e90 + new200) at output cap C (default 16,384).
 usage: proj15.py lens <out.json> <file.jsonl> ...        per file: n_tokens, prompt_len (arm / set from the file name <ARM>_<SET>[a|b].jsonl)
        proj15.py sim <lens.json[,..]> <prof_dir> <out.json> [C=16384] [B=256]
+       proj15.py val <prof_dir> <out.json> <rows.jsonl>:<timing.jsonl>:<j|k>:<arm> ...   (simulator vs a measured run)
 sim: a replay of engine98i.EngineI.run's scheduler (slices of MF = 128 rows, B / MF slices stepped in turn, a free row is refilled
 from the queue at once, in-slice compaction to the smallest tier >= live rows and cross-slice compaction once the queue is empty) with
   - per-item decode lengths = the arm's own recorded n_tokens (engine98g / engine98j E-0100 rows) capped at C; a set with fewer than
@@ -116,6 +117,21 @@ def main_sim(lens_files, prof_dir, out, C=16384, B=256):
     json.dump(dict(C=C, B=B, MF=128, prof_dir=prof_dir, arms=res), open(out, 'w'), indent=1)
 
 
+def validate(prof_dir, out, runs):
+    """runs: <rows.jsonl>:<timing.jsonl>:<eng>:<arm> ...: simulate the run's own items (n_tokens, prompt_len) at its B and compare
+    with its measured wall (timing 'sec', which also holds prefill, sampler and host time)."""
+    res = []
+    for r in runs:
+        rows, tim, eng, arm = r.split(':')
+        items = [(json.loads(l)['n_tokens'], json.loads(l)['prompt_len']) for l in open(rows)]
+        t = json.loads(open(tim).readlines()[-1]); T = table(prof_dir, eng, arm)
+        sim_s = sim(items, T, B=int(t['B'])) if T else None
+        res.append(dict(run=os.path.basename(rows), eng=eng, arm=arm, n=len(items), B=t['B'], measured_s=t['sec'], sim_s=sim_s, ratio=(sim_s / t['sec']) if sim_s else None))
+        print(json.dumps(res[-1]), flush=True)
+    json.dump(res, open(out, 'w'), indent=1)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'lens': lens(sys.argv[2], sys.argv[3:])
+    elif sys.argv[1] == 'val': validate(sys.argv[2], sys.argv[3], sys.argv[4:])
     else: main_sim(sys.argv[2], sys.argv[3], sys.argv[4], *(int(x) for x in sys.argv[5:]))

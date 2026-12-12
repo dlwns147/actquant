@@ -1,5 +1,5 @@
 #!/bin/bash
-# job14.sh (exec_17: vLLM venv) <run_id> <gpu> "<cmd>": job9.sh with the exec_10 code copy (e98v_code/code via env_x17.sh). Run inside container aqrl_main.
+# job17.sh (exec_17 copy of job14.sh) <run_id> <gpu> "<cmd>": the exec_17 code copy (e98v_code/code) and the vLLM venv via env_x17.sh, cwd $X17. Run inside container aqrl_main.
 set -u
 X=/SSD/actquant_rloop/work/rloop/experiments/E-0098; C=/SSD/actquant_rloop/work/e98v_code; J=$X/jobs.jsonl; RID=$1; G=$2; CMD=$3; cd $X || exit 1
 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -q "$(nvidia-smi --query-gpu=uuid --format=csv,noheader -i $G)" && { echo "GPU $G has a process"; exit 1; }

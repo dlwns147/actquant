@@ -1,0 +1,19 @@
+START 1797089066 163f1ef530de GPUS=5
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all4", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.041259765625, "codes_differ": 1, "aux_differ": 10, "aux_max_abs": 6.103515625e-05, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all4", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.041259765625, "codes_differ": 7, "aux_differ": 12, "aux_max_abs": 1.52587890625e-05, "queue_differ": [0, 22, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all2", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.05078125, "codes_differ": 0, "aux_differ": 4, "aux_max_abs": 0.0001220703125, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all2", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.05078125, "codes_differ": 0, "aux_differ": 7, "aux_max_abs": 2.288818359375e-05, "queue_differ": [1, 16, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all16", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.04638671875, "codes_differ": 0, "aux_differ": 0, "aux_max_abs": 0.0, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all16", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.04638671875, "codes_differ": 0, "aux_differ": 0, "aux_max_abs": 0.0, "queue_differ": [1, 13, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "mix", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.041259765625, "codes_differ": 0, "aux_differ": 3, "aux_max_abs": 3.0517578125e-05, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "mix", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.041259765625, "codes_differ": 2, "aux_differ": 3, "aux_max_abs": 3.814697265625e-06, "queue_differ": [0, 22, 0, 0], "o_rows_heads_cols": [[], [], []]}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98k_code/code/bench16.py", line 47, in <module>
+    json.dump(res, open(out, 'w'), indent=1)
+                   ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0098/x15/bench/bench16.json'
+EXIT 1 1797089085

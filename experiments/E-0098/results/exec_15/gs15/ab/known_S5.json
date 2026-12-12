@@ -1,0 +1,52 @@
+{
+ "test": "known",
+ "arm": "S5",
+ "kv": "U4",
+ "state": "S2_GGA_PW",
+ "ntok": 16,
+ "nit": 4,
+ "sec": 7.954658508300781,
+ "calls": 15,
+ "tiers": {
+  "8": 15
+ },
+ "e98": {
+  "on": true,
+  "ker": 4,
+  "nw": 4,
+  "cmp": false,
+  "fused_kind": "S2_GGA_PW"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "stats": {
+  "fused": 720,
+  "old": 0
+ },
+ "lens": [
+  16,
+  16,
+  16,
+  16
+ ],
+ "mism": {
+  "state": 188377,
+  "state_values": 1509949440,
+  "state_max_abs": 0.12810182571411133,
+  "state_heads": 92160,
+  "state_heads_differ": 1496,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 377487360,
+  "join": 0,
+  "join_values": 50331648,
+  "steps": 720,
+  "code_step_max": 1.9992619752883911,
+  "heads_le1step": 1482,
+  "heads_gt1step": 14
+ },
+ "cmp": null,
+ "texts": [
+  "The user wants to find the possible values of $m$ given that $2",
+  "Here's a thinking process that leads to the solution:\n\n1.  **"
+ ]
+}

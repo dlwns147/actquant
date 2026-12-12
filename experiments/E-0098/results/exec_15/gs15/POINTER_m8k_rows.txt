@@ -1,0 +1,4 @@
+m8k/m8k/S5_j.jsonl -> /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15/m8k_rows/m8k_m8k_S5_j.jsonl 1757e52d6df12a87
+m8k/m8k/K2S5_j.jsonl -> /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15/m8k_rows/m8k_m8k_K2S5_j.jsonl 95dc678b82a23c9a
+m8k2/m8k/S5_k.jsonl -> /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15/m8k_rows/m8k2_m8k_S5_k.jsonl f8be2492b9fefc97
+m8k2/m8k/K2S5_k.jsonl -> /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15/m8k_rows/m8k2_m8k_K2S5_k.jsonl a189788252fb59c5

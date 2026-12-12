@@ -1,0 +1,17 @@
+START 1797089110 163f1ef530de GPUS=5
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all8", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.04638671875, "codes_differ": 5, "aux_differ": 1, "aux_max_abs": 9.5367431640625e-07, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all3", "M": 0, "o_max_abs": 0.0001220703125, "o_ref_max": 0.041259765625, "codes_differ": 75329, "aux_differ": 28679, "aux_max_abs": 0.00830078125, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all6", "M": 0, "o_max_abs": 0.0006270408630371094, "o_ref_max": 0.041259765625, "codes_differ": 1303944, "aux_differ": 47641, "aux_max_abs": 0.008056640625, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all5", "M": 0, "o_max_abs": 0.0002689361572265625, "o_ref_max": 0.041259765625, "codes_differ": 753885, "aux_differ": 47593, "aux_max_abs": 0.002655029296875, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "mix", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.041259765625, "codes_differ": 0, "aux_differ": 3, "aux_max_abs": 3.0517578125e-05, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+  File "<stdin>", line 2
+    import sys; sys.path.insert(0,/SSD/actquant_rloop/work/e98k_code/code)
+                                  ^
+SyntaxError: invalid syntax
+bash: -c: line 5: syntax error near unexpected token `;'
+bash: -c: line 5: `; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"E-0098-x15-bench16c\", \"event\": \"end\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> /SSD/actquant_rloop/work/rloop/experiments/E-0098/jobs.jsonl; exit $rc'

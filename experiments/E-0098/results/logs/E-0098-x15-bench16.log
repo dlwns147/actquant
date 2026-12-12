@@ -1,0 +1,18 @@
+START 1797089043 163f1ef530de GPUS=5
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98k_code/code/bench16.py", line 26, in <module>
+    GK._step_s[(R * H,)](q, k, v, g, beta, o_, L.meta, L.w, c_, a_, L.NB, L.NA, *qq, o_, o_, o_, o_, K ** -0.5,
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 743, in run
+    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 482, in launch_metadata
+    self._init_handles()
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 456, in _init_handles
+    raise_(OutOfResources(self.metadata.shared, max_shared, "shared memory"))
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 448, in raise_
+    raise err
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 131072, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+EXIT 1 1797089050

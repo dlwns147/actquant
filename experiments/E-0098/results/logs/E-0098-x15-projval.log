@@ -1,0 +1,8 @@
+START 1797092421 n2 GPUS=
+GPU none
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0098/code/proj15.py", line 122, in <module>
+    elif sys.argv[1] == 'val': validate(sys.argv[2], sys.argv[3], sys.argv[4:])
+                               ^^^^^^^^
+NameError: name 'validate' is not defined
+EXIT 1 1797092423

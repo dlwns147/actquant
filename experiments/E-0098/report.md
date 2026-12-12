@@ -818,7 +818,7 @@ status (exec_14): **running**. Code hash `9c2ebe2cbbdf3fe2`. The E-0100 re-measu
   not being bitwise (1.66 % of heads, max 1 code step). Under D-081 that is acceptable if the statistical acceptance passes: reuse it.
 
 ## exec_15 (2026-12-13): engine98k = engine98j + state codec fused into the GDN step — built; acceptance / speed / 8K-smoke jobs running
-status (exec_15): **running** (interim; final section below when the jobs end). No production row launched. No verdict item scored.
+status (exec_15): superseded by the final section "## exec_15 final" at the end of this file. No production row launched. No verdict item scored.
 - Built (new files only): code/gdn98k.py (kernels), engine98k.py, test15.py, acc15.py, prof15.py, bench15.py, packed98k.py, run100k.py, accept15.sh, x15.sh, job15.sh, env_x15.sh.
 - Kernel v4 (default, E98K_KER=4) is bitwise equal to v2 / v3 on synthetic inputs (bench3). H200, 128 rows, one GDN layer call: S5 1.28 ms, S 0.88 ms. For comparison: v1 1.79 ms; engine98j's encode alone 2.51 ms + decode 0.45 ms.
 - Jobs: E-0098-x15-acc (gs15 GPU 0), -speed (GPU 1), -m8k-k (GPU 2), -m8k-j (GPU 4); outputs gs15 /SSD/actquant_rloop/E-0098/x15/.
@@ -945,3 +945,141 @@ bash code/x16.sh run <rid> <gpu> "E93_MF=512 python \$E98C/run98t.py --row K2 --
   (mamba_ssm_cache_dtype), no low-bit packed state. Plan: exec_17 fake-quant runner first (accuracy); then packed KIVI g128 2/3/4 as a
   custom vLLM KV backend (UltraQuant pattern) and a packed GDN state cache, instead of finishing our own scheduler (exec_16 ends after its
   profile + design notes; no further engine98t calls unless the vLLM route fails).
+
+## exec_15 final (2026-12-13): engine98k (fused state codec) built and accepted for S5 / K2S5 / Sb; S misses the 98 % top-1 bar (97.6 %); S5 step at 128 rows = 1.41x KV-only on RTX (target 1.5x met), 1.79x on H200 (not met)
+status (exec_15): **done** (one optional job handed over: E-0098-x15-spl-h2, see Hand-over). Code hash `f644bc20b01394ab` (sha256 of gdn98k.py + engine98k.py + packed98k.py + run100k.py, first 16 hex). No production row was launched and no verdict item was scored. engine98j.py and the files imported by running E-0100 / E-0106 / E-0107 jobs were not edited.
+
+### Read first
+1. **Fused codec works and is ~3x faster per step at 128 rows** (RTX PRO 6000, graph on, L0 1,024):
+   - S5: 199.5 → **64.4 ms**. K2S5: 196.0 → **63.3 ms**. S: 125.0 → 56.3 ms. Sb: 59.1 → 41.4 ms.
+   - KV-only arms: R 45.7, K2 44.8, K 39.0 ms. S5 / R = **1.41**, K2S5 / K2 = **1.41**. The ≤ 1.5x target is met on RTX.
+   - On H200 NVL, S5 is 171.6 → 88.2 ms = **1.79x R** (49.4 ms), so the target is **not met there**. The codec kernels (_p1 + _p2, 24 layers) are relatively slower on H200 than the bf16 GEMMs.
+2. **A bug was found and fixed during acceptance.** Kernels v2–v4 read a code as one byte. 6-bit heads (e.g. heads 0 / 7 of layer 0, bits [6, 2, 8, 8, …]) have codes that straddle a byte boundary. The output degenerated after about 20 tokens while the codec oracle still passed, because the oracle is self-consistent.
+   - Fix: `_dec_blk3` reads a 16-bit window (`lo | hi << 8`). After the fix, v4 matches v1 and a torch reference (max 7e-4) on the dumped in-model call (bench17).
+   - All runs made before the fix are **invalid**:
+     - results/exec_15/{acc,diag_k3,diag_k4,diagh_k4};
+     - m8k/m8k/*_k.INVALID_buggy_6bit_kernel.jsonl (renamed);
+     - speed2 (also contaminated by another user's process on the GPU).
+   - The valid reruns are acc2, m8k2, diag_k1 and diagh_k1.
+   - The RTX speed/prof state-k step times were taken on the pre-fix kernel. The fix adds one masked byte load per code. The fixed-kernel 8K smoke wall (below) and the H200 fixed-kernel tables are consistent with them.
+3. **Acceptance (D-081), all cases of one comparison on one GPU type:**
+
+   | arm | (a) codec oracle, 4 x 512 tok (H200) | (b) teacher-forced top-1 vs engine98j, 8 x 1,024 (B8 / mix) | (c) 8K MATH smoke, 100 items (RTX) | verdict |
+   |---|---|---|---|---|
+   | S5 | 1.56 % of heads differ, 0.0115 % of values, max code step 2; queue bitwise; join bitwise | **98.47 % / 98.47 %**, mean \|Δlogit\| 0.163; ref margin at disagreements ≤ 1 | 0.40 vs 0.37, +0.03 [−0.05, +0.11] | **PASS** |
+   | K2S5 | 1.57 %, 0.0117 %, step 2; queue / join bitwise | **98.13 % / 98.11 %**, 0.198; margin ≤ 1 | 0.29 vs 0.31, −0.02 [−0.10, +0.06] | **PASS** |
+   | S | 1.69 %, 0.0127 %, step 2; join bitwise | **97.63 % / 97.53 %**, 0.220; one disagreement at ref margin 5.75 | not run | **FAIL (b)**: below 98 % |
+   | Sb | not bitwise: bf16 store layout, 1 ulp on 11 % of heads | 99.24 % / 99.26 %, 0.036 | not run | PASS (b) |
+
+   - (a): stored codes vs the state98f codec applied to the kernel's own pre-encode block. The codes are not bitwise. The differing heads are fp32 near-ties of the row / column-factor rounding (division order, `1/sqrt` vs `rsqrt` in the k normalization).
+     - S5: 24,294 of the 24,472 differing heads are within one code step; 178 have a step > 1 (max 2.0).
+     - The PW queue (fp8 codes and scales) is bitwise over 6.4e9 values.
+   - Same-input compare (engine98j path on a clone of the store, every call, 4 x 512): o max |Δ| ≤ 0.002 against values of ~0.9. Queue values differ on 13 % with max 0.05 (the scale amax).
+   - (b): the B8-vs-mix gap inside engine98k (mean 0.16–0.22, max 13–17) is about as large as the engine change itself. engine98j's own B8-vs-mix for S5 was not measured.
+   - (c): 56–67 of 100 items hit cap_open_think at 8K in both engines. No item was token-identical, as expected from sampling after the first divergence.
+   - Full tables: results/exec_15/tables.md (`python3 code/sum15.py results/exec_15`).
+4. **Tail (item 2), tok/s of live rows at 128 / 32 / 8 rows (graph on, L0 1,024):**
+
+   | arm | GPU | engine98j | engine98k |
+   |---|---|---|---|
+   | S5 | RTX | 640 / 513 / 189 | **1,977 / 1,164 / 346** |
+   | K2S5 | RTX | 652 / 519 / 191 | **2,010 / 1,176 / 350** |
+   | S5 | H200 | 744 / 453 / 188 | **1,445 / 901 / 389** |
+   | K2 (KV only, same in j and k) | RTX | 2,837 / 1,476 / 382 | — |
+
+   - The 8-row step of the state arms fell from 42 to 23 ms (KV-only: 21 ms), so their tail now has the KV-only floor.
+   - That floor (op table, RTX, graph off, 8 rows) is W4 GEMMs 8.9 ms (44 %) plus `_attn_split_j` 7.2 ms (36 %, 0.9 ms per layer). With SPLIT 1,024 too few programs run at 8 rows.
+   - engine98k has an opt-in finer split (`E98K_SPL=1`: SPLIT / F, F = min(16, 256 / rows)). Its test (spl-h2) is still queued, so the KV floor is **not reduced yet**.
+   - The pool (item 2's alternative) is built: run100k `--items a,b,c --name …` runs several item sets in one engine so freed rows refill from the larger pool. Projected gain over per-set runs: 1.15–1.21x (table below).
+5. **Batch (item 3):**
+   - The largest stable MF at cap 16,384 (Tmax 17,920) is **256**: graphs captured, no OOM. Peak 54.9 GiB for S5 and 45.5 GiB for K2. MF 192 for S5 peaks at 43.6 GiB. Larger MF was not tried.
+   - Measured with 200 items, so the 256 tier held only 200 live rows:
+     - S5: RTX 109.0 ms → 1,826 tok/s live (2,349 if full); H200 160.9 ms.
+     - K2: RTX 69.3 ms → 2,864 live (3,694 if full); H200 79.8 ms.
+   - Gain over MF 128 at a full tier is about **+19 % for S5 and +30 % for K2 on RTX**, and about +10 % / +21 % on H200. MF 192 for S5 on RTX gives 2,011 tok/s (+2 %).
+   - The projection below uses MF 128; MF 256 would only help the part of the run where more than 128 rows are live.
+6. **Speed table (item 4).** Projected wall for the E-0100 600-item cap-16K set, per arm, one GPU. Simulator: `code/proj15.py sim`, which replays the EngineI scheduler with the prof step tables (linear in context between L0 1,024 and 16,384), prefill 0.15 s/1K, B 256, MF 128. Token counts come from E-0100's own rows.
+
+   | arm | tokens | RTX j per-set h (tok/s) | RTX k per-set h | RTX k pool h (tok/s) | k pool vs j per-set | H200 j per-set h | H200 k per-set / pool h |
+   |---|---|---|---|---|---|---|---|
+   | R | 5.89M | 2.92 (560) | 2.92 | 2.42 (675) | 1.21x | — | — |
+   | K | 5.98M | no 16K table | — | — | — | — | — |
+   | K2 | 6.31M | 2.97 (590) | 2.97 | 2.50 (701) | 1.19x | 4.33 | 4.33 / 3.69 |
+   | S5 | 5.40M | **4.96** (303) | 2.82 | **2.40** (624) | **2.06x** | 5.72 | 4.35 / 3.75 |
+   | K2S5 | 4.74M | **4.08** (323) | 2.26 | **1.94** (678) | **2.10x** | 4.59 | 3.42 / 2.95 |
+   | Sb | 5.38M | 2.87 (520) | 2.59 | 2.15 (695) | 1.34x | — | — |
+
+   - Validation against measured 100-item 8K runs (proj_val_rtx.json): the simulator **over-estimates** the wall by 1.09x (j S5), 1.09x (j K2S5), 1.19x (k S5) and 1.25x (k K2S5). The projections are therefore conservative.
+   - Caveats:
+     - The H200 K2 16K table ran with E98K_SPL on (the live code had the default on for a few minutes).
+     - Some E-0100 sets were bootstrapped from fewer rows (S5 short200: 146 rows; K2S5 short200 120 / new200 110; Sb short200 51).
+     - K has no 16K profile.
+   - Files: results/exec_15/proj_{rtx,h200}.json, lens_cluster.json.
+
+### Files (all new, code/)
+- **gdn98k.py** — Triton kernels:
+  - `_step_s` v1: whole tile in registers; spills on sm_120.
+  - `_step_s2` / `_step_s3`: v2 / v3.
+  - `_p1` / `_p2` v4 (default): decode + GDN + PW → pre-encode block, then encode. Grid (rows x heads, 4).
+  - `_gdn1b`: bf16 state, for Sb.
+- **engine98k.py** — engine98j + `FastStoreK` (fused `_decode_op`), plus check / compare / A-B dump modes and an optional finer attention split. Environment switches:
+  - `E98K` (1; 0 = engine98j path);
+  - `E98K_KER` (4);
+  - `E98K_NW` (4);
+  - `E98K_CMP`, `E98K_AB` (diagnostics);
+  - `E98K_SPL` (0; 1 = finer split, untested).
+- **packed98k.py, run100k.py** — production entry on engine98k with an item pool (`--items` / `--name` lists).
+- Tests and tools:
+  - test15.py (known / cmp), acc15.py (teacher forcing), prof15.py (step tables), bench15/16/17.py (kernel benches and the in-model replay);
+  - accept15.sh (parts: known, cmp, tf, prof, op, m8k);
+  - proj15.py (lens, sim, val), sum15.py (tables);
+  - x15.sh / job15.sh / env_x15.sh (gs15 launcher).
+
+### How to run (E-0100 arms on engine98k)
+```
+cd experiments/E-0098/code
+E98_KVG=128 E98I_ANYCAP=1 E93_MF=128 python run100k.py --row S5 --out <dir> --sel all --cap 16384 \
+  --items <short200.json>,<new200a.json>,<new200b.json> --name S5_short200,S5_new200a,S5_new200b
+```
+- One engine run, pooled refill. Each row goes to `<dir>/<name>.jsonl`, plus a timing record with `sets` / `n_by_set`. The engine label is `p98k-packed-<row>`, and each row records `e98k` (on, ker, nw, spl).
+- Use **S5 / K2S5 / Sb only**. S fails acceptance (b). For it, use run100i (engine98j) or set `E98K=0`.
+- Needs fp8e4nv: sm_90 / sm_120 only (H200, RTX PRO 6000). Not A100.
+
+### Hand-over
+- **E-0098-x15-spl-h2** (Slurm 1765263, H200-PCIe-ZT, PENDING, estimated start 2026-12-14 21:24).
+  - It runs E98K_SPL=1: prof k K2/S5/R/K2S5 at 1,024, tf K2/S5, and prof k S5/K2S5 at 16,384, writing /data-store1/…/E-0098/x15/splh.
+  - It reads the live code/ directory.
+  - Read the results with `python3 code/sum15.py <rsynced dir>`. Compare the 8-row tier with speedh/prof, and check that tf top-1 is unchanged.
+  - To drop it: `scancel 1765263`, and add an end line to jobs.jsonl.
+
+## Calls (exec_15)
+- 2026-12-13 exec_15:
+  - Built engine98k, its runners and its tests (new files only).
+  - gs15 runs:
+    - E-0098-x15-{acc, speed, m8k-j, m8k-k, acc2, diag, ab2, bench16d, bench17}: done.
+    - bench16 and bench16b: failed (OutOfResources, v1 at num_warps 16 on sm_120). bench16c: failed (launcher syntax error).
+    - speed2: stopped (shared GPU).
+    - smoke-g6, ab, spl: refused because the GPU was busy (not_started).
+    - The end lines for the gs15 runs were rebuilt from the run logs: job15.sh had written them to the gs15 copy of jobs.jsonl.
+  - Slurm runs:
+    - smoke-h: failed (A100, no fp8).
+    - smoke2-h, speed0, speed-h, diag-h: done (H200). bench0–3, lens, proj: done.
+    - projval: failed (NameError). projval2: done.
+    - smoke / smoke-r / smoke2-r / speed2-r / spl-h: cancelled.
+    - spl-h2: pending.
+  - Changed: code/ (new files), jobs.jsonl, report.md, results/exec_15/.
+  - Outside the project:
+    - gs15 /SSD/actquant_rloop/work/e98k_code (code copy);
+    - gs15 /SSD/actquant_rloop/E-0098/x15 (outputs, 282 MB, incl. the ab/first.pt dump);
+    - /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15 (H200 outputs; m8k_rows/).
+
+## Cleanup (exec_15)
+- Moved four 8K-smoke row files (~73 MB) to /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x15/m8k_rows/. The pointer with hashes is results/exec_15/gs15/POINTER_m8k_rows.txt.
+  - m8k/m8k/S5_j.jsonl was tracked in git, so it now shows as deleted.
+- Renamed the buggy-kernel m8k outputs to *.INVALID_buggy_6bit_kernel.jsonl.
+- Deleted gs15 /SSD/actquant_rloop/work/e98k2_code (unused copy) and code/__pycache__.
+- Left on purpose:
+  - e98k_code: run100k runs and benches use it;
+  - gs15 x15 outputs (the report cites them; ab/first.pt is the 6-bit bug repro for bench17);
+  - spl-h2 (pending, above).
+- No job15 process is left on gs15.

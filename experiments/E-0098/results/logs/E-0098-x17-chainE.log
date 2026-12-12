@@ -1,0 +1,5 @@
+START 1797091956 163f1ef530de GPUS=1
+=== K 2026-12-12T16:12:36+00:00
+rc 0 K 2026-12-12T16:29:51+00:00
+grep: /SSD/actquant_rloop/E-0098/x17/prod_K.log: binary file matches
+EXIT 0 1797092991

@@ -10,3 +10,45 @@ PART m8k:j:S5 1797088475
 [e98i] calls 500 115s tiers {128: 500} peak 49.9 GiB
 [e98i] calls 1000 213s tiers {128: 1000} peak 49.9 GiB
 [e98i] calls 1500 314s tiers {128: 1500} peak 49.9 GiB
+[e98i] calls 2000 420s tiers {128: 2000} peak 49.9 GiB
+[e98i] calls 2500 530s tiers {128: 2500} peak 49.9 GiB
+[e98i] calls 3000 642s tiers {128: 3000} peak 49.9 GiB
+[e98i] calls 3500 757s tiers {128: 3500} peak 49.9 GiB
+[e98i] calls 4000 875s tiers {128: 4000} peak 49.9 GiB
+[e98i] calls 4500 995s tiers {128: 4500} peak 49.9 GiB
+[e98i] calls 5000 1118s tiers {128: 5000} peak 49.9 GiB
+[e98i] calls 5500 1241s tiers {128: 5500} peak 49.9 GiB
+[e98i] calls 6000 1367s tiers {128: 6000} peak 49.9 GiB
+[e98i] calls 6500 1496s tiers {128: 6500} peak 49.9 GiB
+[e98i] calls 7000 1626s tiers {128: 7000} peak 49.9 GiB
+[e98i] calls 7500 1758s tiers {128: 7500} peak 49.9 GiB
+[e98i] calls 8000 1872s tiers {128: 7749, 64: 251} peak 49.9 GiB
+[p98k-S5_j] finished 1910s 354 tok/s peak 49.9 GiB
+PART_END m8k:j:S5 1797090400 rc_so_far 0
+PART m8k:j:K2S5 1797090400
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:06,  6.41it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 130.95it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:02, 177.70it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 208.28it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:01, 212.98it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 235.03it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:01, 257.76it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 261.50it/s]Loading weights:  52%|█████▏    | 222/426 [00:00<00:00, 258.57it/s]Loading weights:  58%|█████▊    | 249/426 [00:01<00:00, 260.84it/s]Loading weights:  65%|██████▌   | 277/426 [00:01<00:00, 260.87it/s]Loading weights:  72%|███████▏  | 305/426 [00:01<00:00, 257.04it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 254.15it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 259.25it/s]Loading weights:  92%|█████████▏| 391/426 [00:01<00:00, 268.83it/s]Loading weights:  98%|█████████▊| 418/426 [00:01<00:00, 253.94it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 239.78it/s]
+[p98k-K2S5_j] kvg 128 kv U2 state S2_GGA_PW wcheck {'n': 200, 'linears_differ': 0, 'values_differ': 0} attn sdpa MF 128 B 100 Tmax 34304 graph True ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98i] calls 500 114s tiers {128: 500} peak 32.9 GiB
+[e98i] calls 1000 212s tiers {128: 1000} peak 32.9 GiB
+[e98i] calls 1500 313s tiers {128: 1500} peak 32.9 GiB
+[e98i] calls 2000 418s tiers {128: 2000} peak 32.9 GiB
+[e98i] calls 2500 527s tiers {128: 2500} peak 32.9 GiB
+[e98i] calls 3000 639s tiers {128: 3000} peak 32.9 GiB
+[e98i] calls 3500 755s tiers {128: 3500} peak 32.9 GiB
+[e98i] calls 4000 873s tiers {128: 4000} peak 32.9 GiB
+[e98i] calls 4500 994s tiers {128: 4500} peak 32.9 GiB
+[e98i] calls 5000 1117s tiers {128: 5000} peak 32.9 GiB
+[e98i] calls 5500 1242s tiers {128: 5500} peak 32.9 GiB
+[e98i] calls 6000 1369s tiers {128: 6000} peak 32.9 GiB
+[e98i] calls 6500 1497s tiers {128: 6500} peak 32.9 GiB
+[e98i] calls 7000 1627s tiers {128: 7000} peak 32.9 GiB
+[e98i] calls 7500 1758s tiers {128: 7500} peak 32.9 GiB
+[e98i] calls 8000 1892s tiers {128: 8000} peak 32.9 GiB
+[p98k-K2S5_j] finished 1945s 368 tok/s peak 32.9 GiB
+PART_END m8k:j:K2S5 1797092358 rc_so_far 0
+EXIT 0 1797092358

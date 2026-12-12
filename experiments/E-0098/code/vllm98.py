@@ -154,17 +154,29 @@ class Store:
             for j, li in enumerate(s.keys): s.L[j] = SF.Layout(s.plan[li][0], s.plan[li][1], dev)
         s.scr = {}
 
-    def layer(s, j, NS, H):
+    def layer(s, j, ssm, H):
+        """views into vLLM's own fp32 ssm_state slot bytes (2 MiB per slot and layer, never read by vLLM again after the prompt: decode
+        runs our kernels; chunked prefill is off): codes | aux fp16 | PW queue (qp u8 [M, H, 128], qps f32 [M, H], qv, qvs); BF16: x."""
         if j in s.d: return s.d[j]
+        NS = ssm.shape[0]; rs = ssm.stride(0) * 4; tot = ssm[0].numel() * 4
+        u8 = ssm.view(torch.uint8)
+        def reg(o, n): return torch.as_strided(u8, (NS, n), (rs, 1), u8.storage_offset() + o)
+        al = lambda x: (x + 255) // 256 * 256
         if s.kind == 'BF16':
-            d = dict(x=torch.zeros(NS, H, 128, 128, dtype=torch.bfloat16, device=s.dev))
+            n = H * 128 * 128 * 2; assert n <= tot
+            d = dict(x=reg(0, n).view(torch.bfloat16).unflatten(-1, (H, 128, 128)))
         else:
             L = s.L[j]; assert L.H == H, (L.H, H)
-            d = dict(codes=torch.zeros(NS, L.NB, dtype=torch.uint8, device=s.dev), aux=torch.zeros(NS, L.NA, dtype=torch.float16, device=s.dev))
+            o = 0; d = dict(codes=reg(o, L.NB)); o = al(o + L.NB)
+            d['aux'] = reg(o, 2 * L.NA).view(torch.float16); o = al(o + 2 * L.NA)
             if s.kind == 'S2_GGA_PW':
                 M = s.SF.M_PW
-                d.update(qp=torch.zeros(NS, M, H, 128, dtype=torch.uint8, device=s.dev), qps=torch.zeros(NS, M, H, device=s.dev),
-                         qv=torch.zeros(NS, M, H, 128, dtype=torch.uint8, device=s.dev), qvs=torch.zeros(NS, M, H, device=s.dev))
+                d['qp'] = reg(o, M * H * 128).unflatten(-1, (M, H, 128)); o = al(o + M * H * 128)
+                d['qps'] = reg(o, M * H * 4).view(torch.float32).unflatten(-1, (M, H)); o = al(o + M * H * 4)
+                d['qv'] = reg(o, M * H * 128).unflatten(-1, (M, H, 128)); o = al(o + M * H * 128)
+                d['qvs'] = reg(o, M * H * 4).view(torch.float32).unflatten(-1, (M, H)); o = al(o + M * H * 4)
+            assert o <= tot, (o, tot)
+            s.bytes = getattr(s, 'bytes', {}); s.bytes[j] = o
         s.d[j] = d; return d
 
     def scratch(s, name, shape, dtype=torch.float32):
@@ -182,7 +194,7 @@ def gdn_decode(q, k, v, g, beta, idx, j):
     -> o [N, H, 128] (v dtype). The kernels / launch are engine98k.FastStoreK._fused (E98K_KER = 4) with m = N rows gathered."""
     import gdn98k as GK
     st = ST['store']; N, Hk, DK = k.shape; Hh, DV = v.shape[1], v.shape[2]
-    d = st.layer(j, ST['NS'], Hh)
+    d = st.layer(j, ST['ssm'][j], Hh)
     qc = q.reshape(N * Hk, DK).contiguous(); kc = k.reshape(N * Hk, DK).contiguous(); vc = v.reshape(N * Hh, DV).contiguous()
     gc = g.reshape(-1).contiguous(); bc = beta.reshape(-1).contiguous()
     o = torch.empty(N * Hh, DV, dtype=v.dtype, device=v.device)
@@ -207,9 +219,9 @@ def gdn_decode(q, k, v, g, beta, idx, j):
 
 
 def gdn_prefill_encode(ssm_state, idx, j):
-    """prompt-end state (fp32, vLLM slot idx) -> the store (engine join(): fit_codes codes, pivots fp16, PW queue empty)."""
-    st = ST['store']; ix = idx.long(); x = ssm_state.index_select(0, ix).float().contiguous()
-    d = st.layer(j, ST['NS'], x.shape[1])
+    """prompt-end state (fp32, vLLM slot idx; vLLM stores [H, V, K], the engine / codec [H, K, V]) -> the store (engine join(): fit_codes codes, pivots fp16, PW queue empty)."""
+    st = ST['store']; ix = idx.long(); x = ssm_state.index_select(0, ix).float().transpose(-1, -2).contiguous()   # vLLM [H, V, K] -> [H, K, V]
+    d = st.layer(j, ssm_state, x.shape[1])
     if st.kind == 'BF16':
         d['x'].index_copy_(0, ix, x.to(torch.bfloat16)); return
     sub = dict(codes=torch.zeros(len(ix), *d['codes'].shape[1:], dtype=d['codes'].dtype, device=x.device),
@@ -226,13 +238,13 @@ class _EncSelf:
 
 
 def decode_store(j, idx):
-    """-> logical state rows [n, H, K, V] fp32 of the store (tests): codes decoded (+ PW queue sum), via state98f._dec."""
+    """-> (logical, O) rows [n, H, K, V] fp32 of the store (tests), via state98f._dec; without a queue both are the decoded codes."""
     st = ST['store']; SF = st.SF; L = st.L[j]; d = st.d[j]; ix = idx.long(); n = len(ix)
     sub = {k: t.index_select(0, ix).contiguous() for k, t in d.items()}
     out = torch.zeros(n, L.H, 128, 128, device=st.dev); out2 = torch.zeros_like(out)
     if 'qp' in sub:
         SF._dec[(n * L.H,)](sub['codes'], sub['aux'], L.meta, out, out2, sub['qp'], sub['qps'], sub['qv'], sub['qvs'], L.NB, L.NA, H=L.H, K=128, V=128, M=SF.M_PW, num_warps=8, enable_fp_fusion=False)
-        return out, out2                                  # (O, O + sum p v^T)
+        return out, out2                                  # state98f._dec(out, outo): out = logical O + sum p v^T, out2 = O (in that order)
     SF._dec[(n * L.H,)](sub['codes'], sub['aux'], L.meta, out, out, sub['codes'], sub['codes'], sub['codes'], sub['codes'], L.NB, L.NA, H=L.H, K=128, V=128, M=0, num_warps=8, enable_fp_fusion=False)
     return out, out
 
@@ -264,6 +276,7 @@ def install(arm):
             oi(self, *a, **kw)
             if self.head_size == 256: self._e98H = hadamard(256, torch.device('cuda', torch.cuda.current_device()))
         Attention.forward = fwd; Attention.__init__ = init; Attention._e98 = True
+    _patch_sched()
     if kv_bits is not None:
         _patch_impls()
     if state is not None:
@@ -312,7 +325,6 @@ def _patch_gdn():
         N = q.shape[1]; a = a[:N]; b = b[:N]
         g = -A_log.float().exp() * torch.nn.functional.softplus(a.float() + dt_bias)
         beta = b.sigmoid()
-        if ST['NS'] is None: ST['NS'] = initial_state.shape[0]
         o = gdn_decode(q[0], k[0], v[0], g, beta, ssm_state_indices[:N], cur)
         STATS['gdn_dec'] += 1; STATS['gdn_dec_rows'] += N
         return o.view(1, N, *o.shape[1:]), None
@@ -326,15 +338,36 @@ def _patch_gdn():
         assert not (self.use_replayssm or self.enable_packed_recurrent_decode or self.enable_fused_gdn_spec_decode), 'unsupported GDN path'
         assert md.spec_sequence_masks is None
         j = _layer_j(self.prefix)
-        if ST['store'] is None: ST['store'] = Store(CFG['state'], mixed_qkv.device); ST['NS'] = None
-        if ST['NS'] is None: ST['NS'] = self.kv_cache[1].shape[0]
+        if ST['store'] is None: ST['store'] = Store(CFG['state'], mixed_qkv.device); ST['ssm'] = {}
+        ST['ssm'][j] = self.kv_cache[1]
         ST['cur'] = j
         try: r = ofc(self, mixed_qkv, b, a, core_attn_out)
         finally: ST['cur'] = None
         if md.num_prefills > 0:
+            if j == 0:
+                STATS['prefill_steps'] = STATS.get('prefill_steps', 0) + 1
+                hi = md.prefill_has_initial_state
+                if hi is not None and bool(hi.any()):     # a continued (chunked) prompt: its start state was overwritten by codes
+                    STATS['chunked_prefill'] = STATS.get('chunked_prefill', 0) + 1
+                    if os.environ.get('E98V_STRICT', '1') == '1': raise RuntimeError('chunked prefill with a state codec')
             pidx = md.prefill_state_indices
             gdn_prefill_encode(self.kv_cache[1], pidx, j); STATS['gdn_prefill_enc'] += 1; STATS['gdn_prefill_rows'] += int(pidx.shape[0]) if j == 0 else 0
         if HOOKS['gdn_after'] is not None: HOOKS['gdn_after'](self, j, md)
         return r
     C._forward_core = core; C._e98 = True
     print('[vllm98] patched QwenGatedDeltaNetAttention._forward_core', flush=True)
+
+
+PREEMPTED = []
+
+
+def _patch_sched():
+    """count preemptions (V1 recompute: the request is prefilled again over prompt + generated tokens, so a state arm sees those tokens
+    at full precision once; rows are flagged by run98v)."""
+    from vllm.v1.core.sched.scheduler import Scheduler
+    if getattr(Scheduler, '_e98', False): return
+    op = Scheduler._preempt_request
+    def pre(self, request, *a, **kw):
+        PREEMPTED.append(request.request_id); STATS['preempt'] = STATS.get('preempt', 0) + 1
+        return op(self, request, *a, **kw)
+    Scheduler._preempt_request = pre; Scheduler._e98 = True

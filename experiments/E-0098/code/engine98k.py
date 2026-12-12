@@ -8,8 +8,9 @@
                 state. Syncs: tests only (graph off).
   check=True    (build arg) oracle test: stored codes / queue == the codec oracle (statecodecs.fit_codes / statequant fp8_vec) applied to
                 the fused kernel's own pre-encode state (state98f's counters in st.mism, + queue).
-Everything else (KV codec g128, ring, W4 cache, tiers, sampler, runners) is engine98j's. Only FastStore rows (S2_GGA_PW = E-0100 S5,
-S3_GGA44 = S, BF16 = Sb) change; KV-only rows (R, K, K2) run engine98j's code unchanged."""
+  E98K_SPL=0    (1 =) attention splits of 1,024 / F positions at tier m, F = min(16, 256 / m) (see attend_arena_k); 0 = engine98j's splits.
+Everything else (KV codec g128, ring, W4 cache, tiers, sampler, runners) is engine98j's. FastStore rows (S2_GGA_PW = E-0100 S5, S3_GGA44 = S,
+BF16 = Sb) get the fused state step; every row (KV-only R, K, K2 included) gets the per-tier attention splits (E98K_SPL)."""
 import os
 os.environ.setdefault('E98_KVG', '128')
 import engine98j as EJ                       # first: engine98i, KV group
@@ -174,6 +175,40 @@ class FastStoreK(SF.FastStore):
         return o1, SS
 
 
+# ================================================================================================ attention: splits per tier
+# exec_15 op tables (RTXPro6000, 1K context): the arena split kernel is 7.2 of 20 ms per step at 8 rows (0.9 ms per layer: 32 programs,
+# each walking a 1,024-position split in 32 serial tiles) and 21 of 45 ms at 128 rows. Splits of SPLIT / F positions, F = 256 / m
+# (2 at 128 rows .. 16 at 8 rows, 1 at m >= 256), give F times more programs; the merge reads F times more partials. Numerics: other
+# partial grouping (fp32 merge), like the tier-dependent cuBLAS GEMMs already. E98K_SPL=1 turns it on (default 0 = engine98j's attend_arena_j).
+SPLF = os.environ.get('E98K_SPL', '0') == '1'           # exec_15: opt-in until its acceptance (E-0098-x15-spl-h2) is read
+_attend_j = EI.attend_arena_i
+
+
+def spl_factor(m):
+    return max(1, min(16, 256 // m)) if SPLF else 1
+
+
+def attend_arena_k(qr, Ly, meta, done, lens, scaling, nsp):
+    MF_ = qr.shape[0]; F = spl_factor(MF_)
+    if F == 1: return _attend_j(qr, Ly, meta, done, lens, scaling, nsp)
+    Hh, D = qr.shape[1], qr.shape[2]; nkv = Ly.nkv; R = Hh // nkv; RP = 16; WR = Ly.wk.shape[2]; spl = EF.SPLIT // F
+    assert spl % 32 == 0 and WR == 2 * EJ.KVG
+    nsp2 = nsp * F; qf = qr.contiguous(); nrp = WR // EJ.RING_PART; nst = nsp2 + nrp
+    MO = torch.empty(MF_ * nkv * nst * RP, device=qr.device, dtype=torch.float32); LO = torch.empty_like(MO)
+    OO = torch.empty(MF_ * nkv * nst * RP, D, device=qr.device, dtype=torch.float32)
+    ak, av = Ly.ak, Ly.av
+    EJ._attn_split_j[(MF_ * nkv, nsp2)](qf, ak.view(torch.int32), ak.view(torch.bfloat16), av.view(torch.int32), av.view(torch.bfloat16), meta, done,
+                                        MO, LO, OO, ak.shape[1] // 4, av.shape[1] // 4, float(scaling), EF._INV[2], EF._INV[3], EF._INV[4], EF._INV[8], nst,
+                                        NKV=nkv, D=D, R=R, RP=RP, BT=32, SPL=spl, GQ=EJ.KVG, num_warps=4, enable_fp_fusion=False)
+    EJ._attn_ring_j[(MF_ * nkv, nrp)](qf, Ly.wk, Ly.wv, done, lens, MO, LO, OO, float(scaling), nsp2, nst,
+                                      NKV=nkv, D=D, R=R, RP=RP, BT=32, WR=WR, PART=EJ.RING_PART, num_warps=4, num_stages=1, enable_fp_fusion=False)
+    out = torch.empty(MF_, Hh, D, device=qr.device, dtype=torch.float32)
+    EJ._attn_merge_j[(MF_ * nkv,)](MO, LO, OO, done, out, nsp2, nst, NRP=nrp, NKV=nkv, D=D, R=R, RP=RP, SPL=spl, num_warps=4, enable_fp_fusion=False)
+    return out
+
+
+if ON and SPLF and EJ.KVG != 32: EI.attend_arena_i = attend_arena_k
+
 _build_j = EI.build
 
 
@@ -181,7 +216,7 @@ def build(*a, **kw):
     eng, ctx = _build_j(*a, **kw)
     st = eng.state_store
     if isinstance(st, SF.FastStore) and not isinstance(st, FastStoreK): st.__class__ = FastStoreK
-    eng.e98i = dict(eng.e98i, e98k=dict(on=ON, ker=KER, nw=NW, cmp=CMP_ON, fused_kind=getattr(st, 'fast_kind', None)))
+    eng.e98i = dict(eng.e98i, e98k=dict(on=ON, ker=KER, nw=NW, spl=bool(ON and SPLF), splf={m: spl_factor(m) for m in (256, 128, 64, 32, 16, 8)}, cmp=CMP_ON, fused_kind=getattr(st, 'fast_kind', None)))
     return eng, ctx
 
 

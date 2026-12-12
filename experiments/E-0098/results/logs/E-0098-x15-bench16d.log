@@ -1,0 +1,24 @@
+START 1797089542 163f1ef530de GPUS=0
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all6", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.76953125, "codes_differ": 2, "aux_differ": 3, "aux_max_abs": 0.00048828125, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all6", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.76953125, "codes_differ": 7, "aux_differ": 5, "aux_max_abs": 0.0009765625, "queue_differ": [0, 9, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all8", "M": 0, "o_max_abs": 0.0, "o_ref_max": 3.296875, "codes_differ": 36, "aux_differ": 13, "aux_max_abs": 0.001953125, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all8", "M": 8, "o_max_abs": 0.0, "o_ref_max": 3.296875, "codes_differ": 10, "aux_differ": 3, "aux_max_abs": 0.0009765625, "queue_differ": [1, 13, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all4", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.2001953125, "codes_differ": 0, "aux_differ": 2, "aux_max_abs": 0.000244140625, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all4", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.2001953125, "codes_differ": 2, "aux_differ": 9, "aux_max_abs": 0.00048828125, "queue_differ": [0, 22, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "all2", "M": 0, "o_max_abs": 0.0, "o_ref_max": 0.10791015625, "codes_differ": 0, "aux_differ": 6, "aux_max_abs": 0.000244140625, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "all2", "M": 8, "o_max_abs": 0.0, "o_ref_max": 0.10791015625, "codes_differ": 0, "aux_differ": 6, "aux_max_abs": 0.000244140625, "queue_differ": [1, 16, 0, 0], "o_rows_heads_cols": [[], [], []]}
+v1 nw 16 OutOfResources(131072, 101376, 'shared memory')
+{"heads": "plan_l0", "M": 0, "o_max_abs": 0.0, "o_ref_max": 4.78125, "codes_differ": 5, "aux_differ": 5, "aux_max_abs": 0.000244140625, "queue_differ": [], "o_rows_heads_cols": [[], [], []]}
+{"heads": "plan_l0", "M": 8, "o_max_abs": 0.0, "o_ref_max": 4.78125, "codes_differ": 25, "aux_differ": 8, "aux_max_abs": 0.0009765625, "queue_differ": [0, 9, 0, 0], "o_rows_heads_cols": [[], [], []]}
+shapes torch.Size([8, 1, 16, 128]) torch.Size([8, 1, 16, 128]) torch.Size([8, 1, 32, 128]) torch.Size([8, 1, 32]) torch.float32 torch.Size([8, 1, 32]) torch.bfloat16 strides q (8192, 2048, 128, 1) k (8192, 2048, 128, 1) v (8192, 4096, 128, 1) g (32, 32, 1) beta (32, 32, 1)
+bits [6, 2, 8, 8, 2, 8, 4, 6, 8, 8, 16, 16, 2, 2, 6, 8, 8, 16, 16, 16, 2, 2, 8, 8, 2, 2, 8, 8, 6, 8, 2, 2] NB 294912 NA 92672 {'codes': ((8, 294912), torch.uint8, (294912, 1)), 'aux': ((8, 92672), torch.float16, (92672, 1)), 'qp': ((8, 8, 32, 128), torch.uint8, (32768, 4096, 128, 1)), 'qps': ((8, 8, 32), torch.float32, (256, 32, 1)), 'qv': ((8, 8, 32, 128), torch.uint8, (32768, 4096, 128, 1)), 'qvs': ((8, 8, 32), torch.float32, (256, 32, 1))}
+replay v1 == dumped o1: True  v4 == dumped o4: False
+v1 vs torch ref: max 0.0006995201110839844 rows [] heads [] cols []
+v4 vs torch ref: max 0.0006995201110839844 rows [] heads [] cols []
+v1 vs v4 heads [] bits [] cols []
+rows []
+EXIT 0 1797089555

@@ -1,0 +1,48 @@
+{
+ "test": "known",
+ "arm": "S",
+ "kv": "U4",
+ "state": "S3_GGA44",
+ "ntok": 64,
+ "nit": 4,
+ "sec": 13.710867643356323,
+ "calls": 63,
+ "tiers": {
+  "8": 63
+ },
+ "e98": {
+  "on": true,
+  "nw": 8,
+  "cmp": false,
+  "fused_kind": "S3_GGA44"
+ },
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "stats": {
+  "fused": 1512,
+  "old": 0
+ },
+ "lens": [
+  64,
+  64,
+  64,
+  64
+ ],
+ "mism": {
+  "state": 555143,
+  "state_values": 3170893824,
+  "state_max_abs": 0.01931220293045044,
+  "state_heads": 193536,
+  "state_heads_differ": 4165,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 0,
+  "join": 0,
+  "join_values": 50331648,
+  "steps": 1512
+ },
+ "cmp": null,
+ "texts": [
+  "The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.\n\n1.  **Identify the coefficients:**\n    The quadratic equation is $ax^2 + bx + c = 0",
+  "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the sum of two consecutive positive even numbers given a specific condition about their squares.\n\n2.  **Identify the Variables:**\n    *   Let the two consecutive positive even numbers be"
+ ]
+}

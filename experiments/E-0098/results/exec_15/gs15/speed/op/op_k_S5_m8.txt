@@ -1,0 +1,46 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                           aten::matmul         1.70%     641.084us        37.41%      14.125ms      50.266us       0.000us         0.00%       9.059ms      32.240us           281  
+                                               aten::mm        29.33%      11.075ms        33.04%      12.475ms      45.695us       9.029ms        40.77%       9.029ms      33.074us           273  
+                                           aten::linear         0.70%     265.538us        34.41%      12.993ms      52.179us       0.000us         0.00%       8.879ms      35.657us           249  
+                                          _attn_split_j         0.00%       0.000us         0.00%       0.000us       0.000us       7.547ms        34.07%       7.547ms     943.361us             8  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us       7.181ms        32.42%       7.181ms      35.905us           200  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us       1.698ms         7.66%       1.698ms      34.645us            49  
+                                            aten::copy_         4.94%       1.865ms        11.37%       4.294ms       7.340us       1.067ms         4.82%       1.068ms       1.825us           585  
+                                                    _p2         0.00%       0.000us         0.00%       0.000us       0.000us     995.472us         4.49%     995.472us      41.478us            24  
+                                                    _p1         0.00%       0.000us         0.00%       0.000us       0.000us     979.027us         4.42%     979.027us      40.793us            24  
+                                               aten::to         0.75%     283.548us        13.84%       5.227ms       8.800us       0.000us         0.00%     857.579us       1.444us           594  
+                                         aten::_to_copy         2.20%     829.114us        13.09%       4.944ms      11.261us       0.000us         0.00%     857.579us       1.953us           439  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     662.506us         2.99%     662.506us       2.409us           275  
+                                              aten::mul         4.26%       1.609ms         7.29%       2.753ms       8.266us     546.155us         2.47%     546.155us       1.640us           333  
+                                              aten::add         3.99%       1.506ms         6.60%       2.491ms       8.590us     377.063us         1.70%     377.063us       1.300us           290  
+                                           _attn_ring_j         0.00%       0.000us         0.00%       0.000us       0.000us     345.639us         1.56%     345.639us      43.205us             8  
+                                             aten::mean         2.08%     784.994us         3.03%       1.143ms      10.887us     330.725us         1.49%     330.725us       3.150us           105  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us     330.725us         1.49%     330.725us       3.150us           105  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     294.983us         1.33%     294.983us       1.398us           211  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     221.029us         1.00%     221.029us       1.188us           186  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     200.069us         0.90%     200.069us       1.924us           104  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     168.993us         0.76%     168.993us       1.090us           155  
+                                            aten::clone         0.36%     134.861us         2.64%     995.532us      12.291us       0.000us         0.00%     153.156us       1.891us            81  
+                                          aten::reshape         1.31%     493.048us         5.33%       2.011ms       3.213us       0.000us         0.00%     149.860us       0.239us           626  
+                                             aten::silu         1.29%     487.005us         2.12%     802.314us      10.029us     134.725us         0.61%     134.725us       1.684us            80  
+                                              aten::cat         1.06%     399.723us         1.66%     625.102us      10.778us     133.827us         0.60%     133.827us       2.307us            58  
+                                            aten::rsqrt         1.12%     422.636us         2.02%     763.900us       7.275us     130.145us         0.59%     130.145us       1.239us           105  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     130.145us         0.59%     130.145us       1.239us           105  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     125.314us         0.57%     125.314us       2.238us            56  
+                                              aten::pow         1.89%     715.442us         3.00%       1.134ms      10.798us     114.883us         0.52%     114.883us       1.094us           105  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     114.883us         0.52%     114.883us       1.094us           105  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      97.249us         0.44%      97.249us       1.216us            80  
+                                          aten::type_as         0.17%      64.209us         2.24%     844.524us      10.426us       0.000us         0.00%      88.320us       1.090us            81  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      77.120us         0.35%      77.120us       3.213us            24  
+void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x...         0.00%       0.000us         0.00%       0.000us       0.000us      73.601us         0.33%      73.601us       4.600us            16  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us      71.841us         0.32%      71.841us       2.245us            32  
+                                           aten::conv1d         0.09%      32.157us         1.67%     629.490us      26.229us       0.000us         0.00%      64.834us       2.701us            24  
+                                      aten::convolution         0.14%      54.608us         1.58%     597.333us      24.889us       0.000us         0.00%      64.834us       2.701us            24  
+                                     aten::_convolution         0.38%     144.874us         1.44%     542.725us      22.614us       0.000us         0.00%      64.834us       2.701us            24  
+                                aten::_conv_depthwise2d         0.29%     107.839us         0.87%     330.240us      13.760us      64.834us         0.29%      64.834us       2.701us            24  
+void at::native::(anonymous namespace)::conv_depthwi...         0.00%       0.000us         0.00%       0.000us       0.000us      64.834us         0.29%      64.834us       2.701us            24  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 37.756ms
+Self CUDA time total: 22.149ms

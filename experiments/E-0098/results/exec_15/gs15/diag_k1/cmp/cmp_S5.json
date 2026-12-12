@@ -1,0 +1,236 @@
+{
+ "test": "cmp",
+ "arm": "S5",
+ "kv": "U4",
+ "state": "S2_GGA_PW",
+ "ntok": 96,
+ "nit": 4,
+ "sec": 17.33987045288086,
+ "calls": 95,
+ "tiers": {
+  "8": 95
+ },
+ "e98": {
+  "on": true,
+  "ker": 1,
+  "nw": 16,
+  "cmp": true,
+  "fused_kind": "S2_GGA_PW"
+ },
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "stats": {
+  "fused": 2280,
+  "old": 0
+ },
+ "lens": [
+  96,
+  96,
+  96,
+  96
+ ],
+ "mism": {
+  "state": 0,
+  "state_values": 0,
+  "state_max_abs": 0.0,
+  "state_heads": 0,
+  "state_heads_differ": 0,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 0,
+  "join": 0,
+  "join_values": 0,
+  "steps": 0
+ },
+ "cmp": {
+  "calls": 2280,
+  "o_values": 37355520,
+  "o_differ": 3539,
+  "o_max_abs": 0.0001220703125,
+  "o_sum_abs": 0.002970592957694862,
+  "o_ref_max": 0.66796875,
+  "st_values": 4781506560,
+  "st_differ": 845258,
+  "st_max_abs": 0.03582763671875,
+  "st_max_rel_head": 0.3560164272785187,
+  "heads": 291840,
+  "heads_differ": 10069,
+  "q_values": 597688320,
+  "q_differ": 76567721,
+  "q_max_abs": 0.05106991529464722,
+  "by_layer": {
+   "0": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 793,
+    "st_max_rel_head": 0.007648184895515442,
+    "o_max_abs": 7.62939453125e-06
+   },
+   "1": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 406,
+    "st_max_rel_head": 0.12589438259601593,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "2": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 640,
+    "st_max_rel_head": 0.02295656129717827,
+    "o_max_abs": 9.5367431640625e-07
+   },
+   "3": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 602,
+    "st_max_rel_head": 0.027051055803894997,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "4": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 480,
+    "st_max_rel_head": 0.029203178361058235,
+    "o_max_abs": 9.5367431640625e-07
+   },
+   "5": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 573,
+    "st_max_rel_head": 0.24812568724155426,
+    "o_max_abs": 3.814697265625e-06
+   },
+   "6": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 402,
+    "st_max_rel_head": 0.032851025462150574,
+    "o_max_abs": 3.814697265625e-06
+   },
+   "7": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 331,
+    "st_max_rel_head": 0.060409869998693466,
+    "o_max_abs": 3.814697265625e-06
+   },
+   "8": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 379,
+    "st_max_rel_head": 0.056957945227622986,
+    "o_max_abs": 1.9073486328125e-06
+   },
+   "9": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 381,
+    "st_max_rel_head": 0.01309566106647253,
+    "o_max_abs": 3.814697265625e-06
+   },
+   "10": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 347,
+    "st_max_rel_head": 0.003947368357330561,
+    "o_max_abs": 1.9073486328125e-06
+   },
+   "11": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 347,
+    "st_max_rel_head": 0.010421314276754856,
+    "o_max_abs": 1.9073486328125e-06
+   },
+   "12": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 386,
+    "st_max_rel_head": 0.017734816297888756,
+    "o_max_abs": 1.52587890625e-05
+   },
+   "13": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 298,
+    "st_max_rel_head": 0.10345567762851715,
+    "o_max_abs": 3.814697265625e-06
+   },
+   "14": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 309,
+    "st_max_rel_head": 0.09261979907751083,
+    "o_max_abs": 9.5367431640625e-06
+   },
+   "15": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 331,
+    "st_max_rel_head": 0.05212591588497162,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "16": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 504,
+    "st_max_rel_head": 0.016237406060099602,
+    "o_max_abs": 6.103515625e-05
+   },
+   "17": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 339,
+    "st_max_rel_head": 0.0724492147564888,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "18": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 330,
+    "st_max_rel_head": 0.3560164272785187,
+    "o_max_abs": 6.103515625e-05
+   },
+   "19": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 330,
+    "st_max_rel_head": 0.039643753319978714,
+    "o_max_abs": 0.0001220703125
+   },
+   "20": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 607,
+    "st_max_rel_head": 0.024153560400009155,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "21": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 340,
+    "st_max_rel_head": 0.09093545377254486,
+    "o_max_abs": 6.103515625e-05
+   },
+   "22": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 326,
+    "st_max_rel_head": 0.05580420047044754,
+    "o_max_abs": 3.0517578125e-05
+   },
+   "23": {
+    "calls": 95,
+    "heads": 12160,
+    "heads_differ": 288,
+    "st_max_rel_head": 0.03055763989686966,
+    "o_max_abs": 6.103515625e-05
+   }
+  },
+  "trace": []
+ },
+ "texts": [
+  "The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.\n\n1.  **Identify the coefficients:**\n    The quadratic equation is in the form $ax^2 + bx + c = 0$.\n    Comparing $2x^2 + mx + 8 = 0$ with $ax^2 + bx + c =",
+  "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the sum of two consecutive positive even numbers given a specific condition about their squares.\n\n2.  **Identify the Variables:**\n    *   Let the two consecutive positive even numbers be $n$ and $n+2$.\n    *   Why $n+2$? Because consecutive even numbers differ by 2 (e.g.,"
+ ]
+}
