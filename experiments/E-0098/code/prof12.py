@@ -114,6 +114,9 @@ def run(case, B, w4c, graph=True, profile=False):
     rec = dict(case=case, B=B, w4c=w4c, graph=graph, profile=profile, ntok=NTOK, wall=wall, steps=len(T), step_ms_mean=1e3 * sum(st_) / len(st_), step_ms_min=1e3 * min(st_),
                choose_ms_mean=1e3 * sum(tc[B:]) / max(1, len(tc[B:])), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30, graph_info=eng.graph_info)
     toks = {i['key']: list(i['_gen']) for i in items}
+    if not profile:
+        json.dump({i['key']: dict(gen=i['_gen'], marg=i['marg'], lp=i['lp'], ent=i['ent']) for i in items},
+                  open(f'{out}/toks_{case}_B{B}_MF{MF}_w4c{int(w4c)}.json', 'w'))
     del eng; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
     return rec, toks
 
