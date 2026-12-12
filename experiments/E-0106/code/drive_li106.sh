@@ -3,13 +3,13 @@
 # gs15 GPU first (job106g.sh in aqrl_main), else Slurm RTXPro6000 (<= 8 E-0106 rtx jobs). Same GPU type either way (RTX PRO 6000 Blackwell).
 #   bash code/drive_li106.sh <queue>
 X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0106; J=$X/jobs.jsonl; Q=$1
-SSH="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=auto -o ControlPath=$X/results/cm106 -o ControlPersist=15m gs02-gs15"
+SSH="ssh -n -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=auto -o ControlPath=$X/results/cm106 -o ControlPersist=15m gs02-gs15"
 grep -E '^E-0106-q-(ruler|he16|he32|lbv2)-' $Q | while IFS='|' read -r RID POOL CMD; do
   [ -e $X/results/logs/$RID.log ] && { echo "skip $RID"; continue; }
   while true; do
     free=$($SSH "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits" 2>/dev/null | awk -F', ' '$2 < 1024 {print $1}' | head -1)
     if [ -n "$free" ]; then
-      $SSH "docker exec -i aqrl_main tar -C /SSD/actquant_rloop/work/rloop/experiments -xf -" < <(tar -C $X/.. -cf - --exclude __pycache__ E-0106/code)
+      ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15 "docker exec -i aqrl_main tar -C /SSD/actquant_rloop/work/rloop/experiments -xf -" < <(tar -C $X/.. -cf - --exclude __pycache__ E-0106/code)
       out=$($SSH "docker exec aqrl_main bash /SSD/actquant_rloop/work/rloop/experiments/E-0106/code/job106g.sh $RID $free '$CMD'")
       pid=$(echo "$out" | awk -v r=$RID '$1==r {print $2}')
       if [ -n "$pid" ]; then
