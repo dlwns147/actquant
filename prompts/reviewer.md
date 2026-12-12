@@ -83,6 +83,18 @@ an issue only when the registered precision cannot separate the win and kill thr
 the number, and the fix is a different design (a paired or more direct estimand, a better-matched rival, a sharper
 prediction) or narrowing the claim — not scaling the same test.
 
+**Reachable here, not possible in principle.** Raise an issue when the records, the registered procedure or
+arithmetic on these units shows a credible path to the flip (reachable ties and rounding of discrete scores, missing
+inputs included); when a cheap measurement would settle whether it is reachable, ask for it as a `probe`. A
+constructed case with no such path (a file swapped mid-run by someone, a value the procedure cannot produce) is not
+an issue. Process markers, provenance plumbing and wording are not review issues.
+**Prefer the simpler fix.** When removing a rule, branch, stage or secondary arm closes the issue, give that fix,
+not an added rule: each added rule is the next round's issue (subset 12-11: 24 fix-check conflicts were created by fixes).
+If the design is too elaborate to decide reliably, group the related complexity findings into one issue and name the
+smallest decisive design to keep; still report every independent blocker in round 1. A PI rebuttal settles an issue
+only when it answers the stated flip with evidence that applies to the registered units and setup; confirm or reopen
+each rebutted blocking issue.
+
 Report only issues that could change the verdict, its direction or the research value, most serious first; for a
 sound design return `issues: []` and `ok_to_lock: true` — that is the expected answer, not a failure to review, and
 there is no quota (a list padded to a count costs a review round each). Each issue gives its class (D: could change the

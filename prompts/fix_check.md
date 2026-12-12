@@ -15,13 +15,16 @@ For each issue of `review_N.md`, in order:
    - `partial`: it does not fully; give the remaining path in one line;
    - `log-only`: the disposition says fixed, but the body still has the old rule or contradicts the fix;
    - `missing`: no clause and no disposition;
-   - `rejected`: the PI rejected it with a reason in the prereg (do not judge the reason).
+   - `rejected`: the PI rejected it with a reason in the prereg (do not judge the reason);
+   - `removed`: the prior and current bodies show that a deletion eliminates the counterexample (a deletion that
+     only hides it, or removes what the test needs to reach WIN or KILL, is `partial`).
 Also report any contradiction the edit itself created (two rules for the same case, a threshold changed in one
-place only), as `{issue: new, status: conflict, ...}`.
+place only), as `{issue: new, status: conflict, ...}`, only when the registered procedure on these units can reach it (reachable ties
+and rounding count; a case the procedure cannot produce does not).
 
 End with exactly one block:
 ```fix_check
 - {issue: 1, status: closed, clause: "<quoted body clause>"}
 - {issue: 2, status: partial, clause: "<quoted>", gap: "<the counterexample path that remains>"}
-ok_to_lock: true      # true only if every issue is closed or rejected and there is no conflict
+ok_to_lock: true      # true only if every issue is closed, removed or rejected and there is no conflict
 ```

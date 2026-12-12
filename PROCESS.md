@@ -462,7 +462,20 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
    `cxm "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"` (sol medium). Fix each blocking issue, or
    write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
-   accepted — <the body clause that closes it> | partial — <what remains> | rejected — why`). Fix in the body:
+   accepted — <the body clause that closes it> | removed — <the rule / branch / arm deleted> | partial — <what
+   remains> | rejected — why`). **Answer, do not just patch** (12-13: in ~160 reviews of three projects the PI
+   rebutted once and otherwise added a rule per issue; the added rules made 24 new conflicts). For each issue first
+   ask whether the procedure on these units can reach its flip: if not, reject it with evidence that applies to the
+   registered units and setup (the next review confirms or reopens it); if a cheap measurement settles it, probe.
+   If it can, prefer deleting the rule, branch, stage or arm it exploits over adding one, as long as the design keeps
+   the comparator, arms, endpoints and staging needed to separate the rival, reach both WIN and KILL and meet Cycle.
+   **Round cap**: review 4 is the last design review (pre-data revisions included). Before it, cut the prereg to the
+   smallest decisive design with a standard test, with every outstanding probe's result in the packet; a question or
+   intervention that changes materially goes back to the value gate. If review 4 leaves a blocker or asks for a
+   probe, or the design later needs another substantive edit, drop the prereg or return the question to its scout
+   for redesign; a fix check cannot waive this (12-12: experiments went 4-6 rounds, each reviewing the last round's
+   patch). Before each Codex call, check the packet and the markers already due yourself (a call spent on a missing
+   file or marker is waste); add an approval marker only after its pass. Fix in the body:
    edit the equation, threshold, comparator and action where the executor and scorer read them, and move the
    superseded wording to the revision history; never a note that says "where the text below differs, this rules". A review with no issues is a valid pass. **Any change to the arms, baselines,
    estimand, verdict rule, thresholds or action after a review — including a fix the reviewer proposed — is
@@ -494,7 +507,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    **Cross-review** (when you want the other model's read of a scout list, a design or an analysis): packet with the
    answer as `other.md` and the records it relies on, `cp prompts/cross_review.md <packet>/PROMPT.md`, `cx`; same
    disposition rule.
-4. **Fix check, then lock.** When the version to lock is not the one the last review passed (`ok_to_lock: true`),
+4. **Fix check, then lock.** The fix check verifies that the last review's issues are closed by the edits that
+   review asked for; any other substantive edit (arm, estimand, verdict rule, threshold, action, a deletion) goes to
+   the next design review within the cap. When the version to lock is not the one the last review passed (`ok_to_lock: true`),
    run the fix check first: `mkdir -p $D/calls/fixcheck_N && cp $D/review_N.md $D/calls/fixcheck_N/ && cp
    $D/prereg.md $D/calls/fixcheck_N/ && cp <the version review_N saw> $D/calls/fixcheck_N/prereg.prev.md && sed
    "s/{E}/$E/g" prompts/fix_check.md > $D/calls/fixcheck_N/PROMPT.md`, `cxl "$PWD/$D/calls/fixcheck_N"
