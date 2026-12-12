@@ -341,3 +341,13 @@
 {"run_id": "E-0100-i-Sb-short200", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T21:12:00+09:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/work/rloop/experiments/E-0100/results/logs/E-0100-i-Sb-short200.log", "cmd": "run100i.py --row Sb --items /SSD/actquant_rloop/E-0100/short200.json (MATH L1-2, 200 unused items, seed 100121) --out /SSD/actquant_rloop/E-0100/raw98i", "status": "running", "note": "short-bin top-up, engine98i, exploratory (not prereg)"}
 {"run_id": "E-0100-y-K3Sb-new200a", "event": "end", "status": "done", "rc": 0, "start": 1797070687, "end": 1797077226}
 {"run_id": "E-0100-y-K3Sb-new200b", "event": "end", "status": "done", "rc": 0, "start": 1797070939, "end": 1797077837}
+{"run_id": "E-0100-combo-interim-1", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T21:59:55+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-combo-interim-1.log", "cmd": "python -u /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/code/combo_interim.py", "code_rev": "840b7545890ea8e4", "status": "running"}
+{"run_id": "E-0100-combo-interim-1", "event": "submitted", "job_id": "1764398", "host": "gsai-login-2"}
+{"run_id": "E-0100-combo-interim-1", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0100-combo-interim-1", "event": "end", "status": "failed", "rc": 2, "start": 1797080396, "end": 1797080397}
+{"run_id": "E-0100-y-K3S5-new200a", "event": "end", "status": "done", "rc": 0, "start": 1797070179, "end": 1797080403}
+{"run_id": "E-0100-combo-interim-2", "exp": "E-0100", "event": "launch", "launched": "2026-12-12T22:00:04+09:00", "where": "slurm", "host": "gsai-login-2", "gpus": 0, "gpu_ids": "slurm", "gpu_type": "cpu-max10,cpu-max24", "log": "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0100/results/logs/E-0100-combo-interim-2.log", "cmd": "ls /SSD/actquant_rloop/work/rloop/experiments/E-0100/results/gs15raw | head -3; python -u /SSD/actquant_rloop/work/rloop/experiments/E-0100/code/combo_interim.py", "code_rev": "9fd9bc610d37e27f", "status": "running"}
+{"run_id": "E-0100-combo-interim-2", "event": "submitted", "job_id": "1764399", "host": "gsai-login-2"}
+{"run_id": "E-0100-combo-interim-2", "event": "started", "node": "n1", "gpu_type": "none"}
+{"run_id": "E-0100-combo-interim-2", "event": "end", "status": "done", "rc": 0, "start": 1797080405, "end": 1797080476}
+{"run_id": "E-0100-y-K3S5-new200b", "event": "end", "status": "done", "rc": 0, "start": 1797070205, "end": 1797080855}
