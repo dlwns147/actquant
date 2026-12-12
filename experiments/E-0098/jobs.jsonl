@@ -327,3 +327,4 @@
 {"run_id": "E-0100-j-R-short200-gs15", "event": "end", "status": "failed", "rc": 143, "note": "PI killed: started on the pre-rework engine98j copy (gs15 e98j_code older than exec_14 v4 ring kernel); rows deleted"}
 {"run_id": "E-0100-j-K2-short200-gs15", "event": "end", "status": "failed", "rc": 143, "note": "PI killed: started on the pre-rework engine98j copy (gs15 e98j_code older than exec_14 v4 ring kernel); rows deleted"}
 {"run_id": "E-0100-j-K2S5-short200-gs15", "event": "end", "status": "failed", "rc": 143, "note": "PI killed: started on the pre-rework engine98j copy (gs15 e98j_code older than exec_14 v4 ring kernel); rows deleted"}
+{"run_id": "E-0098-x13-acc-B200", "event": "end", "status": "failed", "rc": 143, "note": "PI cancelled while PENDING (cleanup 12-12 23:5x: B200 not used)"}
