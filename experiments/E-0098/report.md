@@ -1350,3 +1350,120 @@ engine98u.py, run98u.py, gdn98u.py (`_p1u` / `_p2u`, opt-in), t98u.py, test19.py
 ## Cleanup (exec_19)
 - Nothing deleted. x19/smoke and x19/test19 are small. e98u_code must stay: the running chains import it.
 - The rsync push reports "failed to set times" on the root-owned dir (exit 23). The files are copied.
+
+## exec_20 (2026-12-13): throughput-vs-batch sweep for all 6 joint arms is running (17 runs, gs15 GPUs 0/2/4/7, results ~04:35–04:45). Early data: KV-arm step time is **~16 ms + 0.13 ms per row**, so tok/s levels off near ~7.7K at any batch. Paged KV was **not built**. Instead a probe measures step ms at MF 768 / 1,024 directly (queued for the next free GPU)
+status (exec_20): **running**. Nothing new numerical was built: no engine98w, so no new acceptance is due. Code hash `f685265375064c85` (sha256 of bench98w.py + wait20.sh + x20.sh, first 16 hex). New files only. No production rows.
+
+### Read first
+1. **Throughput vs batch (item 1): running.** engine98u is unchanged (exec_19 code). The workload is the bench98t one: 512 MATH items, cap 16,384, 10-min window (`--window 600 --no-rows`), one gs15 RTX PRO 6000 per run.
+   - Runs are MF 128 / 256 / 384 for every arm below its exec_19 maximum (17 runs).
+   - The maximum-MF row comes from exec_19's 20-min run, cut at the first 600 s of its 30-s trace.
+   - Columns:
+     - "full-slice tok/s" is the mean 30-s interval rate while every row is live.
+     - "wall ms / step" is Δt / Δcalls over those intervals. It includes refill prefills and host time.
+     - Peak GiB is torch max allocated.
+   - At the maximum MF of 512 the pool (512 items) empties at once and the slice drains, so its 600-s average is a drain, not a sustained rate. Read its first interval.
+
+   | arm | MF | peak GiB | full-slice tok/s (first interval → mean so far) | wall ms / step | source |
+   |---|---|---|---|---|---|
+   | R | 128 | 36.6 | 4,253 → 3,767–3,934 | 32.5 | x20 (first 120 s) |
+   | R | 256 | 63.5 | 5,206 | 49.1 | x20 (first 90 s) |
+   | R | **352 (max)** | 83.7 | 5,683 → 4,382 (600-s mean, context growing) | 62 at the first interval; 80 mean | x19 |
+   | K | 128 | 32.1 | 3,871 | 33.0 | x20 (first 90 s) |
+   | K | 256 | 54.5 | 5,005 | 51.1 | x20 (first 90 s) |
+   | K | 384 | | running | | x20 |
+   | K | **416 (max)** | 82.5 | 5,665 → 4,562 | 73 at the first interval | x19 |
+   | K2 | 128 / 256 / 384 | | running | | x20 |
+   | K2 | **512 (max)** | 81.3 | 6,253 (then drains; 600-s window 4,430) | 82 | x19 |
+   | S5 | 128 / 256 / 384 | | running | | x20 |
+   | S5 | **416 (max)** | 82.2 | 3,634 → 3,131 | 114 at the first interval; 133 mean | x19 |
+   | K3S5 | 128 / 256 / 384 | | running | | x20 |
+   | K3S5 | **512 (max)** | 80.9 | 3,700 (then drains; 600-s window 2,605) | 138 | x19 |
+   | K2S5 | 128 / 256 / 384 | | running | | x20 |
+   | K2S5 | **512 (max)** | 62.9 | 3,781 (then drains; 600-s window 2,703) | 135 | x19 |
+
+   - The full table, including memory, 10-min window rate, interval counts and prefill time, comes from `python code/bench98w.py table results/exec_20/gs15/bw results/exec_19/gs15/bench/u` after `bash code/x20.sh pull`.
+2. **What batch buys: a fit from the rows above.** These are early intervals with contexts of about 1–3K.
+   - R: 32.5 ms at 128 rows and 49.1 ms at 256 give **step ≈ 15.9 ms + 0.130 ms × rows**. That predicts 61.6 ms at 352; measured 352 / 5,683 = 61.9 ms.
+   - K: 14.9 ms + 0.141 ms × rows. That predicts 73.6 ms at 416; measured 73.4 ms.
+   - So only ~16 ms per step (the weight matmuls) is shared across rows. Everything else, about 0.13 ms per row, grows with the batch: fp32 GDN state plus packed-KV attention. The exec_19 U2 op table at MF 512 / 4K shows `_gdn1` 35 ms and `_attn_split_t` 30 ms, against matmul 17 ms.
+   - **KV-arm ceiling from batching alone: 1 / 0.13 ms ≈ 7.7K tok/s.** Predicted rates: 512 rows ≈ 6.1K; 1,024 rows ≈ 6.9K (+13 %); 2,048 rows ≈ 7.3K. The gain gets smaller as contexts grow, because attention cost per row rises with context.
+   - **State arms:** ~137 ms at 512 rows is ~0.24 ms per row once the ~16 ms shared part is removed. The ceiling is ≈ 4.1K tok/s at any batch, against 3.78K measured at 512.
+   - **Therefore paged KV / MF 1,024 cannot get any arm to 10K, and it cannot lift the state arms above ~4.1K.** The per-row kernels decide the ceiling:
+     - state arms: the fused codec kernel, 4.8 ms per layer at 512 rows (exec_19 test19);
+     - KV arms: the fp32 GDN state and attention.
+   - The sweep's MF 128 / 256 / 384 rows for K2 and the state arms will test this fit. The probe in item 4 measures MF 768 / 1,024 directly.
+3. **Raise the ceiling (item 2): NOT built.** Paged KV needs all of the following, and it could not be built and certified in this call:
+   - A rows already re-lay their arena at stage changes (`stages_of`, `put_all`), so variable-size regions are natural. The attention kernels address `r × rowk`; this would become a per-row offset or block table (`_attn_split_t` → a copy with `OFF[r]`).
+   - `ArenaLayer.view` / `clear` / `_move` would use the pool offset.
+   - An allocator with one size class per stage.
+   - Admission control: admit a row only if its next stage can be allocated, otherwise hold the pool item.
+   - Acceptance (test14 known plus acc13 top-1).
+
+   Given item 2, the expected gain at 1,024 rows is about +13 % for KV arms and about +5 % for state arms, so it ranks below the state-codec kernel (item 5). The real gain of paging is for R / K, which are capped at 352 / 416 rows: 512 rows would give about +7 % / +4 %.
+4. **Direct probe of larger batches (queued).** E-0098-x20-probe2 runs `prof16` (graph on, synthetic L0 4,096, Tmax ≈ 5K so the arenas fit without paging):
+   - U2 at MF 1,024 and MF 768;
+   - S2 (= S5's U4 + GGA+PW) at MF 384. exec_19's MF 512 S2 profile OOMed in state98f.new_slice: 94 GB in use, cause not investigated.
+
+   Each tiered run also records step ms at MF/2, MF/4, ... at the same context, which gives step ms vs rows at fixed context. It waits for a free GPU: wait20.sh polls GPUs 1 5 6 0 2 4 7 every 60 s for < 1 GiB used, for up to 3 h. Output: x20/prof/prof_u_{U2,S2}_MF*_L4096.json.
+5. **State-arm gap (item 3).**
+   - **Top ops:**
+     - From test19 / exec_19: the fused codec kernel (`_p1` + `_p2`) is 4.81 ms per GDN layer at 512 rows, ≈ 115 ms of the ~137 ms step.
+     - For KV arms (U2 op table, MF 512, 4K): `_gdn1` 35.2 ms (37 %), `_attn_split_t` 29.7 ms (31 %), mm 16.6 ms (17 %), cat 2.4 ms, `_attn_ring_t` 2.2 ms, depthwise conv 1.9 ms.
+   - The S2 op table at MF 384 is queued at the end of chain bw-g2 → x20/op/op_u_S2_m384.txt.
+   - **Fix tried this call: the codec kernel at num_warps 2.** exec_19's sweep measured 4.38 vs 4.81 ms per layer, ≈ −10 ms per step (~8 %). It was not accepted then. E-0098-x20-nw2 (waits for a GPU) runs with `E98K_NW=2`:
+     - test15 known S5 / K2S5 (oracle);
+     - acc15 teacher-forced top-1 S5 / K2S5;
+     - a K2S5 10-min bench at MF 512.
+
+     Accept it if codes_differ = 0, queue = 0 and top-1 ≥ 98 %.
+   - The large fix is still the v5 kernel from exec_19's "Next call": one program per (row, head), tile in shared memory, queue terms computed once per head. It was not written this call.
+6. **exec_19 acceptance for engine98u (finished; pulled into results/exec_19/gs15):**
+   - (a) KV known U2 / U4: bitwise, pass.
+   - (a) state known S5 / K2S5 / K3S5: codes_differ 0, queue 0, join 0. The state differs in fp32 rounding only (max abs 0.048–0.058), as in exec_15.
+   - (b) teacher-forced top-1:
+     - U2 **99.02 %**; U4 has no output (chain g4 exited rc 1, not investigated);
+     - S5 **98.58 %**;
+     - K2S5 **98.28 %**.
+   - So engine98u passes D-081 (a) / (b) except U4 top-1, which has no result.
+   - (c) m8k rows are on disk at x19/m8k/<arm>.jsonl. Not scored: the scorer is still not written.
+
+### Hand-over (gs15 aqrl_main; outputs /SSD/actquant_rloop/E-0098/x20/; `bash code/x20.sh pull` → results/exec_20/gs15/)
+| run id | GPU | parts | ETA (launched 03:47) |
+|---|---|---|---|
+| E-0098-x20-bw-g0 | 0 | R 128 → K 384 → S5 128 → K3S5 256 → K2S5 384 | ~04:45 |
+| E-0098-x20-bw-g2 | 2 | R 256 → K2 128 → S5 256 → K3S5 384 → S2 op table MF 384 (graph off) | ~04:40 |
+| E-0098-x20-bw-g4 | 4 | K 128 → K2 256 → S5 384 → K2S5 128 | ~04:35 |
+| E-0098-x20-bw-g7 | 7 | K 256 → K2 384 → K3S5 128 → K2S5 256 | ~04:35 |
+| E-0098-x20-probe2 | first free | prof16 U2 MF 1,024 → S2 MF 384 → U2 MF 768 (~30 min) | after a GPU frees |
+| E-0098-x20-nw2 | first free | E98K_NW=2: sknown S5 K2S5, tfs S5 K2S5, K2S5 bench MF 512 600 s (~25 min) | after a GPU frees |
+- The exact run → chain split is `python code/bench98w.py chains /SSD/actquant_rloop/E-0098/x20/bw 600` (round-robin over 4 chains, in the order of `bench98w.runs()`).
+- Per-run stdout is in x20/bw/m<MF>/log_<arm>.txt. Waiter logs are x20/wait_probe2.txt and x20/wait_nw2.txt.
+- Every chain writes its end line to the gs15 copy of jobs.jsonl.
+
+### How to run
+```
+bash code/x20.sh push
+bash code/x20.sh run <rid> <gpu> "$(python3 code/bench98w.py chains /SSD/actquant_rloop/E-0098/x20/bw 600 | sed -n 1p)"
+# when no GPU is free, inside aqrl_main:  nohup bash $E98C/wait20.sh <rid> "<gpus>" "<cmd with literal paths>" &
+bash code/x20.sh pull; python code/bench98w.py table results/exec_20/gs15/bw results/exec_19/gs15/bench/u
+```
+- Note: in a cmd passed through `docker exec bash -c '... "<cmd>"'`, `$E98C` expands to empty, because the container shell does not have it. Use literal paths. This killed the first waiter (E-0098-x20-probe, killed by pid before it launched anything).
+
+### Next call
+1. Pull. Fill in item 1's table and check item 2's fit against K2 / S5 / K3S5 / K2S5 at 128 / 256 / 384 and the MF 768 / 1,024 probe.
+2. If the probe confirms ≤ ~15 % from 512 → 1,024 rows, do not build paged KV for throughput. Spend the call on the state codec v5 kernel (≈ 115 → ≤ 36 ms per step at 512 rows ⇒ state arms ≈ 6–7K) and on the fp32 `_gdn1` for KV arms (35 ms, bandwidth bound).
+3. NW 2: adopt it if x20/nw2 passes.
+
+## Calls (exec_20)
+- 2026-12-13 exec_20:
+  - New files: code/bench98w.py, code/wait20.sh, code/x20.sh.
+  - gs15 runs:
+    - E-0098-x20-bw-g{0,2,4,7}: running.
+    - E-0098-x20-probe: waiter killed before launch, empty `$E98C`.
+    - E-0098-x20-probe2 and -nw2: waiting for a GPU.
+  - Changed: code/ (new files), jobs.jsonl, report.md, results/exec_20/, and results/exec_19/gs15 (pulled).
+  - Outside the project: gs15 /SSD/actquant_rloop/work/e98u_code/code (pushed; additions only), /SSD/actquant_rloop/E-0098/x20.
+
+## Cleanup (exec_20)
+- Nothing deleted. The two waiter processes exit after they launch, or after 3 h.

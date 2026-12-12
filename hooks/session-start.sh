@@ -75,15 +75,24 @@ if ch is not None:
 d = read("process/directives.md")
 if d is not None:
     act = d.split("## Retired")[0].splitlines()
-    items = [ln[:200] for ln in act if ln.startswith("- ")]          # one line per directive, PI readings left out
+    ents = []                                                         # whole entries: first line + continuations
+    for ln in act:
+        if ln.startswith("- "):
+            ents.append([ln])
+        elif ents and ln.strip() and ln[:1] in " \t" and "PI reading" not in ln:
+            ents[-1].append(ln)
+    items = ["\n".join(e) for e in ents]
     keep, n = [], 0
-    for ln in reversed(items):                                        # newest last in the file: keep the newest
-        if n + len(ln) > 2000:
+    for e in reversed(items):                                         # newest last in the file: keep the newest
+        if n + len(e) > 2000:
             break
-        keep.insert(0, ln); n += len(ln) + 1
-    out += ["", "## Active directives (first line each; full text in process/directives.md)"] + keep
-    if len(keep) < len(items):
-        out.append(f"... {len(items) - len(keep)} older active directives: read process/directives.md")
+        keep.insert(0, e); n += len(e) + 1
+    size = len("\n".join(act).encode())
+    if len(keep) < len(items) or size > 3072:                         # say so first, before the list
+        out += ["", f"DIRECTIVES INCOMPLETE: {len(items)} active, {size // 1024} KB (cap 3 KB), {len(items) - len(keep)} not shown"
+                " -> read process/directives.md in full before deciding, dispatching or launching, and consolidate it now"
+                " (PROCESS.md, the process/directives.md row)"]
+    out += ["", "## Active directives (whole entries; the PI's own readings are in the file)"] + keep
 
 m = read("process/memory.md")          # the project's portable memory (lessons, preferences, pointers): travels with git
 if m is not None:

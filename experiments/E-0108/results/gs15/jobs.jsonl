@@ -61,3 +61,9 @@
 {"run_id": "E-0108-he32-R-b", "event": "submitted", "pid": 974515, "host": "163f1ef530de"}
 {"run_id": "E-0108-he32-K2-b", "event": "submitted", "pid": 974733, "host": "163f1ef530de"}
 {"run_id": "E-0108-he32-K3S5-b", "event": "submitted", "pid": 974951, "host": "163f1ef530de"}
+{"run_id": "E-0108-he32-K", "event": "end", "status": "done", "rc": 0, "start": 1797099242, "end": 1797100566}
+{"run_id": "E-0108-he32-S5", "event": "end", "status": "done", "rc": 0, "start": 1797099333, "end": 1797100651}
+{"run_id": "E-0108-he32-K2S5", "event": "end", "status": "done", "rc": 0, "start": 1797099424, "end": 1797100749}
+{"run_id": "E-0108-he32-R-b", "event": "end", "status": "done", "rc": 0, "start": 1797100353, "end": 1797101672}
+{"run_id": "E-0108-he32-K2-b", "event": "end", "status": "done", "rc": 0, "start": 1797100373, "end": 1797101707}
+{"run_id": "E-0108-he32-K3S5-b", "event": "end", "status": "done", "rc": 0, "start": 1797100394, "end": 1797101721}

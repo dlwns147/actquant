@@ -14,3 +14,94 @@ START 1797095350 163f1ef530de GPUS=7
 [e98t] 252s calls 1037 live 509 pool 0 tok 530583 rate 3424 tok/s prefill 512 (101s) tiers {512: 1037} peak 80.9 GiB
 [e98t] 282s calls 1232 live 508 pool 0 tok 629781 rate 3291 tok/s prefill 512 (101s) tiers {512: 1232} peak 80.9 GiB
 [e98t] 312s calls 1431 live 498 pool 0 tok 729556 rate 3319 tok/s prefill 512 (101s) tiers {512: 1431} peak 80.9 GiB
+[e98t] 342s calls 1621 live 492 pool 0 tok 823447 rate 3127 tok/s prefill 512 (101s) tiers {512: 1621} peak 80.9 GiB
+[e98t] 372s calls 1817 live 486 pool 0 tok 919044 rate 3183 tok/s prefill 512 (101s) tiers {512: 1817} peak 80.9 GiB
+[e98t] 403s calls 2005 live 479 pool 0 tok 1009691 rate 3007 tok/s prefill 512 (101s) tiers {512: 2005} peak 80.9 GiB
+[e98t] 433s calls 2198 live 470 pool 0 tok 1101495 rate 3052 tok/s prefill 512 (101s) tiers {512: 2198} peak 80.9 GiB
+[e98t] 463s calls 2383 live 464 pool 0 tok 1187886 rate 2876 tok/s prefill 512 (101s) tiers {512: 2383} peak 80.9 GiB
+[e98t] 493s calls 2572 live 458 pool 0 tok 1275106 rate 2906 tok/s prefill 512 (101s) tiers {512: 2572} peak 80.9 GiB
+[e98t] 523s calls 2756 live 451 pool 0 tok 1358786 rate 2785 tok/s prefill 512 (101s) tiers {512: 2756} peak 80.9 GiB
+[e98t] 553s calls 2942 live 443 pool 0 tok 1442140 rate 2769 tok/s prefill 512 (101s) tiers {512: 2942} peak 80.9 GiB
+[e98t] 583s calls 3127 live 435 pool 0 tok 1523242 rate 2699 tok/s prefill 512 (101s) tiers {512: 3127} peak 80.9 GiB
+[e98t] 613s calls 3309 live 430 pool 0 tok 1601847 rate 2609 tok/s prefill 512 (101s) tiers {512: 3309} peak 80.9 GiB
+[e98t] 643s calls 3493 live 423 pool 0 tok 1680108 rate 2605 tok/s prefill 512 (101s) tiers {512: 3493} peak 80.9 GiB
+[e98t] 673s calls 3671 live 414 pool 0 tok 1754721 rate 2485 tok/s prefill 512 (101s) tiers {512: 3671} peak 80.9 GiB
+[e98t] 703s calls 3854 live 404 pool 0 tok 1829917 rate 2502 tok/s prefill 512 (101s) tiers {512: 3854} peak 80.9 GiB
+[e98t] 733s calls 4034 live 398 pool 0 tok 1902060 rate 2391 tok/s prefill 512 (101s) tiers {512: 4034} peak 80.9 GiB
+[e98t] 763s calls 4214 live 393 pool 0 tok 1973328 rate 2374 tok/s prefill 512 (101s) tiers {512: 4214} peak 80.9 GiB
+[e98t] 793s calls 4394 live 388 pool 0 tok 2043458 rate 2337 tok/s prefill 512 (101s) tiers {512: 4394} peak 80.9 GiB
+[e98t] 823s calls 4570 live 381 pool 0 tok 2111280 rate 2256 tok/s prefill 512 (101s) tiers {512: 4570} peak 80.9 GiB
+[e98t] 853s calls 4749 live 380 pool 0 tok 2179476 rate 2270 tok/s prefill 512 (101s) tiers {512: 4749} peak 80.9 GiB
+[e98t] 884s calls 4926 live 371 pool 0 tok 2246205 rate 2211 tok/s prefill 512 (101s) tiers {512: 4926} peak 80.9 GiB
+[e98t] 914s calls 5103 live 364 pool 0 tok 2311107 rate 2153 tok/s prefill 512 (101s) tiers {512: 5103} peak 80.9 GiB
+[e98t] 944s calls 5281 live 362 pool 0 tok 2375694 rate 2143 tok/s prefill 512 (101s) tiers {512: 5281} peak 80.9 GiB
+[e98t] 974s calls 5454 live 356 pool 0 tok 2437806 rate 2069 tok/s prefill 512 (101s) tiers {512: 5454} peak 80.9 GiB
+[e98t] 1004s calls 5630 live 352 pool 0 tok 2500259 rate 2077 tok/s prefill 512 (101s) tiers {512: 5630} peak 80.9 GiB
+[e98t] 1034s calls 5805 live 344 pool 0 tok 2561230 rate 2032 tok/s prefill 512 (101s) tiers {512: 5805} peak 80.9 GiB
+[e98t] 1064s calls 5978 live 338 pool 0 tok 2620211 rate 1959 tok/s prefill 512 (101s) tiers {512: 5978} peak 80.9 GiB
+[e98t] 1094s calls 6154 live 337 pool 0 tok 2679602 rate 1970 tok/s prefill 512 (101s) tiers {512: 6154} peak 80.9 GiB
+[e98t] 1124s calls 6328 live 333 pool 0 tok 2738017 rate 1936 tok/s prefill 512 (101s) tiers {512: 6328} peak 80.9 GiB
+[e98t] 1154s calls 6500 live 326 pool 0 tok 2794766 rate 1886 tok/s prefill 512 (101s) tiers {512: 6500} peak 80.9 GiB
+[e98t] 1185s calls 6674 live 319 pool 0 tok 2851046 rate 1869 tok/s prefill 512 (101s) tiers {512: 6674} peak 80.9 GiB
+[p98u-K3S5] finished 1200s 2879096 tok 2399 tok/s MF 512 B 512 peak 80.9 GiB
+PART m8k:S5 1797096566
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 260.36it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 260.77it/s]Loading weights:  19%|█▉        | 82/426 [00:00<00:01, 258.59it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 256.81it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 255.19it/s]Loading weights:  39%|███▉      | 166/426 [00:00<00:00, 269.95it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 273.02it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 245.21it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 251.29it/s]Loading weights:  65%|██████▌   | 278/426 [00:01<00:00, 240.75it/s]Loading weights:  72%|███████▏  | 306/426 [00:01<00:00, 238.58it/s]Loading weights:  78%|███████▊  | 331/426 [00:01<00:00, 238.81it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 245.52it/s]Loading weights:  90%|█████████ | 385/426 [00:01<00:00, 244.57it/s]Loading weights:  97%|█████████▋| 413/426 [00:01<00:00, 248.35it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 250.82it/s]
+[p98u-S5] kvg 128 kv U4 state S2_GGA_PW MF 512 (asked 512) B 100 Tmax 9216 per_row 93.2 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 30s calls 231 live 100 pool 0 tok 23200 rate 773 tok/s prefill 100 (20s) tiers {128: 231} peak 58.8 GiB
+[e98t] 60s calls 948 live 98 pool 0 tok 94831 rate 2386 tok/s prefill 100 (20s) tiers {128: 948} peak 58.8 GiB
+[e98t] 90s calls 1647 live 86 pool 0 tok 159640 rate 2159 tok/s prefill 100 (20s) tiers {128: 1647} peak 58.8 GiB
+[e98t] 120s calls 2343 live 69 pool 0 tok 212113 rate 1747 tok/s prefill 100 (20s) tiers {128: 2343} peak 58.8 GiB
+[e98t] 150s calls 3093 live 60 pool 0 tok 261479 rate 1646 tok/s prefill 100 (20s) tiers {128: 2884, 64: 209} peak 58.8 GiB
+[e98t] 180s calls 4081 live 50 pool 0 tok 316114 rate 1820 tok/s prefill 100 (20s) tiers {128: 2884, 64: 1197} peak 58.8 GiB
+[e98t] 210s calls 5066 live 40 pool 0 tok 360581 rate 1481 tok/s prefill 100 (20s) tiers {128: 2884, 64: 2182} peak 58.8 GiB
+[e98t] 240s calls 6085 live 31 pool 0 tok 397467 rate 1229 tok/s prefill 100 (20s) tiers {128: 2884, 64: 3065, 32: 136} peak 58.8 GiB
+[e98t] 270s calls 7406 live 25 pool 0 tok 434845 rate 1245 tok/s prefill 100 (20s) tiers {128: 2884, 64: 3065, 32: 1457} peak 58.8 GiB
+[p98u-S5] finished 288s 453907 tok 1575 tok/s MF 512 B 100 peak 58.8 GiB
+PART_END m8k:S5 1797096868 rc_so_far 0
+PART m8k:K2S5 1797096868
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 263.49it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 262.66it/s]Loading weights:  19%|█▉        | 82/426 [00:00<00:01, 259.27it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 257.20it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 256.41it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:00, 273.36it/s]Loading weights:  46%|████▌     | 195/426 [00:00<00:00, 272.71it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 270.29it/s]Loading weights:  59%|█████▉    | 252/426 [00:00<00:00, 268.22it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 258.14it/s]Loading weights:  72%|███████▏  | 308/426 [00:01<00:00, 267.18it/s]Loading weights:  79%|███████▊  | 335/426 [00:01<00:00, 263.56it/s]Loading weights:  85%|████████▍ | 362/426 [00:01<00:00, 257.96it/s]Loading weights:  91%|█████████ | 388/426 [00:01<00:00, 257.04it/s]Loading weights:  97%|█████████▋| 414/426 [00:01<00:00, 251.24it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 260.28it/s]
+[p98u-K2S5] kvg 128 kv U2 state S2_GGA_PW MF 512 (asked 512) B 100 Tmax 9216 per_row 57.2 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 30s calls 238 live 100 pool 0 tok 23900 rate 796 tok/s prefill 100 (20s) tiers {128: 238} peak 40.8 GiB
+[e98t] 60s calls 958 live 99 pool 0 tok 95543 rate 2387 tok/s prefill 100 (20s) tiers {128: 958} peak 40.8 GiB
+[e98t] 90s calls 1661 live 88 pool 0 tok 161453 rate 2196 tok/s prefill 100 (20s) tiers {128: 1661} peak 40.8 GiB
+[e98t] 120s calls 2359 live 79 pool 0 tok 220072 rate 1952 tok/s prefill 100 (20s) tiers {128: 2359} peak 40.8 GiB
+[e98t] 150s calls 3050 live 68 pool 0 tok 269718 rate 1653 tok/s prefill 100 (20s) tiers {128: 3050} peak 40.8 GiB
+[e98t] 180s calls 3904 live 59 pool 0 tok 323796 rate 1802 tok/s prefill 100 (20s) tiers {128: 3347, 64: 557} peak 40.8 GiB
+[e98t] 210s calls 4884 live 53 pool 0 tok 378162 rate 1811 tok/s prefill 100 (20s) tiers {128: 3347, 64: 1537} peak 40.8 GiB
+[e98t] 240s calls 5854 live 45 pool 0 tok 426228 rate 1601 tok/s prefill 100 (20s) tiers {128: 3347, 64: 2507} peak 40.8 GiB
+[e98t] 270s calls 6831 live 40 pool 0 tok 466293 rate 1334 tok/s prefill 100 (20s) tiers {128: 3347, 64: 3484} peak 40.8 GiB
+[e98t] 300s calls 7807 live 36 pool 0 tok 502575 rate 1208 tok/s prefill 100 (20s) tiers {128: 3347, 64: 4460} peak 40.8 GiB
+[p98u-K2S5] finished 313s 516399 tok 1652 tok/s MF 512 B 100 peak 40.8 GiB
+PART_END m8k:K2S5 1797097193 rc_so_far 0
+PART m8k:K3S5 1797097193
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:01, 257.94it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:01, 237.18it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 253.37it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 251.91it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 251.59it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:01, 251.94it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:00, 250.89it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 251.49it/s]Loading weights:  56%|█████▌    | 239/426 [00:00<00:00, 252.21it/s]Loading weights:  62%|██████▏   | 265/426 [00:01<00:00, 254.12it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 257.72it/s]Loading weights:  75%|███████▍  | 319/426 [00:01<00:00, 255.59it/s]Loading weights:  81%|████████  | 346/426 [00:01<00:00, 258.01it/s]Loading weights:  87%|████████▋ | 372/426 [00:01<00:00, 256.88it/s]Loading weights:  94%|█████████▍| 402/426 [00:01<00:00, 269.46it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 255.10it/s]
+[p98u-K3S5] kvg 128 kv U3 state S2_GGA_PW MF 512 (asked 512) B 100 Tmax 9216 per_row 75.2 MiB scratch 1.03 GiB free 80.4 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 512, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False} ready 8s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[e98t] 30s calls 234 live 100 pool 0 tok 23500 rate 783 tok/s prefill 100 (20s) tiers {128: 234} peak 49.8 GiB
+[e98t] 60s calls 942 live 99 pool 0 tok 94173 rate 2356 tok/s prefill 100 (20s) tiers {128: 942} peak 49.8 GiB
+[e98t] 90s calls 1631 live 84 pool 0 tok 159022 rate 2162 tok/s prefill 100 (20s) tiers {128: 1631} peak 49.8 GiB
+[e98t] 120s calls 2319 live 70 pool 0 tok 211491 rate 1748 tok/s prefill 100 (20s) tiers {128: 2319} peak 49.8 GiB
+[e98t] 150s calls 3117 live 59 pool 0 tok 262941 rate 1715 tok/s prefill 100 (20s) tiers {128: 2735, 64: 382} peak 49.8 GiB
+[e98t] 180s calls 4086 live 51 pool 0 tok 317678 rate 1823 tok/s prefill 100 (20s) tiers {128: 2735, 64: 1351} peak 49.8 GiB
+[e98t] 210s calls 5051 live 46 pool 0 tok 364726 rate 1568 tok/s prefill 100 (20s) tiers {128: 2735, 64: 2316} peak 49.8 GiB
+[e98t] 240s calls 6019 live 37 pool 0 tok 403383 rate 1287 tok/s prefill 100 (20s) tiers {128: 2735, 64: 3284} peak 49.8 GiB
+[e98t] 270s calls 6991 live 33 pool 0 tok 436655 rate 1108 tok/s prefill 100 (20s) tiers {128: 2735, 64: 4256} peak 49.8 GiB
+[e98t] 300s calls 8121 live 30 pool 0 tok 472522 rate 1195 tok/s prefill 100 (20s) tiers {128: 2735, 64: 4649, 32: 737} peak 49.8 GiB
+[p98u-K3S5] finished 302s 474622 tok 1570 tok/s MF 512 B 100 peak 49.8 GiB
+PART_END m8k:K3S5 1797097509 rc_so_far 0
+ACCEPT_END rc 0
+EXIT 0 1797097509

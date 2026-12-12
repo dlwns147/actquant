@@ -33,11 +33,11 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Role | Who | Model / effort | Reads | Writes |
 |---|---|---|---|---|
 | PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
-| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.3-astra / medium; Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
+| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | Codex stage 1 gpt-6.2-sol / medium (`cxm`), stage 2 gpt-6.3-astra / medium (`cxr`: the candidates, counterexample test and arithmetic are fixed there; user 12-13); Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | Sonnet / low for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
-| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium for the full-run audit of a scored verdict; gpt-6.2-sol / medium (`cxm`) for other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
+| Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed (same commit, other setting), other audits and re-audits (user 12-13) | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
 **Effort cap: medium.** Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a
 user-requested survey, a one-off review or cross-review, a script that calls `codex exec` or `claude -p`); mechanical
@@ -51,10 +51,10 @@ hook, so everything they need (directives in their scope, site notes, GPUs) goes
 | File | Who writes, when | Size |
 |---|---|---|
 | `CHARTER.md` | the user; the PI folds research the user asks for later ("also consider X", a new goal, area, priority or criterion) into section 1 at once (organized: main goal / areas / how work is chosen / rules), the words verbatim and dated in `process/goal_sources.md`, with a Changes line | |
-| `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited; CHARTER section 1 cites the ids | |
+| `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log); CHARTER section 1 is the one current version: each new direction is folded in at once; only the affected clauses are rewritten (not appended), each citing its governing ids (`G-n, replaces G-m`), with the date, old ids, new ids and the change in process/CHANGELOG.md; a PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
 | `RESEARCH.md` | PI, rewritten after every decision: **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
-| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): id, date, scope, the user's words verbatim; your reading of them as a separate `PI reading:` line (a reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row); superseded ones under Retired | active <= 3 KB |
+| `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md): id, date, scope, the user's words verbatim; your reading of them as a separate `PI reading:` line (a reading that narrows scope beyond the words waits for the user's confirmation, as a decisions row); superseded ones under Retired. **One current set** (12-13: two projects held 37 and 49 active directives, 15-20 KB; the hook showed the newest half, and live rules sat under Retired). Every original entry is kept verbatim (id, date, scope, words), Active or Retired. A new directive is compared with every active one: a later instruction replaces only the clauses it explicitly changes; unaffected obligations, exceptions and scopes stay (rewrite the old entry's current reading, citing both ids, and move only a fully replaced entry to Retired with `superseded by D-n`). Where precedence is ambiguous, open a decisions row and meanwhile continue compatible work, assuming no new permission and dropping no restriction. Retire a clause as `kit <commit>` only when that commit covers its full scope for every affected role. Never drop a requirement to meet the size cap: merge overlapping readings instead, citing all ids. The hook prints `DIRECTIVES INCOMPLETE` when not all of Active fits: read the whole file before any decision, dispatch or launch, and consolidate in that wake. Every role gets its directives whole: `python3 scripts/directives.py <scope>` (scopes PI, exec, audit, scout, gate; `all` always included) builds the executor brief, the scout and gate packets | active <= 3 KB |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe; templates/sites.md); the hook prints this machine's block | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
 | `process/methods.md` | PI, at every close that supports a claim: the method it enables or why none (step 8) | |
@@ -371,6 +371,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    python scripts/packet.py $B/gate_codex CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
      knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates.md $B/gate_codex/; cp prompts/value_gate.md $B/gate_codex/PROMPT.md
+   python3 scripts/directives.py gate > $B/gate_codex/directives.md   # the user's rules for gates, whole entries
    cx "$PWD/$B/gate_codex" "$PWD/$B/gate_codex.md" "$PWD/$B/gate_codex.jsonl"
    ```
    Then the Claude gate, blind to Codex's answer, on the candidates Codex rated strong or moderate with a verdict
@@ -382,6 +383,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    python scripts/packet.py $B/gate_claude CHARTER.md process/frontier.md HISTORY.md process/theses.md knowledge/claims_index.md experiments/index.md \
      knowledge/graveyard.jsonl knowledge/outcomes.jsonl knowledge/literature
    cp $B/candidates_claude.md $B/gate_claude/candidates.md; cp prompts/value_gate.md $B/gate_claude/PROMPT.md
+   python3 scripts/directives.py gate > $B/gate_claude/directives.md
    cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
    ```
    **Pre-gate attack** for causal candidates only (a WIN or hypothesis that turns on which cause acts): before the
@@ -583,7 +585,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    ```
    { sed "s/{E}/$E/g" prompts/executor.md; echo; echo "## Site notes"; python3 scripts/sites.py notes;
      echo "## Charter limits"; awk '/^## /{f=(tolower($0) ~ /scope|weak|resource|limit/)} f' CHARTER.md;
-     echo "## Directives for executors"; awk '/^## Retired/{exit} {print}' process/directives.md | grep -E '· (exec|all) ·';
+     echo "## Directives for executors"; python3 scripts/directives.py exec;
      echo "## GPUs: <assigned>"; echo "## This call"; echo "<files to read / change; for a fix round: previous status line and failing step>"; } > $D/calls/exec_1.PROMPT.md
    source scripts/kit.sh; ex $E 1 sonnet 10      # background, streams to calls/exec_1.jsonl, registered for the wait
    ```
@@ -629,7 +631,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    python scripts/packet.py $P CHARTER.md process/frontier.md $D/related.md $D/prereg.md $D/prereg.lock $D/code $D/results $D/jobs.jsonl scripts/score.py \
      --exclude 'verdict*.json' --blind
    sed "s/{E}/$E/g" prompts/auditor.md > $P/PROMPT.md; cp templates/audit.md $P/audit_template.md
-   cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"    # the full-run audit of a scored verdict (astra); any other audit or a re-audit: cxm (sol)
+   cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"    # the full-run audit of a scored verdict with new analysis code (astra); same audited analyzer, other audits, re-audits: cxm (sol)
    ```
    Audit what a decision rests on: an experiment with win / kill rows, or a number a later prereg, a claim or a
    deployment choice will cite. A run with neither (a build, a probe, a feasibility count nobody cites yet) gets

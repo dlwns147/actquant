@@ -98,3 +98,7 @@ START 1797099242 163f1ef530de GPUS=0
 [run108] K he_trec_fine@32k: 100 items 126s in 2904232 gen 2000 preempted 0 stats {'attn_pre': 9208, 'attn_post': 9208, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
 [run108] K he_banking77@32k: 100 items 126s in 2909142 gen 1982 preempted 0 stats {'attn_pre': 10160, 'attn_post': 10160, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
 [run108] K he_clinic150@32k: 100 items 124s in 2874028 gen 1993 preempted 0 stats {'attn_pre': 11112, 'attn_post': 11112, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] K he_infbench_qa@32k: 100 items 128s in 2946453 gen 533 preempted 0 stats {'attn_pre': 11960, 'attn_post': 11960, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] K he_infbench_mc@32k: 76 items 97s in 2238580 gen 152 preempted 0 stats {'attn_pre': 12584, 'attn_post': 12584, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] done K 1249s
+EXIT 0 1797100566

@@ -89,3 +89,16 @@ START 1797100353 163f1ef530de GPUS=1
 (MainProcess pid=974520) INFO 12-12 18:33:40 [core.py:452] init engine (profile, create kv cache, warmup model) took 7.96 s
 (MainProcess pid=974520) INFO 12-12 18:33:40 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
 (MainProcess pid=974520) WARNING 12-12 18:33:41 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[run108] R he_nq@32k: 100 items 122s in 2859450 gen 1924 preempted 0 stats {'attn_pre': 1192, 'attn_post': 1192, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_triviaqa@32k: 100 items 125s in 2899896 gen 1886 preempted 0 stats {'attn_pre': 2144, 'attn_post': 2144, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_hotpotqa@32k: 100 items 122s in 2842738 gen 1943 preempted 0 stats {'attn_pre': 3096, 'attn_post': 3096, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_popqa@32k: 100 items 109s in 2633312 gen 1867 preempted 0 stats {'attn_pre': 4048, 'attn_post': 4048, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_msmarco@32k: 39 items 52s in 1053239 gen 7800 preempted 0 stats {'attn_pre': 7304, 'attn_post': 7304, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_trec_coarse@32k: 100 items 116s in 2753201 gen 2000 preempted 0 stats {'attn_pre': 8256, 'attn_post': 8256, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_trec_fine@32k: 100 items 126s in 2904232 gen 2000 preempted 0 stats {'attn_pre': 9208, 'attn_post': 9208, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_banking77@32k: 100 items 126s in 2909142 gen 1982 preempted 0 stats {'attn_pre': 10160, 'attn_post': 10160, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_clinic150@32k: 100 items 123s in 2874028 gen 1998 preempted 0 stats {'attn_pre': 11112, 'attn_post': 11112, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_infbench_qa@32k: 100 items 128s in 2946453 gen 543 preempted 0 stats {'attn_pre': 11960, 'attn_post': 11960, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] R he_infbench_mc@32k: 76 items 97s in 2238580 gen 152 preempted 0 stats {'attn_pre': 12584, 'attn_post': 12584, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0}
+[run108] done R 1246s
+EXIT 0 1797101672

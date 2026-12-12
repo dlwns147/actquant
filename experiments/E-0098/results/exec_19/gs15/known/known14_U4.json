@@ -1,0 +1,48 @@
+{
+ "case": "U4",
+ "ntok": 700,
+ "kvg": 128,
+ "wcheck": {
+  "n": 200,
+  "linears_differ": 0,
+  "values_differ": 0
+ },
+ "items": {
+  "math|40": {
+   "kv": {
+    "L": 70,
+    "n_gen": 700,
+    "positions": 640,
+    "engine_done": 640,
+    "engine_lens": 769,
+    "ring_open": 129,
+    "bitwise": true,
+    "values": 10485760,
+    "differ": 0,
+    "max_abs_diff": 0.0,
+    "bytes": 8912896,
+    "bytes_differ": 0
+   },
+   "tokens": 700
+  },
+  "math|90": {
+   "kv": {
+    "L": 59,
+    "n_gen": 700,
+    "positions": 512,
+    "engine_done": 512,
+    "engine_lens": 758,
+    "ring_open": 246,
+    "bitwise": true,
+    "values": 8388608,
+    "differ": 0,
+    "max_abs_diff": 0.0,
+    "bytes": 8912896,
+    "bytes_differ": 0
+   },
+   "tokens": 700
+  }
+ },
+ "oracle": "gen98.FakeEngine.quantize_row (score98._fqK/_fqV at group G) on engine-rotated inputs",
+ "pass": true
+}

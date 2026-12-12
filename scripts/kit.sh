@@ -66,7 +66,8 @@ cx() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-ast
 cxok() { grep -q '^```' "$1" 2>/dev/null && return 0; echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
 # cxl: a light Codex call (gpt-6.2-sol, effort low, no web search) for mechanical checks (fix, launch, decision checks)
 # cxm / cxmr: gpt-6.2-sol medium with live search, fresh / resumed (prereg reviews, non-decisive audits and re-audits,
-# scout repairs). astra (cx / cxr) stays only where a result is fixed: scouts, value gates, the decisive audit. The old
+# scout repairs, Codex scout stage 1 since 12-13). astra (cx / cxr) stays only where a result is fixed: scout stage 2,
+# value gates and the full-run audit of a verdict whose analysis code is new. The old
 # engine measured one astra call at ~10x the plan-window share of one sol call (reference/engine/rloop/models.py).
 cxm() { rm -f "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. Read each file once; for large records (.jsonl, HISTORY, indexes, logs, code) grep first and read only the matching lines, never a whole file over 300 lines." < /dev/null > "$3" && cxok "$2"; }
 cxmr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \

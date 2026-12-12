@@ -18,3 +18,114 @@ START 1797095349 163f1ef530de GPUS=4
 [e98t] 240s calls 3119 live 352 pool 126 tok 1098274 rate 4529 tok/s prefill 386 (26s) tiers {352: 3119} peak 83.7 GiB
 [e98t] 270s calls 3497 live 352 pool 119 tok 1231337 rate 4433 tok/s prefill 393 (27s) tiers {352: 3497} peak 83.7 GiB
 [e98t] 300s calls 3865 live 352 pool 111 tok 1360881 rate 4311 tok/s prefill 401 (27s) tiers {352: 3865} peak 83.7 GiB
+[e98t] 330s calls 4226 live 352 pool 102 tok 1487962 rate 4227 tok/s prefill 410 (28s) tiers {352: 4226} peak 83.7 GiB
+[e98t] 360s calls 4581 live 352 pool 96 tok 1612928 rate 4155 tok/s prefill 416 (28s) tiers {352: 4581} peak 83.7 GiB
+[e98t] 391s calls 4932 live 352 pool 94 tok 1736482 rate 4108 tok/s prefill 418 (28s) tiers {352: 4932} peak 83.7 GiB
+[e98t] 421s calls 5275 live 352 pool 87 tok 1857225 rate 4022 tok/s prefill 425 (29s) tiers {352: 5275} peak 83.7 GiB
+[e98t] 451s calls 5607 live 352 pool 78 tok 1974098 rate 3889 tok/s prefill 434 (29s) tiers {352: 5607} peak 83.7 GiB
+[e98t] 481s calls 5936 live 352 pool 68 tok 2089916 rate 3860 tok/s prefill 444 (30s) tiers {352: 5936} peak 83.7 GiB
+[e98t] 511s calls 6263 live 352 pool 62 tok 2205026 rate 3837 tok/s prefill 450 (30s) tiers {352: 6263} peak 83.7 GiB
+[e98t] 541s calls 6583 live 352 pool 52 tok 2317676 rate 3746 tok/s prefill 460 (31s) tiers {352: 6583} peak 83.7 GiB
+[e98t] 571s calls 6897 live 352 pool 38 tok 2428218 rate 3679 tok/s prefill 474 (32s) tiers {352: 6897} peak 83.7 GiB
+[e98t] 601s calls 7209 live 352 pool 26 tok 2538054 rate 3661 tok/s prefill 486 (33s) tiers {352: 7209} peak 83.7 GiB
+[e98t] 631s calls 7518 live 352 pool 17 tok 2646831 rate 3626 tok/s prefill 495 (33s) tiers {352: 7518} peak 83.7 GiB
+[e98t] 661s calls 7828 live 352 pool 8 tok 2755960 rate 3630 tok/s prefill 504 (34s) tiers {352: 7828} peak 83.7 GiB
+[e98t] 691s calls 8134 live 352 pool 2 tok 2863678 rate 3585 tok/s prefill 510 (34s) tiers {352: 8134} peak 83.7 GiB
+[e98t] 721s calls 8442 live 343 pool 0 tok 2970894 rate 3570 tok/s prefill 512 (35s) tiers {352: 8442} peak 83.7 GiB
+[e98t] 751s calls 8748 live 337 pool 0 tok 3075016 rate 3469 tok/s prefill 512 (35s) tiers {352: 8748} peak 83.7 GiB
+[e98t] 781s calls 9050 live 333 pool 0 tok 3176100 rate 3364 tok/s prefill 512 (35s) tiers {352: 9050} peak 83.7 GiB
+[e98t] 811s calls 9351 live 326 pool 0 tok 3275242 rate 3301 tok/s prefill 512 (35s) tiers {352: 9351} peak 83.7 GiB
+[e98t] 841s calls 9648 live 320 pool 0 tok 3371225 rate 3191 tok/s prefill 512 (35s) tiers {352: 9648} peak 83.7 GiB
+[e98t] 871s calls 9942 live 313 pool 0 tok 3464080 rate 3090 tok/s prefill 512 (35s) tiers {352: 9942} peak 83.7 GiB
+[e98t] 901s calls 10238 live 299 pool 0 tok 3554029 rate 2997 tok/s prefill 512 (35s) tiers {352: 10238} peak 83.7 GiB
+[e98t] 931s calls 10532 live 293 pool 0 tok 3641490 rate 2914 tok/s prefill 512 (35s) tiers {352: 10532} peak 83.7 GiB
+[e98t] 961s calls 10823 live 289 pool 0 tok 3726230 rate 2818 tok/s prefill 512 (35s) tiers {352: 10823} peak 83.7 GiB
+[e98t] 991s calls 11113 live 283 pool 0 tok 3809283 rate 2766 tok/s prefill 512 (35s) tiers {352: 11113} peak 83.7 GiB
+[e98t] 1021s calls 11402 live 279 pool 0 tok 3890524 rate 2705 tok/s prefill 512 (35s) tiers {352: 11402} peak 83.7 GiB
+[e98t] 1051s calls 11690 live 272 pool 0 tok 3969701 rate 2632 tok/s prefill 512 (35s) tiers {352: 11690} peak 83.7 GiB
+[e98t] 1081s calls 11975 live 267 pool 0 tok 4046708 rate 2565 tok/s prefill 512 (35s) tiers {352: 11975} peak 83.7 GiB
+[e98t] 1111s calls 12262 live 261 pool 0 tok 4122096 rate 2505 tok/s prefill 512 (35s) tiers {352: 12262} peak 83.7 GiB
+[e98t] 1142s calls 12548 live 257 pool 0 tok 4196145 rate 2460 tok/s prefill 512 (35s) tiers {352: 12548} peak 83.7 GiB
+[e98t] 1172s calls 12868 live 248 pool 0 tok 4277379 rate 2707 tok/s prefill 512 (35s) tiers {352: 12583, 256: 285} peak 83.7 GiB
+[p98u-R] finished 1200s 4354269 tok 3628 tok/s MF 352 B 352 peak 83.7 GiB
+PART known:U2 1797096576
+[t98u] engine98u {'t': {'ATT': 'tc', 'HOST': True, 'MF': 128, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False}
+engine98j KVG 128 ring W 256 P.G 128 EF.W 256 e61 KV_G 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:39,  4.26it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:03, 128.28it/s]Loading weights:  15%|█▍        | 63/426 [00:00<00:02, 180.27it/s]Loading weights:  21%|██        | 88/426 [00:00<00:01, 202.55it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:01, 227.47it/s]Loading weights:  34%|███▎      | 143/426 [00:00<00:01, 232.31it/s]Loading weights:  39%|███▉      | 168/426 [00:00<00:01, 224.03it/s]Loading weights:  45%|████▌     | 192/426 [00:00<00:01, 228.52it/s]Loading weights:  51%|█████     | 216/426 [00:01<00:00, 226.21it/s]Loading weights:  56%|█████▋    | 240/426 [00:01<00:00, 223.69it/s]Loading weights:  62%|██████▏   | 263/426 [00:01<00:00, 220.73it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 230.68it/s]Loading weights:  75%|███████▍  | 318/426 [00:01<00:00, 234.30it/s]Loading weights:  81%|████████  | 345/426 [00:01<00:00, 241.63it/s]Loading weights:  87%|████████▋ | 370/426 [00:01<00:00, 230.05it/s]Loading weights:  93%|█████████▎| 398/426 [00:01<00:00, 241.50it/s]Loading weights:  99%|█████████▉| 423/426 [00:01<00:00, 236.85it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 215.84it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+U2 math|40 {"L": 70, "n_gen": 700, "positions": 640, "engine_done": 640, "engine_lens": 769, "ring_open": 129, "bitwise": true, "values": 10485760, "differ": 0, "max_abs_diff": 0.0, "bytes": 4718592, "bytes_differ": 0}
+U2 math|90 {"L": 59, "n_gen": 700, "positions": 512, "engine_done": 512, "engine_lens": 758, "ring_open": 246, "bitwise": true, "values": 8388608, "differ": 0, "max_abs_diff": 0.0, "bytes": 4718592, "bytes_differ": 0}
+PASS
+DONE
+PART_END known:U2 1797096649 rc_so_far 0
+PART known:U4 1797096649
+[t98u] engine98u {'t': {'ATT': 'tc', 'HOST': True, 'MF': 128, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False}
+engine98j KVG 128 ring W 256 P.G 128 EF.W 256 e61 KV_G 128
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:05,  6.49it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:03, 131.99it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:02, 175.85it/s]Loading weights:  19%|█▉        | 80/426 [00:00<00:01, 209.19it/s]Loading weights:  24%|██▍       | 104/426 [00:00<00:01, 217.08it/s]Loading weights:  31%|███       | 133/426 [00:00<00:01, 228.13it/s]Loading weights:  39%|███▉      | 167/426 [00:00<00:01, 249.55it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 265.43it/s]Loading weights:  53%|█████▎    | 225/426 [00:01<00:00, 254.48it/s]Loading weights:  59%|█████▉    | 253/426 [00:01<00:00, 260.70it/s]Loading weights:  66%|██████▌   | 280/426 [00:01<00:00, 259.36it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 255.15it/s]Loading weights:  78%|███████▊  | 333/426 [00:01<00:00, 250.65it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 249.22it/s]Loading weights:  90%|█████████ | 385/426 [00:01<00:00, 247.16it/s]Loading weights:  97%|█████████▋| 413/426 [00:01<00:00, 250.01it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 234.35it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+U4 math|40 {"L": 70, "n_gen": 700, "positions": 640, "engine_done": 640, "engine_lens": 769, "ring_open": 129, "bitwise": true, "values": 10485760, "differ": 0, "max_abs_diff": 0.0, "bytes": 8912896, "bytes_differ": 0}
+U4 math|90 {"L": 59, "n_gen": 700, "positions": 512, "engine_done": 512, "engine_lens": 758, "ring_open": 246, "bitwise": true, "values": 8388608, "differ": 0, "max_abs_diff": 0.0, "bytes": 8912896, "bytes_differ": 0}
+PASS
+DONE
+PART_END known:U4 1797096721 rc_so_far 0
+PART tfkv:U2 1797096721
+[t98u] engine98u {'t': {'ATT': 'tc', 'HOST': True, 'MF': 128, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 262.61it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 259.60it/s]Loading weights:  19%|█▉        | 81/426 [00:00<00:01, 251.70it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 248.75it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:01, 251.37it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:01, 252.05it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 254.31it/s]Loading weights:  50%|█████     | 213/426 [00:00<00:00, 255.09it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 257.22it/s]Loading weights:  64%|██████▎   | 271/426 [00:01<00:00, 273.01it/s]Loading weights:  70%|███████   | 299/426 [00:01<00:00, 274.52it/s]Loading weights:  77%|███████▋  | 327/426 [00:01<00:00, 235.08it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 279.94it/s]Loading weights:  96%|█████████▌| 407/426 [00:01<00:00, 300.67it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 266.96it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"case": "U2", "run": "B8", "agg": {"steps": 8192, "top1_agree": 0.990234375, "max_abs": 10.5625, "mean_abs": 0.0741533637046814}, "sec": 16.96213984489441, "tiers": {"8": 1023}, "step_ms": {"8": 13.596296310424805}, "moves": 0, "graph": {"captured": 1, "failed": null, "replays": 1022}}
+{"case": "U2", "run": "mix", "agg": {"steps": 8192, "top1_agree": 0.990478515625, "max_abs": 10.003128051757812, "mean_abs": 0.07397935120388865}, "sec": 28.061917304992676, "tiers": {"8": 1791, "128": 255}, "step_ms": {"128": 25.17223358154297, "8": 13.614892959594727}, "moves": 8, "graph": {"captured": 3, "failed": null, "replays": 2043}}
+{"case": "U2", "B8_vs_mix": {"40": {"n": 1024, "max_abs": 7.875, "mean_abs": 0.07498709112405777, "bitwise": false}, "90": {"n": 1024, "max_abs": 3.625, "mean_abs": 0.0714874118566513, "bitwise": false}, "91": {"n": 1024, "max_abs": 5.78125, "mean_abs": 0.06334680318832397, "bitwise": false}, "99": {"n": 1024, "max_abs": 11.390625, "mean_abs": 0.07034645229578018, "bitwise": false}, "104": {"n": 1024, "max_abs": 9.253128051757812, "mean_abs": 0.0870991051197052, "bitwise": false}, "134": {"n": 1024, "max_abs": 4.91015625, "mean_abs": 0.07025259733200073, "bitwise": false}, "143": {"n": 1024, "max_abs": 2.9375, "mean_abs": 0.06255163252353668, "bitwise": false}, "244": {"n": 1024, "max_abs": 6.609375, "mean_abs": 0.08876031637191772, "bitwise": false}}}
+PART_END tfkv:U2 1797096779 rc_so_far 0
+PART tfkv:U4 1797096779
+[t98u] engine98u {'t': {'ATT': 'tc', 'HOST': True, 'MF': 128, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 262.49it/s]Loading weights:  13%|█▎        | 55/426 [00:00<00:01, 261.33it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 288.70it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 267.93it/s]Loading weights:  34%|███▍      | 146/426 [00:00<00:01, 266.98it/s]Loading weights:  41%|████      | 173/426 [00:00<00:01, 249.00it/s]Loading weights:  47%|████▋     | 201/426 [00:00<00:00, 251.40it/s]Loading weights:  53%|█████▎    | 227/426 [00:00<00:00, 250.02it/s]Loading weights:  60%|█████▉    | 254/426 [00:00<00:00, 251.74it/s]Loading weights:  66%|██████▌   | 280/426 [00:01<00:00, 249.43it/s]Loading weights:  72%|███████▏  | 307/426 [00:01<00:00, 251.30it/s]Loading weights:  78%|███████▊  | 333/426 [00:01<00:00, 250.30it/s]Loading weights:  85%|████████▍ | 360/426 [00:01<00:00, 248.74it/s]Loading weights:  90%|█████████ | 385/426 [00:01<00:00, 245.40it/s]Loading weights:  97%|█████████▋| 412/426 [00:01<00:00, 252.39it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 253.92it/s]
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+{"case": "U4", "run": "B8", "agg": {"steps": 8192, "top1_agree": 0.9930419921875, "max_abs": 9.4296875, "mean_abs": 0.03625878179445863}, "sec": 17.144413471221924, "tiers": {"8": 1023}, "step_ms": {"8": 13.631105422973633}, "moves": 0, "graph": {"captured": 1, "failed": null, "replays": 1022}}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/e98u_code/code/t98u.py", line 9, in <module>
+    runpy.run_path(script if os.path.isabs(script) else os.path.join(os.path.dirname(os.path.abspath(__file__)), script), run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/SSD/actquant_rloop/work/e98u_code/code/acc13.py", line 106, in <module>
+    info = run(items, B)
+           ^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/acc13.py", line 56, in run
+    with torch.no_grad(), rt.context(), ctx(): r = eng.run(items, B, 34304, choose)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 359, in run
+    if q: admit(sl, r)
+          ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 347, in admit
+    it = q.pop(0); c1, lg = s.prefill(it['ids']); sl.join(r, c1, len(it['ids'])); del c1
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 252, in join
+    EF.SliceF.join(s, r, c1, L)                            # looked up at call time (test98f's known test patches it)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 247, in join
+    super().join(r, c1, L)
+  File "/SSD/actquant_rloop/work/e98u_code/code/packed98.py", line 115, in join
+    Q._join_rec(s, r, c1)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py", line 295, in _join_rec
+    if torch.is_tensor(x): d[k] = torch.zeros((MF,) + tuple(x.shape[1:]), dtype=x.dtype, device=x.device)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 89.62 MiB is free. Including non-PyTorch memory, this process has 94.88 GiB memory in use. Of the allocated memory 94.11 GiB is allocated by PyTorch, with 22.42 MiB allocated in private pools (e.g., CUDA Graphs), and 24.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+PART_END tfkv:U4 1797096810 rc_so_far 1
+ACCEPT_END rc 1
+EXIT 1 1797096811

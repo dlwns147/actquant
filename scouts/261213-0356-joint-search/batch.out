@@ -1,1 +1,6 @@
 recurrent state; kv cache; mixed precision; hybrid; progressive: 132 papers, newest 2026-12, 40 searches -> scouts/261213-0356-joint-search/literature.md
+searches +8, refs 4, papers 1 -> map 410 rows
+searches +4, refs 2, papers 1 -> map 410 rows
+searches +5, refs 9, papers 6 -> map 410 rows
+searches +2, refs 2, papers 2 -> map 410 rows
+ended 04:04: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-0356-joint-search

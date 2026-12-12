@@ -99,3 +99,7 @@ START 1797099333 163f1ef530de GPUS=2
 [run108] S5 he_trec_fine@32k: 100 items 125s in 2904232 gen 2000 preempted 0 stats {'attn_pre': 9208, 'attn_post': 9208, 'gdn_dec': 27336, 'gdn_dec_rows': 459336, 'gdn_prefill_enc': 15600, 'gdn_prefill_rows': 833, 'rot': 0, 'prefill_steps': 650}
 [run108] S5 he_banking77@32k: 100 items 126s in 2909142 gen 1982 preempted 0 stats {'attn_pre': 10160, 'attn_post': 10160, 'gdn_dec': 30168, 'gdn_dec_rows': 504528, 'gdn_prefill_enc': 18000, 'gdn_prefill_rows': 933, 'rot': 0, 'prefill_steps': 750}
 [run108] S5 he_clinic150@32k: 100 items 123s in 2874028 gen 2000 preempted 0 stats {'attn_pre': 11112, 'attn_post': 11112, 'gdn_dec': 33000, 'gdn_dec_rows': 550128, 'gdn_prefill_enc': 20400, 'gdn_prefill_rows': 1033, 'rot': 0, 'prefill_steps': 850}
+[run108] S5 he_infbench_qa@32k: 100 items 127s in 2946453 gen 536 preempted 0 stats {'attn_pre': 11960, 'attn_post': 11960, 'gdn_dec': 35520, 'gdn_dec_rows': 562512, 'gdn_prefill_enc': 22800, 'gdn_prefill_rows': 1133, 'rot': 0, 'prefill_steps': 950}
+[run108] S5 he_infbench_mc@32k: 76 items 96s in 2238580 gen 152 preempted 0 stats {'attn_pre': 12584, 'attn_post': 12584, 'gdn_dec': 37368, 'gdn_dec_rows': 566160, 'gdn_prefill_enc': 24624, 'gdn_prefill_rows': 1209, 'rot': 0, 'prefill_steps': 1026}
+[run108] done S5 1245s
+EXIT 0 1797100651
