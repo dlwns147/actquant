@@ -297,3 +297,10 @@ Nothing to delete; the acceptance jobs write their own outputs (kept: cited abov
   construction; descriptive): acc / cap: R .780 / .175, K (KV3) .762 / .195, K2 (KV2) .698 / .250; by R-length bin
   (n): <4K (56) R .964 K .964 K2 .911; 4-8K (84) .976 / .940 / .881; 8-16K (94) .926 / .915 / .872; 16-32K (96) .927 /
   .719 / .583; R-capped (70) 0 / .243 / .229. KV loss concentrates in long items.
+- PI interim read 2 (12-12 15:3x; bins by R's own length; descriptive): acc / cap / median tokens: R .780 / .175 / 12.3K,
+  K .762 / .195 / 12.9K, K2 .698 / .250 / 15.9K, Sb (bf16 state, frees 25.2 MB) .542 / .422 / 20.4K, S5 (GGA+PW,
+  frees ~41 MB) .652 / .307 / 15.9K. By R-length bin: <4K Sb .911 S5 .946 (R .964); 4-8K .893 / .929 (.976); 8-16K
+  .713 / .851 (.926); 16-32K .177 / .427 (.927; K .719, K2 .583). Rough per-MB (PI arithmetic, KV bytes 2 KB / token / bit
+  x total tokens): <4K S5 ~.04 pts/MB vs K2 ~.44; 16-32K S5 ~1.2 vs K ~.42, K2 ~.35 -> the order flips in the direction
+  the prereg predicted; bf16 state is far costlier than the 5.78-b mixed codec (rounding bias, cf. 2611.12127). Decision
+  waits for S and finalize100 (fp-length bins, bootstrap, Holm, MDD).
