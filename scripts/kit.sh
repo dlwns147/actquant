@@ -96,7 +96,8 @@ cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(jso
 # ex <E> <N> [model=sonnet] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
-ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} pid
+ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
+  [ "$M" = haiku ] && M=sonnet && X=low          # no-code calls: Sonnet at low effort (user 12-12: not Haiku)
   # Opus only with the brief's reason line (PROCESS step 5: new code no test can check, or the same failure twice /
   # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).
   if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(new code|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
@@ -106,7 +107,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} pid
   : > "$D/calls/exec_$2.jsonl"
   pid=$(KIT_NO_HOOK=1 spawn "$D/calls/exec_$2.jsonl" "$D/calls/exec_$2.err" bash -c \
     'python3 "$0" wait --touch "$1" && shift && exec nice -n 10 ionice -c2 -n7 "$@"' "$SLOTS" "$D/calls/exec_$2.jsonl" "$CLAUDE" -p \
-    "Read $D/calls/exec_$2.PROMPT.md and follow it." --model "$M" --effort medium --setting-sources user \
+    "Read $D/calls/exec_$2.PROMPT.md and follow it." --model "$M" --effort "$X" --setting-sources user \
     --max-budget-usd "$C" --permission-mode dontAsk --tools Read,Grep,Glob,Edit,Write,Bash \
     --allowedTools Read,Grep,Glob,Edit,Write,Bash --output-format stream-json --verbose \
     --settings "{\"hooks\":{\"PreToolUse\":[{\"matcher\":\"*\",\"hooks\":[{\"type\":\"command\",\"command\":\"python3 $NOBG\"}]}]}}") || return 1

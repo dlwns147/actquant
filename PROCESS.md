@@ -36,7 +36,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | gpt-6.2-astra / medium; Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
-| Executor | `claude -p`, a fresh call per brief | Haiku / medium for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
+| Executor | `claude -p`, a fresh call per brief | Sonnet / low for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.2-astra / medium for the full-run audit of a scored verdict; gpt-6.2-sol / medium (`cxm`) for other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
 **Effort cap: medium.** Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a
@@ -500,15 +500,15 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      revision when the registered procedure itself must change (a sandbox comparison, 12-06: the PI that fixed code
      itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as
      `blocked` and it went through a revision and a review).
-   - Model by importance, three tiers (user 12-12; the brief's line `Executor: haiku | sonnet | opus — <reason>` decides):
-     **Haiku** / medium for calls that write no code: submit a smoked job, collect finished results, re-score, fill
-     report.md from results, cleanup;
+   - Model by importance, three tiers (user 12-12; the brief's line `Executor: sonnet-low | sonnet | opus — <reason>` decides):
+     **Sonnet / low** for calls that write no code: submit a smoked job, collect finished results, re-score, fill
+     report.md from results, cleanup (`ex $E N sonnet <cap> low`);
      **Sonnet** / medium for probes, settings / memory fixes, a crash with a traceback, `small` code and new code
      whose correctness a smoke or known-answer test checks;
      **Opus** / medium only with one of three reasons written after the dash: `new code` that such a test cannot
      check (a new algorithm or estimator, numerics, concurrency, a shared helper other experiments read), `same
      failure` (a Sonnet fix round already failed on it once), or `audit finding` (a logic finding of an audit).
-     `ex` runs Sonnet unless the brief carries the Opus line; `ex $E N haiku <cap>` for the no-code calls.
+     `ex` runs Sonnet unless the brief carries the Opus line.
    The brief is the executor prompt plus what this call needs. Point it at exact files instead of letting it search:
    name the files to read or change (prereg lines, code paths, the helper that failed), and for a fix round quote
    the previous report's status line and the failing step, so the call starts where the last one stopped:

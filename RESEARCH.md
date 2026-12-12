@@ -12,7 +12,7 @@ Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEAR
 - E-0097 CLOSED kill (audited): Tc 400 MATH: fp 85.2, KV2 66.0, knap 71.8, grid 72.2, knap_long 71.8, progressive 70.2;
   losses are termination (capped <-> correct swaps).
 - Rules in force: D-074 launch at smoke, reviews in parallel; D-077 speed (packed + kernels + max batch, accuracy-gated);
-  Korean replies; gs15 first then Slurm (D-064). Method: kit 1e59dfb (effort medium; executor sonnet default).
+  Korean replies; gs15 first then Slurm (D-064). Method: kit e8b9708 (effort medium; executor sonnet default).
 - Open decisions: Q-001-3, Q-005, Q-007 (none blocks).
 
 ## Queue
