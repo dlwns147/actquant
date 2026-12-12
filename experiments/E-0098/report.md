@@ -640,3 +640,72 @@ status (exec_12): **smoke_pending**. The profile / unit jobs have waited in the 
 - W4 GEMM ms per step (all layers): current 42.9 (MF128) / 32.8 (64) / 28.9 (32) / 28.7 (16); w4c 8.2 / 5.8 / 4.4 / 4.0;
   F.linear 5.3. w4c would cut the GEMM ~5x but changes tokens: usable only for a fresh experiment whose arms all run on it
   after its own acceptance (stored == oracle, batch / Tmax invariance at fixed MF), never mixed with engine98g rows.
+
+## exec_13 (2026-12-12): engine98i built; smoke passes; 2.5x tok/s at 128 rows; full acceptance + speed jobs running
+status (exec_13): **running**. Code hash `5dac56c795628392`. No production row launched. No verdict item scored. The brief's generic rules name E-0086; only E-0098 was written.
+
+### Read first
+1. **engine98i (code/engine98i.py, import first)** changes five things on engine98g. Storage and codecs are unchanged.
+   - (1) W4 = F.linear on a cached bf16 weight (lin.dense(), 6.64 GiB, 200 linears) for decode and prefill.
+   - (2) Row-count tiers: forward on rows [0, m) as views, m in 128/64/32/16/8; rows are compacted inside the slice once the queue is empty; one CUDA graph per (slice, m), shared pool.
+   - (3) Fused one-token GDN on every row type, fast stores included. gdn98f had never engaged: HF 5.26 passes extra **kwargs, and gdn98f required none. Now fused 240 / orig 0.
+   - (4) The attention split kernel skips splits past the row's packed count. engine98f wrote all 34 empty partials per row and layer: 24 ms per step at 128 rows. The combine never reads them.
+   - (5) The sampler runs top-k / top-p on the 20 top-k values, not a full-vocabulary sort: 11.9 -> 3.0 ms at 128 rows.
+   - Every switch is env E98I_*; E98I=0 gives engine98g numerics.
+2. **Speed (gs15 GPU 0, U2, L0 1024, smoke3 prof):**
+   - Step ms by tier (rows): 128 = **49.7**, 64 = 35.3, 32 = 23.0, 16 = 23.1, 8 = 22.2.
+   - engine98g ref: 123.5 ms at 128 rows, and about 108 ms whatever the live count (it always runs 128 rows).
+   - tok/s at a full 128-row slice: **2,559 vs 1,034 (2.5x)**. 8-row tail: 360 vs 74 tok/s (4.9x).
+   - The engine98g op table (128 rows, graph off) explains the gain: HF torch GDN about 57 ms, attention split 24 ms, W4 GEMM 21.6 ms (not the 43 ms the x12 unit timed in isolation).
+3. **Accuracy so far (D-081 b, U2 only, 8 items x 64 teacher-forced tokens vs engine98g):**
+   - top-1 agreement 99.8 % (B8) / 99.6 % (mix: 120 fillers, tier 128). The one disagreement is at a near-tie.
+   - mean |dlogit| 0.028, max 1.73.
+   - B8 vs mix inside engine98i: mean 0.03, max 2.3. Not bitwise: cuBLAS kernels depend on M.
+4. **Oracle (D-081 a) on engine98i:**
+   - KV U2: bitwise, 0 of 3.67M values per item, 2 items.
+   - State S3, S2 (PW queue included), Sb: 0 mismatches of 792.7M per item, at tier 8 through row views.
+5. **Not yet known:** the 7-case acceptance at 1,024 tokens, KV oracle for A3, the 100-item 8K MATH smoke (c), per-tier timing at 16K context, MF 192 / 256, and the 400-item projection. All are running (below).
+
+### Jobs at hand-over
+| run id | where | parts | output |
+|---|---|---|---|
+| E-0098-x13-acc | gs15 GPU 0, pid 899959 | tf (ref + new) U2 U3 U4 A3 S2 S3 Sb x 1,024; known Sb U2 A3 S2 S3; cmp13 acc | gs15 /SSD/actquant_rloop/E-0098/x13/acc/acceptance13.json (`bash code/x13.sh pull` -> results/exec_13/gs15/) |
+| E-0098-x13-m8k | Slurm 1762483 (pending) | packed98i A1 (= U2) and S2_GGA_PW, packed98g S2_GGA_PW: E-0090 items 0-99, cap 8,192; cmp13 math8k | /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0098/x13/m8k/math8k_{U2,S2}.json. U2's engine98g reference = E-0100 K2_e90 (engine98g, 32K) scored at 8,192 |
+| E-0098-x13-profA / -profB | Slurm 1762484 / 1762485 (pending) | prof13 ref + new per case at L0 1,024 and 16,384; new U2 at MF 256, new S2 at MF 192 | .../x13/prof/; then `python code/cmp13.py proj <prof dir> <out>`: 400-item projection, calibrated on engine98g's actual E-0100 walls |
+Smoke runs (all on gs15 GPU 0):
+- E-0098-x13-smoke: passed.
+- E-0098-x13-abl: op tables + switches.
+- E-0098-x13-smoke2: failed. A sampler line had been commented out by an edit; also an Sb OOM.
+- E-0098-x13-smoke3: all parts passed except known Sb item 2. That was an OOM: the previous engine was not yet garbage-collected. Fixed (gc.collect in takeover).
+- Outputs: gs15 /SSD/actquant_rloop/E-0098/x13/{smoke,abl,smoke2}.
+
+### Next call
+1. Pull and read the results:
+   - `bash code/x13.sh pull`, then acceptance13.json: top-1 agreement, max / mean |dlogit| per case, B8 vs mix, known.
+   - math8k_U2 / S2: diff and ci95, with per-level / subject / ftype counts.
+   - proj.
+2. Rows are ready for launch when (a) known = 0 mismatches, (b) top-1 agreement is about 99 % or better with mean |dlogit| about 0.03, and (c) the 8K CI covers 0.
+3. Launch with `bash code/launch13.sh e98 <ROW> <SET>` / `e100 <ARM> <SET>` (runners packed98i.py / run100i.py).
+   - Every arm of one contrast must use engine98i, because it is not bitwise with engine98g rows.
+4. Open items:
+   - the 8-row floor of about 22 ms (launch-bound);
+   - the remaining 50 ms at 128 rows: no op table yet after the fixes;
+   - batch prefill. Prefill is about 0.15 s per 1K-token prompt and was not changed.
+
+### Files (new, all in E-0098/code)
+engine98i.py, acc13.py, prof13.py, cmp13.py, packed98i.py, run100i.py, t98i.py, accept13.sh, launch13.sh, x13.sh, job13.sh, env_x13.sh. No existing file was changed.
+
+## Calls (exec_13)
+- 2026-12-12 exec_13:
+  - Built engine98i and its tests / runners (files above).
+  - Ran smoke / abl / smoke2 / smoke3 on gs15 GPU 0. It was free (0 MiB) at launch.
+  - Launched E-0098-x13-acc there and submitted 3 Slurm jobs.
+  - Changed: jobs.jsonl, report.md, code/ (new files).
+  - Outside E-0098: gs15 /SSD/actquant_rloop/work/e98i_code (code copy) and /SSD/actquant_rloop/E-0098/x13 (outputs).
+
+## Cleanup (exec_13)
+- Nothing deleted.
+- Left on purpose:
+  - gs15 e98i_code: the running chain imports it.
+  - x13/ smoke outputs: cited above. smoke2/ holds smoke3's files, because the mv to smoke2_fail1 was denied (root-owned).
+- The exec_12 helper drive12 and its pending jobs (1761515 / 1761516) were not touched.
