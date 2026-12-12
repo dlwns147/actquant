@@ -1083,3 +1083,4 @@ E98_KVG=128 E98I_ANYCAP=1 E93_MF=128 python run100k.py --row S5 --out <dir> --se
   - gs15 x15 outputs (the report cites them; ab/first.pt is the 6-bit bug repro for bench17);
   - spl-h2 (pending, above).
 - No job15 process is left on gs15.
+- PI 12-13 01:4x: exec_18 (8-bit state cells) stopped at start by the PI (user: "16도 잘안되는 걸 굳이 할이유는 없잖아"); nothing launched.
