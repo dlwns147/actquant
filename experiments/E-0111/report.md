@@ -336,3 +336,49 @@ status (exec_3): **screen complete; the binding MATH 8-16K count is reached from
 
 ### Calls
 - 2026-12-13 · exec_3 · screen-count check, seed-correlation proxy, projected SE · experiments/E-0111/report.md
+
+## exec_4
+status (exec_4): **seed k = 2 is queued and running on the two free GPUs (5, 7); analysis111 now has the external adjustment and a three-seed option; the seed-correlation / projected-half-width step is written and tested but NOT yet run, because seeds 0 and 1 are not finished (so nothing is scored).** Time 11:3x KST (02:34 UTC on gs15).
+
+### 1. Seed k = 2 (all five arms, same eligible items, MATH 8-16K plus the secondary units in items/eligible111.json)
+- New code/prod111k2.sh: for each of K3S5, K2, PK, LS, LSP_pm, run111b `--k 2` (seed 64000 + idx + 2) on items/eligible111.json (MATH and Zebra), sharded 2 ways.
+  Rows go to prod2k2_s0 / prod2k2_s1, separate directories, so there is no second writer on the k = 0 / 1 files. run111b resumes by (id, k).
+- Launched with x111.sh (launch + submitted lines in jobs.jsonl): `E-0111-k2-s0` on GPU 5 (shard 0/2), `E-0111-k2-s1` on GPU 7 (shard 1/2).
+  GPUs 5 and 7 were at 0 MiB. GPU 6 (6.5 GB used) and GPU 3 (another user) were not touched. GPUs 0 / 1 / 2 / 4 are still on the k = 0 / 1 chains.
+- Both started and were loading the model at 02:34 UTC; no row had been written yet.
+- Cost estimate: about 1/2 of the exec_2 k = 0,1 production (about 8.5 GPU-h) = about 4.5 GPU-h in total, so about 2.3 h per GPU, about 5 h wall at the observed ~3.2K tok/s.
+  Running total for E-0111 stays well under the 64 GPU-h cap (exec_2's 18-20 GPU-h plus about 4.5).
+  This is longer than the ~40 min of this call; the jobs are detached. When GPUs 0 / 1 / 2 / 4 finish, a later call can take over remaining shards (resume is by (id, k)).
+- State of k = 0 / 1 production at 02:34 UTC (rows incl. both seeds; target for MATH 556 x 2 = 1,112 per arm): K3S5 526, K2 596, LS 312, LSP_pm 189. **Not finished.**
+- pmcheck PASSED (pmcheck/cmp.json): LSP_pm and the uniform LSP agree up to the first divergence at 9,731 / 9,730 total tokens (threshold 9,728), so the LSP_pm rows count.
+
+### 2. analysis111 (code/analysis111.py, selftest PASS)
+- **Seeds:** new `--seeds` (default now 0,1,2); an item enters a read only if every arm has all listed seeds. Use `--seeds 0,1` for the pre-seed-2 reads.
+- **Whole-item bootstrap with the incumbent re-selected per draw:** unchanged (already in `boot`: best of K3S5 / K2 / PK picked inside each draw).
+- **External adjustment (new key `ext_all`, also printed as a decision):** the coefficient is fit on the A0 screening run (A0 correct regressed on A0 length / 16,384, items' covariates from cov111.json,
+  a different arm and run), all 556 items are evaluation items, no 25 % split. Reported beside `cuped_est` (old internal 25 % fit) and `unadj_all`.
+- **Open issue for the PI (not resolved by me):** the A0 run gives outcomes of A0 only, so a coefficient fit on it is one common coefficient for all arms. A common coefficient cancels in every arm contrast
+  (cand minus incumbent), so `ext_all` equals `unadj_all` up to resampling of the covariate mean, and I expect no gain from it. An arm-specific external coefficient would need arm outcomes on independent
+  items (for example exec_1's 73 MATH 8-16K items, too few) or a split. I implemented the literal reading and did not invent another one. The unadjusted read is the safe primary until the PI picks.
+- Selftest still PASSES (all five checks).
+
+### 3. Seed correlation and recomputed half-width (code/seedcorr111.py; tested on synthetic data only)
+- `python seedcorr111.py --units <per_unit rows> --cov cov111.json --out seedcorr.json --n-target 556`: for LS and LSP_pm minus each of K3S5 / K2 / PK on MATH 8-16K items with k = 0, 1 in both arms,
+  it prints corr(d_k0, d_k1), the one-seed SD, and for 2 and 3 seeds the SD, SE and 95 % half-width at n = 556 (SD x sqrt((1 + (s - 1) rho) / s); no selection widening, no adjustment).
+- **Not run on the real data yet.** It must run once seeds 0 and 1 are scored and **before seed 2 is scored**. Until then the stated projection stays exec_3's proxy: rho about 0.01-0.05,
+  SE at n = 556 (two seeds) 0.0141-0.0157; three seeds would give about 0.0115-0.0130 (half-width about 0.023-0.025). Those are proxy numbers from exec_1 items, not the measured ones.
+- Order for the next call: (a) wait for the k = 0 / 1 chains (GPUs 0 / 1 / 2 / 4) to end, `bash code/x111.sh pull`, score111b rows for k 0, 1 only (not prod2k2_*); (b) run seedcorr111 and write the
+  numbers here; (c) only then score prod2k2_* and run analysis111 (`--seeds 0,1,2`), and also `--seeds 0,1` for comparison.
+
+### Rule notes (exec_4)
+- No sacct, pkill / pgrep, find /, and no secret files read. The only gs15 writes: code/ push (rsync, whole code dir), and the two production jobs. I read-only listed logs and prod2 row counts.
+- A `find code -type f` inside x111.sh (existing) computes the code hash for the launch lines. The code revision therefore differs from earlier launch lines because prod111k2.sh, analysis111.py and seedcorr111.py were added or edited. No file imported by running jobs was changed (analysis111 and seedcorr111 are not imported by them).
+
+### Calls
+- 2026-12-13 · exec_4 · seed k = 2 queued (GPU 5, 7), analysis111 external adjustment + seeds option, seedcorr111 · experiments/E-0111/{code/{prod111k2.sh,analysis111.py,seedcorr111.py}, jobs.jsonl, report.md}
+
+- PI 12-13 12:3x: review_4 (last design review) leaves one issue: the matched precision probe for BOTH switch policies (LS, LSP_pm) must be
+  measured, not projected, before lock. Its fix is data the running production produces (seeds 0 / 1 on the 556 items, all five arms). PI
+  decision (kit "design repair with data"): no further redesign; when seeds 0 / 1 finish, compute the measured within-item seed correlation
+  and the adjusted, selection-aware half-width for both policies; if both <= 0.04 the prereg is locked as is (review_4's condition met by
+  data, recorded with the numbers); if not, the prereg's own rule applies (not run as registered; report the reachable half-width).
