@@ -1,0 +1,72 @@
+# Executor: E-0113 exec_1 (build + smoke only; no verdict runs)
+Executor: opus — new code (decode-time KV eviction with block compaction inside the vLLM fake-quant runner) whose correctness only the reproduction smoke can certify
+Implement experiments/E-0113/prereg.md (read it whole), then stop. Fill experiments/E-0113/report.md ("## exec_1"). Project root /login2-data/leesangjun/SJ/actquant/rloop.
+Context: runner lineage = experiments/E-0111/code/vllm111.py + run111.py (vLLM 0.35 venv /SSD/actquant_rloop/venvs/vllm on gs15, TRITON_ATTN backend, Qwen3.5-4B W4 awqclipstd, KIVI g128 fake quant, PK arm). Byte model: E-0111 code/mem111.py, results/reservation_pm.json. Method text: arXiv 2610.05685 (BreadthKV) and 2505.24133 (R-KV; official vLLM code at github Zefan-Cai/R-KV may be read for the compaction approach).
+One non-interactive turn: foreground waits <= 10 min each, ~60 min in all. Use free gs15 GPUs only (< 1 GiB used; GPU 3 is another user's), <= 2 GPU-h total.
+Report: what was built, how eviction removes tokens, smoke (a)(b)(c) numbers, bytes.json table, open risks.
+Rules: write only in experiments/E-0113 and /SSD/actquant_rloop/E-0113; jobs lines to experiments/E-0113/jobs.jsonl; never edit files other code imports; never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json.
+- Reply/work: Korean, plain words (D-050, D-075); never wait for the user, decide with the best-supported default and record it (D-052).
+- Cadence: hourly progress + kit pull + push of records to rloop-records (D-015, D-035); GPU/result check <= 30 min (D-049).
+- GPUs: keep busy with gated questions (D-046, D-047); gs15 first, then Slurm A100-80GB / H200 / H200-ZT / B200 / RTXPro6000, ~48 GB cards only if needed (D-064, D-085); one item set = one GPU type for all its arms (D-083, D-085); gs14 only kernel tests (D-033); measurements use every free gs15 GPU, one arm per GPU, engine work takes GPUs as they free (D-090 + correction).
+- Cleanup/assets: every task removes temp files (gs15 /SSD, Slurm /login2-data, /data-store1) (D-022, D-023); models to /SSD/huggingface (D-051).
+- Ops: D-011 stays except "never RTXPro6000" (superseded by D-064): no sacct / pkill -f / pgrep -f / find /; kill exact PIDs; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit files of running jobs; 4 CPUs per GPU; no --time; 64 GPU-h per experiment (D-013); smoke every probe on one item (D-010); gs15 runs in aqrl_main (/NAS, /SSD, IS_SANDBOX=1), one tf5 image (D-027, D-039, D-041, D-044); KIVI = sdpa / FA2 only (D-030); HQQ cache unused (D-021); results also in search/PROJECT.md (D-012).
+- Research: hypotheses from named observations + stated theory, literature-verified, nearest previous attempt named, knapsack baseline only (D-002, D-003, D-008); never judge by the average: per task, tokens, logits (D-004); no J metrics, no benchmark data in calibration, no racing (D-005); memory a hard bound, stage-2 50 x 200 (D-006); retrospective upper bound before any selector (D-009).
+- Speed: fastest accepted path, packed + fused kernels + largest batch (D-070, D-077); acceptance = codec-oracle match, small logit diff, accuracy within noise, not bitwise (D-081); rerun on the fast engine (D-082); launch at smoke, reviews in parallel (D-074); generation never shortened (D-053); +1% of a memory tier counts as at the tier (D-056).
+- Method/scope: research on vLLM fake quant (codec-exact KV + state), memory from codec bytes; packed engine for measured memory (D-088); dense keeps its own batch-invariant packed engine (D-054, D-055); vLLM-class throughput (D-087; CHARTER D3 sets the number); scope = KV x state joint only, then review with the user, no new directions, gap/PoC work paused (D-089, D-078); PoCs before baselines (D-075, D-076).
+- Codec: KIVI 2/3/4 + Hadamard (D-057, D-058), g128 (D-084); "AWQ" = actquant asym-clip, baselines named (D-059); flash-linear-attention ok, no kernel-path mixing in a comparison (D-065); ThinK pruning, g32/64/128 on dense, paused (D-060).
+- Benchmarks (CHARTER 3b): long output MATH (+ ZebraLogic, D-066/D-067) cap 16,384, bins <4K/4-8K/8-16K/capped; long input HELMET (+ RULER-hard) up to 64K (D-091; 128K deferred); reported separately; MATH alone not enough (D-066..D-069, D-086).
+- D-093 · 2026-12-13 20:xx · all · "왜물어보는거임?" — after the D-092 considerations, the PI asked whether to run the two proposed experiments; the user expects the PI to proceed without asking when the next step follows from an accepted direction.
+- D-092 · 2026-12-13 19:xx · all · "일단 특정 메모리가 정해졌을 때 출력 길이가 늘어날때 마다 KV 와 State 를 최적화 하는 상황으로 정하고 이에 대해서 고려해야 할게 뭐가 있는지 확인해봐 필요하면 codex 랑 논의해서 프로세스를 밟아도 됨" — answers the D-089 review: problem setting = fixed memory budget, KV + state re-optimized as output length grows; first step = list what must be considered (gap process with Codex allowed).
+- D-091 · 2026-12-13 04:5x · all · "긴입력은 더 늘려야 겠는데? 64K 128K 해봐" then "64K 까지만 해봐 일단" — long-input measurements extend to 64K (HELMET); 128K deferred. Replaces only the "inputs <= 32K" clause of D-086.
+- D-002 · 2026-12-02 · all · "Observation, Research Gap and Hypothesis are the MOST important part. Verify every gap against literature found in this session. Derive hypotheses from named observations + a stated theory, not post hoc from a losing cell."
+- D-003 · 2026-12-02 · all · "Consider previous attempts (context/LEDGER.md, knowledge/graveyard.jsonl) and name the nearest previous attempt for every proposal. Part swaps, hybrids and allocation-matched configs were already done (Nov 4-18, Dec 1-2). Never again: the knapsack is a baseline only."
+- D-004 · 2026-12-01 · all · "Never judge by the averaged score alone. Every rule names per-task results at every budget, generated tokens / output types, and a logit reading that can change the decision."
+- D-005 · 2026-11-28 / 11-01 · all · "No J variants as new search metrics. No benchmark data in calibration or selection. No racing / partial-document scoring."
+- D-006 · 2026-11-24 · all · "Stage-2 search budget is 50 x 200, no extension rounds. Memory is a hard upper bound (memory <= b) for every arm."
+- D-008 · 2026-11-05 / 11-06 · all · "Start from a mathematical model of perturbation, propagation and task effect. Check related work before spending compute. No additivity / decomposition analyses. Stage 1 is not the default suspect: show allocation-level reach failure at a SIMILAR budget AND that allocation-matched configs lose, before blaming stage 1 (but never build knapsack-matched configs)."
+- D-009 · 2026-12-02 · all · "Before ANY selector proposal: compute its retrospective upper bound inside its permitted candidate set (R14: the five independent arms' oracle loses by 1.01 / 0.92)."
+- D-010 · 2026-12-02 · exec · "Smoke-test every new probe on one item before submitting (12-02: OOM + missing no_grad cost a run)."
+- D-011 · 2026-12-02 · exec · Operations and security (as recorded): probes on L40S (QOS normal); benchmarks on A100-80GB / H200 (QOS add_hpgpu, exclude n65,n84,n49,n80,n60); never RTXPro6000; 4 CPUs per GPU; no --time; never sacct, `scontrol write batch_script`, pkill -f / pgrep -f, find /; kill only exact PIDs; cancel only own job ids; ghost-container cleanup after scancel of a running docker job; never read HF_TOKEN, ~/.ssh, ~/.claude, ~/.codex/auth.json; never edit a file used by a running job in place; LONGBENCH_MAXLEN=16384 on every LongBench run; commit only when the user asks.
+- D-013 · 2026-12-03 · all · "GPUs are plentiful; use many Slurm GPUs in parallel. Budget 1500 GPU-h total, 64 GPU-h per experiment." (+ 12-03 02:30: the prospective verdict uses the task families that still have verified fresh items — json_kv, kilt_nq, kilt_triviaqa, kilt_hotpotqa, banking77, clinic150 — reported per task with tokens and logits, labelled 'fresh six-task'; LongBench-16K, msmarco, TREC only on the historical panel; success = positive lower bounds at 5.155 and 5.762 on the fresh six-task verdict plus no significant loss on the historical panel.)
+- D-022 · 2026-12-07 · all · "@/login2-data/leesangjun 에서도 작업 마다 임시파일 같은거 지우도록"
+- D-023 · 2026-12-08 · all · "GS15 GPU 0~8 및 slurm 사용하면서 진행해, 진행할 때마다 임시 파일들: gs15 @/SSD , slurm @/data-store1/leesangjun 등을 정리" (repeated with "slurm @/login2-data/leesangjun")
+- D-027 · 2026-12-08 · all · "도커는 최대한 새스택에 맞추는 방향으로 진행해"
+- D-030 · 2026-12-08 · all · "kivi 쓰면 그냥 sdpa 혹은 fa2만 쓴다고 생각하셈 그냥 attn 은 절대 안쓸거임"
+- D-033 · 2026-12-08 · all · "gs14가 l40s 인데 커널 테스트 같은거만 gpu 자리나면 쓰셈 기본적으로는 gs15 위주로"
+- D-039 · 2026-12-09 · all · "그냥 컨테이너 하나만 쓰면 되잖아 왜"
+- D-041 · 2026-12-09 · all · "docker container 만들라고 글고 왜 아직도 작업마다 도커 처만들고 있는데" + "docker 에 /NAS 랑 /SSD 연결 하라고"
+- D-044 · 2026-12-09 · all · "다음부턴 컨테이너 만들떄 is sandbox 설정하셈 bypasspermission 쓰게"
+- D-047 · 2026-12-09 · all · "slurm 에서 진행하던 @/SSD/actquant/rloop 을 여기서 진행, 1시간 마다 progress 확인 및 템플릿 업데이트 확인, 기존 아이디어, gap 등 을 참고하고 새로운 걸 제안하여 GPU 놀리지 말고 계속 테스트 할것"
+- D-051 · 2026-12-09 · all · "모델은 /SSD/huggingface 에 받으라고"
+- D-053 · 2026-12-10 · all · "일단 입력이 많은거랑 출력이 많은거 둘다 고려해야 할거 같은데 출력이 많은 거는 빠르게 할 방법이 없나?" + "생성을 줄이는 건 좀 아닌거같은데"
+- D-056 · 2026-12-10 · all · "메모리는 딱 안맞춰도 됨 대충 작은 오차는 반영해도 됨"
+- D-057 · 2026-12-10 · all · "일단 KIVI 2 3 4 가 그럼 dense 및 hybrid kv 캐시 방법으로 쓰는 거지 그럼"
+- D-058 · 2026-12-10 · all · "그럼 KV 는 KIVI 2 3 4 + hardmard 로 설정하자"
+- D-059 · 2026-12-10 · all · "hybrid 모델 weight quant 는 아직도 AWQ (원본) GPTQ 쓰나? 앞으로 AWQ 는 우리의 actquant 식 AWQ asym clipping 을 말하는 거임" + (clarified 12-10) "정확히는 우리의 방법에서 AWQ는 이거만 지칭하는 거임 베이스라인은 따로 명시적으로 함"
+- D-060 · 2026-12-10 · all · "프루닝 지원하게 하면 되잖아"
+- D-064 · 2026-12-11 · all · "계속 진행하고 GS15 를 우선적으로 사용하고 A100-80GB, H200, H200 zt, B200, RTXPro6000 등을 위주로 사용하고 필요하면 50GB급 사용"
+- D-065 · 2026-12-11 · all · "flash-linear-attention 이거 설치해도 됨"
+- D-066 · 2026-12-11 · all · "벤치마크도 수학만 보는게 아니라 다양하게 보자고 했었는데? dense 의 경우 긴 입력 / 긴 출력 나눠서 봐야 하고"
+- D-067 · 2026-12-11 · all · "긴출력은 수학을 포함해서 골라보고, 긴입력을 추천해봐"
+- D-068 · 2026-12-11 · all · "긴 입력을 LongBenchv2 랑 RULER hard로 일단 해보자"
+- D-069 · 2026-12-11 · all · "일단 그렇게 3개하고, 긴 출력은 실행 시간 까지 고려해서 다양한 범위로 제안해봐"
+- D-070 · 2026-12-11 · all · "batch 는 반드시 최대한 맞춰서 빠르게 실험 결과 얻을 거임"
+- D-075 · 2026-12-12 · all · "왜 계속 벤치마크나 베이스라인에 집중하냐고 PoC에 집중해야지" (+ "한글로 쓰라고")
+- D-076 · 2026-12-12 · all · "밤동안 그럼 3에 대해 PoC 집중해서 해봐 4는 gap 이 뭔지 정확히 파악하고 그에 따라서 진행할거를 진행하고" + "3을 하고 필요에 따라 1 2를 진행해"
+- D-077 · 2026-12-12 · all · "항상 패킹과 커널, 배치 등을 사용해서 최대한 실험을 빠르게 하는게 가장 중요하다고해 물론 커널, 패킹 등이 정확도를 보장 하는 걸 전제로 말하는 거임"
+- D-081 · 2026-12-12 · all · "차이가 미세하게 나도 되니까 적당히 보장만 하고 최대한 실험 빠르게 하는 걸 진행하라고"
+- D-082 · 2026-12-12 · all · "빨라지면 실험을 걍 다시 해도 되니까말야"
+- D-083 (PI under D-079 / D-081, user "더 빠르게 하는 방법 없나?") · 2026-12-12 · all · widen the GPU pool: an experiment may run on B200 / H200 when ALL its arms run on that one GPU type and engine98i passes its acceptance there (x13-acc-B200 / -H200); continuous batching on 200-item jobs instead of 100-item shards; MF 256 if faster.
+- D-084 · 2026-12-12 22:3x · all · "kv는 g128로 해라 걍 다시 측정해도 됨"
+- D-085 · 2026-12-12 23:0x · all · "h200 써도 됨"
+- D-086 · 2026-12-12 23:3x · all · "아 16k 32k 생성은 안해도됨" + (clarified) "긴 출력을 16k 이상 하지 말라고 긴입력은 16k 32k 까지 하고"
+- D-087 · 2026-12-13 00:2x · all · "그냥 지금 벤치마크 멈추고 vllm급 처리량 나오는거 집중해" + "vllm 급 처리량 나오게 gs15 다써서 빨리 해결하라고"
+- D-088 · 2026-12-13 00:4x · all · "이정도면 그냥 kv state fake quant하고 vllm 돌리는게 낫겠는데?"
+- D-089 · 2026-12-13 01:2x · all · "kv state 공동 최적화 까지만 하고 보자"
+- D-090 · 2026-12-13 02:1x · all · "긴출력 긴입력 vllm fake quant 기준으로 kv state joint 측정해, GPU 1개로 그리고 kv state 엔진 최적화 계속 진행하고"
+- D-090 correction · 2026-12-13 02:5x · all · "돌리라고, 내가 GPU 1개만 쓰라했나?"
+- D-021 · 2026-12-07 · all · "HQQ 캐시는 애초에 작동안하는 거임 나중에 고려해도 됨"
+- D-054 · 2026-12-10 · all · "아니 말했잖아 dense 쪽은 vllm 을 못쓴다고 우리 단계에서 이걸 해결 못하냐고" + "일단 진행해봐"
+- D-055 · 2026-12-10 · all · "패킹 커널 적용한거라 생각하셈 dense 는 이제 packing kernel 반드시 적용할거임"
+- D-074 · 2026-12-12 · all · "왜 빠르게 실험 돌릴수 있는데 그걸 계속 반영하지 않는 거지?"
+- D-078 · 2026-12-12 · all · "실험 결과 보고 필요하면 Gap 과 PoC 더 진행하고 또는 KV 동적 할당에 대한 Gap 찾고 PoC 해도 됨"

@@ -22,6 +22,7 @@
 - Benchmarks (CHARTER 3b): long output MATH (+ ZebraLogic, D-066/D-067) cap 16,384, bins <4K/4-8K/8-16K/capped; long input HELMET (+ RULER-hard) up to 64K (D-091; 128K deferred); reported separately; MATH alone not enough (D-066..D-069, D-086).
 
 ### Verbatim active entries
+- D-093 · 2026-12-13 20:xx · all · "왜물어보는거임?" — after the D-092 considerations, the PI asked whether to run the two proposed experiments; the user expects the PI to proceed without asking when the next step follows from an accepted direction.
 - D-092 · 2026-12-13 19:xx · all · "일단 특정 메모리가 정해졌을 때 출력 길이가 늘어날때 마다 KV 와 State 를 최적화 하는 상황으로 정하고 이에 대해서 고려해야 할게 뭐가 있는지 확인해봐 필요하면 codex 랑 논의해서 프로세스를 밟아도 됨" — answers the D-089 review: problem setting = fixed memory budget, KV + state re-optimized as output length grows; first step = list what must be considered (gap process with Codex allowed).
 - D-091 · 2026-12-13 04:5x · all · "긴입력은 더 늘려야 겠는데? 64K 128K 해봐" then "64K 까지만 해봐 일단" — long-input measurements extend to 64K (HELMET); 128K deferred. Replaces only the "inputs <= 32K" clause of D-086.
 - D-002 · 2026-12-02 · all · "Observation, Research Gap and Hypothesis are the MOST important part. Verify every gap against literature found in this session. Derive hypotheses from named observations + a stated theory, not post hoc from a losing cell."

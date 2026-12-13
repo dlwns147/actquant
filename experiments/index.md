@@ -112,3 +112,4 @@
 - E-0110 · running · E-0110 — PARK check: late fp32 -> GGA+PW state switch at the budget-binding token vs static K3S5 / KV3+fp32, MATH + ZebraLogic long items, vLLM fake · failures of the switch arm per budget
 - E-0111 · closed kill (audit pass): late state switch retired vs progressive KV + fp32 (PK) · E-0111 — method contest (adopted K1): reservation-derived late state switch fp32->GGA+PW vs static K3S5 / KV2+fp32 / fp32+progressive KV at one per-sequence peak; accept_if carried verbatim · per gate rule
 - E-0112 · running · E-0112 — PARK check (CPU): admission upper bound of early / late GGA+PW state under continuous batching · extra admitted requests yes / no
+- E-0113 · running · E-0113 — engineering readiness: SnapKV-D / R-KV decode eviction + quantized retained KV, fp32 state, vLLM fake-quant runner, byte audit at PK's peak (no verdict) · build + smoke

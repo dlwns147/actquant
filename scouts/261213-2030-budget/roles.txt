@@ -1,0 +1,2 @@
+claude=literature codex=observations | areas: kv cache; recurrent state; eviction; mixed precision; hybrid
+WARN: no scouts/261213-2030-budget/areas.md (frontier row behind each area)
