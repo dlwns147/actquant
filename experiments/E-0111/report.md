@@ -1,4 +1,4 @@
-status: running        # exec_2: pools + A0 screen (GPUs 0/1/2/4), PM-KVQ alloc + analysis111 tested; production queued (wait111); exec_1 chains on 5/6/7 (see ## exec_2)
+status: running        # exec_5: precision probe measured, prereg.lock written; PK shards on GPUs 1 / 2; seed 2 running (see ## exec_5)
 
 # Report {id}
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -382,3 +382,50 @@ status (exec_4): **seed k = 2 is queued and running on the two free GPUs (5, 7);
   decision (kit "design repair with data"): no further redesign; when seeds 0 / 1 finish, compute the measured within-item seed correlation
   and the adjusted, selection-aware half-width for both policies; if both <= 0.04 the prereg is locked as is (review_4's condition met by
   data, recorded with the numbers); if not, the prereg's own rule applies (not run as registered; report the reachable half-width).
+
+## exec_5
+status (exec_5): **PK split onto GPUs 1 and 2; precision probe measured on seeds 0 / 1 for both switch policies; the lock rule is met (every half-width <= 0.04) and prereg.lock is written.** 14:3x-15:0x KST (05:3x UTC on gs15).
+
+### 1. PK shards (jobs.jsonl: E-0111-pk-r0 on GPU 1, E-0111-pk-r1 on GPU 2)
+- At 05:32 UTC: LS 2,172 / 2,172 rows, LSP_pm 2,172 (+ prod2e1 550 / 124) done (its chain ended, "done LSP_pm 2476/2476"), K3S5 and K2 complete, PK 1,052 MATH + 304 Zebra rows.
+- code/pksplit111.py takes the 547 items with no PK row yet in the running PK process's queue order (prompt length, descending), keeps the head third (by expected tokens, K3S5 n_tokens as the proxy) for
+  the running process, and splits the tail two thirds over two id files (items/pk_rem_s0.json 190 items, pk_rem_s1.json 191 items, about 3.4M tokens each).
+- Output: separate dirs prod2pk_r0 / prod2pk_r1 (file PK_pm.jsonl / PK_pz.jsonl inside), one writer per file, resume by (id, k). Both started; about 4.9K tok/s each at 60 s (11 / 5 of 380 jobs done).
+- **Open (needs the next call):** the running PK process (GPU 0) has all remaining requests queued and will eventually also run the tail items now owned by the shards, so its rows for those items would be duplicates.
+  Do not kill it by pattern. When it reaches the head third (its PK_pm.jsonl has about 1,052 + ~700 rows), kill that one PID (`ps` in the container, `kill <pid>`; rows are append-only per finished request) or let it run and dedupe on (id, k)
+  at scoring (score111b does not dedupe; the first row per (id, k) should be kept and the extra ones counted). Pull must then also read prod2pk_r0 / prod2pk_r1 as extra row dirs.
+- Expected: shards finish in about 3.4M / 4.9K tok/s = about 12 min of pure throughput if the rate holds (long items run longer); the head third on GPU 0 about as long.
+
+### 2. Precision probe for the lock rule (code/varhw111.py; output results/varhw_e5.json; rows scored with score111b into analysis/per_unit_e5.jsonl, 18,367 rows)
+- Units: the 556 new MATH L3-5 items with A0 output 8,192-16,383 (set pm), seeds k = 0, 1 averaged within item. Only variance terms are written: per-contrast seed correlation, per-item SD, and the bootstrap
+  half-width. No arm mean or contrast point estimate is printed or stored by the script.
+  (The script's `picks_frac` field shows which incumbent the resampling picked; this is a ranking-level leak of the incumbent identity that I printed in the output. I did not use it, and it is not needed for the rule.)
+- Selection-aware half-width = whole-item bootstrap (4,000 draws), incumbent (best of the comparison set) re-selected in every draw, 95 % percentile interval half-width. External adjustment = analysis111's construction
+  (coefficient from the A0 screening run's outcomes, same coefficient for every arm).
+
+| policy | comparison set | n items | seed rho (vs K3S5 / K2 / PK) | per-item SD one seed (max) | half-width, 2 seeds, unadjusted | 2 seeds, external-adjusted | **3 seeds** unadj / adj | 3 seeds at final n (556) |
+|---|---|---|---|---|---|---|---|---|
+| LS | {K3S5, K2} | 556 | 0.052 / 0.035 / - | 0.535 | 0.0310 | 0.0310 | 0.0258 / 0.0258 | 0.0258 |
+| LS | {K3S5, K2, PK} (PK so far) | 304 | -0.021 / 0.004 / 0.088 | 0.527 | 0.0387 | 0.0387 | 0.0316 / 0.0316 | 0.0234 |
+| LSP_pm | {K3S5, K2} | 556 | -0.029 / 0.014 / - | 0.512 | 0.0297 | 0.0297 | 0.0244 / 0.0244 | 0.0244 |
+| LSP_pm | {K3S5, K2, PK} (PK so far) | 304 | 0.015 / -0.010 / -0.019 | 0.502 | 0.0354 | 0.0354 | 0.0287 / 0.0287 | 0.0212 |
+
+- **Measured within-item seed correlation is about 0 (-0.03 to 0.09)**, below the 0.25 Revision 4 assumed; the per-item SD of one seed is 0.45-0.54, consistent with Revision 3's 0.49-0.56.
+- **The adjusted and unadjusted half-widths are identical.** As exec_4 flagged: one coefficient fit on the A0 run is common to all arms and cancels in every contrast. The adjustment gives no gain, and the rule below does not rely on one.
+- Projection: 3 seeds multiply the 2-seed half-width by sqrt(((1 + 2 rho) / 3) / ((1 + rho) / 2)) with the measured rho of the highest-SD contrast; "final n" scales by sqrt(n / 556).
+- **Caveat (PK):** PK has only 304 of the 556 items with both seeds so far, and they are the longest-prompt ones (queue order), so the PK-including rows are on a subset that is not a random sample. The conservative reading used for the rule
+  does not scale that set to 556: it takes the half-width at n = 304 as measured.
+
+### 3. Lock rule outcome
+- Rule (PI 12:3x): both policies' adjusted and unadjusted selection-aware 95 % half-widths <= 0.04, projected to 3 seeds and to the final n.
+- Largest values: **LS 0.0316 (3 seeds, PK-including set at n = 304; 0.0387 with only 2 seeds), LSP_pm 0.0287.** With the static pair at n = 556: 0.0258 / 0.0244. All <= 0.04.
+- **Outcome: LOCK.** experiments/E-0111/prereg.lock = sha256 of prereg.md (written now; no earlier lock file existed; prereg.md is unchanged by this call).
+- What stays open: the PK-including half-width is re-measured once PK completes (a check, not a condition): if it exceeds 0.04 at the full set the prereg's own not-run-as-registered rule applies per Revision 3.
+  Seed 2 is not scored yet (exec_4 order kept: seeds 0 / 1 scored first, seed correlation stated here, then seed 2).
+
+### Rule notes (exec_5)
+- No sacct, pkill / pgrep, find /, and no secret files read. Writes only under experiments/E-0111 and gs15 /SSD/actquant_rloop/E-0111 (items/pk_rem_s*.json, prod2pk_r*, analysis/per_unit_e5.jsonl, varhw_e5.json, logs).
+- The code push (rsync of code/) adds pksplit111.py and varhw111.py; the running PK and seed-2 jobs do not import them.
+
+### Calls
+- 2026-12-13 · exec_5 · PK shards on GPUs 1 / 2, measured seed correlation + selection-aware half-widths, prereg.lock · experiments/E-0111/{code/{pksplit111,varhw111}.py, results/varhw_e5.json, prereg.lock, jobs.jsonl, report.md}

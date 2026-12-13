@@ -20,7 +20,9 @@ import numpy as np
 INC = ['K3S5', 'K2', 'PK']; STATIC = ['K3S5', 'K2']
 def bin_of(n):
     return 'lt4' if n < 4096 else ('b4_8' if n < 8192 else ('b8_16' if n < 16384 else 'cap'))
-def item_matrix(units, arms, ids, seeds=(0, 1)):
+SEEDS = (0, 1)
+def item_matrix(units, arms, ids, seeds=None):
+    seeds = SEEDS if seeds is None else seeds
     v = collections.defaultdict(dict)
     for u in units: v[(u['arm'], u['id'])][u.get('k', 0)] = u['value']
     keep, drop = [], []
@@ -57,10 +59,16 @@ def read(units, cov, ids, arms, cand_list, B, seed):
     fit = np.array([pos[i] for i in od[:nf]]); est = np.array([pos[i] for i in od[nf:]])
     theta = ols(Y[:, fit], X[fit]); mu = X[est].mean(0)
     res['cuped'] = dict(n_fit=int(nf), n_est=int(len(est)), theta={a: theta[j].tolist() for j, a in enumerate(arms)})
+    # Revision 4 (exec_4): EXTERNAL adjustment. Coefficient fit on the independent A0 screen outcomes of the same items (A0 correct regressed on A0 length / 16,384;
+    # the A0 run is a different arm and run), the same coefficient for every arm; all items are evaluation items; mean X of the draw vs the full-sample mean X.
+    # NB: a coefficient common to all arms cancels in every arm contrast, so this read equals the unadjusted one up to float error (flagged in the report).
+    ya0 = np.array([float(cov[i]['a0_correct']) for i in keep]); g = ols(ya0[None, :], X[:, 1:2])[0]
+    theta_ext = np.array([[0.0, g[0]] for _ in arms]); mu_all = X.mean(0)
+    res['external'] = dict(theta_len=float(g[0]), n=int(len(keep)))
     for c in cand_list:
         if c not in arms: continue
         rng = np.random.default_rng(seed)
-        res[c] = dict(unadj_all=boot(Y, arms, c, B, rng), unadj_est=boot(Y[:, est], arms, c, B, np.random.default_rng(seed)),
+        res[c] = dict(ext_all=boot(Y, arms, c, B, np.random.default_rng(seed), X=X, theta=theta_ext, mu=mu_all), unadj_all=boot(Y, arms, c, B, rng), unadj_est=boot(Y[:, est], arms, c, B, np.random.default_rng(seed)),
                       cuped_est=boot(Y[:, est], arms, c, B, np.random.default_rng(seed), X=X[est], theta=theta, mu=mu))
     return res
 def decide(main, guard_lt8, ruler, a4, a5, key):
@@ -75,9 +83,10 @@ def decide(main, guard_lt8, ruler, a4, a5, key):
     return out
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--units', default=''); ap.add_argument('--cov', default=''); ap.add_argument('--out', default='')
-    ap.add_argument('--B', type=int, default=10000); ap.add_argument('--arm5', default='LSP_pm'); ap.add_argument('--ruler', default=''); ap.add_argument('--selftest', action='store_true')
-    a = ap.parse_args()
+    ap.add_argument('--B', type=int, default=10000); ap.add_argument('--arm5', default='LSP_pm'); ap.add_argument('--ruler', default=''); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--seeds', default='0,1,2')
+    a = ap.parse_args(); global SEEDS
     if a.selftest: return selftest()
+    SEEDS = tuple(int(x) for x in a.seeds.split(','))
     units = [json.loads(l) for f in a.units.split(',') for l in open(f)]
     cov = json.load(open(a.cov)); arms = INC + ['LS', a.arm5]
     isz = lambda u: u['set'] in ('zebra', 'pz'); ism = lambda u: u['set'] in ('pm', 'short200', 'e90')
@@ -99,7 +108,7 @@ def main():
         g = {c: m[c] - bs for c in ('LS', a.arm5)}
     R['guard_math_lt8'] = dict(n_items=len(keep), diff_vs_best_static=g)
     ruler = json.load(open(a.ruler)) if a.ruler else None
-    for key in ('cuped_est', 'unadj_all'):
+    for key in ('ext_all', 'cuped_est', 'unadj_all'):
         d = decide(R['math_8_16 (accept_if endpoint)'], g, ruler, 'LS', a.arm5, key)
         both = all(d.get(c, {}).get('qualifies') for c in ('LS', a.arm5))
         ship = None

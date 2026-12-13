@@ -3,3 +3,8 @@ STEP LS math rc 0
 STEP LS ruler_8k rc 0
 STEP LS ruler_16k rc 0
 STEP LS ruler_32k rc 0
+STEP PK math rc 0
+STEP PK ruler_8k rc 0
+STEP PK ruler_16k rc 0
+STEP PK ruler_32k rc 0
+EXIT 0 1797125491

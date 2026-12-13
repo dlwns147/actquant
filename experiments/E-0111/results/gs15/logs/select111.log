@@ -1,0 +1,19 @@
+{
+ "screen_bins": {
+  "pm|b4_8": 530,
+  "pm|b8_16": 556,
+  "pm|cap": 1072,
+  "pm|lt4": 284,
+  "pz|b4_8": 36,
+  "pz|b8_16": 116,
+  "pz|cap": 106
+ },
+ "eligible": 1238,
+ "eligible_math": 1086,
+ "eligible_zebra": 152,
+ "a0_acc_eligible": {
+  "math": 0.9631675874769797,
+  "zebra": 0.9539473684210527
+ },
+ "cov_items": 3200
+}

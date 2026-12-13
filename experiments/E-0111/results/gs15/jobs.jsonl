@@ -22,3 +22,24 @@
 {"run_id": "E-0111-screen-1", "event": "submitted", "pid": 1017835, "host": "163f1ef530de"}
 {"run_id": "E-0111-screen-2", "event": "submitted", "pid": 1017919, "host": "163f1ef530de"}
 {"run_id": "E-0111-screen-3", "event": "submitted", "pid": 1018004, "host": "163f1ef530de"}
+{"run_id": "E-0111-screen-0", "event": "end", "status": "done", "rc": 0, "start": 1797122463, "end": 1797124909}
+{"run_id": "E-0111-screen-1", "event": "end", "status": "done", "rc": 0, "start": 1797122463, "end": 1797124929}
+{"run_id": "E-0111-screen-2", "event": "end", "status": "done", "rc": 0, "start": 1797122463, "end": 1797124935}
+{"run_id": "E-0111-screen-3", "event": "end", "status": "done", "rc": 0, "start": 1797122464, "end": 1797125008}
+{"run_id": "E-0111-p2-K3S5-PK", "exp": "E-0111", "event": "launch", "launched": "2026-12-13T01:24:38+00:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0111/logs/E-0111-p2-K3S5-PK.log", "cmd": "bash $E111C/prod111b.sh K3S5 PK", "code_rev": "57bd061a4c04f88a", "status": "running", "note": "launched by wait111.sh (deferred, exec_2)"}
+{"run_id": "E-0111-p2-K3S5-PK", "event": "submitted", "pid": 1022081, "host": "163f1ef530de"}
+{"run_id": "E-0111-p2-K2-LSPe1", "exp": "E-0111", "event": "launch", "launched": "2026-12-13T01:24:38+00:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0111/logs/E-0111-p2-K2-LSPe1.log", "cmd": "bash $E111C/prod111b.sh K2 LSPpm_e1", "code_rev": "57bd061a4c04f88a", "status": "running", "note": "launched by wait111.sh (deferred, exec_2)"}
+{"run_id": "E-0111-p2-K2-LSPe1", "event": "submitted", "pid": 1022107, "host": "163f1ef530de"}
+{"run_id": "E-0111-p2-LS", "exp": "E-0111", "event": "launch", "launched": "2026-12-13T01:24:39+00:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0111/logs/E-0111-p2-LS.log", "cmd": "bash $E111C/prod111b.sh LS", "code_rev": "57bd061a4c04f88a", "status": "running", "note": "launched by wait111.sh (deferred, exec_2)"}
+{"run_id": "E-0111-p2-LS", "event": "submitted", "pid": 1022197, "host": "163f1ef530de"}
+{"run_id": "E-0111-p2-LSPpm", "exp": "E-0111", "event": "launch", "launched": "2026-12-13T01:24:39+00:00", "where": "gs15:aqrl_main", "host": "gs15", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTXPro6000", "log": "gs15:/SSD/actquant_rloop/E-0111/logs/E-0111-p2-LSPpm.log", "cmd": "bash $E111C/prod111b.sh pmcheck LSPpm", "code_rev": "57bd061a4c04f88a", "status": "running", "note": "launched by wait111.sh (deferred, exec_2)"}
+{"run_id": "E-0111-p2-LSPpm", "event": "submitted", "pid": 1022351, "host": "163f1ef530de"}
+{"run_id": "E-0111-prod-LS-PK", "event": "end", "status": "done", "rc": 0, "start": 1797119421, "end": 1797125491}
+{"run_id": "E-0111-prod-K3S5-LSP", "event": "end", "status": "done", "rc": 0, "start": 1797119422, "end": 1797125862}
+{"run_id": "E-0111-k2-s0", "event": "submitted", "pid": 1025396, "host": "163f1ef530de"}
+{"run_id": "E-0111-k2-s1", "event": "submitted", "pid": 1025417, "host": "163f1ef530de"}
+{"run_id": "E-0111-p2-K2-LSPe1", "event": "end", "status": "done", "rc": 0, "start": 1797125079, "end": 1797138048}
+{"run_id": "E-0111-p2-LS", "event": "end", "status": "done", "rc": 0, "start": 1797125079, "end": 1797139184}
+{"run_id": "E-0111-pk-r0", "event": "submitted", "pid": 1029380, "host": "163f1ef530de"}
+{"run_id": "E-0111-pk-r1", "event": "submitted", "pid": 1029400, "host": "163f1ef530de"}
+{"run_id": "E-0111-p2-LSPpm", "event": "end", "status": "done", "rc": 0, "start": 1797125079, "end": 1797140040}
