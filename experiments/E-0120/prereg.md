@@ -1,0 +1,10 @@
+# E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist after the KV read is made common?
+
+Serves: scouts/261213-2215-breadth K2 (Codex gate PARK moderate; Claude audit re-gate 1 PARK moderate, kit b74ed7c). Scope D-094: decides whether an online KV x state allocator must account for state "memory" of past low-bit KV reads (persistence term) or can stay memoryless.
+Author: claude (PI, PARK check; no verdict, no claim)
+Method text: scouts/261213-2215-breadth/candidates.md "## K2" (poc), Claude audit_1 `missing` line, Codex gate `missing` line.
+Missing facts:
+ (C) "whether the fp32 GDN state divergence from a 1,024-token bf16-vs-PK read window persists after KV is made common" — on the poc's 8 dev items, carry both 8,192-token states forward under common PK KV with forced common tokens for ~2K tokens; record per-layer state difference (relative Frobenius) and next-token KL vs the identical-state reinsertion noise floor (same state reinserted, same batch shape; bf16 floor ~0.5 nat / 512 tok per E-0117 -> also run the fp32 path on >= 4 items).
+ (X) Codex: effective GPU-s per eligible new item (screening included) for the 4-arm replay + generation on the 8 dev items; eligible rate among locked-order new MATH items (not Suite v1, not pool111_math, not E-0119 held119) whose PK run is still reasoning at 8,192.
+Outcomes (frozen): (C) both state difference and KL excess decay to the floor within 512 tokens on >= 6/8 items -> persistence ~0: K2 retired, allocator stays memoryless; persist at >= 50% of the in-window divergence after 2K tokens on >= 4/8 -> the generation test is queued (Codex-authored prereg, WIN/KILL on the persisting fraction) provided (X) <= 843.75 GPU-s per eligible item and >= 256 eligible items exist; otherwise held as infeasible. In between -> recorded descriptive, K2 retired unless (X) is cheap.
+Budget: <= 2 GPU-h, gs15 free GPUs. Reuse E-0117 run117c.py (per-pass position reset) and E-0119 code (state transplant, held-out generation) by copy.
