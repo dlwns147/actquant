@@ -1,4 +1,4 @@
-"""E-0118 p1 runner = COPY of gen118.py (= E-0120 gen120 = E-0111 run111b + mathtrain prompts) with arms PK / SPK at a per-sequence cap M
+"""E-0118 p1 runner (p2: --s32 plan + --sched-arm S20|S30 = the SPK-S20 / SPK-S30 arms; rows labelled by the plan name) = COPY of gen118.py (= E-0120 gen120 = E-0111 run111b + mathtrain prompts) with arms PK / SPK at a per-sequence cap M
 (sched118: one KV schedule per arm x M, SnapKV-D fallback B_b per prompt length) and the reference arms A0 / PKref (vllm111 PK path alone, no
 vllm113 hook; for the fallback-never-fires known-answer). Every row carries M, B_b, feasibility, the ledger peak of its realized trajectory and
 the fallback flag; the run refuses to write rows if the run-time over-cap check fires (vllm118.STATS over_rows > 0).
@@ -47,6 +47,7 @@ items.sort(key=lambda x: x['id'])
 if a.shard:
     i, n = map(int, a.shard.split('/')); items = items[i::n]
 tagn = f'_{a.tag}' if a.tag else ''
+LBL = os.path.basename(a.s32)[5:-3] if a.s32 else a.arm                 # p2: rows of the fp32-head plans are labelled S20 / S30 / ALL32 (file names keep arm + tag)
 os.makedirs(a.out, exist_ok=True)
 jobs = []
 for x in items:
@@ -88,7 +89,7 @@ while done_n < len(jobs):
         g = list(o.outputs[0].token_ids); stop = bool(g) and g[-1] in (IM_END, tok.eos_token_id)
         pre = sum(1 for r in vllm111.PREEMPTED if r == o.request_id or r.startswith(rk + '-'))
         sim = SCH.simulate(len(ids), len(g)) if (SCH is not None and LUT is not None) else None
-        row = dict(exp='E-0118', engine='v118-fake-' + a.arm, arm=a.arm + tagn, M=int(a.mb * 1e6), T=SCH.T if SCH else None, sim=sim, ran_on=torch.cuda.get_device_name(), contest='math', R=RES['R'], set=s_, id=x['id'], idx=x['idx'], k=k, seed=sp.seed,
+        row = dict(exp='E-0118', engine='v118-fake-' + a.arm, arm=LBL + tagn, s32=a.s32 or None, sched_arm=SCH.arm if SCH else None, M=int(a.mb * 1e6), T=SCH.T if SCH else None, sim=sim, ran_on=torch.cuda.get_device_name(), contest='math', R=RES['R'], set=s_, id=x['id'], idx=x['idx'], k=k, seed=sp.seed,
                    lstar=LSTAR, pm=False, n_in=len(ids), n_tokens=len(g), n_gen=len(g),
                    cap=sp.max_tokens, hit_cap=not stop, finish=o.outputs[0].finish_reason, preempted=pre, switched=bool(LSTAR) and len(ids) + len(g) >= LSTAR,
                    t_done=round(time.time() - t0, 1), gen_ids=g, text=tok.decode(g[:-1] if stop else g, skip_special_tokens=False))
@@ -101,6 +102,6 @@ while done_n < len(jobs):
         tlast = time.time(); gen = sum(cur.values())
         print(f'[run118] {tlast - t0:.0f}s gen {gen} ({gen / (tlast - t0):.0f} tok/s) finished {done_n}/{len(jobs)} stats {dict(vllm111.STATS)} e113 {__import__("vllm113").STATS if a.arm in ("PK", "SPK") else None}', flush=True)
 sec = time.time() - t0
-rec = dict(arm=a.arm, tag=a.tag, shard=a.shard, finished=done_n, n=len(jobs), sec=sec, gen_tokens=sum(cur.values()), stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS if a.arm in ('PK', 'SPK') else None, e118=__import__('vllm118').STATS if a.arm in ('PK', 'SPK') else None, s32=__import__('s32_118').STATS if a.s32 else None, gpu=torch.cuda.get_device_name())
+rec = dict(arm=LBL, tag=a.tag, shard=a.shard, finished=done_n, n=len(jobs), sec=sec, gen_tokens=sum(cur.values()), stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS if a.arm in ('PK', 'SPK') else None, e118=__import__('vllm118').STATS if a.arm in ('PK', 'SPK') else None, s32=__import__('s32_118').STATS if a.s32 else None, gpu=torch.cuda.get_device_name())
 open(f'{a.out}/timing_{a.arm}{tagn}_{a.shard.replace("/", "of") or "all"}.jsonl', 'a').write(json.dumps(rec) + '\n')
 print(f'[run111b] done {a.arm}{tagn}: {done_n}/{len(jobs)} {sec:.0f}s stats {dict(vllm111.STATS)}', flush=True)

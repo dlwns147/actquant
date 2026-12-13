@@ -15,7 +15,8 @@ import json, sys
 import bytes116 as BY
 
 FP32, CONV, COD, SCR = 50331648, 1179648, 9088000, 2162688
-FIXED = dict(PK=FP32 + CONV, SPK=COD + SCR + CONV)
+S20, S30 = 19999840, 29998688                     # p2: plan118 bytes of plan_S20 / plan_S30 (heads, fp32 = 4 d_k d_v, + PW queue + counters; plans118.json 'bytes')
+FIXED = dict(PK=FP32 + CONV, SPK=COD + SCR + CONV, S20=S20 + SCR + CONV, S30=S30 + SCR + CONV)   # S20 / S30: same codec scratch as SPK (fp32 heads update their shadow in place)
 QRING, STAGE, WIN, BUF, CAP = BY.QRING, BY.STAGE, 128, 128, 16384
 
 
@@ -71,6 +72,6 @@ class Sched:
 if __name__ == '__main__':
     model = json.load(open(sys.argv[1]))['model']; Ms = [int(float(x) * 1e6) for x in sys.argv[2].split(',')]
     for M in Ms:
-        for arm in ('PK', 'SPK'):
+        for arm in ('PK', 'SPK', 'S20', 'S30'):
             S = Sched(model, arm, M); r = [S.simulate(P) for P in (64, 128, 256, 512, 1024)]
             print(json.dumps(S.info()), json.dumps([{k: x[k] for k in ('P', 'Bb', 'feasible', 'ok', 'peak', 'first_evict_step') if k in x} for x in r]))
