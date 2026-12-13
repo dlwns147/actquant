@@ -1,1 +1,5 @@
 START 1797119421 163f1ef530de GPUS=5
+STEP LS math rc 0
+STEP LS ruler_8k rc 0
+STEP LS ruler_16k rc 0
+STEP LS ruler_32k rc 0

@@ -1,0 +1,70 @@
+{
+ "math": {
+  "pool97_rule": 2642,
+  "excluded_new": {
+   "new200": 200,
+   "short200": 200,
+   "calib48": 48,
+   "scan_math_ids": 600
+  },
+  "eligible": 2442,
+  "levels": {
+   "Level 3": 796,
+   "Level 4": 808,
+   "Level 5": 838
+  }
+ },
+ "zebra": {
+  "parquet_rows": 1000,
+  "size_4to6": 360,
+  "used_ids": 102,
+  "eligible": 258,
+  "sizes": {
+   "4*4": 33,
+   "4*5": 32,
+   "4*6": 25,
+   "5*4": 27,
+   "5*5": 30,
+   "5*6": 25,
+   "6*4": 29,
+   "6*5": 25,
+   "6*6": 32
+  },
+  "e106_rebuilt": 100
+ },
+ "scan_files": 85,
+ "scan_top": [
+  [
+   "E-0110/analysis_sr/analysis110.json",
+   271
+  ],
+  [
+   "E-0110/analysis/analysis110.json",
+   270
+  ],
+  [
+   "E-0100/raw98g/S5_e90.jsonl",
+   200
+  ],
+  [
+   "E-0100/raw98g/S5_new200.jsonl",
+   200
+  ],
+  [
+   "E-0100/raw98g/S_e90.jsonl",
+   200
+  ],
+  [
+   "E-0100/raw98g/S_new200.jsonl",
+   200
+  ],
+  [
+   "E-0100/raw98g/Sb_e90.jsonl",
+   200
+  ],
+  [
+   "E-0100/raw98g/Sb_new200.jsonl",
+   200
+  ]
+ ]
+}

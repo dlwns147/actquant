@@ -89,3 +89,15 @@ Keep the five existing arms, units, endpoints and GPU-hour cap. Before scoring, 
   §4.2-4.3: per-block bit schedule with positional-interpolation calibration on the calibration split) before their production rows
   count; rows produced with the uniform stand-in are reported as a labelled deviation, not as PM-KVQ.
 - Nothing else changes: arms, reservation (results/reservation.json), endpoints, the accept_if (binding), RULER guardrail, GPU-h cap.
+
+## Revision 3 (PI, 12-13 10:4x; answers review_2: precision for the BINDING MATH 8-16K contrast)
+- Probe on E-0110 same-runner rows (one seed, LS vs K3S5, MATH items by A0 output): MATH 8-16K n = 37, per-item SD of the paired difference
+  0.486 (125 MB) / 0.559 (150 MB) => one-seed SE 0.080 / 0.092; SE < 0.0204 needs ~570-750 independent MATH 8-16K items with one seed, and
+  ~355-470 with two seeds averaged within item (assumes the two seeds' within-item correlation measured in E-0111's own first 25 % of
+  items; the projection is recomputed there and stated before the remaining items run). MATH 4-16K needs ~380-400 (one seed).
+- Units for the binding decision: MATH Levels 3-5 items (test split first, then train split if the test pool runs short; never items used
+  by E-0087..E-0110; no calibration use) with A0 output 8,192-16,383 tokens, target >= 470 eligible, two seeds; screening by one A0 run of
+  the whole pool (MATH test L3-5 2,642 + train L3-5 as needed). ZebraLogic and MATH 4-8K stay as reported secondaries; RULER-hard stays the
+  long-input guardrail.
+- If after screening the eligible MATH 8-16K count cannot reach the projected n for SE < 0.0204 within the GPU-h cap, the contest is NOT run
+  as registered: the report says so with the reachable half-width (no change of the binding unit, which the accept_if fixes).

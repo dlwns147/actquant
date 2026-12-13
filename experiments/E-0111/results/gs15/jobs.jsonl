@@ -17,3 +17,8 @@
 {"run_id": "E-0111-prod-K3S5-LSP", "event": "submitted", "pid": 1013751, "host": "163f1ef530de"}
 {"run_id": "E-0111-smoke-1", "event": "end", "status": "done", "rc": 0, "start": 1797119097, "end": 1797119459}
 {"run_id": "E-0111-prod-K2", "event": "submitted", "pid": 1014717, "host": "163f1ef530de"}
+{"run_id": "E-0111-prod-K2", "event": "end", "status": "done", "rc": 0, "start": 1797119461, "end": 1797122170}
+{"run_id": "E-0111-screen-0", "event": "submitted", "pid": 1017814, "host": "163f1ef530de"}
+{"run_id": "E-0111-screen-1", "event": "submitted", "pid": 1017835, "host": "163f1ef530de"}
+{"run_id": "E-0111-screen-2", "event": "submitted", "pid": 1017919, "host": "163f1ef530de"}
+{"run_id": "E-0111-screen-3", "event": "submitted", "pid": 1018004, "host": "163f1ef530de"}

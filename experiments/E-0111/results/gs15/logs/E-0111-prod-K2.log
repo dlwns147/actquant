@@ -1,1 +1,6 @@
 START 1797119461 163f1ef530de GPUS=7
+STEP K2 math rc 0
+STEP K2 ruler_8k rc 0
+STEP K2 ruler_16k rc 0
+STEP K2 ruler_32k rc 0
+EXIT 0 1797122170

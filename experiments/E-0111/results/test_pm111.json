@@ -1,0 +1,1 @@
+{"ok": {"ip_equals_dp_200": true, "known_answer": true, "pk_equals_exec1_uniform": true, "lsp_peak_le_R": true, "lsp_stage_shape": true, "lsp_F_mix": true, "kv_fq_per_layer_T": true}, "PASS": true, "lsp_peak": 144581952.0, "R": 144834880}
