@@ -103,6 +103,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).
   if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(new code|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
     echo "ex: no 'Executor: opus — new code ... | same failure ... | audit finding ...' line in the brief: running sonnet" >&2; M=sonnet; fi
+  case "$2" in p[0-9]*) ;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }
   : > "$D/calls/exec_$2.jsonl"

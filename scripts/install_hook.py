@@ -122,6 +122,12 @@ def main(argv=None) -> int:
     ap.add_argument("--no-cron", action="store_true")
     ap.add_argument("--cron-only", action="store_true", help="the hook runs this at each session start (idempotent)")
     a = ap.parse_args(argv)
+    if (HOOK.parent.parent / "CHARTER.md").exists():   # a project's copy of the kit, not the template clone
+        # 12-13: a project ran its copy; every session's hook and the cron wake then ran that project's old kit
+        if not (a.cron_only or a.no_push_only):
+            print(f"refused: {HOOK.parent.parent} is a project; run the template clone's scripts/install_hook.py")
+            return 1
+        return 0
     if a.cron_only:
         cron(quiet=True)
         return 0

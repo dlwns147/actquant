@@ -57,6 +57,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` in the background; then PROCESS.md step 2 in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
 <!-- project:kit -->
-- Kit: afcb2d2
+- Kit: b5aa4c7
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

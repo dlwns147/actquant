@@ -25,7 +25,10 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
    prereg must answer each of them before its first review. Leave `design` empty when the revision changed the
    question, when a cheap fact decides it (PARK), or when the question itself fails.
 
-On a value split between the gates, test the cited deciding result against this candidate's population,
+On a value split, the gate that rates it incremental or superficial answers the other gate's named field decision and
+its evidence directly (quote both): show why that decision is not changed by either outcome, or that a cited result
+already settles it on these units; if you cannot, rate it moderate and keep your design objections as they are (PARK
+on the fact that would decide). On a value split between the gates, test the cited deciding result against this candidate's population,
 comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears
 value; unresolved stays PARK. Design objections keep their own verdict.
 Answer every objection in `objections.md` when it is there, not only yours. Be as strict as on a new candidate: judging it again in this conversation is no reason to pass it. End with the gate

@@ -166,6 +166,10 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    - **watch first**: when `--lanes` printed `UNARMED`, the check's first act is to start `python3 scripts/watch.py
      --until <next check>` as a background task (a turn started by cron or a scheduled prompt included), so every
      later call or run end wakes the session at once instead of at the next check.
+   - **follow-ups**: every `FOLLOW-UP` line `--lanes` prints (a batch of the last 3 days with no dispositions.md, a
+     repair never re-gated, an `accept_if` not applied, a PARK both gates value with no measurement) is acted on in
+     this check by the step-2 rules: re-gate, apply, assign the check, or record why it stops (12-13 audit: 8 of 17
+     valuable candidates not adopted died on a fix or a cheap measurement already named, not on a verdict).
    - jobs: the last line per run_id counts. For each run still `running`:
      SLURM still in `squeue -h -j <id>` -> running; if squeue itself fails, record nothing and look again next hour.
      Gone from squeue -> ended: rc / run time from `sacct -j <id> -X -n -P -o State,ExitCode,ElapsedRaw,AllocTRES`
@@ -602,7 +606,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    accepted issues were fixed only in part — a margin widened instead of the one asked for, a guard in place of the
    endpoint, a metric renamed with its solve undefined). A substantive change the review did not ask for (new arm,
    estimand, verdict rule) still goes to review N+1.
-   **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`. A locked prereg is never edited. A change **before any
+   **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`, only after `- Reviewed:` or `- Fix-checked:` names a
+   file with `ok_to_lock: true`; `ex` refuses every call but a probe (`pN`) while the prereg is in review or its lock
+   names no passing file (12-13: E-0111 locked and ran over four blocking reviews). A locked prereg is never edited. A change **before any
    data**: `(cd $D && cp prereg.md prereg.rN.md && mv prereg.lock prereg.rN.lock)`, edit, add `- Revision N: date, what, why`, review again, lock again. A change
    **after data**: a new experiment with `- Revises: E-old`.
 5. **Execute.** Who does it:

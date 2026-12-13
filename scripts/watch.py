@@ -456,22 +456,50 @@ def reconcile():
     return 0
 
 
-def kit_behind() -> str:
-    """One line when the template clone has commits newer than CLAUDE.md's `Kit:` line, else ''."""
+def github_main() -> str:
+    """The template's main sha on GitHub (issue.py's remote and ssh key), '' when unreachable."""
     try:
-        m = re.search(r"Kit:\s*`?([0-9a-f]{7,40})", open("CLAUDE.md").read())
-        clone = sites().template_found()
-        if not (m and clone):
-            return ""
-        r = subprocess.run(["git", "-C", clone, "rev-list", "--count", f"{m.group(1)}..HEAD"],
-                           capture_output=True, text=True, timeout=20)
-        n = r.stdout.strip() if r.returncode == 0 else "?"
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("kit_issue", Path(__file__).with_name("issue.py"))
+        iss = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(iss)
+        iss.setup(Path.cwd())
+        env = dict(os.environ)
+        sc = iss._ssh_command()
+        if sc:
+            env["GIT_SSH_COMMAND"] = sc
+        r = subprocess.run(["git", "ls-remote", iss.cfg()["remote"], "refs/heads/main"], capture_output=True,
+                           text=True, env=env, timeout=30)
+        return r.stdout.split()[0] if r.returncode == 0 and r.stdout.strip() else ""
     except Exception:                                  # noqa: BLE001
         return ""
-    if n == "?" or int(n) > 0:
-        return (f"KIT BEHIND: {n} template commit(s) after {m.group(1)} -> apply UPGRADING.md rows after it "
-                f"({clone}/UPGRADING.md) now, then update Kit:")
-    return ""
+
+
+def kit_behind() -> str:
+    """One line when GitHub's template main is past CLAUDE.md's `Kit:` line, else '' (user 12-13: GitHub is the
+    reference, not a local clone, which can be another project's copy). The count comes from the template clone when
+    it has both commits."""
+    try:
+        m = re.search(r"Kit:\s*`?([0-9a-f]{7,40})", open("CLAUDE.md").read())
+        if not m:
+            return ""
+        kit, head = m.group(1), github_main()
+        if not head or head.startswith(kit):
+            return ""
+        s = sites()
+        clone = next((c for c in (s.get("template clone"), s.template_found())
+                      if c and os.path.isdir(os.path.join(c, ".git")) and not os.path.exists(os.path.join(c, "CHARTER.md"))), "")
+        n = "?"
+        if clone:
+            r = subprocess.run(["git", "-C", clone, "rev-list", "--count", f"{kit}..{head}"],
+                               capture_output=True, text=True, timeout=20)
+            n = r.stdout.strip() if r.returncode == 0 else "?"
+    except Exception:                                  # noqa: BLE001
+        return ""
+    if n == "0":
+        return ""
+    return (f"KIT BEHIND: GitHub main {head[:7]} is {n} commit(s) after {kit} -> pull the template clone, apply "
+            f"UPGRADING.md rows after {kit} now, then update Kit:")
 
 
 def unarmed() -> str:
@@ -486,6 +514,59 @@ def unarmed() -> str:
             return ""
     return ("UNARMED: no watch.py waits in this project, so an ended call or run waits for the next scheduled "
             "prompt -> start `python3 scripts/watch.py --until <next check>` as a background task now, first act of this check")
+
+
+def _gate_rows(f: str) -> list:
+    m = re.findall(r"```gate\s*\n(.*?)```", open(f, errors="ignore").read(), re.S)
+    if not m:
+        return []
+    try:
+        import yaml
+        g = yaml.safe_load(m[-1])
+    except Exception:                                  # noqa: BLE001
+        return []
+    rows = g.get("gate", []) if isinstance(g, dict) else g
+    return [r for r in rows or [] if isinstance(r, dict)]
+
+
+def followups(days: float = 3, grace_h: float = 2) -> list:
+    """Gate outcomes nobody acted on (12-13 audit: of 17 valuable candidates not adopted, 8 died on a fix or a cheap
+    measurement already named): no dispositions, a repair never re-gated, an accept_if not applied, a PARK whose
+    measurement has no trace. Mechanical: file times and the words in dispositions.md."""
+    out, now = [], time.time()
+    for b in sorted(glob.glob("scouts/*/")):
+        gates = glob.glob(b + "*gate*.md")
+        born = b + "candidates.md"
+        if not gates or now - os.path.getmtime(born if os.path.exists(born) else min(gates, key=os.path.getmtime)) > days * 86400:
+            continue
+        last_gate = max(os.path.getmtime(f) for f in gates)
+        if now - last_gate < grace_h * 3600:
+            continue
+        dp = b + "dispositions.md"
+        dis = open(dp, errors="ignore").read() if os.path.exists(dp) else ""
+        name = b.rstrip("/").split("/")[-1]
+        if not dis.strip():
+            out.append(f"FOLLOW-UP {name}: no dispositions.md")
+            continue
+        reps = [f for f in glob.glob(b + "repair_*.md") + glob.glob(b + "pk_*/repair_*.md")]
+        regs = [f for f in gates if os.path.basename(f).startswith("regate")]
+        if reps and max(map(os.path.getmtime, reps)) > max(map(os.path.getmtime, regs), default=0) \
+                and not re.search(r"(?i)dropped|withdrawn|withdrew", dis):
+            out.append(f"FOLLOW-UP {name}: a repair is newer than every re-gate -> re-gate it (last repair included)")
+        last = {}
+        for f in sorted(gates, key=os.path.getmtime):
+            for r in _gate_rows(f):
+                last[(str(r.get("id")), "codex" in f)] = r
+        for k in sorted({k for k, _ in last}):
+            rs = [last[(k, c)] for c in (True, False) if (k, c) in last]
+            if any(str(r.get("accept_if") or "").strip() for r in rs) and "accept_if" not in dis:
+                out.append(f"FOLLOW-UP {name} {k}: accept_if written, not applied in dispositions.md")
+            vs = [str(r.get("verdict", "")).upper() for r in rs]
+            if len(rs) == 2 and "PARK" in vs and "REJECT" not in vs \
+                    and all(str(r.get("class", "")).lower() in ("strong", "moderate") for r in rs) \
+                    and not re.search(re.escape(k) + r"[^\n]*(E-\d+|probe|feasib|measur|retired|settled|queued)", dis, re.I):
+                out.append(f"FOLLOW-UP {name} {k}: both gates value it, PARK, no measurement recorded -> assign its check")
+    return sorted(set(out))
 
 
 def lanes() -> int:
@@ -513,6 +594,11 @@ def lanes() -> int:
     ua = unarmed()
     if ua:
         print(ua)
+    fu = followups()
+    for ln in fu[:12]:
+        print(ln)
+    if len(fu) > 12:
+        print(f"... {len(fu) - 12} more FOLLOW-UP lines (python3 -c 'import sys; sys.path.insert(0,\"scripts\"); import watch; print(*watch.followups(), sep=chr(10))')")
     return 0
 
 

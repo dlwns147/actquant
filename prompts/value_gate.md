@@ -81,6 +81,12 @@ Give two separate judgments:
   and decide; PARK only what needs data. A PARK states in `missing`: the one fact, its cheapest measurement, and the
   two different decisions its possible values would trigger; if every value leads to the same decision, or the
   answer is already known (a near-duplicate, a known remedy), it is REJECT, not PARK.
+**Value vetoes need the same evidence as design ones** (12-13 audit: every unsound stop in a sample of 17 was a value
+call: a `settled` citing a parent that answered a different intervention, a MERGE onto a parent that never tested the
+term, a value cut because no deployed method does it yet). `settled` only with a passage or parent that answers this
+intervention on these units, endpoint and cost; MERGE only when the parent tested this term; a prospective method,
+allocation, architecture or research choice is a decision (no deployed system needs to use it yet). Rate the decision
+the candidate names, not one you substitute.
 A REJECT names its reason concretely: on novelty, quote the passage (or internal parent contrast) that settles this
 intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
 rule; for a method contest, the rival recipe or cost that would change which recipe is selected. A REJECT without one

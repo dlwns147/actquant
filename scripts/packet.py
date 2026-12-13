@@ -109,7 +109,41 @@ def review_ready(out: Path, root: Path) -> list[str]:
     return bad
 
 
+LOCK_GUARD_SINCE = 1797168575  # 2026-12-13 22:29 KST: locks made earlier are not checked (they predate the guard)
+
+
+def lock_ok(exp: Path) -> str:
+    """Empty when an executor run (not a probe) may start in this experiment; else why not. Mechanical: a lock must
+    match prereg.md and name a passing review or fix check (`- Reviewed: review_N` / `- Fix-checked: fixcheck_N`
+    whose file says `ok_to_lock: true`); a prereg with reviews and no lock is still in review."""
+    pre, lock = exp / "prereg.md", exp / "prereg.lock"
+    if not pre.exists():
+        return ""
+    reviewed = list(exp.glob("review_*.md"))
+    if not lock.exists():
+        return f"{exp.name}: in review, not locked (PROCESS step 4); only probes run before the lock" if reviewed else ""
+    if lock.stat().st_mtime < LOCK_GUARD_SINCE:
+        return ""
+    import hashlib
+    if hashlib.sha256(pre.read_bytes()).hexdigest() not in lock.read_text(errors="ignore"):
+        return f"{exp.name}: prereg.md changed after the lock (a locked prereg is never edited)"
+    text = pre.read_text(errors="ignore")
+    for f in re.findall(r"^- (?:Reviewed|Fix-checked):\s*((?:review|fixcheck)_\w+)", text, re.M):
+        g = exp / f"{f}.md"
+        if g.exists() and re.search(r"ok_to_lock:\s*true", g.read_text(errors="ignore")):
+            return ""
+    return (f"{exp.name}: locked without a passing review or fix check (`- Reviewed: review_N` / `- Fix-checked: "
+            "fixcheck_N` naming a file with ok_to_lock: true); 12-13: E-0111 locked and ran over four blocking reviews")
+
+
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["--lock-ok"]:
+        why = lock_ok(Path(argv[1]))
+        if why:
+            print(why, file=sys.stderr)
+        return 1 if why else 0
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out")
     ap.add_argument("paths", nargs="+")
