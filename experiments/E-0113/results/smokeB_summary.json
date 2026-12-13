@@ -1,0 +1,352 @@
+{
+ "EV16snap_audit": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 5347,
+    "hit_cap": false,
+    "B_b": 2399,
+    "rounds_expected": 23,
+    "first_eviction_at": 2527,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "s defined for all $x$.\n\n4.  **Calculate the sum of the coordinates:**\n    The point is $(3, 36)$. The sum of the coordinates is:\n    $$3 + 36 = 39$$\n\n\\boxed{39}",
+    "first_div_vs_noevict": 2635,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 8009,
+    "hit_cap": false,
+    "B_b": 2442,
+    "rounds_expected": 43,
+    "first_eviction_at": 2570,
+    "answer": "\\frac{193}{512}",
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": "0}{3} + \\binom{10}{4}$\n$= 1 + 10 + 45 + 120 + 210 = 386$.\nThe probability is $\\frac{386}{1024}$, which simplifies to $\\frac{193}{512}$.\n\n\\boxed{\\frac{193}{512}}",
+    "first_div_vs_noevict": 2902,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 8028,
+   "evict_rounds": 66,
+   "evict_rows": 66,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 2570,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 528,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 169.8808030511797
+ },
+ "EV2snap_audit": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 6445,
+    "hit_cap": false,
+    "B_b": 12140,
+    "rounds_expected": 0,
+    "first_eviction_at": 12268,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "late the sum of the coordinates:**\n    The coordinates of the point are $x = 3$ and $y = 36$.\n    The sum of the coordinates is:\n    $$3 + 36 = 39$$\n\n\\boxed{39}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 9941,
+    "hit_cap": false,
+    "B_b": 12183,
+    "rounds_expected": 0,
+    "first_eviction_at": 12311,
+    "answer": "\\frac{193}{512}",
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": "2S + \\binom{10}{5} = 1024$\n$2S + 252 = 1024$\n$2S = 1024 - 252 = 772$\n$S = 386$\nThe probability is $\\frac{386}{1024} = \\frac{193}{512}$.\n\n\\boxed{\\frac{193}{512}}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 9960,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 157.9945526577016
+ },
+ "EV3rkv_512_stress": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 1910,
+    "hit_cap": false,
+    "B_b": 512,
+    "rounds_expected": 10,
+    "first_eviction_at": 640,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "on the graph of $y=h(x)$.\n    The problem asks for the sum of the coordinates of this point. The coordinates are $(3, 36)$.\n    Sum $= 3 + 36 = 39$.\n\n\\boxed{39}",
+    "first_div_vs_noevict": 690,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 4096,
+    "hit_cap": true,
+    "B_b": 512,
+    "rounds_expected": 27,
+    "first_eviction_at": 640,
+    "answer": null,
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": "^{10} = 1024$.\n    *   Probability $= 386 / 1024$.\n    *   Simplify: $193 / 512$.\n\n    Let's check the other cases.\n    Fewer heads than tails $\\iff$ More tails",
+    "first_div_vs_noevict": 720,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 4114,
+   "evict_rounds": 27,
+   "evict_rows": 37,
+   "moved": 0,
+   "regroup": 888,
+   "max_c_minus_p": 640,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 296,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 139.97366122592996
+ },
+ "EV3rkv_audit": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 1862,
+    "hit_cap": false,
+    "B_b": 9231,
+    "rounds_expected": 0,
+    "first_eviction_at": 9359,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "of $y = h(x)$ is $(3, 36)$.\n\n4.  **Find the sum of the coordinates:**\n    The point is $(3, 36)$. The sum of the coordinates is:\n    $$3 + 36 = 39$$\n\n\\boxed{39}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 8787,
+    "hit_cap": false,
+    "B_b": 9273,
+    "rounds_expected": 0,
+    "first_eviction_at": 9401,
+    "answer": "\\frac{193}{512}",
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": " 7}{24} = 210$\n\nSumming these values:\n$$ 1 + 10 + 45 + 120 + 210 = 386 $$\n\nThe probability is:\n$$ \\frac{386}{1024} = \\frac{193}{512} $$\n\n\\boxed{\\frac{193}{512}}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 8806,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 116.9106319124629
+ },
+ "EV3snap_512_stress": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 4096,
+    "hit_cap": true,
+    "B_b": 512,
+    "rounds_expected": 27,
+    "first_eviction_at": 640,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": ".\n    Point on $y=h(x)$ with $x=3$ is $(3,36)$.\n    Sum of coordinates $3+36=39$.\n\n    Result is 39.\n\n    One tiny potential ambiguity: \"There is one point that",
+    "first_div_vs_noevict": 675,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 4096,
+    "hit_cap": true,
+    "B_b": 512,
+    "rounds_expected": 27,
+    "first_eviction_at": 640,
+    "answer": null,
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": " $\\sum_{k=0}^4 \\binom{10}{k}$.\n        $\\binom{10}{0} = 1$\n        $\\binom{10}{1} = 10$\n        $\\binom{10}{2} = 45$\n        $\\binom{10}{3} = 120$\n        $\\bin",
+    "first_div_vs_noevict": 675,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 4114,
+   "evict_rounds": 27,
+   "evict_rows": 54,
+   "moved": 0,
+   "regroup": 1296,
+   "max_c_minus_p": 640,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 432,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 171.78491039556351
+ },
+ "EV3snap_audit": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 1862,
+    "hit_cap": false,
+    "B_b": 9248,
+    "rounds_expected": 0,
+    "first_eviction_at": 9376,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "of $y = h(x)$ is $(3, 36)$.\n\n4.  **Find the sum of the coordinates:**\n    The point is $(3, 36)$. The sum of the coordinates is:\n    $$3 + 36 = 39$$\n\n\\boxed{39}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 8787,
+    "hit_cap": false,
+    "B_b": 9291,
+    "rounds_expected": 0,
+    "first_eviction_at": 9419,
+    "answer": "\\frac{193}{512}",
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": " 7}{24} = 210$\n\nSumming these values:\n$$ 1 + 10 + 45 + 120 + 210 = 386 $$\n\nThe probability is:\n$$ \\frac{386}{1024} = \\frac{193}{512} $$\n\n\\boxed{\\frac{193}{512}}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 8806,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 116.48047465569425
+ },
+ "EV4snap_audit": {
+  "rows": [
+   {
+    "id": "mathtrain|algebra|1217",
+    "n_in": 89,
+    "n_tokens": 6785,
+    "hit_cap": false,
+    "B_b": 7453,
+    "rounds_expected": 0,
+    "first_eviction_at": 7581,
+    "answer": "39",
+    "gold": "39",
+    "correct": true,
+    "preempted": 0,
+    "tail": "nates of the point are $x = 3$ and $y = 36$.\n    The sum of the coordinates is:\n    $$3 + 36 = 39$$\n\nThe sum of the coordinates of that point is 39.\n\n\\boxed{39}",
+    "first_div_vs_noevict": null,
+    "prefix_ok": true
+   },
+   {
+    "id": "mathtrain|counting_and_probability|74",
+    "n_in": 46,
+    "n_tokens": 8959,
+    "hit_cap": false,
+    "B_b": 7496,
+    "rounds_expected": 11,
+    "first_eviction_at": 7624,
+    "answer": "\\frac{193}{512}",
+    "gold": "\\dfrac{193}{512}",
+    "correct": false,
+    "preempted": 0,
+    "tail": " + 10 + 45 + 120 + 210) $$\n$$ P(H < 5) = \\frac{386}{1024} = \\frac{193}{512} $$\n\n**Final Answer:**\nThe probability is $\\frac{193}{512}$.\n\n\\boxed{\\frac{193}{512}}",
+    "first_div_vs_noevict": 7662,
+    "prefix_ok": true
+   }
+  ],
+  "stats": {
+   "steps": 8978,
+   "evict_rounds": 11,
+   "evict_rows": 11,
+   "moved": 0,
+   "regroup": 5016,
+   "max_c_minus_p": 7624,
+   "slot_mismatch": 0,
+   "prefill_rows": 36,
+   "check_fail": 0,
+   "check_ok": 88,
+   "no_gdn_steps": 1
+  },
+  "tok_s": 164.60185549706242
+ }
+}

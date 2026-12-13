@@ -1,0 +1,20 @@
+[
+{
+"id": "mathtrain|algebra|1217",
+"bench": "math_train",
+"idx": 200126,
+"user": "If the point $(3,6)$ is on the graph of $y=g(x)$, and $h(x)=(g(x))^2$ for all $x$, then there is one point that must be on the graph of $y=h(x)$. What is the sum of the coordinates of that point?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+"gold": "39",
+"level": "Level 5",
+"subject": "algebra"
+},
+{
+"id": "mathtrain|counting_and_probability|74",
+"bench": "math_train",
+"idx": 200129,
+"user": "What is the probability that Fatima gets fewer heads than tails if she flips 10 coins?\nPlease reason step by step, and put your final answer within \\boxed{}.",
+"gold": "\\dfrac{193}{512}",
+"level": "Level 5",
+"subject": "counting_and_probability"
+}
+]

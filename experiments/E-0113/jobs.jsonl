@@ -1,0 +1,40 @@
+{"run_id": "smokeA_ev3inf", "event": "submitted", "pid": 1031462, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeA_ev3inf", "event": "end", "status": "failed", "rc": 2, "start": 1797164136, "end": 1797164136}
+{"run_id": "smokeA_plainK", "event": "submitted", "pid": 1031478, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smokeA_plainK", "event": "end", "status": "failed", "rc": 2, "start": 1797164137, "end": 1797164137}
+{"run_id": "smokeA_ev3inf_r2", "event": "submitted", "pid": 1031501, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeA_ev3inf_r2", "event": "end", "status": "failed", "rc": 127, "start": 1797164151, "end": 1797164151}
+{"run_id": "smokeA_plainK_r2", "event": "submitted", "pid": 1031520, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smokeA_plainK_r2", "event": "end", "status": "failed", "rc": 127, "start": 1797164152, "end": 1797164152}
+{"run_id": "smokeA_ev3inf_r3", "event": "submitted", "pid": 1031545, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeA_plainK_r3", "event": "submitted", "pid": 1031560, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smokeA_ev3inf_r3", "event": "end", "status": "failed", "rc": 1, "start": 1797164169, "end": 1797164205}
+{"run_id": "smokeA_plainK_r3", "event": "end", "status": "done", "rc": 0, "start": 1797164169, "end": 1797164227}
+{"run_id": "smokeA_ev3inf_r4", "event": "submitted", "pid": 1032579, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeA_plainK_r4", "event": "submitted", "pid": 1032594, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smokeA_plainK_r4", "event": "end", "status": "done", "rc": 0, "start": 1797164243, "end": 1797164280}
+{"run_id": "smokeA_ev3inf_r4", "event": "end", "status": "done", "rc": 0, "start": 1797164243, "end": 1797164281}
+{"run_id": "smokeB_b2snap_r1", "event": "submitted", "pid": 1033247, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "smokeB_b3snap_r1", "event": "submitted", "pid": 1033262, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "smokeB_b4snap_r1", "event": "submitted", "pid": 1033341, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "smokeB_b3rkv_r1", "event": "submitted", "pid": 1033492, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "smokeB_stress_r1", "event": "submitted", "pid": 1033508, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeB_b16snap_r1", "event": "submitted", "pid": 1033671, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smokeB_stress_r1", "event": "end", "status": "failed", "rc": 1, "start": 1797164292, "end": 1797164366}
+{"run_id": "smokeB_b16snap_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164296, "end": 1797164405}
+{"run_id": "smokeB_b3rkv_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164292, "end": 1797164418}
+{"run_id": "smokeB_b3snap_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164291, "end": 1797164418}
+{"run_id": "smokeB_b4snap_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164291, "end": 1797164422}
+{"run_id": "smokeB_b2snap_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164291, "end": 1797164430}
+{"run_id": "smokeB_stress_r2", "event": "submitted", "pid": 1035599, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smokeB_ref23_r2", "event": "submitted", "pid": 1035614, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "smokeB_ref416_r2", "event": "submitted", "pid": 1035692, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "thr_plainK_r1", "event": "submitted", "pid": 1036249, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "thr_ev3audit_r1", "event": "submitted", "pid": 1036264, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "thr_ev3b1024_r1", "event": "submitted", "pid": 1036279, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "smokeB_stress_r2", "event": "end", "status": "done", "rc": 0, "start": 1797164456, "end": 1797164674}
+{"run_id": "smokeB_ref23_r2", "event": "end", "status": "done", "rc": 0, "start": 1797164456, "end": 1797164700}
+{"run_id": "smokeB_ref416_r2", "event": "end", "status": "done", "rc": 0, "start": 1797164456, "end": 1797164713}
+{"run_id": "thr_ev3b1024_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164467, "end": 1797164924}
+{"run_id": "thr_plainK_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164467, "end": 1797164984}
+{"run_id": "thr_ev3audit_r1", "event": "end", "status": "done", "rc": 0, "start": 1797164467, "end": 1797164986}
