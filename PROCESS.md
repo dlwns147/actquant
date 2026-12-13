@@ -435,7 +435,19 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      that preserves the field decision and its decisive rival on the same arms, units, endpoint and budget, verified
      by both gates including any confirmation; a surviving choice among existing configurations is incremental): when both texts agree, or one gate confirms
      the other's in one sol / Sonnet call, it is adopted with that text carried verbatim into the prereg; otherwise
-     the open question is recorded and it stops. **Design repair with
+     the open question is recorded and it stops. **Design route** (user 12-13: valuable questions died on design
+     defects the prereg stage exists to fix; in three projects about half of the questions Codex rated strong or
+     moderate ended REJECT on a rival, comparator or cost objection after one repair): after one repair, a re-gate may
+     fill `design` when every remaining objection is about the test, not the question (no cited result, derivation or
+     unit-level record shows it settled or unresolvable). It goes to a prereg only when both gates rate the surviving
+     question strong or moderate and both `design` lines name the same field decision, decisive rival, estimand and a
+     contrast within budget (one gate confirming the other's line in one sol / Sonnet call counts); a gate whose answer
+     changed the question or rates it incremental blocks it. Then it is adopted as a provisional claim (kind as
+     usual, `- Design route: <batch> K<n>` in the claim and the prereg): the prereg quotes every open gate objection
+     verbatim under `Gate objections`, each mapped to its correction or the existing measurement that answers it,
+     before review 1; review 1 checks each and blocks on any left open; no lock, probe beyond the step-3 rule or run
+     before all are closed, within the same four-review cap (never reset for this design). A question or intervention
+     that changes materially goes back to the value gate. **Design repair with
      data**: when both gates rate the question strong or moderate and the only remaining objection is a design one a
      look at our units could settle (do the rival causes separate on some units, is there headroom), the next repair
      slot goes to an executor (Sonnet, read-only on archived results, no new runs) that returns a unit-level contrast

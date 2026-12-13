@@ -107,6 +107,6 @@ End with the gate block, then (if you read papers not in `knowledge/literature`)
 format (searches / refs / papers) so they are filed:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty"}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "re-gate after a repair only (value_gate_revise.md), else empty"}
 ```
 `class`: strong | moderate | incremental | superficial.

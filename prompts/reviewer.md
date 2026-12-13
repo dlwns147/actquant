@@ -44,6 +44,9 @@ the charter's Cycle (default 4 h) without staging is a blocking issue: name the 
 Check what the prereg claims against the gate's `shown` / `open` lines it cites: a prereg claiming more
 than `open` (a method already shown, a broader claim than gated) is a V issue, blocking; if the claim or the
 intervention changed since the gate, search the closest recent work yourself.
+A prereg marked `- Design route:` carries the value gates' open objections under `Gate objections`, each with its
+correction: check every one against the body (does the rival still satisfy WIN, is the comparator there, is the cost
+shown); one left open, or a correction that changed the gated question, is blocking.
 
 **Related work (you own it before the lock).** Using `related.md`, `process/frontier.md` and the papers themselves
 (search and open the cited table and its setup passage): is the `Strongest comparator` the strongest published

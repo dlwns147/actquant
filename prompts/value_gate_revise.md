@@ -17,6 +17,13 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
    objection, write it verbatim in `accept_if` (empty otherwise). It adds no arm, unit or run. Compare the surviving
    question with the original candidate: a changed question is rated on its own contribution under the ordinary value
    rubric; if only a choice among existing configurations survives, rate it incremental and leave `accept_if` empty.
+6. **Design route.** After a repair, if you rate the surviving question strong or moderate and every objection that
+   still decides your verdict is about the test (a rival that can satisfy WIN, a missing comparator, an unproven cost
+   or precision, a wrong selection rule), not the question (no cited result, derivation or unit-level record shows it
+   settled or unresolvable), fill `design`: "decision: <the field decision>; rival: <the decisive rival>; estimand:
+   <...>; contrast: <the arms and budget that could decide it>". Your verdict and objections stay as they are; the
+   prereg must answer each of them before its first review. Leave `design` empty when the revision changed the
+   question, when a cheap fact decides it (PARK), or when the question itself fails.
 
 On a value split between the gates, test the cited deciding result against this candidate's population,
 comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears
