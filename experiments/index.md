@@ -114,4 +114,5 @@
 - E-0112 · running · E-0112 — PARK check (CPU): admission upper bound of early / late GGA+PW state under continuous batching · extra admitted requests yes / no
 - E-0113 · done (build + smoke pass; 0.9 GPU-h) · E-0113 — engineering readiness: SnapKV-D / R-KV decode eviction + quantized retained KV, fp32 state, vLLM fake-quant runner, byte audit at PK's peak (no verdict) · build + smoke
 - E-0114 · dropped (review 4 blocker: SE of the new contrast unverified; round cap) · E-0114 — C-0165: calibrated evict+quantize (BreadthKV recipe) vs PK at 144.83 MB, fp32 state, 1086 MATH items · recipe verdict + curve direction read
-- E-0115 · queued · E-0115 — calibration + precision pilot (60 MATH train items x 4 samples; PK vs SnapKV-D b in {2,3,4,8}) for C-0165 · b_cal + SE bound
+- E-0115 · done (b_cal = 3; SE 0.59 pt, worst 1.01) · E-0115 — calibration + precision pilot (60 MATH train items x 4 samples; PK vs SnapKV-D b in {2,3,4,8}) for C-0165 · b_cal + SE bound
+- E-0116 · provisional (design route, redesign of E-0114 with E-0115 data) · E-0116 — C-0165: calibrated SnapKV-D b=3 vs PK at 144.83 MB, fp32 state, 1086 MATH items x 3 seeds · recipe verdict (boundary +2.05) + curve read

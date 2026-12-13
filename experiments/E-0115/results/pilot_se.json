@@ -1,0 +1,134 @@
+{
+ "b2": {
+  "n_items": 60,
+  "mean_diff_vs_PK": -0.07083333333333333,
+  "mean_diff_per_k": [
+   -0.08333333333333333,
+   -0.06666666666666667,
+   -0.06666666666666667,
+   -0.06666666666666667
+  ],
+  "discordance_rate_per_sample": 0.15416666666666667,
+  "frac_items_with_nonzero_mean_d": 0.2833333333333333,
+  "cross_sample_corr_of_item_diffs": {
+   "pairs": [
+    -0.047516797186908384,
+    0.1535086242800184,
+    0.2045678567977324,
+    0.1953396980949857,
+    0.26031256272556386,
+    0.07115903998939928
+   ],
+   "mean": 0.1395618307834652
+  },
+  "var_total_per_sample": 0.14914930555555556,
+  "var_within": 0.12916666666666668,
+  "var_item_means_of_4": 0.053160310734463284,
+  "var_between": 0.020868644067796614,
+  "icc": 0.13909155095316544,
+  "SE_3seed_mean_n1086": 0.0076721615121346405,
+  "SE_3seed_mean_n1086_naive_item_mean_var": 0.00941257467228512,
+  "SE_worst_case_3_seeds_repeat_one_sample_n1086": 0.011719138993271028,
+  "N": 1086,
+  "formula": "SE = sqrt((var_between + var_within/3)/N); worst = sqrt(var_total/N)"
+ },
+ "b3": {
+  "n_items": 60,
+  "mean_diff_vs_PK": 0.04583333333333333,
+  "mean_diff_per_k": [
+   0.08333333333333333,
+   0.06666666666666667,
+   0.03333333333333333,
+   0.0
+  ],
+  "discordance_rate_per_sample": 0.1125,
+  "frac_items_with_nonzero_mean_d": 0.3,
+  "cross_sample_corr_of_item_diffs": {
+   "pairs": [
+    -0.058884687143838516,
+    -0.12634885064132062,
+    0.1706640371965723,
+    0.14231681131994256,
+    0.0,
+    -0.1586435792425881
+   ],
+   "mean": -0.005149378085205394
+  },
+  "var_total_per_sample": 0.11039930555555556,
+  "var_within": 0.1125,
+  "var_item_means_of_4": 0.026465395480225987,
+  "var_between": 0.0,
+  "icc": 0.0,
+  "SE_3seed_mean_n1086": 0.005876256184028355,
+  "SE_3seed_mean_n1086_naive_item_mean_var": 0.007674633270596418,
+  "SE_worst_case_3_seeds_repeat_one_sample_n1086": 0.010082500637834326,
+  "N": 1086,
+  "formula": "SE = sqrt((var_between + var_within/3)/N); worst = sqrt(var_total/N)"
+ },
+ "b4": {
+  "n_items": 60,
+  "mean_diff_vs_PK": 0.029166666666666667,
+  "mean_diff_per_k": [
+   -0.016666666666666666,
+   0.05,
+   0.0,
+   0.08333333333333333
+  ],
+  "discordance_rate_per_sample": 0.14583333333333334,
+  "frac_items_with_nonzero_mean_d": 0.3333333333333333,
+  "cross_sample_corr_of_item_diffs": {
+   "pairs": [
+    0.15181428098392682,
+    0.0,
+    0.13992738907289762,
+    0.11029709933472641,
+    -0.29343319543197355,
+    -0.09853292781642932
+   ],
+   "mean": 0.0016787743571913306
+  },
+  "var_total_per_sample": 0.14498263888888888,
+  "var_within": 0.14583333333333334,
+  "var_item_means_of_4": 0.03621115819209039,
+  "var_between": 0.0,
+  "icc": 0.0,
+  "SE_3seed_mean_n1086": 0.006690411978433799,
+  "SE_3seed_mean_n1086_naive_item_mean_var": 0.008837715788191872,
+  "SE_worst_case_3_seeds_repeat_one_sample_n1086": 0.011554285313501259,
+  "N": 1086,
+  "formula": "SE = sqrt((var_between + var_within/3)/N); worst = sqrt(var_total/N)"
+ },
+ "b8": {
+  "n_items": 60,
+  "mean_diff_vs_PK": 0.004166666666666667,
+  "mean_diff_per_k": [
+   0.016666666666666666,
+   -0.03333333333333333,
+   -0.03333333333333333,
+   0.06666666666666667
+  ],
+  "discordance_rate_per_sample": 0.12916666666666668,
+  "frac_items_with_nonzero_mean_d": 0.23333333333333334,
+  "cross_sample_corr_of_item_diffs": {
+   "pairs": [
+    -0.18444419047205476,
+    0.4842673894188187,
+    -0.008086238682094493,
+    -0.010665491157310303,
+    0.18316668590938082,
+    -0.18984032523472377
+   ],
+   "mean": 0.045732971630336024
+  },
+  "var_total_per_sample": 0.12914930555555557,
+  "var_within": 0.1236111111111111,
+  "var_item_means_of_4": 0.037058615819209044,
+  "var_between": 0.006155838041431268,
+  "icc": 0.047437641723356065,
+  "SE_3seed_mean_n1086": 0.006603722772910009,
+  "SE_3seed_mean_n1086_naive_item_mean_var": 0.008489096002632352,
+  "SE_worst_case_3_seeds_repeat_one_sample_n1086": 0.010905136976769038,
+  "N": 1086,
+  "formula": "SE = sqrt((var_between + var_within/3)/N); worst = sqrt(var_total/N)"
+ }
+}
