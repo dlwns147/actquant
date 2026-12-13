@@ -1,0 +1,234 @@
+START 1797118917 163f1ef530de GPUS=6
++ cd /SSD/actquant_rloop/E-0111
++ python /SSD/actquant_rloop/E-0111/code/test111k.py
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [32,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [33,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [34,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [35,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [36,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [37,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [38,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [39,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [40,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [41,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [42,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [43,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [44,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [45,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [46,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [47,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [48,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [49,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [50,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [51,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [52,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [53,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [54,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [55,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [56,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [57,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [58,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [59,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [60,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [61,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [62,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [63,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [64,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [65,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [66,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [67,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [68,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [69,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [70,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [71,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [72,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [73,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [74,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [75,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [76,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [77,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [78,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [79,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [80,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [81,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [82,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [83,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [84,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [85,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [86,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [87,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [88,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [89,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [90,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [91,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [92,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [93,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [94,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [95,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [96,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [97,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [98,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [99,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [100,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [101,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [102,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [103,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [104,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [105,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [106,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [107,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [108,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [109,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [110,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [111,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [112,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [113,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [114,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [115,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [116,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [117,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [118,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [119,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [120,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [121,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [122,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [123,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [124,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [125,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [126,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [127,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [0,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [1,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [2,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [3,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [4,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [5,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [6,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [7,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [8,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [9,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [10,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [11,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [12,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [13,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [14,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [15,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [16,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [17,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [18,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [19,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [20,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [21,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [22,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [23,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [24,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [25,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [26,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [27,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [28,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [29,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [30,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/IndexKernel.cu:111: operator(): block: [0,0,0], thread: [31,0,0] Assertion `-sizes[i] <= index && index < sizes[i] && "index out of bounds"` failed.
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0111/code/test111k.py", line 57, in <module>
+    sl = torch.tensor([p_ + 1 for p_ in pos], dtype=torch.int32, device=dev)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 710 (CUDA_ERROR_ASSERT) from cuStreamSynchronize
+
+
++ echo KERNEL_FAIL
+KERNEL_FAIL
++ C='--contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json'
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- K3S5 K3S5
++ n=K3S5
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm K3S5 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/K3S5
++ tail -1 /SSD/actquant_rloop/E-0111/test_K3S5.log
+[run111] done K3S5 math: 2/2 13s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 24864, 'gdn_dec_rows': 50304, 'gdn_prefill_enc': 144, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- LS0 LS --lstar 0
++ n=LS0
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm LS --lstar 0 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/LS0
++ tail -1 /SSD/actquant_rloop/E-0111/test_LS0.log
+[run111] done LS math: 2/2 23s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 28, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 24864, 'gdn_dec_rows': 50304, 'gdn_prefill_enc': 144, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- K K
++ n=K
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm K --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/K
++ tail -1 /SSD/actquant_rloop/E-0111/test_K.log
+[run111] done K math: 2/2 8s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- LSinf LS --lstar 99999999
++ n=LSinf
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm LS --lstar 99999999 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/LSinf
++ tail -1 /SSD/actquant_rloop/E-0111/test_LSinf.log
+[run111] done LS math: 2/2 14s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- K2 K2
++ n=K2
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm K2 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/K2
++ tail -1 /SSD/actquant_rloop/E-0111/test_K2.log
+[run111] done K2 math: 2/2 8s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- PK0 PK --pkT 0,0,0
++ n=PK0
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm PK --pkT 0,0,0 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/PK0
++ tail -1 /SSD/actquant_rloop/E-0111/test_PK0.log
+[run111] done PK math: 2/2 8s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- K2S5 K2S5
++ n=K2S5
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm K2S5 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/K2S5
++ tail -1 /SSD/actquant_rloop/E-0111/test_K2S5.log
+[run111] done K2S5 math: 2/2 13s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 24864, 'gdn_dec_rows': 50304, 'gdn_prefill_enc': 144, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- LSP0 LSP --pkT 0,0,0 --lstar 0
++ n=LSP0
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm LSP --pkT 0,0,0 --lstar 0 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/LSP0
++ tail -1 /SSD/actquant_rloop/E-0111/test_LSP0.log
+[run111] done LSP math: 2/2 23s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 28, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 24864, 'gdn_dec_rows': 50304, 'gdn_prefill_enc': 144, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- LSmid LS --lstar 600
++ n=LSmid
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm LS --lstar 600 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/LSmid
++ tail -1 /SSD/actquant_rloop/E-0111/test_LSmid.log
+[run111] done LS math: 2/2 18s stats {'ls_switch_decode': 2, 'ls_switch_prefill': 1, 'ls_mixed_steps': 2, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 11472, 'gdn_dec_rows': 22896, 'gdn_prefill_enc': 24, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [112, 112, 0]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- PKmid PK --pkT 400,600,800
++ n=PKmid
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm PK --pkT 400,600,800 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/PKmid
++ tail -1 /SSD/actquant_rloop/E-0111/test_PKmid.log
+[run111] done PK math: 2/2 8s stats {'ls_switch_decode': 0, 'ls_switch_prefill': 0, 'ls_mixed_steps': 0, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 0, 'gdn_dec_rows': 0, 'gdn_prefill_enc': 0, 'gdn_prefill_rows': 0, 'rot': 0} kvcnt [80, 112, 48]
++ for t in "K3S5 K3S5" "LS0 LS --lstar 0" "K K" "LSinf LS --lstar 99999999" "K2 K2" "PK0 PK --pkT 0,0,0" "K2S5 K2S5" "LSP0 LSP --pkT 0,0,0 --lstar 0" "LSmid LS --lstar 600" "PKmid PK --pkT 400,600,800" "LSPmid LSP --pkT 400,500,800 --lstar 600"
++ set -- LSPmid LSP --pkT 400,500,800 --lstar 600
++ n=LSPmid
++ shift
++ python /SSD/actquant_rloop/E-0111/code/run111.py --arm LSP --pkT 400,500,800 --lstar 600 --contest math --sets math --bins 8-16 --k 0 --n 2 --cap 1024 --max-seqs 8 --util 0.5 --res /SSD/actquant_rloop/E-0111/code/reservation.json --out /SSD/actquant_rloop/E-0111/test/LSPmid
++ tail -1 /SSD/actquant_rloop/E-0111/test_LSPmid.log
+[run111] done LSP math: 2/2 18s stats {'ls_switch_decode': 2, 'ls_switch_prefill': 1, 'ls_mixed_steps': 2, 'attn_pre': 8336, 'attn_post': 8336, 'gdn_dec': 11472, 'gdn_dec_rows': 22896, 'gdn_prefill_enc': 24, 'gdn_prefill_rows': 28, 'rot': 0, 'prefill_steps': 6} kvcnt [80, 112, 48]
++ python /SSD/actquant_rloop/E-0111/code/cmp111.py /SSD/actquant_rloop/E-0111/test
+LS0 vs K3S5: n 2 identical True first divergence [None, None] (must be identical)
+LSinf vs K: n 2 identical True first divergence [None, None] (must be identical)
+PK0 vs K2: n 2 identical True first divergence [None, None] (must be identical)
+LSP0 vs K2S5: n 2 identical True first divergence [None, None] (must be identical)
+LSmid vs K: n 2 identical False first divergence [554, 578] 
+LSmid vs K3S5: n 2 identical False first divergence [21, 76] 
+PKmid vs K2: n 2 identical False first divergence [207, 254] 
+LSPmid vs PKmid: n 2 identical False first divergence [613, 651] 
+[cmp111] PASS
+EXIT 0 1797119410

@@ -1,0 +1,12 @@
+START 1797119097 163f1ef530de GPUS=7
+SMOKE K3S5 math rc 0
+SMOKE K3S5 ruler_8k rc 0
+SMOKE K2 math rc 0
+SMOKE K2 ruler_8k rc 0
+SMOKE PK math rc 0
+SMOKE PK ruler_8k rc 0
+SMOKE LS math rc 0
+SMOKE LS ruler_8k rc 0
+SMOKE LSP math rc 0
+SMOKE LSP ruler_8k rc 0
+EXIT 0 1797119459

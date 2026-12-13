@@ -1,0 +1,4 @@
+START 1797119047 163f1ef530de GPUS=7
+[test111k] counters got [121, 19, 7] expected [121, 19, 7] bitwise mismatches []
+[test111k] PASS
+EXIT 0 1797119072

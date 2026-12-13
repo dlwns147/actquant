@@ -1,0 +1,6 @@
+START 1797118990 163f1ef530de GPUS=7
+[test111k2] bits 8: prog vs accepted kernel differing elements 0 (elements changed by coding 6007334); accepted kernel vs fq_reference on one group: K 63 V 23 of 32768
+[test111k2] bits 4: prog vs accepted kernel differing elements 0 (elements changed by coding 8365846); accepted kernel vs fq_reference on one group: K 101 V 52 of 32768
+[test111k2] bits 2: prog vs accepted kernel differing elements 0 (elements changed by coding 8484923); accepted kernel vs fq_reference on one group: K 18 V 4 of 32768
+[test111k2] PASS
+EXIT 0 1797118996

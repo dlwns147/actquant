@@ -1,4 +1,4 @@
-status: ready          # exec_1 partial (LS 220 / 248 / 268 of 271 items), see ## exec_1
+status: ready          # exec_2 done (same-runner K, K3S5, LS all 271 items), see ## exec_2
 
 # Report {id}
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -67,3 +67,34 @@ Full tables, other pairs, uncut LS: results/gs15/analysis/analysis110.md / .json
 
 ### Cleanup
 - left: gs15 /SSD/actquant_rloop/E-0110 (code, triton / vllm_cache copies ~46 MB, prod / test rows). Pulled to results/gs15 (75 MB).
+
+## exec_2
+status (exec_2): **done, ready for PI read**. GPU use: K 1,292 s + K3S5 1,630 s + LS resumes 427 + 336 + 124 s = 3,809 s = 1.06 GPU-h (cap 4). All arms ran through run110 / vllm110 with identical settings (96 seqs, whole-prompt prefill, same 271 items, seeds, cap 16,384; 0 preemptions in LS). Rows: results/gs15/prod/{K,K3S5}_sr_{math,zebra}.jsonl, LS_b{100,125,150}_*.jsonl (now 271 / 271 each); analysis: results/gs15/analysis_sr/analysis110.{md,json} (code/analysis110b.py = analysis110 with same-runner rows + first-divergence distribution).
+
+### Same-runner result (memory re-read per budget, pooled score = MATH acc / Zebra cell acc over 271 items; paired bootstrap 95%)
+| M | arm | MATH (171) | Zebra (100) | pooled | LS - K3S5 pooled | LS - K pooled |
+|---|---|---|---|---|---|---|
+| 100 | K / K3S5 / LS | .269 / .415 / .421 | .019 / .189 / .309 | .177 / .332 / .380 | **+0.048 [+0.004, +0.092]** | +0.203 [+0.152, +0.254] |
+| 125 | K / K3S5 / LS | .368 / .456 / .480 | .179 / .419 / .498 | .299 / .442 / .486 | +0.044 [-0.004, +0.092] | +0.188 [+0.140, +0.239] |
+| 150 | K / K3S5 / LS | .462 / .456 / .515 | .400 / .429 / .538 | .439 / .446 / .523 | **+0.077 [+0.029, +0.125]** | +0.084 [+0.044, +0.125] |
+Per set LS - K3S5: MATH +0.006 [-0.047, +0.053] / +0.023 [-0.035, +0.082] / +0.058 [+0.000, +0.117]; Zebra +0.120 [+0.041, +0.200] / +0.079 [-0.001, +0.160] / +0.109 [+0.029, +0.192] (100 / 125 / 150 MB).
+- LS >= K3S5 at all three budgets, same sign as exec_1 (+0.041 / +0.060 / +0.085) but smaller at 100 / 125 MB (+0.048 / +0.044); the interval excludes 0 pooled at 100 and 150 MB only, not at 125 MB. The gain is mostly Zebra; MATH is within noise except possibly 150 MB.
+- K vs K3S5 same runner: K is far worse at 100 / 125 MB (reservation caps generation), equal at 150 MB (-0.007 [-0.055, +0.044]). LS - K at 150 MB is +0.084 [+0.044, +0.125], so LS also beats fp32 state at the same memory when the cap does not bind.
+- The memory truncation binds LS only at 100 MB (LS_uncut .450 vs LS .380); at 125 / 150 MB L(M) > cap 16,384.
+- PARK count unchanged in meaning: LS failures (not right) 170 / 143 / 132 of 271 = 63 / 53 / 49 %, vs K3S5 183 / 153 / 152 and K 224 / 191 / 153. Failures are nearly all caps (166 / 136 / 126), so the 6 % line is not the right yardstick on this A0 >= 4K set; LS fails LESS than K3S5 at every budget.
+
+### First divergence vs t* (LS vs K, same runner; items whose LS output passes the switch: 229 / 188 / 148)
+- Divergence BEFORE the switch: 137 / 99 / 64 items. Tokens are not run-to-run identical even with the same fp32 path before t*, because the two runs have different batch compositions (K finishes sooner, so batch sizes differ; bf16 / kernel numerics under seeded sampling). So "first divergence from K" is NOT a clean switch effect for these items. Identical to K throughout: 0 of those that pass the switch (5 / 8 / 12 of all 271, all ending before the switch).
+- Among items that stayed identical until the switch (92 / 89 / 84): first divergence minus switch index (tokens), quantiles min/10/25/50/75/90/max: 100 MB 32 .. 235 (median-area of the post-switch group within 32-235); 125 MB up to 487; 150 MB up to 298. Post-switch divergences within 100 tokens of t*: 32 / 38 / 43 % of passing items (100 / 125 / 150 MB), within 1,000 tokens: 40 / 47 / 57 %; i.e. every item that was still identical at t* diverges within ~500 tokens after the switch (switch codes perturb sampling almost immediately, as expected for lossy re-encoding of the state).
+- Full quantile line per budget is in analysis110.md (the 10-90 % range in the printed line mixes pre-switch divergences; read the post-switch group only).
+
+### Deviations / caveats
+- Window 2,400 s (not 2,000 s) for K / K3S5; both finished all 271 items. LS resumed in the same row files (tags b100 / b125 / b150), so LS rows come from two runs of the same code (first 220 / 248 / 268 items from exec_1 in a 96-seq batch, the rest alone-ish in small batches); same seeds, sampling is batch-numerics-sensitive, so rows are same-distribution, not identical to a one-run batch.
+- Pre-switch divergence (above) shows batch composition changes tokens; the same-runner contrast removes systematic runner differences (chunked prefill, 512 seqs, preemption) but not per-row numerical noise; the paired bootstrap covers sampling noise over items, not seeds-to-seeds replication (1 seed per item).
+- t* is on total length (as exec_1). Switch cost still not timed separately.
+
+### Calls
+- 2026-12-13 · exec_2 · vllm110 arms K / K3S5 (tag sr) and LS resume, analysis110b · experiments/E-0110/code/analysis110b.py, results/gs15, jobs.jsonl
+
+### Cleanup
+- left: gs15 /SSD/actquant_rloop/E-0110 (rows, logs; triton / vllm_cache ~46 MB), pulled to results/gs15. No GPU jobs running.

@@ -16,3 +16,13 @@
 {"run_id": "E-0110-prod-LS100", "event": "end", "status": "done", "rc": 0, "start": 1797115212, "end": 1797117246}
 {"run_id": "E-0110-prod-LS125", "event": "end", "status": "done", "rc": 0, "start": 1797115212, "end": 1797117246}
 {"run_id": "E-0110-prod-LS150", "event": "end", "status": "done", "rc": 0, "start": 1797115212, "end": 1797117247}
+{"run_id": "E-0110-sr-K", "event": "submitted", "pid": 1004350, "host": "163f1ef530de"}
+{"run_id": "E-0110-sr-K3S5", "event": "submitted", "pid": 1004370, "host": "163f1ef530de"}
+{"run_id": "E-0110-res-LS100", "event": "submitted", "pid": 1004518, "host": "163f1ef530de"}
+{"run_id": "E-0110-res-LS125", "event": "submitted", "pid": 1004538, "host": "163f1ef530de"}
+{"run_id": "E-0110-res-LS150", "event": "submitted", "pid": 1004688, "host": "163f1ef530de"}
+{"run_id": "E-0110-res-LS150", "event": "end", "status": "done", "rc": 0, "start": 1797118404, "end": 1797118559}
+{"run_id": "E-0110-res-LS125", "event": "end", "status": "done", "rc": 0, "start": 1797118404, "end": 1797118772}
+{"run_id": "E-0110-res-LS100", "event": "end", "status": "done", "rc": 0, "start": 1797118403, "end": 1797118862}
+{"run_id": "E-0110-sr-K", "event": "end", "status": "done", "rc": 0, "start": 1797118402, "end": 1797119725}
+{"run_id": "E-0110-sr-K3S5", "event": "end", "status": "done", "rc": 0, "start": 1797118403, "end": 1797120064}

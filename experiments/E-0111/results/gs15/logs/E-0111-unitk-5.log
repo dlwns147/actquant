@@ -1,0 +1,38 @@
+START 1797119034 163f1ef530de GPUS=7
+triton.compiler.errors.CompilationError: at 4:23:
+def _fq_group(Kc, Vc, BT, r, g, h, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, BITS: tl.constexpr, G: tl.constexpr, D: tl.constexpr):
+    qmax = (2 ** BITS - 1) * 1.0
+    t = g * G + tl.arange(0, G)
+    blk = tl.load(BT + r.to(tl.int64) * bt_stride + t // BS).to(tl.int64)
+                       ^
+AttributeError("'int' object has no attribute 'to'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0111/code/test111k.py", line 65, in <module>
+    for gi in range(s // G - 1): ref_code(r, gi, bits(sn))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0111/code/test111k.py", line 35, in ref_code
+    _ref1[(NKV,)](RK, RV, bt, r, gidx, bt.stride(0), BS, RK.stride(0), RK.stride(1), RK.stride(2), RV.stride(0), RV.stride(1), RV.stride(2),
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py", line 374, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py", line 757, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/triton/runtime/jit.py", line 902, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/triton/compiler/compiler.py", line 307, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/venvs/vllm/lib/python3.12/site-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 3:4:
+def _ref1(Kc, Vc, BT, r, g, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, BITS: triton.language.constexpr, G: triton.language.constexpr, D: triton.language.constexpr):
+    h = triton.language.program_id(0)
+    _fq_group(Kc, Vc, BT, r, g, h, bt_stride, BS, sKb, sKt, sKh, sVb, sVt, sVh, BITS, G, D)
+    ^
+EXIT 1 1797119040

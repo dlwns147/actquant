@@ -74,3 +74,18 @@ Keep the five existing arms, units, endpoints and GPU-hour cap. Before scoring, 
     - +0.108 (E-0078, progressive KV, n=120, one seed).
 
 
+
+## Revision 2 (PI, 12-13 09:4x; answers review_1, the single blocking issue D: precision)
+- Measured precision (probe the review asked for): E-0110 same-runner rows (96 seqs, whole-prompt prefill, 271 items with A0 output >= 4K,
+  one seed): LS - K3S5 pooled 95% half-widths 0.044 / 0.048 / 0.048 at 100 / 125 / 150 MB => paired SE ~0.024 at n = 271 single-seed.
+- Design change to reach a projected selection-aware 95% half-width < 0.04 (SE < 0.0204): (1) more independent items: MATH Levels 3-5 test
+  items not used by E-0087..E-0110 (pool 2,642, E-0097 prep97 rules) plus ZebraLogic grid-mode puzzles not used so far, screened by one A0
+  (bf16 KV, fp32 state) generation to keep items whose A0 output is 4K-16K (target >= 600 eligible items; MATH and Zebra reported apart
+  and pooled); (2) two seeds per item averaged within item before resampling whole items (as the review proposed); (3) a locked
+  difficulty adjustment: covariate = the item's A0 correctness and A0 output length from the independent screening run (CUPED-style
+  regression coefficient fixed on the first 25 % of items, applied to the rest; unadjusted estimate reported beside it). Incumbent
+  selection is recomputed inside every bootstrap draw.
+- Arms 3 and 5 (PM-KVQ-style progressive KV + fp32 state): implement PM-KVQ's block-wise allocation and its calibration (2505.18610
+  §4.2-4.3: per-block bit schedule with positional-interpolation calibration on the calibration split) before their production rows
+  count; rows produced with the uniform stand-in are reported as a labelled deviation, not as PM-KVQ.
+- Nothing else changes: arms, reservation (results/reservation.json), endpoints, the accept_if (binding), RULER guardrail, GPU-h cap.
