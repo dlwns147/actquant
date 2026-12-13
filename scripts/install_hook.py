@@ -79,8 +79,25 @@ def cron(undo=False, quiet=False):
         print(("removed" if undo else "installed") + " cron wake (every 15 min: scripts/wake.py tick)")
 
 
-def no_push(path: Path) -> None:
+def global_channel(path: Path) -> None:
+    """The idle alert ("Claude is waiting for your input", 60 s after a turn ends) reads preferredNotifChannel from the
+    global config ~/.claude.json, not settings.json (12-13: every hourly turn end of every session reached the PC and
+    phone apps). Questions and permission prompts are a separate push and stay on."""
+    try:
+        d = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        if d.get("preferredNotifChannel") != "notifications_disabled":
+            d["preferredNotifChannel"] = "notifications_disabled"
+            t = path.with_name(path.name + ".rloop_tmp")
+            t.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+            os.replace(t, path)
+    except (OSError, ValueError):
+        pass
+
+
+def no_push(path: Path, glob_cfg: Path = None) -> None:
     """Agent push and input-needed notifications off: many unattended sessions on one account would notify the user on every end."""
+    if glob_cfg is not None:
+        global_channel(glob_cfg)
     try:
         s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
         want = {"agentPushNotifEnabled": False, "inputNeededNotifEnabled": False,   # mobile / app pushes
@@ -101,6 +118,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ssh-only", action="store_true")
     ap.add_argument("--ssh-dir", default=str(Path.home() / ".ssh"))
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--global-config", default=str(Path.home() / ".claude.json"))
     ap.add_argument("--no-cron", action="store_true")
     ap.add_argument("--cron-only", action="store_true", help="the hook runs this at each session start (idempotent)")
     a = ap.parse_args(argv)
@@ -114,8 +132,10 @@ def main(argv=None) -> int:
         cron(a.uninstall, a.quiet)
     p = Path(a.settings).expanduser()
     if a.no_push_only:
-        no_push(p)
+        no_push(p, Path(a.global_config).expanduser())
         return 0
+    if not a.uninstall:
+        no_push(p, Path(a.global_config).expanduser())
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
     groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
     mine = lambda h: "kit-hook.sh" in h.get("command", "")
