@@ -1,0 +1,8 @@
+START 1797195602 163f1ef530de GPUS=7
+rc 0 PK solo
+rc 0 ALL32 solo
+rc 0 PK second
+rc 0 ALL32 second
+rc 0 PK later
+rc 0 ALL32 later
+EXIT 0 1797195794

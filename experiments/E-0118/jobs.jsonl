@@ -191,3 +191,25 @@ GPU 7 has a process
 {"run_id": "E-0118-p3d-g5", "event": "submitted", "pid": 1102698, "host": "163f1ef530de", "gpu": 5}
 {"run_id": "E-0118-p3d-g1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T06:08:29+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "E118_S32_SKIPINIT=1 E118_S32_ROWS=368 python -u code/run118.py --items items/pilot118.json --out pilot3 --max-seqs 96 --util 0.85 --arm SPK --util 0.78 --sched-arm PK --s32 plans/plan_ALL32.pt --mb 128 --k 1 --tag ALL32m128k1; E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot3 --max-seqs 96 --util 0.85 --arm SPK --util 0.78 --sched-arm PK --s32 plans/plan_ALL32f.pt --mb 128 --k 1 --tag ALL32fm128k1", "status": "running"}
 {"run_id": "E-0118-p3d-g1", "event": "submitted", "pid": 1102718, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p3-g1", "event": "end", "status": "done", "rc": 0, "start": 1797194872, "end": 1797194899}
+{"run_id": "E-0118-p3-g0", "event": "end", "status": "done", "rc": 0, "start": 1797194852, "end": 1797194899}
+{"run_id": "E-0118-p3-g2", "event": "end", "status": "done", "rc": 0, "start": 1797194893, "end": 1797194918}
+{"run_id": "E-0118-p3-g4", "event": "end", "status": "done", "rc": 0, "start": 1797194913, "end": 1797194938}
+{"run_id": "E-0118-p3b-g0", "event": "end", "status": "done", "rc": 0, "start": 1797194992, "end": 1797195021}
+{"run_id": "E-0118-p3-oracle16", "event": "end", "status": "done", "rc": 0, "start": 1797194937, "end": 1797195024}
+{"run_id": "E-0118-p3b-g1", "event": "end", "status": "done", "rc": 0, "start": 1797195008, "end": 1797195036}
+{"run_id": "E-0118-p3b-g2", "event": "end", "status": "done", "rc": 0, "start": 1797195023, "end": 1797195051}
+{"run_id": "E-0118-p3b-g4", "event": "end", "status": "done", "rc": 0, "start": 1797195039, "end": 1797195068}
+{"run_id": "E-0118-p3-diag505c", "event": "end", "status": "done", "rc": 0, "start": 1797195394, "end": 1797195593}
+{"run_id": "E-0118-p3-diag505d", "event": "end", "status": "done", "rc": 0, "start": 1797195602, "end": 1797195794}
+{"run_id": "E-0118-p3c-g2", "event": "end", "status": "done", "rc": 0, "start": 1797195229, "end": 1797196028}
+{"run_id": "E-0118-p3c-g4", "event": "end", "status": "done", "rc": 0, "start": 1797195242, "end": 1797196037}
+{"run_id": "E-0118-p3c-g0", "event": "end", "status": "done", "rc": 0, "start": 1797195205, "end": 1797196048}
+{"run_id": "E-0118-p3c-g5", "event": "end", "status": "done", "rc": 0, "start": 1797195254, "end": 1797196069}
+{"run_id": "E-0118-p3c-g1", "event": "end", "status": "done", "rc": 0, "start": 1797195217, "end": 1797196070}
+{"run_id": "E-0118-p3d-g5", "event": "end", "status": "done", "rc": 0, "start": 1797196109, "end": 1797198279}
+{"run_id": "E-0118-p3d-g2", "event": "end", "status": "done", "rc": 0, "start": 1797196049, "end": 1797198410}
+{"run_id": "E-0118-p3d-g0", "event": "end", "status": "done", "rc": 0, "start": 1797196049, "end": 1797198528}
+{"run_id": "E-0118-p3d-g4", "event": "end", "status": "done", "rc": 0, "start": 1797196048, "end": 1797198539}
+{"run_id": "E-0118-p3d-g1", "event": "end", "status": "done", "rc": 0, "start": 1797196110, "end": 1797198541}
+{"run_id": "E-0118-p3d-g7", "event": "end", "status": "done", "rc": 0, "start": 1797195953, "end": 1797199154}
