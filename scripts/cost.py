@@ -53,8 +53,12 @@ def role_of(rel: Path) -> str:
     return f"other:{rel.parts[0]}"
 
 
-def receipts(root: Path, cut: float):
-    """Yield (role, claude $, codex (fresh, cached, output)) per receipt changed after cut."""
+def receipts(root: Path, cut: float, sids: set | None = None):
+    """Yield (role, claude $, codex (fresh, cached, output)) per receipt changed after cut; collect the Claude
+    session ids of the receipts into sids (their transcripts are not the PI's). A `claude -p --resume` call reports
+    the session's running total, so a session's receipts count by increments (12-14: a repair thread of six receipts
+    summed to $9.47 against $2.30 spent)."""
+    by_sid = {}
     for dp, dns, fns in os.walk(root):
         dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")]
         for fn in fns:
@@ -79,6 +83,9 @@ def receipts(root: Path, cut: float):
             if '"total_cost_usd"' not in text and '"turn.completed"' not in text:
                 continue
             usd, fresh, cached, out = 0.0, 0, 0, 0
+            found = re.findall(r'"session_id":\s*"([0-9a-f-]{36})"', text) if '"total_cost_usd"' in text else []
+            if sids is not None:
+                sids.update(found)
             for ln in text.splitlines() if fn.endswith(".jsonl") else [text]:
                 try:
                     x = json.loads(ln)
@@ -92,8 +99,17 @@ def receipts(root: Path, cut: float):
                     u = x.get("usage") or {}
                     i, c = int(u.get("input_tokens", 0)), int(u.get("cached_input_tokens", 0))
                     fresh, cached, out = fresh + i - c, cached + c, out + int(u.get("output_tokens", 0))
+            role = role_of(f.relative_to(root))
+            if usd and found:
+                by_sid.setdefault(found[-1], []).append((usd, role))
+                usd = 0.0
             if usd or fresh or cached or out:
-                yield role_of(f.relative_to(root)), usd, (fresh, cached, out)
+                yield role, usd, (fresh, cached, out)
+    for runs in by_sid.values():
+        prev = 0.0
+        for usd, role in sorted(runs):
+            yield role, usd - prev, (0, 0, 0)
+            prev = usd
 
 
 def family(model: str) -> str:
@@ -122,8 +138,10 @@ def session_dirs(root: Path) -> list[Path]:
     return [base / re.sub(r"[^A-Za-z0-9]", "-", c) for c in sorted(cwds)]
 
 
-def pi_spend(root: Path, cut: float) -> float:
-    """$ of the interactive (PI) sessions' own messages after cut; each message id counted once."""
+def pi_spend(root: Path, cut: float, skip: set = frozenset()) -> float:
+    """$ of the interactive (PI) sessions' own messages after cut; each message id counted once. `claude -p` calls
+    started at the root write their transcripts into the same folder: the sessions in skip (ids from the receipts)
+    are left out, as receipts count them (12-14: rloop's "PI" was 42% executor calls counted twice)."""
     seen, usd = set(), 0.0
     for d in session_dirs(root):
         for f in glob.glob(str(d / "**" / "*.jsonl"), recursive=True):
@@ -143,7 +161,7 @@ def pi_spend(root: Path, cut: float) -> float:
                 except (ValueError, KeyError, TypeError, AttributeError):
                     continue
                 mid = m.get("id") or x.get("uuid")
-                if ts < cut or mid in seen or not isinstance(m.get("usage"), dict):
+                if ts < cut or mid in seen or not isinstance(m.get("usage"), dict) or x.get("sessionId") in skip:
                     continue
                 seen.add(mid)
                 usd += price(m.get("model", ""), m["usage"])
@@ -183,15 +201,15 @@ def dated(path: Path, cut: float) -> int:
 
 def measure(root: Path, hours: float) -> dict:
     cut = time.time() - hours * 3600
-    claude, fresh, cached, out = {}, {}, 0, 0
-    for role, usd, (fr, ca, ou) in receipts(root, cut):
+    claude, fresh, cached, out, sids = {}, {}, 0, 0, set()
+    for role, usd, (fr, ca, ou) in receipts(root, cut, sids):
         if usd:
             claude[role] = claude.get(role, 0) + usd
         if fr or ou:
             fresh[role] = fresh.get(role, 0) + fr + ou
         cached += ca
     return {"t": dt.datetime.now().isoformat(timespec="minutes"), "hours": hours,
-            "claude_usd": {k: round(v, 2) for k, v in claude.items()}, "pi_usd": round(pi_spend(root, cut), 2),
+            "claude_usd": {k: round(v, 2) for k, v in claude.items()}, "pi_usd": round(pi_spend(root, cut, sids), 2),
             "codex_fresh": fresh, "codex_cached": cached}
 
 

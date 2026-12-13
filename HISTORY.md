@@ -1,6 +1,6 @@
 # rloop — history
 
-Updated 2026-12-14 03:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-14 05:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 120 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 176 · measured GPU-h 721.5 · claims 165 · graveyard 171 · open decisions 42
 
@@ -132,7 +132,7 @@ Experiments 120 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acce
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0120](experiments/E-0120/) | E-0120 — PARK check (breadth K2): does a KV-read error written into t… |  |  | – | – | – | – | – | 11 |
 | [E-0119](experiments/E-0119/) | E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state c… |  |  | – | – | – | – | – | 13 |
-| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (… |  | small (cap per item from the formula into run111b reservation; PK + SnapKV-D fallback = vllm111 PK path + vllm113 eviction hook, copied) | – | – | – | – | – | 40 |
+| [E-0118](experiments/E-0118/) | E-0118 — does the KV-vs-state trade-off reverse across memory caps? (… |  | small (cap per item from the formula into run111b reservation; PK + SnapKV-D fallback = vllm111 PK path + vllm113 eviction hook, copied) | – | – | – | – | – | 47 |
 | [E-0117](experiments/E-0117/) | E-0117 — PARK feasibility check (no verdict): does a joint (state hea… |  |  | – | – | – | – | – | 28 (28 running) |
 | [E-0116](experiments/E-0116/) | E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated ev… | item-clustered paired difference in within-16,384-token cor… | new (E-0113 eviction runner, byte audit) | ✓ | – | – | – | – | 9 |
 | [E-0115](experiments/E-0115/) | E-0115 — calibration + precision pilot for the evict+quantize vs PK q… |  |  | – | – | – | – | – | 5 (5 running) |
