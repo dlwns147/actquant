@@ -24,6 +24,9 @@ arm (a win, a loss) with their signals -->
 ## Deviations from the prereg
 <!-- each: what, registered, ran, does it change what the win / kill rows compare -->
 
+## Audit findings
+<!-- - Audit N finding k: rerun | corrected estimate <old -> new> | scope narrowed <how> | caveat | rejected — why -->
+
 ## Problems / what a fix round needs
 
 ## Cleanup

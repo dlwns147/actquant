@@ -1,6 +1,6 @@
 # Re-gate of a revised candidate
 
-You judged this candidate earlier in this conversation. `candidate.md` in this folder is its revision: the new
+You judged this candidate earlier in this conversation, or, if it is new to you, judge it as in your first gate call. `candidate.md` in this folder is its revision: the new
 `## K<n>` section and what changed, with the reason it answers. Judge the revision, not your earlier verdict:
 
 1. Does the change remove the reason you gave (quote your earlier reason and the clause of the revision that answers
@@ -25,11 +25,10 @@ You judged this candidate earlier in this conversation. `candidate.md` in this f
    prereg must answer each of them before its first review. Leave `design` empty when the revision changed the
    question, when a cheap fact decides it (PARK), or when the question itself fails.
 
-On a value split, the gate that rates it incremental or superficial answers the other gate's named field decision and
-its evidence directly (quote both): show why that decision is not changed by either outcome, or that a cited result
-already settles it on these units; if you cannot, rate it moderate and keep your design objections as they are (PARK
-on the fact that would decide). On a value split between the gates, test the cited deciding result against this candidate's population,
-comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears
-value; unresolved stays PARK. Design objections keep their own verdict.
+On a value split between the gates, the gate that rates it incremental or superficial answers the other gate's named
+field decision and its evidence directly (quote both), testing the cited deciding result against this candidate's
+population, comparator, cost and outcome: a shown duplicate, or a decision neither outcome changes, retires it
+(`repair: settled`); if you cannot show either, rate it moderate (value cleared); unresolved stays PARK on the fact
+that would decide. Design objections keep their own verdict.
 Answer every objection in `objections.md` when it is there, not only yours. Be as strict as on a new candidate: judging it again in this conversation is no reason to pass it. End with the gate
 block in the same format as before, one row for this candidate, then a ```searches block for papers not yet filed.

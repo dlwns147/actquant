@@ -18,12 +18,15 @@ constraint (each factor the design varies), and read more than the score: the ge
 failure types, real examples) and the model's signals (logits, margins, probabilities) wherever the run can record
 them. A claim holds only where the breakdown supports it; say where it fails.
 
-**First write.** Fill every line of the form except `Where` (the PI assigns GPUs). Before anything else, state the
+**First write.** Fill every design line of the form; leave `Where` (the PI assigns GPUs), the claim link and the
+approval markers (`Reviewed`, `Fix-checked`) to the PI. Keep any `Design route` and `accept_if` text verbatim. When
+score.py cannot express the decision rule, name the locked analyzer in `Verdict of record`. Before anything else, state the
 `Sample size` line from the records (the paired SD of the difference or the binomial SD at `Units per arm`, read from
 unit-level rows, with the file) and check that the smallest detectable difference is below the gap between the win and
 kill thresholds; if the records cannot give it, do not guess a bound: name the probe that measures it on development
 units (`Probes needed` line), and the PI runs it before review 1. Fill the decision table (every outcome region ->
-its action; if every reachable outcome leads to the same action, say so and stop: the prereg should not run). Quote
+its action; if every reachable outcome leads to the same action, unless the measurement itself is a required deliverable, say
+so and stop: the prereg should not run). Quote
 every open gate objection under `Gate objections` with the body clause or measurement that answers it. Use the
 smallest decisive design with a standard test; no fallback branches.
 

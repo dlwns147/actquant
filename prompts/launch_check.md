@@ -1,7 +1,8 @@
 # Pre-launch check of {E}: does the code compute what the prereg registered?
 
 You check, read-only, before the full run is launched. Files here: `prereg.md` (locked), `code/`, `results/smoke/`
-(smoke outputs, per_unit.jsonl, smoke.md with the sanity test and a known-answer contrast), `scripts/score.py`. You
+(smoke outputs, per_unit.jsonl, smoke.md with the sanity test and a known-answer contrast), `scripts/score.py`,
+`CHARTER.md` (its section 3b suite). You
 cannot run code.
 
 Start from `results/smoke/manifest.md` (where each quantity is computed): verify every entry rather than trust it,
@@ -17,8 +18,11 @@ bytes against the budget); an unmatched arm is a local variant and must be named
 When the prereg's `Runs on` names a target, check in the smoke rows and logs that the run actually executed there
 (the runtime's own report, not a config flag or a fallback path such as a simulator); anything else is a discrepancy.
 
-Check that `prereg.md` has a `- Fix-checked: fixcheck_N` line, or a `- Reviewed: review_N` line whose review ended
-`ok_to_lock: true`; neither is a discrepancy (`fix: run the fix check`).
+Check that `prereg.md` has a `- Reviewed: review_N` or `- Fix-checked: fixcheck_N` line (the lock guard has checked
+that the named file passed); neither is a discrepancy (`fix: run the fix check`).
+
+Check that smoke.md runs the prereg's decision cases through `code/finalize.sh` and score.py with expected = actual
+decision for each; a missing case is a discrepancy.
 
 Check the reference match in smoke.md: every arm has its reference row, and input tokens, model revision, precision,
 stored bytes, scorer output and runtime agree (or the difference is the registered one). Check the prereg's `Suite:`

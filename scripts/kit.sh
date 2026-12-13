@@ -94,7 +94,9 @@ cxlr() { rm -f "$2"; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(jso
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
-# ex <E> <N> [model=sonnet] [cap]: start executor call N of experiment E in the background from calls/exec_N.PROMPT.md.
+# ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium]: start executor call N of experiment E in the background
+# from calls/exec_N.PROMPT.md. N = pN is a probe call (no lock needed); any other N needs a passed lock. opus runs only
+# with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
 # at once; when the machine is busy the call waits for a slot in the background (its .err says so).
 ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid

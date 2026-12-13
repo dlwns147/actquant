@@ -1,7 +1,9 @@
 # Opposing review of a prereg before it is locked
 
 You are the opposing reviewer. Files here: `experiments/{E}/prereg.md`, `experiments/{E}/code/` (may be empty),
-`CHARTER.md`, `process/theses.md`, `experiments/index.md`. You cannot run code. Read only the files in this folder.
+`CHARTER.md`, `process/theses.md`, `process/frontier.md`, `experiments/index.md`, and when present `related.md` and
+`experiments/{E}/results/probes/`. You cannot run code. Read only the files in this folder and the papers you search
+for on the web.
 
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
@@ -25,16 +27,15 @@ that the hypothesis or the thresholds rest on), check how it was produced as far
 registered procedure, an audit); a premise nothing establishes is a D issue whose fix is to test it, not to assume it.
 A later round (`review_N`, N > 1, with `prereg.prev.md` in the folder): review what changed since the previous round
 and what it changes downstream; re-derive every formula, sign and threshold the change introduced (including those a
-reviewer proposed) — a fix can be wrong.
+reviewer proposed) — a fix can be wrong; do not re-check the agreement of prose and rows that round 1 already
+settled.
 
 In round 1, give all your counterexamples at once as cases (input -> registered outcome -> what it should be),
 covering overlap of outcomes, disagreement between seeds / arms, missing data and the margin boundary where they
-apply; later rounds check only predicates and actions that changed, not the agreement of prose and rows that
-round 1 already settled.
+apply.
 In round 1, also check the facts the whole design rests on (eligible units exist, the equal-cost trade is
 non-empty, the compared methods pick different configurations, the precision / kernel / peak is attainable): settle
-each from the records or flag it as a `probe` now, never in a later round (12-09: a design went six rounds before
-finding its equal-cost tier had no trade).
+each from the records or flag it as a `probe` now, never in a later round.
 Also in round 1, test the setup: quote the source paper's evaluation setting and CHARTER 3b; give one plausible way
 the chosen tasks, subset, proxy, generation cap, matched budget or baseline recipe could reverse the decision, and
 settle it from existing rows or name the cheapest probe; state the independent eligible units, attainable precision
@@ -47,6 +48,8 @@ intervention changed since the gate, search the closest recent work yourself.
 A prereg marked `- Design route:` carries the value gates' open objections under `Gate objections`, each with its
 correction: check every one against the body (does the rival still satisfy WIN, is the comparator there, is the cost
 shown); one left open, or a correction that changed the gated question, is blocking.
+For a prereg that serves a milestone blocker, check which milestone decision each outcome changes; none is a V issue
+whose fix is a redesign.
 
 **Related work (you own it before the lock).** Using `related.md`, `process/frontier.md` and the papers themselves
 (search and open the cited table and its setup passage): is the `Strongest comparator` the strongest published
@@ -79,10 +82,7 @@ Find what would make this run unable to decide, or decide wrongly:
 - the result would be read from an average: no `Breakdown` factors where a win could come from one task, model or
   setting, or no `Recorded` outputs / signals the claim's mechanism depends on.
 
-Criticize hard; just do not spend issues on the easy ones: more seeds, samples or units, a larger model, "more
-analysis", robustness, generality or wording points that no outcome of this run depends on, or a baseline that does
-not stand for a named rival account (a matched rival that could explain a win is a real issue). Size is
-an issue only when the registered precision cannot separate the win and kill thresholds at all; then say so with
+Size is an issue only when the registered precision cannot separate the win and kill thresholds at all; then say so with
 the number, and the fix is a different design (a paired or more direct estimand, a better-matched rival, a sharper
 prediction) or narrowing the claim — not scaling the same test.
 
@@ -92,7 +92,7 @@ inputs included); when a cheap measurement would settle whether it is reachable,
 constructed case with no such path (a file swapped mid-run by someone, a value the procedure cannot produce) is not
 an issue. Process markers, provenance plumbing and wording are not review issues.
 **Prefer the simpler fix.** When removing a rule, branch, stage or secondary arm closes the issue, give that fix,
-not an added rule: each added rule is the next round's issue (subset 12-11: 24 fix-check conflicts were created by fixes).
+not an added rule: each added rule is the next round's issue.
 If the design is too elaborate to decide reliably, group the related complexity findings into one issue and name the
 smallest decisive design to keep; still report every independent blocker in round 1. An author rebuttal settles an issue
 only when it answers the stated flip with evidence that applies to the registered units and setup; confirm or reopen

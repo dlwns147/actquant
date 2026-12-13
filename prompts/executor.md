@@ -14,9 +14,11 @@ failure types, real examples) and the model's signals (logits, margins, probabil
 them. A claim holds only where the breakdown supports it; say where it fails.
 
 ## Rules
-**Probe call** (the call id is `pN`; there is no lock and no full run): rules 0 and 7 and the prereg's budget do not
-apply; use the brief's development units, resources and cap. Measure only the fact the brief names, with the least code; write `results/probes/pN.md` (the fact, the number, how it was measured);
-never run evaluation units or report a result on the question. End `pN.md` with `status: probed` (or `failed` and why).
+**Probe call** (the call id is `pN`; there is no lock and no full run): rules 0, 7 and 8 (report.md, smoke,
+launcher, finalize, `ready`) and the prereg's budget do not apply; stay within the brief's development units,
+resources and cap. Measure only the fact the brief names, with the least code; write `results/probes/pN.md` (the fact,
+the number, how it was measured, and a "Cleanup" list as in rule 13); never run evaluation units or report a result on
+the question. End `pN.md` with `status: probed` (or `failed` and why).
 0. **First**, if `experiments/{E}/report.md` does not exist, copy `templates/report.md` there (`status: running`);
    if it exists (a later call), continue it. Update it at every milestone. A turn or budget limit can end you at any point; the report on disk is all the PI gets.
 1. **Never edit `prereg.md` or `prereg.lock`** (the lock is the prereg's sha256). If the prereg cannot run as written,
@@ -25,7 +27,7 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    code to change; list every changed file outside it. Never edit the kit (PROCESS.md, prompts/, scripts/, hooks/).
 3. A launched job runs from files nobody edits while it runs: a repair goes into new files (a new script or a
    copied code dir) used only by jobs launched after it; never edit a script, config or queue a running job reads
-   (12-09: in-run edits killed three chains). Before starting on a GPU, check with `watch.py --lanes` that it is ours
+   (an in-run edit corrupts the running job). Before starting on a GPU, check with `watch.py --lanes` that it is ours
    and idle.
 3a. Read only the prereg, the files it names and the code you change. Write each step as a script in `code/` and run
    it once. Send long output to files under `results/` and read only the parts you need.
@@ -43,7 +45,8 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    `bash -c 's=$(date +%s); echo "START $s $(hostname) GPUS=$CUDA_VISIBLE_DEVICES"; <cmd>; rc=$?; e=$(date +%s); echo "EXIT $rc $e"; echo "{\"run_id\": \"<run_id>\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> <abs path>/experiments/{E}/jobs.jsonl; exit $rc' > <log> 2>&1`
    (in an sbatch script: the same lines around the command). A job on a server that cannot see the project folder
    leaves only the log stamps; the PI adds its line at the check.
-7. **Smoke first** (one foreground command runs the sanity case, the production-scored units and the decision cases
+7. **Smoke first**, after writing `code/launch.sh` and `code/finalize.sh` (rule 8): the smoke runs the decision cases
+   through that finalize.sh (one foreground command runs the sanity case, the production-scored units and the decision cases
    and saves every output; on failure report the first failed step, expected vs actual, exit code and evidence path).
    Write `results/smoke/manifest.md`: for each registered quantity and win / kill row, the file:line of the function
    that computes it, the scorer, units, split and the smoke rows that carry it; the launch commands and the loaded
@@ -71,15 +74,13 @@ never run evaluation units or report a result on the question. End `pN.md` with 
    foreground (`while ! grep -q '^EXIT' <log>; do sleep 60; done` under `timeout 600`, repeated), then check it.
    Wait with that one blocking loop, never with repeated short looks at the same log (each look is a paid turn); after
    it, read only the end lines and the smoke files.
-   Nothing re-invokes you; the PI starts a new executor call to continue after the smoke.
-8. **Hand over for the pre-launch check, then stop.** Write `code/launch.sh` (launches exactly the registered arms /
+8. **Hand over for the pre-launch check, then stop.** `code/launch.sh` (launches exactly the registered arms /
    seeds / shards, never more, as separate detached jobs with their jobs.jsonl lines, rules 4-6) and `code/finalize.sh`
    (turns the raw outputs into the complete per_unit.jsonl and, when it succeeds, writes `results/finalize.done`
-   listing the run ids it used); set report.md `status: ready` with the code hash, and end. The PI has the code
-   checked against the prereg and launches it (or starts a fix round). Exception: a full run under ~10 minutes may
-   run in the foreground right after the smoke: then run finalize.sh and `python scripts/score.py experiments/{E}
-   --out experiments/{E}/verdict.json` and set `status: done` (the audit checks it). A brief that says "launch after
-   the check passed" means: run `bash code/launch.sh` as it is, check each job started, set `status: running` with
+   listing the run ids it used) are written before the smoke (rule 7); check that both are the smoked versions (the
+   code hash in smoke.md), set report.md `status: ready` with the code hash, and end. The PI has the code
+   checked against the prereg and launches it (or starts a fix round). A brief that says "launch after
+   the check passed" means: run `bash experiments/{E}/code/launch.sh` as it is, check each job started, set `status: running` with
    the run ids, and end.
 9. Large artifacts (checkpoints > 1 GB) never under the project root: use the asset folder named in the site rules.
 10. Use the prereg's units, arms, seeds and budget exactly. Facts only; no interpretation.

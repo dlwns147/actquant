@@ -14,14 +14,22 @@ outputs and signals show; which intervals were recomputed and which only inspect
 - baseline matched; rival as registered:
 - every run in jobs.jsonl has an exit record matching its log / sacct:
 - prereg.lock matches prereg.md:
+- citations the prereg relies on exist with that title:
+- runs on the registered target (`Runs on`; runtime evidence):
+- the full run used the smoked code (smoke.md hash):
+- deviations from the prereg that could change what the rows compare:
+- figures under results/ match the numbers:
+
+## Could not check
+<!-- each decisive check not done, and what it would change -->
 
 ```audit
 pass: true            # false if any blocking issue
-verdict: promote      # your recomputed promote | kill | hold | unscorable (say why)
+verdict: promote      # your recomputed promote | kill | hold | invalid | unscorable (say why)
 interval: ""
 full_run_verified: true   # false if the decision's full-run rows were not in the files (then pass: false)
-scope: ""
-published: []    # - {ref: "paper table/row", published: x, ours: y, diff: "d ± u", status: within | outside | not comparable, note: ""}        # the narrowest claim the evidence supports; the close records the claim at this scope
+scope: ""             # the narrowest claim the evidence supports; the close records the claim at this scope
+published: []    # - {ref: "paper table/row", published: x, ours: y, diff: "d ± u", status: within | outside | not comparable, note: ""}
 blocking: []      # - {class: D, flip: "promote -> hold", bound: "...", finding: "...", fix: "..."}
 nonblocking: []   # same fields; 0-3 findings in all (none is valid when every check supports the verdict)
 ```

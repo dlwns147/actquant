@@ -24,8 +24,8 @@ a verdict, a thesis, a claim's status); none is a valid answer. For each: quote 
 cite the evidence (file, line, paper passage), give the before -> after of the PI's choice, and, if evidence is
 missing, the smallest observation that would separate the two choices.
 
-Not corrections: more seeds, samples, runs or replication; a catalogue of baselines; a merged roadmap or research
-plan; process checklists; wording. A correction that changes no choice is not one.
+Not corrections (beyond the Review rule): a catalogue of baselines; a merged roadmap or research plan; process
+checklists. A correction that changes no choice is not one.
 End with exactly one block:
 ```cross
 corrections:

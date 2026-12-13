@@ -25,8 +25,8 @@ incurs it. Check the eligible units can resolve the decision margin. If a counte
 affected proposal before dropping it: a different intervention, a matched-cost method contest where justified, or a
 different prediction that excludes the counterexample; run the counterexample test again and record the attempted
 repair and any remaining failure. An allocator names a feasible equal-cost decision on
-which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
-a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
+which the methods disagree; a predictor names the held-out decision that changes when it is used. When the supplied
+sources identify a retired or parked family, name what is new since that verdict (observation, paper, intervention).
 
 **Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
 mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
@@ -36,11 +36,13 @@ whenever possible; if one specific feasibility fact is missing from an otherwise
 cheapest check and the decision on either result in the candidate (the gates decide whether it merits PARK). Keep
 unresolved mechanisms, novelty failures and surviving counterexamples under `leads:`.
 
-**Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
-the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
-endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
-needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
-same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
+**Method contest, not cause** (as in stage 1). `win_kill` holds only the contest; every clause about a cause,
+mechanism, exponent, share or locus goes in `secondary`. For a causal question, give an intervention
+whose rival predictions differ on the same units, and put it in `win_kill` only when the action differs by outcome.
+
+**Measured premises only.** Assert no deficit, failure or effect on units or settings where the records do not show it
+measured (a line saying "not measured" or "queued" is not a measurement): make that measurement the first test, or
+keep the idea under `leads:`.
 
 **One primary claim.** For a method: the existing limit it would overcome, the design principle that predicts the
 gain, and the strongest eligible alternative at matched cost; which practice a win changes and which live research
@@ -59,7 +61,7 @@ the test. A paper or an observation that changes none of them is decoration: dro
 single real source is fine; label it honestly.
 
 ## Output
-Return **0-3** gaps; your objective is at least one defensible original proposal. Before returning `gaps: []`,
+Write the gaps block in English, in the field order below. Return **0-3** gaps; your objective is at least one defensible original proposal. Before returning `gaps: []`,
 attempt one substantive repair and develop one independent alternative from the second source; report both attempts
 and the specific reason each failed. Never invent evidence or submit a known-invalid contrast to meet this objective.
 If the decisive test needs more than the charter's per-experiment cap, say how much; the PI asks the user.
@@ -76,8 +78,9 @@ gaps:
   rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes"
   estimand: "the one quantity the PoC estimates"
   poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
-  win_kill: "thresholds, their basis, and the exact choice that differs after WIN versus KILL (if the decisive comparison is deferred to a later test, why this one must come first)"
-  arithmetic: "cost (bytes / FLOPs / bits per value) of each arm and the paired precision on the proposed units; every borrowed effect size labelled with its source intervention and population"
+  win_kill: "the contest only: thresholds, their basis, and the exact choice that differs after WIN versus KILL (if the decisive comparison is deferred to a later test, why this one must come first)"
+  secondary: "mechanism / cause reads measured alongside; never needed for WIN"
+  arithmetic: "cost (resource units as the charter defines them) of each arm and the paired precision on the proposed units; every borrowed effect size labelled with its source intervention and population"
 ```
 and the `searches` block of stage 1 for anything new you read in this stage (searches / refs / papers).
 Say which evidence you could not verify.

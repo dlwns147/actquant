@@ -5,7 +5,10 @@ Updated: {date}
 ## Now
 <!-- What runs and why, what to do when it ends, the next action. Overwrite every time. -->
 - Method in use: (one line: what "ours" is right now; a summary loses this first)
-- Running: (experiment, run ids, executor / Codex calls — and what to do when each ends)
+- Running: (experiment, run ids, assigned GPUs and their release condition, executor / Codex calls — and what to do
+  when each ends)
+- Portfolio: (topic of each of the last six first tests; per active goal its last first test and the last decision it
+  changed)
 - Just finished / reply owed: (the last thing done; any answer the user is still owed)
 - Armed wait: (`python3 scripts/watch.py --until HH:MM [--ok ...]`)
 - Next: (the next action and its trigger)

@@ -15,6 +15,8 @@ For each issue of `review_N.md`, in order:
    - `partial`: it does not fully; give the remaining path in one line;
    - `log-only`: the disposition says fixed, but the body still has the old rule or contradicts the fix;
    - `missing`: no clause and no disposition;
+   - a `measure` disposition: judge the clause with the probe result in this folder (`results/probes/pN.md`) as
+     `closed` or `partial`; no result -> `missing`;
    - `rejected`: the author rejected it with a reason in the prereg (do not judge the reason);
    - `removed`: the prior and current bodies show that a deletion eliminates the counterexample (a deletion that
      only hides it, or removes what the test needs to reach WIN or KILL, is `partial`).
@@ -24,7 +26,8 @@ and rounding count; a case the procedure cannot produce does not).
 
 End with exactly one block:
 ```fix_check
+issues:
 - {issue: 1, status: closed, clause: "<quoted body clause>"}
 - {issue: 2, status: partial, clause: "<quoted>", gap: "<the counterexample path that remains>"}
-ok_to_lock: true      # true only if every issue is closed, removed or rejected and there is no conflict
+ok_to_lock: false     # true only if every issue is closed, removed or rejected and there is no conflict
 ```

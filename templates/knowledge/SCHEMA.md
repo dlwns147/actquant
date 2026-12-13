@@ -19,7 +19,7 @@ One line = one claim.
 - `kind`: observation | problem | hypothesis | solution | fact | question
 - `status`: open | observed | hypothesized | supported | refuted | parked | killed
 - `evidence[].type`: experiment (ref = E-id) | citation (ref = id in refs.jsonl) | log (ref = path) | reasoning
-- **Rule (the PI's close checklist; the auditor checks it):** to become `supported`/`refuted`, at least one evidence item must be
+- **Rule (the PI's close checklist):** to become `supported`/`refuted`, at least one evidence item must be
   - `experiment` whose last `experiments/<E>/audit_N.md` says `pass: true` (legacy experiments: `audit.json`), and the
     evidence supports this claim in this direction, or
   - `citation` with `verified: true` in `literature/refs.jsonl`.
@@ -52,4 +52,4 @@ a search.
 ```
 Upserted by id by `scripts/literature.py add` from the `papers` rows of scout and literature-reader answers;
 `literature.py slice --areas ...` writes the rows of a batch's areas into a scout packet. No `relation_to_us`
-field: our interpretation stays out of what scouts read. (Replaces the old matrix.csv: convert its rows once.)
+field: our interpretation stays out of what scouts read.

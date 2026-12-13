@@ -8,6 +8,9 @@
 # It stops (exit 4, nothing spent) when process/frontier.md is missing, unfilled or older than 14 days
 # (scripts/frontier_check.py): refresh the frontier first. It stops (exit 3) when the literature slice of the areas has no paper: refresh the area with a
 # literature reader first (PROCESS.md "Inputs"), or name other areas.
+# What it does: rotates the seats from the last roles.txt (literature / observations), writes the literature slice
+# (warns under 10 papers), builds both packets (the PI's leads.md in stage 2 only), runs both scouts in two stages,
+# files every searches block with literature.py add (searches / refs / map.jsonl), marks a failed seat <seat>.FAILED.
 set -u
 B=${1:?batch dir}; A=${2:?areas}
 cd "$(dirname "$0")/.." 2>/dev/null && [ -f scripts/kit.sh ] || { echo "run from a project with scripts/kit.sh" >&2; exit 2; }

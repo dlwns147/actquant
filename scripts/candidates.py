@@ -47,7 +47,7 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
         raise SystemExit(f"{b}/candidates.md exists (a gate may have read it); --force to rebuild")
     if add and not repair and not (b / "codex.md").exists():
         raise SystemExit(f"{b}: a new PI candidate needs a completed Codex scout attempt in this batch (PROCESS.md 'PI "
-                         "candidates join a two-scout batch'); --repair for an already-gated candidate")
+                         "ideas go to the scouts'); --repair for an already-gated candidate")
     items, skipped = [], []
     count = {"codex": 0, "claude": 0, "added": 0}
     for seat in ("codex", "claude"):

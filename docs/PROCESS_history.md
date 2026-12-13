@@ -1,0 +1,111 @@
+# PROCESS.md history: the incidents behind the rules
+
+Evidence moved out of PROCESS.md, quoted as it was, under the section and paragraph it came from.
+
+## Roles and models
+- Scouts, stage 2 model: "(user 12-13: astra in stage 2 plus the gates would fill the Codex window in about 3 days)"
+
+## Records
+### process/directives.md, One current set
+- "(12-13: two projects held 37 and 49 active directives, 15-20 KB; the hook showed the newest half, and live rules sat under Retired)"
+
+## Setup (once per project)
+### Remote checks
+- "(12-07: load 18 -> 3.5 on the login node with the same pollers)"
+### FORCE_PROMPT_CACHING_5M
+- "(measured 12-06: $10 vs $6.25 per M tokens on Opus; cache writes were 61% of scout and gate spend)"
+
+## The loop
+### Short wake
+- "(12-10 cost audit: the PI session is ~41% of Claude spend, every turn re-reads ~250-300k tokens of context, so a turn that decides nothing is pure cost)"
+### Hourly check
+- "(12-13: a self-written hourly prompt dropped the watch, so each step waited an hour)"
+### follow-ups
+- "(12-13 audit: 8 of 17 valuable candidates not adopted died on a fix or a cheap measurement already named, not on a verdict)"
+### Never end a wake unarmed
+- "(12-10: three lanes idled 2 h 18 min because no wait was armed)"
+- "(12-13: a PI driven only by an hourly prompt made every 2-30 min step wait up to an hour; `--lanes` now prints `UNARMED`)"
+### ready buffer
+- "(12-09 usage audit: one project ran 89 batches in five days)"
+
+## One idea, end to end
+### Step 1, A direction the user added
+- "(12-09: "why are these three areas thin" was turned into "every batch from these three", and a "parallel" track got no run for 12 h)"
+- Request to find gaps: "(12-12: three "why no method from these gaps" requests were recorded as readings, followed by one-off batches and a notes file, and came back)"
+- Literature survey: "(12-10: a user-requested 12-paper survey stayed only in its scout folder, so later scouts and gates could not find it)"
+- Ordinary rules before launch: "(12-09: one project ran 18 experiments on one method from step-by-step user requests, none gated, the strongest published method never run)"
+### Step 1, Frontier first, then gaps
+- Measured baseline record: "(12-12: all three adopted methods of a week died at feasibility because the damage they would fix was not there)"
+- Row coverage: "(12-10 review: a batch assigned dense W/KV search returned state-codec questions, and the dense joint search stayed untested)"
+### Step 1, Run a batch only on a new input
+- "(12-09: ~25 of 60 batches in four days adopted nothing, half the model spend)"
+### Step 1, Inputs
+- "(user 12-14; audit of 56 batches: worked example hypotheses, "must yield" clauses, a PI draft model and a fixed "Wanted: a mechanism" line were taken up by the scouts, premises included, and the gates rejected them there)"
+### Step 1, Re-gate of a revised candidate
+- "(12-11: 78 qtopics batches in 48 h, most of them 1-4 re-gated revisions, each redoing the same literature search: scouts + gates were 82% of its Codex input)"
+### Step 1, PI ideas go to the scouts as leads
+- "(user 12-14: 44 PI candidates in three days, up to four per batch, none adopted; the PI's picture took the place of the scouts' proposals)"
+### Step 1, Design route
+- "(user 12-13: valuable questions died on design defects the prereg stage exists to fix; in three projects about half of the questions Codex rated strong or moderate ended REJECT on a rival, comparator or cost objection after one repair)"
+### Step 1, dispositions.md
+- "12-09: a gate found the paper and said "the method is published"; the disposition left it out and the prereg went four review rounds first."
+### Step 1, Continuations and PARK
+- "(12-13: subset ran a registered next band and an audit follow-up with `Gate lines: none`; rloop took a MERGE as the parent's next step)"
+### Step 3, Review (decision table before review)
+- "(12-13: first-round pass 6 / 78 and 11 / 79)"
+### Step 3, Answer, do not just patch
+- "(12-13: in ~160 reviews of three projects the PI rebutted once and otherwise added a rule per issue; the added rules made 24 new conflicts)"
+### Step 3, Round cap
+- "(12-12: experiments went 4-6 rounds, each reviewing the last round's patch)"
+- Return with the measurement: "(user 12-13: E-0114 spent its four rounds on a precision fact no one measured, then was dropped)"
+### Step 3, reviewed again
+- "12-09: a sign error a review itself proposed passed to the full run unreviewed; 116 of 116 reviews in four days blocked, so judge each issue by its flip and bound, not by the count."
+### Step 3, Sample size first
+- "(12-10: a non-inferiority claim on 100 items went six rounds, each statistical fix opening the next gap)"
+### Step 3, Redesign, not fallback branches
+- "(12-10: rounds 3-6 of one prereg each reviewed fallbacks added in the round before)"
+### Step 3, Probe
+- "12-09: a design passed six rounds before the build showed its equal-byte tier had no trade, and four more rounds followed."
+### Step 4, Fix check
+- "(12-10: in six sampled experiments every final lock followed fixes no review saw, and 7 of 19 accepted issues were fixed only in part — a margin widened instead of the one asked for, a guard in place of the endpoint, a metric renamed with its solve undefined)"
+### Step 4, Lock
+- "(12-13: E-0111 locked and ran over four blocking reviews)"
+### Step 5, Reuse before new code
+- "(12-13: executors were 45% of Claude spend, mostly re-implementing near-identical analyzers)"
+### Step 5, An executor
+- "(a sandbox comparison, 12-06: the PI that fixed code itself changed a shared data loader with no prereg revision in 4 of 4 runs; the executor route reported it as `blocked` and it went through a revision and a review)"
+### Step 5, pre-launch check
+- "(12-11: subset ran 29 full launch checks in 48 h, 385k input each, up to launch_5 for one experiment)"
+- "(12-09: a reversed sign passed five design reviews and cost a second full run)"
+### Step 8, Close
+- "(12-09: results were called final with the audit pending and the breakdown empty)"
+- Thesis retire condition: "(12-09: a direction kept running on sideways questions after its own retire condition was met)"
+### Step 8, Portfolio
+- "(12-10 review: one project put 23 of 34 experiments on one track after the user asked for two in parallel; another spent three gate rounds explaining one unregistered pattern)"
+
+## Context
+- Compaction: "(measured 12-07: 11 of 11 compactions automatic, at 0.2-1M tokens)"
+- "(12-10 audit: the PI re-read 220-306k tokens a turn, ~41% of Claude spend)"
+- Numbers from the summary: "(12-05: a summary merged three arms into one count and the PI reported it)"
+
+## Problems with the kit itself
+- "(12-07: qtopics and the NLP project wrote their own wait, reconcile and batch scripts and reported none of it; the kit learned of it only by reading their folders)"
+
+## From prompts and templates
+### prompts/executor.md
+- "(12-09: in-run edits killed three chains)"
+### prompts/reviewer.md
+- "(12-09: a design went six rounds before finding its equal-cost tier had no trade)"
+- "(subset 12-11: 24 fix-check conflicts were created by fixes)"
+### prompts/scout.md
+- "(12-13: one scout seat returned nothing in 25 of 26 matched batches; proposing is your job, judging is the gates')"
+- "(12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)"
+### prompts/scout_stage2.md
+- "12-14 audit, every one of 88 rejected candidates of one scout seat"
+### prompts/value_gate.md
+- Value vetoes: "(12-13 audit: every unsound stop in a sample of 17 was a value call: a `settled` citing a parent that answered a different intervention, a MERGE onto a parent that never tested the term, a value cut because no deployed method does it yet)"
+- Verdict order: "(12-13 audit: one gate parked 61 of 77, the other passed its own model's candidates with open conditions and rejected the other model's on miscomputed precision)"
+- "(12-14 audit: such PARKs went to one model's candidates, REJECTs to the other's)"
+### templates/site_status.example.sh
+- "a fresh multi-hop connection per poll was what loaded the login node on 12-07, not the polling itself"
+- "(12-07: the home quota hit its limit and the kit's own inbox could not write)"

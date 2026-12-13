@@ -136,7 +136,7 @@ dec = [f"- {k} {x.get('what', '')}"[:200] for k, x in byid.items() if x.get("sta
 out += ["", "## Open decisions (decisions.jsonl)"] + (dec[-10:] or ["- none"])
 if len(dec) > 10:
     out.append(f"... {len(dec) - 10} more: read decisions.jsonl")
-out += ["", "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py` (PROCESS.md, The loop)."]
+out += ["", "Helpers: `source scripts/kit.sh` (cl, cx, ex, cresult). Wait: `python3 scripts/watch.py --until <next check, <= 30 min>` (PROCESS.md, The loop)."]
 
 text = cap("\n".join(out), LIMIT - 200, "RESEARCH.md / process/directives.md")
 if os.environ["RULES"] == "1":

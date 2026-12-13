@@ -5,9 +5,9 @@
 #   idle <lane>              one of OUR GPU lanes has no job, or the job on it uses no GPU (hung)
 #   end <run_id> <evidence>  a remote run wrote its EXIT stamp (or its process is gone) but jobs.jsonl has no end line
 #   stall <what>             anything else that is stuck
-# Never list GPUs that are not ours (CHARTER / CLAUDE.md site field).
+# Never list GPUs that are not ours (process/sites.md, this machine's Compute line).
 # Remote checks reuse one ssh connection per server (ControlMaster; the kit adds it to ~/.ssh configs): a fresh
-# multi-hop connection per poll was what loaded the login node on 12-07, not the polling itself.
+# multi-hop login per poll overloads a login node.
 OURS="server-a:4 server-a:5"            # host:gpu lanes that belong to this project
 for lane in $OURS; do
   h=${lane%%:*}; g=${lane#*:}
@@ -19,8 +19,7 @@ done
 # Shared queue (Slurm): our jobs queued + running vs the limit in sites.md "Shared queue:"; free slots are idle lanes.
 # for qn in "p1 4" "p2 2"; do set -- $qn; k=$(squeue -h -u "$USER" -p "$1" 2>/dev/null | wc -l)
 #   [ "$k" -lt "$2" ] && echo "idle shared:$1 ($k of $2)"; done
-# Storage: a full disk or user quota makes every job and record write fail (12-07: the home quota hit its limit and
-# the kit's own inbox could not write). Warn before it is full (here: the user quota of the project's filesystem).
+# Storage: a full disk or user quota makes every job and record write fail. Warn before it is full (here: the user quota of the project's filesystem).
 q=$(quota -w 2>/dev/null | awk 'NR>2 && $3+0>0 {u=$2; l=$3; gsub(/[^0-9]/,"",u); gsub(/[^0-9]/,"",l); if (u/l > 0.9) printf "%s %.0f%%\n", $1, 100*u/l}')
 [ -n "$q" ] && echo "stall storage quota over 90%: $q"
 # Remote runs still open in jobs.jsonl whose log shows an EXIT stamp (logs on a server the login node cannot read):

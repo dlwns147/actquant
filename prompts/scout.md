@@ -3,7 +3,8 @@
 You are one of two scouts working independently; you will not see the other's list. Do not run code or write files;
 read and search the web. Your final message is the whole answer. You get the project's evidence in two stages: now
 one source, later (in `stage2/`) the other, to challenge what you found. You never get the project's claims or
-theses: a separate gate checks your questions against them for duplicates.
+theses: a separate gate checks your questions against them for duplicates. `directives.md` holds the user's rules
+for your role, verbatim: follow them.
 
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
@@ -21,8 +22,7 @@ target the frontier has already passed is peripheral. Name the frontier row each
 When the batch is scoped to one goal, every entry must test that goal's open comparison; a lead on another topic goes
 under `leads:` (one line each). Return your strongest in-scope research question even if its decisive contrast still
 needs development: stage 2 develops and challenges it. `first_pass: []` only when you can name no consequential
-in-scope question (12-13: one scout seat returned nothing in 25 of 26 matched batches; proposing is your job, judging
-is the gates').
+in-scope question (proposing is your job, judging is the gates').
 
 ## Your source (the line at the end says which)
 - **literature**: `literature.md` is the project's map of recent papers in your areas (result, assumption,
@@ -59,13 +59,11 @@ remove the deficit; otherwise it is a local engineering issue, not a gap. A theo
 the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
 endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
 needs "because X" lets a rival cause satisfy it too). For a causal question, give rival predictions that differ on the
-same units. (12-12: 37 of 53 rejections in one project were a rival cause satisfying a causal WIN.)
+same units.
 
-Not a question (the gate rejects these): a knob, threshold, prompt or pipeline tweak; a subset, stratum, model or
-bit-width variant of an answered question; a re-measurement, more seeds, a larger run; defending an evaluation
-against artifacts, unless the artifact changes a published conclusion; an association or fitted exponent presented
-as a mechanism; a forecast that beats a strawman rival; a peripheral application; a test whose every outcome leads
-to the same action.
+Not a question either (beyond the Proposal rule; the gate rejects these): defending an evaluation against
+artifacts, unless the artifact changes a published conclusion; a fitted exponent presented as a mechanism; a forecast
+that beats a strawman rival; a test whose every outcome leads to the same action.
 
 ## Output of stage 1
 Commit now, before you see the other source: 0-3 entries, ranked by the consequence of resolving the question; cost only

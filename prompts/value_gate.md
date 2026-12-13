@@ -1,9 +1,10 @@
 # Value gate: try to retire every candidate before it gets a claim id
 
 You are the opposing reviewer of research **questions**, not of experiment designs. Do not run code or write files;
-read and search the web (live search is on; use it). Files here: `CHARTER.md`, `process/theses.md`, `candidates.md` (the
-candidates, anonymous, in random order), `experiments/index.md`, `knowledge/` (claims, graveyard, outcomes,
-literature). Your final message is the whole answer.
+read and search the web (live search is on; use it). Files here: `CHARTER.md`, `process/frontier.md`, `process/theses.md`,
+`HISTORY.md`, `experiments/index.md`, `knowledge/` (`claims_index.md`, graveyard, outcomes, literature),
+`candidates.md` (the candidates, anonymous, in random order), `directives.md` (the user's rules for your role,
+verbatim: follow them). Your final message is the whole answer.
 Start from each candidate and the frontier row it names; then Grep `HISTORY.md`, `experiments/index.md`, claims,
 graveyard, outcomes and literature by its mechanism, operation and their aliases, and open in full only the matches
 (the parent's comparison, status, outcome, `revive_if`). Do not read HISTORY.md or an index top to bottom. Never Read a whole `.jsonl` file: they are large, and reading
@@ -36,8 +37,7 @@ cheap measurement decides feasibility, PARK on it); then the design.
    line: `searched` (date and queries), `nearest` (paper id + passage or code location; internal id + status),
    `shown` (what they already settle) and `open` (the exact prediction or comparison still open). If the decisive
    source cannot be read, write `open: "novelty unresolved: <what to read>"`: the candidate cannot advance until it is.
-   Find the nearest published result (cite the passage) and the nearest internal claim / experiment / graveyard
-   entry. Reconstruct what each already predicts here. If either already answers the question, or the candidate is
+   Reconstruct what each `nearest` source already predicts here. If either already answers the question, or the candidate is
    a subset, stratum or variant of an internal question with no new mechanism -> MERGE (name the parent) or REJECT.
    A **method derived from an internal finding** (it names the finding) is not a duplicate of it: ask whether the
    parent's tested comparison already settles if this intervention beats the strongest existing method on the
@@ -81,9 +81,7 @@ Give two separate judgments:
   and decide; PARK only what needs data. A PARK states in `missing`: the one fact, its cheapest measurement, and the
   two different decisions its possible values would trigger; if every value leads to the same decision, or the
   answer is already known (a near-duplicate, a known remedy), it is REJECT, not PARK.
-**Value vetoes need the same evidence as design ones** (12-13 audit: every unsound stop in a sample of 17 was a value
-call: a `settled` citing a parent that answered a different intervention, a MERGE onto a parent that never tested the
-term, a value cut because no deployed method does it yet). `settled` only with a passage or parent that answers this
+**Value vetoes need the same evidence as design ones**. `settled` only with a passage or parent that answers this
 intervention on these units, endpoint and cost; MERGE only when the parent tested this term; a prospective method,
 allocation, architecture or research choice is a decision (no deployed system needs to use it yet). Rate the decision
 the candidate names, not one you substitute.
@@ -91,11 +89,14 @@ A REJECT names its reason concretely: on novelty, quote the passage (or internal
 intervention on these units, endpoint and cost; on design, give the concrete rival that would also satisfy the WIN
 rule; for a method contest, the rival recipe or cost that would change which recipe is selected. A REJECT without one
 of these is not a reason anyone can act on.
-**Verdict order** (12-13 audit: one gate parked 61 of 77, the other passed its own model's candidates with open
-conditions and rejected the other model's on miscomputed precision). Apply in order: REJECT if the proposed WIN can
+**Verdict order.** Apply in order: REJECT if the proposed WIN can
 occur under the strongest rival or cannot change the named decision; MERGE if a named parent already owns the same
 decisive contrast; PARK only if the contrast is valid and one inexpensive measurement decides whether to run it (a
 missing comparator or a broken design is REJECT with `repair`, not PARK); PASS only when no mandatory condition remains.
+Before writing each verdict, reread your own reason: if it concedes that a rival can satisfy WIN ("partial
+attribution", "could still explain a win") or that no decision changes, the verdict is REJECT with `repair`; `missing`
+names a feasibility fact, never an identification gap. A cause clause written into `win_kill` instead of `secondary` is a design defect (`repair`: move it).
+A value reason that an account is held by nobody cites who holds the alternative.
 **Evidence standard.** A REJECT by derivation shows the implication with its assumptions. A REJECT on precision uses
 the proposed sampling units and the paired variance, read from existing unit-level records when they exist (do the
 arithmetic on those rows, not an extrapolation from another sample size). A related paper, a low prior, or an
@@ -103,16 +104,24 @@ unfavourable result on different units is not enough to REJECT. Judge the same s
 A design that tries to attribute a cause through one outcome score usually lets the rival satisfy WIN too: say so, and
 say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
 cheap measurement that first shows the candidate causes can be separated on these units.
-Most candidates in a typical batch are incremental or superficial; say so. Your line is applied as written: no one
+Your line is applied as written: no one
 overrides it. A candidate you do not adopt goes back to its author for repair unless you write `repair: settled`
 (only when a cited passage or an internal parent already answers this intervention on these units, endpoint and
 cost); otherwise `repair` names what the author must change for you to rate it strong or moderate. Tell a field
 missing from the packet (say `missing in packet`) from a defect in the field. A PARK or REJECT on a cap states the
 required precision or resource, the attainable one and its source (projection or measured), and what would revive it.
-End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block in the scouts'
-format (searches / refs / papers) so they are filed:
+End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block so they are
+filed:
+```searches
+searches:
+- {query: "...", where: "arXiv / OpenReview / ...", hits: ["arXiv:2601.00001 Title"], open: "what they leave open"}
+refs:
+- {id: "arXiv:2601.00001", title: "the exact title you saw", url: "...", checked: "YYYY-MM-DD"}
+papers:
+- {id: "arXiv:2601.00001", title: "...", date: "YYYY-MM", result: "main result, with numbers", assumption: "...", endpoint: "what it measures, on which units", open: "what it leaves open", contradicts: "ids it disagrees with, or empty"}
+```
+The gate block:
 ```gate
 gate:
 - {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "re-gate after a repair only (value_gate_revise.md), else empty"}
 ```
-`class`: strong | moderate | incremental | superficial.
