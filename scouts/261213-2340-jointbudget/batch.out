@@ -1,0 +1,6 @@
+kv cache; recurrent state; hybrid; mixed precision; memory budget: 137 papers, newest 2026-12, 40 searches -> scouts/261213-2340-jointbudget/literature.md
+searches +3, refs 7, papers 1 -> map 423 rows
+searches +3, refs 6, papers 2 -> map 425 rows
+searches +6, refs 9, papers 5 -> map 426 rows
+searches +2, refs 2, papers 0 -> map 426 rows
+ended 22:38: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-2340-jointbudget

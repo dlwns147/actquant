@@ -1,0 +1,2 @@
+codex=literature claude=observations | areas: kv cache; recurrent state; hybrid; mixed precision; memory budget
+WARN: no scouts/261213-2340-jointbudget/areas.md (frontier row behind each area)
