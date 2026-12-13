@@ -5,6 +5,12 @@ points, and try to break each first-pass entry: does a paper already answer it, 
 mechanism, does the rival predict the same thing on these units? New questions that the second source opens are
 welcome.
 
+**PI leads.** When `stage2/leads.md` is there, it holds the PI's ideas (a source and a question each, `L<n>`). They are
+inputs, not assignments, and get the same tests as your own entries: develop a lead into a candidate only when it
+survives them and is among your strongest (say `lead L<n>` in `first_pass`); otherwise list it under `leads:` as
+`L<n>: dropped - <the specific reason>`. Every lead gets one of the two answers. Your first-pass entries are not
+displaced by a lead because it came from the PI.
+
 **Proposal rule.** Never propose heuristic, incremental or superficial ideas (an easy test of an important question is welcome): a knob, threshold, prompt or
 pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
 association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
@@ -64,7 +70,7 @@ gaps:
   contribution: "the abstract sentence if the hypothesis wins, and who would act differently"
   source_type: "bridge (our observation x a paper's account) | lit-lit (papers disagree) | lit-open (a limitation a paper states; not relied on fully) | obs-only"
   source: "each source: id + passage / observation line, and what removing it would change"
-  first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2"
+  first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2 | lead L<n>"
   thesis: "an existing direction it serves, or new: the field-level question it opens"
   hypothesis: "the mechanism / model and its quantitative prediction"
   rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes"

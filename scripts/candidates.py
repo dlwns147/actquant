@@ -59,11 +59,13 @@ def assemble(b: Path, add: list[str], force: bool, seed: int | None, repair: boo
         for i, g in enumerate((y or {}).get("gaps") or [], 1):
             items.append((f"{seat} #{i}", fields(g) if isinstance(g, dict) else str(g)))
             count[seat] += 1
+    pi = []
     for a in add:
         for sec in re.split(r"(?m)^## ", Path(a).read_text())[1:]:
             head, _, body = sec.partition("\n")
-            items.append((head.strip(), body.strip()))
-            count["added"] += 1
+            pi.append((head.strip(), body.strip()))
+    items += pi
+    count["added"] += len(pi)
     random.Random(seed).shuffle(items)
     cand = [f"# Candidates (batch {b.name}; order random; source hidden)\n"]
     keys = [f"# Keys (batch {b.name}; never in a packet)\n"]

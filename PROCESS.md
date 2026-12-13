@@ -197,7 +197,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      parallel, never one after another, so a lane that frees takes a locked experiment at once instead of waiting
      for a write-review round. Scouting is paced by **distinct untested new questions or mechanisms with a viable first test** (qualified PARK
      checks included); locked comparisons, continuations, added arms and milestone work do not count toward it. When
-     that count falls below our research lanes, start **one larger batch** and prepare PI candidates in parallel, even
+     that count falls below our research lanes, start **one larger batch** with the PI's leads, even
      if comparisons are ready; one larger batch (several
      fresh areas, the gate on all its candidates at once) rather than several small ones: every batch pays its
      packets again, and batches of 1-3 candidates cost the most per adoption (12-09 usage audit: one project ran 89
@@ -227,8 +227,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      "Continuations and PARK").
      (c) If first tests do not fill the lanes: **propose many** at once, in parallel with preparing ready experiments:
      a scout batch aimed at an open deliverable component or a field-level question it depends on, on areas not
-     scouted in the last three batches, plus the PI's own new candidates, several per idle lane, through the gate to
-     their cheapest first test; PI candidates join that two-scout batch rather than a batch of their own. When a
+     scouted in the last three batches, plus the PI's leads, several per idle lane, through the gate to
+     their cheapest first test; the PI's ideas go to that batch's scouts as leads (below), not as candidates. When a
      search dries up, rotate to another authorized open question.
      (d) A comparison or continuation only when it resolves a specific outstanding acceptance decision of a
      component or clears the continuation rule; never the last free lane for a long comparison while a first test is
@@ -312,7 +312,7 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      best explanation (a batch named for a row that returns a question on another row leaves it uncovered); before
      choosing areas, list per row assigned / proposed / adopted / first-tested from the batch records, and give rows
      with no first test priority over rows already tested (12-10 review: a batch assigned dense W/KV search returned
-     state-codec questions, and the dense joint search stayed untested). A PI candidate (`--add`) passes the same check and names its row. A user direction, an underserved
+     state-codec questions, and the dense joint search stayed untested). A PI lead or candidate passes the same check and names its row. A user direction, an underserved
      thesis or an observation the best account cannot explain extends the frontier survey to it (refresh with that
      goal) rather than being dropped; milestone blockers keep their direct path to a prereg. A rejected family still
      needs something new (above), whatever row it is filed under. scout_batch.sh exit 4 = refresh the frontier, then
@@ -416,11 +416,16 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    (each still blind to the other). Record it in the original batch's dispositions.md. A fresh batch only for a new
    question or when the thread's batch is older than 7 days (12-11: 78 qtopics batches in 48 h, most of them 1-4
    re-gated revisions, each redoing the same literature search: scouts + gates were 82% of its Codex input).
-   **PI candidates join a two-scout batch.** A new PI candidate goes into the gate of the batch already being built
-   or due this wake (`candidates.py $B --add pi.md`). If none is due and the candidate could start a free lane, run
-   an independent Codex scout on the same frontier row first (`CODEX_ONLY=1 bash scripts/scout_batch.sh $B "<areas>"`;
-   Codex sees the scope and the ordinary sources, never the PI candidate) and gate every resulting gap with it; a
-   documented empty attempt lets the gate proceed. Repairs of already-gated candidates are exempt (`--repair`).
+   **PI ideas go to the scouts as leads** (user 12-14: 44 PI candidates in three days, up to four per batch, none
+   adopted; the PI's picture took the place of the scouts' proposals). An idea of the PI's own (a hunch, a methods.md
+   design, an idea-board claim or graveyard entry to revive) goes into the next batch's `$B/leads.md`, one `## L<n>`
+   each: the source (paper passage, observation line, finding id) and the question, in a few lines, no design.
+   scout_batch.sh gives it to both scouts in stage 2 only, after their blind first pass; each scout develops a lead
+   into its own candidate or drops it with a reason, and repairs it after a gate like any of its candidates. When no
+   batch is due and a lead could start a free lane, run one for it (`CODEX_ONLY=1 bash scripts/scout_batch.sh $B
+   "<areas>"` with the leads file). The PI may also propose candidates itself (`candidates.py $B --add pi.md`),
+   about as many as a scout (0-3; user 12-14: no count is refused), joining a two-scout batch (the script refuses
+   --add before a Codex attempt; `--repair` for already-gated candidates).
    - **The gates decide; the PI applies the rule and records it** (user 12-12: no PI judgment between a gap and its
      verdict; no overrides). **Adopt** when both gates say strong or moderate with a verdict other than REJECT
      (0-3; zero is normal). **Repair** every other candidate whose gate line does not say `repair: settled` (a cited
@@ -738,8 +743,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      calls a mechanism), write in `process/methods.md` (templates/methods.md) one entry: the finding id, its evidence
      and limits, and either a method design (the intervention, how it uses the finding, where it should win and fail,
      the strongest existing method at the charter's matched cost) or the specific reason none follows (outside the
-     scope -> a decisions row for the user). Each design goes to the next value gate as a candidate
-     (`candidates.py $B --add`); the scouts stay blind to it. A design attempt per finding is required; an
+     scope -> a decisions row for the user). Each design goes to the next batch as a lead (`$B/leads.md`, stage 2
+     only); the scouts' first pass stays blind to it. A design attempt per finding is required; an
      experiment per finding is not. The entry is written at this close by the PI, a few lines; "none: <reason>" completes
      the method field (the finding id, evidence and limits stay, and an out-of-scope reason still gets its decisions row); no separate design calls or campaigns over old findings. An old "none" is reopened only when its
      recorded reason changes.
