@@ -1,0 +1,11 @@
+# Executor: E-0118 probe p5 (no verdict; the cap x state-plan surface revision 3 and the D-095 search need)
+Executor: sonnet
+Read experiments/E-0118/report.md "## probe p1"-"## probe p4" and results/probes/p3_tables.md. Reuse experiments/E-0118/code as it is (calib118.pt cost matrix, plan118.py knapsack, sched118, run118 with E118_S32_ROW0FIX=1 and the p3 util / shadow-row settings, score118, ana118p3 -> copy to ana118p5 adding arms/caps). Append "## probe p5" to experiments/E-0118/report.md (Korean, plain words).
+Why: p2/p3 show the best state plan moves with the cap (80 MB: S-9; 96: S-9~S20; 128: S20; 160: S30). Revision 3 must choose which plans and caps to register, and D-095 needs the shape of accuracy(cap, state bytes) to design the search that picks the plan per cap and length.
+Facts:
+ (1) New plans with plan118.py (same calibration, same menu {2,4,6,8,16,32}, PW as S20/S30): S15, S25, S40, S50 (MB incl. PW). Report head counts per width and fp32-head counts; codec oracle on 2 items (oracle118.sh) for each.
+ (2) Grid on items/pilot118.json (same 120 items), seeds k = 0,1,2, cap 16,384, sampling as p2: caps M in {112, 144, 192} MB x arms {PK, S-9, S15, S20, S25, S30, S40, S50}; also S15/S25/S40/S50 at 128 and 160 MB (the other arms exist there). Report per cell accuracy overall and per A0-length bin, mean length, cap hits, evicted rows, ledger peak, preempted rows; per cap the paired contrasts vs PK and vs the best arm; the best plan per (cap, bin) with margin and SE; tok/s. Mark infeasible cells.
+Order the jobs so that 112 / 144 MB finish first. Budget <= 20 GPU-h. Free gs15 GPUs only (< 1 GiB used; GPU 3 and 6 are other users'); all arms on RTX PRO 6000. Foreground waits <= 10 min each, ~90 min in all; detach with `kit.sh bg` and a finisher helper whose wait loop prints a line each poll.
+Rules: write only in experiments/E-0118 and /SSD/actquant_rloop/E-0118; jobs lines to experiments/E-0118/jobs.jsonl; never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json.
+- Reply/work: Korean, plain words (D-050, D-075); never wait for the user, decide with the best-supported default and record it (D-052).
+- Cleanup: remove temp files (gs15 /SSD, Slurm /login2-data, /data-store1) (D-022, D-023); models in /SSD/huggingface (D-051).

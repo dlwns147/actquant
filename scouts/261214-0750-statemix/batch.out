@@ -1,1 +1,6 @@
 recurrent state; mixed precision; kv cache; memory budget; allocation search: 100 papers, newest 2026-12, 40 searches -> scouts/261214-0750-statemix/literature.md
+searches +3, refs 7, papers 4 -> map 435 rows
+searches +3, refs 4, papers 3 -> map 435 rows
+searches +5, refs 7, papers 7 -> map 435 rows
+searches +2, refs 1, papers 1 -> map 435 rows
+ended 07:51: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261214-0750-statemix

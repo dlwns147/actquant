@@ -1,0 +1,582 @@
+{
+ "ALL16_m128L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "ALL16_m160L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "ALL16_m256L16-32": {
+  "rt": 92383,
+  "sim": 92383,
+  "rows_rt": 121,
+  "rows_sim": 121,
+  "e113": {
+   "steps": 474,
+   "evict_rounds": 121,
+   "evict_rows": 121,
+   "moved": 0,
+   "regroup": 238128,
+   "max_c_minus_p": 32773,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 968,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 92383,
+   "evict_rows": 121,
+   "prefill_ring_rows": 594,
+   "ring_ok_rows": 968
+  }
+ },
+ "ALL16_m384L8-32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 469,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 594
+  }
+ },
+ "PK_m128L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 318,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "PK_m160L16": {
+  "rt": 323428,
+  "sim": 323428,
+  "rows_rt": 194,
+  "rows_sim": 194,
+  "e113": {
+   "steps": 299,
+   "evict_rounds": 194,
+   "evict_rows": 194,
+   "moved": 0,
+   "regroup": 170720,
+   "max_c_minus_p": 16361,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 1552,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 323428,
+   "evict_rows": 194,
+   "prefill_ring_rows": 394,
+   "ring_ok_rows": 1552
+  }
+ },
+ "PK_m256L16-32": {
+  "rt": 674502,
+  "sim": 674502,
+  "rows_rt": 199,
+  "rows_sim": 199,
+  "e113": {
+   "steps": 476,
+   "evict_rounds": 199,
+   "evict_rows": 199,
+   "moved": 0,
+   "regroup": 351832,
+   "max_c_minus_p": 32773,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 1592,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 674502,
+   "evict_rows": 199,
+   "prefill_ring_rows": 594,
+   "ring_ok_rows": 1592
+  }
+ },
+ "PK_m384L8-32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 469,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 594
+  }
+ },
+ "S-9_m128L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S-9_m160L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S-9_m256L16-32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 476,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 594
+  }
+ },
+ "S-9_m384L8-32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 469,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 626,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 594
+  }
+ },
+ "S20_m128L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S20_m160L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S20_m256L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 277,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S20_m256L32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 288,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S20_m384L32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S20_m384L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S30_m128L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S30_m160L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S30_m256L16": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 277,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S30_m256L32": {
+  "rt": 159335,
+  "sim": 159335,
+  "rows_rt": 137,
+  "rows_sim": 137,
+  "e113": {
+   "steps": 287,
+   "evict_rounds": 137,
+   "evict_rows": 137,
+   "moved": 0,
+   "regroup": 265232,
+   "max_c_minus_p": 32773,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 1096,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 159335,
+   "evict_rows": 137,
+   "prefill_ring_rows": 394,
+   "ring_ok_rows": 1096
+  }
+ },
+ "S30_m384L32": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 284,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ },
+ "S30_m384L8": {
+  "rt": 0,
+  "sim": 0,
+  "rows_rt": 0,
+  "rows_sim": 0,
+  "e113": {
+   "steps": 278,
+   "evict_rounds": 0,
+   "evict_rows": 0,
+   "moved": 0,
+   "regroup": 0,
+   "max_c_minus_p": 0,
+   "slot_mismatch": 0,
+   "prefill_rows": 426,
+   "check_fail": 0,
+   "check_ok": 0,
+   "no_gdn_steps": 1
+  },
+  "p4": {
+   "evicted_tokens": 0,
+   "evict_rows": 0,
+   "prefill_ring_rows": 394
+  }
+ }
+}

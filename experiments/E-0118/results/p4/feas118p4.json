@@ -1,0 +1,3875 @@
+{
+ "doc": "E-0118 p4 fact (1): long-input feasibility on the sched118 / bytes116 ledger (no GPU).\nFor each arm (PK, SPK = S-9, S20, S30, ALL16), cap M in {128, 160, 256, 384} MB (10^6 B) and RULER length 8K / 16K / 32K (the E-0106 instances'\nown input lengths n_in, + the task's RULER output budget cap):\n  - T (16->8 / 8->4 / 4->2) of sched118.Sched(arm, M) (= the KV schedule the runner uses), widths at the prompt end (L = P) and at the last\n    token (L = P + cap), i.e. the widths a row reaches;\n  - protected fallback (p1-p3 rule, prompt never evicted): B_b(P) of sched118 (ledger at the compaction step with the whole prompt kept);\n    B_b < 128 -> the prompt + 128-token window do not fit at 2 bits -> protected rule INFEASIBLE;\n  - prompt protection OFF (p4 rule, vllm118L): one total budget N = Sched.Bb(0) (the same ledger with P = 0: every token outside the recent\n    128-token window is a candidate). A compaction happens at any decode step whose compact length c >= N + 128 and cuts c -> N. The runner\n    prefills the whole prompt in one forward (as E-0106 / p1-p3; chunked prefill is off), so the first compaction is at the first decode step\n    with c = P (classic SnapKV: obs = the last 32 prompt queries). With cap <= 128 = the window, every evicted token is a prompt token;\n    evicted = sum over rounds of (c - N), exact (deterministic rule). Cell INFEASIBLE when N < 256 (nothing beyond the window fits).\n  - ledger peak: no eviction -> max over L in [P, P + cap] of KV(width(L), L) + fixed + QRING (+ STAGE at a crossing); with eviction ->\n    Ledger.evict(2, 0, N) (the streaming steady state; the one-shot prefill's transient full prompt is the harness's, not counted, as the\n    harness's bf16 blocks are not counted in p1-p3).\n",
+ "cells": [
+  {
+   "M": 128,
+   "arm": "PK",
+   "L": "8k",
+   "fixed": 51511296,
+   "kv_budget": 73342976,
+   "T": [
+    2176,
+    3840,
+    7424
+   ],
+   "N": 9471,
+   "tokens_at_2b": 14080,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    2,
+    4
+   ],
+   "width_last": [
+    2,
+    4
+   ],
+   "prot_Bb_min": 1373,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 126615872,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "PK",
+   "L": "16k",
+   "fixed": 51511296,
+   "kv_budget": 73342976,
+   "T": [
+    2176,
+    3840,
+    7424
+   ],
+   "N": 9471,
+   "tokens_at_2b": 14080,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 6357.39,
+   "evicted_max": 6890,
+   "evicted_frac_max": 0.4211234032149624,
+   "peak_max": 127553824,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 306247,
+     "ev_max": 6226,
+     "frac_max": 0.39663629992992294
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 339792,
+     "ev_max": 6804,
+     "frac_max": 0.4180645161290323
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 334492,
+     "ev_max": 6846,
+     "frac_max": 0.4195624195624196
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 290947,
+     "ev_max": 6890,
+     "frac_max": 0.4211234032149624
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "PK",
+   "L": "32k",
+   "fixed": 51511296,
+   "kv_budget": 73342976,
+   "T": [
+    2176,
+    3840,
+    7424
+   ],
+   "N": 9471,
+   "tokens_at_2b": 14080,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 22441.12,
+   "evicted_max": 23302,
+   "evicted_frac_max": 0.7110121136301224,
+   "peak_max": 127553824,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1075896,
+     "ev_max": 21623,
+     "frac_max": 0.6954074741107609
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1152324,
+     "ev_max": 23055,
+     "frac_max": 0.708817561335547
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1155739,
+     "ev_max": 23302,
+     "frac_max": 0.7110121136301224
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1104265,
+     "ev_max": 23261,
+     "frac_max": 0.710650128314799
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "SPK",
+   "L": "8k",
+   "fixed": 12430336,
+   "kv_budget": 112423936,
+   "T": [
+    3328,
+    6144,
+    11904
+   ],
+   "N": 15339,
+   "tokens_at_2b": 22528,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 7206,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 124562752,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "SPK",
+   "L": "16k",
+   "fixed": 12430336,
+   "kv_budget": 112423936,
+   "T": [
+    3328,
+    6144,
+    11904
+   ],
+   "N": 15339,
+   "tokens_at_2b": 22528,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 177,
+   "unprot_infeasible": false,
+   "rows_evicting": 175,
+   "n": 200,
+   "evicted_mean": 574.085,
+   "evicted_max": 1022,
+   "evicted_frac_max": 0.06246561946091315,
+   "peak_max": 127997984,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 12847,
+     "ev_max": 358,
+     "frac_max": 0.022806905778174173
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 46392,
+     "ev_max": 936,
+     "frac_max": 0.05751152073732719
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 41092,
+     "ev_max": 978,
+     "frac_max": 0.05993748850891708
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 25,
+     "ev_sum": 14486,
+     "ev_max": 1022,
+     "frac_max": 0.06246561946091315
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "SPK",
+   "L": "32k",
+   "fixed": 12430336,
+   "kv_budget": 112423936,
+   "T": [
+    3328,
+    6144,
+    11904
+   ],
+   "N": 15339,
+   "tokens_at_2b": 22528,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 16573.12,
+   "evicted_max": 17434,
+   "evicted_frac_max": 0.5319622860281329,
+   "peak_max": 127997984,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 782496,
+     "ev_max": 15755,
+     "frac_max": 0.506689393452113
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 858924,
+     "ev_max": 17187,
+     "frac_max": 0.528408042796532
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 862339,
+     "ev_max": 17434,
+     "frac_max": 0.5319622860281329
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 810865,
+     "ev_max": 17393,
+     "frac_max": 0.5313760234632775
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S20",
+   "L": "8k",
+   "fixed": 23342176,
+   "kv_budget": 101512096,
+   "T": [
+    3072,
+    5504,
+    10624
+   ],
+   "N": 13695,
+   "tokens_at_2b": 20096,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 5542,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 106245536,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S20",
+   "L": "16k",
+   "fixed": 23342176,
+   "kv_budget": 101512096,
+   "T": [
+    3072,
+    5504,
+    10624
+   ],
+   "N": 13695,
+   "tokens_at_2b": 20096,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 198,
+   "unprot_infeasible": false,
+   "rows_evicting": 198,
+   "n": 200,
+   "evicted_mean": 2135.785,
+   "evicted_max": 2666,
+   "evicted_frac_max": 0.1629484750320885,
+   "peak_max": 127769984,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 95047,
+     "ev_max": 2002,
+     "frac_max": 0.12754029432375613
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 128592,
+     "ev_max": 2580,
+     "frac_max": 0.1585253456221198
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 123292,
+     "ev_max": 2622,
+     "frac_max": 0.1606913035484464
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 48,
+     "ev_sum": 80226,
+     "ev_max": 2666,
+     "frac_max": 0.1629484750320885
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S20",
+   "L": "32k",
+   "fixed": 23342176,
+   "kv_budget": 101512096,
+   "T": [
+    3072,
+    5504,
+    10624
+   ],
+   "N": 13695,
+   "tokens_at_2b": 20096,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 18217.12,
+   "evicted_max": 19078,
+   "evicted_frac_max": 0.5821255301620236,
+   "peak_max": 127769984,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 864696,
+     "ev_max": 17399,
+     "frac_max": 0.5595613301601595
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 941124,
+     "ev_max": 18831,
+     "frac_max": 0.5789522228371149
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 944539,
+     "ev_max": 19078,
+     "frac_max": 0.5821255301620236
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 893065,
+     "ev_max": 19037,
+     "frac_max": 0.5816021019186117
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S30",
+   "L": "8k",
+   "fixed": 33341024,
+   "kv_budget": 91513248,
+   "T": [
+    2688,
+    4864,
+    9472
+   ],
+   "N": 12159,
+   "tokens_at_2b": 17920,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 4112,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 116244384,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S30",
+   "L": "16k",
+   "fixed": 33341024,
+   "kv_budget": 91513248,
+   "T": [
+    2688,
+    4864,
+    9472
+   ],
+   "N": 12159,
+   "tokens_at_2b": 17920,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 3669.39,
+   "evicted_max": 4202,
+   "evicted_frac_max": 0.2568302670985881,
+   "peak_max": 127446912,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 171847,
+     "ev_max": 3538,
+     "frac_max": 0.22539338727145314
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 205392,
+     "ev_max": 4116,
+     "frac_max": 0.25290322580645164
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 200092,
+     "ev_max": 4158,
+     "frac_max": 0.2548262548262548
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 156547,
+     "ev_max": 4202,
+     "frac_max": 0.2568302670985881
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "S30",
+   "L": "32k",
+   "fixed": 33341024,
+   "kv_budget": 91513248,
+   "T": [
+    2688,
+    4864,
+    9472
+   ],
+   "N": 12159,
+   "tokens_at_2b": 17920,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 19753.12,
+   "evicted_max": 20614,
+   "evicted_frac_max": 0.6289933786958777,
+   "peak_max": 127446912,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 941496,
+     "ev_max": 18935,
+     "frac_max": 0.6089599279603782
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1017924,
+     "ev_max": 20367,
+     "frac_max": 0.6261759822910902
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 1021339,
+     "ev_max": 20614,
+     "frac_max": 0.6289933786958777
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 969865,
+     "ev_max": 20573,
+     "frac_max": 0.6285286569717707
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "ALL16",
+   "L": "8k",
+   "fixed": 30130272,
+   "kv_budget": 94724000,
+   "T": [
+    2816,
+    4992,
+    9856
+   ],
+   "N": 12671,
+   "tokens_at_2b": 18688,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 4518,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 113033632,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "ALL16",
+   "L": "16k",
+   "fixed": 30130272,
+   "kv_budget": 94724000,
+   "T": [
+    2816,
+    4992,
+    9856
+   ],
+   "N": 12671,
+   "tokens_at_2b": 18688,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 3157.39,
+   "evicted_max": 3690,
+   "evicted_frac_max": 0.2255363364097549,
+   "peak_max": 127676800,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 146247,
+     "ev_max": 3026,
+     "frac_max": 0.1927756896222208
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 179792,
+     "ev_max": 3604,
+     "frac_max": 0.22144393241167434
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 174492,
+     "ev_max": 3646,
+     "frac_max": 0.223447937733652
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 130947,
+     "ev_max": 3690,
+     "frac_max": 0.2255363364097549
+    }
+   }
+  },
+  {
+   "M": 128,
+   "arm": "ALL16",
+   "L": "32k",
+   "fixed": 30130272,
+   "kv_budget": 94724000,
+   "T": [
+    2816,
+    4992,
+    9856
+   ],
+   "N": 12671,
+   "tokens_at_2b": 18688,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 19241.12,
+   "evicted_max": 20102,
+   "evicted_frac_max": 0.6133707625179263,
+   "peak_max": 127676800,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 915896,
+     "ev_max": 18423,
+     "frac_max": 0.5924937286936387
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 992324,
+     "ev_max": 19855,
+     "frac_max": 0.6104347291397652
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 995739,
+     "ev_max": 20102,
+     "frac_max": 0.6133707625179263
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 944265,
+     "ev_max": 20061,
+     "frac_max": 0.6128864719540511
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "PK",
+   "L": "8k",
+   "fixed": 51511296,
+   "kv_budget": 105342976,
+   "T": [
+    3200,
+    5632,
+    11136
+   ],
+   "N": 14221,
+   "tokens_at_2b": 20992,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 6182,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 134414656,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "PK",
+   "L": "16k",
+   "fixed": 51511296,
+   "kv_budget": 105342976,
+   "T": [
+    3200,
+    5632,
+    11136
+   ],
+   "N": 14221,
+   "tokens_at_2b": 20992,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 195,
+   "unprot_infeasible": false,
+   "rows_evicting": 194,
+   "n": 200,
+   "evicted_mean": 1617.14,
+   "evicted_max": 2140,
+   "evicted_frac_max": 0.1307988509259825,
+   "peak_max": 159999136,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 68747,
+     "ev_max": 1476,
+     "frac_max": 0.0940307065044276
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 102292,
+     "ev_max": 2054,
+     "frac_max": 0.1262058371735791
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 96992,
+     "ev_max": 2096,
+     "frac_max": 0.12845498559784274
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 44,
+     "ev_sum": 55397,
+     "ev_max": 2140,
+     "frac_max": 0.1307988509259825
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "PK",
+   "L": "32k",
+   "fixed": 51511296,
+   "kv_budget": 105342976,
+   "T": [
+    3200,
+    5632,
+    11136
+   ],
+   "N": 14221,
+   "tokens_at_2b": 20992,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 17691.12,
+   "evicted_max": 18552,
+   "evicted_frac_max": 0.5660757330729564,
+   "peak_max": 159999136,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 838396,
+     "ev_max": 16873,
+     "frac_max": 0.54264488325722
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 914824,
+     "ev_max": 18305,
+     "frac_max": 0.5627805447949333
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 918239,
+     "ev_max": 18552,
+     "frac_max": 0.5660757330729564
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 866765,
+     "ev_max": 18511,
+     "frac_max": 0.5655322009043138
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "SPK",
+   "L": "8k",
+   "fixed": 12430336,
+   "kv_budget": 144423936,
+   "T": [
+    4352,
+    7936,
+    15616
+   ],
+   "N": 20095,
+   "tokens_at_2b": 29440,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 11942,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 157003072,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "SPK",
+   "L": "16k",
+   "fixed": 12430336,
+   "kv_budget": 144423936,
+   "T": [
+    4352,
+    7936,
+    15616
+   ],
+   "N": 20095,
+   "tokens_at_2b": 29440,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2,
+    4
+   ],
+   "width_last": [
+    2,
+    4
+   ],
+   "prot_Bb_min": 3766,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 158838080,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "SPK",
+   "L": "32k",
+   "fixed": 12430336,
+   "kv_budget": 144423936,
+   "T": [
+    4352,
+    7936,
+    15616
+   ],
+   "N": 20095,
+   "tokens_at_2b": 29440,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 11817.12,
+   "evicted_max": 12678,
+   "evicted_frac_max": 0.3868428279376316,
+   "peak_max": 159866144,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 544696,
+     "ev_max": 10999,
+     "frac_max": 0.35373383932591496
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 621124,
+     "ev_max": 12431,
+     "frac_max": 0.38218655844555127
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 624539,
+     "ev_max": 12678,
+     "frac_max": 0.3868428279376316
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 573065,
+     "ev_max": 12637,
+     "frac_max": 0.38607478919711596
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S20",
+   "L": "8k",
+   "fixed": 23342176,
+   "kv_budget": 133512096,
+   "T": [
+    3968,
+    7296,
+    14336
+   ],
+   "N": 18431,
+   "tokens_at_2b": 27136,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 10313,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 157101472,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S20",
+   "L": "16k",
+   "fixed": 23342176,
+   "kv_budget": 133512096,
+   "T": [
+    3968,
+    7296,
+    14336
+   ],
+   "N": 18431,
+   "tokens_at_2b": 27136,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2,
+    4
+   ],
+   "width_last": [
+    2,
+    4
+   ],
+   "prot_Bb_min": 2198,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 158608800,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S20",
+   "L": "32k",
+   "fixed": 23342176,
+   "kv_budget": 133512096,
+   "T": [
+    3968,
+    7296,
+    14336
+   ],
+   "N": 18431,
+   "tokens_at_2b": 27136,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 13481.12,
+   "evicted_max": 14342,
+   "evicted_frac_max": 0.43761633051597354,
+   "peak_max": 159595904,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 627896,
+     "ev_max": 12663,
+     "frac_max": 0.4072489869428185
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 704324,
+     "ev_max": 14095,
+     "frac_max": 0.4333456311873578
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 707739,
+     "ev_max": 14342,
+     "frac_max": 0.43761633051597354
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 656265,
+     "ev_max": 14301,
+     "frac_max": 0.43691189050470486
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S30",
+   "L": "8k",
+   "fixed": 33341024,
+   "kv_budget": 123513248,
+   "T": [
+    3712,
+    6784,
+    13184
+   ],
+   "N": 16960,
+   "tokens_at_2b": 24960,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 8870,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 158449568,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S30",
+   "L": "16k",
+   "fixed": 33341024,
+   "kv_budget": 123513248,
+   "T": [
+    3712,
+    6784,
+    13184
+   ],
+   "N": 16960,
+   "tokens_at_2b": 24960,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 662,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 119914400,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "S30",
+   "L": "32k",
+   "fixed": 33341024,
+   "kv_budget": 123513248,
+   "T": [
+    3712,
+    6784,
+    13184
+   ],
+   "N": 16960,
+   "tokens_at_2b": 24960,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 14952.12,
+   "evicted_max": 15813,
+   "evicted_frac_max": 0.4825008391053611,
+   "peak_max": 159999936,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 701446,
+     "ev_max": 14134,
+     "frac_max": 0.45455714928925195
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 777874,
+     "ev_max": 15566,
+     "frac_max": 0.47857098936235626
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 781289,
+     "ev_max": 15813,
+     "frac_max": 0.4825008391053611
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 729815,
+     "ev_max": 15772,
+     "frac_max": 0.4818526212880362
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "ALL16",
+   "L": "8k",
+   "fixed": 30130272,
+   "kv_budget": 126724000,
+   "T": [
+    3840,
+    6912,
+    13568
+   ],
+   "N": 17407,
+   "tokens_at_2b": 25600,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 9333,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 157401504,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "ALL16",
+   "L": "16k",
+   "fixed": 30130272,
+   "kv_budget": 126724000,
+   "T": [
+    3840,
+    6912,
+    13568
+   ],
+   "N": 17407,
+   "tokens_at_2b": 25600,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    2,
+    4
+   ],
+   "width_last": [
+    2,
+    4
+   ],
+   "prot_Bb_min": 1174,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 158712224,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 160,
+   "arm": "ALL16",
+   "L": "32k",
+   "fixed": 30130272,
+   "kv_budget": 126724000,
+   "T": [
+    3840,
+    6912,
+    13568
+   ],
+   "N": 17407,
+   "tokens_at_2b": 25600,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 200,
+   "unprot_infeasible": false,
+   "rows_evicting": 200,
+   "n": 200,
+   "evicted_mean": 14505.12,
+   "evicted_max": 15366,
+   "evicted_frac_max": 0.46886156287187625,
+   "peak_max": 159502720,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 679096,
+     "ev_max": 13687,
+     "frac_max": 0.4401813854762977
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 755524,
+     "ev_max": 15119,
+     "frac_max": 0.464828137490008
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 758939,
+     "ev_max": 15366,
+     "frac_max": 0.46886156287187625
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 707465,
+     "ev_max": 15325,
+     "frac_max": 0.4681962605401442
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "PK",
+   "L": "8k",
+   "fixed": 51511296,
+   "kv_budget": 201342976,
+   "T": [
+    6144,
+    11392,
+    22144
+   ],
+   "N": 28543,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    8,
+    16
+   ],
+   "width_last": [
+    8,
+    16
+   ],
+   "prot_Bb_min": 20390,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 248250368,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "PK",
+   "L": "16k",
+   "fixed": 51511296,
+   "kv_budget": 201342976,
+   "T": [
+    6144,
+    11392,
+    22144
+   ],
+   "N": 28543,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 12284,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 205717824,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "PK",
+   "L": "32k",
+   "fixed": 51511296,
+   "kv_budget": 201342976,
+   "T": [
+    6144,
+    11392,
+    22144
+   ],
+   "N": 28543,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 199,
+   "unprot_infeasible": false,
+   "rows_evicting": 199,
+   "n": 200,
+   "evicted_mean": 3372.51,
+   "evicted_max": 4230,
+   "evicted_frac_max": 0.1290696610014341,
+   "peak_max": 255717664,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 122296,
+     "ev_max": 2551,
+     "frac_max": 0.08204155142471216
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 198724,
+     "ev_max": 3983,
+     "frac_max": 0.1224558814486872
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 202139,
+     "ev_max": 4230,
+     "frac_max": 0.1290696610014341
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 49,
+     "ev_sum": 151343,
+     "ev_max": 4189,
+     "frac_max": 0.12797873640474153
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "SPK",
+   "L": "8k",
+   "fixed": 12430336,
+   "kv_budget": 240423936,
+   "T": [
+    7296,
+    13696,
+    26624
+   ],
+   "N": 34334,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    8,
+    16
+   ],
+   "width_last": [
+    8,
+    16
+   ],
+   "prot_Bb_min": 26278,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 253602816,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "SPK",
+   "L": "16k",
+   "fixed": 12430336,
+   "kv_budget": 240423936,
+   "T": [
+    7296,
+    13696,
+    26624
+   ],
+   "N": 34334,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    4,
+    8
+   ],
+   "width_last": [
+    4,
+    8
+   ],
+   "prot_Bb_min": 18070,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 252161344,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "SPK",
+   "L": "32k",
+   "fixed": 12430336,
+   "kv_budget": 240423936,
+   "T": [
+    7296,
+    13696,
+    26624
+   ],
+   "N": 34334,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 1778,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 174501184,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S20",
+   "L": "8k",
+   "fixed": 23342176,
+   "kv_budget": 229512096,
+   "T": [
+    6912,
+    13056,
+    25344
+   ],
+   "N": 32767,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    8,
+    16
+   ],
+   "width_last": [
+    8,
+    16
+   ],
+   "prot_Bb_min": 24614,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 251931744,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S20",
+   "L": "16k",
+   "fixed": 23342176,
+   "kv_budget": 229512096,
+   "T": [
+    6912,
+    13056,
+    25344
+   ],
+   "N": 32767,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 16406,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 177548704,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S20",
+   "L": "32k",
+   "fixed": 23342176,
+   "kv_budget": 229512096,
+   "T": [
+    6912,
+    13056,
+    25344
+   ],
+   "N": 32767,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 122,
+   "prot_infeasible": 1,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 185413024,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S30",
+   "L": "8k",
+   "fixed": 33341024,
+   "kv_budget": 219513248,
+   "T": [
+    6656,
+    12416,
+    24192
+   ],
+   "N": 31231,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    8,
+    16
+   ],
+   "width_last": [
+    8,
+    16
+   ],
+   "prot_Bb_min": 23106,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 253541984,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S30",
+   "L": "16k",
+   "fixed": 33341024,
+   "kv_budget": 219513248,
+   "T": [
+    6656,
+    12416,
+    24192
+   ],
+   "N": 31231,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 14998,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 187547552,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "S30",
+   "L": "32k",
+   "fixed": 33341024,
+   "kv_budget": 219513248,
+   "T": [
+    6656,
+    12416,
+    24192
+   ],
+   "N": 31231,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 137,
+   "unprot_infeasible": false,
+   "rows_evicting": 137,
+   "n": 200,
+   "evicted_mean": 796.675,
+   "evicted_max": 1542,
+   "evicted_frac_max": 0.047050926067189455,
+   "peak_max": 255610752,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 64324,
+     "ev_max": 1295,
+     "frac_max": 0.039814302404230464
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 67739,
+     "ev_max": 1542,
+     "frac_max": 0.047050926067189455
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 37,
+     "ev_sum": 27272,
+     "ev_max": 1501,
+     "frac_max": 0.04585726506171331
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "ALL16",
+   "L": "8k",
+   "fixed": 30130272,
+   "kv_budget": 222724000,
+   "T": [
+    6784,
+    12672,
+    24576
+   ],
+   "N": 31743,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    8,
+    16
+   ],
+   "width_last": [
+    8,
+    16
+   ],
+   "prot_Bb_min": 23590,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 253214816,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "ALL16",
+   "L": "16k",
+   "fixed": 30130272,
+   "kv_budget": 222724000,
+   "T": [
+    6784,
+    12672,
+    24576
+   ],
+   "N": 31743,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 15426,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 184336800,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 256,
+   "arm": "ALL16",
+   "L": "32k",
+   "fixed": 30130272,
+   "kv_budget": 222724000,
+   "T": [
+    6784,
+    12672,
+    24576
+   ],
+   "N": 31743,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    2
+   ],
+   "width_last": [
+    2
+   ],
+   "prot_Bb_min": 0,
+   "prot_infeasible": 124,
+   "unprot_infeasible": false,
+   "rows_evicting": 121,
+   "n": 200,
+   "evicted_mean": 461.915,
+   "evicted_max": 1030,
+   "evicted_frac_max": 0.031428309889238094,
+   "peak_max": 255840640,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 38724,
+     "ev_max": 783,
+     "frac_max": 0.02407304925290537
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 50,
+     "ev_sum": 42139,
+     "ev_max": 1030,
+     "frac_max": 0.031428309889238094
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 21,
+     "ev_sum": 11520,
+     "ev_max": 989,
+     "frac_max": 0.030215080043993644
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "PK",
+   "L": "8k",
+   "fixed": 51511296,
+   "kv_budget": 329342976,
+   "T": [
+    9984,
+    18944,
+    36864
+   ],
+   "N": 47615,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    16
+   ],
+   "width_last": [
+    16
+   ],
+   "prot_Bb_min": 39462,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 323616768,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "PK",
+   "L": "16k",
+   "fixed": 51511296,
+   "kv_budget": 329342976,
+   "T": [
+    9984,
+    18944,
+    36864
+   ],
+   "N": 47615,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    8
+   ],
+   "width_last": [
+    8
+   ],
+   "prot_Bb_min": 31278,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 340984128,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "PK",
+   "L": "32k",
+   "fixed": 51511296,
+   "kv_budget": 329342976,
+   "T": [
+    9984,
+    18944,
+    36864
+   ],
+   "N": 47615,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 14970,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 348324160,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "SPK",
+   "L": "8k",
+   "fixed": 12430336,
+   "kv_budget": 368423936,
+   "T": [
+    11136,
+    21248,
+    41344
+   ],
+   "N": 53375,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    16
+   ],
+   "width_last": [
+    16
+   ],
+   "prot_Bb_min": 45299,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 284535808,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "SPK",
+   "L": "16k",
+   "fixed": 12430336,
+   "kv_budget": 368423936,
+   "T": [
+    11136,
+    21248,
+    41344
+   ],
+   "N": 53375,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    8
+   ],
+   "width_last": [
+    8
+   ],
+   "prot_Bb_min": 37142,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 301903168,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "SPK",
+   "L": "32k",
+   "fixed": 12430336,
+   "kv_budget": 368423936,
+   "T": [
+    11136,
+    21248,
+    41344
+   ],
+   "N": 53375,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 20773,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 309243200,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S20",
+   "L": "8k",
+   "fixed": 23342176,
+   "kv_budget": 357512096,
+   "T": [
+    10880,
+    20608,
+    40064
+   ],
+   "N": 51792,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    16
+   ],
+   "width_last": [
+    16
+   ],
+   "prot_Bb_min": 43686,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 295447648,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S20",
+   "L": "16k",
+   "fixed": 23342176,
+   "kv_budget": 357512096,
+   "T": [
+    10880,
+    20608,
+    40064
+   ],
+   "N": 51792,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    8
+   ],
+   "width_last": [
+    8
+   ],
+   "prot_Bb_min": 35478,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 312815008,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S20",
+   "L": "32k",
+   "fixed": 23342176,
+   "kv_budget": 357512096,
+   "T": [
+    10880,
+    20608,
+    40064
+   ],
+   "N": 51792,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 19194,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 320155040,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S30",
+   "L": "8k",
+   "fixed": 33341024,
+   "kv_budget": 347513248,
+   "T": [
+    10496,
+    19968,
+    38912
+   ],
+   "N": 50303,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    16
+   ],
+   "width_last": [
+    16
+   ],
+   "prot_Bb_min": 42150,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 305446496,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S30",
+   "L": "16k",
+   "fixed": 33341024,
+   "kv_budget": 347513248,
+   "T": [
+    10496,
+    19968,
+    38912
+   ],
+   "N": 50303,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    8
+   ],
+   "width_last": [
+    8
+   ],
+   "prot_Bb_min": 34017,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 322813856,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "S30",
+   "L": "32k",
+   "fixed": 33341024,
+   "kv_budget": 347513248,
+   "T": [
+    10496,
+    19968,
+    38912
+   ],
+   "N": 50303,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 17658,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 330153888,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "ALL16",
+   "L": "8k",
+   "fixed": 30130272,
+   "kv_budget": 350724000,
+   "T": [
+    10624,
+    20224,
+    39296
+   ],
+   "N": 50812,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    5908,
+    8153
+   ],
+   "width_prompt_end": [
+    16
+   ],
+   "width_last": [
+    16
+   ],
+   "prot_Bb_min": 42662,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 302235744,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "ALL16",
+   "L": "16k",
+   "fixed": 30130272,
+   "kv_budget": 350724000,
+   "T": [
+    10624,
+    20224,
+    39296
+   ],
+   "N": 50812,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    13451,
+    16361
+   ],
+   "width_prompt_end": [
+    8
+   ],
+   "width_last": [
+    8
+   ],
+   "prot_Bb_min": 34454,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 319603104,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  },
+  {
+   "M": 384,
+   "arm": "ALL16",
+   "L": "32k",
+   "fixed": 30130272,
+   "kv_budget": 350724000,
+   "T": [
+    10624,
+    20224,
+    39296
+   ],
+   "N": 50812,
+   "tokens_at_2b": 39936,
+   "P_range": [
+    27865,
+    32773
+   ],
+   "width_prompt_end": [
+    4
+   ],
+   "width_last": [
+    4
+   ],
+   "prot_Bb_min": 18170,
+   "prot_infeasible": 0,
+   "unprot_infeasible": false,
+   "rows_evicting": 0,
+   "n": 200,
+   "evicted_mean": 0.0,
+   "evicted_max": 0,
+   "evicted_frac_max": 0.0,
+   "peak_max": 326943136,
+   "over_M": 0,
+   "per_task": {
+    "ru_mk3": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_vt": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_cwe": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    },
+    "ru_qa2": {
+     "n": 50,
+     "n_evict": 0,
+     "ev_sum": 0,
+     "ev_max": 0,
+     "frac_max": 0.0
+    }
+   }
+  }
+ ]
+}
