@@ -1,0 +1,11 @@
+# E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after its KV is gone?
+
+Serves: scouts/261213-2330-twin K1 (re-gate 1: Codex PARK moderate, Claude PARK moderate; same missing fact). Scope: D-089 / D-094 (KV x state joint; decides whether state precision may substitute for retained KV of evicted reasoning steps when re-allocating under a cap).
+Author: claude (PI, PARK check; no verdict, no claim)
+Method text: scouts/261213-2330-twin/candidates.md "## K1" (poc / arithmetic), Claude regate_1 `missing` line (quoted below) and accept_if (pilot gates).
+Missing fact (Claude regate_1): "under the full clamp (neutral historical KV and convolution history; recurrent matrices the only donor-dependent tensors), can the common FP32 reader recover a state-held operand at zero lag (lower bound >20%, explicit-operand >=80% under both precision histories), and do 1,024 eligible held-out 8K+ prefixes fit at <=200 charged GPU-s each?"
+Pilot (frozen): 32 held-out MATH prefixes (MATH test items outside Suite v1 and outside the E-0111 pool111_math, A0 trace > 8K; also COUNT all such eligible items), Qwen3.5-4B W4 awqclipstd, KIVI g128 Hadamard KV3 for the recipient's neutral KV; donor writeback fp32 vs GGA+PW; common fp32 reader after transplant.
+Measure: (1) zero-lag FP32 donor-following exact transformed-operand rate with Wilson 95% lower bound; (2) explicit-operand control (operand visible in KV) rate under both precision histories; (3) 512-lag FP32 minus GGA+PW difference (descriptive only, n=32); (4) charged GPU-s per prefix (donor construction + replay + probe); (5) packed peak bytes vs 144.83 MB via bytes116.Ledger; (6) eligible prefix count.
+Gates (from accept_if): pass = zero-lag FP32 lower bound > 20% AND explicit-operand >= 80% under both AND >= 1,024 eligible prefixes AND <= 200 GPU-s per prefix.
+Outcomes: pass -> the 1,024-prefix diagnostic is queued with a Codex-authored prereg (kit e9e57d9) using the accept_if KILL wording; fail on zero-lag -> no claim, state-held operand mechanism not advanced, D1 keeps KV retention (twin K1 closed); fail on eligibility/cost -> closed as infeasible at our budget.
+Budget: <= 8 GPU-h (the pilot estimate ~7), gs15 free GPUs.
