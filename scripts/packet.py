@@ -12,6 +12,9 @@
   VERDICT_RE, the verdict strings scorers and logs print (`"verdict": "kill"`, `VERDICT: PROMOTE`), so an audit packet
   never shows an earlier verdict even inside a log or a nested results folder.
 - Prints the files copied (and how many matches were redacted), so the PI can check the list before the call.
+- A prereg review packet `experiments/E/calls/review_N` (N >= 2) is refused while an issue of review N-1 has no
+  `- Review N-1 issue k:` disposition in prereg.md, or asks for a `probe` and has neither a `results/probes/` file newer
+  than that review nor a rejected / removed disposition (PROCESS step 3: decide each issue, measure before resubmitting).
 """
 from __future__ import annotations
 
@@ -81,6 +84,31 @@ def build(out: Path, paths: list[str], root: Path, exclude: list[str], redact: l
     return copied
 
 
+def review_ready(out: Path, root: Path) -> list[str]:
+    """Problems that block review N of a prereg (empty = ready). Mechanical: counts lines, compares file times."""
+    m = re.search(r"(experiments/[^/]+)/calls/review_(\d+)$", out.resolve().as_posix())
+    if not m or int(m.group(2)) < 2:
+        return []
+    exp = out.resolve().parent.parent
+    n = int(m.group(2)) - 1
+    rv, pre = exp / f"review_{n}.md", exp / "prereg.md"
+    if not rv.exists() or not pre.exists():
+        return []
+    blk = re.findall(r"```review\s*\n(.*?)```", rv.read_text(errors="ignore"), re.S)
+    issues = [ln for ln in (blk[-1] if blk else "").splitlines() if ln.strip().startswith("- {")]
+    disp = dict(re.findall(rf"^- Review {n} issue (\d+):\s*(\w+)", pre.read_text(errors="ignore"), re.M))
+    probes = exp / "results" / "probes"
+    fresh = probes.is_dir() and any(f.stat().st_mtime > rv.stat().st_mtime for f in probes.rglob("*") if f.is_file())
+    bad = []
+    for k, ln in enumerate(issues, 1):
+        d = disp.get(str(k), "").lower()
+        if not d:
+            bad.append(f"review_{n} issue {k}: no disposition line in prereg.md")
+        elif "probe:" in ln and d not in ("rejected", "removed") and not fresh:
+            bad.append(f"review_{n} issue {k} asked for a probe: no results/probes file newer than review_{n}.md")
+    return bad
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out")
@@ -90,6 +118,9 @@ def main(argv=None) -> int:
     ap.add_argument("--redact", action="append", default=[], help="regex replaced by [redacted] in text files")
     ap.add_argument("--blind", action="store_true", help="also redact verdict strings (VERDICT_RE); use for audits")
     a = ap.parse_args(argv)
+    bad = review_ready(Path(a.out), Path(a.root).resolve())
+    if bad:
+        raise SystemExit("not ready for the next review (PROCESS step 3):\n  " + "\n  ".join(bad))
     for f in build(Path(a.out), a.paths, Path(a.root), DEFAULT_EXCLUDE + a.exclude,
                    a.redact + ([VERDICT_RE] if a.blind else [])):
         print(f)

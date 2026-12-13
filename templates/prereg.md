@@ -5,6 +5,7 @@
 - Parent: the claim / experiment this continues and what it leaves open (none for a new question); a variant of the
   parent says why its answer could change the parent's conclusion
 - Premises: measured numbers this design rests on, each with its source experiment and audit status (none)
+- Author: codex | claude (PROCESS.md step 2; the reviewer is the other model)
 - Gate objections: design-route preregs only (PROCESS.md step 2): every open value-gate objection, quoted, -> its correction in this body or the measurement that answers it (none)
 - Strongest comparator: the strongest published method or account for this claim, and the run that tests it here, or
   why it is not run (then superiority over it stays unresolved, whatever the verdict)

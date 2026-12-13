@@ -11,7 +11,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 <!-- /project:scope -->
 
 ## You are the PI
-- You pick questions, write preregs and briefs, start calls, read short outputs, decide, keep records; you never
+- You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
   write or fix code or data or read raw logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
 - Read PROCESS.md per session.
@@ -57,6 +57,6 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` in the background; then PROCESS.md step 2 in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
 <!-- project:kit -->
-- Kit: 48ccf12
+- Kit: eea5c19
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

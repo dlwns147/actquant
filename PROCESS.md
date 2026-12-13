@@ -3,7 +3,8 @@
 One Claude session — the **PI** — runs a project. Fresh model calls do the work around it: Claude executors implement
 and run experiments, two scouts (both start from the recent literature, on rotating areas)
 propose questions blind to each other, both models run the value gate that tries to retire each one before it gets
-an id, and read-only reviews and audits go to the model that did not write what is judged.
+an id, the two models take turns as the author of preregs (the other reviews them), and read-only reviews and
+audits go to the model that did not write what is judged.
 There is no engine and no orchestration code: the flow is carried by this procedure and by the records below. The
 only scripts are helpers that make no decision: `scripts/score.py`, `scripts/packet.py`, `scripts/history.py`,
 `scripts/literature.py`, `scripts/issue.py`. The old engine is in the template's `reference/engine/`, for reference only.
@@ -35,7 +36,8 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
 | Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | Codex stage 1 gpt-6.2-sol / medium (`cxm`), stage 2 also sol / medium (`cxmr`; user 12-13: astra in stage 2 plus the gates would fill the Codex window in about 3 days); Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
-| Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
+| Prereg author | the model whose scout proposed the candidate (`keys.md`); PI, methods.md or user candidates: Codex for odd E numbers, Claude for even (user 12-13: both models design, as both propose). Claude = the PI; Codex = `cxm` / `cxmr` on its own author thread, the PI saves its block verbatim | Codex gpt-6.2-sol / medium | the claim, gate lines, records | `experiments/E/prereg.md` (via the PI) |
+| Reviewer, fix check | the model that did not author the prereg, read-only | Codex: sol medium (`cxm`), fix check sol low (`cxl`); Claude: Sonnet (`cls`) | a review packet | `experiments/E/review_N.md`, `fixcheck_N.md` |
 | Executor | `claude -p`, a fresh call per brief | Sonnet / low for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed (same commit, other setting), other audits and re-audits (user 12-13) | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
@@ -129,7 +131,7 @@ default 1-hour cache write costs 2x the input price against 1.25x (measured 12-0
 Opus; cache writes were 61% of scout and gate spend). Executors keep the default: they wait on jobs between turns.
 `cx <packet> <out.md> <log>` is a read-only Codex call, `cl <packet> <out.md> <receipt.json>` the same for Claude:
 any read-only role (scout, gate, review, audit, cross-review) can go to either. Who judges: the model that did not
-write the thing judged (the PI and executors are Claude, so prereg reviews and audits go to Codex; a cross-review
+write the thing judged (executors are Claude, so audits go to Codex; a prereg goes to the model that did not author it; a cross-review
 goes to the other model); where the author is hidden or both wrote (scout lists), both judge.
 `cresult receipt.json out.md` fails (exit 1) on an error or an empty answer: then the call did not deliver; record
 it and decide whether to retry (a new numbered attempt).
@@ -509,7 +511,20 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    GPUs you assign (dedicated first, the shared queue in parallel: "where GPU work runs"; ssh GPUs never shared by
    two running experiments; SLURM allocates its own); write the same
    assignment and its release condition in RESEARCH.md Now. Link the claim ids (`planned`, not evidence).
-3. **Review** (Codex): before any review, the PI fills the prereg's decision table itself (every outcome region ->
+   **Author** (user 12-13: both models design, as both propose; the PI only patching reviewers' fixes was the
+   failure): the model whose scout proposed the candidate (`keys.md` of its batch); a PI, methods.md or user
+   candidate: Codex for odd E numbers, Claude for even. Write `- Author: codex | claude` in the prereg. Claude author
+   = the PI, as below. Codex author: the PI writes `$D/gate.md` (the claim, both gates' shown / open / design lines,
+   every open objection), then `python scripts/packet.py $D/calls/author $D/gate.md $D/related.md templates/prereg.md
+   CHARTER.md process/frontier.md process/theses.md experiments/index.md <records the claim cites>`, `sed
+   "s/{E}/$E/g" prompts/prereg_author.md > $D/calls/author/PROMPT.md`, `cxm "$PWD/$D/calls/author"
+   "$PWD/$D/calls/author_0.md" "$PWD/$D/calls/author_0.jsonl"`; save the ```prereg block verbatim as `$D/prereg.md`
+   and fill only `Where` and the claim link. Revisions continue that thread: copy `review_N.md` (and any new
+   `results/probes/pN.md`) into `$D/calls/author/rev_N/`, `sed "s/{E}/$E/g" prompts/prereg_author.md >
+   $D/calls/author/rev_N/PROMPT.md`, `cxmr "$PWD/$D/calls/author" "$PWD/$D/calls/author_N.md"
+   "$PWD/$D/calls/author_N.jsonl" "$PWD/$D/calls/author_<last>.jsonl" rev_N/PROMPT.md`, save the block again. The PI
+   does not edit a Codex author's design; it runs the probes the author names (executor, step 3) and the mechanics.
+3. **Review** (the model that did not author the prereg): before any review, the author fills the prereg's decision table itself (every outcome region ->
    its action, the boundary cases, the reachable outcome under the rival) and checks it against its own rules: a
    review is not where the design is finished (12-13: first-round pass 6 / 78 and 11 / 79). If every reachable
    outcome leads to the same next experiment or action, do not run it (unless the measurement itself is a required
@@ -517,8 +532,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    $D/related.md` (the literature rows the comparison rests on; reused by the audit), then
    `python scripts/packet.py $D/calls/review_N $D/prereg.md $D/related.md $D/code CHARTER.md process/frontier.md process/theses.md experiments/index.md`
    (+ `$D/results/probes` when probes ran, + any scorer or input the prereg names), `sed "s/{E}/$E/g" prompts/reviewer.md > $D/calls/review_N/PROMPT.md`,
-   `cxm "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"` (sol medium). Fix each blocking issue, or
-   write in the prereg why you override it. Record each issue's disposition in the prereg (`- Review N issue k:
+   `cxm "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md" "$PWD/$D/calls/review_N.jsonl"` (sol medium) for a Claude
+   author; for a Codex author the same packet to `cls "$PWD/$D/calls/review_N" "$PWD/$D/review_N.md"
+   "$PWD/$D/calls/review_N.json"` (Sonnet). The author then decides each issue before any edit — rejected with
+   evidence, measure (a probe; the next review waits for its result), redesign, or drop — and only then edits;
+   `packet.py` refuses `calls/review_N+1` while an issue of review N has no disposition line, or has a `probe` with
+   no newer `results/probes/` file and a disposition other than rejected / removed. Record each issue's disposition in the prereg (`- Review N issue k:
    accepted — <the body clause that closes it> | removed — <the rule / branch / arm deleted> | partial — <what
    remains> | rejected — why`). **Answer, do not just patch** (12-13: in ~160 reviews of three projects the PI
    rebutted once and otherwise added a rule per issue; the added rules made 24 new conflicts). For each issue first
@@ -570,7 +589,8 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    run the fix check first: `mkdir -p $D/calls/fixcheck_N && cp $D/review_N.md $D/calls/fixcheck_N/ && cp
    $D/prereg.md $D/calls/fixcheck_N/ && cp <the version review_N saw> $D/calls/fixcheck_N/prereg.prev.md && sed
    "s/{E}/$E/g" prompts/fix_check.md > $D/calls/fixcheck_N/PROMPT.md`, `cxl "$PWD/$D/calls/fixcheck_N"
-   "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.jsonl"` (Codex, effort low, no search: it checks each issue's
+   "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.jsonl"` (Codex, effort low, no search; a Codex author's prereg: `cls
+   "$PWD/$D/calls/fixcheck_N" "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.json"`; it checks each issue's
    counterexample against the body clause, not the design again). Any `partial`, `log-only`, `missing` or
    `conflict`: fix the body (or reject with a reason) and run it again. Then add `- Fix-checked: fixcheck_N, sha256
    <hash>` and lock (12-10: in six sampled experiments every final lock followed fixes no review saw, and 7 of 19

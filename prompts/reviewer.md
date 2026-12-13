@@ -94,7 +94,7 @@ an issue. Process markers, provenance plumbing and wording are not review issues
 **Prefer the simpler fix.** When removing a rule, branch, stage or secondary arm closes the issue, give that fix,
 not an added rule: each added rule is the next round's issue (subset 12-11: 24 fix-check conflicts were created by fixes).
 If the design is too elaborate to decide reliably, group the related complexity findings into one issue and name the
-smallest decisive design to keep; still report every independent blocker in round 1. A PI rebuttal settles an issue
+smallest decisive design to keep; still report every independent blocker in round 1. An author rebuttal settles an issue
 only when it answers the stated flip with evidence that applies to the registered units and setup; confirm or reopen
 each rebutted blocking issue.
 
@@ -104,13 +104,14 @@ there is no quota (a list padded to a count costs a review round each). Each iss
 verdict or its direction — confound, leakage, wrong scorer, rival not separated, bug; V: the value — the run tests a
 narrower claim than adopted, or no outcome moves the thesis; R: relevance — the arms or setting are not the ones the
 gap and the charter name), the flip (which registered outcome or action becomes
-which), a concrete counterexample or numerical bound that makes the flip plausible here, and the smallest fix. A fix
+which), a concrete counterexample or numerical bound that makes the flip plausible here, the closure (the evidence or
+body property that would resolve it, so the author can judge how), and optionally the smallest remedy. A remedy
 that turns a decisive outcome into HOLD must say why the decisive call would be wrong: prefer fixes that keep the
 test able to fail. An issue without a flip and a bound is not an issue; never a housekeeping note. When an issue turns on a fact only
 running code can settle (a count, whether a needed combination exists, a dtype, a cost), add `probe: "<the fact
-and how to measure it>"` to it: the PI measures it with a cheap call before the next round instead of arguing it.
+and how to measure it>"` to it: the author has it measured with a cheap call before the next round instead of arguing it.
 End with exactly one block:
 ```review
 ok_to_lock: true        # false if any blocking issue must be fixed first
-issues: []              # or one line per issue: - {class: D|V|R, flip: "...", bound: "...", issue: "...", fix: "...", severity: blocking|minor}
+issues: []              # or one line per issue: - {class: D|V|R, flip: "...", bound: "...", issue: "...", closure: "...", fix: "optional remedy", severity: blocking|minor}
 ```
