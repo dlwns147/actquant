@@ -1,0 +1,7 @@
+START 1797172136 163f1ef530de GPUS=1
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0117/code/run117c.py", line 77, in <module>
+    pre = json.load(open(a.pre))['prefixes']
+                    ^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/prep117_f.json'
+EXIT 1 1797172138

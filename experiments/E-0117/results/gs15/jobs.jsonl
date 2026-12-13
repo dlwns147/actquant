@@ -1,0 +1,56 @@
+{"run_id": "E-0117-smoke1", "event": "submitted", "pid": 1046814, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-smoke1", "event": "end", "status": "failed", "rc": 1, "start": 1797170129, "end": 1797170138}
+{"run_id": "E-0117-smoke2", "event": "submitted", "pid": 1046861, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797170158, "end": 1797170236}
+{"run_id": "E-0117-A-s0", "event": "submitted", "pid": 1046901, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-A-s1", "event": "submitted", "pid": 1046921, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0117-A-s2", "event": "submitted", "pid": 1046944, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0117-A-s3", "event": "submitted", "pid": 1046966, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0117-A-s4", "event": "submitted", "pid": 1046989, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0117-A-s5", "event": "submitted", "pid": 1047011, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0117-A-s0", "event": "end", "status": "failed", "rc": 1, "start": 1797170254, "end": 1797170910}
+{"run_id": "E-0117-A-s4", "event": "end", "status": "failed", "rc": 1, "start": 1797170256, "end": 1797170910}
+{"run_id": "E-0117-A-s1", "event": "end", "status": "failed", "rc": 1, "start": 1797170255, "end": 1797170911}
+{"run_id": "E-0117-A-s5", "event": "end", "status": "failed", "rc": 1, "start": 1797170256, "end": 1797170913}
+{"run_id": "E-0117-A-s2", "event": "end", "status": "failed", "rc": 1, "start": 1797170255, "end": 1797170916}
+{"run_id": "E-0117-A-s0r", "event": "submitted", "pid": 1047168, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-A-s1r", "event": "submitted", "pid": 1047191, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0117-A-s2r", "event": "submitted", "pid": 1047211, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0117-A-s4r", "event": "submitted", "pid": 1047234, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0117-A-s5r", "event": "submitted", "pid": 1047257, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0117-A-s3", "event": "end", "status": "failed", "rc": 1, "start": 1797170255, "end": 1797171032}
+{"run_id": "E-0117-A-s0r", "event": "end", "status": "done", "rc": 0, "start": 1797170989, "end": 1797171400}
+{"run_id": "E-0117-A-s2r", "event": "end", "status": "done", "rc": 0, "start": 1797170990, "end": 1797171406}
+{"run_id": "E-0117-A-s1r", "event": "end", "status": "done", "rc": 0, "start": 1797170990, "end": 1797171409}
+{"run_id": "E-0117-A-s5r", "event": "end", "status": "done", "rc": 0, "start": 1797170991, "end": 1797171412}
+{"run_id": "E-0117-A-s4r", "event": "end", "status": "done", "rc": 0, "start": 1797170990, "end": 1797171415}
+{"run_id": "E-0117-A-s3r", "event": "submitted", "pid": 1047382, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0117-F-smoke", "event": "submitted", "pid": 1047402, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-A-s3r", "event": "end", "status": "done", "rc": 0, "start": 1797171432, "end": 1797171723}
+{"run_id": "E-0117-F-smoke", "event": "end", "status": "done", "rc": 0, "start": 1797171433, "end": 1797171728}
+{"run_id": "E-0117-C-smoke-bf16", "event": "submitted", "pid": 1047624, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-C-smoke-fp32", "event": "submitted", "pid": 1047644, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0117-C-smoke-bf16", "event": "end", "status": "done", "rc": 0, "start": 1797171808, "end": 1797171872}
+{"run_id": "E-0117-C-bf16-s0", "event": "submitted", "pid": 1047711, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-C-bf16-s1", "event": "submitted", "pid": 1047734, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0117-C-bf16-s2", "event": "submitted", "pid": 1047754, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0117-C-bf16-s3", "event": "submitted", "pid": 1047777, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0117-C-bf16-s4", "event": "submitted", "pid": 1047800, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0117-C-smoke-fp32", "event": "end", "status": "done", "rc": 0, "start": 1797171808, "end": 1797172107}
+{"run_id": "E-0117-F-s0", "event": "submitted", "pid": 1047911, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0117-F-s0", "event": "end", "status": "failed", "rc": 1, "start": 1797172136, "end": 1797172138}
+{"run_id": "E-0117-F-s0b", "event": "submitted", "pid": 1047947, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0117-C-bf16-s1", "event": "end", "status": "done", "rc": 0, "start": 1797171887, "end": 1797172558}
+{"run_id": "E-0117-C-bf16-s3", "event": "end", "status": "done", "rc": 0, "start": 1797171888, "end": 1797172559}
+{"run_id": "E-0117-C-bf16-s2", "event": "end", "status": "done", "rc": 0, "start": 1797171888, "end": 1797172559}
+{"run_id": "E-0117-C-bf16-s4", "event": "end", "status": "done", "rc": 0, "start": 1797171888, "end": 1797172570}
+{"run_id": "E-0117-C-bf16-s0", "event": "end", "status": "done", "rc": 0, "start": 1797171887, "end": 1797172598}
+{"run_id": "E-0117-F-s1", "event": "submitted", "pid": 1048013, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0117-F-s2", "event": "submitted", "pid": 1048033, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0117-F-s3", "event": "submitted", "pid": 1048056, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0117-F-s4", "event": "submitted", "pid": 1048079, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0117-F-s0b", "event": "end", "status": "failed", "rc": 1, "start": 1797172142, "end": 1797172708}
+{"run_id": "E-0117-F-s4", "event": "end", "status": "failed", "rc": 1, "start": 1797172604, "end": 1797172922}
+{"run_id": "E-0117-F-s3", "event": "end", "status": "failed", "rc": 1, "start": 1797172604, "end": 1797173001}
+{"run_id": "E-0117-F-s1", "event": "end", "status": "failed", "rc": 1, "start": 1797172603, "end": 1797173206}
+{"run_id": "E-0117-F-s2", "event": "end", "status": "done", "rc": 0, "start": 1797172603, "end": 1797173350}

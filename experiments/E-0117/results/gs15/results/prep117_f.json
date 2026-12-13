@@ -1,0 +1,207 @@
+{
+"rule": "E-0117 Stage A prefixes (rule fixed before any measurement).\nTraces: E-0115 PK pilot rows (/SSD/actquant_rloop/E-0115/rows/PK_pt.jsonl; vLLM fake-quant PK arm, Qwen3.5-4B W4 awqclipstd) on E-0113\ncalib113 items = MATH TRAIN, disjoint from every E-0111 item (prep113 checks pool111_math = the 'pm' set). Eligible: stopped (not capped),\nn_gen >= 4096 + 512 + 1.\nPrefix = (trace, n): the first n generated tokens are history; the next 512 trace tokens are scored. n in [4096, min(12288, n_gen - 513)],\ntotal length t = prompt_len + n a multiple of 128 (n rounded down). Per trace two candidates at 1/3 and 2/3 of its valid range; order = all\nfirst candidates (traces sorted by (id, k)), then second candidates in the same order (dropped when n2 < n1 + 512); the first 96 are used.\n fp32 subset: every 5th prefix (indices 0,5,...,95) = 20.",
+"n_traces": 64,
+"n_items": 28,
+"prefixes": [
+{
+"key": "mathtrain|algebra|119#k0#n5947",
+"id": "mathtrain|algebra|119",
+"k": 0,
+"idx": 200046,
+"P": 69,
+"n": 5947,
+"t": 6016,
+"n_gen": 10367
+},
+{
+"key": "mathtrain|algebra|1558#k1#n5143",
+"id": "mathtrain|algebra|1558",
+"k": 1,
+"idx": 200110,
+"P": 105,
+"n": 5143,
+"t": 5248,
+"n_gen": 7935
+},
+{
+"key": "mathtrain|algebra|46#k1#n4141",
+"id": "mathtrain|algebra|46",
+"k": 1,
+"idx": 200066,
+"P": 83,
+"n": 4141,
+"t": 4224,
+"n_gen": 4825
+},
+{
+"key": "mathtrain|counting_and_probability|90#k3#n4801",
+"id": "mathtrain|counting_and_probability|90",
+"k": 3,
+"idx": 200058,
+"P": 63,
+"n": 4801,
+"t": 4864,
+"n_gen": 6831
+},
+{
+"key": "mathtrain|intermediate_algebra|8#k0#n4400",
+"id": "mathtrain|intermediate_algebra|8",
+"k": 0,
+"idx": 200062,
+"P": 80,
+"n": 4400,
+"t": 4480,
+"n_gen": 5646
+},
+{
+"key": "mathtrain|number_theory|301#k0#n5189",
+"id": "mathtrain|number_theory|301",
+"k": 0,
+"idx": 200069,
+"P": 59,
+"n": 5189,
+"t": 5248,
+"n_gen": 8105
+},
+{
+"key": "mathtrain|number_theory|446#k2#n5337",
+"id": "mathtrain|number_theory|446",
+"k": 2,
+"idx": 200034,
+"P": 39,
+"n": 5337,
+"t": 5376,
+"n_gen": 8413
+},
+{
+"key": "mathtrain|number_theory|736#k3#n4230",
+"id": "mathtrain|number_theory|736",
+"k": 3,
+"idx": 200081,
+"P": 122,
+"n": 4230,
+"t": 4352,
+"n_gen": 5319
+},
+{
+"key": "mathtrain|prealgebra|45#k0#n6720",
+"id": "mathtrain|prealgebra|45",
+"k": 0,
+"idx": 200054,
+"P": 320,
+"n": 6720,
+"t": 7040,
+"n_gen": 16008
+},
+{
+"key": "mathtrain|prealgebra|577#k3#n4310",
+"id": "mathtrain|prealgebra|577",
+"k": 3,
+"idx": 200007,
+"P": 42,
+"n": 4310,
+"t": 4352,
+"n_gen": 5477
+},
+{
+"key": "mathtrain|precalculus|283#k2#n5941",
+"id": "mathtrain|precalculus|283",
+"k": 2,
+"idx": 200067,
+"P": 75,
+"n": 5941,
+"t": 6016,
+"n_gen": 10328
+},
+{
+"key": "mathtrain|precalculus|424#k3#n6794",
+"id": "mathtrain|precalculus|424",
+"k": 3,
+"idx": 200001,
+"P": 118,
+"n": 6794,
+"t": 6912,
+"n_gen": 15565
+},
+{
+"key": "mathtrain|precalculus|630#k0#n6721",
+"id": "mathtrain|precalculus|630",
+"k": 0,
+"idx": 200015,
+"P": 63,
+"n": 6721,
+"t": 6784,
+"n_gen": 14037
+},
+{
+"key": "mathtrain|algebra|1291#k0#n9531",
+"id": "mathtrain|algebra|1291",
+"k": 0,
+"idx": 200100,
+"P": 69,
+"n": 9531,
+"t": 9600,
+"n_gen": 15419
+},
+{
+"key": "mathtrain|algebra|335#k0#n9540",
+"id": "mathtrain|algebra|335",
+"k": 0,
+"idx": 200102,
+"P": 60,
+"n": 9540,
+"t": 9600,
+"n_gen": 13953
+},
+{
+"key": "mathtrain|algebra|845#k3#n9516",
+"id": "mathtrain|algebra|845",
+"k": 3,
+"idx": 200098,
+"P": 84,
+"n": 9516,
+"t": 9600,
+"n_gen": 14216
+},
+{
+"key": "mathtrain|geometry|239#k3#n7494",
+"id": "mathtrain|geometry|239",
+"k": 3,
+"idx": 200114,
+"P": 314,
+"n": 7494,
+"t": 7808,
+"n_gen": 9764
+},
+{
+"key": "mathtrain|intermediate_algebra|903#k2#n7362",
+"id": "mathtrain|intermediate_algebra|903",
+"k": 2,
+"idx": 200122,
+"P": 62,
+"n": 7362,
+"t": 7424,
+"n_gen": 9688
+},
+{
+"key": "mathtrain|number_theory|446#k1#n5593",
+"id": "mathtrain|number_theory|446",
+"k": 1,
+"idx": 200034,
+"P": 39,
+"n": 5593,
+"t": 5632,
+"n_gen": 7035
+},
+{
+"key": "mathtrain|number_theory|736#k1#n9478",
+"id": "mathtrain|number_theory|736",
+"k": 1,
+"idx": 200081,
+"P": 122,
+"n": 9478,
+"t": 9600,
+"n_gen": 13417
+}
+]
+}

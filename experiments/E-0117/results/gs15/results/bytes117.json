@@ -1,0 +1,41 @@
+{
+ "KV3": {
+  "base_bits": 3,
+  "state": {
+   "fp32": 65536,
+   "int8_codes": 16384,
+   "meta_added": 512,
+   "raw_returned": 49152,
+   "net_returned": 48640
+  },
+  "k": {
+   "per_block_raw": 16384,
+   "meta_change": 0,
+   "src": "ledger per_tok difference"
+  },
+  "raw_codes_returned": 98304,
+  "net_returned": 97792,
+  "target": 98304,
+  "raw_matches": true
+ },
+ "KV2": {
+  "base_bits": 2,
+  "state": {
+   "fp32": 65536,
+   "int8_codes": 16384,
+   "meta_added": 512,
+   "raw_returned": 49152,
+   "net_returned": 48640
+  },
+  "k": {
+   "per_block_raw": 16384,
+   "meta_change": 0,
+   "src": "formula (b-1 not in ledger)"
+  },
+  "raw_codes_returned": 98304,
+  "net_returned": 97792,
+  "target": 98304,
+  "raw_matches": true
+ },
+ "conventions": "E-0117 byte ledger for the simultaneous demotion actions, on the E-0116 Ledger conventions (bytes116.Ledger, imported unchanged; model\nconstants = E-0111 reservation.json 'model': per_tok[b] = codes + fp16 scale/min per g128 group, fp32_state = 24 GDN layers x 32 heads x 128 x 128 x 4).\nActions (one candidate = state head h + one K block set S of one attention layer):\n  state head fp32 -> int8 : codes 128 x 128 x 4 B -> 128 x 128 x 1 B; codec metadata = fp16 scale + fp16 min per v column (group = the 128 k entries)\n  K block b -> b-1 (x3)   : one 128-token K group of one layer, 4 kv heads x 256 channels; codes drop 1 bit per value; the per-channel fp16\n                            scale + min of the group stays (one pair per channel per group at any width) -> metadata change 0.\n"
+}
