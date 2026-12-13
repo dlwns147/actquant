@@ -43,3 +43,4 @@
 - {role: win, metric: accuracy_interaction, group: "SPK-PK@b1.0 minus SPK-PK@b3.5", vs: zero, direction: above, threshold: 0.03}
 - {role: kill, metric: accuracy_interaction_upper95, group: "SPK-PK@b1.0 minus SPK-PK@b3.5", vs: zero, direction: below, threshold: 0.03}
 ```
+- Review 2 issue 1: accepted — probe p1 measures the endpoint precision for the registered recipes (discordance both directions per cap, 3-seed per-item contrast, cross-cap covariance, projected SE at the locked n) before resubmission. The design is also widened (PI 12-14, user: not only 16K output, not only 5.8-b state) in revision 3: caps M in {64, 80, 96, 128, 160} MB applied to length-stratified items (A0 natural length 2-4K / 4-8K / 8-12K / 12-16K), state levels S-9 (GGA@4+PW), S-12 (GGA@6+PW), S-20 / S-30 (GGA with an fp32 head option at 20 / 30 MB), S-50 (fp32); p1 also builds the item strata and the S-20 / S-30 plans.

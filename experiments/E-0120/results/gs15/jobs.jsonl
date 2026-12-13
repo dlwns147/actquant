@@ -1,0 +1,22 @@
+{"run_id": "E-0120-screen-s0", "event": "submitted", "pid": 1051169, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0120-screen-s1", "event": "submitted", "pid": 1051189, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0120-smoke1", "event": "submitted", "pid": 1052260, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-smoke1", "event": "end", "status": "failed", "rc": 1, "start": 1797176151, "end": 1797176190}
+{"run_id": "E-0120-smoke2", "event": "submitted", "pid": 1052320, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797176219, "end": 1797176259}
+{"run_id": "E-0120-smoke3fp32", "event": "submitted", "pid": 1052359, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-screen-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176005, "end": 1797176330}
+{"run_id": "E-0120-smoke3fp32", "event": "end", "status": "done", "rc": 0, "start": 1797176274, "end": 1797176337}
+{"run_id": "E-0120-screen-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176004, "end": 1797176351}
+{"run_id": "E-0120-dev-bf16-s0", "event": "submitted", "pid": 1052429, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0120-dev-bf16-s1", "event": "submitted", "pid": 1052449, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0120-dev-bf16-s2", "event": "submitted", "pid": 1052472, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-dev-bf16-s3", "event": "submitted", "pid": 1052495, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0120-dev-fp32-s0", "event": "submitted", "pid": 1052518, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0120-dev-fp32-s1", "event": "submitted", "pid": 1052541, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0120-dev-fp32-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176370, "end": 1797176760}
+{"run_id": "E-0120-dev-fp32-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797176766}
+{"run_id": "E-0120-dev-bf16-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176368, "end": 1797177236}
+{"run_id": "E-0120-dev-bf16-s2", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797177239}
+{"run_id": "E-0120-dev-bf16-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176368, "end": 1797177239}
+{"run_id": "E-0120-dev-bf16-s3", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797177257}

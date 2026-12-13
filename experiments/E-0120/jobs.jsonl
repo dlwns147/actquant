@@ -1,0 +1,33 @@
+{"run_id": "E-0120-screen-s0", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:33:24+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen120.py --arm PK --items items/screen120.json --out screen --shard 0/2 --k 0 --seed-base 120000 --cap 10241 --max-seqs 256 --tag s0", "status": "running"}
+{"run_id": "E-0120-screen-s0", "event": "submitted", "pid": 1051169, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0120-screen-s1", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:33:24+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen120.py --arm PK --items items/screen120.json --out screen --shard 1/2 --k 0 --seed-base 120000 --cap 10241 --max-seqs 256 --tag s1", "status": "running"}
+{"run_id": "E-0120-screen-s1", "event": "submitted", "pid": 1051189, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0120-smoke1", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:35:50+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel smoke_sel.json --out smoke --win 256 --carry 256 --gen --genmax 7553", "status": "running"}
+{"run_id": "E-0120-smoke1", "event": "submitted", "pid": 1052260, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-smoke2", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:36:58+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel smoke_sel.json --out smoke --win 256 --carry 256 --gen --genmax 7553", "status": "running"}
+{"run_id": "E-0120-smoke2", "event": "submitted", "pid": 1052320, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-smoke3fp32", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:37:54+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel smoke_sel.json --out smoke --win 256 --carry 576 --fp32", "status": "running"}
+{"run_id": "E-0120-smoke3fp32", "event": "submitted", "pid": 1052359, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-dev-bf16-s0", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:28+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --gen --shard 0/4", "status": "running"}
+{"run_id": "E-0120-dev-bf16-s0", "event": "submitted", "pid": 1052429, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0120-dev-bf16-s1", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:28+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --gen --shard 1/4", "status": "running"}
+{"run_id": "E-0120-dev-bf16-s1", "event": "submitted", "pid": 1052449, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0120-dev-bf16-s2", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:28+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --gen --shard 2/4", "status": "running"}
+{"run_id": "E-0120-dev-bf16-s2", "event": "submitted", "pid": 1052472, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0120-dev-bf16-s3", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:29+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --gen --shard 3/4", "status": "running"}
+{"run_id": "E-0120-dev-bf16-s3", "event": "submitted", "pid": 1052495, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0120-dev-fp32-s0", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:29+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --fp32 --shard 0/2", "status": "running"}
+{"run_id": "E-0120-dev-fp32-s0", "event": "submitted", "pid": 1052518, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0120-dev-fp32-s1", "exp": "E-0120", "event": "launch", "launched": "2026-12-14T00:39:29+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "python -u code/run120.py --sel sel120.json --out dev --fp32 --shard 1/2", "status": "running"}
+{"run_id": "E-0120-dev-fp32-s1", "event": "submitted", "pid": 1052541, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0120-smoke1", "event": "end", "status": "failed", "rc": 1, "start": 1797176151, "end": 1797176190}
+{"run_id": "E-0120-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797176219, "end": 1797176259}
+{"run_id": "E-0120-screen-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176005, "end": 1797176330}
+{"run_id": "E-0120-smoke3fp32", "event": "end", "status": "done", "rc": 0, "start": 1797176274, "end": 1797176337}
+{"run_id": "E-0120-screen-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176004, "end": 1797176351}
+{"run_id": "E-0120-dev-fp32-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176370, "end": 1797176760}
+{"run_id": "E-0120-dev-fp32-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797176766}
+{"run_id": "E-0120-dev-bf16-s0", "event": "end", "status": "done", "rc": 0, "start": 1797176368, "end": 1797177236}
+{"run_id": "E-0120-dev-bf16-s2", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797177239}
+{"run_id": "E-0120-dev-bf16-s1", "event": "end", "status": "done", "rc": 0, "start": 1797176368, "end": 1797177239}
+{"run_id": "E-0120-dev-bf16-s3", "event": "end", "status": "done", "rc": 0, "start": 1797176369, "end": 1797177257}

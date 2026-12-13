@@ -1,0 +1,34 @@
+{
+ "rule": "E-0120 new MATH pool (rule fixed before any measurement).\nPool = MATH TRAIN rows (EleutherAI/hendrycks_math train arrow files, /SSD/huggingface/datasets; boxed gold present; ALL levels)\nMINUS (whitespace-stripped problem text) Suite v1 MATH (E-0100 short200, E-0090 items, E-0097 new200), E-0111 pool111_math, E-0119 held119,\nMINUS every earlier MATH-train use (E-0097 calib48; E-0113 calib113 / smoke113 / thr113, which cover E-0115 / E-0116 / E-0117).\nLocked order = sha256(id). id = mathtrain|<subject>|<row in subject file> (E-0113 form); idx = 300000 + position in the locked order\n(sampler seeds 120000 + idx never meet an earlier item's).\nScreen set = the first N (default 256) of the locked order.\n",
+ "train_rows": 7500,
+ "boxed": 7496,
+ "excluded_sources": {
+  "/SSD/actquant_rloop/E-0100/short200.json": 200,
+  "/SSD/actquant_rloop/work/rloop/experiments/E-0090/results/items/items.json": 200,
+  "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/items/new200.json": 200,
+  "/SSD/actquant_rloop/E-0111/items/pool111_math.json": 2442,
+  "/SSD/actquant_rloop/E-0119/items/held119.json": 1958,
+  "/SSD/actquant_rloop/work/rloop/experiments/E-0097/results/items/calib48.json": 48,
+  "/SSD/actquant_rloop/E-0113/items/calib113.json": 60,
+  "/SSD/actquant_rloop/E-0113/items/smoke113.json": 2,
+  "/SSD/actquant_rloop/E-0113/items/thr113.json": 128
+ },
+ "excluded_texts": 5237,
+ "pool": 7257,
+ "pool_levels": {
+  "Level 1": 564,
+  "Level 2": 1348,
+  "Level 3": 1524,
+  "Level 4": 1626,
+  "Level 5": 2193,
+  "Level ?": 2
+ },
+ "screen": 256,
+ "screen_levels": {
+  "Level 1": 17,
+  "Level 2": 44,
+  "Level 3": 58,
+  "Level 4": 55,
+  "Level 5": 82
+ }
+}

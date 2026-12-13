@@ -3,3 +3,4 @@
 - K2 = codex #1 (state transports low-bit read failure): Codex PARK moderate / Claude REJECT incremental, repair: settled -> not adopted.
 - Next (PI): PI-2 = the dense-twin contrast, new batch.
 - K2: audit re-gate (Claude) PARK moderate + Codex PARK moderate -> measured now as E-0120 PARK check (persistence + eligibility/cost).
+- K2: E-0120 PARK check — bf16 (frozen primary read) decayed 8/8 -> persistence ~0, K2 retired; fp32 read (4 items) leaves 19% state difference at 2K but next-token KL excess <= 1% of the window after 512 tokens: no output-relevant persistence. Online allocator stays memoryless.
