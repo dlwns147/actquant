@@ -1,0 +1,19 @@
+{
+ "test_rows": 5000,
+ "boxed": 5000,
+ "suite_v1": {
+  "short200": 200,
+  "e90": 200,
+  "new200": 200,
+  "union": 600
+ },
+ "pool111_math": 2442,
+ "held_out": 1958,
+ "levels": {
+  "Level 1": 375,
+  "Level 2": 756,
+  "Level 3": 187,
+  "Level 4": 299,
+  "Level 5": 341
+ }
+}

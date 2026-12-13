@@ -1,0 +1,238 @@
+{
+ "zero_lag_fp32_lb": {
+  "value": 0.0,
+  "pass_": false
+ },
+ "explicit": {
+  "values": {
+   "lag0_E_fp32": 0.984375,
+   "lag0_E_gga": 0.984375,
+   "lag512_E_fp32": 1.0,
+   "lag512_E_gga": 0.984375
+  },
+  "pass_": true
+ },
+ "eligible": {
+  "value": 932,
+  "pass_": false
+ },
+ "gpu_s": {
+  "value": 26.457903370261192,
+  "max": 28.294986248016357,
+  "pass_": true
+ }
+}
+{
+ "lag0": {
+  "T_fp32": {
+   "k": 0,
+   "n": 64,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.05662406063551054
+  },
+  "T_fp32_both_dirs": {
+   "k": 0,
+   "n": 32,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.10717919976468034
+  },
+  "T_gga": {
+   "k": 0,
+   "n": 64,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.05662406063551054
+  },
+  "E_fp32": {
+   "k": 63,
+   "n": 64,
+   "rate": 0.984375,
+   "wilson_lo": 0.9166589831521346,
+   "wilson_hi": 0.9972364581072146
+  },
+  "E_gga": {
+   "k": 63,
+   "n": 64,
+   "rate": 0.984375,
+   "wilson_lo": 0.9166589831521346,
+   "wilson_hi": 0.9972364581072146
+  },
+  "E0": {
+   "k": 64,
+   "n": 64,
+   "rate": 1.0,
+   "wilson_lo": 0.9433759393644894,
+   "wilson_hi": 1.0
+  },
+  "self_fp32": {
+   "k": 63,
+   "n": 64,
+   "rate": 0.984375,
+   "wilson_lo": 0.9166589831521346,
+   "wilson_hi": 0.9972364581072146
+  },
+  "self_gga": {
+   "k": 63,
+   "n": 64,
+   "rate": 0.984375,
+   "wilson_lo": 0.9166589831521346,
+   "wilson_hi": 0.9972364581072146
+  },
+  "fp32_minus_gga": {
+   "diff": 0.0,
+   "se_naive": 0.0,
+   "n": 64,
+   "discordant_fp32_only": 0,
+   "discordant_gga_only": 0
+  },
+  "neutral_emits_donor": 0,
+  "neutral_eq_fC": 31,
+  "T_fp32_eq_fC": 62,
+  "T_gga_eq_fC": 62,
+  "sham_follow": {
+   "fp32": 0,
+   "gga": 0,
+   "n": 32
+  },
+  "contains_any_int": {
+   "T_fp32": 0.0,
+   "T_gga": 0.0,
+   "E_fp32": 0.984375,
+   "E_gga": 0.984375,
+   "E0": 1.0
+  },
+  "no_answer": {
+   "neutral": 0,
+   "noop": 0,
+   "T-Af": 0,
+   "T-Bf": 0,
+   "T-Ag": 0,
+   "T-Bg": 0,
+   "sham-f": 0,
+   "sham-g": 0,
+   "self-Af": 0,
+   "self-Bf": 0,
+   "self-Ag": 0,
+   "self-Bg": 0,
+   "E-Af": 0,
+   "E-Bf": 0,
+   "E-Ag": 0,
+   "E-Bg": 0,
+   "E0-A": 0,
+   "E0-B": 0
+  },
+  "T_fp32_lp_first_tok": {
+   "donor": -3.7460455032996833,
+   "recipient": -0.22846740094246343
+  }
+ },
+ "lag512": {
+  "T_fp32": {
+   "k": 0,
+   "n": 64,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.05662406063551054
+  },
+  "T_fp32_both_dirs": {
+   "k": 0,
+   "n": 32,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.10717919976468034
+  },
+  "T_gga": {
+   "k": 0,
+   "n": 64,
+   "rate": 0.0,
+   "wilson_lo": 0.0,
+   "wilson_hi": 0.05662406063551054
+  },
+  "E_fp32": {
+   "k": 64,
+   "n": 64,
+   "rate": 1.0,
+   "wilson_lo": 0.9433759393644894,
+   "wilson_hi": 1.0
+  },
+  "E_gga": {
+   "k": 63,
+   "n": 64,
+   "rate": 0.984375,
+   "wilson_lo": 0.9166589831521346,
+   "wilson_hi": 0.9972364581072146
+  },
+  "E0": {
+   "k": 64,
+   "n": 64,
+   "rate": 1.0,
+   "wilson_lo": 0.9433759393644894,
+   "wilson_hi": 1.0
+  },
+  "self_fp32": {
+   "k": 37,
+   "n": 64,
+   "rate": 0.578125,
+   "wilson_lo": 0.45610031445865895,
+   "wilson_hi": 0.6913021760670425
+  },
+  "self_gga": {
+   "k": 36,
+   "n": 64,
+   "rate": 0.5625,
+   "wilson_lo": 0.44086208863767085,
+   "wilson_hi": 0.6770599037828904
+  },
+  "fp32_minus_gga": {
+   "diff": 0.0,
+   "se_naive": 0.0,
+   "n": 64,
+   "discordant_fp32_only": 0,
+   "discordant_gga_only": 0
+  },
+  "neutral_emits_donor": 0,
+  "neutral_eq_fC": 17,
+  "T_fp32_eq_fC": 33,
+  "T_gga_eq_fC": 32,
+  "sham_follow": {
+   "fp32": 0,
+   "gga": 0,
+   "n": 32
+  },
+  "contains_any_int": {
+   "T_fp32": 0.0,
+   "T_gga": 0.0,
+   "E_fp32": 1.0,
+   "E_gga": 1.0,
+   "E0": 1.0
+  },
+  "no_answer": {
+   "neutral": 0,
+   "noop": 0,
+   "T-Af": 0,
+   "T-Bf": 0,
+   "T-Ag": 0,
+   "T-Bg": 0,
+   "sham-f": 0,
+   "sham-g": 0,
+   "self-Af": 0,
+   "self-Bf": 0,
+   "self-Ag": 0,
+   "self-Bg": 0,
+   "E-Af": 0,
+   "E-Bf": 0,
+   "E-Ag": 0,
+   "E-Bg": 0,
+   "E0-A": 0,
+   "E0-B": 0
+  },
+  "T_fp32_lp_first_tok": {
+   "donor": -3.1376455570571125,
+   "recipient": -0.9442861572606489
+  }
+ }
+}
+{"checks": {"kv_note_differs": [32, 32], "conv_differs_lag0": [32, 32], "rec_differs_lag0": [32, 32], "kv_hist_equal": [32, 32], "lag0_plain_install_ok": [32, 32], "lag0_noop_bitwise": [32, 32], "lag0_expl_install_ok": [32, 32], "lag512_plain_install_ok": [32, 32], "lag512_noop_bitwise": [32, 32], "lag512_expl_install_ok": [32, 32]}, "gpu_s": {"mean": 26.457903370261192, "max": 28.294986248016357, "prefill": 0.8278233334422112, "donor": 20.47246017307043, "probe": 5.15761986374855, "wall_mean": 26.70791058242321, "peak_gib": 21.52223539352417}, "bytes": {"n_tokens_max": 9507, "kv3": 72286528, "fixed_fp32": 51511296, "total_fp32": 123797824, "gga_store": 9088000, "total_gga": 82554176, "cap": 144830000.0}, "enc": 0.10895831791761641, "first": 2.678568853298202e-05}
+CHAIN_DONE

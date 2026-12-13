@@ -1,0 +1,6 @@
+{"run_id": "E-0119-pilot-s0", "event": "submitted", "pid": 1050883, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0119-pilot-s1", "event": "submitted", "pid": 1050898, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0119-pilot-s2", "event": "submitted", "pid": 1050913, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0119-pilot-s3", "event": "submitted", "pid": 1050937, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0119-pilot-s4", "event": "submitted", "pid": 1050952, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0119-pilot-s5", "event": "submitted", "pid": 1050967, "host": "163f1ef530de", "gpu": 7}

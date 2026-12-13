@@ -1,0 +1,32 @@
+{"run_id": "E-0119-gen-s0", "exp": "E-0119", "event": "launch", "launched": "2026-12-13T23:57:39+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen119.py --arm A0 --items items/held119.json --out gen --shard 0/4 --k 0 --seed-base 119000 --max-seqs 256 --tag s0", "status": "running"}
+{"run_id": "E-0119-gen-s0", "event": "submitted", "pid": 1048355, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0119-gen-s1", "exp": "E-0119", "event": "launch", "launched": "2026-12-13T23:57:39+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen119.py --arm A0 --items items/held119.json --out gen --shard 1/4 --k 0 --seed-base 119000 --max-seqs 256 --tag s1", "status": "running"}
+{"run_id": "E-0119-gen-s1", "event": "submitted", "pid": 1048375, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0119-gen-s2", "exp": "E-0119", "event": "launch", "launched": "2026-12-13T23:57:40+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen119.py --arm A0 --items items/held119.json --out gen --shard 2/4 --k 0 --seed-base 119000 --max-seqs 256 --tag s2", "status": "running"}
+{"run_id": "E-0119-gen-s2", "event": "submitted", "pid": 1048459, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0119-gen-s3", "exp": "E-0119", "event": "launch", "launched": "2026-12-13T23:57:40+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen119.py --arm A0 --items items/held119.json --out gen --shard 3/4 --k 0 --seed-base 119000 --max-seqs 256 --tag s3", "status": "running"}
+{"run_id": "E-0119-gen-s3", "event": "submitted", "pid": 1048543, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0119-smoke1", "exp": "E-0119", "event": "launch", "launched": "2026-12-14T00:02:57+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "python -u code/run119.py --sel smoke_sel.json --out smoke --smoke", "status": "running"}
+{"run_id": "E-0119-smoke1", "event": "submitted", "pid": 1050634, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0119-smoke2", "exp": "E-0119", "event": "launch", "launched": "2026-12-14T00:04:20+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "python -u code/run119.py --sel smoke_sel.json --out smoke2 --smoke", "status": "running"}
+{"run_id": "E-0119-smoke2", "event": "submitted", "pid": 1050714, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0119-chain", "exp": "E-0119", "event": "launch", "launched": "2026-12-14T00:06:00+09:00", "where": "gs15:aqrl_main", "pid": 1050766, "cmd": "bash code/chain119.sh (wait gen -> sel119 -> run119 pilot 6 shards on GPUs 0 1 2 4 5 7 -> ana119)", "status": "running"}
+{"run_id": "E-0119-smoke1", "event": "end", "status": "done", "rc": 0, "start": 1797174177, "end": 1797174221}
+{"run_id": "E-0119-smoke2", "event": "end", "status": "done", "rc": 0, "start": 1797174260, "end": 1797174298}
+{"run_id": "E-0119-gen-s1", "event": "end", "status": "done", "rc": 0, "start": 1797173860, "end": 1797175224}
+{"run_id": "E-0119-gen-s0", "event": "end", "status": "done", "rc": 0, "start": 1797173859, "end": 1797175233}
+{"run_id": "E-0119-gen-s2", "event": "end", "status": "done", "rc": 0, "start": 1797173860, "end": 1797175251}
+{"run_id": "E-0119-gen-s3", "event": "end", "status": "done", "rc": 0, "start": 1797173860, "end": 1797175293}
+{"run_id": "E-0119-pilot-s0", "event": "submitted", "pid": 1050883, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0119-pilot-s1", "event": "submitted", "pid": 1050898, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0119-pilot-s2", "event": "submitted", "pid": 1050913, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0119-pilot-s3", "event": "submitted", "pid": 1050937, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0119-pilot-s4", "event": "submitted", "pid": 1050952, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0119-pilot-s5", "event": "submitted", "pid": 1050967, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0119-pilot-s3", "event": "end", "status": "done", "rc": 0, "start": 1797175340, "end": 1797175482}
+{"run_id": "E-0119-pilot-s2", "event": "end", "status": "done", "rc": 0, "start": 1797175340, "end": 1797175484}
+{"run_id": "E-0119-pilot-s4", "event": "end", "status": "done", "rc": 0, "start": 1797175340, "end": 1797175484}
+{"run_id": "E-0119-pilot-s5", "event": "end", "status": "done", "rc": 0, "start": 1797175340, "end": 1797175488}
+{"run_id": "E-0119-pilot-s0", "event": "end", "status": "done", "rc": 0, "start": 1797175339, "end": 1797175509}
+{"run_id": "E-0119-pilot-s1", "event": "end", "status": "done", "rc": 0, "start": 1797175339, "end": 1797175510}
+{"run_id": "E-0119-chain", "event": "end", "status": "done", "note": "sel119 -> pilot 6 shards -> ana119 finished (CHAIN_DONE in logs/ana119.log)"}
