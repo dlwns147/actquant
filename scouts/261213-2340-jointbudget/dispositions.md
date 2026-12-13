@@ -1,3 +1,4 @@
 # Dispositions (batch 261213-2340-jointbudget, D-094)
 - K1 (codex #1, joint state-head + K-block demotion score across caps): gate Codex PARK strong / Claude REJECT incremental (value split); repair_1 (both candidate actions demote state and key together; separable policy on the same actions is a required contrast); re-gate: Codex PARK strong, Claude PARK moderate, same missing fact -> PARK feasibility check E-0117 assigned at once.
 - K2 (claude #1, precise state + evicted KV at low caps): gate Codex REJECT incremental / Claude REJECT moderate; repair_1 recast to horizon-dependent selection among {LS, PK, EV, K3S5, K2S5}; re-gate: Codex REJECT moderate (retrospective-selector win, missing BreadthKV+GGA arm), Claude REJECT incremental (selection among existing configurations). Last repair used -> not adopted.
+- E-0117 retired the joint online score (Q-049); short-window score under-ranks state damage (E-0100 bf16 state -23.8 pt); no state-first candidate.

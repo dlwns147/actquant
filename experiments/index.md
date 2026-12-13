@@ -116,4 +116,5 @@
 - E-0114 · dropped (review 4 blocker: SE of the new contrast unverified; round cap) · E-0114 — C-0165: calibrated evict+quantize (BreadthKV recipe) vs PK at 144.83 MB, fp32 state, 1086 MATH items · recipe verdict + curve direction read
 - E-0115 · done (b_cal = 3; SE 0.59 pt, worst 1.01) · E-0115 — calibration + precision pilot (60 MATH train items x 4 samples; PK vs SnapKV-D b in {2,3,4,8}) for C-0165 · b_cal + SE bound
 - E-0116 · provisional (design route, redesign of E-0114 with E-0115 data) · E-0116 — C-0165: calibrated SnapKV-D b=3 vs PK at 144.83 MB, fp32 state, 1086 MATH items x 3 seeds · recipe verdict (boundary +2.05) + curve read
-- E-0117 · running · E-0117 — PARK feasibility (jointbudget K1): joint vs separable demotion score disagreement + cross term on 96 replay prefixes; free-generation trace only if flips · retire / queue
+- E-0117 · done (joint score retired on effect size, Q-049) · E-0117 — PARK feasibility (jointbudget K1): joint vs separable demotion score disagreement + cross term on 96 replay prefixes; free-generation trace only if flips · retire / queue
+- E-0118 · review · accuracy-vs-cap curve of PK / LS / K3S5 / K2S5 / EV3 at 80 / 110 / 144.83 / 200 MB, 1086 pm items seed 0 (D-094 baseline at every cap) · author claude, reviewer codex
