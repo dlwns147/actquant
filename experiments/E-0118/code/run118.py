@@ -72,6 +72,7 @@ print(f'[run111b] arm {a.arm} items {len(items)} R {RES["R"]} LSTAR {LSTAR} PK {
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=a.max_seqs, max_num_batched_tokens=MML,
           enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0,
           limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
+if a.s32: __import__('s32_118').S['live'] = True                       # p3: end of vLLM init (E118_S32_SKIPINIT=1 only changes the init dummy runs)
 eng = llm.llm_engine; byid = {}
 for n, j in enumerate(jobs):
     eng.add_request(f'e111b{n}', TokensPrompt(prompt_token_ids=j[3]), j[5]); byid[f'e111b{n}'] = j

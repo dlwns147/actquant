@@ -12,13 +12,21 @@
     to the fp32 path"). Counts in STATS. STATUS (p1): this per-call harness DISAGREES on almost every call (huge values in the full-head
     call; cause not found) while the sliced outputs match the codec's fp16-pivot outputs to <= 3e-5; it is NOT used as evidence. The end-to-end
     check used instead: plan_ALL32 (every head 32) through this path vs arm PK (vLLM fp32 path), 20 items x 2,048 tokens.
+p3: env E118_S32_SKIPINIT=1 -> S['live'] = False until run118 sets it True after LLM() is built: vLLM's init dummy runs (profile / capture,
+  max-seqs dummy slots each, outputs discarded) then neither take shadow rows nor run the sliced fp32 call (with plan_ALL32 at max-seqs 96 they
+  took > 256 rows = 12.9 GB before the first real request). Default (unset) = the p2 behaviour, unchanged.
+p3 (0) FOUND: vLLM's fused_sigmoid_gating kernel treats state index 0 as NULL_BLOCK_ID (no load = zero initial state, no store), and the
+  compact row map gives row 0 to the first slot seen -> the request owning shadow row 0 runs its fp32 heads (in the layers of that slot's GDN
+  layer group) from a zero state at every decode step. Env E118_S32_ROW0FIX=1 starts the compact rows at 1 (row 0 never used); default (unset)
+  = the p2 path, unchanged.
 usage: s32_118.install(plan_path) after vllm118.install('SPK', lut) and with E67 pointing at a dir whose results/gga_plan.pt is the kernel plan."""
 import os
 import torch
 import vllm111 as V
 
 STATS = dict(pre_rows=0, dec_calls=0, dec_rows=0, check_ok=0, check_fail=0, max_abs_diff=0.0)
-S = dict(h32={}, shadow={}, ctx=None, ofs=None, check=os.environ.get('E118_S32_CHECK', '0') == '1', rowmap=None, nrows=0, cap=int(os.environ.get('E118_S32_ROWS', '160')))
+S = dict(h32={}, shadow={}, ctx=None, ofs=None, check=os.environ.get('E118_S32_CHECK', '0') == '1', rowmap=None, nrows=int(os.environ.get('E118_S32_ROW0FIX', '0') == '1'), cap=int(os.environ.get('E118_S32_ROWS', '160')),
+         live=os.environ.get('E118_S32_SKIPINIT', '0') != '1')
 
 
 def _rows(ix):
@@ -49,7 +57,7 @@ def install(plan_path):
         finally: S['ctx'] = None
 
     def gdn_decode(q, k, v, g, beta, idx, j):
-        if j not in S['h32']: return old_dec(q, k, v, g, beta, idx, j)
+        if j not in S['h32'] or not S['live']: return old_dec(q, k, v, g, beta, idx, j)
         q0, k0, v0 = q.clone(), k.clone(), v.clone()                     # the fp32 heads read the inputs as the model gave them
         o = old_dec(q, k, v, g, beta, idx, j)
         STATS['inputs_changed_by_codec'] = STATS.get('inputs_changed_by_codec', 0) + int(not (torch.equal(q, q0) and torch.equal(k, k0) and torch.equal(v, v0)))
@@ -88,7 +96,7 @@ def install(plan_path):
         return o
 
     def prefill_encode(ssm_state, idx, j):
-        if j in S['h32']:
+        if j in S['h32'] and S['live']:
             ix = idx.long(); h = S['h32'][j].to(ssm_state.device)
             if S['rowmap'] is None: S['rowmap'] = torch.full((ssm_state.shape[0],), -1, dtype=torch.long, device=ssm_state.device)
             new = ix[S['rowmap'][ix] < 0].unique()
@@ -98,6 +106,8 @@ def install(plan_path):
             if j not in S['shadow']:
                 S['shadow'][j] = torch.zeros(S['cap'], h.numel(), *ssm_state.shape[2:], dtype=torch.float32, device=ssm_state.device)
             S['shadow'][j].index_copy_(0, S['rowmap'][ix], ssm_state.index_select(0, ix)[:, h].float())
+            z = int((S['rowmap'][ix] == 0).sum())                          # p3: count only (prefill rows of fp32-head layers whose slot owns shadow row 0)
+            if z: STATS['row0_layer_prefills'] = STATS.get('row0_layer_prefills', 0) + z; r0 = STATS.setdefault('row0_layers', {}); r0[j] = r0.get(j, 0) + z
             if j == min(S['h32']): STATS['pre_rows'] += int(ix.numel())
         return old_pre(ssm_state, idx, j)
 

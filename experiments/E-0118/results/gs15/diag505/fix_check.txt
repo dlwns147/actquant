@@ -1,0 +1,3 @@
+E-0118 p3 (0) row-0 fix check (diag505.py with E118_S32_ROW0FIX=1, plan_ALL32, cap 48, util 0.8, E118_S32_ROWS=160), vs PK (diag505d/PK_*.pt):
+solo   {'r505': (tokens equal True, 48 tokens)}                                max abs diff over 24 layers x 3 decode steps (q,k,v,out,post): 0.0
+second {'rX': (True, 48), 'r505': (True, 48)}                                  max abs diff over 24 layers x 3 decode steps (q,k,v,out,post): 0.0
