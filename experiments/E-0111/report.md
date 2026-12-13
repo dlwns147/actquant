@@ -503,3 +503,8 @@ The locked prereg has no ```predictions block, so score.py makes no decision; I 
 
 ### Calls
 - 2026-12-13 · exec_6 · rows merged + verified, analysis111 final, verdict (no switch qualifies; PK ships), score.py recorded · experiments/E-0111/{code/{merge111,final111}.py, code/runfinal111.sh, results/{final/,metrics.json,per_unit.jsonl}, report.md}
+
+- PI 12-13 16:4x: audit_1 (Codex astra, blind) PASS, verdict kill (both tested switch policies retired vs PK; PK retained), full_run_verified
+  true, no blocking issues. Nonblocking: RULER guardrail for the combined arm used the uniform stand-in and its prompt-end conversion exceeds the
+  8K / 16K reservations (does not change the kill); smoke manifest missing; job-ledger end lines incomplete; reverse-switch / sham secondaries
+  not identified. Closed.

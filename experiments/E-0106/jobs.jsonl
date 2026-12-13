@@ -257,3 +257,4 @@
 {"run_id": "E-0108-he64k128k-items2", "event": "submitted", "job_id": "1765813", "host": "gsai-login-2"}
 {"run_id": "E-0108-he64k128k-items2", "event": "started", "node": "n1", "gpu_type": "none"}
 {"run_id": "E-0108-he64k128k-items2", "event": "end", "status": "done", "rc": 0, "start": 1797104530, "end": 1797110630}
+{"run_id": "E-0106-postsmoke", "exp": "E-0106", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}

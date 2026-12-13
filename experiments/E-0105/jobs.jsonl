@@ -40,3 +40,5 @@
 {"run_id": "E-0105-X8192", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-12 23:3x (user: spend this GPU time on long-input benchmarks; D-086 output cap 16K): E-0105 paused, to be re-run at cap 16,384"}
 {"run_id": "E-0105-X4096b", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-12 23:3x (user: spend this GPU time on long-input benchmarks; D-086 output cap 16K): E-0105 paused, to be re-run at cap 16,384"}
 {"run_id": "E-0105-S5i", "event": "end", "status": "failed", "rc": 143, "note": "PI stopped 12-12 23:3x (user: spend this GPU time on long-input benchmarks; D-086 output cap 16K): E-0105 paused, to be re-run at cap 16,384"}
+{"run_id": "E-0105-H8192", "exp": "E-0105", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0105-X4096", "exp": "E-0105", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
