@@ -165,18 +165,6 @@ def codex_window():
     return None
 
 
-def pace_model(margin: float = 5.0, now: float = None) -> str:
-    """The Codex model for an astra seat: astra while the window is used no faster than time passes (plus a margin),
-    else sol (user 12-13: the window ran 2%/h and would fill days before its reset). Makes no other decision."""
-    w = codex_window()
-    if not w:
-        return "gpt-6.3-astra"
-    used, mins, reset = w
-    now = time.time() if now is None else now
-    elapsed = 100.0 * (1 - max(0.0, reset - now) / (mins * 60))
-    return "gpt-6.3-astra" if used <= elapsed + margin else "gpt-6.2-sol"
-
-
 def dated(path: Path, cut: float) -> int:
     n = 0
     for ln in (path.read_text(encoding="utf-8", errors="replace").splitlines() if path.exists() else []):
@@ -262,11 +250,7 @@ def main(argv=None) -> int:
     ap.add_argument("--hours", type=float, default=24)
     ap.add_argument("--log", action="store_true")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--pace", action="store_true", help="print the model for an astra seat (astra or sol by window pace)")
     a = ap.parse_args(argv)
-    if a.pace:
-        print(pace_model())
-        return 0
     if a.all:
         tot = 0.0
         for r in roots():
