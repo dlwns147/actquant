@@ -1,0 +1,38 @@
+{
+ "mode": "dry_join",
+ "n_pk_rows": 3258,
+ "n_ids": 1086,
+ "ids_with_3_seeds": 1086,
+ "ids_in_cov": 1086,
+ "cov_set_pm": 1086,
+ "preempted": 0,
+ "pm_flag": 3258,
+ "max_n_gen": 16384,
+ "hit_cap_iff_16384": true,
+ "n_in_range": [
+  36,
+  872
+ ],
+ "n_in_consistent_across_k": true,
+ "pk_acc": 0.7363413136893799,
+ "a0_bins": {
+  "<8K": 530,
+  "8-12K": 334,
+  "12-16K": 222
+ },
+ "calib_ids": 190,
+ "calib_id_overlap": 0,
+ "pm_ids_in_pool": 1086,
+ "calib_text_overlap": 0,
+ "self_join": {
+  "status": "verdict",
+  "decision": "KILL",
+  "d": 0.0,
+  "n_pairs": 3258,
+  "bins": {
+   "<8K": 530,
+   "8-12K": 334,
+   "12-16K": 222
+  }
+ }
+}
