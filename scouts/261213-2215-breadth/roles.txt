@@ -1,0 +1,2 @@
+codex=literature claude=observations | areas: kv cache; eviction; mixed precision; hybrid; reasoning
+WARN: no scouts/261213-2215-breadth/areas.md (frontier row behind each area)
