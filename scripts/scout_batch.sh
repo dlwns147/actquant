@@ -44,7 +44,7 @@ stage2() { mkdir -p "$B/pk_$1/stage2"; cp prompts/scout_stage2.md "$B/pk_$1/stag
 other() { [ "$L" = "$1" ] && echo "$B/observations.md" || echo "$B/literature.md"; }   # the batch's scoped copies
 # both stages always run: an empty first pass still gets the second source (12-13: empty seats ended at stage 1)
 ( cxm "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" &&
-    stage2 codex "$(other codex)" && cxr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl" ) & P1=$!
+    stage2 codex "$(other codex)" && cxmr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl" ) & P1=$!
 if [ -n "${CODEX_ONLY:-}" ]; then          # a PI candidate's independent Codex co-proposal (PROCESS.md)
   printf '```gaps\ngaps: []\n```\nclaude seat not run (CODEX_ONLY)\n' > "$B/claude.md"; P2=
 else

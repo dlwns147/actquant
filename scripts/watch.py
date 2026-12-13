@@ -474,6 +474,20 @@ def kit_behind() -> str:
     return ""
 
 
+def unarmed() -> str:
+    """One line when no waiting watch.py runs in this root: an ended call or run then waits for the next scheduled
+    prompt (12-13: a project's PI ran only from an hourly cron prompt; each 2-30 min step waited up to an hour)."""
+    root = os.getcwd()
+    for pid, (_, argv, cwd, _) in procs().items():
+        if pid == os.getpid() or cwd != root:
+            continue
+        a = " ".join(argv)
+        if "watch.py" in a and not any(f in argv for f in ("--lanes", "--now", "--reconcile")):
+            return ""
+    return ("UNARMED: no watch.py waits in this project, so an ended call or run waits for the next scheduled "
+            "prompt -> start `python3 scripts/watch.py --until <next check>` as a background task now, first act of this check")
+
+
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
     try:
@@ -496,6 +510,9 @@ def lanes() -> int:
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:
         print(f"{len(idle)} idle lane(s) -> fill now (PROCESS.md idle order)")
+    ua = unarmed()
+    if ua:
+        print(ua)
     return 0
 
 

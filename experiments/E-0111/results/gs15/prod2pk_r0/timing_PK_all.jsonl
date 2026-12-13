@@ -1,0 +1,1 @@
+{"arm": "PK", "tag": "", "shard": "", "finished": 380, "n": 380, "sec": 1086.294605731964, "gen_tokens": 3327867, "stats": {"ls_switch_decode": 0, "ls_switch_prefill": 0, "ls_mixed_steps": 0, "attn_pre": 367912, "attn_post": 367912, "gdn_dec": 0, "gdn_dec_rows": 0, "gdn_prefill_enc": 0, "gdn_prefill_rows": 0, "rot": 0}, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"}

@@ -53,9 +53,10 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   machine's block of process/sites.md; the Resume prints it. "NEW SITE" there -> PROCESS.md "Moving" first.
 - Memory travels with git: lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
-## Kit update
-Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
+## Hourly check and kit update
+Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
+> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` in the background; then PROCESS.md step 2 in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
 <!-- project:kit -->
-- Kit: 708c5bb
+- Kit: 60f1ce4
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

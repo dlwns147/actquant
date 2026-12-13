@@ -1,0 +1,90 @@
+{
+ "guard_math_lt8": {
+  "n_items": 530,
+  "diff_vs_best_static": {
+   "LS": 0.03270440251572315,
+   "LSP_pm": 0.008805031446540879
+  }
+ },
+ "decision_ext_all": {
+  "arms": {
+   "LS": {
+    "point": 0.004196642685850849,
+    "lo": -0.01978417266187005,
+    "hi": 0.0281774580335733,
+    "guard_lt8": 0.03270440251572315,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   },
+   "LSP_pm": {
+    "point": -0.049760191846523805,
+    "lo": -0.07134292565947242,
+    "hi": -0.028177458033573074,
+    "guard_lt8": 0.008805031446540879,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   }
+  },
+  "ship": "best incumbent (arms 1-3)"
+ },
+ "decision_cuped_est": {
+  "arms": {
+   "LS": {
+    "point": 0.003996802557953871,
+    "lo": -0.0239948160839518,
+    "hi": 0.03169995295275894,
+    "guard_lt8": 0.03270440251572315,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   },
+   "LSP_pm": {
+    "point": -0.05435651478816905,
+    "lo": -0.0797004753263096,
+    "hi": -0.029341247861008272,
+    "guard_lt8": 0.008805031446540879,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   }
+  },
+  "ship": "best incumbent (arms 1-3)"
+ },
+ "decision_unadj_all": {
+  "arms": {
+   "LS": {
+    "point": 0.004196642685850849,
+    "lo": -0.01978417266187005,
+    "hi": 0.0281774580335733,
+    "guard_lt8": 0.03270440251572315,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   },
+   "LSP_pm": {
+    "point": -0.049760191846523805,
+    "lo": -0.07134292565947242,
+    "hi": -0.028177458033573074,
+    "guard_lt8": 0.008805031446540879,
+    "guard_lt8_ok": true,
+    "guard_ruler_ok": true,
+    "qualifies": false,
+    "retire": true,
+    "status": "retire"
+   }
+  },
+  "ship": "best incumbent (arms 1-3)"
+ }
+}

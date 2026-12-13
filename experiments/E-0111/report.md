@@ -429,3 +429,77 @@ status (exec_5): **PK split onto GPUs 1 and 2; precision probe measured on seeds
 
 ### Calls
 - 2026-12-13 · exec_5 · PK shards on GPUs 1 / 2, measured seed correlation + selection-aware half-widths, prereg.lock · experiments/E-0111/{code/{pksplit111,varhw111}.py, results/varhw_e5.json, prereg.lock, jobs.jsonl, report.md}
+
+## exec_6
+status (exec_6): **VERDICT: no switch policy qualifies; both are retired. Ship the best incumbent among arms 1-3 = PK (progressive KV + fp32 state, PM-KVQ components), scope: Qwen3.5-4B, W4, per-sequence reservation 144.83 MB on MATH (16K cap), 8-16K outputs.**
+Prereg LOCKED (sha256 a3a273f9...; prereg.lock matches). Rows complete; RULER guardrail already run (exec_1); analysis111 as locked.
+
+### 1. Rows
+- Last LSP_pm k = 2 shard finished (619 / 619). PK shards prod2pk_r0 / r1 merged with code/merge111.py (first row per (arm, pm, set, id, k); order prod, prod2, prod2e1, prod2k2_s0/s1, prod2pk_r0/r1).
+  The running PK process had already produced rows for the shard items: **762 duplicates dropped** (380 from r0, 382 from r1; the prod2 row kept). 22,614 unique rows. merged/merge_info.json on gs15.
+- Exactly-once check (code/final111.py): 0 duplicate (arm, set, id, k); **556 MATH 8-16K items x 5 arms x 3 seeds = 8,340 cells, all present once.** (73 exec_1 items in that bin have no seed 2 and are dropped by the all-seeds rule, as registered in Rev 4.)
+
+### 2. RULER-hard guardrail (already run in exec_1, not re-run; reservation per length from results/reservation.json; 4 tasks x 50 items, greedy)
+Mean over mk3 / vt / cwe / qa2 (rows: results/final/per_unit_prod.jsonl):
+| arm | 8K | 16K | 32K |
+|---|---|---|---|
+| K3S5 | 0.928 | 0.904 | 0.909 |
+| K2 | 0.928 | 0.898 | 0.901 |
+| PK (uniform = PM) | 0.929 | 0.898 | 0.901 |
+| LS | 0.929 | 0.903 | 0.909 |
+| LSP (exec_1 uniform stand-in; **no LSP_pm RULER rows exist**, labelled deviation) | 0.929 | 0.903 | 0.904 |
+- Differences to the best static arm: LS +0.0005 / -0.001 / +0.0005; LSP -> LSP_pm column +0.001 / -0.001 / -0.0045. Both pass the -0.02 guardrail at every length (ruler_ok.json). LS = K3S5 on most RULER items (prompt-end switch), as already noted.
+- Bytes at the reservation (MB, packed measurements; R = binding peak): MATH R 144.83 (K3S5 143.50, K2 144.83, PK 144.83, LS 144.12, LSP_pm 144.58). RULER 8K R 136.46 (K3S5 136.46, K2 98.24, PK 135.59, LS 135.60, LSP 135.67); 16K R 190.98 (190.98, 135.99, 190.25, 190.13, 190.26); 32K R 300.03 (300.03, 211.48, 299.96, 299.18, 299.96). Every arm is at or below R; slack is under 1.4 MB wherever an arm is the binding or a scheduled one (K2 is far below R on RULER).
+
+### 3. Registered analysis (code/analysis111.py as locked; 556 items, 3 seeds averaged within item, B = 10,000 whole-item bootstrap, incumbent re-selected in every draw; results/final/analysis111_final.json)
+MATH 8-16K item-seed means: K3S5 0.527, K2 0.430, **PK 0.603**, LS 0.607, LSP_pm 0.553. PK is the best incumbent in the full sample and in 10,000 / 10,000 draws.
+| contrast vs best of arms 1-3 | read | point | 95% lo | 95% hi | half-width |
+|---|---|---|---|---|---|
+| arm 4 LS | adjusted (external A0 screen), primary | +0.0042 | -0.0198 | +0.0282 | 0.024 |
+| arm 4 LS | unadjusted | +0.0042 | -0.0198 | +0.0282 | 0.024 |
+| arm 5 LSP_pm | adjusted, primary | -0.0498 | -0.0713 | -0.0282 | 0.022 |
+| arm 5 LSP_pm | unadjusted | -0.0498 | -0.0713 | -0.0282 | 0.022 |
+- The external adjustment is identical to the unadjusted read (a coefficient common to all arms cancels in an arm contrast; flagged in exec_4 / exec_5). The old internal CUPED read (417 items) gives LS +0.0040 [-0.0240, +0.0317], LSP_pm -0.0544 [-0.0797, -0.0293]; same verdict.
+- Measured half-widths (0.024 / 0.022) are below the 0.04 the lock required, so the PK-including check left open in exec_5 is met on the full set.
+
+**accept_if applied word for word:**
+- "An arm 4 or arm 5 WIN requires at least +0.04 on MATH 8-16K over the best of arms 1-3": LS +0.0042 < 0.04; LSP_pm -0.0498 < 0.04. Both fail. (Item-paired lower bound > 0: both fail too, -0.0198 and -0.0713.)
+- Guardrails against the best static arm (point >= -0.02): MATH < 8K (530 items): LS +0.033, LSP_pm +0.009; RULER-hard: both pass. These would not have rescued either arm.
+- "If both qualify, ship arm 5 only if...": not reached; neither qualifies.
+- "If neither qualifies, retain the best eligible incumbent among arms 1-3": **PK.**
+- "Retire each tested switch policy only when its 95% upper bound against the best incumbent is below +0.04": LS upper +0.0282 < 0.04 -> **retired**; LSP_pm upper -0.0282 < 0.04 -> **retired.** Nothing is left unresolved.
+- Scope: the tested per-sequence reservation regime only (Qwen3.5-4B, W4, hybrid, MATH R = 144.83 MB, 16K cap, KV 2-8 bits, GGA+PW 5.78 b).
+- Reading beside the verdict: LS ties PK (0.607 vs 0.603) and beats static K3S5 by +0.080 at the same bytes, but the contest bar is the best incumbent and PK is that incumbent; the late state switch adds nothing on top of progressive KV here.
+  LSP_pm (PM allocation with the late switch) is worse than PK by 0.05; a combined schedule is not additive in this implementation.
+
+### 4. Per-arm tables (seed-pooled generations; capped = hit the 16,384 cap; wrong = finished uncapped but incorrect)
+MATH 8-16K, binding (556 items, 1,668 generations per arm):
+| arm | accuracy | capped | wrong (uncapped) | mean n_gen |
+|---|---|---|---|---|
+| 1 K3S5 | 0.527 | 0.453 | 0.020 | 12,224 |
+| 2 K2 | 0.430 | 0.555 | 0.014 | 13,451 |
+| 3 PK | 0.603 | 0.369 | 0.028 | 11,596 |
+| 4 LS | 0.607 | 0.365 | 0.028 | 11,674 |
+| 5 LSP_pm | 0.553 | 0.423 | 0.023 | 11,904 |
+MATH < 8K, secondary (530 items): accuracy K3S5 0.845, K2 0.775, PK 0.876, LS 0.878, LSP_pm 0.854; capped 0.131 / 0.199 / 0.096 / 0.096 / 0.123; wrong 0.024 / 0.025 / 0.028 / 0.026 / 0.023.
+ZebraLogic 4-16K, secondary (152 items; cell accuracy / exact / capped): K3S5 0.723 / 0.684 / 0.272; K2 0.520 / 0.493 / 0.491; PK 0.796 / 0.763 / 0.200; LS 0.794 / 0.768 / 0.200; LSP_pm 0.768 / 0.743 / 0.224.
+Secondary contrasts vs best incumbent (unadjusted, selection-aware): MATH 4-16K (1,086 items) LS +0.003 [-0.012, +0.018], LSP_pm -0.036 [-0.051, -0.022]; Zebra 4-16K LS -0.002 [-0.039, +0.037], LSP_pm -0.028 [-0.062, +0.006];
+pooled 4-16K LS +0.003 [-0.012, +0.017], LSP_pm -0.035 [-0.049, -0.022]. Failure types: **all arms' losses are overwhelmingly caps** (wrong-but-uncapped is 1-3% in every arm); the differences between arms are the capped fraction, i.e. how often the generation runs out of budget.
+
+### 5. score.py
+`python scripts/score.py experiments/E-0111` (results/per_unit.jsonl = 556 items x 5 arms, metric math_8_16_acc, seed-averaged; results/metrics.json) printed:
+`verdict: "none"`, problems: `["no ```predictions block with rows in prereg.md"]`, checks [], prereg_sha256 a3a273f9...3f14f9 (= prereg.lock, lock_ok true).
+The locked prereg has no ```predictions block, so score.py makes no decision; I did not edit the locked prereg. The verdict above is the accept_if applied by hand and is reproducible from results/final/analysis111_final.json.
+
+### Deviations / caveats
+1. RULER rows for arm 5 are the uniform LSP stand-in (no LSP_pm RULER rows); LSP_pm's RULER guardrail is read from LSP. LSP_pm fails the WIN anyway on MATH, so it does not change the verdict.
+2. The guardrail ruler_ok.json was constructed by me from the table above (analysis111's --ruler input; point difference >= -0.02 at every length, mean of the four tasks); the rule has no interval.
+3. exec_1's 73 items in the 8-16K bin lack seed 2 and are excluded from the binding read.
+4. results/final/ files were pulled from gs15 /SSD/actquant_rloop/E-0111/{analysis,merged}.
+
+### Rule notes (exec_6)
+- No sacct, pkill / pgrep, find /, no secret files. Writes only under experiments/E-0111 and gs15 /SSD/actquant_rloop/E-0111 (merged/, analysis/). New code: code/merge111.py, runfinal111.sh, final111.py.
+- No GPU job was launched.
+
+### Calls
+- 2026-12-13 · exec_6 · rows merged + verified, analysis111 final, verdict (no switch qualifies; PK ships), score.py recorded · experiments/E-0111/{code/{merge111,final111}.py, code/runfinal111.sh, results/{final/,metrics.json,per_unit.jsonl}, report.md}

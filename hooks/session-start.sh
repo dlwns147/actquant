@@ -34,7 +34,9 @@ def jsonl(p):
             pass
     return out
 
-out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs"]
+out = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these, do not re-read code or logs",
+       "HOURLY JOB: CronList now; if the kit's hourly check job is missing, CronCreate it with the verbatim text in "
+       "the template's templates/CLAUDE.md \"Hourly check and kit update\" (17 * * * *, recurring), replacing any other."]
 import subprocess
 try:                                    # this machine's block of process/sites.md, or a NEW SITE note (scripts/sites.py)
     site = subprocess.run(["python3", os.environ["SITEPY"] if os.path.exists(os.environ.get("SITEPY", "")) else "scripts/sites.py"], capture_output=True, text=True, timeout=20).stdout.strip()

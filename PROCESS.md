@@ -33,7 +33,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Role | Who | Model / effort | Reads | Writes |
 |---|---|---|---|---|
 | PI | the interactive Claude Code session | the session's model | records, short outputs | records, preregs, briefs |
-| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | Codex stage 1 gpt-6.2-sol / medium (`cxm`), stage 2 gpt-6.3-astra / medium (`cxr`: the candidates, counterexample test and arithmetic are fixed there; user 12-13); Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
+| Scouts | `cx` and `cl` (below), read-only, two stages (the second resumes the first); sources and areas rotate every batch | Codex stage 1 gpt-6.2-sol / medium (`cxm`), stage 2 also sol / medium (`cxmr`; user 12-13: astra in stage 2 plus the gates would fill the Codex window in about 3 days); Opus / medium, $5 cap (repairs: sol / Sonnet medium) | stage 1: the charter + one source (literature slice or observations); stage 2: the other source; never the claims or theses | `scouts/<batch>/codex.md`, `claude.md`, `roles.txt` |
 | Value gate | both, `cx` and `cl`, fresh calls, blind to each other | as the scouts | anonymous candidates + theses + records | `scouts/<batch>/gate_codex.md`, `gate_claude.md` |
 | Reviewer | `codex exec`, read-only (the PI, a Claude, wrote the prereg) | gpt-6.2-sol / medium (`cxm`) | a review packet | `experiments/E/review_N.md` |
 | Executor | `claude -p`, a fresh call per brief | Sonnet / low for no-code calls (submit, collect, re-score, report); Sonnet / medium otherwise; Opus / medium only with the brief's reason line (step 5: untestable new code, the same failure twice, an audit logic finding); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
@@ -158,7 +158,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    check: a call that ended -> read it (below), act on its status; a stalled call or run -> confirm with one look at
    its last output lines, end it by its exact pid / job id, record it, and start the fix round or the retry; a run
    gone without an end line -> `python3 scripts/watch.py --reconcile`; an idle lane -> the idle order below.
-2. **Hourly check** (also on any wake that has time):
+2. **Hourly check** (also on any wake that has time). It is driven by one recurring scheduled job of the session,
+   created at every session start with the fixed text in templates/CLAUDE.md "Hourly check and kit update"; the PI never
+   writes its own version (12-13: a self-written hourly prompt dropped the watch, so each step waited an hour):
+   - **watch first**: when `--lanes` printed `UNARMED`, the check's first act is to start `python3 scripts/watch.py
+     --until <next check>` as a background task (a turn started by cron or a scheduled prompt included), so every
+     later call or run end wakes the session at once instead of at the next check.
    - jobs: the last line per run_id counts. For each run still `running`:
      SLURM still in `squeue -h -j <id>` -> running; if squeue itself fails, record nothing and look again next hour.
      Gone from squeue -> ended: rc / run time from `sacct -j <id> -X -n -P -o State,ExitCode,ElapsedRaw,AllocTRES`
@@ -176,7 +181,9 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
      (missing or empty = failed). Read only the produced .md.
    - **Never end a wake unarmed**: with any gate, call, run or freed lane pending, the wake ends only after a
      `watch.py --until` wait is running in the background and Now names the next event and what follows it (12-10:
-     three lanes idled 2 h 18 min because no wait was armed).
+     three lanes idled 2 h 18 min because no wait was armed). A scheduled prompt (cron, /loop) is a fallback, never
+     the wait: its text must say "re-arm watch.py" (12-13: a PI driven only by an hourly prompt made every 2-30 min
+     step wait up to an hour; `--lanes` now prints `UNARMED`).
    - **GPU checker**: `python3 scripts/watch.py --lanes` at every check and before ending any wake, its output in
      the check line (idle lanes first). A project with GPUs and no probe (`NO GPU PROBE`) writes
      process/site_status.sh before anything else; "no idle lane" is never assumed without this output.

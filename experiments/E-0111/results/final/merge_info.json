@@ -1,0 +1,34 @@
+{
+ "kept": 22614,
+ "dropped": {
+  "prod2pk_r0|first_in_prod2": 380,
+  "prod2pk_r1|first_in_prod2": 382
+ },
+ "files": {
+  "K2_e90": 222,
+  "K2_short200": 328,
+  "K2_zebra": 124,
+  "K3S5_e90": 222,
+  "K3S5_short200": 328,
+  "K3S5_zebra": 124,
+  "LSP_e90": 222,
+  "LSP_short200": 328,
+  "LSP_zebra": 124,
+  "LS_e90": 222,
+  "LS_short200": 328,
+  "LS_zebra": 124,
+  "PK_e90": 222,
+  "PK_short200": 328,
+  "PK_zebra": 124,
+  "K2_pm": 3258,
+  "K2_pz": 456,
+  "K3S5_pm": 3258,
+  "K3S5_pz": 456,
+  "LSP_pm_pm": 3808,
+  "LSP_pm_pz": 580,
+  "LS_pm": 3258,
+  "LS_pz": 456,
+  "PK_pm": 3258,
+  "PK_pz": 456
+ }
+}
