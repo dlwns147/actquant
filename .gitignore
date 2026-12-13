@@ -30,3 +30,6 @@ scouts/*/pk_*/
 scouts/*/gate_*/
 reference/
 experiments/*/results/tf5_src/
+# raw per-item dumps over GitHub 100 MB limit (kept on disk)
+experiments/E-0111/results/gs15/prod2/*_pm.jsonl
+experiments/E-0111/results/gs15/screen/A0_s*_pm.jsonl
