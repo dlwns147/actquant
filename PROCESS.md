@@ -550,7 +550,12 @@ Write in RESEARCH.md Now what the armed wait is. On every wake:
    intervention that changes materially goes back to the value gate. If review 4 leaves a blocker or asks for a
    probe, or the design later needs another substantive edit, drop the prereg or return the question to its scout
    for redesign; a fix check cannot waive this (12-12: experiments went 4-6 rounds, each reviewing the last round's
-   patch). Before each Codex call, check the packet and the markers already due yourself (a call spent on a missing
+   patch). **Return with the measurement** (user 12-13: E-0114 spent its four rounds on a precision fact no one
+   measured, then was dropped): when the only blocker left at the cap is a fact a probe measures, run the probe at
+   once (an `ex` probe call, or a feasibility experiment within the split-PARK budget); its result reopens the question
+   once as a new prereg (new E, `- Revises: E-old`, the probe in its packet, a fresh four-round cap) without a new
+   value gate, unless the result itself retires it as the prereg's decision table said. Once per question; a second
+   drop at the cap ends it. Before each Codex call, check the packet and the markers already due yourself (a call spent on a missing
    file or marker is waste); add an approval marker only after its pass. Fix in the body:
    edit the equation, threshold, comparator and action where the executor and scorer read them, and move the
    superseded wording to the revision history; never a note that says "where the text below differs, this rules". A review with no issues is a valid pass. **Any change to the arms, baselines,

@@ -1,6 +1,7 @@
 # E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quantize (BreadthKV recipe) vs full-retention progressive KV (PK), fp32 state, 144.83 MB
 
-- Id: E-0116 (claim C-0165, provisional; redesign of E-0114 dropped at review 4)
+- Id: E-0116 (claim C-0165, provisional)
+- Revises: E-0114 (dropped at review 4 for an unmeasured fact; reopened once with the E-0115 probe result, fresh 4-round cap, kit f2ed2c7; a second drop ends the question)
 - Author: Claude (PI; candidate from the Claude scout, K2 of 261213-2030-budget); reviewer: Codex
 - Design route: 261213-2030-budget K2 (re-gate round 2: Codex REJECT strong + design, Claude REJECT moderate + design; confirm_2 CONFIRM with merged design line, quoted below)
 - Gap: on a hybrid (24 GDN + 8 attention layers), nobody has compared, at equal per-sequence bytes and fixed state, keeping all decoded tokens at low precision (PK, PM-KVQ style) against evicting decoded tokens and keeping the rest at higher precision (BreadthKV 2610.05685 recipe). BreadthKV is dense-only; GateSight (2610.14754v2) and R-KV (2505.24133) say eviction is nearly free but have no precision axis at equal bytes.
