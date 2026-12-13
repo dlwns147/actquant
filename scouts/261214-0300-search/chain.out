@@ -1,0 +1,8 @@
+searches +6, refs 11, papers 11 -> map 432 rows
+allocation search; memory budget; kv cache; recurrent state; mixed precision: 100 papers, newest 2026-12, 40 searches -> /dev/null
+allocation search; memory budget; kv cache; recurrent state; mixed precision: 100 papers, newest 2026-12, 40 searches -> scouts/261214-0300-search/literature.md
+searches +3, refs 7, papers 7 -> map 432 rows
+searches +3, refs 3, papers 3 -> map 432 rows
+searches +5, refs 7, papers 5 -> map 432 rows
+searches +2, refs 3, papers 2 -> map 432 rows
+ended 02:46: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261214-0300-search

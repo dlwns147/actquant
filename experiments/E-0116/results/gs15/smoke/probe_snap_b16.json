@@ -1,0 +1,211 @@
+{
+ "arm": "snap_b16",
+ "item": "mathtrain|geometry|29",
+ "P": 259,
+ "target_P": 268,
+ "train_P_range": [
+  38,
+  777
+ ],
+ "ks": [
+  0,
+  1
+ ],
+ "B_b_run": 2229,
+ "finished": {
+  "p116r0": {
+   "n_gen": 3000,
+   "finish": "length"
+  },
+  "p116r1": {
+   "n_gen": 3000,
+   "finish": "length"
+  }
+ },
+ "sec": 34.62460470199585,
+ "gen_tokens": 6000,
+ "tok_s": 173.2871768974779,
+ "marks": [
+  [
+   30.0,
+   5126
+  ]
+ ],
+ "preempted": 0,
+ "torch_max_reserved": 13411287040,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "host": "163f1ef530de",
+ "stats": {
+  "steps": 3014,
+  "evict_rounds": 6,
+  "evict_rows": 12,
+  "moved": 0,
+  "regroup": 0,
+  "max_c_minus_p": 2357,
+  "slot_mismatch": 0,
+  "prefill_rows": 12,
+  "check_fail": 0,
+  "check_ok": 96,
+  "no_gdn_steps": 1
+ },
+ "vstats": {
+  "ls_switch_decode": 0,
+  "ls_switch_prefill": 0,
+  "ls_mixed_steps": 0,
+  "attn_pre": 0,
+  "attn_post": 0,
+  "gdn_dec": 0,
+  "gdn_dec_rows": 0,
+  "gdn_prefill_enc": 0,
+  "gdn_prefill_rows": 0,
+  "rot": 0
+ },
+ "codec": {
+  "kv_cache_dtype": "torch.bfloat16",
+  "kv_cache_shape": [
+   1934,
+   4,
+   576,
+   512
+  ],
+  "obs_ring_dtype": "torch.bfloat16",
+  "kv_bits": null,
+  "qmax": null,
+  "group": 128,
+  "rotation": "Hadamard 256 (vllm111)",
+  "scorer": "snap",
+  "obs": 32,
+  "win": 128,
+  "pool": 7,
+  "gdn_conv_dtype": "torch.bfloat16",
+  "gdn_ssm_dtype": "torch.float32",
+  "gdn_ssm_shape": [
+   32,
+   128,
+   128
+  ]
+ },
+ "pk_T": null,
+ "pk_bits": null,
+ "n_compactions_l0": 12,
+ "retained_before_set": [
+  2357
+ ],
+ "retained_after_set": [
+  2229
+ ],
+ "first_eviction_step": 2373,
+ "transient_max": 32900096,
+ "transient_min": 32900096,
+ "transient_n": 96,
+ "events": [
+  {
+   "step": 2373,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2373,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2501,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2501,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2629,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2629,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2757,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2757,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2885,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 2885,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 3013,
+   "row": 0,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  },
+  {
+   "step": 3013,
+   "row": 1,
+   "P": 259,
+   "retained_before": 2357,
+   "retained_after": 2229,
+   "n_cand": 2229,
+   "transient_l0": 32900096
+  }
+ ]
+}

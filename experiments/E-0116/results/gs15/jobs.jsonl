@@ -1,0 +1,18 @@
+{"run_id": "smoke_b16_r1", "event": "submitted", "pid": 1043363, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "smoke_pk_r1", "event": "submitted", "pid": 1043383, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "smoke_pk_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168214, "end": 1797168287}
+{"run_id": "smoke_b16_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168214, "end": 1797168294}
+{"run_id": "probe_pk_r1", "event": "submitted", "pid": 1044266, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "probe_b2_r1", "event": "submitted", "pid": 1044286, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "probe_b3_r1", "event": "submitted", "pid": 1044370, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "probe_b4_r1", "event": "submitted", "pid": 1044518, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "probe_b8_r1", "event": "submitted", "pid": 1044538, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "probe_b16_r1", "event": "submitted", "pid": 1044622, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "probe_pk_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168374, "end": 1797168558}
+{"run_id": "probe_rkv3_r1", "event": "submitted", "pid": 1046302, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "probe_b16_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168376, "end": 1797168587}
+{"run_id": "probe_b2_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168375, "end": 1797168596}
+{"run_id": "probe_b4_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168376, "end": 1797168598}
+{"run_id": "probe_b3_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168375, "end": 1797168599}
+{"run_id": "probe_b8_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168376, "end": 1797168599}
+{"run_id": "probe_rkv3_r1", "event": "end", "status": "done", "rc": 0, "start": 1797168568, "end": 1797168782}

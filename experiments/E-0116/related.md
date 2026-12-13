@@ -1,0 +1,231 @@
+# Literature map: BreadthKV; R-KV; GateSight; PM-KVQ; SnapKV; KIVI; eviction quantization reasoning
+
+34 papers (newest 2026-12); showing 34. Ids listed here need not be searched again.
+
+- arXiv:2610.14754 (2026-12) GateSight: Recurrent Memory Anticipates Attention Memory for Query-Agnostic KV Eviction in Hybrid LLMs
+  - result: On Qwen3.8-27B at 2,048 entries per head, GateSight scores 86.7%, KVzap 76.7%, and full KV 95.0%.
+  - assumption: GDN signals at write time can predict future KV utility.
+  - endpoint: 60 AIME24/25 problems, one trajectory per problem, 32K total budget, forced thinking closure when the answer reserve is reached.
+  - open: Whether changing the surviving state changes the value of the same KV pages, and whether the gain persists under natural completion at 16K.
+  - contradicts: arXiv:2612.00550 (hybrids fragile to KV compression)
+- arXiv:2612.01267 (2026-12) How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?
+  - result: Ruiz 상태 코덱은 48.0→12.4 MiB에서 Qwen3.5-4B/9B의 고정 입력 다음 토큰 top-1 일치율을 98.78%/98.80%로 유지했다. 공동 상태·KV 저장량은 2K 토큰당 3.7–5.0배 줄었다.
+  - assumption: 상류 반복층의 문맥 전달이 하류 어텐션 키 구성에 기여한다.
+  - endpoint: 연상 검색 개입, 고정 입력 토큰 일치율, 256스텝 자체 생성, 공동 저장량
+  - open: 키 구성 경로의 오차가 16K 추론의 정답 종료율을 바꾸는가?
+  - contradicts: At nearly equal payload, the paper's KIVI comparator reaches 90.55%/92.05% at 22.4 MiB with 2-bit KV. This is a hybrid comparison with the same recurrent codec, not a refutation of KIVI's original Transformer results.
+- arXiv:2610.14754v2 (2026-12) GateSight: Recurrent Memory Anticipates Attention Memory for Query-Agnostic KV Eviction in Hybrid LLMs
+  - result: The revised abstract reports up to 98.8% of full-cache semantic accuracy at 10% cache retention on Qwen3.8 hybrids.
+  - assumption: Prefill write, decay and value-norm signals carry information about later KV use.
+  - endpoint: QA and reasoning accuracy under query-agnostic KV eviction.
+  - open: The dependency is predictive. Whether weight rounding damages record encoding through this route is unverified.
+- arXiv:2612.16389 (2026-12) Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches
+  - result: 384 B/토큰/KV 헤드에서 2비트 KIVI형 대비 attention 출력 NMSE를 Gemma-4 두 모델에서 64.8%와 81.2% 줄였다. 448 B 설정은 16K 입력 이하 집계에서 2%p 비열등 기준을 충족했다.
+  - assumption: 블록의 K–V 정렬과 접두부 쿼리가 전체 위치를 보존하는 양자화를 안내한다.
+  - endpoint: Gemma-4 문서 기반 과제, 저장량 및 단일 요청 지연.
+  - open: 장출력과 활성 순환 상태는 검증하지 않았다. 비융합 디코더는 단일 요청에서 BF16보다 느렸다.
+- arXiv:2611.02230 (2026-11) Who Should Score the Cache? Mid-Depth Layers Are the Best Judges of KV-Cache Eviction
+  - result: On 18 models with per-layer caches, retrieval accuracy peaked at 40–75% of model depth. The calibrated layer improved over each layer scoring its own cache on 16/18 models, significantly on 7. At tight budgets it beat per-head SnapKV by 18–43 accuracy points on five models.
+  - assumption: The question is available at prefill, calibration answers are known and the diagnostic observes whether their tokens survive a top-k cut.
+  - endpoint: Retrieval accuracy and probability of answer-token survival. After calibration, eviction uses the existing prefill with zero extra forward passes.
+  - open: On LongBench open-book QA, no mid-depth layer beat the own-layer default. The paper supplies a direct failed transfer from the retrieval probe.
+  - contradicts: Beats SnapKV’s per-head selection on the reported retrieval settings. Its own LongBench result limits that comparison.
+- arXiv:2611.25433 (2026-11) RoCoKV: Accelerating LLM Inference Serving through Uncertainty and Redundancy Aware KV Cache Compression
+  - result: RoCoKV varies pruning with uncertainty and scores redundancy. On R1-Qwen-7B MATH500 at a 128-token budget, reversing the pruning decision drops pass@1 from 80.0% to 5.8%. On R1-Llama-8B AIME25, throughput is 341.3 versus 247.3 tokens/s for full KV and 276.9 for R-KV.
+  - assumption: The serving comparison uses vLLM, an A40, batch 16, and a 512-token cache budget. The accuracy ablation uses a different budget.
+  - endpoint: Pass@1, tokens/s, and end-to-end seconds. §§3.2–3.4, Tables 1–2.
+  - open: The reversal shows that pruning direction matters. The experiment does not measure how far in advance uncertainty identifies a persistent loop.
+  - contradicts: Reports higher accuracy than SkipKV under tight budgets in §3.2. Its serving comparison does not test SkipKV's length result.
+- arXiv:2610.19605 (2026-10) PN-Mix: Pair-Norm Guided Mixed-Precision Key Cache Quantization for Efficient Long-Output LLM Inference
+  - result: At 2.26 average key bits, PN-Mix stayed within one point of FP16 on the standard-task average across four models. Uniform two-bit KIVI lost 5.0–9.7 points. PN-Mix achieved the highest non-FP16 mean in five of six AIME model–benchmark settings, with the pattern also observed under two-bit values.
+  - assumption: Pair-norm-based channel importance supports mixed key precision without recomputing saliency during decoding.
+  - endpoint: GSM8K, MATH-Algebra, HumanEval and GPQA-Diamond with a 4096-token limit on four dense models. AIME 2024/2025 with a 32768-token limit and ten responses per question on three reasoning models.
+  - open: Whether key saliency and the resulting precision ordering remain useful when the upstream recurrent state that produces the query is itself quantized. The published comparison matches approximate key-bit budgets and does not establish equal whole-runtime peak.
+- arXiv:2610.05685 (2026-10) Spend Bytes on Breadth: Precision-Count Trade-offs for Decode-Time KV Compression in Long Chain-of-Thought Reasoning
+  - result: BreadthKV가 퇴출 단독 방식보다 18개 비교 중 17개에서 앞섰다. 가장 작은 예산의 Qwen3-8B AIME에서 상한 도달률이 91%에서 40%로 줄었다.
+  - assumption: 일부 토큰을 고정밀로 남기는 것보다 더 많은 토큰을 저정밀로 남기는 편이 긴 추론에 유리할 수 있다.
+  - endpoint: 수학·과학 정답률, 생성 길이와 상한 도달률, KV 예산.
+  - open: 반복 상태까지 같은 예산을 공유하는 하이브리드에서의 배분 순위.
+  - contradicts: arXiv:2610.14754 (hybrid eviction near-lossless at 10%)
+- arXiv:2610.20641 (2026-10) AbridgeKV: Compressing Long Reasoning into the KV Cache of Learned Pause Tokens
+  - result: AbridgeKV trains Qwen3-4B-Base to replace completed 512-token blocks with learned KV rows. At 128 persistent rows per block, per-layer allocation scores 43.0% avg@8 with 3.2% truncation versus 43.8% and 3.4% for full KV. R-KV at budget 4096 scores 42.6% with 31.7% truncation.
+  - assumption: Each trained arm uses 2B math-response training tokens. The suite has 446 problems, eight samples per problem, and a 32K context cap. R-KV's 4096-budget arm averages 144 persistent rows per 512 generated tokens.
+  - endpoint: Suite accuracy and share reaching the cap. §§3–4.1, Table 1. Paired accuracy gap to full KV is −0.8 points, 95% CI [−2.3, +0.8].
+  - open: The learned representation requires retraining. Similar answer accuracy can coexist with very different cap rates, and truncation alone does not identify repetition.
+  - contradicts: Qualifies any inference that near-full-KV accuracy under eviction implies near-full-KV completion behavior.
+- OpenReview:b47jrUdTcU (2026-10) StacKV: Spatio-Temporally Aware Compression of KV Caches in Hybrid Language Models
+  - result: The mirrored abstract reports over 95% of full-cache performance on average for each model at 25% retention and 1.69× throughput versus full cache.
+  - assumption: Low-magnitude recurrent updates identify some useful entries missed by attention, and age quotas preserve local context.
+  - endpoint: Five tasks across three hybrid models, including Qwen3.5-4B, with rolling decode eviction.
+  - open: The opposite emphasis on write magnitude from GateSight is suggestive. The studies use different signals, policies and models, and the StacKV result does not isolate state content from age quotas.
+- arXiv:2610.08811 (2026-09) KVFetch: Temporal Prefetching for the Missing Half of KV Cache Compression
+  - result: On Qwen2.5-7B, sustained copy length rose from 10.84 to 28.86 tokens against 31.25 with full KV. Disabling prefetch triggering returned the s3 score to 0.8.
+  - assumption: The host retains an initial anchor from which positional successors can be fetched.
+  - endpoint: Correct prefix length and RULER-16K retrieval accuracy.
+  - open: What determines the identity of a wrong suffix when all successor positions remain resident?
+  - contradicts: OBCache+SnapKV and other content-scored eviction baselines retained enough evidence to start many copies but failed to sustain them. Enlarging the host budget from 10% to 40% raised its score only from 0.8 to 3.2.
+- arXiv:2609.03430 (2026-09) Random Attention: Rethinking KV Cache Eviction for Efficient Reasoning
+  - result: After prompt protection, random retention leads the reported comparisons and simple recency is within two points of the best protected baseline.
+  - assumption: Restatement and multiple attention-head copies protect generated working information.
+  - endpoint: Dense reasoning accuracy plus planted-fact recall in generated MATH traces.
+  - open: Whether native recurrence supplies an additional copy after all attention-head copies of a generated span are removed.
+  - contradicts: Scorer-based evictors (R-KV, SnapKV)
+- arXiv:2608.01631 (2026-08) Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression
+  - result: Qwen3-8B AIME24-26: full KV 67.4% and KIVI-2bit 67.4%, against 50.0% for SnapKV at 256 tokens
+  - assumption: Full-KV model wrote every replayed trace
+  - endpoint: Final accuracy and judged chain consistency on fixed traces
+  - open: No comparison of compressed-written with full-written traces
+  - contradicts: Tension with cache-accumulation accounts (PM-KVQ, KVarN)
+- arXiv:2608.04771 (2026-08) Fewer Tokens, Smaller Cache
+  - result: R-KV at 25% compression raises mean generation 3268.7 -> 4538.1 tokens (+38.8%) on R1-Distill-Qwen-7B
+  - assumption: Process reward tracks a step's tolerance to lost context
+  - endpoint: length and accuracy
+  - open: memory-time net of length inflation
+  - contradicts: arXiv:2504.04823
+- arXiv:2505.18610v2 (2026-07) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: The revised paper reports up to 8% higher reasoning benchmark performance at matched memory across experiments on 7B–70B models. The full method combines progressive quantization, block allocation and positional calibration.
+  - assumption: Short calibration contexts undersample low-frequency rotary channels, and errors can accumulate during long decoding.
+  - endpoint: Reasoning benchmark performance at a fixed cache memory budget.
+  - open: The full-method gain does not quantify the value of common-origin shifts for selecting a joint allocation.
+- arXiv:2607.11942 (2026-07) How Query Visibility Changes KV-Cache Compression Rankings: A Matched-Budget Audit
+  - result: Under query-agnostic compression, only KeyDiff beats the best of three trivial baselines (31/36 cells). SnapKV trails keeping the start plus a recent window by 0.066. The drop between protocols is 0.198 for SnapKV and 0.011 for KeyDiff.
+  - assumption: Three 7-9B models, RULER-8K and LongBench, paired bootstrap
+  - endpoint: Matched-budget task scores
+  - open: The visibility mechanism is argued from source code, not isolated by intervention
+  - contradicts: Rankings in published eviction papers
+- arXiv:2606.03458 (2026-06) KVarN: Variance-Normalized KV-Cache Quantization Mitigates Error Accumulation in Reasoning Tasks
+  - result: KV2 (~2.3 b): Qwen3-4B AIME24 FP16 61.1 / KIVI 55.5 / KVarN 60.0; Phi-4 MATH500 84.9 / 74.4 / 84.8; top-5% (magnitude) errors matter more than the other 95% for KL
+  - assumption: accumulation driven by token-scale errors
+  - endpoint: AIME/MATH/HumanEval accuracy, mean length
+  - open: cap/termination not analysed; no causal test on token-scale errors; no hybrids
+  - contradicts: arXiv:2605.17757 on cause
+- arXiv:2606.03928 (2026-06) Value-Aware Stochastic KV Cache Eviction (VaSE)
+  - result: Qwen3-4B/14B, about 4× compression, average of 6 tasks: VaSE-AttnV 59.09/65.81 vs R-KV 54.69/60.90 and full 65.04/72.30. Evicting the largest-range value states: GSM8K 14.3%, 38.9 pts below random eviction, with loops (qualitative, Fig. 9). Value range correlates with HQQ reconstruction error (§4.3)
+  - assumption: Large-magnitude values 'help transition between latent reasoning steps' (stated as a hypothesis)
+  - endpoint: pass@1; loops only qualitative
+  - open: No end-to-end quantized-KV run (mixed precision for large values is future work); no loop rates
+- arXiv:2606.26875 (2026-06) InfoKV
+  - result: 'Forward influence': attention-selected tokens affect nearby context, high-entropy tokens distant context. LongReason, Llama-3.1-8B, 40% cache: 52.53 vs SnapKV 51.09 (full 54.20). Adaptive layer budgets help Llama-8B (61.18 vs 60.07) but hurt R1-Qwen-7B (55.82 vs 59.70)
+  - assumption: Entropy is a proxy for future utility
+  - endpoint: Accuracy (IFEval/AIME/LCB in figures only)
+  - open: No length, cap or quantization data
+- arXiv:2607.05399 (2026-05) Benchmarking KV-Cache Optimizations across Task Quality and System Performance for Long-Context Serving
+  - result: On Llama-3.1-8B-Instruct, CaM led KIVI4 on HotpotQA, 59.80 to 55.99, and on Qasper, 47.32 to 45.42. Their order reversed on MultiNews, 17.56 to 26.95. Full-cache MultiNews scored 27.15 and SnapKV scored 23.04.
+  - assumption: LongBench-style evaluation on Llama and Mistral. Methods were run at their specified settings and realized compression varied by workload. The arXiv submission page dates v1 to May 3 despite the July identifier.
+  - endpoint: QA benchmark points and MultiNews ROUGE points. GovReport was used for system measurements. See Tables 1–2 and 4.
+  - open: Table 2 does not decompose Qasper by answerability or MultiNews by source-fact coverage. TurboQuant summarization was run only once, using a third-party compatible implementation.
+  - contradicts: CaM and KIVI4 reverse order across QA and summarization in the same evaluation. Different realized memory costs prevent an equal-byte interpretation.
+- arXiv:2605.23200 (2026-05) Adaptive Mass-Segmented KV Compression
+  - result: Abstract only: global top-k eviction causes 'Region Wipe-out' of contiguous reasoning blocks; region quotas from the distribution of attention mass, plug-in for TOVA/R-KV/TriAttention
+  - assumption: Contiguity of reasoning blocks matters
+  - endpoint: MATH500/AIME/GSM8K and others
+  - open: PDF unreadable; numbers and repetition data not verified
+- OpenReview:yjr2jX41qO (2026-04) Channel-Aware Mixed-Precision Quantization for Efficient Long-Context Inference
+  - result: Table 5. On Llama-3.1, the 2-bit base scored 75.40 on RULER using 15.78% of vanilla KV size. Outlier handling alone reached 81.13 at the same size. Adding retrieval-channel protection reached 82.16 at 19.45% of vanilla KV size. Vanilla scored 84.47.
+  - assumption: Retrieval-sensitive and outlier channels can be identified and treated separately. The implementation uses custom Triton kernels. Date is the ICLR proceedings month.
+  - endpoint: RULER score and relative cache size. Figure 5 separately measures the maximum context that fits at batch size one.
+  - open: On Llama-3.1 GSM8K, ChanMix scored 73.54 versus 74.75 for KIVI. The authors flag possible long-prefill issues in the KIVI implementation used for the systems comparison.
+  - contradicts: The same-size outlier ablation shows a gain without increasing average cache storage. The full retrieval-channel comparison spends more bytes, limiting what it establishes about allocation alone.
+- arXiv:2605.06675 (2026-04) RateQuant
+  - result: per-quantizer D(b)=α·β^-b fitted in 1.6 s; reverse waterfilling across heads; Qwen3-8B at 2.5 bits: KIVI PPL 49.3 to 14.9; a mismatched distortion model can do worse than uniform
+  - assumption: additive, exponential distortion; KV only
+  - endpoint: PPL
+  - open: task endpoints; weights; non-smooth cliffs
+  - contradicts: arXiv:2608.28911
+- arXiv:2512.12008 (2025-12) Hold Onto That Thought: Assessing KV Cache Compression On Reasoning
+  - result: On R1-Distill-Qwen-7B MATH500, mean output length is 1,729 tokens with full KV, 1,768 with H2O, 1,794 with SnapKV, 1,967 with K-norm, and 1,698 with StreamingLLM. Eviction changes mean length in either direction.
+  - assumption: Appendix A.1 averages the compressed-method lengths across cache budgets. The experiments study constant-size eviction on short-prompt reasoning tasks.
+  - endpoint: Mean generated tokens, rounded to whole tokens here. §3.1, §4 and Appendix A.1, Table 7.
+  - open: Budget averaging hides the per-budget response. A mean length gives neither cap incidence nor the proportion of traces with periodic repetition.
+  - contradicts: A universal claim that eviction always lengthens output is inconsistent with the StreamingLLM row.
+- arXiv:2512.07993 (2025-12) SkipKV: Selective Skipping of KV Generation and Storage for Efficient Inference with Large Reasoning Models
+  - result: SkipKV uses sentence-level redundancy for selective KV retention and generation. The author release reports maximum generation-length reductions on R1-Qwen-7B of 28% on AIME24, 15% on MATH500, and 7% on LiveCodeBench. One matched correct-answer example has three revalidations versus five for R-KV.
+  - assumption: The percentages are maxima from task-specific curves. The paper's separate serving test uses an A100-40GB, an 8,192-token generation limit, and a 512-token KV budget.
+  - endpoint: Generated-token reduction and throughput. Figures 1–4, serving Table 1, and the official repository's Generation Length Curves.
+  - open: Repeated revalidation can be useful. The worked example does not distinguish benign repetition from an absorbing loop or calibrate a future cap probability.
+  - contradicts: The multi-batch comparison finds length and accuracy costs for token-level R-KV that its single-batch accuracy result does not expose.
+- ACL:2025.emnlp-main.1732 (2025-11) Lookahead Q-Cache: Achieving More Consistent KV Cache Eviction via Pseudo Query
+  - result: On 30 GovReport examples, adding only one or two generated tokens to an eight-token observation window substantially raised recall of the KV positions used during generation. At a 128-entry budget on Mistral-7B, GovReport scored 22.06 with LAQ, 20.41 with PyramidKV, 19.05 with SnapKV, and 32.95 with FullKV. On TREC, the same methods scored 69.5, 66.0, 47.5, and 71.0.
+  - assumption: Figure 2 uses a 1,024-entry diagnostic budget. The downstream comparison uses 128 entries. The deployable method constructs pseudo queries to approximate future decoding queries. Preprint arXiv:2505.20334 predates the window, EMNLP publication falls inside it.
+  - endpoint: Recall of future-used KV positions, GovReport summary-score points, and TREC classification accuracy points. See Fig. 2 and Table 1.
+  - open: The 30,720 layer–head–example observations come from 30 documents. The figure does not count source facts in generated summaries. TREC scores give no class confusion or label-name transitions.
+  - contradicts: The GovReport observation-window control identifies information missed by the prompt-tail signal used by SnapKV. A substantial full-cache GovReport advantage remains.
+- arXiv:2511.18643 (2025-11) Kitty
+  - result: KIVI-K2V2 on Qwen3-8B: MATH 88.26→47.29, AIME24 71.67→57.00. Keeping the first 32 tokens in FP16 recovers +8.28 avg; boosting key bits beats boosting value bits. Kitty average drop −2.18 (Qwen3-8B), KIVI-2 −15.2. AIME at 32K: KIVI-2 12–14 pts below FP16, Kitty 3–4
+  - assumption: Magnitude-ranked key channels are the sensitive ones
+  - endpoint: Accuracy, mostly at a 4,096-token cap
+  - open: Cap-hit and repetition rates not reported although the main cap is 4K; simulated quantization
+- arXiv:2510.10964 (2025-10) Not All Bits Are Equal
+  - result: Abstract only: 1,700 scenarios on AIME25/GPQA-D. Below an effective size of about '8-bit 4B', memory is better spent on weights than on length, and KV eviction beats KV quantization; above it, the opposite
+  - assumption: Fixed memory split across weights, KV and tokens
+  - endpoint: Accuracy at a memory budget
+  - open: No hybrids; cap/loop data not verified
+  - contradicts: arXiv:2610.05685 BreadthKV in part (it favours low precision over eviction on Qwen3-8B)
+- arXiv:2508.02215 (2025-08) LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: static learned masks, 70% K pruning: Llama-3.1-8B RULER avg 86.8 vs 87.1 full and 41.1 ThinK; LongBench 52.2 vs 52.4 and 49.4; with KIVI-2 compression goes 5.3x to 9.7x
+  - assumption: channel importance is a static model property
+  - endpoint: RULER 4-128K, LongBench, GSM-Infinite on Llama-3.1-8B and Qwen2.5-7B; fetched summary
+  - open: weights stay unquantized; projection-row removal not reported as weight saving; high-frequency exceptions unexplained
+  - contradicts: arXiv:2407.21018
+- arXiv:2508.15212 (2025-08) SparK: Query-Aware Unstructured Sparsity with Recoverable KV Cache Channel Pruning
+  - result: Table 6. On Llama-3-8B-Instruct with SnapKV, LongBench averaged 43.21. Adding 80% key-channel pruning gave 42.09 with SparK and 13.99 with ThinK. At 50% pruning the corresponding scores were 43.13 and 40.06.
+  - assumption: SparK uses query-aware unstructured channel pruning and reconstructs contributions during attention. The comparison fixes the eviction method and nominal key-channel pruning ratio.
+  - endpoint: Mean LongBench task score in points. The pruning percentage applies to key channels.
+  - open: The relative advantage grows sharply with the pruning ratio. Those rows do not establish equal packed bytes or equal reconstruction latency. The repository exposes both recovery and grouping settings.
+  - contradicts: Directly beats ThinK at both reported ratios. The 80% result identifies a failure regime for ThinK with SnapKV. It is outside the narrower operating conditions of ThinK's original headline result.
+- arXiv:2505.18610 (2025-05) PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs
+  - result: DeepSeek-R1-Distill-Llama-70B의 AIME-2024에서 2비트 목표 예산 pass@1은 64.79%, KIVI는 51.88%였다.
+  - assumption: 가용 메모리로 초반 KV를 높은 정밀도에 두고 블록별로 점차 낮추면 누적 오차가 줄어든다.
+  - endpoint: 긴 추론 pass@1과 KV 예산
+  - open: 같은 메모리로 KV를 보호하는 편과 실행 상태를 복구하는 편 중 어느 쪽이 더 많은 정답을 끝내는가?
+- arXiv:2407.21018 (2024-07) ThinK: Thinner Key Cache by Query-Driven Pruning
+  - result: ThinK combined with KIVI reported a 2.8-fold peak-memory reduction while retaining nearly the same quality.
+  - assumption: Queries identify key channels that can be removed with little attention-weight loss.
+  - endpoint: Long-sequence task quality and peak memory on LLaMA and Mistral models.
+  - open: Whether early compression changes subsequent cache contents even with the selected channels held fixed.
+- arXiv:2402.02750 (2024-02) KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache
+  - result: per-channel key groups over G tokens with full-precision residual | evidence: benchmarks
+  - assumption: keys channel-structured
+  - endpoint: LLM KV cache quantization
+  - open: outlier co-members not tested
+- doi:10.18653/2025.emnlp-main.1584 () LeanK: Learnable K Cache Channel Pruning for Efficient Decoding
+  - result: Learned channel mask with KIVI | evidence: Method paper
+  - assumption: Offline learned mask
+  - endpoint: Static key channel pruning
+  - open: No transfer-versus-full-prompt test
+
+## Searches already made
+
+- LLM quantization repeated decoding prefix recovery off-policy exposure bias teacher forcing repetition error propagation bits long chain PM-KVQ Right On Q -> Neither setting holds a shared error fixed across static joint allocations.
+- quantized long context benchmarking multi-hop variable tracking RULER kv cache quantization single retrieval rank reversal KIVI KVTuner RULER -> The claimed table was excluded from the synthesis.
+- KIVI Tuning-Free Asymmetric 2bit Quantization KV Cache KVQuant RULER arxiv multi hop loss -> The search supplied no matched joint-allocation evidence-depth comparison.
+- PM-KVQ Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs arxiv -> The work does not compare recovery from a fixed shared prefix error.
+- KV cache quantization attention error covariance cross token cancellation shared dither quantization attention weights correlated error KIVI KVQuant; 2610.11245 residual correlation; 2608.14191 white noise -> Residual correlation is already recognized as consequential. Independence across copies and its effect on joint-allocation ranking remain empirical questions.
+- text-only LLM key cache quantization token axis block boundary outlier neighbor next retrieval same group accuracy group size matched memory KIVI KVQuant sliding scale interference -> Outlier handling is direct precedent for the local mechanism.
+- "group size" "mixed precision" KV cache quantization long context calibration allocation group size search text KVTuner KIVI ranking -> The located search studies do not test whether an irrelevant span sharing a scale with fixed evidence reverses allocation ordering.
+- KV cache channel pruning combined with quantization interaction key cache ThinK KIVI joint -> Published work treats channel pruning and KV quantization as stackable; no bit-dependent interaction model found.
+- KV cache quantization sequential residual cache window length attention sink KIVI Reno KV latency fixed memory value quantization arxiv; KV cache quantization residual window policy boundary equal budget exact match quantization timing KIVI progressive window scale timing paper; arXiv:2402.02750 -> A residual-window sweep alone has direct prior work and supplies no distinct gap for this thread.
+- PoSE position skipping long context KIVI key outliers rotation MXFP4 NVFP4 long context quantization attention outlier RULER -> The NVFP4/MXFP4 comparison changes block size and scale representation together. It supplies no quantitative prediction for the exposure ratio after the key relocation in line 13.
+- Qwen3.5 joint state KV bilateral Ruiz KIVI short convolution cache quantization -> Direct KV codec comparison on 4B/9B. The convolution intervention tests clearing the cache, leaving its precision unresolved.
+- Q-Mamba post-training quantization states weights; KIVI residual cache; split prefill hybrid exact retrieval -> Citation controls. Q-Mamba uses pure Mamba, original KIVI uses Transformers, and split-prefill removes whole memories.
+- GateSight recurrent memory anticipates attention memory salience predictor write gate KV before query address Qwen3.5 wrong record quantization -> Predicting which entry can be evicted does not establish which weights preserve that entry's identity or content.
+- hybrid language model recurrent memory substitutes for evicted KV tokens conditional marginal value redundancy GateSight recurrence eviction late read hybrid cache December 2026 -> Recurrent features can score KV entries, and isolated KV can retain exact values. Neither result establishes that an intact model can use its recurrent memory to replace a value lost to KV quantization.
+- hybrid recurrent state conditioned KV eviction redundant facts recoverable from native recurrent state hybrid language models conditional attention marginal eviction quantization cross-memory redundancy GateSight Joint KV Cache state 2026 December 9 before:2026-12-10 -> IndexMem++ recovers information from retained KV and centroid slots. A late recurrent read can steer an answer in some hybrids. Neither establishes an equal-byte allocation reversal on generated answers.
+- quantized key cache attention logit bias exp(q^2 sigma^2/2) correction LLM KIVI recent window attention shift -> HeadQ corrects residual score error with stored side codes, not the expected-softmax bias; withdrawn
+- GateSight hybrid linear attention recurrent gate signals predict KV cache entries -> Predicts which KV entries are useful from GDN signals; does not test how errors travel from recurrent layers into KV content.
+- ThinK KV cache channel pruning quantization query aware document transfer KIVI RoPE PoSE -> E-0028, E-0036, E-0037 and E-0065: query-dependent reads, document-specific masks and deployment storage are distinct claims. ReadKV explicitly separates read bytes from retained bytes.
+- QEvict arxiv RULER 87.6 recoverable quantized eviction; HqeKV hybrid quantization eviction LongBench; MultiAlloc PM-KVQ KVmix matched budget -> W fixed; ranking changes between the three-task mean and LongBench-v2.
+- KV cache quantization long reasoning repetition loops eviction generated tokens attention past mistakes reasoning PM-KVQ dynamic precision reasoning revisits cache quantization -> BreadthKV already shows on Qwen3-8B that a cache policy can prevent capped, derailed runs. E-0091's repetition and unfinished traces alone therefore do not establish a second gap. Its KV2 and KV4 arms also use different bytes.
+- progressive KV cache quantization PM-KVQ follow-up 2026 long reasoning re-quantization schedule equal memory -> no PM-KVQ follow-up on hybrids
+- BreadthKV ElasticKV progressive precision KV cache reasoning batch request length pressure PM-KVQ arxiv -> Both evaluate reasoning quality under compression. Neither reported comparison intervenes on one request and scores another.
+- ThinKV length reasoning quantization increases output length eviction BreadthKV arxiv ThinKV quantization length math -> ThinKV establishes length inflation under aggressive quantization. BreadthKV shows the direction can reverse when lower precision preserves more tokens. Neither comparison selects which concurrent request should give up pages.
+- BreadthKV reasoning KV cache compression arXiv -> no paper titled BreadthKV indexed; the map's BreadthKV citation could not be checked
+- progressive KV cache quantization long reasoning hybrid linear attention Qwen3.5 PM-KVQ comparison 2026 -> no PM-KVQ evaluation on hybrids
+- KV cache quantization reasoning longer outputs token inflation KIVI 2-bit R1-distill -> Length data under KV quantization only from arXiv:2504.04823 (already in the map; tested QuaRot/KVQuant, not KIVI)
+- hybrid KV cache mixed precision reasoning Qwen3.5 termination PM-KVQ Risk-Adaptive Probe Scheduling -> KV 정밀도 스케줄과 조기 답변 추출은 각각 효과가 있다. 자연 종료를 유지한 상태에서 KV와 반복 상태를 함께 복구할 때의 효과는 남아 있다.
+- online length-adaptive KV precision successor PM-KVQ -> dense only; no recurrent state
+- arxiv R-KV 2505.24133 LazyEviction 2506.15969 Random Attention 2609.03430 long reasoning cache eviction KV output accuracy -> 생성 이력 퇴출의 강한 대조군을 확인했다. Random Attention의 실제 MATH 결과에서 텍스트 재진술의 기여는 추론으로 남았고 순환 상태와의 교차 개입은 없었다.
+- R-KV redundancy-aware KV eviction reasoning hybrid Qwen3.5 Gated DeltaNet decode eviction long chain-of-thought -> no hybrid / linear-attention evaluation; no comparison with KV quantization at equal bytes
+- arXiv 2610.14754 abstract (GateSight) -> decode-time reasoning eviction on Qwen3.8 27B/125B; no equal-byte quantization comparison; code unverified
+- hybrid Qwen3.5 recurrent state substitutes attention KV cache eviction reasoning generated tokens GateSight StacKV -> GateSight and StacKV exploit different recurrent write signals. Neither cited result establishes whether specific reasoning content in the live state can replace evicted KV. OpenReview served a browser challenge, so the StacKV details are from the mirrored abstract and reviews.
+- R-KV 2505.24133 reasoning KV eviction cap accuracy Random Attention 2609.03430 -> Prompt protection and surviving KV copies can explain eviction tolerance in dense reasoning models. A hybrid test must control both.

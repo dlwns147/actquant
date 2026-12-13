@@ -1,0 +1,84 @@
+{
+ "arm": "PK",
+ "item": "mathtrain|prealgebra|653",
+ "P": 38,
+ "target_P": 36,
+ "train_P_range": [
+  38,
+  777
+ ],
+ "ks": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "B_b_run": null,
+ "finished": {
+  "p116r0": {
+   "n_gen": 16384,
+   "finish": "length"
+  },
+  "p116r1": {
+   "n_gen": 16384,
+   "finish": "length"
+  },
+  "p116r2": {
+   "n_gen": 16384,
+   "finish": "length"
+  },
+  "p116r3": {
+   "n_gen": 16384,
+   "finish": "length"
+  }
+ },
+ "sec": 148.54890990257263,
+ "gen_tokens": 65536,
+ "tok_s": 441.17456023731495,
+ "marks": [
+  [
+   30.0,
+   14024
+  ],
+  [
+   60.0,
+   27628
+  ],
+  [
+   90.0,
+   40816
+  ],
+  [
+   120.0,
+   53660
+  ]
+ ],
+ "preempted": 0,
+ "torch_max_reserved": 10921967616,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "host": "163f1ef530de",
+ "stats": {
+  "ls_switch_decode": 0,
+  "ls_switch_prefill": 0,
+  "ls_mixed_steps": 0,
+  "attn_pre": 131200,
+  "attn_post": 131200,
+  "gdn_dec": 0,
+  "gdn_dec_rows": 0,
+  "gdn_prefill_enc": 0,
+  "gdn_prefill_rows": 0,
+  "rot": 0
+ },
+ "vstats": null,
+ "codec": null,
+ "pk_T": [
+  2816,
+  4992,
+  9728
+ ],
+ "pk_bits": [
+  8,
+  4,
+  2
+ ]
+}

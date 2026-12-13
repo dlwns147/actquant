@@ -1,0 +1,7 @@
+START 1797183687 163f1ef530de GPUS=7
+[vllm113] patched TritonAttentionImpl bits 2 scorer snap lut (55679, 53760)
+[vllm98] patched QwenGatedDeltaNetAttention._forward_core
+[vllm118] arm SPK PK {"bits": [8, 4, 2], "T": {"0": [11648, 22144, 43136], "1": [11648, 22144, 43136], "2": [11648, 22144, 43136], "3": [11648, 22144, 43136], "4": [11648, 22144, 43136], "5": [11648, 22144, 43136], "6": [ lut (55707, 53760)
+[s32_118] fp32 heads per layer {0: 21, 1: 11, 2: 8, 3: 9, 4: 11, 5: 11, 6: 11, 7: 13, 8: 10, 9: 10, 10: 7, 11: 5, 12: 10, 13: 4, 14: 4, 15: 3, 16: 1, 18: 1, 21: 2, 22: 2, 23: 4} check True
+[run111b] nothing to do
+EXIT 0 1797183699

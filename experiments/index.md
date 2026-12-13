@@ -98,25 +98,25 @@
 - E-0096 · hold · Hybrid stage-2 baseline table on the settled stack: Qwen3.5-4B long thinking with KIVI + Hadamard a… · PRIMARY (the only decision contrast): paired accuracy difference FP minus W4+KV4 on the 200 E-0090 items.
 - E-0097 · kill · E-0097 — Q-019 stage 3 (hybrid): long-trace drift score inside knapsack vs knapsack / grid / progre… · at the decision tier, paired accuracy difference knap_long minus knapsack on 400 MATH level 3-5 items
 - E-0098 · running · E-0098 — G-31 baseline table at fixed W4: published KV / state methods on Qwen3.5-4B long thinking … · per method, accuracy (and cap rate) on 400 MATH L3-5 items at the E-0097 decision tier Tc (equal measured
-- E-0099 · closed (superseded 12-12: user narrowed the suite to MATH + RULER; harness reused by E-0106) · E-0099 — benchmark suite beyond MATH: long-input and long-output tasks where the KV width matters a… · ESTIMAND MISSING
+- E-0099 · done · E-0099 — benchmark suite beyond MATH: long-input and long-output tasks where the KV width matters a… · ESTIMAND MISSING
 - E-0100 · hold · E-0100 — on a hybrid, is the accuracy cost per byte of compressing the recurrent state vs the KV ca… · per length bin b (the item's fp output length, E-0097 bins), the paired accuracy cost of three whole-run
 - E-0101 · done (feasibility) · E-0101 — feasibility (PARK missing fact) for K1 of batch 261212-0303-R-G29-2553d1: can a source-spl… · ESTIMAND MISSING
-- E-0102 · closed (parked; termination topic deprioritized 12-12) · E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onset break KV2 repetition loops o… · ESTIMAND MISSING
-- E-0103 · closed (parked; termination topic deprioritized 12-12) · E-0103 — PoC (PI-21): does a termination-hazard calibration score rank KV allocations by their cap … · ESTIMAND MISSING
+- E-0102 · - · E-0102 — PoC (PI-20): does promoting recent-KV precision at loop onset break KV2 repetition loops o… · ESTIMAND MISSING
+- E-0103 · - · E-0103 — PoC (PI-21): does a termination-hazard calibration score rank KV allocations by their cap … · ESTIMAND MISSING
 - E-0104 · done_exec_1 · E-0104 — measurement: how KV quantization (and state compression) turns long-thinking items into ca… · ESTIMAND MISSING
-- E-0105 · parked (handoff PoC stopped 12-12 23:2x for benchmark GPU time; rows kept on gs15 /SSD/actquant_rloop/E-0105/raw; re-run at cap 16K only if L1 is revived) · E-0105 — PoC (Stage A of L1, batch 261212-2153-pi-lenswitch): is recurrent-state compression damage recoverable by promoting the state to fp32 mid-generation? · recovery share at t=1K/4K/8K on R-correct & S5-capped items, net of re-seed control
-- E-0106 · running (RULER-hard 8/16/32K only, 5 arms, g128) · E-0106 — measurement: length-resolved cost of KIVI g128 low-bit KV vs GGA+PW state on separate long-output (LCB, ZebraLogic, countdown, travel, MATH) and long-input (RULER-hard 8-64K, HELMET 16-64K, LongBench v2) suites, hybrid W4 · per task x length bin, score per MB of each step
-- E-0107 · closed (shelved: user wants real benchmarks only) · E-0107 — fast screen: teacher-forced dNLL by output position (<=16K) on fixed R traces, 8 KV / state arms, validated against E-0100 generation per length bin · per-bin KV-vs-state order + rank rho
-- E-0108 · running · E-0108 — joint KV x state allocation by length (6-cell grid + A0) on vLLM fake quant: MATH 16K + RULER 8/16/32K · accuracy vs bytes per bin, Pareto, best cell per budget
-- E-0109 · running · E-0109 — quick: GGA+PW state at budgets 5 / 6 (3) on KV3 g128, vLLM fake, MATH e90 + ZebraLogic · accuracy vs bytes by length bin
-- E-0110 · running · E-0110 — PARK check: late fp32 -> GGA+PW state switch at the budget-binding token vs static K3S5 / KV3+fp32, MATH + ZebraLogic long items, vLLM fake · failures of the switch arm per budget
-- E-0111 · closed kill (audit pass): late state switch retired vs progressive KV + fp32 (PK) · E-0111 — method contest (adopted K1): reservation-derived late state switch fp32->GGA+PW vs static K3S5 / KV2+fp32 / fp32+progressive KV at one per-sequence peak; accept_if carried verbatim · per gate rule
-- E-0112 · running · E-0112 — PARK check (CPU): admission upper bound of early / late GGA+PW state under continuous batching · extra admitted requests yes / no
-- E-0113 · done (build + smoke pass; 0.9 GPU-h) · E-0113 — engineering readiness: SnapKV-D / R-KV decode eviction + quantized retained KV, fp32 state, vLLM fake-quant runner, byte audit at PK's peak (no verdict) · build + smoke
-- E-0114 · dropped (review 4 blocker: SE of the new contrast unverified; round cap) · E-0114 — C-0165: calibrated evict+quantize (BreadthKV recipe) vs PK at 144.83 MB, fp32 state, 1086 MATH items · recipe verdict + curve direction read
-- E-0115 · done (b_cal = 3; SE 0.59 pt, worst 1.01) · E-0115 — calibration + precision pilot (60 MATH train items x 4 samples; PK vs SnapKV-D b in {2,3,4,8}) for C-0165 · b_cal + SE bound
-- E-0116 · provisional (design route, redesign of E-0114 with E-0115 data) · E-0116 — C-0165: calibrated SnapKV-D b=3 vs PK at 144.83 MB, fp32 state, 1086 MATH items x 3 seeds · recipe verdict (boundary +2.05) + curve read
-- E-0117 · done (joint score retired on effect size, Q-049) · E-0117 — PARK feasibility (jointbudget K1): joint vs separable demotion score disagreement + cross term on 96 replay prefixes; free-generation trace only if flips · retire / queue
-- E-0118 · review 2 blocked (precision probe) -> probe p1 running (strata, S-20/S-30 plans, fallback, pilot) · interaction: (SPK-PK)@b_eq1.0 minus (SPK-PK)@b_eq3.5, 1086 pm x 3 seeds, per-item caps from b_eq formula · author claude, reviewer codex
-- E-0119 · done (pilot fail: 0/64 zero-lag, twin K1 closed) · PARK pilot (twin K1): state-held operand after KV eviction, 32 prefixes, zero-lag + eligibility + cost gates · close / queue
-- E-0120 · done (K2 retired: persistence ~0, KL excess <=1% after 512 tok) · PARK check (breadth K2): persistence of KV-read error in fp32 GDN state after common KV, 8 dev items + eligibility/cost · retire / queue
+- E-0105 · running · Preregistration — E-0105: Is recurrent-state compression damage recoverable by promoting the state … · (question) On items where a GGA+PW-compressed state makes the run cap but fp32 state finishes correctly, what share
+- E-0106 · smoke_pending · E-0106 — length-resolved cost of KIVI g128 low-bit KV vs recurrent-state quantization on separate l… · per (task, bin), paired mean score difference of each step (A0->K4, K4->K3, K3->K2, K4->S5, K2->K2S5, S5->K2S5)
+- E-0107 · running · E-0107 — a fast length-resolved screen: teacher-forced dNLL by position on fixed long reasoning tra… · ESTIMAND MISSING
+- E-0108 · running · E-0108 — joint KV x recurrent-state allocation by length on the vLLM fake-quant runner (hybrid Qwen… · ESTIMAND MISSING
+- E-0109 · running · E-0109 — GGA+PW state at other bit budgets (quick test; user 12-13 04:1x "간단히 테스트 해봐 ggapw는") · (question) does re-planning GGA at a larger integer budget (5, 6 bits nominal; + PW queue) give intermediate state leve…
+- E-0110 · running · E-0110 — PARK check (<= 2 GPU-h per kit 616e7e0): late whole-state switch fp32 -> GGA+PW at the bud… · ESTIMAND MISSING
+- E-0111 · running · E-0111 — method contest: reservation-derived late state switch (fp32 -> GGA+PW) vs the strongest st… · ESTIMAND MISSING
+- E-0112 · done · E-0112 — PARK check (CPU, zero GPU): admission upper bound of early GGA+PW running state under cont… · ESTIMAND MISSING
+- E-0113 · - · E-0113 — engineering readiness (no verdict): decode-time KV eviction (SnapKV-D, R-KV scorer) + quan… · ESTIMAND MISSING
+- E-0114 · - · E-0114 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quantize (BreadthKV recipe… · item-clustered paired difference in within-16,384-token correct rate, calibrated SnapKV-D minus PK, all 1086 E-0111 pm …
+- E-0115 · running · E-0115 — calibration + precision pilot for the evict+quantize vs PK question (disjoint train items;… · ESTIMAND MISSING
+- E-0116 · - · E-0116 — Breadth or depth on the hybrid at fixed bytes: calibrated evict+quantize (BreadthKV recipe… · item-clustered paired difference in within-16,384-token correct rate, calibrated SnapKV-D minus PK, all 1086 E-0111 pm …
+- E-0117 · running · E-0117 — PARK feasibility check (no verdict): does a joint (state head + K block) demotion score ch… · ESTIMAND MISSING
+- E-0118 · - · E-0118 — does the KV-vs-state trade-off reverse across memory caps? (PK vs state-compressed PK at b… · ESTIMAND MISSING
+- E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
+- E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING

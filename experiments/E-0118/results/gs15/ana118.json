@@ -1,0 +1,470 @@
+{
+ "n_items": 120,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "caps": [
+  64000000,
+  160000000
+ ],
+ "rows": 1440,
+ "per_cap": {
+  "64000000": {
+   "acc_PK": 0.044444444444444446,
+   "acc_PK_by_bin": {
+    "2-4K": 0.011111111111111112,
+    "4-8K": 0.08888888888888889,
+    "8-12K": 0.06666666666666667,
+    "12-16K": 0.011111111111111112
+   },
+   "acc_SPK": 0.5555555555555556,
+   "acc_SPK_by_bin": {
+    "2-4K": 0.9333333333333333,
+    "4-8K": 0.8,
+    "8-12K": 0.23333333333333334,
+    "12-16K": 0.25555555555555554
+   },
+   "discordant_SPK_only": 187,
+   "discordant_PK_only": 3,
+   "pairs": 360,
+   "contrast_mean": 0.5111111111111112,
+   "contrast_sd_items": 0.44266684665830547,
+   "contrast_se": 0.04040976956240571,
+   "contrast_by_bin": {
+    "2-4K": 0.9222222222222223,
+    "4-8K": 0.711111111111111,
+    "8-12K": 0.16666666666666666,
+    "12-16K": 0.24444444444444444
+   },
+   "seed_sd_within_item_mean": 0.1815384140902211,
+   "ledger_PK": {
+    "rows": 360,
+    "infeasible": 360,
+    "over_M": 360,
+    "max_peak": 67955552,
+    "max_peak_feasible": 0,
+    "evicted_rows": 360,
+    "preempted": 0,
+    "hit_cap": 216,
+    "mean_n_gen": 14292.28611111111
+   },
+   "ledger_SPK": {
+    "rows": 360,
+    "infeasible": 0,
+    "over_M": 0,
+    "max_peak": 63527008,
+    "max_peak_feasible": 63527008,
+    "evicted_rows": 202,
+    "preempted": 0,
+    "hit_cap": 157,
+    "mean_n_gen": 9705.130555555555
+   }
+  },
+  "160000000": {
+   "acc_PK": 0.7583333333333333,
+   "acc_PK_by_bin": {
+    "2-4K": 0.9555555555555556,
+    "4-8K": 0.8888888888888888,
+    "8-12K": 0.6333333333333333,
+    "12-16K": 0.5555555555555556
+   },
+   "acc_SPK": 0.7527777777777778,
+   "acc_SPK_by_bin": {
+    "2-4K": 0.9777777777777777,
+    "4-8K": 0.9,
+    "8-12K": 0.5888888888888889,
+    "12-16K": 0.5444444444444444
+   },
+   "discordant_SPK_only": 32,
+   "discordant_PK_only": 34,
+   "pairs": 360,
+   "contrast_mean": -0.005555555555555555,
+   "contrast_sd_items": 0.2898318303514002,
+   "contrast_se": 0.026457905227745392,
+   "contrast_by_bin": {
+    "2-4K": 0.022222222222222223,
+    "4-8K": 0.011111111111111108,
+    "8-12K": -0.04444444444444444,
+    "12-16K": -0.011111111111111115
+   },
+   "seed_sd_within_item_mean": 0.23540592754970238,
+   "ledger_PK": {
+    "rows": 360,
+    "infeasible": 0,
+    "over_M": 0,
+    "max_peak": 160000000,
+    "max_peak_feasible": 160000000,
+    "evicted_rows": 94,
+    "preempted": 0,
+    "hit_cap": 86,
+    "mean_n_gen": 8909.65
+   },
+   "ledger_SPK": {
+    "rows": 360,
+    "infeasible": 0,
+    "over_M": 0,
+    "max_peak": 158838080,
+    "max_peak_feasible": 158838080,
+    "evicted_rows": 0,
+    "preempted": 0,
+    "hit_cap": 85,
+    "mean_n_gen": 8457.255555555555
+   }
+  }
+ },
+ "missing": {
+  "PK@64000000": 0,
+  "PK@160000000": 0,
+  "SPK@64000000": 0,
+  "SPK@160000000": 0
+ },
+ "interaction": {
+  "I": 0.5166666666666667,
+  "cov_cross_cap": 0.016868969810146284,
+  "corr_cross_cap": 0.13148175264904088,
+  "se_bootstrap": 0.045420185459377226,
+  "ci95_bootstrap": [
+   0.4277777777777778,
+   0.6027777777777777
+  ],
+  "se_analytic": 0.04529702780858051,
+  "se_if_cov0": 0.048300830480718315,
+  "projected_se_1200": 0.014363123779889327,
+  "projected_se_1086": 0.015098180517376032,
+  "projected_halfwidth_1200": 0.02815172260858308,
+  "I_by_bin": {
+   "2-4K": 0.9,
+   "4-8K": 0.7,
+   "8-12K": 0.2111111111111111,
+   "12-16K": 0.25555555555555554
+  }
+ },
+ "timing": [
+  {
+   "file": "timing_SPK_m64k2_all.jsonl",
+   "arm": "SPK",
+   "sec": 831,
+   "gen_tokens": 1168814,
+   "tok_s": 1406,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 20384,
+    "evict_rounds": 3706,
+    "evict_rows": 4692,
+    "moved": 0,
+    "regroup": 1608624,
+    "max_c_minus_p": 5849,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 20384
+   }
+  },
+  {
+   "file": "timing_SPK_m64k1_all.jsonl",
+   "arm": "SPK",
+   "sec": 818,
+   "gen_tokens": 1156606,
+   "tok_s": 1415,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 19902,
+    "evict_rounds": 3653,
+    "evict_rows": 4638,
+    "moved": 0,
+    "regroup": 1589280,
+    "max_c_minus_p": 5849,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 19902
+   }
+  },
+  {
+   "file": "timing_SPK_m160k1_all.jsonl",
+   "arm": "SPK",
+   "sec": 699,
+   "gen_tokens": 987633,
+   "tok_s": 1413,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 19428,
+    "evict_rounds": 0,
+    "evict_rows": 0,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 0,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -3625,
+    "checked_steps": 19428
+   }
+  },
+  {
+   "file": "timing_PK_m160k0_all.jsonl",
+   "arm": "PK",
+   "sec": 470,
+   "gen_tokens": 1107209,
+   "tok_s": 2353,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 21088,
+    "evict_rounds": 499,
+    "evict_rows": 567,
+    "moved": 0,
+    "regroup": 497648,
+    "max_c_minus_p": 14311,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 21088
+   }
+  },
+  {
+   "file": "timing_PK_m64k0_all.jsonl",
+   "arm": "PK",
+   "sec": 495,
+   "gen_tokens": 1712656,
+   "tok_s": 3459,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 28730,
+    "evict_rounds": 2127,
+    "evict_rows": 13164,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 256,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 28730
+   }
+  },
+  {
+   "file": "timing_PK_m160k1_all.jsonl",
+   "arm": "PK",
+   "sec": 422,
+   "gen_tokens": 1010176,
+   "tok_s": 2393,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 19460,
+    "evict_rounds": 451,
+    "evict_rows": 472,
+    "moved": 0,
+    "regroup": 414792,
+    "max_c_minus_p": 14303,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 19460
+   }
+  },
+  {
+   "file": "timing_SPK_m160k2_all.jsonl",
+   "arm": "SPK",
+   "sec": 724,
+   "gen_tokens": 1020535,
+   "tok_s": 1409,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 19273,
+    "evict_rounds": 0,
+    "evict_rows": 0,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 0,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -3441,
+    "checked_steps": 19273
+   }
+  },
+  {
+   "file": "timing_SPK_m64k0_all.jsonl",
+   "arm": "SPK",
+   "sec": 823,
+   "gen_tokens": 1168427,
+   "tok_s": 1419,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 20503,
+    "evict_rounds": 3702,
+    "evict_rows": 4611,
+    "moved": 0,
+    "regroup": 1579416,
+    "max_c_minus_p": 5849,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 20503
+   }
+  },
+  {
+   "file": "timing_PK_m64k2_all.jsonl",
+   "arm": "PK",
+   "sec": 506,
+   "gen_tokens": 1700120,
+   "tok_s": 3359,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 29483,
+    "evict_rounds": 2153,
+    "evict_rows": 13069,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 256,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 29483
+   }
+  },
+  {
+   "file": "timing_PK_m160k2_all.jsonl",
+   "arm": "PK",
+   "sec": 463,
+   "gen_tokens": 1090089,
+   "tok_s": 2356,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 21021,
+    "evict_rounds": 472,
+    "evict_rows": 506,
+    "moved": 0,
+    "regroup": 444112,
+    "max_c_minus_p": 14311,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 21021
+   }
+  },
+  {
+   "file": "timing_SPK_m160k0_all.jsonl",
+   "arm": "SPK",
+   "sec": 745,
+   "gen_tokens": 1036444,
+   "tok_s": 1391,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 19903,
+    "evict_rounds": 0,
+    "evict_rows": 0,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 0,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -3441,
+    "checked_steps": 19903
+   }
+  },
+  {
+   "file": "timing_PK_m64k1_all.jsonl",
+   "arm": "PK",
+   "sec": 511,
+   "gen_tokens": 1732447,
+   "tok_s": 3390,
+   "n": 120,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "e113": {
+    "steps": 30155,
+    "evict_rounds": 2352,
+    "evict_rows": 13321,
+    "moved": 0,
+    "regroup": 0,
+    "max_c_minus_p": 256,
+    "slot_mismatch": 0,
+    "prefill_rows": 0,
+    "check_fail": 0,
+    "check_ok": 0,
+    "no_gdn_steps": 1
+   },
+   "e118": {
+    "over_rows": 0,
+    "max_excess": -1,
+    "checked_steps": 30155
+   }
+  }
+ ]
+}

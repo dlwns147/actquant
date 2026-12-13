@@ -1,0 +1,57 @@
+{
+ "arm": "PK",
+ "item": "mathtrain|prealgebra|653",
+ "P": 38,
+ "target_P": 36,
+ "train_P_range": [
+  38,
+  777
+ ],
+ "ks": [
+  0,
+  1
+ ],
+ "B_b_run": null,
+ "finished": {
+  "p116r0": {
+   "n_gen": 3000,
+   "finish": "length"
+  },
+  "p116r1": {
+   "n_gen": 3000,
+   "finish": "length"
+  }
+ },
+ "sec": 27.7596652507782,
+ "gen_tokens": 6000,
+ "tok_s": 216.14093490669163,
+ "marks": [],
+ "preempted": 0,
+ "torch_max_reserved": 9502195712,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "host": "163f1ef530de",
+ "stats": {
+  "ls_switch_decode": 0,
+  "ls_switch_prefill": 0,
+  "ls_mixed_steps": 0,
+  "attn_pre": 24112,
+  "attn_post": 24112,
+  "gdn_dec": 0,
+  "gdn_dec_rows": 0,
+  "gdn_prefill_enc": 0,
+  "gdn_prefill_rows": 0,
+  "rot": 0
+ },
+ "vstats": null,
+ "codec": null,
+ "pk_T": [
+  2816,
+  4992,
+  9728
+ ],
+ "pk_bits": [
+  8,
+  4,
+  2
+ ]
+}

@@ -1,0 +1,6 @@
+START 1797183489 163f1ef530de GPUS=4
+rc 0 test S20
+rc 0 oracle S20
+rc 0 test S30
+rc 0 oracle S30
+EXIT 0 1797183642
