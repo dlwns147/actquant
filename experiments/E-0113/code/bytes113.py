@@ -63,7 +63,7 @@ if __name__ == '__main__':
     PS = [128, 256, 512, 1024, 1536, 2048]
     arms = {}
     for scorer in ('snap', 'rkv'):
-        for b in (2, 3, 4, 16):
+        for b in (2, 3, 4, 8, 16):
             rows = {}
             for P in PS:
                 Bb = solve(b, P, scorer, R, fixed)
@@ -71,7 +71,7 @@ if __name__ == '__main__':
                 rows[str(P)] = dict(B_b=Bb, B_fp16_equiv=round(160 + (Bb - 160) * (b + 0.5) / 16, 1), peak=pk['total'], slack=R - pk['total'],
                                     kv=pk['kv'], ws=pk['ws'], c_peak=pk['c'], over=pk['total'] > R)
             arms[f'{scorer}_b{b}'] = rows
-    J = dict(R=R, fixed=dict(fp32_state=st, conv_state=conv), consts=dict(tok_bytes={b: tok_bytes(b) for b in (2, 3, 4, 16)}, ring=RING, win=WIN, buf=BUF, obs=OBS),
+    J = dict(R=R, fixed=dict(fp32_state=st, conv_state=conv), consts=dict(tok_bytes={b: tok_bytes(b) for b in (2, 3, 4, 8, 16)}, ring=RING, win=WIN, buf=BUF, obs=OBS),
              formula='peak(b,P,B_b) = kv(b, P+B_b+128) + ws + fixed; kv(b,c) = c*tok_bytes(b) + (b<16)*ring', codec_check=chk, arms=arms,
              note='runner (run113 --Bb audit) uses B_b(b, P) per sequence from this file (exact P; P in the table only for reading)')
     json.dump(J, open(out, 'w'), indent=1)

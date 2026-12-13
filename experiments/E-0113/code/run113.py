@@ -1,12 +1,12 @@
 """E-0113 exec_1 runner: one process = one eviction arm on a MATH item file (vLLM 0.35 fake quant, TRITON_ATTN, fp32 state; settings as run111).
-  python run113.py --b 2|3|4|16 --scorer snap|rkv --Bb inf|audit|<int> --items <json> --out <dir> [--ids a,b] [--n N] [--k 0] [--cap 16384]
+  python run113.py --b 2|3|4|8|16 --scorer snap|rkv --Bb inf|audit|<int> --items <json> --out <dir> [--ids a,b] [--n N] [--k 0] [--cap 16384]
 Sampler as run111 MATH (T 1, top-p .95, top-k 20, seed 64000 + idx + k), whole prompt prefilled in one step, prefix caching off.
 --Bb audit: B_b(b, P) per sequence = bytes113.solve (peak <= PK's R); inf: evict nothing (reproduction arm).
 Rows <out>/<arm>.jsonl; timing <out>/timing_<arm>.jsonl (gen tok/s)."""
 import argparse, json, os, sys, time
 os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0'); os.environ.setdefault('VLLM_ENABLE_FLA_PACKED_RECURRENT_DECODE', '0')
 p = argparse.ArgumentParser()
-p.add_argument('--b', type=int, required=True, choices=[2, 3, 4, 16]); p.add_argument('--scorer', default='snap', choices=['snap', 'rkv'])
+p.add_argument('--b', type=int, required=True, choices=[2, 3, 4, 8, 16]); p.add_argument('--scorer', default='snap', choices=['snap', 'rkv'])
 p.add_argument('--Bb', default='audit'); p.add_argument('--items', required=True); p.add_argument('--out', required=True); p.add_argument('--tag', default='')
 p.add_argument('--ids', default=''); p.add_argument('--n', type=int, default=0); p.add_argument('--k', default='0'); p.add_argument('--cap', type=int, default=16384)
 p.add_argument('--max-seqs', type=int, default=128); p.add_argument('--util', type=float, default=0.85); p.add_argument('--max-sec', type=float, default=0)

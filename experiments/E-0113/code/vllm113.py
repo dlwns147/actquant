@@ -165,7 +165,7 @@ def _pre(impl, query, kv_cache, md, nkv, D):
 
 
 def install(bits, scorer, lut, ns=1024):
-    """bits in {2, 3, 4, 16}; lut: tensor [Pmax] of B_b per prompt length (None = evict nothing)."""
+    """bits in {2, 3, 4, 8, 16}; lut: tensor [Pmax] of B_b per prompt length (None = evict nothing)."""
     E.update(bits=None if bits == 16 else bits, scorer=scorer, lut=lut)
     V.CFG.update(kv_bits=E['bits'], state=None, rot=True, arm=f'EV{bits}')
     os.environ.setdefault('VLLM_ENABLE_FLA_PACKED_RECURRENT_DECODE', '0')
