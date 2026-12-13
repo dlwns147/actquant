@@ -283,3 +283,56 @@ built and unit-tested. Nothing in the contest is scored yet. exec_1's chains on 
 - Deleted the analysis/e1rows copies of exec_1's K3S5 / K2 / LS rows (gs15 and results/gs15, about 120 MB). They were duplicates of prod/ made for the probe.
   analysis/per_unit_exec1_partial.jsonl is kept.
 - Left on gs15 /SSD/actquant_rloop/E-0111: data/ (zebra parquet, used-id scans), items/, screen/ and code/. The queued production needs them.
+
+## exec_3
+status (exec_3): **screen complete; the binding MATH 8-16K count is reached from the test split alone; projected SE < 0.0204; production (launched by exec_2's wait111 at 10:30 KST) is running on GPUs 0 / 1 / 2 / 4.** I launched nothing new.
+
+### 1. Screen of the whole pool (items/select111_info.json; no extension needed)
+- exec_2's A0 screen already covered the **whole MATH L3-5 test pool left after exclusions (2,442 items)**, so step 1 was done before this call. The train split was not needed.
+- Counts per split (A0 bf16 KV, fp32 state, cap 16,384, one run per item):
+
+  | split | screened | < 4K | 4-8K | **8,192-16,383** | capped |
+  |---|---|---|---|---|---|
+  | MATH test L3-5 | 2,442 | 284 | 530 | **556** | 1,072 |
+  | MATH train L3-5 | 0 (not needed) | | | | |
+  | Zebra (grid) | 258 | 0 | 36 | 116 | 106 |
+
+- **556 new eligible MATH 8-16K items >= 470 target** (plus exec_1's 73 MATH 8-16K items, which enter the pooled analysis). Bin edges are select111's: 8,192 <= n_gen < 16,384, stopped.
+- No Slurm / extra-GPU screen was needed. Production is not a screen, so no A0 rows were added.
+
+### 2. Seed correlation and projected SE (stated before the bulk of production is scored)
+- **Deviation from the call's order:** the call asks for the first 25 % of items, all arms, two seeds, then a stop/go decision before launching the rest. exec_2's wait111 had already launched production on all eligible items
+  (one arm after another per GPU, jobs sorted by prompt length, not by the sha256 order analysis111 uses for the 25 % CUPED fit), and I cannot pause it without `pkill -f`. At 10:33 KST only 58 Zebra rows exist
+  (prod2: K2 15, K3S5 12, LS 31), so the first-25 % measurement from this production **cannot be made yet**.
+- **Proxy measured instead, on exec_1's finished rows** (same runner, same seeds, arms K3S5 / K2 / LS, MATH A0 8-16K, 127 items with both seeds in all three arms; analysis/per_unit_exec1_partial.jsonl):
+
+  | LS minus | seed-0 vs seed-1 correlation of the paired difference | per-item SD, one seed | per-item SD, 2-seed mean | SE at n = 127 |
+  |---|---|---|---|---|
+  | K3S5 | 0.008 | 0.488 | 0.332 | 0.0295 |
+  | K2 | 0.051 | 0.473 | 0.371 | 0.0329 |
+
+  The within-item seed correlation of the contrast is about 0 (0.01-0.05), so averaging two seeds divides the variance by about 2, as for independent draws.
+- **Projected SE** = SD(2-seed mean) / sqrt(n), unadjusted, no selection-aware widening (the self-test found it small), no CUPED:
+  - n = 556 new items: **0.0141 (vs K3S5) / 0.0157 (vs K2)**. n = 629 (with exec_1's 73): 0.0132 / 0.0148.
+  - Target SE < 0.0204: **met** (half-width about 0.028-0.031 at n = 556). The cap is not binding: exec_2's projection is about 18-20 GPU-h against 64.
+  - Revision 3's guess of ~355-470 items for two seeds is consistent: 0.0204 is reached at about 265-330 items by this measure.
+- **Caveats:** the proxy is LS vs a static arm on exec_1 items, not the contrast of arms 4 / 5 vs the best of arms 1-3 (PK is not finished). Whether the contest is registered-powered is **re-checked on the real first 25 % (sha256 order) once PK and LSP_pm finish**
+  (analysis111 reports the SE); if the SE there is >= 0.0204 at the reachable n, the prereg stop rule applies and the contest is reported with the reachable half-width.
+
+### 3. Production (step 3): no action needed, state at 10:33 KST
+- Chains (exec_2's, gs15): GPU 0 `E-0111-p2-K3S5-PK`, GPU 1 `E-0111-p2-K2-LSPe1`, GPU 2 `E-0111-p2-LS`, GPU 4 `E-0111-p2-LSPpm` (pmcheck first; pmcheck/cmp.json not yet written). Launch lines are in gs15 jobs.jsonl.
+  They use exec_2's PM-KVQ components: PK thresholds (arm 3) and LSP_pm (arm 5).
+- GPUs 5 and 7 are free (0 MiB), GPU 6 holds 83 GB (exec_1's chain or another user), GPU 3 is another user's. I did **not** split PK off to GPU 5: run111b resumes by output file name, and a second writer on the same arm risks duplicate or interleaved rows.
+  If wall time matters, a separate PK shard (`--shard`) on GPU 5 would be the safe split, but it needs a PI decision since it changes file names.
+- Nothing is scored. analysis111 has not been run.
+
+### Next
+1. When the chains end: `bash code/x111.sh pull`, score111b, analysis111 (commands in exec_2). Read pmcheck/cmp.json first; LSP_pm rows count only on PASS.
+2. Re-check the SE on the real data (first 25 % in sha256 order) before reading any contrast.
+3. RULER guardrail wiring for analysis111 is still open.
+
+### Rule notes (exec_3)
+- Read-only ssh commands on gs15 (nvidia-smi, ls, tail). No sacct, pkill / pgrep, find /, and no secret files read. Only report.md in experiments/E-0111 was written.
+
+### Calls
+- 2026-12-13 · exec_3 · screen-count check, seed-correlation proxy, projected SE · experiments/E-0111/report.md

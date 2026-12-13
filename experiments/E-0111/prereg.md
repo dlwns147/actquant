@@ -101,3 +101,16 @@ Keep the five existing arms, units, endpoints and GPU-hour cap. Before scoring, 
   long-input guardrail.
 - If after screening the eligible MATH 8-16K count cannot reach the projected n for SE < 0.0204 within the GPU-h cap, the contest is NOT run
   as registered: the report says so with the reachable half-width (no change of the binding unit, which the accept_if fixes).
+
+## Revision 4 (PI, 12-13 11:4x; last design review per kit round cap; answers review_3)
+- Eligible MATH 8-16K items found by the whole-pool A0 screen: 556 (test split, exclusions applied; exec_3).
+- Precision changes, nothing else: (1) THREE seeds per item (k = 0, 1, 2), averaged within item; (2) the difficulty adjustment coefficient
+  is fit on the independent A0 screening run's outcomes (correctness and output length of the same items under A0, a different arm and
+  run), not on a 25 % split, so all 556 items are evaluation items; (3) the selection-aware bound is computed by whole-item bootstrap with
+  the incumbent (best of the accept_if's comparison set) re-selected in every draw, adjusted and unadjusted both reported.
+- Projection from review_3's own numbers: per-item SD 0.486-0.559 (one seed), within-item seed correlation ~0.25 => three-seed variance
+  factor (1 + 2 x 0.25) / 3 = 0.50 => SD 0.34-0.40 => SE 0.0146-0.0168 at n = 556 => two-sided 95% half-width 0.029-0.033 before any
+  adjustment gain, below the 0.04 the accept_if decision needs. Re-computed from the measured seed correlation after the first two seeds
+  finish and stated in the report before seed 3 is scored.
+- The accept_if stays binding and verbatim; arms, units (MATH 8-16K binding; ZebraLogic, MATH 4-8K, RULER-hard secondary / guardrail),
+  reservation, endpoints and GPU-h cap unchanged.
