@@ -1,0 +1,64 @@
+## K2
+
+**title** — When should a joint KV and recurrent-state search keep two decode histories separate?
+
+**root_question** — When two feasible decode histories reach the same tokens, current KV and state formats, and memory cap, does retaining their compression history improve the next allocation enough to beat the strongest shared continuation?
+
+**contribution** — A win would tell hybrid inference teams when merging search paths by their current allocation discards a better schedule. A valid loss would support merging these paths at the tested caps and spending the search budget on other decisions.
+
+**source_type** — Bridge between project observations and published accounts.
+
+**source** — E-0111 anchors the decision at 144.83 MB. PK scored 60.3%, LS 60.7%, and their combined schedule 55.3%. The 5.0-point loss versus PK is a whole-schedule effect. E-0070 motivates testing whether a state perturbation can persist in KV. E-0082 makes the case harder by finding almost no removable tail at the tested GGA widths. StateTier supplies the rival explanation that repeated rounding of the live state can determine the outcome. Stage-Replay shows why a successful KV transplant cannot settle the native policy decision. E-0118 p1 adds SPK to the incumbent set and establishes that full-state PK can be infeasible at tight caps. Its 160 MB result is an unreviewed probe and gives no matched result at 144.83 or 150 MB. [StateTier §§3.1 and 5.2](https://arxiv.org/html/2612.07603v2), [Stage-Replay §4](https://arxiv.org/html/2607.28495v1)
+
+**first_pass** — Same field decision as K2. The earlier version judged that decision after replacing the running state. The repair judges it on untouched, reachable decode paths. The replacement experiment remains a secondary test of why any observed advantage occurs.
+
+**thesis** — D1 and D-095, jointly searching KV and recurrent-state allocations as output grows across hard memory caps. The frontier comparators remain HybridQuant and GGA+PW in hybrid rows 1–2 and PM-KVQ in dense row 5.
+
+**hypothesis** — Widening a live state back to FP32 does not undo its previous rounded updates or recompute the KV it wrote. Two paths with the same current formats can therefore have different future values for spending bytes on KV and state. The proposed search keeps both continuations at a collision instead of sharing one continuation value. It conditions the compiled choice on the preceding codec transition, recorded during decoding. It uses the existing codecs and needs no online replay or extra model pass. The useful effect is at least **3 pp** in end-to-end MATH accuracy at each tested cap. This is a decision margin, not an effect inferred from E-0111.
+
+**rival** — The consequential rival is one continuation for both reachable histories. StateTier makes this plausible because the live-state error can cancel the ordering seen after state restoration. Give the shared search the same rollout budget and continuation library as the challenger, including a third joint continuation that could serve both histories. Keep PK, LS, eligible SPK, the best eligible static cell, and faithful PM-KVQ and GGA+PW recipes in the end-to-end comparator set. Also retain the best full-schedule search under the same build budget. Use available results and artifacts first to screen each recipe. Reusing a published result or the E-0118 row costs no new GPU generation. Porting a recipe, tuning it, and producing same-unit packed measurements are separate costs. PK’s 65.5–72.5 MB minimum in E-0118 excludes it for those prompts at 64 MB. That exclusion does not extend to the two K2 caps. StateCake is eligible as a fork implementation if compatible. Its published operation shares branch storage and does not supply an allocation policy on these units. [StateCake §6.4](https://arxiv.org/html/2612.14411v1)
+
+**estimand** — At each cap, the paired end-to-end MATH accuracy gain of the locked history-aware search over the strongest eligible comparator. Estimate each contrast on the full held-out panel. The native fork comparison is a feasibility and headroom test. It does not determine the end-to-end effect.
+
+**poc** — Start at 144.83 MB. Run a packed smoke test, then screen up to 200 non-verdict prompts to estimate how often both paths reach the same output tokens, position, retained KV groups and formats, and state format. In the first path keep FP32 running state. In the second use GGA+PW for a predeclared window and widen its own accumulated state back to FP32 if that transition fits. Each path generates its own tokens. Keep its KV, recurrence, convolution history and sampler state. Restarting from a fresh prefill, forcing the histories to agree, and substituting a clean FP32 state would change the tested contrast.
+
+At an eligible fork, run the smallest feasible continuation set in both native paths. One continuation keeps FP32 state and demotes enough KV groups to fit. Another uses GGA+PW and spends the released bytes on higher KV precision. Include the best additional mixed continuation nominated on non-verdict inputs and evaluate it in both paths. Verify each choice through 16,384 output tokens, including conversion peaks. Before building an allocator, compare the retrospective upper bound within this library with the best single continuation shared by both paths. Use measured fork coverage to bound the possible end-to-end gain. Failure to reach enough native forks or to fit the competing continuations is a feasibility result.
+
+If this first slice leaves meaningful headroom, build both searches from the same legal transitions and non-verdict rollout budget. Lock each recipe before running it from the original prompt on the same fresh MATH problem clusters. Score early finishes and requests that never reach a fork too. Use finalize87 with capped answers scored zero. Keep the strongest eligible native recipes in the panel. Repeat the locked design at 150 MB after the first result warrants it. Report ZebraLogic separately and check HELMET 16/32/64K and RULER-hard before adoption.
+
+**win_kill** — WIN at a cap requires simultaneous 95% lower bounds above +3 pp against every eligible comparator and passage of the matched-cost and long-input checks. WIN at both caps selects the history-aware search for the tested regime. If one shared continuation serves both histories and its comparison rules out a 3 pp improvement, select the shared recipe and retire the history split at that cap. Apply the same rule if a third continuation, SPK, a static cell, or full-schedule search is stronger. Among recipes with a practical tie supported by the interval, select the cheaper qualified recipe. If the interval crosses the useful margin, keep the incumbent provisionally. Missing arms, insufficient native overlap, and failed cost matching prevent a decision.
+
+For the gate’s concrete counterexample, the restored-state test gives state protection advantages of +12 and −12 pp, while the two native paths both give +12 pp. Even with passing copy controls and equal costs, the native shared FP32-state continuation captures the full advantage. The repaired WIN fails. For a second case, suppose the two native histories score 72/60% and 60/72% on the first two actions. A third shared continuation scores 72% in both. Native crossover, cost, and eligibility can all pass. The direct comparison with the third recipe is a tie, so WIN still fails.
+
+**secondary** — The second intervention is the original common-state KV transplant with an identical-history copy control. Use it only after observing a native difference. It can test whether the difference follows the affected KV rows and can distinguish KV carryover from live-state carryover. It is weaker for the field decision because it constructs a state a deployed path may never reach. Record per-task completion and cap rates, generated lengths, and next-token logits. These measurements cannot satisfy WIN.
+
+**arithmetic** — Hold W4, batch, GPU type, and generation ceiling fixed. Enforce the hard cap at every step and compare physical peaks within 1%, including KV metadata, recent-token windows, state, convolution state, PW queues, and conversion scratch. Account for calibration and build GPU-hours separately from measured per-token latency, total request latency, and serving memory. Charge the recipe that incurs copies, fork bookkeeping, replay, selection, or retained metadata.
+
+At the E-0111 fake-quant rate of about 3,500 generated tokens/s, a full 16K arm over 600 clusters projects to 0.78 GPU-h. Six native continuation cells project to 4.7 GPU-h before screening, control runs, or packing checks. At 15% paired discordance, 600 independent clusters give an SE of 1.58 pp and an approximate 3.10 pp half-width for two simultaneous one-sided 95% bounds. That can resolve a large native reversal. For the final panel, target about 1,200 fresh clusters per cap. At the same assumed discordance the SE is 1.12 pp, giving an approximate 2.8 pp half-width for up to eight simultaneous one-sided contrasts. Use observed discordance and cluster-level intervals. Eight full final arms at that size project to 12.5 GPU-h per cap before search and packed checks. Stage the screening, native comparison, build, and final panel into separate cycles. The fresh cluster count, natural overlap, exact packed fork support, and packed rate remain unverified. These costs are projections from E-0111, and no accuracy effect has been borrowed from a different intervention.
+
+```repair
+repair:
+- id: "K2"
+  answers:
+  - "A restored-state reversal can vanish on live paths -> the native fork keeps each path's intact state and KV, and the shipping verdict comes from generation starting at the original prompt."
+  - "StateTier live rounding and Stage-Replay KV carryover can coexist -> the matched policy contest determines adoption, with the transplant used only to diagnose a native result."
+  - "A third shared recipe can erase the apparent advantage -> run it in both histories and require an end-to-end win over every eligible comparator."
+  - "SPK or a cheaper equal-quality recipe may be the incumbent -> reuse E-0118 for screening, measure eligible recipes at the target caps, and select the cheaper qualified recipe on a practical tie."
+  - "Fresh native matches and packed costs were unverified -> measure overlap and packed transition feasibility first, then size the final comparison from the observed coverage, discordance, and runtime."
+  changed: "Replaced the transplanted-state decision test with a native-path comparison and a locked contest against searches that share or preserve continuation values. Kept transplantation as a secondary intervention."
+  dropped: ""
+```
+
+```searches
+searches:
+- query: "LLM cache decode trajectories, convergent precision settings, retained recurrent-state history"
+  where: "Web search through 2026-12-14, then arXiv primary text"
+  hits: ["arXiv:2607.28495", "arXiv:2612.14411"]
+  open: "Stage-Replay verifies that rebuilding identical tokens can change continuations. StateCake offers a native branch-storage operation. Neither resolves the ranking of same-cap joint continuations."
+refs:
+- {id: "arXiv:2607.28495", title: "Stage-Replay Divergence Follows the KV Cache: Fixed-Prefix Precision Controls and Bidirectional Cache Transplantation", url: "https://arxiv.org/html/2607.28495v1", checked: "2026-12-14"}
+- {id: "arXiv:2612.14411", title: "StateCake: Compiling Versioned Recurrent State for Branched LLM Inference", url: "https://arxiv.org/html/2612.14411v1", checked: "2026-12-14"}
+papers:
+- {id: "arXiv:2607.28495", title: "Stage-Replay Divergence Follows the KV Cache: Fixed-Prefix Precision Controls and Bidirectional Cache Transplantation", date: "2026-07", result: "BF16 live decode versus one-shot prefill differed on 166 of 200 suffixes and 20 correctness labels, with a net accuracy difference of 1 pp.", assumption: "Identical token prefixes can have different numerical caches depending on how they were reached.", endpoint: "Paired suffixes and correctness, plus bidirectional transplantation.", open: "Ranking feasible hybrid precision decisions on untouched live histories.", contradicts: ""}
+- {id: "arXiv:2612.14411", title: "StateCake: Compiling Versioned Recurrent State for Branched LLM Inference", date: "2026-12", result: "GDN beam search used up to 5.8 times less peak state memory than full copying and OneLA.", assumption: "Branches can share checkpoint ancestry and retain separate updates.", endpoint: "Exact outputs, branch-state peak, and latency.", open: "Compatibility and cost for the project's packed W4 Qwen3.5-4B mixed-codec runner.", contradicts: ""}
+```

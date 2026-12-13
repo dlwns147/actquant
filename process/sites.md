@@ -14,6 +14,9 @@ facts here; research state stays in the other files. -->
   `-p RTXPro6000 -q normal` (tf5 image via experiments/E-0098/code/slurm98.sbatch: bitwise equal to gs15); 48 GB pool only
   when nothing bigger fits. E-0098 exec_5: H200 does NOT reproduce gs15 (token splits at small margins, dNLL order flips):
   any run compared with gs15 rows goes to RTXPro6000 only
+  vLLM 0.35 runs on Slurm (12-14, user "이미지를 새로만들면되잖아"): tools/slurm/vllm_job.sbatch = image actquant:tf5-gs15 + the gs15 venv copied to
+  /data-store1/.../actquant_rloop/venvs/vllm (mounted at the gs15 path; `import vllm` verified in that image on gs15), plus work/e108_code and
+  models/q35_4b_w4awqclipstd_bf16; gs15 env*v.sh run unchanged. Smoke jobs 1773112 (RTXPro6000, queue est. start 12-15 17:21), 1773141 (H200), 1773142 (B200-ZT) pending.
 - Assets: /data-store1/leesangjun/SSD/SJ/actquant_rloop/<E> (files > 50 MB); images /data-store1/leesangjun/images (tf5:
   actquant_tf5_261208.tar); gs15 /SSD/actquant_rloop
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template (pull with GIT_SSH_COMMAND="ssh -i ~/.ssh/sj_key_2 -o IdentitiesOnly=yes")
