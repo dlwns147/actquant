@@ -46,7 +46,7 @@
 - Probes needed: the facts a probe must measure before review 1 (none)
 - Verdict of record: score.py rows | the locked analyzer in code/ writing results/verdict_record.json (when score.py
   cannot express the decision rule; name the analyzer)
-- Reviewed: filled by the PI (review_N, sha256 <hash>)
+- Reviewed: filled by the PI (review_N, sha256 <hash>; a baseline or feasibility check without design review: none (baseline brief) / none (feasibility brief))
 - Fix-checked: filled by the PI (fixcheck_N, sha256 <hash>), or none
 
 ```predictions

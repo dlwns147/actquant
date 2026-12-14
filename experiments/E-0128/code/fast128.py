@@ -185,7 +185,7 @@ def patch_gdn(model):
     n = 0
     for m in model.modules():
         if isinstance(m, QG.QwenGatedDeltaNetAttention):
-            m.chunk_gated_delta_rule = SegGDN(m.chunk_gated_delta_rule, vllm111._layer_j(m.prefix), QG.fla_chunk_gated_delta_rule); n += 1
+            object.__setattr__(m, 'chunk_gated_delta_rule', SegGDN(m.chunk_gated_delta_rule, vllm111._layer_j(m.prefix), QG.fla_chunk_gated_delta_rule)); n += 1
     return n
 
 

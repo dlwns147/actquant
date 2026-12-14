@@ -796,9 +796,13 @@ python3 scripts/literature.py slice --areas "<comparator and rival paper ids / n
 
 ### 3. Review
 The model that did not author the prereg reviews it; the author finishes the design first. Design review is for
-experiments whose result becomes a claim or a reference later comparisons rely on; baselines, feasibility checks,
-probes and First tests run from a brief as `pN` calls without it (no review, no lock). Nothing rests on their numbers
-until audited (baselines, feasibility counts) or confirmed on untouched units (First tests, exploratory probes).
+experiments whose result becomes a claim or a reference later comparisons rely on. Without it:
+- fact probes and First tests run from a brief as `pN` calls (no lock);
+- a baseline or feasibility check is a prereg locked with `- Reviewed: none (baseline brief)` / `none (feasibility
+  brief)` instead of a review (packet.py accepts it while no review file exists), then smoke and the pre-launch check
+  as usual.
+Nothing rests on their numbers until audited (baselines, feasibility counts) or confirmed on untouched units (First
+tests, exploratory probes).
 
 ### Step 3: Before review 1 (decision table, sample size)
 - The author fills the prereg's decision table itself (every outcome region -> its action, the boundary cases, the
@@ -895,7 +899,8 @@ Three cases, by what changed since the last review:
   second failure goes to the next design review within the round cap. On a pass add
   `- Fix-checked: fixcheck_N, sha256 <hash>`.
 - **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`, only after `- Reviewed: review_N, sha256 <hash>` or
-  `- Fix-checked:` names a file with `ok_to_lock: true` for this version (`ex` refuses every call but a probe `pN`
+  `- Fix-checked:` names a file with `ok_to_lock: true` for this version, or a baseline / feasibility brief says
+  `- Reviewed: none (baseline brief)` (step 3) (`ex` refuses every call but a probe `pN`
   until then).
 - A locked prereg is never edited.
 - A change **before any data**: `(cd $D && cp prereg.md prereg.rN.md && mv prereg.lock prereg.rN.lock)`, edit, add

@@ -1,0 +1,2 @@
+{"run_id": "E-0126-p3-S20-sbe", "event": "started", "t": 1797264684, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p3-S20-sbe", "event": "end", "status": "failed", "rc": 1, "start": 1797264684, "end": 1797264698, "where": "gs15 gpu 7"}

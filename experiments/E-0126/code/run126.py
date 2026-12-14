@@ -9,6 +9,9 @@ arms126.add()
 _ME = os.path.abspath(__file__); _U = os.path.join(os.environ.get('E98C') or os.path.join(os.environ['E98'], 'code'), 'run98u.py')   # gs15: E98C = e98u_code; _execv = os.execv
 
 
+_execv = os.execv
+
+
 def _execv_y(path, args):
     return _execv(path, [(_ME if (isinstance(a, str) and os.path.abspath(a) == _U) else a) for a in args])
 

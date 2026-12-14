@@ -142,3 +142,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-14 23:1x: kit -> f497406 (8b59fa4: Claude gate judges every candidate in parallel with Codex).
 - 2026-12-14 23:4x: kit -> f7cb27e (45e6aa4: First test <= 8 GPU-h spread over lanes within the 4 h Cycle).
 - 12-15 00:3x kit f7cb27e -> 0ac245e: copied PROCESS.md, prompts/, hooks/no-background.py, docs/PROCESS_history.md; CLAUDE.md patched from templates/CLAUDE.md diff
+- 12-15 01:2x kit 0ac245e -> 04fb390: packet.py, PROCESS.md, templates/prereg.md (baseline/feasibility lock without review)

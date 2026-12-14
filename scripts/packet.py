@@ -140,7 +140,9 @@ LOCK_GUARD_SINCE = 1797168575  # 2026-12-13 22:29 KST: locks made earlier are no
 def lock_ok(exp: Path) -> str:
     """Empty when an executor run (not a probe) may start in this experiment; else why not. Mechanical: a lock must
     match prereg.md and name a passing review or fix check (`- Reviewed: review_N` / `- Fix-checked: fixcheck_N`
-    whose file says `ok_to_lock: true`); a prereg with reviews and no lock is still in review."""
+    whose file says `ok_to_lock: true`), or, for a baseline or feasibility check that takes no design review (PROCESS
+    step 3), say `- Reviewed: none (baseline brief)` / `none (feasibility brief)` with no review file in the folder;
+    a prereg with reviews and no lock is still in review."""
     pre, lock = exp / "prereg.md", exp / "prereg.lock"
     if not pre.exists():
         return ""
@@ -153,6 +155,8 @@ def lock_ok(exp: Path) -> str:
     if hashlib.sha256(pre.read_bytes()).hexdigest() not in lock.read_text(errors="ignore"):
         return f"{exp.name}: prereg.md changed after the lock (a locked prereg is never edited)"
     text = pre.read_text(errors="ignore")
+    if not reviewed and re.search(r"^- Reviewed:\s*none \((?:baseline|feasibility) brief\)", text, re.M):
+        return ""
     for f in re.findall(r"^- (?:Reviewed|Fix-checked):\s*((?:review|fixcheck)_\w+)", text, re.M):
         g = exp / f"{f}.md"
         if g.exists() and re.search(r"ok_to_lock:\s*true", g.read_text(errors="ignore")):
