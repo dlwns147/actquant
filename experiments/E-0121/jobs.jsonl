@@ -21,3 +21,15 @@
 {"run_id": "anchors", "event": "end", "status": "done", "rc": 0, "start": 1797212455, "end": 1797214436, "slurm": "1774874"}
 {"run_id": "gA0", "event": "started", "node": "n122", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1775063"}
 {"run_id": "refit", "exp": "E-0121", "event": "submitted", "launched": "2026-12-14T11:15:11+09:00", "where": "slurm:1775254", "pool": "-p H200-ZT -q zt", "cmd": "bash code/refit121.sh"}
+{"run_id": "gA0", "event": "end", "status": "done", "rc": 0, "start": 1797214438, "end": 1797216344, "slurm": "1775063"}
+{"run_id": "gA0r", "exp": "E-0121", "event": "submitted", "launched": "2026-12-14T11:47:18+09:00", "where": "slurm:1775465", "pool": "-p H200-ZT -q zt", "cmd": "bash code/grid121.sh PK:S20:96"}
+{"run_id": "smoke1h200", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "smoke1pcie", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "fsmokeada", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "gA1", "event": "started", "node": "n122", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1775064"}
+{"run_id": "slurm-1775065", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "slurm-1775067", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "slurm-1775066", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "slurm-1775254", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "slurm-1775465", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "slurm-1775064", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}

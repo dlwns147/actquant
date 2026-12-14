@@ -1,0 +1,9 @@
+# Executor: E-0118 probe p6b (no verdict; finish p6 on gs15)
+Executor: opus — same failure: the p6 smoke died in 1 s with exit 5 on H200 (results/../slurm_logs/aqrl_E0118_p6smk_zt_1774691.out: START then EXIT 5, SMOKE_FAIL), so no JSD cell exists yet
+Read experiments/E-0118/report.md "## probe p6" (design, fixed before results; keep it) and "## probe p5" (p5 is done: results/probes/p5_tables.md). Find why the smoke exited 5 (the lock / start guard in sub118p6.sh or jsd118.py is the first suspect), fix it, record the cause.
+Then run p6 on gs15 instead of H200: GPUs 5 and 7 (and 0 if E-0121 p1b leaves it free; GPUs 1, 2, 4 are E-0121's), RTX PRO 6000 = the same GPU type as every accuracy cell, so the teacher and all cells are made on gs15. The PI cancelled the H200 smoke 1774690; the 4 chains were cancelled by your helper. Copy what you need from /data-store1/.../E-0118/p6 to gs15 /SSD/actquant_rloop/E-0118/p6 (traces sha256 as recorded). All 50 cells (p5 is complete) + the two known-answer cells. Same score variants, same analysis rules. Update the "## probe p6" section: status, the fix, GPU type, and "사실 (4) 결과" from results/probes/p6_tables.md when done (or a finisher helper whose wait loop prints a line each poll).
+Budget <= 14 GPU-h. Foreground waits <= 10 min each, ~90 min in all.
+Write only in experiments/E-0118, /SSD/actquant_rloop/E-0118 (gs15), /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0118; jobs lines to experiments/E-0118/jobs.jsonl.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm job ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. gs15 GPU 3 and 6 are other users' (never touch).
+- Reply/work: Korean, plain words (D-050, D-075); never wait for the user, decide with the best-supported default and record it (D-052).
+- Cleanup: remove temp files (gs15 /SSD, Slurm /login2-data, /data-store1) (D-022, D-023); models in /SSD/huggingface (D-051).

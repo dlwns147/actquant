@@ -477,3 +477,64 @@ GPU 7 has a process
 {"run_id": "E-0118-p7-S30-m832L128a", "event": "submitted", "job_id": "1775445", "host": "gsai-login-2"}
 {"run_id": "E-0118-p5-PK-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:41:22+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm PK --mb 192 --k 0 --tag m192k0", "status": "running"}
 {"run_id": "E-0118-p5-PK-m192k0", "event": "submitted", "pid": 1142615, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p7-S20-m832L128a", "event": "end", "status": "done", "rc": 0, "start": 1797214813, "end": 1797216301, "slurm": "1775272"}
+{"run_id": "E-0118-p7-S30-m832L128a", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775445"}
+{"run_id": "E-0118-p7-S30-m832L128b", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:45:21+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S30-m832L128b_<jobid>.out", "cmd": "E113_CHECK=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=514 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --sched-arm S30 --s32 plans/plan_S30.pt --mb 832 --cells ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m832L128b", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S30-m832L128b", "event": "submitted", "job_id": "1775461", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-PK-m192k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:47:24+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm PK --mb 192 --k 1 --tag m192k1", "status": "running"}
+{"run_id": "E-0118-p5-PK-m192k1", "event": "submitted", "pid": 1142957, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "p6smokeT", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6smokeH_add_hpgpu", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6smokeH_zt", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6c0", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6c1", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6c2", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p6c3", "exp": "E-0118", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0118-p5-PK-m192k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:49:24+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm PK --mb 192 --k 2 --tag m192k2", "status": "running"}
+{"run_id": "E-0118-p5-PK-m192k2", "event": "submitted", "pid": 1143297, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p5-SPK-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:49:25+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm SPK --mb 192 --k 0 --tag m192k0", "status": "running"}
+{"run_id": "E-0118-p5-SPK-m192k0", "event": "submitted", "pid": 1143317, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0118-p5-SPK-m192k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:50:25+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm SPK --mb 192 --k 1 --tag m192k1", "status": "running"}
+{"run_id": "E-0118-p5-SPK-m192k1", "event": "submitted", "pid": 1143968, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0118-p7-S30-m832L128b", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775461"}
+{"run_id": "E-0118-p5-SPK-m192k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:52:26+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm SPK --mb 192 --k 2 --tag m192k2", "status": "running"}
+{"run_id": "E-0118-p5-SPK-m192k2", "event": "submitted", "pid": 1144306, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p7-S20-m832L128b", "event": "end", "status": "done", "rc": 0, "start": 1797215376, "end": 1797216763, "slurm": "1775297"}
+{"run_id": "E-0118-p7-ALL16-m832L128", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:53:23+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-ALL16-m832L128_<jobid>.out", "cmd": "E113_CHECK=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=964 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --sched-arm ALL16 --s32 plans/plan_ALL16.pt --mb 832 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k,ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m832L128", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-ALL16-m832L128", "event": "submitted", "job_id": "1775486", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-S30-m192k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:57:28+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S30 --s32 plans/plan_S30.pt --mb 192 --k 1 --tag S30m192k1", "status": "running"}
+{"run_id": "E-0118-p5-S30-m192k1", "event": "submitted", "pid": 1144651, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p7-ALL16-m832L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775486"}
+{"run_id": "E-0118-p5-S30-m192k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T12:05:30+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S30 --s32 plans/plan_S30.pt --mb 192 --k 2 --tag S30m192k2", "status": "running"}
+{"run_id": "E-0118-p5-S30-m192k2", "event": "submitted", "pid": 1145000, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p7-S30-m832L128a", "event": "end", "status": "done", "rc": 0, "start": 1797216302, "end": 1797217846, "slurm": "1775445"}
+{"run_id": "E-0118-p7-PK-m1024L128", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T12:11:27+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-PK-m1024L128_<jobid>.out", "cmd": "E113_CHECK=1 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm PK --mb 1024 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k,ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m1024L128", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-PK-m1024L128", "event": "submitted", "job_id": "1775749", "host": "gsai-login-2"}
+{"run_id": "E-0118-p7-S30-m832L128b", "event": "end", "status": "done", "rc": 0, "start": 1797216630, "end": 1797218039, "slurm": "1775461"}
+{"run_id": "E-0118-p7-PK-m1024L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775749"}
+{"run_id": "E-0118-p7-S9-m1024L128", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T12:15:28+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S9-m1024L128_<jobid>.out", "cmd": "E113_CHECK=1 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --mb 1024 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k,ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m1024L128", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S9-m1024L128", "event": "submitted", "job_id": "1775750", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-S25-m160k1", "event": "end", "status": "done", "rc": 0, "start": 1797214331, "end": 1797215274}
+{"run_id": "E-0118-p5-S25-m160k2", "event": "end", "status": "done", "rc": 0, "start": 1797214332, "end": 1797215305}
+{"run_id": "E-0118-p5-S25-m128k0", "event": "end", "status": "done", "rc": 0, "start": 1797214453, "end": 1797215453}
+{"run_id": "E-0118-p5-S25-m128k1", "event": "end", "status": "done", "rc": 0, "start": 1797214453, "end": 1797215464}
+{"run_id": "E-0118-p5-S25-m128k2", "event": "end", "status": "done", "rc": 0, "start": 1797214695, "end": 1797215718}
+{"run_id": "E-0118-p5-S40-m160k0", "event": "end", "status": "done", "rc": 0, "start": 1797214936, "end": 1797216061}
+{"run_id": "E-0118-p5-S40-m160k1", "event": "end", "status": "done", "rc": 0, "start": 1797215298, "end": 1797216425}
+{"run_id": "E-0118-p5-S40-m160k2", "event": "end", "status": "done", "rc": 0, "start": 1797215358, "end": 1797216520}
+{"run_id": "E-0118-p5-PK-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797216082, "end": 1797216533}
+{"run_id": "E-0118-p5-S40-m128k1", "event": "end", "status": "done", "rc": 0, "start": 1797215480, "end": 1797216614}
+{"run_id": "E-0118-p5-S40-m128k0", "event": "end", "status": "done", "rc": 0, "start": 1797215479, "end": 1797216722}
+{"run_id": "E-0118-p5-PK-m192k1", "event": "end", "status": "done", "rc": 0, "start": 1797216444, "end": 1797216844}
+{"run_id": "E-0118-p5-S40-m128k2", "event": "end", "status": "done", "rc": 0, "start": 1797215721, "end": 1797216971}
+{"run_id": "E-0118-p5-PK-m192k2", "event": "end", "status": "done", "rc": 0, "start": 1797216565, "end": 1797217033}
+{"run_id": "E-0118-p5-SPK-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797216565, "end": 1797217323}
+{"run_id": "E-0118-p5-SPK-m192k1", "event": "end", "status": "done", "rc": 0, "start": 1797216626, "end": 1797217385}
+{"run_id": "E-0118-p5-SPK-m192k2", "event": "end", "status": "done", "rc": 0, "start": 1797216747, "end": 1797217513}
+{"run_id": "E-0118-p5-S30-m192k1", "event": "end", "status": "done", "rc": 0, "start": 1797217048, "end": 1797218140}
+{"run_id": "E-0118-p5-S30-m192k2", "event": "end", "status": "done", "rc": 0, "start": 1797217530, "end": 1797218614}
+{"run_id": "E-0118-p7-S9-m1024L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775750"}
+{"run_id": "E-0118-p7-S9-m1024L128", "event": "end", "status": "failed", "rc": 1, "start": 1797219004, "end": 1797219232, "slurm": "1775750"}
+{"run_id": "E-0118-p7-S9-m1024L128", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T12:35:33+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S9-m1024L128_<jobid>.out", "cmd": "E113_CHECK=1 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --mb 1024 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k,ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m1024L128", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S9-m1024L128", "event": "submitted", "job_id": "1775891", "host": "gsai-login-2"}
+{"run_id": "p6smk_hp", "event": "cancelled", "why": "PI 12-14 12:5x: smoke_zt failed (exit 5 in 1 s); p6 moves to gs15"}
