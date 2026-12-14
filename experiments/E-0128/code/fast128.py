@@ -119,7 +119,7 @@ def attn_prefill(impl, layer, query, key, value, output, md, l):
             kq, vq = quant_kv(k, v, ST['QM'][l, :, 0], ST['QM'][l, :, 1])
         else: kq, vq = k, v
         q = q.contiguous(); k = k.contiguous(); v = v.contiguous(); o = torch.empty_like(q)
-        BM, BN = 64, 64
+        BM, BN = 64, 32
         _fa[(triton.cdiv(L, BM), nh)](q, k, v, kq.contiguous(), vq.contiguous(), o, L, P, (P - 1) // 128 - 1, float(impl.scale), NH=nh, NKV=nkv, D=D, BM=BM, BN=BN, QUANT=quant,
                                        num_warps=8, num_stages=1, enable_fp_fusion=False)
         if quant: o = (o.reshape(-1, D).float() @ Hm.t()).to(o.dtype).view(L, nh, D)

@@ -8,3 +8,4 @@
 {"run_id": "E-0128-p1-search", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default until executor sets one"}
 {"run_id": "E-0128-p2-dev1", "event": "end", "status": "cancelled", "time": "2026-12-15T01:14", "note": "moved to gs15 dev1g (executor note)"}
 {"run_id": "E-0128-p2-dev1g", "event": "eta", "eta": "2026-12-15T01:40"}
+{"run_id": "E-0128-p2-dev3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev_p2.sh BN=32", "eta": "~10 min"}
