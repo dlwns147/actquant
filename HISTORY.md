@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-15 05:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 06:31 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 131 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 28 · measured GPU-h 744.2 · claims 165 · graveyard 171 · open decisions 42
+Experiments 131 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acceptance as locked NOT met) 1, done (feasibility) 1, failed 5, hold 14, infeasible 6, kill 11, partial 1, pass 1, win 1) · running jobs 47 · measured GPU-h 744.2 · claims 165 · graveyard 171 · open decisions 42
 
 ## Decisions (newest first)
 
@@ -135,11 +135,11 @@ Experiments 131 · closed 94 (? 1, abandoned 9, done 43, done (engineering; acce
 | [E-0129](experiments/E-0129/) | E-0129 — motivation study for joint KV x recurrent-state quantization… |  |  | – | – | – | – | – | 0 |
 | [E-0128](experiments/E-0128/) | E-0128 — ONE multi-objective search over joint KV x state plans (Pare… |  |  | – | – | – | – | – | 47 |
 | [E-0127](experiments/E-0127/) | E-0127 — one cap- and length-agnostic joint downgrade ladder (KV unit… |  |  | – | – | – | – | – | 7 |
-| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 69 |
+| [E-0126](experiments/E-0126/) | E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 … |  |  | – | – | – | – | – | 80 (11 running) |
 | [E-0125](experiments/E-0125/) | E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on v… |  |  | – | – | – | – | – | 4 |
 | [E-0124](experiments/E-0124/) | E-0124 — joint KV x state plan search per cap (probe container, no ve… |  |  | – | – | – | – | – | 44 |
 | [E-0123](experiments/E-0123/) | E-0123 — PARK feasibility check for batch 261214-1800-method K2 (stat… |  |  | – | – | – | – | – | 13 |
-| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark tr… |  |  | – | – | – | – | – | 45 (6 running) |
+| [E-0122](experiments/E-0122/) | E-0122 — does the long-horizon JSD score transfer to non-benchmark tr… |  |  | – | – | – | – | – | 53 (14 running) |
 | [E-0121](experiments/E-0121/) | E-0121 — KV {4,3,2} + mixed-precision KV x state plan surface (probe … |  |  | – | – | – | – | – | 30 |
 | [E-0120](experiments/E-0120/) | E-0120 — PARK check (breadth K2): does a KV-read error written into t… |  |  | – | – | – | – | – | 11 |
 | [E-0119](experiments/E-0119/) | E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state c… |  |  | – | – | – | – | – | 13 |

@@ -125,7 +125,7 @@
 - E-0123 · - · E-0123 — PARK feasibility check for batch 261214-1800-method K2 (state rebuild at the first forced … · ESTIMAND MISSING
 - E-0124 · - · E-0124 — joint KV x state plan search per cap (probe container, no verdict) · ESTIMAND MISSING
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
-- E-0126 · - · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
+- E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
 - E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
 - E-0129 · - · E-0129 — motivation study for joint KV x recurrent-state quantization on the hybrid (analysis conta… · ESTIMAND MISSING
