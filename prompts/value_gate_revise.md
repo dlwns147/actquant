@@ -17,14 +17,14 @@ You judged this candidate earlier in this conversation, or, if it is new to you,
    objection, write it verbatim in `accept_if` (empty otherwise). It adds no arm, unit or run. Compare the surviving
    question with the original candidate: a changed question is rated on its own contribution under the ordinary value
    rubric; if only a choice among existing configurations survives, rate it incremental and leave `accept_if` empty.
-6. **Design route.** After a repair, if you rate the surviving question strong or moderate and every objection that
-   still decides your verdict is about the test (a rival that can satisfy WIN, a missing comparator, an unproven cost,
-   a wrong selection rule; a precision that one measurement decides is PARK, one the records show unresolvable is not
-   a design objection), not the question (no cited result, derivation or unit-level record shows it
-   settled or unresolvable), fill `design`: "decision: <the field decision>; rival: <the decisive rival>; estimand:
-   <...>; contrast: <the arms and budget that could decide it>". Your verdict and objections stay as they are; the
-   prereg must answer each of them before its first review. Leave `design` empty when the revision changed the
-   question, when a cheap fact decides it (PARK), or when the question itself fails.
+6. **First test.** If you rate the surviving question strong or moderate and every objection that still decides your
+   verdict is about the test (a rival that can satisfy WIN, a missing comparator, an unproven cost, a wrong selection
+   rule, a precision one measurement decides), not the question (no cited result, derivation or unit-level record
+   shows it settled or unresolvable), fill `design` with the first test: "decision: <the field decision>; rival /
+   controls: <each rival or comparator you named, as a control arm>; contrast: <the cheapest arms and units that
+   could decide it, development units>; cost: <GPU-h>; go if: <result>; retire if: <result>". Your verdict and
+   objections stay as they are. Leave `design` empty when the revision changed the question into one the original
+   root question does not need, or when the question itself fails.
 
 On a value split between the gates, the gate that rates it incremental or superficial answers the other gate's named
 field decision and its evidence directly (quote both), testing the cited deciding result against this candidate's

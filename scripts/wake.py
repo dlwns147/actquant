@@ -58,12 +58,21 @@ def cwds() -> list[tuple[int, list[str], str]]:
 
 def watching(root: str, ps) -> bool:
     """A live watch.py / issue.py wait whose working folder is the root (or below it)."""
-    for _, argv, cwd in ps:
+    for pid, argv, cwd in ps:
         a = " ".join(argv)
         if ("watch.py" in a or ("issue.py" in a and "wait" in argv)) and "--now" not in argv \
-                and (cwd == root or cwd.startswith(root + "/")):
+                and (cwd == root or cwd.startswith(root + "/")) and not detached(pid):
             return True
     return False
+
+
+def detached(pid: int) -> bool:
+    """Output thrown away (nohup ... >/dev/null &): its exit wakes no session (12-14: two PIs armed this way and
+    reacted only at the hourly check)."""
+    try:
+        return os.readlink(f"/proc/{pid}/fd/1") == "/dev/null"
+    except OSError:
+        return False
 
 
 def idle_min(cwd: str):

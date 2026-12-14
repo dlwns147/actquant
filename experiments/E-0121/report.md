@@ -175,7 +175,8 @@
   - E-0121 폴더 밖의 파일: `process/helpers.txt`, `process/helpers/E-0121-disp121.log`, `process/helpers/E-0121-disp121b.log`(kit bg가 자동으로 기록)
 - 2026-12-14 exec_p1b (sonnet): H200 → gs15 이전. 새 파일 `code/{env121g.sh, wk121.sh, x121g.sh, fin121g.sh, cells121g.txt}`. gs15 GPU 1, 2, 4에서 작업자 3개와 helper `fin121g`를 시작했습니다(12:46). 격자 결과는 아직 없습니다. H200 쪽 `grid/ anchors/ plans/`는 /data-store1의 `h200_stale/`로 옮겼습니다.
 
-## probe p1c (12-14, exec_p1c) — 상태: running (판정 없음)
+## probe p1c (12-14, exec_p1c) — 상태: 끝남. **S20 / S30 칸 수치는 INVALID** (판정 없음)
+- **INVALID (12-14 22:xx, exec_p1d):** p1c의 S20 / S30 21칸(`results/grid/p1c_invalid/`, `results/probes/p1_tables.md`, `results/probes/p1c_vs_p5.md`, `results/grid/ana121.*`의 S20 / S30 줄)은 쓰지 않습니다. 아래 "고침"의 행 회수 규칙이 **살아 있는 요청의 shadow 행을 빼앗았습니다**(직접 확인: "## probe p1d" 사실 (1)). 수는 기록으로 남깁니다. 같은 표의 다른 칸(PK / SPK / fp32 상태, p1 행)과 JNT-JNT@96(fp32 헤드 없음)은 이 결함과 상관없습니다. `p1c_kat.txt`의 "99행 중 51 같음"은 회수를 시험하지 못했습니다(사실 (2)).
 상태 (12-14 약 19:10): **S20 / S30 칸 재실행 중. 끝난 결과는 아직 없습니다.**
 - **원인(사실):** S20 / S30 칸이 ~98 / 360행에서 멈춘 것은 shadow 행이 부족해서입니다. 요청 1건이 GDN 층 그룹 3개(block_ids 4개 중 3개)에서 상태 슬롯을 3개 새로 받고, 끝난 슬롯은 vLLM이 FIFO로 돌려주므로 풀(3,510개)이 한 바퀴 돌기 전까지는 새 슬롯이 계속 나옵니다. 슬롯 → 행 표가 슬롯별이고 회수가 없어 175번째 요청 근처에서 521행이 되어 `E118_S32_ROWS=520`을 넘었습니다. wrapper는 rc 1인데도 부분 파일을 채점했습니다(`rows360=false`로 jobs에 남음).
 - **시도 1 (버림):** 슬롯 전부에 행을 두는 `ROWS=auto`(3,510행)는 첫 prefill에서 GPU 메모리 초과(층 하나 2.4 GiB). 6개 작업 약 4분, 결과 없음.
@@ -184,3 +185,71 @@
 - **끝낼 때 자동으로 되는 것 (helper `code/fin1c.sh`, 로그 `results/probes/fin1c.log`, 6 작업자 모두 "all cells finished"를 기다림):** (a) known-answer `results/probes/p1c_kat.txt` = K3-S20@96의 새 행 vs p1의 부분 행(같은 시드)의 gen_ids 비교(`code/kat1c.py`), (b) `code/final121c.sh`: p1의 360행 칸 + p1c 칸을 합쳐 `results/probes/p1_tables.md`, `results/grid/ana121.*`, 그리고 `results/probes/p1c_vs_p5.md`(PK-fp32 대비, E-0118 p5 best 대비(S20@96 67.5, S20@128 79.4, S30@160 83.1), preempted 행, GPU-h), (c) gs15의 vllm_cache / lock / e67_* 정리.
 - **아직 안 된 것:** 위 결과 확인과 이 절의 표 · GPU-h · E-0121 총 GPU-h 기록(D-097은 사용자 지정이라 30 초과 가능), JNT-JNT@96 preempt 0 확인. 예상 GPU-h ≈ 11–12(예산 14). helper가 끝났는지는 `fin1c.log` 마지막 줄 `final done`으로 봅니다.
 - 갱신: `code/{s32_118.py, cell121.py, grid121.sh, wk1c.sh, cells1c.txt, x1c.sh, fin1c.sh, final121c.sh, kat1c.py}`, `jobs.jsonl`.
+
+## probe p1d (12-14, exec_p1d) — 상태: running (grid 실행 중, 판정 없음)
+상태 (12-14 22:40): **p1c의 결함을 직접 확인했고, 고쳤고, 합격 검사를 돌렸습니다. S20 / S30 20칸을 gs15 GPU 1, 2, 4에서 돌리는 중입니다.** 표는 helper가 끝나면 생깁니다.
+
+### 사실 (1) p1c 행 회수 규칙의 결함 — 직접 확인
+- **검사 방법:** `s32_118.py`에 행 주인 검사를 넣었습니다. decode 슬롯(> 0)에 shadow 행이 없으면 셉니다. `E121_S32_OWNERCHK=abort`이면 처음 나올 때 멈춥니다. 또 vLLM `BlockPool.free_blocks`를 후킹해 vLLM이 그 슬롯을 돌려줬는지(요청 끝 / 선점)도 셉니다.
+- **실행:** K3-S20@96, p1c 규칙, ROWS 520(`d-acc-bugchk`, GPU 1, 0.14 GPU-h).
+- **결과:** 첫 회수가 일어났습니다(요청 179개 prefill 뒤, 엔진 약 450 s, 스텝 6,968). 이때 392행이 풀렸습니다. 바로 다음 decode(층 1)에서 **슬롯 127개 중 127개가 행이 없었고**, 그중 vLLM이 돌려준 슬롯은 **0개**였습니다. 즉 살아 있는 요청의 행을 뺏은 것입니다. 행을 잃은 요청은 이후 fp32 헤드를 행 없이 계산합니다(커널에 인덱스 −1).
+- **이유(코드):** 스텝 번호는 fp32 헤드가 있는 첫 층(층 0)의 decode에서 올라갑니다. 그런데 요청 하나는 GDN 층 그룹마다 슬롯을 따로 가집니다. 회수가 다른 그룹의 층에서 일어나면, 그 그룹 슬롯의 행은 아직 이번 스텝 decode 전이라 "직전 스텝에 안 나온 행"으로 보이고, 그래서 풀립니다.
+  - p1c 통계도 같은 모양입니다. 회수 1번에 392행이 풀렸는데, 이는 519 − 127로 한 그룹 몫만 남은 것입니다. K3-S20@96 등은 회수 2번에 784행이 풀렸습니다.
+
+### 사실 (2) `p1c_kat.txt`의 "51 같음 / 48 다름"은 회수를 시험하지 못했음
+- p1의 K3-S20@96 부분 파일 99행은 두 시도를 합친 것입니다. 첫 시도가 51행이고, 이어받기 시도가 48행입니다. 이어받기 시도는 남은 309개 작업으로 다시 시작했습니다(로그 `jobs 309`).
+- 파일 순서로 **앞 51행은 전부 같고 뒤 48행은 전부 다릅니다**. p1c와 p1d(dead 규칙) 모두 같은 결과입니다.
+- 이어받기 시도는 배치 구성이 다르므로 갈리는 것이 정상입니다(E-0118 p1 사실 (0): 배치 구성만 바꿔도 토큰 40–636에서 갈림). 같은 51행은 모두 첫 회수(약 450–540 s) 전에 끝난 행이라 회수를 시험하지 않았습니다.
+- 그래서 프롬프트의 "99행 비트 같음" 기준은 이 48행 때문에 어떤 고침으로도 채울 수 없습니다. 대신 아래 합격 검사 (A)로 회수를 시험했습니다.
+
+### 고침 (선택지 b, 기록)
+- **`E121_S32_RECLAIM=dead`:** vLLM이 슬롯 블록을 돌려줄 때(`free_blocks`, ref_cnt 0; 요청 끝 또는 선점) 그 슬롯을 "반환됨"으로 표시합니다. prefix caching은 꺼져 있고, 단일 프로세스입니다. 그 슬롯이 다시 prefill되면 표시를 지웁니다.
+  - 새 행이 모자랄 때만 "반환됨" 슬롯의 행을 회수합니다. 그 전까지 행 배정은 p1 / E-0118과 똑같습니다.
+- **(a) 한 seed씩 돌리기를 고르지 않은 이유:** p1의 다른 칸(PK / SPK / fp32 상태)은 3 seed를 한 작업(360요청, max-seqs 128)으로 돌렸습니다. S 칸만 한 seed씩 돌리면 칸마다 배치 구성이 달라집니다. 비용도 더 큽니다(E-0118 p5 기준 작업당 약 0.26 GPU-h × 3, 3-seed 칸은 약 0.6).
+- **행 주인 검사(`E121_S32_OWNERCHK=1`)는 p1d의 모든 칸에서 켰습니다.** timing 파일의 `s32` 통계에 다음 둘이 남습니다(없으면 0).
+  - `dec_unmapped`: 행 없는 decode 슬롯 수
+  - `dec_dead`: 반환된 슬롯의 decode 수
+- p1c 규칙은 재현용 기본값으로 남겼고, 코드 머리말에 WRONG이라고 적었습니다.
+
+### 합격 검사
+- **(A) 회수 정확성(통과):** K3-S20@96(3 seed)을 dead 규칙으로 두 번 돌렸습니다.
+  - ROWS 520(`d-acc-dead520`): 회수 3번, 543행. 이 결과를 grid 칸으로 씁니다.
+  - ROWS 1200(`d-acc-dead1200`): 회수 없음, 최대 962행.
+  - 두 실행의 **360 / 360행 gen_ids가 비트 같습니다**. 두 실행 모두 `dec_unmapped` 0, `dec_dead` 0입니다.
+- **(B) E-0118 S20@128 k0 대비(119 / 120 같음, 1행 차이는 경로 차이로 매번 같음):**
+  - E-0118의 S20@128(79.4)은 p2 실행입니다. 설정은 `E118_S32_ROWS=400`, ROW0FIX / SKIPINIT 없음, max-seqs 96, util 0.85, seed별 작업입니다.
+  - 같은 설정으로 E-0121 경로(run121 + 고친 s32_118, dead 규칙)에서 PK-S20@128 k0을 돌렸습니다(`d-acc-e118`). `E-0118/pilot2/SPK_S20m128k0_pm.jsonl`과 비교해 **119 / 120행이 비트 같습니다**. 회수는 없었습니다(최대 358행 < 400).
+  - 다른 1행은 `mathtrain|prealgebra|152` k0입니다. 토큰 43에서 갈리고, 두 실행 모두 16,384 cap에 닿았습니다. 프롬프트가 가장 긴(400 토큰) **첫 요청**입니다.
+  - 같은 설정을 한 번 더 돌린 실행(`d-acc-e118b`)은 `d-acc-e118`과 120 / 120행 같습니다. 즉 E-0121 경로에서 이 차이는 매번 같고, 실행 잡음이 아닙니다.
+  - 기록된 차이는 엔진 경로뿐입니다. 행의 `engine`이 E-0118은 `v118-fake-SPK`(run118 + vllm118), E-0121은 `v121-fake`(run121 + vllm121, LLM 인자 `enable_trace_replay=False` 추가)입니다. 이 중 무엇이 이 1행을 바꾸는지는 가르지 않았습니다. 이 설정은 행 0 결함이 있는 p2 경로이고, s32 통계상 행 0을 쓴 prefill이 층 0·3·6·12에서 3번씩 있었습니다.
+  - grid 설정은 E-0118 p2와 다릅니다(ROW0FIX, SKIPINIT, max-seqs 128, 3 seed 한 작업, ROWS 520). 그래서 grid의 PK-S20@128 행은 E-0118 행과 비트 같을 것으로 기대하지 않습니다.
+
+### grid 실행 (진행 중)
+- **칸:** `code/cells1d.txt`의 20칸입니다. 우선순위 순서는 PK-S20@128, PK-S20@96, PK-S30@160, 그다음 128 → 96 → 160 MB입니다. 여기에 K3-S20@96(= `d-acc-dead520`)이 더해집니다. cells1c.txt의 S20 / S30 21칸과 같은 집합입니다.
+- **실행 방식:** 작업자 `code/wk1d.sh` 3개(dd1 / dd2 / dd4, GPU 1 / 2 / 4), 출력은 `grid1d`, 칸마다 1회 시도, `run_id` `d-<칸>`입니다.
+- **예산 보호:** 끝난 d-* 작업 GPU-h + 실행 중 작업의 경과와 남은 추정 + 새 칸 추정이 14를 넘으면 더 넣지 않습니다. dd2 / dd4는 더 보수적인 첫 규칙(실행 중 작업마다 경과 + 0.85)으로 시작했습니다.
+- **끝난 칸:** K3-S20@96은 360행, 정확도 **78.1 %**, 선점 0입니다. 같은 칸의 p1c 값(INVALID)은 36.7이었습니다.
+- **예상:** 칸당 약 0.6 GPU-h(K3-S20@96 실측 0.58)이므로 20칸이면 약 12 GPU-h입니다. 예산 14에서 합격 검사 1.86을 빼면 12.1이 남아, 마지막 160 MB 칸 1–2개가 빠질 수 있습니다. 빠진 칸은 표에 없는 칸으로 남고, `jobs_gs15.jsonl`에 `budget_stop` 줄이 남습니다.
+- **helper `fin1d`:** pid 497229, kit spawn, 10 h 상한, 로그 `results/probes/fin1d.log`(120 s마다 한 줄)입니다.
+  - 대기 조건은 작업자 3개가 모두 "all cells finished"를 찍고, 실행 중인 d-acc-* 작업이 없는 것입니다. p1c 로그(`logs_cc*.log`)로 시험해 6을 셌습니다.
+  - 조건이 차면 다음을 합니다.
+    - grid1d / acc1d / 로그를 data store로 가져옵니다.
+    - `results/probes/p1d_kat_dead520_vs_1200.txt`와 `p1d_kat_p1partial.txt`를 만듭니다.
+    - `code/final121d.sh`로 `results/probes/p1d_tables.md`, `results/probes/p1d_vs_p5.md`(칸별 s32 회수 / dec_unmapped 포함, p1d GPU-h), `results/grid/ana121_p1d.*`를 만듭니다. 표에는 p1 행과 p1c JNT-JNT@96에 더해 p1d S20 / S30 행만 넣습니다.
+    - gs15의 `vllm_cache`, `triton`, `lock1d`, `e67_*`를 지웁니다.
+
+### GPU-h
+- **p1d 지금까지:** 1.86 GPU-h입니다(d-acc-* 5개 end 줄: bugchk 0.14, e118 0.28, dead520 0.58, dead1200 0.58, e118b 0.28). gs15 RTX PRO 6000 한 종류입니다.
+- **E-0121 총(기록된 end 줄 기준):** 약 35.4 GPU-h입니다. D-097은 사용자 지정입니다.
+  - gs15 33.82: p1b g-* 16.45, anchors 0.74, p1c c-* 14.77, p1d d-* 1.86
+  - H200 약 1.54: smoke 0.14, KA 0.24, anchors 0.55, gA0 0.53, PCIe smoke 약 0.08
+  - p1d grid가 끝나면 최대 약 12.1이 더해집니다.
+
+### 다음 실행자가 할 일
+- `fin1d.log` 마지막 줄 `final done`을 확인합니다.
+- `p1d_vs_p5.md`의 표와 GPU-h, budget stop으로 빠진 칸을 이 절에 옮기고 상태 줄을 고칩니다.
+
+### 파일
+- **바꾼 파일:** `code/{s32_118.py, cell121.py}`(`S32_EXTRA` 환경변수 추가), `report.md`, `jobs.jsonl`
+- **새 파일:** `code/{job1d.sh, acc1d.sh, x1d.sh, wk1d.sh, cells1d.txt, fin1d.sh, final121d.sh}`, `results/grid/p1c_invalid/`(p1c S20 / S30 pu 파일과 ana121_p1c.*를 옮김)
+- **gs15:** `/SSD/actquant_rloop/E-0121/{grid1d, acc1d}`

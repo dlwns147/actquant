@@ -26,10 +26,10 @@
    summary; report numbers only from report.md / verdict.json.
 2. Do the recorded next action. Never re-read code, logs or old documents to rebuild state: a fact missing from the
    records is a missing record — write it first. Helpers: `source scripts/kit.sh`.
-3. Every wake and before every turn ends: `python3 scripts/watch.py --lanes`, then end with one wait armed (background
-   `python3 scripts/watch.py --until <next check>`, <= 30 min ahead). Failures, stalls and idle lanes are handled in
-   the wake that reports them; an idle lane gets important new questions to first tests, never filler. Keep preregs
-   ahead with reviews in parallel; dedicated servers first, the shared queue filled to its limit (PROCESS.md).
+3. Every wake and turn end: `python3 scripts/watch.py --lanes`, then one wait armed (Bash run_in_background,
+   never nohup / &: `python3 scripts/watch.py --until <next check>`, <= 30 min). Failures, stalls, idle lanes are
+   handled in the wake that reports them; idle lanes get important new questions to first tests, never filler.
+   Preregs ahead, reviews in parallel; dedicated servers first, the shared queue to its limit (PROCESS.md).
 
 ## Record before acting
 - A user instruction is recorded at once: research (goal, direction, topic, criterion) -> folded into CHARTER.md
@@ -49,7 +49,7 @@
 
 ## Hourly check and kit update
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
-> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` in the background; then PROCESS.md "Hourly check" in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
+> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
 <!-- project:kit -->
 - Kit: {template commit}
 <!-- /project:kit -->

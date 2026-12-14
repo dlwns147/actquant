@@ -502,6 +502,13 @@ def kit_behind() -> str:
             f"UPGRADING.md rows after {kit} now, then update Kit:")
 
 
+def _detached(pid: int) -> bool:
+    try:
+        return os.readlink(f"/proc/{pid}/fd/1") == "/dev/null"
+    except OSError:
+        return False
+
+
 def unarmed() -> str:
     """One line when no waiting watch.py runs in this root: an ended call or run then waits for the next scheduled
     prompt (12-13: a project's PI ran only from an hourly cron prompt; each 2-30 min step waited up to an hour)."""
@@ -510,10 +517,11 @@ def unarmed() -> str:
         if pid == os.getpid() or cwd != root:
             continue
         a = " ".join(argv)
-        if "watch.py" in a and not any(f in argv for f in ("--lanes", "--now", "--reconcile")):
+        if "watch.py" in a and not any(f in argv for f in ("--lanes", "--now", "--reconcile")) and not _detached(pid):
             return ""
-    return ("UNARMED: no watch.py waits in this project, so an ended call or run waits for the next scheduled "
-            "prompt -> start `python3 scripts/watch.py --until <next check>` as a background task now, first act of this check")
+    return ("UNARMED: no watch.py waits in this project (a `nohup ... >/dev/null &` watch wakes nobody), so an ended "
+            "call or run waits for the next scheduled prompt -> start `python3 scripts/watch.py --until <next check>` "
+            "as a background task (Bash run_in_background) now, first act of this check")
 
 
 def _gate_rows(f: str) -> list:
@@ -723,6 +731,11 @@ def main(argv=None) -> int:
         return lanes()
     cfg = {**CFG, **(json.loads(Path("kit.json").read_text()).get("watch", {}) if Path("kit.json").exists() else {})}
     stamp = lambda: dt.datetime.now().strftime("%H:%M")
+    blanket = [s for s in a.ok if s.strip().lower().rstrip(":") in ("idle", "idle lane", "idle lanes", "shared", "gs")]
+    if blanket:                                         # 12-14: `--ok idle` silenced every idle lane for hours
+        print(f"--ok {blanket} ignored: an idle lane is excused only by name (e.g. --ok 'idle gs11:0'), with its "
+              "reason in Now; fill the others (PROCESS.md idle order)")
+        a.ok = [s for s in a.ok if s not in blanket]
     ok = lambda k, m="": any(s in k or s in m for s in a.ok)   # a substring of the key or of the printed message
     deadline = time.time() + min(a.max, 3600)
     if a.until:
@@ -731,6 +744,13 @@ def main(argv=None) -> int:
         if t.timestamp() <= time.time():
             t += dt.timedelta(days=1)
         deadline = min(t.timestamp(), time.time() + 3600)
+    if not a.now and _detached(os.getpid()):          # 12-14: detached watches; the PI reacted only hourly
+        print("watch.py refused: its output goes to /dev/null, so its wake reaches no session. Start it as a "
+              "background task of the PI session (Bash run_in_background: true), not with nohup / &.", file=sys.stderr)
+        return 2
+    if not a.now and deadline - time.time() > 35 * 60:
+        deadline = time.time() + 30 * 60                # a wait is at most 30 min (templates/CLAUDE.md); the hourly
+        print("wait capped at 30 min (PROCESS.md: <= 30 min ahead)")   # check comes from cron anyway
     base = snapshot(cfg)
     if a.now:
         print("\n".join(f"- {v}" for v in base.values()) or "- nothing pending")

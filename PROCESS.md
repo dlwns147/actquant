@@ -34,10 +34,8 @@ Grep `^##` for this map. Sections and what they cover:
   - Step 1: Run the scout batch
   - Step 1: Value gate
   - Step 1: Pre-gate attack
-  - Step 1: Apply the gate verdicts (adopt / repair)
-  - Step 1: Repair by the author
-  - Step 1: Re-gate after a repair
-  - Step 1: After the last repair: accept_if, Design route
+  - Step 1: Apply the gate verdicts
+  - Step 1: Repair and re-gate
   - Step 1: Record dispositions and adopted claims
   - Step 1: Continuations and PARK
   - Step 1: PI leads and candidates
@@ -447,33 +445,29 @@ A batch's areas come from a current map of the best methods; never pick a target
     under "Disagreements" and the PI checks the cited passage before choosing areas from it;
   - `literature.py add <answer> --batch <dir> --by codex|claude` files each reader's papers;
   - `python3 scripts/frontier_check.py` must pass.
-- A batch's areas are chosen from frontier rows. Before starting the batch, write in `$B/areas.md` the goal, row
-  (paper id) and open point each area comes from, and per area **the measured baseline record** copied from our
-  records: the strongest eligible recipe, its matched cost, its executed outcome on our units, the residual damage it
-  leaves and where the damaged units are (experiment id, results path). Both scouts get it.
-  - **Standard families first** (user 12-14: a standard recipe first measured after weeks of candidates beat the
-    incumbent they were gated against by ~30 points; method batches started from 12-14 on). Before a method batch,
-    list in frontier.md up to three distinct eligible recipe families most likely to change this decision (a family
-    differs in how it works, not in a tuning choice; simple combinations of existing methods count), citing published
-    comparisons or established practice, with the strongest supported representative of each and why others are
-    excluded, and copy them with their measured rows into areas.md as a `- Families:` line (scout_batch.sh warns
-    when it is missing). Reuse matched measurements; run the cheapest missing comparison before scouting that area. Reopen the
-    list only on new evidence. For deficit repair, areas.md gives the residual headroom over the best family, its
-    uncertainty, the meaningful gain and the attainable precision (a noisy gap alone never proves impossibility).
-  - areas.md separates the user's constraints from the PI's optional hypotheses and leaves the intervention open
-    unless the user fixed it.
-  - Same areas again (the same decision, incumbent and eligible units as an earlier batch, under any area keys; reuse
-    the earlier keys for them): stage 2 gets the last two batches' dispositions, and
-    after two batches on them that adopted nothing, scout_batch.sh stops (exit 5) until `$B/areas.md` has a `- New
-    fact:` line (a measured result or fact new since those batches); otherwise name other areas. A seat that
-    proposed nothing after both stages is marked `<seat>.EMPTY` and named in batch.done: read why before the next
-    batch.
-  - Required before adopting a method whose value is repairing a deficit (a question from papers or a prediction may
-    be scouted before it).
-  - For a claimed contradiction of a paper, the record includes a reproduction of its closest row within a tolerance;
-    for a new setting, why the setting matters.
-  - A method area with no such measurement gets the baseline run first (a prereg of type baseline: the strongest
-    recipe on our units at matched cost, its failures itemized), before method candidates.
+- A batch's areas are chosen from frontier rows. Before starting it, `$B/areas.md` gives:
+  - per area, the goal, row (paper id) and open point it comes from;
+  - the user's constraints, apart from the PI's optional hypotheses; the intervention stays open unless the user
+    fixed it;
+  - **the measured baseline record**, from our records: the strongest eligible recipe, its matched cost, its executed
+    outcome on our units, the residual damage it leaves and where (experiment id, results path);
+  - for a method batch, **`- Families:`** (user 12-14: a standard recipe first measured after weeks of candidates beat
+    the incumbent they were gated against by ~30 points): up to three distinct eligible recipe families most likely to
+    change this decision (a family differs in how it works, not in a tuning choice; simple combinations of existing
+    methods count), cited from published comparisons or established practice, the strongest representative of each
+    with its measured row, and why others are excluded; the list is kept in frontier.md and reopened only on new
+    evidence. scout_batch.sh warns when the line is missing;
+  - for deficit repair, the residual headroom over the best family, its uncertainty, the meaningful gain and the
+    attainable precision (a noisy gap alone never proves impossibility).
+  Both scouts get it. A family or baseline without a measured row gets the cheapest matched comparison first (a
+  baseline-type prereg: the strongest recipe on our units at matched cost, its failures itemized), before method
+  candidates in that area; a question from papers or a prediction may be scouted before it. A claimed contradiction
+  of a paper includes a reproduction of its closest row within a tolerance; a new setting says why it matters.
+- **Same areas again** = the same decision, incumbent and eligible units as an earlier batch, under any area keys
+  (reuse the earlier keys): stage 2 gets the last two batches' dispositions, and after two batches on them that
+  adopted nothing scout_batch.sh stops (exit 5) until `$B/areas.md` has a `- New fact:` line (a measured result or
+  fact new since those batches); otherwise name other areas. A seat that proposed nothing after both stages is marked
+  `<seat>.EMPTY` in batch.done: read why before the next batch.
 - Rotate among the eligible open points; scouts and gates get frontier.md and judge every gap against it.
 - Coverage: a row counts as covered only by a candidate whose first test could change that row's ranking or best
   explanation (a batch named for a row that returns a question on another row leaves it uncovered). Before choosing
@@ -606,130 +600,75 @@ python3 scripts/directives.py gate > $B/gate_claude/directives.md
 cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
 ```
 ### Step 1: Pre-gate attack
-**Pre-gate attack**, for causal candidates only (a WIN or hypothesis that turns on which cause acts): before the gate,
-the other scout seat's thread (`cxr` / `clr`, prompts/scout_repair.md with `objections.md` = "give one concrete case
-where the rival cause produces the same result on these units") attacks once; the author answers with a separating
-intervention or drops it. First passes stay independent.
-**Method attack** (batches started from 12-14 on): after both stage-2 answers, the other seat's thread attacks each
-surviving method candidate once (`objections.md` = "name the strongest omitted eligible recipe or uncharged cost and
-an outcome under which it would be selected, or say none found"); the author answers once or drops it. The gates
-decide as usual.
+After both stage-2 answers and before the gate, the other scout seat's thread (`cxr` / `clr`, prompts/scout_repair.md)
+attacks each candidate once; the author answers once or drops it. First passes stay independent.
+- A causal candidate (its WIN or hypothesis turns on which cause acts): `objections.md` = "give one concrete case where
+  the rival cause produces the same result on these units"; the answer is a separating intervention.
+- A method candidate (batches from 12-14 on): `objections.md` = "name the strongest omitted eligible recipe or
+  uncharged cost and an outcome under which it would be selected, or say none found".
 
-### Step 1: Apply the gate verdicts (adopt / repair)
-The gates' verdicts are applied by rule.
-- **The gates decide; the PI applies the rule and records it** (user 12-12: no PI judgment between a gap and its
-  verdict; no overrides).
+### Step 1: Apply the gate verdicts
+The gates decide; the PI applies the first row that matches and records it (user 12-12: no PI judgment between a
+gap and its verdict; no overrides). "Valuable" = both gates rate the question strong or moderate.
 
 | Gate result | What happens |
 |---|---|
-| both gates strong or moderate, verdict other than REJECT | **Adopt** (0-3 per batch; zero is normal) |
-| gate line says `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design) | not adopted, at once |
-| `dropped` from the author | not adopted, at once |
-| both gates rate the question strong or moderate and every remaining objection is about the test (a rival, a comparator, precision, a design defect; no `repair: settled`) | **First test** (below), no repair round (candidates gated after the commit that added it, 12-14) |
-| anything else: incremental, superficial, a split between the gates, a REJECT for design or comparator, a PARK without its `missing` fact | **Repair** (next sub-section), except the special cases below the table, which come first |
-| after the last repair, still not adoptable | the verdict stands, not adopted, unless the **Design route** or `accept_if` applies (next sub-section) |
+| `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design), or `dropped` by the author | not adopted, at once |
+| valuable, verdict PASS / MERGE / PARK with its `missing` fact | **Adopt** (Verdicts, below; 0-3 per batch, zero is normal) |
+| valuable, and every remaining objection is about the test (a rival that can satisfy WIN, a comparator, precision, cost, a design defect) | **First test** (below), no repair round |
+| one gate strong / moderate, the other incremental | **Value split**: both threads re-gate with value_gate_revise.md and the other gate's deciding citation in `objections.md`; a shown duplicate retires it, a decision left open makes it valuable and the rows above apply |
+| anything else (incremental or superficial, a REJECT of the question) | **Repair** once, then the re-gate's answer goes through this table again; still not adoptable -> not adopted, the open question recorded |
 
-**First test** (user 12-14 review analysis: valuable questions died on test design, and repairs narrowed them into
-trivial comparisons; unreviewed probes produced the results that changed decisions):
-- the author writes the brief from both gates' `design` lines: the cheapest contrast on development units, every rival
-  or comparator the gates named as a control arm, its cost (within the PARK budget unless both lines price it higher,
-  at most 8 GPU-h), and before any run the result that goes on and the one that retires it;
-- it runs as an exploratory probe: no design review, no lock; every comparison and the units looked at are recorded;
-- the result is applied as the brief said: go -> a confirmatory prereg on untouched units (claim, review, lock and
-  audit as usual); retire -> closed with its result and `finding` line.
+**First test** (user 12-14: valuable questions died on test design and repairs narrowed them into trivial
+comparisons; the unreviewed probes produced the results that changed decisions). Candidates gated from 12-14 on;
+it replaces the earlier design-repair-with-data and split-PARK routes.
+- Records and derivations first: an executor (Sonnet, read-only on archived results) answers what existing unit-level
+  records can.
+- Otherwise the author writes a probe brief from both gates' `design` lines: the cheapest contrast on development units,
+  every rival or comparator the gates named as a control arm, its cost (2 GPU-h on one lane by default, up to 8 when
+  both lines price it so), and, before any run, the result that goes on and the one that retires it.
+- It runs as an exploratory probe: no design review, no lock; every comparison and the units looked at are recorded.
+- Its result is applied as the brief said: retire -> closed with its result and `finding` line; go -> a provisional
+  claim (`- Design route: <batch> K<n>` in claim and prereg) and a confirmatory prereg on untouched units whose
+  `Gate objections` quotes every open gate objection with its answer; review 1 blocks on any left open.
 
-**Special cases, before an ordinary repair:**
-
-**Design repair with data**: when both gates rate the question strong or moderate and the only remaining objection is
-a design one a look at our units could settle (do the rival causes separate on some units, is there headroom):
-- the next repair slot goes to an executor (Sonnet, read-only on archived results, no new runs) that returns a
-  unit-level contrast or the documented reason to retire;
-- a fresh measurement only through the split-PARK rule (the PARK budget, "Continuations and PARK");
-- every result logged, and the later prereg uses units the screen did not touch.
-
-**Value split** (one gate strong / moderate, the other incremental): first both gates' threads re-gate it with
-value_gate_revise.md and the other gate's deciding citation in `objections.md`. A shown duplicate retires it; a
-decision left open clears value, and the candidate goes on by its design verdicts.
-
-**Split PARK**: one gate says PARK and the other REJECT, but both rate the question strong or moderate and both name
-the same result that would clear every remaining objection and the one that would retire it -> run that cheapest
-check (records or derivation first; then a probe) and apply its result as they named it. Otherwise the split goes to
-repair.
+**Protect the question.** A re-gate's `accept_if` or `design` text is rated itself against the candidate's original
+`root_question`: a knob, a choice among existing configurations or a question the root question does not need is
+incremental -> not adopted. A mechanism the gates object to is split off as its own diagnostic contrast, never
+deleted to make the rest pass. An `accept_if` both gates write (or one confirms in one sol / Sonnet call) is adopted
+with its text carried verbatim into the prereg.
 
 **Verdicts** (when they differ, take the more cautious):
 - PASS -> a new claim.
 - MERGE -> an arm or revision of the named parent claim, only while the parent is open (hypothesized / running). A
   MERGE onto a closed or parked parent is judged as its own claim (the parent's result is its context).
-- PARK -> first a feasibility check, assigned at once (ready buffer, idle order) when the gate's `missing` names the
-  one fact, its cheapest measurement and the two different decisions its values would trigger (quote them in
-  dispositions.md; a PARK without them goes to repair).
-  - Its result applies the decision the gate named for that value, as written (an executor call that counts eligible
-    units and measures attainable precision on development data, no result on the question), then a prereg if it
-    holds.
+- PARK -> a feasibility check, assigned at once (ready buffer, idle order) when the gate's `missing` names the one
+  fact, its cheapest measurement and the two different decisions its values would trigger (quoted in
+  dispositions.md; a PARK without them is repaired). It counts eligible units and measures attainable precision on
+  development data (no result on the question); its result applies the decision the gate named, as written.
   - A later prereg that rests on an unchecked feasibility number lists it under `Premises`, and its review checks how
-    it was produced (records cannot establish it -> test it first).
-  - A feasibility check that fails on our own tooling (a crash, a NaN, a too-coarse implementation) records the failed
-    configuration and the redesign or resource it needs, and an executor fixes the tooling in the next round; the
-    question stays open, the claim is not parked for it.
+    it was produced.
+  - A check that fails on our own tooling (a crash, a NaN, a too-coarse implementation) records the failed
+    configuration and what it needs; an executor fixes the tooling next round and the question stays open.
 
-### Step 1: Repair by the author
-A candidate that is not adopted and not settled is repaired by its author, then re-gated on the same thread.
-- **Author repairs**, not the PI: `keys.md` names the source.
+### Step 1: Repair and re-gate
+- **The author repairs**, not the PI (`keys.md` names the source), once per candidate; a second only with new evidence
+  (an observation, a measurement or a paper the first round lacked).
   - Write `$B/pk_<author>/repair_N/candidate.md` (the `## K<n>` section) and `objections.md` (every gate reason so far,
     all rounds, both gates, quoted); `cp prompts/scout_repair.md $B/pk_<author>/repair_N/PROMPT.md`.
   - Codex scout: `cxmr "$PWD/$B/pk_codex" "$PWD/$B/repair_N_codex.md" "$PWD/$B/repair_N_codex.jsonl" "$PWD/$B/<last
-    codex jsonl of that thread>" repair_N/PROMPT.md`.
-  - Claude scout: `clsr` on its thread, with its last .json.
-  - A PI or methods.md candidate: a fresh `cls` on a packet of CHARTER.md, process/frontier.md and the repair_N folder.
-  - Repairs run on Sonnet (Claude) / sol (Codex); the author's thread keeps its context.
-- Repairs run in the same wake as the gate answer, all candidates of a batch in parallel.
-- **One repair per candidate**; a second only when the author brings new evidence (an observation, a measurement or a
-  paper the first round lacked).
-- A repair counts only when the gate received it: before the re-gate, check that the packet's `## K<n>` carries the
-  author's estimand and WIN / KILL (a summary only -> resend the section, same round).
-- The repaired section goes to the re-gate: both gates that judged it; Claude also when Codex now rates it strong or
-  moderate.
-
-### Step 1: Re-gate after a repair
-**Re-gate of a revised candidate: continue the gate call that judged it, not a fresh batch.**
-- Applies to a candidate revised for a gate's REJECT or `missing` (a design N+1, a recast, a narrowed claim). The same
-  gate thread already holds the records it grepped and the papers it searched.
-- Write `$B/gate_codex/revise_N/candidate.md` (the revised `## K<n>` section, the old one's id, and a 3-line diff:
-  what changed, which reason it answers; after a repair, also `objections.md`) and `cp prompts/value_gate_revise.md
-  $B/gate_codex/revise_N/PROMPT.md`, then `cxr "$PWD/$B/gate_codex" "$PWD/$B/regate_N.md" "$PWD/$B/regate_N.jsonl"
-  "$PWD/$B/<last jsonl of this thread>" revise_N/PROMPT.md`.
-- The Claude gate, when it judged the candidate, the same way with `clr ... revise_N/PROMPT.md`. Each stays blind to
-  the other.
-- Record it in the original batch's dispositions.md.
-- A fresh batch only for a new question or when the thread's batch is older than 7 days.
-- The last re-gate packet says `last repair`.
-
-### Step 1: After the last repair: accept_if, Design route
-**After the last repair** the verdict stands and the candidate is not adopted, unless:
-- the **Design route** (below) applies, or
-- **`accept_if`**: both gates rate the question strong or moderate and write `accept_if` (a correction that preserves
-  the field decision and its decisive rival on the same arms, units, endpoint and budget, verified by both gates
-  including any confirmation; a surviving choice among existing configurations is incremental). The gate rates the
-  accept_if or `design` text itself against the candidate's original `root_question`: a knob, a choice among existing
-  configurations or a question the root question does not need is incremental -> not adopted. A mechanism the gates
-  object to is split off as its own diagnostic (a First test), never deleted to make the rest pass. When both texts
-  agree, or one gate confirms the other's in one sol / Sonnet call, it is adopted with that text carried verbatim into
-  the prereg; otherwise the open question is recorded and it stops.
-
-**Design route** (user 12-13: valuable questions died on design defects the prereg stage exists to fix):
-- After one repair, a re-gate may fill `design` when every remaining objection is about the test, not the question
-  (no cited result, derivation or unit-level record shows it settled or unresolvable).
-- It goes to a prereg only when both gates rate the surviving question strong or moderate and both `design` lines name
-  the same field decision, decisive rival, estimand and a contrast within budget (one gate confirming the other's line
-  in one sol / Sonnet call counts). A gate whose answer changed the question or rates it incremental blocks it.
-- Then it is adopted as a provisional claim (kind as usual, `- Design route: <batch> K<n>` in the claim and the
-  prereg):
-  - the prereg quotes every open gate objection verbatim under `Gate objections`, each mapped to its correction or
-    the existing measurement that answers it, before review 1;
-  - review 1 checks each and blocks on any left open;
-  - no lock, probe beyond the step-3 rule or run before all are closed, within the same round cap (never reset
-    for this design).
-- A question or intervention that changes materially goes back to the value gate.
+    codex jsonl of that thread>" repair_N/PROMPT.md`; Claude scout: `clsr` on its thread with its last .json; a PI or
+    methods.md candidate: a fresh `cls` on CHARTER.md, process/frontier.md and the repair_N folder. Sonnet / sol.
+  - All candidates of a batch in parallel, in the same wake as the gate answer.
+- **Re-gate on the thread that judged it** (it holds the records and papers already read), not a fresh batch:
+  - check first that the repaired `## K<n>` carries the author's estimand and WIN / KILL (a summary only -> resend);
+  - write `$B/gate_codex/revise_N/candidate.md` (the revised section, the old id, a 3-line diff: what changed, which
+    reason it answers) and `objections.md`, `cp prompts/value_gate_revise.md $B/gate_codex/revise_N/PROMPT.md`, then
+    `cxr "$PWD/$B/gate_codex" "$PWD/$B/regate_N.md" "$PWD/$B/regate_N.jsonl" "$PWD/$B/<last jsonl of this thread>"
+    revise_N/PROMPT.md`; the Claude gate the same way with `clr` when it judged it, or when Codex now rates it strong
+    or moderate. Each stays blind to the other; the packet says `last repair`.
+  - Recorded in the original batch's dispositions.md; a fresh batch only for a new question or a thread older than
+    7 days.
 
 ### Step 1: Record dispositions and adopted claims
 - Write `$B/dispositions.md`: K, source, both gates' verdict and class, repair rounds, the rule that applied, and for
@@ -760,10 +699,11 @@ Further GPU work on an existing line needs the gates again; PARK checks have a f
   contribution strong or moderate and name the decision existing evidence cannot settle.
 - A MERGE that adds no GPU work needs no separate gate.
 - Explicit bounded user assignments and user-approved milestone acceptance tests keep their exceptions.
-- **PARK** (also split PARK and design repair with data):
+- **PARK and First test budget**:
   - check records and derivations first;
-  - then one development measurement per distinct missing fact, at most 2 GPU-h on one lane, only when both gates
-    agree on the fact and the two different actions; its result is reused wherever the same assumptions hold;
+  - then one development measurement per distinct missing fact, 2 GPU-h on one lane (a First test up to 8 when both
+    gates price it so), only when both gates agree on the fact and the two different actions; its result is reused
+    wherever the same assumptions hold;
   - apply the recorded decision at once;
   - a further measurement needs new evidence and a fresh gate.
 - Feasibility checks and other tests with WIN / KILL predictions that a claim will rest on are reviewed and audited
@@ -896,7 +836,7 @@ probes and First tests run from a brief without it, and nothing rests on their n
 - If the last review leaves a blocker or asks for a probe, or the design later needs another substantive edit: drop the
   prereg or return the question to its scout for redesign. A fix check cannot waive this.
 - **Return with the measurement** (user 12-13): when the only blocker left at the cap is a fact a probe measures, run
-  the probe at once (an `ex` probe call, or a feasibility experiment within the split-PARK budget). Its result reopens
+  the probe at once (an `ex` probe call, or a feasibility experiment within the PARK budget). Its result reopens
   the question once as a new prereg (new E, `- Revises: E-old`, the probe in its packet, one review; a blocker it
   leaves ends the question) without a new value gate, unless the result itself retires it as the prereg's decision
   table said. Once per
@@ -1105,7 +1045,7 @@ Checklist:
   Now records its blocker.
 - After two follow-ups on one object (design turns at the gate count too), the next discretionary GPU start goes to
   another topic. The question is not dropped: a candidate the gate rates strong or moderate goes on by the step-1
-  repair, Design route and PARK rules and takes the next start after the outside test. The limit stops re-explaining
+  First test, repair and PARK rules and takes the next start after the outside test. The limit stops re-explaining
   one weak pattern, never a strong question with a fixable design.
 - A registered decisive step, a validity repair or a run the user asked for is finished first, with its basis quoted.
 - Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a lower bar for the

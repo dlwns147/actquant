@@ -138,3 +138,4 @@ Changes to gates, budgets or decision rules require human approval (`rloop/PROCE
 - 2026-12-12: kit -> fc5435a (prereg '- Runs on:' execution target; rows carry ran_on; score.py refuses others). Hybrid preregs should add '- Runs on: RTXPro6000 (sm_120)' (H200 does not reproduce).
 - 2026-12-14 21:3x: kit f079e41 -> ba5a2df (df9524e idea yield: Families line before a method batch, RESEARCH <= 5 KB; e7a2e8f review process: First test route, two design-review rounds, audit once before reliance). RESEARCH.md rewritten to 3.5 KB (old page archive/RESEARCH.pre1214_2130.md).
 - 2026-12-14 21:5x: kit -> f7f668f (d94e806: launch-guard heredoc fix, smoke via code/smoke.sh, score.py full Runs-on match, literature slice >= 5 papers).
+- 2026-12-14 22:4x: kit -> 1967a26 (63dba7c/951d9b2 watch waits via run_in_background, <=30 min, no blanket --ok idle; 9017e8f PROCESS step-1 table). Cron prompt updated.

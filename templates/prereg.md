@@ -6,9 +6,9 @@
   parent says why its answer could change the parent's conclusion
 - Premises: measured numbers this design rests on, each with its source experiment and audit status (none)
 - Author: codex | claude (PROCESS.md step 2; the reviewer is the other model)
-- Design route: <batch> K<n>, or none   # PROCESS.md step 1, Design route
+- Design route: <batch> K<n>, or none   # PROCESS.md step 1, First test (a go result)
 - accept_if: the gates' accept_if text, verbatim (none)
-- Gate objections: design-route preregs only (PROCESS.md step 1, Design route): every open value-gate objection, quoted, -> its correction in this body or the measurement that answers it (none)
+- Gate objections: design-route preregs only (PROCESS.md step 1, First test): every open value-gate objection, quoted, -> its correction in this body or the measurement that answers it (none)
 - Strongest comparator: the strongest published method or account for this claim, and the run that tests it here, or
   why it is not run (then superiority over it stays unresolved, whatever the verdict)
 - Published reference numbers: for the strongest comparator or rival account: paper / table / row, its published

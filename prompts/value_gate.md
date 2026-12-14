@@ -113,7 +113,8 @@ A design that tries to attribute a cause through one outcome score usually lets 
 say which form would decide — a method comparison at matched cost (the cause measured only as a secondary read), or a
 cheap measurement that first shows the candidate causes can be separated on these units.
 Your line is applied as written: no one
-overrides it. A candidate you do not adopt goes back to its author for repair unless you write `repair: settled`
+overrides it. A candidate you do not adopt goes to a first test (your `design` line) when only the test is at fault, otherwise back
+to its author for repair, unless you write `repair: settled`
 (only when a cited passage or an internal parent already answers this intervention on these units, endpoint and
 cost, or a cited bound shows the meaningful gain unresolvable under every permitted design for this decision; give
 the bound and its source); otherwise `repair` names what the author must change for you to rate it strong or moderate. Tell a field

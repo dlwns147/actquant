@@ -2,6 +2,7 @@
 # E-0121 p1d grid worker (gs15, inside aqrl_main): wk1d.sh <worker id> <gpu>. Cells from code/cells1d.txt (priority order), out root grid1d, one try per
 # cell (a failed cell is not retried), S32_EXTRA = dead-slot reclaim + owner check. Budget guard: a cell starts only if
 # (p1d GPU-h of finished d-* jobs) + (elapsed of running d-* jobs) + EST x (running jobs + this one) <= BUDGET (14 GPU-h, EST 0.85 h/cell).
+# (workers dd2 / dd4 started 22:28 with that rule; dd1 and later: elapsed + max(0, 0.75 - elapsed) per running job + 0.75 for the new cell.)
 W=$1; G=$2; source /SSD/actquant_rloop/E-0121/code/env121g.sh; cd /SSD/actquant_rloop/E-0121 || exit 1
 J=/SSD/actquant_rloop/E-0121/jobs_gs15.jsonl; mkdir -p lock1d logs grid1d
 export OUTROOT=grid1d S32_EXTRA="E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1"
@@ -18,7 +19,8 @@ for l in open(sys.argv[1]):
     if d.get('event') == 'started': st[d['run_id']] = d['t']
     if d.get('event') == 'end': en[d['run_id']] = (d['end'] - d['start']) / 3600
 used = sum(en.values()); run = [r for r in st if r not in en]; now = time.time()
-print(f"{used + sum((now - st[r]) / 3600 for r in run) + 0.85 * (len(run) + 1):.2f}")
+E = 0.75; el = [(now - st[r]) / 3600 for r in run]                 # p1d 22:3x: running jobs count elapsed + max(0, E - elapsed), not elapsed + E
+print(f"{used + sum(el) + sum(max(0.0, E - x) for x in el) + E:.2f}")
 PY
 }
 for c in $(cat code/cells1d.txt); do

@@ -12,3 +12,7 @@
 {"run_id": "j-K3-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "start": 1797254380, "end": 1797254807, "gpu_h": 0.119}
 {"run_id": "j-PK-fp32_m128", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797254862, "kind": "corner", "est_h": 0.2}
 {"run_id": "j-PK-S30_m128", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797254862, "kind": "corner", "est_h": 0.3}
+{"run_id": "j-PK-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "start": 1797254862, "end": 1797255295, "gpu_h": 0.12}
+{"run_id": "j-PK-S20_m96", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797255344, "kind": "corner", "est_h": 0.3}
+{"run_id": "E-0124-jsd-queue", "event": "eta", "eta": "2026-12-15T03:00", "note": "2 GPUs (0, 5); 31 jobs ~0.25 GPU-h each; accuracy queue after, eta ~06:00"}
+{"exp": "E-0124", "event": "eta", "eta": "2026-12-15T06:00", "why": "PI from exec_p1 report 22:45: JSD queue ~03:00, accuracy ~06:00"}

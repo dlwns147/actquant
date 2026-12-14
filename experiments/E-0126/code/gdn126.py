@@ -19,15 +19,107 @@ import torch
 import triton
 import triton.language as tl
 from gdn98k import _fp8, _half
-from gdn98x import _dec_c, _enc_c
+from gdn98x import _dec_c, _enc_c, _codes_c
+
+
+@triton.jit
+def _enc_d(x, w, rfv, CODES, AUX, cbase, abase, kk, cc_, cb, K: tl.constexpr, V: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr,
+           FD: tl.constexpr):
+    """gdn98x._enc_c (BC != 0 branch, same lines) with FD = 1: the three per-element IEEE divisions (x / r, y0 / c0, y0 / c) become
+    products with the correctly rounded reciprocal of the row / column factor (one division per row or column). NOT bitwise: a product
+    with a rounded reciprocal can differ from the quotient by 1 ulp, which moves a code only when y lands within 1 ulp of a rounding edge."""
+    qmax: tl.constexpr = 3.0 if BC == 2 else float((1 << (BC - 1)) - 1)
+    ww = (w * w)[:, None]
+    if BC == 2:
+        ax = tl.abs(x)
+        mg = tl.sum(ax, 1) * (1.0 / 32)
+        rg = _half(tl.math.sqrt_rn(tl.div_rn(tl.maximum(mg, 1e-20), w)))
+        rr = rg[:, None]
+    else:
+        rr = rfv[:, None]
+    if FD:
+        y0 = x * tl.div_rn(1.0, rr)
+    else:
+        y0 = tl.div_rn(x, rr)
+    c0 = _half(tl.div_rn(tl.max(tl.abs(y0), 0), qmax))
+    if FD:
+        z = _codes_c(y0 * tl.div_rn(1.0, c0)[None, :], BC, qmax)
+    else:
+        z = _codes_c(tl.div_rn(y0, c0[None, :]), BC, qmax)
+    vq = rr * z
+    num = tl.sum((ww * vq) * x, 0); den = tl.sum(ww * (vq * vq), 0)
+    c = _half(tl.where(den > 0, tl.div_rn(num, tl.maximum(den, 1e-30)), c0))
+    if FD:
+        z = _codes_c(y0 * tl.div_rn(1.0, c)[None, :], BC, qmax)
+    else:
+        z = _codes_c(tl.div_rn(y0, c[None, :]), BC, qmax)
+    RB: tl.constexpr = (V * BC) // 8
+    if BC == 2:
+        off = ((z + 3.0) * 0.5).to(tl.int32)
+    else:
+        off = (z + qmax).to(tl.int32)
+    if BC == 8:
+        tl.store(CODES + cbase + kk[:, None] * RB + cc_[None, :], off.to(tl.uint8))
+    else:
+        sh = tl.arange(0, 4) * BC
+        word = tl.sum(tl.reshape(off, [K, CB // 4, 4]) << sh[None, None, :], 2)
+        nbg: tl.constexpr = BC // 2
+        gl = tl.arange(0, CB // 4); g = cb * (CB // 4) + gl
+        for j in tl.static_range(nbg):
+            tl.store(CODES + cbase + kk[:, None] * RB + g[None, :] * nbg + j, ((word >> (8 * j)) & 255).to(tl.uint8))
+    if BC == 2:
+        tl.store(AUX + abase + kk * (V // 32) + cb, rg.to(tl.float16))
+        tl.store(AUX + abase + K * V // 32 + cc_, c.to(tl.float16))
+    else:
+        if cb == 0:
+            tl.store(AUX + abase + kk, rfv.to(tl.float16))
+        tl.store(AUX + abase + K + cc_, c.to(tl.float16))
 
 
 @triton.jit
 def _stx(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, HL, Wt, scale,
          H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
-         L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr = 1, CHK: tl.constexpr = 0):
+         L2: tl.constexpr, CB: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr = 1, CHK: tl.constexpr = 0, FQ: tl.constexpr = 0, FD: tl.constexpr = 0):
+    """one launch per bit class (grid rows x NC heads of class BC, head list HL)."""
     i = tl.program_id(0)
-    r = i // NC; h = tl.load(HL + i % NC); pid = r * H + h
+    r = i // NC; h = tl.load(HL + i % NC)
+    _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, BC, QSH, CHK, FQ, FD)
+
+
+@triton.jit
+def _sta(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale,
+         H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
+         L2: tl.constexpr, CB: tl.constexpr, HAS: tl.constexpr, CHK: tl.constexpr = 0, FQ: tl.constexpr = 0, FD: tl.constexpr = 0):
+    """ALL classes in one launch (grid rows x H, program = (row, head), class read from META and dispatched to the constexpr body;
+    HAS = bit mask of the classes present: 1 = 2, 2 = 4, 4 = 6, 8 = 8, 16 = 16, 32 = 32)."""
+    i = tl.program_id(0)
+    r = i // H; h = i % H
+    b = tl.load(META + h * 4)
+    if HAS & 1:
+        if b == 2:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 2, 1, CHK, FQ, FD)
+    if HAS & 2:
+        if b == 4:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 4, 1, CHK, FQ, FD)
+    if HAS & 4:
+        if b == 6:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 6, 1, CHK, FQ, FD)
+    if HAS & 8:
+        if b == 8:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 8, 1, CHK, FQ, FD)
+    if HAS & 16:
+        if b == 16:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 16, 1, CHK, FQ, FD)
+    if HAS & 32:
+        if b == 32:
+            _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale, H, HK, REP, K, V, M, L2, CB, 32, 1, CHK, FQ, FD)
+
+
+@triton.jit
+def _head(r, h, Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QVS, X, Wt, scale,
+          H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr,
+          L2: tl.constexpr, CB: tl.constexpr, BC: tl.constexpr, QSH: tl.constexpr, CHK: tl.constexpr, FQ: tl.constexpr, FD: tl.constexpr):
+    pid = r * H + h
     co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
     kk = tl.arange(0, K)
     abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co; xbase = pid.to(tl.int64) * K * V
@@ -59,28 +151,36 @@ def _stx(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QV
         Rv = Rc.to(tl.float32) * Rs[:, None]
         cj = tl.sum((Rv - Ap) * q[None, :], 1)
         r0 = tl.sum(tl.where(jj[:, None] == 0, Rv, 0.0), 0)
+        if FQ and BC != 16:
+            pk = tl.sum(k[None, :] * P, 1); pq = tl.sum(q[None, :] * P, 1); kq = tl.sum(k * q, 0)
         if BC != 16 and BC != 2:
             w = tl.load(Wt + h * K + kk)
             rs = tl.zeros([K], tl.float32)
         for cb in range(0, V // CB):
             cc_ = cb * CB + tl.arange(0, CB); off2 = kk[:, None] * V + cc_[None, :]
             x = _dec_c(CODES, AUX, cbase, abase, BC, kk, cc_, cb, K, V, CB, BC, 1)
-            s = x
-            for j in tl.static_range(M):
-                qi = (r * M + j) * H + h
-                p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
-                vj = tl.load(QV + qi * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
-                s = s + p[:, None] * vj[None, :]
             v_ = tl.load(Vp + pid * V + cc_).to(tl.float32)
-            st = s * a
-            kv = tl.sum(st * k[:, None], 0)
-            delta = (v_ - kv) * beta
-            st = st + k[:, None] * delta[None, :]
-            o = tl.sum(st * q[:, None], 0)
             Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+            t = tl.sum(k[:, None] * x, 0)
+            if FQ and BC != 16:
+                # S = O + sum_j p_j v_j^T is never formed: S^T k = O^T k + sum_j (p_j . k) v_j, S^T q likewise; o = a S^T q + delta (k . q)
+                kv = a * (t + tl.sum(pk[:, None] * Vb, 0))
+                delta = (v_ - kv) * beta
+                o = a * (tl.sum(q[:, None] * x, 0) + tl.sum(pq[:, None] * Vb, 0)) + delta * kq
+            else:
+                s = x
+                for j in tl.static_range(M):
+                    qi = (r * M + j) * H + h
+                    p = tl.load(QP + qi * K + kk).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QPS + qi)
+                    vj = tl.load(QV + qi * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qi)
+                    s = s + p[:, None] * vj[None, :]
+                st = s * a
+                kv = tl.sum(st * k[:, None], 0)
+                delta = (v_ - kv) * beta
+                st = st + k[:, None] * delta[None, :]
+                o = tl.sum(st * q[:, None], 0)
             dl = tl.sum(cj[:, None] * Vb, 0)
             o = o.to(tl.bfloat16).to(tl.float32) + dl
-            t = tl.sum(k[:, None] * x, 0)
             om = a * (x - bk[:, None] * t[None, :])
             v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
             om = om + r0[:, None] * v0[None, :]
@@ -90,7 +190,7 @@ def _stx(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QV
             elif BC == 2:
                 if CHK:
                     tl.store(X + xbase + off2, om)
-                _enc_c(om, tl.load(Wt + h * K + kk), BC, om, CODES, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC)
+                _enc_d(om, tl.load(Wt + h * K + kk), om, CODES, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD)
             else:
                 tl.store(X + xbase + off2, om)
                 rs = rs + tl.sum(tl.abs(om), 1)
@@ -100,7 +200,7 @@ def _stx(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QV
             for cb in range(0, V // CB):
                 cc_ = cb * CB + tl.arange(0, CB)
                 om = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
-                _enc_c(om, w, BC, rfv, CODES, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC)
+                _enc_d(om, w, rfv, CODES, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD)
         if QSH:
             vall = tl.arange(0, V)
             Vc = tl.load(QV + qr[:, None] * V + vall[None, :]); Vs = tl.load(QVS + qr)
@@ -119,14 +219,23 @@ def _stx(Qp, Kp, Vp, Gp, Bp, O, META, CODES, AUX, AUX32, NB, NA, QP, QPS, QV, QV
             tl.store(QV + ql * V + vall, vc.to(tl.uint8, bitcast=True)); tl.store(QVS + ql, vs * live)
 
 
-def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False):
-    """one GDN layer call: one _stx launch per bit class. cls = [(class, int32 head list)]; X = fp32 scratch >= m * Hh * DK * DV."""
+HASBIT = {2: 1, 4: 2, 6: 4, 8: 8, 16: 16, 32: 32}
+
+
+def step(qc, kc, vc, gc, bc, o, L, d, X, cls, l2, m, Hh, Hk, DK, DV, MM, NW=4, only=None, chk=False, fq=0, fd=0, one=0):
+    """one GDN layer call: one _stx launch per bit class (one = 0) or one _sta launch for all classes (one = 1).
+    cls = [(class, int32 head list)]; X = fp32 scratch >= m * Hh * DK * DV."""
     a32 = d['aux'].view(torch.float32)
+    if one and only is None:
+        has = sum(HASBIT[c] for c, _ in cls)
+        _sta[(m * Hh,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, L.w, DK ** -0.5,
+                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, HAS=has, CHK=int(chk), FQ=fq, FD=fd, num_warps=NW, enable_fp_fusion=False)
+        return o
     for c, hl in cls:
         if only is not None and c != only: continue
         nc = hl.numel()
         _stx[(m * nc,)](qc, kc, vc, gc, bc, o, L.meta, d['codes'], d['aux'], a32, L.NB, L.NA, d['qp'], d['qps'], d['qv'], d['qvs'], X, hl, L.w, DK ** -0.5,
-                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), num_warps=NW, enable_fp_fusion=False)
+                        H=Hh, HK=Hk, REP=Hh // Hk, K=DK, V=DV, M=MM, L2=l2, CB=32, NC=nc, BC=c, CHK=int(chk), FQ=fq, FD=fd, num_warps=NW, enable_fp_fusion=False)
     return o
 
 

@@ -53,6 +53,13 @@ n=$(printf '%s' "$roots" | grep -c .)
 if [ "$n" = 1 ]; then
   reg "$roots"; exec bash "$KIT/session-start.sh" "$roots" --with-rules
 elif [ "$n" -gt 1 ]; then
+  # one live root among stale copies (12-14: qtopics' session folder also held an old engine copy, so the session got
+  # no Resume and was never registered for the cron wake): the only root whose RESEARCH.md changed in the last 2 days
+  live=$(printf '%s\n' "$roots" | while read -r r; do [ -n "$(find "$r/RESEARCH.md" -mmin -2880 2>/dev/null)" ] && echo "$r"; done)
+  if [ "$(printf '%s' "$live" | grep -c .)" = 1 ]; then
+    echo "# Several project roots below; the live one (RESEARCH.md changed in 2 days) is $live (pin it with a .kit-root file here)"
+    reg "$live"; exec bash "$KIT/session-start.sh" "$live" --with-rules
+  fi
   echo "# Research projects below this folder (open the one you work on, or run its hooks/session-start.sh):"
   printf '%s\n' "$roots" | head -10 | sed 's/^/- /'
 fi
