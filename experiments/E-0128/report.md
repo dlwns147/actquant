@@ -325,3 +325,22 @@ fast128 통과(p2 보고 또는 jobs.jsonl) 확인 뒤, gs15에서(`$R` = `/SSD/
 
 ### 호출 기록
 - 2026-12-15 exec_p3f (sonnet): 새 파일 `code/p3f_cpu.py`, `results/p3f/p3f_cpu.json`, `results/p3f_picks.json`(빈 picks). gs15에서 `p3d/abar.npz` 하나만 읽어 옴(scratchpad). GPU 사용 없음.
+
+## probe p2u
+
+**상태 (12-15, exec_p2u): `running` — p2s 120 trace 본 실행을 gs15 GPU 2에서 시작했고(full128 실행 중, 칸 json이 쌓이는 중), 나머지 4개는 같은 GPU 2에서 순차 체인으로 대기합니다. 충실도 결과·판정은 아직 없습니다.**
+
+### 사실
+- GPU 2 fresh-free 확인(프로세스 없음, 0 MiB) 후 `p2u-full128` 시작(`code/job128.sh`, 명령 = p2s의 정확한 명령, 칸 44개 `results/p2s/cells.txt`, `--strides 128`, out `p2s/full128`). 칸당 약 42 s → 약 31 분 예상. 시험 로그에 선점 0·`bad 0`.
+- Slurm 대기 작업 1785261–1785265(전부 PENDING이었음)을 정확한 id로 scancel 했습니다. 다른 작업은 건드리지 않았습니다.
+- GPU 4는 쓰지 않았습니다: `p3g-pairs`가 gpu 4에서 started 됐고 end 줄이 아직 없습니다(nvidia-smi는 비어 보였지만 규칙대로 대기).
+- 체인 `code/chain_p2u.sh`(gs15 aqrl_main, 로그 `logs/chain_p2u.log`): full128 end 줄을 기다린 뒤, 각 실행 직전 GPU 2 < 1 GiB 확인 후 순서대로 full32(`--strides 32`), s40_8(`--sub sub40.json --strides 8`), s40_16(`--strides 16`), s40_128_32(`--strides 128,32`). 예상 총 ≈ 3 h GPU 2 (예산 5 GPU-h 이내). 각 실행의 launch/end는 gs15 `jobs_gs15.jsonl`의 `p2u-<이름>` 줄.
+
+### 다음 호출이 할 일
+1. gs15 `jobs_gs15.jsonl`에서 `p2u-*` end 줄(rc 0) 확인; 결과는 gs15 `/SSD/actquant_rloop/E-0128/p2s/{full128,full32,s40_8,s40_16,s40_128_32}/*.json`. 필요하면 p3g 종료 후 GPU 4(fresh-free)에서 남은 실행을 나눠 돌림.
+2. 결과를 `/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128/p2s/`로 복사 후 `python3 code/ana_p2s.py <root> > results/p2s/tables.md`.
+3. p2s의 사전 고정 판정 규칙(Spearman ≤ −0.897, cap별 argmin 일치, 가장 싼 stride)으로 verdict 줄 작성; 정확도 Spearman(전체/압축 없는 칸), cap별 argmin, p6 last512 Spearman, stride별 s/plan 보고.
+- D-108 준수: decode replay 없음.
+
+### 호출 기록
+- 2026-12-15 exec_p2u (sonnet): 코드 변경 없음(`code/chain_p2u.sh`만 gs15에 추가). Slurm 5개 취소. 사용 GPU-h ≈ 0.1(진행 중).

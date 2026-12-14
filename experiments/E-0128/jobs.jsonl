@@ -134,3 +134,4 @@
 {"run_id": "E-0128-p2u-full128", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2", "cmd": "strided128_p2s.py 44 cells --strides 128 (120 traces)", "eta": "~40 min"}
 {"run_id": "E-0128-p2u-slurm-twins", "event": "cancelled", "note": "scancel 1785261-1785265 pending; full128 running on gs15 GPU 2"}
 {"run_id": "E-0128-p2u-chain", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 2", "cmd": "chain: full32, s40_8, s40_16, s40_128_32 sequentially after full128 (GPU 4 not used: p3g still running)", "eta": "~3 h"}
+{"run_id": "E-0128-p2u-chain", "event": "eta", "eta": "2026-12-15T10:30", "note": "gs15 GPU 2 chain full128 -> full32 -> s40_8 -> s40_16 -> s40_128_32; then exec p2u-ana (ana_p2s.py)"}

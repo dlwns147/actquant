@@ -8,7 +8,7 @@ Updated: 2026-12-15 01:4x KST (previous: archive/RESEARCH.pre1215_0140.md)
 - Running:
   - E-0128 p3e: DP picks' accuracy (4 picks x 3 seeds) + same-path (E-0125 fast path) comparison cells K3-fp32/K3-S20/K3-S30/PK at 96/128/160/192 MB -> PoC decision (~09:00).
   - E-0128 p3f: p3c fact probe (closed-form propagation costs vs measured v1 unit costs) + propagation-aware DP (D-107) -> changed picks to p3e.
-  - E-0128 p2s strided JSD fidelity: Slurm RTXPro6000 pending (start ~17:21) unless gs15 frees first.
+  - E-0128 p2u strided JSD fidelity: gs15 GPU 2 chain (5 runs, ~10:30; Slurm jobs cancelled) -> then analysis call (ana_p2s.py, verdict which stride).
   - E-0126 p6 (GPU 7): D3 serving tok/s with continuous admission; attention split-K (late-window 6.6->28 ms/step), refill, chunked prefill, sampler sync, qpack, S20 codec kernel (E-0130: 0.39 of roofline).
   - E-0122 cells (GPU 2,4, drive122j; ~08:00).
 - Just finished: E-0128 p3b (v1 costs, DP front 97K pts, additivity rho 0.998, DP >= 22/29 measured plans). E-0130 (K1) in between -> kernel work. E-0126 p5: late drop = attention kernel. Batch 0145 closed 0 adopted. E-0124 p2 — lambda=4 knapsack picks lose to the best static cell at every cap (96 -2.8, 128 -2.5, 160 -7.5) -> closed as data. E-0131 (K2) retired: state writes are deterministic in every schedule. E-0129 p1 motivation (KV overtakes state with length; state sensitivity heavy-tailed; best cell moves with cap/length; separable scores nearly lossless). Findings digest: process/findings.md.
