@@ -9,3 +9,4 @@
 {"run_id": "E-0125-p1-chain-g7c", "exp": "E-0125", "event": "end", "status": "done", "ended": "2026-12-15T01:11+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "note": "per-job end lines: results/gs15/jobs.jsonl"}
 {"run_id": "E-0125-p1-chain-g7b", "event": "end", "status": "done", "time": "2026-12-15T01:14", "note": "exec_p1 finished; report p1"}
 {"run_id": "E-0125-p1-chain-g7c", "event": "end", "status": "done", "time": "2026-12-15T01:14", "note": "exec_p1 finished; report p1"}
+{"run_id": "E-0125-p1-tok-S20m128-fq", "event": "end", "status": "done", "time": "2026-12-15T01:14", "note": "exec_p1 finished; report p1"}
