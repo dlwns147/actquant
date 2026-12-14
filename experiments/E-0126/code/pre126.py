@@ -163,7 +163,7 @@ def run_bp(s, items, B, Tmax, choose_batch, on_done=None, log=None, window=0.0, 
 
 # ---------------------------------------------------------------- oracle
 def pretest(s, items, B, Tmax, choose_batch, **kw):
-    out = {}; sl = s.slice_cls(s, Tmax); n = 32; its = items[:n]; st = s.state_store
+    out = {}; sl = s.slice_cls(s, Tmax); n = int(os.environ.get("E126_PRETN", "32")); its = items[:n]; st = s.state_store
     t = time.time(); ref = []
     for k, it in enumerate(its):
         c1, lg = s.prefill(it['ids']); ref.append(lg.clone())
@@ -197,10 +197,10 @@ def pretest(s, items, B, Tmax, choose_batch, **kw):
     if st is not None and getattr(st, 'fast_kind', '') == 'S2_GGA_PW':
         for k in range(4):
             it = its[k]; c1, lg = s.prefill(it['ids'])
-            _o_engine(st, sl, 100 + k, c1)
+            _o_engine(st, sl, 400 + k, c1)
             # re-run prefill for a second identical cache (join frees recurrent_states)
-            c1b, _ = s.prefill(it['ids']); vjoin(st, sl, 120 + k, c1b)
-            out.setdefault('vj_bitwise', []).append(all(bool((dd['codes'][100 + k] == dd['codes'][120 + k]).all() and (dd['aux'][100 + k] == dd['aux'][120 + k]).all()) for dd in sl.state['S'].values()))
+            c1b, _ = s.prefill(it['ids']); vjoin(st, sl, 440 + k, c1b)
+            out.setdefault('vj_bitwise', []).append(all(bool((dd['codes'][400 + k] == dd['codes'][440 + k]).all() and (dd['aux'][400 + k] == dd['aux'][440 + k]).all()) for dd in sl.state['S'].values()))
     os.makedirs(os.environ['A126'] + '/p7', exist_ok=True); json.dump(out, open(os.environ['A126'] + '/p7/pretest.json', 'w'), indent=1)
     print('[e98t] pretest ' + json.dumps(out), flush=True)
     raise SystemExit(0)

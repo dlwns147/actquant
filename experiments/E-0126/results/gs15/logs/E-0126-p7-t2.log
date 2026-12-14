@@ -1,0 +1,14 @@
+START 1797280818 163f1ef530de GPUS=7
+[e98t] prof       960    0.005    0.000    0.005    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+[e98t] prof       320    0.002    0.000    0.005    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:85(clear)
+[e98t] prof       656    0.004    0.000    0.004    0.000 {method 'float' of 'torch._C.TensorBase' objects}
+[e98t] prof        16    0.000    0.000    0.003    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:82(put_all)
+[e98t] prof        16    0.000    0.000    0.003    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:64(put)
+[e98t] prof 
+[e98t] prof 
+[e98t] tim126 n 200 prefill fwd 99 ms/item join 100 ms/item avg len 101
+[e98t] tim126 n 300 prefill fwd 98 ms/item join 100 ms/item avg len 97
+[e98t] tim126 n 400 prefill fwd 98 ms/item join 100 ms/item avg len 95
+[e98t] tim126 n 500 prefill fwd 97 ms/item join 100 ms/item avg len 93
+[p98u-p7t2_K2S5] finished 102s 512 tok 5 tok/s MF 512 B 512 peak 59.8 GiB
+EXIT 0 1797280933

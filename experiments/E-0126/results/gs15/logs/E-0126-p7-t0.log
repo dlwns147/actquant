@@ -1,0 +1,4 @@
+START 1797280523 163f1ef530de GPUS=7
+[e98t] 104s calls 1 live 512 pool 1536 tok 1024 rate 10 tok/s prefill 512 (104s) tiers {512: 1} peak 62.8 GiB
+[p98u-p7t0_K2S5] finished 120s 116224 tok 968 tok/s MF 512 B 512 peak 62.8 GiB
+EXIT 0 1797280658

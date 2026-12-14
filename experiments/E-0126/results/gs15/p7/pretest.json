@@ -1,0 +1,26 @@
+{
+ "single_s": 26.47956895828247,
+ "batch_s": 17.078400135040283,
+ "logit_maxabs": {
+  "mean": 0.2574622631072998,
+  "max": 0.40625
+ },
+ "argmax_agree": 1.0,
+ "logit_scale": 27.75,
+ "state_codes_differing": [
+  133006709,
+  738197504
+ ],
+ "state_aux_differing": [
+  103354554,
+  108724224
+ ],
+ "row_len_ok": 128,
+ "kv_done_equal": 128,
+ "vj_bitwise": [
+  true,
+  true,
+  true,
+  true
+ ]
+}

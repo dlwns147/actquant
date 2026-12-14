@@ -1,0 +1,39 @@
+START 1797281858 163f1ef530de GPUS=7
+w2 baseline tf32 split1024 bt64 nw8: 11.619 ms
+f16 split1024 bt64 nw4: 13.306 ms  x0.87  maxdiff 2.12e-04 rel 3.45e-04
+f16 split1024 bt64 nw8: 11.167 ms  x1.04  maxdiff 2.12e-04 rel 3.45e-04
+f16 split1024 bt64 nw16: 13.468 ms  x0.86  maxdiff 2.12e-04 rel 3.45e-04
+f16 1024 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16 1024 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16 split1024 bt128 nw16: 17.656 ms  x0.66  maxdiff 6.21e-03 rel 1.10e-03
+f16 1024 256 4 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+f16 1024 256 8 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+f16 1024 256 16 ERR out of resource: shared memory, Required: 147456, Hardware limit: 1013
+f16 split2048 bt64 nw4: 12.671 ms  x0.92  maxdiff 2.09e-04 rel 3.42e-04
+f16 split2048 bt64 nw8: 10.839 ms  x1.07  maxdiff 2.09e-04 rel 3.42e-04
+f16 split2048 bt64 nw16: 12.678 ms  x0.92  maxdiff 2.09e-04 rel 3.42e-04
+f16 2048 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16 2048 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16 split2048 bt128 nw16: 13.294 ms  x0.87  maxdiff 6.20e-03 rel 1.10e-03
+f16 2048 256 4 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+f16 2048 256 8 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+f16 2048 256 16 ERR out of resource: shared memory, Required: 147456, Hardware limit: 1013
+bf16 split1024 bt64 nw4: 13.191 ms  x0.88  maxdiff 2.89e-04 rel 3.45e-04
+bf16 split1024 bt64 nw8: 11.084 ms  x1.05  maxdiff 2.89e-04 rel 3.45e-04
+bf16 split1024 bt64 nw16: 13.313 ms  x0.87  maxdiff 2.89e-04 rel 3.45e-04
+bf16 1024 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+bf16 1024 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+bf16 split1024 bt128 nw16: 17.432 ms  x0.67  maxdiff 6.23e-03 rel 1.10e-03
+bf16 1024 256 4 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+bf16 1024 256 8 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+bf16 1024 256 16 ERR out of resource: shared memory, Required: 147456, Hardware limit: 1013
+bf16 split2048 bt64 nw4: 12.534 ms  x0.93  maxdiff 2.81e-04 rel 3.44e-04
+bf16 split2048 bt64 nw8: 10.764 ms  x1.08  maxdiff 2.81e-04 rel 3.44e-04
+bf16 split2048 bt64 nw16: 12.563 ms  x0.92  maxdiff 2.81e-04 rel 3.44e-04
+bf16 2048 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+bf16 2048 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+bf16 split2048 bt128 nw16: 13.168 ms  x0.88  maxdiff 6.23e-03 rel 1.10e-03
+bf16 2048 256 4 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+bf16 2048 256 8 ERR out of resource: shared memory, Required: 270336, Hardware limit: 1013
+bf16 2048 256 16 ERR out of resource: shared memory, Required: 147456, Hardware limit: 1013
+EXIT 0 1797282343

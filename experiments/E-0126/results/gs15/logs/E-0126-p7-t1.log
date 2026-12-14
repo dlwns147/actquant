@@ -1,0 +1,8 @@
+START 1797280678 163f1ef530de GPUS=7
+[e98t] tim126 n 100 prefill fwd 105 ms/item join 100 ms/item avg len 109
+[e98t] tim126 n 200 prefill fwd 101 ms/item join 100 ms/item avg len 101
+[e98t] tim126 n 300 prefill fwd 100 ms/item join 101 ms/item avg len 97
+[e98t] tim126 n 400 prefill fwd 99 ms/item join 101 ms/item avg len 95
+[e98t] tim126 n 500 prefill fwd 98 ms/item join 101 ms/item avg len 93
+[p98u-p7t1_K2S5] finished 103s 512 tok 5 tok/s MF 512 B 512 peak 59.8 GiB
+EXIT 0 1797280793

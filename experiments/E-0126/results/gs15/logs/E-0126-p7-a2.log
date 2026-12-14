@@ -1,0 +1,27 @@
+START 1797282624 163f1ef530de GPUS=7
+w2 baseline tf32 split1024 bt64 nw8: 11.606 ms
+q bitwise False split1024 bt32 nw4: 36.680 ms  x0.32  maxdiff 3.99e-03 rel 8.05e-04
+q bitwise False split1024 bt32 nw8: 28.733 ms  x0.40  maxdiff 3.99e-03 rel 8.05e-04
+q bitwise False split1024 bt64 nw4: 24.785 ms  x0.47  maxdiff 2.47e-04 rel 3.50e-04
+q bitwise False split1024 bt64 nw8: 24.183 ms  x0.48  maxdiff 2.47e-04 rel 3.50e-04
+q 1024 128 4 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+q 1024 128 8 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+q bitwise False split2048 bt32 nw4: 36.455 ms  x0.32  maxdiff 3.99e-03 rel 8.05e-04
+q bitwise False split2048 bt32 nw8: 28.570 ms  x0.41  maxdiff 3.99e-03 rel 8.05e-04
+q bitwise False split2048 bt64 nw4: 23.997 ms  x0.48  maxdiff 2.48e-04 rel 3.50e-04
+q bitwise False split2048 bt64 nw8: 23.428 ms  x0.50  maxdiff 2.48e-04 rel 3.50e-04
+q 2048 128 4 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+q 2048 128 8 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+qb bitwise False split1024 bt32 nw4: 36.698 ms  x0.32  maxdiff 3.99e-03 rel 8.05e-04
+qb bitwise False split1024 bt32 nw8: 28.746 ms  x0.40  maxdiff 3.99e-03 rel 8.05e-04
+qb bitwise False split1024 bt64 nw4: 24.809 ms  x0.47  maxdiff 3.53e-04 rel 3.51e-04
+qb bitwise False split1024 bt64 nw8: 24.190 ms  x0.48  maxdiff 3.53e-04 rel 3.51e-04
+qb 1024 128 4 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+qb 1024 128 8 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+qb bitwise False split2048 bt32 nw4: 36.442 ms  x0.32  maxdiff 3.97e-03 rel 8.05e-04
+qb bitwise False split2048 bt32 nw8: 28.560 ms  x0.41  maxdiff 3.97e-03 rel 8.05e-04
+qb bitwise False split2048 bt64 nw4: 23.984 ms  x0.48  maxdiff 3.51e-04 rel 3.51e-04
+qb bitwise False split2048 bt64 nw8: 23.422 ms  x0.50  maxdiff 3.51e-04 rel 3.51e-04
+qb 2048 128 4 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+qb 2048 128 8 ERR out of resource: shared memory, Required: 163840, Hardware limit: 1013
+EXIT 0 1797282831

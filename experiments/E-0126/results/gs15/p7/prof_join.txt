@@ -1,0 +1,30 @@
+         434240 function calls in 4.140 seconds
+
+   Ordered by: cumulative time
+   List reduced from 57 to 22 due to restriction <22>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    0.000    0.000    4.138    0.103 /SSD/actquant_rloop/work/e98u_code/code/engine98i.py:251(join)
+       40    0.001    0.000    4.138    0.103 /SSD/actquant_rloop/work/e98u_code/code/engine98f.py:246(join)
+       40    0.026    0.001    4.137    0.103 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:104(join)
+       40    0.000    0.000    4.041    0.101 /SSD/actquant_rloop/E-0126/code/engine98y.py:75(join)
+       40    1.419    0.035    4.039    0.101 /SSD/actquant_rloop/work/e98u_code/code/state98f.py:411(join)
+    29440    1.422    0.000    2.147    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:195(pack_codes)
+    60160    0.350    0.000    0.350    0.000 {method 'half' of 'torch._C.TensorBase' objects}
+   148496    0.307    0.000    0.307    0.000 {method 'reshape' of 'torch._C.TensorBase' objects}
+    30128    0.223    0.000    0.223    0.000 {method 'to' of 'torch._C.TensorBase' objects}
+    29440    0.205    0.000    0.205    0.000 {method 'clone' of 'torch._C.TensorBase' objects}
+    29440    0.053    0.000    0.053    0.000 {method 'unsqueeze' of 'torch._C.TensorBase' objects}
+    29552    0.047    0.000    0.047    0.000 {method 'view' of 'torch._C.TensorBase' objects}
+      640    0.032    0.000    0.044    0.000 /SSD/actquant_rloop/work/rloop/experiments/E-0093/code/hyb93hp.py:63(rot)
+       40    0.007    0.000    0.014    0.000 /SSD/actquant_rloop/work/rloop/experiments/E-0093/code/engine93hq.py:285(_join_rec)
+    29456    0.010    0.000    0.010    0.000 {method 'contiguous' of 'torch._C.TensorBase' objects}
+    29440    0.009    0.000    0.009    0.000 {method 'numel' of 'torch._C.TensorBase' objects}
+     1280    0.005    0.000    0.005    0.000 {method 'zero_' of 'torch._C.TensorBase' objects}
+      320    0.002    0.000    0.005    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:85(clear)
+      960    0.005    0.000    0.005    0.000 {method 'copy_' of 'torch._C.TensorBase' objects}
+      656    0.004    0.000    0.004    0.000 {method 'float' of 'torch._C.TensorBase' objects}
+       16    0.000    0.000    0.003    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:82(put_all)
+       16    0.000    0.000    0.003    0.000 /SSD/actquant_rloop/work/e98u_code/code/packed98.py:64(put)
+
+

@@ -1,0 +1,27 @@
+START 1797282381 163f1ef530de GPUS=7
+w2 baseline tf32 split1024 bt64 nw8: 11.597 ms
+f32u bitwise False split1024 bt32 nw4: 19.062 ms  x0.61  maxdiff 3.90e-03 rel 7.23e-04
+f32u bitwise False split1024 bt32 nw8: 18.484 ms  x0.63  maxdiff 3.90e-03 rel 7.23e-04
+f32u bitwise False split1024 bt64 nw4: 16.376 ms  x0.71  maxdiff 1.79e-07 rel 4.34e-08
+f32u bitwise True split1024 bt64 nw8: 12.442 ms  x0.93  maxdiff 0.00e+00 rel 0.00e+00
+f32u 1024 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 1013
+f32u 1024 128 8 ERR out of resource: shared memory, Required: 155648, Hardware limit: 1013
+f32u bitwise False split2048 bt32 nw4: 18.842 ms  x0.62  maxdiff 3.91e-03 rel 7.23e-04
+f32u bitwise False split2048 bt32 nw8: 18.274 ms  x0.63  maxdiff 3.91e-03 rel 7.23e-04
+f32u bitwise False split2048 bt64 nw4: 15.446 ms  x0.75  maxdiff 1.53e-05 rel 7.38e-06
+f32u bitwise False split2048 bt64 nw8: 12.170 ms  x0.95  maxdiff 1.53e-05 rel 7.38e-06
+f32u 2048 128 4 ERR out of resource: shared memory, Required: 155648, Hardware limit: 1013
+f32u 2048 128 8 ERR out of resource: shared memory, Required: 155648, Hardware limit: 1013
+f16u bitwise False split1024 bt32 nw4: 12.126 ms  x0.96  maxdiff 3.99e-03 rel 8.02e-04
+f16u bitwise False split1024 bt32 nw8: 17.227 ms  x0.67  maxdiff 3.99e-03 rel 8.02e-04
+f16u bitwise False split1024 bt64 nw4: 17.790 ms  x0.65  maxdiff 2.12e-04 rel 3.45e-04
+f16u bitwise False split1024 bt64 nw8: 11.983 ms  x0.97  maxdiff 2.12e-04 rel 3.45e-04
+f16u 1024 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16u 1024 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16u bitwise False split2048 bt32 nw4: 11.937 ms  x0.97  maxdiff 3.99e-03 rel 8.01e-04
+f16u bitwise False split2048 bt32 nw8: 17.047 ms  x0.68  maxdiff 3.99e-03 rel 8.01e-04
+f16u bitwise False split2048 bt64 nw4: 16.479 ms  x0.70  maxdiff 2.09e-04 rel 3.42e-04
+f16u bitwise False split2048 bt64 nw8: 11.700 ms  x0.99  maxdiff 2.09e-04 rel 3.42e-04
+f16u 2048 128 4 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+f16u 2048 128 8 ERR out of resource: shared memory, Required: 139264, Hardware limit: 1013
+EXIT 0 1797282547

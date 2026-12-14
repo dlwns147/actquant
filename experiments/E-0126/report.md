@@ -756,3 +756,40 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 - run id: E-0126-p6-attn0, attn1, attn2, attn3, s0 (모두 done). 결과 gs15 /SSD/actquant_rloop/E-0126/p6/bench, results/gs15.
 
 **상태: 부분 완료.** serving 정의 amendment + serving 기준선 (K2S5 4,452 / JK128L16 3,175 tok/s) + attention 병목 위치 (load / unpack 지연, split / BT / warps 조정으로 안 풀림). 6,000 serving tok/s 미달성. 다음: ① chunked prefill (창의 약 20 %), ② attention K/V unpack 재설계 (새 수치 오라클 필요), ③ sampler `.cpu()` / JK 한 커널 / S20 codec.
+
+## probe p7 (12-15, exec_p7; D3 serving ≥ 6,000 tok/s: refill 비용 + attention + 상태 codec; 부분 완료, 6,000 미달성)
+- serving 정의는 p6 그대로 (600 s 창, pool 2,048, 연속 admission, gs15 GPU 7 단독, 실행 전 0 MiB 확인). 코드: `pre126.py`, `tim126.py`, `attn126f.py`, `attn126q.py`, `attn126g.py` (새 파일; 엔진 기본값은 안 바꿈, 스위치는 `E126_VJ=1`, `E126_BP=1`).
+
+### 단계 1: refill 비용 (측정 → 두 가지 수정)
+- **측정** (`tim126.py`, K2S5, 항목당 sync 포함): 한 item refill = prefill forward **약 100 ms** (프롬프트 평균 약 100 token; 커널 launch bound) + `join` **약 100 ms**. cProfile로 join의 98 %는 `FastStore.join`의 head별 python 루프 (join당 pack_codes 736회 호출) — KV put / clear는 5 ms 미만. (p6의 "창의 20 %가 prefill"은 이 두 값의 합.)
+- **수정 A (`E126_VJ=1`)**: `FastStore.join`을 층마다 폭 class별로 gather + `pack_codes` 1회 + index_put 1회로 바꿈 (정수 연산만 → 값 같음). 오라클: 같은 prefill 입력에 원래 join과 VJ join을 돌려 row의 `codes` / `aux` 바이트 비교, 4 item **전부 bitwise 같음**.
+- **수정 B (`E126_BP=1`)**: 빈 행이 8개 이상 모이면 (또는 pool 꼬리) 최대 16개 item을 **왼쪽 패딩**으로 한 번에 prefill (`attention_mask` + `position_ids`; GDN 층은 패딩 위치를 0으로 둠), 각 item의 KV / 상태를 batch 슬라이스에서 하나씩 `join`. (생성 token 순서 자체는 바뀜: 행 채우기가 몇 step 늦어지고, batch matmul shape가 달라 bf16 값이 다름.)
+- **오라클 (B; 같은 item 128개, 단일 prefill vs 배치 prefill, `pretest.json`)**: logit max-abs diff 평균 0.257 / 최대 0.406 (logit 최대 크기 27.8), **argmax 일치 128 / 128**, 행 길이·KV done 128 / 128 일치, 상태 codes 바이트 18 % 다름 (±1 step; fp32 상태가 bf16 noise만큼 다르므로 예상됨), aux(scale) 95 % 다름 (fp16 scale의 최하위 비트). bitwise 아님 → D-081 범위의 작은 diff. 정확도 spot check는 안 함 (prefill 첫 token top-1이 100 % 일치해서 안 필요하다고 판단; 이 판단은 PI가 뒤집을 수 있음).
+- **serving (600 s, pool 2,048, VJ + BP):**
+  | arm | p6 기준선 | p7 (VJ + BP) | prefill (창 안) | 비고 |
+  |---|---|---|---|---|
+  | K2S5 | 4,452 | **5,254** (+18 %) | 28 s (664개, 51 그룹; p6 130 s) | 순간 rate 6,931 (60 s) → 4,652 (570 s) |
+  | JK128L16 | 3,175 | **3,672** (+16 %) | 27 s (608개, 44 그룹; p6 112 s) | 순간 rate 4,231 (60 s) → 3,300–3,600 |
+
+### 단계 2: attention `_attn_split_t` (미달성; 마이크로벤치, B 512, K/V 2-bit, done 약 12,000, 기준 11.6 ms / 레이어 호출)
+| 변형 | 최선 ms (config) | 출력 diff vs 기준 | 읽기 |
+|---|---|---|---|
+| dot을 fp16 / bf16 (fp32 누적), K / V unpack 그대로 (`attn126f.py` f16 / bf16) | 10.8 / 10.8 (split 2048, BT 64, nw 8) = x1.07 | max 2.1e-4 / 2.8e-4, rel 3.4e-4 | BT 128 / 256은 shared memory 초과 (139 KB 필요, 한도 101 KB) 또는 nw 16에서 더 느림 (13–18 ms) |
+| unpack을 `tl.reshape` 없이 원소별 word / scale gather (`f32u`) | 12.2 (BT 64 nw 8 split 2048) = x0.95 | split 1024에선 bitwise 같음, 2048은 rel 7e-6 | 느림 |
+| gather + fp16 dot (`f16u`) | 11.7 = x0.99 | rel 3.4e-4 | 효과 없음 |
+| 역양자화를 dot 밖으로 접기 (`attn126q.py`: K는 q·s_d 로 미리 곱하고 정수 code와 dot + q·mn 항, V는 d 그룹(128)별 dot 2개 + p·mn 항; fp16 / bf16) | **23.4 (x0.50)** | max 2.5e-4, rel 3.5e-4 | **2배 느림** |
+- 읽기: dot 정밀도와 원소별 fma / bf16 반올림 제거는 병목이 아님. 접은 형태가 느려진 것은 (acc 3개 + q 타일이 레지스터를 차지하고 reshape이 shared memory 왕복) 병목이 ALU 개수가 아니라 **한 CTA가 SM당 1개 수준으로 상주하면서 load → unpack → dot이 직렬로 도는 latency** 임을 시사. 타일당 시간 약 5.7 µs (ALU 이론 1.4 µs). 이걸 풀려면 Triton 밖 (CUDA C++ `cp.async` 이중 버퍼 + 코얼레싱된 K 레이아웃 = 엔진 KV 레이아웃 변경) 이 필요해서 이번 호출에선 시작 안 함. fp16 변형 (+7 % on 19 %)은 이득이 1–2 %라 엔진에 연결 안 함.
+- 새 attention 변형은 엔진에 연결하지 않았으므로 엔진 출력 diff / top-1 오라클은 해당 없음 (마이크로벤치의 attention 출력 rel diff만 기록).
+
+### 단계 3: sampler `.cpu()` / JK 한 커널 / S20 codec (안 함, 이유)
+- JK128L16 새 프로파일 (p7-f0, VJ + BP, 3 s 창 32 step, 약 94 ms / step wall): `_sts` 34 %, `_attn_split_h` 15 % (초반 문맥), cutlass GEMM 약 20 %, 나머지 작은 커널; 장치 사용률 약 82 %. p4 때의 host-bound는 pack126으로 풀린 상태라 **JK의 qpack + scatter 한 커널은 이득이 장치 시간의 몇 %도 안 됨** (profile에 순위 안에 없음) → 안 함.
+- sampler `.cpu()`: token이 항목별 CPU `torch.Generator`로 뽑히므로 `.cpu()` 제거 = 샘플러를 장치로 옮기는 것 (같은 seed의 token 열이 바뀜); 장치 유휴가 18 %뿐이라 상한도 낮음 → 안 함.
+- `_sts` (상태 codec, K2S5 24.7 ms / 65 ms): p2 / p3에서 RC / DX / WP / FQ / FD 변형과 class별 nw 조합을 이미 훑었고 (`auto_max`) 이번 serving 수치는 그 최선 조합 위에서 나온 것. 0.39 → 0.6 roofline은 새 커널 설계 (큐 항 M = 8의 원소별 FMA를 dot으로, 접근 패턴 변경) + 새 codec 오라클이 필요해서 시작 안 함. S20 arm serving은 안 쟀음 (wired이지만 이번 호출의 단계 1 수정을 S20에서 돌려 본 적 없음).
+
+### 판정 / 상태
+- D3 (serving ≥ 6,000 tok/s): **미달성**. K2S5 5,254 (기준선 4,452 → +18 %, 6,000까지 +14 % 부족), JK128L16 3,672 (3,175 → +16 %, +63 % 부족). 남은 격차의 주 원인: (1) 창 후반 attention 문맥 길이 비용 (K2S5 순간 rate 6,931 → 4,652), (2) `_sts` 상태 codec 34–38 %. 둘 다 새 커널 설계가 필요.
+- 엔진 기본값은 그대로 (`E126_VJ` / `E126_BP`는 기본 0; 켜면 위 수치). 기본 켜기는 PI가 BP의 작은 numeric diff를 받아들일 때.
+- GPU-h (gs15 GPU 7): 약 0.83 h (t0–t3, o0, o1, s1, s2, f0, a0–a2). 누적 p7 0.83 / 9.3 h. 죽인 PID / scancel 없음.
+- run id: E-0126-p7-t0..t3, o0, o1, s1, s2, f0, a0, a1, a2 (모두 done; 결과 gs15 /SSD/actquant_rloop/E-0126/p6, p7, results/gs15).
+
+**상태: 부분 완료.** 다음 후보 (우선순위): ① attention을 CUDA C++ (cp.async 이중 버퍼, 코얼레싱 K 레이아웃)로 새로 작성 — 후반 하락의 최대 몫; ② `_sts` 큐 항을 dot으로 + 새 codec 오라클; ③ BP를 기본으로 켤지 PI 결정.
