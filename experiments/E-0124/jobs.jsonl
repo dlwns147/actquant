@@ -101,3 +101,36 @@
 {"run_id": "j-M160_L16K_lam4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797263919, "end": 1797264618, "gpu_h": 0.194}
 {"run_id": "j-M160_L16K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797264462, "end": 1797265256, "gpu_h": 0.221}
 {"run_id": "E-0124-acc", "event": "eta", "eta": "2026-12-15T08:00", "note": "then124 crashed (ana124 key parse); exec_p2 fixes + runs picks accuracy"}
+{"run_id": "j-A0stud", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254323, "gpu_h": 0.105}
+{"run_id": "j-PK-S20_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797253945, "end": 1797254807, "gpu_h": 0.239}
+{"run_id": "j-K3-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254380, "end": 1797254807, "gpu_h": 0.119}
+{"run_id": "j-PK-fp32_m128", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255295, "gpu_h": 0.12}
+{"run_id": "j-PK-S30_m128", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797254862, "end": 1797255850, "gpu_h": 0.274}
+{"run_id": "j-PK-S20_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797255345, "end": 1797256193, "gpu_h": 0.236}
+{"run_id": "j-K3-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797255887, "end": 1797256290, "gpu_h": 0.112}
+{"run_id": "j-PK-fp32_m96", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256249, "end": 1797256666, "gpu_h": 0.116}
+{"run_id": "j-PK-S30_m96", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797256309, "end": 1797257304, "gpu_h": 0.276}
+{"run_id": "j-PK-S20_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797256671, "end": 1797257499, "gpu_h": 0.23}
+{"run_id": "j-K3-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257333, "end": 1797257743, "gpu_h": 0.114}
+{"run_id": "j-PK-fp32_m160", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257515, "end": 1797257916, "gpu_h": 0.111}
+{"run_id": "j-M96_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797257937, "end": 1797258644, "gpu_h": 0.196}
+{"run_id": "j-PK-S30_m160", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797257756, "end": 1797258726, "gpu_h": 0.269}
+{"run_id": "j-M96_L8K_lam1o4", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797258660, "end": 1797259356, "gpu_h": 0.193}
+{"run_id": "j-M96_L8K_lam1", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797258780, "end": 1797259478, "gpu_h": 0.194}
+{"run_id": "j-M96_L8K_lam4", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797259378, "end": 1797260076, "gpu_h": 0.194}
+{"run_id": "j-M96_L8K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797259499, "end": 1797260222, "gpu_h": 0.201}
+{"run_id": "j-M96_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797260102, "end": 1797260789, "gpu_h": 0.191}
+{"run_id": "j-M128_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797260223, "end": 1797261273, "gpu_h": 0.292}
+{"run_id": "j-M128_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797260826, "end": 1797261514, "gpu_h": 0.191}
+{"run_id": "j-M128_L16K_lam1o4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797261309, "end": 1797261997, "gpu_h": 0.191}
+{"run_id": "j-M128_L16K_lam1", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797261550, "end": 1797262229, "gpu_h": 0.189}
+{"run_id": "j-M128_L16K_lam4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797262033, "end": 1797262718, "gpu_h": 0.19}
+{"run_id": "j-M128_L16K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797262274, "end": 1797262977, "gpu_h": 0.195}
+{"run_id": "j-M160_L8K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797262757, "end": 1797263168, "gpu_h": 0.114}
+{"run_id": "j-M160_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797263013, "end": 1797263698, "gpu_h": 0.19}
+{"run_id": "j-M160_L16K_lam1o4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797263194, "end": 1797263881, "gpu_h": 0.191}
+{"run_id": "j-M160_L16K_lam1", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797263738, "end": 1797264425, "gpu_h": 0.191}
+{"run_id": "j-M160_L16K_lam4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797263919, "end": 1797264618, "gpu_h": 0.194}
+{"run_id": "j-M160_L16K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797264462, "end": 1797265256, "gpu_h": 0.221}
+{"run_id": "E-0124-acc-p2", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "t": 1797272748, "note": "disp124e (max 2 GPUs, no Slurm lane, budget 13.8 = 5.84 JSD GPU-h already counted + 8), 12 acc jobs; log E-0124/logs/disp124e.log"}
+{"run_id": "E-0124-acc-p2", "event": "eta", "eta": "2026-12-15T09:00", "note": "12 acc jobs wait for free gs15 GPUs (0,1,2,4,5 all >50 GB used by others at 03:30); ~0.5 GPU-h each, 2 GPUs at once"}

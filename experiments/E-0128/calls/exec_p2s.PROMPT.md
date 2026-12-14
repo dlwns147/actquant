@@ -1,0 +1,12 @@
+# Executor: E-0128 probe p2s (search-repo strided JSD on the hybrid runner; no verdict)
+Read experiments/E-0128/prereg.md (last bullet = this probe), report.md (p1 eval128 decode replay + strat40; p2 fast128 status and its seg64 / tok16 fidelity: chunk-boundary state quant at 64 failed, Spearman -0.07; compaction cells are not comparable), /login2-data/leesangjun/SJ/actquant/search/utils/func.py metric_protocol and utils/eval.py (how search.py measures prefill + stride JSD with the cache path; read only), experiments/E-0125/report.md (fq125 in-place state fake quant, run125), experiments/E-0118/report.md "## probe p6" (traces, teacher, last512 score).
+Build in experiments/E-0128/code (new files *_p2s.py; never edit search/ or other experiments' code):
+1. strided128.py: on the vLLM runner (E-0125 fast path, E125_FQ=1), feed prompt + A0 trace with chunked prefill of `stride` tokens per engine step (max_num_batched_tokens / long_prefill_token_threshold or the trace-replay API with a chunk size; say which), so KV goes through the KIVI g128 write path and the state is fake-quantized after every chunk; logits of the last 512 trace positions vs the teacher (same JSD as p6). Many plans per loaded model.
+2. Known-answer: stride 1 equals eval128 decode replay on 8 traces x 3 plans (bit-equal or explain); A0 -> 0.
+3. Strides 8, 32, 128 (and 16 if cheap): seconds per plan (120 traces and strat40) and fidelity vs the full protocol on the no-compaction cells (E-0118 p6 static cells, E-0124 L16K plans; list which). Report Spearman, Kendall, per-cap argmin agreement. Keep the cheapest stride with Spearman >= 0.95 and same argmin.
+4. If one passes, write in report the exact command p3b / p3d use instead of fast128.
+report.md "## probe p2s" (Korean, facts only, GPU-h). Budget <= 6 GPU-h.
+GPU: Slurm RTXPro6000 (4 idle slots now; tools/slurm/vllm_job.sbatch; RTX PRO 6000 same as gs15, a fidelity comparison across the two is fine — state it) and any free gs15 GPU (never 3 / 6 / 7). Launch + eta lines in experiments/E-0128/jobs.jsonl (run ids E-0128-p2s-*). Foreground waits <= 10 min, ~90 min per call; helpers via `bg`.
+Write only in experiments/E-0128, gs15 /SSD/actquant_rloop/E-0128, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.

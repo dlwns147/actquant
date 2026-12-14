@@ -59,3 +59,35 @@
   - 새 파일: `code/{plan124.py, tab124plans.py, queue124.py, jsd124.py, job124.sh, x124.sh, disp124.py, ana124.py, acc124.sh, then124.sh, env124{v,s,g}.sh}`, `results/{joint124.json, p1_plans.md, queue_jsd.json, kat/}`, `jobs.jsonl`.
   - gs15 `/SSD/actquant_rloop/E-0124`(code, anchors, plans_j, p6/{teacher_A0.pt, traces118p6.json, teacher_p6.npz}, cells, logs): 끝나면 지울 것 `p6/teacher_A0.pt`(1 GB), `vllm_cache`, `cells/e67_*`, /tmp/triton124_*.
   - E-0124 폴더 밖의 파일: `process/helpers.txt`, `process/helpers/E-0124-disp124*.log`(kit bg가 자동으로 기록). 처음 띄운 helper pid 380351은 GPU 7(E-0122)을 막지 않아 한 번 폴링한 뒤 내가 그 PID만 kill하고 7을 막아 다시 띄웠습니다(disp124b).
+
+## probe p2
+상태 (12-15 03:35, exec_p2): **실행 중(판정 없음).** JSD 표와 선택은 끝났고, 정확도 작업 12개는 아직 시작하지 못했습니다. 03:30 기준 gs15 GPU 0 · 1 · 2 · 4 · 5가 모두 50 GB 이상 쓰이고 있고(다른 실험), 3 · 6은 다른 사용자, 7은 속도 칸이라 쓸 수 있는 GPU가 없습니다. 정확도 작업은 helper `disp124e`(login 노드, pid 1813126, `logs/disp124e.log`)가 GPU가 비는 대로 한 번에 최대 2개씩 넣습니다. 예상 끝: GPU가 비는 시각에 따라 다르며, 비는 즉시 시작하면 약 3 GPU-h(12개 × 약 0.5) / 2 GPU = 1.5–2 h. 임시 예상 12-15 09:00. 지금까지 쓴 GPU-h(p2): 0.
+
+### 사실 (1) ana124.py 수정과 JSD 표
+- **고장 원인:** 칸 이름에서 캡을 읽던 정렬 키가 `_m` 분리에 의존했습니다. `code/ana124.py`를 정규식(`_m<숫자>$` 또는 `M<숫자>_L`)으로 바꿨고(출력 파일은 같음), `then124.sh`를 gs15에서 다시 돌려 `results/{jsd_table.md, jsd_table.json, picks.json, queue_acc.json}`를 가져왔습니다. 31칸 모두 선점 0 · 토큰 불일치 0 · 쓰기≠1 0입니다.
+- **last512 JSD (x1e3), 캡별 낮은 순 상위:**
+
+| 캡 | joint 최저 | 다음 joint | K3-fp32 | PK-S20 | PK-S30 | PK-fp32 |
+|---|---|---|---|---|---|---|
+| 96 | M96_L8K_lam4 1.216 | lam1 1.240 | 3.464 | 3.857 | 5.987 | 12.252 |
+| 128 | M128_L16K_lam4 0.764 | lam16 0.770 | 1.177 | 0.774 | 1.316 | 3.301 |
+| 160 | M160_L16K_lam16 0.198 | lam4 0.216 | 0.458 | 0.212 | 0.267 | 0.593 |
+
+  (전체 표 `results/jsd_table.md`; 96 MB L16K 플랜(KV 전부 2 b)은 24.27로 가장 나쁨. M128 L8K(KV 4 b 전부 + 상태 거의 fp32)는 1.075.)
+- **선택(규칙은 p1에서 정함):** 캡마다 last512 최저 joint(argmin), 그리고 캡을 가리지 않는 단일 lambda = 캡 3개의 last512 후회(캡별 최저와의 차) 합이 가장 작은 lambda. lambda별 후회 합(x1e3): 1/16 → 0.706, 1/4 → 0.329, 1 → 0.096, 4 → **0.0178**, 16 → 0.0403. **lambda = 4가 최저.** (캡마다 그 lambda의 L 8K / 16K 중 나은 것을 씀.)
+
+| 캡 | argmin | lambda=4 플랜 |
+|---|---|---|
+| 96 | M96_L8K_lam4 | M96_L8K_lam4 (같음) |
+| 128 | M128_L16K_lam4 | M128_L16K_lam4 (같음) |
+| 160 | M160_L16K_lam16 | M160_L16K_lam4 |
+
+  서로 다른 플랜은 4개 → 4 × seed 3 = 작업 12개(`results/queue_acc.json`, 추정 각 0.5 GPU-h = 6 GPU-h).
+
+### 사실 (2) 정확도 실행 방법 (아직 결과 없음)
+- `code/acc124.sh`에 p1d 규칙(`E121_S32_RECLAIM=dead E121_S32_OWNERCHK=1`, `E118_S32_ROWS=520`, ROW0FIX / SKIPINIT)을 추가했습니다. run121 · s32_118 · score121은 E-0121 파일과 md5가 같습니다(E125_FQ 아님). 작업 하나 = seed 하나, 120문항, cap 16,384, `--max-seqs 128 --util 0.85`.
+- 비교 스크립트 `code/ana124acc.py`(gs15에서 실행 → `results/acc_picks.md`): 문항 × seed로 짝지어 문항별 seed 평균의 차이와 SE(문항 120개), K3-fp32 · K3-S20 · 캡별 p1d 최고 칸(JNT 제외, S20 / S30은 grid1d의 dead-slot 칸)과 비교하고 KV MB / 상태 MB를 같이 적습니다. 아직 돌리지 않았습니다.
+- 예산: helper의 예산 13.8 = JSD에서 이미 쓴 5.84 + 정확도 8 GPU-h(helper가 jobs_gs15 전체를 세기 때문). Slurm 칸은 쓰지 않습니다(정답 검사 전).
+
+### 호출 기록
+- 2026-12-15 exec_p2 (sonnet): 위 (1) 완료, (2) 코드 준비, helper 시작. 새 / 바뀐 파일: `code/{ana124.py, acc124.sh, disp124e.py, ana124acc.py}`, `results/{jsd_table.*, picks.json, queue_acc.json}`. gs15 `code/ana124.py`, `code/acc124.sh`를 같은 내용으로 덮어썼습니다. 정리할 것: 끝나면 `logs/disp124e.pid`.
