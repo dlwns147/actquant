@@ -46,3 +46,9 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-gen2-s3", "event": "eta", "eta": "2026-12-15T00:00"}
 {"run_id": "E-0122-p1-gen2-s4", "event": "eta", "eta": "2026-12-15T00:00"}
 {"run_id": "E-0122-p1-gen2-s5", "event": "eta", "eta": "2026-12-15T00:00"}
+{"run_id":"E-0122-p1-note","exp":"E-0122","event":"note","why":"exec_p1 12-14 20:05: gen attempts 1 and 2 died at start (cwd, dsr| id), fixed; helper drive122 (pid 3983789) waits for free GPUs among 0 1 2 4 5 7 (E-0121 p1c holds them)"}
+{"run_id": "E-0122-p1-gen3-s0", "exp": "E-0122", "event": "launch", "launched": "2026-12-14T20:17:52+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen122.py --arm A0 --items items/pool122.json --ids-file items/ids_g1.json --out screen --shard 0/6 --k 0 --seed-base 122000 --cap 16384 --max-seqs 256 --tag s0 --res /SSD/actquant_rloop/E-0111/code/reservation.json", "status": "running"}
+{"run_id": "E-0122-p1-gen3-s0", "event": "submitted", "pid": 1212979, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0122-p1-gen3-s1", "exp": "E-0122", "event": "launch", "launched": "2026-12-14T20:17:52+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen122.py --arm A0 --items items/pool122.json --ids-file items/ids_g1.json --out screen --shard 1/6 --k 0 --seed-base 122000 --cap 16384 --max-seqs 256 --tag s1 --res /SSD/actquant_rloop/E-0111/code/reservation.json", "status": "running"}
+{"run_id": "E-0122-p1-gen3-s1", "event": "submitted", "pid": 1213121, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0122-p1-gen3-s0", "event": "end", "status": "cancelled", "end": 1797248617, "why": "PI 12-14 20:5x: shared GPU 0 with an E-0121 p1c cell (gen3-s1 OOM on GPU 7 the same way); rerun after p1c frees GPUs"}
