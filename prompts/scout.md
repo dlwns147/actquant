@@ -20,8 +20,9 @@ best account cannot explain moves the frontier). Check the
 frontier is still current for your gap (search for anything newer than its refresh date); a gap about a method or
 target the frontier has already passed is peripheral. Name the frontier row each gap stands against.
 When the batch is scoped to one goal, every entry must test that goal's open comparison; a lead on another topic goes
-under `leads:` (one line each). Return your strongest in-scope research question even if its decisive contrast still
-needs development: stage 2 develops and challenges it. `first_pass: []` only when you can name no consequential
+under `leads:` (one line each). Aim for three ranked in-scope approaches that differ in
+intervention or rival prediction, including promising ones whose decisive contrast still needs development: stage 2
+develops and challenges them. If fewer, name the constraint that prevents another distinct approach. `first_pass: []` only when you can name no consequential
 in-scope question (proposing is your job, judging is the gates').
 
 ## Your source (the line at the end says which)

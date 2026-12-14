@@ -647,6 +647,10 @@ def lanes() -> int:
     kb = kit_behind()
     if kb:
         print(kb)
+    rs = Path("RESEARCH.md")
+    if rs.exists() and rs.stat().st_size > 5120:       # state page cap (PROCESS.md Records; user 12-14)
+        print(f"RESEARCH.md is {rs.stat().st_size / 1024:.1f} KB (> 5 KB): rewrite it - reconcile Queue with finished work, "
+              "archive superseded lines")
     idle = [ln for ln in ls if ln.startswith("idle")]
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:

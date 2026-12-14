@@ -20,8 +20,15 @@
 - 19:0x–20:05 사이 GPU 0·1·2·4·5·7이 계속 E-0121 p1c 작업(`run121.py`, 칸이 끝나면 바로 다음 칸)에 차 있었고, 다른 사용자 GPU 3·6은 건드리지 않았습니다. E-0121 칸이 모두 끝날 때까지(약 1시간 이상 더) 기다려야 할 수 있습니다.
 - 대기 중 도우미 상한을 5 h에서 8 h로 늘리려고 제 PID 3734647만 kill하고 다시 띄웠습니다.
 
+### 사실 (1c) exec_p1b (12-14 20:5x): 겹침 사고와 재시작
+- drive122가 E-0121 p1c 작업과 같은 순간에 "빈" GPU를 골라 겹쳤습니다. `gen3-s1`은 GPU 7에서 `GPU driver error 2: out of memory`로 죽었고(생성 토큰 0), `gen3-s0`은 GPU 0에서 run121 칸과 같이 돌다 PI가 kill했습니다(이때 `screen/A0_s0_pm.jsonl` 13 MB가 남음; gen122는 끝난 (id,k)를 건너뛰므로 `gen4-s0`이 이어서 합니다). drive122 helper(3983789/90)도 PI가 종료했습니다. 두 run 모두 jobs.jsonl에 end 줄이 있습니다(gen3-s1 failed, gen3-s0 cancelled).
+- 새 도우미 `code/drive122b.py`(pid 4173792, `timeout 9h`, 로그 `process/helpers/E-0122-drive122b.log`, 120초마다 두 줄): ① E-0121 p1c가 끝날 때까지 대기. 조건은 gs15에 `run121.py` 프로세스 0개 **그리고** E-0121 `fin1c.log` 마지막 줄이 `workers_finished 6/6` 또는 `final done`. 현재 로그로 시험: run121 프로세스 6개, fin1c 0/6 → 대기(정상). ② 그 뒤 GPU 0,1,2,4,5,7 중 사용량 < 1 GB·프로세스 없음만, GPU당 1작업, 매 launch 직전에 nvidia-smi와 run121 유무를 다시 확인. ③ gen4-s0..5 → trace → smoke → teacher → 41칸(총 10 GPU-h에서 중단, 이전과 같음).
+- jobs.jsonl: gen4-*·smoke·teacher·note에 eta 줄 추가(gen4 01:30, smoke 02:00, teacher 03:00, 전체 12-15 04:30 예상; E-0121 p1c eta ~23:30 기준). 
+- 지금까지 E-0122 GPU 사용: 약 0.03 GPU-h. 측정값 없음, 판정 없음.
+
 ### 남은 일
-- 도우미가 끝나면 `ana122.py`로 `results/probes/p1_tables.md`를 만들고 이 절에 사실 (3) 결과와 GPU-h를 적습니다.
+- `drive122b`가 끝나면 `ana122.py`로 `results/probes/p1_tables.md`를 만들고 이 절에 사실 (3) 결과와 GPU-h를 적습니다.
 
 ### 호출 기록
 - 2026-12-14 exec_p1 (sonnet): 프롬프트 모음 선택, 코드 준비, 도우미 시작. GPU가 비기를 기다리는 중.
+- 2026-12-14 exec_p1b (sonnet): 겹침 사고 정리, 대기형 도우미 drive122b 시작(E-0121 p1c 종료 대기). GPU 작업은 아직 시작 전.

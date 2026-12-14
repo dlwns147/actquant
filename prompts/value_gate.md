@@ -98,7 +98,12 @@ decisive contrast; PARK only if the contrast is valid and one inexpensive measur
 missing comparator or a broken design is REJECT with `repair`, not PARK); PASS only when no mandatory condition remains.
 Before writing each verdict, reread your own reason: if it concedes that a rival can satisfy WIN ("partial
 attribution", "could still explain a win") or that no decision changes, the verdict is REJECT with `repair`; `missing`
-names a feasibility fact, never an identification gap. A cause clause written into `win_kill` instead of `secondary` is a design defect (`repair`: move it).
+names a feasibility fact, never an identification gap. A cause clause written into `win_kill` instead of `secondary` is a design defect: make it its own diagnostic contrast
+in `design`, never delete it.
+**First test.** When you rate the question strong or moderate and every objection you have is about the test (a
+rival, a comparator, precision, a design defect), fill `design` now: the cheapest contrast on development units with
+each rival or comparator you named as a control arm, its cost, and the result that goes on and the one that retires
+it. It runs as an exploratory probe without repair rounds (PROCESS.md "First test").
 A value reason that an account is held by nobody cites who holds the alternative.
 **Evidence standard.** A REJECT by derivation shows the implication with its assumptions. A REJECT on precision uses
 the proposed sampling units and the paired variance, read from existing unit-level records when they exist (do the
@@ -110,7 +115,8 @@ cheap measurement that first shows the candidate causes can be separated on thes
 Your line is applied as written: no one
 overrides it. A candidate you do not adopt goes back to its author for repair unless you write `repair: settled`
 (only when a cited passage or an internal parent already answers this intervention on these units, endpoint and
-cost); otherwise `repair` names what the author must change for you to rate it strong or moderate. Tell a field
+cost, or a cited bound shows the meaningful gain unresolvable under every permitted design for this decision; give
+the bound and its source); otherwise `repair` names what the author must change for you to rate it strong or moderate. Tell a field
 missing from the packet (say `missing in packet`) from a defect in the field. A PARK or REJECT on a cap states the
 required precision or resource, the attainable one and its source (projection or measured), and what would revive it.
 End with the gate block, then (if you read papers not in `knowledge/literature`) a ```searches block so they are
@@ -126,5 +132,5 @@ papers:
 The gate block:
 ```gate
 gate:
-- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "re-gate after a repair only (value_gate_revise.md), else empty"}
+- {id: "K1", verdict: PASS, class: strong, pattern: "", parent: "", missing: "PARK only: fact; cheapest measurement; decision if A / if B", searched: "date; queries", nearest: "paper id + passage; claim ids", shown: "...", open: "...", reason: "...", contribution: "...", repair: "settled: <passage> | what must change | empty when adopted", accept_if: "re-gate after the last repair only, else empty", design: "First test (strong / moderate question, objections only about the test) or a re-gate design line, else empty"}
 ```

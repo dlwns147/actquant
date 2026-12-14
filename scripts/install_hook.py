@@ -25,6 +25,7 @@ import subprocess
 from pathlib import Path
 
 HOOK = Path(__file__).resolve().parent.parent / "hooks" / "kit-hook.sh"
+GUARD = HOOK.with_name("launch-guard.py")
 MARK = "# rloop: reuse one ssh connection per server (scripts/install_hook.py)"
 # git hosts are left out: a hung GitHub master stalled every git fetch/push on the machine (12-13).
 OLD_BLOCK = f"\n{MARK}\nHost *\n  ControlMaster auto\n  ControlPath ~/.ssh/cm/%C\n  ControlPersist 30m\n"
@@ -110,6 +111,30 @@ def no_push(path: Path, glob_cfg: Path = None) -> None:
         pass
 
 
+def guard(path: Path, undo=False) -> None:
+    """The PreToolUse launch guard (hooks/launch-guard.py) in the user settings: every session on the machine, PI or
+    `claude -p` executor, loads it. Idempotent; the session-start hook runs it, so it needs no step of its own."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        pre = s.setdefault("hooks", {}).setdefault("PreToolUse", [])
+        cmd = f"python3 {GUARD}"
+        has = any(h.get("command") == cmd for g in pre for h in g.get("hooks", []))
+        if has != undo:
+            return
+        for g in pre:
+            g["hooks"] = [h for h in g.get("hooks", []) if "launch-guard.py" not in h.get("command", "")]
+        pre[:] = [g for g in pre if g.get("hooks")]
+        if not undo:
+            pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd, "timeout": 20}]})
+        if not pre:
+            del s["hooks"]["PreToolUse"]
+        t = path.with_name(path.name + ".rloop_tmp")
+        t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        os.replace(t, path)
+    except (OSError, ValueError):
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push-only", action="store_true", help="only turn agent push notifications off")
@@ -121,15 +146,19 @@ def main(argv=None) -> int:
     ap.add_argument("--global-config", default=str(Path.home() / ".claude.json"))
     ap.add_argument("--no-cron", action="store_true")
     ap.add_argument("--cron-only", action="store_true", help="the hook runs this at each session start (idempotent)")
+    ap.add_argument("--guard-only", action="store_true", help="only (re)install the launch guard (session start runs it)")
     a = ap.parse_args(argv)
     if (HOOK.parent.parent / "CHARTER.md").exists():   # a project's copy of the kit, not the template clone
         # 12-13: a project ran its copy; every session's hook and the cron wake then ran that project's old kit
-        if not (a.cron_only or a.no_push_only):
+        if not (a.cron_only or a.no_push_only or a.guard_only):
             print(f"refused: {HOOK.parent.parent} is a project; run the template clone's scripts/install_hook.py")
             return 1
         return 0
     if a.cron_only:
         cron(quiet=True)
+        return 0
+    if a.guard_only:
+        guard(Path(a.settings).expanduser())
         return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
     if a.ssh_only:
@@ -140,6 +169,7 @@ def main(argv=None) -> int:
     if a.no_push_only:
         no_push(p, Path(a.global_config).expanduser())
         return 0
+    guard(p, a.uninstall)
     if not a.uninstall:
         no_push(p, Path(a.global_config).expanduser())
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}

@@ -1,0 +1,1282 @@
+[
+{
+"id": "dev123_0000",
+"idx": 900000,
+"user": "Start with x = 3. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. add 14\n2. multiply by 28\n3. cube then add 18\n4. square\n5. add 7\n6. cube then add 16\n7. add 7\n8. add 3\n9. subtract 12\n10. multiply by 21\n11. subtract 17\n12. multiply by 19\n13. add 14\n14. cube then add 12\n15. subtract 15\n16. square\n17. multiply by 22\n18. add 10\n19. subtract 8\n20. subtract 10\n21. cube then add 20\n22. add 8\n23. square\n24. multiply by 10\n25. subtract 6\n26. add 13\n27. add 29\n28. square\n29. subtract 23\n30. add 4\n31. subtract 16\n32. subtract 3\n33. subtract 13\n34. multiply by 9\n35. subtract 19\n36. add 5\n37. subtract 17\n38. multiply by 6\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "21",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0001",
+"idx": 900001,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 2\nPUSH 14\nSWAP\nADD\nPUSH 5\nPUSH 1\nPUSH 8\nADD\nMAX\nMUL\nPUSH 5\nSWAP\nMUL\nPUSH 11\nPUSH 6\nDUP\nPUSH 19\nADD\nPUSH 5\nDUP\nDUP\nPUSH 11\nPUSH 3\nPUSH 15\nSUB\nADD\nSUB\nSUB\nSUB\nMAX\nPUSH 4\nPUSH 15\nSUB\nPUSH 10\nPUSH 1\nADD\nSUB\nPUSH 16\nADD\nADD\nPUSH 16\nMAX\nPUSH 16\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "772",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0002",
+"idx": 900002,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before E; B before C; B before E; C before E; C before F; D before E; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "8",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0003",
+"idx": 900003,
+"user": "Start with x = 55. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. square\n2. add 7\n3. cube then add 2\n4. add 27\n5. add 28\n6. multiply by 24\n7. add 19\n8. cube then add 21\n9. square\n10. multiply by 27\n11. cube then add 12\n12. square\n13. multiply by 19\n14. square\n15. square\n16. cube then add 13\n17. square\n18. cube then add 28\n19. cube then add 12\n20. add 26\n21. multiply by 27\n22. cube then add 18\n23. multiply by 14\n24. add 24\n25. cube then add 22\n26. square\n27. square\n28. add 10\n29. multiply by 6\n30. multiply by 10\n31. square\n32. multiply by 14\n33. subtract 8\n34. multiply by 16\n35. add 29\n36. multiply by 9\n37. add 10\n38. square\n39. multiply by 2\n40. multiply by 17\n41. add 26\n42. square\n43. multiply by 19\n44. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "13",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0004",
+"idx": 900004,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 15\nPUSH 4\nSWAP\nSWAP\nPUSH 7\nPUSH 14\nMAX\nPUSH 6\nMUL\nSUB\nPUSH 6\nSWAP\nPUSH 1\nPUSH 17\nPUSH 8\nPUSH 10\nSUB\nADD\nSWAP\nSUB\nSWAP\nPUSH 4\nMUL\nSUB\nMUL\nSUB\nPUSH 9\nPUSH 9\nPUSH 8\nPUSH 1\nMUL\nADD\nPUSH 19\nPUSH 3\nPUSH 19\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "78",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0005",
+"idx": 900005,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before D; A before E; A before F; B before E; C before E; C before F; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "12",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0006",
+"idx": 900006,
+"user": "Start with x = 58. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. subtract 26\n2. add 28\n3. subtract 20\n4. cube then add 13\n5. cube then add 3\n6. add 15\n7. cube then add 14\n8. add 19\n9. cube then add 12\n10. multiply by 26\n11. subtract 28\n12. add 18\n13. cube then add 21\n14. multiply by 23\n15. add 8\n16. multiply by 8\n17. square\n18. subtract 26\n19. cube then add 5\n20. multiply by 14\n21. subtract 28\n22. cube then add 6\n23. subtract 21\n24. multiply by 28\n25. multiply by 16\n26. add 16\n27. square\n28. add 27\n29. cube then add 20\n30. square\n31. multiply by 25\n32. multiply by 14\n33. multiply by 15\n34. cube then add 17\n35. subtract 10\n36. add 4\n37. square\n38. add 9\n39. cube then add 14\n40. add 16\n41. add 17\n42. square\n43. cube then add 3\n44. subtract 11\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "29",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0007",
+"idx": 900007,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 9\nPUSH 3\nPUSH 8\nADD\nDUP\nPUSH 13\nPUSH 4\nPUSH 14\nPUSH 11\nPUSH 5\nMAX\nPUSH 1\nDUP\nSWAP\nDUP\nPUSH 8\nSWAP\nPUSH 3\nSUB\nSWAP\nPUSH 9\nPUSH 9\nPUSH 8\nSUB\nDUP\nSUB\nPUSH 16\nSUB\nPUSH 9\nPUSH 18\nSUB\nSUB\nPUSH 5\nMUL\nDUP\nPUSH 12\nSUB\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "8",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0008",
+"idx": 900008,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before E; B before C; B before E; B before F; C before E; C before F; C before G; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "60",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0009",
+"idx": 900009,
+"user": "Start with x = 43. After each step below, reduce the value modulo 97 (keep it in 0..96). Apply the steps in order, one by one, checking each.\n1. subtract 16\n2. cube then add 21\n3. add 8\n4. multiply by 8\n5. multiply by 22\n6. subtract 23\n7. cube then add 7\n8. add 5\n9. square\n10. subtract 2\n11. subtract 6\n12. subtract 27\n13. cube then add 3\n14. cube then add 4\n15. subtract 18\n16. subtract 16\n17. multiply by 22\n18. multiply by 28\n19. subtract 14\n20. cube then add 20\n21. square\n22. subtract 15\n23. add 23\n24. square\n25. multiply by 12\n26. multiply by 11\n27. subtract 5\n28. multiply by 4\n29. add 13\n30. cube then add 20\n31. cube then add 27\n32. cube then add 22\n33. square\n34. subtract 3\n35. add 13\n36. square\n37. subtract 29\n38. cube then add 15\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "23",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0010",
+"idx": 900010,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 1\nPUSH 5\nPUSH 1\nPUSH 7\nSWAP\nDUP\nPUSH 1\nSUB\nADD\nPUSH 13\nPUSH 12\nPUSH 7\nPUSH 7\nDUP\nPUSH 16\nPUSH 2\nPUSH 4\nMAX\nMAX\nPUSH 9\nPUSH 9\nSWAP\nADD\nSUB\nPUSH 17\nDUP\nMAX\nADD\nMUL\nPUSH 1\nPUSH 10\nPUSH 2\nSUB\nPUSH 9\nPUSH 16\nPUSH 15\nSUB\nPUSH 16\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "193",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0011",
+"idx": 900011,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before F; B before D; B before E; C before E; D before E; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "7",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0012",
+"idx": 900012,
+"user": "Start with x = 48. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. add 6\n2. add 18\n3. cube then add 17\n4. cube then add 15\n5. add 11\n6. cube then add 10\n7. add 15\n8. cube then add 10\n9. square\n10. multiply by 19\n11. subtract 13\n12. multiply by 13\n13. multiply by 4\n14. cube then add 13\n15. square\n16. multiply by 7\n17. cube then add 2\n18. square\n19. multiply by 26\n20. add 13\n21. square\n22. square\n23. cube then add 2\n24. subtract 16\n25. square\n26. multiply by 22\n27. multiply by 24\n28. cube then add 2\n29. square\n30. square\n31. multiply by 3\n32. add 9\n33. square\n34. multiply by 28\n35. cube then add 27\n36. square\n37. add 20\n38. subtract 21\n39. cube then add 21\n40. square\n41. add 8\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "12",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0013",
+"idx": 900013,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 1\nPUSH 12\nPUSH 17\nPUSH 5\nADD\nPUSH 3\nADD\nPUSH 3\nMUL\nDUP\nSUB\nMAX\nPUSH 12\nSUB\nMUL\nPUSH 2\nDUP\nDUP\nADD\nPUSH 1\nADD\nPUSH 13\nPUSH 11\nPUSH 10\nSUB\nMAX\nPUSH 9\nPUSH 7\nPUSH 9\nPUSH 10\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "55",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0014",
+"idx": 900014,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before D; B before D; B before F; C before D; C before F; D before E; E before F; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "3",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0015",
+"idx": 900015,
+"user": "Start with x = 20. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. square\n2. multiply by 2\n3. add 4\n4. add 14\n5. add 22\n6. square\n7. square\n8. multiply by 3\n9. add 8\n10. add 26\n11. cube then add 19\n12. square\n13. cube then add 22\n14. cube then add 22\n15. subtract 3\n16. square\n17. cube then add 2\n18. square\n19. add 11\n20. cube then add 10\n21. square\n22. subtract 17\n23. cube then add 20\n24. subtract 12\n25. multiply by 28\n26. cube then add 13\n27. add 24\n28. square\n29. subtract 18\n30. subtract 19\n31. multiply by 17\n32. subtract 17\n33. multiply by 25\n34. square\n35. subtract 2\n36. subtract 7\n37. multiply by 25\n38. square\n39. multiply by 22\n40. cube then add 16\n41. multiply by 27\n42. multiply by 11\n43. cube then add 6\n44. cube then add 16\n45. cube then add 13\n46. cube then add 11\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "89",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0016",
+"idx": 900016,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 5\nPUSH 14\nSUB\nPUSH 18\nADD\nPUSH 3\nADD\nPUSH 4\nMAX\nPUSH 10\nPUSH 7\nDUP\nMAX\nDUP\nSWAP\nMAX\nPUSH 12\nADD\nPUSH 11\nPUSH 11\nSUB\nPUSH 10\nPUSH 2\nPUSH 6\nSWAP\nPUSH 8\nPUSH 10\nPUSH 14\nPUSH 13\nSUB\nMAX\nPUSH 18\nPUSH 15\nPUSH 15\nPUSH 12\nSUB\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "113",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0017",
+"idx": 900017,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; B before D; B before F; B before G; C before E; C before G; D before E; D before F; D before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "26",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0018",
+"idx": 900018,
+"user": "Start with x = 58. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. subtract 25\n2. multiply by 10\n3. cube then add 22\n4. square\n5. multiply by 3\n6. square\n7. add 27\n8. square\n9. subtract 27\n10. cube then add 22\n11. cube then add 14\n12. cube then add 9\n13. subtract 14\n14. square\n15. square\n16. add 28\n17. add 6\n18. square\n19. subtract 3\n20. multiply by 13\n21. multiply by 28\n22. add 11\n23. cube then add 17\n24. add 6\n25. subtract 12\n26. subtract 28\n27. subtract 13\n28. square\n29. square\n30. square\n31. subtract 22\n32. subtract 29\n33. add 6\n34. cube then add 28\n35. subtract 14\n36. subtract 16\n37. add 21\n38. square\n39. cube then add 15\n40. multiply by 22\n41. subtract 16\n42. square\n43. cube then add 19\n44. cube then add 8\n45. square\n46. subtract 22\n47. subtract 7\n48. square\n49. add 9\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "66",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0019",
+"idx": 900019,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 15\nPUSH 5\nPUSH 2\nSUB\nPUSH 16\nSWAP\nPUSH 14\nPUSH 8\nADD\nPUSH 10\nPUSH 6\nPUSH 14\nSWAP\nPUSH 7\nPUSH 12\nPUSH 6\nSUB\nMAX\nPUSH 2\nSUB\nPUSH 13\nMUL\nPUSH 16\nMUL\nPUSH 6\nDUP\nPUSH 12\nMAX\nSWAP\nPUSH 19\nMUL\nDUP\nPUSH 11\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "377",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0020",
+"idx": 900020,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before D; A before F; A before G; B before C; B before F; C before D; C before G; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "73",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0021",
+"idx": 900021,
+"user": "Start with x = 7. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. multiply by 24\n2. subtract 29\n3. add 20\n4. multiply by 6\n5. cube then add 13\n6. add 26\n7. multiply by 16\n8. add 4\n9. multiply by 6\n10. multiply by 2\n11. square\n12. add 10\n13. cube then add 4\n14. multiply by 8\n15. add 4\n16. square\n17. square\n18. add 29\n19. cube then add 8\n20. add 14\n21. add 7\n22. subtract 15\n23. multiply by 16\n24. square\n25. multiply by 3\n26. multiply by 21\n27. multiply by 15\n28. multiply by 29\n29. add 7\n30. multiply by 16\n31. cube then add 16\n32. add 8\n33. subtract 20\n34. cube then add 28\n35. subtract 9\n36. cube then add 27\n37. subtract 28\n38. add 21\n39. cube then add 14\n40. cube then add 28\n41. multiply by 23\n42. multiply by 15\n43. add 17\n44. add 9\n45. subtract 26\n46. cube then add 24\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "46",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0022",
+"idx": 900022,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 3\nPUSH 13\nSWAP\nPUSH 9\nPUSH 11\nADD\nPUSH 8\nSWAP\nPUSH 9\nPUSH 13\nSUB\nSWAP\nDUP\nPUSH 7\nDUP\nPUSH 13\nPUSH 17\nPUSH 16\nDUP\nSUB\nPUSH 7\nMUL\nSUB\nSUB\nSUB\nADD\nPUSH 6\nPUSH 16\nPUSH 18\nDUP\nDUP\nDUP\nMAX\nDUP\nPUSH 1\nPUSH 2\nPUSH 19\nPUSH 13\nPUSH 17\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "224",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0023",
+"idx": 900023,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before E; A before G; B before D; D before E; D before F; D before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "33",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0024",
+"idx": 900024,
+"user": "Start with x = 70. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. multiply by 20\n2. multiply by 22\n3. add 5\n4. multiply by 12\n5. add 12\n6. square\n7. subtract 20\n8. subtract 20\n9. square\n10. subtract 18\n11. square\n12. add 2\n13. cube then add 17\n14. multiply by 16\n15. cube then add 27\n16. cube then add 27\n17. square\n18. multiply by 20\n19. multiply by 21\n20. subtract 4\n21. square\n22. multiply by 22\n23. subtract 25\n24. cube then add 5\n25. multiply by 6\n26. cube then add 7\n27. subtract 22\n28. add 8\n29. cube then add 26\n30. cube then add 4\n31. cube then add 26\n32. multiply by 4\n33. cube then add 2\n34. add 7\n35. subtract 21\n36. multiply by 3\n37. square\n38. multiply by 29\n39. add 18\n40. cube then add 3\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "36",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0025",
+"idx": 900025,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 8\nPUSH 3\nPUSH 13\nPUSH 13\nDUP\nMAX\nPUSH 17\nSUB\nMUL\nPUSH 4\nPUSH 4\nMUL\nPUSH 5\nSUB\nPUSH 9\nMAX\nADD\nDUP\nMAX\nPUSH 15\nDUP\nSUB\nMAX\nSUB\nPUSH 14\nSWAP\nSUB\nPUSH 1\nSUB\nADD\nPUSH 8\nMUL\nPUSH 7\nDUP\nMUL\nPUSH 2\nMAX\nPUSH 17\nSWAP\nDUP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "259",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0026",
+"idx": 900026,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before E; A before G; B before D; B before E; C before F; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "39",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0027",
+"idx": 900027,
+"user": "Start with x = 94. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. cube then add 4\n2. cube then add 29\n3. multiply by 5\n4. subtract 24\n5. square\n6. square\n7. square\n8. subtract 21\n9. square\n10. square\n11. multiply by 15\n12. subtract 6\n13. add 10\n14. subtract 7\n15. add 20\n16. cube then add 22\n17. add 20\n18. cube then add 26\n19. subtract 19\n20. square\n21. square\n22. square\n23. add 3\n24. cube then add 20\n25. multiply by 2\n26. subtract 22\n27. square\n28. add 6\n29. square\n30. cube then add 19\n31. subtract 2\n32. subtract 13\n33. square\n34. add 18\n35. cube then add 8\n36. cube then add 14\n37. subtract 4\n38. subtract 8\n39. square\n40. cube then add 24\n41. cube then add 14\n42. add 19\n43. add 17\n44. cube then add 17\n45. multiply by 8\n46. square\n47. cube then add 18\n48. add 29\n49. multiply by 19\n50. cube then add 6\n51. subtract 10\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "34",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0028",
+"idx": 900028,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 18\nPUSH 8\nDUP\nDUP\nPUSH 10\nPUSH 19\nPUSH 4\nPUSH 4\nSUB\nPUSH 9\nPUSH 5\nPUSH 2\nSUB\nPUSH 14\nSUB\nPUSH 17\nDUP\nSUB\nPUSH 2\nDUP\nADD\nMAX\nPUSH 5\nSWAP\nMUL\nMUL\nPUSH 16\nMAX\nADD\nMUL\nMAX\nPUSH 12\nMUL\nSUB\nPUSH 10\nPUSH 9\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "843",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0029",
+"idx": 900029,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before D; B before C; B before D; B before E; B before F; C before D; C before E. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "8",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0030",
+"idx": 900030,
+"user": "Start with x = 89. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 16\n2. multiply by 29\n3. cube then add 14\n4. cube then add 2\n5. cube then add 28\n6. subtract 29\n7. add 11\n8. subtract 8\n9. cube then add 22\n10. multiply by 22\n11. cube then add 6\n12. multiply by 11\n13. cube then add 8\n14. add 8\n15. add 7\n16. subtract 7\n17. add 29\n18. multiply by 12\n19. multiply by 16\n20. multiply by 15\n21. cube then add 7\n22. add 26\n23. subtract 21\n24. subtract 7\n25. multiply by 27\n26. add 2\n27. square\n28. subtract 19\n29. square\n30. add 15\n31. subtract 9\n32. cube then add 24\n33. add 26\n34. square\n35. subtract 20\n36. square\n37. cube then add 13\n38. add 18\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "52",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0031",
+"idx": 900031,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 11\nPUSH 15\nMUL\nPUSH 18\nPUSH 10\nPUSH 13\nMUL\nPUSH 2\nDUP\nSWAP\nADD\nPUSH 5\nSUB\nPUSH 1\nMAX\nPUSH 3\nSUB\nMAX\nPUSH 18\nMUL\nPUSH 9\nSUB\nPUSH 6\nADD\nADD\nMUL\nPUSH 9\nSUB\nPUSH 4\nPUSH 9\nPUSH 3\nSUB\nPUSH 7\nDUP\nPUSH 3\nDUP\nADD\nMAX\nPUSH 10\nMAX\nPUSH 15\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "608",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0032",
+"idx": 900032,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before F; C before D; C before E; C before F; C before G; D before G; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "42",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0033",
+"idx": 900033,
+"user": "Start with x = 70. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. add 16\n2. multiply by 2\n3. multiply by 4\n4. square\n5. multiply by 6\n6. subtract 25\n7. subtract 28\n8. subtract 18\n9. multiply by 28\n10. cube then add 23\n11. square\n12. subtract 19\n13. subtract 7\n14. subtract 2\n15. cube then add 23\n16. square\n17. multiply by 11\n18. multiply by 14\n19. add 25\n20. cube then add 28\n21. add 7\n22. cube then add 22\n23. square\n24. subtract 2\n25. subtract 25\n26. add 13\n27. square\n28. subtract 6\n29. add 5\n30. subtract 20\n31. multiply by 25\n32. multiply by 12\n33. square\n34. cube then add 9\n35. square\n36. subtract 10\n37. cube then add 27\n38. multiply by 22\n39. square\n40. cube then add 21\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "57",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0034",
+"idx": 900034,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 4\nPUSH 12\nSWAP\nADD\nPUSH 8\nPUSH 8\nPUSH 18\nPUSH 19\nSWAP\nMAX\nPUSH 18\nPUSH 17\nPUSH 7\nPUSH 1\nMAX\nSWAP\nDUP\nADD\nPUSH 19\nDUP\nDUP\nMAX\nPUSH 19\nSUB\nMUL\nPUSH 11\nDUP\nDUP\nPUSH 2\nSWAP\nPUSH 18\nSUB\nPUSH 6\nMAX\nPUSH 2\nPUSH 14\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "156",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0035",
+"idx": 900035,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before F; A before G; B before D; B before F; B before G; D before E; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "44",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0036",
+"idx": 900036,
+"user": "Start with x = 59. After each step below, reduce the value modulo 97 (keep it in 0..96). Apply the steps in order, one by one, checking each.\n1. subtract 14\n2. square\n3. cube then add 15\n4. square\n5. add 3\n6. multiply by 8\n7. cube then add 6\n8. subtract 7\n9. multiply by 4\n10. square\n11. cube then add 17\n12. add 10\n13. multiply by 19\n14. add 29\n15. subtract 25\n16. multiply by 5\n17. cube then add 2\n18. add 6\n19. square\n20. multiply by 28\n21. multiply by 2\n22. subtract 18\n23. subtract 11\n24. multiply by 3\n25. multiply by 21\n26. square\n27. subtract 6\n28. cube then add 21\n29. add 26\n30. multiply by 18\n31. subtract 3\n32. subtract 15\n33. square\n34. cube then add 18\n35. multiply by 18\n36. add 13\n37. add 24\n38. subtract 26\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "22",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0037",
+"idx": 900037,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 11\nPUSH 11\nPUSH 4\nPUSH 12\nMUL\nPUSH 9\nPUSH 8\nPUSH 1\nMAX\nMUL\nPUSH 18\nPUSH 2\nADD\nPUSH 3\nMAX\nSWAP\nPUSH 10\nADD\nADD\nPUSH 8\nSUB\nPUSH 14\nPUSH 4\nPUSH 11\nPUSH 8\nSUB\nSWAP\nADD\nDUP\nPUSH 12\nPUSH 19\nPUSH 19\nSWAP\nMUL\nPUSH 17\nPUSH 3\nDUP\nPUSH 5\nADD\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "593",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0038",
+"idx": 900038,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before E; A before F; A before G; B before F; C before D; C before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "108",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0039",
+"idx": 900039,
+"user": "Start with x = 94. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. subtract 15\n2. cube then add 25\n3. cube then add 25\n4. multiply by 6\n5. square\n6. subtract 16\n7. subtract 7\n8. add 4\n9. cube then add 23\n10. subtract 29\n11. subtract 6\n12. add 24\n13. multiply by 9\n14. cube then add 4\n15. multiply by 3\n16. add 22\n17. add 24\n18. cube then add 9\n19. add 26\n20. add 14\n21. add 3\n22. subtract 15\n23. subtract 9\n24. add 3\n25. subtract 21\n26. square\n27. cube then add 12\n28. subtract 20\n29. multiply by 5\n30. add 9\n31. subtract 27\n32. add 17\n33. cube then add 29\n34. square\n35. subtract 23\n36. add 24\n37. add 10\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "91",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0040",
+"idx": 900040,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 2\nPUSH 8\nADD\nPUSH 1\nPUSH 3\nPUSH 18\nPUSH 10\nADD\nMUL\nPUSH 5\nADD\nDUP\nPUSH 17\nPUSH 7\nADD\nSWAP\nSWAP\nMAX\nMUL\nADD\nMAX\nPUSH 10\nMUL\nPUSH 10\nPUSH 18\nPUSH 9\nDUP\nMAX\nPUSH 16\nPUSH 6\nPUSH 3\nPUSH 10\nPUSH 9\nPUSH 7\nPUSH 7\nADD\nDUP\nADD\nPUSH 9\nMAX\nPUSH 11\nPUSH 17\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "357",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0041",
+"idx": 900041,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before D; A before F; A before G; B before C; B before E; C before G; D before F; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "40",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0042",
+"idx": 900042,
+"user": "Start with x = 37. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. multiply by 2\n2. multiply by 14\n3. subtract 12\n4. square\n5. cube then add 17\n6. square\n7. multiply by 16\n8. add 29\n9. cube then add 11\n10. add 6\n11. multiply by 13\n12. add 6\n13. square\n14. square\n15. multiply by 18\n16. subtract 7\n17. add 21\n18. square\n19. cube then add 27\n20. add 16\n21. square\n22. multiply by 12\n23. multiply by 7\n24. cube then add 2\n25. square\n26. cube then add 15\n27. square\n28. multiply by 22\n29. cube then add 27\n30. add 5\n31. multiply by 23\n32. multiply by 3\n33. subtract 23\n34. subtract 19\n35. square\n36. multiply by 17\n37. add 23\n38. add 4\n39. add 8\n40. add 12\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "27",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0043",
+"idx": 900043,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 11\nPUSH 13\nDUP\nADD\nSUB\nPUSH 16\nSWAP\nPUSH 3\nDUP\nADD\nDUP\nADD\nPUSH 12\nSWAP\nSUB\nMUL\nPUSH 13\nPUSH 7\nPUSH 17\nMAX\nPUSH 4\nMUL\nPUSH 7\nPUSH 7\nDUP\nPUSH 18\nADD\nMAX\nADD\nADD\nMAX\nPUSH 14\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "130",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0044",
+"idx": 900044,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; B before D; B before E; B before F; C before E; D before E; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "4",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0045",
+"idx": 900045,
+"user": "Start with x = 68. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. multiply by 21\n2. multiply by 8\n3. multiply by 23\n4. add 29\n5. square\n6. cube then add 15\n7. subtract 23\n8. subtract 12\n9. add 18\n10. multiply by 10\n11. square\n12. multiply by 2\n13. add 28\n14. multiply by 21\n15. square\n16. subtract 12\n17. cube then add 9\n18. multiply by 12\n19. square\n20. square\n21. subtract 11\n22. cube then add 29\n23. subtract 22\n24. square\n25. cube then add 22\n26. square\n27. multiply by 10\n28. subtract 22\n29. square\n30. square\n31. cube then add 19\n32. square\n33. cube then add 22\n34. multiply by 10\n35. multiply by 29\n36. multiply by 18\n37. cube then add 15\n38. multiply by 29\n39. square\n40. cube then add 24\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "95",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0046",
+"idx": 900046,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 3\nPUSH 3\nMAX\nPUSH 2\nPUSH 15\nPUSH 13\nADD\nMUL\nSWAP\nPUSH 6\nMAX\nPUSH 1\nPUSH 4\nMAX\nPUSH 3\nMAX\nPUSH 18\nPUSH 9\nSWAP\nPUSH 1\nPUSH 17\nPUSH 15\nDUP\nPUSH 6\nMAX\nDUP\nDUP\nPUSH 3\nPUSH 17\nDUP\nPUSH 7\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "215",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0047",
+"idx": 900047,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before C; B before C; B before D; B before E; B before F; C before D; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "2",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0048",
+"idx": 900048,
+"user": "Start with x = 69. After each step below, reduce the value modulo 97 (keep it in 0..96). Apply the steps in order, one by one, checking each.\n1. cube then add 4\n2. cube then add 19\n3. subtract 4\n4. cube then add 5\n5. subtract 8\n6. cube then add 6\n7. multiply by 2\n8. cube then add 19\n9. subtract 15\n10. multiply by 7\n11. cube then add 20\n12. multiply by 10\n13. add 8\n14. subtract 4\n15. multiply by 23\n16. cube then add 5\n17. multiply by 8\n18. add 16\n19. square\n20. multiply by 29\n21. subtract 2\n22. multiply by 8\n23. subtract 26\n24. add 29\n25. square\n26. cube then add 27\n27. square\n28. add 20\n29. square\n30. subtract 17\n31. cube then add 25\n32. add 24\n33. multiply by 24\n34. subtract 27\n35. add 25\n36. add 7\n37. cube then add 6\n38. add 16\n39. subtract 15\n40. cube then add 21\n41. square\n42. multiply by 15\n43. cube then add 19\n44. cube then add 27\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "74",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0049",
+"idx": 900049,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 2\nPUSH 8\nSWAP\nDUP\nDUP\nPUSH 11\nPUSH 18\nPUSH 11\nPUSH 5\nMUL\nPUSH 14\nPUSH 4\nSUB\nDUP\nPUSH 11\nPUSH 18\nSUB\nPUSH 19\nMAX\nMAX\nMUL\nPUSH 2\nPUSH 5\nMUL\nPUSH 13\nMAX\nPUSH 17\nSUB\nPUSH 12\nDUP\nDUP\nADD\nPUSH 3\nMUL\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "368",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0050",
+"idx": 900050,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before E; A before G; B before C; B before E; B before F; B before G; C before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "28",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0051",
+"idx": 900051,
+"user": "Start with x = 41. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. cube then add 11\n2. multiply by 11\n3. cube then add 13\n4. add 20\n5. square\n6. cube then add 9\n7. subtract 20\n8. subtract 23\n9. square\n10. cube then add 11\n11. square\n12. cube then add 6\n13. cube then add 16\n14. multiply by 14\n15. cube then add 26\n16. add 17\n17. square\n18. square\n19. cube then add 6\n20. multiply by 18\n21. add 29\n22. square\n23. add 4\n24. cube then add 17\n25. subtract 29\n26. square\n27. add 17\n28. square\n29. multiply by 24\n30. square\n31. subtract 14\n32. add 26\n33. square\n34. subtract 19\n35. add 7\n36. subtract 14\n37. square\n38. square\n39. cube then add 16\n40. multiply by 22\n41. multiply by 6\n42. add 3\n43. square\n44. multiply by 26\n45. multiply by 23\n46. add 22\n47. cube then add 28\n48. cube then add 19\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "32",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0052",
+"idx": 900052,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 8\nPUSH 19\nSWAP\nMAX\nPUSH 14\nPUSH 14\nPUSH 18\nPUSH 18\nDUP\nMUL\nDUP\nMAX\nDUP\nMAX\nSWAP\nPUSH 6\nPUSH 2\nADD\nMUL\nMUL\nPUSH 8\nPUSH 13\nSWAP\nADD\nPUSH 17\nMUL\nPUSH 7\nDUP\nADD\nSUB\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "46",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0053",
+"idx": 900053,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before D; B before D; B before F; B before G; C before D; D before E; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "10",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0054",
+"idx": 900054,
+"user": "Start with x = 27. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. cube then add 4\n2. add 10\n3. multiply by 21\n4. add 8\n5. multiply by 21\n6. cube then add 7\n7. square\n8. subtract 26\n9. add 24\n10. add 22\n11. cube then add 8\n12. subtract 18\n13. square\n14. square\n15. cube then add 4\n16. add 7\n17. cube then add 12\n18. cube then add 17\n19. add 3\n20. subtract 24\n21. subtract 7\n22. multiply by 18\n23. square\n24. square\n25. cube then add 26\n26. cube then add 16\n27. subtract 10\n28. subtract 27\n29. multiply by 18\n30. cube then add 26\n31. cube then add 13\n32. add 9\n33. subtract 8\n34. cube then add 25\n35. subtract 4\n36. subtract 20\n37. square\n38. square\n39. square\n40. square\n41. add 6\n42. square\n43. subtract 23\n44. add 4\n45. subtract 15\n46. cube then add 10\n47. square\n48. cube then add 20\n49. add 20\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "9",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0055",
+"idx": 900055,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 9\nPUSH 7\nMAX\nPUSH 9\nADD\nPUSH 13\nSWAP\nMAX\nPUSH 14\nPUSH 2\nMAX\nPUSH 2\nSUB\nPUSH 9\nDUP\nSUB\nMUL\nPUSH 8\nSWAP\nSUB\nPUSH 4\nPUSH 7\nPUSH 11\nPUSH 3\nPUSH 2\nSWAP\nSWAP\nSUB\nPUSH 14\nPUSH 9\nPUSH 19\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "91",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0056",
+"idx": 900056,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before E; B before E; B before F; C before E; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "8",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0057",
+"idx": 900057,
+"user": "Start with x = 23. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. square\n2. multiply by 23\n3. add 14\n4. add 16\n5. multiply by 4\n6. subtract 26\n7. cube then add 2\n8. multiply by 11\n9. multiply by 9\n10. subtract 9\n11. square\n12. subtract 25\n13. square\n14. square\n15. cube then add 28\n16. subtract 19\n17. multiply by 29\n18. add 9\n19. subtract 24\n20. cube then add 22\n21. add 6\n22. subtract 18\n23. add 22\n24. multiply by 12\n25. square\n26. add 11\n27. multiply by 14\n28. cube then add 26\n29. multiply by 26\n30. subtract 27\n31. multiply by 27\n32. cube then add 5\n33. square\n34. subtract 6\n35. add 9\n36. cube then add 27\n37. cube then add 19\n38. add 9\n39. cube then add 18\n40. subtract 13\n41. multiply by 13\n42. square\n43. subtract 9\n44. square\n45. square\n46. cube then add 2\n47. square\n48. multiply by 23\n49. subtract 24\n50. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "53",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0058",
+"idx": 900058,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 8\nPUSH 8\nPUSH 15\nDUP\nPUSH 19\nMUL\nPUSH 7\nSWAP\nMUL\nMAX\nPUSH 8\nPUSH 17\nDUP\nPUSH 16\nPUSH 4\nPUSH 8\nPUSH 9\nPUSH 10\nPUSH 8\nPUSH 2\nMUL\nPUSH 18\nMUL\nSWAP\nPUSH 15\nPUSH 19\nPUSH 12\nMAX\nDUP\nMUL\nSUB\nPUSH 16\nADD\nPUSH 1\nDUP\nPUSH 4\nPUSH 3\nPUSH 1\nADD\nMAX\nPUSH 1\nMAX\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "64",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0059",
+"idx": 900059,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; B before D; B before F; C before D; C before G; D before E; D before G; E before F; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "3",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0060",
+"idx": 900060,
+"user": "Start with x = 29. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. subtract 29\n2. square\n3. subtract 12\n4. add 27\n5. add 15\n6. add 18\n7. multiply by 6\n8. subtract 6\n9. cube then add 15\n10. subtract 23\n11. subtract 2\n12. square\n13. multiply by 6\n14. multiply by 11\n15. add 15\n16. square\n17. cube then add 11\n18. square\n19. square\n20. multiply by 12\n21. cube then add 27\n22. multiply by 21\n23. square\n24. subtract 7\n25. cube then add 4\n26. square\n27. add 19\n28. square\n29. cube then add 6\n30. subtract 14\n31. add 27\n32. square\n33. multiply by 12\n34. add 21\n35. cube then add 7\n36. square\n37. subtract 22\n38. multiply by 16\n39. add 22\n40. add 15\n41. subtract 15\n42. add 26\n43. subtract 14\n44. square\n45. multiply by 28\n46. multiply by 2\n47. cube then add 13\n48. subtract 13\n49. cube then add 8\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "16",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0061",
+"idx": 900061,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 7\nMUL\nPUSH 15\nSUB\nPUSH 16\nPUSH 9\nSWAP\nDUP\nDUP\nMUL\nPUSH 12\nPUSH 2\nMUL\nPUSH 4\nADD\nMAX\nPUSH 3\nSWAP\nDUP\nSUB\nPUSH 5\nMUL\nPUSH 19\nPUSH 16\nPUSH 6\nPUSH 5\nPUSH 10\nSUB\nADD\nPUSH 7\nPUSH 16\nPUSH 16\nPUSH 2\nADD\nSWAP\nPUSH 1\nPUSH 7\nPUSH 7\nADD\nPUSH 3\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "150",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0062",
+"idx": 900062,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before F; B before C; B before D; B before E; B before G; C before G; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "48",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0063",
+"idx": 900063,
+"user": "Start with x = 43. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 12\n2. multiply by 13\n3. add 19\n4. square\n5. subtract 17\n6. multiply by 2\n7. cube then add 21\n8. square\n9. add 24\n10. multiply by 19\n11. multiply by 22\n12. cube then add 28\n13. add 4\n14. multiply by 5\n15. add 29\n16. square\n17. subtract 24\n18. square\n19. multiply by 29\n20. subtract 7\n21. add 13\n22. subtract 25\n23. add 21\n24. square\n25. cube then add 20\n26. multiply by 21\n27. square\n28. add 23\n29. cube then add 11\n30. subtract 18\n31. add 15\n32. cube then add 9\n33. square\n34. add 29\n35. cube then add 13\n36. cube then add 16\n37. subtract 7\n38. add 7\n39. multiply by 23\n40. cube then add 3\n41. cube then add 3\n42. add 8\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "8",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0064",
+"idx": 900064,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 9\nPUSH 5\nPUSH 2\nSWAP\nPUSH 2\nPUSH 7\nMAX\nPUSH 17\nMAX\nDUP\nSWAP\nADD\nPUSH 3\nADD\nDUP\nPUSH 12\nDUP\nSUB\nPUSH 11\nPUSH 9\nSWAP\nPUSH 19\nPUSH 9\nPUSH 16\nPUSH 10\nSUB\nSUB\nPUSH 15\nPUSH 16\nPUSH 19\nADD\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "182",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0065",
+"idx": 900065,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before E; A before G; B before C; B before D; B before E; B before G; C before E; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "63",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0066",
+"idx": 900066,
+"user": "Start with x = 40. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 14\n2. add 28\n3. add 7\n4. square\n5. square\n6. square\n7. multiply by 12\n8. add 25\n9. cube then add 9\n10. cube then add 8\n11. add 15\n12. add 8\n13. subtract 8\n14. square\n15. square\n16. multiply by 11\n17. square\n18. subtract 21\n19. add 24\n20. subtract 29\n21. cube then add 20\n22. multiply by 22\n23. add 18\n24. multiply by 8\n25. cube then add 26\n26. subtract 6\n27. multiply by 15\n28. cube then add 25\n29. multiply by 2\n30. multiply by 11\n31. cube then add 10\n32. multiply by 24\n33. square\n34. square\n35. subtract 27\n36. add 8\n37. subtract 16\n38. subtract 29\n39. cube then add 9\n40. subtract 28\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "47",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0067",
+"idx": 900067,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 7\nPUSH 14\nDUP\nPUSH 3\nPUSH 13\nPUSH 8\nSWAP\nPUSH 3\nMAX\nPUSH 3\nMAX\nPUSH 16\nPUSH 1\nMUL\nADD\nADD\nMUL\nSUB\nPUSH 19\nPUSH 4\nDUP\nPUSH 11\nSWAP\nPUSH 10\nPUSH 10\nPUSH 9\nSWAP\nPUSH 6\nMAX\nSUB\nADD\nMUL\nMAX\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "983",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0068",
+"idx": 900068,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before G; C before E; C before G; D before E; D before F; E before F; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "28",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0069",
+"idx": 900069,
+"user": "Start with x = 50. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. subtract 7\n2. multiply by 18\n3. multiply by 22\n4. multiply by 20\n5. square\n6. square\n7. square\n8. add 5\n9. add 16\n10. cube then add 14\n11. subtract 29\n12. cube then add 14\n13. square\n14. subtract 14\n15. square\n16. square\n17. cube then add 8\n18. cube then add 21\n19. add 24\n20. square\n21. subtract 23\n22. subtract 6\n23. add 10\n24. subtract 4\n25. square\n26. multiply by 4\n27. subtract 26\n28. subtract 5\n29. square\n30. square\n31. square\n32. square\n33. subtract 18\n34. square\n35. cube then add 25\n36. cube then add 18\n37. multiply by 6\n38. subtract 29\n39. multiply by 29\n40. square\n41. cube then add 9\n42. subtract 5\n43. subtract 6\n44. cube then add 10\n45. square\n46. square\n47. multiply by 21\n48. square\n49. subtract 29\n50. add 16\n51. subtract 23\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "27",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0070",
+"idx": 900070,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 12\nPUSH 8\nPUSH 18\nDUP\nSUB\nPUSH 3\nMAX\nDUP\nMAX\nPUSH 16\nPUSH 7\nDUP\nPUSH 9\nPUSH 14\nMAX\nPUSH 12\nPUSH 15\nMUL\nPUSH 8\nPUSH 13\nDUP\nMAX\nDUP\nPUSH 12\nPUSH 13\nSWAP\nMUL\nPUSH 16\nPUSH 6\nPUSH 1\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "460",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0071",
+"idx": 900071,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before F; B before C; B before D; B before E; C before D; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "6",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0072",
+"idx": 900072,
+"user": "Start with x = 104. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. subtract 24\n2. cube then add 18\n3. multiply by 12\n4. cube then add 27\n5. subtract 6\n6. cube then add 17\n7. cube then add 7\n8. cube then add 11\n9. subtract 16\n10. square\n11. multiply by 17\n12. cube then add 24\n13. square\n14. subtract 15\n15. subtract 13\n16. square\n17. subtract 26\n18. subtract 13\n19. square\n20. subtract 24\n21. cube then add 8\n22. subtract 2\n23. add 3\n24. cube then add 28\n25. subtract 17\n26. multiply by 6\n27. cube then add 3\n28. add 7\n29. subtract 4\n30. subtract 5\n31. cube then add 21\n32. cube then add 13\n33. subtract 10\n34. subtract 26\n35. cube then add 7\n36. add 14\n37. multiply by 23\n38. add 26\n39. cube then add 4\n40. subtract 7\n41. cube then add 5\n42. cube then add 8\n43. subtract 15\n44. multiply by 21\n45. square\n46. add 24\n47. cube then add 26\n48. subtract 21\n49. subtract 11\n50. add 20\n51. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "88",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0073",
+"idx": 900073,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 8\nPUSH 9\nPUSH 19\nPUSH 16\nMAX\nMAX\nPUSH 5\nPUSH 6\nSWAP\nPUSH 13\nADD\nPUSH 14\nMAX\nMAX\nDUP\nMUL\nMAX\nSWAP\nPUSH 11\nADD\nSWAP\nPUSH 8\nPUSH 2\nMAX\nSUB\nPUSH 3\nPUSH 16\nPUSH 3\nPUSH 12\nADD\nPUSH 14\nPUSH 11\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "394",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0074",
+"idx": 900074,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before F; B before C; C before D; D before E; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "1",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0075",
+"idx": 900075,
+"user": "Start with x = 97. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. cube then add 29\n2. subtract 28\n3. subtract 27\n4. subtract 5\n5. cube then add 10\n6. add 5\n7. cube then add 21\n8. square\n9. cube then add 19\n10. subtract 21\n11. subtract 24\n12. multiply by 28\n13. multiply by 26\n14. cube then add 22\n15. square\n16. add 14\n17. multiply by 2\n18. multiply by 2\n19. cube then add 5\n20. cube then add 12\n21. cube then add 6\n22. cube then add 25\n23. multiply by 7\n24. multiply by 2\n25. square\n26. multiply by 6\n27. subtract 17\n28. multiply by 29\n29. cube then add 29\n30. cube then add 22\n31. subtract 17\n32. subtract 17\n33. cube then add 12\n34. multiply by 15\n35. square\n36. square\n37. subtract 21\n38. cube then add 20\n39. multiply by 17\n40. multiply by 26\n41. multiply by 9\n42. multiply by 8\n43. multiply by 17\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "95",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0076",
+"idx": 900076,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 19\nPUSH 15\nADD\nPUSH 11\nPUSH 18\nPUSH 9\nDUP\nPUSH 4\nDUP\nMAX\nSUB\nPUSH 10\nMUL\nPUSH 8\nMUL\nPUSH 14\nSWAP\nDUP\nPUSH 10\nPUSH 9\nSWAP\nSUB\nSUB\nPUSH 10\nPUSH 7\nADD\nMAX\nSWAP\nPUSH 12\nMAX\nSWAP\nPUSH 18\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "905",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0077",
+"idx": 900077,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): B before C; B before E; B before G; C before D; C before E; C before G; D before F; D before G; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "35",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0078",
+"idx": 900078,
+"user": "Start with x = 106. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. square\n2. cube then add 14\n3. subtract 5\n4. square\n5. subtract 8\n6. square\n7. cube then add 13\n8. cube then add 3\n9. cube then add 6\n10. multiply by 12\n11. subtract 2\n12. add 25\n13. subtract 20\n14. add 28\n15. subtract 8\n16. multiply by 26\n17. multiply by 6\n18. square\n19. multiply by 16\n20. multiply by 9\n21. cube then add 23\n22. cube then add 10\n23. square\n24. cube then add 28\n25. multiply by 22\n26. subtract 26\n27. square\n28. square\n29. square\n30. square\n31. subtract 24\n32. subtract 18\n33. multiply by 28\n34. multiply by 6\n35. subtract 4\n36. cube then add 27\n37. square\n38. square\n39. cube then add 28\n40. subtract 16\n41. add 17\n42. subtract 3\n43. square\n44. square\n45. square\n46. square\n47. multiply by 13\n48. subtract 23\n49. subtract 2\n50. cube then add 2\n51. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "14",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0079",
+"idx": 900079,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 5\nPUSH 5\nPUSH 2\nPUSH 17\nPUSH 10\nPUSH 13\nMAX\nSUB\nPUSH 11\nSUB\nSWAP\nADD\nPUSH 12\nSWAP\nSUB\nPUSH 17\nPUSH 9\nPUSH 13\nPUSH 19\nPUSH 18\nSUB\nPUSH 18\nPUSH 17\nSUB\nMUL\nPUSH 15\nPUSH 1\nMUL\nADD\nDUP\nMAX\nMUL\nPUSH 10\nSWAP\nPUSH 11\nDUP\nSUB\nADD\nPUSH 14\nPUSH 1\nMUL\nADD\nPUSH 1\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "286",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0080",
+"idx": 900080,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; B before C; B before E; B before F; C before E; D before E; D before G; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "19",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0081",
+"idx": 900081,
+"user": "Start with x = 2. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. multiply by 25\n2. square\n3. cube then add 29\n4. multiply by 17\n5. cube then add 25\n6. add 3\n7. square\n8. add 28\n9. multiply by 23\n10. subtract 27\n11. add 19\n12. square\n13. square\n14. subtract 9\n15. add 21\n16. cube then add 27\n17. cube then add 11\n18. cube then add 16\n19. square\n20. subtract 20\n21. square\n22. add 15\n23. cube then add 22\n24. multiply by 22\n25. subtract 13\n26. add 15\n27. square\n28. subtract 8\n29. subtract 26\n30. square\n31. cube then add 29\n32. add 4\n33. subtract 27\n34. add 22\n35. square\n36. subtract 2\n37. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "37",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0082",
+"idx": 900082,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 18\nPUSH 3\nSUB\nPUSH 17\nADD\nPUSH 5\nPUSH 4\nPUSH 10\nPUSH 2\nMUL\nPUSH 9\nPUSH 12\nPUSH 10\nPUSH 14\nMAX\nMUL\nSUB\nDUP\nSUB\nMAX\nSUB\nPUSH 4\nSWAP\nPUSH 6\nPUSH 8\nPUSH 19\nADD\nSWAP\nSUB\nPUSH 13\nPUSH 6\nMUL\nPUSH 19\nSWAP\nMUL\nPUSH 11\nMAX\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "534",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0083",
+"idx": 900083,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before E; B before D; B before E; B before F; C before D; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "3",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0084",
+"idx": 900084,
+"user": "Start with x = 6. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. square\n2. add 8\n3. multiply by 18\n4. add 24\n5. add 10\n6. subtract 19\n7. square\n8. cube then add 7\n9. square\n10. subtract 21\n11. cube then add 10\n12. add 10\n13. cube then add 14\n14. multiply by 25\n15. square\n16. subtract 5\n17. multiply by 19\n18. multiply by 27\n19. cube then add 3\n20. subtract 15\n21. square\n22. add 8\n23. add 22\n24. cube then add 16\n25. multiply by 29\n26. subtract 18\n27. multiply by 10\n28. multiply by 16\n29. add 11\n30. subtract 14\n31. cube then add 6\n32. square\n33. cube then add 12\n34. multiply by 24\n35. subtract 15\n36. multiply by 22\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "79",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0085",
+"idx": 900085,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 11\nPUSH 5\nADD\nPUSH 17\nPUSH 5\nPUSH 5\nPUSH 6\nPUSH 15\nPUSH 7\nMAX\nADD\nPUSH 9\nMAX\nMUL\nMUL\nPUSH 11\nMUL\nPUSH 14\nPUSH 17\nSUB\nADD\nADD\nSWAP\nMUL\nPUSH 10\nPUSH 18\nADD\nDUP\nMUL\nPUSH 16\nSWAP\nMAX\nADD\nPUSH 8\nDUP\nPUSH 17\nPUSH 16\nSUB\nSUB\nPUSH 2\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "425",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0086",
+"idx": 900086,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before E; A before F; B before E; C before D; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "9",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0087",
+"idx": 900087,
+"user": "Start with x = 16. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. cube then add 24\n2. square\n3. square\n4. subtract 6\n5. cube then add 28\n6. cube then add 7\n7. multiply by 24\n8. square\n9. square\n10. square\n11. cube then add 4\n12. square\n13. multiply by 20\n14. add 29\n15. cube then add 8\n16. subtract 10\n17. add 6\n18. multiply by 17\n19. multiply by 23\n20. square\n21. add 7\n22. square\n23. multiply by 25\n24. cube then add 24\n25. cube then add 3\n26. square\n27. subtract 22\n28. add 13\n29. subtract 2\n30. add 11\n31. square\n32. square\n33. square\n34. square\n35. cube then add 21\n36. subtract 16\n37. cube then add 27\n38. cube then add 23\n39. cube then add 23\n40. cube then add 8\n41. square\n42. cube then add 22\n43. cube then add 24\n44. multiply by 19\n45. add 11\n46. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "14",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0088",
+"idx": 900088,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 5\nPUSH 17\nDUP\nSUB\nSWAP\nPUSH 11\nADD\nPUSH 10\nPUSH 13\nPUSH 8\nADD\nPUSH 15\nPUSH 16\nPUSH 18\nPUSH 12\nPUSH 10\nPUSH 1\nSUB\nPUSH 12\nADD\nPUSH 4\nSWAP\nSWAP\nSUB\nDUP\nMUL\nPUSH 7\nMAX\nPUSH 15\nPUSH 13\nMUL\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "592",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0089",
+"idx": 900089,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before F; B before C; C before D; C before E; C before F; D before F; D before G; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "14",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0090",
+"idx": 900090,
+"user": "Start with x = 42. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. add 13\n2. cube then add 21\n3. add 26\n4. subtract 22\n5. cube then add 20\n6. add 8\n7. subtract 5\n8. cube then add 27\n9. square\n10. square\n11. multiply by 18\n12. square\n13. square\n14. square\n15. add 22\n16. multiply by 24\n17. subtract 13\n18. subtract 27\n19. subtract 29\n20. square\n21. multiply by 17\n22. subtract 26\n23. subtract 8\n24. subtract 26\n25. square\n26. subtract 8\n27. square\n28. add 20\n29. square\n30. cube then add 27\n31. add 10\n32. subtract 23\n33. subtract 9\n34. square\n35. multiply by 24\n36. multiply by 11\n37. square\n38. square\n39. add 9\n40. square\n41. subtract 15\n42. subtract 13\n43. multiply by 8\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "5",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0091",
+"idx": 900091,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 9\nPUSH 6\nSWAP\nMAX\nPUSH 5\nPUSH 8\nPUSH 18\nMUL\nMAX\nADD\nPUSH 16\nMAX\nPUSH 5\nSUB\nPUSH 13\nPUSH 2\nADD\nPUSH 6\nPUSH 19\nMAX\nMUL\nADD\nPUSH 9\nMUL\nPUSH 16\nSWAP\nDUP\nPUSH 11\nPUSH 5\nADD\nMAX\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "810",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0092",
+"idx": 900092,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before E; B before C; B before D; B before F; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "11",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0093",
+"idx": 900093,
+"user": "Start with x = 21. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. cube then add 27\n2. subtract 3\n3. cube then add 14\n4. add 8\n5. cube then add 13\n6. square\n7. cube then add 20\n8. cube then add 16\n9. add 22\n10. square\n11. cube then add 11\n12. add 26\n13. add 22\n14. multiply by 27\n15. square\n16. subtract 2\n17. cube then add 24\n18. multiply by 28\n19. add 22\n20. add 22\n21. cube then add 20\n22. multiply by 27\n23. cube then add 28\n24. square\n25. multiply by 2\n26. subtract 22\n27. multiply by 22\n28. cube then add 27\n29. cube then add 12\n30. add 21\n31. cube then add 21\n32. multiply by 23\n33. multiply by 7\n34. subtract 15\n35. multiply by 3\n36. multiply by 6\n37. multiply by 29\n38. multiply by 4\n39. cube then add 8\n40. add 9\n41. multiply by 14\n42. add 3\n43. square\n44. add 2\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "38",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0094",
+"idx": 900094,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 4\nPUSH 15\nPUSH 10\nPUSH 18\nPUSH 19\nMAX\nADD\nMAX\nMAX\nPUSH 6\nSUB\nPUSH 12\nADD\nPUSH 4\nPUSH 8\nPUSH 7\nMUL\nMUL\nPUSH 2\nADD\nSWAP\nMUL\nPUSH 11\nPUSH 7\nMUL\nDUP\nSWAP\nPUSH 1\nDUP\nSUB\nMAX\nSUB\nPUSH 16\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "926",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0095",
+"idx": 900095,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before E; B before C; B before E; C before D; C before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "5",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0096",
+"idx": 900096,
+"user": "Start with x = 27. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. square\n2. cube then add 19\n3. add 4\n4. multiply by 27\n5. square\n6. square\n7. subtract 18\n8. multiply by 29\n9. cube then add 22\n10. square\n11. multiply by 26\n12. square\n13. cube then add 28\n14. square\n15. square\n16. add 2\n17. square\n18. subtract 7\n19. subtract 20\n20. multiply by 2\n21. add 14\n22. cube then add 20\n23. multiply by 26\n24. square\n25. square\n26. subtract 10\n27. multiply by 14\n28. cube then add 8\n29. add 20\n30. cube then add 16\n31. add 2\n32. add 23\n33. add 2\n34. cube then add 17\n35. cube then add 19\n36. add 5\n37. cube then add 16\n38. add 8\n39. subtract 4\n40. cube then add 26\n41. subtract 6\n42. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "106",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0097",
+"idx": 900097,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 16\nSUB\nPUSH 12\nSUB\nPUSH 4\nPUSH 1\nSWAP\nSWAP\nPUSH 18\nPUSH 8\nADD\nPUSH 8\nDUP\nPUSH 13\nPUSH 2\nADD\nPUSH 17\nADD\nPUSH 1\nADD\nMUL\nDUP\nADD\nPUSH 16\nMUL\nSUB\nPUSH 5\nMAX\nPUSH 8\nSWAP\nPUSH 7\nPUSH 17\nMAX\nPUSH 3\nMAX\nSWAP\nPUSH 14\nSUB\nSUB\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "43",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0098",
+"idx": 900098,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before D; A before F; B before E; C before E; C before F; D before E; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "12",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0099",
+"idx": 900099,
+"user": "Start with x = 72. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. multiply by 14\n2. cube then add 9\n3. subtract 26\n4. subtract 21\n5. add 26\n6. square\n7. subtract 5\n8. add 4\n9. subtract 22\n10. multiply by 28\n11. add 8\n12. subtract 19\n13. add 28\n14. multiply by 22\n15. subtract 10\n16. subtract 4\n17. cube then add 5\n18. subtract 25\n19. add 3\n20. add 27\n21. add 21\n22. add 19\n23. cube then add 12\n24. cube then add 6\n25. cube then add 28\n26. cube then add 20\n27. subtract 10\n28. cube then add 19\n29. subtract 19\n30. square\n31. subtract 15\n32. subtract 12\n33. multiply by 4\n34. add 17\n35. square\n36. subtract 24\n37. multiply by 26\n38. cube then add 14\n39. square\n40. square\n41. add 13\n42. cube then add 9\n43. add 12\n44. subtract 18\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "92",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0100",
+"idx": 900100,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 14\nPUSH 6\nPUSH 15\nSUB\nPUSH 2\nPUSH 4\nMUL\nDUP\nPUSH 12\nPUSH 5\nPUSH 13\nSUB\nDUP\nSUB\nMAX\nADD\nDUP\nPUSH 19\nMAX\nSUB\nMUL\nSWAP\nPUSH 10\nPUSH 8\nPUSH 11\nSWAP\nMAX\nPUSH 4\nMAX\nMAX\nADD\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "16",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0101",
+"idx": 900101,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; B before C; B before E; B before G; C before E; C before G; D before E; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "35",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0102",
+"idx": 900102,
+"user": "Start with x = 83. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. square\n2. cube then add 26\n3. cube then add 21\n4. cube then add 14\n5. add 16\n6. cube then add 26\n7. add 28\n8. add 20\n9. add 26\n10. multiply by 27\n11. add 27\n12. multiply by 27\n13. cube then add 17\n14. square\n15. cube then add 17\n16. subtract 5\n17. cube then add 21\n18. cube then add 6\n19. square\n20. cube then add 13\n21. square\n22. square\n23. square\n24. subtract 24\n25. subtract 11\n26. add 27\n27. square\n28. subtract 25\n29. add 6\n30. multiply by 24\n31. add 24\n32. square\n33. cube then add 18\n34. subtract 11\n35. square\n36. multiply by 17\n37. subtract 9\n38. multiply by 22\n39. multiply by 9\n40. add 12\n41. multiply by 24\n42. add 9\n43. square\n44. subtract 26\n45. subtract 25\n46. multiply by 6\n47. multiply by 22\n48. square\n49. multiply by 28\n50. multiply by 26\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "81",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0103",
+"idx": 900103,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 7\nPUSH 5\nPUSH 17\nSUB\nDUP\nSUB\nPUSH 3\nMUL\nMUL\nPUSH 5\nSWAP\nPUSH 2\nPUSH 3\nMUL\nSUB\nPUSH 13\nADD\nPUSH 2\nPUSH 11\nPUSH 12\nPUSH 13\nADD\nDUP\nSUB\nADD\nPUSH 4\nADD\nPUSH 3\nDUP\nPUSH 15\nSWAP\nPUSH 13\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "63",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0104",
+"idx": 900104,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): B before C; B before D; B before E; B before F; C before D; C before E; C before F; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "18",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0105",
+"idx": 900105,
+"user": "Start with x = 29. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. add 3\n2. add 21\n3. multiply by 23\n4. cube then add 15\n5. cube then add 3\n6. add 29\n7. subtract 29\n8. multiply by 17\n9. cube then add 29\n10. square\n11. subtract 5\n12. cube then add 9\n13. add 26\n14. square\n15. square\n16. square\n17. square\n18. subtract 6\n19. add 10\n20. cube then add 6\n21. square\n22. multiply by 12\n23. square\n24. add 29\n25. subtract 29\n26. add 25\n27. cube then add 9\n28. add 10\n29. subtract 9\n30. cube then add 22\n31. cube then add 7\n32. add 12\n33. add 12\n34. add 8\n35. subtract 22\n36. square\n37. square\n38. subtract 24\n39. multiply by 6\n40. cube then add 8\n41. square\n42. cube then add 24\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "11",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0106",
+"idx": 900106,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 3\nPUSH 10\nPUSH 16\nPUSH 17\nPUSH 12\nPUSH 7\nPUSH 16\nMUL\nADD\nPUSH 8\nPUSH 5\nPUSH 7\nPUSH 8\nMAX\nDUP\nDUP\nPUSH 6\nMAX\nPUSH 19\nPUSH 11\nSUB\nSWAP\nPUSH 14\nSWAP\nSWAP\nDUP\nDUP\nPUSH 17\nADD\nDUP\nSWAP\nSUB\nPUSH 7\nMAX\nDUP\nDUP\nPUSH 16\nSUB\nPUSH 13\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "261",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0107",
+"idx": 900107,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before F; B before E; C before E; C before F; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "11",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0108",
+"idx": 900108,
+"user": "Start with x = 33. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. add 23\n2. subtract 2\n3. subtract 26\n4. multiply by 9\n5. cube then add 6\n6. square\n7. subtract 9\n8. multiply by 8\n9. square\n10. cube then add 23\n11. cube then add 27\n12. multiply by 24\n13. cube then add 18\n14. subtract 16\n15. subtract 29\n16. cube then add 22\n17. add 20\n18. cube then add 14\n19. multiply by 23\n20. add 27\n21. add 26\n22. multiply by 20\n23. add 14\n24. subtract 15\n25. subtract 19\n26. multiply by 23\n27. add 23\n28. square\n29. square\n30. square\n31. cube then add 21\n32. subtract 28\n33. multiply by 19\n34. square\n35. multiply by 25\n36. multiply by 23\n37. multiply by 13\n38. square\n39. multiply by 12\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "37",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0109",
+"idx": 900109,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 13\nMUL\nPUSH 4\nSWAP\nPUSH 11\nMAX\nADD\nPUSH 3\nMAX\nPUSH 1\nMUL\nPUSH 11\nMUL\nPUSH 16\nPUSH 3\nPUSH 7\nSWAP\nDUP\nADD\nPUSH 15\nPUSH 16\nDUP\nSUB\nSWAP\nPUSH 1\nPUSH 2\nDUP\nDUP\nMAX\nSWAP\nDUP\nPUSH 8\nPUSH 4\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "965",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0110",
+"idx": 900110,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before F; B before C; B before E; C before E; D before E; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "14",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0111",
+"idx": 900111,
+"user": "Start with x = 62. After each step below, reduce the value modulo 97 (keep it in 0..96). Apply the steps in order, one by one, checking each.\n1. subtract 21\n2. multiply by 6\n3. cube then add 4\n4. subtract 5\n5. square\n6. square\n7. add 28\n8. cube then add 12\n9. square\n10. subtract 14\n11. square\n12. multiply by 15\n13. multiply by 2\n14. add 26\n15. add 13\n16. multiply by 25\n17. add 5\n18. cube then add 17\n19. subtract 6\n20. add 4\n21. add 13\n22. subtract 12\n23. subtract 17\n24. subtract 21\n25. square\n26. cube then add 11\n27. multiply by 11\n28. subtract 4\n29. square\n30. add 29\n31. add 27\n32. add 17\n33. cube then add 25\n34. subtract 19\n35. multiply by 11\n36. cube then add 18\n37. add 12\n38. multiply by 17\n39. cube then add 11\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "30",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0112",
+"idx": 900112,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 1\nPUSH 19\nSUB\nPUSH 12\nMUL\nPUSH 13\nMUL\nPUSH 12\nMUL\nPUSH 11\nSUB\nPUSH 1\nADD\nPUSH 16\nPUSH 18\nSWAP\nADD\nPUSH 10\nPUSH 19\nPUSH 13\nPUSH 9\nSUB\nMUL\nSUB\nADD\nSWAP\nMUL\nPUSH 4\nADD\nPUSH 10\nDUP\nPUSH 2\nPUSH 18\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "636",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0113",
+"idx": 900113,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before F; A before G; B before D; B before E; C before D; C before F; E before F; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "15",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0114",
+"idx": 900114,
+"user": "Start with x = 77. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. multiply by 21\n2. subtract 24\n3. cube then add 5\n4. cube then add 8\n5. cube then add 25\n6. subtract 21\n7. cube then add 18\n8. multiply by 28\n9. square\n10. add 24\n11. multiply by 15\n12. subtract 14\n13. multiply by 19\n14. cube then add 25\n15. subtract 25\n16. square\n17. multiply by 22\n18. add 6\n19. cube then add 9\n20. subtract 15\n21. subtract 14\n22. add 22\n23. add 10\n24. multiply by 8\n25. cube then add 14\n26. subtract 6\n27. square\n28. subtract 21\n29. cube then add 17\n30. multiply by 7\n31. multiply by 5\n32. multiply by 20\n33. subtract 26\n34. multiply by 11\n35. multiply by 9\n36. subtract 18\n37. subtract 20\n38. square\n39. subtract 26\n40. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "27",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0115",
+"idx": 900115,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 13\nPUSH 14\nPUSH 3\nSUB\nPUSH 1\nMUL\nPUSH 7\nDUP\nPUSH 15\nPUSH 16\nMUL\nADD\nSWAP\nADD\nMAX\nMUL\nPUSH 17\nMUL\nPUSH 15\nSUB\nPUSH 3\nPUSH 6\nSWAP\nADD\nDUP\nADD\nSWAP\nSWAP\nPUSH 19\nMAX\nPUSH 16\nDUP\nSWAP\nPUSH 7\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "177",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0116",
+"idx": 900116,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before F; B before D; B before E; C before D; C before F; D before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "10",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0117",
+"idx": 900117,
+"user": "Start with x = 33. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 23\n2. add 6\n3. cube then add 8\n4. subtract 27\n5. subtract 7\n6. cube then add 18\n7. subtract 3\n8. add 19\n9. subtract 22\n10. add 20\n11. subtract 25\n12. cube then add 29\n13. cube then add 12\n14. multiply by 7\n15. cube then add 14\n16. cube then add 7\n17. add 25\n18. subtract 22\n19. multiply by 29\n20. subtract 9\n21. square\n22. square\n23. cube then add 25\n24. add 22\n25. square\n26. multiply by 3\n27. multiply by 21\n28. cube then add 9\n29. cube then add 10\n30. subtract 18\n31. subtract 28\n32. add 18\n33. add 6\n34. square\n35. cube then add 17\n36. subtract 19\n37. cube then add 14\n38. cube then add 25\n39. add 26\n40. cube then add 17\n41. cube then add 20\n42. add 18\n43. add 14\n44. subtract 7\n45. square\n46. square\n47. square\n48. multiply by 27\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "42",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0118",
+"idx": 900118,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 18\nPUSH 13\nPUSH 6\nDUP\nDUP\nADD\nMUL\nPUSH 4\nADD\nADD\nPUSH 9\nDUP\nMUL\nPUSH 7\nPUSH 16\nPUSH 16\nPUSH 8\nPUSH 3\nMUL\nSWAP\nSWAP\nPUSH 8\nPUSH 12\nSUB\nADD\nPUSH 5\nPUSH 11\nPUSH 17\nPUSH 16\nMUL\nPUSH 8\nSWAP\nSUB\nPUSH 17\nPUSH 15\nSUB\nPUSH 8\nMAX\nPUSH 3\nMUL\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "23",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0119",
+"idx": 900119,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before D; B before C; C before G; D before F; E before F; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "26",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0120",
+"idx": 900120,
+"user": "Start with x = 6. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. cube then add 3\n2. multiply by 19\n3. multiply by 7\n4. add 18\n5. multiply by 20\n6. square\n7. multiply by 16\n8. multiply by 27\n9. square\n10. square\n11. subtract 26\n12. add 20\n13. square\n14. square\n15. add 25\n16. cube then add 6\n17. square\n18. cube then add 17\n19. add 3\n20. cube then add 25\n21. subtract 11\n22. cube then add 12\n23. cube then add 12\n24. square\n25. subtract 23\n26. subtract 11\n27. add 12\n28. cube then add 4\n29. multiply by 22\n30. subtract 25\n31. square\n32. subtract 26\n33. multiply by 24\n34. square\n35. subtract 6\n36. square\n37. add 20\n38. subtract 18\n39. subtract 13\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "105",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0121",
+"idx": 900121,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 19\nPUSH 17\nPUSH 1\nDUP\nADD\nDUP\nMAX\nPUSH 17\nDUP\nMUL\nMAX\nPUSH 16\nPUSH 1\nADD\nPUSH 15\nDUP\nDUP\nPUSH 8\nPUSH 15\nPUSH 2\nMUL\nSUB\nMUL\nPUSH 17\nPUSH 19\nPUSH 5\nPUSH 8\nDUP\nPUSH 12\nMAX\nMAX\nADD\nPUSH 8\nSUB\nADD\nSUB\nPUSH 15\nMUL\nPUSH 18\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "901",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0122",
+"idx": 900122,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before D; A before E; A before F; B before C; B before D; C before D; C before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "9",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0123",
+"idx": 900123,
+"user": "Start with x = 31. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. add 13\n2. subtract 3\n3. cube then add 13\n4. add 10\n5. subtract 3\n6. cube then add 22\n7. square\n8. square\n9. cube then add 9\n10. multiply by 17\n11. add 27\n12. cube then add 3\n13. cube then add 15\n14. subtract 15\n15. subtract 29\n16. multiply by 9\n17. cube then add 15\n18. cube then add 12\n19. add 15\n20. square\n21. subtract 2\n22. multiply by 27\n23. multiply by 14\n24. cube then add 16\n25. multiply by 12\n26. subtract 25\n27. subtract 2\n28. square\n29. square\n30. square\n31. subtract 13\n32. multiply by 16\n33. multiply by 24\n34. subtract 19\n35. add 7\n36. multiply by 25\n37. multiply by 8\n38. add 4\n39. multiply by 9\n40. square\n41. add 3\n42. multiply by 5\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "33",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0124",
+"idx": 900124,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 17\nPUSH 13\nDUP\nPUSH 8\nPUSH 10\nADD\nPUSH 18\nPUSH 18\nPUSH 13\nMUL\nADD\nPUSH 8\nPUSH 5\nADD\nSWAP\nMUL\nPUSH 4\nPUSH 14\nSUB\nPUSH 9\nSUB\nMUL\nMAX\nADD\nMUL\nPUSH 13\nSWAP\nADD\nPUSH 16\nSUB\nMUL\nPUSH 18\nADD\nPUSH 11\nPUSH 7\nADD\nSUB\nPUSH 9\nDUP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "818",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0125",
+"idx": 900125,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before G; B before F; C before D; C before E; D before E; D before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "25",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0126",
+"idx": 900126,
+"user": "Start with x = 94. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. cube then add 29\n2. multiply by 7\n3. square\n4. cube then add 19\n5. square\n6. multiply by 18\n7. multiply by 12\n8. square\n9. subtract 2\n10. square\n11. square\n12. cube then add 24\n13. cube then add 20\n14. subtract 20\n15. cube then add 15\n16. square\n17. add 15\n18. add 9\n19. cube then add 19\n20. cube then add 7\n21. square\n22. cube then add 10\n23. cube then add 19\n24. add 8\n25. multiply by 29\n26. add 11\n27. square\n28. cube then add 4\n29. add 24\n30. square\n31. add 9\n32. subtract 28\n33. cube then add 5\n34. add 15\n35. multiply by 13\n36. subtract 4\n37. add 26\n38. square\n39. cube then add 6\n40. multiply by 27\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "1",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0127",
+"idx": 900127,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 14\nPUSH 13\nPUSH 8\nADD\nPUSH 18\nADD\nPUSH 19\nMAX\nSWAP\nPUSH 7\nPUSH 15\nSWAP\nADD\nPUSH 19\nMAX\nMUL\nPUSH 12\nPUSH 19\nSWAP\nMAX\nSWAP\nSUB\nPUSH 15\nPUSH 1\nPUSH 15\nPUSH 10\nMAX\nADD\nDUP\nPUSH 12\nPUSH 19\nSUB\nPUSH 15\nMAX\nPUSH 17\nPUSH 13\nMUL\nADD\nPUSH 19\nMAX\nADD\nPUSH 19\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "52",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0128",
+"idx": 900128,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before D; C before D; C before E; C before F; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "5",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0129",
+"idx": 900129,
+"user": "Start with x = 84. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 10\n2. add 26\n3. subtract 12\n4. add 10\n5. add 26\n6. square\n7. square\n8. add 22\n9. multiply by 28\n10. subtract 4\n11. cube then add 3\n12. subtract 6\n13. multiply by 17\n14. add 11\n15. add 3\n16. multiply by 6\n17. square\n18. square\n19. multiply by 26\n20. multiply by 21\n21. cube then add 25\n22. square\n23. square\n24. subtract 12\n25. multiply by 7\n26. square\n27. cube then add 20\n28. square\n29. square\n30. multiply by 6\n31. square\n32. square\n33. add 28\n34. subtract 10\n35. square\n36. square\n37. cube then add 27\n38. multiply by 22\n39. cube then add 2\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "3",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0130",
+"idx": 900130,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 5\nPUSH 4\nMAX\nPUSH 8\nSWAP\nADD\nPUSH 4\nPUSH 19\nPUSH 16\nADD\nPUSH 10\nDUP\nSWAP\nPUSH 9\nPUSH 6\nPUSH 19\nMUL\nMAX\nPUSH 11\nPUSH 18\nPUSH 19\nSWAP\nPUSH 3\nPUSH 11\nMAX\nPUSH 13\nADD\nMAX\nPUSH 17\nMAX\nPUSH 5\nMUL\nDUP\nADD\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "456",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0131",
+"idx": 900131,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before D; A before F; B before D; B before E; C before D; C before F; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "35",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0132",
+"idx": 900132,
+"user": "Start with x = 44. After each step below, reduce the value modulo 107 (keep it in 0..106). Apply the steps in order, one by one, checking each.\n1. multiply by 27\n2. square\n3. multiply by 3\n4. cube then add 26\n5. add 24\n6. square\n7. add 28\n8. square\n9. add 27\n10. multiply by 10\n11. square\n12. cube then add 29\n13. cube then add 24\n14. square\n15. square\n16. cube then add 7\n17. subtract 7\n18. square\n19. add 11\n20. cube then add 14\n21. subtract 8\n22. multiply by 9\n23. square\n24. subtract 3\n25. multiply by 20\n26. square\n27. subtract 4\n28. square\n29. add 14\n30. subtract 8\n31. add 6\n32. add 10\n33. square\n34. add 13\n35. multiply by 14\n36. subtract 27\n37. multiply by 9\n38. square\n39. add 21\n40. square\n41. add 19\n42. add 21\n43. cube then add 28\n44. cube then add 24\n45. multiply by 29\n46. square\n47. multiply by 12\n48. multiply by 7\n49. subtract 8\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "101",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0133",
+"idx": 900133,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 4\nPUSH 4\nSWAP\nPUSH 3\nMAX\nMUL\nPUSH 19\nMAX\nPUSH 7\nPUSH 10\nMUL\nDUP\nDUP\nSWAP\nMAX\nPUSH 1\nSWAP\nSWAP\nSWAP\nPUSH 16\nPUSH 11\nMUL\nPUSH 15\nADD\nMAX\nPUSH 18\nPUSH 9\nPUSH 9\nSWAP\nMAX\nSUB\nADD\nSWAP\nADD\nSWAP\nPUSH 5\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "295",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0134",
+"idx": 900134,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before G; B before D; B before E; B before G; C before E; C before F; D before E; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "28",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0135",
+"idx": 900135,
+"user": "Start with x = 29. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. subtract 14\n2. subtract 24\n3. add 11\n4. cube then add 17\n5. square\n6. square\n7. multiply by 27\n8. cube then add 2\n9. multiply by 23\n10. subtract 10\n11. add 16\n12. add 15\n13. multiply by 28\n14. square\n15. cube then add 5\n16. multiply by 22\n17. cube then add 14\n18. multiply by 15\n19. cube then add 11\n20. add 26\n21. cube then add 10\n22. square\n23. cube then add 24\n24. add 29\n25. multiply by 23\n26. subtract 29\n27. add 3\n28. cube then add 27\n29. square\n30. cube then add 28\n31. subtract 11\n32. add 27\n33. square\n34. multiply by 25\n35. multiply by 4\n36. multiply by 16\n37. square\n38. square\n39. square\n40. multiply by 15\n41. add 23\n42. cube then add 26\n43. add 25\n44. multiply by 26\n45. cube then add 7\n46. cube then add 13\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "92",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0136",
+"idx": 900136,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 18\nPUSH 2\nDUP\nDUP\nPUSH 3\nPUSH 11\nMUL\nMUL\nPUSH 1\nADD\nSWAP\nADD\nSWAP\nPUSH 12\nDUP\nADD\nPUSH 13\nSUB\nMUL\nPUSH 5\nPUSH 9\nPUSH 15\nPUSH 19\nADD\nSWAP\nPUSH 8\nPUSH 13\nPUSH 3\nDUP\nDUP\nPUSH 18\nPUSH 14\nADD\nSUB\nADD\nPUSH 7\nPUSH 14\nPUSH 10\nMUL\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "302",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0137",
+"idx": 900137,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before E; B before C; B before F; C before D; C before E; C before G; D before E. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "33",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0138",
+"idx": 900138,
+"user": "Start with x = 64. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. cube then add 22\n2. square\n3. subtract 27\n4. add 22\n5. cube then add 24\n6. cube then add 29\n7. add 20\n8. multiply by 3\n9. cube then add 4\n10. subtract 7\n11. multiply by 5\n12. subtract 10\n13. subtract 17\n14. cube then add 26\n15. subtract 28\n16. add 2\n17. add 14\n18. square\n19. subtract 16\n20. add 14\n21. multiply by 5\n22. cube then add 9\n23. cube then add 2\n24. square\n25. cube then add 19\n26. add 5\n27. multiply by 5\n28. subtract 12\n29. subtract 11\n30. square\n31. cube then add 29\n32. subtract 20\n33. subtract 22\n34. multiply by 2\n35. add 18\n36. subtract 8\n37. add 27\n38. add 22\n39. multiply by 23\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "63",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0139",
+"idx": 900139,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 6\nPUSH 9\nMAX\nPUSH 18\nDUP\nPUSH 6\nSWAP\nPUSH 14\nPUSH 6\nMAX\nPUSH 18\nSUB\nSUB\nMAX\nADD\nPUSH 18\nDUP\nMAX\nPUSH 15\nPUSH 16\nPUSH 7\nSUB\nDUP\nSWAP\nMAX\nPUSH 2\nPUSH 2\nSWAP\nMUL\nPUSH 12\nPUSH 15\nPUSH 18\nPUSH 2\nSWAP\nPUSH 1\nSUB\nPUSH 17\nMAX\nPUSH 13\nPUSH 18\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "172",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0140",
+"idx": 900140,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before D; B before C; B before F; C before D; C before F; C before G; D before E; E before F; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "6",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0141",
+"idx": 900141,
+"user": "Start with x = 60. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. multiply by 15\n2. cube then add 11\n3. square\n4. add 15\n5. subtract 20\n6. subtract 7\n7. multiply by 21\n8. cube then add 9\n9. add 23\n10. add 12\n11. add 6\n12. subtract 17\n13. subtract 4\n14. cube then add 14\n15. subtract 29\n16. square\n17. square\n18. cube then add 27\n19. square\n20. multiply by 9\n21. add 29\n22. subtract 11\n23. cube then add 19\n24. square\n25. multiply by 5\n26. multiply by 3\n27. cube then add 22\n28. subtract 19\n29. add 14\n30. square\n31. multiply by 4\n32. multiply by 9\n33. multiply by 9\n34. cube then add 27\n35. subtract 12\n36. cube then add 14\n37. multiply by 27\n38. cube then add 25\n39. square\n40. add 4\n41. subtract 26\n42. multiply by 19\n43. square\n44. multiply by 16\n45. cube then add 19\n46. square\n47. square\n48. add 15\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "68",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0142",
+"idx": 900142,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 4\nPUSH 15\nDUP\nSUB\nSUB\nPUSH 14\nPUSH 15\nSWAP\nPUSH 18\nPUSH 13\nPUSH 14\nSUB\nMUL\nPUSH 3\nADD\nMAX\nDUP\nPUSH 16\nSWAP\nMAX\nPUSH 9\nMUL\nPUSH 9\nPUSH 17\nSWAP\nMAX\nPUSH 15\nADD\nPUSH 15\nPUSH 1\nPUSH 1\nSWAP\nMAX\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "225",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0143",
+"idx": 900143,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before E; A before F; B before D; B before E; B before F; B before G; C before F; D before G; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "87",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0144",
+"idx": 900144,
+"user": "Start with x = 67. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. add 19\n2. add 29\n3. subtract 28\n4. add 15\n5. square\n6. square\n7. add 22\n8. add 12\n9. square\n10. square\n11. add 18\n12. cube then add 16\n13. cube then add 27\n14. multiply by 29\n15. cube then add 6\n16. cube then add 11\n17. square\n18. square\n19. subtract 3\n20. multiply by 7\n21. cube then add 29\n22. subtract 3\n23. cube then add 10\n24. cube then add 29\n25. multiply by 6\n26. square\n27. multiply by 13\n28. square\n29. cube then add 28\n30. add 9\n31. subtract 6\n32. square\n33. subtract 19\n34. subtract 25\n35. square\n36. square\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "99",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0145",
+"idx": 900145,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 8\nPUSH 11\nPUSH 1\nMUL\nPUSH 8\nPUSH 4\nPUSH 2\nMAX\nPUSH 5\nMUL\nADD\nDUP\nADD\nDUP\nPUSH 2\nPUSH 15\nSUB\nADD\nADD\nPUSH 9\nPUSH 10\nSWAP\nSWAP\nMUL\nSUB\nPUSH 2\nPUSH 11\nSUB\nPUSH 17\nMAX\nPUSH 14\nDUP\nMUL\nSUB\nSWAP\nPUSH 1\nPUSH 8\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "858",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0146",
+"idx": 900146,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before E; A before F; B before E; B before F; C before E; D before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "77",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0147",
+"idx": 900147,
+"user": "Start with x = 89. After each step below, reduce the value modulo 113 (keep it in 0..112). Apply the steps in order, one by one, checking each.\n1. multiply by 13\n2. subtract 10\n3. cube then add 28\n4. add 12\n5. multiply by 25\n6. add 23\n7. add 16\n8. square\n9. cube then add 13\n10. cube then add 17\n11. cube then add 27\n12. add 22\n13. add 14\n14. subtract 17\n15. square\n16. cube then add 29\n17. cube then add 12\n18. subtract 7\n19. square\n20. cube then add 4\n21. multiply by 15\n22. square\n23. multiply by 5\n24. subtract 15\n25. cube then add 10\n26. add 18\n27. cube then add 5\n28. subtract 6\n29. subtract 23\n30. add 26\n31. add 27\n32. add 29\n33. square\n34. add 10\n35. square\n36. subtract 25\n37. subtract 26\n38. subtract 12\n39. add 10\n40. multiply by 10\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "40",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0148",
+"idx": 900148,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 19\nPUSH 3\nPUSH 4\nSWAP\nADD\nPUSH 4\nPUSH 2\nPUSH 19\nMUL\nADD\nSUB\nMAX\nPUSH 19\nPUSH 12\nDUP\nMAX\nPUSH 9\nADD\nPUSH 1\nPUSH 17\nDUP\nSWAP\nPUSH 2\nPUSH 17\nPUSH 19\nPUSH 13\nPUSH 17\nMAX\nDUP\nPUSH 12\nPUSH 4\nPUSH 5\nPUSH 8\nMAX\nSUB\nPUSH 8\nDUP\nSUB\nPUSH 19\nMUL\nSWAP\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "174",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0149",
+"idx": 900149,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; A before D; A before G; B before F; C before F; C before G; D before G; E before F; E before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "100",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0150",
+"idx": 900150,
+"user": "Start with x = 27. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. subtract 10\n2. square\n3. add 19\n4. multiply by 17\n5. cube then add 12\n6. multiply by 9\n7. add 26\n8. cube then add 16\n9. subtract 7\n10. cube then add 17\n11. subtract 3\n12. square\n13. subtract 2\n14. subtract 29\n15. add 22\n16. multiply by 10\n17. cube then add 17\n18. cube then add 9\n19. cube then add 9\n20. add 28\n21. multiply by 20\n22. cube then add 7\n23. add 11\n24. cube then add 21\n25. subtract 28\n26. add 4\n27. square\n28. cube then add 18\n29. add 19\n30. cube then add 8\n31. add 19\n32. add 20\n33. subtract 14\n34. add 26\n35. cube then add 4\n36. multiply by 14\n37. subtract 22\n38. multiply by 19\n39. cube then add 9\n40. subtract 21\n41. subtract 5\n42. add 6\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "30",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0151",
+"idx": 900151,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 15\nPUSH 9\nMUL\nPUSH 7\nPUSH 8\nPUSH 9\nADD\nSWAP\nPUSH 16\nPUSH 14\nADD\nADD\nPUSH 1\nSUB\nMAX\nMAX\nPUSH 8\nPUSH 15\nPUSH 10\nMUL\nADD\nPUSH 5\nSWAP\nADD\nPUSH 16\nMUL\nPUSH 6\nADD\nPUSH 4\nPUSH 6\nDUP\nADD\nPUSH 19\nPUSH 9\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "793",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0152",
+"idx": 900152,
+"user": "7 tasks A, B, C, D, E, F, G must be ordered in a sequence. Constraints (X before Y): A before C; B before G; C before D; C before E; C before F; D before E; E before F; E before G; F before G. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "6",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0153",
+"idx": 900153,
+"user": "Start with x = 42. After each step below, reduce the value modulo 109 (keep it in 0..108). Apply the steps in order, one by one, checking each.\n1. subtract 19\n2. cube then add 26\n3. cube then add 17\n4. add 26\n5. square\n6. square\n7. add 26\n8. multiply by 7\n9. multiply by 12\n10. square\n11. multiply by 24\n12. cube then add 20\n13. square\n14. multiply by 19\n15. cube then add 6\n16. cube then add 19\n17. subtract 27\n18. square\n19. square\n20. add 14\n21. square\n22. multiply by 2\n23. multiply by 21\n24. multiply by 25\n25. multiply by 13\n26. cube then add 25\n27. subtract 22\n28. cube then add 10\n29. multiply by 15\n30. square\n31. square\n32. subtract 7\n33. add 19\n34. add 27\n35. subtract 15\n36. subtract 7\n37. add 15\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "20",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0154",
+"idx": 900154,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 12\nPUSH 5\nMUL\nPUSH 5\nSWAP\nPUSH 19\nPUSH 10\nMUL\nPUSH 16\nPUSH 14\nDUP\nSWAP\nPUSH 3\nADD\nPUSH 14\nPUSH 19\nPUSH 11\nADD\nSWAP\nPUSH 19\nPUSH 3\nSUB\nPUSH 10\nPUSH 5\nDUP\nPUSH 6\nADD\nMUL\nPUSH 7\nPUSH 13\nPUSH 13\nPUSH 8\nSWAP\nSWAP\nMAX\nPUSH 6\nPUSH 7\nDUP\nPUSH 2\nSUB\nPUSH 12\nSWAP\nMUL\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "533",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0155",
+"idx": 900155,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before D; A before E; A before F; B before C; C before D; C before F; E before F. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "7",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0156",
+"idx": 900156,
+"user": "Start with x = 74. After each step below, reduce the value modulo 101 (keep it in 0..100). Apply the steps in order, one by one, checking each.\n1. cube then add 9\n2. cube then add 15\n3. subtract 20\n4. cube then add 28\n5. multiply by 28\n6. subtract 3\n7. subtract 10\n8. add 20\n9. multiply by 4\n10. square\n11. square\n12. subtract 11\n13. add 15\n14. cube then add 4\n15. multiply by 11\n16. cube then add 26\n17. cube then add 22\n18. subtract 20\n19. subtract 24\n20. square\n21. square\n22. subtract 19\n23. cube then add 28\n24. subtract 12\n25. square\n26. subtract 10\n27. square\n28. square\n29. multiply by 24\n30. square\n31. add 25\n32. multiply by 13\n33. multiply by 16\n34. multiply by 4\n35. square\n36. multiply by 7\n37. subtract 11\n38. multiply by 4\n39. multiply by 29\n40. cube then add 18\n41. square\n42. subtract 14\n43. subtract 26\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "82",
+"level": "dev",
+"subject": "modchain"
+},
+{
+"id": "dev123_0157",
+"idx": 900157,
+"user": "A stack machine runs this program (SUB pops b then a and pushes a-b; SWAP exchanges the top two; DUP copies the top):\nPUSH 3\nPUSH 17\nPUSH 17\nPUSH 8\nPUSH 8\nMAX\nDUP\nSUB\nSUB\nSWAP\nPUSH 8\nPUSH 12\nPUSH 7\nDUP\nMAX\nADD\nSUB\nSWAP\nDUP\nADD\nPUSH 1\nMAX\nSUB\nSWAP\nPUSH 9\nADD\nDUP\nPUSH 11\nSWAP\nMUL\nAfter it finishes, add up every number left on the stack and give the result modulo 1000 (a non-negative number) as \\boxed{N}. Trace the stack after every instruction.",
+"gold": "270",
+"level": "dev",
+"subject": "stackvm"
+},
+{
+"id": "dev123_0158",
+"idx": 900158,
+"user": "6 tasks A, B, C, D, E, F must be ordered in a sequence. Constraints (X before Y): A before B; A before C; A before E; B before D; B before F; C before E; C before F; D before E. How many valid orderings are there? Reason carefully and give \\boxed{N}.",
+"gold": "8",
+"level": "dev",
+"subject": "sched"
+},
+{
+"id": "dev123_0159",
+"idx": 900159,
+"user": "Start with x = 39. After each step below, reduce the value modulo 103 (keep it in 0..102). Apply the steps in order, one by one, checking each.\n1. subtract 24\n2. multiply by 28\n3. square\n4. square\n5. subtract 12\n6. multiply by 2\n7. subtract 25\n8. square\n9. cube then add 15\n10. add 3\n11. square\n12. cube then add 25\n13. subtract 18\n14. subtract 22\n15. add 26\n16. square\n17. cube then add 14\n18. add 20\n19. square\n20. cube then add 9\n21. square\n22. cube then add 26\n23. add 9\n24. subtract 8\n25. square\n26. multiply by 24\n27. cube then add 25\n28. cube then add 12\n29. multiply by 27\n30. cube then add 6\n31. square\n32. subtract 5\n33. add 2\n34. cube then add 26\n35. add 20\n36. square\n37. cube then add 8\n38. multiply by 18\n39. cube then add 14\n40. subtract 26\n41. cube then add 2\n42. multiply by 25\n43. multiply by 22\n44. subtract 21\n45. square\n46. add 12\nWhat is the final value? Give the answer as \\boxed{N}.",
+"gold": "14",
+"level": "dev",
+"subject": "modchain"
+}
+]

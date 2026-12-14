@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""User-level PreToolUse hook on Bash (installed by scripts/install_hook.py; the session-start hook re-installs it, so
+it needs no step of its own). Every Claude session on the machine loads it, PI sessions and `claude -p` executors
+alike. It makes no decision: it refuses to start an experiment's full run, `bash <root>/experiments/<E>/code/launch.sh`,
+unless the experiment's lock passed (scripts/packet.py lock_ok: a matching lock naming a passing review or fix check)
+and its newest pre-launch check `launch_N.md` says `ok_to_launch: true` and is newer than every file in code/
+(PROCESS.md step 5). 12-14 audit: in 48 h three projects ran no launch check at all and one launched over two
+failed checks; 19 jobs failed after launch.
+Commands that do not start launch.sh (cat, grep, bash -n, editing) pass; folders without CHARTER.md are not projects
+and pass. Not retroactive: an experiment locked before LAUNCH_GUARD_SINCE whose jobs.jsonl already has lines (it was
+launched; this is a retry) passes.
+In a project folder it also refuses killing by pattern (`pkill -f`, `killall`): the exact pid only; and a model /
+dataset download (`hf download`, snapshot_download) on a machine with no GPU and a capped user memory, unless it
+runs through srun / sbatch / ssh (12-14)."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+LAUNCH_GUARD_SINCE = 1797208800   # 2026-12-14 09:40 KST
+RUN = re.compile(r"(?:^|[;&|(`\n])\s*(?:(?:nohup|setsid|exec|time|timeout\s+\S+|env(?:\s+\w+=\S+)+|\w+=\S+)\s+)*"
+                 r"(?:(?:bash|sh)\s+((?:-\S+\s+)*))?([^\s;&|)`'\"]*launch\.sh)(?=$|[\s;&|)`'\"])")
+
+
+DL = re.compile(r"\b(?:hf|huggingface-cli)\s+download\b|snapshot_download|HF_XET_HIGH_PERFORMANCE")
+ELSEWHERE = re.compile(r"\b(?:srun|sbatch|salloc|ssh)\b")
+KILL = re.compile(r"(?:^|[;&|(`\s])(?:pkill\s+(?:[^;&|]*\s)?-\w*f|killall\s)")
+
+
+def deny(why: str) -> None:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                             "permissionDecisionReason": why}}))
+    sys.exit(0)
+
+
+def project_root(p: Path):
+    for d in [p, *p.parents][:6]:
+        if (d / "CHARTER.md").exists():
+            return d
+    return None
+
+
+def check(exp: Path) -> str:
+    """Empty when the full run may start; else why not."""
+    lock = exp / "prereg.lock"
+    jobs = exp / "jobs.jsonl"
+    if lock.exists() and lock.stat().st_mtime < LAUNCH_GUARD_SINCE and jobs.exists() and jobs.stat().st_size:
+        return ""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    try:
+        from packet import lock_ok
+        why = lock_ok(exp)
+    except Exception:                                  # noqa: BLE001
+        why = ""
+    if why:
+        return why
+    if not lock.exists():
+        return f"{exp.name}: no prereg.lock (PROCESS step 4: a full run starts only after the lock)"
+    checks = sorted(exp.glob("launch_*.md"), key=lambda f: int(re.sub(r"\D", "", f.stem) or 0))
+    if not checks:
+        return (f"{exp.name}: no pre-launch check (PROCESS.md step 5): build the packet, run `cxl` to "
+                f"{exp}/launch_1.md, launch when it says ok_to_launch: true")
+    last = checks[-1]
+    if not re.search(r"ok_to_launch:\s*true", last.read_text(errors="ignore")):
+        return (f"{exp.name}: the newest check {last.name} does not say ok_to_launch: true: a fix round, smoke again, "
+                "then a recheck (PROCESS.md step 5); a failed check is never launched over")
+    code = [f for f in (exp / "code").rglob("*") if f.is_file() and "__pycache__" not in f.parts]
+    newer = [f for f in code if f.stat().st_mtime > last.stat().st_mtime + 1]
+    if newer:
+        return (f"{exp.name}: code changed after {last.name} ({', '.join(str(f.relative_to(exp)) for f in newer[:3])}): "
+                "recheck the change first (PROCESS.md step 5)")
+    return ""
+
+
+def download_here(root: Path) -> str:
+    """A model / dataset download on a machine with no GPU whose user memory is capped (a login node) is refused."""
+    if os.path.exists("/dev/nvidia0"):
+        return ""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    try:
+        from slots import user_mem
+        um = user_mem()
+    except Exception:
+        return ""
+    if not um or um[1] >= 64 * 1024:
+        return ""
+    how = site_download(root)
+    return (f"Download refused here (kit guard): this machine has no GPU and caps your user at {um[1] // 1024} GB for "
+            "every process, editor windows included (12-14: three parallel model downloads on the login node filled it; "
+            "the node stalled and every editor connection dropped). "
+            + (f"This site's download: {how}" if how else
+               "Run it on a compute node or the GPU server. process/sites.md has no `- Download:` line for this machine: "
+               "add one (on Slurm, a CPU job: sbatch on a CPU partition / no-GPU QOS that runs the download into the "
+               "assets folder; a GPU job that needs the files waits on it with --dependency=afterok) and use it."))
+
+
+def site_download(root: Path) -> str:
+    """This machine's `- Download:` line (with its continuation lines) in the project's process/sites.md, or ""."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    try:
+        import sites
+        text = (root / "process" / "sites.md").read_text(encoding="utf-8")
+        lines = next((v for k, v in sites.blocks(text).items() if sites.name() in k), [])
+    except Exception:
+        return ""
+    out = []
+    for ln in lines:
+        if out and re.match(r"^\s{2,}\S", ln):
+            out.append(ln.strip())
+        elif out:
+            break
+        elif re.match(r"^\s*-\s*(Download|Model / dataset fetch)\s*:", ln, re.I):
+            out.append(ln.split(":", 1)[1].strip())
+    return " ".join(out)
+
+
+def main() -> None:
+    try:
+        d = json.load(sys.stdin)
+    except ValueError:
+        return
+    if d.get("tool_name") != "Bash":
+        return
+    cmd = (d.get("tool_input") or {}).get("command") or ""
+    cwd = Path(d.get("cwd") or os.getcwd())
+    if KILL.search(cmd) and project_root(cwd):
+        deny("Never kill by pattern (pkill -f / killall): on a shared machine it hits other sessions' and users' "
+             "processes (12-14: an executor ran pkill -f on a download). Find the exact pid (pgrep -af, check the "
+             "command line) and kill that pid.")
+    if DL.search(cmd) and not ELSEWHERE.search(cmd) and project_root(cwd):
+        why = download_here(project_root(cwd))
+        if why:
+            deny(why)
+    if "launch.sh" not in cmd:
+        return
+    for m in RUN.finditer(cmd):
+        flags, path = m.group(1) or "", m.group(2)
+        if re.search(r"(?:^|\s)-\w*n", flags):        # bash -n: a syntax check
+            continue
+        if "$" in path or not path.endswith("code/launch.sh"):
+            if not path.endswith("code/launch.sh") and "experiments/" not in cmd + str(cwd):
+                continue
+            if project_root(cwd):
+                deny("Write the launch.sh path out literally (experiments/E-XXXX/code/launch.sh): the kit's launch "
+                     "guard checks that experiment's lock and pre-launch check before a full run.")
+            continue
+        p = Path(os.path.expanduser(path))
+        p = p if p.is_absolute() else cwd / p
+        if p.parent.name != "code" or not project_root(p.parent.parent):
+            continue
+        why = check(p.parent.parent.resolve())
+        if why:
+            deny("Launch refused (kit launch guard): " + why)
+
+
+if __name__ == "__main__":
+    main()

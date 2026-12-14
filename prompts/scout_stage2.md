@@ -37,8 +37,9 @@ sources identify a retired or parked family, name what is new since that verdict
 **Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
 mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
 changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
-mechanisms or interventions and keep the stronger. Develop the strongest in-scope lead into a complete candidate
-whenever possible; if one specific feasibility fact is missing from an otherwise decisive design, name that fact, its
+mechanisms or interventions and keep the stronger. Develop your ranked approaches in turn until one survives:
+when one fails, record why under `leads:` and develop the next; return `gaps: []` only after every distinct
+first-pass approach and the independent alternative have failed; if one specific feasibility fact is missing from an otherwise decisive design, name that fact, its
 cheapest check and the decision on either result in the candidate (the gates decide whether it merits PARK). Keep
 unresolved mechanisms, novelty failures and surviving counterexamples under `leads:`.
 

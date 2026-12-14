@@ -117,7 +117,7 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | `CHARTER.md` | the user; the PI folds research the user asks for later ("also consider X", a new goal, area, priority or criterion) into section 1 at once (organized: main goal / areas / how work is chosen / rules), the words verbatim and dated in `process/goal_sources.md`, with a Changes line | |
 | `process/goal_sources.md` | PI: the user's research directions verbatim, dated, with ids (templates/goal_sources.md); never edited (a log). CHARTER section 1 is the one current version: each new direction is folded in at once; only the affected clauses are rewritten (not appended), each citing its governing ids (`G-n, replaces G-m`), with the date, old ids, new ids and the change in process/CHANGELOG.md; a PI inference is never written as a user requirement without the user's confirmation | |
 | `CLAUDE.md` | built from `templates/CLAUDE.md` (kit sections + `project:` fields); rebuilt at every kit update | <= 4.5 KB (kit part ~3.8 KB) |
-| `RESEARCH.md` | PI, rewritten after every decision: **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
+| `RESEARCH.md` | PI, rewritten after every decision (Queue reconciled with finished work and current directives, superseded lines archived; `watch.py --lanes` warns above 5 KB): **Now** (the method in use, what runs with run ids and assigned GPUs, what to do when each ends, what just finished, any reply owed, what will wake you, next action) / Standing / Queue / Recent (last 10) | <= 5 KB |
 | `process/directives.md` | PI, **before** acting on any user instruction about how to work (process, reporting, resources, call rules; research content goes to CHARTER.md); rules below the table | active <= 3 KB |
 | `process/sites.md` | PI: one block per machine / container the project runs on (root, Claude binary, compute and our GPUs, assets, template clone, site notes, probe; templates/sites.md); the hook prints this machine's block | |
 | `process/memory.md` | PI: the project's memory (lessons, user preferences on how to work, pointers), one line each; travels with git and is printed in every Resume; Claude's own auto-memory is never used for the project (it stays on one machine and folder) | <= 3 KB |
@@ -270,7 +270,7 @@ Work from the project root (the folder with CHARTER.md); every command below ass
      --until <next check>` as a background task (a turn started by cron or a scheduled prompt included).
    - **deliverables**: each open user request or deliverable in RESEARCH.md Queue (its completion condition, last
      substantive progress and time, the locked decisive test or the one blocker). A request the user repeated, 24 h
-     of active work with no substantive progress, or a fourth design review on one question gets an answer and its
+     of active work with no substantive progress, or a design review at the round cap on one question gets an answer and its
      next permitted action in this check, before any discretionary batch; user pauses and external waits are
      recorded as such.
    - **follow-ups**: every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on in this check by the
@@ -451,7 +451,19 @@ A batch's areas come from a current map of the best methods; never pick a target
   (paper id) and open point each area comes from, and per area **the measured baseline record** copied from our
   records: the strongest eligible recipe, its matched cost, its executed outcome on our units, the residual damage it
   leaves and where the damaged units are (experiment id, results path). Both scouts get it.
-  - Same areas again (the same area keys as an earlier batch): stage 2 gets the last two batches' dispositions, and
+  - **Standard families first** (user 12-14: a standard recipe first measured after weeks of candidates beat the
+    incumbent they were gated against by ~30 points; method batches started from 12-14 on). Before a method batch,
+    list in frontier.md up to three distinct eligible recipe families most likely to change this decision (a family
+    differs in how it works, not in a tuning choice; simple combinations of existing methods count), citing published
+    comparisons or established practice, with the strongest supported representative of each and why others are
+    excluded, and copy them with their measured rows into areas.md as a `- Families:` line (scout_batch.sh warns
+    when it is missing). Reuse matched measurements; run the cheapest missing comparison before scouting that area. Reopen the
+    list only on new evidence. For deficit repair, areas.md gives the residual headroom over the best family, its
+    uncertainty, the meaningful gain and the attainable precision (a noisy gap alone never proves impossibility).
+  - areas.md separates the user's constraints from the PI's optional hypotheses and leaves the intervention open
+    unless the user fixed it.
+  - Same areas again (the same decision, incumbent and eligible units as an earlier batch, under any area keys; reuse
+    the earlier keys for them): stage 2 gets the last two batches' dispositions, and
     after two batches on them that adopted nothing, scout_batch.sh stops (exit 5) until `$B/areas.md` has a `- New
     fact:` line (a measured result or fact new since those batches); otherwise name other areas. A seat that
     proposed nothing after both stages is marked `<seat>.EMPTY` and named in batch.done: read why before the next
@@ -597,7 +609,11 @@ cl "$PWD/$B/gate_claude" "$PWD/$B/gate_claude.md" "$PWD/$B/gate_claude.json"
 **Pre-gate attack**, for causal candidates only (a WIN or hypothesis that turns on which cause acts): before the gate,
 the other scout seat's thread (`cxr` / `clr`, prompts/scout_repair.md with `objections.md` = "give one concrete case
 where the rival cause produces the same result on these units") attacks once; the author answers with a separating
-intervention or drops it. Method contests and first passes stay independent.
+intervention or drops it. First passes stay independent.
+**Method attack** (batches started from 12-14 on): after both stage-2 answers, the other seat's thread attacks each
+surviving method candidate once (`objections.md` = "name the strongest omitted eligible recipe or uncharged cost and
+an outcome under which it would be selected, or say none found"); the author answers once or drops it. The gates
+decide as usual.
 
 ### Step 1: Apply the gate verdicts (adopt / repair)
 The gates' verdicts are applied by rule.
@@ -607,10 +623,20 @@ The gates' verdicts are applied by rule.
 | Gate result | What happens |
 |---|---|
 | both gates strong or moderate, verdict other than REJECT | **Adopt** (0-3 per batch; zero is normal) |
-| gate line says `repair: settled` (a cited passage or parent already answers it) | not adopted, at once |
+| gate line says `repair: settled` (cited evidence answers it, or a cited bound shows it unresolvable under every permitted design) | not adopted, at once |
 | `dropped` from the author | not adopted, at once |
+| both gates rate the question strong or moderate and every remaining objection is about the test (a rival, a comparator, precision, a design defect; no `repair: settled`) | **First test** (below), no repair round (candidates gated after the commit that added it, 12-14) |
 | anything else: incremental, superficial, a split between the gates, a REJECT for design or comparator, a PARK without its `missing` fact | **Repair** (next sub-section), except the special cases below the table, which come first |
 | after the last repair, still not adoptable | the verdict stands, not adopted, unless the **Design route** or `accept_if` applies (next sub-section) |
+
+**First test** (user 12-14 review analysis: valuable questions died on test design, and repairs narrowed them into
+trivial comparisons; unreviewed probes produced the results that changed decisions):
+- the author writes the brief from both gates' `design` lines: the cheapest contrast on development units, every rival
+  or comparator the gates named as a control arm, its cost (within the PARK budget unless both lines price it higher,
+  at most 8 GPU-h), and before any run the result that goes on and the one that retires it;
+- it runs as an exploratory probe: no design review, no lock; every comparison and the units looked at are recorded;
+- the result is applied as the brief said: go -> a confirmatory prereg on untouched units (claim, review, lock and
+  audit as usual); retire -> closed with its result and `finding` line.
 
 **Special cases, before an ordinary repair:**
 
@@ -683,7 +709,10 @@ A candidate that is not adopted and not settled is repaired by its author, then 
 - the **Design route** (below) applies, or
 - **`accept_if`**: both gates rate the question strong or moderate and write `accept_if` (a correction that preserves
   the field decision and its decisive rival on the same arms, units, endpoint and budget, verified by both gates
-  including any confirmation; a surviving choice among existing configurations is incremental). When both texts
+  including any confirmation; a surviving choice among existing configurations is incremental). The gate rates the
+  accept_if or `design` text itself against the candidate's original `root_question`: a knob, a choice among existing
+  configurations or a question the root question does not need is incremental -> not adopted. A mechanism the gates
+  object to is split off as its own diagnostic (a First test), never deleted to make the rest pass. When both texts
   agree, or one gate confirms the other's in one sol / Sonnet call, it is adopted with that text carried verbatim into
   the prereg; otherwise the open question is recorded and it stops.
 
@@ -698,7 +727,7 @@ A candidate that is not adopted and not settled is repaired by its author, then 
   - the prereg quotes every open gate objection verbatim under `Gate objections`, each mapped to its correction or
     the existing measurement that answers it, before review 1;
   - review 1 checks each and blocks on any left open;
-  - no lock, probe beyond the step-3 rule or run before all are closed, within the same four-review cap (never reset
+  - no lock, probe beyond the step-3 rule or run before all are closed, within the same round cap (never reset
     for this design).
 - A question or intervention that changes materially goes back to the value gate.
 
@@ -737,7 +766,9 @@ Further GPU work on an existing line needs the gates again; PARK checks have a f
     agree on the fact and the two different actions; its result is reused wherever the same assumptions hold;
   - apply the recorded decision at once;
   - a further measurement needs new evidence and a fresh gate.
-- Feasibility checks and other tests with WIN / KILL predictions are still reviewed and audited like any experiment.
+- Feasibility checks and other tests with WIN / KILL predictions that a claim will rest on are reviewed and audited
+  like any experiment; First tests and exploratory probes are not (their result reaches a claim only through a
+  confirmatory experiment on untouched units).
 
 ### Step 1: PI leads and candidates
 A PI idea enters as a lead or as a candidate; neither reaches the scouts' blind first pass (user 12-14: the PI's
@@ -769,7 +800,8 @@ D=experiments/$E; mkdir "$D" && mkdir -p "$D/calls" "$D/code" "$D/results" && se
 - Fill every line of the prereg, including `Where`: the GPUs you assign (dedicated first, the shared queue in
   parallel: "where GPU work runs"; ssh GPUs never shared by two running experiments; SLURM allocates its own). Write
   the same assignment and its release condition in RESEARCH.md Now.
-- Link the claim ids (`planned`, not evidence).
+- Link the claim ids (`planned`, not evidence). One experiment carries several claims only when each keeps its own
+  decision rule and outcome line (12-14: six claims merged into one prereg ended with one tested, five unresolved).
 
 **Author** (user 12-13: both models design, as both propose):
 - The model whose scout proposed the candidate (`keys.md` of its batch); a PI, methods.md or user candidate: Codex for
@@ -789,7 +821,9 @@ D=experiments/$E; mkdir "$D" && mkdir -p "$D/calls" "$D/code" "$D/results" && se
   mechanics.
 
 ### 3. Review
-The model that did not author the prereg reviews it; the author finishes the design first.
+The model that did not author the prereg reviews it; the author finishes the design first. Design review is for
+experiments whose result becomes a claim or a reference later comparisons rely on; baselines, feasibility checks,
+probes and First tests run from a brief without it, and nothing rests on their numbers until confirmed or audited.
 
 ### Step 3: Before review 1 (decision table, sample size)
 - The author fills the prereg's decision table itself (every outcome region -> its action, the boundary cases, the
@@ -853,12 +887,13 @@ The model that did not author the prereg reviews it; the author finishes the des
   argued.
 
 ### Step 3: Round cap
-- **Round cap**: four design reviews per question (the same decision and intervention), counted across revisions,
+- **Round cap**: two design reviews per question (the same decision and intervention), counted across revisions,
   `Revises` and redesigns, and counting a fix check whose closure needed a new design choice (12-14: one prereg went
-  through 23 rounds; for preregs started from 12-14 on).
+  through 23 rounds; four for preregs started 12-14 before the commit that set two, two after it, as a trial).
+  Blocking means an error shown to change the decision (statistical ones included); anything else is advisory.
 - Before it, cut the prereg to the smallest decisive design with a standard test, with every outstanding probe's
   result in the packet. A question or intervention that changes materially goes back to the value gate.
-- If review 4 leaves a blocker or asks for a probe, or the design later needs another substantive edit: drop the
+- If the last review leaves a blocker or asks for a probe, or the design later needs another substantive edit: drop the
   prereg or return the question to its scout for redesign. A fix check cannot waive this.
 - **Return with the measurement** (user 12-13): when the only blocker left at the cap is a fact a probe measures, run
   the probe at once (an `ex` probe call, or a feasibility experiment within the split-PARK budget). Its result reopens
@@ -987,7 +1022,8 @@ python3 scripts/directives.py audit > $P/directives.md
 cx "$PWD/$P" "$PWD/$D/audit_N.md" "$PWD/$P.jsonl"    # the full-run audit of a scored verdict with new analysis code (astra); same audited analyzer, other audits, re-audits: cxm (sol)
 ```
 - Audit what a decision rests on: an experiment with win / kill rows, or a number a later prereg, a claim or a
-  deployment choice will cite.
+  deployment choice will cite; once, before the first reliance, including whether it reproduces under the conditions
+  it will be used in (machine type, build, engine).
 - A run with neither (a build, a probe, a feasibility count nobody cites yet) gets `"audit": "not run: nothing rests on
   it"` and closes as unscored (no verdict); before something first relies on its number, verify the number from its
   retained inputs and procedure (an audit of that count).
@@ -1029,6 +1065,9 @@ Checklist:
   end line `"status": "abandoned"`).
 - A rerun, void or supersession for a setup reason adds to the outcome line `"rerun": {"trigger", "caught_by",
   "stage", "jobs", "gpu_h_spent", "gpu_h_extra", "reusable"}` (unknown stays "unknown").
+- The outcome line carries `"finding"`: one sentence on what the run changed beyond its registered verdict (a better
+  rival found, an explanation eliminated, a new direction), with its evidence path, or "none"; the verdict is never
+  edited for it.
 - The outcome line has every field of templates/outcomes.example.jsonl (computed and auditor verdict, audit pass,
   evidence paths; `"audit": "not run: <why>"` when nothing was scored).
 - A claim becomes supported / refuted only when the evidence supports that claim in that direction and is an

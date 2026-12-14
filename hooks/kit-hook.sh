@@ -35,6 +35,7 @@ reg() {                                            # register for scripts/wake.p
 }
 [ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --no-push-only >/dev/null 2>&1   # push notifications off (user)
 [ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --cron-only >/dev/null 2>&1   # cron wake line (idempotent)
+[ -z "$KIT_WAKE_DIR" ] && python3 "$KIT/../scripts/install_hook.py" --guard-only >/dev/null 2>&1  # launch guard (PreToolUse, idempotent)
 if [ -f "$cwd/.kit-root" ]; then                   # a pointer: the project root is elsewhere (e.g. a sibling folder)
   r=$(head -1 "$cwd/.kit-root" | tr -d '\r'); case "$r" in /*) ;; *) r="$cwd/$r";; esac
   r=$(cd "$r" 2>/dev/null && pwd)

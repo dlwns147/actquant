@@ -2,7 +2,8 @@
 <!-- One block per machine or container the project runs on (PROCESS.md, "Moving to another site"). The hook prints
 the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else the short host name; extra names after
 the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
-"Claude binary: auto" = the one found on the machine. -->
+"Claude binary: auto" = the one found on the machine. "Download:" = how models and datasets are fetched on this
+machine (the kit guard prints it when it refuses a download on a capped login node). -->
 
 ## login-a  login01 login02
 - Session opened at: /home/user/proj
@@ -12,6 +13,9 @@ the first one also match, e.g. a container's id). Only machine facts here; resea
   cards); never another GPU
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)
+- Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,
+  `cd /data/user && MODEL=<org/name> sbatch /data/user/sbatch/download.sh` (CPU partition, no-GPU QOS; writes
+  /data/user/models/<org>/<name>); a GPU job that needs it waits with --dependency=afterok
 - Template clone: /home/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## login-a"
 - Probe: process/site_status.login-a.sh
@@ -23,6 +27,7 @@ the first one also match, e.g. a container's id). Only machine facts here; resea
 - Compute: local GPUs 4-7 (CUDA_VISIBLE_DEVICES); no Slurm here
 - Container: docker run --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 ... (create line; exec into it with -e IS_SANDBOX=1 when it lacks it)
 - Assets: /ssd/user/proj-assets
+- Download: here, inside the container (local GPU server, no per-user cap)
 - Template clone: /shared/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## server-b-ctr"
 - Probe: process/site_status.server-b-ctr.sh

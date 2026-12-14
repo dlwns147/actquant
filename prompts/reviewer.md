@@ -98,7 +98,9 @@ smallest decisive design to keep; still report every independent blocker in roun
 only when it answers the stated flip with evidence that applies to the registered units and setup; confirm or reopen
 each rebutted blocking issue.
 
-Report only issues that could change the verdict, its direction or the research value, most serious first; for a
+Blocking only for an error you show would change the decision (a statistical one included); wording, interval
+style and housekeeping are minor. There are at most two design reviews per question. Report only issues that could
+change the verdict, its direction or the research value, most serious first; for a
 sound design return `issues: []` and `ok_to_lock: true` — that is the expected answer, not a failure to review, and
 there is no quota (a list padded to a count costs a review round each). Each issue gives its class (D: could change the
 verdict or its direction — confound, leakage, wrong scorer, rival not separated, bug; V: the value — the run tests a

@@ -34,7 +34,10 @@ the question. End `pN.md` with `status: probed` (or `failed` and why).
 4. **Before launching any job**, append its line to `experiments/{E}/jobs.jsonl` (see templates/jobs.example.jsonl):
    run_id (`{E}-<what>`, also used as the SLURM job name or the remote run folder), where, gpus (a number),
    gpu_ids, gpu_type, log, cmd, code_rev, status "running", and `eta`: the local time its result is expected
-   (`"2026-12-14T21:30"`, from the smoke's time per unit, the queue wait and the finalize step). Then launch, then append a second
+   (`"2026-12-14T21:30"`, from the smoke's time per unit, the queue wait and the finalize step). A shared artifact a comparison
+   depends on (a built model, index, cache) is built once; each launch line that uses it carries `artifact_digest`
+   and `build_host_type`, checked before use; stop on an unexpected digest change. A rebuild on another machine type
+   is a separate preregistered arm (a planned build-variation test names each build). Then launch, then append a second
    line `{"run_id": ..., "event": "submitted", "job_id": ...}` (`job_id` only for a Slurm job; a process on a server or
    here goes in `"pid"`; every launch line carries `"host"`: `hostname -s` of the machine the pid lives on (an ssh run: that server), or
    for a Slurm job of the machine you submit from) — never edit a line: the job may be

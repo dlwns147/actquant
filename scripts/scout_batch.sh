@@ -26,6 +26,7 @@ last=$(ls -d scouts/*/roles.txt 2>/dev/null | grep -v "^$B/" | sort | tail -1)
 grep -q 'codex=literature' "${last:-/dev/null}" && { L=claude; O=codex; } || { L=codex; O=claude; }
 echo "$L=literature $O=observations | areas: $A" > "$B/roles.txt"
 [ -s "$B/areas.md" ] && cat "$B/areas.md" >> "$B/roles.txt" || echo "WARN: no $B/areas.md (frontier row behind each area)" >> "$B/roles.txt"
+grep -qE '^\s*-\s*Families:' "$B/areas.md" 2>/dev/null || echo "WARN: no '- Families:' line in $B/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')" | tee -a "$B/roles.txt" >&2
 s=$(python3 scripts/literature.py slice --areas "$A" --out "$B/literature.md") || exit 1
 echo "$s"
 n=$(echo "$s" | sed -n 's/.*: \([0-9]*\) papers.*/\1/p')

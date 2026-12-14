@@ -52,3 +52,13 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-gen3-s1", "exp": "E-0122", "event": "launch", "launched": "2026-12-14T20:17:52+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "python -u code/gen122.py --arm A0 --items items/pool122.json --ids-file items/ids_g1.json --out screen --shard 1/6 --k 0 --seed-base 122000 --cap 16384 --max-seqs 256 --tag s1 --res /SSD/actquant_rloop/E-0111/code/reservation.json", "status": "running"}
 {"run_id": "E-0122-p1-gen3-s1", "event": "submitted", "pid": 1213121, "host": "163f1ef530de", "gpu": 7}
 {"run_id": "E-0122-p1-gen3-s0", "event": "end", "status": "cancelled", "end": 1797248617, "why": "PI 12-14 20:5x: shared GPU 0 with an E-0121 p1c cell (gen3-s1 OOM on GPU 7 the same way); rerun after p1c frees GPUs"}
+{"run_id": "E-0122-p1-gen3-s1", "event": "end", "status": "failed", "why": "exec_p1b 12-14 20:5x: GPU driver error 2 out of memory on GPU 7 (shared with an E-0121 p1c cell); 0 tokens; rerun as gen4-s1"}
+{"run_id": "E-0122-p1-note", "event": "eta", "eta": "2026-12-15T04:30", "why": "note line only; p1 helper drive122b (pid 4173792) waits for E-0121 p1c (eta ~23:30), then gen4 -> traces -> smoke -> teacher -> 41 cells"}
+{"run_id": "E-0122-p1-gen4-s0", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-gen4-s1", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-gen4-s2", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-gen4-s3", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-gen4-s4", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-gen4-s5", "event": "eta", "eta": "2026-12-15T01:30", "why": "starts after E-0121 p1c ends (~23:30); gen3-s0 partial A0_s0_pm.jsonl is resumed by gen4-s0"}
+{"run_id": "E-0122-p1-smoke", "event": "eta", "eta": "2026-12-15T02:00"}
+{"run_id": "E-0122-p1-teacher", "event": "eta", "eta": "2026-12-15T03:00"}
