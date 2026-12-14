@@ -1,5 +1,10 @@
 # Findings digests (newest first)
 
+## 2026-12-15 05:0x
+- E-0130 p1 (First test K1, dev, unaudited): compressing the running state (S20) at 96 MB gains accuracy (+6.7 vs fp32, +11.7 vs fp16 seed 0) only by freeing pool bytes for KV; modeled goodput gain is 1.10x vs fp32 (needs 1.15) because the S20 state kernel runs at 39% of its roofline (fp16/fp32 at ~80%). Matters: D3 + D1 — the state codec kernel, not the allocation, now limits running-state compression; result = kernel work, no verdict.
+- E-0126 p4 (unaudited): batched KV flush + fused conv lift steady throughput to 7.2-8.0K (K2S5) / 5.9-6.6K (JK128L16) tok/s, but the whole 600 s window stays at 4.6K / 4.0K (prefill + late drop). Matters: D3 bar is a scheduling/tail problem now, not per-step.
+- Batch 0145 K2 dropped by its author after a CPU screen (no selector clears +3 pp over the best fixed recipe). Batch 0145 closed with 0 adopted.
+
 ## 2026-12-15 04:3x (first digest: last 24 h)
 - E-0121 p1d (dev probe, single run per cell, unaudited): head-mixed state wins at the tightest cap — K3-S20 78.1% @96 MB vs K3-fp32 71.4 (+6.7) and PK 53.1; at 128/160 MB the top cells tie (PK432-S20 80.3 / K3-S20 79.7 / K3-fp32 78.6; PK432-S30 81.4 / K3-fp32 80.8). Matters: D1 — the state budget is worth spending only when memory is tight; the "joint" gain is cap-dependent.
 - E-0124 p2 (dev, 1-3 seeds, unaudited): JSD-calibrated knapsack picks do not beat the best static cell at any cap (96: −2.8±2.0 vs K3-S20; 128: −2.5±4.0 vs PK432-S20; 160: −7.5±3.6 vs K3-fp32). Matters: a short-calibration additive cost is not a good enough objective -> E-0128 v1 costs / propagation DP.
