@@ -1,0 +1,131 @@
+PK@64000000 {'rows': 360, 'missing': 0, 'acc': 0.044, 'mean_n_gen': 14292.286, 'hit_cap': 216, 'evicted_rows': 360, 'infeasible': 360, 'over_M': 360, 'max_ledger_peak': 67955552, 'preempted_rows': 0} {'2-4K': 0.011, '4-8K': 0.089, '8-12K': 0.067, '12-16K': 0.011}
+SPK@64000000 {'rows': 360, 'missing': 0, 'acc': 0.556, 'mean_n_gen': 9705.131, 'hit_cap': 157, 'evicted_rows': 202, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 63527008, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.8, '8-12K': 0.233, '12-16K': 0.256}
+PK@80000000 {'rows': 360, 'missing': 0, 'acc': 0.333, 'mean_n_gen': 12248.125, 'hit_cap': 239, 'evicted_rows': 322, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 80000000, 'preempted_rows': 0} {'2-4K': 0.7, '4-8K': 0.489, '8-12K': 0.1, '12-16K': 0.044}
+SPK@80000000 {'rows': 360, 'missing': 0, 'acc': 0.625, 'mean_n_gen': 9186.186, 'hit_cap': 132, 'evicted_rows': 157, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 79870048, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.822, '8-12K': 0.378, '12-16K': 0.367}
+S20@80000000 {'rows': 360, 'missing': 0, 'acc': 0.597, 'mean_n_gen': 9824.356, 'hit_cap': 145, 'evicted_rows': 205, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 79599808, 'preempted_rows': 0} {'2-4K': 0.889, '4-8K': 0.8, '8-12K': 0.344, '12-16K': 0.356}
+S30@80000000 {'rows': 360, 'missing': 0, 'acc': 0.522, 'mean_n_gen': 10575.442, 'hit_cap': 171, 'evicted_rows': 261, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 79999968, 'preempted_rows': 0} {'2-4K': 0.833, '4-8K': 0.733, '8-12K': 0.256, '12-16K': 0.267}
+PK@96000000 {'rows': 360, 'missing': 0, 'acc': 0.525, 'mean_n_gen': 10331.672, 'hit_cap': 169, 'evicted_rows': 257, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95726688, 'preempted_rows': 0} {'2-4K': 0.856, '4-8K': 0.689, '8-12K': 0.278, '12-16K': 0.278}
+SPK@96000000 {'rows': 360, 'missing': 0, 'acc': 0.672, 'mean_n_gen': 8823.181, 'hit_cap': 115, 'evicted_rows': 131, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95999872, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.822, '8-12K': 0.511, '12-16K': 0.411}
+S20@96000000 {'rows': 360, 'missing': 0, 'acc': 0.675, 'mean_n_gen': 9182.222, 'hit_cap': 117, 'evicted_rows': 150, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95942848, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.856, '8-12K': 0.433, '12-16K': 0.467}
+S30@96000000 {'rows': 360, 'missing': 0, 'acc': 0.642, 'mean_n_gen': 9465.458, 'hit_cap': 126, 'evicted_rows': 189, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 95619776, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.822, '8-12K': 0.411, '12-16K': 0.411}
+PK@112000000 {'rows': 360, 'missing': 0, 'acc': 0.614, 'mean_n_gen': 9613.533, 'hit_cap': 139, 'evicted_rows': 189, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 112000000, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.789, '8-12K': 0.378, '12-16K': 0.367}
+SPK@112000000 {'rows': 360, 'missing': 0, 'acc': 0.681, 'mean_n_gen': 8737.467, 'hit_cap': 109, 'evicted_rows': 118, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111695968, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.889, '8-12K': 0.444, '12-16K': 0.433}
+S15@112000000 {'rows': 360, 'missing': 0, 'acc': 0.708, 'mean_n_gen': 9172.139, 'hit_cap': 104, 'evicted_rows': 124, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111586752, 'preempted_rows': 0} {'2-4K': 0.9, '4-8K': 0.856, '8-12K': 0.544, '12-16K': 0.533}
+S20@112000000 {'rows': 360, 'missing': 0, 'acc': 0.739, 'mean_n_gen': 8814.528, 'hit_cap': 92, 'evicted_rows': 116, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111425696, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.889, '8-12K': 0.544, '12-16K': 0.6}
+S25@112000000 {'rows': 360, 'missing': 0, 'acc': 0.725, 'mean_n_gen': 8861.353, 'hit_cap': 95, 'evicted_rows': 133, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 112000000, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.889, '8-12K': 0.522, '12-16K': 0.533}
+S30@112000000 {'rows': 360, 'missing': 0, 'acc': 0.672, 'mean_n_gen': 9182.958, 'hit_cap': 115, 'evicted_rows': 133, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111962816, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.822, '8-12K': 0.5, '12-16K': 0.422}
+S40@112000000 {'rows': 360, 'missing': 0, 'acc': 0.664, 'mean_n_gen': 9219.869, 'hit_cap': 121, 'evicted_rows': 155, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111640768, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.867, '8-12K': 0.444, '12-16K': 0.411}
+S50@112000000 {'rows': 360, 'missing': 0, 'acc': 0.583, 'mean_n_gen': 9767.319, 'hit_cap': 147, 'evicted_rows': 195, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 111999968, 'preempted_rows': 0} {'2-4K': 0.878, '4-8K': 0.722, '8-12K': 0.433, '12-16K': 0.3}
+PK@128000000 {'rows': 360, 'missing': 0, 'acc': 0.7, 'mean_n_gen': 9026.183, 'hit_cap': 105, 'evicted_rows': 140, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127552608, 'preempted_rows': 0} {'2-4K': 0.933, '4-8K': 0.844, '8-12K': 0.511, '12-16K': 0.511}
+SPK@128000000 {'rows': 360, 'missing': 0, 'acc': 0.714, 'mean_n_gen': 8564.161, 'hit_cap': 99, 'evicted_rows': 104, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 128000000, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.922, '8-12K': 0.556, '12-16K': 0.411}
+S20@128000000 {'rows': 360, 'missing': 0, 'acc': 0.794, 'mean_n_gen': 8401.222, 'hit_cap': 71, 'evicted_rows': 85, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127768768, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.922, '8-12K': 0.656, '12-16K': 0.644}
+S25@128000000 {'rows': 180, 'missing': 180, 'acc': None, 'mean_n_gen': 4892.144, 'hit_cap': 0, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 126906464, 'preempted_rows': 0} {}
+S30@128000000 {'rows': 360, 'missing': 0, 'acc': 0.789, 'mean_n_gen': 8376.886, 'hit_cap': 72, 'evicted_rows': 86, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 127445600, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.922, '8-12K': 0.622, '12-16K': 0.633}
+PK@144000000 {'rows': 360, 'missing': 0, 'acc': 0.75, 'mean_n_gen': 8800.356, 'hit_cap': 87, 'evicted_rows': 107, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143895616, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.867, '8-12K': 0.6, '12-16K': 0.578}
+SPK@144000000 {'rows': 360, 'missing': 0, 'acc': 0.747, 'mean_n_gen': 8501.839, 'hit_cap': 86, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 142126400, 'preempted_rows': 0} {'2-4K': 0.989, '4-8K': 0.933, '8-12K': 0.556, '12-16K': 0.511}
+S15@144000000 {'rows': 360, 'missing': 0, 'acc': 0.781, 'mean_n_gen': 8809.578, 'hit_cap': 77, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 142467744, 'preempted_rows': 0} {'2-4K': 0.922, '4-8K': 0.911, '8-12K': 0.656, '12-16K': 0.633}
+S20@144000000 {'rows': 360, 'missing': 0, 'acc': 0.806, 'mean_n_gen': 8480.264, 'hit_cap': 66, 'evicted_rows': 67, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143999840, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.933, '8-12K': 0.622, '12-16K': 0.7}
+S25@144000000 {'rows': 360, 'missing': 0, 'acc': 0.764, 'mean_n_gen': 8513.706, 'hit_cap': 82, 'evicted_rows': 84, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143948928, 'preempted_rows': 0} {'2-4K': 0.944, '4-8K': 0.878, '8-12K': 0.633, '12-16K': 0.6}
+S30@144000000 {'rows': 360, 'missing': 0, 'acc': 0.792, 'mean_n_gen': 8699.081, 'hit_cap': 72, 'evicted_rows': 80, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143788736, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.9, '8-12K': 0.644, '12-16K': 0.667}
+S40@144000000 {'rows': 360, 'missing': 0, 'acc': 0.786, 'mean_n_gen': 8538.003, 'hit_cap': 76, 'evicted_rows': 86, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143466688, 'preempted_rows': 0} {'2-4K': 0.989, '4-8K': 0.911, '8-12K': 0.644, '12-16K': 0.6}
+S50@144000000 {'rows': 360, 'missing': 0, 'acc': 0.753, 'mean_n_gen': 8612.506, 'hit_cap': 85, 'evicted_rows': 102, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 143994016, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.889, '8-12K': 0.589, '12-16K': 0.578}
+PK@160000000 {'rows': 360, 'missing': 0, 'acc': 0.758, 'mean_n_gen': 8909.65, 'hit_cap': 86, 'evicted_rows': 94, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 160000000, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.889, '8-12K': 0.633, '12-16K': 0.556}
+SPK@160000000 {'rows': 360, 'missing': 0, 'acc': 0.753, 'mean_n_gen': 8457.256, 'hit_cap': 85, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158838080, 'preempted_rows': 0} {'2-4K': 0.978, '4-8K': 0.9, '8-12K': 0.589, '12-16K': 0.544}
+S20@160000000 {'rows': 360, 'missing': 0, 'acc': 0.808, 'mean_n_gen': 8569.481, 'hit_cap': 68, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158608800, 'preempted_rows': 0} {'2-4K': 0.967, '4-8K': 0.933, '8-12K': 0.656, '12-16K': 0.678}
+S25@160000000 {'rows': 295, 'missing': 65, 'acc': None, 'mean_n_gen': 6997.583, 'hit_cap': 23, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158036384, 'preempted_rows': 0} {}
+S30@160000000 {'rows': 360, 'missing': 0, 'acc': 0.831, 'mean_n_gen': 8352.325, 'hit_cap': 60, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 158580640, 'preempted_rows': 0} {'2-4K': 0.956, '4-8K': 0.944, '8-12K': 0.733, '12-16K': 0.689}
+S20@192000000 {'rows': 120, 'missing': 240, 'acc': None, 'mean_n_gen': 9034.675, 'hit_cap': 27, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 189541792, 'preempted_rows': 0} {}
+S25@192000000 {'rows': 120, 'missing': 240, 'acc': None, 'mean_n_gen': 8076.125, 'hit_cap': 18, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 190214560, 'preempted_rows': 0} {}
+S30@192000000 {'rows': 120, 'missing': 240, 'acc': None, 'mean_n_gen': 8695.233, 'hit_cap': 19, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 190889888, 'preempted_rows': 0} {}
+S40@192000000 {'rows': 120, 'missing': 240, 'acc': None, 'mean_n_gen': 8437.25, 'hit_cap': 17, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 190862752, 'preempted_rows': 0} {}
+S50@192000000 {'rows': 120, 'missing': 240, 'acc': None, 'mean_n_gen': 8535.442, 'hit_cap': 19, 'evicted_rows': 0, 'infeasible': 0, 'over_M': 0, 'max_ledger_peak': 190824864, 'preempted_rows': 0} {}
+SPK-PK@64000000 51.1 se 4.04 sd 44.3 disc 187 3 {'2-4K': 92.2, '4-8K': 71.1, '8-12K': 16.7, '12-16K': 24.4}
+PK-SPK@64000000 -51.1 se 4.04 sd 44.3 disc 3 187 {'2-4K': -92.2, '4-8K': -71.1, '8-12K': -16.7, '12-16K': -24.4}
+SPK-PK@80000000 29.2 se 2.99 sd 32.8 disc 115 10 {'2-4K': 23.3, '4-8K': 33.3, '8-12K': 27.8, '12-16K': 32.2}
+S20-PK@80000000 26.4 se 3.23 sd 35.3 disc 108 13 {'2-4K': 18.9, '4-8K': 31.1, '8-12K': 24.4, '12-16K': 31.1}
+S30-PK@80000000 18.9 se 2.78 sd 30.5 disc 81 13 {'2-4K': 13.3, '4-8K': 24.4, '8-12K': 15.6, '12-16K': 22.2}
+PK-SPK@80000000 -29.2 se 2.99 sd 32.8 disc 10 115 {'2-4K': -23.3, '4-8K': -33.3, '8-12K': -27.8, '12-16K': -32.2}
+S20-SPK@80000000 -2.8 se 2.48 sd 27.2 disc 32 42 {'2-4K': -4.4, '4-8K': -2.2, '8-12K': -3.3, '12-16K': -1.1}
+S30-SPK@80000000 -10.3 se 2.39 sd 26.2 disc 23 60 {'2-4K': -10.0, '4-8K': -8.9, '8-12K': -12.2, '12-16K': -10.0}
+SPK-PK@96000000 14.7 se 2.22 sd 24.4 disc 68 15 {'2-4K': 8.9, '4-8K': 13.3, '8-12K': 23.3, '12-16K': 13.3}
+S20-PK@96000000 15.0 se 2.39 sd 26.2 disc 71 17 {'2-4K': 8.9, '4-8K': 16.7, '8-12K': 15.6, '12-16K': 18.9}
+S30-PK@96000000 11.7 se 2.36 sd 25.8 disc 67 25 {'2-4K': 6.7, '4-8K': 13.3, '8-12K': 13.3, '12-16K': 13.3}
+PK-S20@96000000 -15.0 se 2.39 sd 26.2 disc 17 71 {'2-4K': -8.9, '4-8K': -16.7, '8-12K': -15.6, '12-16K': -18.9}
+SPK-S20@96000000 -0.3 se 2.38 sd 26.1 disc 36 37 {'2-4K': 0.0, '4-8K': -3.3, '8-12K': 7.8, '12-16K': -5.6}
+S30-S20@96000000 -3.3 se 2.18 sd 23.8 disc 29 41 {'2-4K': -2.2, '4-8K': -3.3, '8-12K': -2.2, '12-16K': -5.6}
+SPK-PK@112000000 6.7 se 2.66 sd 29.2 disc 51 27 {'2-4K': 3.3, '4-8K': 10.0, '8-12K': 6.7, '12-16K': 6.7}
+S15-PK@112000000 9.4 se 2.65 sd 29.0 disc 59 25 {'2-4K': -2.2, '4-8K': 6.7, '8-12K': 16.7, '12-16K': 16.7}
+S20-PK@112000000 12.5 se 2.79 sd 30.6 disc 69 24 {'2-4K': -0.0, '4-8K': 10.0, '8-12K': 16.7, '12-16K': 23.3}
+S25-PK@112000000 11.1 se 2.54 sd 27.8 disc 60 20 {'2-4K': 3.3, '4-8K': 10.0, '8-12K': 14.4, '12-16K': 16.7}
+S30-PK@112000000 5.8 se 2.29 sd 25.1 disc 48 27 {'2-4K': 2.2, '4-8K': 3.3, '8-12K': 12.2, '12-16K': 5.6}
+S40-PK@112000000 5.0 se 2.29 sd 25.1 disc 45 27 {'2-4K': 1.1, '4-8K': 7.8, '8-12K': 6.7, '12-16K': 4.4}
+S50-PK@112000000 -3.1 se 2.62 sd 28.7 disc 36 47 {'2-4K': -4.4, '4-8K': -6.7, '8-12K': 5.6, '12-16K': -6.7}
+PK-S20@112000000 -12.5 se 2.79 sd 30.6 disc 24 69 {'2-4K': 0.0, '4-8K': -10.0, '8-12K': -16.7, '12-16K': -23.3}
+SPK-S20@112000000 -5.8 se 2.64 sd 28.9 disc 27 48 {'2-4K': 3.3, '4-8K': 0.0, '8-12K': -10.0, '12-16K': -16.7}
+S15-S20@112000000 -3.1 se 2.37 sd 25.9 disc 28 39 {'2-4K': -2.2, '4-8K': -3.3, '8-12K': 0.0, '12-16K': -6.7}
+S25-S20@112000000 -1.4 se 2.31 sd 25.3 disc 36 41 {'2-4K': 3.3, '4-8K': 0.0, '8-12K': -2.2, '12-16K': -6.7}
+S30-S20@112000000 -6.7 se 2.63 sd 28.9 disc 30 54 {'2-4K': 2.2, '4-8K': -6.7, '8-12K': -4.4, '12-16K': -17.8}
+S40-S20@112000000 -7.5 se 2.48 sd 27.1 disc 23 50 {'2-4K': 1.1, '4-8K': -2.2, '8-12K': -10.0, '12-16K': -18.9}
+S50-S20@112000000 -15.6 se 2.64 sd 29.0 disc 21 77 {'2-4K': -4.4, '4-8K': -16.7, '8-12K': -11.1, '12-16K': -30.0}
+SPK-PK@128000000 1.4 se 2.57 sd 28.1 disc 42 37 {'2-4K': 3.3, '4-8K': 7.8, '8-12K': 4.4, '12-16K': -10.0}
+S20-PK@128000000 9.4 se 2.37 sd 26.0 disc 50 16 {'2-4K': 2.2, '4-8K': 7.8, '8-12K': 14.4, '12-16K': 13.3}
+S30-PK@128000000 8.9 se 2.15 sd 23.6 disc 51 19 {'2-4K': 4.4, '4-8K': 7.8, '8-12K': 11.1, '12-16K': 12.2}
+PK-S20@128000000 -9.4 se 2.37 sd 26.0 disc 16 50 {'2-4K': -2.2, '4-8K': -7.8, '8-12K': -14.4, '12-16K': -13.3}
+SPK-S20@128000000 -8.1 se 2.56 sd 28.0 disc 20 49 {'2-4K': 1.1, '4-8K': -0.0, '8-12K': -10.0, '12-16K': -23.3}
+S30-S20@128000000 -0.6 se 1.89 sd 20.7 disc 25 27 {'2-4K': 2.2, '4-8K': -0.0, '8-12K': -3.3, '12-16K': -1.1}
+SPK-PK@144000000 -0.3 se 2.25 sd 24.6 disc 33 34 {'2-4K': 3.3, '4-8K': 6.7, '8-12K': -4.4, '12-16K': -6.7}
+S15-PK@144000000 3.1 se 2.49 sd 27.3 disc 42 31 {'2-4K': -3.3, '4-8K': 4.4, '8-12K': 5.6, '12-16K': 5.6}
+S20-PK@144000000 5.6 se 2.24 sd 24.6 disc 40 20 {'2-4K': 1.1, '4-8K': 6.7, '8-12K': 2.2, '12-16K': 12.2}
+S25-PK@144000000 1.4 se 2.06 sd 22.6 disc 35 30 {'2-4K': -1.1, '4-8K': 1.1, '8-12K': 3.3, '12-16K': 2.2}
+S30-PK@144000000 4.2 se 1.99 sd 21.8 disc 37 22 {'2-4K': 0.0, '4-8K': 3.3, '8-12K': 4.4, '12-16K': 8.9}
+S40-PK@144000000 3.6 se 2.22 sd 24.4 disc 38 25 {'2-4K': 3.3, '4-8K': 4.4, '8-12K': 4.4, '12-16K': 2.2}
+S50-PK@144000000 0.3 se 2.11 sd 23.1 disc 30 29 {'2-4K': 0.0, '4-8K': 2.2, '8-12K': -1.1, '12-16K': -0.0}
+PK-S20@144000000 -5.6 se 2.24 sd 24.6 disc 20 40 {'2-4K': -1.1, '4-8K': -6.7, '8-12K': -2.2, '12-16K': -12.2}
+SPK-S20@144000000 -5.8 se 2.32 sd 25.4 disc 22 43 {'2-4K': 2.2, '4-8K': 0.0, '8-12K': -6.7, '12-16K': -18.9}
+S15-S20@144000000 -2.5 se 2.09 sd 22.9 disc 25 34 {'2-4K': -4.4, '4-8K': -2.2, '8-12K': 3.3, '12-16K': -6.7}
+S25-S20@144000000 -4.2 se 2.03 sd 22.3 disc 23 38 {'2-4K': -2.2, '4-8K': -5.6, '8-12K': 1.1, '12-16K': -10.0}
+S30-S20@144000000 -1.4 se 2.06 sd 22.6 disc 26 31 {'2-4K': -1.1, '4-8K': -3.3, '8-12K': 2.2, '12-16K': -3.3}
+S40-S20@144000000 -1.9 se 2.02 sd 22.2 disc 20 27 {'2-4K': 2.2, '4-8K': -2.2, '8-12K': 2.2, '12-16K': -10.0}
+S50-S20@144000000 -5.3 se 2.05 sd 22.5 disc 19 38 {'2-4K': -1.1, '4-8K': -4.4, '8-12K': -3.3, '12-16K': -12.2}
+SPK-PK@160000000 -0.6 se 2.65 sd 29.0 disc 32 34 {'2-4K': 2.2, '4-8K': 1.1, '8-12K': -4.4, '12-16K': -1.1}
+S20-PK@160000000 5.0 se 2.42 sd 26.5 disc 41 23 {'2-4K': 1.1, '4-8K': 4.4, '8-12K': 2.2, '12-16K': 12.2}
+S30-PK@160000000 7.2 se 2.24 sd 24.5 disc 42 16 {'2-4K': -0.0, '4-8K': 5.6, '8-12K': 10.0, '12-16K': 13.3}
+PK-S30@160000000 -7.2 se 2.24 sd 24.5 disc 16 42 {'2-4K': 0.0, '4-8K': -5.6, '8-12K': -10.0, '12-16K': -13.3}
+SPK-S30@160000000 -7.8 se 2.39 sd 26.2 disc 18 46 {'2-4K': 2.2, '4-8K': -4.4, '8-12K': -14.4, '12-16K': -14.4}
+S20-S30@160000000 -2.2 se 2.0 sd 21.9 disc 21 29 {'2-4K': 1.1, '4-8K': -1.1, '8-12K': -7.8, '12-16K': -1.1}
+64000000|2-4K SPK 93.3 vs PK margin 92.2 se 3.1
+64000000|4-8K SPK 80.0 vs PK margin 71.1 se 6.3
+64000000|8-12K SPK 23.3 vs PK margin 16.7 se 6.1
+64000000|12-16K SPK 25.6 vs PK margin 24.4 se 6.6
+64000000|all SPK 55.6 vs PK margin 51.1 se 4.0
+80000000|2-4K SPK 93.3 vs S20 margin 4.4 se 4.4
+80000000|4-8K SPK 82.2 vs S20 margin 2.2 se 5.5
+80000000|8-12K SPK 37.8 vs S20 margin 3.3 se 4.3
+80000000|12-16K SPK 36.7 vs S20 margin 1.1 se 5.6
+80000000|all SPK 62.5 vs S20 margin 2.8 se 2.5
+96000000|2-4K SPK 94.4 vs S20 margin 0.0 se 3.6
+96000000|4-8K S20 85.6 vs SPK margin 3.3 se 3.7
+96000000|8-12K SPK 51.1 vs S20 margin 7.8 se 6.1
+96000000|12-16K S20 46.7 vs SPK margin 5.6 se 5.1
+96000000|all S20 67.5 vs SPK margin 0.3 se 2.4
+112000000|2-4K SPK 95.6 vs S25 margin 0.0 se 3.2
+112000000|4-8K SPK 88.9 vs S20 margin 0.0 se 3.9
+112000000|8-12K S15 54.4 vs S20 margin 0.0 se 6.0
+112000000|12-16K S20 60.0 vs S15 margin 6.7 se 5.6
+112000000|all S20 73.9 vs S25 margin 1.4 se 2.3
+128000000|2-4K S30 97.8 vs SPK margin 1.1 se 2.5
+128000000|4-8K SPK 92.2 vs S20 margin -0.0 se 4.5
+128000000|8-12K S20 65.6 vs S30 margin 3.3 se 4.6
+128000000|12-16K S20 64.4 vs S30 margin 1.1 se 4.1
+128000000|all S20 79.4 vs S30 margin 0.6 se 1.9
+144000000|2-4K SPK 98.9 vs S40 margin 0.0 se 1.6
+144000000|4-8K SPK 93.3 vs S20 margin 0.0 se 3.9
+144000000|8-12K S15 65.6 vs S30 margin 1.1 se 7.1
+144000000|12-16K S20 70.0 vs S30 margin 3.3 se 5.6
+144000000|all S20 80.6 vs S30 margin 1.4 se 2.1
+160000000|2-4K SPK 97.8 vs S20 margin 1.1 se 1.9
+160000000|4-8K S30 94.4 vs S20 margin 1.1 se 2.5
+160000000|8-12K S30 73.3 vs S20 margin 7.8 se 5.0
+160000000|12-16K S30 68.9 vs S20 margin 1.1 se 5.2
+160000000|all S30 83.1 vs S20 margin 2.2 se 2.0
+{'PK': {'min': 2236, 'max': 3459, 'mean': 2566, 'jobs': 21}, 'SPK': {'min': 1313, 'max': 1419, 'mean': 1372, 'jobs': 21}, 'S20': {'min': 1091, 'max': 1205, 'mean': 1141, 'jobs': 19}, 'S30': {'min': 920, 'max': 1124, 'mean': 1015, 'jobs': 19}, 'ALL16': {'min': 1339, 'max': 1502, 'mean': 1431, 'jobs': 6}, 'ALL32f': {'min': 886, 'max': 940, 'mean': 921, 'jobs': 6}, 'ALL32': {'min': 886, 'max': 1005, 'mean': 930, 'jobs': 6}, 'S15': {'min': 1343, 'max': 1503, 'mean': 1402, 'jobs': 6}, 'S25': {'min': 1063, 'max': 1158, 'mean': 1096, 'jobs': 8}, 'S40': {'min': 888, 'max': 964, 'mean': 927, 'jobs': 7}, 'S50': {'min': 885, 'max': 962, 'mean': 924, 'jobs': 7}}

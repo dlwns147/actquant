@@ -1,0 +1,10 @@
+START 1797205526 163f1ef530de GPUS=0
+rc 0 test S15
+rc 0 oracle S15
+rc 0 test S25
+rc 0 oracle S25
+rc 0 test S40
+rc 0 oracle S40
+rc 0 test S50
+rc 0 oracle S50
+EXIT 0 1797205872

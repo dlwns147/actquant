@@ -17,12 +17,16 @@ def cmd(a, M, k):
     return f'{pre}{R} --util {UTIL[a]} --arm SPK --sched-arm {a} --s32 plans/plan_{a}.pt --mb {M} --k {k} --tag {a}m{M}k{k}'
 ARMS = ['S50', 'S40', 'S30', 'S25', 'S20', 'S15', 'SPK', 'PK']          # long first inside a (cap, k)
 Q = []
-for M in (112, 144, 192):
+for M in (112, 144):
     for k in (0, 1, 2):
         for a in ARMS: Q.append((a, M, k))
-for a in ('S25', 'S40', 'S15', 'S50'):
-    for M in (128, 160):
+# p5 re-order at 12-14 11:0x (budget: 112 / 144 take ~24.4 GPU-h-equivalent of the 20): extras S25 / S40 at 128, 160 first, then 192 for PK, S-9, S30, S20 (cells only whole), then the rest
+for a in ('S25', 'S40'):
+    for M in (160, 128):
         for k in (0, 1, 2): Q.append((a, M, k))
+for a in ('PK', 'SPK', 'S30', 'S20'):
+    for k in (0, 1, 2): Q.append((a, 192, k))
+
 def ssh(c): return subprocess.run(SSH + [c], capture_output=True, text=True, timeout=120).stdout
 def state():
     mem = {}
@@ -37,9 +41,9 @@ while True:
     ends = {e['run_id']: e for e in ev if e['event'] == 'end'}; subs = {e['run_id']: e for e in ev if e['event'] == 'submitted'}
     done = {r for r, e in ends.items() if e['status'] == 'done'}; failed = {r for r, e in ends.items() if e['status'] != 'done'}
     used = sum((e['end'] - e['start']) / 3600 for e in ends.values())
-    running = {r: g for r, (g, t0) in launched.items() if r not in ends}
-    busy = set(running.values()) | {s['gpu'] for r, s in subs.items() if r not in ends}
-    est_run = sum(EST.get(r.split('-')[3], 0.3) for r in running)
+    running = {r: s['gpu'] for r, s in subs.items() if r not in ends}
+    busy = set(running.values())
+    est_run = sum(EST.get(r.split('-')[2], 0.3) for r in running)
     todo = [(a, M, k) for a, M, k in Q if f'E-0118-p5-{a}-m{M}k{k}' not in done and f'E-0118-p5-{a}-m{M}k{k}' not in subs]
     free = [g for g in GPUS if mem.get(g, 9e9) < 1024 and g not in busy and (time.time() - max([t0 for (gg, t0) in launched.values() if gg == g] or [0])) > 90]
     for g in free:

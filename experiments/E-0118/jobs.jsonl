@@ -365,3 +365,115 @@ GPU 7 has a process
 {"run_id": "E-0118-p5-S20-m144k2", "event": "submitted", "pid": 1134992, "host": "163f1ef530de", "gpu": 4}
 {"run_id": "E-0118-p5-S15-m144k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:42:59+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S15 --s32 plans/plan_S15.pt --mb 144 --k 2 --tag S15m144k2", "status": "running"}
 {"run_id": "E-0118-p5-S15-m144k2", "event": "submitted", "pid": 1135404, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0118-p5-SPK-m144k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:53:01+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm SPK --mb 144 --k 2 --tag m144k2", "status": "running"}
+{"run_id": "E-0118-p5-SPK-m144k2", "event": "submitted", "pid": 1135751, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p5-PK-m144k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:53:02+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm PK --mb 144 --k 2 --tag m144k2", "status": "running"}
+{"run_id": "E-0118-p5-PK-m144k2", "event": "submitted", "pid": 1135771, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0118-p5-S50-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:54:02+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.78 --arm SPK --sched-arm S50 --s32 plans/plan_S50.pt --mb 192 --k 0 --tag S50m192k0", "status": "running"}
+{"run_id": "E-0118-p5-S50-m192k0", "event": "submitted", "pid": 1136424, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p5-S40-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:54:03+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 192 --k 0 --tag S40m192k0", "status": "running"}
+{"run_id": "E-0118-p5-S40-m192k0", "event": "submitted", "pid": 1136444, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0118-p7-PK-m832L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1774937"}
+{"run_id": "E-0118-p5-S30-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:56:03+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S30 --s32 plans/plan_S30.pt --mb 192 --k 0 --tag S30m192k0", "status": "running"}
+{"run_id": "E-0118-p5-S30-m192k0", "event": "submitted", "pid": 1137096, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0118-p5-S25-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T10:56:04+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 192 --k 0 --tag S25m192k0", "status": "running"}
+{"run_id": "E-0118-p5-S25-m192k0", "event": "submitted", "pid": 1137116, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0118-p5-S20-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:02:05+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S20 --s32 plans/plan_S20.pt --mb 192 --k 0 --tag S20m192k0", "status": "running"}
+{"run_id": "E-0118-p5-S20-m192k0", "event": "submitted", "pid": 1138060, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0118-p5-S25-m160k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:06:09+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 160 --k 0 --tag S25m160k0", "status": "running"}
+{"run_id": "E-0118-p5-S25-m160k0", "event": "submitted", "pid": 1138400, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p7-S9-m832L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1774938"}
+{"run_id": "E-0118-p7-S9-m832L128", "event": "end", "status": "failed", "rc": 1, "start": 1797214016, "end": 1797214212, "slurm": "1774938"}
+{"run_id": "E-0118-p7-S9-m832L128", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:11:13+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S9-m832L128_<jobid>.out", "cmd": "E113_CHECK=1 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --mb 832 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k,ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m832L128", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S9-m832L128", "event": "submitted", "job_id": "1775234", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-S25-m160k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:12:11+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 160 --k 1 --tag S25m160k1", "status": "running"}
+{"run_id": "E-0118-p5-S25-m160k1", "event": "submitted", "pid": 1138744, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0118-p5-S25-m160k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:12:12+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 160 --k 2 --tag S25m160k2", "status": "running"}
+{"run_id": "E-0118-p5-S25-m160k2", "event": "submitted", "pid": 1138828, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0118-p5-S25-m128k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:14:12+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 128 --k 0 --tag S25m128k0", "status": "running"}
+{"run_id": "E-0118-p5-S25-m128k0", "event": "submitted", "pid": 1139417, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p5-S25-m128k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:14:13+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 128 --k 1 --tag S25m128k1", "status": "running"}
+{"run_id": "E-0118-p5-S25-m128k1", "event": "submitted", "pid": 1139437, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0118-p7-A0-L128", "event": "end", "status": "done", "rc": 0, "start": 1797212145, "end": 1797214626, "slurm": "1774936"}
+{"run_id": "E-0118-p7-S9-m832L128", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775234"}
+{"run_id": "E-0118-p7-S20-m832L128a", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:17:14+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S20-m832L128a_<jobid>.out", "cmd": "E113_CHECK=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=514 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --sched-arm S20 --s32 plans/plan_S20.pt --mb 832 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k --tag m832L128a", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S20-m832L128a", "event": "submitted", "job_id": "1775272", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-S25-m128k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:18:14+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.85 --arm SPK --sched-arm S25 --s32 plans/plan_S25.pt --mb 128 --k 2 --tag S25m128k2", "status": "running"}
+{"run_id": "E-0118-p5-S25-m128k2", "event": "submitted", "pid": 1140090, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0118-p7-S9-m832L128", "event": "end", "status": "failed", "rc": 1, "start": 1797214627, "end": 1797214812, "slurm": "1775234"}
+{"run_id": "E-0118-p7-S20-m832L128a", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775272"}
+{"run_id": "E-0118-p7-S20-m832L128b", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:21:15+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S20-m832L128b_<jobid>.out", "cmd": "E113_CHECK=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=514 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --sched-arm S20 --s32 plans/plan_S20.pt --mb 832 --cells ru_qa2@128k,ru_qa1@128k,ru_fwe@128k --tag m832L128b", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S20-m832L128b", "event": "submitted", "job_id": "1775297", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-S40-m160k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:22:16+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 160 --k 0 --tag S40m160k0", "status": "running"}
+{"run_id": "E-0118-p5-S40-m160k0", "event": "submitted", "pid": 1140429, "host": "163f1ef530de", "gpu": 0}
+{"run_id": "E-0118-p5-oracle", "event": "end", "status": "done", "rc": 0, "start": 1797205526, "end": 1797205872}
+{"run_id": "E-0118-p5-S25-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205575, "end": 1797206630}
+{"run_id": "E-0118-p5-S20-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205575, "end": 1797206632}
+{"run_id": "E-0118-p5-S15-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205877, "end": 1797206716}
+{"run_id": "E-0118-p5-S30-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205574, "end": 1797206760}
+{"run_id": "E-0118-p5-S40-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205574, "end": 1797206821}
+{"run_id": "E-0118-p5-S50-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797205573, "end": 1797206846}
+{"run_id": "E-0118-p5-PK-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797206660, "end": 1797207211}
+{"run_id": "E-0118-p5-SPK-m112k0", "event": "end", "status": "done", "rc": 0, "start": 1797206660, "end": 1797207495}
+{"run_id": "E-0118-p5-S25-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797206903, "end": 1797207915}
+{"run_id": "E-0118-p5-S40-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797206781, "end": 1797207958}
+{"run_id": "E-0118-p5-S50-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797206721, "end": 1797207965}
+{"run_id": "E-0118-p5-S30-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797206842, "end": 1797207994}
+{"run_id": "E-0118-p5-S20-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797207264, "end": 1797208217}
+{"run_id": "E-0118-p5-S15-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797207505, "end": 1797208323}
+{"run_id": "E-0118-p5-PK-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797207988, "end": 1797208540}
+{"run_id": "E-0118-p5-SPK-m112k1", "event": "end", "status": "done", "rc": 0, "start": 1797207927, "end": 1797208728}
+{"run_id": "E-0118-p5-S40-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797208049, "end": 1797209294}
+{"run_id": "E-0118-p5-S50-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797207988, "end": 1797209298}
+{"run_id": "E-0118-p5-S25-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797208351, "end": 1797209365}
+{"run_id": "E-0118-p5-S30-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797208230, "end": 1797209414}
+{"run_id": "E-0118-p5-S20-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797208592, "end": 1797209553}
+{"run_id": "E-0118-p5-S15-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797208773, "end": 1797209635}
+{"run_id": "E-0118-p5-PK-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797209317, "end": 1797209833}
+{"run_id": "E-0118-p5-SPK-m112k2", "event": "end", "status": "done", "rc": 0, "start": 1797209316, "end": 1797210133}
+{"run_id": "E-0118-p5-S50-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797209377, "end": 1797210576}
+{"run_id": "E-0118-p5-S40-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797209438, "end": 1797210596}
+{"run_id": "E-0118-p5-S25-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797209680, "end": 1797210639}
+{"run_id": "E-0118-p5-S30-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797209559, "end": 1797210738}
+{"run_id": "E-0118-p5-S20-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797209861, "end": 1797210795}
+{"run_id": "E-0118-p5-S15-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797210162, "end": 1797210954}
+{"run_id": "E-0118-p5-PK-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797210646, "end": 1797211149}
+{"run_id": "E-0118-p5-SPK-m144k0", "event": "end", "status": "done", "rc": 0, "start": 1797210585, "end": 1797211363}
+{"run_id": "E-0118-p5-S50-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797210646, "end": 1797211785}
+{"run_id": "E-0118-p5-S30-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797210828, "end": 1797211900}
+{"run_id": "E-0118-p5-S40-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797210767, "end": 1797211919}
+{"run_id": "E-0118-p5-S25-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797211009, "end": 1797211981}
+{"run_id": "E-0118-p5-S20-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797211190, "end": 1797212080}
+{"run_id": "E-0118-p5-S15-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797211371, "end": 1797212150}
+{"run_id": "E-0118-p5-PK-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797211914, "end": 1797212407}
+{"run_id": "E-0118-p5-SPK-m144k1", "event": "end", "status": "done", "rc": 0, "start": 1797211793, "end": 1797212573}
+{"run_id": "E-0118-p5-S25-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797212156, "end": 1797213132}
+{"run_id": "E-0118-p5-S50-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797211975, "end": 1797213164}
+{"run_id": "E-0118-p5-S30-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797212096, "end": 1797213194}
+{"run_id": "E-0118-p5-S40-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797212035, "end": 1797213211}
+{"run_id": "E-0118-p5-S15-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797212579, "end": 1797213319}
+{"run_id": "E-0118-p5-S20-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797212458, "end": 1797213353}
+{"run_id": "E-0118-p5-PK-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797213182, "end": 1797213672}
+{"run_id": "E-0118-p5-SPK-m144k2", "event": "end", "status": "done", "rc": 0, "start": 1797213182, "end": 1797213930}
+{"run_id": "E-0118-p5-S25-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797213364, "end": 1797214275}
+{"run_id": "E-0118-p5-S40-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797213243, "end": 1797214327}
+{"run_id": "E-0118-p5-S50-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797213242, "end": 1797214410}
+{"run_id": "E-0118-p5-S30-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797213364, "end": 1797214429}
+{"run_id": "E-0118-p5-S20-m192k0", "event": "end", "status": "done", "rc": 0, "start": 1797213726, "end": 1797214660}
+{"run_id": "E-0118-p5-S25-m160k0", "event": "end", "status": "done", "rc": 0, "start": 1797213970, "end": 1797214895}
+{"run_id": "E-0118-p5-S40-m160k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:28:17+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 160 --k 1 --tag S40m160k1", "status": "running"}
+{"run_id": "E-0118-p5-S40-m160k1", "event": "submitted", "pid": 1140923, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0118-p5-S40-m160k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:29:18+09:00", "where": "gs15:aqrl_main", "gpu_ids": "7", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 160 --k 2 --tag S40m160k2", "status": "running"}
+{"run_id": "E-0118-p5-S40-m160k2", "event": "submitted", "pid": 1141260, "host": "163f1ef530de", "gpu": 7}
+{"run_id": "E-0118-p7-S20-m832L128b", "event": "started", "node": "n126", "gpu_type": "NVIDIA B200, 610.57.04", "slurm": "1775297"}
+{"run_id": "E-0118-p5-S40-m128k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:31:19+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 128 --k 0 --tag S40m128k0", "status": "running"}
+{"run_id": "E-0118-p5-S40-m128k0", "event": "submitted", "pid": 1141600, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0118-p5-S40-m128k1", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:31:19+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 128 --k 1 --tag S40m128k1", "status": "running"}
+{"run_id": "E-0118-p5-S40-m128k1", "event": "submitted", "pid": 1141684, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0118-p5-S40-m128k2", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:35:21+09:00", "where": "gs15:aqrl_main", "gpu_ids": "5", "gpu_type": "RTXPro6000", "cmd": "E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=369 python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.82 --arm SPK --sched-arm S40 --s32 plans/plan_S40.pt --mb 128 --k 2 --tag S40m128k2", "status": "running"}
+{"run_id": "E-0118-p5-S40-m128k2", "event": "submitted", "pid": 1142273, "host": "163f1ef530de", "gpu": 5}
+{"run_id": "E-0118-p7-PK-m832L128", "event": "end", "status": "done", "rc": 0, "start": 1797213301, "end": 1797216057, "slurm": "1774937"}
+{"run_id": "E-0118-p7-S30-m832L128a", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:41:20+09:00", "where": "slurm:B200-ZT", "gpus": 1, "gpu_ids": "slurm", "gpu_type": "B200", "log": "/data-store1/leesangjun/SSD/SJ/actquant_rloop/slurm_logs/aqrl_E0118_p7-S30-m832L128a_<jobid>.out", "cmd": "E113_CHECK=1 E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=514 python -u code/run118p7.py --out p7 --util 0.75 --max-seqs 24 --arm SPK --sched-arm S30 --s32 plans/plan_S30.pt --mb 832 --cells ru_mk3@128k,ru_vt@128k,ru_cwe@128k --tag m832L128a", "code_rev": "b0134ef5fd73", "status": "running"}
+{"run_id": "E-0118-p7-S30-m832L128a", "event": "submitted", "job_id": "1775445", "host": "gsai-login-2"}
+{"run_id": "E-0118-p5-PK-m192k0", "exp": "E-0118", "event": "launch", "launched": "2026-12-14T11:41:22+09:00", "where": "gs15:aqrl_main", "gpu_ids": "0", "gpu_type": "RTXPro6000", "cmd": "python -u code/run118.py --items items/pilot118.json --out pilot5 --max-seqs 96 --util 0.9 --arm PK --mb 192 --k 0 --tag m192k0", "status": "running"}
+{"run_id": "E-0118-p5-PK-m192k0", "event": "submitted", "pid": 1142615, "host": "163f1ef530de", "gpu": 0}

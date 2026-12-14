@@ -3,7 +3,7 @@
 # (score118), runs ana118p5 over pilot + pilot2 + pilot3 + pilot5 per_unit, pulls results to results/gs15, appends gs15 p5 end events to jobs.jsonl, writes
 # results/probes/p5_tables.md, removes gs15 caches / kernel-plan copies / oracle dumps.  One line per 60 s poll.  usage: bash post118p5.sh   (INTERIM=1: analysis only, no waiting / cleanup)
 X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0118; SSH="ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs15"
-RS="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none"; LOG=/login2-data/leesangjun/SJ/actquant/rloop/process/helpers/E-0118-p5disp.log
+RS="ssh -F /login2-data/leesangjun/.ssh/origin.conf -o ControlMaster=no -o ControlPath=none"; LOG=/login2-data/leesangjun/SJ/actquant/rloop/process/helpers/E-0118-p5disp2.log
 if [ -z "$INTERIM" ]; then
   while true; do
     l=$(tail -1 $LOG); s=$($SSH "grep -c '\"E-0118-p5-.*\"event\": \"submitted\"' /SSD/actquant_rloop/E-0118/jobs.jsonl; grep -c '\"E-0118-p5-.*\"event\": \"end\"' /SSD/actquant_rloop/E-0118/jobs.jsonl" | paste -sd' ')
