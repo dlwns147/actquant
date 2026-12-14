@@ -8,6 +8,7 @@ Updated: 2026-12-14 21:3x KST (PI on gsai-login-2; previous page with the 12-13/
 - Just finished: batch 261214-1800-method closed (K1 PI table REJECT incremental: per-cap table vs static S20 ceiling +2.2 @160, 0 elsewhere; K2 PARK strong -> E-0123). Shared-budget (batch) headroom offline +0..3 pt -> batch handled as M = pool / B. Kit -> f7cb27e. p1c valid part: K3-fp32 / SPK / JNT rows unchanged; JNT@96 9.4 with 0 preemption.
 - Armed wait: `python3 scripts/watch.py --until 01:15` (re-arm each check).
 - Next: E-0121 p1c tables -> with E-0122 decide the D1 contest arms (Families line first, kit df9524e), then the method contest prereg (new E, E-0118 rev 3 lineage) -> review.
+- E-0128 p3 DP (01:3x): 2-D MCKP front in 0.08 s CPU (71,874 points); v0 costs (short calibration) reproduce E-0124 / JNT splits -> no new info; v1 = 513 single-unit long-JSD plans waits for p2 fast128 -> on p2 pass: `ex E-0128 p3b` with report p3 commands.
 - D-104 (00:4x, user): no lambda sweep -> E-0128 p1: ONE NSGA2+surrogate search over the joint KV x state encoding, objectives (long JSD, KV B/tok, state B) -> one Pareto archive; any cap / length / batch = lookup. E-0124 kept as data + seed points; E-0127 p2 dropped.
 - D-099 (21:5x, user): mix KV and state in ONE plan -> E-0124 p1 (joint plan family per cap by exchange-rate sweep, long-JSD pick, accuracy of picks vs corners; GPUs 0,5 + freed ones). E-0122 limited to GPU 7 (lower priority).
 - gs15 GPU 7 = speed lane (D-102: E-0125 / E-0126 only).

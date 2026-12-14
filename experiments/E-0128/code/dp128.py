@@ -65,27 +65,19 @@ def run(ckv, cst, rank, out):
     # KV axis: f2 = 128 S + 512 grows with S, cost shrinks with S: front over *ascending bytes* -> keep S if cost < cost of all smaller S
     kvT = np.full(65, np.inf); kvT[32:] = Tk[32:]; ik = front1d(kvT)
     ist = front1d(Ts)
-    pts = []
-    for S in ik:
-        for b in ist:
-            pts.append((Tk[S] + Ts[b], S, b))
-    sec_dp = time.time() - t0
-    pts = np.array(pts)
-    # exact ledger
-    X = []; F = []
-    for c, S, b in pts:
-        xk = trace(Bk, wkv, int(S)); xs = trace(Bs, np.tile(GB, (96, 1)), int(b)); X.append(np.concatenate([xk, xs]))
-    X = np.array(X); f2 = np.array([E.f2(x) for x in X]); f3 = np.array([E.f3(x) for x in X]); cost = pts[:, 0]
-    assert (f2 == 128 * pts[:, 1] + 512).all()
-    # re-filter 3-D non-dominated (true f3: all-fp32 has no queue)
-    order = np.lexsort((cost, f3, f2)); keep = []
-    for i in order:
-        dom = False
-        for j in keep:
-            if f2[j] <= f2[i] and f3[j] <= f3[i] and cost[j] <= cost[i]: dom = True; break
-        if not dom: keep.append(i)
-    keep = np.array(keep); sec = time.time() - t0
-    return dict(X=X[keep], f2=f2[keep], f3=f3[keep], cost=cost[keep], n_before=len(pts), sec_dp=sec_dp, sec=sec, n_kv_front=len(ik), n_st_front=len(ist))
+    Sa, Ba = np.meshgrid(ik, ist, indexing='ij'); Sa = Sa.ravel(); Ba = Ba.ravel(); cost = Tk[Sa] + Ts[Ba]; sec_dp = time.time() - t0
+    f2 = 128 * Sa + 512
+    base = E.f3(np.ones(E.NX, int)) - int(E.HG * E.HB[1]) * 96                          # = queue + scratch + conv (+ 4 NG) : f3 = base + 2048 b  (b > NB-case: all fp32 = FP32 + CONV)
+    f3 = base + 2048 * Ba; fp = Ba == NB; f3[fp] = E.FP32 + E.CONV
+    # all-fp32 state has no queue -> true f3 is lower for those points: drop points they dominate (same / lower f2, same / lower f3, cost <=)
+    keep = np.ones(len(cost), bool)
+    for i in np.where(fp)[0]:
+        dom = (f2 >= f2[i]) & (f3 >= f3[i]) & (cost >= cost[i]) & ((f2 > f2[i]) | (f3 > f3[i]) | (cost > cost[i])); keep &= ~dom
+    sel = np.where(keep)[0]; return dict(S=Sa[sel], b=Ba[sel], f2=f2[sel], f3=f3[sel], cost=cost[sel], n_before=len(cost), sec_dp=sec_dp, sec=time.time() - t0, n_kv_front=len(ik), n_st_front=len(ist), Bk=Bk, Bs=Bs, wkv=wkv)
+
+
+def X_of(r, i):
+    return np.concatenate([trace(r['Bk'], r['wkv'], int(r['S'][i])), trace(r['Bs'], np.tile(GB, (96, 1)), int(r['b'][i]))])
 
 
 def add_total(L): return E.RING + E.up(L)
@@ -110,7 +102,7 @@ if __name__ == '__main__':
     if a.costs == 'v0': ckv, cst, raw = costs_v0(a.calib, a.kvcal, a.fit); meta = dict(costs='v0', alpha=raw['alpha'], beta=raw['beta'])
     else: z = np.load(a.costs); ckv, cst = z['kv'], z['st']; meta = dict(costs=a.costs)
     r = run(ckv, cst, rank, a.out); meta.update({k: r[k] for k in ('n_before', 'sec_dp', 'sec', 'n_kv_front', 'n_st_front')}); meta['n_front'] = len(r['cost'])
-    np.savez(os.path.join(a.out, 'front.npz'), X=r['X'], f2=r['f2'], f3=r['f3'], cost=r['cost'])
+    np.savez(os.path.join(a.out, 'front.npz'), S=r['S'], b=r['b'], f2=r['f2'], f3=r['f3'], cost=r['cost'])
     json.dump(meta, open(os.path.join(a.out, 'meta.json'), 'w'), indent=1)
     # plan json per front point, spread over cost (evenly in index of the front sorted by f3 + 8K*f2) + all lookup picks
     sel = set(); o = np.argsort(r['f3'] + 8192 * r['f2']); sel.update(o[np.linspace(0, len(o) - 1, a.n_plans).astype(int)].tolist())
@@ -121,7 +113,7 @@ if __name__ == '__main__':
             if p: sel.add(int(p[0])); picks[f'{M}_{L}'] = int(p[0])
     os.makedirs(os.path.join(a.out, 'plans'), exist_ok=True)
     for i in sorted(sel):
-        d = E.plan_json(r['X'][i], rank); d.update(cost=float(r['cost'][i]), idx=int(i)); assert d['f2'] == r['f2'][i] and d['f3'] == r['f3'][i]
+        d = E.plan_json(X_of(r, i), rank); d.update(cost=float(r['cost'][i]), idx=int(i), id=f'fp{i:06d}'); assert d['f2'] == r['f2'][i] and d['f3'] == r['f3'][i]
         json.dump(d, open(os.path.join(a.out, 'plans', f'fp{i:06d}.json'), 'w'))
     json.dump(picks, open(os.path.join(a.out, 'picks.json'), 'w'))
     print(f"{meta['costs']}: DP {r['sec_dp']:.2f}s total {r['sec']:.2f}s; KV front {r['n_kv_front']}, state front {r['n_st_front']}, product {r['n_before']} -> 3-D front {len(r['cost'])}; plans written {len(sel)}")
@@ -131,4 +123,4 @@ if __name__ == '__main__':
             p = lookup(r, M, L)
             if not p: print(f'| {M} | {L} | infeasible | | | | |'); continue
             i, t = p; kv = E.RING + E.up(L) * r['f2'][i]
-            print(f"| {M} | {L} | {r['cost'][i]:.3e} | {kv/1e6:.2f} | {r['f3'][i]/1e6:.2f} | {t/1e6:.2f} | {describe(r['X'][i])} |")
+            print(f"| {M} | {L} | {r['cost'][i]:.3e} | {kv/1e6:.2f} | {r['f3'][i]/1e6:.2f} | {t/1e6:.2f} | {describe(X_of(r, i))} |")

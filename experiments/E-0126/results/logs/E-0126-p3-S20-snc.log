@@ -1,0 +1,20 @@
+START 1797265519 n99 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   9%|▉         | 40/426 [00:00<00:00, 396.77it/s]Loading weights:  31%|███       | 133/426 [00:00<00:00, 707.93it/s]Loading weights:  52%|█████▏    | 223/426 [00:00<00:00, 771.92it/s]Loading weights:  74%|███████▍  | 316/426 [00:00<00:00, 830.81it/s]Loading weights:  97%|█████████▋| 413/426 [00:00<00:00, 877.29it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 814.18it/s]
+[p98u-S20_snc] MF 512 does not fit (per_row 180 MiB, free 75.2 GiB, scratch 1.03 GiB, fit 376) -> re-exec at MF 352
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:00, 400.58it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:00, 596.29it/s]Loading weights:  44%|████▍     | 187/426 [00:00<00:00, 631.91it/s]Loading weights:  61%|██████    | 259/426 [00:00<00:00, 658.94it/s]Loading weights:  83%|████████▎ | 355/426 [00:00<00:00, 763.47it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 718.74it/s]
+[p98u-S20_snc] kvg 128 kv U4 state S2_GGA_PW MF 352 (asked 512) B 352 Tmax 18432 per_row 180.1 MiB scratch 0.71 GiB free 78.1 GiB graph True conf {'t': {'ATT': 'tc', 'HOST': True, 'MF': 352, 'kvg': 128, 'k': True, 'NW': 8, 'BT': 64, 'VEC': True}, 'k': {'on': True, 'ker': 4, 'nw': 4, 'spl': False}, 'nox': False, 'x': {'on': True, 'one': True, 'nw': 4}, 'y': {'on': True, 'nw': 4, 'fq': 0, 'fd': 0, 'one': 0, 'splan': '/SSD/actquant_rloop/work/rloop/experiments/E-0121/results/plans/plan_S20.pt', 's': 1, 'rc': 0, 'dx': 0, 'wp': 0, 'nwc': {}, 'auto': {'file': '/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json', 'key': 'auto_nc', 'per': {2: {'dx': 1, 'fq': 1, 'nw': 4}, 4: {'wp': 1, 'nw': 4}, 6: {'wp': 1, 'nw': 4}, 8: {'dx': 1, 'fq': 1, 'nw': 4}, 16: {'nw': 4}}}, 'plan_hist': {16: 331, 8: 279, 32: 19, 6: 95, 4: 36, 2: 8}}} ready 4s
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[e98t] 71s calls 1 live 352 pool 160 tok 704 rate 10 tok/s prefill 352 (32s) tiers {352: 1} peak 74.6 GiB
+[e98t] 101s calls 532 live 352 pool 160 tok 187616 rate 6221 tok/s prefill 352 (32s) tiers {352: 532} peak 74.6 GiB
+[e98t] 131s calls 1031 live 352 pool 159 tok 363265 rate 5844 tok/s prefill 353 (32s) tiers {352: 1031} peak 74.6 GiB
+[e98t] 161s calls 1506 live 352 pool 158 tok 530466 rate 5564 tok/s prefill 354 (32s) tiers {352: 1506} peak 74.6 GiB
+[e98t] 191s calls 1957 live 352 pool 151 tok 689225 rate 5283 tok/s prefill 361 (33s) tiers {352: 1957} peak 74.6 GiB
+[e98t] 221s calls 2387 live 352 pool 143 tok 840593 rate 5041 tok/s prefill 369 (33s) tiers {352: 2387} peak 74.6 GiB
+[e98t] 251s calls 2806 live 352 pool 136 tok 988088 rate 4913 tok/s prefill 376 (34s) tiers {352: 2806} peak 74.6 GiB

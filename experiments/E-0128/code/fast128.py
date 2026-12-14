@@ -16,7 +16,7 @@ os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING', '0'); os.environ.setdefa
 p = argparse.ArgumentParser()
 p.add_argument('--traces', required=True); p.add_argument('--teacher-file', required=True); p.add_argument('--calib', default='calib118.pt')
 p.add_argument('--plans', default=''); p.add_argument('--inbox', default=''); p.add_argument('--out', required=True); p.add_argument('--sub', default='')
-p.add_argument('--C', type=int, default=64); p.add_argument('--state', default='seg', choices=['seg', 'off']); p.add_argument('--kv', default='q', choices=['q', 'nq', 'orig'])
+p.add_argument('--C', type=int, default=64); p.add_argument('--W', type=int, default=0, help='last W tokens of every trace at token level (decode semantics)'); p.add_argument('--state', default='seg', choices=['seg', 'off']); p.add_argument('--kv', default='q', choices=['q', 'nq', 'orig'])
 p.add_argument('--nwin', type=int, default=512); p.add_argument('--K', type=int, default=128); p.add_argument('--gt', type=int, default=65536, help='tokens per prefill step')
 p.add_argument('--util', type=float, default=0.6); p.add_argument('--repeat', type=int, default=1); p.add_argument('--tag', default='f')
 p.add_argument('--model', default='/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16'); p.add_argument('--items', default='items/pilot118.json')
@@ -26,14 +26,14 @@ os.environ.setdefault('E111_LSTAR', '0')
 import torch, triton, triton.language as tl
 import numpy as np
 import vllm111
-import fq125
+import fq125, fq128loop
 from vllm import LLM, SamplingParams
 from vllm.inputs import TokensPrompt
 from transformers import AutoTokenizer
 
 dev = torch.device('cuda'); NW = a.nwin; K = a.K
 CAL = torch.load(a.calib, map_location='cpu', weights_only=False); KEYS = sorted(CAL['w'])
-ST = dict(kv=a.kv, state=a.state, C=a.C, W=None, QM=None, E0=None, lens=None, live=False, res=None, stats=dict(attn=0, gdn_seg=0, gdn_orig=0))
+ST = dict(kv=a.kv, state=a.state, C=a.C, Wtok=a.W, W=None, QM=None, E0=None, lens=None, live=False, res=None, stats=dict(attn=0, gdn_seg=0, gdn_orig=0))
 
 
 # ============================================================================================== attention kernel (two K/V sources)
@@ -153,30 +153,39 @@ class SegGDN:
             ST['stats']['gdn_orig'] += 1
             return self.orig(q=q, k=k, v=v, g=g, beta=beta, initial_state=initial_state, output_final_state=output_final_state, cu_seqlens=cu_seqlens, chunk_indices=chunk_indices,
                              chunk_offsets=chunk_offsets, use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel, **kw)
-        C = ST['C']; lens = [L for L, _ in ST['lens']]; N = len(lens); Tm = max(lens); ns = (Tm + C - 1) // C; Tp = ns * C
+        C = ST['C']; Wt = ST['Wtok']; lens = [L for L, _ in ST['lens']]; N = len(lens); Tm = max(lens)
+        Wt = min(Wt, Tm); ns = (max(Tm - Wt, 0) + C - 1) // C; Tp = Wt + ns * C            # left-padded layout: columns [0, ns*C) = segments, last Wt columns = token level
         cu = [0]
         for L in lens: cu.append(cu[-1] + L)
-        pos = torch.arange(Tp, device=q.device)
+        col = torch.arange(Tp, device=q.device)
         starts = torch.tensor(cu[:-1], device=q.device); ln = torch.tensor(lens, device=q.device)
-        valid = pos[None, :] < ln[:, None]; gi = torch.where(valid, starts[:, None] + pos[None, :], torch.zeros_like(pos)[None, :].expand(N, -1))   # [N, Tp]
-
+        tpos = col[None, :] - (Tp - ln)[:, None]; valid = tpos >= 0                           # token index inside the sequence of every column
+        gi = torch.where(valid, starts[:, None] + tpos, torch.zeros_like(tpos))                # [N, Tp]
         def pad(x, fill=None):
             y = x[0][gi.reshape(-1)].view(N, Tp, *x.shape[2:])
             if fill is not None: y = torch.where(valid.view(N, Tp, *[1] * (y.dim() - 2)), y, torch.full_like(y, fill))
-            return y.view(N, ns, C, *x.shape[2:]).transpose(0, 1).contiguous()          # [ns, N, C, ...]
+            return y
         qp, kp, vp = pad(q), pad(k), pad(v); gp = pad(g, 0.0); bp = pad(beta, 0.0)
         st = initial_state.clone() if initial_state is not None else torch.zeros(N, v.shape[2], v.shape[3], k.shape[3], dtype=torch.float32, device=q.device)
         assert st.shape[0] == N and st.dtype == torch.float32 and st.is_contiguous(), (st.shape, st.dtype)
-        ridx = torch.arange(N, dtype=torch.int32, device=q.device); op = torch.empty(ns, N, C, *v.shape[2:], dtype=v.dtype, device=q.device)
+        ridx = torch.arange(N, dtype=torch.int32, device=q.device); outs = []
+        T0 = ns * C
         for s in range(ns):
-            o, st = self.fla(q=qp[s], k=kp[s], v=vp[s], g=gp[s], beta=bp[s], initial_state=st, output_final_state=True, cu_seqlens=None,
-                             use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel)
-            op[s] = o
-            if s < ns - 1:
-                st = st.contiguous(); fq125.apply_prefill(st, ridx, j)
+            sl = slice(s * C, (s + 1) * C)
+            o, st = self.fla(q=qp[:, sl].contiguous(), k=kp[:, sl].contiguous(), v=vp[:, sl].contiguous(), g=gp[:, sl].contiguous(), beta=bp[:, sl].contiguous(), initial_state=st,
+                             output_final_state=True, cu_seqlens=None, use_qk_l2norm_in_kernel=use_qk_l2norm_in_kernel)
+            outs.append(o)
+            st = st.contiguous(); fq125.apply_prefill(st, ridx, j)                         # chunk-boundary fake quant (GGA, empty PW queue)
             ST['stats']['gdn_seg'] += 1
-        o = op.transpose(0, 1).reshape(N, Tp, *v.shape[2:])
-        flat = torch.cat([o[i, :lens[i]] for i in range(N)], 0).unsqueeze(0)
+        if Wt > 0:                                                                          # token level = decode semantics (GGA + PW queue every token, fq125 fused kernel)
+            if ns == 0: fq125.apply_prefill(st, ridx, j)
+            tq = qp[:, T0:].transpose(0, 1).contiguous(); tk = kp[:, T0:].transpose(0, 1).contiguous(); tv = vp[:, T0:].transpose(0, 1).contiguous()
+            tg = gp[:, T0:].transpose(0, 1).float().contiguous(); tb = bp[:, T0:].transpose(0, 1).float().contiguous()
+            ot = fq128loop.loop_decode(st, ridx, j, tq, tk, tv, tg, tb)                       # [Wt, N, H, V], one launch for all Wt tokens
+            ST['stats']['gdn_tok'] = ST['stats'].get('gdn_tok', 0) + 1
+            outs.append(ot.transpose(0, 1))
+        o = torch.cat(outs, 1)                                                              # [N, Tp, H, V]
+        flat = torch.cat([o[i, Tp - lens[i]:] for i in range(N)], 0).unsqueeze(0)
         return flat, st
 
 
@@ -268,7 +277,7 @@ def run_plan(pid, W, bits):
     assert all(r is not None for r in ST['res']), 'missing score rows'
     jsd = torch.stack([r[0] for r in ST['res']]).cpu().numpy(); nll = torch.stack([r[1] for r in ST['res']]).cpu().numpy(); t1 = torch.stack([r[2] for r in ST['res']]).cpu().numpy()
     info = dict(id=pid, sec=sec, group_sec=tg, n=nT, nwin=NW, tokens=sum(len(x) for x in full), last512=float(jsd.mean(1).mean()), per_item=jsd.mean(1).tolist(), top1=float(t1.mean()),
-                nll_mean=float(nll.mean()), jsd_tok_mean=float(jsd.mean()), C=a.C, kv=a.kv, state=a.state, stats=dict(ST['stats']), gpu=torch.cuda.get_device_name())
+                nll_mean=float(nll.mean()), jsd_tok_mean=float(jsd.mean()), C=a.C, W=a.W, kv=a.kv, state=a.state, stats=dict(ST['stats']), gpu=torch.cuda.get_device_name())
     os.makedirs(a.out, exist_ok=True)
     json.dump(info, open(f'{a.out}/{pid}.json', 'w'))
     if a.keep: np.savez(f'{a.out}/{pid}.npz', jsd=jsd, nll=nll, top1=t1)

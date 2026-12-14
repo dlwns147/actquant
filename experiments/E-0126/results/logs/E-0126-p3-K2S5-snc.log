@@ -11,3 +11,20 @@ GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
   return forward_call(*args, **kwargs)
 [e98t] 105s calls 1 live 512 pool 0 tok 1024 rate 10 tok/s prefill 512 (60s) tiers {512: 1} peak 62.8 GiB
 [e98t] 135s calls 352 live 512 pool 0 tok 180736 rate 5984 tok/s prefill 512 (60s) tiers {512: 352} peak 62.8 GiB
+[e98t] 165s calls 692 live 511 pool 0 tok 354622 rate 5779 tok/s prefill 512 (60s) tiers {512: 692} peak 62.8 GiB
+[e98t] 195s calls 1020 live 510 pool 0 tok 522094 rate 5574 tok/s prefill 512 (60s) tiers {512: 1020} peak 62.8 GiB
+[e98t] 226s calls 1341 live 504 pool 0 tok 685233 rate 5424 tok/s prefill 512 (60s) tiers {512: 1341} peak 62.8 GiB
+[e98t] 256s calls 1653 live 498 pool 0 tok 841736 rate 5216 tok/s prefill 512 (60s) tiers {512: 1653} peak 62.8 GiB
+[e98t] 286s calls 1962 live 485 pool 0 tok 993624 rate 5050 tok/s prefill 512 (60s) tiers {512: 1962} peak 62.8 GiB
+[e98t] 316s calls 2262 live 476 pool 0 tok 1137821 rate 4805 tok/s prefill 512 (60s) tiers {512: 2262} peak 62.8 GiB
+[e98t] 346s calls 2560 live 464 pool 0 tok 1277795 rate 4661 tok/s prefill 512 (60s) tiers {512: 2560} peak 62.8 GiB
+[e98t] 376s calls 2854 live 458 pool 0 tok 1413258 rate 4504 tok/s prefill 512 (60s) tiers {512: 2854} peak 62.8 GiB
+[e98t] 406s calls 3142 live 447 pool 0 tok 1543237 rate 4320 tok/s prefill 512 (60s) tiers {512: 3142} peak 62.8 GiB
+[e98t] 436s calls 3428 live 438 pool 0 tok 1669544 rate 4197 tok/s prefill 512 (60s) tiers {512: 3428} peak 62.8 GiB
+[e98t] 466s calls 3710 live 432 pool 0 tok 1792211 rate 4084 tok/s prefill 512 (60s) tiers {512: 3710} peak 62.8 GiB
+[e98t] 496s calls 3989 live 422 pool 0 tok 1911278 rate 3966 tok/s prefill 512 (60s) tiers {512: 3989} peak 62.8 GiB
+[e98t] 526s calls 4265 live 413 pool 0 tok 2026718 rate 3845 tok/s prefill 512 (60s) tiers {512: 4265} peak 62.8 GiB
+[e98t] 556s calls 4538 live 406 pool 0 tok 2138334 rate 3711 tok/s prefill 512 (60s) tiers {512: 4538} peak 62.8 GiB
+[e98t] 586s calls 4808 live 401 pool 0 tok 2246921 rate 3610 tok/s prefill 512 (60s) tiers {512: 4808} peak 62.8 GiB
+[p98u-K2S5_snc] finished 600s 2296622 tok 3827 tok/s MF 512 B 512 peak 62.8 GiB
+EXIT 0 1797265519

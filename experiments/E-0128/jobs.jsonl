@@ -9,3 +9,8 @@
 {"run_id": "E-0128-p2-dev1", "event": "end", "status": "cancelled", "time": "2026-12-15T01:14", "note": "moved to gs15 dev1g (executor note)"}
 {"run_id": "E-0128-p2-dev1g", "event": "eta", "eta": "2026-12-15T01:40"}
 {"run_id": "E-0128-p2-dev3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "dev_p2.sh BN=32", "eta": "~10 min"}
+{"run_id": "E-0128-p3-dp0", "exp": "E-0128", "event": "launch", "where": "login CPU", "cmd": "dp128.py --costs v0", "eta": "done, 0.3 s"}
+{"run_id": "E-0128-p3-dp0", "exp": "E-0128", "event": "end", "status": "ok", "note": "front v0 71874 points, results/dp/v0"}
+{"run_id": "E-0128-p3-v1", "exp": "E-0128", "event": "eta", "eta": "waiting for p2 fast128 fidelity pass", "note": "commands in report p3"}
+{"run_id": "E-0128-p2-ref8", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "eval128 (decode replay, static map mb 400) 5 plans x 8 traces = reference for exactness", "eta": "~40 min"}
+{"run_id": "E-0128-p2-fid64", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "fid_p2.sh 64: fast128 120 traces x 29 plans (C=64) + A0 floor", "eta": "~45 min"}

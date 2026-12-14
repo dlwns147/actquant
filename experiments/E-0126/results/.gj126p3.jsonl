@@ -1,3 +1,5 @@
 {"run_id": "E-0126-p3-S20-sbe", "event": "started", "t": 1797264684, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p3-S20-sbe", "event": "end", "status": "failed", "rc": 1, "start": 1797264684, "end": 1797264698, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p3-K3S20-sbe", "event": "started", "t": 1797264805, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p3-K3S20-sbe", "event": "end", "status": "done", "rc": 0, "start": 1797264805, "end": 1797265432, "where": "gs15 gpu 7"}
+{"run_id": "E-0126-p3-K2S5-smax", "event": "started", "t": 1797265525, "gpu": 7, "gpu_type": "RTX PRO 6000"}
