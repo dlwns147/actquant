@@ -130,4 +130,4 @@
 - E-0128 · - · E-0128 — ONE multi-objective search over joint KV x state plans (Pareto archive; caps and lengths a… · ESTIMAND MISSING
 - E-0129 — motivation study: length analysis, component-wise sensitivity, why joint KV x state (D-110) — p1 running
 - E-0130 — First test K1 (batch 261215-0400-motivation): compress the running state under shared-pool pressure? 6 arms {K3,PK}x{fp32,fp16,S20} @96 MB + engine roofline + goodput model — p1 running
-- E-0131 — First test K2 (batch 261215-0400-motivation): state-codec-conditioned KV demotion choice? schedule determinism (CPU) then A/B/A′ @96 MB — p1 running
+- E-0131 — First test K2 (batch 261215-0400-motivation): state-codec-conditioned KV demotion — RETIRED (first-demotion path): state writes deterministic in all schedules, 0 points with 2 legal writes; 0 GPU-h

@@ -1,0 +1,11 @@
+# E-0131 step (i): schedule determinism check (CPU only, 0 GPU-h)
+Question: at each KV demotion decision point of the existing joint schedules, is the state precision written there a deterministic function of (cap, position/length, prior allocation)? How many points allow two different legal state writes at the same cap/position/live query?
+
+| schedule | decision points | state write determined by | code | points with 2 legal state writes |
+|---|---|---|---|---|
+| E-0121 p1d cells PK432-S20 / K3-S20 @96 MB | PK432: 2 KV thresholds T_4,T_3 per cap (+ compaction at 2 b); K3: none (static) | state plan is a fixed table `FIXED[state]` (S20 = fixed bytes + plan); T from `kvb(b,t+128) <= B`, B = M - fixed - QRING - STAGE; width(L) = ladder[#T<L] | E-0121/code/sched121.py:25-27 (B, FIXED), :46-53 (T loop), :58 (lim), :64-66 (width) | 0 |
+| E-0127 online ladder | one cut per ladder step, taken while `ledger(L_next) > M` | per-request pointer into ONE pre-sorted list (`ladder127.json`); order fixed offline by ratio_eff = f(calib118, kvcal121, fit121b, Lref=4096, lam); ledger = f(L, pointer) | E-0127/code/ctl127.py:24-26 (bytes), :68-69 (while-cut loop), :28-34 (cut); ladder127.py:~52-62 (sort), request content never enters | 0 |
+| E-0128 plans | static: 0 online points (KV widths + state_bits fixed per plan from encoding x) | `state_bits(x, rank)` from plan + offline rank | E-0128/code/enc128.py:38-49; fast128.py:294 run_plan(W, state_bits) | 0 |
+
+Finding: in every existing schedule the state precision at a demotion point is a deterministic function of (M, length L, pointer/prior allocation) plus offline calibration; no request content or live query enters. Count of points with two different legal state writes under the schedule: 0 / all. A second legal write exists only if a *policy* is allowed to reorder the ladder (that is the policy under test, not a property of the schedule), and a codec-agnostic policy given (M, L, prior allocation) can compute the same pointer, hence the same state write (objection 3).
+Not covered: repeated-policy bound (objection 2) — the same determinism holds for every later cut in E-0127 (pointer advances by ledger only), but no generation-level bound was measured.
