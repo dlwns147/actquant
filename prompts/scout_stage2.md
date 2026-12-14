@@ -21,9 +21,11 @@ association read as a mechanism; a peripheral application. Propose only question
 field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
 failure and it is tested against the strongest existing method at matched cost.
 
-**Counterexample test.** For every gap, build the strongest case in which the rival is true and your WIN rule still
-fires. Write it out: one concrete outcome under the rival on the same eligible units, and evaluate every WIN clause
-against it; for a causal claim show which clause fails. For a method, state what each outcome selects: the strongest
+**Counterexample test.** For a causal gap, build the strongest case in which the rival is true and your WIN rule
+still fires. Write it out: one concrete outcome under the rival on the same eligible units, and evaluate every WIN
+clause against it; show which clause fails. For a method, the counterexample is an outcome under which the strongest
+incumbent (or a cheaper recipe) should be chosen while your WIN still fires; that several causes could explain a
+win is not one. State what each outcome selects: the strongest
 incumbent wins, a practical tie, an inconclusive interval; charge build and selection overhead to the recipe that
 incurs it. Check the eligible units can resolve the decision margin. If a counterexample survives, repair the strongest
 affected proposal before dropping it: a different intervention, a matched-cost method contest where justified, or a
@@ -78,8 +80,8 @@ gaps:
   source: "each source: id + passage / observation line, and what removing it would change"
   first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2 | lead L<n>"
   thesis: "an existing direction it serves, or new: the field-level question it opens"
-  hypothesis: "the mechanism / model and its quantitative prediction"
-  rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes"
+  hypothesis: "the mechanism and its quantitative prediction; for a build goal the equation or algorithm, its derivation or principle, assumptions and the prediction that differs from the incumbent"
+  rival: "the strongest matched-cost published or simplest account, its different prediction on the same units and endpoint, and one outcome possible under it that your WIN excludes (for a method: the strongest eligible alternative at matched cost and the outcome that selects it)"
   estimand: "the one quantity the PoC estimates"
   poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours, wall clock (within the charter's Cycle: the smallest decisive slice first)"
   win_kill: "the contest only: thresholds, their basis, and the exact choice that differs after WIN versus KILL (if the decisive comparison is deferred to a later test, why this one must come first)"

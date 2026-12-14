@@ -3,6 +3,7 @@
 Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEARCH.pre1212.md)
 
 ## Now
+- 12-14 15:4x: kit -> b2e742e (design-before-batch, Queue of open user requests rebuilt). p6b 37/53, E-0121 24 cells, p7 29/30.
 - 12-14 14:4x: p6b 25/53 cells (4.9 GPU-h), E-0121 p1b 17 cells done, p7 22/30 jobs. Nothing to act on; gs15 full.
 - 12-14 13:4x: p6b fixed + running on gs15 (smoke PASS, teacher done, cells on GPU 0/5/7, helper post118p6g); E-0121 p1b re-running the whole grid on gs15 GPU 1/2/4 (helper fin121g); p7 13/30 jobs on B200. No results to act on.
 - 12-14 12:5x: p5 done: best state plan beats PK at every cap 80-160 MB, gain shrinks with cap (+29 @80, +15 @96, +12.5 @112, +9.4 @128, +5.6 @144, +7.2 @160, +1.4 @192); accuracy non-monotone in state bytes (S20 best 112-144, S30 at 160-192). p6 smoke died on H200 (exit 5 in 1 s); H200 queue stalled for E-0121 (1/45 cells) -> PI cancelled those Slurm jobs + helper; p6b (opus, fix + run on gs15 GPUs 5/7/0) and E-0121 p1b (sonnet, whole grid on gs15 GPUs 1/2/4) started. p7 128K cells running on B200 (7/30).
@@ -38,12 +39,19 @@ Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEAR
 - Open decisions: Q-001-3, Q-005, Q-007 (none blocks).
 
 ## Queue
-- Kit dd7f045 trial (6 batches from 12-12): areas.md carries a measured baseline record per area; measure per cohort.
-  Baselines on our units: E-0097 (above), E-0098 calibration (PM-KVQ best), E-0100 (running).
-- Kit 947e38b: repair with the method-contest recast for this week's strawman-rival REJECTs (R: G-29 K1, PI-20,
-  R: D-078 K1) after E-0100 results; repair round (kit 0bacc06) for older non-adopted candidates.
-- R: G-29 and R: D-078 closed 12-12 (no candidate adopted; Codex scouts found no open gap). Next gap search starts
-  from E-0100's measured per-MB costs.
+- D-094 / D-095 (user 12-13 / 12-14): a method that sets KV x state jointly for a FAMILY of per-sequence caps as output
+  grows, and a SEARCH that finds it. Done when: a locked method contest (cap-sized head-mixed state + KV plan vs PK,
+  GGA+PW, PM-KVQ, KIVI g128) on fresh strata items passes audit. Last progress 12-14 12:4x: E-0118 p2/p3/p5 show the
+  best state plan per cap beats PK (+29 @80 ... +1.4 @192 MB) and accuracy is non-monotone in state bytes. Next: p6
+  (does JSD rank the cells) + E-0121 p1b -> PI full candidate (design) to the value gate -> prereg (E-0118 rev 3 as a
+  new E). Blocker: none (two scout batches dry on these areas: no further batch without a new fact).
+- D-096 (12-14): long input 64K / 128K. Done when: p7 tables (RULER 64K/128K, unsaturated tasks) read. Last: 29/30 jobs
+  ended 15:42. Next: read results/probes/p7_tables.md.
+- D-096 (12-14): a JSD / strided-JSD score for the search. Done when: p6 reports per-variant Spearman / within-cap
+  regret vs accuracy on 50 cells. Last: 37/53 cells 15:42 on gs15. Next: read p6_tables.md, pick the score or record why none.
+- D-097 (12-14): KV {4,3,2} g128 + mixed KV jointly with state. Done when: E-0121 p1 grid (gs15) tables read. Last: 24
+  cells 15:42. Next: read results/probes/p1_tables.md (E-0121).
+- Slurm vLLM lane (user 12-14 "이미지를 새로만들면되잖아"): B200 works (p7 ran there); H200 stalled in queue; RTXPro6000 smoke still queued.
 
 ## Recent
 - E-0101 feasibility (K1 source-split): 89 eligible long-input reasoning items (hybrid), 0 dense -> returned.

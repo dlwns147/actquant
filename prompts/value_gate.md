@@ -27,8 +27,9 @@ query in `searched`), and you search the web only for what it does not cover and
 
 Order: first try to falsify the premise from the records (is the deficit there, did the baseline run faithfully, does
 an existing remedy close it); then price the decisive contrast (eligible independent units, paired or clustered
-uncertainty, every arm charged to the cap: if the margin cannot be resolved, give the attainable bound and stop; if one
-cheap measurement decides feasibility, PARK on it); then the design.
+uncertainty, every arm charged to the cap: if precision is unknown and one permitted measurement would decide
+feasibility, PARK on it and name both actions; if applicable records already show the margin cannot be resolved,
+REJECT the test with the measured bound and the change that would revive it, keeping your value rating); then the design.
 
 1. **Novelty check, done before any PASS / MERGE / PARK**: search recent work through today on the component and on
    the proposed operation under other names; open the closest paper's method section or appendix (and its code,
@@ -54,8 +55,9 @@ cheap measurement decides feasibility, PARK on it); then the design.
    "mechanism" adds no prediction beyond the rival's).
 3. Ask what changes if it wins: write the one-sentence contribution yourself. If you cannot write one that a
    main-venue reviewer in the field would not call incremental, it does not pass. Ask the same if it loses.
-4. Check that the test can decide: eligible units, attainable precision, the rival's prediction differs on the
-   same units by more than the noise.
+4. Check that the test can decide: eligible units and attainable precision; for a method, that its assumptions and
+   derivation support a new way past a named limit and that the matched-cost contest separates the choices; for a
+   causal claim, that the rival's prediction differs on the same units by more than the noise.
 Judge the question, not the prose: a polished contribution sentence earns nothing by itself.
 
 For the value class name the field decision the question changes and the closest result that already decides it
@@ -90,7 +92,8 @@ intervention on these units, endpoint and cost; on design, give the concrete riv
 rule; for a method contest, the rival recipe or cost that would change which recipe is selected. A REJECT without one
 of these is not a reason anyone can act on.
 **Verdict order.** Apply in order: REJECT if the proposed WIN can
-occur under the strongest rival or cannot change the named decision; MERGE if a named parent already owns the same
+occur under the strongest rival (for a method: an outcome where the rival recipe should be selected; several possible
+causes of a method's win are not a reason) or cannot change the named decision; MERGE if a named parent already owns the same
 decisive contrast; PARK only if the contrast is valid and one inexpensive measurement decides whether to run it (a
 missing comparator or a broken design is REJECT with `repair`, not PARK); PASS only when no mandatory condition remains.
 Before writing each verdict, reread your own reason: if it concedes that a rival can satisfy WIN ("partial

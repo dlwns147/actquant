@@ -55,7 +55,7 @@ other() { [ "$L" = "$1" ] && echo "$B/observations.md" || echo "$B/literature.md
 # both stages always run: an empty first pass still gets the second source (12-13: empty seats ended at stage 1)
 ( cxm "$PWD/$B/pk_codex" "$PWD/$B/codex_1.md" "$PWD/$B/codex_1.jsonl" &&
     stage2 codex "$(other codex)" && cxmr "$PWD/$B/pk_codex" "$PWD/$B/codex.md" "$PWD/$B/codex.jsonl" "$PWD/$B/codex_1.jsonl" ) & P1=$!
-if [ -n "${CODEX_ONLY:-}" ]; then          # a PI candidate's independent Codex co-proposal, or a batch for PI leads (PROCESS.md)
+if [ -n "${CODEX_ONLY:-}" ]; then          # a PI candidate's independent Codex co-proposal (PROCESS.md "PI leads and candidates")
   printf '```gaps\ngaps: []\n```\nclaude seat not run (CODEX_ONLY)\n' > "$B/claude.md"; P2=
 else
 ( cl "$PWD/$B/pk_claude" "$PWD/$B/claude_1.md" "$PWD/$B/claude_1.json" &&

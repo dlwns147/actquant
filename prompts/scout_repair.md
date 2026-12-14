@@ -16,8 +16,8 @@ Develop the gap into a question and a method that answer all objections in objec
    two genuinely different mechanisms or interventions that follow from the gap; keep the stronger and say why the
    other is weaker. A method is designed from the mechanism (what it changes and why that should beat the strongest
    existing method at matched cost), not tuned.
-3. Run the counterexample test on the result: build the strongest case in which the rival is true and your WIN rule
-   still fires, one concrete outcome on the same eligible units, and evaluate every WIN clause against it. If one survives, change the contrast again. Then apply WIN, KILL and inconclusive to every
+3. Run the counterexample test on the result (stage 2's: for a method, an outcome that should select the incumbent or
+   a cheaper recipe while WIN fires): build the strongest case in which the rival is true and your WIN rule still fires, one concrete outcome on the same eligible units, and evaluate every WIN clause against it. If one survives, change the contrast again. Then apply WIN, KILL and inconclusive to every
    eligible recipe, not only the last objection's example: a third recipe that serves both settings, a cheaper
    qualified recipe, an interval crossing the margin; say what ships or retires in each case.
 4. Search only for what the repair adds (a new component, operation or comparator), through today.

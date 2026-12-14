@@ -40,7 +40,7 @@ Grep `^##` for this map. Sections and what they cover:
   - Step 1: After the last repair: accept_if, Design route
   - Step 1: Record dispositions and adopted claims
   - Step 1: Continuations and PARK
-  - Step 1: PI ideas go to the scouts (leads)
+  - Step 1: PI leads and candidates
   - Step 1: Calibration and trial measure
   - 2. New experiment
   - 3. Review
@@ -254,17 +254,25 @@ Work from the project root (the folder with CHARTER.md); every command below ass
 ### On every wake; Hourly check
 1. Read the hook / RESEARCH.md Now. **Run the GPU checker on every wake** (below) and put its idle / busy line in
    Now, whatever the wake is about; then look at what the wake is about. **Handle it in this wake**, never at a later
-   check:
+   check, when it is a failure, a stall, a freed lane or a completion other work waits on:
    - a call that ended -> read it (below), act on its status;
    - a stalled call or run -> confirm with one look at its last output lines, end it by its exact pid / job id, record
      it, and start the fix round or the retry;
    - a run gone without an end line -> `python3 scripts/watch.py --reconcile`;
-   - an idle lane -> the idle order (below).
+   - an idle lane -> the idle order (below);
+   - a call that ended with nothing waiting on it (one gate of a round still running, a reader whose merge needs the
+     other) -> one line in Now and `--ok` for that call only; it is read with its round, at the latest by the next
+     hourly check.
 2. **Hourly check** (also on any wake that has time). It is driven by one recurring scheduled job of the session,
    created at every session start with the fixed text in templates/CLAUDE.md "Hourly check and kit update"; the PI
    never writes its own version. Watch first; the rest:
    - **watch first**: when `--lanes` printed `UNARMED`, the check's first act is to start `python3 scripts/watch.py
      --until <next check>` as a background task (a turn started by cron or a scheduled prompt included).
+   - **deliverables**: each open user request or deliverable in RESEARCH.md Queue (its completion condition, last
+     substantive progress and time, the locked decisive test or the one blocker). A request the user repeated, 24 h
+     of active work with no substantive progress, or a fourth design review on one question gets an answer and its
+     next permitted action in this check, before any discretionary batch; user pauses and external waits are
+     recorded as such.
    - **follow-ups**: every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on in this check by the
      step-1 rules: re-gate, apply, assign the check, or record why it stops.
    - **jobs**: ended runs get their end lines ("Jobs" below).
@@ -318,8 +326,9 @@ Work from the project root (the folder with CHARTER.md); every command below ass
   another, so a lane that frees takes a locked experiment at once.
 - Scouting is paced by **distinct untested new questions or mechanisms with a viable first test** (qualified PARK
   checks included). Locked comparisons, continuations, added arms and milestone work do not count toward it.
-- When that count falls below our research lanes, start **one larger batch** with the PI's leads, even if comparisons
-  are ready: several fresh areas, the gate on all its candidates at once, rather than several small ones (batches of
+- When that count falls below our research lanes, start **one larger batch** (after "Before another batch", step 1)
+  with the PI's leads and candidates, even if comparisons are ready: several fresh areas, the gate on all its
+  candidates at once, rather than several small ones (batches of
   1-3 candidates cost the most per adoption).
 - Before a batch, write in Now the count it is paced by: distinct first tests ready or adopted, each assignable to its
   own lane, vs our idle lanes; one question counts once, whatever lanes it holds; report adopted-awaiting-a-fact, in
@@ -358,8 +367,8 @@ The idle order:
   and PARK").
 - (c) If first tests do not fill the lanes: **propose many** at once, in parallel with preparing ready experiments: a
   scout batch aimed at an open deliverable component or a field-level question it depends on, on areas not scouted in
-  the last three batches, plus the PI's leads, several per idle lane, through the gate to their cheapest first test;
-  the PI's ideas go to that batch's scouts as leads (step 1), not as candidates. When a search dries up, rotate to
+  the last three batches, plus the PI's leads and candidates (step 1), several per idle lane, through the gate to
+  their cheapest first test. When a search dries up, rotate to
   another authorized open question.
 - (d) A comparison or continuation only when it resolves a specific outstanding acceptance decision of a component or
   clears the continuation rule; never the last free lane for a long comparison while a first test is being prepared.
@@ -375,7 +384,8 @@ Rules around the order:
 - While a lane is idle, the next (c) starts in the same wake, on different areas (a new area needs no new
   observation, but every candidate is still screened by parent and mechanism, whatever the area) or with a different
   source (field-level questions from the charter, recent papers of the last weeks, our unexplained observations).
-  The next batch's candidates are prepared while a gate runs; the PI never waits idle on one gate.
+  While a gate runs the PI works on what does not wait on it (designs, review answers, analyses, the next batch's
+  candidates); it never waits idle on one gate.
 - "Blocked on: no gated candidate" is not a state to wait in. When a lane still cannot be filled, write in Now what
   blocks it and what (d) produced.
 - Waiting for a user answer never idles the lanes: only the work that answer decides waits.
@@ -385,7 +395,7 @@ Rules around the order:
 ### 1. Questions
 The step that decides the project's quality; most of a batch should not pass. Sub-sections: theses and user directions;
 frontier and areas; when to run a batch; inputs; scout batch; value gate; pre-gate attack; verdicts and adoption;
-repair and re-gate; recording; continuations and PARK; PI ideas (leads); calibration. Each states its own order.
+repair and re-gate; recording; continuations and PARK; PI leads and candidates; calibration. Each states its own order.
 
 ### Step 1: Theses and user directions
 Theses say what every adopted claim must move; user directions change them and the areas.
@@ -407,7 +417,7 @@ Theses say what every adopted claim must move; user directions change them and t
     |---|---|
     | a field-level question | a thesis (the user asked for it; the row records it) |
     | a topic or area | the next batch's areas and a RESEARCH.md Queue item |
-    | **a request to find gaps or propose methods** (to the PI or the kit) | a Queue item `R: <goal_sources id> <words>` that names its batch; it runs as the next ordinary batch (`$B/areas.md` names the request; its gaps go through the gate and repair below), never as a notes file, a project-made script or a one-off PI batch; it closes only when every gap it produced is tested (an outcome) or finally not adopted after repair |
+    | **a request to find gaps, propose a method or model, or say where things stand** (to the PI or the kit) | answered in the same turn from the records (12-14: a user asked about twelve times for a gap or a model and got another batch each time): the current gap -> hypothesis -> design (equation or algorithm, the principle it follows from, its assumptions, the prediction that differs from the strongest alternative) or the one named obstacle; for status, the result so far and what remains. Then a Queue item `R: <goal_sources id> <words>` with its completion condition (the design delivered; a test result only when the user asked for one). A worked design goes to the gate as a PI candidate ("PI leads and candidates"); a batch follows only for ideas still missing ("Before another batch"); never a notes file or a project-made script |
     | a literature survey | every reader's PROMPT ends with the literature_reader.md searches-block instruction; `literature.py add` files each answer; the merged result (papers, equations, numbers, gaps, disagreements) goes to `knowledge/surveys/<date>-<topic>.md` with a link from its process/goal_sources.md entry; the frontier rows it changes are updated (not left in its scout folder) |
     | a new goal or criterion | what it changes (theses, baselines, what counts) |
 
@@ -461,8 +471,12 @@ A batch's areas come from a current map of the best methods; never pick a target
 
 ### Step 1: When to run a batch; budget and cycle time
 Batches cost the most model spend; these rules say when one is due and what bounds the tests it leads to.
+- **Before another batch** (12-14: projects answered every request, precision shortfall and design defect with a
+  new batch): name in Now the open deliverable it would advance and the missing idea it must supply. If the records
+  already support the requested answer, a design, a pending gate decision, an authorized feasibility check or a
+  review correction, do that first; scout only for a remaining gap in ideas. Independent work goes on in parallel.
 - **Run a batch only on a new input**: an experiment closed, `process/observations.md` changed, areas not scouted in
-  the last three batches, or idle lanes with nothing ready (the idle order's (c)).
+  the last three batches, or idle lanes with nothing ready (the idle order's (c)), each after "Before another batch".
   - Never on a timer; idle GPUs never lower the bar.
   - `roles.txt` names the new input. The same observations and areas as a batch that adopted nothing are not a new
     input.
@@ -476,7 +490,11 @@ Batches cost the most model spend; these rules say when one is due and what boun
 - Read the gates' reasons and act on the reason:
   - descendants of one parent -> new areas;
   - rival predictions that coincide -> keep the question, change the observable or the intervention;
-  - the same missing feasibility fact -> measure it first;
+  - a feasibility obstacle shared by several candidates (the same missing fact, the same precision bound) comes
+    before any scouting that depends on it: record the bound, its source and the comparisons it applies to in
+    process/frontier.md and reuse it until an assumption changes; an unknown fact takes the PARK rule once; a known
+    shortfall takes a feasible redesign (a better evaluation set, a paired design) or a decision row with the
+    resource or scope it needs;
   - one pattern rejects most candidates -> the directions are spent, not the field: say so in a decision row for the
     user (name what the scope excludes that the rejections point to, e.g. methods in an explanation-only charter).
     The row pauses only the spent directions: other authorized work and the idle-lane order go on.
@@ -497,8 +515,9 @@ Batches cost the most model spend; these rules say when one is due and what boun
 What the scouts read; kept by the PI, no extra model call.
 - **What the PI gives the scouts is facts, not a picture** (user 12-14): `$B/areas.md` and the batch's observations
   carry scope, measured facts (source, status), baselines and the user's words verbatim. No reading of results,
-  example hypothesis, required form of the answer or PI model: those go to `$B/leads.md` (stage 2 only, after the
-  blind first pass), or into a decisions row.
+  example hypothesis or PI model: those go to `$B/leads.md` (stage 2 only, after the blind first pass), a PI
+  candidate (`--add`) or a decisions row. The form of answer the user asked for (a design, a model) is scope: it goes
+  into areas.md verbatim.
 - `process/observations.md` (templates/observations.md): at every close (step 8) the PI adds what was measured
   (number, interval, audit status, failed tests) **without the project's explanation**, and removes lines a claim
   now explains. This is how the history reaches the scouts.
@@ -536,7 +555,7 @@ source scripts/kit.sh; spawn $B/batch.out $B/batch.err bash scripts/scout_batch.
 ### Step 1: Value gate
 Fresh calls, blind to each other, try to retire each candidate: Codex on **every** candidate, Claude as below.
 - Input: both lists, and any candidate the PI adds (an own idea, an idea-board claim or a graveyard entry it takes up;
-  **PI ideas go to the scouts**, below).
+  **PI leads and candidates**, below).
 - `python3 scripts/candidates.py $B [--add pi.md]` writes `$B/candidates.md` (each candidate as `## K<n>` with its gaps
   fields, random order, no scout name or rank) and the K -> source map `$B/keys.md`, outside the packet; `--add` takes
   the PI's own `## <source>` sections.
@@ -701,31 +720,31 @@ A candidate that is not adopted and not settled is repaired by its author, then 
 Further GPU work on an existing line needs the gates again; PARK checks have a fixed budget.
 - A registered next step, an audit recommendation, a MERGE, an adopted parent, a prior lock or a general user
   direction confers no GPU time by itself.
+- A probe that answers an existing gate condition applies the recorded decision at once; a new comparison it suggests
+  goes to the gate as a PI candidate with that evidence, never to another search to rediscover it.
 - For further GPU work, give both gates the nearest completed comparison and its result; both must rate the remaining
   contribution strong or moderate and name the decision existing evidence cannot settle.
 - A MERGE that adds no GPU work needs no separate gate.
 - Explicit bounded user assignments and user-approved milestone acceptance tests keep their exceptions.
 - **PARK** (also split PARK and design repair with data):
   - check records and derivations first;
-  - then one development measurement per underlying question, at most 2 GPU-h on one lane, only when both gates agree
-    on the missing fact and the two different actions;
+  - then one development measurement per distinct missing fact, at most 2 GPU-h on one lane, only when both gates
+    agree on the fact and the two different actions; its result is reused wherever the same assumptions hold;
   - apply the recorded decision at once;
   - a further measurement needs new evidence and a fresh gate.
 - Feasibility checks and other tests with WIN / KILL predictions are still reviewed and audited like any experiment.
 
-### Step 1: PI ideas go to the scouts (leads)
-The PI's own ideas enter as leads for the scouts, not as its own picture.
-- **PI ideas go to the scouts as leads** (user 12-14: the PI's picture took the place of the scouts' proposals). An
-  idea of the PI's own (a hunch, a methods.md design, an idea-board claim or graveyard entry to revive) goes into the
-  next batch's `$B/leads.md`, one `## L<n>` each: the source (paper passage, observation line, finding id) and the
-  question, in a few lines, no design.
-- scout_batch.sh gives it to both scouts in stage 2 only, after their blind first pass. Each scout develops a lead
-  into its own candidate or drops it with a reason, and repairs it after a gate like any of its candidates.
-- When no batch is due and a lead could start a free lane, run one for it (`CODEX_ONLY=1 bash scripts/scout_batch.sh
-  $B "<areas>"` with the leads file).
-- The PI may also propose candidates itself (`candidates.py $B --add pi.md`), about as many as a scout (0-3; user
-  12-14: no count is refused), joining a two-scout batch (the script refuses --add before a Codex attempt; `--repair`
-  for already-gated candidates).
+### Step 1: PI leads and candidates
+A PI idea enters as a lead or as a candidate; neither reaches the scouts' blind first pass (user 12-14: the PI's
+picture had taken the place of the scouts' proposals; the same day, a design the user asked for had no way in).
+- **Lead** (a hunch, a question, an idea-board claim or graveyard entry to revive): the next batch's `$B/leads.md`, one
+  `## L<n>` each: the source (paper passage, observation line, finding id) and the question, in a few lines.
+  scout_batch.sh gives it to both scouts in stage 2 only; each develops it into its own candidate or drops it with a
+  reason, and repairs it after a gate like any of its candidates.
+- **Candidate** (a design the PI has worked out, a methods.md design): `candidates.py $B --add pi.md`, a full
+  `## <source>` section with the gaps fields and its novelty evidence, about as many as a scout (0-3; user 12-14: no
+  count is refused), joining a two-scout batch (the script refuses --add before a Codex attempt: `CODEX_ONLY=1` gives
+  it one; `--repair` for already-gated candidates). The gate, repair and adoption rules apply as to a scout's.
 
 ### Step 1: Calibration and trial measure
 - **Calibration**, every 4th batch (written with that batch's dispositions, not later): put 4 candidates of recent
@@ -821,20 +840,26 @@ The model that did not author the prereg reviews it; the author finishes the des
   step 5, plus the one fact and how to measure it, development units only).
 - It writes `results/probes/pN.md`; the next review round gets it in its packet (the PI checks the receipt and that
   file; no file = the probe failed).
+- **Exploratory results.** Record every exploratory comparison, the failed ones and the units looked at included. A
+  promising one goes first to the next gate or prereg, citing the result and how it was selected; its confirmation
+  uses untouched units, and review, lock and audit rules stay.
 - **Requested measurements come back as results.** When a review asks for a probe or a measurement, the next round
   starts only with its result in the packet (`results/probes/pN.md`); never resubmit with the measurement promised or
   argued.
 
 ### Step 3: Round cap
-- **Round cap**: review 4 is the last design review (pre-data revisions included).
+- **Round cap**: four design reviews per question (the same decision and intervention), counted across revisions,
+  `Revises` and redesigns, and counting a fix check whose closure needed a new design choice (12-14: one prereg went
+  through 23 rounds; for preregs started from 12-14 on).
 - Before it, cut the prereg to the smallest decisive design with a standard test, with every outstanding probe's
   result in the packet. A question or intervention that changes materially goes back to the value gate.
 - If review 4 leaves a blocker or asks for a probe, or the design later needs another substantive edit: drop the
   prereg or return the question to its scout for redesign. A fix check cannot waive this.
 - **Return with the measurement** (user 12-13): when the only blocker left at the cap is a fact a probe measures, run
   the probe at once (an `ex` probe call, or a feasibility experiment within the split-PARK budget). Its result reopens
-  the question once as a new prereg (new E, `- Revises: E-old`, the probe in its packet, a fresh four-round cap)
-  without a new value gate, unless the result itself retires it as the prereg's decision table said. Once per
+  the question once as a new prereg (new E, `- Revises: E-old`, the probe in its packet, one review; a blocker it
+  leaves ends the question) without a new value gate, unless the result itself retires it as the prereg's decision
+  table said. Once per
   question; a second drop at the cap ends it.
 
 ### Step 3: Cross-review
@@ -853,7 +878,9 @@ The model that did not author the prereg reviews it; the author finishes the des
   "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.jsonl"` (Codex, effort low, no search; a Codex author's prereg:
   `cls "$PWD/$D/calls/fixcheck_N" "$PWD/$D/fixcheck_N.md" "$PWD/$D/calls/fixcheck_N.json"`). It checks each issue's
   counterexample against the body clause, not the design again.
-- Any `partial`, `log-only`, `missing` or `conflict`: fix the body (or reject with a reason) and run it again. Then add
+- Any `partial`, `log-only`, `missing` or `conflict`: fix the body (or reject with a reason) and run it once more; a
+  second failure, or a fix that needs a new design choice, goes to the next design review within the round cap.
+  Then add
   `- Fix-checked: fixcheck_N, sha256 <hash>` and lock.
 - **Lock**: `(cd $D && sha256sum prereg.md > prereg.lock)`, only after `- Reviewed:` or `- Fix-checked:` names a file
   with `ok_to_lock: true` (`ex` refuses every call but a probe `pN` until then).
@@ -1017,7 +1044,8 @@ Checklist:
   limits, and either a method design (the intervention, how it uses the finding, where it should win and fail, the
   strongest existing method at the charter's matched cost) or the specific reason none follows (outside the scope ->
   a decisions row for the user).
-  - Each design goes to the next batch as a lead (step 1, **PI ideas go to the scouts**).
+  - Each worked design goes to the gate as a PI candidate, an unworked idea to the next batch as a lead (step 1,
+    **PI leads and candidates**).
   - A design attempt per finding is required; an experiment per finding is not.
   - The entry is written at this close by the PI, a few lines; "none: <reason>" completes the method field (the
     finding id, evidence and limits stay, and an out-of-scope reason still gets its decisions row); no separate design
@@ -1032,13 +1060,9 @@ Checklist:
   longest-waiting goal (the user's parallel goals first); if none qualifies, the next batch is scoped to that goal and
   Now records its blocker.
 - After two follow-ups on one object (design turns at the gate count too), the next discretionary GPU start goes to
-  another topic. The question is not dropped: a candidate the gate rates strong or moderate whose REJECT names a
-  concrete design flaw keeps being revised in parallel (fix exactly the named flaw, then back to the gate) and takes
-  the next start after the outside test.
-  - After a second REJECT for the same kind of flaw (a rival that also satisfies WIN): no third verbal revision; run
-    the cheap probe the gate names, or recast it as a matched-cost method comparison with the cause as a secondary
-    read, then gate that.
-  - The limit stops re-explaining one weak pattern, never a strong question with a fixable design.
+  another topic. The question is not dropped: a candidate the gate rates strong or moderate goes on by the step-1
+  repair, Design route and PARK rules and takes the next start after the outside test. The limit stops re-explaining
+  one weak pattern, never a strong question with a fixable design.
 - A registered decisive step, a validity repair or a run the user asked for is finished first, with its basis quoted.
 - Never a quota of GPU-hours, never seeds, model swaps or renamed arms as "another topic", never a lower bar for the
   outside test.

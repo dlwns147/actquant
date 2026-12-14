@@ -21,7 +21,9 @@ Updated: {date}
 - Claims:
 
 ## Queue
-<!-- Gaps / hypotheses waiting for a prereg or a GPU lane, best first (one line each, with the source). -->
+<!-- One line per open user request or deliverable, best first: source, completion condition, last substantive
+progress and time, next action or blocker, and when there is one the locked test and its design reviews so far.
+Gaps / hypotheses waiting for a prereg or a GPU lane, one line each with the source. -->
 
 ## Recent
 <!-- The last 10 closed decisions, one line each (older ones live in knowledge/outcomes.jsonl). -->

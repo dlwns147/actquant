@@ -55,6 +55,11 @@ actually use that the paper did not test (cite why the setting matters), or an i
 explanations on fresh units. First check that an existing remedy, an implementation fix or a simple control does not
 remove the deficit; otherwise it is a local engineering issue, not a gap. A theory goal the charter sets keeps its route (prediction before method).
 
+**Build goals.** When the charter goal or the user's direction is to build something (a model, a method, an
+optimizer, a system), seek a design that addresses a named limit: its equation or algorithm, the principle it
+follows from, its assumptions and a prediction that differs from the strongest eligible alternative. A question
+about the incumbent is not a substitute for it; if no design survives, name the specific obstacle.
+
 **Method contest, not cause.** For a method, the WIN rule is a contest: name the strongest eligible existing recipe,
 the residual loss it leaves, the matched costs (bytes, compute, latency as the charter defines them), the executed
 endpoint, and which recipe each outcome selects. The proposed cause is a secondary read, never part of WIN (a WIN that
