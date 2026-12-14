@@ -1,3 +1,4 @@
 12-15 03:25:43 phase 1 used 5.84 GPU-h running [] launched [] done 0/12 todo 12 gpus-free [] slurm-worker ''
 12-15 03:26:44 phase 1 used 5.84 GPU-h running [] launched [] done 0/12 todo 12 gpus-free [] slurm-worker ''
 12-15 03:27:44 phase 1 used 5.84 GPU-h running [] launched [] done 0/12 todo 12 gpus-free [] slurm-worker ''
+12-15 03:28:45 phase 1 used 5.84 GPU-h running [] launched [('a-M96_L8K_lam4-k0', 5)] done 0/12 todo 11 gpus-free [5] slurm-worker ''
