@@ -5,3 +5,4 @@
 {"run_id": "E-0126-p3-K2S5-smax", "event": "started", "t": 1797265525, "gpu": 7, "gpu_type": "RTX PRO 6000"}
 {"run_id": "E-0126-p3-K2S5-smax", "event": "end", "status": "done", "rc": 0, "start": 1797265525, "end": 1797266140, "where": "gs15 gpu 7"}
 {"run_id": "E-0126-p3-S20-smax", "event": "started", "t": 1797266246, "gpu": 7, "gpu_type": "RTX PRO 6000"}
+{"run_id": "E-0126-p3-S20-smax", "event": "end", "status": "done", "rc": 0, "start": 1797266246, "end": 1797266872, "where": "gs15 gpu 7"}
