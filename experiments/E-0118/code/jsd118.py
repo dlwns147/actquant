@@ -144,7 +144,7 @@ while done_n < len(jobs):
 torch.cuda.synchronize(); sec = time.time() - t0
 c = CNT[:N].cpu(); bad = int((c != 1).sum())
 pre = len(vllm111.PREEMPTED)
-st = dict(arm=a.arm, mb=a.mb, s32=a.s32 or None, sched_arm=SCH.arm if SCH else None, T=SCH.T if SCH else None, M=int(a.mb * 1e6), N=N, n=len(TR), sec=sec, calls=H['calls'],
+st = dict(arm=a.arm, mb=a.mb, s32_plan=a.s32 or None, sched_arm=SCH.arm if SCH else None, T=SCH.T if SCH else None, M=int(a.mb * 1e6), N=N, n=len(TR), sec=sec, calls=H['calls'],
           proc_sec=time.time() - T_PROC, count_not_one=bad, sink_writes=int(CNT[N]), token_mismatch=mism[:20], n_token_mismatch=len(mism), preempted=pre, gpu=torch.cuda.get_device_name(),
           stats=dict(vllm111.STATS), e113=__import__('vllm113').STATS if a.arm in ('PK', 'SPK') else None, e118=__import__('vllm118').STATS if a.arm in ('PK', 'SPK') else None,
           s32=__import__('s32_118').STATS if a.s32 else None, finish_sec=fin,

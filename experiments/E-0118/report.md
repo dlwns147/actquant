@@ -784,8 +784,9 @@
   - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-p7drive.log`(kit bg가 자동으로 기록)
 
 ## probe p6
-상태: **smoke_pending(판정 없음).** run id `p6smk_hp`(slurm 1774690) / `p6smk_zt`(1774691), 칸 체인 `p6c0`–`p6c3`(1774692–1774695), helper `post118p6`. 코드, 입력, 작업 제출, 마무리 helper까지 끝냈습니다. Slurm H200 대기열에서 smoke가 아직 시작하지 않았습니다(10:10 KST 기준, H200-ZT 예상 시작 13:51). 결과 표는 helper가 `results/probes/p6_tables.md`에 씁니다. 아래 "사실"은 방법과 지금까지 확인한 것만입니다. 점수가 정확도처럼 줄을 세우는지는 아직 모릅니다.
-- **사용 자원(계획):** Slurm **H200(SXM) 한 종류**입니다. smoke+teacher 1작업(≤ 1.5 h) + 칸 체인 4작업(각 ≤ 3.5 h, 시간 상한으로 끊김)이라 최대 **약 15.5 GPU-h**(≤ 16)입니다. 실제 값은 `jobs.jsonl`의 `p6smk_*`, `p6c0`–`p6c3` end 줄(start/end)의 합입니다.
+상태: **gs15에서 실행 중(판정 없음, exec_p6b 12-14 13:0x).** smoke(gs15) **PASS**, teacher 완료, 칸 큐가 GPU 0·5·7에서 돌고 있습니다. 디스패처 겸 마무리 helper `post118p6g`(pid 2193890, 10 h 상한, 60초마다 한 줄, `process/helpers/E-0118-post118p6g.log`)가 남은 칸을 돌리고 `results/probes/p6_tables.md`를 씁니다. 점수가 정확도처럼 줄을 세우는지는 아직 모릅니다("사실 (4)"는 표가 나온 뒤에 씁니다).
+- **H200 첫 시도는 코드 오류로 죽었습니다(아래 "p6b: exit 5의 원인").** H200 smoke 1774691은 1초 만에 exit 5, 1774690은 PI가 시작 전에 취소, 체인 `p6c0`–`p6c3`는 helper가 취소했습니다. H200에서 만든 칸·teacher는 없습니다.
+- **사용 자원:** **gs15 RTX PRO 6000 한 종류**입니다(GPU 0, 5, 7; 1·2·4는 E-0121, 3·6은 다른 사용자). p1–p5의 모든 정확도 칸과 같은 GPU 종류이고, teacher도 여기서 만들었습니다. 예산 ≤ 14 GPU-h(디스패처가 끝난 작업 시간 + 실행 중 추정 + 다음 칸 추정이 14를 넘으면 더 넣지 않음). 실제 값은 `jobs.jsonl`의 `E-0118-p6b-*` end 줄 합이고, helper가 `results/p6/gpu_h.txt`에 적습니다. H200 쪽은 1초(0.0003 GPU-h)입니다.
 - **코드(`code/`, 모두 새 파일. p1–p5 코드는 고치지 않았습니다):**
   - `trace118p6.py`: A0 trace 추출(gs15에서 실행).
   - `jsd118.py`: teacher-forced JSD runner입니다. run118의 팔 설치 부분(sched118, vllm118, s32_118)을 그대로 복사했습니다.
@@ -793,6 +794,23 @@
   - `p6chains.py`, `sub118p6.sh`: 칸 체인 구성과 제출.
   - `ana118p6.py`: 분석과 표.
   - `post118p6.sh`: 마무리 helper.
+
+### p6b: exit 5의 원인과 고친 것
+- **원인은 잠금이 아니라 `code/jsd118.py`의 문법 오류였습니다.** 마지막 정보 dict에 `s32=`가 두 번 있었습니다(플랜 경로와 s32 통계). Python은 파일을 읽는 순간 `SyntaxError: keyword argument repeated: s32`로 멈춥니다(150행). 그래서 smoke 체인의 첫 명령이 바로 실패했고, `|| { touch SMOKE_FAIL; exit 5; }`로 빠졌습니다. 로그: `/data-store1/.../E-0118/logs/p6smoke_T.log`(사본 `results/p6/logs/h200_p6smoke_T.log`, helper가 복사).
+  - 첫 실행 전에 이 파일을 한 번도 컴파일해 보지 않았기 때문입니다(로그인 노드에는 torch가 없어 실제 실행은 못 하지만, `python3 -m py_compile`은 가능했습니다).
+- **고친 것:** 플랜 경로 키를 `s32_plan`으로 바꿨습니다. `s32`는 통계 dict 그대로라 `ana118p6`·`chk118p6`가 읽는 키는 같습니다. 다른 p6 코드도 모두 `py_compile`을 통과했습니다. 측정 방법은 바꾸지 않았습니다.
+- **gs15용으로 새로 만든 것(H200용 `sub118p6.sh`·`post118p6.sh`·`p6chains.py`는 더 쓰지 않음):**
+  - `smk118p6g.sh`: H200 smoke와 같은 명령, 출력 폴더만 `p6/gs15`.
+  - `p6disp.py`: gs15 큐. teacher 먼저, teacher 파일이 생긴 뒤 칸. 칸 명령은 `p6chains.py`와 같습니다(util 0.75, s32 팔은 `E118_S32_ROW0FIX=1 E118_S32_SKIPINIT=1 E118_S32_ROWS=400`, `E67=p6/e67`).
+  - `post118p6g.sh`: `p6disp.py 14`를 돌린 뒤 결과를 `/data-store1/.../E-0118/p6/gs15/`로 옮기고(sha256 확인), 검사·분석·정리를 합니다.
+- **gs15로 옮긴 입력:** `p6/traces118p6.json`(sha256 `967877c0…0e96`, 기록과 같음), `p6/e67/results/gga_plan.pt`(`2b36c4cb…22ca`, gs15 E-0067 원본과도 같음). 플랜 `plans/plan_*.pt`는 gs15에 원래 있던 것입니다.
+- **smoke(gs15 GPU 5, 8 trace × 1,024토큰, `E-0118-p6b-smoke`, 262 s): CHECK PASS.**
+  - A0를 학생으로: max|JSD| = 0.0, max|NLL + teacher 토큰 log-prob| = 0.0, top-1 1.0.
+  - teacher: trace 토큰 top-128 포함 1.0, 나머지 질량 평균 9.4e-5.
+  - PK@80 JSD 평균 6.5e-5(최대 4.2e-3), S20@80 6.8e-5(최대 7.0e-3), SPK@80 1.6e-3(최대 0.41). 모두 위치별 쓰기 1회, 토큰 불일치 0, 선점 0.
+  - S20@80의 s32 경로: dec_calls 11,253, codec이 바꾼 입력 0.
+- **teacher(gs15 GPU 5, `E-0118-p6b-teacher`):** 120 trace, 993,276위치, decode 323 s(프로세스 352 s). 위치별 쓰기 1회, 토큰 불일치 0, 선점 0.
+  - trace 토큰이 teacher top-128 안에 있는 비율 1.0입니다(저장값 0.99999994는 float32 평균의 반올림입니다. 1위치라도 밖이면 1 − 1/993,276 = 0.999999가 됩니다. top-20 안 비율도 같은 값). 나머지 질량 평균 2.37e-4(p99 4.6e-3), trace 토큰 NLL 평균 0.355 nats.
 
 ### 사실 (1) trace와 teacher
 - **trace:** pilot 120문항 각각의 A0 스크리닝 행입니다(bf16 KV + fp32 상태, k 0, gs15 `screen/A0_s0..s5_pm.jsonl`). 행을 다시 만들지 않았습니다.
@@ -847,20 +865,21 @@
   - pre512는 512, 0–2K는 2,048, 2–4K는 4,096, 4–8K는 8,192까지입니다. 나머지는 끝까지입니다.
   - 이 경로에서는 위치 t의 캐시 상태를 얻으려면 t까지 decode해야 합니다. 그래서 **strided와 last512도 전체 trace 비용**이 듭니다. strided가 줄이는 것은 JSD 계산뿐입니다.
 
-### 남은 일
-- **작업(모두 `jobs.jsonl`에 기록):**
-  - smoke+teacher: `p6smk_hp`(slurm 1774690, H200 add_hpgpu)와 `p6smk_zt`(1774691, H200-ZT zt)입니다. 같은 명령이고 시작 잠금이 있어, 먼저 시작한 쪽만 돌고 나머지는 helper가 취소합니다.
-  - 칸 체인: `p6c0`–`p6c3`(1774692–1774695)입니다. 의존성은 `afterok:smoke_hp?afterok:smoke_zt`이고, 각 13칸입니다. p1–p3 칸과 정답 검사 칸이 먼저, p5 칸이 뒤입니다. 칸 파일이 이미 있으면 건너뜁니다.
-- **마무리 helper:** `bg E-0118 post118p6 24 bash experiments/E-0118/code/post118p6.sh`(process/helpers.txt에 등록, 24 h 상한, 2분 poll마다 한 줄)입니다. 하는 일은 다음과 같습니다.
-  1. 진 쪽 smoke를 취소합니다. smoke가 실패하면 체인을 취소하고 멈춥니다.
-  2. 체인이 끝나면 정답 검사 쌍(`results/p6/known_answer.txt`)과 smoke 검사(`results/p6/smoke_check.txt`)를 돌립니다.
-  3. p5 채점 행을 기다립니다. 그동안 p1–p3 칸만으로 중간 표 `results/probes/p6_tables_interim.md`를 씁니다.
-  4. 최종 `ana118p6` → `results/p6/ana118p6.json`, `results/probes/p6_tables.md`를 씁니다.
-  5. 로그를 `results/p6/logs/`로 옮기고, 임시 파일(smoke 출력, 커널 플랜 사본, 잠금, chains.json, e67 사본)을 지웁니다.
-- **다음 실행자 또는 PI가 할 일:** `p6_tables.md`(또는 interim)를 읽고 이 절 위에 "사실 (4) 결과"를 덧붙입니다.
-  - 들어갈 것: 정답 검사 통과 여부, teacher 나머지 질량과 top-128 포함률, 변형별 Spearman/Kendall, cap별 regret(SE), GPU-초.
-  - 그리고 상태 줄과 GPU-h 합계를 고칩니다.
-  - 칸 파일(`/data-store1/.../E-0118/p6/h200/cells/*.pt`, 각 약 13 MB)과 teacher(`teacher_A0.pt`, 약 1 GB)는 결과라서 자산 폴더에 남깁니다.
+### 남은 일 (p6b, gs15)
+- **작업(모두 `jobs.jsonl`의 `E-0118-p6b-*`):** smoke·teacher는 끝났고, 칸 52개(정답 검사 2 + 칸 50)가 `p6disp.py` 큐에 있습니다. GPU 0·5·7에 하나씩 넣습니다.
+  - 순서: 정답 검사 2칸 + p1–p3 칸 18개 → 정확도 행이 360개 다 있는 p5 칸 23개 → 정확도가 없거나 미완인 9칸(128·160 MB S15·S50, 192 MB S15·S20·S25·S40·S50). 그룹 안에서는 오래 걸리는 칸이 먼저입니다.
+  - 칸 출력: gs15 `/SSD/actquant_rloop/E-0118/p6/gs15/cells/<팔>_m<M>.{pt,json,npz}`, 로그 gs15 `logs/E-0118-p6b-<팔>-m<M>.log`.
+  - 추정(p3 tok/s 기준) 칸 52개 합 약 14.1 GPU-h, 정확도 없는 9칸을 빼면 약 11.3 GPU-h입니다. 14 GPU-h 상한에 닿으면 끝의 정확도 없는 칸부터 못 돌고, helper 로그 끝줄(`not run (budget)`)에 남습니다.
+  - 13:13에 첫 3칸(ALL32f@128, S30@80, S30@96)이 끝났습니다. 각 952–999 s(프로세스)로 추정의 0.85배라, 52칸 전부 약 12 GPU-h(3 GPU로 17시 무렵 끝)로 보입니다. 세 칸 모두 위치별 쓰기 1회, 토큰 불일치 0, 선점 0, 원장 초과 행 0(`e118.over_rows`), s32 경로에서 codec이 바꾼 입력 0입니다. 토큰 평균 JSD는 ALL32f@128 2.1e-3, S30@96 4.3e-3, S30@80 9.2e-3입니다(문항 가중 점수와 순위 비교는 helper 표에서).
+- **마무리 helper `post118p6g`**(`bg E-0118 post118p6g 10 bash experiments/E-0118/code/post118p6g.sh`, pid 2193890, 12-14 22:50까지): 하는 일은 다음과 같습니다.
+  1. `p6disp.py 14`(큐가 빌 때까지 60초마다 한 줄).
+  2. teacher·칸 파일을 `/data-store1/.../E-0118/p6/gs15/`로 복사하고 sha256을 맞춰 봅니다. 로그는 `results/p6/logs/`로 옮깁니다.
+  3. smoke 검사 → `results/p6/smoke_check.txt`, 정답 검사 쌍(ALL32f@128 vs PK@128, PKref@192 vs PK@192, |ΔJSD| ≤ 1e-6) → `results/p6/known_answer.txt`.
+  4. `ana118p6`(정확도 행 p1·p2·p3·p5) → `results/p6/ana118p6.json`, `results/probes/p6_tables.md`. GPU-h 합 → `results/p6/gpu_h.txt`.
+  5. 정리: 복사가 확인되면 gs15 `p6/` 전체, E-0118 gs15 작업이 없으면 gs15 triton·vllm 캐시, `/data-store1`의 `p6/h200`(실패한 H200 시도의 빈 폴더·잠금·SMOKE_FAIL·chains.json)과 `p6/e67`, smoke 출력.
+- **다음 실행자 또는 PI가 할 일:** `p6_tables.md`를 읽고 이 절에 "사실 (4) 결과"를 덧붙입니다.
+  - 들어갈 것: 정답 검사 통과 여부, 변형별 Spearman/Kendall(정확도가 있는 칸 41개), cap별 regret(SE), GPU-초, 못 돌린 칸이 있으면 그 목록.
+  - 그리고 상태 줄과 GPU-h 합계를 고칩니다. teacher(`teacher_A0.pt`, 약 1 GB)와 칸 파일(`/data-store1/.../E-0118/p6/gs15/cells/`)은 결과라서 자산 폴더에 남깁니다.
 
 ### 결정과 기록(D-052)
 - **B200이 아니라 H200(SXM)에서 돌립니다.** 10:05에 B200-ZT의 예상 시작이 12-16 21:59였습니다(GPU 8개가 모두 쓰이는 중이고 대기 18개, p7 smoke도 그 뒤에 있음). H200은 12-14 13:25–13:51이었습니다.
@@ -873,12 +892,23 @@
 - **칸 파일마다 `.json`(정보)과 `.npz`(토큰별 jsd·nll·top1, teacher는 tok_lp)를 함께 씁니다.** 로그인 노드의 python3에는 torch가 없기 때문입니다. helper의 `chk118p6.py`와 `ana118p6.py`는 numpy만 씁니다. 두 스크립트는 실제 trace 구조와 p1–p3 정확도 행에 가짜 칸 값을 넣어 끝까지 돌려 봤습니다(표 형식, 순위 상관, cap별 regret, 쌍 검사 PASS/FAIL 동작 확인. 가짜 값이라 결과 수는 의미 없음).
 - **helper를 한 번 다시 띄웠습니다.** 상한을 10 h에서 24 h로 늘리려고 제 PID 1487491만 kill했습니다. 첫 로그는 `process/helpers/E-0118-post118p6.try1.log`입니다.
 
+- **(p6b) gs15로 옮겼습니다(PI 지시).** 모든 정확도 칸과 같은 RTX PRO 6000이고, teacher와 칸 52개를 모두 여기서 만듭니다. 그래서 "한 GPU 종류"(D-065)는 그대로입니다. 위의 H200·B200 결정은 이제 쓰이지 않습니다.
+- **(p6b) "칸 50개"는 그대로 돌리되, 정확도가 없는 9칸을 맨 뒤에 둡니다.** 프롬프트는 "p5가 끝났다"고 했습니다. 그러나 p5 결과(`p5_tables.md`)에서 128·160 MB의 S15·S50은 돌리지 못했고, 192 MB의 S20·S25·S40·S50은 seed k 0만 있습니다. 192 MB S15도 p5에서 돌리지 않았습니다. 분석 규칙("360행이 모두 있는 칸만")에 따라 이 9칸은 순위 상관에 들어가지 않고, 표에 점수만 나옵니다(`cells_without_accuracy`). 예산이 모자라면 이 칸들이 빠집니다.
+- **(p6b) GPU 0도 씁니다.** E-0121 p1b 지시에 "GPU 5, 7, 0은 E-0118 p6b 것"이라고 적혀 있습니다. E-0121은 1·2·4를 씁니다(13:0x 확인).
+- **(p6b) 디스패처는 실패한 칸을 다시 돌리지 않습니다.** 실패(종료 코드 ≠ 0: 위치별 쓰기 ≠ 1, 토큰 불일치, 선점 포함)는 helper 줄의 `failed` 목록에 남고, 분석에서는 빠집니다.
+
 ### 호출 기록
 - 2026-12-14 exec_p6 (opus): 위 (1)–(3)을 준비하고 작업을 제출했습니다. 결과 표는 helper로 넘겼습니다.
   - 바꾼 파일: `experiments/E-0118/report.md`(## probe p6 추가), `jobs.jsonl`.
   - 새로 만든 파일: `code/{trace118p6.py, jsd118.py, chk118p6.py, p6chains.py, sub118p6.sh, post118p6.sh, ana118p6.py}`.
   - 클러스터 자산(`/data-store1/.../E-0118`)에 넣은 것: `p6/traces118p6.json`, `p6/e67/results/gga_plan.pt`(gs15 E-0067 GGA 플랜의 바이트 사본, S-9 팔용, sha256 `2b36c4cb…22ca`), `plans/plan_{ALL16,ALL32f,S15,S25,S40,S50}.pt`(gs15 사본, sha256 일치 확인), `code/` 갱신.
   - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-post118p6{,.try1}.log`(kit bg가 자동으로 기록).
+
+- 2026-12-14 exec_p6b (opus): H200 smoke exit 5의 원인(`jsd118.py` 문법 오류)을 찾아 고치고, p6를 gs15로 옮겨 smoke·teacher를 돌렸습니다. 칸 큐와 마무리는 helper `post118p6g`로 넘겼습니다.
+  - 바꾼 파일: `report.md`(이 절), `jobs.jsonl`(원인 note 줄 + `E-0118-p6b-*` 줄), `code/jsd118.py`(키 이름 1개).
+  - 새로 만든 파일: `code/{smk118p6g.sh, p6disp.py, post118p6g.sh}`.
+  - gs15에 넣은 것: `/SSD/actquant_rloop/E-0118/p6/{traces118p6.json, e67/}`(helper가 끝에 지움), `code/` push.
+  - E-0118 폴더 밖의 파일: `process/helpers.txt`와 `process/helpers/E-0118-post118p6g.log`(kit bg가 자동으로 기록).
 
 ## probe p5
 상태: **완료(판정 없음).** 실행 중인 작업 없음. 예산 19.43 GPU-h(≤ 20)에 닿아 일부 칸은 **돌리지 못했습니다**(아래 "못 돌린 칸").

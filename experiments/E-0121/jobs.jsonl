@@ -33,3 +33,10 @@
 {"run_id": "slurm-1775254", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
 {"run_id": "slurm-1775465", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
 {"run_id": "slurm-1775064", "event": "cancelled", "why": "PI 12-14 12:5x: H200 queue stalled; gs15 freed -> whole grid moves to gs15 (one GPU type)"}
+{"run_id": "p1b-gs15", "exp": "E-0121", "event": "launch", "launched": "2026-12-14T12:46:41+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1,2,4", "gpu_type": "RTXPro6000", "cmd": "code/wk121.sh w1(pre)/w2/w4; per-run lines in /SSD/actquant_rloop/E-0121/jobs_gs15.jsonl"}
+{"run_id": "gA1", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "gA2", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "gA3", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "gA4", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "refit", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "gA0r", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}

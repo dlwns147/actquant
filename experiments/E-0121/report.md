@@ -1,7 +1,12 @@
 # E-0121 report
 
 ## probe p1
-상태: **실행 중(판정 없음).** 사실 (1)과 (2)는 완료했습니다. (3)은 보정 작업 `anchors`(Slurm 1774874)의 trace 기준점이 돌고 있고, (4) 격자는 Slurm H200에 올라가 있습니다. 마무리 helper `disp121b`(kit `bg`, 20 h 상한)가 남은 작업을 넣고, 끝나면 표를 `results/probes/p1_tables.md`에 씁니다.
+상태 (12-14 12:48, exec_p1b): **gs15로 옮겨 실행 중(판정 없음).** H200 큐가 멈춰(2 h에 1/45칸) PI가 Slurm 작업과 helper `disp121b`를 취소했습니다. 사실 (1)과 (2)의 H200 결과는 그대로 둡니다. (2)의 보정(kvcal), 사실 (3)의 trace 기준점 · refit · joint 플랜 · Kmix 플랜, 사실 (4)의 45칸 전부(H200에서 끝난 칸 포함)를 gs15 RTX PRO 6000 한 종류로 처음부터 다시 돌립니다(D-065). 아래 H200 수치는 비교에 쓰지 않습니다.
+- **p1b 실행:** gs15 GPU 1(`w1`: anchors121.sh → refit121.sh → 칸 pull), GPU 2(`w2`), GPU 4(`w4`)에서 `code/wk121.sh` 작업자 3개가 `code/cells121g.txt`의 45칸을 잠금 폴더 방식으로 나눠 가져갑니다(칸당 최대 2회 시도, Kmix·JNT 칸은 `anchors/REFIT_DONE` 뒤에). 실행 줄은 gs15 `/SSD/actquant_rloop/E-0121/jobs_gs15.jsonl`에 있습니다. GPU 0, 5, 7(E-0118 p6b)과 3, 6(다른 사용자)은 건드리지 않습니다.
+- **속도:** 첫 칸은 GPU당 약 2,400 tok/s입니다(H200 칸 하나 약 16분 대비 느립니다). 칸당 약 0.5 h로 보면 45칸 약 23 GPU-h + anchors 약 1 h이므로 예산 26 GPU-h에 빠듯합니다. 3 GPU로 약 8 h입니다. 예산을 넘으면 마지막 칸들(Kmix 일부)을 줄이고 그 사실을 적습니다.
+- **마무리 helper:** `fin121g`(kit bg, 14 h 상한, `process/helpers/E-0121-fin121g.log`, 120 s마다 한 줄). 작업자 3개가 끝나면 gs15의 grid · anchors · plans를 /data-store1로 가져오고(H200 쪽 옛 결과는 `h200_stale/`로 옮겼습니다) `final121.sh`로 `ana121` → `tab121`을 돌려 `results/probes/p1_tables.md`를 만듭니다. **PK 대비와 E-0118 p5 최고 칸 대비 대비표는 `tab121.py`가 아직 H200 때 기준(S20@96 / S20@128 / S30@160)이라, 끝난 뒤 다음 실행자가 E-0118 p5 기준(112 MB 제외, 128 S20 79.4, 144 –, 160 S30 83.1; 96 MB는 p5에 없음)으로 맞춰 덧붙여야 합니다.**
+- **다음 실행자가 할 일:** helper 로그에서 `final done`을 확인하고, p1_tables.md와 `anchors/logs/{fitb,jointb}.log`의 수를 이 절에 옮기고(사실 (3)의 joint 선택, 사실 (4)의 표), 위 대비를 추가하고, 상태 줄과 GPU-h(`jobs_gs15.jsonl`의 start/end 합)를 고치고, gs15 `/SSD/actquant_rloop/E-0121`의 `triton`, `vllm_cache`, `lock`, `e67_*`를 지웁니다.
+- **(이하는 exec_p1이 쓴 H200 시점의 기록입니다.)**
 - **사용 자원(지금까지):** Slurm H200 SXM(`NVIDIA H200`, H200-ZT n122)만 썼습니다. 끝난 작업은 smoke 0.14 + 정답 검사(KA) 0.24 GPU-h이고, 같이 시작돼 취소한 PCIe smoke가 약 0.08 GPU-h입니다. 근거는 `jobs.jsonl`의 end 줄입니다.
   - 예산 보호: helper는 end 줄 합이 28 GPU-h에 이르면 더 넣지 않습니다(예산 30).
 - **GPU 종류(D-065):** 모든 팔은 H200 SXM 한 종류로 돌립니다(`-p H200-ZT -q zt`, `-p H200 -q add_hpgpu`). PCIe H200 풀은 쓰지 않습니다. gs15는 E-0118 p5가 61작업을 더 돌리고 있어(10:15 기준) H200이 먼저 잡혔습니다.
@@ -168,3 +173,4 @@
 - 2026-12-14 exec_p1 (opus): 위 (1)을 끝냈고, (2)–(4)를 실행 중인 작업과 helper로 넘겼습니다.
   - 바꾼 파일: `experiments/E-0121/{report.md, jobs.jsonl, code/*, items/{pilot118.json, smoke20.json}, results/{calib118.pt, calib_ids.pt, kern121_test.txt, plans/, p1/}}`
   - E-0121 폴더 밖의 파일: `process/helpers.txt`, `process/helpers/E-0121-disp121.log`, `process/helpers/E-0121-disp121b.log`(kit bg가 자동으로 기록)
+- 2026-12-14 exec_p1b (sonnet): H200 → gs15 이전. 새 파일 `code/{env121g.sh, wk121.sh, x121g.sh, fin121g.sh, cells121g.txt}`. gs15 GPU 1, 2, 4에서 작업자 3개와 helper `fin121g`를 시작했습니다(12:46). 격자 결과는 아직 없습니다. H200 쪽 `grid/ anchors/ plans/`는 /data-store1의 `h200_stale/`로 옮겼습니다.
