@@ -1,0 +1,27 @@
+A0_L128: A0 rows 300 preempted 0
+A0_L64: A0 rows 300 preempted 0
+ALL16_m1024L128: rows 300 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+ALL16_m448L64: rows 300 evicted tokens run-time 1178362 vs ledger sim 1178362 (OK), rows 296 vs 296; check_ok 2368 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 2368 over_rows 0 preempted 0 over_M 0 -> PASS
+ALL16_m512L64: rows 300 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+ALL16_m832L128: rows 300 evicted tokens run-time 3224129 vs ledger sim 3224129 (OK), rows 281 vs 281; check_ok 2248 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 2248 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m1024L128: rows 300 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m448L64: rows 300 evicted tokens run-time 2135307 vs ledger sim 2135307 (OK), rows 300 vs 300; check_ok 2400 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 2400 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m512L64: rows 300 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+PK_m832L128: rows 300 evicted tokens run-time 4131770 vs ledger sim 4131770 (OK), rows 293 vs 293; check_ok 2344 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 2344 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m1024L128a: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m1024L128b: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m448L64a: rows 150 evicted tokens run-time 524575 vs ledger sim 524575 (OK), rows 150 vs 150; check_ok 1200 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1200 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m448L64b: rows 150 evicted tokens run-time 354637 vs ledger sim 354637 (OK), rows 135 vs 135; check_ok 1080 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1080 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m512L64a: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m512L64b: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m832L128a: rows 150 evicted tokens run-time 1778869 vs ledger sim 1778869 (OK), rows 150 vs 150; check_ok 1200 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1200 over_rows 0 preempted 0 over_M 0 -> PASS
+S20_m832L128b: rows 150 evicted tokens run-time 1171545 vs ledger sim 1171545 (OK), rows 128 vs 128; check_ok 1024 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1024 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m1024L128a: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m1024L128b: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m448L64a: rows 150 evicted tokens run-time 754975 vs ledger sim 754975 (OK), rows 150 vs 150; check_ok 1200 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1200 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m448L64b: rows 150 evicted tokens run-time 575246 vs ledger sim 575246 (OK), rows 147 vs 147; check_ok 1176 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1176 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m512L64a: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m512L64b: rows 150 evicted tokens run-time 0 vs ledger sim 0 (OK), rows 0 vs 0; check_ok 0 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 0 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m832L128a: rows 150 evicted tokens run-time 1992019 vs ledger sim 1992019 (OK), rows 150 vs 150; check_ok 1200 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1200 over_rows 0 preempted 0 over_M 0 -> PASS
+S30_m832L128b: rows 150 evicted tokens run-time 1357497 vs ledger sim 1357497 (OK), rows 135 vs 135; check_ok 1080 fail 0 slot_mismatch 0 ring_zero 0 ring_ok 1080 over_rows 0 preempted 0 over_M 0 -> PASS
+ALL PASS

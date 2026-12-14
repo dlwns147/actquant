@@ -10,6 +10,7 @@ A call may start when all hold:
   - running calls started from this project     < max(1, cap // 2)                 (env RLOOP_MAX_CALLS_PROJECT)
   - 1-minute load average                       < 0.5 x cores                      (env RLOOP_MAX_LOAD, a fraction)
   - available memory                            >= min(16 GB, 10% of total)
+  - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) < 80% of memory.high / max
 A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each), so the load and memory checks,
 not the count, protect the machine; cores // 8 (6 here) left calls waiting 25 min at load 2 of 48.
 There is no limit on how many calls a project makes in a day; the gate only spaces them by what the machine can take.
@@ -82,16 +83,45 @@ def reservations(root):
     return n, here
 
 
+def user_mem():
+    """(unreclaimable MB, limit MB) of this user's memory cgroup (v2 memory.high, else memory.max), or None.
+    A login node often caps each user (12-14, 48 cores / 251 GB: 14 GB high for all of a user's processes, editor
+    windows included); past it the kernel reclaims in a loop: 59% system CPU, load 68, every session stalled."""
+    try:
+        rel = [ln.split(":", 2)[2].strip() for ln in open("/proc/self/cgroup") if ln.startswith("0::")][0]
+        d = "/sys/fs/cgroup" + rel
+        while d.rstrip("/") != "/sys/fs/cgroup":
+            lim = None
+            for name in ("memory.high", "memory.max"):
+                try:
+                    v = open(f"{d}/{name}").read().strip()
+                except OSError:
+                    continue
+                if v != "max":
+                    lim = int(v) // 2**20
+                    break
+            if lim:
+                st = dict(ln.split() for ln in open(f"{d}/memory.stat"))
+                used = sum(int(st.get(k, 0)) for k in ("anon", "kernel", "shmem")) // 2**20
+                return used, lim
+            d = os.path.dirname(d)
+    except (OSError, IndexError, ValueError):
+        pass
+    return None
+
+
 def mem_ok():
+    """Machine: available memory >= min(16 GB, 10%). User cgroup (when capped): unreclaimable use < 80% of its limit."""
     m = {}
     try:
         for ln in open("/proc/meminfo"):
             k, v = ln.split(":")
             m[k] = int(v.split()[0]) // 1024
     except OSError:
-        return True, -1
+        return True, -1, None
     avail, total = m.get("MemAvailable", 0), m.get("MemTotal", 0)
-    return avail >= min(16 * 1024, total // 10), avail
+    um = user_mem()
+    return (avail >= min(16 * 1024, total // 10) and (um is None or um[0] < 0.8 * um[1])), avail, um
 
 
 def check(root):
@@ -99,7 +129,7 @@ def check(root):
     n, here = calls(root)
     rn, rhere = reservations(root)
     load = os.getloadavg()[0]
-    ok_mem, avail = mem_ok()
+    ok_mem, avail, um = mem_ok()
     why = []
     if n + rn >= cap:
         why.append(f"{n + rn}/{cap} calls on the machine")
@@ -108,8 +138,9 @@ def check(root):
     if load >= maxload:
         why.append(f"load {load:.0f} >= {maxload:.0f}")
     if not ok_mem:
-        why.append(f"memory {avail // 1024} GB available")
-    return why, dict(n=n + rn, here=here + rhere, cap=cap, pcap=pcap, load=load, maxload=maxload, avail=avail)
+        why.append(f"memory {avail // 1024} GB available" + (f", this user {um[0] / 1024:.1f} of {um[1] / 1024:.0f} GB"
+                                                            " (close editor windows / helpers you do not use)" if um else ""))
+    return why, dict(n=n + rn, here=here + rhere, cap=cap, pcap=pcap, load=load, maxload=maxload, avail=avail, um=um)
 
 
 def main():
@@ -119,6 +150,7 @@ def main():
         why, s = check(root)
         print(f"calls {s['here']} here / {s['n']} machine (limits {s['pcap']} / {s['cap']}); load {s['load']:.1f} "
               f"(limit {s['maxload']:.0f}); memory {s['avail'] // 1024} GB available"
+              + (f", this user {s['um'][0] / 1024:.1f} of {s['um'][1] / 1024:.0f} GB" if s['um'] else "")
               + (f"; a new call waits: {', '.join(why)}" if why else "; a new call may start"))
         return 0
     touch = a[a.index("--touch") + 1] if "--touch" in a else ""

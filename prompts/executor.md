@@ -98,9 +98,10 @@ the question. End `pN.md` with `status: probed` (or `failed` and why).
 12b. **Background helpers and heavy work.** A helper that must outlive your turn (a watch loop, queue driver, poller,
    sync) starts only with `source scripts/kit.sh; bg <E> <name> <hours> <cmd...>` (a time limit it cannot pass);
    its remote checks reuse one ssh connection per server (ControlMaster; never a new multi-hop login per poll);
-   every other background process you start ends before your call ends. Heavy CPU or disk work (long analyses, scans
-   of large folders, mass deletes) runs where the site notes say (a compute node or the GPU server), not on the
-   machine you run on.
+   every other background process you start ends before your call ends. Heavy CPU, memory or disk work (long
+   analyses, scans of large folders, model or dataset downloads, mass deletes, loading a model) runs where the site
+   notes say (a compute node or the GPU server), not on the machine you run on: it is shared, and each user's memory
+   there may be capped. Stop a process by its exact pid, never by pattern (`pkill -f`, `killall`).
 
 13. **Clean up before you end** (every call, whatever its status): delete what you created that nothing will read
    again — temporary files and folders, caches and environments you made for this call, scratch outputs, smoke
