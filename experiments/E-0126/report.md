@@ -705,3 +705,30 @@ GPU 7 (RTX PRO 6000), K2S5 auto_max, 512 행, torch.profiler 3 초 창 (decode 4
 #### codec oracle (test126 known: 2 items x 128 tokens, MF 128)
 | dir / arm | GDN calls | bitwise vs engine98x cls1: bytes differing (of) | o differing / max abs | quantized heads: values differing / heads differing / max code steps | fp32 heads: values differing / max abs (ref max) |
 |---|---|---|---|---|---|
+
+## probe p5 (D3: 창 전체 ≥ 6,000 tok/s; 진행 중, 12-15)
+- p4-h 종료 확인 (EXIT 0; S20 plan 표는 나왔고 plan S30 쪽은 WP 정렬 assert로 n/a). `arms126.py`: `E126_PACK` / `E126_CONV` 기본값을 1로 바꿈 (끄려면 =0). `b4.sh`: 프로파일 시각을 `PAT`로 지정 가능 (기본 170).
+
+### 2. 후반 하락 측정 (p4f 기존 trace + 새 후반 프로파일 p5-a)
+- **tier는 600 s 내내 512 고정** (p4f: tiers {512: 6130 / 5263 step}). live가 512 → 362로 줄어도 step은 512행 batch로 계속 돎. 그래서 tok/s = live / step_ms.
+- trace에서 역산한 step ms (live 1000 / tok/s): K2S5 64.3 → 92.1 ms (+43 %), JK128L16 77.2 → 107.4 ms (+39 %). 즉 창 후반 하락 = (live 감소 −29 %) × (step ms 증가 +43 %). 꼬리(live 감소)만이 아니라 step 자체가 문맥이 길어지며 느려짐.
+- K2S5 3 s 커널 프로파일, 초반(p4g, 170 s, ~43 step) vs 후반(p5-a, 520 s, ~27 step), step당 ms:
+  | 커널 | 초반 | 후반 |
+  |---|---|---|
+  | `_attn_split_t` | 6.6 | **28.1** |
+  | `_attn_ring_t` | 2.6 | 2.4 |
+  | `_sts` (상태 codec) | 24.7 | 24.7 |
+  | GEMM 64x256 (weight) | 9.9 | 9.9 |
+  | 전체 GPU | 65 | 93 |
+  step 증가분 약 28 ms 중 약 21.5 ms가 `_attn_split_t` (문맥 길이에 비례). 나머지 커널은 변화 없음. **원인 확정: 후반 하락의 주 원인 = KV attention split 커널의 문맥 길이 비용 (후반 GPU 시간의 30 %) + tier 512 고정으로 죽은 행도 계산.** (p4 때 "host 대기" 가설은 해당 없음: 이 구간 GPU 시간이 step wall과 거의 같음.)
+- p5-a 600 s 창 전체: 4,138 tok/s (p4f 4,590과 다름: 프로파일 창 + 530 s 구간 1,820 tok/s로 profiler 간섭). 이 값은 최종 수치로 쓰지 않음.
+- prefill 약 100 s는 창 전체의 17 %: prefill 겹침 (b)는 아직 안 함.
+
+### 다음 (아직 안 한 것; 측정 순서대로)
+1. `_attn_split_t` 문맥 길이 비용 줄이기 (KV code 읽기 roofline 대비 확인 → split 수 / 타일 조정). 가장 큰 몫 (후반 +21 ms).
+2. 꼬리 채우기 (a): 항목 pool (n > MF)로 live ≥ 95 % 유지 + tier 압축. matched requests 기준은 별도 합의 필요 (n을 늘리면 요청 수가 달라짐).
+3. prefill 겹침 (b), sampler `.cpu()` (c), JK128L16 qpack+scatter 한 커널 (d), `_sts` (e).
+- 오라클: 이번 변경은 기본값 스위치와 프로파일 시각뿐이라 엔진 출력은 p4f와 같음 (PACK/CONV 오라클은 p4에서 통과); 새 커널 변경 없음.
+- GPU-h: p5-a 약 0.17 h (gs15 GPU 7). 누적 p5 0.17 / 10 h. 죽인 PID / scancel 없음.
+
+**상태: 부분 완료 (측정 단계까지)**. 6,000 tok/s (창 전체) 미달성: K2S5 4.6 K, JK128L16 4.0 K (p4f).

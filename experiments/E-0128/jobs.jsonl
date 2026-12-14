@@ -81,3 +81,11 @@
 {"run_id": "E-0128-p2s-dev3", "event": "end", "status": "done", "rc": 0, "start": 1797274904, "end": 1797275101, "slurm": "1784986"}
 {"run_id": "E-0128-p3b-acc-g0", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "acc128.sh 0 (queue p3b/queue.txt: 4 DP picks x 3 seeds, run125 E125_FQ=1, 120 items, cap 16K)", "eta": "2026-12-15T09:30", "note": "E-0128 goes before E-0122/E-0124 on free GPUs"}
 {"run_id": "E-0128-p3b-acc-g5", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "acc128.sh 5 (queue p3b/queue.txt: 4 DP picks x 3 seeds, run125 E125_FQ=1, 120 items, cap 16K)", "eta": "2026-12-15T09:30", "note": "E-0128 goes before E-0122/E-0124 on free GPUs"}
+{"run_id": "E-0128-p2s-dev4", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0 (Slurm twin 1785107 cancelled: pool full)", "cmd": "strided128_p2s.py A0+PK@128+S20@128, stride 128,32, sub8", "eta": "~8 min"}
+{"run_id": "E-0128-p2s-a", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "strided128_p2s.py 44 cells (43 p6 cells w/o SPK + A0) strides 128,32, 120 traces", "eta": "~1.5 h"}
+{"run_id": "E-0128-p2s-s128", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785261", "cmd": "strided128_p2s.py 44 cells --strides 128", "eta": "~40 min + queue (pool full, est start unknown)"}
+{"run_id": "E-0128-p2s-s32", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785262", "cmd": "strided128_p2s.py 44 cells --strides 32", "eta": "~1.2 h + queue (pool full, est start unknown)"}
+{"run_id": "E-0128-p2s-s8-sub40", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785263", "cmd": "strided128_p2s.py 44 cells --strides 8 --sub sub40.json", "eta": "~1.2 h + queue (pool full, est start unknown)"}
+{"run_id": "E-0128-p2s-s16-sub40", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785264", "cmd": "strided128_p2s.py 44 cells --strides 16 --sub sub40.json", "eta": "~40 min + queue (pool full, est start unknown)"}
+{"run_id": "E-0128-p2s-s40-small", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000 1785265", "cmd": "strided128_p2s.py 44 cells --strides 128,32 --sub sub40.json", "eta": "~30 min + queue (pool full, est start unknown)"}
+{"run_id": "E-0128-p3b-acc-g0", "event": "note", "note": "M128L16 k0 OOM on GPU 0 (other user 66 GB); claim removed + requeued"}
