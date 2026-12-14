@@ -40,3 +40,10 @@
 {"run_id": "gA4", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "refit", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "gA0r", "exp": "E-0121", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "p1b-gs15", "event": "eta", "eta": "2026-12-14T21:00", "why": "38 cells done 17:41 of ~45 + final tables"}
+{"run_id": "slurm-1775065", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
+{"run_id": "slurm-1775067", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
+{"run_id": "slurm-1775066", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
+{"run_id": "slurm-1775254", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
+{"run_id": "slurm-1775465", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}
+{"run_id": "slurm-1775064", "event": "end", "status": "reconciled", "end": 1797237917, "why": "PI 12-14 17:5x: cancelled / superseded, no result expected"}

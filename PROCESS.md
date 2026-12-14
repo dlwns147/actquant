@@ -319,6 +319,11 @@ Work from the project root (the folder with CHARTER.md); every command below ass
   nothing anywhere -> `"status": "unknown"`. An unknown run stays on the hook's list until you confirm the job /
   process is gone (then an end line `"status": "abandoned"`).
 - gpu_h = gpus × (end - start) / 3600.
+- **When results come** (user 12-14): every run carries an `eta` (the local time its result is expected) in its launch
+  line, revised by an `{"run_id": ..., "event": "eta", "eta": ..., "why": ...}` line; an experiment-level line
+  `{"exp": ..., "event": "eta", ...}` covers the steps after the runs (finalize, score). `--lanes` prints one `RESULT`
+  line per experiment with open runs: its eta, `OVERDUE` or a missing eta; each is handled in that check (read the
+  log, then an end line or a new eta with the reason). RESEARCH.md Now's Running line carries the same etas.
 
 ### GPU lanes: ready buffer, where GPU work runs, the idle order
 **ready buffer**
@@ -1125,8 +1130,10 @@ rewrites the machine facts. A fresh session on the same machine needs none of th
   - no Resume at startup in this very container or machine -> `python3 <template clone>/scripts/install_hook.py` once
     there, then reopen;
   - a `NEW SITE` line -> write this machine's block in process/sites.md from the values it found (KIT_SITE or the host
-    name as the first name; a container: add its id or set KIT_SITE) and its `## <site>` section in site_notes.md (our
-    GPUs here, scratch disks, what must not be written to a shared network disk), and process/site_status.<site>.sh
+    name as the first name; a container: add its id or set KIT_SITE; `- Download:` how models and datasets are fetched
+    here: on a login node with a per-user memory cap, a CPU Slurm job, never the login node) and its `## <site>` section
+    in site_notes.md (our GPUs here, scratch disks, what must not be written to a shared network disk), and
+    process/site_status.<site>.sh
     when runs here need a probe;
   - `pip install -r <template clone>/requirements.txt`; commit; then continue Now;
   - `away` wakes name runs and calls of the old machine: bring each one's end line and results over as Now says, then

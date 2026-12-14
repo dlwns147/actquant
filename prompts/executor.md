@@ -33,11 +33,13 @@ the question. End `pN.md` with `status: probed` (or `failed` and why).
    it once. Send long output to files under `results/` and read only the parts you need.
 4. **Before launching any job**, append its line to `experiments/{E}/jobs.jsonl` (see templates/jobs.example.jsonl):
    run_id (`{E}-<what>`, also used as the SLURM job name or the remote run folder), where, gpus (a number),
-   gpu_ids, gpu_type, log, cmd, code_rev, status "running". Then launch, then append a second
+   gpu_ids, gpu_type, log, cmd, code_rev, status "running", and `eta`: the local time its result is expected
+   (`"2026-12-14T21:30"`, from the smoke's time per unit, the queue wait and the finalize step). Then launch, then append a second
    line `{"run_id": ..., "event": "submitted", "job_id": ...}` (`job_id` only for a Slurm job; a process on a server or
    here goes in `"pid"`; every launch line carries `"host"`: `hostname -s` of the machine the pid lives on (an ssh run: that server), or
    for a Slurm job of the machine you submit from) — never edit a line: the job may be
-   writing its end line at the same moment.
+   writing its end line at the same moment. When the expected time changes (queue wait, a slower rate in the log),
+   append `{"run_id": ..., "event": "eta", "eta": ..., "why": ...}`; the last eta counts.
 5. **Use only the GPUs the PI assigned** in the prereg's `Where` line or your brief (`CUDA_VISIBLE_DEVICES`), or let
    SLURM allocate. Never take another GPU because it looks idle.
 6. **Every job records its own end.** Its log starts and ends with stamps, it appends its result line to the

@@ -582,6 +582,53 @@ def followups(days: float = 3, grace_h: float = 2) -> list:
     return sorted(set(out))
 
 
+def parse_eta(v):
+    """An eta as epoch seconds: an epoch number or a local ISO time ("2026-12-14T21:30"); None when unreadable."""
+    if v in (None, ""):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        pass
+    try:
+        return dt.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def results(now=None) -> list:
+    """One line per open experiment with a run not ended: when its result is expected (the latest `eta` of its open
+    runs, or an experiment-level `{"event": "eta", "exp": ...}` line in its jobs.jsonl, the last one counting), and
+    OVERDUE / eta missing (user 12-14: every experiment says when its result comes)."""
+    now = now or time.time()
+    closed = closed_exps()
+    by = {}
+    for exp, rid, x, f in open_runs(closed):
+        by.setdefault(exp, {"runs": [], "f": f})["runs"].append((rid, parse_eta(x.get("eta"))))
+    out = []
+    for exp in sorted(by):
+        exp_eta = None
+        for x in jsonl(by[exp]["f"]):
+            if x.get("event") == "eta" and not x.get("run_id"):
+                exp_eta = parse_eta(x.get("eta"))
+        runs = by[exp]["runs"]
+        miss = [r for r, e in runs if e is None]
+        etas = [e for _, e in runs if e is not None] + ([exp_eta] if exp_eta else [])
+        if miss and not exp_eta:
+            out.append(f"RESULT {exp}: {len(runs)} run(s) open, no eta for {', '.join(miss[:3])}"
+                       f"{' ...' if len(miss) > 3 else ''} -> append {{\"run_id\": ..., \"event\": \"eta\", \"eta\": "
+                       "\"YYYY-MM-DDTHH:MM\"} (when its result is expected) to its jobs.jsonl")
+            continue
+        last = max(etas)
+        when = dt.datetime.fromtimestamp(last).strftime("%m-%d %H:%M")
+        if now > last:
+            out.append(f"RESULT {exp}: OVERDUE {(now - last) / 3600:.1f} h (eta {when}, {len(runs)} run(s) open) -> "
+                       "read the runs' last log lines; record the end or a new eta line with the reason")
+        else:
+            out.append(f"RESULT {exp}: eta {when} (in {(last - now) / 3600:.1f} h, {len(runs)} run(s) open)")
+    return out
+
+
 def lanes() -> int:
     """The GPU checker: one run of this machine's probe; idle lanes first. Exit 1 when the project has no probe."""
     try:
@@ -613,6 +660,11 @@ def lanes() -> int:
         print(cost.codex_usage(24, Path.cwd().resolve()))
     except Exception as e:                             # noqa: BLE001
         print(f"Codex use: not measured ({e})")
+    try:
+        for ln in results():
+            print(ln)
+    except Exception as e:                             # noqa: BLE001
+        print(f"RESULT etas: not read ({e})")
     fu = followups()
     for ln in fu[:12]:
         print(ln)

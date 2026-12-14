@@ -3,6 +3,7 @@
 facts here; research state stays in the other files. -->
 
 ## gsai-login-2
+- Download: never on this login node (14 GB user cap); fetch on gs15 inside aqrl_main to /SSD/huggingface and rsync / tar-over-ssh to /data-store1/leesangjun/SSD/huggingface, or a CPU Slurm job writing to /data-store1 (GPU jobs that need it: --dependency=afterok)
 - Session opened at: /login2-data/leesangjun/SJ/actquant/search (search/.kit-root -> the project root)
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5
 - Claude binary: auto
@@ -24,6 +25,7 @@ facts here; research state stays in the other files. -->
 - Probe: process/site_status.sh
 
 ## gs15
+- Download: inside aqrl_main (`docker exec aqrl_main ...`) to /SSD/huggingface (D-051); HF_TOKEN from the container env, never printed
 - Session opened at: /NAS/SJ/actquant/rloop (clone of branch rloop-records), inside aqrl_main (the CIFS /NAS is
   writable only as root, i.e. from the container; the host user eco_user cannot write it)
 - Project root: /NAS/SJ/actquant/rloop; code: /NAS/SJ/actquant/search_tf5 (branch search-tf5). NOTE: gs15's /NAS

@@ -16,6 +16,7 @@ memory) is in its git-tracked files, and everything about the machine is in one 
   - Claude binary: /abs/path (or "auto")
   - Compute: ...
   - Assets: ...
+  - Download: how models / datasets are fetched here (e.g. a CPU Slurm job), when not on this machine
   - Template clone: /abs/path
   - Site notes: process/site_notes.md (or a section of it)
 

@@ -3,6 +3,7 @@
 Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEARCH.pre1212.md)
 
 ## Now
+- 12-14 17:5x: p6 DONE (D-096 score answered): long-horizon trace-replay JSD ranks 41 cells like accuracy (last512 Spearman -0.947, pos8-16K -0.949; per-cap argmin regret 0-3.1 pt); short windows fail (pre512 +0.07). Cost = full replay (764 GPU-s/cell). PI full candidate (cap-indexed joint KV x state plan searched by long-horizon JSD on non-benchmark traces, vs PK / SPK / PM-KVQ / KIVI / S20-static) -> batch 261214-1800-method (Codex-only scout + --add + gates, chain.sh). Kit -> f079e41 (etas; Download lines); stale open runs reconciled; E-0121 eta 21:00.
 - 12-14 16:4x: p7 DONE (D-096 64K/128K answered): no long-input loss of S20/S30/ALL16 vs PK at equal cap (|d| <= 0.8, SE 0.5-1.0) at 64K@448/512 and 128K@832/1024 MB; capped arms trail uncapped A0 by 0.5-2.4 (cwe). p6b 51/53, E-0121 36 cells. Kit -> 8644543 (memory-cgroup call gate).
 - 12-14 15:4x: kit -> b2e742e (design-before-batch, Queue of open user requests rebuilt). p6b 37/53, E-0121 24 cells, p7 29/30.
 - 12-14 14:4x: p6b 25/53 cells (4.9 GPU-h), E-0121 p1b 17 cells done, p7 22/30 jobs. Nothing to act on; gs15 full.
@@ -46,8 +47,6 @@ Updated: 2026-12-12 06:1x KST (PI on gsai-login-2; previous page: archive/RESEAR
   best state plan per cap beats PK (+29 @80 ... +1.4 @192 MB) and accuracy is non-monotone in state bytes. Next: p6
   (does JSD rank the cells) + E-0121 p1b -> PI full candidate (design) to the value gate -> prereg (E-0118 rev 3 as a
   new E). Blocker: none (two scout batches dry on these areas: no further batch without a new fact).
-- D-096 (12-14): a JSD / strided-JSD score for the search. Done when: p6 reports per-variant Spearman / within-cap
-  regret vs accuracy on 50 cells. Last: 37/53 cells 15:42 on gs15. Next: read p6_tables.md, pick the score or record why none.
 - D-097 (12-14): KV {4,3,2} g128 + mixed KV jointly with state. Done when: E-0121 p1 grid (gs15) tables read. Last: 24
   cells 15:42. Next: read results/probes/p1_tables.md (E-0121).
 - Slurm vLLM lane (user 12-14 "이미지를 새로만들면되잖아"): B200 works (p7 ran there); H200 stalled in queue; RTXPro6000 smoke still queued.

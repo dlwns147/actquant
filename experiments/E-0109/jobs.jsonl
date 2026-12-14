@@ -7,3 +7,8 @@
 {"run_id": "E-0109-oracle", "event": "submitted", "pid": 988349, "host": "163f1ef530de"}
 {"run_id":"E-0109-oracle-b5","exp":"E-0109","event":"launch","launched":"2026-12-13T05:38:42+09:00","where":"gs15:aqrl_main","gpu_ids":"2","cmd":"bash /SSD/actquant_rloop/E-0109/code/oracle109_b5.sh","log":"gs15:/SSD/actquant_rloop/E-0109/logs/E-0109-oracle-b5.log","status":"running"}
 {"run_id": "E-0109-oracle-b5", "event": "submitted", "pid": 990748, "host": "163f1ef530de"}
+{"run_id": "E-0109-calib", "event": "end", "status": "reconciled", "end": 1797237897, "why": "PI 12-14 17:5x: no end line; process gone / experiment closed or probe finished (its results already read); status of the run itself not re-checked"}
+{"run_id": "E-0109-prodG5", "event": "end", "status": "reconciled", "end": 1797237897, "why": "PI 12-14 17:5x: no end line; process gone / experiment closed or probe finished (its results already read); status of the run itself not re-checked"}
+{"run_id": "E-0109-prodG6", "event": "end", "status": "reconciled", "end": 1797237897, "why": "PI 12-14 17:5x: no end line; process gone / experiment closed or probe finished (its results already read); status of the run itself not re-checked"}
+{"run_id": "E-0109-oracle", "event": "end", "status": "reconciled", "end": 1797237897, "why": "PI 12-14 17:5x: no end line; process gone / experiment closed or probe finished (its results already read); status of the run itself not re-checked"}
+{"run_id": "E-0109-oracle-b5", "event": "end", "status": "reconciled", "end": 1797237897, "why": "PI 12-14 17:5x: no end line; process gone / experiment closed or probe finished (its results already read); status of the run itself not re-checked"}
