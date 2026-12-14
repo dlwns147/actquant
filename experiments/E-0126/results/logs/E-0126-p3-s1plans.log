@@ -1,0 +1,52 @@
+START 1797268074 n99 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+eq base {'o1': 0, 'o1_maxabs': 0.0, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 0, 'o3_maxabs': 0.0, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq rc {'o1': 0, 'o1_maxabs': 0.0, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 0, 'o3_maxabs': 0.0, 'codes': 2176, 'aux': 640, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 2176, 'codes_of': 226492416, 'code_step_max': 1, 'aux_values_differ': 640, 'aux_of': 47448064}
+eq dx {'o1': 0, 'o1_maxabs': 0.0, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 0, 'o3_maxabs': 0.0, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq wp {'o1': 64, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 64, 'o3_maxabs': 7.275957614183426e-12, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq rcwp {'o1': 64, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 128, 'o3_maxabs': 4.470348358154297e-08, 'codes': 2688, 'aux': 704, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 2688, 'codes_of': 226492416, 'code_step_max': 1, 'aux_values_differ': 704, 'aux_of': 47448064}
+eq rcdxwp {'o1': 64, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 128, 'o3_maxabs': 4.470348358154297e-08, 'codes': 2688, 'aux': 704, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 2688, 'codes_of': 226492416, 'code_step_max': 1, 'aux_values_differ': 704, 'aux_of': 47448064}
+eq fd {'o1': 0, 'o1_maxabs': 0.0, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 320, 'o3_maxabs': 1.9073486328125e-06, 'codes': 5568, 'aux': 1088, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 5568, 'codes_of': 226492416, 'code_step_max': 1, 'aux_values_differ': 1088, 'aux_of': 47448064}
+eq fq {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 64, 'o3_maxabs': 7.275957614183426e-12, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq fqfd {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 384, 'o3_maxabs': 1.9073486328125e-06, 'codes': 5632, 'aux': 1088, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 5632, 'codes_of': 226492416, 'code_step_max': 1, 'aux_values_differ': 1088, 'aux_of': 47448064}
+eq rcwpfqfd {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 704, 'o3_maxabs': 1.9073486328125e-06, 'codes': 11008, 'aux': 3392, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 10944, 'codes_of': 226492416, 'code_step_max': 2, 'aux_values_differ': 3392, 'aux_of': 47448064}
+eq rcdxwpfq {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 384, 'o3_maxabs': 9.5367431640625e-07, 'codes': 5440, 'aux': 2304, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 5376, 'codes_of': 226492416, 'code_step_max': 2, 'aux_values_differ': 2304, 'aux_of': 47448064}
+eq dxfq {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o2': 0, 'o2_maxabs': 0.0, 'o3': 64, 'o3_maxabs': 7.275957614183426e-12, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+cls base {'base_stx': {2: 0.6331, 4: 0.1569, 6: 0.5915, 8: 0.7678, 16: 0.0895}, 'base_nw2': {2: 0.6438, 4: 0.1252, 6: 0.6219, 8: 0.7421, 16: 0.1077}, 'base_nw4': {2: 0.6338, 4: 0.1566, 6: 0.5924, 8: 0.7669, 16: 0.0896}, 'base_nw8': {2: 1.1522, 4: 0.17, 6: 0.732, 8: 1.1925, 16: 0.1369}}
+cls rc {'rc_nw2': {2: 0.6448, 4: 0.1311, 6: 0.6162, 8: 0.944, 16: 0.1078}, 'rc_nw4': {2: 0.6343, 4: 0.1614, 6: 0.5924, 8: 0.7916, 16: 0.0895}, 'rc_nw8': {2: 1.1523, 4: 0.1991, 6: 0.7523, 8: 1.0293, 16: 0.1363}}
+cls dx {'dx_nw2': {2: 0.515, 4: 0.1142, 6: 0.6005, 8: 0.6068, 16: 0.1075}, 'dx_nw4': {2: 0.5568, 4: 0.1317, 6: 0.5676, 8: 0.655, 16: 0.0894}, 'dx_nw8': {2: 1.0952, 4: 0.1602, 6: 0.7099, 8: 1.0966, 16: 0.1368}}
+cls wp {'wp_nw2': {2: 0.6309, 4: 0.0795, 6: 0.2787, 8: 0.7378, 16: 0.1078}, 'wp_nw4': {2: 0.6384, 4: 0.0978, 6: 0.3575, 8: 0.9471, 16: 0.0895}, 'wp_nw8': {2: 1.1336, 4: 0.1178, 6: 0.4471, 8: 1.3374, 16: 0.1367}}
+cls rcwp {'rcwp_nw2': {2: 0.6302, 4: 0.0828, 6: 0.2667, 8: 0.6317, 16: 0.108}, 'rcwp_nw4': {2: 0.638, 4: 0.0816, 6: 0.27, 8: 0.685, 16: 0.0897}, 'rcwp_nw8': {2: 1.1324, 4: 0.1187, 6: 0.4176, 8: 1.0816, 16: 0.1365}}
+cls rcdxwp {'rcdxwp_nw2': {2: 0.4132, 4: 0.0557, 6: 0.2154, 8: 0.5049, 16: 0.1079}, 'rcdxwp_nw4': {2: 0.5675, 4: 0.06, 6: 0.201, 8: 0.5332, 16: 0.0893}, 'rcdxwp_nw8': {2: 1.0485, 4: 0.0859, 6: 0.3408, 8: 0.9499, 16: 0.1372}}
+cls fd {'fd_nw2': {2: 0.3787, 4: 0.1142, 6: 0.5953, 8: 0.5722, 16: 0.1075}, 'fd_nw4': {2: 0.525, 4: 0.1303, 6: 0.5691, 8: 0.639, 16: 0.0894}, 'fd_nw8': {2: 1.0838, 4: 0.1608, 6: 0.7082, 8: 1.0957, 16: 0.1364}}
+cls fq {'fq_nw2': {2: 0.4023, 4: 0.1096, 6: 0.5358, 8: 0.5847, 16: 0.1077}, 'fq_nw4': {2: 0.4831, 4: 0.1326, 6: 0.5316, 8: 0.7397, 16: 0.0896}, 'fq_nw8': {2: 0.8712, 4: 0.1512, 6: 0.6297, 8: 1.2137, 16: 0.1363}}
+cls fqfd {'fqfd_nw2': {2: 0.2642, 4: 0.1005, 6: 0.5219, 8: 0.5018, 16: 0.1076}, 'fqfd_nw4': {2: 0.4232, 4: 0.1107, 6: 0.5187, 8: 0.6271, 16: 0.0899}, 'fqfd_nw8': {2: 0.7902, 4: 0.1407, 6: 0.6072, 8: 1.1068, 16: 0.1366}}
+cls rcwpfqfd {'rcwpfqfd_nw2': {2: 0.3253, 4: 0.044, 6: 0.1702, 8: 0.3989, 16: 0.1081}, 'rcwpfqfd_nw4': {2: 0.4298, 4: 0.047, 6: 0.1655, 8: 0.4199, 16: 0.0895}, 'rcwpfqfd_nw8': {2: 0.8396, 4: 0.0706, 6: 0.2853, 8: 0.7882, 16: 0.137}}
+cls rcdxwpfq {'rcdxwpfq_nw2': {2: 0.3329, 4: 0.0469, 6: 0.1798, 8: 0.4261, 16: 0.1078}, 'rcdxwpfq_nw4': {2: 0.4432, 4: 0.0491, 6: 0.1707, 8: 0.4345, 16: 0.0895}, 'rcdxwpfq_nw8': {2: 0.865, 4: 0.0718, 6: 0.2919, 8: 0.802, 16: 0.1366}}
+cls dxfq {'dxfq_nw2': {2: 0.2774, 4: 0.1, 6: 0.5231, 8: 0.5054, 16: 0.1079}, 'dxfq_nw4': {2: 0.4312, 4: 0.1112, 6: 0.52, 8: 0.6368, 16: 0.0894}, 'dxfq_nw8': {2: 0.7974, 4: 0.1421, 6: 0.6096, 8: 1.1151, 16: 0.1367}}
+auto {'auto_be': {2: ['dx', 4], 4: ['dx', 4], 6: ['dx', 4], 8: ['dx', 4], 16: ['dx', 4]}, 'auto_nc': {2: ['dxfq', 4], 4: ['wp', 4], 6: ['wp', 4], 8: ['dxfq', 4], 16: ['dx', 4]}, 'auto_max': {2: ['fqfd', 2], 4: ['rcwpfqfd', 2], 6: ['rcwpfqfd', 4], 8: ['rcwpfqfd', 2], 16: ['rcdxwp', 4]}}
+eq auto_be {'o1': 0, 'o2': 0, 'o3': 0, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq auto_nc {'o1': 192, 'o2': 0, 'o3': 64, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0, 'codes_differ': 0, 'codes_of': 226492416, 'code_step_max': 0, 'aux_values_differ': 0, 'aux_of': 47448064}
+eq auto_max {'o1': 192, 'o2': 11776, 'o3': 22656, 'codes': 10624, 'aux': 3328, 'qp': 3072, 'qps': 18304, 'qv': 0, 'qvs': 0, 'codes_differ': 10560, 'codes_of': 226492416, 'code_step_max': 2, 'aux_values_differ': 3328, 'aux_of': 47448064}
+ms 128 {'base_stx': 0.7526, 'base': 0.7526, 'base_bestnw': 0.8016, 'rc': 0.7029, 'rc_bestnw': 0.7221, 'dx': 0.6715, 'dx_bestnw': 0.7145, 'wp': 0.7033, 'wp_bestnw': 0.6908, 'rcwp': 0.5396, 'rcwp_bestnw': 0.5437, 'rcdxwp': 0.4275, 'rcdxwp_bestnw': 0.4311, 'fd': 0.6559, 'fd_bestnw': 0.649, 'fq': 0.6601, 'fq_bestnw': 0.6724, 'fqfd': 0.5619, 'fqfd_bestnw': 0.5215, 'rcwpfqfd': 0.3351, 'rcwpfqfd_bestnw': 0.3464, 'rcdxwpfq': 0.3446, 'rcdxwpfq_bestnw': 0.3612, 'dxfq': 0.5769, 'dxfq_bestnw': 0.5464, 'auto_be': 0.6728, 'auto_nc': 0.5308, 'auto_max': 0.3272}
+ms 512 {'base_stx': 2.3761, 'base': 2.3763, 'base_bestnw': 2.2621, 'rc': 2.3268, 'rc_bestnw': 2.2949, 'dx': 2.0727, 'dx_bestnw': 1.9944, 'wp': 2.1876, 'wp_bestnw': 1.9189, 'rcwp': 1.842, 'rcwp_bestnw': 1.7764, 'rcdxwp': 1.5288, 'rcdxwp_bestnw': 1.3262, 'fd': 1.9995, 'fd_bestnw': 1.7763, 'fq': 2.0157, 'fq_bestnw': 1.8243, 'fqfd': 1.8181, 'fqfd_bestnw': 1.5448, 'rcwpfqfd': 1.2212, 'rcwpfqfd_bestnw': 1.0791, 'rcdxwpfq': 1.2512, 'rcdxwpfq_bestnw': 1.1274, 'dxfq': 1.8081, 'dxfq_bestnw': 1.5304, 'auto_be': 2.0364, 'auto_nc': 1.6445, 'auto_max': 1.0241}
+plan S5 {'file': '/SSD/actquant_rloop/E-0126/p3/plans/gga_plan.pt', 'ms_step': {'base_stx': 67.983, 'auto_be': 62.107, 'auto_nc': 46.453, 'auto_max': 25.93}}
+plan S20 {'file': '/SSD/actquant_rloop/E-0126/p3/plans/plan_S20.pt', 'ms_step': {'base_stx': 46.239, 'auto_be': 42.522, 'auto_nc': 36.057, 'auto_max': 24.83}}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/E-0126/p3/code/bench126s.py", line 129, in <module>
+    for name, per in AUTO.items(): tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0126/p3/code/bench126s.py", line 48, in timeit
+    for _ in range(3): fn()
+                       ^^^^
+  File "/SSD/actquant_rloop/E-0126/p3/code/bench126s.py", line 129, in <lambda>
+    for name, per in AUTO.items(): tot[name] = tot.get(name, 0.0) + timeit(lambda: run(E, L, d, {}, per=per), n=10)
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0126/p3/code/bench126s.py", line 43, in run
+    return G.step(E['qc'], E['kc'], E['vc'], E['gc'], E['bc'], E['o'], L, d, E['X'], L.xcls, l2, E['R'], E['Hh'], E['Hk'], E['DK'], E['DV'], M, NW=NW,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0126/p3/code/gdn126s.py", line 308, in step
+    assert L.NB % 4 == 0 and all(co % 4 == 0 for _, co, _, _, _ in L.heads) and d['codes'].is_contiguous(), 'WP needs 4-byte aligned code rows'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: WP needs 4-byte aligned code rows
+EXIT 1 1797268595

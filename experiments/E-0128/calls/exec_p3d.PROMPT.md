@@ -1,0 +1,12 @@
+# Executor: E-0128 probe p3d (propagation-aware, non-additive DP; no verdict)
+Read experiments/E-0128/prereg.md (bullets from D-104 on; last two = p3c and this probe), report.md (p1 enc128 / eval128, p2 fast128 if present, p3 dp128 / unit128 / addit128, p3b if present), experiments/E-0118 (calib118, GGA gradient energies) and the Qwen3.5-4B GDN layer code used by the runner (A_log, dt_bias -> per-head decay ā).
+Build in experiments/E-0128/code (new files *_p3d / dpprop128.py):
+1. Model pieces: per state head ā_h (from weights), σ_h,c and μ_h,c per width from one non-benchmark 2K pass (wikitext / c4 text, never MATH), F_h; KV layer D_l(b) and ρ_l(T) (quantized attention mass at T from one A0 trace). CPU where possible.
+2. Depth gains g_l: inject a fixed small perturbation at layer l's output in the fast evaluator (or eval128 strat40 if fast128 is not passed yet; say which), read output error; also measure 6-10 pairwise interactions (KV layer x state layer, two heads in one layer) to fit cross terms.
+3. dpprop128.py: DP over depth with state (KV bytes bin, state bytes bin, accumulated-error bin); objective = modeled output JSD with propagation + cross terms (relinearize 2-3 times if needed); front + plan json (enc128 format, ledger checked); runtime.
+4. Comparison with the additive DP (dp128 front v0 now; v1 when p3b has it): predicted vs measured JSD on 20-30 points (Spearman, MAE), per-cap picks at 96/128/160/192 MB x 16K, byte split. Hand differing picks to p3b's accuracy stage (write them to results/dp/prop/picks/ and a line in jobs.jsonl; do not run accuracy yourself).
+report.md "## probe p3d" (Korean, facts only, GPU-h). Budget <= 6 GPU-h. Steps that need fast128 or v1 costs wait for them: end with status waiting_* and exact commands if not ready.
+GPU: gs15 free GPUs (never 3 / 6; 7 only if free), Slurm RTXPro6000 after a bit-equal known-answer; share fast128 with p2/p3b, do not build another evaluator. Launch + eta lines in experiments/E-0128/jobs.jsonl (run ids E-0128-p3d-*). Foreground waits <= 10 min, ~90 min per call; helpers via `bg`.
+Write only in experiments/E-0128, gs15 /SSD/actquant_rloop/E-0128, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0128.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.

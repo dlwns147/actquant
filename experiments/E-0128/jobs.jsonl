@@ -31,3 +31,6 @@
 {"run_id": "E-0128-p2-d3", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "token-level kernel profile DBG 3", "eta": "~3 min"}
 {"run_id": "E-0128-p2-tok24", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24: token-level fast128, 24 strat traces, 29 plans", "eta": "~30 min"}
 {"run_id": "E-0128-p2-seg64", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "seg_p2.sh 64: chunk-boundary C=64, 120 traces, 29 plans + A0 floor", "eta": "~40 min"}
+{"run_id": "E-0128-p2-tok24b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24 (rerun: gt 1e8 broke the profile run)", "eta": "~30 min"}
+{"run_id": "E-0128-p2-dev1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1783439"}
+{"run_id": "E-0128-p2-dev1", "event": "end", "status": "done", "rc": 0, "start": 1797268283, "end": 1797268526, "slurm": "1783439"}
