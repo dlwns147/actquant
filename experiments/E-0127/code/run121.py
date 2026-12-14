@@ -119,7 +119,7 @@ else:
 MML = (max(len(j[3]) + j[5].max_tokens for j in jobs) + 16 + 1023) // 1024 * 1024
 print(f'[run121] {LBL} kv {KV} state {a.state} M {a.mb} sched {SCH.info() if SCH else None} jobs {len(jobs)} MML {MML} max_seqs {a.max_seqs}', flush=True)
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=a.max_seqs, max_num_batched_tokens=MML,
-          enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, enable_trace_replay=bool(a.trace),
+          enable_prefix_caching=False, enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, enable_trace_replay=bool(a.trace), async_scheduling=(os.environ.get('E127_ASYNC', '0') == '1'),
           limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
 if a.s32: __import__('s32_118').S['live'] = True
 eng = llm.llm_engine; byid = {}

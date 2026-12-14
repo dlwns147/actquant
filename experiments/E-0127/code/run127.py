@@ -47,7 +47,7 @@ if os.path.exists(fn0): os.remove(fn0)
 MML = (max(len(j[2]) + j[4].max_tokens for j in jobs) + 16 + 1023) // 1024 * 1024
 print(f'[run127] {LBL} start_kv {a.start_kv} M {a.mb} ladder {a.ladder} jobs {len(jobs)} MML {MML}', flush=True)
 llm = LLM(model=a.model, dtype='bfloat16', max_model_len=MML, gpu_memory_utilization=a.util, max_num_seqs=a.max_seqs, max_num_batched_tokens=MML, enable_prefix_caching=False,
-          enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
+          enable_chunked_prefill=False, mamba_ssm_cache_dtype='float32', seed=0, async_scheduling=(os.environ.get('E127_ASYNC', '0') == '1'), limit_mm_per_prompt={'image': 0, 'video': 0}, attention_backend=a.attn, compilation_config={'cudagraph_mode': 'PIECEWISE'})
 eng = llm.llm_engine; byid = {}
 ctl = None
 if a.ladder:

@@ -1,0 +1,9 @@
+START 1797260813 n99 GPUS=0
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04
+eq base {'o1': 0, 'o1_maxabs': 0.0, 'o1_refmax': 0.40234375, 'o2': 0, 'o2_maxabs': 0.0, 'o2_refmax': 0.40234375, 'o3': 0, 'o3_maxabs': 0.0, 'o3_refmax': 0.404296875, 'codes': 0, 'aux': 0, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq fqfd {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o1_refmax': 0.40234375, 'o2': 0, 'o2_maxabs': 0.0, 'o2_refmax': 0.40234375, 'o3': 384, 'o3_maxabs': 1.9073486328125e-06, 'o3_refmax': 0.404296875, 'codes': 5632, 'aux': 1088, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq one {'o1': 0, 'o1_maxabs': 0.0, 'o1_refmax': 0.40234375, 'o2': 0, 'o2_maxabs': 0.0, 'o2_refmax': 0.40234375, 'o3': 0, 'o3_maxabs': 0.0, 'o3_refmax': 0.404296875, 'codes': 0, 'aux': 2816, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+eq one_fqfd {'o1': 192, 'o1_maxabs': 3.814697265625e-06, 'o1_refmax': 0.40234375, 'o2': 0, 'o2_maxabs': 0.0, 'o2_refmax': 0.40234375, 'o3': 384, 'o3_maxabs': 1.9073486328125e-06, 'o3_refmax': 0.404296875, 'codes': 5632, 'aux': 3904, 'qp': 0, 'qps': 0, 'qv': 0, 'qvs': 0}
+ms 128 {'cls1': 0.6743, 'base': 0.7451, 'fqfd': 0.5567, 'one': 0.6771, 'one_fqfd': 0.4365}
+ms 512 {'cls1': 2.5154, 'base': 2.2792, 'fqfd': 1.812, 'one': 2.4842, 'one_fqfd': 1.5847}
+plan S5 {'file': '/SSD/actquant_rloop/work/rloop/experiments/E-0067/results/gga_plan.pt', 'ms_step': {'base': 67.616, 'fqfd': 52.061, 'one': 73.26, 'one_fqfd': 46.827}}

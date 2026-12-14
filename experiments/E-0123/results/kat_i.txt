@@ -1,0 +1,6 @@
+KAT_I dev123_0000 A_len 16384 B_len 16384 equal True first_diff None
+KAT_I dev123_0000 A_len 16384 C_len 16384 equal True first_diff None
+KAT_I dev123_0001 A_len 16384 B_len 16384 equal True first_diff None
+KAT_I dev123_0001 A_len 16384 C_len 16384 equal True first_diff None
+KAT_I dev123_0002 A_len 16384 B_len 16384 equal True first_diff None
+KAT_I dev123_0002 A_len 16384 C_len 16384 equal True first_diff None

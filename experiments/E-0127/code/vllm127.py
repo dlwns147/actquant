@@ -155,9 +155,19 @@ def state_cut(j, items):
     _state_tabs(STATE['ssm'][j].shape[0], dev)
     sl = torch.tensor([k[0] for k in final], dtype=torch.long, device=dev); hd = torch.tensor([k[1] for k in final], dtype=torch.long, device=dev)
     bt = torch.tensor(list(final.values()), dtype=torch.long, device=dev)
+    chk = os.environ.get('E127_CHECK', '0') == '1'
+    if chk:
+        us = sl.unique(); before = STATE['ssm'][j][us].clone()
     STATE['WST'][j][sl, hd] = bt.to(torch.int8)
     STATE['active'] = True
     state_fq(j, sl, hd, bt, count_cut=True)
+    if chk:                                     # (d) exactly one re-encode: heads not in the cut set bit-identical, cut heads changed, a second fq of the same state differs from the first only by refit
+        after = STATE['ssm'][j][us]; m = torch.zeros(len(us), 32, dtype=torch.bool, device=sl.device)
+        m[torch.searchsorted(us, sl), hd] = True
+        STATS['chk_other_equal'] = STATS.get('chk_other_equal', 0) + int(torch.equal(before[~m], after[~m]))
+        STATS['chk_other_total'] = STATS.get('chk_other_total', 0) + 1
+        STATS['chk_cut_changed'] = STATS.get('chk_cut_changed', 0) + int((before[m] != after[m]).flatten(1).any(1).sum())
+        STATS['chk_cut_total'] = STATS.get('chk_cut_total', 0) + int(m.sum())
     STATS['state_cuts'] += len(items)
 
 

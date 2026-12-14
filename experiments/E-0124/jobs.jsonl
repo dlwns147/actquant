@@ -74,3 +74,5 @@
 {"run_id": "j-M96_L16K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797260102, "kind": "joint", "est_h": 0.3}
 {"run_id": "j-M96_L8K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797259499, "end": 1797260222, "gpu_h": 0.201}
 {"run_id": "j-M128_L8K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797260222, "kind": "joint", "est_h": 0.3}
+{"run_id": "j-M96_L16K_lam1o16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797260102, "end": 1797260789, "gpu_h": 0.191}
+{"run_id": "j-M128_L16K_lam1o16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797260825, "kind": "joint", "est_h": 0.3}

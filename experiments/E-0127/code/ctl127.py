@@ -48,7 +48,7 @@ class Ctl:
                 if i % 4 == 3: s.gatt[i // 4] = g
                 else: s.gst[i - i // 4] = g
         assert len(s.gatt) == 8 and len(s.gst) == 24, (len(s.gatt), len(s.gst))
-        s.S = dict(cuts_kv=0, cuts_state=0, exhausted=0, over_viol=0, max_over=-10 ** 12, audited=0, max_ledger=0, len_mismatch=0, steps_with_cuts=0)
+        s.S = dict(cuts_kv=0, cuts_state=0, exhausted=0, over_viol=0, max_over=-10 ** 12, audited=0, max_ledger=0, len_mismatch=0, steps_with_cuts=0, expected_reenc=0, len_delta={})
 
     def _st(s, rid):
         r = s.R.get(rid)
@@ -61,7 +61,9 @@ class Ctl:
             if req.num_computed_tokens < req.num_prompt_tokens: continue
             rid = req.request_id; r = s._st(rid)
             L = req.num_computed_tokens + 1; r['last_len'] = L
-            if req.num_computed_tokens != req.num_tokens - 1: s.S['len_mismatch'] += 1
+            d_ = req.num_computed_tokens - (req.num_tokens - 1)
+            if d_: s.S['len_mismatch'] += 1
+            s.S['len_delta'][d_] = s.S['len_delta'].get(d_, 0) + 1
             led = r['led']; batch = []
             while (led.bytes(L) > s.M or (s.force_at and L >= s.force_at and r['ptr'] < s.force_n)) and r['ptr'] < len(s.steps):
                 st = s.steps[r['ptr']]; r['ptr'] += 1; led.cut(st); batch.append(st)
@@ -85,4 +87,5 @@ class Ctl:
             else:
                 i = st['idx']; j, h = i // 32, i % 32
                 slot = int(ids[s.gst[j]][0]); stitems.setdefault(j, []).append((slot, h, st['w_to'])); r['nst'] += 1; s.S['cuts_state'] += 1
-        for j, it in stitems.items(): V127.state_cut(j, it)
+        for j, it in stitems.items():
+            s.S['expected_reenc'] += len({(a_, b_) for a_, b_, _ in it}); V127.state_cut(j, it)

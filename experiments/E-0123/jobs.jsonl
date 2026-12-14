@@ -51,3 +51,6 @@
 {"run_id": "p2-meas112", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781548"}
 {"run_id": "p2-meas112", "event": "end", "status": "done", "rc": 0, "start": 1797257867, "end": 1797259383, "slurm": "1781548"}
 {"run_id": "p2-meas160", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781549"}
+{"run_id": "p2-meas160", "event": "end", "status": "done", "rc": 0, "start": 1797259384, "end": 1797260813, "slurm": "1781549"}
+{"run_id": "p2-meas112", "event": "end_note", "note": "done: 64 twin + 64 rebuild at 112 MB, results/meas_*_m112.jsonl"}
+{"run_id": "p2-meas160", "event": "end_note", "note": "done: 64 twin + 64 rebuild at 160 MB, results/meas_*_m160.jsonl; p2 total GPU-h about 2.3 incl. 2 cancelled jobs"}

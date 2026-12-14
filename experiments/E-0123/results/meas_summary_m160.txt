@@ -1,0 +1,5 @@
+ARM twin M 160.0 n 64 finished 64 sec 628 gen_tokens 1048576 tok/s 1669 triggers 64 rebuilt 0 errors 0 fallback 0
+  gap at transition (s): median 0.038 p90 0.039 max 0.039   (normal step gap before: median 0.033)
+ARM rebuild M 160.0 n 64 finished 64 sec 654 gen_tokens 1027285 tok/s 1571 triggers 64 rebuilt 64 errors 0 fallback 0
+  gap at transition (s): median 0.554 p90 4.158 max 7.246   (normal step gap before: median 0.033)
+  replay_sec median 0.51 max 0.51; transient bytes median 30.01 MB max 30.01 MB; ledger peak max 157.72 MB vs M 160 MB, over cap: 0; demoted groups k median 15.0
