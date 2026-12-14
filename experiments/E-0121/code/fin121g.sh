@@ -8,6 +8,6 @@ pull() { rsync -a --exclude 'e67_*' --exclude triton --exclude vllm_cache -e "$R
 while true; do
   L=$($SSH "n=\$(ls $R/grid/m*/pu_*.jsonl 2>/dev/null | wc -l); f=\$(grep -l 'all cells finished' $R/logs_wk*.log 2>/dev/null | wc -l); echo \$n \$f; tail -qn1 $R/logs_wk*.log | cut -c1-120" 2>&1 | tr '\n' '|')
   echo "[fin121g] $(date '+%m-%d %T') pu_files/workers_finished $L"
-  set -- $L; if [ "$2" = 3 ]; then pull; bash code/final121.sh 2>&1 | tail -3; echo "[fin121g] final done $(date)"; break; fi
+  set -- ${L%%|*}; if [ "$2" = 3 ]; then pull; bash code/final121.sh 2>&1 | tail -3; echo "[fin121g] final done $(date)"; break; fi
   sleep 120
 done

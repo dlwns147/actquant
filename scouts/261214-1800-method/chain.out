@@ -1,0 +1,5 @@
+recurrent state; mixed precision; kv cache; memory budget; allocation search: 105 papers, newest 2026-12, 40 searches -> scouts/261214-1800-method/literature.md
+searches +3, refs 7, papers 7 -> map 435 rows
+searches +2, refs 4, papers 4 -> map 436 rows
+ended 17:52: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261214-1800-method
+2 candidates -> scouts/261214-1800-method/candidates.md, keys.md

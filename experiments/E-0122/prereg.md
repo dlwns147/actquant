@@ -1,0 +1,8 @@
+# E-0122 — does the long-horizon JSD score transfer to non-benchmark traces? (probe container, no verdict)
+- Status: probe only (a premise fact for the D1 search method). Not locked; no WIN / KILL.
+- Why: D-096 ("탐색을 할거면 score 를 jsd를 쓰든 strided jsd를 쓰든 해야하지 않나?") + D-005 (no benchmark data in calibration or selection). E-0118 p6 showed last-512 trace-replay JSD ranks 41 (cap, plan) cells like accuracy (Spearman -0.947) but on A0 traces of the MATH-train dev items themselves. A search that ships must select on non-benchmark traces. The Codex gate on batch 261214-1800-method (K1) priced this check (~8.7 GPU-h for 41 cells) and asked that its pass not depend on MATH dev answers.
+- Why separate: E-0118 is at its budget, E-0121 (D-097) at its 30 GPU-h.
+- Units: 120 A0 traces (8-16K generated tokens) from a reasoning prompt set that is no benchmark and no benchmark's train split used for selection; the same 41 E-0118 p6 cells (same arms, caps, plans, kernels; s32 with ROW0FIX).
+- Read (descriptive, no threshold decides anything here): per cap and pooled, Spearman of the new-trace last512 / pos8-16K / whole JSD vs (i) the MATH-trace JSD of p6 and (ii) p5 cell accuracy; per-cap argmin agreement with p6's argmin and with the accuracy argmax (7 caps); trace-count subsamples 30 / 60 / 120 (bootstrap, free) for the cost of the score.
+- Outcome -> action: ranking and argmins agree -> the D1 method prereg selects on non-benchmark traces at the measured trace count; they disagree -> the prereg must name another selection source (or the search question changes), recorded in the repair of K1.
+- Budget <= 10 GPU-h, gs15 RTX PRO 6000 only (same GPU type as p5 / p6).

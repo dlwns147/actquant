@@ -121,3 +121,4 @@
 - E-0119 · - · E-0119 — PARK feasibility pilot (twin K1): can FP32 recurrent state carry a generated operand after… · ESTIMAND MISSING
 - E-0120 · - · E-0120 — PARK check (breadth K2): does a KV-read error written into the fp32 GDN state persist afte… · ESTIMAND MISSING
 - E-0121 · probe container (D-097): KV {4,3,2} + mixed KV x state plans, joint knapsack, accuracy grid at 96/128/160 MB · p1 running (opus, Slurm H200, <=30 GPU-h) · author claude
+- E-0122 · probe container (D-096 / D-005): long-horizon JSD score on non-benchmark traces, 41 E-0118 p6 cells · p1 running (sonnet, gs15, <=10 GPU-h) · author claude
