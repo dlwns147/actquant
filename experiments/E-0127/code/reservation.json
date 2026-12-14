@@ -1,0 +1,269 @@
+{
+ "source": "results/mem111.json (engine98x, E-0111-mem-1, gs15 GPU 5)",
+ "model": {
+  "ring": 8388928,
+  "per_tok": {
+   "2": 4608,
+   "3": 6656,
+   "4": 8704,
+   "8": 16896,
+   "16": 32768
+  },
+  "fit": {
+   "2": {
+    "per_tok": 4608.0,
+    "ring": 8388928.0,
+    "max_resid": 0.0
+   },
+   "3": {
+    "per_tok": 6656.0,
+    "ring": 8388928.0,
+    "max_resid": 0.0
+   },
+   "4": {
+    "per_tok": 8704.0,
+    "ring": 8388928.0,
+    "max_resid": 0.0
+   }
+  },
+  "fp32_state": 50331648,
+  "codes": 9088000,
+  "dec_scratch": 2162688,
+  "conv_ws": 12089344,
+  "conv_state": 1179648,
+  "kv_granule": 128
+ },
+ "block_allocation": "uniform (same thresholds for all 8 attention layers)",
+ "math": {
+  "T_res": 18432,
+  "prompt_max": 2048,
+  "R": 144834880,
+  "R_MB": 144.83488,
+  "binding": "KV2+fp32",
+  "arms": {
+   "K3S5": {
+    "arm": 1,
+    "peak": 143502656,
+    "slack": 1332224
+   },
+   "K2": {
+    "arm": 2,
+    "peak": 144834880,
+    "slack": 0
+   },
+   "PK": {
+    "arm": 3,
+    "thresholds": [
+     2816,
+     4992,
+     9728
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "kv_budget": 93323584,
+    "peak": 144834880,
+    "slack": 0
+   },
+   "LS": {
+    "arm": 4,
+    "lstar": 9472,
+    "peak": 144123200,
+    "slack": 711680
+   },
+   "LSP": {
+    "arm": 5,
+    "thresholds": [
+     2816,
+     4992,
+     14208
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "lstar": 7296,
+    "peak": 144581952,
+    "slack": 252928
+   }
+  },
+  "note": ""
+ },
+ "ruler_8k": {
+  "T_res": 8240,
+  "prompt_max": 8240,
+  "R": 136455488,
+  "R_MB": 136.455488,
+  "binding": "K3S5",
+  "arms": {
+   "K3S5": {
+    "arm": 1,
+    "peak": 136455488,
+    "slack": 0
+   },
+   "K2": {
+    "arm": 2,
+    "peak": 98238784,
+    "slack": 38216704
+   },
+   "PK": {
+    "arm": 3,
+    "thresholds": [
+     2560,
+     4480,
+     8192
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "kv_budget": 84944192,
+    "peak": 135594304,
+    "slack": 861184
+   },
+   "LS": {
+    "arm": 4,
+    "lstar": 8192,
+    "peak": 135603520,
+    "slack": 851968
+   },
+   "LSP": {
+    "arm": 5,
+    "thresholds": [
+     2560,
+     4480,
+     8192
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "lstar": 6272,
+    "peak": 135669056,
+    "slack": 786432
+   }
+  },
+  "note": "LS L* <= prompt length -> the switch happens at the prompt end (LS = K3S5 for those items)"
+ },
+ "ruler_16k": {
+  "T_res": 16437,
+  "prompt_max": 16437,
+  "R": 190981440,
+  "R_MB": 190.98144,
+  "binding": "K3S5",
+  "arms": {
+   "K3S5": {
+    "arm": 1,
+    "peak": 190981440,
+    "slack": 0
+   },
+   "K2": {
+    "arm": 2,
+    "peak": 135987520,
+    "slack": 54993920
+   },
+   "PK": {
+    "arm": 3,
+    "thresholds": [
+     4224,
+     7680,
+     14976
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "kv_budget": 139470144,
+    "peak": 190251328,
+    "slack": 730112
+   },
+   "LS": {
+    "arm": 4,
+    "lstar": 16384,
+    "peak": 190129472,
+    "slack": 851968
+   },
+   "LSP": {
+    "arm": 5,
+    "thresholds": [
+     4224,
+     7680,
+     16384
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "lstar": 12544,
+    "peak": 190260544,
+    "slack": 720896
+   }
+  },
+  "note": "LS L* <= prompt length -> the switch happens at the prompt end (LS = K3S5 for those items)"
+ },
+ "ruler_32k": {
+  "T_res": 32893,
+  "prompt_max": 32893,
+  "R": 300033344,
+  "R_MB": 300.033344,
+  "binding": "K3S5",
+  "arms": {
+   "K3S5": {
+    "arm": 1,
+    "peak": 300033344,
+    "slack": 0
+   },
+   "K2": {
+    "arm": 2,
+    "peak": 211484992,
+    "slack": 88548352
+   },
+   "PK": {
+    "arm": 3,
+    "thresholds": [
+     7552,
+     14208,
+     27520
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "kv_budget": 248522048,
+    "peak": 299958592,
+    "slack": 74752
+   },
+   "LS": {
+    "arm": 4,
+    "lstar": 32768,
+    "peak": 299181376,
+    "slack": 851968
+   },
+   "LSP": {
+    "arm": 5,
+    "thresholds": [
+     7552,
+     14208,
+     32000
+    ],
+    "bits": [
+     8,
+     4,
+     2
+    ],
+    "lstar": 25088,
+    "peak": 299958592,
+    "slack": 74752
+   }
+  },
+  "note": "LS L* <= prompt length -> the switch happens at the prompt end (LS = K3S5 for those items)"
+ }
+}

@@ -255,15 +255,20 @@ def _sts(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, AUX32, NB, NA, QP, QPS, Q
             for cb in range(0, V // CB):
                 cc_ = cb * CB + tl.arange(0, CB)
                 if RC:
-                    x = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
-                    Vb = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
-                    t = tl.sum(k[:, None] * x, 0)
-                    om = a * (x - bk[:, None] * t[None, :])
-                    v0 = tl.sum(tl.where(jj[:, None] == 0, Vb, 0.0), 0)
-                    om = om + r0[:, None] * v0[None, :]
+                    x2 = _dec(CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, WP)
+                    Vb2 = tl.load(QV + qr[:, None] * V + cc_[None, :]).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(QVS + qr)[:, None]
+                    # k reloaded (same ops -> same values): reusing k / bk here trips Triton's RemoveLayoutConversions (dominance error, CHK = 0)
+                    kx = tl.load(Kp + hk * K + kk).to(tl.float32)
+                    if L2:
+                        kx = kx * (1.0 / tl.sqrt(tl.sum(kx * kx, 0) + 1e-6))
+                    bkx = beta * kx
+                    t2 = tl.sum(kx[:, None] * x2, 0)
+                    om1 = a * (x2 - bkx[:, None] * t2[None, :])
+                    v02 = tl.sum(tl.where(jj[:, None] == 0, Vb2, 0.0), 0)
+                    om2 = om1 + r0[:, None] * v02[None, :]
                 else:
-                    om = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
-                _enc(om, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
+                    om2 = tl.load(X + xbase + kk[:, None] * V + cc_[None, :])
+                _enc(om2, w, rfv, CODES, C32, AUX, cbase, abase, kk, cc_, cb, K, V, CB, BC, FD, DX, WP, RC)
             if RC:
                 tl.debug_barrier()
                 tl.store(AUX + abase + kk, rfv.to(tl.float16))

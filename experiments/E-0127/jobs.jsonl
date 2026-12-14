@@ -1,0 +1,3 @@
+{"run_id": "t1", "exp": "E-0127", "event": "launch", "launched": "2026-12-14T23:27:41+09:00", "where": "slurm", "pool": "-p H200,H200-ZT -q add_hpgpu", "eta_min": 15, "cmd": "bash code/test1.sh"}
+{"run_id": "t1", "event": "submitted", "job_id": "1782273"}
+{"run_id": "t1", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1782273"}
