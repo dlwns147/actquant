@@ -1,0 +1,128 @@
+{
+ "arm": "JK128L16",
+ "kv": "KH:/SSD/actquant_rloop/work/rloop/experiments/E-0121/results/anchors/joint121_plans/kv_J128L16.json",
+ "state": "S2_GGA_PW",
+ "ntok": 128,
+ "nit": 2,
+ "sec": 74.36033630371094,
+ "calls": 127,
+ "info": {
+  "on": true,
+  "nw": 4,
+  "fq": 0,
+  "fd": 0,
+  "one": 0,
+  "splan": "/SSD/actquant_rloop/work/rloop/experiments/E-0121/results/anchors/plan_J128L16.pt",
+  "s": 1,
+  "rc": 0,
+  "dx": 0,
+  "wp": 0,
+  "nwc": {},
+  "auto": {
+   "file": "/SSD/actquant_rloop/E-0126/p3/bench126s_rtx.json",
+   "key": "auto_max",
+   "per": {
+    "2": {
+     "fq": 1,
+     "fd": 1,
+     "nw": 2
+    },
+    "4": {
+     "rc": 1,
+     "wp": 1,
+     "fq": 1,
+     "fd": 1,
+     "nw": 2
+    },
+    "6": {
+     "rc": 1,
+     "wp": 1,
+     "fq": 1,
+     "fd": 1,
+     "nw": 4
+    },
+    "8": {
+     "rc": 1,
+     "wp": 1,
+     "fq": 1,
+     "fd": 1,
+     "nw": 2
+    },
+    "16": {
+     "nw": 4
+    }
+   }
+  },
+  "plan_hist": {
+   "8": 211,
+   "6": 202,
+   "16": 81,
+   "4": 168,
+   "2": 106
+  }
+ },
+ "stats": {
+  "y": 3048,
+  "fallback": 0
+ },
+ "kstats": {
+  "fused": 3048,
+  "old": 0
+ },
+ "ycmp": {
+  "calls": 3048,
+  "o_values": 24969216,
+  "o_differ": 1646,
+  "o_max_abs": 0.0001220703125,
+  "bytes": {
+   "codes": 5363,
+   "aux": 3342,
+   "qp": 4241,
+   "qps": 64138,
+   "qv": 0,
+   "qvs": 0
+  },
+  "numel": {
+   "codes": 1968406528,
+   "aux": 784189440,
+   "qp": 199753728,
+   "qps": 6242304,
+   "qv": 199753728,
+   "qvs": 6242304
+  }
+ },
+ "orc": {
+  "calls": 3048,
+  "q_values": 2858975232,
+  "q_differ": 465894,
+  "q_heads": 174498,
+  "q_heads_differ": 4036,
+  "q_code_step_max": 2.0,
+  "f32_values": 0,
+  "f32_differ": 0,
+  "f32_max_abs": 0.0,
+  "f32_ref_max": 0.0
+ },
+ "mism": {
+  "state": 0,
+  "state_values": 0,
+  "state_max_abs": 0.0,
+  "state_heads": 0,
+  "state_heads_differ": 0,
+  "codes_differ": 0,
+  "queue": 0,
+  "queue_values": 0,
+  "join": 0,
+  "join_values": 25165824,
+  "steps": 0
+ },
+ "lens": [
+  128,
+  128
+ ],
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "texts": [
+  "The user wants to find the possible values of $m$ such that the quadratic equation $2x^2 + mx + 8 = 0$ has two distinct real roots.\n\n1.  **Identify the coefficients:**\n    The quadratic equation is in the form $ax^2 + bx + c = 0$.\n    Comparing $2x^2 + mx + 8 = 0$ with the standard form:\n    $a = 2$\n    $b = m$\n    $c = 8$\n\n2.  **Determine the condition for distinct real roots:**",
+  "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to find the sum of two consecutive positive even numbers given a specific condition about their squares.\n\n2.  **Identify the Variables:**\n    *   Let the two consecutive positive even numbers be $n$ and $n+2$.\n    *   Why $n+2$? Because consecutive even numbers differ by 2 (e.g., 2 and 4, 10 and 12). Note: If I started with an odd number $n$, it wouldn't satisfy the \""
+ ]
+}

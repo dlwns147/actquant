@@ -39,3 +39,7 @@
 {"run_id": "E-0128-p3d-dp", "event": "end", "status": "waiting_fast128", "note": "dpprop128.py selftest ok; gains / pairs / v1 costs need fast128 (p2 not passed) and p3b v1; 0 GPU-h so far"}
 {"run_id": "E-0128-p2-tok24c", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24 util 0.6 (util 0.7 + 262144 tokens: illegal address at profile run)", "eta": "~30 min"}
 {"run_id": "E-0128-p2-tok24d", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24 with --seqs 32 (dummy-run illegal address with 19 seqs)", "eta": "~30 min"}
+{"run_id": "E-0128-p2-tok24e", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 24, group by real tokens, gt 204800", "eta": "~30 min"}
+{"run_id": "E-0128-p2-tok16", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "tok_p2.sh 16 (one prefill step <= ~170K tokens: int32 overflow in profile run above that), 29 plans", "eta": "~25 min"}
+{"run_id": "E-0128-p2-kv16", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "kvonly_p2.sh 16: KV-only fast128, 16 strat traces, 29 plans", "eta": "~6 min"}
+{"run_id": "E-0128-p2-ref8b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 0", "cmd": "eval128 decode replay, static map, sub8, 16 more plans (reference for like-for-like fidelity)", "eta": "~60 min"}

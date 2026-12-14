@@ -244,7 +244,7 @@ MML = (max(len(x) for x in full) + 8 + 1023) // 1024 * 1024
 order = sorted(range(nT), key=lambda i: len(full[i]))
 groups = []; cur = []
 for i in order:
-    if cur and (len(cur) + 1) * len(full[i]) > a.gt: groups.append(cur); cur = []         # padded size bound (GDN buffers): len-sorted so the new one is the longest
+    if cur and (sum(len(full[c]) for c in cur) + len(full[i]) > a.gt or (len(cur) + 1) * len(full[i]) > 3 * a.gt): groups.append(cur); cur = []   # real tokens per step <= gt; padded (GDN buffers) <= 3 gt
     cur.append(i)
 if cur: groups.append(cur)
 print(f'[fast128] traces {nT} tokens {sum(len(x) for x in full)} MML {MML} groups {[len(g) for g in groups]} kv {a.kv} state {a.state} C {a.C}', flush=True)

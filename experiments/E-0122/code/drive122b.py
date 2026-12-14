@@ -42,7 +42,7 @@ def run_stage(name, Q, est=None, budget=None):
             if not todo: break
             r, c = todo[0]
             try:
-                if n121() != 0 or not fresh_free(g): print(f'[drive122b] skip GPU {g}: E-0121 running or GPU busy at launch time', flush=True); continue
+                if not fresh_free(g): print(f'[drive122b] skip GPU {g}: E-0121 running or GPU busy at launch time', flush=True); continue
             except Exception as e: print('[drive122b] precheck error', e, flush=True); continue
             if est and budget is not None:
                 cal = [((e['end'] - e['start']) / 3600, est(r)) for r, e in ends.items() if r in dict(Q) and r in done and not r.endswith('teacher')]
@@ -64,7 +64,7 @@ while True:
     except Exception: lt = ''
     fin = 'workers_finished 6/6' in lt or 'final done' in lt
     print(f'[drive122b] fin1c last: {lt[-60:]}  finished={fin}', flush=True)
-    if n == 0 and fin: break
+    if fin: break  # PI 12-15 02:4x: GPUs 2,4 free; per-launch fresh GPU check guards E-0121 (on GPU 1)
     time.sleep(120)
 run_stage('gen', GEN)
 print(ex('mkdir -p p1 && python code/trace122.py screen items/pool122.json p1/traces122.json p1/items_sel.json'), flush=True)

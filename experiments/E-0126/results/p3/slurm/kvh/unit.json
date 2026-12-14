@@ -1,0 +1,208 @@
+{
+ "mix1": {
+  "bytes_k": 1835008,
+  "bytes_v": 1703936,
+  "heads": {
+   "0K": {
+    "w": 2,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3V": {
+    "w": 2,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1K": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1attn": {
+    "w": 3,
+    "attn_equal": true,
+    "max_abs": 0.0
+   },
+   "2V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0V": {
+    "w": 4,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "2K": {
+    "w": 4,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3K": {
+    "w": 4,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0attn": {
+    "wk": 2,
+    "wv": 4,
+    "torch_max_abs": 0.00026303529739379883,
+    "ref_max": 0.21414977312088013
+   },
+   "2attn": {
+    "wk": 4,
+    "wv": 3,
+    "torch_max_abs": 0.00010742619633674622,
+    "ref_max": 0.14741629362106323
+   },
+   "3attn": {
+    "wk": 4,
+    "wv": 2,
+    "torch_max_abs": 0.0001152530312538147,
+    "ref_max": 0.1601163148880005
+   }
+  }
+ },
+ "u3": {
+  "bytes_k": 1703936,
+  "bytes_v": 1703936,
+  "heads": {
+   "0K": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0attn": {
+    "w": 3,
+    "attn_equal": true,
+    "max_abs": 0.0
+   },
+   "1K": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1attn": {
+    "w": 3,
+    "attn_equal": true,
+    "max_abs": 0.0
+   },
+   "2K": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "2V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "2attn": {
+    "w": 3,
+    "attn_equal": true,
+    "max_abs": 0.0
+   },
+   "3K": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3attn": {
+    "w": 3,
+    "attn_equal": true,
+    "max_abs": 0.0
+   }
+  }
+ },
+ "mix2": {
+  "bytes_k": 4030464,
+  "bytes_v": 2359296,
+  "heads": {
+   "1K": {
+    "w": 2,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "2V": {
+    "w": 2,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3V": {
+    "w": 3,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0K": {
+    "w": 4,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "1V": {
+    "w": 4,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0V": {
+    "w": 8,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "3K": {
+    "w": 8,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "2K": {
+    "w": 16,
+    "get_equal": true,
+    "store_equal": true
+   },
+   "0attn": {
+    "wk": 4,
+    "wv": 8,
+    "torch_max_abs": 0.00017178058624267578,
+    "ref_max": 0.15819306671619415
+   },
+   "1attn": {
+    "wk": 2,
+    "wv": 4,
+    "torch_max_abs": 0.00032195448875427246,
+    "ref_max": 0.24137984216213226
+   },
+   "2attn": {
+    "wk": 16,
+    "wv": 2,
+    "torch_max_abs": 0.0001239180564880371,
+    "ref_max": 0.15961596369743347
+   },
+   "3attn": {
+    "wk": 8,
+    "wv": 3,
+    "torch_max_abs": 0.00011557340621948242,
+    "ref_max": 0.15119251608848572
+   }
+  }
+ },
+ "all_bitwise": true
+}
