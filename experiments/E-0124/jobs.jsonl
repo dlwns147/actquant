@@ -174,3 +174,6 @@
 {"run_id": "a-M96_L8K_lam4-k0", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797272925, "end": 1797273693, "gpu_h": 0.213}
 {"run_id": "a-M96_L8K_lam4-k1", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797272985, "end": 1797273747, "gpu_h": 0.212}
 {"run_id": "E-0124-acc", "event": "eta", "eta": "2026-12-15T06:30", "note": "D-109: queue cut to lam4 picks x k0 (96 k1/k2 already ran), 1 GPU max; full queue kept in results/queue_acc_full.json"}
+{"run_id": "a-M96_L8K_lam4-k2", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797273709, "end": 1797274462, "gpu_h": 0.209}
+{"run_id": "a-M128_L16K_lam4-k0", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797273770, "end": 1797274511, "gpu_h": 0.206}
+{"run_id": "a-M160_L16K_lam4-k0", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797274566, "kind": "acc", "est_h": 0.5}

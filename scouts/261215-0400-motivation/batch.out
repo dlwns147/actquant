@@ -1,1 +1,6 @@
 recurrent state; kv cache; quantization sensitivity; long generation; motivation analysis: 109 papers, newest 2026-12, 40 searches -> scouts/261215-0400-motivation/literature.md
+searches +4, refs 8, papers 5 -> map 443 rows
+searches +3, refs 3, papers 2 -> map 444 rows
+searches +4, refs 6, papers 3 -> map 444 rows
+searches +1, refs 4, papers 2 -> map 445 rows
+ended 03:56: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261215-0400-motivation

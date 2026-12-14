@@ -1,0 +1,25 @@
+kv_width,state,L_where_kv_bytes>=state_bytes
+16,fp32,1572
+16,bf16 (plain),804
+16,ALL16 (fp16 codec),920
+16,S30,1018
+16,S20,713
+16,"SPK (GGA+PW, S-9)",380
+4,fp32,4865
+4,bf16 (plain),2049
+4,ALL16 (fp16 codec),2433
+4,S30,2817
+4,S20,1665
+4,"SPK (GGA+PW, S-9)",385
+3,fp32,6401
+3,bf16 (plain),2689
+3,ALL16 (fp16 codec),3201
+3,S30,3713
+3,S20,2177
+3,"SPK (GGA+PW, S-9)",513
+2,fp32,9345
+2,bf16 (plain),3841
+2,ALL16 (fp16 codec),4609
+2,S30,5377
+2,S20,3201
+2,"SPK (GGA+PW, S-9)",769
