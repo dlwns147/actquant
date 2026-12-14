@@ -100,3 +100,4 @@
 {"run_id": "j-M160_L16K_lam16", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797264462, "kind": "joint", "est_h": 0.3}
 {"run_id": "j-M160_L16K_lam4", "event": "end", "status": "done", "rc": 0, "gpu": 5, "ran_on": "gs15 RTX PRO 6000", "start": 1797263919, "end": 1797264618, "gpu_h": 0.194}
 {"run_id": "j-M160_L16K_lam16", "event": "end", "status": "done", "rc": 0, "gpu": 0, "ran_on": "gs15 RTX PRO 6000", "start": 1797264462, "end": 1797265256, "gpu_h": 0.221}
+{"run_id": "E-0124-acc", "event": "eta", "eta": "2026-12-15T08:00", "note": "then124 crashed (ana124 key parse); exec_p2 fixes + runs picks accuracy"}

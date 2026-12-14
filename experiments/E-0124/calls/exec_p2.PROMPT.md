@@ -1,0 +1,10 @@
+# Executor: E-0124 probe p2 (finish p1: JSD table, picks, accuracy of picks; no verdict)
+Read experiments/E-0124/prereg.md and report.md (p1, p1b), experiments/E-0121/results/probes/p1d_vs_p5.md (baselines now available: per cap K3-fp32, K3-S20, PK432-S20/S30, PK; S20/S30 cells on the old s32 path with p1d's dead-slot reclaim).
+State 03:2x: all 31 JSD jobs are done (disp124d phase 1); its --then (code/then124.sh) failed: ana124.py table crashes at line 29 (`int(kv[0].split('_m')[-1])` gets '128_' for a key like 'PK-S20_m128_...'), so no picks.json / queue_acc.json and no accuracy phase ran.
+1. Fix ana124.py (copy-edit in E-0124/code; same output files), run table + picks on gs15 (then124.sh), bring jsd_table.md / picks.json / queue_acc.json back. Picks: per cap (96/128/160) the min-last512 joint plan, plus the single lambda with the lowest summed last512 regret across caps (D-103/D-104 addendum).
+2. Accuracy of the distinct picks (120 dev items x 3 seeds, MATH cap 16K) on the SAME runner path as E-0121 p1d (run121 + p1d dead-slot rule; not E125_FQ) so rows pair with p1d's baselines. Paired differences vs K3-fp32, K3-S20 and the per-cap best p1d cell, with SE; KV / state byte split of each pick.
+3. report.md "## probe p2" (Korean, facts only, GPU-h). Budget <= 8 GPU-h. A `bg` helper carries the queue; end with status running + eta if it outlives the call.
+GPU: gs15 GPUs as they free (never 3 / 6, never 7 = speed lane); E-0128 (D-106 DP PoC) and E-0122 also take free GPUs — take at most 2 at once. Launch + eta lines in experiments/E-0124/jobs.jsonl. Foreground waits <= 10 min, ~90 min per call.
+Write only in experiments/E-0124, gs15 /SSD/actquant_rloop/E-0124, /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0124.
+Rules: never run sacct, pkill -f / pgrep -f, find /; kill only exact PIDs / Slurm ids you started; never read HF_TOKEN (grep -v HF_TOKEN), ~/.ssh, ~/.claude, ~/.codex/auth.json. No docker prune.
+- Korean, plain words (D-050, D-075); never wait for the user (D-052). Clean temp files.
