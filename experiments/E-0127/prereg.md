@@ -5,3 +5,4 @@
 - Probe p1 = tooling: online state-width downgrade mid-generation in the vLLM fake-quant runner (E-0121 code base; E-0125's fast in-place path when ready), ladder builder, byte ledger at every cut; known-answer: ladder truncated to KV-only reproduces PK-like behaviour; a ladder that never cuts state = K-only; with no cap hit = A0.
 - Later probe p2 (after E-0124 JSD): one ladder at caps 96 / 128 / 160 / 192 and lengths up to 16K: accuracy vs PK, K3-fp32, S20/S30, E-0124's best plan (120 dev items x 3 seeds).
 - Budget p1 <= 6 GPU-h (Slurm H200 / B200 for development; final numbers on gs15 RTX PRO 6000).
+- 12-15 00:4x D-104: lambda sweep dropped; p2 (one ladder at caps) is not run. p1 tooling finishes as data (online cut code may serve E-0128 lookups).

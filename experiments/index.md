@@ -127,3 +127,4 @@
 - E-0125 · - · E-0125 — why the state fake-quant arms run at ~1,000-1,400 tok/s on vLLM, and the cheapest exact sp… · ESTIMAND MISSING
 - E-0126 · running · E-0126 — packed KV x state engine for JOINT plans, speed to >= 6,000 tok/s (D3 tooling, no verdict) · ESTIMAND MISSING
 - E-0127 · - · E-0127 — one cap- and length-agnostic joint downgrade ladder (KV units + state heads), applied onli… · ESTIMAND MISSING
+- E-0128 — one multi-objective search (NSGA2 + surrogate) over joint KV x state plans, objectives (long JSD, KV B/tok, state B); caps / lengths = lookups (D-104) — probe p1 running
