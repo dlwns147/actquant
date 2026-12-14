@@ -26,3 +26,5 @@
 {"run_id": "E-0126-p1-knownhp", "event": "started", "node": "n125", "gpu_type": "NVIDIA H200, 610.57.04", "slurm": "1781729"}
 {"run_id": "E-0126-p1-k2rtx", "event": "end", "status": "done", "rc": 0, "start": 1797255005, "end": 1797255359, "slurm": "1781684"}
 {"run_id": "E-0126-p1-known", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1781710"}
+{"run_id": "E-0126-p1-known", "event": "end", "status": "done", "rc": 0, "start": 1797255365, "end": 1797255916, "slurm": "1781710"}
+{"run_id": "E-0126-p1-knownhp", "event": "end", "status": "done", "rc": 0, "start": 1797255215, "end": 1797256032, "slurm": "1781729"}

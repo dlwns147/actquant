@@ -31,9 +31,21 @@ status: **running** (엔진 벤치 4개와 codec oracle 체인이 Slurm RTXPro60
    - 상태 계획 파일을 env E126_SPLAN으로 지정 (plan118/plan121 형식, 폭 {2,4,6,8,16,32}). arms126: S20 / S30 (U4 KV), K3S20 / K3S30 (U3), K2S20 (U2), SJ128L16 / SJ96L8 (joint 계획의 **상태 부분만**, KV는 U4).
    - 폭 32 head = aux 행 안에 fp32 그대로 저장 (codec 일 없음). prompt 끝 상태는 statecodecs.fit_codes를 감싸 그 head를 반올림하지 않은 fp32로 통과시킴 (= vLLM s32_118의 shadow = vLLM 자체 fp32 prompt 끝 상태). 큐 항목은 0으로 유지.
    - **KV 유닛별 폭 {2,3,4} (Kmix / joint 맵)과 PK432 진행형 스케줄은 아직 없음.** engine98t arena는 행별 META (wk, wv, T)로 층 안 모든 KV head가 같은 폭이라, head별 폭은 arena offset 표와 `_ktv` / `_vtv` / pack 커널 변경이 필요 (다음 call).
-5. **Acceptance: 아직 결과 없음.**
-   - 제출함: test126 known (codec oracle, 2 items × 128 tokens, MF 128) S5 / K2S5 / S20 / K3S20 / S30 + K2S5 FQ, K2S5 FQ+FD. 각 GDN 호출마다 (a) 폭 32가 없는 계획: engine98x cls1을 store 복제본에 돌려 bitwise 비교, (b) 커널 자신의 O′(CHK=1: 2-bit head도 X에 기록)에 statecodecs.fit_codes를 다시 적용해 저장 codes와 비교, fp32 head는 torch fp32 GDN step과 비교.
-   - **top-1 ≥ 98 % vs vLLM fake-quant arm (8,192 step)은 돌리지 않음**: S20 / S30 / K3S20 / joint 계획의 vLLM teacher-forced 기준 토큰 파일이 아직 없음 (vllm121 + s32_118 경로로 만들어야 함).
+5. **Acceptance (codec oracle, 부분 결과; H200 n125 개발 실행 E-0126-p1-knownhp, 2 items × 128 tokens, MF 128, base 수치 = FQ / FD OFF).**
+   방법: 매 GDN 호출에서 (a) 폭 32가 없는 층: engine98x cls1을 store 복제본에 돌려 같은 입력으로 bitwise 비교, (b) 커널 자신의 O′(CHK=1: 2-bit head도 X에 기록)에 statecodecs.fit_codes를 다시 적용해 저장 codes(torch decode)와 비교, fp32 head는 같은 입력의 torch fp32 GDN step과 비교.
+
+   | arm | GDN 호출 | (a) vs engine98x cls1: codes / aux / 큐 byte 차이, o 차이 | (b) 양자화 head: 값 차이 / head-row 차이 / 최대 code step | fp32 head: 값 차이 / 최대 \|Δ\| (기준 최대) |
+   |---|---|---|---|---|
+   | S5 | 3,048 | **0 / 0 / 0, 0** (3,048 호출, codes 1.46 GB) | 395,620 / 3.06G (0.013 %), 3,222 / 186,944 (1.7 %), 2.0 | 없음 |
+   | K2S5 | 3,048 | **0 / 0 / 0, 0** | S5와 같은 수 (128 토큰 + 짧은 prompt는 KV g128 group이 아직 코딩되지 않는 길이라 U4 / U2가 같은 입력을 줌) | 없음 |
+   | S20 | 3,048 | **0 / 0 / 0, 0** (fp32 head 없는 1,651 호출) | 209,642 / 1.74G (0.012 %), 1,184 / 106,172 (1.1 %), 2.0 | 20.6M / 79.1M, **4.8e-7** (2.57) |
+
+   - (a): 새 커널의 저장 상태와 o는 E-0098 exec_22에서 받아들여진 경로의 커널(cls1)과 같은 입력에서 byte 단위로 같음.
+   - (b) 양자화 head의 차이는 exec_19 / exec_22와 같은 종류(torch 축소 순서 차이; exec_22 K2S5 2.3 % head, 최대 2.0 step).
+   - fp32 head: 차이는 fp32 반올림 수준(상대 약 2e-7, 축소 순서).
+   - 생성 텍스트 앞부분은 정상 (S5 / K2S5 / S20 같은 문장으로 시작).
+   - 나머지 (K3S20, S30, K2S5 FQ, K2S5 FQ+FD)와 RTXPro6000 실행 E-0126-p1-known은 진행 / 대기 중 → helper 집계.
+   - **top-1 ≥ 98 % vs vLLM fake-quant arm (8,192 step)은 돌리지 않음**: S20 / S30 / K3S20 / joint 계획의 vLLM teacher-forced 기준 토큰 파일이 아직 없음 (vllm121 + s32_118 경로로 만들어야 함). FQ / FD는 이 top-1 없이는 채택 불가.
 
 ### 작업 (Slurm, E-0126/jobs.jsonl)
 | run id | GPU | 내용 | 상태 (작성 시점) |
@@ -43,7 +55,7 @@ status: **running** (엔진 벤치 4개와 codec oracle 체인이 Slurm RTXPro60
 | E-0126-p1-k2rtx | RTXPro6000 n99 | bench126b: FQ / FD 변형 eq + ms + 계획별 ms | done (약 10 min) |
 | E-0126-p1-k3rtx | RTXPro6000 | bench126b: 한 launch(_sta) 변형 | pending |
 | E-0126-p1-known | RTXPro6000 | codec oracle 체인 (위 4.) | pending |
-| E-0126-p1-knownhp | H200 n125 | 같은 체인 (개발용, 결과 공유) | running |
+| E-0126-p1-knownhp | H200 n125 | 같은 체인 (개발용) | running (S5 / K2S5 / S20 끝) |
 | E-0126-p1-b-{K2S5-fqfd, K2S5-base, S20-fqfd, K3S20-fqfd} | RTXPro6000 | run126 600-s window bench (512 items, cap 16,384, MF 512, 맞지 않으면 자동 축소) | pending |
 | E-0126-p1-helper | login node nohup | 위 8개 Slurm 작업이 끝나면 /data-store1/.../E-0126/{p1,p1h,bench126*.json} → results/p1, results/p1/summary.md, 이 파일 끝에 표 추가 | running |
 
@@ -51,7 +63,7 @@ status: **running** (엔진 벤치 4개와 codec oracle 체인이 Slurm RTXPro60
 - gs15는 쓰지 않음: < 1 GB인 GPU가 7번뿐이고 7번은 E-0122 우선.
 
 ### GPU-h
-- 사용: k1rtx 0.06 h, k2rtx 약 0.2 h, knownhp 진행 중. 제출분 전부 끝나면 약 2 h 예상 (예산 20 h).
+- 사용 (작성 시점): k1rtx 0.06 h, k2rtx 0.04 h (끝 시각 기준), knownhp 약 0.3 h 진행 중. 제출분 전부 끝나면 약 2 h 예상 (예산 20 h).
 
 ### 다음 call
 1. helper 집계 읽기: 엔진 안 K2S5 base / FQ+FD tok/s, S20 / K3S20 FQ+FD tok/s, oracle (특히 FD의 code 차이 크기, fp32 head 차이).
@@ -61,7 +73,7 @@ status: **running** (엔진 벤치 4개와 codec oracle 체인이 Slurm RTXPro60
 
 ### 파일 (code/)
 gdn126.py (`_stx` class launch, `_sta` 한 launch, `_head`, `_enc_d`, `Lay`), bench126.py, bench126b.py, engine98y.py, arms126.py, test126.py, run126.py, sum126.py, helper126.sh, slurm126.sbatch, sjob126.sh.
-- 결과: results/logs/E-0126-p1-*.log (커널 bench 수치는 로그에 있음), /data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0126/bench126_*.json.
+- 결과: results/p1/bench126_*.json, bench126b_rtx.json (커널 bench; `python3 code/sum126.py results/p1`), results/logs/E-0126-p1-*.log. 엔진 결과는 helper가 results/p1/{p1,p1h}에 복사.
 
 ## Calls (exec_p1)
 - 2026-12-14 exec_p1: 새 코드 11개, Slurm 작업 9개 제출 (1개 취소), helper 1개.
