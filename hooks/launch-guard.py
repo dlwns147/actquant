@@ -11,7 +11,9 @@ and pass. Not retroactive: an experiment locked before LAUNCH_GUARD_SINCE whose 
 launched; this is a retry) passes.
 In a project folder it also refuses killing by pattern (`pkill -f`, `killall`): the exact pid only; and a model /
 dataset download (`hf download`, snapshot_download) on a machine with no GPU and a capped user memory, unless it
-runs through srun / sbatch / ssh (12-14)."""
+runs through srun / sbatch / ssh (12-14).
+Anywhere on the machine it refuses starting a top-model call (Opus, Fable, Mythos, gpt-6.3-astra, or no model named)
+above effort medium (`--effort high|xhigh|max`, `model_reasoning_effort=...`, an effort env variable) (user 12-15)."""
 import json
 import os
 import re
@@ -27,6 +29,10 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2(?=\n|$)", re.S)
 QUOTED = re.compile(r"(-c\s+)?(?:'[^']*'|\"(?:[^\"\\]|\\.)*\")")
 DL = re.compile(r"\b(?:hf|huggingface-cli)\s+download\b|snapshot_download|HF_XET_HIGH_PERFORMANCE")
 ELSEWHERE = re.compile(r"\b(?:srun|sbatch|salloc|ssh)\b")
+HIGH = re.compile(r"(?:--effort[=\s]+|model_reasoning_effort\s*=\s*\\?[\"']?|EFFORT(?:_LEVEL)?=[\"']?)(?:high|xhigh|max)\b", re.I)
+TOP = re.compile(r"opus|fable|mythos|astra", re.I)
+LOWER = re.compile(r"sonnet|haiku|gpt-6\.2-sol|\bsol\b", re.I)
+ARG = re.compile(r"(?<=\s)(?:'[^']*'|\"(?:[^\"\\]|\\.)*\")")
 KILL = re.compile(r"(?:^|[;&|(`\s])(?:pkill\s+(?:[^;&|]*\s)?-\w*f|killall\s)")
 
 
@@ -126,6 +132,11 @@ def main() -> None:
         return
     cmd = (d.get("tool_input") or {}).get("command") or ""
     cwd = Path(d.get("cwd") or os.getcwd())
+    bare = ARG.sub("''", HEREDOC.sub("", cmd))       # a whole quoted argument is text (a message body)
+    if HIGH.search(bare) and (TOP.search(bare) or not LOWER.search(bare)):
+        deny("A top model above effort medium is refused (kit guard, user 12-15): Opus / Fable / Mythos / "
+             "gpt-6.3-astra (and a call naming no model, which defaults to the top one) run at medium or low "
+             "(PROCESS.md \"Effort cap\"). Rerun it at medium, or name a lower model (sonnet, gpt-6.2-sol).")
     if KILL.search(cmd) and project_root(cwd):
         deny("Never kill by pattern (pkill -f / killall): on a shared machine it hits other sessions' and users' "
              "processes (12-14: an executor ran pkill -f on a download). Find the exact pid (pgrep -af, check the "

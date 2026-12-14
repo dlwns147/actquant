@@ -102,3 +102,29 @@ GPU 7 has a process
 {"run_id": "E-0122-p1-PK-m96", "event": "end", "status": "failed", "time": "2026-12-15T03:02", "note": "started 10 s after the teacher, before teacher_A0.pt existed (driver restart lost stage order); PI removed the gs15 failed line (backup jobs.jsonl.bak1215) so the driver reruns it"}
 {"run_id": "E-0122-p1-PK-m112", "event": "end", "status": "failed", "time": "2026-12-15T03:02", "note": "started 10 s after the teacher, before teacher_A0.pt existed (driver restart lost stage order); PI removed the gs15 failed line (backup jobs.jsonl.bak1215) so the driver reruns it"}
 {"run_id": "E-0122-p1-PK-m128", "event": "end", "status": "failed", "time": "2026-12-15T03:02", "note": "started 10 s after the teacher, before teacher_A0.pt existed (driver restart lost stage order); PI removed the gs15 failed line (backup jobs.jsonl.bak1215) so the driver reruns it"}
+{"run_id": "E-0122-p1-PK-m80", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:35:00+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 80 --out p1/gs15/cells/PK_m80.pt --arm PK", "status": "running"}
+/SSD/actquant_rloop/E-0122/logs/E-0122-p1-PK-m80.log exists
+{"run_id": "E-0122-p1-PK-m96", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:35:00+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 96 --out p1/gs15/cells/PK_m96.pt --arm PK", "status": "running"}
+/SSD/actquant_rloop/E-0122/logs/E-0122-p1-PK-m96.log exists
+{"run_id": "E-0122-p1-PK-m112", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:35:01+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 112 --out p1/gs15/cells/PK_m112.pt --arm PK", "status": "running"}
+/SSD/actquant_rloop/E-0122/logs/E-0122-p1-PK-m112.log exists
+{"run_id": "E-0122-p1-PK-m128", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:37:02+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 128 --out p1/gs15/cells/PK_m128.pt --arm PK", "status": "running"}
+/SSD/actquant_rloop/E-0122/logs/E-0122-p1-PK-m128.log exists
+{"run_id": "E-0122-p1-SPK-m80", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:37:03+09:00", "where": "gs15:aqrl_main", "gpu_ids": "2", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 80 --out p1/gs15/cells/SPK_m80.pt --arm SPK", "status": "running"}
+{"run_id": "E-0122-p1-SPK-m80", "event": "submitted", "pid": 1283227, "host": "163f1ef530de", "gpu": 2}
+{"run_id": "E-0122-p1-SPK-m96", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:37:04+09:00", "where": "gs15:aqrl_main", "gpu_ids": "4", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 96 --out p1/gs15/cells/SPK_m96.pt --arm SPK", "status": "running"}
+{"run_id": "E-0122-p1-SPK-m96", "event": "submitted", "pid": 1283311, "host": "163f1ef530de", "gpu": 4}
+{"run_id": "E-0122-p1-SPK-m112", "exp": "E-0122", "event": "launch", "launched": "2026-12-15T03:39:05+09:00", "where": "gs15:aqrl_main", "gpu_ids": "1", "gpu_type": "RTXPro6000", "cmd": "export E67=/SSD/actquant_rloop/E-0122/p1/e67; python -u code/jsd122.py --traces p1/traces122.json --items p1/items_sel.json --teacher-file p1/gs15/teacher_A0.pt --mb 112 --out p1/gs15/cells/SPK_m112.pt --arm SPK", "status": "running"}
+{"run_id": "E-0122-p1-SPK-m112", "event": "submitted", "pid": 1283896, "host": "163f1ef530de", "gpu": 1}
+{"run_id": "E-0122-p1-PK-m80", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m96", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m112", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m128", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m144", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m160", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-PK-m192", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-ALL16-m128", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-ALL16-m160", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-SPK-m80", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-SPK-m96", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}
+{"run_id": "E-0122-p1-SPK-m112", "event": "eta", "eta": "2026-12-15T07:00", "note": "PI default"}

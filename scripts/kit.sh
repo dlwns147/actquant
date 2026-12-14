@@ -89,6 +89,13 @@ PY
 cxmr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'import json,sys; print(json.load(sys.stdin)["thread_id"])'); slot; (cd "$1" && $LOW codex exec resume -c web_search=\"live\" \
   -m gpt-6.2-sol -c model_reasoning_effort=medium -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-stage2/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
+# dtidy: tidy process/directives.md in the background on Sonnet (user 12-15: housekeeping is not the PI's model):
+# the call gets a copy in process/tidy/, `directives.py --check` verifies every entry line survived and Active <= 3 KB,
+# and only then the tidied file replaces process/directives.md; otherwise process/tidy/check.txt says why, nothing changes.
+dtidy() { local T=process/tidy; mkdir -p "$T" && cp process/directives.md "$T/directives.md" && cp prompts/tidy_directives.md "$T/PROMPT.md" || return 1
+  ( CL_MODEL=sonnet cl "$T" "$T/directives.new.md" "$T/call.json" && python3 scripts/directives.py --check process/directives.md \
+    "$T/directives.new.md" > "$T/check.txt" 2>&1 && cp "$T/directives.new.md" process/directives.md ) > /dev/null 2>&1 &
+  track dtidy "$T/check.txt"; echo "dtidy started (pid $!): process/tidy/check.txt when done"; }
 # cls / clsr: the Claude read-only call on Sonnet (scout repairs, frontier reader); cl / clr stay Opus (scouts, gates)
 cls() { CL_MODEL=sonnet cl "$@"; }
 clsr() { CL_MODEL=sonnet clr "$@"; }
@@ -110,7 +117,7 @@ cxlr() { rm -f "$2"; big "$4" || return 1; tid=$(head -1 "$4" | python3 -c 'impo
   -m gpt-6.2-sol -c model_reasoning_effort=low -c sandbox_mode=\"read-only\" --skip-git-repo-check --json -o "$2" \
   "$tid" "Read ${5:-recheck/PROMPT.md} and follow it." < /dev/null > "$3") && cxok "$2"; }
 
-# ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium]: start executor call N of experiment E in the background
+# ex <E> <N> [model=sonnet|opus] [cap=10 USD] [effort=medium; opus never above medium]: start executor call N of experiment E in the background
 # from calls/exec_N.PROMPT.md. N = pN is a probe call (no lock needed); any other N needs a passed lock. opus runs only
 # with the brief's `Executor: opus — <reason>` line (else sonnet); haiku means sonnet at effort low.
 # It streams events to calls/exec_N.jsonl (watch.py sees a call that stops writing) and registers itself. It returns
@@ -121,6 +128,7 @@ ex() { local D=experiments/$1 M=${3:-sonnet} C=${4:-10} X=${5:-medium} pid
   # an audit logic finding); otherwise Sonnet (12-12: 98 of 170 executor calls ran on Opus, 4x Sonnet's cost).
   if [ "$M" = opus ] && ! grep -qiE '^\W*Executor: *opus *[—-]+ *(untestable:|same failure|audit finding)' "$D/calls/exec_$2.PROMPT.md" 2>/dev/null; then
     echo "ex: no 'Executor: opus — untestable: <why no test can check it> | same failure ... | audit finding ...' line in the brief: running sonnet (code a test checks is the Sonnet tier)" >&2; M=sonnet; fi
+  [ "$M" = opus ] && case "$X" in low|medium) ;; *) echo "ex: opus at effort '$X' refused: a top model runs at medium at most (PROCESS.md \"Effort cap\"): running medium" >&2; X=medium;; esac
   case "$2" in p[0-9]*) ;; *) python3 "$(dirname "$SLOTS")/packet.py" --lock-ok "$D" || return 1;; esac   # runs need a passed lock
   case "$CLAUDE" in */*) ;; ?*) CLAUDE=$(command -v "$CLAUDE" || echo "$CLAUDE");; esac
   [ -f "$CLAUDE" ] && [ -x "$CLAUDE" ] || { echo "ex: no Claude binary on this machine ('$CLAUDE'): set it in process/sites.md" >&2; return 1; }

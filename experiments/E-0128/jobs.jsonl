@@ -64,3 +64,14 @@
 {"run_id": "E-0128-p2-cmp8b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "cmp8b_p2.sh hybrid W sweep 256/2048/4096/8192 on 21 plans x sub8", "eta": "~30 min"}
 {"run_id": "E-0128-p2-cmp8b", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 5", "cmd": "cmp8b_p2.sh hybrid W sweep 256/2048/4096/8192 on 21 plans x sub8", "eta": "~30 min"}
 {"run_id": "E-0128-p2-ref8b", "event": "end", "status": "killed", "time": "2026-12-15T03:40", "note": "PI killed (exact pids 1269075/1269078 in aqrl_main): decode-replay reference, user D-108"}
+{"run_id": "E-0128-p2-tok32", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1", "cmd": "tok_p2.sh 32 tok32 plans_p2 (token-level fast128, 32 traces, 29 plans)", "eta": "2026-12-15T04:30"}
+{"run_id": "E-0128-p2s-dev1", "exp": "E-0128", "event": "launch", "where": "gs15 GPU 1", "cmd": "strided128_p2s.py A0 + PK@128 + S20@128 stride 128/32 on sub8 (machinery check)", "eta": "~10 min"}
+{"run_id": "E-0128-p2s-dev1", "exp": "E-0128", "event": "launch", "where": "slurm RTXPro6000", "cmd": "strided128_p2s.py A0+PK@128+S20@128, stride 128,32, sub8 (machinery)", "eta": "queue ~min + ~10 min"}
+{"run_id": "E-0128-p2s-dev1", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1784801"}
+{"run_id": "E-0128-p2s-dev1", "event": "end", "status": "done", "rc": 0, "start": 1797273256, "end": 1797273438, "slurm": "1784801"}
+{"run_id": "E-0128-p2s-dev2", "event": "started", "node": "n99", "gpu_type": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 610.57.04", "slurm": "1784821"}
+{"run_id": "E-0128-p2s-dev2", "event": "end", "status": "done", "rc": 0, "start": 1797273444, "end": 1797273601, "slurm": "1784821"}
+{"run_id": "E-0128-p3b-v1", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
+{"run_id": "E-0128-p2-cmp8", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
+{"run_id": "E-0128-p2-nw2", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}
+{"run_id": "E-0128-p2-cmp8b", "event": "eta", "eta": "2026-12-15T06:00", "note": "PI default"}

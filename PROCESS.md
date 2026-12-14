@@ -101,9 +101,13 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 | Executor | `claude -p`, a fresh call per brief | three tiers (step 5); $ cap per call (PI sets) | its brief, the prereg and the code it names | code/, results/, jobs.jsonl, report.md |
 | Auditor | `codex exec`, read-only, blind (the executor is a Claude) | gpt-6.3-astra / medium (`cx`) for the full-run audit of a scored verdict whose analysis code is new; gpt-6.2-sol / medium (`cxm`) for a verdict from an analyzer an astra audit already passed at the same commit (other setting), other audits and re-audits | an audit packet (no report, no PI notes) | `experiments/E/audit_N.md` |
 
-**Effort cap: medium.**
-- Every Claude and Codex call runs at effort medium or lower, ad hoc ones included (a user-requested survey, a one-off
-  review or cross-review, a script that calls `codex exec` or `claude -p`). Never high / xhigh / max.
+**Effort cap: medium for top models.**
+- Every call runs at effort medium or lower by default, ad hoc ones included (a user-requested survey, a one-off
+  review or cross-review, a script that calls `codex exec` or `claude -p`).
+- A top model (Opus, Fable / Mythos, gpt-6.3-astra) never runs above medium, with or without a reason: the launch
+  guard refuses such a command (a call naming no model counts as top), `ex` runs Opus at medium, and the
+  session-start hook caps a user-level `effortLevel` for top models at medium. A lower model (Sonnet, gpt-6.2-sol)
+  may run high when a call needs it, with the reason in its brief.
 - Mechanical calls (launch checks, decision reviews) run at low.
 - The PI session too: `effortLevel: "medium"` in `.claude/settings.json` (templates/claude_settings.json).
 - Codex never runs code or experiments.
@@ -153,9 +157,11 @@ them. A claim holds only where the breakdown supports it; say where it fails.
 - Precedence ambiguous -> open a decisions row; meanwhile continue compatible work, assuming no new permission and
   dropping no restriction.
 - Retire a clause as `kit <commit>` only when that commit covers its full scope for every affected role.
-- Never drop a requirement to meet the size cap: merge overlapping readings instead, citing all ids.
-- The hook prints `DIRECTIVES INCOMPLETE` when not all of Active fits: read the whole file before any decision,
-  dispatch or launch, and consolidate in that wake.
+- Never drop a requirement to meet the size cap: merge overlapping entries instead. A merge is one new Active entry
+  `- D-n · date · scope · merged D-a, D-b, ... — <the current rule, every obligation of each kept>`; the originals
+  move to Retired verbatim with `merged into D-n`.
+- Tidied by `dtidy` from the hourly check ("Hourly check"); the hook prints `DIRECTIVES INCOMPLETE` when not all of Active
+  fits: read the whole file before any decision, dispatch or launch, and consolidate in that wake.
 - Every role gets its directives whole: `python3 scripts/directives.py <scope>` (scopes PI, exec, audit, scout, gate;
   `all` always included) goes into the executor brief and the scout, gate and audit packets; a reviewer, fix-check,
   launch-check or reader packet gets `python3 scripts/directives.py all > <packet>/directives.md` when the file has
@@ -216,6 +222,7 @@ state).
 | `cl` / `clr` | Claude Opus read-only (scouts, gates): `cl <packet> <out.md> <receipt.json>` |
 | `cls` / `clsr` | Claude Sonnet read-only (reviews of a Codex author, scout repairs, frontier reader) |
 | `ex` | the executor launcher (step 5): registers itself for the wait |
+| `dtidy` | tidies process/directives.md in the background on Sonnet; replaces it only when `directives.py --check` passes |
 | `cresult` | reads a Claude JSON receipt or executor stream; exit 1 = an error or an empty answer |
 | `track` | registers a background call for the wait: `cx ... & track "<E or batch>/<role>" <out.md>` |
 | `spawn` | starts a command in its own session (survives the PI's Bash call) |
@@ -302,6 +309,11 @@ On the scheduled check (also on any wake that has time), in this order:
   - every `FOLLOW-UP` line `--lanes` prints (it names the case) is acted on by the step-1 rules: re-gate, apply,
     assign the check, or record why it stops;
   - every `RESULT` line (an experiment's eta, `OVERDUE` or a missing eta: "Jobs" below).
+- **Directives**: when `--lanes` prints `DIRECTIVES` (Active over 3 KB), start `dtidy` (helpers): a background Sonnet
+  call merges overlapping entries and retires replaced ones by the rules in "Directives" above; `directives.py
+  --check` replaces the file only when every entry line survived. Next wake: read `process/tidy/check.txt` and the
+  new Active (a wrong merge is fixed by hand); a failed check leaves the file unchanged, so retry once, else merge
+  by hand. Not the PI's own model or context: housekeeping goes to the small model.
 - **Jobs and processes**: ended runs get their end lines ("Jobs" below); `python3 scripts/slots.py status` in the
   check line; every `stray` line handled (ended, or restarted with `bg`); helpers.txt holds only helpers whose purpose
   is still open.
@@ -318,6 +330,10 @@ On the scheduled check (also on any wake that has time), in this order:
 - **Commit and push** the records (`git add -A; git diff --cached --quiet || git commit -qm "records <time>"; git
   push -q`, which also pushes an earlier commit whose push failed); also right after a decision or a user instruction
   you would not want to lose with the session.
+- **Status summary**, the check's reply (in the user's language, short): one line per thing in progress (runs,
+  executor calls, reviews, batches): what it is, why (the question or thesis it serves, in plain words), when it
+  ends (eta or the event it waits for); then the next decision and anything the user must answer. It comes from
+  RESEARCH.md Now; an item with no why or no end is a missing record: write it in Now first.
 
 ### Jobs: end lines, results, pausing
 - Per run_id the latest line with a `status` gives its state, the latest `submitted` event its job id or pid, the

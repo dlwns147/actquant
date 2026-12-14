@@ -1,11 +1,12 @@
 # Directives (from the user)
 
-> Every instruction the user gives, recorded before acting on it. Active ones first; a new one that replaces an old
-> one says so and the old one moves to Retired. Scope: PI, exec, audit, scout, gate, all (all includes scout and gate).
+> Every instruction the user gives about HOW to work (process, reporting, resources, rules for calls), recorded
+> before acting on it. Research content (a goal, a direction or topic to consider, a success criterion) goes to
+> CHARTER.md section 1 instead (folded in; verbatim words in process/goal_sources.md), where scouts and gates read it. Active ones first; a new one that replaces an old
+> one says so and the old one moves to Retired. Scope: PI (the session), exec (executor briefs), audit, scout, gate, all.
+> Every entry stays verbatim; a later one that changes only some clauses leaves the rest in force (see PROCESS.md).
+> Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 > D-002..D-014 were carried over from the engine-era file (archive/engine/process/directives_engine.md) on 12-07;
-> their wording is as recorded there (the engine era did not keep the user's words verbatim).
-> Consolidated 12-13 (kit 0547b93): one current set first; every original entry kept verbatim (backup: process/directives.pre0547b93.md).
-> Per-entry PI readings were merged into the current set; readings of retired entries are in the backup.
 
 ## Active
 

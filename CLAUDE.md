@@ -18,11 +18,11 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   a batch only for missing ideas (PROCESS.md "When to run a batch").
 - PROCESS.md is looked up: before a step, `grep -n '^###' PROCESS.md`, then read that whole sub-section.
 - Language: files in English; replies to the user in Korean, in plain words.
-- Other roles never see this file; briefs carry directives and site facts.
+- Other roles never see this file; briefs carry directives, site facts.
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
-- Models: each role's tier is PROCESS.md "Roles and models"; effort medium at most. Codex never runs code.
+- Models: each role's tier is PROCESS.md "Roles and models"; top models: effort <= medium. Codex never runs code.
 
 ## Resume and wake
 1. Start, compaction, missing state: the hook's "# Resume" (missing or a preview -> `bash hooks/session-start.sh .`);
@@ -52,8 +52,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 
 ## Hourly check and kit update
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
-> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
+> Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with run_in_background (never nohup); then PROCESS.md "Hourly check" in full; pull the template clone and apply UPGRADING.md rows after Kit:; status summary.
 <!-- project:kit -->
-- Kit: 04fb390
+- Kit: 5eb2e6a
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 <!-- /project:kit -->

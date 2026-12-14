@@ -659,6 +659,13 @@ def lanes() -> int:
     if rs.exists() and rs.stat().st_size > 5120:       # state page cap (PROCESS.md Records; user 12-14)
         print(f"RESEARCH.md is {rs.stat().st_size / 1024:.1f} KB (> 5 KB): rewrite it - reconcile Queue with finished work, "
               "archive superseded lines")
+    dv = Path("process/directives.md")
+    if dv.exists():                                   # active directives cap (PROCESS.md Hourly check; user 12-15)
+        act = dv.read_text(errors="ignore").split("## Retired")[0]
+        if len(act.encode()) > 3072:
+            n = sum(1 for ln in act.splitlines() if ln.startswith("- "))
+            print(f"DIRECTIVES Active is {len(act.encode()) / 1024:.1f} KB, {n} entries (> 3 KB): merge and retire in "
+                  "this check (PROCESS.md \"Directives\"), dropping no requirement")
     idle = [ln for ln in ls if ln.startswith("idle")]
     print("\n".join(idle + [ln for ln in ls if ln not in idle]) or "all our lanes busy")
     if idle:

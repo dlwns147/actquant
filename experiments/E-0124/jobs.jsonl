@@ -135,3 +135,4 @@
 {"run_id": "E-0124-acc-p2", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "t": 1797272748, "note": "disp124e (max 2 GPUs, no Slurm lane, budget 13.8 = 5.84 JSD GPU-h already counted + 8), 12 acc jobs; log E-0124/logs/disp124e.log"}
 {"run_id": "E-0124-acc-p2", "event": "eta", "eta": "2026-12-15T09:00", "note": "12 acc jobs wait for free gs15 GPUs (0,1,2,4,5 all >50 GB used by others at 03:30); ~0.5 GPU-h each, 2 GPUs at once"}
 {"run_id": "a-M96_L8K_lam4-k0", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [5], "gpu_type": "RTX PRO 6000", "t": 1797272924, "kind": "acc", "est_h": 0.5}
+{"run_id": "a-M96_L8K_lam4-k1", "exp": "E-0124", "event": "launch", "status": "running", "host": "gs15", "gpus": [0], "gpu_type": "RTX PRO 6000", "t": 1797272985, "kind": "acc", "est_h": 0.5}

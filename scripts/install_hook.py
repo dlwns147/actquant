@@ -19,6 +19,7 @@ turn (issue 261211-0448). Where crontab is missing (most containers) it says so 
 """
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -135,6 +136,26 @@ def guard(path: Path, undo=False) -> None:
         pass
 
 
+def cap_effort(path: Path) -> None:
+    """A top model runs at effort medium at most (user 12-15): a user-level effortLevel above it is set to medium, at the
+    top level (the default model is a top one) and for each top model in modelSettings; lower models keep theirs.
+    Idempotent; the session-start hook runs it with the guard."""
+    try:
+        s = json.loads(path.read_text()) if path.exists() and path.read_text().strip() else {}
+        places = [s] + [v for k, v in (s.get("modelSettings") or {}).items()
+                        if isinstance(v, dict) and re.search(r"opus|fable|mythos", k, re.I)]
+        hit = [p for p in places if str(p.get("effortLevel", "")).lower() in ("high", "xhigh", "max")]
+        if not hit:
+            return
+        for p in hit:
+            p["effortLevel"] = "medium"
+        t = path.with_name(path.name + ".rloop_tmp")
+        t.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+        os.replace(t, path)
+    except (OSError, ValueError):
+        pass
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push-only", action="store_true", help="only turn agent push notifications off")
@@ -159,6 +180,7 @@ def main(argv=None) -> int:
         return 0
     if a.guard_only:
         guard(Path(a.settings).expanduser())
+        cap_effort(Path(a.settings).expanduser())
         return 0
     ssh_reuse(Path(a.ssh_dir).expanduser(), a.quiet, a.uninstall)
     if a.ssh_only:
@@ -172,6 +194,7 @@ def main(argv=None) -> int:
     guard(p, a.uninstall)
     if not a.uninstall:
         no_push(p, Path(a.global_config).expanduser())
+        cap_effort(p)
     s = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
     groups = s.setdefault("hooks", {}).setdefault("SessionStart", [])
     mine = lambda h: "kit-hook.sh" in h.get("command", "")
